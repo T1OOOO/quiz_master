@@ -58,12 +58,14 @@ class HistoryGlobe extends StatefulWidget {
     this.relief,
     this.initialCamera,
     this.onCamera,
+    this.controlLines = const [],
   });
   final VoidCallback? onSearch;
   final AtlasCamera? initialCamera;
   final ValueChanged<AtlasCamera>? onCamera;
   final List land;
   final List<GlobePolity> polities;
+  final List<List> controlLines;
   final int year;
   final ValueChanged<String?> onSelect;
   final String? selectedName;
@@ -118,8 +120,15 @@ class _Projected {
 }
 
 class _Scene {
-  _Scene(this.land, this.polities, this.radius, this.center, this.grid);
-  final Path grid;
+  _Scene(
+    this.land,
+    this.polities,
+    this.radius,
+    this.center,
+    this.grid,
+    this.controlLines,
+  );
+  final Path grid, controlLines;
   final Path land;
   final List<(String, Path, Color)> polities;
   final double radius;
@@ -151,6 +160,7 @@ class _HistoryGlobeState extends State<HistoryGlobe>
   }
 
   late List<List<List<_Vector>>> _land;
+  late List<List<_Vector>> _controlLines;
   late List<(String, List<List<List<_Vector>>>)> _polities;
   final _prepared = Expando<List<List<List<_Vector>>>>();
   static final _graticule = [
@@ -197,6 +207,7 @@ class _HistoryGlobeState extends State<HistoryGlobe>
 
   void _prepareData() {
     _land = _prepared[widget.land] ??= _prepare(widget.land);
+    _controlLines = _prepare([widget.controlLines]).single;
     _polities = [
       for (final p in widget.polities)
         (p.name, _prepared[p.polygons] ??= _prepare(p.polygons)),
@@ -224,7 +235,8 @@ class _HistoryGlobeState extends State<HistoryGlobe>
       }
     }
     if (!identical(oldWidget.land, widget.land) ||
-        !identical(oldWidget.polities, widget.polities)) {
+        !identical(oldWidget.polities, widget.polities) ||
+        !identical(oldWidget.controlLines, widget.controlLines)) {
       _prepareData();
     }
     if (widget.year != oldWidget.year ||
@@ -416,6 +428,33 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         first = false;
       }
     }
+    final controlLines = Path();
+    for (final line in _controlLines) {
+      final points = line.map(project).toList();
+      final segment = Path();
+      for (var i = 1; i < points.length; i++) {
+        final previous = points[i - 1], current = points[i];
+        if (previous.depth < 0 && current.depth < 0) continue;
+        if (i == 1 || previous.depth < 0) {
+          final start = previous.depth < 0
+              ? horizon(previous, current)
+              : point(previous);
+          segment.moveTo(start.dx, start.dy);
+        }
+        final end = current.depth < 0
+            ? horizon(previous, current)
+            : point(current);
+        segment.lineTo(end.dx, end.dy);
+      }
+      for (final metric in segment.computeMetrics()) {
+        for (var start = 0.0; start < metric.length; start += 6) {
+          controlLines.addPath(
+            metric.extractPath(start, math.min(start + 3.6, metric.length)),
+            Offset.zero,
+          );
+        }
+      }
+    }
     _sceneSize = size;
     return _scene = _Scene(
       geometry(_land),
@@ -433,6 +472,7 @@ class _HistoryGlobeState extends State<HistoryGlobe>
       radius,
       center,
       grid,
+      controlLines,
     );
   }
 
@@ -672,6 +712,13 @@ class _GlobePainter extends CustomPainter {
           ..strokeWidth = .55,
       );
     }
+    canvas.drawPath(
+      scene.controlLines,
+      Paint()
+        ..color = const Color(0xff615c63)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.35,
+    );
     canvas.drawCircle(
       scene.center,
       scene.radius,

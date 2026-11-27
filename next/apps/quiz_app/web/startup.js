@@ -10,6 +10,16 @@
   const startup = document.getElementById('app-startup');
   const message = document.getElementById('startup-message');
   const retry = document.getElementById('startup-retry');
+  const homeAtlas = document.getElementById('startup-home-atlas');
+  const syncHomeAtlas = () => {
+    const route = location.hash.split('?')[0];
+    homeAtlas.hidden = route !== '' && route !== '#/quizipedia';
+    message.textContent = isAtlas()
+      ? 'Загружаем карту…'
+      : 'Загружаем квизы и учебные материалы…';
+  };
+  syncHomeAtlas();
+  window.addEventListener('hashchange', syncHomeAtlas);
   if (isAtlas()) {
     const preview = document.createElement('div');
     preview.id = 'atlas-start-map';
@@ -52,6 +62,7 @@
   retry.addEventListener('click', () => window.location.reload());
   window.addEventListener('flutter-first-frame', () => {
     window.clearTimeout(delayed);
+    window.removeEventListener('hashchange', syncHomeAtlas);
     startup.remove();
   }, { once: true });
   // Capture failures of the app bootstrap without hiding the retry action.

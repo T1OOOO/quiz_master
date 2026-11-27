@@ -616,6 +616,58 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
+        if (widget.onOpenMap != null) ...[
+          const SizedBox(height: 16),
+          Card(
+            key: const Key('world-atlas-preview'),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: widget.onOpenMap,
+              child: LayoutBuilder(
+                builder: (context, constraints) => Row(
+                  children: [
+                    SizedBox(
+                      width: constraints.maxWidth < 500
+                          ? 110
+                          : (constraints.maxWidth * .44).clamp(220.0, 480.0),
+                      height: constraints.maxWidth < 500 ? 110 : 152,
+                      child: Image.asset(
+                        'assets/quizipedia/atlas-home-preview.webp',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _t(context, 'World atlas', 'Атлас мира'),
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _t(
+                                context,
+                                'Countries, landmarks and history',
+                                'Страны, места и история',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsetsDirectional.only(end: 16),
+                      child: Icon(Icons.arrow_forward),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(

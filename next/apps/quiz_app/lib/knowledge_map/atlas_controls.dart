@@ -1,6 +1,43 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => PointerInterceptor(
+        child: AlertDialog(
+          title: Text(russian ? 'Границы на карте' : 'Map boundaries'),
+          scrollable: true,
+          content: Text(
+            russian
+                ? 'Границы стран показаны по состоянию на декабрь 2021 года. '
+                      'Сплошная линия между Россией и Украиной обозначает международно признанную границу. '
+                      'Пунктир в Крыму и на востоке Украины показывает приблизительные линии фактического контроля того периода. '
+                      'Даты остальных слоёв могут отличаться.'
+                : 'Country boundaries are shown as of December 2021. '
+                      'The solid line between Russia and Ukraine marks the internationally recognized border. '
+                      'Dashed lines in Crimea and eastern Ukraine show approximate lines of control at the time. '
+                      'Other layers may use different dates.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => launchUrl(
+                Uri.parse('https://docs.un.org/A/RES/68/262'),
+                mode: LaunchMode.externalApplication,
+              ),
+              child: Text(russian ? 'Резолюция ООН' : 'UN resolution'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(russian ? 'Закрыть' : 'Close'),
+            ),
+          ],
+        ),
+      ),
+    );
 
 class AtlasHeader extends StatelessWidget {
   const AtlasHeader({
@@ -14,12 +51,14 @@ class AtlasHeader extends StatelessWidget {
     this.onAtlasSwitch,
     this.showAtlasSwitch = false,
     this.history = false,
+    this.onBoundaryLegend,
   });
 
   final bool russian, globe, showProjection, history, showAtlasSwitch;
   final String title;
   final VoidCallback onBack;
   final VoidCallback? onProjection, onAtlasSwitch;
+  final VoidCallback? onBoundaryLegend;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -38,7 +77,9 @@ class AtlasHeader extends StatelessWidget {
           MediaQuery.textScalerOf(context).scale(14) / 14,
         );
         final compact =
-            box.maxWidth < (paired ? 64 + 226 * scale : 205 * scale);
+            box.maxWidth <
+            (paired ? 64 + 226 * scale : 205 * scale) +
+                (onBoundaryLegend == null ? 0 : 48);
         final animate = !MediaQuery.disableAnimationsOf(context);
         final routeMotion = animate && history
             ? ModalRoute.of(context)?.animation
@@ -222,6 +263,12 @@ class AtlasHeader extends StatelessWidget {
                   globe,
                   48,
                 ),
+            if (onBoundaryLegend != null)
+              action(
+                russian ? 'Границы на карте' : 'Map boundaries',
+                Icons.info_outline,
+                onBoundaryLegend,
+              ),
           ],
         );
       },

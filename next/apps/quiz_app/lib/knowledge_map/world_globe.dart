@@ -13,6 +13,7 @@ class WorldGlobe extends StatefulWidget {
   const WorldGlobe({
     super.key,
     required this.features,
+    this.controlLines = const [],
     required this.names,
     required this.russian,
     this.selectedId,
@@ -21,6 +22,7 @@ class WorldGlobe extends StatefulWidget {
   });
 
   final List features;
+  final List controlLines;
   final Map<String, String> names;
   final bool russian;
   final String? selectedId;
@@ -44,6 +46,11 @@ List _overviewRing(List ring) {
 }
 
 class _WorldGlobeState extends State<WorldGlobe> {
+  late final controlLines = [
+    for (final feature in widget.controlLines)
+      feature['geometry']['coordinates'] as List,
+  ];
+
   late final polities = <GlobePolity>[
     for (final feature in widget.features)
       if (feature['geometry']['type'] == 'Polygon' ||
@@ -131,6 +138,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
               initialCamera: camera,
               onCamera: (value) => camera = value,
               polities: polities,
+              controlLines: controlLines,
               year: 0,
               relief: relief,
               russian: ru,
@@ -147,6 +155,9 @@ class _WorldGlobeState extends State<WorldGlobe> {
                   russian: ru,
                   title: ru ? 'Глобус мира' : 'World globe',
                   globe: true,
+                  onBoundaryLegend: controlLines.isEmpty
+                      ? null
+                      : () => showWorldBoundaryLegend(context, ru),
                   onAtlasSwitch: widget.onHistory == null
                       ? null
                       : switchToHistory,

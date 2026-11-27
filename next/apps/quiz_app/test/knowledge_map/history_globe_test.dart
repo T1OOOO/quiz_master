@@ -53,13 +53,22 @@ void main() {
     expect(projectGlobePoint(180, 0, 0, 0), isNull);
     expect(projectGlobePoint(90, 0, 0, 0)!.dx, closeTo(1, 1e-8));
   });
-  testWidgets('globe supports zoom and drag', (tester) async {
+  testWidgets('globe supports zoom and drag with control lines', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
           body: HistoryGlobe(
             land: const [],
             polities: const [],
+            controlLines: const [
+              [
+                [-140, 30],
+                [34, 46],
+                [39, 48],
+              ],
+            ],
             year: 1800,
             onSelect: (_) {},
           ),
