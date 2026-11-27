@@ -627,6 +627,26 @@
       "source_url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/li/libyacountrystud00metz_0/libyacountrystud00metz_0.pdf"
     },
     {
+      "id": "uz-kukeldash-tashkent",
+      "start": 1551,
+      "end": 1575,
+      "countries": [
+        "UZ"
+      ],
+      "kind": "culture",
+      "title_ru": "Медресе Кукельдаш в Ташкенте",
+      "title_en": "Kukeldash Madrasa in Tashkent",
+      "summary_ru": "Предположительно в середине XVI века у стены старого Ташкента построили медресе, названное в честь визиря Кукельдаша. Оно стало одним из заметных сооружений у базара.",
+      "summary_en": "Probably built in the mid-sixteenth century beside the old city wall, the madrasa was named for the vizier Kukeldash and became a landmark near the bazaar.",
+      "location": [
+        69.24,
+        41.33
+      ],
+      "place_ru": "Ташкент",
+      "place_en": "Tashkent",
+      "source_url": "https://uzbekistan.travel/en/o/kukeldash-madrasah/"
+    },
+    {
       "id": "skopje_quake_1555",
       "start": 1555,
       "end": 1555,
@@ -862,6 +882,26 @@
       ],
       "place_ru": "Мостар, река Неретва",
       "place_en": "Mostar, Neretva River"
+    },
+    {
+      "id": "la-pha-that-luang-1566",
+      "start": 1566,
+      "end": 1566,
+      "countries": [
+        "LA"
+      ],
+      "kind": "culture",
+      "title_ru": "Сеттатират возводит ступу Пха Тхат Луанг",
+      "title_en": "Setthathirath builds the Pha That Luang stupa",
+      "summary_ru": "Правитель Лансанга Сеттатират построил ступу во Вьентьяне. Впоследствии её восстанавливали, а сама ступа стала одним из символов Лаоса.",
+      "summary_en": "Setthathirath, ruler of Lan Xang, built a stupa in Vientiane. Later restorations preserved a monument that became a symbol of Laos.",
+      "location": [
+        102.6364,
+        17.9766
+      ],
+      "place_ru": "Пха Тхат Луанг, Вьентьян",
+      "place_en": "Pha That Luang, Vientiane",
+      "source_url": "https://www.tourismlaos.org/central-provinces/vientiane-capital/"
     },
     {
       "id": "nicosia_1567",
@@ -1175,6 +1215,26 @@
       "summary_ru": "Корабль, перевозивший японское посольство Тэнсё в Европу, задел подводную скалу в Сингапурском проливе. Люди спаслись, но ценный груз был утрачен.",
       "summary_en": "A ship carrying the Japanese Tenshō embassy to Europe struck a submerged rock in the Singapore straits. Those aboard survived, but valuable cargo was lost.",
       "source_url": "https://biblioasia.nlb.gov.sg/chapters-of-asia/chapters-on-asia-2021-the-circulation-of-premodern-knowledge-of-singapore/"
+    },
+    {
+      "id": "mn-erdene-zuu-1586",
+      "start": 1586,
+      "end": 1586,
+      "countries": [
+        "MN"
+      ],
+      "kind": "culture",
+      "title_ru": "Основание монастыря Эрдэнэ-Зуу",
+      "title_en": "Foundation of Erdene Zuu Monastery",
+      "summary_ru": "Абтай-хан основал буддийский монастырь рядом с бывшей столицей Монгольской империи. Монастырь стал одним из центров распространения буддизма в Монголии.",
+      "summary_en": "Abtai Khan founded a Buddhist monastery near the former capital of the Mongol Empire. It became an important centre for the spread of Buddhism in Mongolia.",
+      "location": [
+        102.84,
+        47.2
+      ],
+      "place_ru": "Район Каракорума",
+      "place_en": "Karakorum area",
+      "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_V%20silk%20road_architecture%20BIS.pdf"
     },
     {
       "id": "roanoke_1587",
@@ -1632,6 +1692,26 @@
       "place_en": "Jamestown"
     },
     {
+      "id": "id-aceh-iskandar-muda",
+      "start": 1607,
+      "end": 1636,
+      "countries": [
+        "ID"
+      ],
+      "kind": "event",
+      "title_ru": "Султанат Ачех при Искандаре Муде",
+      "title_en": "Aceh under Iskandar Muda",
+      "summary_ru": "При султане Искандаре Муде Ачех расширил влияние на Суматре и на побережьях Малаккского пролива. Его столица оставалась крупным торговым центром.",
+      "summary_en": "Under Sultan Iskandar Muda, Aceh expanded its influence in Sumatra and along the Strait of Malacca. Its capital remained a major trading centre.",
+      "location": [
+        95.32,
+        5.55
+      ],
+      "place_ru": "Банда-Ачех",
+      "place_en": "Banda Aceh",
+      "source_url": "https://dishub.bandaacehkota.go.id/sejarah-aceh/"
+    },
+    {
       "id": "sea_venture_1609",
       "start": 1609,
       "end": 1609,
@@ -1644,6 +1724,26 @@
       "summary_ru": "Судно направлялось в Виргинию, но потерпело крушение у Бермуд. Выжившие оказались на островах за три года до прибытия организованной группы поселенцев.",
       "summary_en": "The ship was bound for Virginia when it was wrecked off Bermuda. The survivors reached the islands three years before an organised party of settlers arrived.",
       "source_url": "https://www2.gov.bm/files/media-library/20260413/ed6325d8-2016-facts-and-figures.pdf"
+    },
+    {
+      "id": "mg-andrianjaka-rova-1610",
+      "start": 1610,
+      "end": 1610,
+      "countries": [
+        "MG"
+      ],
+      "kind": "event",
+      "title_ru": "Андриандзака строит первую рову в Антананариву",
+      "title_en": "Andrianjaka builds the first rova at Antananarivo",
+      "summary_ru": "Правитель мерина Андриандзака основал на вершине холма укреплённую резиденцию. Дворец и гарнизон стали ядром верхнего города.",
+      "summary_en": "The Merina ruler Andrianjaka established a fortified residence on the hilltop. Its palace and garrison formed the core of the upper town.",
+      "location": [
+        47.53,
+        -18.92
+      ],
+      "place_ru": "Антананариву",
+      "place_en": "Antananarivo",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6078/"
     },
     {
       "id": "monaco_prince_1612",
@@ -1726,6 +1826,46 @@
       "source_url": "https://www.dhm.de/en/exhibitions/permanent-exhibition/reformation-and-the-thirty-years-war/"
     },
     {
+      "id": "id-jayakarta-1619",
+      "start": 1619,
+      "end": 1619,
+      "countries": [
+        "ID"
+      ],
+      "kind": "war",
+      "title_ru": "Захват Джаякарты и основание Батавии",
+      "title_en": "The capture of Jayakarta and founding of Batavia",
+      "summary_ru": "Голландская Ост-Индская компания взяла Джаякарту и основала на её месте Батавию. Город стал центром управления владениями компании в Азии.",
+      "summary_en": "The Dutch East India Company captured Jayakarta and established Batavia on the site. The city became the company’s administrative centre in Asia.",
+      "location": [
+        106.81,
+        -6.14
+      ],
+      "place_ru": "Джаякарта, ныне Джакарта",
+      "place_en": "Jayakarta, now Jakarta",
+      "source_url": "https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/hoe-ging-het-verder-op-banda"
+    },
+    {
+      "id": "uz-sher-dor-1619",
+      "start": 1619,
+      "end": 1619,
+      "countries": [
+        "UZ"
+      ],
+      "kind": "culture",
+      "title_ru": "Начало строительства медресе Шердор",
+      "title_en": "Construction begins on the Sher-Dor Madrasa",
+      "summary_ru": "На площади Регистан заложили медресе Шердор напротив медресе Улугбека. Его фасад повторяет основные пропорции более ранней постройки.",
+      "summary_en": "Builders laid out the Sher-Dor Madrasa opposite the Ulugh Beg Madrasa in Registan Square. Its façade echoes the proportions of the earlier building.",
+      "location": [
+        66.98,
+        39.65
+      ],
+      "place_ru": "Регистан, Самарканд",
+      "place_en": "Registan, Samarkand",
+      "source_url": "https://whc.unesco.org/uploads/nominations/603rev.pdf"
+    },
+    {
       "id": "mayflower_1620",
       "start": 1620,
       "end": 1620,
@@ -1774,6 +1914,26 @@
       "place_ru": "Сент-Джордж",
       "place_en": "St George’s",
       "source_url": "https://www.gov.bm/premier-bermuda"
+    },
+    {
+      "id": "id-banda-1621",
+      "start": 1621,
+      "end": 1621,
+      "countries": [
+        "ID"
+      ],
+      "kind": "war",
+      "title_ru": "Захват островов Банда",
+      "title_en": "Conquest of the Banda Islands",
+      "summary_ru": "Ост-Индская компания захватила острова, чтобы контролировать торговлю мускатным орехом. Многие местные жители были убиты, изгнаны или обращены в рабство.",
+      "summary_en": "The Dutch East India Company seized the islands to control the nutmeg trade. Many local residents were killed, expelled or enslaved.",
+      "location": [
+        129.94,
+        -4.54
+      ],
+      "place_ru": "Острова Банда",
+      "place_en": "Banda Islands",
+      "source_url": "https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/hoe-ging-het-verder-op-banda"
     },
     {
       "id": "safavid_baghdad_1623",
@@ -2136,6 +2296,26 @@
       ],
       "place_ru": "Лахор",
       "place_en": "Lahore"
+    },
+    {
+      "id": "my-melaka-1641",
+      "start": 1641,
+      "end": 1641,
+      "countries": [
+        "MY"
+      ],
+      "kind": "war",
+      "title_ru": "Малакка переходит под нидерландский контроль",
+      "title_en": "Melaka comes under Dutch control",
+      "summary_ru": "Нидерландские силы захватили порт у португальцев. Малакка стала их опорным пунктом на полуострове, а Батавия осталась основным центром компании в регионе.",
+      "summary_en": "Dutch forces captured the port from the Portuguese. Melaka became their principal base on the peninsula, while Batavia remained the company’s regional centre.",
+      "location": [
+        102.25,
+        2.19
+      ],
+      "place_ru": "Малакка",
+      "place_en": "Melaka",
+      "source_url": "https://whc.unesco.org/archive/advisory_body_evaluation/1223.pdf"
     },
     {
       "id": "english_civil_war",
@@ -4478,6 +4658,26 @@
       "source_url": "https://www.jerseyheritage.org/history/the-battle-of-jersey/"
     },
     {
+      "id": "th-bangkok-capital-1782",
+      "start": 1782,
+      "end": 1782,
+      "countries": [
+        "TH"
+      ],
+      "kind": "event",
+      "title_ru": "Рама I переносит столицу в Бангкок",
+      "title_en": "Rama I moves the capital to Bangkok",
+      "summary_ru": "Рама I перенёс резиденцию на левый берег реки Чаупхрая и начал строительство Большого дворца. Каналы служили частью обороны новой столицы.",
+      "summary_en": "Rama I moved his seat to the left bank of the Chao Phraya and began building the Grand Palace. Canals helped defend the new capital.",
+      "location": [
+        100.49,
+        13.75
+      ],
+      "place_ru": "Бангкок",
+      "place_en": "Bangkok",
+      "source_url": "https://www.royalgrandpalace.th/en/discover/history/"
+    },
+    {
       "id": "paris_1783",
       "start": 1783,
       "end": 1783,
@@ -4609,6 +4809,27 @@
       "place_en": "George Town"
     },
     {
+      "id": "ma-us-treaty-1786",
+      "start": 1786,
+      "end": 1786,
+      "countries": [
+        "MA",
+        "US"
+      ],
+      "kind": "treaty",
+      "title_ru": "Марокко заключает договор с США",
+      "title_en": "Morocco concludes a treaty with the United States",
+      "summary_ru": "В Марракеше заключили договор о мире и дружбе. Он закрепил признание Соединённых Штатов Марокко и установил правила отношений между странами.",
+      "summary_en": "A treaty of peace and friendship concluded in Marrakesh formalized Morocco’s recognition of the United States and set terms for relations.",
+      "location": [
+        -8.0,
+        31.63
+      ],
+      "place_ru": "Марракеш",
+      "place_en": "Marrakesh",
+      "source_url": "https://history.state.gov/countries/morocco"
+    },
+    {
       "id": "us_constitution",
       "start": 1787,
       "end": 1787,
@@ -4627,6 +4848,26 @@
       ],
       "place_ru": "Филадельфия",
       "place_en": "Philadelphia"
+    },
+    {
+      "id": "mg-ambohimanga-fortifications",
+      "start": 1787,
+      "end": 1794,
+      "countries": [
+        "MG"
+      ],
+      "kind": "culture",
+      "title_ru": "Укрепление королевского холма Амбохиманга",
+      "title_en": "Fortification of the Royal Hill of Ambohimanga",
+      "summary_ru": "Андрианампуинимерина приказал вырыть второй ров и добавить укреплённые ворота. Позже он перенёс политический центр в Антананариву, а холм сохранил священное значение.",
+      "summary_en": "Andrianampoinimerina added an outer ditch and fortified gates. He later moved the political centre to Antananarivo, while the hill remained sacred.",
+      "location": [
+        47.56278,
+        -18.75917
+      ],
+      "place_ru": "Амбохиманга",
+      "place_en": "Ambohimanga",
+      "source_url": "https://whc.unesco.org/uploads/nominations/950.pdf"
     },
     {
       "id": "australian_first_fleet",
@@ -4669,6 +4910,26 @@
       ],
       "place_ru": "Кингстон",
       "place_en": "Kingston"
+    },
+    {
+      "id": "th-wat-pho-1788",
+      "start": 1788,
+      "end": 1788,
+      "countries": [
+        "TH"
+      ],
+      "kind": "culture",
+      "title_ru": "Рама I распоряжается восстановить Ват-Пхо",
+      "title_en": "Rama I orders the restoration of Wat Pho",
+      "summary_ru": "После переезда в Большой дворец Рама I поручил мастерам восстановить старый храм к югу от резиденции. Из этого храма вырос современный комплекс Ват-Пхо.",
+      "summary_en": "After moving into the Grand Palace, Rama I commissioned artisans to restore the old temple just south of it. The temple became the Wat Pho complex.",
+      "location": [
+        100.49,
+        13.75
+      ],
+      "place_ru": "Ват-Пхо, Бангкок",
+      "place_en": "Wat Pho, Bangkok",
+      "source_url": "https://www.watpho.org/en/history"
     },
     {
       "id": "french_revolution",
@@ -4994,6 +5255,26 @@
       "source_url": "https://www.britannica.com/event/Act-of-Union-Great-Britain-Ireland-1800"
     },
     {
+      "id": "vn-hue-capital-1802",
+      "start": 1802,
+      "end": 1802,
+      "countries": [
+        "VN"
+      ],
+      "kind": "event",
+      "title_ru": "Хюэ становится столицей объединённого Вьетнама",
+      "title_en": "Huế becomes the capital of unified Vietnam",
+      "summary_ru": "Хюэ стал столицей Вьетнама при династии Нгуен. В начале XIX века там возвели укреплённую цитадель и императорский город.",
+      "summary_en": "Huế became the capital of Vietnam under the Nguyễn dynasty. A fortified citadel and imperial city took shape there in the early nineteenth century.",
+      "location": [
+        107.57778,
+        16.46944
+      ],
+      "place_ru": "Хюэ",
+      "place_en": "Huế",
+      "source_url": "https://whc.unesco.org/en/list/678/"
+    },
+    {
       "id": "rs-belgrade-1804",
       "start": 1804,
       "end": 1817,
@@ -5116,6 +5397,26 @@
       "summary_ru": "Армия Наполеона вторглась в Россию и отступила после занятия Москвы.",
       "summary_en": "Napoleon’s army invaded Russia and retreated after occupying Moscow.",
       "source_url": "https://www.britannica.com/event/Patriotic-War-of-1812"
+    },
+    {
+      "id": "id-tambora-1815",
+      "start": 1815,
+      "end": 1815,
+      "countries": [
+        "ID"
+      ],
+      "kind": "disaster",
+      "title_ru": "Извержение вулкана Тамбора",
+      "title_en": "Eruption of Mount Tambora",
+      "summary_ru": "Извержение на Сумбаве образовало кальдеру шириной около шести километров. Выбросы вулкана внесли вклад в похолодание следующего года.",
+      "summary_en": "The eruption on Sumbawa formed a caldera about six kilometres wide. Volcanic emissions contributed to cooling the following year.",
+      "location": [
+        118,
+        -8.25
+      ],
+      "place_ru": "Тамбора, остров Сумбава",
+      "place_en": "Tambora, Sumbawa Island",
+      "source_url": "https://volcano.si.edu/volcano.cfm?vn=264040"
     },
     {
       "id": "ar_independence_1816",
@@ -5757,6 +6058,26 @@
       ],
       "place_ru": "Антофагаста",
       "place_en": "Antofagasta"
+    },
+    {
+      "id": "id-krakatau-1883",
+      "start": 1883,
+      "end": 1883,
+      "countries": [
+        "ID"
+      ],
+      "kind": "disaster",
+      "title_ru": "Извержение Кракатау",
+      "title_en": "Eruption of Krakatau",
+      "summary_ru": "Кульминация извержения пришлась на август 1883 года. Цунами обрушились на берега Явы и Суматры, а вулканические аэрозоли отразили часть солнечного света.",
+      "summary_en": "The eruption reached its climax in August 1883. Tsunamis struck the coasts of Java and Sumatra, and volcanic aerosols reflected some incoming sunlight.",
+      "location": [
+        105.4233,
+        -6.1009
+      ],
+      "place_ru": "Кракатау, Зондский пролив",
+      "place_en": "Krakatau, Sunda Strait",
+      "source_url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
     },
     {
       "id": "berlin_conference",

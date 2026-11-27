@@ -190,6 +190,10 @@ class MapBuildTest(unittest.TestCase):
         self.assertEqual(unesco, {
             'giants-causeway', 'matera-sassi', 'meteora', 'monarch-butterfly-reserve',
             'socotra', 'te-wahipounamu', 'wulingyuan',
+            'ambohimanga', 'ancient-merv', 'historic-bukhara', 'hue-citadel',
+            'itchan-kala', 'koutammakou-togo', 'lamu-old-town', 'luang-prabang',
+            'mbanza-kongo', 'prambanan', 'saryarka-naurzum', 'simien-national-park',
+            'sinharaja', 'sulaiman-too', 'svetitskhoveli', 'vat-phou',
         })
         for ident in unesco:
             properties = lookup[ident]['properties']

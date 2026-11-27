@@ -11,7 +11,7 @@ ASSET = ROOT / 'next/apps/quiz_app/assets/quizipedia/map_v2/history_events.json'
 class HistoryEventsTest(unittest.TestCase):
     def test_records_have_dates_locations_and_sources(self):
         records = json.loads(ASSET.read_text(encoding='utf-8'))['records']
-        self.assertGreaterEqual(len(records), 418)
+        self.assertGreaterEqual(len(records), 434)
         self.assertGreaterEqual(len({c for r in records for c in r['countries']}), 212)
         self.assertEqual(len({r['id'] for r in records}), len(records))
         self.assertEqual({(r['start'] - 1) // 100 + 1 for r in records}, {16, 17, 18, 19, 20})
@@ -41,6 +41,19 @@ class HistoryEventsTest(unittest.TestCase):
                 self.assertTrue(r[key].strip(), (r['id'], key))
             self.assertEqual(urlparse(r['source_url']).scheme, 'https')
         self.assertTrue(any(r['kind'] == 'war' and r['end'] > r['start'] for r in records))
+
+    def test_new_early_events_match_country_and_date_filters(self):
+        records = json.loads(ASSET.read_text(encoding='utf-8'))['records']
+        for country, year, event_id in [
+            ('LA', 1566, 'la-pha-that-luang-1566'),
+            ('MN', 1586, 'mn-erdene-zuu-1586'),
+            ('ID', 1620, 'id-aceh-iskandar-muda'),
+            ('UZ', 1619, 'uz-sher-dor-1619'),
+            ('MG', 1790, 'mg-ambohimanga-fortifications'),
+            ('TH', 1782, 'th-bangkok-capital-1782'),
+        ]:
+            visible = [r for r in records if country in r['countries'] and r['start'] <= year <= r['end']]
+            self.assertIn(event_id, {r['id'] for r in visible}, (country, year))
 
 if __name__ == '__main__':
     unittest.main()
