@@ -51,6 +51,20 @@ class LandmarksBrowser extends StatefulWidget {
 
 class _LandmarksBrowserState extends State<LandmarksBrowser> {
   String query = '';
+  final search = TextEditingController();
+  final results = ScrollController();
+
+  @override
+  void dispose() {
+    search.dispose();
+    results.dispose();
+    super.dispose();
+  }
+
+  void updateQuery(String value) {
+    setState(() => query = value.trim().toLowerCase().replaceAll('ё', 'е'));
+    if (results.hasClients) results.jumpTo(0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +84,7 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
               ['name_ru', 'name_en', 'city_ru', 'city_en'].any(
                 (key) => (properties[key] as String? ?? '')
                     .toLowerCase()
+                    .replaceAll('ё', 'е')
                     .contains(query),
               );
         }).toList()..sort(
@@ -84,23 +99,52 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
-          ListTile(
-            title: Text(tr('Places', 'Достопримечательности')),
-            trailing: IconButton(
-              tooltip: tr('Close places', 'Закрыть места'),
-              onPressed: widget.onClose,
-              icon: const Icon(Icons.close),
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    tr('Places', 'Места'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                Text(
+                  '${places.length}',
+                  semanticsLabel: tr(
+                    '${places.length} places found',
+                    'Найдено мест: ${places.length}',
+                  ),
+                ),
+                IconButton(
+                  tooltip: tr('Close places', 'Закрыть места'),
+                  onPressed: widget.onClose,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: TextField(
+              controller: search,
+              textInputAction: TextInputAction.search,
               decoration: InputDecoration(
+                isDense: true,
                 labelText: tr('Search places', 'Поиск мест'),
                 prefixIcon: const Icon(Icons.search),
+                suffixIcon: query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: tr('Clear search', 'Очистить поиск'),
+                        onPressed: () {
+                          search.clear();
+                          updateQuery('');
+                        },
+                        icon: const Icon(Icons.clear),
+                      ),
               ),
-              onChanged: (value) =>
-                  setState(() => query = value.trim().toLowerCase()),
+              onChanged: updateQuery,
             ),
           ),
           Padding(
@@ -126,6 +170,7 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                   ('depressions', tr('Depressions', 'Впадины'), 'depressions'),
                   ('deserts', tr('Deserts', 'Пустыни'), 'deserts'),
                   ('reserves', tr('Reserves', 'Заповедники'), 'reserves'),
+                  ('unesco', tr('UNESCO sites', 'Места ЮНЕСКО'), 'landmark'),
                 ])
                   DropdownMenuItem(
                     value: item.$1,
@@ -142,7 +187,9 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                   ),
               ],
               onChanged: (value) {
-                if (value != null) widget.onCategory(value);
+                if (value == null) return;
+                if (results.hasClients) results.jumpTo(0);
+                widget.onCategory(value);
               },
             ),
           ),
@@ -159,6 +206,9 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                     ),
                   )
                 : ListView.builder(
+                    controller: results,
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     itemCount: places.length,
                     itemBuilder: (context, index) {
                       final p = places[index]['properties'] as Map;
@@ -176,6 +226,11 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                         subtitle: Text(
                           p[russian ? 'city_ru' : 'city_en'] as String? ?? '',
                         ),
+                        trailing: IconButton(
+                          tooltip: tr('Show on map', 'Показать на карте'),
+                          onPressed: () => widget.onSelect(p['id'] as String),
+                          icon: const Icon(Icons.my_location),
+                        ),
                         childrenPadding: const EdgeInsets.fromLTRB(
                           16,
                           0,
@@ -190,11 +245,6 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                               p[russian ? 'explanation_ru' : 'explanation_en']
                                   as String,
                             ),
-                          TextButton.icon(
-                            onPressed: () => widget.onSelect(p['id'] as String),
-                            icon: const Icon(Icons.map_outlined),
-                            label: Text(tr('Show on map', 'Показать на карте')),
-                          ),
                         ],
                       );
                     },

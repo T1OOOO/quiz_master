@@ -2210,6 +2210,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     await placesCommands;
   }
 
+  void showPlaces() {
+    setState(() {
+      placesOpen = true;
+      visibleOpen = false;
+      browserOpen = false;
+      countryDetailsOpen = false;
+    });
+  }
+
   Future<void> openPlace(String id) async {
     final matches = (landmarks?['features'] as List? ?? const []).where(
       (f) => f['properties']['id'] == id,
@@ -3524,9 +3533,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (context.mounted) await _openDataDialog(context);
       return;
     }
+    if (section == 'places') {
+      showPlaces();
+      return;
+    }
     setState(() {
       browserOpen = section == 'countries';
-      placesOpen = section == 'places';
+      placesOpen = false;
       visibleOpen = section == 'visible';
       countryDetailsOpen = false;
     });
@@ -4235,23 +4248,41 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       bottom: 68,
                       left: 12,
                       child: PointerInterceptor(
-                        child: FloatingActionButton.small(
-                          heroTag: null,
-                          tooltip: tr('Map layers', 'Слои карты'),
-                          backgroundColor: const Color(0xfffff9e9),
-                          foregroundColor: const Color(0xff725134),
-                          onPressed: () => _openDataDialog(context),
-                          child: const Icon(Icons.layers_outlined),
+                        child: Row(
+                          children: [
+                            FloatingActionButton.small(
+                              heroTag: null,
+                              tooltip: tr('Map layers', 'Слои карты'),
+                              backgroundColor: const Color(0xfffff9e9),
+                              foregroundColor: const Color(0xff725134),
+                              onPressed: () => _openDataDialog(context),
+                              child: const Icon(Icons.layers_outlined),
+                            ),
+                            const SizedBox(width: 8),
+                            FloatingActionButton.small(
+                              heroTag: null,
+                              tooltip: tr('Browse places', 'Список мест'),
+                              backgroundColor: const Color(0xfffff9e9),
+                              foregroundColor: const Color(0xff725134),
+                              onPressed: showPlaces,
+                              child: const Icon(Icons.place_outlined),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   if (landmarks != null)
                     Positioned(
                       key: const ValueKey('places-browser'),
-                      top: viewport.height < 400 ? 0 : 64,
+                      top: viewport.height < 440 ? 6 : 64,
                       left: 12,
-                      bottom: viewport.height < 400 ? 0 : 68,
-                      width: math.min(420, math.max(0, viewport.width - 24)),
+                      bottom: 8,
+                      width: math.min(
+                        viewport.height < 440 && viewport.width > 540
+                            ? 350
+                            : 420,
+                        math.max(0, viewport.width - 24),
+                      ),
                       child: Offstage(
                         offstage: !placesOpen,
                         child: PointerInterceptor(
@@ -4259,7 +4290,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             features: landmarks!['features'] as List,
                             category: placesCategory,
                             russian: ru,
-                            onClose: () => setState(() => placesOpen = false),
+                            onClose: () {
+                              FocusScope.of(context).unfocus();
+                              setState(() => placesOpen = false);
+                            },
                             onCategory: setPlacesCategory,
                             onSelect: openPlace,
                           ),
@@ -4658,6 +4692,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               : selectedLandmark.nameEn,
                           subtitle: countryName(selectedLandmark.countryId),
                           onClose: () => select(null),
+                          headerAction: IconButton(
+                            tooltip: tr('Back to places', 'К списку мест'),
+                            onPressed: showPlaces,
+                            icon: const Icon(Icons.list_alt_outlined),
+                          ),
                           children: [
                             if (selectedLandmark.thumbnailAsset != null)
                               ClipRRect(

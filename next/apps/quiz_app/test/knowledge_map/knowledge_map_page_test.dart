@@ -872,6 +872,7 @@ void main() {
     expect(find.text('New wonders'), findsOneWidget);
     expect(find.text('Ancient wonders'), findsOneWidget);
     expect(find.text('Mountains'), findsOneWidget);
+    expect(find.text('UNESCO sites'), findsOneWidget);
     await tester.tap(find.text('All places').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Eiffel Tower'));
@@ -883,10 +884,11 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tester.tap(find.text('Show on map'));
+    await tester.tap(find.byTooltip('Show on map'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Photographer'), findsOneWidget);
-    await openMapSection(tester, 'Places');
+    await tester.tap(find.byTooltip('Back to places'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Photographer'), findsNothing);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text ??

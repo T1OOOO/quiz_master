@@ -184,8 +184,17 @@ class MapBuildTest(unittest.TestCase):
         curated=m.checked_read(m.ROOT/'quizipedia/map_v2_curated_landmarks.json',m.SOURCES['quizipedia/map_v2_curated_landmarks.json'][0])
         catalog_ids={r['id'] for r in catalog}
         self.assertEqual({f['id'] for f in rows},catalog_ids | {f['id'] for f in curated['features']})
-        self.assertEqual(len(rows),84)
         lookup={f['id']:f for f in rows}
+        self.assertEqual(len(rows), len(lookup))
+        unesco = {f['id'] for f in rows if 'unesco' in f['properties'].get('categories', [])}
+        self.assertEqual(unesco, {
+            'giants-causeway', 'matera-sassi', 'meteora', 'monarch-butterfly-reserve',
+            'socotra', 'te-wahipounamu', 'wulingyuan',
+        })
+        for ident in unesco:
+            properties = lookup[ident]['properties']
+            self.assertTrue(properties['source_url'].startswith('https://whc.unesco.org/en/list/'))
+            self.assertTrue(properties['coordinate_source_url'].startswith(properties['source_url']))
         self.assertEqual(lookup['wadi-rum']['properties']['source_url'], 'https://whc.unesco.org/en/list/1377/')
         self.assertEqual(lookup['victoria-falls']['properties']['source_url'], 'https://whc.unesco.org/en/list/509/')
         self.assertEqual(lookup['namib-sand-sea']['properties']['source_url'], 'https://whc.unesco.org/en/list/1430/')
