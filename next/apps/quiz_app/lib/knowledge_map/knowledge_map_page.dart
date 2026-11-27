@@ -258,6 +258,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool visibleOpen = false;
   Map<String, dynamic>? appliedCountryLabels;
   List<dynamic> _overviewOutlines = const [];
+  Map<String, dynamic>? _controlLines;
   Map<String, (double, double)> _countryCenters = const {};
   String appliedThematic = 'none';
   Map<String, (double, double)> labelOverrides = {};
@@ -389,6 +390,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         : Future<void>.value();
     try {
       final bundle = widget.bundle ?? rootBundle;
+      final controlLines = _loadControlLines(bundle);
       final overview = await bundle.loadString(
         'assets/quizipedia/map_v2/countries_overview.geojson',
         cache: false,
@@ -437,6 +439,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
       ]);
       await historyReady;
+      if (!mounted || generation != attempt) return;
+      _controlLines = await controlLines;
       if (!mounted || generation != attempt) return;
       capitals = jsonDecode(texts[0]) as Map<String, dynamic>;
       waterways = jsonDecode(texts[1]) as Map<String, dynamic>;
@@ -1017,6 +1021,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
 
       stage = 'detail layers';
+      if (_controlLines case final lines?) {
+        await c.addGeoJsonSource('control-lines-2021', lines);
+        await c.addLineLayer(
+          'control-lines-2021',
+          'control-lines-2021',
+          const LineLayerProperties(
+            lineColor: '#615c63',
+            lineOpacity: .85,
+            lineWidth: 1.35,
+            lineDasharray: [3, 2],
+          ),
+          belowLayerId: 'country-labels-compact',
+          minzoom: 2,
+        );
+      }
       for (final feature in landmarks!['features'] as List) {
         final p = feature['properties'] as Map<String, dynamic>;
         p['map_category'] = placeCategory(p['categories'] as List? ?? const []);
@@ -3084,11 +3103,24 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (mounted) await select(view.country);
   }
 
+  Future<Map<String, dynamic>?> _loadControlLines(AssetBundle bundle) async {
+    try {
+      final text = await bundle.loadString(
+        'assets/quizipedia/map_v2/control_lines_2021.geojson',
+      );
+      return jsonDecode(text) as Map<String, dynamic>;
+    } catch (error) {
+      debugPrint('Knowledge map: 2021 control lines unavailable: $error');
+      return null;
+    }
+  }
+
   Future<void> _openWorldGlobe(AtlasCamera? camera) async {
     final id = await Navigator.of(context).push<Object>(
       MaterialPageRoute(
         builder: (_) => WorldGlobe(
           features: countries!['features'] as List,
+          controlLines: _controlLines?['features'] as List? ?? const [],
           russian: ru,
           selectedId: state?.selectedId,
           initialCamera: camera,
@@ -3952,7 +3984,31 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       ),
                     ),
                   if (!_landPainted && !ready && !failed && !unsupported)
-                    const Center(child: CircularProgressIndicator()),
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: ColoredBox(
+                          color: const Color(0xffb6cac0),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                'assets/quizipedia/atlas-home-preview.webp',
+                                fit: BoxFit.cover,
+                                excludeFromSemantics: true,
+                              ),
+                              Center(
+                                child: CircularProgressIndicator(
+                                  semanticsLabel: tr(
+                                    'Loading the map',
+                                    'Загружается карта',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   if (!practice &&
                       ready &&
                       visible.isNotEmpty &&
@@ -4096,6 +4152,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               widget.onExit ??
                               () => Navigator.maybePop(context),
                           globe: globeMode,
+                          onBoundaryLegend: !practice && _controlLines != null
+                              ? () => showWorldBoundaryLegend(context, ru)
+                              : null,
                           showAtlasSwitch: !practice,
                           onAtlasSwitch: !practice && ready
                               ? _switchAtlas

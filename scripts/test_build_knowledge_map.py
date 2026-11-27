@@ -36,6 +36,16 @@ class MapBuildTest(unittest.TestCase):
         )
         self.assertLess(len(m.encoded(overview)), len(m.encoded(detail)) / 5)
 
+    def test_2021_boundaries_and_control_lines_stay_separate(self):
+        snapshot = m.checked_read(m.ROOT / m.EASTERN_EUROPE, m.SOURCES[m.EASTERN_EUROPE][0])
+        for layer, scale in [('countries.geojson', '10m'), ('countries_overview.geojson', '110m')]:
+            countries = {f['id']: f['geometry'] for f in self.layers[layer]['features']}
+            self.assertEqual(countries['UA'], snapshot[scale]['ukraine'])
+            self.assertNotIn(snapshot[scale]['crimea'], countries['RU']['coordinates'])
+        lines = self.layers['control_lines_2021.geojson']['features']
+        self.assertEqual({f['id'] for f in lines}, {'crimea-control', 'donbas-control'})
+        self.assertTrue(all(f['geometry']['type'] == 'LineString' for f in lines))
+
     def test_existing_country_anchor_retained_and_ms_not_plymouth(self):
         labels={f['id']:f for f in self.layers['country_labels.geojson']['features']}
         self.assertGreaterEqual(len(labels),219)

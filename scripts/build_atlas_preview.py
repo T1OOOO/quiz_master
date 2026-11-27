@@ -41,6 +41,9 @@ def main():
     image.resize((1552, 1552), Image.Resampling.LANCZOS).save(
         APP / "web/atlas-overview.webp", quality=84, method=6
     )
+    image.crop((0, 365, SIZE, 1445)).resize((720, 380), Image.Resampling.LANCZOS).save(
+        APP / "assets/quizipedia/atlas-home-preview.webp", quality=86, method=6
+    )
 
 
 if __name__ == "__main__":

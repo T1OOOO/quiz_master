@@ -7,7 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'next/apps/quiz_app/assets/quizipedia/map_v2'
 COASTAL_BASINS = 'quizipedia/sources/map_v2/coastal_basins.geojson'
+EASTERN_EUROPE = 'quizipedia/sources/map_v2/eastern_europe_2021.json'
+COUNTRY_LABEL_ANCHORS = 'quizipedia/sources/map_v2/country_label_anchors.json'
 SOURCES = {
+ EASTERN_EUROPE: ('835286cf2434167259cf1da829cc17e2d31647a888bc63cc98fd1914bbdc767e', 'https://github.com/nvkelso/natural-earth-vector/tree/b70b7b8766c3c83d5f5145cb6f1c93921d383d3f/geojson', 'Public domain'),
+ COUNTRY_LABEL_ANCHORS: ('377d09494fab80086b252604e70af24cfead488ec8394050d98f5eacf62d2349', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson', 'Public domain'),
  COASTAL_BASINS: ('e3b12ccb09656def19952c33a629932f18059ce8e9e4d277cda9aa04a146d8ce', 'Natural Earth 1:10m coastlines; see scripts/build_atlas_coastal_basins.py', 'Public domain'),
  'quizipedia/sources/world-source.json': ('6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f', 'https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/', 'Public domain'),
  'quizipedia/content.json': ('ca0f92acffc7bd76424bb28c56c895f5f062de19eec76d4d4a97498fc449d947', 'Repository country identity exceptions', 'Project data'),
@@ -18,7 +22,7 @@ SOURCES = {
  'quizipedia/landmark_locations.geojson': ('77a95d4d205041552d9de88f49256f3984563991b72762e83ef1763e6f532c7b', 'https://www.wikidata.org/', 'CC0 coordinates; see individual image metadata'),
  'quizipedia/map_v2_curated_landmarks.json': ('6ed139ca82ca2c503eb474ccb1af9d700fcf230f21ea053e73770b90d7422ff6', 'Repository curated places; see individual sources', 'Project data; see individual sources'),
  'next/apps/quiz_app/assets/quizipedia/catalog.json': ('0ef534bac377c150e3bf3109d7dea96fb56e1e68f8bbc04c81adc5804d2d984b', 'Repository landmark catalog', 'See individual image metadata'),
- 'quizipedia/sources/map_v2/ne_10m_admin_0_countries.geojson': ('239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson', 'Public domain'),
+ 'quizipedia/sources/map_v2/ne_10m_admin_0_countries.geojson': ('9220db407a840506e1d14cf9d6bcc17f7a7a63309e3db98f1422865b4b8b6f66', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/b70b7b8766c3c83d5f5145cb6f1c93921d383d3f/geojson/ne_10m_admin_0_countries.geojson', 'Public domain'),
  'quizipedia/sources/map_v2/ne_10m_rivers_lake_centerlines_scale_rank.geojson': ('65dca1bd1729a347dda0837f41b5d152252e33abd2d7ff3370a0539c33bdf89b', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines_scale_rank.geojson', 'Public domain'),
  'quizipedia/sources/map_v2/ne_10m_lakes.geojson': ('2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson', 'Public domain'),
  'quizipedia/sources/map_v2/ne_110m_lakes.geojson': ('eb02ecc86c82004fccbf979058bfabbbd6c2d07968c7844d38eb1c9152d2ffc9', 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_lakes.geojson', 'Public domain'),
@@ -118,6 +122,21 @@ def water_anchor(geometry):
     if best is None or best[0]<=0: raise ValueError('no interior water label point')
     return best[1]
 
+def apply_eastern_europe_boundaries(collection, snapshot):
+    # Recombine the Ukrainian and Crimean polygons so the isthmus has no
+    # national border. The separate control layer draws an approximate line.
+    by_country = {f['properties']['country_id']: f for f in collection['features']}
+    by_country['UA']['geometry'] = snapshot['ukraine']
+    russia = by_country['RU']
+    polygons = russia['geometry']['coordinates']
+    if polygons.count(snapshot['crimea']) != 1:
+        raise ValueError('Expected one matching Crimean polygon in the source')
+    russia['geometry'] = {
+        'type': 'MultiPolygon',
+        'coordinates': [polygon for polygon in polygons if polygon != snapshot['crimea']],
+    }
+
+
 def build():
     data = {p:checked_read(ROOT/p, meta[0]) for p,meta in SOURCES.items()}
     registry={r['iso2']:r for r in data['docs/rewrite-agents/preparation-country-registry/countries.json']['countries']}
@@ -159,7 +178,7 @@ def build():
         p=f['properties']; iso=crosswalk.get(p['ADM0_A3'],exceptions.get(p['ADM0_A3'],p['ISO_A2']))
         if iso in facts and iso not in label_ids:
             names=facts[iso]
-            label=feature(iso,names['name_ru'],names['name_en'],'country',{'type':'Point','coordinates':[p['LABEL_X'],p['LABEL_Y']]},iso)
+            label=feature(iso,names['name_ru'],names['name_en'],'country',{'type':'Point','coordinates':data[COUNTRY_LABEL_ANCHORS][iso]},iso)
             label['properties']['anchor_source']='natural-earth-10m-label'
             country_labels.append(label); label_ids.add(iso)
     water={p['id']:p for p in data['next/apps/quiz_app/assets/quizipedia/waterways.json']['features']}
@@ -260,10 +279,24 @@ def build():
             for f in layers['countries.geojson']['features']
         ],
     }
+    eastern_europe = data[EASTERN_EUROPE]
+    apply_eastern_europe_boundaries(layers['countries.geojson'], eastern_europe['10m'])
+    apply_eastern_europe_boundaries(layers['countries_overview.geojson'], eastern_europe['110m'])
+    layers['control_lines_2021.geojson'] = {
+        'type': 'FeatureCollection',
+        'features': eastern_europe['lines'],
+    }
     for name,collection in layers.items():
         ids=[f['id'] for f in collection['features']]
         if len(ids)!=len(set(ids)): raise ValueError('duplicate id in '+name)
     manifest={'schema_version':'qm-geography/v1','sources':[{'path':p,'sha256':v[0],'url':v[1],'license':v[2]} for p,v in SOURCES.items()], 'counts':{p:len(c['features']) for p,c in layers.items()}, 'coverage_notes':['Country and lake geometry uses Natural Earth 1:10m. The Danube and Lena use 1:10m river geometry matched by Wikidata ID and checked against 110m coverage; the Mediterranean, Black, Red and Caspian seas and the Persian Gulf use 1:10m coastlines. Other rivers and open marine regions use 1:110m geometry.', 'Country labels preserve existing 110m anchors and capital fallbacks; additional 10m shapes use 10m label anchors. Facts without a shape or verified capital have no marker.', 'Legacy 110m disputed geometries were not assigned another country: '+', '.join(sorted(omitted)), 'Montserrat’s capital is Brades, confirmed in November 2025; its coordinates use GeoNames 7266440.', 'Equatorial Guinea’s capital is Ciudad de la Paz under Decree Law 1/2026 of 2 January 2026; its coordinates use GeoNames 12226438.', 'Capital names without a matching Russian registry label retain the source name.', 'Detailed physical rivers contain Natural Earth 1:10m River and River (Intermittent) classes without inferred identities; lake centerlines and canals are excluded.', 'Detailed physical lakes contain all Natural Earth 1:10m Lake, Reservoir and Alkaline Lake polygons without inferred identities.', 'Waterways carry no inferred country relationship.']}
+    manifest['coverage_notes'].append(
+        'The map uses December 2021 Natural Earth 5.0.0 country geometry. The '
+        'Russia–Ukraine boundary follows international recognition under UN '
+        'General Assembly resolution 68/262. Separate '
+        'approximate lines of control use Natural Earth 5.0.0 features 1746708787 '
+        'and 1746705617. Other map layers retain their individual source dates.'
+    )
     return layers,manifest
 
 def encoded(value):
