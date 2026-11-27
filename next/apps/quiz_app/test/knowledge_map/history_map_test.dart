@@ -94,6 +94,25 @@ void main() {
         tester.getRect(find.byTooltip('Search events')).bottom,
         lessThan(tester.getRect(find.text('Events · 2').first).bottom),
       );
+      await tester.tap(find.widgetWithText(ListTile, 'Voyage'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 of 2'), findsOneWidget);
+      await tester.tap(find.byTooltip('Next event'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 of 2'), findsOneWidget);
+      expect(overlay().focus, isNull);
+      await tester.binding.setSurfaceSize(const Size(640, 360));
+      await tester.pumpAndSettle();
+      expect(find.text('Show on map'), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(InteractiveViewer)).width,
+        lessThan(640),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.binding.setSurfaceSize(const Size(600, 760));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Back to events'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Search events'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'Voyage');
@@ -101,6 +120,11 @@ void main() {
       await tester.tap(find.text('Voyage').last);
       await tester.pumpAndSettle();
       expect(find.text('Source'), findsOneWidget);
+      await tester.tap(find.text('Show on map'));
+      await tester.pumpAndSettle();
+      expect(overlay().focus?.title, 'Voyage');
+      await tester.tap(find.text('Events · 2'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Back to events'));
       await tester.pumpAndSettle();
       expect(
