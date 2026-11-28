@@ -84,6 +84,17 @@ void main() {
       HistoryMapPins overlay() => tester.widget(find.byType(HistoryMapPins));
       expect(overlay().pins.map((p) => p.title), ['Voyage', 'Treaty']);
       expect(overlay().focus, isNull);
+      await tester.tap(find.byTooltip('Map layers'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Event markers'));
+      await tester.pumpAndSettle();
+      expect(overlay().pins, isEmpty);
+      expect(find.text('Events · 2'), findsOneWidget);
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Event markers'));
+      await tester.pumpAndSettle();
+      expect(overlay().pins, hasLength(2));
+      await tester.tap(find.byTooltip('Close layers'));
+      await tester.pumpAndSettle();
       final mapSize = tester.getSize(find.byType(InteractiveViewer));
       await tester.tap(find.text('Events · 2'));
       await tester.pumpAndSettle();

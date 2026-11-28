@@ -75,6 +75,9 @@ class _HistoryMapState extends State<HistoryMap> {
   final countryButton = GlobalKey();
   final eventsButton = GlobalKey();
   bool readerOpen = false;
+  bool layersOpen = false;
+  bool showEventMarkers = true;
+  bool showRelief = true;
   Map? reading;
   List<Map>? nearbyRows;
   void resetReader() {
@@ -397,6 +400,7 @@ class _HistoryMapState extends State<HistoryMap> {
       .join(', ');
 
   void focusEvent(Map event, bool jump) => setState(() {
+    showEventMarkers = true;
     if (jump) {
       year = event['start'];
       selected = null;
@@ -470,10 +474,50 @@ class _HistoryMapState extends State<HistoryMap> {
           Positioned(
             left: 12,
             bottom: 12,
-            child: IconButton.filledTonal(
-              tooltip: t('Об источнике', 'About the data'),
-              onPressed: about,
-              icon: const Icon(Icons.info_outline, size: 20),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton.filledTonal(
+                  tooltip: t('Об источнике', 'About the data'),
+                  onPressed: about,
+                  icon: const Icon(Icons.info_outline, size: 20),
+                ),
+                if (box.maxWidth >= 216 && box.maxHeight >= 148)
+                  IconButton.filledTonal(
+                    tooltip: t('Слои карты', 'Map layers'),
+                    onPressed: () => setState(() => layersOpen = !layersOpen),
+                    icon: Icon(
+                      layersOpen ? Icons.layers : Icons.layers_outlined,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        if (loaded && layersOpen && box.maxWidth >= 216 && box.maxHeight >= 148)
+          Positioned(
+            left: 12,
+            bottom: 62,
+            width: math.min(280, box.maxWidth - 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: box.maxHeight - 74),
+              child: AtlasLayerPanel(
+                russian: widget.russian,
+                onClose: () => setState(() => layersOpen = false),
+                children: [
+                  atlasLayerSwitch(
+                    Icons.place_outlined,
+                    t('Отметки событий', 'Event markers'),
+                    showEventMarkers,
+                    (visible) => setState(() => showEventMarkers = visible),
+                  ),
+                  atlasLayerSwitch(
+                    Icons.terrain,
+                    t('Рельеф', 'Terrain'),
+                    showRelief,
+                    (visible) => setState(() => showRelief = visible),
+                  ),
+                ],
+              ),
             ),
           ),
       ],
@@ -527,7 +571,7 @@ class _HistoryMapState extends State<HistoryMap> {
           final pinRecords = <HistoryEventPin, Map>{};
           HistoryEventPin? focus;
           String? focusCaption;
-          for (final r in rows) {
+          for (final r in showEventMarkers ? rows : const <Map>[]) {
             final xy = r['location'];
             final region = country ?? r['countries'].first as String;
             final point = xy is List
@@ -589,7 +633,7 @@ class _HistoryMapState extends State<HistoryMap> {
                           topControlsHeight: topControlsHeight,
                           russian: widget.russian,
                           eventPins: pinRecords.keys.toList(),
-                          relief: relief,
+                          relief: showRelief ? relief : null,
                           onEventTap: (pin) => openPins([pin]),
                           onGroupTap: openPins,
                           selectedName: selected?.name,
@@ -677,7 +721,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                             offset,
                                             s,
                                             transform,
-                                            relief: relief,
+                                            relief: showRelief ? relief : null,
                                           ),
                                         ),
                                         AnimatedBuilder(

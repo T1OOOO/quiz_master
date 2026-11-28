@@ -1138,14 +1138,26 @@ void main() {
       );
     }
     expect(find.text('Country labels'), findsNothing);
+    await tester.tap(find.byTooltip('Close map data'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Map layers'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Capitals'), findsOneWidget);
     final rivers = find.widgetWithText(SwitchListTile, 'Rivers');
     final lakes = find.widgetWithText(SwitchListTile, 'Lakes');
+    final seas = find.widgetWithText(SwitchListTile, 'Seas and oceans');
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(rivers).value, isFalse);
     expect(tester.widget<SwitchListTile>(lakes).value, isTrue);
+    expect(tester.widget<SwitchListTile>(seas).value, isTrue);
+    await tester.ensureVisible(seas);
+    await tester.tap(seas);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
+    await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(rivers).value, isTrue);

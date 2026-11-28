@@ -276,6 +276,73 @@ class AtlasHeader extends StatelessWidget {
   );
 }
 
+class AtlasLayerPanel extends StatelessWidget {
+  const AtlasLayerPanel({
+    super.key,
+    required this.russian,
+    required this.onClose,
+    required this.children,
+  });
+
+  final bool russian;
+  final VoidCallback onClose;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => PointerInterceptor(
+    child: Material(
+      color: const Color(0xfffffcf3),
+      elevation: 6,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    russian ? 'Слои карты' : 'Map layers',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip: russian ? 'Закрыть слои' : 'Close layers',
+                  onPressed: onClose,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
+              child: Column(children: children),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget atlasLayerSwitch(
+  IconData icon,
+  String label,
+  bool value,
+  ValueChanged<bool> onChanged,
+) => SwitchListTile.adaptive(
+  dense: true,
+  contentPadding: EdgeInsets.zero,
+  secondary: Icon(icon, size: 20),
+  title: Text(label),
+  value: value,
+  onChanged: onChanged,
+);
+
 class AtlasCameraControls extends StatelessWidget {
   const AtlasCameraControls({
     super.key,
