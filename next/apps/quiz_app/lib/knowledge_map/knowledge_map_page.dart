@@ -120,6 +120,92 @@ String? capitalThematicLabel(MapCountry? country, {required bool russian}) {
   return russian ? russianCountryLabel(value) : value;
 }
 
+const regionRu = <String, String>{
+  'Africa': 'Африка',
+  'Americas': 'Америка',
+  'Antarctic': 'Антарктика',
+  'Asia': 'Азия',
+  'Europe': 'Европа',
+  'Oceania': 'Океания',
+  'Australia and New Zealand': 'Австралия и Новая Зеландия',
+  'Caribbean': 'Карибский регион',
+  'Central America': 'Центральная Америка',
+  'Central Asia': 'Центральная Азия',
+  'Central Europe': 'Центральная Европа',
+  'Eastern Africa': 'Восточная Африка',
+  'Eastern Asia': 'Восточная Азия',
+  'Eastern Europe': 'Восточная Европа',
+  'Melanesia': 'Меланезия',
+  'Micronesia': 'Микронезия',
+  'Middle Africa': 'Центральная Африка',
+  'North America': 'Северная Америка',
+  'Northern Africa': 'Северная Африка',
+  'Northern Europe': 'Северная Европа',
+  'Polynesia': 'Полинезия',
+  'South America': 'Южная Америка',
+  'South-Eastern Asia': 'Юго-Восточная Азия',
+  'Southeast Europe': 'Юго-Восточная Европа',
+  'Southern Africa': 'Южная Африка',
+  'Southern Asia': 'Южная Азия',
+  'Southern Europe': 'Южная Европа',
+  'Western Africa': 'Западная Африка',
+  'Western Asia': 'Западная Азия',
+  'Western Europe': 'Западная Европа',
+};
+
+@visibleForTesting
+String? countryThematicDatum(
+  MapCountry? country,
+  String mode, {
+  required bool russian,
+  Map border = const {},
+  List waters = const [],
+  List<String> dishes = const [],
+}) {
+  if (country == null) return null;
+  String local(String name) => russian ? russianCountryLabel(name) : name;
+  String? compact(Iterable<String> values, int limit) {
+    final names = values
+        .map((name) => name.trim())
+        .where((n) => n.isNotEmpty)
+        .toSet();
+    if (names.isEmpty) return null;
+    final hidden = names.length - limit;
+    return '${names.take(limit).join(' · ')}${hidden > 0 ? ' +$hidden' : ''}';
+  }
+
+  final area = country.area;
+  final population = country.population;
+  final region = country.subregion ?? country.region;
+  final borderKm = border['total_km'];
+  String number(num value) => formatCountryNumber(value, russian: russian);
+  return switch (mode) {
+    'capital' => capitalThematicLabel(country, russian: russian),
+    'population' when population != null => number(population),
+    'area' when area != null => '${number(area)} ${russian ? 'км²' : 'km²'}',
+    'density' when area != null && area > 0 && population != null =>
+      '${number(population / area)} ${russian ? 'чел./км²' : 'people/km²'}',
+    'region' when region != null =>
+      russian ? (regionRu[region] ?? region) : region,
+    'currency' => compact(country.currencies, 2),
+    'language' => compact(country.languages.map(local), 2),
+    'neighbors' when country.neighbors.isNotEmpty =>
+      '${country.neighbors.toSet().length}',
+    'neighbors' when border['total_known'] == true && borderKm == 0 => '0',
+    'borders' when border['total_known'] == true && borderKm is num =>
+      '${number(borderKm)} ${russian ? 'км' : 'km'}',
+    'waters' => compact(
+      waters
+          .whereType<Map>()
+          .map((row) => row[russian ? 'name_ru' : 'name_en'] ?? row['name_en'])
+          .whereType<String>(),
+      1,
+    ),
+    'food' => compact(dishes, 1),
+    _ => null,
+  };
+}
+
 @visibleForTesting
 Future<void> commitCountryLabelsUpdate({
   required Future<void> Function() update,
@@ -644,6 +730,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       );
     });
     unawaited(_highlightCountryContext());
+    if (const {'food', 'waters', 'borders', 'neighbors'}.contains(thematic)) {
+      unawaited(setThematic(thematic));
+    }
   }
 
   Future<void> setup() async {
@@ -927,7 +1016,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'country-markers',
         'country-labels-compact',
         const SymbolLayerProperties(
-          iconImage: ['get', 'compact_sprite'],
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'compact_sprite'],
+          ],
           iconSize: countryIconScale,
           iconPadding: 1,
           symbolSortKey: ['get', 'label_priority'],
@@ -937,7 +1031,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'country-markers',
         'country-markers',
         const SymbolLayerProperties(
-          iconImage: ['get', 'sprite'],
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'sprite'],
+          ],
           iconPadding: 2,
           iconSize: countryIconScale,
           symbolSortKey: ['get', 'label_priority'],
@@ -1159,6 +1258,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         if (!mounted || c != controller) return;
       }
       unawaited(_installCountryMarkers(c, attempt, localizedRu));
+      if (thematic != 'none') unawaited(setThematic(thematic));
       unawaited(relief.install(c, belowLayerId: 'thematic-countries'));
       onCameraSettled();
     } catch (error, stack) {
@@ -2077,50 +2177,46 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           fillAntialias: false,
         ),
       );
-      for (final feature in labels['features'] as List) {
-        if (!mounted ||
-            generation != attempt ||
-            controller != c ||
-            request != thematicSequence) {
-          return;
+      final countries = {
+        for (final country in state!.countries) country.id: country,
+      };
+      final dishesByName = <String, List<String>>{};
+      if (value == 'food') {
+        final nameCounts = <String, int>{};
+        for (final country in countries.values) {
+          nameCounts.update(
+            country.nameEn,
+            (count) => count + 1,
+            ifAbsent: () => 1,
+          );
         }
-        final p = feature['properties'] as Map<String, dynamic>;
+        for (final dish in dishes.whereType<Map>()) {
+          final name = dish['country_en'];
+          final label = dish[ru ? 'name_ru' : 'name_en'];
+          if (name is String && label is String && nameCounts[name] == 1) {
+            (dishesByName[name] ??= []).add(label);
+          }
+        }
+      }
+      bool current() =>
+          mounted &&
+          generation == attempt &&
+          controller == c &&
+          request == thematicSequence;
+      Future<void> updateLabel(Map p) async {
+        p.remove('data_sprite');
+        if (!current() || value == 'none') return;
         final id = p['country_id'] as String;
-        final country = state!.countries
-            .where((item) => item.id == id)
-            .firstOrNull;
-        final matches = dishes
-            .where(
-              (dish) => dish is Map && dish['country_en'] == country?.nameEn,
-            )
-            .toList();
-        final uniqueCountry =
-            country != null &&
-            state!.countries
-                    .where((item) => item.nameEn == country.nameEn)
-                    .length ==
-                1;
-        final datum = value == 'food'
-            ? (uniqueCountry && matches.isNotEmpty
-                  ? matches
-                        .map((dish) => dish[ru ? 'name_ru' : 'name_en'])
-                        .whereType<String>()
-                        .join(', ')
-                  : null)
-            : value == 'population'
-            ? country?.population
-            : value == 'capital'
-            ? capitalThematicLabel(country, russian: ru)
-            : country?.area;
-        final displayDatum = value == 'none'
-            ? null
-            : value == 'population' || value == 'area'
-            ? thematicNumberLabel(
-                datum as num?,
-                russian: ru,
-                area: value == 'area',
-              )
-            : (datum ?? tr('No data', 'Нет данных')).toString();
+        final country = countries[id];
+        final datum = countryThematicDatum(
+          country,
+          value,
+          russian: ru,
+          border: (borders['countries'] as Map?)?[id] as Map? ?? const {},
+          waters: waters[id] as List? ?? const [],
+          dishes: dishesByName[country?.nameEn] ?? const [],
+        );
+        if (datum == null) return;
         final name = p[ru ? 'name_ru' : 'name_en'] as String;
         final sprite = 'country-$id-$value-${ru ? 'ru' : 'en'}';
         late Uint8List bytes;
@@ -2133,28 +2229,26 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               flagBytes: encoded == null ? null : flagImageBytes(encoded),
               pixelScale: 2,
               name: mapCountryName(id, name, russian: ru),
-              datum: displayDatum,
-              maxLines: value == 'none' ? null : 4,
+              datum: datum,
+              maxLines: 4,
               compact: true,
             );
           },
           () async {
-            if (!mounted ||
-                generation != attempt ||
-                controller != c ||
-                request != thematicSequence) {
-              throw StateError('Thematic request superseded');
-            }
+            if (!current()) throw StateError('Thematic request superseded');
             await c.addImage(sprite, bytes);
           },
         );
-        if (!mounted ||
-            generation != attempt ||
-            controller != c ||
-            request != thematicSequence) {
-          return;
-        }
-        p['sprite'] = sprite;
+        if (current()) p['data_sprite'] = sprite;
+      }
+
+      final features = labels['features'] as List;
+      const batchSize = 12;
+      for (var i = 0; i < features.length && current(); i += batchSize) {
+        await Future.wait([
+          for (final feature in features.skip(i).take(batchSize))
+            updateLabel(feature['properties'] as Map),
+        ]);
       }
       if (mounted &&
           generation == attempt &&
@@ -3348,6 +3442,34 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     russian: ru,
     onClose: () => setState(() => layersOpen = false),
     children: [
+      PopupMenuButton<String>(
+        tooltip: tr('Country data on the map', 'Данные стран на карте'),
+        initialValue: thematic,
+        position: PopupMenuPosition.under,
+        onSelected: (mode) async {
+          if (mode != 'none' && !showCountryLabels) {
+            await toggleLabels('country-markers', true);
+          }
+          await setThematic(mode);
+        },
+        itemBuilder: (_) => [
+          for (final mode in countryThematicOptions.keys)
+            CheckedPopupMenuItem(
+              value: mode,
+              checked: thematic == mode,
+              child: Text(countryThematicTitle(mode, russian: ru)),
+            ),
+        ],
+        child: ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.label_outline),
+          title: Text(tr('Country labels', 'Подписи стран')),
+          subtitle: Text(countryThematicTitle(thematic, russian: ru)),
+          trailing: const Icon(Icons.expand_more),
+        ),
+      ),
+      const Divider(height: 12),
       atlasLayerSwitch(
         Icons.waves,
         tr('Seas and oceans', 'Моря и океаны'),
@@ -3444,21 +3566,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 spacing: 8,
                 runSpacing: 4,
                 children: [
-                  for (final mode in [
-                    'none',
-                    'population',
-                    'area',
-                    'capital',
-                    'food',
-                  ])
+                  for (final mode in countryThematicOptions.keys)
                     ChoiceChip(
-                      label: Text(switch (mode) {
-                        'population' => tr('Population', 'Население'),
-                        'area' => tr('Area', 'Площадь'),
-                        'capital' => tr('Capital', 'Столица'),
-                        'food' => tr('Dishes', 'Блюда'),
-                        _ => tr('Map', 'Карта'),
-                      }),
+                      label: Text(countryThematicTitle(mode, russian: ru)),
                       selected: thematic == mode,
                       onSelected: ready
                           ? (_) => Navigator.pop(dialogContext, mode)
@@ -3891,39 +4001,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       ),
     );
   }
-
-  static const regionRu = <String, String>{
-    'Africa': 'Африка',
-    'Americas': 'Америка',
-    'Antarctic': 'Антарктика',
-    'Asia': 'Азия',
-    'Europe': 'Европа',
-    'Oceania': 'Океания',
-    'Australia and New Zealand': 'Австралия и Новая Зеландия',
-    'Caribbean': 'Карибский регион',
-    'Central America': 'Центральная Америка',
-    'Central Asia': 'Центральная Азия',
-    'Central Europe': 'Центральная Европа',
-    'Eastern Africa': 'Восточная Африка',
-    'Eastern Asia': 'Восточная Азия',
-    'Eastern Europe': 'Восточная Европа',
-    'Melanesia': 'Меланезия',
-    'Micronesia': 'Микронезия',
-    'Middle Africa': 'Центральная Африка',
-    'North America': 'Северная Америка',
-    'Northern Africa': 'Северная Африка',
-    'Northern Europe': 'Северная Европа',
-    'Polynesia': 'Полинезия',
-    'South America': 'Южная Америка',
-    'South-Eastern Asia': 'Юго-Восточная Азия',
-    'Southeast Europe': 'Юго-Восточная Европа',
-    'Southern Africa': 'Южная Африка',
-    'Southern Asia': 'Южная Азия',
-    'Southern Europe': 'Южная Европа',
-    'Western Africa': 'Западная Африка',
-    'Western Asia': 'Западная Азия',
-    'Western Europe': 'Западная Европа',
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -4472,6 +4549,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     ),
                   if (ready &&
                       thematic != 'none' &&
+                      !layersOpen &&
                       !browserOpen &&
                       !placesOpen)
                     Positioned(

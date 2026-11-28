@@ -1,5 +1,26 @@
 import 'package:flutter/material.dart';
 
+const countryThematicOptions = {
+  'none': ('Names only', 'Только названия'),
+  'capital': ('Capital', 'Столица'),
+  'population': ('Population', 'Население'),
+  'area': ('Area', 'Площадь'),
+  'density': ('Population density', 'Плотность населения'),
+  'region': ('Region', 'Регион'),
+  'currency': ('Currency', 'Валюта'),
+  'language': ('Languages', 'Языки'),
+  'neighbors': ('Land neighbours', 'Сухопутные соседи'),
+  'borders': ('Land border length', 'Длина границ'),
+  'waters': ('Country waters', 'Водоёмы страны'),
+  'food': ('Dishes', 'Блюда'),
+};
+
+String countryThematicTitle(String mode, {required bool russian}) {
+  final (en, ru) =
+      countryThematicOptions[mode] ?? countryThematicOptions['none']!;
+  return russian ? ru : en;
+}
+
 class ThematicLegend extends StatelessWidget {
   const ThematicLegend({
     super.key,
@@ -15,13 +36,7 @@ class ThematicLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numeric = mode == 'population' || mode == 'area';
-    final title = mode == 'population'
-        ? (russian ? 'Население' : 'Population')
-        : mode == 'area'
-        ? (russian ? 'Площадь' : 'Area')
-        : mode == 'capital'
-        ? (russian ? 'Столицы' : 'Capitals')
-        : (russian ? 'Блюда' : 'Dishes');
+    final title = countryThematicTitle(mode, russian: russian);
     final unit = mode == 'population'
         ? (russian ? 'чел.' : 'people')
         : mode == 'area'

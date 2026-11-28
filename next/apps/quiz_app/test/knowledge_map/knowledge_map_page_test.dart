@@ -542,6 +542,41 @@ void main() {
     expect(thematicNumberLabel(null, russian: true, area: true), 'Нет данных');
   });
   test(
+    'country overlays keep catalogue values short and skip missing data',
+    () {
+      const france = MapCountry(
+        id: 'FR',
+        nameRu: 'Франция',
+        nameEn: 'France',
+        area: 500000,
+        population: 50000000,
+        subregion: 'Western Europe',
+        currencies: ['EUR'],
+        languages: ['French', 'German', 'Spanish'],
+        neighbors: ['BE', 'DE'],
+      );
+      String? datum(String mode) => countryThematicDatum(
+        france,
+        mode,
+        russian: true,
+        border: const {'total_known': true, 'total_km': 3985},
+        waters: const [
+          {'id': 'a', 'name_ru': 'Сена'},
+          {'id': 'b', 'name_ru': 'Луара'},
+        ],
+      );
+      expect(datum('region'), 'Западная Европа');
+      expect(datum('currency'), 'EUR');
+      expect(datum('language'), endsWith(' +1'));
+      expect(datum('density'), '≈ 100 чел./км²');
+      expect(datum('neighbors'), '2');
+      expect(datum('borders'), '≈ 4 тыс. км');
+      expect(datum('waters'), 'Сена +1');
+      expect(countryThematicDatum(france, 'borders', russian: true), isNull);
+      expect(countryThematicDatum(france, 'none', russian: true), isNull);
+    },
+  );
+  test(
     'capital thematic value uses capital and locale, tolerating missing data',
     () {
       const france = MapCountry(
@@ -1143,6 +1178,11 @@ void main() {
     await tester.tap(find.byTooltip('Map layers'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
+    await tester.tap(find.byTooltip('Country data on the map'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Currency').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'Currency'), findsOneWidget);
     expect(find.text('Capitals'), findsOneWidget);
     final rivers = find.widgetWithText(SwitchListTile, 'Rivers');
     final lakes = find.widgetWithText(SwitchListTile, 'Lakes');
