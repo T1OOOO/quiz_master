@@ -76,6 +76,14 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
               ].join(' ').toLowerCase().contains(query),
         )
         .toList();
+    final sequence = found.contains(entry) ? found : widget.rows;
+    final index = entry == null ? -1 : sequence.indexOf(entry);
+    final position = index < 0
+        ? widget.region
+        : t(
+            '${index + 1} из ${sequence.length}',
+            '${index + 1} of ${sequence.length}',
+          );
     final header = Material(
       color: const Color(0xff23473e),
       textStyle: const TextStyle(color: Colors.white),
@@ -106,7 +114,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                       ),
                     ),
                     Text(
-                      widget.region,
+                      position,
                       style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xffdbebdf),
@@ -128,8 +136,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                   searchText.clear();
                   if (searching) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted && searching && widget.detail == null)
+                      if (mounted && searching && widget.detail == null) {
                         searchFocus.requestFocus();
+                      }
                     });
                   }
                 }),
@@ -225,98 +234,154 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
         ],
       ],
     );
+    Widget detailActions(Map event) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: Row(
+        children: [
+          if (sequence.length > 1)
+            IconButton(
+              tooltip: t('Предыдущее событие', 'Previous event'),
+              onPressed: index > 0
+                  ? () => widget.onRead(sequence[index - 1])
+                  : null,
+              icon: const Icon(Icons.chevron_left),
+            ),
+          Expanded(
+            child: FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              icon: const Icon(Icons.place_outlined, size: 18),
+              onPressed: () => widget.onMap(event, false),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(t('На карте', 'Show on map')),
+              ),
+            ),
+          ),
+          if (sequence.length > 1)
+            IconButton(
+              tooltip: t('Следующее событие', 'Next event'),
+              onPressed: index >= 0 && index < sequence.length - 1
+                  ? () => widget.onRead(sequence[index + 1])
+                  : null,
+              icon: const Icon(Icons.chevron_right),
+            ),
+        ],
+      ),
+    );
+
+    final eventPlace = entry == null ? '' : place(entry);
+    final countries = entry == null ? '' : widget.countriesOf(entry);
+    final location = [
+      if (eventPlace.isNotEmpty) eventPlace,
+      if (countries.isNotEmpty && countries != eventPlace) countries,
+      if (entry != null && entry['location'] == null)
+        t('Регион события', 'Event region'),
+    ].join(' · ');
     return Material(
       color: paper,
-      child: Column(
-        children: [
-          header,
-          Expanded(
-            child: entry == null
-                ? list
-                : ListView(
-                    key: ValueKey(entry),
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
-                    children: [
-                      Row(
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final pinnedActions = entry != null && box.maxHeight >= 170;
+          return Column(
+            children: [
+              header,
+              Expanded(
+                child: entry == null
+                    ? list
+                    : ListView(
+                        key: ValueKey(entry),
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
                         children: [
-                          HistoryEventSeal(entry['kind'], size: 27),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              '${historyEventDate(entry)} · ${kind(entry)}',
-                              style: TextStyle(
-                                color: ink,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Text(
-                          entry['title_$lang'],
-                          style: TextStyle(
-                            color: ink,
-                            fontFamily: 'serif',
-                            fontSize: 23,
-                            height: 1.15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        entry['summary_$lang'],
-                        style: TextStyle(
-                          color: ink,
-                          fontSize: 16,
-                          height: 1.45,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        [
-                          if (entry['place_$lang'] != null)
-                            entry['place_$lang'],
-                          if (entry['location'] == null)
-                            t('Регион события', 'Event region'),
-                          if (widget.countriesOf(entry).isNotEmpty)
-                            widget.countriesOf(entry),
-                        ].join(' · '),
-                      ),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          FilledButton.tonalIcon(
-                            icon: const Icon(Icons.place_outlined, size: 18),
-                            onPressed: () => widget.onMap(entry, false),
-                            label: Text(t('На карте', 'Show on map')),
-                          ),
-                          TextButton.icon(
-                            icon: const Icon(Icons.open_in_new, size: 16),
-                            onPressed: () => launchUrl(
-                              Uri.parse(entry['source_url']),
-                              mode: LaunchMode.externalApplication,
-                            ),
-                            label: Text(t('Источник', 'Source')),
-                          ),
-                          if (widget.year < entry['start'] ||
-                              widget.year > entry['end'])
-                            TextButton(
-                              onPressed: () => widget.onMap(entry, true),
-                              child: Text(
-                                t(
-                                  'Перейти к ${entry["start"]} году',
-                                  'Go to ${entry["start"]}',
+                          Row(
+                            children: [
+                              HistoryEventSeal(entry['kind'], size: 27),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  '${historyEventDate(entry)} · ${kind(entry)}',
+                                  style: TextStyle(
+                                    color: ink,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Text(
+                              entry['title_$lang'],
+                              style: TextStyle(
+                                color: ink,
+                                fontFamily: 'serif',
+                                fontSize: 23,
+                                height: 1.15,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
+                          ),
+                          if (location.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.place_outlined,
+                                    size: 18,
+                                    color: ink,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Expanded(child: Text(location)),
+                                ],
+                              ),
+                            ),
+                          Text(
+                            entry['summary_$lang'],
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 16,
+                              height: 1.45,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              TextButton.icon(
+                                icon: const Icon(Icons.open_in_new, size: 16),
+                                onPressed: () => launchUrl(
+                                  Uri.parse(entry['source_url']),
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                                label: Text(t('Источник', 'Source')),
+                              ),
+                              if (widget.year < entry['start'] ||
+                                  widget.year > entry['end'])
+                                TextButton(
+                                  onPressed: () => widget.onMap(entry, true),
+                                  child: Text(
+                                    t(
+                                      'Перейти к ${entry["start"]} году',
+                                      'Go to ${entry["start"]}',
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          if (!pinnedActions) detailActions(entry),
                         ],
                       ),
-                    ],
-                  ),
-          ),
-        ],
+              ),
+              if (pinnedActions) ...[
+                Divider(height: 1, color: rule),
+                detailActions(entry),
+              ],
+            ],
+          );
+        },
       ),
     );
   }

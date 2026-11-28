@@ -400,43 +400,19 @@ class _HistoryMapState extends State<HistoryMap> {
     if (jump) {
       year = event['start'];
       selected = null;
+      nearbyRows = null;
     }
     selectedEvent = event;
+    reading = event;
     readerOpen = false;
-    resetReader();
   });
 
-  Future<void> showEvents(List<Map> rows, {required bool side}) async {
-    if (side) {
-      setState(() {
-        readerOpen = !readerOpen;
-        resetReader();
-      });
-      return;
+  void toggleReader() {
+    if (readerOpen) {
+      closeReader();
+    } else {
+      setState(() => readerOpen = true);
     }
-    final anchor = eventsButton.currentContext;
-    if (anchor == null) return;
-    Map? detail;
-    final choice = await showHistoryMenu<(Map, bool)>(
-      anchor,
-      label: t('События периода', 'Events in this period'),
-      child: StatefulBuilder(
-        builder: (context, update) => HistoryEventIndex(
-          rows: rows,
-          nearby: false,
-          period: periodLabel,
-          region: regionName,
-          russian: widget.russian,
-          detail: detail,
-          year: year,
-          countriesOf: eventCountries,
-          onClose: () => Navigator.pop(context),
-          onRead: (event) => update(() => detail = event),
-          onMap: (event, jump) => Navigator.pop(context, (event, jump)),
-        ),
-      ),
-    );
-    if (mounted && choice != null) focusEvent(choice.$1, choice.$2);
   }
 
   void zoomFlat(Size size, double factor) {
@@ -798,24 +774,22 @@ class _HistoryMapState extends State<HistoryMap> {
               },
             ),
           );
-          final timeline = LayoutBuilder(
-            builder: (context, layout) => HistoryTimeline(
-              dateButton: dateButton,
-              countryButton: countryButton,
-              eventsButton: eventsButton,
-              step: periodLength,
-              russian: widget.russian,
-              countryName: regionName,
-              eventCount: rows.length,
-              period: period,
-              onYear: changeYear,
-              onCentury: (start) =>
-                  applyPeriod((start, periodLength, customRange)),
-              onStep: (step) => applyPeriod((year, step, false)),
-              openCalendar: () => choosePeriod(scoped),
-              pickCountry: () => chooseCountry(events),
-              openEvents: () => showEvents(rows, side: layout.maxWidth >= 680),
-            ),
+          final timeline = HistoryTimeline(
+            dateButton: dateButton,
+            countryButton: countryButton,
+            eventsButton: eventsButton,
+            step: periodLength,
+            russian: widget.russian,
+            countryName: regionName,
+            eventCount: rows.length,
+            period: period,
+            onYear: changeYear,
+            onCentury: (start) =>
+                applyPeriod((start, periodLength, customRange)),
+            onStep: (step) => applyPeriod((year, step, false)),
+            openCalendar: () => choosePeriod(scoped),
+            pickCountry: () => chooseCountry(events),
+            openEvents: toggleReader,
           );
           final reader = HistoryEventIndex(
             key: ValueKey((period, country, nearbyRows)),
@@ -830,27 +804,38 @@ class _HistoryMapState extends State<HistoryMap> {
             onClose: closeReader,
             onRead: (event) => setState(() {
               reading = event;
-              if (event != null) selectedEvent = event;
+              if (event != null && globe) selectedEvent = event;
             }),
             onMap: focusEvent,
           );
           return PopScope(
             canPop: !readerOpen,
             onPopInvokedWithResult: (popped, _) {
-              if (!popped && readerOpen) closeReader();
+              if (popped || !readerOpen) return;
+              if (reading != null) {
+                setState(() => reading = null);
+              } else {
+                closeReader();
+              }
             },
             child: Column(
               children: [
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, box) {
-                      final wide = box.maxWidth >= 680;
+                      final wide =
+                          box.maxWidth >= 680 ||
+                          (box.maxWidth >= 600 && box.maxHeight <= 400);
                       final editing =
                           MediaQuery.viewInsetsOf(context).bottom > 0;
-                      return Flex(
-                        direction: wide ? Axis.horizontal : Axis.vertical,
+                      final sideWidth = math.min(424.0, box.maxWidth * .46);
+                      final sheetHeight =
+                          box.maxHeight *
+                          (editing || box.maxHeight < 320 ? .92 : .76);
+                      return Stack(
                         children: [
-                          Expanded(
+                          Positioned.fill(
+                            right: readerOpen && wide ? sideWidth : 0,
                             child: frame(
                               TweenAnimationBuilder<double>(
                                 key: ValueKey(globe),
@@ -866,15 +851,25 @@ class _HistoryMapState extends State<HistoryMap> {
                               loaded: true,
                             ),
                           ),
-                          if (readerOpen)
-                            SizedBox(
-                              width: wide
-                                  ? math.min(400, box.maxWidth * .44)
-                                  : null,
-                              height: wide
-                                  ? null
-                                  : box.maxHeight * (editing ? 0.9 : 0.55),
-                              child: reader,
+                          if (readerOpen || reading != null)
+                            Positioned(
+                              top: wide ? 0 : null,
+                              left: wide ? null : 0,
+                              right: 0,
+                              bottom: 0,
+                              width: wide ? sideWidth : null,
+                              height: wide ? null : sheetHeight,
+                              child: Offstage(
+                                offstage: !readerOpen,
+                                child: Material(
+                                  elevation: 8,
+                                  clipBehavior: Clip.antiAlias,
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(wide ? 0 : 16),
+                                  ),
+                                  child: reader,
+                                ),
+                              ),
                             ),
                         ],
                       );
