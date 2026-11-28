@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'atlas_controls.dart';
 import 'atlas_view.dart';
+import 'country_number_format.dart';
+import 'geography_lines.dart';
 import 'history_globe.dart';
 import 'history_relief.dart';
 
@@ -19,6 +21,11 @@ class WorldGlobe extends StatefulWidget {
     this.selectedId,
     this.initialCamera,
     this.onHistory,
+    this.showGeographyLines = false,
+    this.showMajorCities = false,
+    this.loadMajorCities,
+    this.onGeographyChanged,
+    this.onCitiesChanged,
   });
 
   final List features;
@@ -28,6 +35,11 @@ class WorldGlobe extends StatefulWidget {
   final String? selectedId;
   final AtlasCamera? initialCamera;
   final Future<AtlasView?> Function(AtlasView)? onHistory;
+  final bool showGeographyLines;
+  final bool showMajorCities;
+  final Future<List<Map<String, dynamic>>> Function()? loadMajorCities;
+  final ValueChanged<bool>? onGeographyChanged;
+  final ValueChanged<bool>? onCitiesChanged;
 
   @override
   State<WorldGlobe> createState() => _WorldGlobeState();
@@ -50,6 +62,13 @@ class _WorldGlobeState extends State<WorldGlobe> {
     for (final feature in widget.controlLines)
       feature['geometry']['coordinates'] as List,
   ];
+  late final geography = (geographyLinesGeoJson()['features'] as List);
+  late bool showGeography = widget.showGeographyLines;
+  late bool showCities = widget.showMajorCities;
+  bool layersOpen = false;
+  bool loadingCities = false;
+  List<Map<String, dynamic>>? majorCities;
+  Map<String, dynamic>? selectedCity;
 
   late final polities = <GlobePolity>[
     for (final feature in widget.features)
@@ -101,6 +120,22 @@ class _WorldGlobeState extends State<WorldGlobe> {
   void initState() {
     super.initState();
     _loadRelief();
+    if (showCities) _loadCities();
+  }
+
+  Future<void> _loadCities() async {
+    final load = widget.loadMajorCities;
+    if (load == null || loadingCities || majorCities != null) return;
+    loadingCities = true;
+    try {
+      final cities = await load();
+      if (mounted) setState(() => majorCities = cities);
+    } catch (error) {
+      debugPrint('World globe cities unavailable: $error');
+      if (mounted) setState(() => showCities = false);
+    } finally {
+      loadingCities = false;
+    }
   }
 
   Future<void> _loadRelief() async {
@@ -126,6 +161,8 @@ class _WorldGlobeState extends State<WorldGlobe> {
   Widget build(BuildContext context) {
     final ru = widget.russian;
     final name = widget.names[selected];
+    final viewport = MediaQuery.sizeOf(context);
+    final city = selectedCity;
     return Scaffold(
       backgroundColor: const Color(0xff17353e),
       body: SafeArea(
@@ -143,7 +180,12 @@ class _WorldGlobeState extends State<WorldGlobe> {
               relief: relief,
               russian: ru,
               selectedName: selected,
-              onSelect: (id) => setState(() => selected = id),
+              topControlsHeight: 65,
+              worldOverlays: showGeography || showCities ? _overlays : null,
+              onSelect: (id) => setState(() {
+                selected = id;
+                selectedCity = null;
+              }),
             ),
             Positioned(
               top: 10,
@@ -166,9 +208,21 @@ class _WorldGlobeState extends State<WorldGlobe> {
                 ),
               ),
             ),
-            if (name != null)
+            Positioned(
+              left: 12,
+              bottom: 12,
+              child: FloatingActionButton.small(
+                heroTag: null,
+                tooltip: ru ? 'Слои карты' : 'Map layers',
+                backgroundColor: const Color(0xfffff9e9),
+                foregroundColor: const Color(0xff725134),
+                onPressed: () => setState(() => layersOpen = !layersOpen),
+                child: const Icon(Icons.layers_outlined),
+              ),
+            ),
+            if (name != null && city == null && !layersOpen)
               Positioned(
-                left: 12,
+                left: 60,
                 bottom: 12,
                 right: 76,
                 child: Align(
@@ -180,9 +234,228 @@ class _WorldGlobeState extends State<WorldGlobe> {
                   ),
                 ),
               ),
+            if (layersOpen)
+              Positioned(
+                left: 12,
+                right: 68,
+                bottom: 64,
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: 292,
+                      maxHeight: (viewport.height - 130).clamp(68, 184),
+                    ),
+                    child: AtlasLayerPanel(
+                      russian: ru,
+                      onClose: () => setState(() => layersOpen = false),
+                      children: [
+                        if (widget.loadMajorCities != null)
+                          atlasLayerSwitch(
+                            Icons.location_city_outlined,
+                            ru ? 'Крупные города' : 'Major cities',
+                            showCities,
+                            (value) {
+                              setState(() {
+                                showCities = value;
+                                if (!value) selectedCity = null;
+                              });
+                              if (value) _loadCities();
+                              widget.onCitiesChanged?.call(value);
+                            },
+                          ),
+                        atlasLayerSwitch(
+                          Icons.language_outlined,
+                          ru ? 'Географические линии' : 'Geographic lines',
+                          showGeography,
+                          (value) {
+                            setState(() => showGeography = value);
+                            widget.onGeographyChanged?.call(value);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            if (!layersOpen && city != null)
+              Positioned(
+                left: 12,
+                right: 68,
+                bottom: 64,
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: SizedBox(
+                    width: 292,
+                    child: Card(
+                      child: ListTile(
+                        title: Text(_cityName(city)),
+                        subtitle: Text(
+                          [
+                            widget.names[city['country_id']],
+                            if (city['population_approx'] is num)
+                              '${ru ? 'Население' : 'Population'} '
+                                  '${formatCountryNumber(city['population_approx'] as num, russian: ru)}',
+                            'Natural Earth',
+                          ].whereType<String>().join('\n'),
+                        ),
+                        trailing: IconButton(
+                          tooltip: ru ? 'Закрыть' : 'Close',
+                          onPressed: () => setState(() => selectedCity = null),
+                          icon: const Icon(Icons.close),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
     );
   }
+
+  String _cityName(Map city) =>
+      (city[widget.russian ? 'name_ru' : 'name_en'] ?? city['name_en'])
+          as String;
+
+  Widget _overlays(
+    Size viewport,
+    double zoom,
+    Offset? Function(double, double) project,
+  ) {
+    final mapArea = Rect.fromLTRB(
+      20,
+      64,
+      viewport.width - 20,
+      viewport.height - 60,
+    );
+    final lines = Path();
+    final labels = <(Offset, String)>[];
+    if (showGeography) {
+      for (final item in geography) {
+        final segments = item['geometry']['coordinates'] as List;
+        Offset? label;
+        for (final segment in segments) {
+          var drawing = false;
+          for (final coordinate in segment as List) {
+            final point = project(
+              coordinate[0] as double,
+              coordinate[1] as double,
+            );
+            if (point == null) {
+              drawing = false;
+              continue;
+            }
+            if (drawing) {
+              lines.lineTo(point.dx, point.dy);
+            } else {
+              lines.moveTo(point.dx, point.dy);
+              drawing = true;
+            }
+            if (mapArea.contains(point) &&
+                (label == null || point.dx < label.dx)) {
+              label = point;
+            }
+          }
+        }
+        if (label != null) {
+          labels.add((
+            label,
+            item['properties'][widget.russian ? 'label_ru' : 'label_en']
+                as String,
+          ));
+        }
+      }
+    }
+    final pins = <(Offset, Map<String, dynamic>)>[];
+    if (showCities) {
+      final maxRank = zoom < 3.5 ? 1 : (zoom < 5 ? 3 : 10);
+      for (final feature in majorCities ?? const <Map<String, dynamic>>[]) {
+        final city = feature['properties'] as Map<String, dynamic>;
+        if ((city['rank'] as num) > maxRank) continue;
+        final coordinate = feature['geometry']['coordinates'] as List;
+        final point = project(
+          (coordinate[0] as num).toDouble(),
+          (coordinate[1] as num).toDouble(),
+        );
+        if (point != null &&
+            mapArea.contains(point) &&
+            !pins.any((pin) => (pin.$1 - point).distanceSquared < 26 * 26)) {
+          pins.add((point, city));
+        }
+      }
+    }
+    return Stack(
+      children: [
+        if (showGeography)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(painter: _ParallelPainter(lines)),
+            ),
+          ),
+        for (final (point, label) in labels)
+          Positioned(
+            left: point.dx,
+            top: point.dy - 16,
+            right: 16,
+            child: IgnorePointer(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xff294b44),
+                  fontSize: 11,
+                  fontStyle: FontStyle.italic,
+                  shadows: [Shadow(color: Colors.white, blurRadius: 2)],
+                ),
+              ),
+            ),
+          ),
+        for (final (point, city) in pins)
+          Positioned(
+            left: point.dx - 20,
+            top: point.dy - 20,
+            child: Tooltip(
+              message: _cityName(city),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => selectedCity = city),
+                child: const SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Center(
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Color(0xffa95a3a),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ParallelPainter extends CustomPainter {
+  const _ParallelPainter(this.lines);
+
+  final Path lines;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    lines,
+    Paint()
+      ..color = const Color(0xaa426860)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.15,
+  );
+
+  @override
+  bool shouldRepaint(_ParallelPainter oldDelegate) =>
+      oldDelegate.lines != lines;
 }

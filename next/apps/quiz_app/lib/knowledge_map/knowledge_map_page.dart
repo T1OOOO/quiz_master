@@ -25,9 +25,21 @@ import 'map_projection.dart';
 import 'atlas_controls.dart';
 import 'atlas_view.dart';
 import 'world_globe.dart';
+import 'geography_lines.dart';
 import 'practice_hints.dart';
 import 'thematic_legend.dart';
 import 'history_map.dart';
+
+const _majorCityBands = [
+  ('major-city-pins', 1.5, 0, 1),
+  ('major-city-regional-pins', 3.5, 2, 3),
+  ('major-city-local-pins', 5.0, 4, 10),
+];
+const _majorCityLabelLayer = 'major-city-labels';
+final _majorCityLayers = [
+  _majorCityLabelLayer,
+  for (final (id, _, _, _) in _majorCityBands) id,
+];
 
 @visibleForTesting
 String? waterFeatureId(Map properties) {
@@ -295,6 +307,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       flagCache.putIfAbsent(encoded, () => base64Decode(encoded));
   Map<String, dynamic> featureFacts = {};
   Map<String, dynamic>? selectedFeature;
+  Map<String, dynamic>? selectedMajorCity;
   String? selectedFeatureKind;
   String? hoveredWaterId;
   LatLng? hoveredMarinePoint, selectedMarinePoint;
@@ -308,7 +321,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showRivers = true,
       showLakes = true,
       showMarine = true;
+  bool showMajorCities = false;
+  bool majorCitiesInstalled = false;
+  Future<void>? majorCitiesRequest;
   bool layersOpen = false;
+  bool showGeographyLines = false;
+  bool geographyLinesInstalled = false;
+  Future<void> geographyCommands = Future.value();
   Future<void> waterCommands = Future.value();
   final Set<String> visiblePlaceCategories = {
     'wonders',
@@ -473,6 +492,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     waters = {};
     waterSources = [];
     featureFacts = {};
+    selectedMajorCity = null;
+    majorCitiesInstalled = false;
+    majorCitiesRequest = null;
     thematic = 'none';
     thematicSequence++;
     detailRiversReady = false;
@@ -486,6 +508,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showLandmarks = true;
       showCountryLabels = true;
       showWaterLabels = true;
+      showMajorCities = false;
       countryDetailsOpen = false;
       generation++;
     });
@@ -738,6 +761,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> setup() async {
     final c = controller;
     if (c == null) return;
+    geographyLinesInstalled = false;
+    majorCitiesInstalled = false;
+    majorCitiesRequest = null;
     final attempt = generation;
     final details = _mapDetailsReady;
     final alreadyEnriched = state != null;
@@ -1251,6 +1277,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (!showLakes) unawaited(toggleWater('lake', false));
       if (!showMarine) unawaited(toggleWater('marine', false));
       notifyAtlasLandReady();
+      if (showGeographyLines) unawaited(toggleGeographyLines(true));
+      if (showMajorCities) unawaited(toggleMajorCities(true));
       unawaited(_highlightCountryContext());
       if (!appliedInitialView && widget.initialView != null) {
         appliedInitialView = true;
@@ -1268,6 +1296,139 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         setState(() => failed = true);
       }
     }
+  }
+
+  Future<void> toggleMajorCities(bool value) async {
+    if (!mounted || !ready) return;
+    final c = controller;
+    if (c == null) return;
+    final attempt = generation;
+    bool current() => mounted && generation == attempt && controller == c;
+    setState(() {
+      showMajorCities = value;
+      if (!value) selectedMajorCity = null;
+    });
+    try {
+      if (value && !majorCitiesInstalled) {
+        await (majorCitiesRequest ??= _installMajorCities(c, current));
+      }
+      for (final id in _majorCityLayers) {
+        if (!current() || !majorCitiesInstalled) return;
+        await c.setLayerVisibility(id, showMajorCities && !practice);
+      }
+    } catch (error) {
+      debugPrint('Knowledge map: city layer failed: $error');
+      if (current()) {
+        majorCitiesRequest = null;
+        setState(() => showMajorCities = false);
+      }
+    }
+  }
+
+  Future<void> _installMajorCities(
+    MapLibreMapController c,
+    bool Function() current,
+  ) async {
+    final data = await _readMajorCities();
+    if (!current()) return;
+    final features = data['features'] as List;
+    const source = 'major-cities';
+    final localizedName = ru ? 'name_ru' : 'name_en';
+    await c.addGeoJsonSource(source, data);
+    for (final (id, minZoom, lowestRank, highestRank) in _majorCityBands) {
+      if (!current()) return;
+      await c.addCircleLayer(
+        source,
+        id,
+        const CircleLayerProperties(
+          circleRadius: [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            1.5,
+            2.4,
+            4,
+            3.5,
+            7,
+            5.2,
+          ],
+          circleColor: '#ad5d3c',
+          circleOpacity: .9,
+          circleStrokeColor: '#fff8ea',
+          circleStrokeWidth: 1.15,
+          visibility: 'none',
+        ),
+        belowLayerId: 'capital-dots',
+        minzoom: minZoom,
+        filter: [
+          'all',
+          [
+            '>=',
+            ['get', 'rank'],
+            lowestRank,
+          ],
+          [
+            '<=',
+            ['get', 'rank'],
+            highestRank,
+          ],
+        ],
+      );
+      if (current()) {
+        await c.setLayerVisibility(id, showMajorCities && !practice);
+      }
+    }
+    for (final feature in features) {
+      final p = feature['properties'] as Map<String, dynamic>;
+      if ((p['rank'] as num) > 2) continue;
+      final sprite = "major-${p['id']}";
+      final bytes = await renderCountryMarker(
+        name: p[localizedName] as String,
+        capital: true,
+        maxLines: 1,
+        pixelScale: 2,
+      );
+      if (!current()) return;
+      await c.addImage(sprite, bytes);
+      p['sprite'] = sprite;
+    }
+    if (!current()) return;
+    await c.setGeoJsonSource(source, data);
+    await c.addSymbolLayer(
+      source,
+      _majorCityLabelLayer,
+      const SymbolLayerProperties(
+        iconImage: ['get', 'sprite'],
+        iconAnchor: 'bottom',
+        iconSize: .5,
+        iconOffset: [0, -5],
+        iconPadding: 1,
+        visibility: 'none',
+      ),
+      belowLayerId: 'country-labels-compact',
+      minzoom: 4.0,
+      filter: ['has', 'sprite'],
+    );
+    if (current()) majorCitiesInstalled = true;
+  }
+
+  Future<Map<String, dynamic>> _readMajorCities() async {
+    final text = await (widget.bundle ?? rootBundle).loadString(
+      'assets/quizipedia/map_v2/major_cities.geojson',
+    );
+    return jsonDecode(text) as Map<String, dynamic>;
+  }
+
+  void selectMajorCity(Map<String, dynamic> properties) {
+    if (!mounted) return;
+    setState(() {
+      selectedMajorCity = Map<String, dynamic>.from(properties);
+      selectedFeature = null;
+      selectedFeatureKind = null;
+      countryDetailsOpen = false;
+      browserOpen = false;
+      placesOpen = false;
+    });
   }
 
   Future<void> _installCountryMarkers(
@@ -1599,6 +1760,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       'capital-labels': show && showCapitals,
       'capital-dots': show && showCapitals,
       'selected-capital': show && showCapitals,
+      if (majorCitiesInstalled)
+        for (final id in _majorCityLayers) id: show && showMajorCities,
       'country-neighbors': show,
       'country-coasts': show && showMarine,
       'country-lakes': show && showLakes,
@@ -1608,6 +1771,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       'water-labels': show && showWaterLabels,
     }.entries) {
       await c.setLayerVisibility(entry.key, entry.value);
+    }
+    if (geographyLinesInstalled) {
+      await setGeographyLinesVisibility(c, show && showGeographyLines);
     }
     await _setSelectedCountry(c, '');
     await c.setFilter('practice-excluded', [
@@ -1872,6 +2038,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
       selectedFeature = null;
       selectedFeatureKind = null;
+      selectedMajorCity = null;
     });
     queueHoverFilter();
     unawaited(_highlightCountryContext());
@@ -1933,6 +2100,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
     }
     setState(() {
+      selectedMajorCity = null;
       state?.select(null);
       visibleOpen = false;
       selectedMarinePoint = kind == 'marine' ? position : null;
@@ -2048,6 +2216,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
       }
       if (!markerTapped) {
+        if (showMajorCities && majorCitiesInstalled) {
+          final cityFeatures = await c.queryRenderedFeatures(
+            point,
+            _majorCityLayers,
+            null,
+          );
+          if (!current()) return;
+          if (showMajorCities && cityFeatures.isNotEmpty) {
+            selectMajorCity(
+              Map<String, dynamic>.from(
+                cityFeatures.first['properties'] as Map,
+              ),
+            );
+            return;
+          }
+        }
         features = await c.queryRenderedFeatures(point, [
           'landmarks',
           'landmark-pins',
@@ -3361,6 +3545,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           selectedId: state?.selectedId,
           initialCamera: camera,
           onHistory: _openHistory,
+          showGeographyLines: showGeographyLines,
+          showMajorCities: showMajorCities,
+          onGeographyChanged: toggleGeographyLines,
+          onCitiesChanged: toggleMajorCities,
+          loadMajorCities: () async =>
+              ((await _readMajorCities())['features'] as List)
+                  .cast<Map<String, dynamic>>(),
           names: {
             for (final country in state!.countries)
               country.id: ru ? country.nameRu : country.nameEn,
@@ -3426,7 +3617,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
         unawaited(updateVisibleCountries());
       } else if (mounted) {
-        await _openWorldGlobe(null);
+        await _openWorldGlobe(
+          position == null
+              ? null
+              : (
+                  longitude: position.target.longitude,
+                  latitude: position.target.latitude,
+                  zoom: position.zoom,
+                ),
+        );
       }
     } finally {
       if (mounted) {
@@ -3436,6 +3635,35 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         });
       }
     }
+  }
+
+  Future<void> toggleGeographyLines(bool value) async {
+    final c = controller;
+    if (!mounted || !ready || c == null) return;
+    setState(() => showGeographyLines = value);
+    final attempt = generation;
+    bool current() => mounted && generation == attempt && controller == c;
+    geographyCommands = geographyCommands.then((_) async {
+      if (!current()) return;
+      try {
+        if (showGeographyLines && !geographyLinesInstalled) {
+          await installGeographyLines(
+            c,
+            russian: ru,
+            belowLayerId: 'country-labels-compact',
+          );
+          if (!current()) return;
+          geographyLinesInstalled = true;
+        }
+        if (geographyLinesInstalled) {
+          await setGeographyLinesVisibility(c, showGeographyLines && !practice);
+        }
+      } catch (error) {
+        debugPrint('Knowledge map: geographic lines unavailable: $error');
+        if (current()) setState(() => showGeographyLines = false);
+      }
+    });
+    await geographyCommands;
   }
 
   Widget _layerPanel() => AtlasLayerPanel(
@@ -3468,6 +3696,19 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           subtitle: Text(countryThematicTitle(thematic, russian: ru)),
           trailing: const Icon(Icons.expand_more),
         ),
+      ),
+      const Divider(height: 12),
+      atlasLayerSwitch(
+        Icons.location_city_outlined,
+        tr('Major cities', 'Крупные города'),
+        showMajorCities,
+        toggleMajorCities,
+      ),
+      atlasLayerSwitch(
+        Icons.language_outlined,
+        tr('Geographic lines', 'Географические линии'),
+        showGeographyLines,
+        toggleGeographyLines,
       ),
       const Divider(height: 12),
       atlasLayerSwitch(
@@ -5045,6 +5286,38 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     ),
                                   ),
                               ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (!visibleOpen &&
+                        !browserOpen &&
+                        !placesOpen &&
+                        selectedMajorCity != null)
+                      positionFeatureDetails(
+                        _detailCard(
+                          viewport: viewport,
+                          title:
+                              (selectedMajorCity![ru ? 'name_ru' : 'name_en']
+                                  as String?) ??
+                              tr('Major city', 'Крупный город'),
+                          subtitle: countryName(
+                            selectedMajorCity!['country_id'] as String? ?? '',
+                          ),
+                          onClose: () =>
+                              setState(() => selectedMajorCity = null),
+                          children: [
+                            if (selectedMajorCity!['population_approx'] is num)
+                              Text(
+                                '${tr('Population', 'Население')} ${formatCountryNumber(selectedMajorCity!['population_approx'] as num, russian: ru)}',
+                              ),
+                            const SizedBox(height: 6),
+                            Text(
+                              tr(
+                                'Natural Earth estimates population for the city or its urban area.',
+                                'Natural Earth приводит оценку для города или его агломерации.',
+                              ),
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ],
                         ),

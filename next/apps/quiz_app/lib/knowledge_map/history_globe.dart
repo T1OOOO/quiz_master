@@ -59,6 +59,7 @@ class HistoryGlobe extends StatefulWidget {
     this.initialCamera,
     this.onCamera,
     this.controlLines = const [],
+    this.worldOverlays,
   });
   final VoidCallback? onSearch;
   final AtlasCamera? initialCamera;
@@ -66,6 +67,12 @@ class HistoryGlobe extends StatefulWidget {
   final List land;
   final List<GlobePolity> polities;
   final List<List> controlLines;
+  final Widget Function(
+    Size viewport,
+    double zoom,
+    Offset? Function(double longitude, double latitude) project,
+  )?
+  worldOverlays;
   final int year;
   final ValueChanged<String?> onSelect;
   final String? selectedName;
@@ -494,6 +501,16 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         }
         _reportCamera(size.shortestSide);
         final scene = _getScene(size);
+        Offset? screenPoint(double longitude, double latitude) {
+          final point = projectGlobePoint(
+            longitude,
+            latitude,
+            _longitude,
+            _latitude,
+          );
+          return point == null ? null : scene.center + point * scene.radius;
+        }
+
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -552,6 +569,16 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                           size: Size.infinite,
                         ),
                       ),
+                      if (widget.worldOverlays case final overlays?)
+                        overlays(
+                          size,
+                          atlasGlobeCamera(
+                            _longitude,
+                            _latitude,
+                            scene.radius,
+                          ).zoom,
+                          screenPoint,
+                        ),
                       HistoryMapPins(
                         size: size,
                         pins: widget.eventPins,
@@ -570,17 +597,8 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                         focus: widget.focus,
                         russian: widget.russian ?? russian,
                         caption: widget.focusCaption ?? widget.focusRegion,
-                        project: (pin) {
-                          final p = projectGlobePoint(
-                            pin.longitude,
-                            pin.latitude,
-                            _longitude,
-                            _latitude,
-                          );
-                          return p == null
-                              ? null
-                              : scene.center + p * scene.radius;
-                        },
+                        project: (pin) =>
+                            screenPoint(pin.longitude, pin.latitude),
                         onOpen: (pins) {
                           if (pins.length > 1 && widget.onGroupTap != null) {
                             widget.onGroupTap!(pins);

@@ -567,6 +567,28 @@ void main() {
       expect(historyEventsFor(events, 1601, 1601, 'FR'), isEmpty);
     });
 
+    test('event categories share one predicate for the map and list', () {
+      final categorized = [
+        {...events[0], 'kind': 'war'},
+        {...events[1], 'kind': 'culture'},
+        {...events[2], 'kind': 'treaty'},
+        {...events[2], 'kind': 'unexpected'},
+      ];
+      expect(historyEventCategoryForKind('war'), 'conflict');
+      expect(historyEventCategoryForKind('culture'), 'science');
+      expect(historyEventCategoryForKind('unexpected'), 'other');
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'conflict'), [
+        categorized[0],
+        categorized[2],
+      ]);
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'science'), [
+        categorized[1],
+      ]);
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'other'), [
+        categorized[3],
+      ]);
+    });
+
     test('whole century uses the selected century range', () {
       expect(historyEventsFor(events, 1601, 1700, null), hasLength(3));
       expect(historyEventsFor(events, 1601, 1700, 'FR'), hasLength(1));

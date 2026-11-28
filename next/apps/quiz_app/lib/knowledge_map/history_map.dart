@@ -27,13 +27,15 @@ List<Map> historyEventsFor(
   List<Map> events,
   int start,
   int end,
-  String? country,
-) {
+  String? country, [
+  String category = 'all',
+]) {
   return events
       .where(
         (e) =>
             historyEventOverlaps(e, start, end) &&
-            (country == null || (e['countries'] as List).contains(country)),
+            (country == null || (e['countries'] as List).contains(country)) &&
+            historyEventMatchesCategory(e, category),
       )
       .toList()
     ..sort((a, b) => (a['start'] as int).compareTo(b['start'] as int));
@@ -74,6 +76,8 @@ class _HistoryMapState extends State<HistoryMap> {
   final dateButton = GlobalKey();
   final countryButton = GlobalKey();
   final eventsButton = GlobalKey();
+  final categoryButton = GlobalKey();
+  String eventCategory = 'all';
   bool readerOpen = false;
   bool layersOpen = false;
   bool showEventMarkers = true;
@@ -84,6 +88,12 @@ class _HistoryMapState extends State<HistoryMap> {
     reading = null;
     nearbyRows = null;
   }
+
+  void applyEventCategory(String category) => setState(() {
+    eventCategory = category;
+    resetReader();
+    selectedEvent = null;
+  });
 
   void closeReader() => setState(() {
     readerOpen = false;
@@ -553,12 +563,22 @@ class _HistoryMapState extends State<HistoryMap> {
             return frame(const Center(child: CircularProgressIndicator()));
           }
           final (land, events) = snap.data!;
-          final scoped = country == null
-              ? events
-              : events
+          final categoryEvents = events
+              .where(
+                (event) => historyEventMatchesCategory(event, eventCategory),
+              )
+              .toList();
+          final rows = historyEventsFor(
+            categoryEvents,
+            period.$1,
+            period.$2,
+            country,
+          );
+          final calendarEvents = country == null
+              ? categoryEvents
+              : categoryEvents
                     .where((r) => (r['countries'] as List).contains(country))
                     .toList();
-          final rows = historyEventsFor(scoped, period.$1, period.$2, null);
           final lang = widget.russian ? 'ru' : 'en';
           final topControlsHeight = selected == null ? 60.0 : 108.0;
           HistoryEventPin pinFor(Map row, Offset point) => (
@@ -622,7 +642,7 @@ class _HistoryMapState extends State<HistoryMap> {
                     if (globe)
                       Positioned.fill(
                         child: HistoryGlobe(
-                          onSearch: () => chooseCountry(events),
+                          onSearch: () => chooseCountry(categoryEvents),
                           initialCamera: globeCamera,
                           onCamera: (camera) => globeCamera = camera,
                           land: landPolygons,
@@ -773,7 +793,8 @@ class _HistoryMapState extends State<HistoryMap> {
                                     russian: widget.russian,
                                     viewport: box.biggest,
                                     showSearch: true,
-                                    onSearch: () => chooseCountry(events),
+                                    onSearch: () =>
+                                        chooseCountry(categoryEvents),
                                     onFit: () =>
                                         transform.value = Matrix4.identity(),
                                     onZoomIn: () => zoomFlat(box.biggest, 1.5),
@@ -822,6 +843,8 @@ class _HistoryMapState extends State<HistoryMap> {
             dateButton: dateButton,
             countryButton: countryButton,
             eventsButton: eventsButton,
+            categoryButton: categoryButton,
+            eventCategory: eventCategory,
             step: periodLength,
             russian: widget.russian,
             countryName: regionName,
@@ -831,9 +854,10 @@ class _HistoryMapState extends State<HistoryMap> {
             onCentury: (start) =>
                 applyPeriod((start, periodLength, customRange)),
             onStep: (step) => applyPeriod((year, step, false)),
-            openCalendar: () => choosePeriod(scoped),
-            pickCountry: () => chooseCountry(events),
+            openCalendar: () => choosePeriod(calendarEvents),
+            pickCountry: () => chooseCountry(categoryEvents),
             openEvents: toggleReader,
+            onCategory: applyEventCategory,
           );
           final reader = HistoryEventIndex(
             key: ValueKey((period, country, nearbyRows)),

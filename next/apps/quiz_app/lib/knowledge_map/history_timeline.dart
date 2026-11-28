@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'history_period.dart' show historyCenturyNumerals, historySteps;
+import 'history_event_symbol.dart'
+    show historyEventCategoryLabel, historyEventCategoryKeys;
 
 String historyEventDate(Map r) =>
     r['start'] == r['end'] ? '${r['start']}' : '${r['start']}–${r['end']}';
@@ -11,6 +13,8 @@ class HistoryTimeline extends StatelessWidget {
     this.dateButton,
     this.countryButton,
     this.eventsButton,
+    this.categoryButton,
+    this.eventCategory = 'all',
     required this.period,
     required this.step,
     required this.russian,
@@ -22,14 +26,17 @@ class HistoryTimeline extends StatelessWidget {
     required this.openCalendar,
     required this.pickCountry,
     required this.openEvents,
+    this.onCategory,
   });
-  final Key? dateButton, countryButton, eventsButton;
+  final Key? dateButton, countryButton, eventsButton, categoryButton;
+  final String eventCategory;
   final (int, int) period;
   final int step, eventCount;
   final String countryName;
   final bool russian;
   final ValueChanged<int> onYear, onCentury, onStep;
   final VoidCallback openCalendar, pickCountry, openEvents;
+  final ValueChanged<String>? onCategory;
   String t(String ru, String en) => russian ? ru : en;
 
   @override
@@ -172,14 +179,36 @@ class HistoryTimeline extends StatelessWidget {
                 Icon(icon, size: 16),
                 const SizedBox(width: 5),
                 Flexible(
+                  child: emphasized
+                      ? FittedBox(fit: BoxFit.scaleDown, child: Text(label))
+                      : Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                ),
+                if (!emphasized) const Icon(Icons.expand_more, size: 16),
+              ],
+            ),
+          );
+          final categoryMenu = PopupMenuButton<String>(
+            key: categoryButton,
+            tooltip: t('Выбрать тип событий', 'Choose event type'),
+            position: PopupMenuPosition.under,
+            initialValue: eventCategory,
+            onSelected: onCategory,
+            itemBuilder: (_) => [
+              for (final category in historyEventCategoryKeys)
+                CheckedPopupMenuItem(
+                  value: category,
+                  checked: category == eventCategory,
                   child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    historyEventCategoryLabel(category, russian: russian),
                   ),
                 ),
-                const Icon(Icons.expand_more, size: 16),
-              ],
+            ],
+            child: _TimelineOption(
+              historyEventCategoryLabel(eventCategory, russian: russian),
             ),
           );
           final filters = Row(
@@ -192,6 +221,8 @@ class HistoryTimeline extends StatelessWidget {
                   pickCountry,
                 ),
               ),
+              const SizedBox(width: 4),
+              Expanded(child: categoryMenu),
               const SizedBox(width: 4),
               Expanded(
                 child: dropdown(
