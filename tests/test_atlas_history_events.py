@@ -11,7 +11,7 @@ ASSET = ROOT / 'next/apps/quiz_app/assets/quizipedia/map_v2/history_events.json'
 class HistoryEventsTest(unittest.TestCase):
     def test_records_have_dates_locations_and_sources(self):
         records = json.loads(ASSET.read_text(encoding='utf-8'))['records']
-        self.assertGreaterEqual(len(records), 434)
+        self.assertGreaterEqual(len(records), 446)
         self.assertGreaterEqual(len({c for r in records for c in r['countries']}), 212)
         self.assertEqual(len({r['id'] for r in records}), len(records))
         self.assertEqual({(r['start'] - 1) // 100 + 1 for r in records}, {16, 17, 18, 19, 20})

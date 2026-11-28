@@ -116,7 +116,11 @@ class MapLandmark {
       imageAttribution = p['image_attribution'] as String?,
       imageLicense = p['image_license'] as String?,
       imageLicenseUrl = p['image_license_url'] as String?,
-      imageSourceUrl = p['image_source_url'] as String?;
+      imageSourceUrl = p['image_source_url'] as String?,
+      dataAttribution = p['data_attribution'] as String?,
+      dataLicense = p['data_license'] as String?,
+      dataLicenseUrl = p['data_license_url'] as String?,
+      dataSourceUrl = p['data_source_url'] as String?;
   final String id,
       countryId,
       nameRu,
@@ -129,7 +133,11 @@ class MapLandmark {
       imageAttribution,
       imageLicense,
       imageLicenseUrl,
-      imageSourceUrl;
+      imageSourceUrl,
+      dataAttribution,
+      dataLicense,
+      dataLicenseUrl,
+      dataSourceUrl;
 }
 
 class MapState {

@@ -37,6 +37,7 @@ class MapFixtureBundle extends CachingAssetBundle {
   final requested = <String>[];
   bool missingInterestingFacts = false;
   bool withFlags = false;
+  bool withHeritage = false;
   Completer<void>? factsGate;
   Completer<void>? foodGate;
   @override
@@ -177,6 +178,37 @@ class MapFixtureBundle extends CachingAssetBundle {
                 'FR': 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
               }
             : <String, String>{},
+      };
+    } else if (key.endsWith('landmarks_world_heritage.geojson')) {
+      data = {
+        'type': 'FeatureCollection',
+        'features': [
+          if (withHeritage)
+            {
+              'type': 'Feature',
+              'id': 'unesco-demo',
+              'geometry': {
+                'type': 'Point',
+                'coordinates': [2.2, 48.8],
+              },
+              'properties': {
+                'id': 'unesco-demo',
+                'country_id': 'FR',
+                'name_en': 'Heritage garden',
+                'name_ru': 'Исторический сад',
+                'explanation_en':
+                    'A garden conserved with its historic layout.',
+                'explanation_ru': 'Сад сохранил историческую планировку.',
+                'source_url': 'https://example.org/site',
+                'coordinate_source_url': 'https://example.org/maps',
+                'data_attribution': 'UNESCO',
+                'data_license': 'CC BY-SA 4.0',
+                'data_license_url':
+                    'https://creativecommons.org/licenses/by-sa/4.0/',
+                'categories': ['unesco'],
+              },
+            },
+        ],
       };
     } else if (key.endsWith('landmarks.geojson')) {
       data = {
@@ -848,6 +880,38 @@ void main() {
     await tester.tap(find.byType(OutlinedButton).last);
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
+  });
+
+  testWidgets('heritage catalog loads on demand and opens attributed details', (
+    tester,
+  ) async {
+    final bundle = MapFixtureBundle()..withHeritage = true;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: bundle,
+          mapBuilder: (context, select) => const SizedBox.expand(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    const asset = 'assets/quizipedia/map_v2/landmarks_world_heritage.geojson';
+    expect(bundle.requested, isNot(contains(asset)));
+    await openMapSection(tester, 'Places');
+    await tester.pumpAndSettle();
+    expect(bundle.requested.where((key) => key == asset), hasLength(1));
+    await tester.enterText(find.byType(TextField), 'Heritage garden');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show on map'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('A garden conserved with its historic layout.'),
+      findsOneWidget,
+    );
+    expect(find.text('UNESCO · CC BY-SA 4.0'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back to places'));
+    await tester.pumpAndSettle();
+    expect(bundle.requested.where((key) => key == asset), hasLength(1));
   });
 
   testWidgets('landmark collections allow browsing and opening a place', (

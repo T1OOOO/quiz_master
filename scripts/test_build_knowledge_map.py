@@ -212,6 +212,32 @@ class MapBuildTest(unittest.TestCase):
             for key in ('coordinate_source_url','wikidata_id','source_url','image_attribution','image_license','image_source_url','name_ru','name_en','explanation_ru','explanation_en'):
                 self.assertTrue(f['properties'][key], (f['id'],key))
 
+    def test_world_heritage_catalog(self):
+        data = json.loads((m.OUT / 'landmarks_world_heritage.geojson').read_bytes())
+        self.assertEqual(data['type'], 'FeatureCollection')
+        features = data['features']
+        self.assertGreaterEqual(len(features), 1000)
+        self.assertEqual(len(features), len({f['id'] for f in features}))
+        countries = {f['properties']['country_id'] for f in self.layers['countries.geojson']['features']}
+        featured = self.layers['landmarks.geojson']['features']
+        self.assertTrue({f['id'] for f in featured}.isdisjoint(f['id'] for f in features))
+        self.assertTrue(
+            {f['properties']['source_url'].rstrip('/') for f in featured}.isdisjoint(
+                f['properties']['source_url'].rstrip('/') for f in features
+            )
+        )
+        self.assertGreaterEqual(len({f['properties']['country_id'] for f in features}), 150)
+        for feature in features:
+            props = feature['properties']
+            self.assertEqual(feature['id'], props['id'])
+            self.assertIn(props['country_id'], countries, feature['id'])
+            self.assertEqual(feature['geometry']['type'], 'Point')
+            m.validate_geometry(feature['geometry'])
+            for field in ('name_ru', 'name_en', 'explanation_ru', 'explanation_en', 'data_attribution'):
+                self.assertTrue(props[field].strip(), (feature['id'], field))
+            self.assertEqual(props['data_license_url'], 'https://creativecommons.org/licenses/by-sa/4.0/')
+            self.assertEqual(props['coordinate_source_url'], props['source_url'] + 'maps/')
+
     def test_determinism_tamper_and_invalid_geometry(self):
         self.assertEqual(m.serialize_build(self.layers,self.manifest),m.serialize_build(*m.build()))
         with tempfile.TemporaryDirectory() as d:

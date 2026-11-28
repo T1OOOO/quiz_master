@@ -265,6 +265,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   GeoViewport? _labelLayoutViewport;
   bool browserOpen = false;
   bool placesOpen = false;
+  List<dynamic> heritagePlaces = const [];
+  List<dynamic> places = const [];
+  Future<void>? heritageRequest;
+  bool heritageLoading = false, heritageFailed = false;
   String placesCategory = 'all';
   Future<void> placesCommands = Future.value();
   final factRotation = CountryFactRotation.session;
@@ -356,6 +360,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     browserOpen = false;
     placesOpen = false;
     placesCategory = 'all';
+    heritagePlaces = const [];
+    places = const [];
+    heritageRequest = null;
+    heritageLoading = heritageFailed = false;
     controller = null;
     loadZoomLabels = null;
     detailWaterRequested = false;
@@ -467,6 +475,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               as Map<String, dynamic>;
       waterLabels = jsonDecode(texts[5]) as Map<String, dynamic>;
       landmarks = jsonDecode(texts[6]) as Map<String, dynamic>;
+      places = landmarks!['features'] as List;
       final interesting =
           (jsonDecode(texts[7]) as Map<String, dynamic>)['countries']
               as Map<String, dynamic>;
@@ -1108,6 +1117,18 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         minzoom: 1.5,
       );
+      await c.addGeoJsonSource('heritage-places', heritagePointSource());
+      await c.addCircleLayer(
+        'heritage-places',
+        'heritage-pins',
+        const CircleLayerProperties(
+          circleColor: '#735c94',
+          circleRadius: 3.5,
+          circleStrokeColor: '#fffaf2',
+          circleStrokeWidth: 1.15,
+        ),
+        minzoom: 4.5,
+      );
       if (!mounted || generation != attempt || controller != c || failed) {
         return;
       }
@@ -1469,6 +1490,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       'country-lakes': show && showLakes,
       'landmarks': show && showLandmarks,
       'landmark-pins': show && showLandmarks,
+      'heritage-pins': show && showLandmarks,
       'water-labels': show && showWaterLabels,
     }.entries) {
       await c.setLayerVisibility(entry.key, entry.value);
@@ -1915,6 +1937,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         features = await c.queryRenderedFeatures(point, [
           'landmarks',
           'landmark-pins',
+          'heritage-pins',
         ], null);
         if (!current()) return;
       }
@@ -2202,6 +2225,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await c.setFilter('landmarks', filter);
         if (mounted && controller == c && generation == attempt) {
           await c.setFilter('landmark-pins', filter);
+          await c.setFilter('heritage-pins', [
+            '==',
+            1,
+            visiblePlaceCategories.contains('landmark') &&
+                    (value == 'all' || value == 'unesco')
+                ? 1
+                : 0,
+          ]);
         }
       } catch (error) {
         debugPrint('Knowledge map: place filter failed: $error');
@@ -2217,12 +2248,67 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       browserOpen = false;
       countryDetailsOpen = false;
     });
+    unawaited(loadHeritagePlaces());
+  }
+
+  Map<String, dynamic> heritagePointSource() => {
+    'type': 'FeatureCollection',
+    'features': [
+      for (final feature in heritagePlaces)
+        {
+          'type': 'Feature',
+          'geometry': feature['geometry'],
+          'properties': {'id': feature['properties']['id']},
+        },
+    ],
+  };
+
+  Future<void> loadHeritagePlaces() =>
+      heritageRequest ??= _readHeritagePlaces(generation);
+
+  Future<void> _readHeritagePlaces(int attempt) async {
+    setState(() {
+      heritageLoading = true;
+      heritageFailed = false;
+    });
+    try {
+      final text = await (widget.bundle ?? rootBundle).loadString(
+        'assets/quizipedia/map_v2/landmarks_world_heritage.geojson',
+        cache: false,
+      );
+      if (!mounted || generation != attempt || state == null) return;
+      final features =
+          (jsonDecode(text) as Map<String, dynamic>)['features'] as List;
+      final items = [
+        for (final feature in features)
+          MapLandmark.fromProperties(
+            feature['properties'] as Map<String, dynamic>,
+          ),
+      ];
+      setState(() {
+        heritagePlaces = features;
+        places = [...places, ...features];
+        state!.landmarks.addAll(items);
+      });
+      final c = controller;
+      if (c != null && ready) {
+        await c.setGeoJsonSource('heritage-places', heritagePointSource());
+      }
+    } catch (error) {
+      debugPrint('Knowledge map: heritage catalog unavailable: $error');
+      if (mounted && generation == attempt && heritagePlaces.isEmpty) {
+        setState(() => heritageFailed = true);
+      }
+    } finally {
+      if (mounted && generation == attempt) {
+        setState(() => heritageLoading = false);
+        if (heritageFailed && heritagePlaces.isEmpty) heritageRequest = null;
+      }
+    }
   }
 
   Future<void> openPlace(String id) async {
-    final matches = (landmarks?['features'] as List? ?? const []).where(
-      (f) => f['properties']['id'] == id,
-    );
+    final matches = places.where((f) => f['properties']['id'] == id);
     if (matches.isEmpty) return;
     final coordinates = matches.first['geometry']['coordinates'] as List;
     setState(() => placesOpen = false);
@@ -2288,6 +2374,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     try {
       await c?.setLayerVisibility('landmarks', value);
       await c?.setLayerVisibility('landmark-pins', value);
+      await c?.setLayerVisibility('heritage-pins', value);
     } catch (error, stack) {
       debugPrint('Knowledge map: landmark layer failed: $error\n$stack');
       if (mounted && generation == attempt && controller == c) {
@@ -2730,6 +2817,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     cameraMoving = false;
     if (!mounted || !ready || c == null) return;
     final zoom = c.cameraPosition?.zoom ?? 0;
+    if (zoom >= 4.5 && showLandmarks && !heritageFailed) {
+      unawaited(loadHeritagePlaces());
+    }
     if (zoom >= 3) {
       final load = loadZoomLabels;
       loadZoomLabels = null;
@@ -2788,6 +2878,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         var features = await c.queryRenderedFeatures(point, [
           'landmarks',
           'landmark-pins',
+          'heritage-pins',
         ], null);
         if (!current()) return;
         if (features.isNotEmpty) {
@@ -2853,6 +2944,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   Future<void> _openAtlasSearch() async {
     if (practice || state == null) return;
+    await loadHeritagePlaces();
+    if (!mounted || practice || state == null) return;
     final rivers = <String, Map>{};
     for (final collection in [waterways, riverDetails]) {
       for (final feature in collection?['features'] as List? ?? const []) {
@@ -2880,7 +2973,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           name: feature['properties'][ru ? 'name_ru' : 'name_en'] as String,
           detail: tr('Capital', 'Столица'),
         ),
-      for (final feature in landmarks?['features'] as List? ?? const [])
+      for (final feature in places)
         AtlasSearchEntry(
           kind: 'place',
           id: feature['properties']['id'] as String,
@@ -4287,7 +4380,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         offstage: !placesOpen,
                         child: PointerInterceptor(
                           child: LandmarksBrowser(
-                            features: landmarks!['features'] as List,
+                            features: places,
+                            countryName: countryName,
+                            loading: heritageLoading,
+                            retry: heritageFailed ? loadHeritagePlaces : null,
                             category: placesCategory,
                             russian: ru,
                             onClose: () {
@@ -4715,6 +4811,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   ? selectedLandmark.explanationRu
                                   : selectedLandmark.explanationEn,
                             ),
+                            if (selectedLandmark.dataAttribution
+                                case final credit?)
+                              Text(
+                                '$credit · ${selectedLandmark.dataLicense ?? ''}',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             if (selectedLandmark.thumbnailAsset != null &&
                                 selectedLandmark.imageAttribution != null)
                               Padding(
@@ -4727,6 +4829,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             Wrap(
                               spacing: 4,
                               children: [
+                                if (selectedLandmark.dataLicenseUrl
+                                    case final license?)
+                                  TextButton(
+                                    onPressed: () =>
+                                        launchUrl(Uri.parse(license)),
+                                    child: Text(
+                                      tr('Data licence', 'Лицензия данных'),
+                                    ),
+                                  ),
+                                if (selectedLandmark.dataSourceUrl
+                                    case final source?)
+                                  TextButton(
+                                    onPressed: () =>
+                                        launchUrl(Uri.parse(source)),
+                                    child: Text(tr('Dataset', 'Набор данных')),
+                                  ),
                                 TextButton(
                                   onPressed: () => launchUrl(
                                     Uri.parse(selectedLandmark.sourceUrl),
