@@ -1,6 +1,46 @@
 {
   "records": [
     {
+      "id": "fm-nan-madol-nahnmwarki-16c",
+      "start": 1501,
+      "end": 1600,
+      "countries": [
+        "FM"
+      ],
+      "kind": "event",
+      "title_ru": "На Понпеи меняется устройство власти",
+      "title_en": "Political authority changes on Pohnpei",
+      "summary_ru": "По устной традиции Понпеи, в XVI веке Исокелекель сверг династию Сауделер, правившую из Нан-Мадола. С ним связывают начало эпохи нанмварки — верховных вождей отдельных областей острова.",
+      "summary_en": "According to Pohnpeian oral tradition, Isokelekel overthrew the Saudeleur rulers of Nan Madol in the sixteenth century. He is associated with the rise of the Nahnmwarki, paramount chiefs of different parts of the island.",
+      "location": [
+        158.3283,
+        6.8392
+      ],
+      "place_ru": "Нан-Мадол, Понпеи",
+      "place_en": "Nan Madol, Pohnpei",
+      "source_url": "https://whc.unesco.org/documents/publi_paper_series_34_en.pdf"
+    },
+    {
+      "id": "do_santo_domingo_west_1502",
+      "start": 1502,
+      "end": 1502,
+      "countries": [
+        "DO"
+      ],
+      "kind": "event",
+      "title_ru": "Санто-Доминго переносится на западный берег",
+      "title_en": "Santo Domingo moves to the west bank",
+      "summary_ru": "Губернатор Николас де Овандо перенёс учреждения города на западный берег реки Осама и распланировал улицы вокруг площади.",
+      "summary_en": "Governor Nicolás de Ovando moved the city’s institutions to the west bank of the Ozama and planned its streets around a central square.",
+      "location": [
+        -69.884,
+        18.474
+      ],
+      "place_ru": "Колониальный город Санто-Доминго",
+      "place_en": "Colonial City of Santo Domingo",
+      "source_url": "https://whc.unesco.org/en/list/526/"
+    },
+    {
       "id": "kilwa_fort_1505",
       "start": 1505,
       "end": 1505,
@@ -80,6 +120,26 @@
       ],
       "place_ru": "Капарра, Гуайнабо",
       "place_en": "Caparra, Guaynabo"
+    },
+    {
+      "id": "si-idrija-cinnabar-1508",
+      "start": 1508,
+      "end": 1508,
+      "countries": [
+        "SI"
+      ],
+      "kind": "science",
+      "title_ru": "В Идрии находят богатую залежь киновари",
+      "title_en": "Rich cinnabar discovered in Idrija",
+      "summary_ru": "При проходке шахты у ручья Никова на глубине около 48 метров нашли богатую киноварью руду. Из киновари получали ртуть, ставшую основой местной горной промышленности.",
+      "summary_en": "Miners sinking a shaft near the Nikova stream found rich cinnabar ore at a depth of about 48 metres. The ore yielded mercury, which became the basis of the local mining industry.",
+      "location": [
+        13.999,
+        46.001
+      ],
+      "place_ru": "Идрия",
+      "place_en": "Idrija",
+      "source_url": "https://www.geopark-idrija.si/en/experiences/hiking-and-cycling-trails/1-idrija-the-500-year-story-of-the-mercury-mine/"
     },
     {
       "id": "my_melaka_1511",
@@ -247,6 +307,26 @@
       "source_url": "https://www.nps.gov/articles/000/assan-through-the-ages.htm"
     },
     {
+      "id": "ni_leon_viejo_1524",
+      "start": 1524,
+      "end": 1524,
+      "countries": [
+        "NI"
+      ],
+      "kind": "event",
+      "title_ru": "Основание Леон-Вьехо",
+      "title_en": "Founding of León Viejo",
+      "summary_ru": "Франсиско Эрнандес де Кордова основал испанский город Леон у озера Манагуа. После землетрясения 1610 года жители перенесли город на новое место.",
+      "summary_en": "Francisco Hernández de Córdoba founded the Spanish town of León beside Lake Managua. After an earthquake in 1610, its inhabitants moved the town to a new site.",
+      "location": [
+        -86.607,
+        12.389
+      ],
+      "place_ru": "Леон-Вьехо",
+      "place_en": "León Viejo",
+      "source_url": "https://whc.unesco.org/en/list/613/"
+    },
+    {
       "id": "mughal",
       "start": 1526,
       "end": 1526,
@@ -265,6 +345,66 @@
       ],
       "place_ru": "Панипат",
       "place_en": "Panipat"
+    },
+    {
+      "id": "hu-mohacs-battle-1526",
+      "start": 1526,
+      "end": 1526,
+      "countries": [
+        "HU"
+      ],
+      "kind": "war",
+      "title_ru": "Битва при Мохаче",
+      "title_en": "Battle of Mohács",
+      "summary_ru": "29 августа войско Венгерского королевства сразилось с османской армией султана Сулеймана. Разгром при Мохаче стал поворотным моментом в истории королевства.",
+      "summary_en": "On 29 August the army of the Kingdom of Hungary met the Ottoman forces of Sultan Süleyman. The defeat at Mohács became a turning point in the kingdom's history.",
+      "location": [
+        18.646,
+        45.941
+      ],
+      "place_ru": "Мемориал Мохачской битвы",
+      "place_en": "Mohács Battlefield Memorial",
+      "source_url": "https://www.mohacsiemlekhely.hu/"
+    },
+    {
+      "id": "ve_coro_1527",
+      "start": 1527,
+      "end": 1527,
+      "countries": [
+        "VE"
+      ],
+      "kind": "event",
+      "title_ru": "Основание Коро",
+      "title_en": "Founding of Coro",
+      "summary_ru": "На северо-западе нынешней Венесуэлы был основан колониальный город Коро, сохранивший архитектуру из земли и историческую планировку.",
+      "summary_en": "The colonial town of Coro was founded in what is now northwestern Venezuela; its earthen architecture and historic layout survive.",
+      "location": [
+        -69.674,
+        11.404
+      ],
+      "place_ru": "Коро",
+      "place_en": "Coro",
+      "source_url": "https://whc.unesco.org/en/list/658/"
+    },
+    {
+      "id": "sv_ciudad_vieja_1528",
+      "start": 1528,
+      "end": 1528,
+      "countries": [
+        "SV"
+      ],
+      "kind": "event",
+      "title_ru": "Сан-Сальвадор в Сьюдад-Вьехе",
+      "title_en": "San Salvador at Ciudad Vieja",
+      "summary_ru": "Во время испанского завоевания здесь был основан Сан-Сальвадор. Поселение оставили через 17 лет; остатки площади и зданий сохранились как археологический памятник.",
+      "summary_en": "During the Spanish conquest, San Salvador was established here. The settlement was abandoned 17 years later, leaving a plaza and building remains as an archaeological site.",
+      "location": [
+        -89.033,
+        13.867
+      ],
+      "place_ru": "Сьюдад-Вьеха",
+      "place_en": "Ciudad Vieja",
+      "source_url": "https://whc.unesco.org/en/tentativelists/209/"
     },
     {
       "id": "pe_cajamarca_1532",
@@ -410,6 +550,26 @@
       "source_url": "https://en.natmus.dk/historical-knowledge/denmark/renaissance-1536-1660/"
     },
     {
+      "id": "hn_lempira_1537",
+      "start": 1537,
+      "end": 1538,
+      "countries": [
+        "HN"
+      ],
+      "kind": "war",
+      "title_ru": "Сопротивление Лемпиры",
+      "title_en": "Lempira’s resistance",
+      "summary_ru": "Лидер ленка Лемпира возглавил сопротивление испанскому завоеванию в районе Серкина. Движение распространилось по западу и центру нынешнего Гондураса.",
+      "summary_en": "Lenca leader Lempira led resistance to the Spanish conquest in the Cerquín region. The movement spread across western and central present-day Honduras.",
+      "location": [
+        -88.4,
+        14.17
+      ],
+      "place_ru": "Район Серкина, Лемпира",
+      "place_en": "Cerquín area, Lempira",
+      "source_url": "https://dev.secapph.gob.hn/wp-content/uploads/2025/10/GOBERNZAS-HEKTOR-web_compressed.pdf"
+    },
+    {
       "id": "co_bogota_1538",
       "start": 1538,
       "end": 1538,
@@ -506,6 +666,26 @@
       "source_url": "https://whc.unesco.org/archive/advisory_body_evaluation/451.pdf"
     },
     {
+      "id": "md-soroca-letter-1543",
+      "start": 1543,
+      "end": 1543,
+      "countries": [
+        "MD"
+      ],
+      "kind": "event",
+      "title_ru": "Петру Рареш ищет мастеров для Сорокской крепости",
+      "title_en": "Petru Rareș seeks builders for Soroca Fortress",
+      "summary_ru": "23 апреля молдавский господарь Петру Рареш обратился к магистрату Бистрицы за мастерами для работ на крепости у Днестра. Письмо сохранило раннее свидетельство об укреплении Сорок.",
+      "summary_en": "On 23 April the Moldavian ruler Petru Rareș asked the magistrates of Bistrița for craftsmen to work on the fortress by the Dniester. The letter preserves an early record of the work at Soroca.",
+      "location": [
+        28.3018,
+        48.1619
+      ],
+      "place_ru": "Сорокская крепость",
+      "place_en": "Soroca Fortress",
+      "source_url": "https://www.e.primsoroca.md/pagini-0-10-0.html"
+    },
+    {
       "id": "cocoliztli_mexico_1545",
       "start": 1545,
       "end": 1550,
@@ -587,6 +767,26 @@
       "place_en": "Istanbul"
     },
     {
+      "id": "zw_khami_torwa_1550",
+      "start": 1550,
+      "end": 1600,
+      "countries": [
+        "ZW"
+      ],
+      "kind": "event",
+      "title_ru": "Развитие столицы Торва в Кхами",
+      "title_en": "Khami develops as the Torwa capital",
+      "summary_ru": "После запустения Великого Зимбабве в середине XVI века развивался Кхами — столица династии Торва. Находки европейских и китайских изделий свидетельствуют о дальних торговых связях.",
+      "summary_en": "After Great Zimbabwe was abandoned in the mid-16th century, Khami developed as the capital of the Torwa dynasty. European and Chinese finds testify to long-distance trade.",
+      "location": [
+        28.37,
+        -20.159
+      ],
+      "place_ru": "Кхами",
+      "place_en": "Khami",
+      "source_url": "https://whc.unesco.org/en/list/365/"
+    },
+    {
       "id": "lima_1551",
       "start": 1551,
       "end": 1551,
@@ -645,6 +845,26 @@
       "place_ru": "Ташкент",
       "place_en": "Tashkent",
       "source_url": "https://uzbekistan.travel/en/o/kukeldash-madrasah/"
+    },
+    {
+      "id": "al-valesh-onufri-1554",
+      "start": 1554,
+      "end": 1554,
+      "countries": [
+        "AL"
+      ],
+      "kind": "culture",
+      "title_ru": "Онуфрий расписывает церковь в Валёше",
+      "title_en": "Onufri paints the church at Valësh",
+      "summary_ru": "В церкви Святой Параскевы сохранилась датированная надпись, связывающая росписи с мастером Онуфрием. Он называет себя священником и живописцем.",
+      "summary_en": "A dated inscription in the Church of Saint Paraskevi links the paintings to Onufri. He identifies himself as a priest and painter.",
+      "location": [
+        20.1863,
+        41.0006
+      ],
+      "place_ru": "Церковь Святой Параскевы, Валёш",
+      "place_en": "Church of Saint Paraskevi, Valësh",
+      "source_url": "https://adsh.al/s/adsh/item/25959"
     },
     {
       "id": "skopje_quake_1555",
@@ -728,6 +948,26 @@
       "place_en": "Macau"
     },
     {
+      "id": "er_massawa_ottoman_1557",
+      "start": 1557,
+      "end": 1557,
+      "countries": [
+        "ER"
+      ],
+      "kind": "war",
+      "title_ru": "Османское завоевание Массауа",
+      "title_en": "Ottoman capture of Massawa",
+      "summary_ru": "Османские силы захватили порт Массауа на Красном море. Город стал округом османской провинции Хабеш.",
+      "summary_en": "Ottoman forces captured the Red Sea port of Massawa. The city became a district of the Ottoman province of Habesh.",
+      "location": [
+        39.4745,
+        15.6092
+      ],
+      "place_ru": "Массауа",
+      "place_en": "Massawa",
+      "source_url": "https://whc.unesco.org/document/167414"
+    },
+    {
       "id": "mozambique_sebastiao_1558",
       "start": 1558,
       "end": 1620,
@@ -800,6 +1040,26 @@
       "place_ru": "Ват Сиенгтхонг, Луангпхабанг",
       "place_en": "Wat Xieng Thong, Luang Prabang",
       "source_url": "https://media.unesco.org/sites/default/files/webform/mhm001/cambodia_arretemonumentshistoriques_1926_frorof.pdf"
+    },
+    {
+      "id": "sk-pressburg-coronations-1563",
+      "start": 1563,
+      "end": 1563,
+      "countries": [
+        "SK"
+      ],
+      "kind": "event",
+      "title_ru": "В Братиславе начинаются коронации венгерских монархов",
+      "title_en": "Bratislava becomes a coronation city of Hungary",
+      "summary_ru": "В 1563 году собор Святого Мартина впервые стал местом коронации монарха Венгерского королевства. Коронации проходили здесь до XIX века.",
+      "summary_en": "In 1563 St Martin’s Cathedral hosted its first coronation of a monarch of the Kingdom of Hungary. Coronations continued there into the nineteenth century.",
+      "location": [
+        17.1047,
+        48.1419
+      ],
+      "place_ru": "Собор Святого Мартина, Братислава",
+      "place_en": "St Martin’s Cathedral, Bratislava",
+      "source_url": "https://www.visitbratislava.com/highlights/coronation-city/"
     },
     {
       "id": "manila_galleon_1565",
@@ -942,6 +1202,26 @@
       "place_ru": "Санта-Исабель",
       "place_en": "Santa Isabel",
       "source_url": "https://solomons.gov.sb/wp-content/uploads/2022/07/FINAL-Volume-1.pdf"
+    },
+    {
+      "id": "tv_mendana_nui_1568",
+      "start": 1568,
+      "end": 1568,
+      "countries": [
+        "TV"
+      ],
+      "kind": "event",
+      "title_ru": "Экспедиция Менданьи проходит у Нуи",
+      "title_en": "Mendaña’s expedition passes Nui",
+      "summary_ru": "Испанская экспедиция Альваро де Менданьи увидела населённый атолл Нуи. Жители Тувалу задолго до этого освоили острова и океанские пути.",
+      "summary_en": "Álvaro de Mendaña’s Spanish expedition sighted inhabited Nui Atoll. Tuvaluans had settled the islands and navigated the ocean long before the voyage.",
+      "location": [
+        177.1559,
+        -7.2516
+      ],
+      "place_ru": "Атолл Нуи",
+      "place_en": "Nui Atoll",
+      "source_url": "https://blog.tepapa.govt.nz/2017/10/09/through-the-lens-daily-life-in-tuvalu-1886/"
     },
     {
       "id": "lt-lublin-1569",
@@ -1143,6 +1423,26 @@
       "source_url": "https://www.britannica.com/place/Tunisia"
     },
     {
+      "id": "cr-cartago-relocated-1575",
+      "start": 1575,
+      "end": 1575,
+      "countries": [
+        "CR"
+      ],
+      "kind": "event",
+      "title_ru": "Картаго переносится на нынешнее место",
+      "title_en": "Cartago moves to its present site",
+      "summary_ru": "Алонсо де Ангусиана де Гамбоа переселил жителей Картаго в северо-восточную часть долины Эль-Гуарко. На этом месте вырос современный город.",
+      "summary_en": "Alonso de Anguciana de Gamboa moved Cartago’s settlers to the northeastern part of the El Guarco Valley. The modern city grew on this site.",
+      "location": [
+        -83.92,
+        9.864
+      ],
+      "place_ru": "Картаго",
+      "place_en": "Cartago",
+      "source_url": "https://www.pgrweb.go.cr/DOCS/NORMAS/1/VIGENTE/RM/2010-2019/2010-2014/2012/120A7/EA85F.HTML"
+    },
+    {
       "id": "ao-luanda-1576",
       "start": 1576,
       "end": 1576,
@@ -1163,6 +1463,26 @@
       "source_url": "https://www.britannica.com/place/Luanda"
     },
     {
+      "id": "be-antwerp-spanish-fury-1576",
+      "start": 1576,
+      "end": 1576,
+      "countries": [
+        "BE"
+      ],
+      "kind": "war",
+      "title_ru": "Испанские войска грабят Антверпен",
+      "title_en": "Spanish troops sack Antwerp",
+      "summary_ru": "В ноябре испанские войска вошли в Антверпен. Гравюры Франса Хогенберга запечатлели артиллерийский обстрел города и бегство жителей.",
+      "summary_en": "Spanish troops entered Antwerp in November. Prints by Frans Hogenberg depict the bombardment of the city and residents fleeing.",
+      "location": [
+        4.3997,
+        51.2212
+      ],
+      "place_ru": "Исторический центр Антверпена",
+      "place_en": "Antwerp historic centre",
+      "source_url": "https://www.rijksmuseum.nl/en/collection/object/Spaanse-Furie-beschieting-van-de-stad-1576--be9188c9ed57fda31d67ea6385af1ec2"
+    },
+    {
       "id": "vilnius_1579",
       "start": 1579,
       "end": 1579,
@@ -1181,6 +1501,46 @@
       "summary_ru": "На основе иезуитской коллегии возник университет Великого княжества Литовского. Старый ансамбль его дворов до сих пор находится в центре Вильнюса.",
       "summary_en": "A Jesuit college became a university of the Grand Duchy of Lithuania. Its historic courtyards still occupy a site in central Vilnius.",
       "source_url": "https://www.vu.lt/en/university/about-us/history"
+    },
+    {
+      "id": "ua-ostroh-bible-1581",
+      "start": 1581,
+      "end": 1581,
+      "countries": [
+        "UA"
+      ],
+      "kind": "culture",
+      "title_ru": "Напечатана Острожская Библия",
+      "title_en": "The Ostroh Bible is printed",
+      "summary_ru": "В Остроге печатник Иван Фёдоров выпустил полное издание Библии на церковнославянском языке. Сохранившиеся экземпляры позволяют увидеть работу славянской типографии XVI века.",
+      "summary_en": "In Ostroh, the printer Ivan Fedorov produced a complete printed Bible in Church Slavonic. Surviving copies show the work of a sixteenth-century Slavic press.",
+      "location": [
+        26.5177,
+        50.3273
+      ],
+      "place_ru": "Острог",
+      "place_en": "Ostroh",
+      "source_url": "https://blogs.loc.gov/international-collections/2024/09/the-ostroh-bible-at-the-library-of-congress/"
+    },
+    {
+      "id": "by-nesvizh-radziwill-1583",
+      "start": 1583,
+      "end": 1583,
+      "countries": [
+        "BY"
+      ],
+      "kind": "culture",
+      "title_ru": "Радзивиллы начинают создавать ансамбль в Несвиже",
+      "title_en": "The Radziwiłł family begins building its Nesvizh ensemble",
+      "summary_ru": "С 1583 года Радзивиллы формировали резиденцию, где замок, храм и окружающий ландшафт стали единым ансамблем. По оценке ЮНЕСКО, это строительство повлияло на развитие архитектуры Центральной Европы.",
+      "summary_en": "From 1583 the Radziwiłł family developed a residence that brought together a castle, church and surrounding landscape. UNESCO identifies the ensemble as influential in Central European architecture.",
+      "location": [
+        26.6929,
+        53.2227
+      ],
+      "place_ru": "Несвижский замок",
+      "place_en": "Nesvizh Castle",
+      "source_url": "https://whc.unesco.org/en/list/1196/"
     },
     {
       "id": "holar_bible_1584",
@@ -1355,6 +1715,26 @@
       "source_url": "https://www.britannica.com/event/Imjin-War"
     },
     {
+      "id": "ie-trinity-college-1592",
+      "start": 1592,
+      "end": 1592,
+      "countries": [
+        "IE"
+      ],
+      "kind": "culture",
+      "title_ru": "В Дублине основан Тринити-колледж",
+      "title_en": "Trinity College Dublin is founded",
+      "summary_ru": "Елизавета I учредила колледж королевской хартией. Город выделил ему участок бывшего монастыря Всех Святых, где до сих пор находится исторический кампус.",
+      "summary_en": "Elizabeth I established the college by royal charter. Dublin gave it the former site of the Priory of All Hallows, which is still home to its historic campus.",
+      "location": [
+        -6.2546,
+        53.3439
+      ],
+      "place_ru": "Тринити-колледж, Дублин",
+      "place_en": "Trinity College, Dublin",
+      "source_url": "https://www.tcd.ie/about/history/"
+    },
+    {
       "id": "ke-fort-jesus-1593",
       "start": 1593,
       "end": 1596,
@@ -1393,6 +1773,26 @@
       "place_ru": "Хойан",
       "place_en": "Hoi An",
       "source_url": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/"
+    },
+    {
+      "id": "kh-longvek-fall-1594",
+      "start": 1594,
+      "end": 1594,
+      "countries": [
+        "KH"
+      ],
+      "kind": "war",
+      "title_ru": "Аюттхая захватывает Лонгвек",
+      "title_en": "Ayutthaya captures Longvek",
+      "summary_ru": "Войска Аюттхаи взяли камбоджийскую столицу Лонгвек в годы правления короля Саттхи. Историки сопоставляют камбоджийские хроники с тайскими, японскими и европейскими свидетельствами об этих событиях.",
+      "summary_en": "Ayutthaya’s forces seized the Cambodian capital of Longvek during the reign of King Sattha. Historians compare the Cambodian chronicles with Thai, Japanese and European evidence for the events.",
+      "location": [
+        104.749,
+        11.856
+      ],
+      "place_ru": "Лонгвек",
+      "place_en": "Longvek",
+      "source_url": "https://www.yosothor.org/uploads/images/Udaya/Udaya_pdf/Udaya-Yosothor/No-15-2020/ARTICLES/02-02_Nhim_Sotheavin_Udaya15_2021.pdf"
     },
     {
       "id": "st-amador-1595",
@@ -1563,6 +1963,46 @@
       "place_en": "San Marino"
     },
     {
+      "id": "ng_sukur_dur_1600",
+      "start": 1601,
+      "end": 1700,
+      "countries": [
+        "NG"
+      ],
+      "kind": "event",
+      "title_ru": "Династия Дур и железоделие в Сукуре",
+      "title_en": "The Dur dynasty and iron production at Sukur",
+      "summary_ru": "В XVII веке в Сукуре утвердилась династия вождей Дур. Сукур стал крупным центром производства железа для северо-востока современной Нигерии.",
+      "summary_en": "The Dur dynasty of chiefs was established at Sukur in the 17th century. Sukur became a major iron-producing centre supplying what is now northeastern Nigeria.",
+      "location": [
+        13.57,
+        10.74
+      ],
+      "place_ru": "Сукур",
+      "place_en": "Sukur",
+      "source_url": "https://whc.unesco.org/document/263"
+    },
+    {
+      "id": "sd_khandaq_funj_1600",
+      "start": 1601,
+      "end": 1700,
+      "countries": [
+        "SD"
+      ],
+      "kind": "event",
+      "title_ru": "Нильский порт Аль-Хандак",
+      "title_en": "Al Khandaq as a Nile port",
+      "summary_ru": "В период султаната Фундж Аль-Хандак был центром местного округа. С XVII века он служил важным нильским портом, связывавшим запад Судана с речной торговлей.",
+      "summary_en": "During the Funj period, Al Khandaq was the seat of a local district. From the 17th century it served as a Nile port connecting western Sudan with river trade.",
+      "location": [
+        30.565,
+        18.62
+      ],
+      "place_ru": "Аль-Хандак",
+      "place_en": "Al Khandaq",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6598"
+    },
+    {
       "id": "macau_mater_dei_1602",
       "start": 1602,
       "end": 1640,
@@ -1595,6 +2035,46 @@
       "summary_ru": "Сефевидские войска вытеснили португальцев и установили контроль над Бахрейном.",
       "summary_en": "Safavid forces expelled the Portuguese and established control over Bahrain.",
       "source_url": "https://culture.gov.bh/en/eservices/BahrainHistoryTimeline/"
+    },
+    {
+      "id": "ch-geneva-escalade-1602",
+      "start": 1602,
+      "end": 1602,
+      "countries": [
+        "CH"
+      ],
+      "kind": "war",
+      "title_ru": "Женева отбивает нападение Савойи",
+      "title_en": "Geneva repels the Savoyard attack",
+      "summary_ru": "В декабре войска герцога Савойского попытались овладеть Женевой, но город устоял. В память об этом в Женеве ежегодно отмечают праздник Эскалады.",
+      "summary_en": "The Duke of Savoy’s troops tried to seize Geneva in December, but the city held. Geneva marks the episode each year with the Escalade festival.",
+      "location": [
+        6.1481,
+        46.2015
+      ],
+      "place_ru": "Старый город Женевы",
+      "place_en": "Geneva Old Town",
+      "source_url": "https://www.geneve.com/en/see-do/attractions/the-old-town"
+    },
+    {
+      "id": "kp-kaesong-songgyungwan-1602",
+      "start": 1602,
+      "end": 1602,
+      "countries": [
+        "KP"
+      ],
+      "kind": "culture",
+      "title_ru": "В Кэсоне начинают восстанавливать Сонгюнгван",
+      "title_en": "Reconstruction of Kaesong’s Songgyungwan begins",
+      "summary_ru": "После пожара началась реконструкция Сонгюнгвана, исторического комплекса государственной школы. По оценке ИКОМОС, восстановительные работы заняли девять лет.",
+      "summary_en": "Work began to rebuild Songgyungwan, a historic state academy complex, after a fire. ICOMOS records that the rebuilding took nine years.",
+      "location": [
+        126.574,
+        37.991994
+      ],
+      "place_ru": "Кэсон, Сонгюнгван",
+      "place_en": "Koryo Songgyungwan, Kaesong",
+      "source_url": "https://whc.unesco.org/document/122862"
     },
     {
       "id": "edo_1603",
@@ -1784,6 +2264,26 @@
       ],
       "place_ru": "Сент-Джордж, Бермудские острова",
       "place_en": "St George, Bermuda"
+    },
+    {
+      "id": "ar_cordoba_studies_1613",
+      "start": 1613,
+      "end": 1613,
+      "countries": [
+        "AR"
+      ],
+      "kind": "culture",
+      "title_ru": "Начало высшего образования в Кордове",
+      "title_en": "Higher studies begin in Córdoba",
+      "summary_ru": "В иезуитском Колехио-Максимо началось высшее образование — начало истории Национального университета Кордовы. Право присуждать степени появилось позже.",
+      "summary_en": "Higher studies began at the Jesuit Colegio Máximo, marking the origins of the National University of Córdoba. The authority to award degrees came later.",
+      "location": [
+        -64.189,
+        -31.418
+      ],
+      "place_ru": "Иезуитский квартал Кордовы",
+      "place_en": "Jesuit Block, Córdoba",
+      "source_url": "https://www.unc.edu.ar/sobre-la-unc/cronolog%C3%ADa-de-la-gesta-estudiantil"
     },
     {
       "id": "futuna_horn_1616",
@@ -2156,6 +2656,26 @@
       "source_url": "https://www.martinique.org/en/towns/saint-pierre"
     },
     {
+      "id": "gp_french_settlement_1635",
+      "start": 1635,
+      "end": 1635,
+      "countries": [
+        "GP"
+      ],
+      "kind": "event",
+      "title_ru": "Французская колонизация Гваделупы",
+      "title_en": "French colonisation of Guadeloupe",
+      "summary_ru": "В июне отряды Шарля Лиенара де Л’Олива и Жана дю Плесси высадились на севере острова Бас-Тер. С этой высадки началась французская колонизация Гваделупы, где уже жили калинаго.",
+      "summary_en": "In June, groups led by Charles Liénard de l’Olive and Jean du Plessis landed in northern Basse-Terre. The landing began French colonisation of Guadeloupe, already inhabited by the Kalinago.",
+      "location": [
+        -61.7439,
+        16.362
+      ],
+      "place_ru": "Мыс Алегр, Сент-Роз",
+      "place_en": "Pointe Allègre, Sainte-Rose",
+      "source_url": "https://www.villesainterose.fr/ville/histoire-de-sainte-rose/article/historique"
+    },
+    {
       "id": "gondar_1636",
       "start": 1636,
       "end": 1636,
@@ -2174,6 +2694,26 @@
       ],
       "place_ru": "Гондэр",
       "place_en": "Gondar"
+    },
+    {
+      "id": "aw_dutch_occupation_1636",
+      "start": 1636,
+      "end": 1636,
+      "countries": [
+        "AW"
+      ],
+      "kind": "event",
+      "title_ru": "Нидерланды занимают Арубу",
+      "title_en": "Dutch occupation of Aruba",
+      "summary_ru": "Нидерланды заняли Арубу во время войны с Испанией. Остров имел долгую историю коренных жителей какетио; испанское господство уже привело к их принудительному переселению.",
+      "summary_en": "The Dutch occupied Aruba during their war with Spain. The island had a long Caquetío Indigenous history; Spanish rule had already led to forced removal of many islanders.",
+      "location": [
+        -69.98,
+        12.52
+      ],
+      "place_ru": "Аруба",
+      "place_en": "Aruba",
+      "source_url": "https://www.visitaruba.com/things-to-do/museums/the-archaeological-museum-of-aruba/"
     },
     {
       "id": "patan_1637",
@@ -2367,6 +2907,26 @@
       "source_url": "https://teara.govt.nz/en/biographies/1t17/tasman-abel-janszoon"
     },
     {
+      "id": "fj_tasman_1643",
+      "start": 1643,
+      "end": 1643,
+      "countries": [
+        "FJ"
+      ],
+      "kind": "event",
+      "title_ru": "Тасман замечает северные острова Фиджи",
+      "title_en": "Tasman sights northern Fiji",
+      "summary_ru": "Экспедиция Абеля Тасмана прошла у северных островов Фиджи. На судовой карте Исаак Гилсеманс изобразил часть Вануа-Леву под названием островов принца Вильгельма.",
+      "summary_en": "Abel Tasman’s expedition sailed past islands in northern Fiji. On a chart made during the voyage, Isaac Gilsemans depicted parts of Vanua Levu as Prince William’s Islands.",
+      "location": [
+        179.95,
+        -16.72
+      ],
+      "place_ru": "Район Вануа-Леву, север Фиджи",
+      "place_en": "Vanua Levu area, northern Fiji",
+      "source_url": "https://www.atlasofmutualheritage.nl/page/10739/map-of-parts-of-the-tonga-archilelago-and-the-fiji-archipelago"
+    },
+    {
       "id": "qing_1644",
       "start": 1644,
       "end": 1644,
@@ -2525,6 +3085,26 @@
       "source_url": "https://www.aahsanguilla.com/uploads/7/3/7/1/7371196/history_and_evolution_of_the_court_system_in_anguilla4_2.pdf"
     },
     {
+      "id": "bj_abomey_houegbadja_1650",
+      "start": 1650,
+      "end": 1680,
+      "countries": [
+        "BJ"
+      ],
+      "kind": "culture",
+      "title_ru": "Основание дворцов Абомея",
+      "title_en": "Foundation of the royal palaces of Abomey",
+      "summary_ru": "Царь Хуэгбаджа основал дворцовый комплекс Абомея в период своего правления. Позднее он стал важным центром власти королевства Дагомея.",
+      "summary_en": "King Houegbadja founded the Abomey palace complex during his reign. It later became an important centre of power in the Kingdom of Dahomey.",
+      "location": [
+        1.992,
+        7.188
+      ],
+      "place_ru": "Королевские дворцы Абомея",
+      "place_en": "Royal Palaces of Abomey",
+      "source_url": "https://whc.unesco.org/document/200837"
+    },
+    {
       "id": "gm-kunta-1651",
       "start": 1651,
       "end": 1651,
@@ -2563,6 +3143,26 @@
       "place_ru": "Замок Елизаветы, Джерси",
       "place_en": "Elizabeth Castle, Jersey",
       "source_url": "https://www.gov.je/SiteCollectionDocuments/Government%20and%20administration/R%20ValuingHeritageofC.I%2020080801%20KCA.pdf"
+    },
+    {
+      "id": "za_cape_station_1652",
+      "start": 1652,
+      "end": 1652,
+      "countries": [
+        "ZA"
+      ],
+      "kind": "event",
+      "title_ru": "Голландская станция в Столовой бухте",
+      "title_en": "Dutch station at Table Bay",
+      "summary_ru": "Ян ван Рибек прибыл в Столовую бухту, чтобы основать станцию снабжения судов Голландской Ост-Индской компании. Колониальное поселение расширилось на земли местных общин кхойкхой.",
+      "summary_en": "Jan van Riebeeck arrived at Table Bay to establish a Dutch East India Company supply station. The colonial settlement expanded onto the land of local Khoikhoi communities.",
+      "location": [
+        18.425,
+        -33.92
+      ],
+      "place_ru": "Столовая бухта, Кейптаун",
+      "place_en": "Table Bay, Cape Town",
+      "source_url": "https://sahistory.org.za/article/arrival-jan-van-riebeeck-cape-6-april-1652"
     },
     {
       "id": "gh-cape-coast-1653",
@@ -2643,6 +3243,26 @@
       "place_ru": "Таллин",
       "place_en": "Tallinn",
       "source_url": "https://ut.ee/en/content/history-university-tartu"
+    },
+    {
+      "id": "za_amersfoort_1658",
+      "start": 1658,
+      "end": 1658,
+      "countries": [
+        "ZA"
+      ],
+      "kind": "event",
+      "title_ru": "Прибытие корабля «Амерсфорт»",
+      "title_en": "Arrival of the Amersfoort",
+      "summary_ru": "В Столовую бухту прибыл корабль «Амерсфорт» со 174 порабощёнными людьми, захваченными с португальского судна. Это была первая крупная партия порабощённых людей в колонии, хотя отдельные люди уже находились там в рабстве.",
+      "summary_en": "The Amersfoort arrived in Table Bay carrying 174 enslaved people seized from a Portuguese ship. It was the colony’s first large shipment of enslaved people, though individuals were already held in slavery there.",
+      "location": [
+        18.431,
+        -33.908
+      ],
+      "place_ru": "Столовая бухта",
+      "place_en": "Table Bay",
+      "source_url": "https://sahistory.org.za/article/first-slaves-cape"
     },
     {
       "id": "saintlouis_1659",
@@ -2869,6 +3489,26 @@
       "source_url": "https://www.nps.gov/articles/000/assan-through-the-ages.htm"
     },
     {
+      "id": "tc_salt_1670s",
+      "start": 1670,
+      "end": 1679,
+      "countries": [
+        "TC"
+      ],
+      "kind": "event",
+      "title_ru": "Сбор соли на Теркс",
+      "title_en": "Salt gathering in the Turks Islands",
+      "summary_ru": "К 1670-м годам жители Бермуд собирали соль в природных соляных водоёмах островов Теркс. Позднее в этой отрасли использовался труд порабощённых людей.",
+      "summary_en": "By the 1670s Bermudian settlers were collecting salt from naturally occurring salinas in the Turks Islands. The industry later relied in part on enslaved labour.",
+      "location": [
+        -71.14,
+        21.47
+      ],
+      "place_ru": "Гранд-Терк",
+      "place_en": "Grand Turk",
+      "source_url": "https://www.tcmuseum.org/culture-history/slavery/bermudans-the-salt-industry/"
+    },
+    {
       "id": "ma-meknes-1672",
       "start": 1672,
       "end": 1672,
@@ -2943,6 +3583,46 @@
       "source_url": "https://gov.gs/south-georgia-mapping-stamps/"
     },
     {
+      "id": "bf_loropeni_gan_1700",
+      "start": 1675,
+      "end": 1700,
+      "countries": [
+        "BF"
+      ],
+      "kind": "event",
+      "title_ru": "Ган вновь заселяют укрепления Лоропени",
+      "title_en": "Gan communities reuse the Loropéni fortifications",
+      "summary_ru": "С конца XVII века народ ган вновь использовал более ранние каменные укрепления Лоропени. История их первоначального строительства остаётся предметом исследований.",
+      "summary_en": "From the late 17th century, Gan communities reused the older stone fortifications at Loropéni. The history of their original construction remains a subject of research.",
+      "location": [
+        -3.582,
+        10.252
+      ],
+      "place_ru": "Лоропени",
+      "place_en": "Loropéni",
+      "source_url": "https://whc.unesco.org/document/152096"
+    },
+    {
+      "id": "km_domoni_palaces_1700",
+      "start": 1675,
+      "end": 1800,
+      "countries": [
+        "KM"
+      ],
+      "kind": "culture",
+      "title_ru": "Дворцы исторического Домони",
+      "title_en": "Palaces of historic Domoni",
+      "summary_ru": "Многие дворцы Домони на острове Анжуан относятся к периоду с конца XVII по XVIII век. Они свидетельствуют об истории города и коморских султанатов.",
+      "summary_en": "Many palaces in Domoni on Anjouan date from the late 17th through the 18th century. They testify to the history of the town and the Comorian sultanates.",
+      "location": [
+        44.531,
+        -12.257
+      ],
+      "place_ru": "Домони, Анжуан",
+      "place_en": "Domoni, Anjouan",
+      "source_url": "https://whc.unesco.org/document/226090"
+    },
+    {
       "id": "assan_map_1676",
       "start": 1676,
       "end": 1676,
@@ -3001,6 +3681,26 @@
       "place_ru": "Горе",
       "place_en": "Gorée",
       "source_url": "https://whc.unesco.org/en/list/26/"
+    },
+    {
+      "id": "bd-lalbagh-fort-1678",
+      "start": 1678,
+      "end": 1678,
+      "countries": [
+        "BD"
+      ],
+      "kind": "event",
+      "title_ru": "В Дакке начинают строить форт Лалбагх",
+      "title_en": "Work begins on Lalbagh Fort in Dhaka",
+      "summary_ru": "Могольский принц Мухаммад Азам, сын Аурангзеба, начал строить дворцовую крепость в бытность наместником Бенгалии. Комплекс у реки Буриганга остался незавершённым.",
+      "summary_en": "The Mughal prince Muhammad Azam, son of Aurangzeb, began the palace fort while serving as viceroy of Bengal. The complex beside the Buriganga River was left unfinished.",
+      "location": [
+        90.3881,
+        23.719
+      ],
+      "place_ru": "Форт Лалбагх, Дакка",
+      "place_en": "Lalbagh Fort, Dhaka",
+      "source_url": "https://whc.unesco.org/en/tentativelists/6675/"
     },
     {
       "id": "plague_vienna_1679",
@@ -3309,6 +4009,26 @@
       "source_url": "https://fuerstenhaus.li/en/princely-house/the-history-of-the-princely-house/"
     },
     {
+      "id": "tt_arena_uprising_1699",
+      "start": 1699,
+      "end": 1699,
+      "countries": [
+        "TT"
+      ],
+      "kind": "war",
+      "title_ru": "Восстание в миссии Арена",
+      "title_en": "Uprising at the Arena mission",
+      "summary_ru": "Коренные жители миссии Арена восстали против принудительного труда в системе энкомьенды. Во время восстания погибли испанский губернатор и его сопровождающие.",
+      "summary_en": "Indigenous people at the Arena mission rebelled against forced labour under the encomienda system. The Spanish governor and his entourage were killed during the uprising.",
+      "location": [
+        -61.27,
+        10.55
+      ],
+      "place_ru": "Район Арена на Тринидаде",
+      "place_en": "Arena area, Trinidad",
+      "source_url": "https://nationaltrust.tt/about-us/tt-history-timeline/"
+    },
+    {
       "id": "great_northern_war",
       "start": 1700,
       "end": 1721,
@@ -3326,6 +4046,26 @@
       "source_url": "https://www.britannica.com/event/Great-Northern-War"
     },
     {
+      "id": "pg-dampier-new-britain-1700",
+      "start": 1700,
+      "end": 1700,
+      "countries": [
+        "PG"
+      ],
+      "kind": "exploration",
+      "title_ru": "Экспедиция Дампира наносит Новую Британию на карту",
+      "title_en": "Dampier’s expedition charts New Britain",
+      "summary_ru": "Команда английского корабля «Робак» прошла у западной оконечности острова и установила, что он отделён от Новой Гвинеи. Дампир назвал остров Новой Британией.",
+      "summary_en": "The crew of the English ship Roebuck sailed past the island’s western end and established that it was separate from New Guinea. Dampier gave the island the name New Britain.",
+      "location": [
+        148.05,
+        -5.63
+      ],
+      "place_ru": "Пролив Дампира, район Новой Британии",
+      "place_en": "Dampier Strait, New Britain area",
+      "source_url": "https://adb.anu.edu.au/biography/dampier-william-1951"
+    },
+    {
       "id": "asante_1701",
       "start": 1701,
       "end": 1701,
@@ -3338,6 +4078,26 @@
       "summary_ru": "По преданию асанте, Золотой трон явился Осеи Туту как символ законности его власти.",
       "summary_en": "According to Asante tradition, the Golden Stool appeared before Osei Tutu as a symbol legitimising his rule.",
       "source_url": "https://artistproject.metmuseum.org/toah/ht/09/afg.html"
+    },
+    {
+      "id": "mu_le_morne_refuge_1700",
+      "start": 1701,
+      "end": 1800,
+      "countries": [
+        "MU"
+      ],
+      "kind": "event",
+      "title_ru": "Убежище беглых рабов на Ле-Морне",
+      "title_en": "Le Morne shelters people fleeing slavery",
+      "summary_ru": "В XVIII веке беглые рабы находили убежище на горе Ле-Морн, устраивая небольшие поселения в пещерах и на её вершине.",
+      "summary_en": "In the 18th century, people fleeing slavery found shelter on Le Morne mountain, forming small settlements in caves and on its summit.",
+      "location": [
+        57.323,
+        -20.451
+      ],
+      "place_ru": "Ле-Морн",
+      "place_en": "Le Morne",
+      "source_url": "https://whc.unesco.org/en/list/1259/"
     },
     {
       "id": "valle_1702",
@@ -3403,6 +4163,26 @@
       "place_en": "Gibraltar"
     },
     {
+      "id": "py_trinidad_mission_1706",
+      "start": 1706,
+      "end": 1706,
+      "countries": [
+        "PY"
+      ],
+      "kind": "culture",
+      "title_ru": "Основание миссии Тринидад",
+      "title_en": "Founding of the Trinidad mission",
+      "summary_ru": "Иезуиты основали поселение-миссию Ла-Сантисима-Тринидад-де-Парана среди гуарани. Его здания соединяли местные и христианские художественные традиции.",
+      "summary_en": "Jesuits established La Santísima Trinidad de Paraná as a mission settlement among the Guaraní. Its buildings combined Indigenous and Christian artistic traditions.",
+      "location": [
+        -55.7,
+        -27.132
+      ],
+      "place_ru": "Ла-Сантисима-Тринидад-де-Парана",
+      "place_en": "La Santísima Trinidad de Paraná",
+      "source_url": "https://whc.unesco.org/archive/advisory_body_evaluation/648.pdf"
+    },
+    {
       "id": "great_britain_1707",
       "start": 1707,
       "end": 1707,
@@ -3455,6 +4235,26 @@
       "place_ru": "Вадуц",
       "place_en": "Vaduz",
       "source_url": "https://fuerstenhaus.li/en/princely-house/the-history-of-the-princely-house/"
+    },
+    {
+      "id": "rs-belgrade-1717",
+      "start": 1717,
+      "end": 1717,
+      "countries": [
+        "RS"
+      ],
+      "kind": "war",
+      "title_ru": "Войска Евгения Савойского берут Белград",
+      "title_en": "Eugene of Savoy’s forces take Belgrade",
+      "summary_ru": "Австрийские войска под командованием Евгения Савойского взяли османский Белград. Город оставался под австрийским управлением до 1739 года.",
+      "summary_en": "Austrian troops under Eugene of Savoy captured Ottoman Belgrade. The city remained under Austrian rule until 1739.",
+      "location": [
+        20.4507,
+        44.8231
+      ],
+      "place_ru": "Белградская крепость",
+      "place_en": "Belgrade Fortress",
+      "source_url": "https://www.beograd.rs/en/discover-belgrade/a2014/History.html"
     },
     {
       "id": "coral_bay_1718",
@@ -3618,6 +4418,26 @@
       "place_en": "Rapa Nui"
     },
     {
+      "id": "az-baku-surrender-1723",
+      "start": 1723,
+      "end": 1723,
+      "countries": [
+        "AZ"
+      ],
+      "kind": "war",
+      "title_ru": "Баку сдаётся русским войскам",
+      "title_en": "Baku surrenders to Russian forces",
+      "summary_ru": "В июле отряд генерала Михаила Матюшкина подошёл к Баку с моря. После нескольких дней обстрела и боёв город капитулировал.",
+      "summary_en": "In July, General Mikhail Matyushkin’s force approached Baku by sea. The city surrendered after several days of bombardment and fighting.",
+      "location": [
+        49.8355,
+        40.3665
+      ],
+      "place_ru": "Старый город Баку",
+      "place_en": "Baku Old City",
+      "source_url": "https://bakucity.preslib.az/en/page/Kx9V6OHGwk"
+    },
+    {
       "id": "antigua_dockyard_1725",
       "start": 1725,
       "end": 1725,
@@ -3716,6 +4536,26 @@
       "place_ru": "Театр Маноэль, Валлетта",
       "place_en": "Manoel Theatre, Valletta",
       "source_url": "https://teatrumanoel.mt/about-us/"
+    },
+    {
+      "id": "mu_port_louis_1732",
+      "start": 1732,
+      "end": 1732,
+      "countries": [
+        "MU"
+      ],
+      "kind": "event",
+      "title_ru": "Начало строительства Порт-Луи",
+      "title_en": "Construction of Port Louis begins",
+      "summary_ru": "Французские поселенцы начали строить порт в защищённой бухте Тру-Фанфарон. Для работы туда привезли ремесленников и моряков из Индии и Западной Африки.",
+      "summary_en": "French settlers began building a port in the sheltered bay of Trou Fanfaron. Artisans and sailors from India and West Africa were brought in to work there.",
+      "location": [
+        57.505,
+        -20.157
+      ],
+      "place_ru": "Тру-Фанфарон, Порт-Луи",
+      "place_en": "Trou Fanfaron, Port Louis",
+      "source_url": "https://whc.unesco.org/document/117523"
     },
     {
       "id": "akwamu_rebellion_1733",
@@ -3852,6 +4692,26 @@
       "place_ru": "Сент-Хелиер",
       "place_en": "St Helier",
       "source_url": "https://www.gov.je/leisure/library/learningresearch/pages/historygenealogy.aspx"
+    },
+    {
+      "id": "sa-diriyah-1744",
+      "start": 1744,
+      "end": 1744,
+      "countries": [
+        "SA"
+      ],
+      "kind": "event",
+      "title_ru": "Мухаммад ибн Абд аль-Ваххаб прибывает в Эд-Диръию",
+      "title_en": "Muhammad ibn Abd al-Wahhab arrives in Diriyah",
+      "summary_ru": "После изгнания из Эль-Уяйны религиозный реформатор поселился в Эд-Диръии под покровительством Мухаммада ибн Сауда. Город стал центром распространения его учения.",
+      "summary_en": "After being expelled from al-Uyaynah, the religious reformer settled in Diriyah under the protection of Muhammad ibn Saud. The town became a centre from which his teachings spread.",
+      "location": [
+        46.5732,
+        24.7342
+      ],
+      "place_ru": "Эд-Диръия",
+      "place_en": "Diriyah",
+      "source_url": "https://whc.unesco.org/document/168964"
     },
     {
       "id": "af_durrani_1747",
@@ -4303,6 +5163,26 @@
       "source_url": "https://saintlucianationaltrust.com/trust-sites/morne-fortune/"
     },
     {
+      "id": "ms_planned_revolt_1768",
+      "start": 1768,
+      "end": 1768,
+      "countries": [
+        "MS"
+      ],
+      "kind": "event",
+      "title_ru": "Заговор порабощённых людей на Монтсеррате",
+      "title_en": "Enslaved people plan an uprising in Montserrat",
+      "summary_ru": "Порабощённые жители Монтсеррата и их свободные сторонники наметили восстание против хозяев плантаций на 17 марта. На острове его вспоминают в День святого Патрика.",
+      "summary_en": "Enslaved people and free Montserratians planned an uprising against plantation owners for 17 March. Its memory is now associated with St Patrick’s Day on the island.",
+      "location": [
+        -62.2,
+        16.75
+      ],
+      "place_ru": "Монтсеррат, остров",
+      "place_en": "Montserrat island",
+      "source_url": "https://sites.brown.edu/archaeology/fieldwork/montserrat/montserrats-archaeological-resources/"
+    },
+    {
       "id": "pf_venus_transit_1769",
       "start": 1769,
       "end": 1769,
@@ -4377,6 +5257,26 @@
       "place_ru": "Остров Сент-Анн",
       "place_en": "Sainte Anne Island",
       "source_url": "https://seychellesnationalmuseums.org/special-events/250-years-anniversary/"
+    },
+    {
+      "id": "am-etchmiadzin-press-1771",
+      "start": 1771,
+      "end": 1771,
+      "countries": [
+        "AM"
+      ],
+      "kind": "culture",
+      "title_ru": "В Эчмиадзине открывается типография",
+      "title_en": "A printing house opens in Etchmiadzin",
+      "summary_ru": "Католикос Симеон Ереванци учредил типографию при Эчмиадзине. Средства на её создание предоставил армянский купец Григор Ходжаджанян, живший в Индии.",
+      "summary_en": "Catholicos Simeon of Yerevan established a printing house at Etchmiadzin. It was funded by Grigor Khojajanyan, an Armenian merchant living in India.",
+      "location": [
+        44.2915,
+        40.1612
+      ],
+      "place_ru": "Эчмиадзин, Вагаршапат",
+      "place_en": "Holy Etchmiadzin, Vagharshapat",
+      "source_url": "https://www.armenianchurch.org/en/Premices-of-the-Mother-See/printing-house"
     },
     {
       "id": "boston_tea_1773",
@@ -4870,6 +5770,26 @@
       "source_url": "https://whc.unesco.org/uploads/nominations/950.pdf"
     },
     {
+      "id": "as_aasu_clash_1787",
+      "start": 1787,
+      "end": 1787,
+      "countries": [
+        "AS"
+      ],
+      "kind": "war",
+      "title_ru": "Столкновение у Аасу",
+      "title_en": "Clash at Aʻasu",
+      "summary_ru": "На берегу Тутуилы произошло столкновение самоанцев с французской экспедицией Лаперуза. Погибли капитан Флёрио де Лангль и другие участники экспедиции.",
+      "summary_en": "Samoans and members of the French La Pérouse expedition clashed on the shore of Tutuila. Captain Fleuriot de Langle and other expedition members were killed.",
+      "location": [
+        -170.7583,
+        -14.293
+      ],
+      "place_ru": "Аасу, Тутуила",
+      "place_en": "Aʻasu, Tutuila",
+      "source_url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/72001444_text"
+    },
+    {
       "id": "australian_first_fleet",
       "start": 1788,
       "end": 1788,
@@ -4932,6 +5852,46 @@
       "source_url": "https://www.watpho.org/en/history"
     },
     {
+      "id": "ki_gilbert_marshall_1788",
+      "start": 1788,
+      "end": 1788,
+      "countries": [
+        "KI"
+      ],
+      "kind": "event",
+      "title_ru": "Корабли Гилберта и Маршалла проходят через острова",
+      "title_en": "Gilbert and Marshall sail through the islands",
+      "summary_ru": "Капитаны Томас Гилберт и Джон Маршалл прошли через острова, позднее названные островами Гилберта. И-кирибати уже имели собственные общины, мореходные традиции и системы управления.",
+      "summary_en": "Captains Thomas Gilbert and John Marshall sailed through the islands later named the Gilbert Islands. I-Kiribati already had their own communities, navigation traditions and systems of governance.",
+      "location": [
+        173.0,
+        1.4
+      ],
+      "place_ru": "Острова Гилберта, район маршрута",
+      "place_en": "Gilbert Islands, route area",
+      "source_url": "https://kiribati.gov.ki/know-kiribati/history"
+    },
+    {
+      "id": "mh_gilbert_mili_1788",
+      "start": 1788,
+      "end": 1788,
+      "countries": [
+        "MH"
+      ],
+      "kind": "event",
+      "title_ru": "Корабль Гилберта у атолла Мили",
+      "title_en": "Gilbert’s ship at Mili Atoll",
+      "summary_ru": "В реестре судов для атолла Мили за 25 июня отмечен британский транспорт «Шарлотта» под командованием Томаса Гилберта. Атолл был частью давно заселённого Маршалльского архипелага.",
+      "summary_en": "The ship register for Mili Atoll records the British transport Charlotte, commanded by Thomas Gilbert, on 25 June. The atoll was part of the long-inhabited Marshall Islands.",
+      "location": [
+        171.73,
+        6.08
+      ],
+      "place_ru": "Атолл Мили",
+      "place_en": "Mili Atoll",
+      "source_url": "https://marshall.csu.edu.au/Marshalls/html/Shiplist/Mili.html"
+    },
+    {
       "id": "french_revolution",
       "start": 1789,
       "end": 1799,
@@ -4984,6 +5944,26 @@
       ],
       "place_ru": "Залив Баунти",
       "place_en": "Bounty Bay"
+    },
+    {
+      "id": "vg_uprising_1790",
+      "start": 1790,
+      "end": 1790,
+      "countries": [
+        "VG"
+      ],
+      "kind": "event",
+      "title_ru": "Восстание на Тортоле",
+      "title_en": "Uprising on Tortola",
+      "summary_ru": "По данным правительства Британских Виргинских островов, восстание порабощённых людей сосредоточилось на владениях Исаака Пикеринга. Его вызвал слух о том, что свободу скрывают от порабощённых.",
+      "summary_en": "According to the British Virgin Islands government, an uprising of enslaved people centred on Isaac Pickering’s estates. It was sparked by a rumour that freedom was being withheld from them.",
+      "location": [
+        -64.62,
+        18.42
+      ],
+      "place_ru": "Тортола, остров",
+      "place_en": "Tortola island",
+      "source_url": "https://bvi.gov.vg/sites/default/files/final_draft_-_virgin_islands_culture_heritage_policy_strategy_-_14_feb_2023_1.pdf"
     },
     {
       "id": "haitian_revolution",
@@ -5043,6 +6023,26 @@
       "source_url": "https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone"
     },
     {
+      "id": "km-mutsamudu-capital-1792",
+      "start": 1792,
+      "end": 1792,
+      "countries": [
+        "KM"
+      ],
+      "kind": "event",
+      "title_ru": "Столица султаната Анжуан переносится в Муцамуду",
+      "title_en": "The Sultanate of Anjouan moves its capital to Mutsamudu",
+      "summary_ru": "Султан Анжуана перенёс свою резиденцию из Домони в порт Муцамуду. Каменный дворец Уджумбе сохранился в историческом центре города.",
+      "summary_en": "The sultan of Anjouan moved his residence from Domoni to the port of Mutsamudu. The Ujumbe stone palace survives in the historic centre.",
+      "location": [
+        44.3952,
+        -12.1667
+      ],
+      "place_ru": "Муцамуду, Анжуан",
+      "place_en": "Mutsamudu, Anjouan",
+      "source_url": "https://www.journal18.org/19-africa/the-ujumbe-of-mutsamudu-an-eighteenth-century-swahili-stone-house-in-the-comoros/"
+    },
+    {
       "id": "macartney_1793",
       "start": 1793,
       "end": 1793,
@@ -5082,6 +6082,26 @@
       "place_ru": "Филадельфия",
       "place_en": "Philadelphia",
       "source_url": "https://www.nps.gov/articles/000/independence-mayorscommittee.htm"
+    },
+    {
+      "id": "na_walvis_meermin_1793",
+      "start": 1793,
+      "end": 1793,
+      "countries": [
+        "NA"
+      ],
+      "kind": "event",
+      "title_ru": "Голландская заявка на Уолфиш-Бей",
+      "title_en": "Dutch claim to Walvis Bay",
+      "summary_ru": "Капитан судна «Меермин» объявил Уолфиш-Бей владением Нидерландов. Историк Мэрион Уоллес отмечает, что эта колониальная заявка не была подкреплена фактическим контролем.",
+      "summary_en": "The captain of the Meermin claimed Walvis Bay for the Dutch. Historian Marion Wallace notes that this colonial claim was not enforced.",
+      "location": [
+        14.489,
+        -22.952
+      ],
+      "place_ru": "Китовая бухта",
+      "place_en": "Walvis Bay",
+      "source_url": "https://sahistory.org.za/sites/default/files/archive-files3/marion_wallace_a_history_of_namibia_from_the_bebook4you.pdf"
     },
     {
       "id": "cayman_convoy_1794",
@@ -5199,6 +6219,26 @@
       "source_url": "https://saintlucianationaltrust.com/trust-sites/morne-fortune/"
     },
     {
+      "id": "me-krusi-battle-1796",
+      "start": 1796,
+      "end": 1796,
+      "countries": [
+        "ME"
+      ],
+      "kind": "war",
+      "title_ru": "Битва при Крусах",
+      "title_en": "Battle of Krusi",
+      "summary_ru": "У селения Круси черногорцы отразили второй за год османский поход. Возглавлявший османские войска Махмуд-паша Бушати погиб в этом сражении.",
+      "summary_en": "At the village of Krusi, Montenegrins defeated the second Ottoman campaign of the year. The Ottoman commander Mahmud Pasha Bushati died in the battle.",
+      "location": [
+        19.1525,
+        42.4333
+      ],
+      "place_ru": "Круси",
+      "place_en": "Krusi",
+      "source_url": "https://narodnimuzej.me/wp-content/uploads/2020/09/Istorijski-muzej-ENG.pdf"
+    },
+    {
       "id": "belize_caye_1798",
       "start": 1798,
       "end": 1798,
@@ -5217,6 +6257,26 @@
       ],
       "place_ru": "Сент-Джорджес-Кей",
       "place_en": "St George's Caye"
+    },
+    {
+      "id": "nr_fearn_1798",
+      "start": 1798,
+      "end": 1798,
+      "countries": [
+        "NR"
+      ],
+      "kind": "event",
+      "title_ru": "Джон Ферн замечает Науру",
+      "title_en": "John Fearn sights Nauru",
+      "summary_ru": "8 ноября капитан Джон Ферн записал в журнале торгового судна «Хантер», что увидел остров. В европейских записях за ним закрепилось название Плезант-Айленд.",
+      "summary_en": "On 8 November John Fearn noted the island in the log of the merchant ship Hunter. The name Pleasant Island came into use in European accounts.",
+      "location": [
+        166.93,
+        -0.53
+      ],
+      "place_ru": "Науру",
+      "place_en": "Nauru",
+      "source_url": "https://openresearch-repository.anu.edu.au/bitstream/1885/132630/1/JPH_Nauru.pdf"
     },
     {
       "id": "in_tipusultan_1799",
