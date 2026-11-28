@@ -36,6 +36,9 @@ class LandmarksBrowser extends StatefulWidget {
     required this.onCategory,
     required this.onSelect,
     required this.onClose,
+    this.countryName,
+    this.loading = false,
+    this.retry,
   });
 
   final List<dynamic> features;
@@ -44,6 +47,9 @@ class LandmarksBrowser extends StatefulWidget {
   final ValueChanged<String> onCategory;
   final ValueChanged<String> onSelect;
   final VoidCallback onClose;
+  final String Function(String)? countryName;
+  final bool loading;
+  final VoidCallback? retry;
 
   @override
   State<LandmarksBrowser> createState() => _LandmarksBrowserState();
@@ -53,6 +59,17 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
   String query = '';
   final search = TextEditingController();
   final results = ScrollController();
+  List<dynamic>? filteredPlaces;
+
+  @override
+  void didUpdateWidget(covariant LandmarksBrowser oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.features, widget.features) ||
+        oldWidget.category != widget.category ||
+        oldWidget.russian != widget.russian) {
+      filteredPlaces = null;
+    }
+  }
 
   @override
   void dispose() {
@@ -62,7 +79,10 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
   }
 
   void updateQuery(String value) {
-    setState(() => query = value.trim().toLowerCase().replaceAll('ё', 'е'));
+    setState(() {
+      query = value.trim().toLowerCase().replaceAll('ё', 'е');
+      filteredPlaces = null;
+    });
     if (results.hasClients) results.jumpTo(0);
   }
 
@@ -72,7 +92,10 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
     final category = widget.category;
     final russian = widget.russian;
     String tr(String en, String ru) => russian ? ru : en;
-    final places =
+    String country(Map properties) =>
+        widget.countryName?.call(properties['country_id'] as String? ?? '') ??
+        '';
+    final places = filteredPlaces ??=
         features.where((feature) {
           final properties = feature['properties'] as Map;
           final matchesCategory =
@@ -81,11 +104,13 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                 category,
               );
           return matchesCategory &&
-              ['name_ru', 'name_en', 'city_ru', 'city_en'].any(
-                (key) => (properties[key] as String? ?? '')
-                    .toLowerCase()
-                    .replaceAll('ё', 'е')
-                    .contains(query),
+              [
+                for (final key in ['name_ru', 'name_en', 'city_ru', 'city_en'])
+                  properties[key] as String? ?? '',
+                country(properties),
+              ].any(
+                (label) =>
+                    label.toLowerCase().replaceAll('ё', 'е').contains(query),
               );
         }).toList()..sort(
           (a, b) => (a['properties'][russian ? 'name_ru' : 'name_en'] as String)
@@ -124,6 +149,17 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
               ],
             ),
           ),
+          if (widget.loading)
+            LinearProgressIndicator(
+              semanticsLabel: tr('Loading places', 'Загружаются места'),
+            ),
+          if (widget.retry case final retry?)
+            TextButton(
+              onPressed: retry,
+              child: Text(
+                tr('Retry loading places', 'Повторить загрузку мест'),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: TextField(
@@ -224,7 +260,8 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                           p[russian ? 'name_ru' : 'name_en'] as String,
                         ),
                         subtitle: Text(
-                          p[russian ? 'city_ru' : 'city_en'] as String? ?? '',
+                          p[russian ? 'city_ru' : 'city_en'] as String? ??
+                              country(p),
                         ),
                         trailing: IconButton(
                           tooltip: tr('Show on map', 'Показать на карте'),

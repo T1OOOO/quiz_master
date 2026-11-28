@@ -5927,6 +5927,26 @@
       "source_url": "https://www.ndl.go.jp/portrait/e/pickup/012"
     },
     {
+      "id": "fort_laramie_treaty_1868",
+      "start": 1868,
+      "end": 1868,
+      "countries": [
+        "US"
+      ],
+      "kind": "event",
+      "title_ru": "Договор в форте Ларами",
+      "title_en": "Fort Laramie Treaty",
+      "summary_ru": "Представители лакота и других коренных народов заключили мирный договор с США. Договор признавал резервацию, включавшую священные для лакота Чёрные холмы.",
+      "summary_en": "Lakota and other Indigenous leaders negotiated a peace treaty with the United States. It recognized a reservation including the Black Hills, sacred to the Lakota.",
+      "source_url": "https://www.nps.gov/places/1868-fort-laramie-treaty-grounds.htm",
+      "location": [
+        -104.536,
+        42.213
+      ],
+      "place_ru": "Форт Ларами, Вайоминг",
+      "place_en": "Fort Laramie, Wyoming"
+    },
+    {
       "id": "suez_canal",
       "start": 1869,
       "end": 1869,
@@ -6001,6 +6021,26 @@
       "summary_ru": "Возле залежей селитры появились заводы и рабочие посёлки. Здесь трудились выходцы из Чили, Перу и Боливии, а селитру вывозили через порт Икике.",
       "summary_en": "Processing works and company towns grew beside the nitrate deposits. Workers came from Chile, Peru and Bolivia, and the nitrate was shipped through Iquique.",
       "source_url": "https://whc.unesco.org/en/list/1178/"
+    },
+    {
+      "id": "little_bighorn_1876",
+      "start": 1876,
+      "end": 1876,
+      "countries": [
+        "US"
+      ],
+      "kind": "war",
+      "title_ru": "Битва при Литл-Бигхорне",
+      "title_en": "Battle of the Little Bighorn",
+      "summary_ru": "Воины лакота, северных шайеннов и арапахо сражались с Седьмым кавалерийским полком США 25–26 июня 1876 года.",
+      "summary_en": "Lakota, Northern Cheyenne and Arapaho warriors fought the US 7th Cavalry on 25–26 June 1876.",
+      "source_url": "https://www.nps.gov/libi/learn/historyculture/battle-story.htm",
+      "location": [
+        -107.428,
+        45.568
+      ],
+      "place_ru": "Литл-Бигхорн, Монтана",
+      "place_en": "Little Bighorn, Montana"
     },
     {
       "id": "me-cetinje-1878",
@@ -6102,6 +6142,46 @@
       ],
       "place_ru": "Берлин",
       "place_en": "Berlin"
+    },
+    {
+      "id": "massawa_italian_occupation_1885",
+      "start": 1885,
+      "end": 1885,
+      "countries": [
+        "ER"
+      ],
+      "kind": "event",
+      "title_ru": "Итальянские войска занимают Массауа",
+      "title_en": "Italian forces occupy Massawa",
+      "summary_ru": "5 февраля 1885 года итальянцы установили контроль над портом Массауа на Красном море, укрепив своё присутствие на эритрейском побережье.",
+      "summary_en": "On 5 February 1885 Italians took control of the Red Sea port of Massawa, consolidating their presence on the Eritrean coast.",
+      "source_url": "https://whc.unesco.org/document/155767",
+      "location": [
+        39.45,
+        15.608
+      ],
+      "place_ru": "Массауа",
+      "place_en": "Massawa"
+    },
+    {
+      "id": "dogali_battle_1887",
+      "start": 1887,
+      "end": 1887,
+      "countries": [
+        "ER"
+      ],
+      "kind": "war",
+      "title_ru": "Битва при Догали",
+      "title_en": "Battle of Dogali",
+      "summary_ru": "В 1887 году войска раса Алулы разгромили итальянский экспедиционный отряд при Догали, заставив итальянцев отступить.",
+      "summary_en": "In 1887 Ras Alula’s forces defeated an Italian expedition at Dogali, forcing the Italians to retreat.",
+      "source_url": "https://whc.unesco.org/document/155767",
+      "location": [
+        39.3032,
+        15.6017
+      ],
+      "place_ru": "Догали, близ Массауа",
+      "place_en": "Dogali, near Massawa"
     },
     {
       "id": "cl_easter_island_1888",
@@ -6236,6 +6316,46 @@
       "summary_ru": "После франко-малагасийской войны Франция установила протекторат и затем колониальное управление на острове.",
       "summary_en": "After the Franco-Malagasy War, France imposed a protectorate and then colonial rule over the island.",
       "source_url": "https://www.britannica.com/place/Madagascar"
+    },
+    {
+      "id": "asmara_capital_1900",
+      "start": 1900,
+      "end": 1900,
+      "countries": [
+        "ER"
+      ],
+      "kind": "event",
+      "title_ru": "Асмэра становится столицей колонии",
+      "title_en": "Asmara becomes the colonial capital",
+      "summary_ru": "В 1900 году итальянские власти официально перенесли столицу колонии Эритрея из Массауа в Асмэру на высокогорье.",
+      "summary_en": "In 1900 Italian authorities officially moved the capital of colonial Eritrea from Massawa to Asmara in the highlands.",
+      "source_url": "https://whc.unesco.org/document/155767",
+      "location": [
+        38.93,
+        15.322
+      ],
+      "place_ru": "Асмэра",
+      "place_en": "Asmara"
+    },
+    {
+      "id": "yaa_asantewaa_uprising_1900",
+      "start": 1900,
+      "end": 1900,
+      "countries": [
+        "GH"
+      ],
+      "kind": "war",
+      "title_ru": "Восстание Яа Асантеваа",
+      "title_en": "Yaa Asantewaa’s uprising",
+      "summary_ru": "Королева-мать Эджису Яа Асантеваа возглавила восстание асанте против британского господства. После войны британцы окончательно победили асанте.",
+      "summary_en": "Yaa Asantewaa, queen mother of Ejisu, led an Asante uprising against British rule. The war ended in Asante defeat.",
+      "source_url": "https://whc.unesco.org/document/189881",
+      "location": [
+        -1.625,
+        6.688
+      ],
+      "place_ru": "Кумаси",
+      "place_en": "Kumasi"
     },
     {
       "id": "yellow_fever_havana_1901",
@@ -7227,6 +7347,86 @@
       "source_url": "https://history.state.gov/countries/madagascar"
     },
     {
+      "id": "niger_independence_1960",
+      "start": 1960,
+      "end": 1960,
+      "countries": [
+        "NE"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Нигера",
+      "title_en": "Niger gains independence",
+      "summary_ru": "3 августа 1960 года Нигер стал независимой республикой после французского колониального правления.",
+      "summary_en": "On 3 August 1960 Niger became an independent republic after French colonial rule.",
+      "source_url": "https://history.state.gov/historicaldocuments/frus1958-60v02/d138",
+      "location": [
+        2.109,
+        13.512
+      ],
+      "place_ru": "Ниамей",
+      "place_en": "Niamey"
+    },
+    {
+      "id": "chad_independence_1960",
+      "start": 1960,
+      "end": 1960,
+      "countries": [
+        "TD"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Чада",
+      "title_en": "Chad gains independence",
+      "summary_ru": "11 августа 1960 года Республика Чад получила независимость от Франции.",
+      "summary_en": "On 11 August 1960 the Republic of Chad gained independence from France.",
+      "source_url": "https://history.state.gov/historicaldocuments/frus1958-60v14/d68",
+      "location": [
+        15.055,
+        12.134
+      ],
+      "place_ru": "Нджамена",
+      "place_en": "N’Djamena"
+    },
+    {
+      "id": "gabon_independence_1960",
+      "start": 1960,
+      "end": 1960,
+      "countries": [
+        "GA"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Габона",
+      "title_en": "Gabon gains independence",
+      "summary_ru": "17 августа 1960 года Габон стал независимой республикой после французского колониального правления.",
+      "summary_en": "On 17 August 1960 Gabon became an independent republic after French colonial rule.",
+      "source_url": "https://history.state.gov/historicaldocuments/frus1958-60v02/d138",
+      "location": [
+        9.467,
+        0.416
+      ],
+      "place_ru": "Либревиль",
+      "place_en": "Libreville"
+    },
+    {
+      "id": "mauritania_independence_1960",
+      "start": 1960,
+      "end": 1960,
+      "countries": [
+        "MR"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Мавритании",
+      "title_en": "Mauritania gains independence",
+      "summary_ru": "28 ноября 1960 года Мавритания получила независимость от Франции.",
+      "summary_en": "On 28 November 1960 Mauritania gained independence from France.",
+      "source_url": "https://history.state.gov/countries/mauritania",
+      "location": [
+        -15.978,
+        18.073
+      ],
+      "place_ru": "Нуакшот",
+      "place_en": "Nouakchott"
+    },
+    {
       "id": "space_first_man",
       "start": 1961,
       "end": 1961,
@@ -7790,6 +7990,26 @@
       "source_url": "https://www.britannica.com/event/Iranian-Revolution"
     },
     {
+      "id": "solomon_islands_independence_1978",
+      "start": 1978,
+      "end": 1978,
+      "countries": [
+        "SB"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Соломоновых Островов",
+      "title_en": "Solomon Islands gain independence",
+      "summary_ru": "7 июля 1978 года Соломоновы Острова стали независимыми от Великобритании.",
+      "summary_en": "On 7 July 1978 the Solomon Islands became independent from Britain.",
+      "source_url": "https://history.state.gov/historicaldocuments/frus1977-80v22/ch6",
+      "location": [
+        159.96,
+        -9.445
+      ],
+      "place_ru": "Хониара, Гуадалканал",
+      "place_en": "Honiara, Guadalcanal"
+    },
+    {
       "id": "ni_sandinista_1979",
       "start": 1979,
       "end": 1979,
@@ -7808,6 +8028,26 @@
       ],
       "place_ru": "Манагуа",
       "place_en": "Managua"
+    },
+    {
+      "id": "kiribati_independence_1979",
+      "start": 1979,
+      "end": 1979,
+      "countries": [
+        "KI"
+      ],
+      "kind": "independence",
+      "title_ru": "Независимость Кирибати",
+      "title_en": "Kiribati gains independence",
+      "summary_ru": "12 июля 1979 года бывшая британская колония островов Гилберта стала независимой под названием Кирибати.",
+      "summary_en": "On 12 July 1979 the former British colony of the Gilbert Islands became independent under the name Kiribati.",
+      "source_url": "https://history.state.gov/countries/kiribati",
+      "location": [
+        172.984,
+        1.329
+      ],
+      "place_ru": "Южная Тарава",
+      "place_en": "South Tarawa"
     },
     {
       "id": "zw-independence-1980",
