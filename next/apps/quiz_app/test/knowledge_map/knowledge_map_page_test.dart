@@ -658,11 +658,21 @@ void main() {
       same(mapElement),
     );
     expect(after.height, lessThan(before.height));
+    expect(after.height, greaterThan(before.height * .6));
     expect(
       tester.getRect(find.byKey(const ValueKey('map-area'))).bottom,
       tester.getRect(find.byKey(const ValueKey('country-bottom-panel'))).top,
     );
+    for (final size in [const Size(640, 360), const Size(800, 600)]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      final map = tester.getSize(find.byKey(const ValueKey('map-area')));
+      expect(map.height, size.height);
+      expect(map.width, inInclusiveRange(size.width * .6, size.width - 1));
+      expect(find.byTooltip('Close').hitTestable(), findsOneWidget);
+    }
     await tester.tap(find.byTooltip('Close'));
+    tester.view.physicalSize = const Size(390, 844);
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const ValueKey('map-area'))), before);
     expect(
@@ -675,7 +685,7 @@ void main() {
   testWidgets('country panel can be resized and docked beside the map', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(800, 600);
+    tester.view.physicalSize = const Size(800, 660);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -706,7 +716,7 @@ void main() {
     expect(tester.getSize(map).height, lessThan(height));
     await tester.tap(find.byTooltip('Move panel to side'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(map).height, 600);
+    expect(tester.getSize(map).height, 660);
     expect(tester.getSize(map).width, lessThan(800));
     expect(
       tester.getRect(find.byTooltip('Zoom in')).right,
@@ -735,7 +745,7 @@ void main() {
       expect(tester.getRect(button).right, lessThanOrEqualTo(narrowMap.right));
     }
     expect(tester.takeException(), isNull);
-    tester.view.physicalSize = const Size(800, 600);
+    tester.view.physicalSize = const Size(800, 660);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Move panel to bottom'));
     await tester.pumpAndSettle();

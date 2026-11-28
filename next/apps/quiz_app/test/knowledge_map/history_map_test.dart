@@ -89,7 +89,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsNothing);
       expect(overlay().pins.length, 2);
-      expect(tester.getSize(find.byType(InteractiveViewer)), mapSize);
+      expect(
+        tester.getSize(find.byType(InteractiveViewer)).height,
+        greaterThan(mapSize.height * .43),
+      );
       expect(
         tester.getRect(find.byTooltip('Search events')).bottom,
         lessThan(tester.getRect(find.text('Events · 2').first).bottom),
@@ -97,6 +100,10 @@ void main() {
       await tester.tap(find.widgetWithText(ListTile, 'Voyage'));
       await tester.pumpAndSettle();
       expect(find.text('1 of 2'), findsOneWidget);
+      expect(
+        tester.getRect(find.byTooltip('Zoom in')).bottom,
+        lessThan(tester.getRect(find.byTooltip('Close')).top),
+      );
       await tester.tap(find.byTooltip('Next event'));
       await tester.pumpAndSettle();
       expect(find.text('2 of 2'), findsOneWidget);
@@ -106,8 +113,9 @@ void main() {
       expect(find.text('Show on map'), findsOneWidget);
       expect(
         tester.getSize(find.byType(InteractiveViewer)).width,
-        lessThan(640),
+        inInclusiveRange(370, 639),
       );
+      expect(tester.getSize(find.byType(HistoryTimeline)).height, lessThan(60));
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(const Size(600, 760));
       await tester.pumpAndSettle();

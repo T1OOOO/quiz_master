@@ -488,10 +488,10 @@ class _HistoryMapState extends State<HistoryMap> {
         brightness: Theme.of(context).brightness,
       ),
     ),
-    child: _historyScaffold(context),
+    child: _historyScaffold(MediaQuery.viewInsetsOf(context).bottom > 0),
   );
 
-  Widget _historyScaffold(BuildContext context) => Scaffold(
+  Widget _historyScaffold(bool keyboardOpen) => Scaffold(
     body: SafeArea(
       child: FutureBuilder<(Path, List<Map>)>(
         future: base,
@@ -824,18 +824,20 @@ class _HistoryMapState extends State<HistoryMap> {
                   child: LayoutBuilder(
                     builder: (context, box) {
                       final wide =
-                          box.maxWidth >= 680 ||
-                          (box.maxWidth >= 600 && box.maxHeight <= 400);
-                      final editing =
-                          MediaQuery.viewInsetsOf(context).bottom > 0;
-                      final sideWidth = math.min(424.0, box.maxWidth * .46);
-                      final sheetHeight =
-                          box.maxHeight *
-                          (editing || box.maxHeight < 320 ? .92 : .76);
+                          box.maxWidth >= 760 ||
+                          (box.maxWidth >= 560 && box.maxHeight <= 440);
+                      final sideWidth = math.min(360.0, box.maxWidth * .39);
+                      final sheetHeight = keyboardOpen
+                          ? box.maxHeight * .9
+                          : math.min(
+                              reading == null ? 370.0 : 310.0,
+                              box.maxHeight * (reading == null ? .54 : .48),
+                            );
                       return Stack(
                         children: [
                           Positioned.fill(
                             right: readerOpen && wide ? sideWidth : 0,
+                            bottom: readerOpen && !wide ? sheetHeight : 0,
                             child: frame(
                               TweenAnimationBuilder<double>(
                                 key: ValueKey(globe),

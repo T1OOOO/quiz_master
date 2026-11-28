@@ -276,8 +276,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Map<String, List<MapInterestingFact>> readingLists = {};
   bool countryDetailsOpen = false;
   bool? countryPanelDockOverride;
-  bool get countryPanelOnSide =>
-      countryPanelDockOverride ?? MediaQuery.sizeOf(context).width >= 1000;
+  bool get countryPanelOnSide {
+    final screen = MediaQuery.sizeOf(context);
+    return countryPanelDockOverride ??
+        (screen.width >= 1000 ||
+            (screen.width >= 560 && screen.height <= 500) ||
+            (screen.width >= 760 && screen.width >= screen.height * 1.25));
+  }
+
+  double _initialCountryPanelHeight(Size viewport) =>
+      math.min(320, viewport.height * .38);
   double? countryPanelHeight;
   bool practice = false;
   bool practiceBusy = false;
@@ -3648,6 +3656,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     bool countryPanel = false,
     Widget? story,
     Widget? headerAction,
+    Widget? trailingAction,
   }) {
     return PointerInterceptor(
       child: ConstrainedBox(
@@ -3655,13 +3664,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         constraints: BoxConstraints(
           maxWidth: countryPanel
               ? viewport.width
-              : math.min(360, math.max(0, viewport.width - 24)),
+              : math.min(320, math.max(0, viewport.width - 76)),
           maxHeight: countryPanel
               ? viewport.height
               : math.max(
                   0,
                   math.min(
-                    340,
+                    math.min(260, viewport.height * .45),
                     viewport.height - (viewport.width < 520 ? 178 : 134),
                   ),
                 ),
@@ -3685,7 +3694,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   onVerticalDragUpdate: (details) => setState(() {
                     countryPanelHeight =
                         ((countryPanelHeight ??
-                                    math.min(390, viewport.height * 0.52)) -
+                                    _initialCountryPanelHeight(viewport)) -
                                 details.delta.dy)
                             .clamp(
                               viewport.height * 0.2,
@@ -3693,7 +3702,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             );
                   }),
                   child: SizedBox(
-                    height: 24,
+                    height: 18,
                     width: double.infinity,
                     child: Center(
                       child: Container(
@@ -3714,7 +3723,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     final compact =
                         countryPanel &&
                         countryPanelOnSide &&
-                        box.maxWidth < 245;
+                        box.maxWidth < 190;
                     final actions = <Widget>[
                       if (countryPanel)
                         IconButton(
@@ -3737,6 +3746,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 : Icons.vertical_split_outlined,
                           ),
                         ),
+                      ?trailingAction,
                       IconButton(
                         tooltip: tr('Close', 'Закрыть'),
                         onPressed: onClose,
@@ -3880,6 +3890,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   @override
   Widget build(BuildContext context) {
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final selected = state?.selected;
     final selectedLandmark = state?.selectedLandmark;
     final selectedCapital = capitalThematicLabel(selected, russian: ru);
@@ -3934,19 +3945,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   !browserOpen &&
                   !placesOpen;
               final panelHeight = panelOpen && !countryPanelOnSide
-                  ? (countryPanelHeight ??
-                            math.min(390.0, viewport.height * 0.52))
+                  ? (countryPanelHeight ?? _initialCountryPanelHeight(viewport))
                         .clamp(viewport.height * 0.2, viewport.height * 0.8)
                   : 0.0;
               final panelWidth = panelOpen && countryPanelOnSide
-                  ? math.min(
-                      360.0,
-                      math.min(
-                        viewport.width * .55,
-                        math.max(viewport.width * .4, viewport.width - 184),
-                      ),
-                    )
+                  ? math.min(340.0, viewport.width * .4)
                   : 0.0;
+              final compactDirectory = viewport.width <= 520 && !keyboardOpen;
               if (practice) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted || !practice) return;
@@ -3985,7 +3990,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 left: panelOpen ? (countryPanelOnSide ? null : 0) : 12,
                 right: panelOpen ? 0 : 12,
                 top: panelOpen && countryPanelOnSide ? 0 : null,
-                bottom: panelOpen ? 0 : (viewport.width < 520 ? 112 : 68),
+                bottom: panelOpen ? 0 : 64,
                 width: panelOpen && countryPanelOnSide ? panelWidth : null,
                 height: panelOpen && !countryPanelOnSide ? panelHeight : null,
                 child: panelOpen
@@ -4333,6 +4338,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     ),
                   if (!practice &&
                       ready &&
+                      selectedLandmark == null &&
+                      feature == null &&
                       !panelOpen &&
                       !browserOpen &&
                       !placesOpen &&
@@ -4367,7 +4374,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   if (landmarks != null)
                     Positioned(
                       key: const ValueKey('places-browser'),
-                      top: viewport.height < 440 ? 6 : 64,
+                      top: compactDirectory
+                          ? viewport.height * .32
+                          : (viewport.height < 440 ? 6 : 64),
                       left: 12,
                       bottom: 8,
                       width: math.min(
@@ -4679,7 +4688,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       left: 12,
                       width: math.min(480, math.max(0, viewport.width - 24)),
                       bottom: viewport.height < 400 ? 0 : 68,
-                      top: viewport.height < 400 ? 0 : 64,
+                      top: compactDirectory
+                          ? viewport.height * .3
+                          : (viewport.height < 400 ? 0 : 64),
                       child: PointerInterceptor(
                         child: Material(
                           elevation: 4,
@@ -4788,29 +4799,32 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               : selectedLandmark.nameEn,
                           subtitle: countryName(selectedLandmark.countryId),
                           onClose: () => select(null),
-                          headerAction: IconButton(
+                          trailingAction: IconButton(
                             tooltip: tr('Back to places', 'К списку мест'),
                             onPressed: showPlaces,
                             icon: const Icon(Icons.list_alt_outlined),
                           ),
                           children: [
-                            if (selectedLandmark.thumbnailAsset != null)
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.asset(
-                                  selectedLandmark.thumbnailAsset!,
-                                  height: 110,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) =>
-                                      const SizedBox.shrink(),
-                                ),
-                              ),
-                            const SizedBox(height: 8),
                             Text(
                               ru
                                   ? selectedLandmark.explanationRu
                                   : selectedLandmark.explanationEn,
                             ),
+                            if (selectedLandmark.thumbnailAsset != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    selectedLandmark.thumbnailAsset!,
+                                    height: 110,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) =>
+                                        const SizedBox.shrink(),
+                                  ),
+                                ),
+                              ),
+                            const SizedBox(height: 8),
                             if (selectedLandmark.dataAttribution
                                 case final credit?)
                               Text(

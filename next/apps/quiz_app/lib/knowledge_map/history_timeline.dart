@@ -45,8 +45,8 @@ class HistoryTimeline extends StatelessWidget {
     return Material(
       color: const Color(0xfffcf7ed),
       elevation: 4,
-      child: Builder(
-        builder: (context) {
+      child: LayoutBuilder(
+        builder: (context, box) {
           final centuryIndex = (start - 1501) ~/ 100;
           String stepText(int size) {
             if (!russian) return '$size ${size == 1 ? 'year' : 'years'}';
@@ -213,16 +213,27 @@ class HistoryTimeline extends StatelessWidget {
               Expanded(flex: 3, child: stepMenu),
             ],
           );
+          final singleRow =
+              box.maxWidth >= 600 &&
+              box.maxWidth > MediaQuery.sizeOf(context).height;
           return Center(
             heightFactor: 1,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
+              constraints: BoxConstraints(maxWidth: singleRow ? 900 : 620),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [dates, filters],
-                ),
+                child: singleRow
+                    ? Row(
+                        children: [
+                          Expanded(flex: 6, child: dates),
+                          const SizedBox(width: 8),
+                          Expanded(flex: 5, child: filters),
+                        ],
+                      )
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [dates, filters],
+                      ),
               ),
             ),
           );
