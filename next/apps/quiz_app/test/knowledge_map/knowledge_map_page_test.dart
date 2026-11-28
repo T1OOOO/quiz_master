@@ -1161,6 +1161,13 @@ void main() {
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(rivers).value, isTrue);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(844, 390);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Map layers')).dy, greaterThan(64));
+    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
   });
   testWidgets('hover never duplicates selected country context', (
     tester,

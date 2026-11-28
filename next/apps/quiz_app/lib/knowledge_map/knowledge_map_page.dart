@@ -4387,20 +4387,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       child: PointerInterceptor(
                         child: Row(
                           children: [
-                            FloatingActionButton.small(
-                              heroTag: null,
-                              tooltip: tr('Map layers', 'Слои карты'),
-                              backgroundColor: const Color(0xfffff9e9),
-                              foregroundColor: const Color(0xff725134),
-                              onPressed: () =>
-                                  setState(() => layersOpen = !layersOpen),
-                              child: Icon(
-                                layersOpen
-                                    ? Icons.layers
-                                    : Icons.layers_outlined,
+                            if (viewport.height >= 240) ...[
+                              FloatingActionButton.small(
+                                heroTag: null,
+                                tooltip: tr('Map layers', 'Слои карты'),
+                                backgroundColor: const Color(0xfffff9e9),
+                                foregroundColor: const Color(0xff725134),
+                                onPressed: () =>
+                                    setState(() => layersOpen = !layersOpen),
+                                child: Icon(
+                                  layersOpen
+                                      ? Icons.layers
+                                      : Icons.layers_outlined,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 8),
+                              const SizedBox(width: 8),
+                            ],
                             FloatingActionButton.small(
                               heroTag: null,
                               tooltip: tr('Browse places', 'Список мест'),
@@ -4422,14 +4424,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       !visibleOpen &&
                       selectedLandmark == null &&
                       feature == null &&
-                      viewport.height >= 210)
+                      viewport.height >= 240)
                     Positioned(
                       left: 12,
                       bottom: 116,
                       width: math.min(310, viewport.width - 24),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: math.min(375, viewport.height - 132),
+                          maxHeight: math.min(375, viewport.height - 180),
                         ),
                         child: _layerPanel(),
                       ),

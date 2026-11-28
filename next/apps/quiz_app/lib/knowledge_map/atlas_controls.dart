@@ -291,7 +291,9 @@ class AtlasLayerPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PointerInterceptor(
     child: Material(
-      color: const Color(0xfffffcf3),
+      color: Theme.of(context).brightness == Brightness.dark
+          ? Theme.of(context).colorScheme.surface
+          : const Color(0xfffffcf3),
       elevation: 6,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
