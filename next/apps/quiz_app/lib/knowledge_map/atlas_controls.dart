@@ -276,17 +276,35 @@ class AtlasHeader extends StatelessWidget {
   );
 }
 
-class AtlasLayerPanel extends StatelessWidget {
+class AtlasLayerPanel extends StatefulWidget {
   const AtlasLayerPanel({
     super.key,
     required this.russian,
     required this.onClose,
     required this.children,
+    this.title,
+    this.closeLabel,
+    this.actions,
   });
 
   final bool russian;
   final VoidCallback onClose;
   final List<Widget> children;
+  final String? title, closeLabel;
+  final Widget? actions;
+
+  @override
+  State<AtlasLayerPanel> createState() => _AtlasLayerPanelState();
+}
+
+class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
+  final scroll = ScrollController();
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => PointerInterceptor(
@@ -306,23 +324,32 @@ class AtlasLayerPanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    russian ? 'Слои карты' : 'Map layers',
+                    widget.title ??
+                        (widget.russian ? 'Слои карты' : 'Map layers'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 IconButton(
-                  tooltip: russian ? 'Закрыть слои' : 'Close layers',
-                  onPressed: onClose,
+                  tooltip:
+                      widget.closeLabel ??
+                      (widget.russian ? 'Закрыть слои' : 'Close layers'),
+                  onPressed: widget.onClose,
                   icon: const Icon(Icons.close),
                 ),
               ],
             ),
           ),
+          ?widget.actions,
           const Divider(height: 1),
           Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
-              child: Column(children: children),
+            child: Scrollbar(
+              controller: scroll,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
+                child: Column(children: widget.children),
+              ),
             ),
           ),
         ],

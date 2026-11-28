@@ -324,7 +324,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool showMajorCities = false;
   bool majorCitiesInstalled = false;
   Future<void>? majorCitiesRequest;
-  bool layersOpen = false;
+  bool layersOpen = false, mapMenuOpen = false;
+  bool showNeighbors = true;
   bool showGeographyLines = false;
   bool geographyLinesInstalled = false;
   Future<void> geographyCommands = Future.value();
@@ -509,6 +510,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showCountryLabels = true;
       showWaterLabels = true;
       showMajorCities = false;
+      layersOpen = mapMenuOpen = false;
+      showNeighbors = true;
       countryDetailsOpen = false;
       generation++;
     });
@@ -849,9 +852,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'country-neighbors',
         const LineLayerProperties(
-          lineColor: '#a7814e',
-          lineOpacity: 0.72,
-          lineWidth: 1.15,
+          lineColor: '#926538',
+          lineOpacity: 0.85,
+          lineWidth: 1.65,
+          lineDasharray: [2.5, 2.4],
+          lineJoin: 'round',
         ),
         filter: _countryContextFilter('country_id', const []),
       );
@@ -2000,7 +2005,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ),
           c.setFilter(
             'country-neighbors',
-            _countryContextFilter('country_id', country?.neighbors ?? const []),
+            _countryContextFilter(
+              'country_id',
+              showNeighbors ? (country?.neighbors ?? const []) : const [],
+            ),
           ),
           c.setFilter('country-coasts', _countryContextFilter('id', coasts)),
           c.setFilter('country-lakes', _countryContextFilter('id', lakes)),
@@ -2130,6 +2138,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final c = controller;
     final attempt = generation;
     if (!mounted || !ready || c == null) return;
+    if (mapMenuOpen || layersOpen) {
+      setState(() => mapMenuOpen = layersOpen = false);
+    }
     final request = tapRequests.begin();
     bool current() =>
         mounted &&
@@ -2537,6 +2548,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   void showPlaces() {
     setState(() {
       placesOpen = true;
+      mapMenuOpen = layersOpen = false;
       visibleOpen = false;
       browserOpen = false;
       countryDetailsOpen = false;
@@ -3666,9 +3678,59 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     await geographyCommands;
   }
 
+  bool get anyLayers =>
+      showCapitals ||
+      showLandmarks ||
+      showCountryLabels ||
+      showWaterLabels ||
+      showRivers ||
+      showLakes ||
+      showMarine ||
+      showMajorCities ||
+      showGeographyLines ||
+      showNeighbors ||
+      thematic != 'none';
+
+  Future<void> toggleNeighbors(bool value) async {
+    setState(() => showNeighbors = value);
+    await _highlightCountryContext();
+  }
+
+  Future<void> setStandardLayers(bool visible) async {
+    await Future.wait([
+      if (thematic != 'none') setThematic('none'),
+      toggleCapitals(visible),
+      toggleLandmarks(visible),
+      toggleLabels('country-markers', visible),
+      toggleLabels('water-labels', visible),
+      toggleNeighbors(visible),
+      for (final kind in ['river', 'lake', 'marine'])
+        toggleWater(kind, visible),
+      if (showMajorCities) toggleMajorCities(false),
+      if (showGeographyLines) toggleGeographyLines(false),
+    ]);
+  }
+
   Widget _layerPanel() => AtlasLayerPanel(
     russian: ru,
     onClose: () => setState(() => layersOpen = false),
+    actions: Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: TextButton.icon(
+          icon: Icon(
+            anyLayers ? Icons.layers_clear_outlined : Icons.layers_outlined,
+          ),
+          label: Text(
+            anyLayers
+                ? tr('Hide all layers', 'Снять все слои')
+                : tr('Restore standard layers', 'Вернуть обычные слои'),
+          ),
+          onPressed: () => setStandardLayers(!anyLayers),
+        ),
+      ),
+    ),
     children: [
       PopupMenuButton<String>(
         tooltip: tr('Country data on the map', 'Данные стран на карте'),
@@ -3741,6 +3803,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         tr('Country names and flags', 'Страны и флаги'),
         showCountryLabels,
         (v) => toggleLabels('country-markers', v),
+      ),
+      atlasLayerSwitch(
+        Icons.border_outer,
+        tr('Neighbor outlines', 'Контуры соседей'),
+        showNeighbors,
+        toggleNeighbors,
       ),
       atlasLayerSwitch(
         Icons.star_outline,
@@ -3889,149 +3957,59 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (mode != null && mounted) await setThematic(mode);
   }
 
-  Future<void> _openMapMenu(BuildContext context) async {
-    final section = await showDialog<String>(
-      context: context,
-      builder: (sheetContext) => Dialog(
-        backgroundColor: const Color(0xfffffef9),
-        child: PointerInterceptor(
-          child: SafeArea(
-            top: false,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(sheetContext).height * .88,
-              ),
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              tr('Atlas menu', 'Меню атласа'),
-                              style: Theme.of(sheetContext)
-                                  .textTheme
-                                  .titleLarge,
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: tr('Close menu', 'Закрыть меню'),
-                            onPressed: () => Navigator.pop(sheetContext),
-                            icon: const Icon(Icons.close),
-                          ),
-                        ],
-                      ),
-                      for (final (id, title, subtitle, icon) in [
-                        (
-                          'countries',
-                          tr('Countries', 'Страны'),
-                          tr(
-                            'Search, facts and comparison table',
-                            'Поиск, факты и сравнительная таблица',
-                          ),
-                          Icons.public,
-                        ),
-                        (
-                          'visible',
-                          tr('Visible countries', 'Страны на карте'),
-                          tr(
-                            'Only in this part of the map',
-                            'Только страны в текущем окне',
-                          ),
-                          Icons.crop_free,
-                        ),
-                        (
-                          'places',
-                          tr('Places', 'Места'),
-                          tr(
-                            'Wonders, mountains and reserves',
-                            'Чудеса света, горы и заповедники',
-                          ),
-                          Icons.explore_outlined,
-                        ),
-                        (
-                          'data',
-                          tr('Map data', 'Данные на карте'),
-                          tr(
-                            'Choose labels and view the legend',
-                            'Выбрать подписи и посмотреть легенду',
-                          ),
-                          Icons.tune,
-                        ),
-                        (
-                          'history',
-                          tr('Historical map', 'Историческая карта'),
-                          tr(
-                            'Borders and events through time',
-                            'Границы и события по годам',
-                          ),
-                          Icons.history_edu,
-                        ),
-                        (
-                          'practice',
-                          tr('Practice', 'Тренировка'),
-                          tr(
-                            'Guess countries and flags',
-                            'Угадывать страны и флаги',
-                          ),
-                          Icons.flag_outlined,
-                        ),
-                      ])
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                          ),
-                          enabled: id != 'visible' || visible.isNotEmpty,
-                          leading: CircleAvatar(
-                            backgroundColor: const Color(0xfff1e5d1),
-                            foregroundColor: const Color(0xff62482e),
-                            child: Icon(icon, size: 21),
-                          ),
-                          title: Text(
-                            title,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          subtitle: MediaQuery.sizeOf(sheetContext).height < 600
-                              ? null
-                              : Text(subtitle),
-                          trailing: const Icon(Icons.chevron_right, size: 19),
-                          onTap: () => Navigator.pop(sheetContext, id),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+  Widget _mapMenu() => AtlasLayerPanel(
+    russian: ru,
+    title: tr('Atlas menu', 'Меню атласа'),
+    closeLabel: tr('Close menu', 'Закрыть меню'),
+    onClose: () => setState(() => mapMenuOpen = false),
+    children: [
+      for (final (id, label, icon) in [
+        ('countries', tr('Countries', 'Страны'), Icons.public),
+        (
+          'visible',
+          tr('Visible countries', 'Страны на карте'),
+          Icons.crop_free,
         ),
-      ),
-    );
-    if (!mounted || section == null) return;
-    if (section == 'history' && context.mounted) {
-      await _switchAtlas();
-      return;
+        ('places', tr('Places', 'Места'), Icons.place_outlined),
+        ('data', tr('Map data', 'Данные на карте'), Icons.tune),
+        (
+          'history',
+          tr('Historical map', 'Историческая карта'),
+          Icons.history_edu_outlined,
+        ),
+        ('practice', tr('Practice', 'Тренировка'), Icons.flag_outlined),
+      ])
+        ListTile(
+          dense: true,
+          minTileHeight: 42,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          leading: Icon(icon, size: 20),
+          title: Text(label),
+          enabled: id != 'visible' || visible.isNotEmpty,
+          onTap: () => _openMapSection(id),
+        ),
+    ],
+  );
+
+  Future<void> _openMapSection(String section) async {
+    setState(() => mapMenuOpen = false);
+    switch (section) {
+      case 'history':
+        await _switchAtlas();
+      case 'practice':
+        setPractice(true);
+      case 'data':
+        await _openDataDialog(context);
+      case 'places':
+        showPlaces();
+      default:
+        setState(() {
+          browserOpen = section == 'countries';
+          placesOpen = false;
+          visibleOpen = section == 'visible';
+          countryDetailsOpen = false;
+        });
     }
-    if (section == 'practice') {
-      setPractice(true);
-      return;
-    }
-    if (section == 'data') {
-      if (context.mounted) await _openDataDialog(context);
-      return;
-    }
-    if (section == 'places') {
-      showPlaces();
-      return;
-    }
-    setState(() {
-      browserOpen = section == 'countries';
-      placesOpen = false;
-      visibleOpen = section == 'visible';
-      countryDetailsOpen = false;
-    });
   }
 
   Widget _detailCard({
@@ -4307,6 +4285,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   ? math.min(340.0, viewport.width * .4)
                   : 0.0;
               final compactDirectory = viewport.width <= 520 && !keyboardOpen;
+              final menuBottom = math.min(
+                panelHeight + 116,
+                viewport.height - 132,
+              );
               if (practice) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted || !practice) return;
@@ -4654,7 +4636,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             message: tr('Map menu', 'Меню карты'),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(14),
-                              onTap: () => _openMapMenu(context),
+                              onTap: () => setState(() {
+                                mapMenuOpen = !mapMenuOpen;
+                                layersOpen = false;
+                              }),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 14,
@@ -4664,8 +4649,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(
-                                        Icons.explore_outlined,
+                                      Icon(
+                                        mapMenuOpen ? Icons.close : Icons.menu,
                                         color: Colors.white,
                                         size: 22,
                                       ),
@@ -4711,8 +4696,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 tooltip: tr('Map layers', 'Слои карты'),
                                 backgroundColor: const Color(0xfffff9e9),
                                 foregroundColor: const Color(0xff725134),
-                                onPressed: () =>
-                                    setState(() => layersOpen = !layersOpen),
+                                onPressed: () => setState(() {
+                                  layersOpen = !layersOpen;
+                                  mapMenuOpen = false;
+                                }),
                                 child: Icon(
                                   layersOpen
                                       ? Icons.layers
@@ -4754,20 +4741,35 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         child: _layerPanel(),
                       ),
                     ),
+                  if (mapMenuOpen &&
+                      !practice &&
+                      ready &&
+                      viewport.height >= 180)
+                    Positioned(
+                      left: 12,
+                      bottom: menuBottom,
+                      width: math.min(250, viewport.width - 24),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: math.min(
+                            320,
+                            viewport.height - menuBottom - 64,
+                          ),
+                        ),
+                        child: _mapMenu(),
+                      ),
+                    ),
                   if (landmarks != null)
                     Positioned(
                       key: const ValueKey('places-browser'),
-                      top: compactDirectory
-                          ? viewport.height * .32
-                          : (viewport.height < 440 ? 6 : 64),
+                      top: keyboardOpen
+                          ? 8
+                          : compactDirectory && viewport.height >= 480
+                          ? viewport.height * .49
+                          : 64,
                       left: 12,
                       bottom: 8,
-                      width: math.min(
-                        viewport.height < 440 && viewport.width > 540
-                            ? 350
-                            : 420,
-                        math.max(0, viewport.width - 24),
-                      ),
+                      width: math.min(340, math.max(0, viewport.width - 24)),
                       child: Offstage(
                         offstage: !placesOpen,
                         child: PointerInterceptor(

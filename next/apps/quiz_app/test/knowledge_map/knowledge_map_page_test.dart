@@ -14,7 +14,10 @@ import 'package:quiz_app/knowledge_map/map_state.dart';
 Future<void> openMapSection(WidgetTester tester, String section) async {
   await tester.tap(find.byTooltip('Map menu'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(section).last);
+  final item = find.widgetWithText(ListTile, section).last;
+  await tester.ensureVisible(item);
+  await tester.pumpAndSettle();
+  await tester.tap(item);
   await tester.pumpAndSettle();
 }
 
@@ -329,6 +332,52 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets(
+    'corner menu stays off the map center and layers can be cleared',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: KnowledgeMapPage.test(
+            bundle: MapFixtureBundle(),
+            mapBuilder: (_, _) => const SizedBox.expand(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Map menu'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(tester.getRect(find.text('Atlas menu')).right, lessThan(422));
+
+      await tester.tap(find.byTooltip('Map layers'));
+      await tester.pumpAndSettle();
+      expect(find.text('Atlas menu'), findsNothing);
+      await tester.tap(find.text('Hide all layers'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<SwitchListTile>(find.byType(SwitchListTile))
+            .every((tile) => !tile.value),
+        isTrue,
+      );
+      await tester.tap(find.text('Restore standard layers'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.widgetWithText(SwitchListTile, 'Rivers'),
+            )
+            .value,
+        isTrue,
+      );
+    },
+  );
+
   test('river segments resolve canonical and source identifiers', () {
     expect(
       waterFeatureId({'id': 'ne10-river-1', 'source_water_id': 'Q1653'}),
@@ -976,13 +1025,15 @@ void main() {
     await tester.enterText(find.byType(TextField), 'eiffel');
     await tester.pumpAndSettle();
     expect(find.text('Eiffel Tower'), findsOneWidget);
-    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.tap(find.byTooltip('Filter places'));
     await tester.pumpAndSettle();
     expect(find.text('New wonders'), findsOneWidget);
     expect(find.text('Ancient wonders'), findsOneWidget);
     expect(find.text('Mountains'), findsOneWidget);
     expect(find.text('UNESCO sites'), findsOneWidget);
-    await tester.tap(find.text('All places').last);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<String>, 'All places'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Eiffel Tower'));
     await tester.pumpAndSettle();
@@ -1180,7 +1231,12 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
     await tester.tap(find.byTooltip('Country data on the map'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Currency').last);
+    final currency = find.widgetWithText(
+      CheckedPopupMenuItem<String>,
+      'Currency',
+    );
+    await tester.ensureVisible(currency);
+    await tester.tap(currency);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ListTile, 'Currency'), findsOneWidget);
     expect(find.text('Capitals'), findsOneWidget);

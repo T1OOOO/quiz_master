@@ -92,6 +92,17 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
     final category = widget.category;
     final russian = widget.russian;
     String tr(String en, String ru) => russian ? ru : en;
+    final categories = [
+      ('all', tr('All places', 'Все места')),
+      ('new_wonders', tr('New wonders', 'Новые чудеса')),
+      ('ancient_wonders', tr('Ancient wonders', 'Античные чудеса')),
+      ('nature_wonders', tr('Nature wonders', 'Чудеса природы')),
+      ('mountains', tr('Mountains', 'Горы')),
+      ('depressions', tr('Depressions', 'Впадины')),
+      ('deserts', tr('Deserts', 'Пустыни')),
+      ('reserves', tr('Reserves', 'Заповедники')),
+      ('unesco', tr('UNESCO sites', 'Места ЮНЕСКО')),
+    ];
     String country(Map properties) =>
         widget.countryName?.call(properties['country_id'] as String? ?? '') ??
         '';
@@ -130,7 +141,16 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
               children: [
                 Expanded(
                   child: Text(
-                    tr('Places', 'Места'),
+                    category == 'all'
+                        ? tr('Places', 'Места')
+                        : categories
+                              .firstWhere(
+                                (item) => item.$1 == category,
+                                orElse: () => categories.first,
+                              )
+                              .$2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -161,74 +181,56 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
               ),
             ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: TextField(
-              controller: search,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                isDense: true,
-                labelText: tr('Search places', 'Поиск мест'),
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: tr('Clear search', 'Очистить поиск'),
-                        onPressed: () {
-                          search.clear();
-                          updateQuery('');
-                        },
-                        icon: const Icon(Icons.clear),
-                      ),
-              ),
-              onChanged: updateQuery,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: DropdownButton<String>(
-              value: category,
-              isExpanded: true,
-              items: [
-                for (final item in [
-                  ('all', tr('All places', 'Все места'), 'landmark'),
-                  ('new_wonders', tr('New wonders', 'Новые чудеса'), 'wonders'),
-                  (
-                    'ancient_wonders',
-                    tr('Ancient wonders', 'Античные чудеса'),
-                    'wonders',
-                  ),
-                  (
-                    'nature_wonders',
-                    tr('Nature wonders', 'Чудеса природы'),
-                    'wonders',
-                  ),
-                  ('mountains', tr('Mountains', 'Горы'), 'mountains'),
-                  ('depressions', tr('Depressions', 'Впадины'), 'depressions'),
-                  ('deserts', tr('Deserts', 'Пустыни'), 'deserts'),
-                  ('reserves', tr('Reserves', 'Заповедники'), 'reserves'),
-                  ('unesco', tr('UNESCO sites', 'Места ЮНЕСКО'), 'landmark'),
-                ])
-                  DropdownMenuItem(
-                    value: item.$1,
-                    child: Row(
-                      children: [
-                        Icon(
-                          placeCategoryIcon(item.$3),
-                          color: placeCategoryColor(item.$3),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(item.$2),
-                      ],
+            padding: const EdgeInsets.fromLTRB(12, 0, 6, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: search,
+                    textInputAction: TextInputAction.search,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: tr('Search places', 'Поиск мест'),
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: query.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: tr('Clear search', 'Очистить поиск'),
+                              onPressed: () {
+                                search.clear();
+                                updateQuery('');
+                              },
+                              icon: const Icon(Icons.clear),
+                            ),
                     ),
+                    onChanged: updateQuery,
                   ),
+                ),
+                PopupMenuButton<String>(
+                  tooltip: tr('Filter places', 'Категории мест'),
+                  position: PopupMenuPosition.under,
+                  initialValue: category,
+                  icon: Badge(
+                    isLabelVisible: category != 'all',
+                    child: const Icon(Icons.filter_list),
+                  ),
+                  itemBuilder: (_) => [
+                    for (final (id, label) in categories)
+                      CheckedPopupMenuItem(
+                        value: id,
+                        checked: id == category,
+                        child: Text(label),
+                      ),
+                  ],
+                  onSelected: (value) {
+                    if (results.hasClients) results.jumpTo(0);
+                    widget.onCategory(value);
+                  },
+                ),
               ],
-              onChanged: (value) {
-                if (value == null) return;
-                if (results.hasClients) results.jumpTo(0);
-                widget.onCategory(value);
-              },
             ),
           ),
+          const Divider(height: 1),
           Expanded(
             child: places.isEmpty
                 ? Center(
@@ -241,50 +243,70 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
                             ),
                     ),
                   )
-                : ListView.builder(
+                : Scrollbar(
                     controller: results,
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    itemCount: places.length,
-                    itemBuilder: (context, index) {
-                      final p = places[index]['properties'] as Map;
-                      final categories = p['categories'] as List? ?? const [];
-                      final kind = placeCategory(categories);
-                      return ExpansionTile(
-                        key: ValueKey(p['id'] as String),
-                        leading: Icon(
-                          placeCategoryIcon(kind),
-                          color: placeCategoryColor(kind),
-                        ),
-                        title: Text(
-                          p[russian ? 'name_ru' : 'name_en'] as String,
-                        ),
-                        subtitle: Text(
-                          p[russian ? 'city_ru' : 'city_en'] as String? ??
-                              country(p),
-                        ),
-                        trailing: IconButton(
-                          tooltip: tr('Show on map', 'Показать на карте'),
-                          onPressed: () => widget.onSelect(p['id'] as String),
-                          icon: const Icon(Icons.my_location),
-                        ),
-                        childrenPadding: const EdgeInsets.fromLTRB(
-                          16,
-                          0,
-                          16,
-                          8,
-                        ),
-                        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (p[russian ? 'explanation_ru' : 'explanation_en']
-                              is String)
-                            Text(
-                              p[russian ? 'explanation_ru' : 'explanation_en']
-                                  as String,
-                            ),
-                        ],
-                      );
-                    },
+                    thumbVisibility: true,
+                    child: ListView.builder(
+                      controller: results,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      itemCount: places.length,
+                      itemBuilder: (context, index) {
+                        final p = places[index]['properties'] as Map;
+                        final categories = p['categories'] as List? ?? const [];
+                        final kind = placeCategory(categories);
+                        return ExpansionTile(
+                          key: ValueKey(p['id'] as String),
+                          dense: true,
+                          minTileHeight: 50,
+                          tilePadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                          ),
+                          controlAffinity: ListTileControlAffinity.leading,
+                          title: Row(
+                            children: [
+                              Icon(
+                                placeCategoryIcon(kind),
+                                color: placeCategoryColor(kind),
+                                size: 16,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  p[russian ? 'name_ru' : 'name_en'] as String,
+                                ),
+                              ),
+                            ],
+                          ),
+                          subtitle: Text(
+                            p[russian ? 'city_ru' : 'city_en'] as String? ??
+                                country(p),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          trailing: IconButton(
+                            tooltip: tr('Show on map', 'Показать на карте'),
+                            onPressed: () => widget.onSelect(p['id'] as String),
+                            icon: const Icon(Icons.my_location),
+                          ),
+                          childrenPadding: const EdgeInsets.fromLTRB(
+                            16,
+                            0,
+                            16,
+                            8,
+                          ),
+                          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (p[russian ? 'explanation_ru' : 'explanation_en']
+                                is String)
+                              Text(
+                                p[russian ? 'explanation_ru' : 'explanation_en']
+                                    as String,
+                              ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
           ),
         ],
