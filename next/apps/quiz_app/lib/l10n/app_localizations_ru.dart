@@ -346,6 +346,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get feedbackAttachScreenshot => 'Прикрепить снимок экрана';
 
   @override
+  String get feedbackScreenshotIncluded =>
+      'К отзыву будет приложен снимок экрана.';
+
+  @override
   String get feedbackScreenshotUnavailableYouCanSendAComment =>
       'Снимок недоступен. Можно отправить комментарий.';
 
