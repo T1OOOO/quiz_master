@@ -1217,8 +1217,6 @@ class _Painter extends CustomPainter {
       canvas.drawPath(p.path, line);
     }
     if (selected != null) {
-      fill.color = const Color(0xbbffcc64);
-      canvas.drawPath(selected!.path, fill);
       line.color = const Color(0xff783e1f);
       line.strokeWidth = 1.15 / screenScale;
       canvas.drawPath(selected!.path, line);

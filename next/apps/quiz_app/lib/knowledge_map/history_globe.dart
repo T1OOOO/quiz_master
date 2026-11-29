@@ -732,21 +732,22 @@ class _GlobePainter extends CustomPainter {
     if (!textured) {
       canvas.drawPath(scene.land, Paint()..color = const Color(0xffe6dfca));
     }
-    for (final polity in scene.polities) {
+    final border = Paint()
+      ..color = const Color(0xff557c75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .55;
+    for (final (name, path, color) in scene.polities) {
       canvas.drawPath(
-        polity.$2,
-        Paint()
-          ..color = polity.$1 == selected
-              ? const Color(0xc4dfab4a)
-              : polity.$3.withValues(alpha: textured ? .30 : 1),
+        path,
+        Paint()..color = color.withValues(alpha: textured ? .30 : 1),
       );
-      canvas.drawPath(
-        polity.$2,
-        Paint()
-          ..color = const Color(0xff557c75)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .55,
-      );
+      if (name != selected) canvas.drawPath(path, border);
+    }
+    if (selected != null) {
+      border.color = const Color(0xff783e1f);
+      for (final (name, path, _) in scene.polities) {
+        if (name == selected) canvas.drawPath(path, border);
+      }
     }
     canvas.drawPath(
       scene.controlLines,

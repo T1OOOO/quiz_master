@@ -900,21 +900,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         filter: _countryContextFilter('country_id', const []),
       );
-      await c.addFillLayer(
-        'countries',
-        'selected-fill',
-        const FillLayerProperties(
-          fillColor: '#ab653b',
-          fillOpacity: .16,
-          fillAntialias: false,
-        ),
-        belowLayerId: 'borders',
-        filter: [
-          '==',
-          ['get', 'country_id'],
-          '',
-        ],
-      );
       await c.addLineLayer(
         'countries',
         'selected',
@@ -1831,7 +1816,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> _setSelectedCountry(MapLibreMapController c, String id) async {
     final filter = _selectedCountryFilter(id);
     await Future.wait([
-      c.setFilter('selected-fill', filter),
       c.setFilter('selected', filter),
       c.setFilter(_selectedLabelLayer, filter),
       c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
