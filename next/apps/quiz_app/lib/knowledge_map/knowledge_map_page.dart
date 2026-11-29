@@ -338,6 +338,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     'KE': (36.90, 0.54),
     'SS': (31.45, 5.01),
     'MD': (28.78, 47.14),
+    'ME': (19.04, 42.79),
+    'XK': (21.16, 42.77),
+    'MK': (22.60, 41.60),
   };
 
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.

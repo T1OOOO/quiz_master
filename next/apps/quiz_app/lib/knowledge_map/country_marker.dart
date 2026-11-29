@@ -29,6 +29,7 @@ String mapCountryName(String id, String name, {required bool russian}) {
         'TZ': 'Танзания',
         'US': 'Соединённые Штаты',
         'VE': 'Венесуэла',
+        'XK': 'Косово',
       }[id] ??
       name;
 }
