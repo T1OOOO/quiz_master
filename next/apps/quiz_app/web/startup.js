@@ -24,7 +24,8 @@
     const preview = document.createElement('div');
     preview.id = 'atlas-start-map';
     preview.setAttribute('aria-hidden', 'true');
-    preview.append(document.getElementById('atlas-startup-template').content.cloneNode(true));
+    const status = document.getElementById('atlas-startup-template');
+    if (status) preview.append(status.content.cloneNode(true));
     const image = new Image();
     let revealed = false;
     const leaveAtlas = () => {
@@ -56,9 +57,14 @@
       }));
     }).catch(revealAtlas);
   }
-  const delayed = window.setTimeout(() => {
-    message.textContent = 'Первый запуск может занять больше времени: загружается приложение. Проверьте подключение, если загрузка не завершается.';
+  const showRecovery = (text) => {
+    window.quizAtlasLandReady?.();
+    window.removeEventListener('hashchange', syncHomeAtlas);
+    message.textContent = text;
     retry.hidden = false;
+  };
+  const delayed = window.setTimeout(() => {
+    showRecovery('Первый запуск может занять больше времени: загружается приложение. Проверьте подключение, если загрузка не завершается.');
   }, 15000);
   retry.addEventListener('click', () => window.location.reload());
   window.addEventListener('flutter-first-frame', () => {
@@ -69,9 +75,7 @@
   // Capture failures of the app bootstrap without hiding the retry action.
   window.addEventListener('error', (event) => {
     if (event.target?.id !== 'flutter-startup') return;
-    window.quizAtlasLandReady?.();
     window.clearTimeout(delayed);
-    message.textContent = 'Не удалось загрузить приложение. Проверьте подключение и повторите попытку.';
-    retry.hidden = false;
+    showRecovery('Не удалось загрузить приложение. Проверьте подключение и повторите попытку.');
   }, true);
 })();

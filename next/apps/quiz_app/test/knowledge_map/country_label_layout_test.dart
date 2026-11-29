@@ -88,6 +88,16 @@ void main() {
       safeViewport: const GeoViewport(west: 1, east: 9, south: 1, north: 9),
     );
     expect(result, {'a': (5.0, 5.0), 'b': (2.0, 5.0), 'new': (2.0, 5.0)});
+    final selected = visibleCountryLabelAnchors(
+      labels,
+      outlines,
+      view,
+      selectedId: 'b',
+      previous: const {'b': (0.5, 5.0)},
+      safeViewport: const GeoViewport(west: 1, east: 9, south: 1, north: 9),
+    )['b']!;
+    expect(selected.$1, closeTo(1, .001));
+    expect(selected.$2, closeTo(5, .001));
   });
   test(
     'anchors near the edge move into the visible interior when possible',

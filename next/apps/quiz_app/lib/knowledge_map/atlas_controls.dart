@@ -90,6 +90,7 @@ class AtlasHeader extends StatelessWidget {
     ),
     child: LayoutBuilder(
       builder: (context, box) {
+        final width = box.maxWidth - 4;
         final paired = showAtlasSwitch || onAtlasSwitch != null;
         final feedback = context
             .dependOnInheritedWidgetOfExactType<AtlasFeedbackScope>()
@@ -101,11 +102,11 @@ class AtlasHeader extends StatelessWidget {
         final actions =
             1 + (onBoundaryLegend == null ? 0 : 1) + (feedback == null ? 0 : 1);
         final compact =
-            box.maxWidth <
+            width <
             48 * (paired && feedback != null ? 3 : actions) +
                 (paired ? 130 * scale + 7 : 0) +
                 (showProjection ? 96 * scale + 7 : 0);
-        final iconsOnly = box.maxWidth < 210;
+        final iconsOnly = width < 210;
         final modeWidth = compact ? 50.0 : 65.0;
         final projectionWidth = compact ? 33.0 : 48.0;
         final animate = !MediaQuery.disableAnimationsOf(context);
@@ -151,7 +152,7 @@ class AtlasHeader extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(7),
                   ),
-                  padding: EdgeInsets.zero,
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
@@ -181,7 +182,7 @@ class AtlasHeader extends StatelessWidget {
             ),
           );
           return Padding(
-            padding: const EdgeInsets.only(right: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 1.5),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: const Color(0xffefe7da),
@@ -227,91 +228,94 @@ class AtlasHeader extends StatelessWidget {
           );
         }
 
-        return Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            action(
-              onHome == null
-                  ? (russian ? 'Назад' : 'Back')
-                  : (russian ? 'На главную' : 'Home'),
-              onHome == null ? Icons.arrow_back_rounded : Icons.home_outlined,
-              onHome ?? onBack,
-            ),
-            if (paired)
-              if (iconsOnly)
-                action(
-                  history ? world : chronology,
-                  history ? Icons.public : Icons.history_edu_outlined,
-                  onAtlasSwitch,
-                )
-              else
-                group(
-                  [
-                    option(
-                      russian ? 'Мир' : 'World',
-                      world,
-                      !history,
-                      modeWidth,
-                      onAtlasSwitch,
+        return Padding(
+          padding: const EdgeInsets.all(2),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              action(
+                onHome == null
+                    ? (russian ? 'Назад' : 'Back')
+                    : (russian ? 'На главную' : 'Home'),
+                onHome == null ? Icons.arrow_back_rounded : Icons.home_outlined,
+                onHome ?? onBack,
+              ),
+              if (paired)
+                if (iconsOnly)
+                  action(
+                    history ? world : chronology,
+                    history ? Icons.public : Icons.history_edu_outlined,
+                    onAtlasSwitch,
+                  )
+                else
+                  group(
+                    [
+                      option(
+                        russian ? 'Мир' : 'World',
+                        world,
+                        !history,
+                        modeWidth,
+                        onAtlasSwitch,
+                      ),
+                      option(
+                        russian ? 'История' : 'History',
+                        chronology,
+                        history,
+                        modeWidth,
+                        onAtlasSwitch,
+                      ),
+                    ],
+                    history,
+                    modeWidth,
+                    motion: routeMotion,
+                  ),
+              if (!paired && title.isNotEmpty && width >= 245 * scale)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: ink,
                     ),
-                    option(
-                      russian ? 'История' : 'History',
-                      chronology,
-                      history,
-                      modeWidth,
-                      onAtlasSwitch,
-                    ),
-                  ],
-                  history,
-                  modeWidth,
-                  motion: routeMotion,
-                ),
-            if (!paired && title.isNotEmpty && box.maxWidth >= 245 * scale)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: ink,
                   ),
                 ),
-              ),
-            if (showProjection)
-              if (iconsOnly)
+              if (showProjection)
+                if (iconsOnly)
+                  action(
+                    globe ? flat : globeName,
+                    globe ? Icons.map_outlined : Icons.public,
+                    onProjection,
+                  )
+                else
+                  group(
+                    [
+                      option('2D', flat, !globe, projectionWidth, onProjection),
+                      option(
+                        '3D',
+                        globeName,
+                        globe,
+                        projectionWidth,
+                        onProjection,
+                      ),
+                    ],
+                    globe,
+                    projectionWidth,
+                  ),
+              if (onBoundaryLegend != null)
                 action(
-                  globe ? flat : globeName,
-                  globe ? Icons.map_outlined : Icons.public,
-                  onProjection,
-                )
-              else
-                group(
-                  [
-                    option('2D', flat, !globe, projectionWidth, onProjection),
-                    option(
-                      '3D',
-                      globeName,
-                      globe,
-                      projectionWidth,
-                      onProjection,
-                    ),
-                  ],
-                  globe,
-                  projectionWidth,
+                  russian ? 'Границы на карте' : 'Map boundaries',
+                  Icons.info_outline,
+                  onBoundaryLegend,
                 ),
-            if (onBoundaryLegend != null)
-              action(
-                russian ? 'Границы на карте' : 'Map boundaries',
-                Icons.info_outline,
-                onBoundaryLegend,
-              ),
-            if (feedback != null)
-              action(
-                AppLocalizations.of(context)!.feedbackSendFeedback,
-                Icons.support_agent,
-                () => feedback(history, feedbackDetails?.call() ?? const []),
-              ),
-          ],
+              if (feedback != null)
+                action(
+                  AppLocalizations.of(context)!.feedbackSendFeedback,
+                  Icons.support_agent,
+                  () => feedback(history, feedbackDetails?.call() ?? const []),
+                ),
+            ],
+          ),
         );
       },
     ),

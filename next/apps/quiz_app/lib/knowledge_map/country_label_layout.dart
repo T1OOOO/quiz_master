@@ -206,6 +206,34 @@ double _continuousX(double value, double reference) {
 
 double _normalize(double lon) => ((lon + 180) % 360 + 360) % 360 - 180;
 
+({double longitude, double latitude})? _fitSelectedAnchor(
+  Map outline,
+  (double, double) anchor,
+  GeoViewport safe,
+) {
+  const guard = .000002;
+  if (safe._width <= 2 * guard || safe.north - safe.south <= 2 * guard) {
+    return null;
+  }
+  final middle = safe.west + safe._width / 2;
+  final lon = _normalize(
+    middle +
+        _normalize(anchor.$1 - middle)
+            .clamp(guard - safe._width / 2, safe._width / 2 - guard),
+  );
+  final lat = anchor.$2.clamp(safe.south + guard, safe.north - guard);
+  // Keep the nearest on-screen position only if it is still on this country.
+  return countryLabelAnchor(
+    outline,
+    GeoViewport(
+      west: lon - guard / 2,
+      east: lon + guard / 2,
+      south: lat - guard / 2,
+      north: lat + guard / 2,
+    ),
+  );
+}
+
 Map<String, (double, double)> visibleCountryLabelAnchors(
   List<dynamic> labels,
   List<dynamic> visible,
@@ -214,6 +242,7 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
   GeoViewport? safeViewport,
   Map<String, (double, double)> previous = const {},
   bool recenter = false,
+  String? selectedId,
 }) {
   final outlines = <String, Map>{};
   for (final item in visible) {
@@ -253,6 +282,13 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
       continue;
     }
     final outline = outlines[id]!;
+    if (id == selectedId && !fits && anchor != null && safeViewport != null) {
+      final point = _fitSelectedAnchor(outline, anchor, safeViewport);
+      if (point != null) {
+        result[id] = (point.longitude, point.latitude);
+        continue;
+      }
+    }
     final interior = safeViewport == null
         ? null
         : countryLabelAnchor(outline, safeViewport);
