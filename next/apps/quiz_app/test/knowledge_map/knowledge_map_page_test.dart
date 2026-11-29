@@ -385,6 +385,12 @@ void main() {
         findsOneWidget,
       );
     }
+    for (final caption in ['Menu', 'Layers', 'Quiz', 'Overview']) {
+      expect(
+        find.descendant(of: toolbar, matching: find.text(caption)),
+        findsOneWidget,
+      );
+    }
     expect(find.byType(AtlasCameraControls), findsNothing);
     expect(find.byTooltip('Search'), findsNothing);
     await tester.tap(find.byTooltip('Map menu'));
