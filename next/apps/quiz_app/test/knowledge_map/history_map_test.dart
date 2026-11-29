@@ -91,33 +91,65 @@ void main() {
     },
   );
 
-  testWidgets('historical names appear on hover and clear on exit', (
+  testWidgets('history names and event filter follow selection', (
     tester,
   ) async {
     final assets = {
-      'history_events.json': {'records': []},
+      'history_events.json': {
+        'records': [
+          for (final (title, country, location) in [
+            ('Inside', 'FR', [0, 0]),
+            ('Outside', 'BR', [75, 0]),
+            ('Regional', 'FR', null),
+          ])
+            {
+              'title_en': title,
+              'summary_en': title,
+              'source_url': 'https://example.org',
+              'start': 1914,
+              'end': 1915,
+              'kind': 'event',
+              'countries': [country],
+              'location': ?location,
+            },
+        ],
+      },
       'historical_land.json': [],
       'historical_polity_names_ru.json': {},
       'country_facts.json': {'countries': []},
-      'country_labels.geojson': {'features': []},
+      'country_labels.geojson': {
+        'features': [
+          {
+            'properties': {'country_id': 'FR'},
+            'geometry': {
+              'coordinates': [0, 0],
+            },
+          },
+        ],
+      },
       'historical_shapes_20.json': {
         'polities': [
-          [
-            'Test polity',
-            1901,
-            2000,
+          for (final (name, start, end, center) in [
+            ('Test polity', 1901, 1914, 0),
+            ('(Test polity)', 1901, 1914, 0),
+            ('Test polity', 1915, 2000, 75),
+          ])
             [
+              name,
+              start,
+              end,
               [
                 [
-                  [-36, -36],
-                  [36, -36],
-                  [36, 36],
-                  [-36, 36],
-                  [-36, -36],
+                  [
+                    [center - 36, -36],
+                    [center + 36, -36],
+                    [center + 36, 36],
+                    [center - 36, 36],
+                    [center - 36, -36],
+                  ],
                 ],
               ],
             ],
-          ],
         ],
       },
     };
@@ -139,7 +171,8 @@ void main() {
       const MaterialApp(home: HistoryMap(russian: false, initialYear: 1914)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Test polity'), findsNothing);
+    expect(find.text('Test polity'), findsOneWidget);
+    expect(find.text('Events · 3'), findsOneWidget);
     await tester.tap(find.byTooltip('Map layers'));
     await tester.pumpAndSettle();
     for (final label in [
@@ -152,7 +185,7 @@ void main() {
         tester
             .widget<SwitchListTile>(find.widgetWithText(SwitchListTile, label))
             .value,
-        label == 'Flags',
+        label == 'Flags' || label == 'Country names',
       );
     }
     await tester.tap(find.byTooltip('Close layers'));
@@ -172,6 +205,8 @@ void main() {
     await tester.tapAt(tester.getCenter(find.byType(InteractiveViewer)));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    expect(find.text('Events · 2'), findsOneWidget);
+    expect(find.text('All countries'), findsNothing);
     await tester.tap(
       find.descendant(
         of: find.byType(Chip),
@@ -179,6 +214,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Events · 3'), findsOneWidget);
     await setHistoryLayer(tester, 'Country names', true);
     await tester.tap(find.byTooltip('3D globe'));
     await tester.pumpAndSettle();
@@ -197,6 +233,12 @@ void main() {
     await tester.tapAt(tester.getCenter(find.byType(HistoryGlobe)));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    expect(find.text('Events · 2'), findsOneWidget);
+    await tester.tap(find.byTooltip('Next period'));
+    await tester.pumpAndSettle();
+    expect(find.text('1915'), findsOneWidget);
+    expect(find.text('All countries'), findsNothing);
+    expect(find.text('Events · 1'), findsOneWidget);
   });
 
   testWidgets(

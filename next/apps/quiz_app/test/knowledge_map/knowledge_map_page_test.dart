@@ -378,24 +378,26 @@ void main() {
       await tester.tap(find.byTooltip('Map layers'));
       await tester.pumpAndSettle();
       expect(find.text('Atlas menu'), findsNothing);
-      await tester.tap(find.text('Hide all layers'));
+      final flags = find.widgetWithText(FilterChip, 'Country names and flags');
+      final rivers = find.widgetWithText(FilterChip, 'Rivers');
+      expect(tester.widget<FilterChip>(flags).selected, isTrue);
+      expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+      await tester.ensureVisible(rivers);
+      await tester.tap(rivers);
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilterChip>(rivers).selected, isTrue);
+      await tester.tap(find.byTooltip('Hide all layers'));
       await tester.pumpAndSettle();
       expect(
         tester
-            .widgetList<SwitchListTile>(find.byType(SwitchListTile))
-            .every((tile) => !tile.value),
+            .widgetList<FilterChip>(find.byType(FilterChip))
+            .every((tile) => !tile.selected),
         isTrue,
       );
-      await tester.tap(find.text('Restore standard layers'));
+      await tester.tap(find.byTooltip('Restore country names and flags'));
       await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, 'Rivers'),
-            )
-            .value,
-        isTrue,
-      );
+      expect(tester.widget<FilterChip>(flags).selected, isTrue);
+      expect(tester.widget<FilterChip>(rivers).selected, isFalse);
     },
   );
 
@@ -1293,30 +1295,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ListTile, 'Currency'), findsOneWidget);
     expect(find.text('Capitals'), findsOneWidget);
-    final rivers = find.widgetWithText(SwitchListTile, 'Rivers');
-    final lakes = find.widgetWithText(SwitchListTile, 'Lakes');
-    final seas = find.widgetWithText(SwitchListTile, 'Seas and oceans');
+    final rivers = find.widgetWithText(FilterChip, 'Rivers');
+    final lakes = find.widgetWithText(FilterChip, 'Lakes');
+    final seas = find.widgetWithText(FilterChip, 'Seas and oceans');
+    expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+    expect(tester.widget<FilterChip>(lakes).selected, isFalse);
+    expect(tester.widget<FilterChip>(seas).selected, isFalse);
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
-    expect(tester.widget<SwitchListTile>(rivers).value, isFalse);
-    expect(tester.widget<SwitchListTile>(lakes).value, isTrue);
-    expect(tester.widget<SwitchListTile>(seas).value, isTrue);
+    expect(tester.widget<FilterChip>(rivers).selected, isTrue);
+    expect(tester.widget<FilterChip>(lakes).selected, isFalse);
+    expect(tester.widget<FilterChip>(seas).selected, isFalse);
     await tester.ensureVisible(seas);
     await tester.tap(seas);
     await tester.pumpAndSettle();
-    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
+    expect(tester.widget<FilterChip>(seas).selected, isTrue);
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
-    expect(tester.widget<SwitchListTile>(rivers).value, isTrue);
+    expect(tester.widget<FilterChip>(rivers).selected, isFalse);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(844, 390);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text('Map layers')).dy, greaterThan(64));
-    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
+    expect(tester.widget<FilterChip>(seas).selected, isTrue);
   });
   testWidgets('hover never duplicates selected country context', (
     tester,

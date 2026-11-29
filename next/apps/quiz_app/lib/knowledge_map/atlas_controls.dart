@@ -365,6 +365,7 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
+                ?widget.actions,
                 IconButton(
                   tooltip:
                       widget.closeLabel ??
@@ -375,7 +376,6 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
               ],
             ),
           ),
-          ?widget.actions,
           const Divider(height: 1),
           Flexible(
             child: Scrollbar(
