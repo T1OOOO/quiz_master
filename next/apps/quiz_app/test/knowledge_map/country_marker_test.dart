@@ -64,6 +64,33 @@ void main() {
     expect(mapCountryName('RU', 'Russia', russian: false), 'Russia');
   });
 
+  test('selected country uses a muted frame and a dark name', () async {
+    final flag = image.Image(width: 12, height: 8, numChannels: 4);
+    image.fill(flag, color: image.ColorRgba8(255, 0, 0, 255));
+    final bytes = Uint8List.fromList(image.encodePng(flag));
+    Future<image.Image> render(bool selected) async => image.decodePng(
+      await renderCountryMarker(
+        name: 'France',
+        compact: true,
+        denseCountryLabel: true,
+        flagBytes: bytes,
+        selected: selected,
+        pixelScale: 2,
+      ),
+    )!;
+    final regular = await render(false);
+    final selected = await render(true);
+    expect((selected.width, selected.height), (regular.width, regular.height));
+    expect(
+      selected.any((p) => p.y < 40 && p.r == 97 && p.g == 113 && p.b == 100),
+      isTrue,
+    );
+    expect(
+      selected.any((p) => p.y >= 40 && p.r == 48 && p.g == 60 && p.b == 52),
+      isTrue,
+    );
+  });
+
   test(
     'compact country card retains its flag and reduces its footprint',
     () async {
