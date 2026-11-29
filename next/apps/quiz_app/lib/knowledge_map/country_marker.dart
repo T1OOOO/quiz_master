@@ -44,6 +44,7 @@ Future<Uint8List> renderCountryMarker({
   String? datum,
   bool compact = false,
   bool denseCountryLabel = false,
+  bool selected = false,
   int? maxLines,
   int pixelScale = 1,
 }) async {
@@ -61,7 +62,11 @@ Future<Uint8List> renderCountryMarker({
                 : 16,
             fontWeight: compact ? FontWeight.w700 : FontWeight.w500,
             fontStyle: water ? FontStyle.italic : FontStyle.normal,
-            color: water ? const Color(0xff285e77) : const Color(0xff142e31),
+            color: water
+                ? const Color(0xff285e77)
+                : selected
+                ? const Color(0xff793f19)
+                : const Color(0xff142e31),
             height: 1.15,
             shadows: const [
               Shadow(
@@ -144,19 +149,32 @@ Future<Uint8List> renderCountryMarker({
       );
       final fw = flag.width * scale;
       final fh = flag.height * scale;
+      final flagRect = ui.Rect.fromLTWH(
+        capital ? 4 : (width - fw) / 2,
+        capital
+            ? (height - fh) / 2
+            : (compact
+                  ? compactCountryFlagCenterY - fh / 2
+                  : 5 + (22 - fh) / 2),
+        fw,
+        fh,
+      );
+      if (selected) {
+        canvas.drawRRect(
+          ui.RRect.fromRectAndRadius(
+            flagRect.inflate(1),
+            const ui.Radius.circular(2),
+          ),
+          ui.Paint()
+            ..color = const Color(0xffa75c28)
+            ..style = ui.PaintingStyle.stroke
+            ..strokeWidth = 1.4,
+        );
+      }
       canvas.drawImageRect(
         flag,
         ui.Rect.fromLTWH(0, 0, flag.width.toDouble(), flag.height.toDouble()),
-        ui.Rect.fromLTWH(
-          capital ? 4 : (width - fw) / 2,
-          capital
-              ? (height - fh) / 2
-              : (compact
-                    ? compactCountryFlagCenterY - fh / 2
-                    : 5 + (22 - fh) / 2),
-          fw,
-          fh,
-        ),
+        flagRect,
         ui.Paint()..filterQuality = ui.FilterQuality.medium,
       );
     } else if (landmark) {

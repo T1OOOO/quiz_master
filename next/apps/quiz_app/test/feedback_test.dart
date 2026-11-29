@@ -156,13 +156,52 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.text('Feedback'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(Image),
+        ),
+        findsNothing,
+      );
       expect(find.byType(NavigationBar), findsNothing);
       await tester.tap(find.text('Cancel'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Feedback'), findsNothing);
+      await tester.tap(find.byTooltip('Home'));
+      await tester.pumpAndSettle();
+      expect(find.text('Geography'), findsOneWidget);
     });
   }
+
+  testWidgets('atlas feedback records the active map without a URL query', (
+    tester,
+  ) async {
+    final api = _RetryFeedbackApi();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [quizApiProvider.overrideWithValue(api)],
+        child: const QuizApp(
+          initialLocation: '/atlas/history-map?year=1800&country=private',
+          defaultLocale: Locale('en'),
+        ),
+      ),
+    );
+    await tester.tap(find.byTooltip('Send feedback'));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.enterText(find.byType(TextField).last, 'Map feedback');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Send'));
+    await tester.pump();
+    final payload = api.payloads.single;
+    expect((payload['context'] as Map)['route'], '/atlas/history-map');
+    expect(
+      payload['item_ids'],
+      containsAll(['atlas:history', 'projection:2d', 'year:1800']),
+    );
+    expect(payload.toString(), isNot(contains('private')));
+  });
 
   testWidgets('failed send keeps text and reuses request id on retry', (
     tester,

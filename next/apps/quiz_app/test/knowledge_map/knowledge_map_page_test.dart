@@ -354,18 +354,23 @@ void main() {
     for (final name in [
       'Map menu',
       'Map layers',
-      'Browse places',
       'Practice',
+      'Search',
+      'Whole map',
+      'Zoom in',
+      'Zoom out',
     ]) {
       expect(
         find.descendant(of: toolbar, matching: find.byTooltip(name)),
         findsOneWidget,
       );
     }
-    for (final name in ['Menu', 'Layers', 'Places', 'Practice']) {
-      final caption = find.descendant(of: toolbar, matching: find.text(name));
-      expect(caption, findsOneWidget);
-    }
+    expect(find.byType(AtlasCameraControls), findsNothing);
+    await tester.tap(find.byTooltip('Map menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Places'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close menu'));
+    await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
     final preview = find.byKey(const ValueKey('atlas-country-preview'));
