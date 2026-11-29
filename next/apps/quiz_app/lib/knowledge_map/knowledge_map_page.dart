@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../country_labels_ru.dart';
+import 'android_install.dart';
 import 'country_marker.dart';
 import 'flag_sprite.dart';
 import 'atlas_search_dialog.dart';
@@ -40,17 +42,15 @@ const _majorCityBands = [
 const _majorCityLabelLayer = 'major-city-labels';
 const _smallFlagLayer = 'country-small-flags';
 const _selectedLabelLayer = 'country-selected-label';
-const _smallFlagMaxZoom = 5.0;
-const _regularCountryLabels = ['country-markers', 'country-labels-compact'];
+const _countryMarkerLayer = 'country-markers';
+const _atlasToolbarHeight = 56.0;
+const _aboveAtlasToolbar = 12 + _atlasToolbarHeight + 8;
 const _countryLabelLayers = [
-  ..._regularCountryLabels,
+  _countryMarkerLayer,
   _smallFlagLayer,
   _selectedLabelLayer,
 ];
-const _unselectedCountryLabelLayers = [
-  ..._regularCountryLabels,
-  _smallFlagLayer,
-];
+const _unselectedCountryLabelLayers = [_countryMarkerLayer, _smallFlagLayer];
 List<Object> _selectedCountryFilter(String id) => [
   '==',
   ['get', 'country_id'],
@@ -408,6 +408,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   GeoViewport? _labelLayoutViewport;
   bool browserOpen = false;
   bool placesOpen = false;
+  AndroidInstallRelease? androidRelease;
+  bool checkedAndroidRelease = false;
+  bool androidOfferDismissed = false;
   List<dynamic> heritagePlaces = const [];
   List<dynamic> places = const [];
   Future<void>? heritageRequest;
@@ -492,6 +495,27 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       setState(() => _landPainted = true);
       notifyAtlasLandReady();
     }
+  }
+
+  static const _dismissedAndroidVersionKey = 'atlas.android_offer_dismissed';
+
+  Future<void> _checkAndroidRelease() async {
+    final release = await AndroidInstallRelease.check();
+    if (!mounted || release == null) return;
+    final preferences = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      androidRelease = release;
+      androidOfferDismissed =
+          preferences.getInt(_dismissedAndroidVersionKey) ==
+          release.versionCode;
+    });
+  }
+
+  Future<void> _dismissAndroidOffer(AndroidInstallRelease release) async {
+    setState(() => androidOfferDismissed = true);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setInt(_dismissedAndroidVersionKey, release.versionCode);
   }
 
   Future<void> load() async {
@@ -662,7 +686,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
         // MapLibre resolves collisions in ascending sort order.
         final area = (f?['area_km2'] as num?) ?? 0;
-        p['label_priority'] = -area;
+        // Keep Tajikistan visible at overview zooms beside larger neighbors.
+        p['label_priority'] = p['country_id'] == 'TJ' ? -5000000 : -area;
         p['small_country'] =
             p['country_id'] == 'TJ' ||
             !mapped.contains(p['country_id']) ||
@@ -1077,36 +1102,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       appliedCountryLabels =
           jsonDecode(jsonEncode(countryLabels)) as Map<String, dynamic>;
       appliedThematic = 'none';
-      await c.addSymbolLayer(
-        'country-markers',
-        'country-labels-compact',
-        const SymbolLayerProperties(
-          iconImage: [
-            'case',
-            ['has', 'data_sprite'],
-            ['get', 'data_sprite'],
-            ['get', 'compact_sprite'],
-          ],
-          iconSize: countryIconScale,
-          iconPadding: 1,
-          symbolSortKey: ['get', 'label_priority'],
-        ),
-      );
-      await c.addSymbolLayer(
-        'country-markers',
-        'country-markers',
-        const SymbolLayerProperties(
-          iconImage: [
-            'case',
-            ['has', 'data_sprite'],
-            ['get', 'data_sprite'],
-            ['get', 'sprite'],
-          ],
-          iconPadding: 2,
-          iconSize: countryIconScale,
-          symbolSortKey: ['get', 'label_priority'],
-        ),
-      );
+      // Give name-and-flag markers priority over the flag-only fallback.
       await c.addSymbolLayer(
         'country-markers',
         _smallFlagLayer,
@@ -1129,8 +1125,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             ],
           ],
         ),
-        maxzoom: _smallFlagMaxZoom,
         filter: _smallFlagFilter(''),
+      );
+      await c.addSymbolLayer(
+        'country-markers',
+        _countryMarkerLayer,
+        const SymbolLayerProperties(
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'sprite'],
+          ],
+          iconPadding: 1,
+          iconSize: countryIconScale,
+          symbolSortKey: ['get', 'label_priority'],
+        ),
       );
       await c.addSymbolLayer(
         'country-markers',
@@ -1142,7 +1152,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             ['get', 'data_sprite'],
             ['get', 'sprite'],
           ],
-          iconSize: .66,
+          iconSize: countryIconScale,
           iconAllowOverlap: true,
           iconIgnorePlacement: true,
         ),
@@ -1192,7 +1202,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 ? const [0, 8]
                 : const [0, 0],
           ),
-          belowLayerId: 'country-labels-compact',
+          belowLayerId: _smallFlagLayer,
           minzoom: minZoom,
         );
       }
@@ -1257,7 +1267,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             lineWidth: 1.35,
             lineDasharray: [3, 2],
           ),
-          belowLayerId: 'country-labels-compact',
+          belowLayerId: _smallFlagLayer,
           minzoom: 2,
         );
       }
@@ -1390,6 +1400,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         _landPainted = true;
       });
       notifyAtlasLandReady();
+      if (!checkedAndroidRelease) {
+        checkedAndroidRelease = true;
+        unawaited(_checkAndroidRelease());
+      }
       if (showGeographyLines) unawaited(toggleGeographyLines(true));
       if (showMajorCities) unawaited(toggleMajorCities(true));
       unawaited(_highlightCountryContext());
@@ -1518,7 +1532,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         iconPadding: 1,
         visibility: 'none',
       ),
-      belowLayerId: 'country-labels-compact',
+      belowLayerId: _smallFlagLayer,
       minzoom: 4.0,
       filter: ['has', 'sprite'],
     );
@@ -1598,21 +1612,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 properties[localizedRu ? 'name_ru' : 'name_en'] as String,
                 russian: localizedRu,
               );
-              final sprites = await Future.wait([
-                for (final dense in [false, true])
-                  renderCountryMarker(
-                    name: name,
-                    flagBytes: flag,
-                    pixelScale: 2,
-                    compact: true,
-                    denseCountryLabel: dense,
-                  ),
-              ]);
+              final sprite = await renderCountryMarker(
+                name: name,
+                flagBytes: flag,
+                pixelScale: 2,
+                compact: true,
+                denseCountryLabel: true,
+              );
               if (!current()) return;
-              await Future.wait([
-                c.addImage('country-$id', sprites[0]),
-                c.addImage('country-compact-$id', sprites[1]),
-              ]);
+              await c.addImage('country-$id', sprite);
               awaitingPublication.add(id);
               if (flag != null &&
                   properties['small_country'] == true &&
@@ -1649,7 +1657,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               final id = properties['country_id'] as String;
               if (!awaitingPublication.contains(id)) continue;
               properties['sprite'] ??= 'country-$id';
-              properties['compact_sprite'] = 'country-compact-$id';
               if (smallFlags.contains(id)) {
                 properties['small_flag'] = 'country-small-$id';
               }
@@ -1870,8 +1877,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       c.setFilter('selected', filter),
       c.setFilter(_selectedLabelLayer, filter),
       c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
-      for (final layer in _regularCountryLabels)
-        c.setFilter(layer, _notSelectedCountryFilter(id)),
+      c.setFilter(_countryMarkerLayer, _notSelectedCountryFilter(id)),
     ]);
   }
 
@@ -2313,9 +2319,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       var features = await queryCountryMarkers(c, point);
-      if (features.isEmpty &&
-          showCountryLabels &&
-          (c.cameraPosition?.zoom ?? 0) < _smallFlagMaxZoom) {
+      if (features.isEmpty && showCountryLabels) {
         features = await c.queryRenderedFeaturesInRect(
           Rect.fromCenter(
             center: Offset(point.x, point.y),
@@ -3048,11 +3052,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           if (!globeMode && id is String) visibleIds.add(id);
         }
       }
-      setState(
-        () => visible = currentState.countries
-            .where((country) => visibleIds.contains(country.id))
-            .toList(),
-      );
+      final nextVisible = currentState.countries
+          .where((country) => visibleIds.contains(country.id))
+          .toList();
+      if (!listEquals(nextVisible, visible)) {
+        setState(() => visible = nextVisible);
+      }
       if (practice || countryLabels == null || appliedCountryLabels == null) {
         return;
       }
@@ -3839,7 +3844,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await installGeographyLines(
             c,
             russian: ru,
-            belowLayerId: 'country-labels-compact',
+            belowLayerId: _smallFlagLayer,
           );
           if (!current()) return;
           geographyLinesInstalled = true;
@@ -4180,6 +4185,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           enabled: id != 'visible' || visible.isNotEmpty,
           onTap: () => _openMapSection(id),
         ),
+      if (androidRelease case final release?)
+        ListTile(
+          dense: true,
+          minTileHeight: 42,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          leading: const Icon(Icons.android, size: 20),
+          title: Text(_androidOfferLabel(release)),
+          onTap: release.download,
+        ),
     ],
   );
 
@@ -4202,8 +4216,60 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
-  Widget _bottomTools(bool showOverlayTools, bool showPracticeLabel) {
+  String _androidOfferLabel(AndroidInstallRelease release) => release.preview
+      ? tr('Test Android app', 'Тестовое приложение Android')
+      : tr('Install Android app', 'Установить приложение Android');
+
+  Widget _androidOffer(AndroidInstallRelease release) {
+    return PointerInterceptor(
+      child: Material(
+        color: const Color(0xfffcf7ed),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: Color(0xffdfd1bd)),
+        ),
+        elevation: 2,
+        child: Row(
+          children: [
+            Expanded(
+              child: TextButton(
+                onPressed: release.download,
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xff285a49),
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.android, size: 20),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        _androidOfferLabel(release),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: tr('Dismiss Android offer', 'Скрыть предложение'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: () => _dismissAndroidOffer(release),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _bottomTools(bool showOverlayTools, double availableWidth) {
     final practiceLabel = tr('Practice', 'Тренировка');
+    final count = showOverlayTools ? 4 : 2;
+    final width = math.min(availableWidth, count * 74.0);
+    final showCaptions = width >= count * 54;
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-bottom-tools'),
@@ -4213,76 +4279,95 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           side: const BorderSide(color: Color(0xffdfd1bd)),
         ),
         elevation: 2,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (icon, label, active, action) in [
-              (
-                Icons.menu,
-                tr('Map menu', 'Меню карты'),
-                mapMenuOpen,
-                () => setState(() {
-                  mapMenuOpen = !mapMenuOpen;
-                  layersOpen = false;
-                }),
-              ),
-              if (showOverlayTools) ...[
+        child: SizedBox(
+          width: width,
+          height: _atlasToolbarHeight,
+          child: Row(
+            children: [
+              for (final (icon, label, caption, active, action) in [
                 (
-                  Icons.layers_outlined,
-                  tr('Map layers', 'Слои карты'),
-                  layersOpen,
+                  Icons.menu,
+                  tr('Map menu', 'Меню карты'),
+                  tr('Menu', 'Меню'),
+                  mapMenuOpen,
                   () => setState(() {
-                    layersOpen = !layersOpen;
-                    mapMenuOpen = false;
+                    mapMenuOpen = !mapMenuOpen;
+                    layersOpen = false;
                   }),
                 ),
+                if (showOverlayTools) ...[
+                  (
+                    Icons.layers_outlined,
+                    tr('Map layers', 'Слои карты'),
+                    tr('Layers', 'Слои'),
+                    layersOpen,
+                    () => setState(() {
+                      layersOpen = !layersOpen;
+                      mapMenuOpen = false;
+                    }),
+                  ),
+                  (
+                    Icons.place_outlined,
+                    tr('Browse places', 'Список мест'),
+                    tr('Places', 'Места'),
+                    false,
+                    showPlaces,
+                  ),
+                ],
                 (
-                  Icons.place_outlined,
-                  tr('Browse places', 'Список мест'),
+                  Icons.quiz_outlined,
+                  practiceLabel,
+                  practiceLabel,
                   false,
-                  showPlaces,
+                  () => setPractice(true),
                 ),
-              ],
-            ])
-              SizedBox.square(
-                dimension: 44,
-                child: IconButton(
-                  tooltip: label,
-                  isSelected: active,
-                  icon: Icon(icon, size: 20),
-                  onPressed: action,
-                  style: IconButton.styleFrom(
-                    backgroundColor: active ? const Color(0xffe9decb) : null,
-                    foregroundColor: const Color(0xff634a34),
+              ])
+                Expanded(
+                  child: Tooltip(
+                    message: label,
+                    excludeFromSemantics: true,
+                    child: TextButton(
+                      onPressed: action,
+                      style: TextButton.styleFrom(
+                        backgroundColor: active
+                            ? const Color(0xffe9decb)
+                            : null,
+                        foregroundColor: icon == Icons.quiz_outlined
+                            ? const Color(0xff285a49)
+                            : const Color(0xff634a34),
+                        minimumSize: const Size(0, _atlasToolbarHeight),
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                      ),
+                      child: Semantics(
+                        label: label,
+                        selected: active,
+                        excludeSemantics: true,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, size: 20),
+                            if (showCaptions) ...[
+                              const SizedBox(height: 3),
+                              Flexible(
+                                child: Text(
+                                  caption,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 11),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            if (showPracticeLabel)
-              Tooltip(
-                message: practiceLabel,
-                excludeFromSemantics: true,
-                child: TextButton.icon(
-                  onPressed: () => setPractice(true),
-                  style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xff285a49),
-                    minimumSize: const Size(0, 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                  ),
-                  icon: const Icon(Icons.quiz_outlined, size: 19),
-                  label: Text(practiceLabel),
-                ),
-              )
-            else
-              SizedBox.square(
-                dimension: 44,
-                child: IconButton(
-                  tooltip: practiceLabel,
-                  color: const Color(0xff285a49),
-                  onPressed: () => setPractice(true),
-                  icon: const Icon(Icons.quiz_outlined, size: 20),
-                ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -4640,7 +4725,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   : 0.0;
               final compactDirectory = viewport.width <= 520 && !keyboardOpen;
               final menuBottom = math.min(
-                panelHeight + 64,
+                panelHeight + _aboveAtlasToolbar,
                 viewport.height - 120,
               );
               if (practice && !practiceOnSide) {
@@ -4672,9 +4757,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 currentMapViewport,
                 search: true,
               );
-              final showPracticeLabel =
-                  cameraBounds.left >=
-                  176 + MediaQuery.textScalerOf(context).scale(104);
+              final toolbarWidth = math.max(0.0, cameraBounds.left - 24);
               if (currentMapViewport != mapViewport) {
                 mapViewport = currentMapViewport;
                 visibleRequest++;
@@ -4688,7 +4771,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 left: panelOpen ? (countryPanelOnSide ? null : 0) : 12,
                 right: panelOpen ? 0 : 12,
                 top: panelOpen && countryPanelOnSide ? 0 : null,
-                bottom: panelOpen ? 0 : 64,
+                bottom: panelOpen ? 0 : _aboveAtlasToolbar,
                 width: panelOpen && countryPanelOnSide ? panelWidth : null,
                 height: panelOpen && !countryPanelOnSide ? panelHeight : null,
                 child: panelOpen
@@ -4759,12 +4842,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   cameraMoving = true;
                                   hoverTimer?.cancel();
                                   hover.begin();
-                                }
-                                if (visible.isNotEmpty) {
-                                  setState(() {
-                                    visible = [];
-                                    visibleOpen = false;
-                                  });
+                                  if (visibleOpen) {
+                                    setState(() => visibleOpen = false);
+                                  }
                                 }
                               },
                               onCameraIdle: onCameraSettled,
@@ -4995,8 +5075,28 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             !browserOpen &&
                             !placesOpen &&
                             !visibleOpen,
-                        showPracticeLabel,
+                        toolbarWidth,
                       ),
+                    ),
+                  if (androidRelease case final release?
+                      when !androidOfferDismissed &&
+                          ready &&
+                          !failed &&
+                          !practice &&
+                          !mapMenuOpen &&
+                          !layersOpen &&
+                          !browserOpen &&
+                          !placesOpen &&
+                          !visibleOpen &&
+                          selected == null &&
+                          feature == null &&
+                          selectedLandmark == null &&
+                          toolbarWidth >= 230)
+                    Positioned(
+                      left: 12,
+                      bottom: _aboveAtlasToolbar,
+                      width: math.min(315, toolbarWidth),
+                      child: _androidOffer(release),
                     ),
                   if (layersOpen &&
                       ready &&
@@ -5010,11 +5110,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       viewport.height >= 180)
                     Positioned(
                       left: 12,
-                      bottom: 64,
+                      bottom: _aboveAtlasToolbar,
                       width: math.min(390, viewport.width - 76),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: math.min(350, viewport.height - 125),
+                          maxHeight: math.min(
+                            350,
+                            viewport.height - _aboveAtlasToolbar - 61,
+                          ),
                         ),
                         child: _layerPanel(),
                       ),
@@ -5091,7 +5194,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       !layersOpen &&
                       !mapMenuOpen)
                     Positioned(
-                      bottom: 64,
+                      bottom: _aboveAtlasToolbar,
                       left: 12,
                       width: math.min(315, viewport.width - 76),
                       child: _countryPreview(selected, selectedCapital),

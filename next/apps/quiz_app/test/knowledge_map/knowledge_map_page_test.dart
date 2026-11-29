@@ -362,6 +362,10 @@ void main() {
         findsOneWidget,
       );
     }
+    for (final name in ['Menu', 'Layers', 'Places', 'Practice']) {
+      final caption = find.descendant(of: toolbar, matching: find.text(name));
+      expect(caption, findsOneWidget);
+    }
     select('FR');
     await tester.pumpAndSettle();
     final preview = find.byKey(const ValueKey('atlas-country-preview'));
@@ -649,7 +653,7 @@ void main() {
     await tester.pumpAndSettle();
   });
   testWidgets(
-    'map keeps controls compact and opens searchable countries from menu',
+    'map puts tools at the bottom and opens searchable countries from menu',
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -672,7 +676,7 @@ void main() {
       );
       expect(find.byType(TextField), findsNothing);
       expect(find.text('Countries'), findsNothing);
-      expect(find.text('Places'), findsNothing);
+      expect(find.text('Places'), findsOneWidget);
       await openMapSection(tester, 'Countries');
       expect(find.byType(TextField), findsOneWidget);
     },
