@@ -355,7 +355,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     iconAnchor: 'top',
     iconOffset: countryIconOffset,
     iconAllowOverlap: true,
-    iconIgnorePlacement: true,
+    iconIgnorePlacement: false,
   );
   Future<void> Function()? loadZoomLabels;
   bool detailWaterRequested = false;
@@ -960,10 +960,20 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'country-neighbors',
         const LineLayerProperties(
-          lineColor: '#926538',
-          lineOpacity: 0.85,
-          lineWidth: 1.65,
-          lineDasharray: [2.5, 2.4],
+          lineColor: '#765638',
+          lineOpacity: 0.95,
+          lineWidth: [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            0,
+            2.25,
+            4,
+            1.9,
+            8,
+            1.5,
+          ],
+          lineDasharray: [2.6, 1.65],
           lineJoin: 'round',
         ),
         filter: _countryContextFilter('country_id', const []),
@@ -3284,6 +3294,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
       }
 
+      final selectedId = currentState.selectedId;
+      final selectedCenter = _countryCenters[selectedId];
       final anchors = globeMode
           ? <String, (double, double)>{}
           : visibleCountryLabelAnchors(
@@ -3293,8 +3305,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               fullOutlines: (c.cameraPosition?.zoom ?? 0) < 4
                   ? _overviewOutlines
                   : countries!['features'] as List,
-              previous: {..._countryCenters, ...labelOverrides},
+              previous: {
+                ..._countryCenters,
+                ...labelOverrides,
+                if (selectedCenter != null) selectedId!: selectedCenter,
+              },
               recenter: recenter,
+              selectedId: selectedId,
               safeViewport: GeoViewport(
                 west: viewport.west + horizontalInset,
                 east: viewport.west + width - horizontalInset,
@@ -5231,29 +5248,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 ),
                               ),
                             ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (!practice &&
-                      ready &&
-                      visible.isNotEmpty &&
-                      (panelWidth == 0 || currentMapViewport.width >= 280) &&
-                      !visibleOpen &&
-                      !browserOpen &&
-                      !placesOpen)
-                    Positioned(
-                      right: panelWidth + 12,
-                      top: 70,
-                      child: PointerInterceptor(
-                        child: FilledButton.tonalIcon(
-                          onPressed: () => setState(() {
-                            visibleOpen = true;
-                            countryDetailsOpen = false;
-                          }),
-                          icon: const Icon(Icons.crop_free, size: 18),
-                          label: Text(
-                            '${tr('On screen', 'На экране')} · ${visible.length}',
                           ),
                         ),
                       ),
