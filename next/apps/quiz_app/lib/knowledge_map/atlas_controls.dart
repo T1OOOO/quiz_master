@@ -516,9 +516,9 @@ class AtlasCameraControls extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (showSearch) button('Search', 'Поиск', Icons.search, onSearch),
-          button('Whole map', 'Вся карта', Icons.fit_screen_outlined, onFit),
-          button('Zoom in', 'Увеличить', Icons.add, onZoomIn),
-          button('Zoom out', 'Уменьшить', Icons.remove, onZoomOut),
+          button('Whole map', 'Вся карта', Icons.public_rounded, onFit),
+          button('Zoom in', 'Увеличить', Icons.add_rounded, onZoomIn),
+          button('Zoom out', 'Уменьшить', Icons.remove_rounded, onZoomOut),
         ],
       ),
     );

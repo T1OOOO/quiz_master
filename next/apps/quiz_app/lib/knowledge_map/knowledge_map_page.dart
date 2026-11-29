@@ -4384,20 +4384,20 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     onClose: () => setState(() => mapMenuOpen = false),
     children: [
       for (final (id, label, icon) in [
-        ('search', tr('Search', 'Поиск'), Icons.search),
-        ('countries', tr('Countries', 'Страны'), Icons.public),
+        ('search', tr('Search', 'Поиск'), Icons.search_rounded),
+        ('countries', tr('Countries', 'Страны'), Icons.flag_outlined),
         (
           'visible',
           tr('Visible countries', 'Страны на карте'),
-          Icons.crop_free,
+          Icons.crop_free_rounded,
         ),
         ('places', tr('Places', 'Места'), Icons.place_outlined),
-        ('practice', tr('Practice', 'Тренировка'), Icons.quiz_outlined),
-        ('data', tr('Map data', 'Данные на карте'), Icons.tune),
+        ('practice', tr('Practice', 'Тренировка'), Icons.school_outlined),
+        ('data', tr('Map data', 'Данные на карте'), Icons.bar_chart_rounded),
         (
           'history',
           tr('Historical map', 'Историческая карта'),
-          Icons.history_edu_outlined,
+          Icons.history_rounded,
         ),
       ])
         ListTile(
@@ -4580,7 +4580,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         (directPractice ? 1 : 0) +
         (compact ? 3 : 0);
     final width = math.min(availableWidth, count * 74.0);
-    final showCaptions = !compact && width >= count * 54;
+    final showCaptions = width >= count * (compact ? 42 : 54);
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-bottom-tools'),
@@ -4597,7 +4597,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             children: [
               for (final (icon, label, caption, active, action) in [
                 (
-                  Icons.menu,
+                  Icons.grid_view_rounded,
                   tr('Map menu', 'Меню карты'),
                   tr('Menu', 'Меню'),
                   mapMenuOpen,
@@ -4608,7 +4608,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 ),
                 if (showOverlayTools) ...[
                   (
-                    Icons.layers_outlined,
+                    Icons.tune_rounded,
                     tr('Map layers', 'Слои карты'),
                     tr('Layers', 'Слои'),
                     layersOpen,
@@ -4628,29 +4628,29 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 ],
                 if (directPractice)
                   (
-                    Icons.quiz_outlined,
+                    Icons.school_outlined,
                     practiceLabel,
-                    practiceLabel,
+                    compact ? tr('Quiz', 'Тест') : practiceLabel,
                     false,
                     () => setPractice(true),
                   ),
                 if (compact) ...[
                   (
-                    Icons.fit_screen_outlined,
+                    Icons.public_rounded,
                     tr('Whole map', 'Вся карта'),
-                    '',
+                    tr('Overview', 'Обзор'),
                     false,
                     _fitWorld,
                   ),
                   (
-                    Icons.remove,
+                    Icons.remove_rounded,
                     tr('Zoom out', 'Уменьшить'),
                     '',
                     false,
                     () => _zoom(CameraUpdate.zoomOut()),
                   ),
                   (
-                    Icons.add,
+                    Icons.add_rounded,
                     tr('Zoom in', 'Увеличить'),
                     '',
                     false,
@@ -4668,7 +4668,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         backgroundColor: active
                             ? const Color(0xffe9decb)
                             : null,
-                        foregroundColor: icon == Icons.quiz_outlined
+                        foregroundColor: icon == Icons.school_outlined
                             ? const Color(0xff285a49)
                             : const Color(0xff634a34),
                         minimumSize: const Size(0, _atlasToolbarHeight),
@@ -4684,15 +4684,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(icon, size: 20),
-                            if (showCaptions) ...[
+                            Icon(icon, size: 21),
+                            if (showCaptions && caption.isNotEmpty) ...[
                               const SizedBox(height: 3),
                               Flexible(
-                                child: Text(
-                                  caption,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 11),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    caption,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      height: 1.05,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],

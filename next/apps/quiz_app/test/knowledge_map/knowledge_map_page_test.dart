@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -358,6 +359,8 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(361, 682));
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     late void Function(String?) select;
     await tester.pumpWidget(
       MaterialApp(
@@ -384,6 +387,14 @@ void main() {
         find.descendant(of: toolbar, matching: find.byTooltip(name)),
         findsOneWidget,
       );
+    }
+    for (final caption in ['Menu', 'Layers', 'Quiz', 'Overview']) {
+      final label = find.descendant(of: toolbar, matching: find.text(caption));
+      expect(label, findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: label, matching: find.byType(RichText)),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse);
     }
     expect(find.byType(AtlasCameraControls), findsNothing);
     expect(find.byTooltip('Search'), findsNothing);
