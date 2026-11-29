@@ -24,6 +24,7 @@
     const preview = document.createElement('div');
     preview.id = 'atlas-start-map';
     preview.setAttribute('aria-hidden', 'true');
+    preview.append(document.getElementById('atlas-startup-template').content.cloneNode(true));
     const image = new Image();
     let revealed = false;
     const leaveAtlas = () => {

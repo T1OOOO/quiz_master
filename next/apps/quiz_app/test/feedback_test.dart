@@ -101,6 +101,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Feedback'), findsOneWidget);
     expect(
+      tester.widget<AlertDialog>(find.byType(AlertDialog)).scrollable,
+      isTrue,
+    );
+    expect(
       tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
       isTrue,
     );
@@ -117,7 +121,7 @@ void main() {
           .onPressed,
       isNull,
     );
-    await tester.tap(find.text('Cancel'));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Feedback'), findsNothing);
   });
@@ -164,7 +168,7 @@ void main() {
         findsNothing,
       );
       expect(find.byType(NavigationBar), findsNothing);
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.byTooltip('Close'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Feedback'), findsNothing);
