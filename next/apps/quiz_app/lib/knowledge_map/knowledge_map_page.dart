@@ -4688,13 +4688,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             if (showCaptions && caption.isNotEmpty) ...[
                               const SizedBox(height: 3),
                               Flexible(
-                                child: Text(
-                                  caption,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    height: 1.05,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    caption,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      height: 1.05,
+                                    ),
                                   ),
                                 ),
                               ),
