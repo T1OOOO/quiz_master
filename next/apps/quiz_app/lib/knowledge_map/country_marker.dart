@@ -66,7 +66,7 @@ Future<Uint8List> renderCountryMarker({
             color: water
                 ? const Color(0xff285e77)
                 : selected
-                ? const Color(0xff14554d)
+                ? const Color(0xff303c34)
                 : const Color(0xff142e31),
             height: 1.15,
             shadows: const [
@@ -167,7 +167,7 @@ Future<Uint8List> renderCountryMarker({
             const ui.Radius.circular(2),
           ),
           ui.Paint()
-            ..color = const Color(0xffa66e22)
+            ..color = const Color(0xff617164)
             ..style = ui.PaintingStyle.stroke
             ..strokeWidth = 1.4,
         );
