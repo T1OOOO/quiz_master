@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,9 +11,86 @@ import 'package:quiz_app/knowledge_map/history_period.dart'
     show HistoryPeriodMenu;
 
 import 'package:quiz_app/knowledge_map/history_map.dart';
+import 'package:quiz_app/knowledge_map/history_globe.dart';
 import 'package:quiz_app/knowledge_map/atlas_view.dart';
 
 void main() {
+  test('historical flags depend on the polity and selected year', () {
+    expect(historicalFlagCode('Canada', 1964), isNull);
+    expect(historicalFlagCode('Canada', 1965), 'ca');
+    expect(historicalFlagCode('French Third Republic', 1914), 'fr');
+    expect(historicalFlagCode('Kingdom of Italy', 1914), isNull);
+    expect(historicalFlagCode('Republic of Italy', 1948), 'it');
+  });
+
+  testWidgets('historical names appear on hover and clear on exit', (
+    tester,
+  ) async {
+    final assets = {
+      'history_events.json': {'records': []},
+      'historical_land.json': [],
+      'historical_polity_names_ru.json': {},
+      'country_facts.json': {'countries': []},
+      'country_labels.geojson': {'features': []},
+      'historical_shapes_20.json': {
+        'polities': [
+          [
+            'Test polity',
+            1901,
+            2000,
+            [
+              [
+                [
+                  [-36, -36],
+                  [36, -36],
+                  [36, 36],
+                  [-36, 36],
+                  [-36, -36],
+                ],
+              ],
+            ],
+          ],
+        ],
+      },
+    };
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMessageHandler('flutter/assets', (bytes) async {
+      final path = utf8.decode(Uint8List.sublistView(bytes!));
+      final data = assets[path.split('/').last];
+      return data == null
+          ? null
+          : ByteData.sublistView(
+              Uint8List.fromList(utf8.encode(jsonEncode(data))),
+            );
+    });
+    addTearDown(() {
+      messenger.setMockMessageHandler('flutter/assets', null);
+      rootBundle.clear();
+    });
+    await tester.pumpWidget(
+      const MaterialApp(home: HistoryMap(russian: false, initialYear: 1914)),
+    );
+    await tester.pumpAndSettle();
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: const Offset(20, 180));
+    await mouse.moveTo(tester.getCenter(find.byType(InteractiveViewer)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await mouse.removePointer();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsNothing);
+    await tester.tap(find.byTooltip('3D globe'));
+    await tester.pumpAndSettle();
+    final globeMouse = await tester.createGesture(
+      kind: PointerDeviceKind.mouse,
+    );
+    await globeMouse.addPointer(location: const Offset(20, 180));
+    await globeMouse.moveTo(tester.getCenter(find.byType(HistoryGlobe)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await globeMouse.removePointer();
+  });
+
   testWidgets(
     'the year selects all ongoing events, only tapping a pin focuses one',
     (tester) async {

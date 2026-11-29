@@ -58,12 +58,14 @@ class HistoryGlobe extends StatefulWidget {
     this.relief,
     this.initialCamera,
     this.onCamera,
+    this.onHover,
     this.controlLines = const [],
     this.worldOverlays,
   });
   final VoidCallback? onSearch;
   final AtlasCamera? initialCamera;
   final ValueChanged<AtlasCamera>? onCamera;
+  final ValueChanged<String?>? onHover;
   final List land;
   final List<GlobePolity> polities;
   final List<List> controlLines;
@@ -501,6 +503,14 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         }
         _reportCamera(size.shortestSide);
         final scene = _getScene(size);
+        String? polityAt(Offset point) {
+          if ((point - scene.center).distance > scene.radius) return null;
+          return scene.polities.reversed
+              .where((polity) => polity.$2.contains(point))
+              .firstOrNull
+              ?.$1;
+        }
+
         Offset? screenPoint(double longitude, double latitude) {
           final point = projectGlobePoint(
             longitude,
@@ -537,77 +547,77 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                         recognizer.onEnd = (_) => _endScale();
                       }),
                 },
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (details) {
-                    final point = details.localPosition;
-                    String? selection;
-                    if ((point - scene.center).distance <= scene.radius) {
-                      for (final polity in scene.polities.reversed) {
-                        if (polity.$2.contains(point)) {
-                          selection = polity.$1;
-                          break;
-                        }
-                      }
-                    }
-                    setState(() => _selected = selection);
-                    widget.onSelect(selection);
-                  },
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ClipRect(
-                        child: CustomPaint(
-                          painter: _GlobePainter(
-                            scene,
-                            _selected,
-                            relief: widget.relief,
-                            shader: _terrainShader,
-                            longitude: _longitude,
-                            latitude: _latitude,
+                child: MouseRegion(
+                  onHover: widget.onHover == null
+                      ? null
+                      : (event) =>
+                            widget.onHover!(polityAt(event.localPosition)),
+                  onExit: widget.onHover == null
+                      ? null
+                      : (_) => widget.onHover!(null),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (details) {
+                      final selection = polityAt(details.localPosition);
+                      setState(() => _selected = selection);
+                      widget.onSelect(selection);
+                    },
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipRect(
+                          child: CustomPaint(
+                            painter: _GlobePainter(
+                              scene,
+                              _selected,
+                              relief: widget.relief,
+                              shader: _terrainShader,
+                              longitude: _longitude,
+                              latitude: _latitude,
+                            ),
+                            size: Size.infinite,
                           ),
-                          size: Size.infinite,
                         ),
-                      ),
-                      if (widget.worldOverlays case final overlays?)
-                        overlays(
-                          size,
-                          atlasGlobeCamera(
-                            _longitude,
-                            _latitude,
-                            scene.radius,
-                          ).zoom,
-                          screenPoint,
-                        ),
-                      HistoryMapPins(
-                        size: size,
-                        pins: widget.eventPins,
-                        obstacles: [
-                          Rect.fromLTWH(
-                            0,
-                            0,
-                            size.width,
-                            widget.topControlsHeight,
-                          ),
-                          AtlasCameraControls.bounds(
+                        if (widget.worldOverlays case final overlays?)
+                          overlays(
                             size,
-                            search: widget.onSearch != null,
-                          ).inflate(3),
-                        ],
-                        focus: widget.focus,
-                        russian: widget.russian ?? russian,
-                        caption: widget.focusCaption ?? widget.focusRegion,
-                        project: (pin) =>
-                            screenPoint(pin.longitude, pin.latitude),
-                        onOpen: (pins) {
-                          if (pins.length > 1 && widget.onGroupTap != null) {
-                            widget.onGroupTap!(pins);
-                          } else {
-                            widget.onEventTap?.call(pins.first);
-                          }
-                        },
-                      ),
-                    ],
+                            atlasGlobeCamera(
+                              _longitude,
+                              _latitude,
+                              scene.radius,
+                            ).zoom,
+                            screenPoint,
+                          ),
+                        HistoryMapPins(
+                          size: size,
+                          pins: widget.eventPins,
+                          obstacles: [
+                            Rect.fromLTWH(
+                              0,
+                              0,
+                              size.width,
+                              widget.topControlsHeight,
+                            ),
+                            AtlasCameraControls.bounds(
+                              size,
+                              search: widget.onSearch != null,
+                            ).inflate(3),
+                          ],
+                          focus: widget.focus,
+                          russian: widget.russian ?? russian,
+                          caption: widget.focusCaption ?? widget.focusRegion,
+                          project: (pin) =>
+                              screenPoint(pin.longitude, pin.latitude),
+                          onOpen: (pins) {
+                            if (pins.length > 1 && widget.onGroupTap != null) {
+                              widget.onGroupTap!(pins);
+                            } else {
+                              widget.onEventTap?.call(pins.first);
+                            }
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

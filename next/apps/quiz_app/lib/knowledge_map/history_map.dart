@@ -22,6 +22,19 @@ import 'history_relief.dart';
 export 'history_period.dart' show historyPeriod;
 
 const _root = 'assets/quizipedia/map_v2/';
+
+// Each entry uses a bundled flag only for the polity and era it represents.
+String? historicalFlagCode(String polity, int year) => switch (polity) {
+  // https://www.elysee.fr/la-presidence/le-drapeau-francais
+  'French Third Republic' when year >= 1870 => 'fr',
+  'French Fourth Republic' when year >= 1946 => 'fr',
+  'French Fifth Republic' when year >= 1958 => 'fr',
+  // https://new.quirinale.it/page/tricolore_en
+  'Republic of Italy' when year >= 1948 => 'it',
+  // https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html
+  'Canada' when year >= 1965 => 'ca',
+  _ => null,
+};
 int historyCentury(int year) => (year - 1) ~/ 100 + 1;
 List<Map> historyEventsFor(
   List<Map> events,
@@ -122,6 +135,7 @@ class _HistoryMapState extends State<HistoryMap> {
     resetReader();
     selectedEvent = null;
     selected = null;
+    hovered = null;
   });
 
   late bool globe = widget.initialGlobe;
@@ -131,7 +145,7 @@ class _HistoryMapState extends State<HistoryMap> {
   Map<String, dynamic> polityNames = {};
   late String? country = widget.initialCountry;
   late List<MapCountry> countryNames = widget.countries;
-  _Polity? selected;
+  _Polity? selected, hovered;
   final transform = TransformationController();
   final packs = <int, Future<List<_Polity>>>{};
   ui.Image? relief;
@@ -240,6 +254,7 @@ class _HistoryMapState extends State<HistoryMap> {
     setState(() {
       year = v;
       selected = null;
+      hovered = null;
       resetReader();
       selectedEvent = null;
     });
@@ -402,7 +417,12 @@ class _HistoryMapState extends State<HistoryMap> {
   void toggleProjection() => setState(() {
     if (!globe) globeCamera ??= flatCamera();
     globe = !globe;
+    hovered = null;
   });
+
+  void hoverPolity(_Polity? polity) {
+    if (mounted && hovered != polity) setState(() => hovered = polity);
+  }
 
   String eventCountries(Map event) => countryNames
       .where((c) => (event['countries'] as List).contains(c.id))
@@ -637,6 +657,12 @@ class _HistoryMapState extends State<HistoryMap> {
                 }
                 updateVisible(pack.data ?? const []);
                 final visible = visiblePolities;
+                final highlighted = visible.contains(hovered)
+                    ? hovered
+                    : selected;
+                final flag = highlighted == null
+                    ? null
+                    : historicalFlagCode(highlighted.name, year);
                 return Stack(
                   children: [
                     if (globe)
@@ -657,6 +683,11 @@ class _HistoryMapState extends State<HistoryMap> {
                           onEventTap: (pin) => openPins([pin]),
                           onGroupTap: openPins,
                           selectedName: selected?.name,
+                          onHover: (id) => hoverPolity(
+                            visible.reversed
+                                .where((polity) => polity.name == id)
+                                .firstOrNull,
+                          ),
                           onSelect: (name) => setState(
                             () => selected = visible
                                 .where((p) => p.name == name)
@@ -710,6 +741,13 @@ class _HistoryMapState extends State<HistoryMap> {
                               }
                             }
                             revealFlatPin(focus, box.biggest, offset, s);
+                            _Polity? polityAt(Offset position) {
+                              final point = (position - offset) / s;
+                              return visible.reversed
+                                  .where((p) => p.path.contains(point))
+                                  .firstOrNull;
+                            }
+
                             return Stack(
                               fit: StackFit.expand,
                               children: [
@@ -717,72 +755,75 @@ class _HistoryMapState extends State<HistoryMap> {
                                   transformationController: transform,
                                   minScale: flatMinScale,
                                   maxScale: flatMaxScale,
-                                  child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTapUp: (tap) {
-                                      final point =
-                                          (tap.localPosition - offset) / s;
-                                      setState(
-                                        () => selected = visible.reversed
-                                            .where(
-                                              (p) => p.path.contains(point),
-                                            )
-                                            .firstOrNull,
-                                      );
-                                    },
-                                    child: Stack(
-                                      fit: StackFit.expand,
-                                      children: [
-                                        CustomPaint(
-                                          painter: _Painter(
-                                            land,
-                                            visible,
-                                            selected,
-                                            offset,
-                                            s,
-                                            transform,
-                                            relief: showRelief ? relief : null,
-                                          ),
+                                  child: MouseRegion(
+                                    onHover: (event) => hoverPolity(
+                                      polityAt(event.localPosition),
+                                    ),
+                                    onExit: (_) => hoverPolity(null),
+                                    child: GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTapUp: (tap) => setState(
+                                        () => selected = polityAt(
+                                          tap.localPosition,
                                         ),
-                                        AnimatedBuilder(
-                                          animation: transform,
-                                          builder: (context, _) => Transform(
-                                            transform: Matrix4.inverted(
-                                              transform.value,
+                                      ),
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          CustomPaint(
+                                            painter: _Painter(
+                                              land,
+                                              visible,
+                                              selected,
+                                              offset,
+                                              s,
+                                              transform,
+                                              relief: showRelief
+                                                  ? relief
+                                                  : null,
                                             ),
-                                            child: HistoryMapPins(
-                                              size: box.biggest,
-                                              pins: pinRecords.keys,
-                                              obstacles: [
-                                                Rect.fromLTWH(
-                                                  0,
-                                                  0,
-                                                  box.maxWidth,
-                                                  topControlsHeight,
-                                                ),
-                                                AtlasCameraControls.bounds(
-                                                  box.biggest,
-                                                  search: true,
-                                                ).inflate(3),
-                                              ],
-                                              focus: focus,
-                                              caption: focusCaption,
-                                              russian: widget.russian,
-                                              onOpen: openPins,
-                                              project: (p) =>
-                                                  MatrixUtils.transformPoint(
-                                                    transform.value,
-                                                    offset +
-                                                        Offset(
-                                                              180 + p.longitude,
-                                                              90 - p.latitude,
-                                                            ) *
-                                                            s,
+                                          ),
+                                          AnimatedBuilder(
+                                            animation: transform,
+                                            builder: (context, _) => Transform(
+                                              transform: Matrix4.inverted(
+                                                transform.value,
+                                              ),
+                                              child: HistoryMapPins(
+                                                size: box.biggest,
+                                                pins: pinRecords.keys,
+                                                obstacles: [
+                                                  Rect.fromLTWH(
+                                                    0,
+                                                    0,
+                                                    box.maxWidth,
+                                                    topControlsHeight,
                                                   ),
+                                                  AtlasCameraControls.bounds(
+                                                    box.biggest,
+                                                    search: true,
+                                                  ).inflate(3),
+                                                ],
+                                                focus: focus,
+                                                caption: focusCaption,
+                                                russian: widget.russian,
+                                                onOpen: openPins,
+                                                project: (p) =>
+                                                    MatrixUtils.transformPoint(
+                                                      transform.value,
+                                                      offset +
+                                                          Offset(
+                                                                180 +
+                                                                    p.longitude,
+                                                                90 - p.latitude,
+                                                              ) *
+                                                              s,
+                                                    ),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -814,7 +855,7 @@ class _HistoryMapState extends State<HistoryMap> {
                         right: 0,
                         child: LinearProgressIndicator(),
                       ),
-                    if (selected != null)
+                    if (highlighted != null)
                       Positioned(
                         top: 64,
                         left: 8,
@@ -822,15 +863,25 @@ class _HistoryMapState extends State<HistoryMap> {
                         child: Align(
                           alignment: Alignment.topCenter,
                           child: Chip(
+                            avatar: flag == null
+                                ? null
+                                : Image.asset(
+                                    'assets/quizipedia/flag-$flag.png',
+                                    width: 22,
+                                    excludeFromSemantics: true,
+                                  ),
                             label: Text(
                               widget.russian
-                                  ? (polityNames[selected!.name] as String? ??
-                                        selected!.name)
-                                  : selected!.name,
+                                  ? (polityNames[highlighted.name] as String? ??
+                                        highlighted.name)
+                                  : highlighted.name,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            onDeleted: () => setState(() => selected = null),
+                            onDeleted: highlighted == selected
+                                ? () =>
+                                      setState(() => selected = hovered = null)
+                                : null,
                           ),
                         ),
                       ),

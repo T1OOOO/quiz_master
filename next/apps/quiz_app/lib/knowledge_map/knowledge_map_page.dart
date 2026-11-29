@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../country_labels_ru.dart';
 import 'country_marker.dart';
+import 'flag_sprite.dart';
 import 'atlas_search_dialog.dart';
 import 'atlas_preview.dart';
 import 'country_fact_reader.dart';
@@ -36,6 +37,34 @@ const _majorCityBands = [
   ('major-city-local-pins', 5.0, 4, 10),
 ];
 const _majorCityLabelLayer = 'major-city-labels';
+const _smallFlagLayer = 'country-small-flags';
+const _selectedLabelLayer = 'country-selected-label';
+const _smallFlagMaxZoom = 5.0;
+const _regularCountryLabels = ['country-markers', 'country-labels-compact'];
+const _countryLabelLayers = [
+  ..._regularCountryLabels,
+  _smallFlagLayer,
+  _selectedLabelLayer,
+];
+List<Object> _selectedCountryFilter(String id) => [
+  '==',
+  ['get', 'country_id'],
+  id,
+];
+List<Object> _notSelectedCountryFilter(String id) => [
+  '!=',
+  ['get', 'country_id'],
+  id,
+];
+List<Object> _smallFlagFilter(String selected) => [
+  'all',
+  ['has', 'small_flag'],
+  [
+    '!',
+    ['has', 'data_sprite'],
+  ],
+  _notSelectedCountryFilter(selected),
+];
 final _majorCityLayers = [
   _majorCityLabelLayer,
   for (final (id, _, _, _) in _majorCityBands) id,
@@ -610,6 +639,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           )
           .toList();
       final items = <MapCountry>[];
+      final mapped = {
+        for (final feature in _overviewOutlines)
+          feature['properties']['country_id'],
+      };
       for (final feature in countryLabels!['features'] as List) {
         final p = feature['properties'] as Map<String, dynamic>;
         final f = byId[p['country_id']];
@@ -617,7 +650,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           feature['geometry']['coordinates'] = [center.$1, center.$2];
         }
         // MapLibre resolves collisions in ascending sort order.
-        p['label_priority'] = -((f?['area_km2'] as num?) ?? 0);
+        final area = (f?['area_km2'] as num?) ?? 0;
+        p['label_priority'] = -area;
+        p['small_country'] =
+            !mapped.contains(p['country_id']) || (area > 0 && area <= 10000);
         items.add(
           MapCountry(
             id: p['country_id'],
@@ -1074,6 +1110,38 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
       );
       await c.addSymbolLayer(
+        'country-markers',
+        _smallFlagLayer,
+        const SymbolLayerProperties(
+          iconImage: ['get', 'small_flag'],
+          iconSize: .5,
+          iconPadding: 1,
+          symbolSortKey: [
+            '-',
+            0,
+            ['get', 'label_priority'],
+          ],
+        ),
+        maxzoom: _smallFlagMaxZoom,
+        filter: _smallFlagFilter(''),
+      );
+      await c.addSymbolLayer(
+        'country-markers',
+        _selectedLabelLayer,
+        const SymbolLayerProperties(
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'sprite'],
+          ],
+          iconSize: .66,
+          iconAllowOverlap: true,
+          iconIgnorePlacement: true,
+        ),
+        filter: _selectedCountryFilter(''),
+      );
+      await c.addSymbolLayer(
         'capitals',
         'selected-capital',
         const SymbolLayerProperties(
@@ -1473,6 +1541,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         );
       });
       final awaitingPublication = <String>{};
+      final smallFlags = <String>{};
       const batchSize = 8;
       for (var start = 0; start < features.length; start += batchSize) {
         if (!current()) return;
@@ -1505,6 +1574,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 c.addImage('country-compact-$id', sprites[1]),
               ]);
               awaitingPublication.add(id);
+              if (flag != null &&
+                  properties['small_country'] == true &&
+                  current()) {
+                await c.addImage(
+                  'country-small-$id',
+                  smallCountryFlagSprite(flag),
+                );
+                smallFlags.add(id);
+              }
             } catch (error) {
               if (current()) {
                 debugPrint(
@@ -1532,6 +1610,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               if (!awaitingPublication.contains(id)) continue;
               properties['sprite'] ??= 'country-$id';
               properties['compact_sprite'] = 'country-compact-$id';
+              if (smallFlags.contains(id)) {
+                properties['small_flag'] = 'country-small-$id';
+              }
             }
             await c.setGeoJsonSource('country-markers', labels);
             if (current()) appliedCountryLabels = labels;
@@ -1744,14 +1825,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   Future<void> _setSelectedCountry(MapLibreMapController c, String id) async {
-    final filter = [
-      '==',
-      ['get', 'country_id'],
-      id,
-    ];
+    final filter = _selectedCountryFilter(id);
     await Future.wait([
       c.setFilter('selected-fill', filter),
       c.setFilter('selected', filter),
+      c.setFilter(_selectedLabelLayer, filter),
+      c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
+      for (final layer in _regularCountryLabels)
+        c.setFilter(layer, _notSelectedCountryFilter(id)),
     ]);
   }
 
@@ -1759,8 +1840,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final c = controller;
     if (c == null || !ready) return;
     for (final entry in <String, bool>{
-      'country-markers': show && showCountryLabels,
-      'country-labels-compact': show && showCountryLabels,
+      for (final layer in _countryLabelLayers) layer: show && showCountryLabels,
       'thematic-countries': show,
       'capital-labels': show && showCapitals,
       'capital-dots': show && showCapitals,
@@ -2128,10 +2208,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     MapLibreMapController c,
     math.Point<double> point,
   ) async {
-    return c.queryRenderedFeatures(point, [
-      'country-markers',
-      'country-labels-compact',
-    ], null);
+    return c.queryRenderedFeatures(point, _countryLabelLayers, null);
   }
 
   Future<void> tap(math.Point<double> point, LatLng position) async {
@@ -2158,6 +2235,19 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       var features = await queryCountryMarkers(c, point);
+      if (features.isEmpty &&
+          showCountryLabels &&
+          (c.cameraPosition?.zoom ?? 0) < _smallFlagMaxZoom) {
+        features = await c.queryRenderedFeaturesInRect(
+          Rect.fromCenter(
+            center: Offset(point.x, point.y),
+            width: 14,
+            height: 14,
+          ),
+          [_smallFlagLayer],
+          null,
+        );
+      }
       if (!current()) return;
       final markerTapped = features.isNotEmpty;
       if (markerTapped) {
@@ -2792,9 +2882,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       try {
-        await c.setLayerVisibility(layer, value);
-        if (layer == 'country-markers') {
-          await c.setLayerVisibility('country-labels-compact', value);
+        for (final id
+            in layer == 'country-markers' ? _countryLabelLayers : [layer]) {
+          if (!mounted ||
+              generation != attempt ||
+              controller != c ||
+              !current()) {
+            return;
+          }
+          await c.setLayerVisibility(id, value);
         }
       } catch (error, stack) {
         debugPrint('Knowledge map: label visibility failed: $error\n$stack');
@@ -2839,7 +2935,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final features = await queryVisibleWithRetry(
         () => c.queryRenderedFeaturesInRect(Offset.zero & (size * scale), [
           'land',
-          if (globeMode) ...['country-markers', 'country-labels-compact'],
+          if (globeMode) ..._countryLabelLayers,
         ], null),
         current,
         () => Future<void>.delayed(const Duration(milliseconds: 500)),
