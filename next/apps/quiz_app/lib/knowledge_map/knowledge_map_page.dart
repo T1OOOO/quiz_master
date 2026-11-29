@@ -52,6 +52,7 @@ const _countryLabelImage = [
 ];
 const _countryMarkerLayer = 'country-markers';
 const _majorCountryLabelLayer = 'country-major-labels';
+const _compactCountryLabelLayer = 'country-compact-labels';
 const _atlasToolbarHeight = 56.0;
 const _aboveAtlasToolbar = 12 + _atlasToolbarHeight + 8;
 const _countryLabelLayers = [
@@ -61,6 +62,7 @@ const _countryLabelLayers = [
 const _unselectedCountryLabelLayers = [
   _countryMarkerLayer,
   _majorCountryLabelLayer,
+  _compactCountryLabelLayer,
   _smallFlagLayer,
 ];
 List<Object> _selectedCountryFilter(String id) => [
@@ -341,6 +343,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     'ME': (19.04, 42.79),
     'XK': (21.16, 42.77),
     'MK': (22.60, 41.60),
+    'TJ': (70.30, 38.58),
+    'CG': (16.10, 2.40),
+    'GQ': (10.20, 2.24),
   };
 
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
@@ -986,8 +991,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         _selectedFillLayer,
         const FillLayerProperties(
-          fillColor: '#c88846',
-          fillOpacity: 0.23,
+          fillColor: '#9574a5',
+          fillOpacity: 0.28,
           fillAntialias: false,
         ),
         belowLayerId: 'borders',
@@ -997,7 +1002,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'selected',
         const LineLayerProperties(
-          lineColor: '#b44e26',
+          lineColor: '#70527f',
           lineWidth: 1.5,
           lineJoin: 'round',
           lineCap: 'round',
@@ -1017,6 +1022,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           lineJoin: 'round',
           lineCap: 'round',
         ),
+        belowLayerId: 'selected',
         filter: [
           '==',
           ['get', 'country_id'],
@@ -1183,24 +1189,37 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         filter: _smallFlagFilter(''),
       );
-      // Keep the overview's large-country labels visible at distant zooms.
-      // Their placement still reserves room when smaller names are placed.
+      // MapLibre tries higher layers first. The compact sprite shares its
+      // anchor with the full label, so the two cannot appear together.
       for (final (layer, major) in [
+        (_compactCountryLabelLayer, false),
         (_countryMarkerLayer, false),
         (_majorCountryLabelLayer, true),
       ]) {
+        final compact = layer == _compactCountryLabelLayer;
         await c.addSymbolLayer(
           'country-markers',
           layer,
           SymbolLayerProperties(
             iconImage: _countryLabelImage,
-            iconPadding: 1,
-            iconSize: countryIconScale,
+            iconPadding: compact ? 0 : 1,
+            iconSize: compact
+                ? const [
+                    'interpolate',
+                    ['linear'],
+                    ['zoom'],
+                    1,
+                    .39,
+                    7,
+                    .47,
+                  ]
+                : countryIconScale,
             iconAnchor: 'top',
             iconOffset: countryIconOffset,
             iconAllowOverlap: major,
             symbolSortKey: const ['get', 'label_priority'],
           ),
+          minzoom: compact ? 2 : null,
           filter: _countryLabelFilter('', major: major),
         );
       }
@@ -1945,7 +1964,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         c.setFilter(_selectedLabelLayer, filter),
         c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
-        c.setFilter(_countryMarkerLayer, _countryLabelFilter(id, major: false)),
+        for (final layer in [_countryMarkerLayer, _compactCountryLabelLayer])
+          c.setFilter(layer, _countryLabelFilter(id, major: false)),
         c.setFilter(
           _majorCountryLabelLayer,
           _countryLabelFilter(id, major: true),
