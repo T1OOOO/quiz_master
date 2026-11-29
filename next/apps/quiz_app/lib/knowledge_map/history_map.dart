@@ -270,8 +270,7 @@ class _HistoryMapState extends State<HistoryMap> {
       ..sort((a, b) => b.labelArea.compareTo(a.labelArea));
     polityLabels = [
       for (final polity in ordered)
-        if (!polity.name.startsWith('('))
-          ?_polityLabel(polity),
+        if (!polity.name.startsWith('(')) ?_polityLabel(polity),
     ];
   }
 
@@ -840,6 +839,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                     onExit: (_) => hoverPolity(null),
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
+                                      excludeFromSemantics: true,
                                       onTapUp: (tap) => setState(
                                         () => selected = polityAt(
                                           tap.localPosition,

@@ -561,6 +561,7 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                       : (_) => widget.onHover!(null),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
                     onTapUp: (details) {
                       final selection = polityAt(details.localPosition);
                       setState(() => _selected = selection);

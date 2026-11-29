@@ -167,6 +167,19 @@ void main() {
     await mouse.removePointer();
     await tester.pumpAndSettle();
     expect(find.widgetWithText(Chip, 'Test polity'), findsNothing);
+    await setHistoryLayer(tester, 'Country names', false);
+    await setHistoryLayer(tester, 'Flags', false);
+    await tester.tapAt(tester.getCenter(find.byType(InteractiveViewer)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Chip),
+        matching: find.byTooltip('Delete'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await setHistoryLayer(tester, 'Country names', true);
     await tester.tap(find.byTooltip('3D globe'));
     await tester.pumpAndSettle();
     expect(find.text('Test polity'), findsOneWidget);
