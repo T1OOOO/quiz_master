@@ -30,7 +30,7 @@ void main() {
       });
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('Страны мира'),
+        find.text('Страны мира').hitTestable(),
         150,
         scrollable: find.byType(Scrollable).first,
       );

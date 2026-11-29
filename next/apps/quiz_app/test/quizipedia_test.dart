@@ -271,7 +271,7 @@ void main() {
       expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Quiz library'));
+      await tester.tap(find.byKey(const Key('home-quiz-library')));
       await tester.pumpAndSettle();
       expect(find.byType(DiscoveryPage), findsOneWidget);
       await tester.tap(find.byIcon(Icons.menu));
