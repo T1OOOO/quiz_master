@@ -54,18 +54,29 @@ class HistoryGlobe extends StatefulWidget {
     this.onSearch,
     this.russian,
     this.eventPins = const [],
+    this.polityLabels = const [],
+    this.showPolityNames = true,
     this.onEventTap,
     this.relief,
     this.initialCamera,
     this.onCamera,
+    this.onHover,
     this.controlLines = const [],
+    this.worldOverlays,
   });
   final VoidCallback? onSearch;
   final AtlasCamera? initialCamera;
   final ValueChanged<AtlasCamera>? onCamera;
+  final ValueChanged<String?>? onHover;
   final List land;
   final List<GlobePolity> polities;
   final List<List> controlLines;
+  final Widget Function(
+    Size viewport,
+    double zoom,
+    Offset? Function(double longitude, double latitude) project,
+  )?
+  worldOverlays;
   final int year;
   final ValueChanged<String?> onSelect;
   final String? selectedName;
@@ -75,6 +86,8 @@ class HistoryGlobe extends StatefulWidget {
   final bool? russian;
   final ValueChanged<List<HistoryEventPin>>? onGroupTap;
   final List<HistoryEventPin> eventPins;
+  final List<HistoryPolityLabel> polityLabels;
+  final bool showPolityNames;
   final ValueChanged<HistoryEventPin>? onEventTap;
   final ui.Image? relief;
   @override
@@ -494,6 +507,24 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         }
         _reportCamera(size.shortestSide);
         final scene = _getScene(size);
+        String? polityAt(Offset point) {
+          if ((point - scene.center).distance > scene.radius) return null;
+          return scene.polities.reversed
+              .where((polity) => polity.$2.contains(point))
+              .firstOrNull
+              ?.$1;
+        }
+
+        Offset? screenPoint(double longitude, double latitude) {
+          final point = projectGlobePoint(
+            longitude,
+            latitude,
+            _longitude,
+            _latitude,
+          );
+          return point == null ? null : scene.center + point * scene.radius;
+        }
+
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -520,76 +551,81 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                         recognizer.onEnd = (_) => _endScale();
                       }),
                 },
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (details) {
-                    final point = details.localPosition;
-                    String? selection;
-                    if ((point - scene.center).distance <= scene.radius) {
-                      for (final polity in scene.polities.reversed) {
-                        if (polity.$2.contains(point)) {
-                          selection = polity.$1;
-                          break;
-                        }
-                      }
-                    }
-                    setState(() => _selected = selection);
-                    widget.onSelect(selection);
-                  },
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ClipRect(
-                        child: CustomPaint(
-                          painter: _GlobePainter(
-                            scene,
-                            _selected,
-                            relief: widget.relief,
-                            shader: _terrainShader,
-                            longitude: _longitude,
-                            latitude: _latitude,
+                child: MouseRegion(
+                  onHover: widget.onHover == null
+                      ? null
+                      : (event) =>
+                            widget.onHover!(polityAt(event.localPosition)),
+                  onExit: widget.onHover == null
+                      ? null
+                      : (_) => widget.onHover!(null),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
+                    onTapUp: (details) {
+                      final selection = polityAt(details.localPosition);
+                      setState(() => _selected = selection);
+                      widget.onSelect(selection);
+                    },
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipRect(
+                          child: CustomPaint(
+                            painter: _GlobePainter(
+                              scene,
+                              _selected,
+                              relief: widget.relief,
+                              shader: _terrainShader,
+                              longitude: _longitude,
+                              latitude: _latitude,
+                            ),
+                            size: Size.infinite,
                           ),
-                          size: Size.infinite,
                         ),
-                      ),
-                      HistoryMapPins(
-                        size: size,
-                        pins: widget.eventPins,
-                        obstacles: [
-                          Rect.fromLTWH(
-                            0,
-                            0,
-                            size.width,
-                            widget.topControlsHeight,
-                          ),
-                          AtlasCameraControls.bounds(
+                        if (widget.worldOverlays case final overlays?)
+                          overlays(
                             size,
-                            search: widget.onSearch != null,
-                          ).inflate(3),
-                        ],
-                        focus: widget.focus,
-                        russian: widget.russian ?? russian,
-                        caption: widget.focusCaption ?? widget.focusRegion,
-                        project: (pin) {
-                          final p = projectGlobePoint(
-                            pin.longitude,
-                            pin.latitude,
-                            _longitude,
-                            _latitude,
-                          );
-                          return p == null
-                              ? null
-                              : scene.center + p * scene.radius;
-                        },
-                        onOpen: (pins) {
-                          if (pins.length > 1 && widget.onGroupTap != null) {
-                            widget.onGroupTap!(pins);
-                          } else {
-                            widget.onEventTap?.call(pins.first);
-                          }
-                        },
-                      ),
-                    ],
+                            atlasGlobeCamera(
+                              _longitude,
+                              _latitude,
+                              scene.radius,
+                            ).zoom,
+                            screenPoint,
+                          ),
+                        HistoryMapPins(
+                          size: size,
+                          pins: widget.eventPins,
+                          polityLabels: widget.polityLabels,
+                          showPolityNames: widget.showPolityNames,
+                          projectPolity: screenPoint,
+                          obstacles: [
+                            Rect.fromLTWH(
+                              0,
+                              0,
+                              size.width,
+                              widget.topControlsHeight,
+                            ),
+                            AtlasCameraControls.bounds(
+                              size,
+                              search: widget.onSearch != null,
+                            ).inflate(3),
+                          ],
+                          focus: widget.focus,
+                          russian: widget.russian ?? russian,
+                          caption: widget.focusCaption ?? widget.focusRegion,
+                          project: (pin) =>
+                              screenPoint(pin.longitude, pin.latitude),
+                          onOpen: (pins) {
+                            if (pins.length > 1 && widget.onGroupTap != null) {
+                              widget.onGroupTap!(pins);
+                            } else {
+                              widget.onEventTap?.call(pins.first);
+                            }
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -696,21 +732,22 @@ class _GlobePainter extends CustomPainter {
     if (!textured) {
       canvas.drawPath(scene.land, Paint()..color = const Color(0xffe6dfca));
     }
-    for (final polity in scene.polities) {
+    final border = Paint()
+      ..color = const Color(0xff557c75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .55;
+    for (final (name, path, color) in scene.polities) {
       canvas.drawPath(
-        polity.$2,
-        Paint()
-          ..color = polity.$1 == selected
-              ? const Color(0xc4dfab4a)
-              : polity.$3.withValues(alpha: textured ? .30 : 1),
+        path,
+        Paint()..color = color.withValues(alpha: textured ? .30 : 1),
       );
-      canvas.drawPath(
-        polity.$2,
-        Paint()
-          ..color = const Color(0xff557c75)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .55,
-      );
+      if (name != selected) canvas.drawPath(path, border);
+    }
+    if (selected != null) {
+      border.color = const Color(0xff783e1f);
+      for (final (name, path, _) in scene.polities) {
+        if (name == selected) canvas.drawPath(path, border);
+      }
     }
     canvas.drawPath(
       scene.controlLines,

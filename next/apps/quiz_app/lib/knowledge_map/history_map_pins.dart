@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 
 import 'history_event_symbol.dart';
 
+typedef HistoryPolityLabel = ({
+  String name,
+  double longitude,
+  double latitude,
+  String? flag,
+});
+
 /// Lays out tap targets in screen pixels in both map projections.
 class HistoryMapPins extends StatefulWidget {
   const HistoryMapPins({
@@ -15,6 +22,9 @@ class HistoryMapPins extends StatefulWidget {
     required this.onOpen,
     required this.russian,
     this.obstacles = const [],
+    this.polityLabels = const [],
+    this.projectPolity,
+    this.showPolityNames = true,
     super.key,
   });
 
@@ -25,6 +35,9 @@ class HistoryMapPins extends StatefulWidget {
   final String? caption;
   final bool russian;
   final ValueChanged<List<HistoryEventPin>> onOpen;
+  final List<HistoryPolityLabel> polityLabels;
+  final Offset? Function(double longitude, double latitude)? projectPolity;
+  final bool showPolityNames;
 
   final List<Rect> obstacles;
 
@@ -192,8 +205,100 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
         ),
       );
     }
+    final polityWidgets = <Widget>[];
+    final placedNames = <String>{};
+    final labelBounds = (Offset.zero & size).deflate(3);
+    occupied.add(Rect.fromLTWH(0, size.height - 57, 108, 57));
+    for (final polity in widget.polityLabels) {
+      if (placedNames.contains(polity.name)) continue;
+      final point = widget.projectPolity?.call(
+        polity.longitude,
+        polity.latitude,
+      );
+      if (point == null || !labelBounds.contains(point)) continue;
+
+      final flag = polity.flag;
+      if (!widget.showPolityNames && flag == null) continue;
+      final flagWidth = flag == null ? 0.0 : 20.0;
+      Rect? place(Size label) {
+        final centered = Rect.fromCenter(
+          center: point,
+          width: label.width,
+          height: label.height,
+        );
+        if (labelBounds.contains(centered.topLeft) &&
+            labelBounds.contains(centered.bottomRight) &&
+            !occupied.any(centered.overlaps)) {
+          return centered;
+        }
+        return _captionRect(point, label, size, occupied, gap: 4) ??
+            _captionRect(point, label, size, occupied);
+      }
+
+      Rect? rect;
+      if (widget.showPolityNames) {
+        final name = measure(
+          polity.name,
+          1,
+          math.min(118.0, maxWidth) - flagWidth,
+        );
+        rect = place(
+          Size(name.width + 10 + flagWidth, math.max(name.height, 12) + 4),
+        );
+      }
+      final showName = rect != null;
+      if (flag != null) rect ??= place(const Size(22, 16));
+      if (rect == null) continue;
+      placedNames.add(polity.name);
+      occupied.add(rect.inflate(2));
+      polityWidgets.add(
+        Positioned.fromRect(
+          rect: rect,
+          child: IgnorePointer(
+            child: Semantics(
+              label: showName ? null : polity.name,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xf2e8ecda),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: showName ? 5 : 3),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (flag != null)
+                        Image.asset(
+                          'assets/quizipedia/flag-$flag.png',
+                          width: 16,
+                          height: 12,
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
+                      if (flag != null && showName) const SizedBox(width: 4),
+                      if (showName)
+                        Flexible(
+                          child: Text(
+                            polity.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: style.copyWith(
+                              color: const Color(0xff253e36),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Stack(
       children: [
+        ...polityWidgets,
         if (leaders.isNotEmpty)
           Positioned.fill(
             child: IgnorePointer(
@@ -330,8 +435,8 @@ Rect? _captionRect(
   Size viewport,
   List<Rect> occupied, {
   bool allowDistant = false,
+  double gap = historyPinTarget / 2 + 2,
 }) {
-  const gap = historyPinTarget / 2 + 2;
   final w = label.width, h = label.height;
   if (w > viewport.width - 6 || h > viewport.height - 6) return null;
   final x = anchor.dx, y = anchor.dy;

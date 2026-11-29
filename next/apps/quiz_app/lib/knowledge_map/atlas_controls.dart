@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
@@ -39,6 +40,20 @@ Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
       ),
     );
 
+class AtlasFeedbackScope extends InheritedWidget {
+  const AtlasFeedbackScope({
+    super.key,
+    required this.onFeedback,
+    required super.child,
+  });
+
+  final ValueChanged<bool> onFeedback;
+
+  @override
+  bool updateShouldNotify(AtlasFeedbackScope oldWidget) =>
+      oldWidget.onFeedback != onFeedback;
+}
+
 class AtlasHeader extends StatelessWidget {
   const AtlasHeader({
     super.key,
@@ -72,14 +87,23 @@ class AtlasHeader extends StatelessWidget {
     child: LayoutBuilder(
       builder: (context, box) {
         final paired = showAtlasSwitch || onAtlasSwitch != null;
+        final feedback = context
+            .dependOnInheritedWidgetOfExactType<AtlasFeedbackScope>()
+            ?.onFeedback;
         final scale = math.max(
           1.0,
           MediaQuery.textScalerOf(context).scale(14) / 14,
         );
+        final actions =
+            1 + (onBoundaryLegend == null ? 0 : 1) + (feedback == null ? 0 : 1);
         final compact =
             box.maxWidth <
-            (paired ? 64 + 226 * scale : 205 * scale) +
-                (onBoundaryLegend == null ? 0 : 48);
+            48 * (paired && feedback != null ? 3 : actions) +
+                (paired ? 130 * scale + 7 : 0) +
+                (showProjection ? 96 * scale + 7 : 0);
+        final iconsOnly = box.maxWidth < 210;
+        final modeWidth = compact ? 50.0 : 65.0;
+        final projectionWidth = compact ? 33.0 : 48.0;
         final animate = !MediaQuery.disableAnimationsOf(context);
         final routeMotion = animate && history
             ? ModalRoute.of(context)?.animation
@@ -92,7 +116,7 @@ class AtlasHeader extends StatelessWidget {
         const accent = Color(0xff754524);
         Widget action(String tooltip, IconData icon, VoidCallback? callback) =>
             SizedBox(
-              width: 48,
+              width: compact ? 37 : 48,
               height: 48,
               child: IconButton(
                 tooltip: tooltip,
@@ -208,7 +232,7 @@ class AtlasHeader extends StatelessWidget {
               onBack,
             ),
             if (paired)
-              if (compact)
+              if (iconsOnly)
                 action(
                   history ? world : chronology,
                   history ? Icons.public : Icons.history_edu_outlined,
@@ -221,19 +245,19 @@ class AtlasHeader extends StatelessWidget {
                       russian ? 'Мир' : 'World',
                       world,
                       !history,
-                      65,
+                      modeWidth,
                       onAtlasSwitch,
                     ),
                     option(
                       russian ? 'История' : 'History',
                       chronology,
                       history,
-                      65,
+                      modeWidth,
                       onAtlasSwitch,
                     ),
                   ],
                   history,
-                  65,
+                  modeWidth,
                   motion: routeMotion,
                 ),
             if (!paired && title.isNotEmpty && box.maxWidth >= 245 * scale)
@@ -248,7 +272,7 @@ class AtlasHeader extends StatelessWidget {
                 ),
               ),
             if (showProjection)
-              if (compact)
+              if (iconsOnly)
                 action(
                   globe ? flat : globeName,
                   globe ? Icons.map_outlined : Icons.public,
@@ -257,11 +281,17 @@ class AtlasHeader extends StatelessWidget {
               else
                 group(
                   [
-                    option('2D', flat, !globe, 48, onProjection),
-                    option('3D', globeName, globe, 48, onProjection),
+                    option('2D', flat, !globe, projectionWidth, onProjection),
+                    option(
+                      '3D',
+                      globeName,
+                      globe,
+                      projectionWidth,
+                      onProjection,
+                    ),
                   ],
                   globe,
-                  48,
+                  projectionWidth,
                 ),
             if (onBoundaryLegend != null)
               action(
@@ -269,12 +299,120 @@ class AtlasHeader extends StatelessWidget {
                 Icons.info_outline,
                 onBoundaryLegend,
               ),
+            if (feedback != null)
+              action(
+                AppLocalizations.of(context)!.feedbackSendFeedback,
+                Icons.support_agent,
+                () => feedback(history),
+              ),
           ],
         );
       },
     ),
   );
 }
+
+class AtlasLayerPanel extends StatefulWidget {
+  const AtlasLayerPanel({
+    super.key,
+    required this.russian,
+    required this.onClose,
+    required this.children,
+    this.title,
+    this.closeLabel,
+    this.actions,
+  });
+
+  final bool russian;
+  final VoidCallback onClose;
+  final List<Widget> children;
+  final String? title, closeLabel;
+  final Widget? actions;
+
+  @override
+  State<AtlasLayerPanel> createState() => _AtlasLayerPanelState();
+}
+
+class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
+  final scroll = ScrollController();
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PointerInterceptor(
+    child: Material(
+      color: Theme.of(context).brightness == Brightness.dark
+          ? Theme.of(context).colorScheme.surface
+          : const Color(0xfffffcf3),
+      elevation: 6,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.title ??
+                        (widget.russian ? 'Слои карты' : 'Map layers'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip:
+                      widget.closeLabel ??
+                      (widget.russian ? 'Закрыть слои' : 'Close layers'),
+                  onPressed: widget.onClose,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+          ?widget.actions,
+          const Divider(height: 1),
+          Flexible(
+            child: Scrollbar(
+              controller: scroll,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
+                child: Column(children: widget.children),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget atlasLayerSwitch(
+  IconData icon,
+  String label,
+  bool value,
+  ValueChanged<bool> onChanged,
+) => SwitchListTile.adaptive(
+  dense: true,
+  contentPadding: EdgeInsets.zero,
+  secondary: Icon(icon, size: 20),
+  title: Text(label),
+  value: value,
+  onChanged: onChanged,
+);
+
+ButtonStyle atlasToolButtonStyle() => IconButton.styleFrom(
+  backgroundColor: const Color(0xfffff9e9),
+  foregroundColor: const Color(0xff725134),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+);
 
 class AtlasCameraControls extends StatelessWidget {
   const AtlasCameraControls({
@@ -333,28 +471,26 @@ class AtlasCameraControls extends StatelessWidget {
       child: SizedBox.square(
         dimension: 44,
         child: IconButton(
+          style: atlasToolButtonStyle(),
           onPressed: action,
           icon: Icon(icon, size: 21, semanticLabel: russian ? ru : en),
         ),
       ),
     );
     return Material(
-      color: const Color(0xfffffef9),
+      color: const Color(0xfffff9e9),
       elevation: 2,
       borderRadius: BorderRadius.circular(14),
-      shadowColor: const Color(0x55324c44),
-      child: IconTheme(
-        data: const IconThemeData(color: Color(0xff215b53)),
-        child: Flex(
-          direction: horizontal ? Axis.horizontal : Axis.vertical,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (showSearch) button('Search', 'Поиск', Icons.search, onSearch),
-            button('Whole map', 'Вся карта', Icons.fit_screen_outlined, onFit),
-            button('Zoom in', 'Увеличить', Icons.add, onZoomIn),
-            button('Zoom out', 'Уменьшить', Icons.remove, onZoomOut),
-          ],
-        ),
+      shadowColor: const Color(0x5562482e),
+      child: Flex(
+        direction: horizontal ? Axis.horizontal : Axis.vertical,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (showSearch) button('Search', 'Поиск', Icons.search, onSearch),
+          button('Whole map', 'Вся карта', Icons.fit_screen_outlined, onFit),
+          button('Zoom in', 'Увеличить', Icons.add, onZoomIn),
+          button('Zoom out', 'Уменьшить', Icons.remove, onZoomOut),
+        ],
       ),
     );
   }

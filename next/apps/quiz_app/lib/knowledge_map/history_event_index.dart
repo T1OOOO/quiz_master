@@ -107,6 +107,8 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                   children: [
                     Text(
                       '$title · ${widget.period}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
@@ -292,7 +294,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                     ? list
                     : ListView(
                         key: ValueKey(entry),
-                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+                        padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
                         children: [
                           Row(
                             children: [
@@ -310,21 +312,29 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                             ],
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.only(top: 6, bottom: 8),
                             child: Text(
                               entry['title_$lang'],
                               style: TextStyle(
                                 color: ink,
                                 fontFamily: 'serif',
-                                fontSize: 23,
+                                fontSize: 21,
                                 height: 1.15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
+                          Text(
+                            entry['summary_$lang'],
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 16,
+                              height: 1.45,
+                            ),
+                          ),
                           if (location.isNotEmpty)
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.only(top: 8),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -338,14 +348,6 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                                 ],
                               ),
                             ),
-                          Text(
-                            entry['summary_$lang'],
-                            style: TextStyle(
-                              color: ink,
-                              fontSize: 16,
-                              height: 1.45,
-                            ),
-                          ),
                           const SizedBox(height: 12),
                           Wrap(
                             spacing: 8,

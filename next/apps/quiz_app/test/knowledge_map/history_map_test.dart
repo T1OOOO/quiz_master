@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,9 +11,194 @@ import 'package:quiz_app/knowledge_map/history_period.dart'
     show HistoryPeriodMenu;
 
 import 'package:quiz_app/knowledge_map/history_map.dart';
+import 'package:quiz_app/knowledge_map/history_globe.dart';
 import 'package:quiz_app/knowledge_map/atlas_view.dart';
 
+Future<void> setHistoryLayer(
+  WidgetTester tester,
+  String label,
+  bool value,
+) async {
+  await tester.tap(find.byTooltip('Map layers'));
+  await tester.pumpAndSettle();
+  final item = find.widgetWithText(SwitchListTile, label);
+  await tester.ensureVisible(item);
+  if (tester.widget<SwitchListTile>(item).value != value) {
+    await tester.tap(item);
+  }
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Close layers'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  test('historical flags depend on the polity and selected year', () {
+    expect(historicalFlagCode('Canada', 1964), isNull);
+    expect(historicalFlagCode('Canada', 1965), 'ca');
+    expect(historicalFlagCode('French Third Republic', 1914), 'fr');
+    expect(historicalFlagCode('Kingdom of Italy', 1914), isNull);
+    expect(historicalFlagCode('Republic of Italy', 1948), 'it');
+    expect(historicalFlagCode('Swiss Confederation', 1848), 'ch');
+    expect(historicalFlagCode('United States of America', 1959), isNull);
+    expect(historicalFlagCode('United States of America', 1960), 'us');
+  });
+
+  testWidgets(
+    'dated flags render in map labels without covering event targets',
+    (tester) async {
+      const at = Offset(160, 95);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                height: 205,
+                child: HistoryMapPins(
+                  size: const Size(320, 205),
+                  pins: const [
+                    (
+                      longitude: 0.0,
+                      latitude: 0.0,
+                      title: 'An event',
+                      kind: 'event',
+                    ),
+                  ],
+                  focus: null,
+                  caption: null,
+                  project: (_) => at,
+                  polityLabels: const [
+                    (name: 'Canada', longitude: 0.0, latitude: 0.0, flag: 'ca'),
+                  ],
+                  projectPolity: (_, _) => at,
+                  onOpen: (_) {},
+                  russian: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final flag = find.byType(Image);
+      expect(
+        (tester.widget<Image>(flag).image as AssetImage).assetName,
+        'assets/quizipedia/flag-ca.png',
+      );
+      final event = tester.getRect(find.byTooltip('An event'));
+      expect(event.overlaps(tester.getRect(flag)), isFalse);
+      expect(event.overlaps(tester.getRect(find.text('Canada'))), isFalse);
+    },
+  );
+
+  testWidgets('historical names appear on hover and clear on exit', (
+    tester,
+  ) async {
+    final assets = {
+      'history_events.json': {'records': []},
+      'historical_land.json': [],
+      'historical_polity_names_ru.json': {},
+      'country_facts.json': {'countries': []},
+      'country_labels.geojson': {'features': []},
+      'historical_shapes_20.json': {
+        'polities': [
+          [
+            'Test polity',
+            1901,
+            2000,
+            [
+              [
+                [
+                  [-36, -36],
+                  [36, -36],
+                  [36, 36],
+                  [-36, 36],
+                  [-36, -36],
+                ],
+              ],
+            ],
+          ],
+        ],
+      },
+    };
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMessageHandler('flutter/assets', (bytes) async {
+      final path = utf8.decode(Uint8List.sublistView(bytes!));
+      final data = assets[path.split('/').last];
+      return data == null
+          ? null
+          : ByteData.sublistView(
+              Uint8List.fromList(utf8.encode(jsonEncode(data))),
+            );
+    });
+    addTearDown(() {
+      messenger.setMockMessageHandler('flutter/assets', null);
+      rootBundle.clear();
+    });
+    await tester.pumpWidget(
+      const MaterialApp(home: HistoryMap(russian: false, initialYear: 1914)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Test polity'), findsNothing);
+    await tester.tap(find.byTooltip('Map layers'));
+    await tester.pumpAndSettle();
+    for (final label in [
+      'Flags',
+      'Country names',
+      'Event markers',
+      'Terrain',
+    ]) {
+      expect(
+        tester
+            .widget<SwitchListTile>(find.widgetWithText(SwitchListTile, label))
+            .value,
+        label == 'Flags',
+      );
+    }
+    await tester.tap(find.byTooltip('Close layers'));
+    await tester.pumpAndSettle();
+    await setHistoryLayer(tester, 'Country names', true);
+    expect(find.text('Test polity'), findsOneWidget);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: const Offset(20, 180));
+    await mouse.moveTo(tester.getCenter(find.byType(InteractiveViewer)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await mouse.removePointer();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsNothing);
+    await setHistoryLayer(tester, 'Country names', false);
+    await setHistoryLayer(tester, 'Flags', false);
+    await tester.tapAt(tester.getCenter(find.byType(InteractiveViewer)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Chip),
+        matching: find.byTooltip('Delete'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await setHistoryLayer(tester, 'Country names', true);
+    await tester.tap(find.byTooltip('3D globe'));
+    await tester.pumpAndSettle();
+    expect(find.text('Test polity'), findsOneWidget);
+    final globeMouse = await tester.createGesture(
+      kind: PointerDeviceKind.mouse,
+    );
+    await globeMouse.addPointer(location: const Offset(20, 180));
+    await globeMouse.moveTo(tester.getCenter(find.byType(HistoryGlobe)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+    await globeMouse.removePointer();
+    await setHistoryLayer(tester, 'Country names', false);
+    await setHistoryLayer(tester, 'Flags', false);
+    expect(find.text('Test polity'), findsNothing);
+    await tester.tapAt(tester.getCenter(find.byType(HistoryGlobe)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
+  });
+
   testWidgets(
     'the year selects all ongoing events, only tapping a pin focuses one',
     (tester) async {
@@ -81,15 +267,30 @@ void main() {
       await tester.tap(find.byTooltip('Whole map'));
       await tester.pumpAndSettle();
       expect(camera.value, Matrix4.identity());
+      await setHistoryLayer(tester, 'Event markers', true);
       HistoryMapPins overlay() => tester.widget(find.byType(HistoryMapPins));
       expect(overlay().pins.map((p) => p.title), ['Voyage', 'Treaty']);
       expect(overlay().focus, isNull);
+      await tester.tap(find.byTooltip('Map layers'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Event markers'));
+      await tester.pumpAndSettle();
+      expect(overlay().pins, isEmpty);
+      expect(find.text('Events · 2'), findsOneWidget);
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Event markers'));
+      await tester.pumpAndSettle();
+      expect(overlay().pins, hasLength(2));
+      await tester.tap(find.byTooltip('Close layers'));
+      await tester.pumpAndSettle();
       final mapSize = tester.getSize(find.byType(InteractiveViewer));
       await tester.tap(find.text('Events · 2'));
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsNothing);
       expect(overlay().pins.length, 2);
-      expect(tester.getSize(find.byType(InteractiveViewer)), mapSize);
+      expect(
+        tester.getSize(find.byType(InteractiveViewer)).height,
+        greaterThan(mapSize.height * .43),
+      );
       expect(
         tester.getRect(find.byTooltip('Search events')).bottom,
         lessThan(tester.getRect(find.text('Events · 2').first).bottom),
@@ -97,6 +298,10 @@ void main() {
       await tester.tap(find.widgetWithText(ListTile, 'Voyage'));
       await tester.pumpAndSettle();
       expect(find.text('1 of 2'), findsOneWidget);
+      expect(
+        tester.getRect(find.byTooltip('Zoom in')).bottom,
+        lessThan(tester.getRect(find.byTooltip('Close')).top),
+      );
       await tester.tap(find.byTooltip('Next event'));
       await tester.pumpAndSettle();
       expect(find.text('2 of 2'), findsOneWidget);
@@ -106,8 +311,9 @@ void main() {
       expect(find.text('Show on map'), findsOneWidget);
       expect(
         tester.getSize(find.byType(InteractiveViewer)).width,
-        lessThan(640),
+        inInclusiveRange(370, 639),
       );
+      expect(tester.getSize(find.byType(HistoryTimeline)).height, lessThan(60));
       expect(tester.takeException(), isNull);
       await tester.binding.setSurfaceSize(const Size(600, 760));
       await tester.pumpAndSettle();
@@ -546,6 +752,28 @@ void main() {
         isTrue,
       );
       expect(historyEventsFor(events, 1601, 1601, 'FR'), isEmpty);
+    });
+
+    test('event categories share one predicate for the map and list', () {
+      final categorized = [
+        {...events[0], 'kind': 'war'},
+        {...events[1], 'kind': 'culture'},
+        {...events[2], 'kind': 'treaty'},
+        {...events[2], 'kind': 'unexpected'},
+      ];
+      expect(historyEventCategoryForKind('war'), 'conflict');
+      expect(historyEventCategoryForKind('culture'), 'science');
+      expect(historyEventCategoryForKind('unexpected'), 'other');
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'conflict'), [
+        categorized[0],
+        categorized[2],
+      ]);
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'science'), [
+        categorized[1],
+      ]);
+      expect(historyEventsFor(categorized, 1601, 1700, null, 'other'), [
+        categorized[3],
+      ]);
     });
 
     test('whole century uses the selected century range', () {

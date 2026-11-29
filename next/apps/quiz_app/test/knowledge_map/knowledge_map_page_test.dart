@@ -14,7 +14,10 @@ import 'package:quiz_app/knowledge_map/map_state.dart';
 Future<void> openMapSection(WidgetTester tester, String section) async {
   await tester.tap(find.byTooltip('Map menu'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(section).last);
+  final item = find.widgetWithText(ListTile, section).last;
+  await tester.ensureVisible(item);
+  await tester.pumpAndSettle();
+  await tester.tap(item);
   await tester.pumpAndSettle();
 }
 
@@ -329,6 +332,73 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('icon-only menu can start either country practice mode', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: MapFixtureBundle(),
+          mapBuilder: (_, _) => const SizedBox.expand(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Menu'), findsNothing);
+    await openMapSection(tester, 'Guess by outline');
+    expect(find.text('Which country is outlined?'), findsOneWidget);
+    await tester.tap(find.byTooltip('Exit practice'));
+    await tester.pumpAndSettle();
+    await openMapSection(tester, 'Find a country');
+    expect(find.text('Find the country on the map'), findsOneWidget);
+  });
+
+  testWidgets(
+    'corner menu stays off the map center and layers can be cleared',
+    (tester) async {
+      tester.view.physicalSize = const Size(844, 390);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: KnowledgeMapPage.test(
+            bundle: MapFixtureBundle(),
+            mapBuilder: (_, _) => const SizedBox.expand(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Map menu'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(tester.getRect(find.text('Atlas menu')).right, lessThan(422));
+
+      await tester.tap(find.byTooltip('Map layers'));
+      await tester.pumpAndSettle();
+      expect(find.text('Atlas menu'), findsNothing);
+      await tester.tap(find.text('Hide all layers'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<SwitchListTile>(find.byType(SwitchListTile))
+            .every((tile) => !tile.value),
+        isTrue,
+      );
+      await tester.tap(find.text('Restore standard layers'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.widgetWithText(SwitchListTile, 'Rivers'),
+            )
+            .value,
+        isTrue,
+      );
+    },
+  );
+
   test('river segments resolve canonical and source identifiers', () {
     expect(
       waterFeatureId({'id': 'ne10-river-1', 'source_water_id': 'Q1653'}),
@@ -428,6 +498,38 @@ void main() {
     expect(back.overlaps(projection), isFalse);
     await tester.tap(find.byTooltip('3D globe'));
     expect(switched, isTrue);
+  });
+
+  testWidgets('a narrow world header with boundary help keeps mode text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 296,
+            child: AtlasHeader(
+              russian: true,
+              title: 'Атлас мира',
+              globe: false,
+              onBack: () {},
+              onProjection: () {},
+              onAtlasSwitch: () {},
+              onBoundaryLegend: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    for (final label in ['Мир', 'История', '2D', '3D']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.byTooltip('Границы на карте').hitTestable(), findsOneWidget);
+    expect(
+      tester.getSize(find.byType(AtlasHeader)).height,
+      lessThanOrEqualTo(52),
+    );
   });
 
   testWidgets('mobile atlas exposes its globe and returns to the same map', (
@@ -541,6 +643,41 @@ void main() {
     );
     expect(thematicNumberLabel(null, russian: true, area: true), 'Нет данных');
   });
+  test(
+    'country overlays keep catalogue values short and skip missing data',
+    () {
+      const france = MapCountry(
+        id: 'FR',
+        nameRu: 'Франция',
+        nameEn: 'France',
+        area: 500000,
+        population: 50000000,
+        subregion: 'Western Europe',
+        currencies: ['EUR'],
+        languages: ['French', 'German', 'Spanish'],
+        neighbors: ['BE', 'DE'],
+      );
+      String? datum(String mode) => countryThematicDatum(
+        france,
+        mode,
+        russian: true,
+        border: const {'total_known': true, 'total_km': 3985},
+        waters: const [
+          {'id': 'a', 'name_ru': 'Сена'},
+          {'id': 'b', 'name_ru': 'Луара'},
+        ],
+      );
+      expect(datum('region'), 'Западная Европа');
+      expect(datum('currency'), 'EUR');
+      expect(datum('language'), endsWith(' +1'));
+      expect(datum('density'), '≈ 100 чел./км²');
+      expect(datum('neighbors'), '2');
+      expect(datum('borders'), '≈ 4 тыс. км');
+      expect(datum('waters'), 'Сена +1');
+      expect(countryThematicDatum(france, 'borders', russian: true), isNull);
+      expect(countryThematicDatum(france, 'none', russian: true), isNull);
+    },
+  );
   test(
     'capital thematic value uses capital and locale, tolerating missing data',
     () {
@@ -658,11 +795,21 @@ void main() {
       same(mapElement),
     );
     expect(after.height, lessThan(before.height));
+    expect(after.height, greaterThan(before.height * .6));
     expect(
       tester.getRect(find.byKey(const ValueKey('map-area'))).bottom,
       tester.getRect(find.byKey(const ValueKey('country-bottom-panel'))).top,
     );
+    for (final size in [const Size(640, 360), const Size(800, 600)]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      final map = tester.getSize(find.byKey(const ValueKey('map-area')));
+      expect(map.height, size.height);
+      expect(map.width, inInclusiveRange(size.width * .6, size.width - 1));
+      expect(find.byTooltip('Close').hitTestable(), findsOneWidget);
+    }
     await tester.tap(find.byTooltip('Close'));
+    tester.view.physicalSize = const Size(390, 844);
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const ValueKey('map-area'))), before);
     expect(
@@ -675,7 +822,7 @@ void main() {
   testWidgets('country panel can be resized and docked beside the map', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(800, 600);
+    tester.view.physicalSize = const Size(800, 660);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -706,7 +853,7 @@ void main() {
     expect(tester.getSize(map).height, lessThan(height));
     await tester.tap(find.byTooltip('Move panel to side'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(map).height, 600);
+    expect(tester.getSize(map).height, 660);
     expect(tester.getSize(map).width, lessThan(800));
     expect(
       tester.getRect(find.byTooltip('Zoom in')).right,
@@ -735,7 +882,7 @@ void main() {
       expect(tester.getRect(button).right, lessThanOrEqualTo(narrowMap.right));
     }
     expect(tester.takeException(), isNull);
-    tester.view.physicalSize = const Size(800, 600);
+    tester.view.physicalSize = const Size(800, 660);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Move panel to bottom'));
     await tester.pumpAndSettle();
@@ -931,13 +1078,15 @@ void main() {
     await tester.enterText(find.byType(TextField), 'eiffel');
     await tester.pumpAndSettle();
     expect(find.text('Eiffel Tower'), findsOneWidget);
-    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.tap(find.byTooltip('Filter places'));
     await tester.pumpAndSettle();
     expect(find.text('New wonders'), findsOneWidget);
     expect(find.text('Ancient wonders'), findsOneWidget);
     expect(find.text('Mountains'), findsOneWidget);
     expect(find.text('UNESCO sites'), findsOneWidget);
-    await tester.tap(find.text('All places').last);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<String>, 'All places'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Eiffel Tower'));
     await tester.pumpAndSettle();
@@ -1128,17 +1277,46 @@ void main() {
       );
     }
     expect(find.text('Country labels'), findsNothing);
+    await tester.tap(find.byTooltip('Close map data'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Map layers'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.tap(find.byTooltip('Country data on the map'));
+    await tester.pumpAndSettle();
+    final currency = find.widgetWithText(
+      CheckedPopupMenuItem<String>,
+      'Currency',
+    );
+    await tester.ensureVisible(currency);
+    await tester.tap(currency);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'Currency'), findsOneWidget);
     expect(find.text('Capitals'), findsOneWidget);
     final rivers = find.widgetWithText(SwitchListTile, 'Rivers');
     final lakes = find.widgetWithText(SwitchListTile, 'Lakes');
+    final seas = find.widgetWithText(SwitchListTile, 'Seas and oceans');
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(rivers).value, isFalse);
     expect(tester.widget<SwitchListTile>(lakes).value, isTrue);
+    expect(tester.widget<SwitchListTile>(seas).value, isTrue);
+    await tester.ensureVisible(seas);
+    await tester.tap(seas);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
+    await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(rivers).value, isTrue);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(844, 390);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Map layers')).dy, greaterThan(64));
+    expect(tester.widget<SwitchListTile>(seas).value, isFalse);
   });
   testWidgets('hover never duplicates selected country context', (
     tester,

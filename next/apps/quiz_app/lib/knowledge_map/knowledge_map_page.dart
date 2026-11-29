@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../country_labels_ru.dart';
 import 'country_marker.dart';
+import 'flag_sprite.dart';
 import 'atlas_search_dialog.dart';
 import 'atlas_preview.dart';
 import 'country_fact_reader.dart';
@@ -25,9 +26,53 @@ import 'map_projection.dart';
 import 'atlas_controls.dart';
 import 'atlas_view.dart';
 import 'world_globe.dart';
+import 'geography_lines.dart';
 import 'practice_hints.dart';
 import 'thematic_legend.dart';
 import 'history_map.dart';
+
+const _majorCityBands = [
+  ('major-city-pins', 1.5, 0, 1),
+  ('major-city-regional-pins', 3.5, 2, 3),
+  ('major-city-local-pins', 5.0, 4, 10),
+];
+const _majorCityLabelLayer = 'major-city-labels';
+const _smallFlagLayer = 'country-small-flags';
+const _selectedLabelLayer = 'country-selected-label';
+const _smallFlagMaxZoom = 5.0;
+const _regularCountryLabels = ['country-markers', 'country-labels-compact'];
+const _countryLabelLayers = [
+  ..._regularCountryLabels,
+  _smallFlagLayer,
+  _selectedLabelLayer,
+];
+const _unselectedCountryLabelLayers = [
+  ..._regularCountryLabels,
+  _smallFlagLayer,
+];
+List<Object> _selectedCountryFilter(String id) => [
+  '==',
+  ['get', 'country_id'],
+  id,
+];
+List<Object> _notSelectedCountryFilter(String id) => [
+  '!=',
+  ['get', 'country_id'],
+  id,
+];
+List<Object> _smallFlagFilter(String selected) => [
+  'all',
+  ['has', 'small_flag'],
+  [
+    '!',
+    ['has', 'data_sprite'],
+  ],
+  _notSelectedCountryFilter(selected),
+];
+final _majorCityLayers = [
+  _majorCityLabelLayer,
+  for (final (id, _, _, _) in _majorCityBands) id,
+];
 
 @visibleForTesting
 String? waterFeatureId(Map properties) {
@@ -120,6 +165,92 @@ String? capitalThematicLabel(MapCountry? country, {required bool russian}) {
   return russian ? russianCountryLabel(value) : value;
 }
 
+const regionRu = <String, String>{
+  'Africa': 'Африка',
+  'Americas': 'Америка',
+  'Antarctic': 'Антарктика',
+  'Asia': 'Азия',
+  'Europe': 'Европа',
+  'Oceania': 'Океания',
+  'Australia and New Zealand': 'Австралия и Новая Зеландия',
+  'Caribbean': 'Карибский регион',
+  'Central America': 'Центральная Америка',
+  'Central Asia': 'Центральная Азия',
+  'Central Europe': 'Центральная Европа',
+  'Eastern Africa': 'Восточная Африка',
+  'Eastern Asia': 'Восточная Азия',
+  'Eastern Europe': 'Восточная Европа',
+  'Melanesia': 'Меланезия',
+  'Micronesia': 'Микронезия',
+  'Middle Africa': 'Центральная Африка',
+  'North America': 'Северная Америка',
+  'Northern Africa': 'Северная Африка',
+  'Northern Europe': 'Северная Европа',
+  'Polynesia': 'Полинезия',
+  'South America': 'Южная Америка',
+  'South-Eastern Asia': 'Юго-Восточная Азия',
+  'Southeast Europe': 'Юго-Восточная Европа',
+  'Southern Africa': 'Южная Африка',
+  'Southern Asia': 'Южная Азия',
+  'Southern Europe': 'Южная Европа',
+  'Western Africa': 'Западная Африка',
+  'Western Asia': 'Западная Азия',
+  'Western Europe': 'Западная Европа',
+};
+
+@visibleForTesting
+String? countryThematicDatum(
+  MapCountry? country,
+  String mode, {
+  required bool russian,
+  Map border = const {},
+  List waters = const [],
+  List<String> dishes = const [],
+}) {
+  if (country == null) return null;
+  String local(String name) => russian ? russianCountryLabel(name) : name;
+  String? compact(Iterable<String> values, int limit) {
+    final names = values
+        .map((name) => name.trim())
+        .where((n) => n.isNotEmpty)
+        .toSet();
+    if (names.isEmpty) return null;
+    final hidden = names.length - limit;
+    return '${names.take(limit).join(' · ')}${hidden > 0 ? ' +$hidden' : ''}';
+  }
+
+  final area = country.area;
+  final population = country.population;
+  final region = country.subregion ?? country.region;
+  final borderKm = border['total_km'];
+  String number(num value) => formatCountryNumber(value, russian: russian);
+  return switch (mode) {
+    'capital' => capitalThematicLabel(country, russian: russian),
+    'population' when population != null => number(population),
+    'area' when area != null => '${number(area)} ${russian ? 'км²' : 'km²'}',
+    'density' when area != null && area > 0 && population != null =>
+      '${number(population / area)} ${russian ? 'чел./км²' : 'people/km²'}',
+    'region' when region != null =>
+      russian ? (regionRu[region] ?? region) : region,
+    'currency' => compact(country.currencies, 2),
+    'language' => compact(country.languages.map(local), 2),
+    'neighbors' when country.neighbors.isNotEmpty =>
+      '${country.neighbors.toSet().length}',
+    'neighbors' when border['total_known'] == true && borderKm == 0 => '0',
+    'borders' when border['total_known'] == true && borderKm is num =>
+      '${number(borderKm)} ${russian ? 'км' : 'km'}',
+    'waters' => compact(
+      waters
+          .whereType<Map>()
+          .map((row) => row[russian ? 'name_ru' : 'name_en'] ?? row['name_en'])
+          .whereType<String>(),
+      1,
+    ),
+    'food' => compact(dishes, 1),
+    _ => null,
+  };
+}
+
 @visibleForTesting
 Future<void> commitCountryLabelsUpdate({
   required Future<void> Function() update,
@@ -209,6 +340,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       flagCache.putIfAbsent(encoded, () => base64Decode(encoded));
   Map<String, dynamic> featureFacts = {};
   Map<String, dynamic>? selectedFeature;
+  Map<String, dynamic>? selectedMajorCity;
   String? selectedFeatureKind;
   String? hoveredWaterId;
   LatLng? hoveredMarinePoint, selectedMarinePoint;
@@ -220,7 +352,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showCountryLabels = true,
       showWaterLabels = true,
       showRivers = true,
-      showLakes = true;
+      showLakes = true,
+      showMarine = true;
+  bool showMajorCities = false;
+  bool majorCitiesInstalled = false;
+  Future<void>? majorCitiesRequest;
+  bool layersOpen = false, mapMenuOpen = false;
+  bool showNeighbors = true;
+  bool showGeographyLines = false;
+  bool geographyLinesInstalled = false;
+  Future<void> geographyCommands = Future.value();
+  Future<void> waterCommands = Future.value();
   final Set<String> visiblePlaceCategories = {
     'wonders',
     'mountains',
@@ -276,8 +418,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Map<String, List<MapInterestingFact>> readingLists = {};
   bool countryDetailsOpen = false;
   bool? countryPanelDockOverride;
-  bool get countryPanelOnSide =>
-      countryPanelDockOverride ?? MediaQuery.sizeOf(context).width >= 1000;
+  bool get countryPanelOnSide {
+    final screen = MediaQuery.sizeOf(context);
+    return countryPanelDockOverride ??
+        (screen.width >= 1000 ||
+            (screen.width >= 560 && screen.height <= 500) ||
+            (screen.width >= 760 && screen.width >= screen.height * 1.25));
+  }
+
+  double _initialCountryPanelHeight(Size viewport) =>
+      math.min(320, viewport.height * .38);
   double? countryPanelHeight;
   bool practice = false;
   bool practiceBusy = false;
@@ -376,6 +526,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     waters = {};
     waterSources = [];
     featureFacts = {};
+    selectedMajorCity = null;
+    majorCitiesInstalled = false;
+    majorCitiesRequest = null;
     thematic = 'none';
     thematicSequence++;
     detailRiversReady = false;
@@ -389,6 +542,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showLandmarks = true;
       showCountryLabels = true;
       showWaterLabels = true;
+      showMajorCities = false;
+      layersOpen = mapMenuOpen = false;
+      showNeighbors = true;
       countryDetailsOpen = false;
       generation++;
     });
@@ -487,6 +643,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           )
           .toList();
       final items = <MapCountry>[];
+      final mapped = {
+        for (final feature in _overviewOutlines)
+          feature['properties']['country_id'],
+      };
       for (final feature in countryLabels!['features'] as List) {
         final p = feature['properties'] as Map<String, dynamic>;
         final f = byId[p['country_id']];
@@ -494,7 +654,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           feature['geometry']['coordinates'] = [center.$1, center.$2];
         }
         // MapLibre resolves collisions in ascending sort order.
-        p['label_priority'] = -((f?['area_km2'] as num?) ?? 0);
+        final area = (f?['area_km2'] as num?) ?? 0;
+        p['label_priority'] = -area;
+        p['small_country'] =
+            !mapped.contains(p['country_id']) || (area > 0 && area <= 10000);
         items.add(
           MapCountry(
             id: p['country_id'],
@@ -633,11 +796,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       );
     });
     unawaited(_highlightCountryContext());
+    if (const {'food', 'waters', 'borders', 'neighbors'}.contains(thematic)) {
+      unawaited(setThematic(thematic));
+    }
   }
 
   Future<void> setup() async {
     final c = controller;
     if (c == null) return;
+    geographyLinesInstalled = false;
+    majorCitiesInstalled = false;
+    majorCitiesRequest = null;
     final attempt = generation;
     final details = _mapDetailsReady;
     final alreadyEnriched = state != null;
@@ -723,26 +892,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'country-neighbors',
         const LineLayerProperties(
-          lineColor: '#a7814e',
-          lineOpacity: 0.72,
-          lineWidth: 1.15,
+          lineColor: '#926538',
+          lineOpacity: 0.85,
+          lineWidth: 1.65,
+          lineDasharray: [2.5, 2.4],
+          lineJoin: 'round',
         ),
         filter: _countryContextFilter('country_id', const []),
-      );
-      await c.addFillLayer(
-        'countries',
-        'selected-fill',
-        const FillLayerProperties(
-          fillColor: '#ab653b',
-          fillOpacity: .16,
-          fillAntialias: false,
-        ),
-        belowLayerId: 'borders',
-        filter: [
-          '==',
-          ['get', 'country_id'],
-          '',
-        ],
       );
       await c.addLineLayer(
         'countries',
@@ -916,7 +1072,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'country-markers',
         'country-labels-compact',
         const SymbolLayerProperties(
-          iconImage: ['get', 'compact_sprite'],
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'compact_sprite'],
+          ],
           iconSize: countryIconScale,
           iconPadding: 1,
           symbolSortKey: ['get', 'label_priority'],
@@ -926,11 +1087,48 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'country-markers',
         'country-markers',
         const SymbolLayerProperties(
-          iconImage: ['get', 'sprite'],
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'sprite'],
+          ],
           iconPadding: 2,
           iconSize: countryIconScale,
           symbolSortKey: ['get', 'label_priority'],
         ),
+      );
+      await c.addSymbolLayer(
+        'country-markers',
+        _smallFlagLayer,
+        const SymbolLayerProperties(
+          iconImage: ['get', 'small_flag'],
+          iconSize: .5,
+          iconPadding: 1,
+          symbolSortKey: [
+            '-',
+            0,
+            ['get', 'label_priority'],
+          ],
+        ),
+        maxzoom: _smallFlagMaxZoom,
+        filter: _smallFlagFilter(''),
+      );
+      await c.addSymbolLayer(
+        'country-markers',
+        _selectedLabelLayer,
+        const SymbolLayerProperties(
+          iconImage: [
+            'case',
+            ['has', 'data_sprite'],
+            ['get', 'data_sprite'],
+            ['get', 'sprite'],
+          ],
+          iconSize: .66,
+          iconAllowOverlap: true,
+          iconIgnorePlacement: true,
+        ),
+        filter: _selectedCountryFilter(''),
       );
       await c.addSymbolLayer(
         'capitals',
@@ -1137,7 +1335,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ready = true;
         _landPainted = true;
       });
+      if (!showRivers) unawaited(toggleWater('river', false));
+      if (!showLakes) unawaited(toggleWater('lake', false));
+      if (!showMarine) unawaited(toggleWater('marine', false));
       notifyAtlasLandReady();
+      if (showGeographyLines) unawaited(toggleGeographyLines(true));
+      if (showMajorCities) unawaited(toggleMajorCities(true));
       unawaited(_highlightCountryContext());
       if (!appliedInitialView && widget.initialView != null) {
         appliedInitialView = true;
@@ -1145,6 +1348,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         if (!mounted || c != controller) return;
       }
       unawaited(_installCountryMarkers(c, attempt, localizedRu));
+      if (thematic != 'none') unawaited(setThematic(thematic));
       unawaited(relief.install(c, belowLayerId: 'thematic-countries'));
       onCameraSettled();
     } catch (error, stack) {
@@ -1154,6 +1358,139 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         setState(() => failed = true);
       }
     }
+  }
+
+  Future<void> toggleMajorCities(bool value) async {
+    if (!mounted || !ready) return;
+    final c = controller;
+    if (c == null) return;
+    final attempt = generation;
+    bool current() => mounted && generation == attempt && controller == c;
+    setState(() {
+      showMajorCities = value;
+      if (!value) selectedMajorCity = null;
+    });
+    try {
+      if (value && !majorCitiesInstalled) {
+        await (majorCitiesRequest ??= _installMajorCities(c, current));
+      }
+      for (final id in _majorCityLayers) {
+        if (!current() || !majorCitiesInstalled) return;
+        await c.setLayerVisibility(id, showMajorCities && !practice);
+      }
+    } catch (error) {
+      debugPrint('Knowledge map: city layer failed: $error');
+      if (current()) {
+        majorCitiesRequest = null;
+        setState(() => showMajorCities = false);
+      }
+    }
+  }
+
+  Future<void> _installMajorCities(
+    MapLibreMapController c,
+    bool Function() current,
+  ) async {
+    final data = await _readMajorCities();
+    if (!current()) return;
+    final features = data['features'] as List;
+    const source = 'major-cities';
+    final localizedName = ru ? 'name_ru' : 'name_en';
+    await c.addGeoJsonSource(source, data);
+    for (final (id, minZoom, lowestRank, highestRank) in _majorCityBands) {
+      if (!current()) return;
+      await c.addCircleLayer(
+        source,
+        id,
+        const CircleLayerProperties(
+          circleRadius: [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            1.5,
+            2.4,
+            4,
+            3.5,
+            7,
+            5.2,
+          ],
+          circleColor: '#ad5d3c',
+          circleOpacity: .9,
+          circleStrokeColor: '#fff8ea',
+          circleStrokeWidth: 1.15,
+          visibility: 'none',
+        ),
+        belowLayerId: 'capital-dots',
+        minzoom: minZoom,
+        filter: [
+          'all',
+          [
+            '>=',
+            ['get', 'rank'],
+            lowestRank,
+          ],
+          [
+            '<=',
+            ['get', 'rank'],
+            highestRank,
+          ],
+        ],
+      );
+      if (current()) {
+        await c.setLayerVisibility(id, showMajorCities && !practice);
+      }
+    }
+    for (final feature in features) {
+      final p = feature['properties'] as Map<String, dynamic>;
+      if ((p['rank'] as num) > 2) continue;
+      final sprite = "major-${p['id']}";
+      final bytes = await renderCountryMarker(
+        name: p[localizedName] as String,
+        capital: true,
+        maxLines: 1,
+        pixelScale: 2,
+      );
+      if (!current()) return;
+      await c.addImage(sprite, bytes);
+      p['sprite'] = sprite;
+    }
+    if (!current()) return;
+    await c.setGeoJsonSource(source, data);
+    await c.addSymbolLayer(
+      source,
+      _majorCityLabelLayer,
+      const SymbolLayerProperties(
+        iconImage: ['get', 'sprite'],
+        iconAnchor: 'bottom',
+        iconSize: .5,
+        iconOffset: [0, -5],
+        iconPadding: 1,
+        visibility: 'none',
+      ),
+      belowLayerId: 'country-labels-compact',
+      minzoom: 4.0,
+      filter: ['has', 'sprite'],
+    );
+    if (current()) majorCitiesInstalled = true;
+  }
+
+  Future<Map<String, dynamic>> _readMajorCities() async {
+    final text = await (widget.bundle ?? rootBundle).loadString(
+      'assets/quizipedia/map_v2/major_cities.geojson',
+    );
+    return jsonDecode(text) as Map<String, dynamic>;
+  }
+
+  void selectMajorCity(Map<String, dynamic> properties) {
+    if (!mounted) return;
+    setState(() {
+      selectedMajorCity = Map<String, dynamic>.from(properties);
+      selectedFeature = null;
+      selectedFeatureKind = null;
+      countryDetailsOpen = false;
+      browserOpen = false;
+      placesOpen = false;
+    });
   }
 
   Future<void> _installCountryMarkers(
@@ -1193,6 +1530,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         );
       });
       final awaitingPublication = <String>{};
+      final smallFlags = <String>{};
       const batchSize = 8;
       for (var start = 0; start < features.length; start += batchSize) {
         if (!current()) return;
@@ -1225,6 +1563,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 c.addImage('country-compact-$id', sprites[1]),
               ]);
               awaitingPublication.add(id);
+              if (flag != null &&
+                  properties['small_country'] == true &&
+                  current()) {
+                await c.addImage(
+                  'country-small-$id',
+                  smallCountryFlagSprite(flag),
+                );
+                smallFlags.add(id);
+              }
             } catch (error) {
               if (current()) {
                 debugPrint(
@@ -1252,6 +1599,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               if (!awaitingPublication.contains(id)) continue;
               properties['sprite'] ??= 'country-$id';
               properties['compact_sprite'] = 'country-compact-$id';
+              if (smallFlags.contains(id)) {
+                properties['small_flag'] = 'country-small-$id';
+              }
             }
             await c.setGeoJsonSource('country-markers', labels);
             if (current()) appliedCountryLabels = labels;
@@ -1464,14 +1814,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   Future<void> _setSelectedCountry(MapLibreMapController c, String id) async {
-    final filter = [
-      '==',
-      ['get', 'country_id'],
-      id,
-    ];
+    final filter = _selectedCountryFilter(id);
     await Future.wait([
-      c.setFilter('selected-fill', filter),
       c.setFilter('selected', filter),
+      c.setFilter(_selectedLabelLayer, filter),
+      c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
+      for (final layer in _regularCountryLabels)
+        c.setFilter(layer, _notSelectedCountryFilter(id)),
     ]);
   }
 
@@ -1479,14 +1828,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final c = controller;
     if (c == null || !ready) return;
     for (final entry in <String, bool>{
-      'country-markers': show && showCountryLabels,
-      'country-labels-compact': show && showCountryLabels,
+      for (final layer in _unselectedCountryLabelLayers)
+        layer: show && showCountryLabels,
+      _selectedLabelLayer: show,
       'thematic-countries': show,
       'capital-labels': show && showCapitals,
       'capital-dots': show && showCapitals,
-      'selected-capital': show,
+      'selected-capital': show && showCapitals,
+      if (majorCitiesInstalled)
+        for (final id in _majorCityLayers) id: show && showMajorCities,
       'country-neighbors': show,
-      'country-coasts': show,
+      'country-coasts': show && showMarine,
       'country-lakes': show && showLakes,
       'landmarks': show && showLandmarks,
       'landmark-pins': show && showLandmarks,
@@ -1494,6 +1846,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       'water-labels': show && showWaterLabels,
     }.entries) {
       await c.setLayerVisibility(entry.key, entry.value);
+    }
+    if (geographyLinesInstalled) {
+      await setGeographyLinesVisibility(c, show && showGeographyLines);
     }
     await _setSelectedCountry(c, '');
     await c.setFilter('practice-excluded', [
@@ -1720,7 +2075,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ),
           c.setFilter(
             'country-neighbors',
-            _countryContextFilter('country_id', country?.neighbors ?? const []),
+            _countryContextFilter(
+              'country_id',
+              showNeighbors ? (country?.neighbors ?? const []) : const [],
+            ),
           ),
           c.setFilter('country-coasts', _countryContextFilter('id', coasts)),
           c.setFilter('country-lakes', _countryContextFilter('id', lakes)),
@@ -1758,6 +2116,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
       selectedFeature = null;
       selectedFeatureKind = null;
+      selectedMajorCity = null;
     });
     queueHoverFilter();
     unawaited(_highlightCountryContext());
@@ -1819,6 +2178,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
     }
     setState(() {
+      selectedMajorCity = null;
       state?.select(null);
       visibleOpen = false;
       selectedMarinePoint = kind == 'marine' ? position : null;
@@ -1838,16 +2198,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     MapLibreMapController c,
     math.Point<double> point,
   ) async {
-    return c.queryRenderedFeatures(point, [
-      'country-markers',
-      'country-labels-compact',
-    ], null);
+    return c.queryRenderedFeatures(point, _countryLabelLayers, null);
   }
 
   Future<void> tap(math.Point<double> point, LatLng position) async {
     final c = controller;
     final attempt = generation;
     if (!mounted || !ready || c == null) return;
+    if (mapMenuOpen || layersOpen) {
+      setState(() => mapMenuOpen = layersOpen = false);
+    }
     final request = tapRequests.begin();
     bool current() =>
         mounted &&
@@ -1865,6 +2225,19 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       var features = await queryCountryMarkers(c, point);
+      if (features.isEmpty &&
+          showCountryLabels &&
+          (c.cameraPosition?.zoom ?? 0) < _smallFlagMaxZoom) {
+        features = await c.queryRenderedFeaturesInRect(
+          Rect.fromCenter(
+            center: Offset(point.x, point.y),
+            width: 14,
+            height: 14,
+          ),
+          [_smallFlagLayer],
+          null,
+        );
+      }
       if (!current()) return;
       final markerTapped = features.isNotEmpty;
       if (markerTapped) {
@@ -1934,6 +2307,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
       }
       if (!markerTapped) {
+        if (showMajorCities && majorCitiesInstalled) {
+          final cityFeatures = await c.queryRenderedFeatures(
+            point,
+            _majorCityLayers,
+            null,
+          );
+          if (!current()) return;
+          if (showMajorCities && cityFeatures.isNotEmpty) {
+            selectMajorCity(
+              Map<String, dynamic>.from(
+                cityFeatures.first['properties'] as Map,
+              ),
+            );
+            return;
+          }
+        }
         features = await c.queryRenderedFeatures(point, [
           'landmarks',
           'landmark-pins',
@@ -2001,7 +2390,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (features.isEmpty) {
         features = await c.queryRenderedFeatures(point, ['land'], null);
         if (!current()) return;
-        if (features.isEmpty) {
+        if (features.isEmpty && showMarine) {
           final marine = await c.queryRenderedFeatures(point, ['marine'], null);
           if (!current()) return;
           if (marine.isNotEmpty) {
@@ -2063,50 +2452,46 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           fillAntialias: false,
         ),
       );
-      for (final feature in labels['features'] as List) {
-        if (!mounted ||
-            generation != attempt ||
-            controller != c ||
-            request != thematicSequence) {
-          return;
+      final countries = {
+        for (final country in state!.countries) country.id: country,
+      };
+      final dishesByName = <String, List<String>>{};
+      if (value == 'food') {
+        final nameCounts = <String, int>{};
+        for (final country in countries.values) {
+          nameCounts.update(
+            country.nameEn,
+            (count) => count + 1,
+            ifAbsent: () => 1,
+          );
         }
-        final p = feature['properties'] as Map<String, dynamic>;
+        for (final dish in dishes.whereType<Map>()) {
+          final name = dish['country_en'];
+          final label = dish[ru ? 'name_ru' : 'name_en'];
+          if (name is String && label is String && nameCounts[name] == 1) {
+            (dishesByName[name] ??= []).add(label);
+          }
+        }
+      }
+      bool current() =>
+          mounted &&
+          generation == attempt &&
+          controller == c &&
+          request == thematicSequence;
+      Future<void> updateLabel(Map p) async {
+        p.remove('data_sprite');
+        if (!current() || value == 'none') return;
         final id = p['country_id'] as String;
-        final country = state!.countries
-            .where((item) => item.id == id)
-            .firstOrNull;
-        final matches = dishes
-            .where(
-              (dish) => dish is Map && dish['country_en'] == country?.nameEn,
-            )
-            .toList();
-        final uniqueCountry =
-            country != null &&
-            state!.countries
-                    .where((item) => item.nameEn == country.nameEn)
-                    .length ==
-                1;
-        final datum = value == 'food'
-            ? (uniqueCountry && matches.isNotEmpty
-                  ? matches
-                        .map((dish) => dish[ru ? 'name_ru' : 'name_en'])
-                        .whereType<String>()
-                        .join(', ')
-                  : null)
-            : value == 'population'
-            ? country?.population
-            : value == 'capital'
-            ? capitalThematicLabel(country, russian: ru)
-            : country?.area;
-        final displayDatum = value == 'none'
-            ? null
-            : value == 'population' || value == 'area'
-            ? thematicNumberLabel(
-                datum as num?,
-                russian: ru,
-                area: value == 'area',
-              )
-            : (datum ?? tr('No data', 'Нет данных')).toString();
+        final country = countries[id];
+        final datum = countryThematicDatum(
+          country,
+          value,
+          russian: ru,
+          border: (borders['countries'] as Map?)?[id] as Map? ?? const {},
+          waters: waters[id] as List? ?? const [],
+          dishes: dishesByName[country?.nameEn] ?? const [],
+        );
+        if (datum == null) return;
         final name = p[ru ? 'name_ru' : 'name_en'] as String;
         final sprite = 'country-$id-$value-${ru ? 'ru' : 'en'}';
         late Uint8List bytes;
@@ -2119,28 +2504,26 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               flagBytes: encoded == null ? null : flagImageBytes(encoded),
               pixelScale: 2,
               name: mapCountryName(id, name, russian: ru),
-              datum: displayDatum,
-              maxLines: value == 'none' ? null : 4,
+              datum: datum,
+              maxLines: 4,
               compact: true,
             );
           },
           () async {
-            if (!mounted ||
-                generation != attempt ||
-                controller != c ||
-                request != thematicSequence) {
-              throw StateError('Thematic request superseded');
-            }
+            if (!current()) throw StateError('Thematic request superseded');
             await c.addImage(sprite, bytes);
           },
         );
-        if (!mounted ||
-            generation != attempt ||
-            controller != c ||
-            request != thematicSequence) {
-          return;
-        }
-        p['sprite'] = sprite;
+        if (current()) p['data_sprite'] = sprite;
+      }
+
+      final features = labels['features'] as List;
+      const batchSize = 12;
+      for (var i = 0; i < features.length && current(); i += batchSize) {
+        await Future.wait([
+          for (final feature in features.skip(i).take(batchSize))
+            updateLabel(feature['properties'] as Map),
+        ]);
       }
       if (mounted &&
           generation == attempt &&
@@ -2186,6 +2569,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           return;
         }
         await c.setLayerVisibility('capital-labels', value);
+        await c.setLayerVisibility('selected-capital', value);
       } catch (error, stack) {
         debugPrint('Knowledge map: layer command failed: $error\n$stack');
         if (mounted && generation == attempt && controller == c) {
@@ -2244,6 +2628,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   void showPlaces() {
     setState(() {
       placesOpen = true;
+      mapMenuOpen = layersOpen = false;
       visibleOpen = false;
       browserOpen = false;
       countryDetailsOpen = false;
@@ -2386,45 +2771,70 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> toggleWater(String kind, bool value) async {
     if (!mounted || !ready) return;
     setState(() {
-      if (kind == 'river') {
-        showRivers = value;
-      } else {
-        showLakes = value;
+      switch (kind) {
+        case 'river':
+          showRivers = value;
+        case 'lake':
+          showLakes = value;
+        case 'marine':
+          showMarine = value;
       }
       if (!value && selectedFeatureKind == kind) {
         selectedFeature = null;
         selectedFeatureKind = null;
+        selectedMarinePoint = null;
       }
     });
     clearHover();
     final c = controller;
     if (c == null) return;
-    final ids = kind == 'river'
-        ? [
-            'rivers',
-            'river-highlight',
-            if (detailRiversReady) ...[
-              'rivers-detail',
-              'rivers-detail-highlight',
-            ],
-          ]
-        : [
-            'lakes',
-            'lake-highlight',
-            'country-lakes',
-            if (detailLakesReady) ...['lakes-detail', 'lakes-detail-highlight'],
-          ];
-    for (final id in ids) {
-      await c.setLayerVisibility(id, kind == 'river' ? showRivers : showLakes);
+    final attempt = generation;
+    waterCommands = waterCommands.catchError((Object _) {}).then((_) async {
+      if (!mounted || generation != attempt || controller != c) return;
+      final ids = switch (kind) {
+        'river' => [
+          'rivers',
+          'river-highlight',
+          if (detailRiversReady) ...[
+            'rivers-detail',
+            'rivers-detail-highlight',
+          ],
+        ],
+        'lake' => [
+          'lakes',
+          'lake-highlight',
+          'country-lakes',
+          if (detailLakesReady) ...['lakes-detail', 'lakes-detail-highlight'],
+        ],
+        _ => ['marine', 'marine-highlight', 'marine-focus', 'country-coasts'],
+      };
+      for (final id in ids) {
+        if (!mounted || generation != attempt || controller != c) return;
+        await c.setLayerVisibility(id, switch (kind) {
+          'river' => showRivers,
+          'lake' => showLakes,
+          _ => showMarine,
+        });
+      }
+      if (!mounted || generation != attempt || controller != c) return;
+      await c.setFilter('water-labels', [
+        'in',
+        ['get', 'kind'],
+        [
+          'literal',
+          [
+            if (showMarine) 'marine',
+            if (showRivers) 'river',
+            if (showLakes) 'lake',
+          ],
+        ],
+      ]);
+    });
+    try {
+      await waterCommands;
+    } catch (error) {
+      debugPrint('Knowledge map: water layer update failed: $error');
     }
-    await c.setFilter('water-labels', [
-      'in',
-      ['get', 'kind'],
-      [
-        'literal',
-        ['marine', if (showRivers) 'river', if (showLakes) 'lake'],
-      ],
-    ]);
   }
 
   Future<void> togglePlaceCategory(String category, bool value) async {
@@ -2462,9 +2872,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       try {
-        await c.setLayerVisibility(layer, value);
-        if (layer == 'country-markers') {
-          await c.setLayerVisibility('country-labels-compact', value);
+        for (final id
+            in layer == 'country-markers'
+                ? _unselectedCountryLabelLayers
+                : [layer]) {
+          if (!mounted ||
+              generation != attempt ||
+              controller != c ||
+              !current()) {
+            return;
+          }
+          await c.setLayerVisibility(id, value);
         }
       } catch (error, stack) {
         debugPrint('Knowledge map: label visibility failed: $error\n$stack');
@@ -2509,7 +2927,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final features = await queryVisibleWithRetry(
         () => c.queryRenderedFeaturesInRect(Offset.zero & (size * scale), [
           'land',
-          if (globeMode) ...['country-markers', 'country-labels-compact'],
+          if (globeMode) ..._countryLabelLayers,
         ], null),
         current,
         () => Future<void>.delayed(const Duration(milliseconds: 500)),
@@ -2906,7 +3324,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           } else {
             features = await c.queryRenderedFeatures(point, ['land'], null);
             if (!current()) return;
-            if (features.isEmpty) {
+            if (features.isEmpty && showMarine) {
               final marine = await c.queryRenderedFeatures(point, [
                 'marine',
               ], null);
@@ -3227,6 +3645,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           selectedId: state?.selectedId,
           initialCamera: camera,
           onHistory: _openHistory,
+          showGeographyLines: showGeographyLines,
+          showMajorCities: showMajorCities,
+          onGeographyChanged: toggleGeographyLines,
+          onCitiesChanged: toggleMajorCities,
+          loadMajorCities: () async =>
+              ((await _readMajorCities())['features'] as List)
+                  .cast<Map<String, dynamic>>(),
           names: {
             for (final country in state!.countries)
               country.id: ru ? country.nameRu : country.nameEn,
@@ -3292,7 +3717,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
         unawaited(updateVisibleCountries());
       } else if (mounted) {
-        await _openWorldGlobe(null);
+        await _openWorldGlobe(
+          position == null
+              ? null
+              : (
+                  longitude: position.target.longitude,
+                  latitude: position.target.latitude,
+                  zoom: position.zoom,
+                ),
+        );
       }
     } finally {
       if (mounted) {
@@ -3304,188 +3737,307 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
+  Future<void> toggleGeographyLines(bool value) async {
+    final c = controller;
+    if (!mounted || !ready || c == null) return;
+    setState(() => showGeographyLines = value);
+    final attempt = generation;
+    bool current() => mounted && generation == attempt && controller == c;
+    geographyCommands = geographyCommands.then((_) async {
+      if (!current()) return;
+      try {
+        if (showGeographyLines && !geographyLinesInstalled) {
+          await installGeographyLines(
+            c,
+            russian: ru,
+            belowLayerId: 'country-labels-compact',
+          );
+          if (!current()) return;
+          geographyLinesInstalled = true;
+        }
+        if (geographyLinesInstalled) {
+          await setGeographyLinesVisibility(c, showGeographyLines && !practice);
+        }
+      } catch (error) {
+        debugPrint('Knowledge map: geographic lines unavailable: $error');
+        if (current()) setState(() => showGeographyLines = false);
+      }
+    });
+    await geographyCommands;
+  }
+
+  bool get anyLayers =>
+      showCapitals ||
+      showLandmarks ||
+      showCountryLabels ||
+      showWaterLabels ||
+      showRivers ||
+      showLakes ||
+      showMarine ||
+      showMajorCities ||
+      showGeographyLines ||
+      showNeighbors ||
+      thematic != 'none';
+
+  Future<void> toggleNeighbors(bool value) async {
+    setState(() => showNeighbors = value);
+    await _highlightCountryContext();
+  }
+
+  Future<void> setStandardLayers(bool visible) async {
+    await Future.wait([
+      if (thematic != 'none') setThematic('none'),
+      toggleCapitals(visible),
+      toggleLandmarks(visible),
+      toggleLabels('country-markers', visible),
+      toggleLabels('water-labels', visible),
+      toggleNeighbors(visible),
+      for (final kind in ['river', 'lake', 'marine'])
+        toggleWater(kind, visible),
+      if (showMajorCities) toggleMajorCities(false),
+      if (showGeographyLines) toggleGeographyLines(false),
+    ]);
+  }
+
+  Widget _layerPanel() => AtlasLayerPanel(
+    russian: ru,
+    onClose: () => setState(() => layersOpen = false),
+    actions: Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: TextButton.icon(
+          icon: Icon(
+            anyLayers ? Icons.layers_clear_outlined : Icons.layers_outlined,
+          ),
+          label: Text(
+            anyLayers
+                ? tr('Hide all layers', 'Снять все слои')
+                : tr('Restore standard layers', 'Вернуть обычные слои'),
+          ),
+          onPressed: () => setStandardLayers(!anyLayers),
+        ),
+      ),
+    ),
+    children: [
+      PopupMenuButton<String>(
+        tooltip: tr('Country data on the map', 'Данные стран на карте'),
+        initialValue: thematic,
+        position: PopupMenuPosition.under,
+        onSelected: (mode) async {
+          if (mode != 'none' && !showCountryLabels) {
+            await toggleLabels('country-markers', true);
+          }
+          await setThematic(mode);
+        },
+        itemBuilder: (_) => [
+          for (final mode in countryThematicOptions.keys)
+            CheckedPopupMenuItem(
+              value: mode,
+              checked: thematic == mode,
+              child: Text(countryThematicTitle(mode, russian: ru)),
+            ),
+        ],
+        child: ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.label_outline),
+          title: Text(tr('Country labels', 'Подписи стран')),
+          subtitle: Text(countryThematicTitle(thematic, russian: ru)),
+          trailing: const Icon(Icons.expand_more),
+        ),
+      ),
+      const Divider(height: 12),
+      atlasLayerSwitch(
+        Icons.location_city_outlined,
+        tr('Major cities', 'Крупные города'),
+        showMajorCities,
+        toggleMajorCities,
+      ),
+      atlasLayerSwitch(
+        Icons.language_outlined,
+        tr('Geographic lines', 'Географические линии'),
+        showGeographyLines,
+        toggleGeographyLines,
+      ),
+      const Divider(height: 12),
+      atlasLayerSwitch(
+        Icons.waves,
+        tr('Seas and oceans', 'Моря и океаны'),
+        showMarine,
+        (v) => toggleWater('marine', v),
+      ),
+      atlasLayerSwitch(
+        Icons.water,
+        tr('Rivers', 'Реки'),
+        showRivers,
+        (v) => toggleWater('river', v),
+      ),
+      atlasLayerSwitch(
+        Icons.water_drop_outlined,
+        tr('Lakes', 'Озёра'),
+        showLakes,
+        (v) => toggleWater('lake', v),
+      ),
+      atlasLayerSwitch(
+        Icons.text_fields,
+        tr('Water labels', 'Названия водоёмов'),
+        showWaterLabels,
+        (v) => toggleLabels('water-labels', v),
+      ),
+      const Divider(height: 12),
+      atlasLayerSwitch(
+        Icons.flag_outlined,
+        tr('Country names and flags', 'Страны и флаги'),
+        showCountryLabels,
+        (v) => toggleLabels('country-markers', v),
+      ),
+      atlasLayerSwitch(
+        Icons.border_outer,
+        tr('Neighbor outlines', 'Контуры соседей'),
+        showNeighbors,
+        toggleNeighbors,
+      ),
+      atlasLayerSwitch(
+        Icons.star_outline,
+        tr('Capitals', 'Столицы'),
+        showCapitals,
+        toggleCapitals,
+      ),
+      atlasLayerSwitch(
+        Icons.place_outlined,
+        tr('Places', 'Места'),
+        showLandmarks,
+        toggleLandmarks,
+      ),
+      if (showLandmarks)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr('Place categories', 'Категории мест')),
+          childrenPadding: const EdgeInsets.only(bottom: 6),
+          children: [
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final (id, en, ruLabel) in [
+                  ('wonders', 'Wonders', 'Чудеса света'),
+                  ('mountains', 'Mountains', 'Горы'),
+                  ('deserts', 'Deserts', 'Пустыни'),
+                  ('depressions', 'Depressions', 'Впадины'),
+                  ('reserves', 'Reserves', 'Заповедники'),
+                  ('landmark', 'Landmarks', 'Достопримечательности'),
+                ])
+                  FilterChip(
+                    label: Text(tr(en, ruLabel)),
+                    selected: visiblePlaceCategories.contains(id),
+                    onSelected: (value) => togglePlaceCategory(id, value),
+                  ),
+              ],
+            ),
+          ],
+        ),
+    ],
+  );
+
   Future<void> _openDataDialog(BuildContext context) async {
     final mode = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (dialogContext, dialogSetState) => AlertDialog(
-          scrollable: true,
-          title: Row(
+      builder: (dialogContext) => AlertDialog(
+        scrollable: true,
+        title: Row(
+          children: [
+            Expanded(child: Text(tr('Map data', 'Данные на карте'))),
+            IconButton(
+              tooltip: tr('Close map data', 'Закрыть данные карты'),
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.pop(dialogContext),
+            ),
+          ],
+        ),
+        content: PointerInterceptor(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(tr('Map data', 'Данные на карте'))),
-              IconButton(
-                tooltip: tr('Close map data', 'Закрыть данные карты'),
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.pop(dialogContext),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final mode in countryThematicOptions.keys)
+                    ChoiceChip(
+                      label: Text(countryThematicTitle(mode, russian: ru)),
+                      selected: thematic == mode,
+                      onSelected: ready
+                          ? (_) => Navigator.pop(dialogContext, mode)
+                          : null,
+                    ),
+                ],
+              ),
+              const Divider(height: 24),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  tr('Map symbols', 'Условные обозначения'),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 14,
+                runSpacing: 8,
+                children: [
+                  for (final (label, color, capital) in [
+                    (
+                      tr('Capital city', 'Столица страны'),
+                      const Color(0xffb74832),
+                      true,
+                    ),
+                    (
+                      tr('Landmarks', 'Достопримечательности'),
+                      placeCategoryColor('landmark'),
+                      false,
+                    ),
+                    (
+                      tr('Wonders', 'Чудеса света'),
+                      placeCategoryColor('wonders'),
+                      false,
+                    ),
+                    (
+                      tr('Mountains', 'Горы'),
+                      placeCategoryColor('mountains'),
+                      false,
+                    ),
+                    (
+                      tr('Depressions', 'Впадины'),
+                      placeCategoryColor('depressions'),
+                      false,
+                    ),
+                    (
+                      tr('Deserts', 'Пустыни'),
+                      placeCategoryColor('deserts'),
+                      false,
+                    ),
+                    (
+                      tr('Reserves', 'Заповедники'),
+                      placeCategoryColor('reserves'),
+                      false,
+                    ),
+                  ])
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          capital ? Icons.star : Icons.circle,
+                          color: color,
+                          size: capital ? 15 : 10,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(child: Text(label)),
+                      ],
+                    ),
+                ],
               ),
             ],
-          ),
-          content: PointerInterceptor(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final mode in [
-                      'none',
-                      'population',
-                      'area',
-                      'capital',
-                      'food',
-                    ])
-                      ChoiceChip(
-                        label: Text(switch (mode) {
-                          'population' => tr('Population', 'Население'),
-                          'area' => tr('Area', 'Площадь'),
-                          'capital' => tr('Capital', 'Столица'),
-                          'food' => tr('Dishes', 'Блюда'),
-                          _ => tr('Map', 'Карта'),
-                        }),
-                        selected: thematic == mode,
-                        onSelected: ready
-                            ? (_) => Navigator.pop(dialogContext, mode)
-                            : null,
-                      ),
-                  ],
-                ),
-                const Divider(height: 24),
-                for (final kind in ['river', 'lake'])
-                  SwitchListTile.adaptive(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      kind == 'river'
-                          ? tr('Rivers', 'Реки')
-                          : tr('Lakes', 'Озёра'),
-                    ),
-                    value: kind == 'river' ? showRivers : showLakes,
-                    onChanged: ready
-                        ? (v) async {
-                            await toggleWater(kind, v);
-                            if (dialogContext.mounted) dialogSetState(() {});
-                          }
-                        : null,
-                  ),
-                SwitchListTile.adaptive(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(tr('Capitals', 'Столицы')),
-                  value: showCapitals,
-                  onChanged: ready
-                      ? (value) async {
-                          await toggleCapitals(value);
-                          if (dialogContext.mounted) dialogSetState(() {});
-                        }
-                      : null,
-                ),
-                SwitchListTile.adaptive(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    tr('Places and landmarks', 'Места и достопримечательности'),
-                  ),
-                  value: showLandmarks,
-                  onChanged: ready
-                      ? (value) async {
-                          await toggleLandmarks(value);
-                          if (dialogContext.mounted) dialogSetState(() {});
-                        }
-                      : null,
-                ),
-                if (showLandmarks)
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final (id, en, ruLabel) in [
-                        ('wonders', 'Wonders', 'Чудеса света'),
-                        ('mountains', 'Mountains', 'Горы'),
-                        ('deserts', 'Deserts', 'Пустыни'),
-                        ('depressions', 'Depressions', 'Впадины'),
-                        ('reserves', 'Reserves', 'Заповедники'),
-                        ('landmark', 'Landmarks', 'Достопримечательности'),
-                      ])
-                        FilterChip(
-                          label: Text(tr(en, ruLabel)),
-                          selected: visiblePlaceCategories.contains(id),
-                          onSelected: ready
-                              ? (value) async {
-                                  await togglePlaceCategory(id, value);
-                                  if (dialogContext.mounted) {
-                                    dialogSetState(() {});
-                                  }
-                                }
-                              : null,
-                        ),
-                    ],
-                  ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    tr('Map symbols', 'Условные обозначения'),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 14,
-                  runSpacing: 8,
-                  children: [
-                    for (final (label, color, capital) in [
-                      (
-                        tr('Capital city', 'Столица страны'),
-                        const Color(0xffb74832),
-                        true,
-                      ),
-                      (
-                        tr('Landmarks', 'Достопримечательности'),
-                        placeCategoryColor('landmark'),
-                        false,
-                      ),
-                      (
-                        tr('Wonders', 'Чудеса света'),
-                        placeCategoryColor('wonders'),
-                        false,
-                      ),
-                      (
-                        tr('Mountains', 'Горы'),
-                        placeCategoryColor('mountains'),
-                        false,
-                      ),
-                      (
-                        tr('Depressions', 'Впадины'),
-                        placeCategoryColor('depressions'),
-                        false,
-                      ),
-                      (
-                        tr('Deserts', 'Пустыни'),
-                        placeCategoryColor('deserts'),
-                        false,
-                      ),
-                      (
-                        tr('Reserves', 'Заповедники'),
-                        placeCategoryColor('reserves'),
-                        false,
-                      ),
-                    ])
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            capital ? Icons.star : Icons.circle,
-                            color: color,
-                            size: capital ? 15 : 10,
-                          ),
-                          const SizedBox(width: 5),
-                          Flexible(child: Text(label)),
-                        ],
-                      ),
-                  ],
-                ),
-              ],
-            ),
           ),
         ),
       ),
@@ -3493,149 +4045,75 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (mode != null && mounted) await setThematic(mode);
   }
 
-  Future<void> _openMapMenu(BuildContext context) async {
-    final section = await showDialog<String>(
-      context: context,
-      builder: (sheetContext) => Dialog(
-        backgroundColor: const Color(0xfffffef9),
-        child: PointerInterceptor(
-          child: SafeArea(
-            top: false,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(sheetContext).height * .88,
-              ),
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              tr('Atlas menu', 'Меню атласа'),
-                              style: Theme.of(sheetContext)
-                                  .textTheme
-                                  .titleLarge,
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: tr('Close menu', 'Закрыть меню'),
-                            onPressed: () => Navigator.pop(sheetContext),
-                            icon: const Icon(Icons.close),
-                          ),
-                        ],
-                      ),
-                      for (final (id, title, subtitle, icon) in [
-                        (
-                          'countries',
-                          tr('Countries', 'Страны'),
-                          tr(
-                            'Search, facts and comparison table',
-                            'Поиск, факты и сравнительная таблица',
-                          ),
-                          Icons.public,
-                        ),
-                        (
-                          'visible',
-                          tr('Visible countries', 'Страны на карте'),
-                          tr(
-                            'Only in this part of the map',
-                            'Только страны в текущем окне',
-                          ),
-                          Icons.crop_free,
-                        ),
-                        (
-                          'places',
-                          tr('Places', 'Места'),
-                          tr(
-                            'Wonders, mountains and reserves',
-                            'Чудеса света, горы и заповедники',
-                          ),
-                          Icons.explore_outlined,
-                        ),
-                        (
-                          'data',
-                          tr('Map data', 'Данные на карте'),
-                          tr(
-                            'Choose labels and view the legend',
-                            'Выбрать подписи и посмотреть легенду',
-                          ),
-                          Icons.tune,
-                        ),
-                        (
-                          'history',
-                          tr('Historical map', 'Историческая карта'),
-                          tr(
-                            'Borders and events through time',
-                            'Границы и события по годам',
-                          ),
-                          Icons.history_edu,
-                        ),
-                        (
-                          'practice',
-                          tr('Practice', 'Тренировка'),
-                          tr(
-                            'Guess countries and flags',
-                            'Угадывать страны и флаги',
-                          ),
-                          Icons.flag_outlined,
-                        ),
-                      ])
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                          ),
-                          enabled: id != 'visible' || visible.isNotEmpty,
-                          leading: CircleAvatar(
-                            backgroundColor: const Color(0xfff1e5d1),
-                            foregroundColor: const Color(0xff62482e),
-                            child: Icon(icon, size: 21),
-                          ),
-                          title: Text(
-                            title,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          subtitle: MediaQuery.sizeOf(sheetContext).height < 600
-                              ? null
-                              : Text(subtitle),
-                          trailing: const Icon(Icons.chevron_right, size: 19),
-                          onTap: () => Navigator.pop(sheetContext, id),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+  Widget _mapMenu() => AtlasLayerPanel(
+    russian: ru,
+    title: tr('Atlas menu', 'Меню атласа'),
+    closeLabel: tr('Close menu', 'Закрыть меню'),
+    onClose: () => setState(() => mapMenuOpen = false),
+    children: [
+      for (final (id, label, icon) in [
+        ('countries', tr('Countries', 'Страны'), Icons.public),
+        (
+          'find',
+          tr('Find a country', 'Найти страну'),
+          Icons.touch_app_outlined,
         ),
-      ),
-    );
-    if (!mounted || section == null) return;
-    if (section == 'history' && context.mounted) {
-      await _switchAtlas();
-      return;
+        (
+          'guess',
+          tr('Guess by outline', 'Угадать по контуру'),
+          Icons.quiz_outlined,
+        ),
+        (
+          'visible',
+          tr('Visible countries', 'Страны на карте'),
+          Icons.crop_free,
+        ),
+        ('places', tr('Places', 'Места'), Icons.place_outlined),
+        ('data', tr('Map data', 'Данные на карте'), Icons.tune),
+        (
+          'history',
+          tr('Historical map', 'Историческая карта'),
+          Icons.history_edu_outlined,
+        ),
+        ('practice', tr('Practice', 'Тренировка'), Icons.flag_outlined),
+      ])
+        ListTile(
+          dense: true,
+          minTileHeight: 42,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          leading: Icon(icon, size: 20),
+          title: Text(label),
+          enabled: id != 'visible' || visible.isNotEmpty,
+          onTap: () => _openMapSection(id),
+        ),
+    ],
+  );
+
+  Future<void> _openMapSection(String section) async {
+    setState(() => mapMenuOpen = false);
+    switch (section) {
+      case 'history':
+        await _switchAtlas();
+      case 'practice':
+        setPractice(true);
+      case 'find':
+        setState(() => practiceMode = 0);
+        await setPractice(true);
+      case 'guess':
+        setState(() => practiceMode = 2);
+        await setPractice(true);
+      case 'data':
+        await _openDataDialog(context);
+      case 'places':
+        showPlaces();
+      default:
+        setState(() {
+          browserOpen = section == 'countries';
+          placesOpen = false;
+          visibleOpen = section == 'visible';
+          countryDetailsOpen = false;
+        });
     }
-    if (section == 'practice') {
-      setPractice(true);
-      return;
-    }
-    if (section == 'data') {
-      if (context.mounted) await _openDataDialog(context);
-      return;
-    }
-    if (section == 'places') {
-      showPlaces();
-      return;
-    }
-    setState(() {
-      browserOpen = section == 'countries';
-      placesOpen = false;
-      visibleOpen = section == 'visible';
-      countryDetailsOpen = false;
-    });
   }
 
   Widget _detailCard({
@@ -3648,6 +4126,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     bool countryPanel = false,
     Widget? story,
     Widget? headerAction,
+    Widget? trailingAction,
   }) {
     return PointerInterceptor(
       child: ConstrainedBox(
@@ -3655,13 +4134,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         constraints: BoxConstraints(
           maxWidth: countryPanel
               ? viewport.width
-              : math.min(360, math.max(0, viewport.width - 24)),
+              : math.min(320, math.max(0, viewport.width - 76)),
           maxHeight: countryPanel
               ? viewport.height
               : math.max(
                   0,
                   math.min(
-                    340,
+                    math.min(260, viewport.height * .45),
                     viewport.height - (viewport.width < 520 ? 178 : 134),
                   ),
                 ),
@@ -3685,7 +4164,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   onVerticalDragUpdate: (details) => setState(() {
                     countryPanelHeight =
                         ((countryPanelHeight ??
-                                    math.min(390, viewport.height * 0.52)) -
+                                    _initialCountryPanelHeight(viewport)) -
                                 details.delta.dy)
                             .clamp(
                               viewport.height * 0.2,
@@ -3693,7 +4172,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             );
                   }),
                   child: SizedBox(
-                    height: 24,
+                    height: 18,
                     width: double.infinity,
                     child: Center(
                       child: Container(
@@ -3714,7 +4193,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     final compact =
                         countryPanel &&
                         countryPanelOnSide &&
-                        box.maxWidth < 245;
+                        box.maxWidth < 190;
                     final actions = <Widget>[
                       if (countryPanel)
                         IconButton(
@@ -3737,6 +4216,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 : Icons.vertical_split_outlined,
                           ),
                         ),
+                      ?trailingAction,
                       IconButton(
                         tooltip: tr('Close', 'Закрыть'),
                         onPressed: onClose,
@@ -3845,41 +4325,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     );
   }
 
-  static const regionRu = <String, String>{
-    'Africa': 'Африка',
-    'Americas': 'Америка',
-    'Antarctic': 'Антарктика',
-    'Asia': 'Азия',
-    'Europe': 'Европа',
-    'Oceania': 'Океания',
-    'Australia and New Zealand': 'Австралия и Новая Зеландия',
-    'Caribbean': 'Карибский регион',
-    'Central America': 'Центральная Америка',
-    'Central Asia': 'Центральная Азия',
-    'Central Europe': 'Центральная Европа',
-    'Eastern Africa': 'Восточная Африка',
-    'Eastern Asia': 'Восточная Азия',
-    'Eastern Europe': 'Восточная Европа',
-    'Melanesia': 'Меланезия',
-    'Micronesia': 'Микронезия',
-    'Middle Africa': 'Центральная Африка',
-    'North America': 'Северная Америка',
-    'Northern Africa': 'Северная Африка',
-    'Northern Europe': 'Северная Европа',
-    'Polynesia': 'Полинезия',
-    'South America': 'Южная Америка',
-    'South-Eastern Asia': 'Юго-Восточная Азия',
-    'Southeast Europe': 'Юго-Восточная Европа',
-    'Southern Africa': 'Южная Африка',
-    'Southern Asia': 'Южная Азия',
-    'Southern Europe': 'Южная Европа',
-    'Western Africa': 'Западная Африка',
-    'Western Asia': 'Западная Азия',
-    'Western Europe': 'Западная Европа',
-  };
-
   @override
   Widget build(BuildContext context) {
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final selected = state?.selected;
     final selectedLandmark = state?.selectedLandmark;
     final selectedCapital = capitalThematicLabel(selected, russian: ru);
@@ -3934,19 +4382,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   !browserOpen &&
                   !placesOpen;
               final panelHeight = panelOpen && !countryPanelOnSide
-                  ? (countryPanelHeight ??
-                            math.min(390.0, viewport.height * 0.52))
+                  ? (countryPanelHeight ?? _initialCountryPanelHeight(viewport))
                         .clamp(viewport.height * 0.2, viewport.height * 0.8)
                   : 0.0;
               final panelWidth = panelOpen && countryPanelOnSide
-                  ? math.min(
-                      360.0,
-                      math.min(
-                        viewport.width * .55,
-                        math.max(viewport.width * .4, viewport.width - 184),
-                      ),
-                    )
+                  ? math.min(340.0, viewport.width * .4)
                   : 0.0;
+              final compactDirectory = viewport.width <= 520 && !keyboardOpen;
+              final menuBottom = math.min(
+                panelHeight + 116,
+                viewport.height - 132,
+              );
               if (practice) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted || !practice) return;
@@ -3985,7 +4431,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 left: panelOpen ? (countryPanelOnSide ? null : 0) : 12,
                 right: panelOpen ? 0 : 12,
                 top: panelOpen && countryPanelOnSide ? 0 : null,
-                bottom: panelOpen ? 0 : (viewport.width < 520 ? 112 : 68),
+                bottom: panelOpen ? 0 : 64,
                 width: panelOpen && countryPanelOnSide ? panelWidth : null,
                 height: panelOpen && !countryPanelOnSide ? panelHeight : null,
                 child: panelOpen
@@ -4287,45 +4733,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       left: 12,
                       child: PointerInterceptor(
                         child: Material(
-                          color: const Color(0xff62482e),
+                          color: const Color(0xfffff9e9),
                           borderRadius: BorderRadius.circular(14),
                           elevation: 2,
-                          child: Tooltip(
-                            message: tr('Map menu', 'Меню карты'),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
-                              onTap: () => _openMapMenu(context),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                ),
-                                child: SizedBox(
-                                  height: 48,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(
-                                        Icons.explore_outlined,
-                                        color: Colors.white,
-                                        size: 22,
-                                      ),
-                                      if (currentMapViewport.width > 450 ||
-                                          selected == null &&
-                                              currentMapViewport.width >
-                                                  230) ...[
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          tr('Menu', 'Меню'),
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
+                          child: SizedBox.square(
+                            dimension: 44,
+                            child: IconButton(
+                              tooltip: tr('Map menu', 'Меню карты'),
+                              style: atlasToolButtonStyle(),
+                              icon: Icon(
+                                mapMenuOpen ? Icons.close : Icons.menu,
                               ),
+                              onPressed: () => setState(() {
+                                mapMenuOpen = !mapMenuOpen;
+                                layersOpen = false;
+                              }),
                             ),
                           ),
                         ),
@@ -4333,6 +4755,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     ),
                   if (!practice &&
                       ready &&
+                      selectedLandmark == null &&
+                      feature == null &&
                       !panelOpen &&
                       !browserOpen &&
                       !placesOpen &&
@@ -4343,15 +4767,24 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       child: PointerInterceptor(
                         child: Row(
                           children: [
-                            FloatingActionButton.small(
-                              heroTag: null,
-                              tooltip: tr('Map layers', 'Слои карты'),
-                              backgroundColor: const Color(0xfffff9e9),
-                              foregroundColor: const Color(0xff725134),
-                              onPressed: () => _openDataDialog(context),
-                              child: const Icon(Icons.layers_outlined),
-                            ),
-                            const SizedBox(width: 8),
+                            if (viewport.height >= 240) ...[
+                              FloatingActionButton.small(
+                                heroTag: null,
+                                tooltip: tr('Map layers', 'Слои карты'),
+                                backgroundColor: const Color(0xfffff9e9),
+                                foregroundColor: const Color(0xff725134),
+                                onPressed: () => setState(() {
+                                  layersOpen = !layersOpen;
+                                  mapMenuOpen = false;
+                                }),
+                                child: Icon(
+                                  layersOpen
+                                      ? Icons.layers
+                                      : Icons.layers_outlined,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
                             FloatingActionButton.small(
                               heroTag: null,
                               tooltip: tr('Browse places', 'Список мест'),
@@ -4364,18 +4797,56 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         ),
                       ),
                     ),
+                  if (layersOpen &&
+                      ready &&
+                      !practice &&
+                      !panelOpen &&
+                      !browserOpen &&
+                      !placesOpen &&
+                      !visibleOpen &&
+                      selectedLandmark == null &&
+                      feature == null &&
+                      viewport.height >= 240)
+                    Positioned(
+                      left: 12,
+                      bottom: 116,
+                      width: math.min(310, viewport.width - 24),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: math.min(375, viewport.height - 180),
+                        ),
+                        child: _layerPanel(),
+                      ),
+                    ),
+                  if (mapMenuOpen &&
+                      !practice &&
+                      ready &&
+                      viewport.height >= 180)
+                    Positioned(
+                      left: 12,
+                      bottom: menuBottom,
+                      width: math.min(250, viewport.width - 24),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: math.min(
+                            320,
+                            viewport.height - menuBottom - 64,
+                          ),
+                        ),
+                        child: _mapMenu(),
+                      ),
+                    ),
                   if (landmarks != null)
                     Positioned(
                       key: const ValueKey('places-browser'),
-                      top: viewport.height < 440 ? 6 : 64,
+                      top: keyboardOpen
+                          ? 8
+                          : compactDirectory && viewport.height >= 480
+                          ? viewport.height * .49
+                          : 64,
                       left: 12,
                       bottom: 8,
-                      width: math.min(
-                        viewport.height < 440 && viewport.width > 540
-                            ? 350
-                            : 420,
-                        math.max(0, viewport.width - 24),
-                      ),
+                      width: math.min(340, math.max(0, viewport.width - 24)),
                       child: Offstage(
                         offstage: !placesOpen,
                         child: PointerInterceptor(
@@ -4398,6 +4869,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     ),
                   if (ready &&
                       thematic != 'none' &&
+                      !layersOpen &&
                       !browserOpen &&
                       !placesOpen)
                     Positioned(
@@ -4679,7 +5151,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       left: 12,
                       width: math.min(480, math.max(0, viewport.width - 24)),
                       bottom: viewport.height < 400 ? 0 : 68,
-                      top: viewport.height < 400 ? 0 : 64,
+                      top: compactDirectory
+                          ? viewport.height * .3
+                          : (viewport.height < 400 ? 0 : 64),
                       child: PointerInterceptor(
                         child: Material(
                           elevation: 4,
@@ -4788,29 +5262,32 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               : selectedLandmark.nameEn,
                           subtitle: countryName(selectedLandmark.countryId),
                           onClose: () => select(null),
-                          headerAction: IconButton(
+                          trailingAction: IconButton(
                             tooltip: tr('Back to places', 'К списку мест'),
                             onPressed: showPlaces,
                             icon: const Icon(Icons.list_alt_outlined),
                           ),
                           children: [
-                            if (selectedLandmark.thumbnailAsset != null)
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.asset(
-                                  selectedLandmark.thumbnailAsset!,
-                                  height: 110,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) =>
-                                      const SizedBox.shrink(),
-                                ),
-                              ),
-                            const SizedBox(height: 8),
                             Text(
                               ru
                                   ? selectedLandmark.explanationRu
                                   : selectedLandmark.explanationEn,
                             ),
+                            if (selectedLandmark.thumbnailAsset != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    selectedLandmark.thumbnailAsset!,
+                                    height: 110,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) =>
+                                        const SizedBox.shrink(),
+                                  ),
+                                ),
+                              ),
+                            const SizedBox(height: 8),
                             if (selectedLandmark.dataAttribution
                                 case final credit?)
                               Text(
@@ -4888,6 +5365,38 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     ),
                                   ),
                               ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (!visibleOpen &&
+                        !browserOpen &&
+                        !placesOpen &&
+                        selectedMajorCity != null)
+                      positionFeatureDetails(
+                        _detailCard(
+                          viewport: viewport,
+                          title:
+                              (selectedMajorCity![ru ? 'name_ru' : 'name_en']
+                                  as String?) ??
+                              tr('Major city', 'Крупный город'),
+                          subtitle: countryName(
+                            selectedMajorCity!['country_id'] as String? ?? '',
+                          ),
+                          onClose: () =>
+                              setState(() => selectedMajorCity = null),
+                          children: [
+                            if (selectedMajorCity!['population_approx'] is num)
+                              Text(
+                                '${tr('Population', 'Население')} ${formatCountryNumber(selectedMajorCity!['population_approx'] as num, russian: ru)}',
+                              ),
+                            const SizedBox(height: 6),
+                            Text(
+                              tr(
+                                'Natural Earth estimates population for the city or its urban area.',
+                                'Natural Earth приводит оценку для города или его агломерации.',
+                              ),
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ],
                         ),

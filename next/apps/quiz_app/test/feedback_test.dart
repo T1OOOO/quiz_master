@@ -136,6 +136,34 @@ void main() {
     expect(find.text('Operator token'), findsOneWidget);
   });
 
+  for (final route in ['/atlas/map-preview', '/atlas/history-map']) {
+    testWidgets('feedback opens on the full-screen $route route', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          child: QuizApp(
+            initialLocation: route,
+            defaultLocale: const Locale('en'),
+          ),
+        ),
+      );
+      final feedback = find.byTooltip('Send feedback');
+      expect(feedback.hitTestable(), findsOneWidget);
+      await tester.tap(feedback);
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Feedback'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+      await tester.tap(find.text('Cancel'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Feedback'), findsNothing);
+    });
+  }
+
   testWidgets('failed send keeps text and reuses request id on retry', (
     tester,
   ) async {

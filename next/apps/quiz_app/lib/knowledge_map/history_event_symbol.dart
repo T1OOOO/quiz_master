@@ -11,6 +11,44 @@ typedef HistoryEventPin = ({
   String kind,
 });
 
+/// Stable filter keys used by the historical atlas. Keep these independent of
+/// the event's display label so the same filter works in Russian and English.
+const historyEventCategoryKeys = <String>[
+  'all',
+  'conflict',
+  'independence',
+  'science',
+  'exploration',
+  'health',
+  'disaster',
+  'other',
+];
+
+String historyEventCategoryForKind(Object? kind) => switch (kind) {
+  'war' || 'treaty' => 'conflict',
+  'independence' || 'revolution' => 'independence',
+  'science' || 'culture' => 'science',
+  'exploration' => 'exploration',
+  'epidemic' || 'health' => 'health',
+  'disaster' => 'disaster',
+  _ => 'other',
+};
+
+bool historyEventMatchesCategory(Map event, String category) =>
+    category == 'all' || historyEventCategoryForKind(event['kind']) == category;
+
+String historyEventCategoryLabel(String category, {required bool russian}) =>
+    switch (category) {
+      'conflict' => russian ? 'Войны и договоры' : 'Wars & treaties',
+      'independence' => russian ? 'Независимость' : 'Independence',
+      'science' => russian ? 'Наука и культура' : 'Science & culture',
+      'exploration' => russian ? 'Экспедиции' : 'Expeditions',
+      'health' => russian ? 'Эпидемии и здоровье' : 'Health & epidemics',
+      'disaster' => russian ? 'Катастрофы' : 'Disasters',
+      'other' => russian ? 'Другое' : 'Other',
+      _ => russian ? 'Все события' : 'All events',
+    };
+
 class HistoryEventStyle {
   const HistoryEventStyle(this.ru, this.en, this.color, this.icon);
   final String ru, en;

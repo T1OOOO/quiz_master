@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'history_period.dart' show historyCenturyNumerals, historySteps;
+import 'history_event_symbol.dart'
+    show historyEventCategoryLabel, historyEventCategoryKeys;
 
 String historyEventDate(Map r) =>
     r['start'] == r['end'] ? '${r['start']}' : '${r['start']}–${r['end']}';
@@ -11,6 +13,8 @@ class HistoryTimeline extends StatelessWidget {
     this.dateButton,
     this.countryButton,
     this.eventsButton,
+    this.categoryButton,
+    this.eventCategory = 'all',
     required this.period,
     required this.step,
     required this.russian,
@@ -22,14 +26,17 @@ class HistoryTimeline extends StatelessWidget {
     required this.openCalendar,
     required this.pickCountry,
     required this.openEvents,
+    this.onCategory,
   });
-  final Key? dateButton, countryButton, eventsButton;
+  final Key? dateButton, countryButton, eventsButton, categoryButton;
+  final String eventCategory;
   final (int, int) period;
   final int step, eventCount;
   final String countryName;
   final bool russian;
   final ValueChanged<int> onYear, onCentury, onStep;
   final VoidCallback openCalendar, pickCountry, openEvents;
+  final ValueChanged<String>? onCategory;
   String t(String ru, String en) => russian ? ru : en;
 
   @override
@@ -45,8 +52,8 @@ class HistoryTimeline extends StatelessWidget {
     return Material(
       color: const Color(0xfffcf7ed),
       elevation: 4,
-      child: Builder(
-        builder: (context) {
+      child: LayoutBuilder(
+        builder: (context, box) {
           final centuryIndex = (start - 1501) ~/ 100;
           String stepText(int size) {
             if (!russian) return '$size ${size == 1 ? 'year' : 'years'}';
@@ -172,14 +179,36 @@ class HistoryTimeline extends StatelessWidget {
                 Icon(icon, size: 16),
                 const SizedBox(width: 5),
                 Flexible(
+                  child: emphasized
+                      ? FittedBox(fit: BoxFit.scaleDown, child: Text(label))
+                      : Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                ),
+                if (!emphasized) const Icon(Icons.expand_more, size: 16),
+              ],
+            ),
+          );
+          final categoryMenu = PopupMenuButton<String>(
+            key: categoryButton,
+            tooltip: t('Выбрать тип событий', 'Choose event type'),
+            position: PopupMenuPosition.under,
+            initialValue: eventCategory,
+            onSelected: onCategory,
+            itemBuilder: (_) => [
+              for (final category in historyEventCategoryKeys)
+                CheckedPopupMenuItem(
+                  value: category,
+                  checked: category == eventCategory,
                   child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    historyEventCategoryLabel(category, russian: russian),
                   ),
                 ),
-                const Icon(Icons.expand_more, size: 16),
-              ],
+            ],
+            child: _TimelineOption(
+              historyEventCategoryLabel(eventCategory, russian: russian),
             ),
           );
           final filters = Row(
@@ -192,6 +221,8 @@ class HistoryTimeline extends StatelessWidget {
                   pickCountry,
                 ),
               ),
+              const SizedBox(width: 4),
+              Expanded(child: categoryMenu),
               const SizedBox(width: 4),
               Expanded(
                 child: dropdown(
@@ -213,16 +244,27 @@ class HistoryTimeline extends StatelessWidget {
               Expanded(flex: 3, child: stepMenu),
             ],
           );
+          final singleRow =
+              box.maxWidth >= 600 &&
+              box.maxWidth > MediaQuery.sizeOf(context).height;
           return Center(
             heightFactor: 1,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
+              constraints: BoxConstraints(maxWidth: singleRow ? 900 : 620),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [dates, filters],
-                ),
+                child: singleRow
+                    ? Row(
+                        children: [
+                          Expanded(flex: 6, child: dates),
+                          const SizedBox(width: 8),
+                          Expanded(flex: 5, child: filters),
+                        ],
+                      )
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [dates, filters],
+                      ),
               ),
             ),
           );
