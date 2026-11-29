@@ -64,10 +64,6 @@ List<Object> _notSelectedCountryFilter(String id) => [
 List<Object> _smallFlagFilter(String selected) => [
   'all',
   ['has', 'small_flag'],
-  [
-    '!',
-    ['has', 'data_sprite'],
-  ],
   _notSelectedCountryFilter(selected),
 ];
 final _majorCityLayers = [
@@ -309,7 +305,8 @@ class KnowledgeMapPage extends StatefulWidget {
 }
 
 class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
-  // Both sprites use the same 48 × 32 pixel flag canvas.
+  // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
+  static const countryIconOffset = [0, -2 * compactCountryFlagCenterY];
   static const countryIconScale = [
     'interpolate',
     ['linear'],
@@ -674,10 +671,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           )
           .toList();
       final items = <MapCountry>[];
-      final mapped = {
-        for (final feature in _overviewOutlines)
-          feature['properties']['country_id'],
-      };
       for (final feature in countryLabels!['features'] as List) {
         final p = feature['properties'] as Map<String, dynamic>;
         final f = byId[p['country_id']];
@@ -688,10 +681,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         final area = (f?['area_km2'] as num?) ?? 0;
         // Keep Tajikistan visible at overview zooms beside larger neighbors.
         p['label_priority'] = p['country_id'] == 'TJ' ? -5000000 : -area;
-        p['small_country'] =
-            p['country_id'] == 'TJ' ||
-            !mapped.contains(p['country_id']) ||
-            (area > 0 && area <= 10000);
         items.add(
           MapCountry(
             id: p['country_id'],
@@ -1102,28 +1091,25 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       appliedCountryLabels =
           jsonDecode(jsonEncode(countryLabels)) as Map<String, dynamic>;
       appliedThematic = 'none';
-      // Give name-and-flag markers priority over the flag-only fallback.
+      // A name can be culled by a collision without removing its country's
+      // flag. The larger composite covers the small flag at the same anchor.
       await c.addSymbolLayer(
         'country-markers',
         _smallFlagLayer,
         const SymbolLayerProperties(
           iconImage: ['get', 'small_flag'],
-          iconSize: .5,
-          iconPadding: 1,
-          symbolSortKey: [
-            'case',
-            [
-              '==',
-              ['get', 'country_id'],
-              'TJ',
-            ],
-            -1,
-            [
-              '-',
-              0,
-              ['get', 'label_priority'],
-            ],
+          iconSize: [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            1,
+            .34,
+            4,
+            .5,
           ],
+          iconAllowOverlap: true,
+          iconIgnorePlacement: true,
+          symbolSortKey: ['get', 'label_priority'],
         ),
         filter: _smallFlagFilter(''),
       );
@@ -1139,6 +1125,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ],
           iconPadding: 1,
           iconSize: countryIconScale,
+          iconAnchor: 'top',
+          iconOffset: countryIconOffset,
           symbolSortKey: ['get', 'label_priority'],
         ),
       );
@@ -1153,6 +1141,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             ['get', 'sprite'],
           ],
           iconSize: countryIconScale,
+          iconAnchor: 'top',
+          iconOffset: countryIconOffset,
           iconAllowOverlap: true,
           iconIgnorePlacement: true,
         ),
@@ -1622,9 +1612,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               if (!current()) return;
               await c.addImage('country-$id', sprite);
               awaitingPublication.add(id);
-              if (flag != null &&
-                  properties['small_country'] == true &&
-                  current()) {
+              if (flag != null && current()) {
                 await c.addImage(
                   'country-small-$id',
                   smallCountryFlagSprite(flag),
@@ -3005,6 +2993,61 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     queueHoverFilter();
   }
 
+  Future<Set<String>> _visibleGlobeMarkers(
+    MapLibreMapController c,
+    List features,
+    Set<String> landIds,
+    Size screen,
+    GeoViewport viewport,
+  ) async {
+    final anchors = <String, LatLng>{};
+    for (final feature in features) {
+      if (feature['geometry']?['type'] != 'Point') continue;
+      final id = feature['properties']?['country_id'];
+      final point = feature['geometry']?['coordinates'];
+      if (id is String &&
+          !landIds.contains(id) &&
+          point is List &&
+          point.length >= 2 &&
+          point[0] is num &&
+          point[1] is num &&
+          viewport.contains(
+            (point[0] as num).toDouble(),
+            (point[1] as num).toDouble(),
+          )) {
+        anchors[id] = LatLng(
+          (point[1] as num).toDouble(),
+          (point[0] as num).toDouble(),
+        );
+      }
+    }
+    if (anchors.isEmpty) return {};
+
+    final locations = anchors.entries.toList();
+    final points = await c.toScreenLocationBatch(anchors.values);
+    final visible = <String>{};
+    await Future.wait([
+      for (var i = 0; i < points.length; i++)
+        if ((Offset.zero & screen).contains(
+          Offset(points[i].x.toDouble(), points[i].y.toDouble()),
+        ))
+          c.toLatLng(points[i]).then((hit) {
+            final location = locations[i];
+            final latitude = location.value.latitude;
+            final longitude = location.value.longitude;
+            final longitudeError =
+                ((hit.longitude - longitude + 180) % 360 - 180).abs() *
+                math.cos(latitude * math.pi / 180);
+            // A back-side point can project into the same pixels as the
+            // visible surface, so confirm the location that pixel hits.
+            if ((hit.latitude - latitude).abs() < 1 && longitudeError < 1) {
+              visible.add(location.key);
+            }
+          }),
+    ]);
+    return visible;
+  }
+
   Future<void> updateVisibleCountries() async {
     if (!mounted) return;
     final c = controller;
@@ -3034,22 +3077,44 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         south: bounds.southwest.latitude,
         north: bounds.northeast.latitude,
       );
-      final visibleIds = visibleCountries(
-        currentState.countries,
-        features,
-      ).map((country) => country.id).toSet();
-      for (final feature in countryLabels?['features'] as List? ?? const []) {
-        final coordinates = feature['geometry']['coordinates'];
-        if (coordinates is List &&
-            coordinates.length >= 2 &&
-            coordinates[0] is num &&
-            coordinates[1] is num &&
-            viewport.contains(
-              (coordinates[0] as num).toDouble(),
-              (coordinates[1] as num).toDouble(),
-            )) {
-          final id = feature['properties']['country_id'];
-          if (!globeMode && id is String) visibleIds.add(id);
+      final visibleIds = visibleCountryIds(
+        globeMode
+            ? features
+                  .where((feature) => feature['geometry']?['type'] != 'Point')
+                  .toList()
+            : features,
+      ).toSet();
+      if (globeMode) {
+        try {
+          visibleIds.addAll(
+            await _visibleGlobeMarkers(
+              c,
+              features,
+              visibleIds,
+              size * scale,
+              viewport,
+            ),
+          );
+        } catch (error) {
+          debugPrint(
+            'Knowledge map: globe markers could not be checked: $error',
+          );
+        }
+        if (!current()) return;
+      } else {
+        for (final feature in countryLabels?['features'] as List? ?? const []) {
+          final coordinates = feature['geometry']['coordinates'];
+          if (coordinates is List &&
+              coordinates.length >= 2 &&
+              coordinates[0] is num &&
+              coordinates[1] is num &&
+              viewport.contains(
+                (coordinates[0] as num).toDouble(),
+                (coordinates[1] as num).toDouble(),
+              )) {
+            final id = feature['properties']['country_id'];
+            if (id is String) visibleIds.add(id);
+          }
         }
       }
       final nextVisible = currentState.countries
@@ -4375,6 +4440,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   Widget _countryPreview(MapCountry country, String? capital) {
     final encoded = flags[country.id] as String?;
+    final region = countryThematicDatum(country, 'region', russian: ru);
     final metadata = [
       if (country.population != null)
         '${formatCountryNumber(country.population, russian: ru)} ${tr('people', 'чел.')}',
@@ -4393,14 +4459,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           child: InkWell(
             onTap: () => setState(() => countryDetailsOpen = true),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
+              padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
               child: Row(
                 children: [
                   if (encoded != null) ...[
                     Image.memory(
                       flagImageBytes(encoded),
-                      width: 25,
-                      height: 17,
+                      width: 28,
+                      height: 19,
                     ),
                     const SizedBox(width: 8),
                   ],
@@ -4414,7 +4480,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -4423,14 +4489,24 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             "${tr('Capital', 'Столица')}: $capital",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                        if (region != null)
+                          Text(
+                            region,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xff705946),
+                              fontSize: 13,
+                            ),
                           ),
                         if (metadata.isNotEmpty)
                           Text(
                             metadata,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(fontSize: 13),
                           ),
                       ],
                     ),

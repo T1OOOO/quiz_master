@@ -378,6 +378,10 @@ void main() {
       findsOneWidget,
     );
     expect(
+      find.descendant(of: preview, matching: find.text('Central Europe')),
+      findsOneWidget,
+    );
+    expect(
       tester.getRect(preview).bottom,
       lessThan(tester.getRect(toolbar).top),
     );
