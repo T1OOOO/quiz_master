@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.QuizShell" parent="Theme.QuizShell.Base">
+        <item name="android:navigationBarColor">#f7f3e9</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

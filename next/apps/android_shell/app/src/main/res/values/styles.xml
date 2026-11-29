@@ -1,10 +1,10 @@
 <resources>
-    <style name="Theme.QuizShell" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Theme.QuizShell.Base" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">#235145</item>
         <item name="android:statusBarColor">#f7f3e9</item>
-        <item name="android:navigationBarColor">#f7f3e9</item>
+        <item name="android:navigationBarColor">#284c40</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">#f7f3e9</item>
     </style>
+    <style name="Theme.QuizShell" parent="Theme.QuizShell.Base" />
 </resources>

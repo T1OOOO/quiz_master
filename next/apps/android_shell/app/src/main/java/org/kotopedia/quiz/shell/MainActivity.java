@@ -12,12 +12,15 @@ import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -29,6 +32,7 @@ import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final long CHECK_INTERVAL = 5 * 60 * 1000L;
+    private static final long LAUNCH_TIMEOUT = 16_000L;
     private static final Executor IO = Executors.newSingleThreadExecutor();
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final Runnable scheduled = new Runnable() {
@@ -37,7 +41,12 @@ public final class MainActivity extends Activity {
             timer.postDelayed(this, CHECK_INTERVAL);
         }
     };
+    private final Runnable launchCheck = this::checkLaunch;
+    private final Runnable launchDeadline = this::revealWeb;
     private WebBundles bundles;
+    private FrameLayout content;
+    private View launch;
+    private LinearLayout page;
     private WebView web;
     private TextView status;
     private ApkUpdates.Release apk;
@@ -46,10 +55,19 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        TextView launch = new TextView(this);
-        launch.setGravity(Gravity.CENTER);
-        launch.setText(R.string.app_name);
-        setContentView(launch);
+        content = new FrameLayout(this);
+        content.setBackgroundColor(0xfff7f3e9);
+        content.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets area = insets.getInsets(
+                        android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+                view.setPadding(area.left, area.top, area.right, area.bottom);
+            }
+            return insets;
+        });
+        launch = getLayoutInflater().inflate(R.layout.quiz_launch, content, false);
+        content.addView(launch);
+        setContentView(content);
         IO.execute(() -> {
             try {
                 WebBundles prepared = new WebBundles(this);
@@ -62,24 +80,19 @@ public final class MainActivity extends Activity {
             } catch (Exception invalidSeed) {
                 Log.e("QuizShell", "Unable to load the embedded application", invalidSeed);
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) launch.setText(R.string.seed_failed);
+                    if (isFinishing() || isDestroyed()) return;
+                    launch.findViewById(R.id.launch_spinner).setVisibility(View.GONE);
+                    ((TextView) launch.findViewById(R.id.launch_message)).setText(R.string.seed_failed);
                 });
             }
         });
     }
 
     private void openWeb(Bundle state) {
-        LinearLayout page = new LinearLayout(this);
+        page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setBackgroundColor(0xfff7f3e9);
-        page.setOnApplyWindowInsetsListener((view, insets) -> {
-            if (android.os.Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets area = insets.getInsets(
-                        android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
-                view.setPadding(area.left, area.top, area.right, area.bottom);
-            }
-            return insets;
-        });
+        page.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(dp(12), 0, dp(8), 0);
@@ -96,6 +109,7 @@ public final class MainActivity extends Activity {
         page.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
         web = new WebView(this);
+        web.setBackgroundColor(0xfff7f3e9);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setUserAgentString(
                 web.getSettings().getUserAgentString() + " QuizipediaAndroidShell/1");
@@ -113,13 +127,50 @@ public final class MainActivity extends Activity {
                 openExternal(request.getUrl());
                 return true;
             }
+
+            @Override public void onPageCommitVisible(WebView view, String url) {
+                if (launch == null || !WebBundles.onOrigin(Uri.parse(url))) return;
+                timer.removeCallbacks(launchCheck);
+                timer.post(launchCheck);
+            }
+
+            @Override public void onReceivedError(WebView view, WebResourceRequest request,
+                    WebResourceError error) {
+                if (request.isForMainFrame()) revealWeb();
+            }
         });
         page.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(page);
+        content.addView(page, 0, new FrameLayout.LayoutParams(-1, -1));
         refreshStatus();
+        timer.postDelayed(launchDeadline, LAUNCH_TIMEOUT);
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl(WebBundles.ORIGIN + "/#/quizipedia");
         }
+    }
+
+    private void checkLaunch() {
+        if (launch == null || isFinishing() || isDestroyed()) return;
+        // startup.js removes app-startup after Flutter draws its first frame.
+        web.evaluateJavascript("(function(){"
+                + "var startup=document.getElementById('app-startup');"
+                + "var retry=document.getElementById('startup-retry');"
+                + "return document.readyState!=='loading' && (!startup || (retry && !retry.hidden));"
+                + "})()", ready -> {
+                    if (launch == null || isFinishing() || isDestroyed()) return;
+                    if ("true".equals(ready)) revealWeb();
+                    else timer.postDelayed(launchCheck, 120);
+                });
+    }
+
+    private void revealWeb() {
+        if (launch == null || isFinishing() || isDestroyed()) return;
+        timer.removeCallbacks(launchCheck);
+        timer.removeCallbacks(launchDeadline);
+        View overlay = launch;
+        launch = null;
+        page.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        overlay.animate().alpha(0).setDuration(180)
+                .withEndAction(() -> content.removeView(overlay)).start();
     }
 
     @Override protected void onStart() {
@@ -158,6 +209,8 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        timer.removeCallbacks(launchCheck);
+        timer.removeCallbacks(launchDeadline);
         if (web != null) {
             web.stopLoading();
             ((ViewGroup) web.getParent()).removeView(web);
