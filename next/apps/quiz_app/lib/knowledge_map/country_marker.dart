@@ -6,6 +6,8 @@ import 'package:flutter/painting.dart';
 
 import 'flag_sprite.dart';
 
+const compactCountryFlagCenterY = 10.0;
+
 /// Short cartographic names. The directory keeps the full catalogue names.
 String mapCountryName(String id, String name, {required bool russian}) {
   if (!russian) return name;
@@ -149,7 +151,9 @@ Future<Uint8List> renderCountryMarker({
           capital ? 4 : (width - fw) / 2,
           capital
               ? (height - fh) / 2
-              : (compact ? 2 + (16 - fh) / 2 : 5 + (22 - fh) / 2),
+              : (compact
+                    ? compactCountryFlagCenterY - fh / 2
+                    : 5 + (22 - fh) / 2),
           fw,
           fh,
         ),

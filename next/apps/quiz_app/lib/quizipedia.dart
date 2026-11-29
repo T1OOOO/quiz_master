@@ -536,187 +536,238 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     return QuizipediaCatalog.fromJson(_record(jsonDecode(source), 'catalog'));
   }
 
-  Widget _homeHighlights(BuildContext context) => LayoutBuilder(
+  Widget _homeCategories(
+    BuildContext context,
+    Map<String, (String, List<Widget>)> topics,
+  ) => LayoutBuilder(
     builder: (context, box) {
-      final split = widget.onOpenMap != null && box.maxWidth >= 680;
-      final atlas = widget.onOpenMap == null
-          ? null
-          : Material(
-              key: const Key('world-atlas-preview'),
-              color: const Color(0xff203e38),
-              borderRadius: BorderRadius.circular(22),
-              clipBehavior: Clip.antiAlias,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(
-                      'assets/quizipedia/atlas-home-preview.webp',
-                      fit: BoxFit.cover,
-                      alignment: Alignment.centerRight,
-                      excludeFromSemantics: true,
-                    ),
+      final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
+      final columns = box.maxWidth >= 670 * scale
+          ? 3
+          : box.maxWidth >= 280 * scale
+          ? 2
+          : 1;
+      const gap = 10.0;
+      final width = (box.maxWidth - gap * (columns - 1)) / columns;
+      final minHeight = MediaQuery.sizeOf(context).height < 480
+          ? 96.0
+          : box.maxWidth >= 950
+          ? 146.0
+          : 136.0;
+
+      void openTopic(String id) {
+        final (title, cards) = topics[id]!;
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (context) => Scaffold(
+              appBar: AppBar(title: Text(title)),
+              body: LayoutBuilder(
+                builder: (context, box) => ListView(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
+                    vertical: 16,
                   ),
-                  const Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [Color(0xf019302a), Color(0x7519302a)],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Semantics(
-                    container: true,
-                    button: true,
-                    label: _t(
-                      context,
-                      'Open the world atlas',
-                      'Открыть атлас мира',
-                    ),
-                    onTap: widget.onOpenMap,
-                    excludeSemantics: true,
-                    child: InkWell(
-                      onTap: widget.onOpenMap,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: split ? 190 : 154,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                _t(context, 'World atlas', 'Атлас мира'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium
-                                    ?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                _t(
-                                  context,
-                                  'Countries, places and history',
-                                  'Страны, места и история',
-                                ),
-                                style: const TextStyle(
-                                  color: Color(0xfff5f4e8),
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              Wrap(
-                                spacing: 7,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Text(
-                                    _t(
-                                      context,
-                                      'Open the map',
-                                      'Открыть карту',
-                                    ),
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  const Icon(
-                                    Icons.arrow_forward_rounded,
-                                    size: 18,
-                                    color: Colors.white,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                  children: [
+                    _topicSection(context, title, cards, showTitle: false),
+                  ],
+                ),
               ),
-            );
-      final colors = Theme.of(context).colorScheme;
-      final dark = Theme.of(context).brightness == Brightness.dark;
-      final quizInk = dark ? colors.onSurface : const Color(0xff553c27);
-      final quizzes = Container(
-        constraints: BoxConstraints(minHeight: split ? 190 : 0),
-        padding: const EdgeInsets.fromLTRB(20, 15, 16, 12),
-        decoration: BoxDecoration(
-          color: dark ? colors.surfaceContainerHigh : const Color(0xfff2e4ce),
-          borderRadius: BorderRadius.circular(22),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.quiz_outlined, color: quizInk),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Text(
-                    _t(context, 'Quizzes', 'Квизы'),
-                    style: Theme.of(context).textTheme.headlineSmall
-                        ?.copyWith(color: quizInk, fontWeight: FontWeight.w800),
-                  ),
-                ),
-              ],
             ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                if (widget.onExit != null)
-                  FilledButton(
-                    key: const Key('home-quiz-library'),
-                    style: dark
-                        ? null
-                        : FilledButton.styleFrom(backgroundColor: quizInk),
-                    onPressed: widget.onExit,
-                    child: Text(_t(context, 'All quizzes', 'Все викторины')),
-                  ),
-                TextButton(
-                  key: const Key('quizipedia-all-facts'),
-                  style: TextButton.styleFrom(foregroundColor: quizInk),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          FactPracticePage(scope: 'all', bundle: widget.bundle),
-                    ),
-                  ),
-                  child: Text(
-                    _t(
-                      context,
-                      'Questions for every fact',
-                      'Вопросы по всем фактам',
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-      if (atlas == null) return quizzes;
-      if (!split) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [atlas, const SizedBox(height: 12), quizzes],
+          ),
         );
       }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+
+      Widget tile({
+        required Key key,
+        required String title,
+        required String detail,
+        required String image,
+        required IconData icon,
+        required Color surface,
+        required VoidCallback onTap,
+        String? label,
+      }) {
+        return SizedBox(
+          key: key,
+          width: width,
+          child: Material(
+            color: surface,
+            borderRadius: BorderRadius.circular(18),
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Image.asset(
+                    image,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          surface.withValues(alpha: .96),
+                          surface.withValues(alpha: .36),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x08000000), Color(0x88000000)],
+                      ),
+                    ),
+                  ),
+                ),
+                Semantics(
+                  button: true,
+                  label: label ?? title,
+                  hint: detail,
+                  onTap: onTap,
+                  excludeSemantics: true,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: minHeight),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(13, 11, 13, 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Icon(icon, color: Colors.white, size: 24),
+                                const Icon(
+                                  Icons.arrow_outward_rounded,
+                                  color: Colors.white,
+                                  size: 17,
+                                  shadows: [Shadow(blurRadius: 7)],
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              title,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                height: 1.1,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              detail,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                height: 1.2,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
         children: [
-          Expanded(flex: 3, child: atlas),
-          const SizedBox(width: 14),
-          Expanded(flex: 2, child: quizzes),
+          tile(
+            key: const Key('world-atlas-preview'),
+            title: topics['geography']!.$1,
+            label: _t(context, 'Open the world atlas', 'Открыть атлас мира'),
+            detail: _t(
+              context,
+              'Countries, flags and places',
+              'Страны, флаги и места',
+            ),
+            image: 'assets/quizipedia/atlas-home-preview.webp',
+            icon: Icons.public,
+            surface: const Color(0xff18392e),
+            onTap: widget.onOpenMap ?? () => openTopic('geography'),
+          ),
+          tile(
+            key: const Key('home-category-culture'),
+            title: topics['culture']!.$1,
+            detail: _t(
+              context,
+              'Events, people, art',
+              'События, люди, искусство',
+            ),
+            image: 'assets/quizipedia/preview-history.webp',
+            icon: Icons.history_edu_outlined,
+            surface: const Color(0xff422e23),
+            onTap: () => openTopic('culture'),
+          ),
+          tile(
+            key: const Key('home-category-science'),
+            title: topics['science']!.$1,
+            detail: _t(context, 'Anatomy and chemistry', 'Анатомия и химия'),
+            image: 'assets/quizipedia/preview-brain-display.png',
+            icon: Icons.science_outlined,
+            surface: const Color(0xff263c4b),
+            onTap: () => openTopic('science'),
+          ),
+          tile(
+            key: const Key('home-category-nature'),
+            title: topics['nature']!.$1,
+            detail: _t(context, 'Animals and stars', 'Животные и созвездия'),
+            image: 'assets/quizipedia/media-thumb-animals-macaw.jpg',
+            icon: Icons.brightness_2_outlined,
+            surface: const Color(0xff263b2b),
+            onTap: () => openTopic('nature'),
+          ),
+          if (widget.onExit case final openQuizzes?)
+            tile(
+              key: const Key('home-quiz-library'),
+              title: _t(context, 'Quizzes', 'Викторины'),
+              label: _t(context, 'All quizzes', 'Все викторины'),
+              detail: _t(
+                context,
+                'History, cinema, nature',
+                'История, кино, природа',
+              ),
+              image: 'assets/quizipedia/preview-cinema.webp',
+              icon: Icons.quiz_outlined,
+              surface: const Color(0xff442437),
+              onTap: openQuizzes,
+            ),
+          tile(
+            key: const Key('quizipedia-all-facts'),
+            title: _t(context, 'Practice', 'Тренировка'),
+            detail: _t(
+              context,
+              'Questions on every fact',
+              'Вопросы по всем фактам',
+            ),
+            image: 'assets/quizipedia/preview-music.webp',
+            icon: Icons.lightbulb_outline,
+            surface: const Color(0xff403629),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    FactPracticePage(scope: 'all', bundle: widget.bundle),
+              ),
+            ),
+          ),
         ],
       );
     },
@@ -725,18 +776,21 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
   Widget _topicSection(
     BuildContext context,
     String title,
-    List<Widget> cards,
-  ) => Padding(
+    List<Widget> cards, {
+    bool showTitle = true,
+  }) => Padding(
     padding: const EdgeInsets.only(bottom: 24),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 10),
+        if (showTitle) ...[
+          Text(
+            title,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+        ],
         LayoutBuilder(
           builder: (context, box) {
             final scale = math.max(
@@ -863,8 +917,309 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     );
   }
 
+  Widget _homeModuleCard(BuildContext context, _Module module) => _themeCard(
+    title: _moduleTitle(context, module),
+    practiceScope: switch (module) {
+      _Module.map => 'countries',
+      _Module.anatomy => 'endocrine',
+      _Module.landmarks => 'landmarks',
+      _Module.sky => 'sky',
+    },
+    icon: switch (module) {
+      _Module.map => Icons.public,
+      _Module.anatomy => Icons.accessibility_new,
+      _Module.landmarks => Icons.photo,
+      _Module.sky => Icons.nightlight,
+    },
+    image: switch (module) {
+      _Module.map => 'assets/quizipedia/preview-geography-countries-hero.webp',
+      _Module.anatomy => 'assets/quizipedia/preview-endocrine.webp',
+      _Module.landmarks => 'assets/quizipedia/preview-eiffel.webp',
+      _Module.sky => null,
+    },
+    onTap: () => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => _CatalogModulePage(
+          load: _load,
+          builder: (catalog) => module == _Module.map
+              ? CountryAtlasPage(
+                  catalog: catalog,
+                  challenge: _challenge,
+                  locationTrainingBuilder: (_, facts) =>
+                      quizipediaLocationTraining(catalog, countryFacts: facts),
+                )
+              : module == _Module.sky
+              ? ConstellationAtlasPage(
+                  catalog: catalog,
+                  challenge: _challenge,
+                  trainingBuilder: (_) => _QuizGame(
+                    catalog: catalog,
+                    module: _Module.sky,
+                    challenge: true,
+                    bundle: widget.bundle ?? rootBundle,
+                  ),
+                )
+              : _QuizGame(
+                  catalog: catalog,
+                  module: module,
+                  challenge: _challenge,
+                  bundle: widget.bundle ?? rootBundle,
+                ),
+        ),
+      ),
+    ),
+  );
+
+  Map<String, (String, List<Widget>)> _homeTopics(BuildContext context) => {
+    'geography': (
+      _t(context, 'Geography', 'География'),
+      [
+        _homeModuleCard(context, _Module.map),
+        _homeModuleCard(context, _Module.landmarks),
+      ],
+    ),
+    'culture': (
+      _t(context, 'History and culture', 'История и культура'),
+      [
+        _themeCard(
+          icon: Icons.music_note,
+          image: 'assets/quizipedia/preview-music.webp',
+          practiceScope: 'music',
+          title: _t(
+            context,
+            'Music: notes, signs and instruments',
+            'Музыка: ноты, знаки и инструменты',
+          ),
+          subtitle: _t(
+            context,
+            'Read music, explore terms and practise',
+            'Чтение нот, термины и проверочные вопросы',
+          ),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => MusicLearningPage(
+                bundle: widget.bundle,
+                training: _challenge,
+              ),
+            ),
+          ),
+        ),
+        for (final section in [
+          'history',
+          'culture',
+          'people',
+          'brands',
+          'food',
+          'greek',
+          'religions',
+        ])
+          _themeCard(
+            practiceScope: section == 'culture' ? 'works' : section,
+            icon: switch (section) {
+              'history' => Icons.timeline,
+              'culture' => Icons.theaters,
+              'brands' => Icons.business,
+              'food' => Icons.restaurant_menu,
+              'greek' => Icons.account_tree,
+              'religions' => Icons.public,
+              _ => Icons.people,
+            },
+            image: switch (section) {
+              'history' => 'assets/quizipedia/preview-history.webp',
+              'culture' || 'people' => 'assets/quizipedia/preview-cinema.webp',
+              'brands' => 'assets/quizipedia/preview-history.webp',
+              'food' => 'assets/quizipedia/preview-food.webp',
+              'greek' || 'religions' =>
+                'assets/quizipedia/preview-mythology-greece-cover.webp',
+              _ => null,
+            },
+            title: switch (section) {
+              'history' => _t(context, 'World history', 'История человечества'),
+              'culture' => _t(
+                context,
+                'Films, books and opera',
+                'Фильмы, книги и опера',
+              ),
+              'brands' => _t(
+                context,
+                'Brands and companies',
+                'Бренды и компании',
+              ),
+              'greek' => _t(context, 'Greek gods', 'Древнегреческие боги'),
+              'religions' => _t(
+                context,
+                'Religions and traditions',
+                'Религии и традиции',
+              ),
+              'food' => _t(
+                context,
+                'Food and regional cuisines',
+                'Блюда и кухни мира',
+              ),
+              _ => _t(
+                context,
+                'People and their works',
+                'Люди и их произведения',
+              ),
+            },
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => switch (section) {
+                  'brands' => BrandAtlasPage(bundle: widget.bundle),
+                  'food' => FoodAtlasPage(bundle: widget.bundle),
+                  'greek' || 'religions' => BeliefAtlasPage(
+                    bundle: widget.bundle,
+                    initialSection: section,
+                  ),
+                  _ => KnowledgeAtlasPage(
+                    section: section,
+                    bundle: widget.bundle,
+                    historyEventMapBuilder: section == 'history'
+                        ? (
+                            context, {
+                            required countryIds,
+                            required selectedCountryId,
+                            required onCountrySelected,
+                          }) => _LazyHistoryEventMap(
+                            load: _load,
+                            countryIds: countryIds,
+                            selectedCountryId: selectedCountryId,
+                            onCountrySelected: onCountrySelected,
+                          )
+                        : null,
+                  ),
+                },
+              ),
+            ),
+          ),
+      ],
+    ),
+    'science': (
+      _t(context, 'Science and the body', 'Наука и человек'),
+      [
+        _themeCard(
+          icon: Icons.science_outlined,
+          title: _t(context, 'Periodic table', 'Таблица Менделеева'),
+          subtitle: _t(
+            context,
+            'Explore the elements',
+            'Изучайте химические элементы',
+          ),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const PeriodicTablePage()),
+          ),
+        ),
+        for (final anatomyCard in [
+          (
+            OrganAtlasScope.organs,
+            Icons.accessibility_new,
+            'Human organs and glands',
+            'Органы и железы',
+          ),
+          (
+            OrganAtlasScope.bones,
+            Icons.accessibility,
+            'Bones and skeleton',
+            'Кости и скелет',
+          ),
+          (OrganAtlasScope.brain, Icons.psychology, 'Brain', 'Головной мозг'),
+          (
+            OrganAtlasScope.systems,
+            Icons.hub_outlined,
+            'Body systems',
+            'Системы организма',
+          ),
+        ])
+          _themeCard(
+            icon: anatomyCard.$2,
+            image: switch (anatomyCard.$1) {
+              OrganAtlasScope.bones =>
+                'assets/quizipedia/preview-skeleton-display.png',
+              OrganAtlasScope.brain =>
+                'assets/quizipedia/preview-brain-display.png',
+              _ => 'assets/quizipedia/preview-anatomy-orientation.webp',
+            },
+            imageFit: switch (anatomyCard.$1) {
+              OrganAtlasScope.bones || OrganAtlasScope.brain => BoxFit.contain,
+              _ => null,
+            },
+            practiceScope: anatomyCard.$1.name,
+            practiceOnTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => OrganAtlasPage(
+                  bundle: widget.bundle,
+                  training: true,
+                  initialScope: anatomyCard.$1,
+                ),
+              ),
+            ),
+            title: _t(context, anatomyCard.$3, anatomyCard.$4),
+            subtitle: _t(
+              context,
+              'Explore and practise',
+              'Изучение и тренировка',
+            ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => OrganAtlasPage(
+                  bundle: widget.bundle,
+                  training: _challenge,
+                  initialScope: anatomyCard.$1,
+                ),
+              ),
+            ),
+          ),
+        _themeCard(
+          icon: Icons.route,
+          title: _t(context, 'Arteries and veins', 'Артерии и вены'),
+          subtitle: _t(
+            context,
+            'Body map and major vessels',
+            'Карта тела и основные сосуды',
+          ),
+          practiceScope: 'vascular',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => _challenge
+                  ? FactPracticePage(scope: 'vascular', bundle: widget.bundle)
+                  : VascularAtlasPage(bundle: widget.bundle),
+            ),
+          ),
+        ),
+      ],
+    ),
+    'nature': (
+      _t(context, 'Nature and space', 'Природа и космос'),
+      [
+        _homeModuleCard(context, _Module.sky),
+        _themeCard(
+          icon: Icons.pets,
+          practiceScope: 'animals',
+          title: _t(
+            context,
+            'Animals: species and breeds',
+            'Животные: виды и породы',
+          ),
+          subtitle: _t(
+            context,
+            'Dogs, cats, fish, birds and wild animals',
+            'Собаки, кошки, рыбы, птицы и дикие животные',
+          ),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => _challenge
+                  ? FactPracticePage(scope: 'animals', bundle: widget.bundle)
+                  : AnimalsPage(bundle: widget.bundle),
+            ),
+          ),
+        ),
+      ],
+    ),
+  };
+
   @override
   Widget build(BuildContext context) {
+    final topics = _homeTopics(context);
     final theme = Theme.of(context);
     final background = theme.brightness == Brightness.dark
         ? theme.colorScheme.surface
@@ -907,7 +1262,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             vertical: 12,
           ),
           children: [
-            _homeHighlights(context),
+            _homeCategories(context, topics),
             const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -919,333 +1274,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 label: Text(
                   _challenge
                       ? _t(context, 'Explore', 'Изучение')
-                      : _t(context, 'Training', 'Тренировка'),
+                      : _t(context, 'Training', 'Режим тренировки'),
                 ),
               ),
             ),
             const SizedBox(height: 6),
-            _topicSection(
-              context,
-              _t(context, 'World and space', 'Мир и космос'),
-              [
-                for (final module in _Module.values.where(
-                  (module) => module != _Module.anatomy,
-                ))
-                  _themeCard(
-                    title: _moduleTitle(context, module),
-                    practiceScope: switch (module) {
-                      _Module.map => 'countries',
-                      _Module.anatomy => 'endocrine',
-                      _Module.landmarks => 'landmarks',
-                      _Module.sky => 'sky',
-                    },
-                    icon: switch (module) {
-                      _Module.map => Icons.public,
-                      _Module.anatomy => Icons.accessibility_new,
-                      _Module.landmarks => Icons.photo,
-                      _Module.sky => Icons.nightlight,
-                    },
-                    image: switch (module) {
-                      _Module.map => 'assets/quizipedia/preview-geography-countries-hero.webp',
-                      _Module.anatomy =>
-                        'assets/quizipedia/preview-endocrine.webp',
-                      _Module.landmarks =>
-                        'assets/quizipedia/preview-eiffel.webp',
-                      _Module.sky => null,
-                    },
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => _CatalogModulePage(
-                          load: _load,
-                          builder: (catalog) => module == _Module.map
-                              ? CountryAtlasPage(
-                                  catalog: catalog,
-                                  challenge: _challenge,
-                                  locationTrainingBuilder: (_, facts) =>
-                                      quizipediaLocationTraining(
-                                        catalog,
-                                        countryFacts: facts,
-                                      ),
-                                )
-                              : module == _Module.sky
-                              ? ConstellationAtlasPage(
-                                  catalog: catalog,
-                                  challenge: _challenge,
-                                  trainingBuilder: (_) => _QuizGame(
-                                    catalog: catalog,
-                                    module: _Module.sky,
-                                    challenge: true,
-                                    bundle: widget.bundle ?? rootBundle,
-                                  ),
-                                )
-                              : _QuizGame(
-                                  catalog: catalog,
-                                  module: module,
-                                  challenge: _challenge,
-                                  bundle: widget.bundle ?? rootBundle,
-                                ),
-                        ),
-                      ),
-                    ),
-                  ),
-                _themeCard(
-                  icon: Icons.pets,
-                  practiceScope: 'animals',
-                  title: _t(
-                    context,
-                    'Animals: species and breeds',
-                    'Животные: виды и породы',
-                  ),
-                  subtitle: _t(
-                    context,
-                    'Dogs, cats, fish, birds and wild animals',
-                    'Собаки, кошки, рыбы, птицы и дикие животные',
-                  ),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => _challenge
-                          ? FactPracticePage(
-                              scope: 'animals',
-                              bundle: widget.bundle,
-                            )
-                          : AnimalsPage(bundle: widget.bundle),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            _topicSection(
-              context,
-              _t(context, 'Science and the body', 'Наука и человек'),
-              [
-                _themeCard(
-                  icon: Icons.science_outlined,
-                  title: _t(context, 'Periodic table', 'Таблица Менделеева'),
-                  subtitle: _t(
-                    context,
-                    'Explore the elements',
-                    'Изучайте химические элементы',
-                  ),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PeriodicTablePage(),
-                    ),
-                  ),
-                ),
-                for (final anatomyCard in [
-                  (
-                    OrganAtlasScope.organs,
-                    Icons.accessibility_new,
-                    'Human organs and glands',
-                    'Органы и железы',
-                  ),
-                  (
-                    OrganAtlasScope.bones,
-                    Icons.accessibility,
-                    'Bones and skeleton',
-                    'Кости и скелет',
-                  ),
-                  (
-                    OrganAtlasScope.brain,
-                    Icons.psychology,
-                    'Brain',
-                    'Головной мозг',
-                  ),
-                  (
-                    OrganAtlasScope.systems,
-                    Icons.hub_outlined,
-                    'Body systems',
-                    'Системы организма',
-                  ),
-                ])
-                  _themeCard(
-                    icon: anatomyCard.$2,
-                    image: switch (anatomyCard.$1) {
-                      OrganAtlasScope.bones =>
-                        'assets/quizipedia/preview-skeleton-display.png',
-                      OrganAtlasScope.brain =>
-                        'assets/quizipedia/preview-brain-display.png',
-                      _ => 'assets/quizipedia/preview-anatomy-orientation.webp',
-                    },
-                    imageFit: switch (anatomyCard.$1) {
-                      OrganAtlasScope.bones ||
-                      OrganAtlasScope.brain => BoxFit.contain,
-                      _ => null,
-                    },
-                    practiceScope: anatomyCard.$1.name,
-                    practiceOnTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => OrganAtlasPage(
-                          bundle: widget.bundle,
-                          training: true,
-                          initialScope: anatomyCard.$1,
-                        ),
-                      ),
-                    ),
-                    title: _t(context, anatomyCard.$3, anatomyCard.$4),
-                    subtitle: _t(
-                      context,
-                      'Explore and practise',
-                      'Изучение и тренировка',
-                    ),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => OrganAtlasPage(
-                          bundle: widget.bundle,
-                          training: _challenge,
-                          initialScope: anatomyCard.$1,
-                        ),
-                      ),
-                    ),
-                  ),
-                _themeCard(
-                  icon: Icons.route,
-                  title: _t(context, 'Arteries and veins', 'Артерии и вены'),
-                  subtitle: _t(
-                    context,
-                    'Body map and major vessels',
-                    'Карта тела и основные сосуды',
-                  ),
-                  practiceScope: 'vascular',
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => _challenge
-                          ? FactPracticePage(
-                              scope: 'vascular',
-                              bundle: widget.bundle,
-                            )
-                          : VascularAtlasPage(bundle: widget.bundle),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            _topicSection(
-              context,
-              _t(context, 'History and culture', 'История и культура'),
-              [
-                _themeCard(
-                  icon: Icons.music_note,
-                  image: 'assets/quizipedia/preview-music.webp',
-                  practiceScope: 'music',
-                  title: _t(
-                    context,
-                    'Music: notes, signs and instruments',
-                    'Музыка: ноты, знаки и инструменты',
-                  ),
-                  subtitle: _t(
-                    context,
-                    'Read music, explore terms and practise',
-                    'Чтение нот, термины и проверочные вопросы',
-                  ),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => MusicLearningPage(
-                        bundle: widget.bundle,
-                        training: _challenge,
-                      ),
-                    ),
-                  ),
-                ),
-                for (final section in [
-                  'history',
-                  'culture',
-                  'people',
-                  'brands',
-                  'food',
-                  'greek',
-                  'religions',
-                ])
-                  _themeCard(
-                    practiceScope: section == 'culture' ? 'works' : section,
-                    icon: switch (section) {
-                      'history' => Icons.timeline,
-                      'culture' => Icons.theaters,
-                      'brands' => Icons.business,
-                      'food' => Icons.restaurant_menu,
-                      'greek' => Icons.account_tree,
-                      'religions' => Icons.public,
-                      _ => Icons.people,
-                    },
-                    image: switch (section) {
-                      'history' => 'assets/quizipedia/preview-history.webp',
-                      'culture' ||
-                      'people' => 'assets/quizipedia/preview-cinema.webp',
-                      'brands' => 'assets/quizipedia/preview-history.webp',
-                      'food' => 'assets/quizipedia/preview-food.webp',
-                      'greek' || 'religions' =>
-                        'assets/quizipedia/preview-mythology-greece-cover.webp',
-                      _ => null,
-                    },
-                    title: switch (section) {
-                      'history' => _t(
-                        context,
-                        'World history',
-                        'История человечества',
-                      ),
-                      'culture' => _t(
-                        context,
-                        'Films, books and opera',
-                        'Фильмы, книги и опера',
-                      ),
-                      'brands' => _t(
-                        context,
-                        'Brands and companies',
-                        'Бренды и компании',
-                      ),
-                      'greek' => _t(
-                        context,
-                        'Greek gods',
-                        'Древнегреческие боги',
-                      ),
-                      'religions' => _t(
-                        context,
-                        'Religions and traditions',
-                        'Религии и традиции',
-                      ),
-                      'food' => _t(
-                        context,
-                        'Food and regional cuisines',
-                        'Блюда и кухни мира',
-                      ),
-                      _ => _t(
-                        context,
-                        'People and their works',
-                        'Люди и их произведения',
-                      ),
-                    },
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => switch (section) {
-                          'brands' => BrandAtlasPage(bundle: widget.bundle),
-                          'food' => FoodAtlasPage(bundle: widget.bundle),
-                          'greek' || 'religions' => BeliefAtlasPage(
-                            bundle: widget.bundle,
-                            initialSection: section,
-                          ),
-                          _ => KnowledgeAtlasPage(
-                            section: section,
-                            bundle: widget.bundle,
-                            historyEventMapBuilder: section == 'history'
-                                ? (
-                                    context, {
-                                    required countryIds,
-                                    required selectedCountryId,
-                                    required onCountrySelected,
-                                  }) => _LazyHistoryEventMap(
-                                    load: _load,
-                                    countryIds: countryIds,
-                                    selectedCountryId: selectedCountryId,
-                                    onCountrySelected: onCountrySelected,
-                                  )
-                                : null,
-                          ),
-                        },
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+            for (final entry in topics.entries)
+              KeyedSubtree(
+                key: Key('home-topic-${entry.key}'),
+                child: _topicSection(context, entry.value.$1, entry.value.$2),
+              ),
           ],
         ),
       ),

@@ -132,13 +132,20 @@ void main() {
     final bundle = _Bundle(fixture());
     await tester.pumpWidget(MaterialApp(home: QuizipediaPage(bundle: bundle)));
     await tester.pumpAndSettle();
-    expect(find.text('Countries of the world'), findsOneWidget);
+    expect(find.byKey(const Key('world-atlas-preview')), findsOneWidget);
     expect(bundle.loads, isEmpty);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     for (final image in tester.widgetList<Image>(find.byType(Image))) {
       final provider = image.image;
       if (provider is AssetImage) {
-        expect(provider.assetName, contains('preview-'));
+        expect(
+          provider.assetName,
+          anyOf(
+            contains('preview-'),
+            endsWith('/atlas-home-preview.webp'),
+            contains('/media-thumb-'),
+          ),
+        );
       }
     }
   });
@@ -153,6 +160,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: QuizipediaPage(bundle: _Bundle(fixture()))),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('home-category-nature')));
       await tester.pumpAndSettle();
       final atlas = find.text('J2000 constellation atlas');
       await tester.ensureVisible(atlas);
@@ -262,8 +271,11 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
+      final countryAtlas = find.text('Countries of the world');
+      await tester.scrollUntilVisible(countryAtlas, 170);
+      await tester.pumpAndSettle();
       await tester.runAsync(() async {
-        await tester.tap(find.text('Countries of the world'));
+        await tester.tap(countryAtlas);
         await tester.pump();
         await Future<void>.delayed(const Duration(milliseconds: 400));
       });
@@ -271,7 +283,10 @@ void main() {
       expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('home-quiz-library')));
+      final library = find.byKey(const Key('home-quiz-library'));
+      await tester.scrollUntilVisible(library, -170);
+      await tester.pumpAndSettle();
+      await tester.tap(library);
       await tester.pumpAndSettle();
       expect(find.byType(DiscoveryPage), findsOneWidget);
       await tester.tap(find.byIcon(Icons.menu));
@@ -286,7 +301,7 @@ void main() {
         );
       });
       await tester.pumpAndSettle();
-      expect(find.text('Countries of the world'), findsOneWidget);
+      expect(find.byKey(const Key('world-atlas-preview')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -606,6 +621,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: QuizipediaPage(bundle: _Bundle(data))),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('world-atlas-preview')));
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
         await tester.tap(find.text('Countries of the world'));
@@ -931,6 +948,8 @@ void main() {
     final bundle = _PhotoBundle(data)..failThumbs = true;
     await tester.pumpWidget(MaterialApp(home: QuizipediaPage(bundle: bundle)));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('world-atlas-preview')));
+    await tester.pumpAndSettle();
     await tester.runAsync(() async {
       await tester.tap(find.text('Landmark photographs'));
       await tester.pump();
@@ -1006,7 +1025,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Countries of the world'), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-atlas-preview')).hitTestable(),
+      findsOneWidget,
+    );
     await tester.scrollUntilVisible(
       find.text('Landmark photographs'),
       200,

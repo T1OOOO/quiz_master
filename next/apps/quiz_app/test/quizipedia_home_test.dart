@@ -25,8 +25,22 @@ void main() {
       );
       final atlas = find.byKey(const Key('world-atlas-preview'));
       final quizzes = find.byKey(const Key('home-quiz-library'));
-      expect(atlas.hitTestable(), findsOneWidget);
-      expect(quizzes.hitTestable(), findsOneWidget);
+      final science = find.byKey(const Key('home-category-science'));
+      for (final category in [
+        atlas,
+        quizzes,
+        science,
+        find.byKey(const Key('home-category-culture')),
+        find.byKey(const Key('home-category-nature')),
+        find.byKey(const Key('quizipedia-all-facts')),
+      ]) {
+        expect(category.hitTestable(), findsOneWidget);
+        expect(tester.getSize(category).height, greaterThanOrEqualTo(96));
+        expect(
+          find.descendant(of: category, matching: find.byType(Image)),
+          findsOneWidget,
+        );
+      }
       final semantics = tester.ensureSemantics();
       try {
         await tester.pump();
@@ -38,8 +52,20 @@ void main() {
       await tester.tap(quizzes);
       expect(atlasOpened, isTrue);
       expect(quizzesOpened, isTrue);
-      await tester.scrollUntilVisible(find.text('Science and the body'), 160);
-      expect(find.text('Science and the body'), findsOneWidget);
+      await tester.tap(science);
+      await tester.pumpAndSettle();
+      expect(find.text('Periodic table'), findsOneWidget);
+      expect(find.text('Bones and skeleton'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      final topic = find.byKey(const Key('home-topic-science'));
+      final table = find.descendant(
+        of: topic,
+        matching: find.text('Periodic table'),
+      );
+      await tester.scrollUntilVisible(table, 160);
+      await tester.pumpAndSettle();
+      expect(table.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
