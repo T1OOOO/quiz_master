@@ -21,6 +21,7 @@ class WorldGlobe extends StatefulWidget {
     this.selectedId,
     this.initialCamera,
     this.onHistory,
+    this.onHome,
     this.showGeographyLines = false,
     this.showMajorCities = false,
     this.loadMajorCities,
@@ -35,6 +36,7 @@ class WorldGlobe extends StatefulWidget {
   final String? selectedId;
   final AtlasCamera? initialCamera;
   final Future<AtlasView?> Function(AtlasView)? onHistory;
+  final VoidCallback? onHome;
   final bool showGeographyLines;
   final bool showMajorCities;
   final Future<List<Map<String, dynamic>>> Function()? loadMajorCities;
@@ -204,6 +206,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
                       ? null
                       : switchToHistory,
                   onBack: () => Navigator.pop(context),
+                  onHome: widget.onHome,
                   onProjection: () => Navigator.pop(context),
                 ),
               ),

@@ -342,6 +342,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     7,
     0.56,
   ];
+  static const _selectedCountryLabelStyle = SymbolLayerProperties(
+    iconImage: _countryLabelImage,
+    iconSize: countryIconScale,
+    iconAnchor: 'top',
+    iconOffset: countryIconOffset,
+    iconAllowOverlap: true,
+    iconIgnorePlacement: true,
+  );
   Future<void> Function()? loadZoomLabels;
   bool detailWaterRequested = false;
   bool detailedCountriesRequested = false;
@@ -1175,14 +1183,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await c.addSymbolLayer(
         'country-markers',
         _selectedLabelLayer,
-        const SymbolLayerProperties(
-          iconImage: _countryLabelImage,
-          iconSize: countryIconScale,
-          iconAnchor: 'top',
-          iconOffset: countryIconOffset,
-          iconAllowOverlap: true,
-          iconIgnorePlacement: true,
-        ),
+        _selectedCountryLabelStyle,
         filter: _selectedCountryFilter(''),
       );
       await c.addSymbolLayer(
@@ -1961,20 +1962,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             thematicSprites.add(image);
           }
         }
-        if (!current()) return;
+        if (!current() || practice) return;
         await c.setLayerProperties(
           _selectedLabelLayer,
-          SymbolLayerProperties(
-            iconImage: [
-              'case',
-              [
-                '==',
-                ['get', 'country_id'],
-                id,
+          _selectedCountryLabelStyle.copyWith(
+            SymbolLayerProperties(
+              iconImage: [
+                'case',
+                [
+                  '==',
+                  ['get', 'country_id'],
+                  id,
+                ],
+                image,
+                _countryLabelImage,
               ],
-              image,
-              _countryLabelImage,
-            ],
+            ),
           ),
         );
       } catch (error) {
@@ -3835,6 +3838,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           initialCountry: view.country,
           initialGlobe: view.globe,
           initialCamera: view.camera,
+          onHome: widget.onHome,
           onWorld: (updated) async {
             if (returning || ModalRoute.of(routeContext)?.isCurrent != true) {
               return;
@@ -3932,6 +3936,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           selectedId: state?.selectedId,
           initialCamera: camera,
           onHistory: _openHistory,
+          onHome: widget.onHome,
           showGeographyLines: showGeographyLines,
           showMajorCities: showMajorCities,
           onGeographyChanged: toggleGeographyLines,
