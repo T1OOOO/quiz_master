@@ -177,15 +177,38 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
           onPressed: _opening ? null : _open,
           child: const Icon(Icons.support_agent),
         );
-        final insetsBottom = MediaQuery.viewInsetsOf(context).bottom;
-        return Stack(
+        if (route != '/quizipedia') {
+          return Stack(
+            children: [
+              RepaintBoundary(key: _boundary, child: widget.child),
+              if (show)
+                PositionedDirectional(
+                  end: 12,
+                  bottom: 88 + MediaQuery.viewInsetsOf(context).bottom,
+                  child: SafeArea(child: button),
+                ),
+            ],
+          );
+        }
+        return Column(
           children: [
-            RepaintBoundary(key: _boundary, child: widget.child),
-            if (show && (route != '/quizipedia' || insetsBottom == 0))
-              PositionedDirectional(
-                end: 12,
-                bottom: (route == '/quizipedia' ? 72 : 88) + insetsBottom,
-                child: SafeArea(child: button),
+            Expanded(
+              child: RepaintBoundary(key: _boundary, child: widget.child),
+            ),
+            if (show && MediaQuery.viewInsetsOf(context).bottom == 0)
+              ColoredBox(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    key: const Key('feedback-footer'),
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: button,
+                    ),
+                  ),
+                ),
               ),
           ],
         );
