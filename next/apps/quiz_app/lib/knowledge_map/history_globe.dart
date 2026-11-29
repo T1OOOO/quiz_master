@@ -54,6 +54,8 @@ class HistoryGlobe extends StatefulWidget {
     this.onSearch,
     this.russian,
     this.eventPins = const [],
+    this.polityLabels = const [],
+    this.showPolityNames = true,
     this.onEventTap,
     this.relief,
     this.initialCamera,
@@ -84,6 +86,8 @@ class HistoryGlobe extends StatefulWidget {
   final bool? russian;
   final ValueChanged<List<HistoryEventPin>>? onGroupTap;
   final List<HistoryEventPin> eventPins;
+  final List<HistoryPolityLabel> polityLabels;
+  final bool showPolityNames;
   final ValueChanged<HistoryEventPin>? onEventTap;
   final ui.Image? relief;
   @override
@@ -591,6 +595,9 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                         HistoryMapPins(
                           size: size,
                           pins: widget.eventPins,
+                          polityLabels: widget.polityLabels,
+                          showPolityNames: widget.showPolityNames,
+                          projectPolity: screenPoint,
                           obstacles: [
                             Rect.fromLTWH(
                               0,

@@ -14,6 +14,23 @@ import 'package:quiz_app/knowledge_map/history_map.dart';
 import 'package:quiz_app/knowledge_map/history_globe.dart';
 import 'package:quiz_app/knowledge_map/atlas_view.dart';
 
+Future<void> setHistoryLayer(
+  WidgetTester tester,
+  String label,
+  bool value,
+) async {
+  await tester.tap(find.byTooltip('Map layers'));
+  await tester.pumpAndSettle();
+  final item = find.widgetWithText(SwitchListTile, label);
+  await tester.ensureVisible(item);
+  if (tester.widget<SwitchListTile>(item).value != value) {
+    await tester.tap(item);
+  }
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Close layers'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('historical flags depend on the polity and selected year', () {
     expect(historicalFlagCode('Canada', 1964), isNull);
@@ -21,7 +38,58 @@ void main() {
     expect(historicalFlagCode('French Third Republic', 1914), 'fr');
     expect(historicalFlagCode('Kingdom of Italy', 1914), isNull);
     expect(historicalFlagCode('Republic of Italy', 1948), 'it');
+    expect(historicalFlagCode('Swiss Confederation', 1848), 'ch');
+    expect(historicalFlagCode('United States of America', 1959), isNull);
+    expect(historicalFlagCode('United States of America', 1960), 'us');
   });
+
+  testWidgets(
+    'dated flags render in map labels without covering event targets',
+    (tester) async {
+      const at = Offset(160, 95);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                height: 205,
+                child: HistoryMapPins(
+                  size: const Size(320, 205),
+                  pins: const [
+                    (
+                      longitude: 0.0,
+                      latitude: 0.0,
+                      title: 'An event',
+                      kind: 'event',
+                    ),
+                  ],
+                  focus: null,
+                  caption: null,
+                  project: (_) => at,
+                  polityLabels: const [
+                    (name: 'Canada', longitude: 0.0, latitude: 0.0, flag: 'ca'),
+                  ],
+                  projectPolity: (_, _) => at,
+                  onOpen: (_) {},
+                  russian: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final flag = find.byType(Image);
+      expect(
+        (tester.widget<Image>(flag).image as AssetImage).assetName,
+        'assets/quizipedia/flag-ca.png',
+      );
+      final event = tester.getRect(find.byTooltip('An event'));
+      expect(event.overlaps(tester.getRect(flag)), isFalse);
+      expect(event.overlaps(tester.getRect(find.text('Canada'))), isFalse);
+    },
+  );
 
   testWidgets('historical names appear on hover and clear on exit', (
     tester,
@@ -71,6 +139,26 @@ void main() {
       const MaterialApp(home: HistoryMap(russian: false, initialYear: 1914)),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Test polity'), findsNothing);
+    await tester.tap(find.byTooltip('Map layers'));
+    await tester.pumpAndSettle();
+    for (final label in [
+      'Flags',
+      'Country names',
+      'Event markers',
+      'Terrain',
+    ]) {
+      expect(
+        tester
+            .widget<SwitchListTile>(find.widgetWithText(SwitchListTile, label))
+            .value,
+        label == 'Flags',
+      );
+    }
+    await tester.tap(find.byTooltip('Close layers'));
+    await tester.pumpAndSettle();
+    await setHistoryLayer(tester, 'Country names', true);
+    expect(find.text('Test polity'), findsOneWidget);
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: const Offset(20, 180));
     await mouse.moveTo(tester.getCenter(find.byType(InteractiveViewer)));
@@ -81,6 +169,7 @@ void main() {
     expect(find.widgetWithText(Chip, 'Test polity'), findsNothing);
     await tester.tap(find.byTooltip('3D globe'));
     await tester.pumpAndSettle();
+    expect(find.text('Test polity'), findsOneWidget);
     final globeMouse = await tester.createGesture(
       kind: PointerDeviceKind.mouse,
     );
@@ -89,6 +178,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
     await globeMouse.removePointer();
+    await setHistoryLayer(tester, 'Country names', false);
+    await setHistoryLayer(tester, 'Flags', false);
+    expect(find.text('Test polity'), findsNothing);
+    await tester.tapAt(tester.getCenter(find.byType(HistoryGlobe)));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Chip, 'Test polity'), findsOneWidget);
   });
 
   testWidgets(
@@ -159,6 +254,7 @@ void main() {
       await tester.tap(find.byTooltip('Whole map'));
       await tester.pumpAndSettle();
       expect(camera.value, Matrix4.identity());
+      await setHistoryLayer(tester, 'Event markers', true);
       HistoryMapPins overlay() => tester.widget(find.byType(HistoryMapPins));
       expect(overlay().pins.map((p) => p.title), ['Voyage', 'Treaty']);
       expect(overlay().focus, isNull);

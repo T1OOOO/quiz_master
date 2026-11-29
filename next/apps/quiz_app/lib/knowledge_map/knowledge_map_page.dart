@@ -46,6 +46,10 @@ const _countryLabelLayers = [
   _smallFlagLayer,
   _selectedLabelLayer,
 ];
+const _unselectedCountryLabelLayers = [
+  ..._regularCountryLabels,
+  _smallFlagLayer,
+];
 List<Object> _selectedCountryFilter(String id) => [
   '==',
   ['get', 'country_id'],
@@ -1840,7 +1844,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final c = controller;
     if (c == null || !ready) return;
     for (final entry in <String, bool>{
-      for (final layer in _countryLabelLayers) layer: show && showCountryLabels,
+      for (final layer in _unselectedCountryLabelLayers)
+        layer: show && showCountryLabels,
+      _selectedLabelLayer: show,
       'thematic-countries': show,
       'capital-labels': show && showCapitals,
       'capital-dots': show && showCapitals,
@@ -2883,7 +2889,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
       try {
         for (final id
-            in layer == 'country-markers' ? _countryLabelLayers : [layer]) {
+            in layer == 'country-markers'
+                ? _unselectedCountryLabelLayers
+                : [layer]) {
           if (!mounted ||
               generation != attempt ||
               controller != c ||
@@ -4062,6 +4070,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       for (final (id, label, icon) in [
         ('countries', tr('Countries', 'Страны'), Icons.public),
         (
+          'find',
+          tr('Find a country', 'Найти страну'),
+          Icons.touch_app_outlined,
+        ),
+        (
+          'guess',
+          tr('Guess by outline', 'Угадать по контуру'),
+          Icons.quiz_outlined,
+        ),
+        (
           'visible',
           tr('Visible countries', 'Страны на карте'),
           Icons.crop_free,
@@ -4094,6 +4112,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await _switchAtlas();
       case 'practice':
         setPractice(true);
+      case 'find':
+        setState(() => practiceMode = 0);
+        await setPractice(true);
+      case 'guess':
+        setState(() => practiceMode = 2);
+        await setPractice(true);
       case 'data':
         await _openDataDialog(context);
       case 'places':
@@ -4725,48 +4749,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       left: 12,
                       child: PointerInterceptor(
                         child: Material(
-                          color: const Color(0xff62482e),
+                          color: const Color(0xfffff9e9),
                           borderRadius: BorderRadius.circular(14),
                           elevation: 2,
-                          child: Tooltip(
-                            message: tr('Map menu', 'Меню карты'),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
-                              onTap: () => setState(() {
+                          child: SizedBox.square(
+                            dimension: 44,
+                            child: IconButton(
+                              tooltip: tr('Map menu', 'Меню карты'),
+                              style: atlasToolButtonStyle(),
+                              icon: Icon(
+                                mapMenuOpen ? Icons.close : Icons.menu,
+                              ),
+                              onPressed: () => setState(() {
                                 mapMenuOpen = !mapMenuOpen;
                                 layersOpen = false;
                               }),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                ),
-                                child: SizedBox(
-                                  height: 48,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        mapMenuOpen ? Icons.close : Icons.menu,
-                                        color: Colors.white,
-                                        size: 22,
-                                      ),
-                                      if (currentMapViewport.width > 450 ||
-                                          selected == null &&
-                                              currentMapViewport.width >
-                                                  230) ...[
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          tr('Menu', 'Меню'),
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                              ),
                             ),
                           ),
                         ),

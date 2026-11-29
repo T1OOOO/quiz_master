@@ -372,6 +372,12 @@ Widget atlasLayerSwitch(
   onChanged: onChanged,
 );
 
+ButtonStyle atlasToolButtonStyle() => IconButton.styleFrom(
+  backgroundColor: const Color(0xfffff9e9),
+  foregroundColor: const Color(0xff725134),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+);
+
 class AtlasCameraControls extends StatelessWidget {
   const AtlasCameraControls({
     super.key,
@@ -429,28 +435,26 @@ class AtlasCameraControls extends StatelessWidget {
       child: SizedBox.square(
         dimension: 44,
         child: IconButton(
+          style: atlasToolButtonStyle(),
           onPressed: action,
           icon: Icon(icon, size: 21, semanticLabel: russian ? ru : en),
         ),
       ),
     );
     return Material(
-      color: const Color(0xfffffef9),
+      color: const Color(0xfffff9e9),
       elevation: 2,
       borderRadius: BorderRadius.circular(14),
-      shadowColor: const Color(0x55324c44),
-      child: IconTheme(
-        data: const IconThemeData(color: Color(0xff215b53)),
-        child: Flex(
-          direction: horizontal ? Axis.horizontal : Axis.vertical,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (showSearch) button('Search', 'Поиск', Icons.search, onSearch),
-            button('Whole map', 'Вся карта', Icons.fit_screen_outlined, onFit),
-            button('Zoom in', 'Увеличить', Icons.add, onZoomIn),
-            button('Zoom out', 'Уменьшить', Icons.remove, onZoomOut),
-          ],
-        ),
+      shadowColor: const Color(0x5562482e),
+      child: Flex(
+        direction: horizontal ? Axis.horizontal : Axis.vertical,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (showSearch) button('Search', 'Поиск', Icons.search, onSearch),
+          button('Whole map', 'Вся карта', Icons.fit_screen_outlined, onFit),
+          button('Zoom in', 'Увеличить', Icons.add, onZoomIn),
+          button('Zoom out', 'Уменьшить', Icons.remove, onZoomOut),
+        ],
       ),
     );
   }

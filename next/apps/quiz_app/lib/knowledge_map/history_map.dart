@@ -6,6 +6,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'country_label_layout.dart' show GeoViewport, countryLabelAnchor;
+
 import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_controls.dart';
@@ -33,6 +36,16 @@ String? historicalFlagCode(String polity, int year) => switch (polity) {
   'Republic of Italy' when year >= 1948 => 'it',
   // https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html
   'Canada' when year >= 1965 => 'ca',
+  // https://www.aboutswitzerland.eda.admin.ch/en/swiss-flag
+  'Swiss Confederation' when year >= 1848 => 'ch',
+  // https://www.stortinget.no/en/In-English/About-the-Storting/the-norwegian-flag/
+  'Kingdom of Norway' when year >= 1905 => 'no',
+  // https://poland.diplomatie.belgium.be/sites/default/files/files/les_symboles_du_royaume_de_belgique.pdf
+  'Kingdom of Belgium' when year >= 1832 => 'be',
+  // https://www.royal-house.nl/topics/monarchy/flags/flag-of-the-netherlands
+  'Netherlands' when year >= 1937 => 'nl',
+  // https://www.archives.gov/federal-register/codification/executive-order/10834.html
+  'United States of America' when year >= 1960 => 'us',
   _ => null,
 };
 int historyCentury(int year) => (year - 1) ~/ 100 + 1;
@@ -93,8 +106,10 @@ class _HistoryMapState extends State<HistoryMap> {
   String eventCategory = 'all';
   bool readerOpen = false;
   bool layersOpen = false;
-  bool showEventMarkers = true;
-  bool showRelief = true;
+  bool showEventMarkers = false;
+  bool showRelief = false;
+  bool showPolityNames = false;
+  bool showPolityFlags = true;
   Map? reading;
   List<Map>? nearbyRows;
   void resetReader() {
@@ -152,6 +167,8 @@ class _HistoryMapState extends State<HistoryMap> {
   late final base = _loadBase();
   String t(String ru, String en) => widget.russian ? ru : en;
   String name(MapCountry c) => widget.russian ? c.nameRu : c.nameEn;
+  String polityName(String id) =>
+      widget.russian ? (polityNames[id] as String? ?? id) : id;
   String get regionName {
     final r = countryNames.where((c) => c.id == country).firstOrNull;
     return r == null ? t('Все страны', 'All countries') : name(r);
@@ -237,6 +254,7 @@ class _HistoryMapState extends State<HistoryMap> {
   List<_Polity>? visiblePack;
   List<_Polity> visiblePolities = [];
   List<GlobePolity> globePolities = [];
+  List<HistoryPolityLabel> polityLabels = [];
   void updateVisible(List<_Polity> pack) {
     if (visibleYear == year && identical(visiblePack, pack)) return;
     visibleYear = year;
@@ -244,9 +262,36 @@ class _HistoryMapState extends State<HistoryMap> {
     final matching = pack
         .where((p) => p.start <= year && p.end >= year)
         .toList();
-    if (listEquals(matching, visiblePolities)) return;
-    visiblePolities = matching;
-    globePolities = [for (final p in visiblePolities) p.globePolity];
+    if (!listEquals(matching, visiblePolities)) {
+      visiblePolities = matching;
+      globePolities = [for (final p in visiblePolities) p.globePolity];
+    }
+    final ordered = [...matching]
+      ..sort((a, b) => b.labelArea.compareTo(a.labelArea));
+    polityLabels = [
+      for (final polity in ordered)
+        if (!polity.name.startsWith('('))
+          ?_polityLabel(polity),
+    ];
+  }
+
+  HistoryPolityLabel? _polityLabel(_Polity polity) {
+    final flag = historicalFlagCode(polity.name, year);
+    final center = flag == null ? null : regionAnchors[flag.toUpperCase()];
+    // A historical multipolygon can include much larger overseas possessions.
+    final atHome =
+        center != null &&
+        polity.path.contains(Offset(180 + center.dx, 90 - center.dy));
+    final anchor = atHome
+        ? (longitude: center.dx, latitude: center.dy)
+        : polity.labelAnchor;
+    if (anchor == null) return null;
+    return (
+      name: polityName(polity.name),
+      longitude: anchor.longitude,
+      latitude: anchor.latitude,
+      flag: center == null || atHome ? flag : null,
+    );
   }
 
   void changeYear(int v) {
@@ -421,7 +466,9 @@ class _HistoryMapState extends State<HistoryMap> {
   });
 
   void hoverPolity(_Polity? polity) {
-    if (mounted && hovered != polity) setState(() => hovered = polity);
+    if (mounted && showPolityNames && hovered != polity) {
+      setState(() => hovered = polity);
+    }
   }
 
   String eventCountries(Map event) => countryNames
@@ -535,6 +582,18 @@ class _HistoryMapState extends State<HistoryMap> {
                 onClose: () => setState(() => layersOpen = false),
                 children: [
                   atlasLayerSwitch(
+                    Icons.flag_outlined,
+                    t('Флаги', 'Flags'),
+                    showPolityFlags,
+                    (visible) => setState(() => showPolityFlags = visible),
+                  ),
+                  atlasLayerSwitch(
+                    Icons.label_outline,
+                    t('Названия', 'Country names'),
+                    showPolityNames,
+                    (visible) => setState(() => showPolityNames = visible),
+                  ),
+                  atlasLayerSwitch(
                     Icons.place_outlined,
                     t('Отметки событий', 'Event markers'),
                     showEventMarkers,
@@ -611,7 +670,8 @@ class _HistoryMapState extends State<HistoryMap> {
           final pinRecords = <HistoryEventPin, Map>{};
           HistoryEventPin? focus;
           String? focusCaption;
-          for (final r in showEventMarkers ? rows : const <Map>[]) {
+          for (final r in rows) {
+            if (!showEventMarkers && r != selectedEvent) continue;
             final xy = r['location'];
             final region = country ?? r['countries'].first as String;
             final point = xy is List
@@ -657,10 +717,26 @@ class _HistoryMapState extends State<HistoryMap> {
                 }
                 updateVisible(pack.data ?? const []);
                 final visible = visiblePolities;
-                final highlighted = visible.contains(hovered)
+                final labels = [
+                  for (final label in polityLabels)
+                    if (showPolityNames ||
+                        showPolityFlags && label.flag != null)
+                      if (showPolityFlags)
+                        label
+                      else
+                        (
+                          name: label.name,
+                          longitude: label.longitude,
+                          latitude: label.latitude,
+                          flag: null,
+                        ),
+                ];
+                final highlighted = showPolityNames && visible.contains(hovered)
                     ? hovered
                     : selected;
-                final flag = highlighted == null
+                final flag =
+                    highlighted == null ||
+                        (!showPolityFlags && highlighted != selected)
                     ? null
                     : historicalFlagCode(highlighted.name, year);
                 return Stack(
@@ -679,6 +755,8 @@ class _HistoryMapState extends State<HistoryMap> {
                           topControlsHeight: topControlsHeight,
                           russian: widget.russian,
                           eventPins: pinRecords.keys.toList(),
+                          polityLabels: labels,
+                          showPolityNames: showPolityNames,
                           relief: showRelief ? relief : null,
                           onEventTap: (pin) => openPins([pin]),
                           onGroupTap: openPins,
@@ -792,6 +870,9 @@ class _HistoryMapState extends State<HistoryMap> {
                                               child: HistoryMapPins(
                                                 size: box.biggest,
                                                 pins: pinRecords.keys,
+                                                polityLabels: labels,
+                                                showPolityNames:
+                                                    showPolityNames,
                                                 obstacles: [
                                                   Rect.fromLTWH(
                                                     0,
@@ -808,6 +889,16 @@ class _HistoryMapState extends State<HistoryMap> {
                                                 caption: focusCaption,
                                                 russian: widget.russian,
                                                 onOpen: openPins,
+                                                projectPolity: (lon, lat) =>
+                                                    MatrixUtils.transformPoint(
+                                                      transform.value,
+                                                      offset +
+                                                          Offset(
+                                                                180 + lon,
+                                                                90 - lat,
+                                                              ) *
+                                                              s,
+                                                    ),
                                                 project: (p) =>
                                                     MatrixUtils.transformPoint(
                                                       transform.value,
@@ -871,10 +962,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                     excludeFromSemantics: true,
                                   ),
                             label: Text(
-                              widget.russian
-                                  ? (polityNames[highlighted.name] as String? ??
-                                        highlighted.name)
-                                  : highlighted.name,
+                              polityName(highlighted.name),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -1033,6 +1121,10 @@ class _Polity {
   final int start, end;
   final List polygons;
   late final path = _shape(polygons);
+  late final labelArea = path.getBounds().width * path.getBounds().height;
+  late final labelAnchor = countryLabelAnchor({
+    'geometry': {'type': 'MultiPolygon', 'coordinates': polygons},
+  }, const GeoViewport(west: -180, east: 180, south: -90, north: 90));
   late final globePolity = GlobePolity(name: name, polygons: polygons);
 }
 

@@ -332,6 +332,27 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('icon-only menu can start either country practice mode', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: MapFixtureBundle(),
+          mapBuilder: (_, _) => const SizedBox.expand(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Menu'), findsNothing);
+    await openMapSection(tester, 'Guess by outline');
+    expect(find.text('Which country is outlined?'), findsOneWidget);
+    await tester.tap(find.byTooltip('Exit practice'));
+    await tester.pumpAndSettle();
+    await openMapSection(tester, 'Find a country');
+    expect(find.text('Find the country on the map'), findsOneWidget);
+  });
+
   testWidgets(
     'corner menu stays off the map center and layers can be cleared',
     (tester) async {
