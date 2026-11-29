@@ -500,6 +500,38 @@ void main() {
     expect(switched, isTrue);
   });
 
+  testWidgets('a narrow world header with boundary help keeps mode text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 296,
+            child: AtlasHeader(
+              russian: true,
+              title: 'Атлас мира',
+              globe: false,
+              onBack: () {},
+              onProjection: () {},
+              onAtlasSwitch: () {},
+              onBoundaryLegend: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    for (final label in ['Мир', 'История', '2D', '3D']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.byTooltip('Границы на карте').hitTestable(), findsOneWidget);
+    expect(
+      tester.getSize(find.byType(AtlasHeader)).height,
+      lessThanOrEqualTo(52),
+    );
+  });
+
   testWidgets('mobile atlas exposes its globe and returns to the same map', (
     tester,
   ) async {

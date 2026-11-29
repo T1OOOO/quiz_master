@@ -14,12 +14,14 @@ import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, Tar
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
 import 'question_articles.dart';
+import 'knowledge_map/atlas_controls.dart';
 import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
@@ -163,24 +165,36 @@ GoRouter createRouter({String initialLocation = '/'}) {
   return GoRouter(
     initialLocation: initialLocation,
     routes: [
-      GoRoute(
-        path: '/atlas/map-preview',
-        builder: (context, state) => KnowledgeMapPage(
-          initialView: state.extra is AtlasView ? state.extra as AtlasView : null,
-          onExit: () => context.go('/quizipedia'),
+      ShellRoute(
+        builder: (context, _, child) => _FeedbackOverlay(
+          router: GoRouter.of(context),
+          atlas: true,
+          child: child,
         ),
-      ),
-      GoRoute(
-        path: '/atlas/history-map',
-        builder: (context, state) => HistoryMap(
-          key: ValueKey(state.uri),
-          russian: Localizations.localeOf(context).languageCode == 'ru',
-          initialYear: int.tryParse(state.uri.queryParameters['year'] ?? '') ?? 1914,
-          initialCountry: state.uri.queryParameters['country']?.toUpperCase(),
-          initialGlobe: state.uri.queryParameters['view'] == 'globe',
-          onExit: () => context.go('/atlas/map-preview'),
-          onWorld: (view) => context.go('/atlas/map-preview', extra: view),
-        ),
+        routes: [
+          GoRoute(
+            path: '/atlas/map-preview',
+            builder: (context, state) => KnowledgeMapPage(
+              initialView: state.extra is AtlasView
+                  ? state.extra as AtlasView
+                  : null,
+              onExit: () => context.go('/quizipedia'),
+            ),
+          ),
+          GoRoute(
+            path: '/atlas/history-map',
+            builder: (context, state) => HistoryMap(
+              key: ValueKey(state.uri),
+              russian: Localizations.localeOf(context).languageCode == 'ru',
+              initialYear:
+                  int.tryParse(state.uri.queryParameters['year'] ?? '') ?? 1914,
+              initialCountry: state.uri.queryParameters['country']?.toUpperCase(),
+              initialGlobe: state.uri.queryParameters['view'] == 'globe',
+              onExit: () => context.go('/atlas/map-preview'),
+              onWorld: (view) => context.go('/atlas/map-preview', extra: view),
+            ),
+          ),
+        ],
       ),
       // Keep global controls below the navigator's already-owned overlay.
       ShellRoute(

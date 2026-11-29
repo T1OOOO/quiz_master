@@ -4,8 +4,9 @@ String feedbackRoute(Uri uri) {
   if (uri.path.startsWith('/join/')) return '/join/[invite]';
   // Send only known public routes; arbitrary paths may contain credentials.
   final path = uri.path;
-  if (RegExp(r'^/(library|gallery|history|quizipedia|study)?$')
-          .hasMatch(path) ||
+  if (RegExp(
+        r'^/(library|gallery|history|quizipedia|study|atlas/map-preview|atlas/history-map)?$',
+      ).hasMatch(path) ||
       RegExp(r'^/(quiz|study)/[a-zA-Z0-9_.-]+(/practice)?$').hasMatch(path)) {
     return path;
   }
@@ -13,9 +14,14 @@ String feedbackRoute(Uri uri) {
 }
 
 class _FeedbackOverlay extends ConsumerStatefulWidget {
-  const _FeedbackOverlay({required this.router, required this.child});
+  const _FeedbackOverlay({
+    required this.router,
+    required this.child,
+    this.atlas = false,
+  });
   final GoRouter router;
   final Widget child;
+  final bool atlas;
   @override
   ConsumerState<_FeedbackOverlay> createState() => _FeedbackOverlayState();
 }
@@ -53,14 +59,14 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
     }
   }
 
-  Future<void> _open() async {
+  Future<void> _open({String? atlasRoute}) async {
     if (_opening) return;
     final uri = widget.router.routeInformationProvider.value.uri;
     if (uri.path == '/feedback') return;
     final navContext = widget.router.routerDelegate.navigatorKey.currentContext;
     if (navContext == null) return;
     setState(() => _opening = true);
-    final route = feedbackRoute(uri);
+    final route = atlasRoute ?? feedbackRoute(uri);
     final size = MediaQuery.sizeOf(context);
     final details = <String, Object>{
       'route': route,
@@ -121,11 +127,14 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
       final sent = await showDialog<bool>(
         context: navContext,
         barrierDismissible: false,
-        builder: (_) => _GlobalFeedbackDialog(
-          client: client,
-          details: details,
-          items: items,
-          screenshot: png,
+        builder: (_) => PointerInterceptor(
+          intercepting: widget.atlas,
+          child: _GlobalFeedbackDialog(
+            client: client,
+            details: details,
+            items: items,
+            screenshot: png,
+          ),
         ),
       );
       if (sent == true && navContext.mounted) {
@@ -144,6 +153,14 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.atlas) {
+      return AtlasFeedbackScope(
+        onFeedback: (history) => _open(
+          atlasRoute: history ? '/atlas/history-map' : '/atlas/map-preview',
+        ),
+        child: RepaintBoundary(key: _boundary, child: widget.child),
+      );
+    }
     final finished = ref.watch(
       journeyProvider.select((journey) => journey.finish != null),
     );
@@ -269,6 +286,7 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
     return PopScope(
       canPop: !_sending,
       child: AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         title: Text(AppLocalizations.of(context)!.feedbackFeedback),
         content: SizedBox(
           width: 480,
@@ -278,24 +296,28 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
               children: [
                 DropdownButtonFormField<String>(
                   initialValue: _type,
+                  isExpanded: true,
                   items: [
                     DropdownMenuItem(
                       value: 'ui',
                       child: Text(
                         AppLocalizations.of(context)!
                             .feedbackApplicationProblem,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     DropdownMenuItem(
                       value: 'content',
                       child: Text(
                         AppLocalizations.of(context)!.feedbackQuestionProblem,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     DropdownMenuItem(
                       value: 'idea',
                       child: Text(
                         AppLocalizations.of(context)!.feedbackSuggestion,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

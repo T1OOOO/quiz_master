@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
@@ -39,6 +40,20 @@ Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
       ),
     );
 
+class AtlasFeedbackScope extends InheritedWidget {
+  const AtlasFeedbackScope({
+    super.key,
+    required this.onFeedback,
+    required super.child,
+  });
+
+  final ValueChanged<bool> onFeedback;
+
+  @override
+  bool updateShouldNotify(AtlasFeedbackScope oldWidget) =>
+      oldWidget.onFeedback != onFeedback;
+}
+
 class AtlasHeader extends StatelessWidget {
   const AtlasHeader({
     super.key,
@@ -72,14 +87,23 @@ class AtlasHeader extends StatelessWidget {
     child: LayoutBuilder(
       builder: (context, box) {
         final paired = showAtlasSwitch || onAtlasSwitch != null;
+        final feedback = context
+            .dependOnInheritedWidgetOfExactType<AtlasFeedbackScope>()
+            ?.onFeedback;
         final scale = math.max(
           1.0,
           MediaQuery.textScalerOf(context).scale(14) / 14,
         );
+        final actions =
+            1 + (onBoundaryLegend == null ? 0 : 1) + (feedback == null ? 0 : 1);
         final compact =
             box.maxWidth <
-            (paired ? 64 + 226 * scale : 205 * scale) +
-                (onBoundaryLegend == null ? 0 : 48);
+            48 * (paired && feedback != null ? 3 : actions) +
+                (paired ? 130 * scale + 7 : 0) +
+                (showProjection ? 96 * scale + 7 : 0);
+        final iconsOnly = box.maxWidth < 210;
+        final modeWidth = compact ? 50.0 : 65.0;
+        final projectionWidth = compact ? 33.0 : 48.0;
         final animate = !MediaQuery.disableAnimationsOf(context);
         final routeMotion = animate && history
             ? ModalRoute.of(context)?.animation
@@ -92,7 +116,7 @@ class AtlasHeader extends StatelessWidget {
         const accent = Color(0xff754524);
         Widget action(String tooltip, IconData icon, VoidCallback? callback) =>
             SizedBox(
-              width: 48,
+              width: compact ? 37 : 48,
               height: 48,
               child: IconButton(
                 tooltip: tooltip,
@@ -208,7 +232,7 @@ class AtlasHeader extends StatelessWidget {
               onBack,
             ),
             if (paired)
-              if (compact)
+              if (iconsOnly)
                 action(
                   history ? world : chronology,
                   history ? Icons.public : Icons.history_edu_outlined,
@@ -221,19 +245,19 @@ class AtlasHeader extends StatelessWidget {
                       russian ? 'Мир' : 'World',
                       world,
                       !history,
-                      65,
+                      modeWidth,
                       onAtlasSwitch,
                     ),
                     option(
                       russian ? 'История' : 'History',
                       chronology,
                       history,
-                      65,
+                      modeWidth,
                       onAtlasSwitch,
                     ),
                   ],
                   history,
-                  65,
+                  modeWidth,
                   motion: routeMotion,
                 ),
             if (!paired && title.isNotEmpty && box.maxWidth >= 245 * scale)
@@ -248,7 +272,7 @@ class AtlasHeader extends StatelessWidget {
                 ),
               ),
             if (showProjection)
-              if (compact)
+              if (iconsOnly)
                 action(
                   globe ? flat : globeName,
                   globe ? Icons.map_outlined : Icons.public,
@@ -257,17 +281,29 @@ class AtlasHeader extends StatelessWidget {
               else
                 group(
                   [
-                    option('2D', flat, !globe, 48, onProjection),
-                    option('3D', globeName, globe, 48, onProjection),
+                    option('2D', flat, !globe, projectionWidth, onProjection),
+                    option(
+                      '3D',
+                      globeName,
+                      globe,
+                      projectionWidth,
+                      onProjection,
+                    ),
                   ],
                   globe,
-                  48,
+                  projectionWidth,
                 ),
             if (onBoundaryLegend != null)
               action(
                 russian ? 'Границы на карте' : 'Map boundaries',
                 Icons.info_outline,
                 onBoundaryLegend,
+              ),
+            if (feedback != null)
+              action(
+                AppLocalizations.of(context)!.feedbackSendFeedback,
+                Icons.support_agent,
+                () => feedback(history),
               ),
           ],
         );
