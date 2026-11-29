@@ -97,6 +97,8 @@ public final class MainActivity extends Activity {
 
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setUserAgentString(
+                web.getSettings().getUserAgentString() + " QuizipediaAndroidShell/1");
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
