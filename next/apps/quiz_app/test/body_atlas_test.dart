@@ -170,6 +170,86 @@ void main() {
     expect(find.byKey(const Key('body-sheet')), findsNothing);
   });
 
+  test('anatomical outlines and details remain aligned with selection', () {
+    final kidney = bodyStructureById['kidneys']!;
+    const hilum = Offset(135, 450);
+    expect(kidney.bounds.contains(hilum), isTrue);
+    expect(kidney.hitScore(hilum, 0), isNull);
+    expect(kidney.hitScore(hilum, 8), greaterThan(0));
+    expect(kidney.hitScore(kidney.anchor, 0), 0);
+    for (final id in bodySurfaceDetails.keys) {
+      final structure = bodyStructureById[id]!;
+      expect(
+        structure.bounds.overlaps(bodySurfaceDetails[id]!.getBounds()),
+        isTrue,
+      );
+    }
+  });
+
+  testWidgets('a pinch takes over an in-progress camera move', (tester) async {
+    await _mount(tester);
+    final scene = find.byKey(const Key('body-scene'));
+    final camera = tester
+        .widget<InteractiveViewer>(scene)
+        .transformationController!;
+    await tester.tap(find.byKey(const Key('body-zoom-in')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 40));
+    final before = camera.value.getMaxScaleOnAxis();
+    final center = tester.getRect(scene).center;
+    final left = await tester.startGesture(
+      center - const Offset(24, 0),
+      pointer: 21,
+    );
+    final right = await tester.startGesture(
+      center + const Offset(24, 0),
+      pointer: 22,
+    );
+    await left.moveBy(const Offset(-20, 0));
+    await right.moveBy(const Offset(20, 0));
+    await left.moveBy(const Offset(-16, 0));
+    await right.moveBy(const Offset(16, 0));
+    await tester.pump();
+    final duringPinch = camera.value.clone();
+    expect(duringPinch.getMaxScaleOnAxis(), greaterThan(before));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(camera.value.storage, orderedEquals(duringPinch.storage));
+    await left.up();
+    await right.up();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('zoom out keeps a selected organ above its card', (tester) async {
+    await _mount(tester);
+    final scene = find.byKey(const Key('body-scene'));
+    final ovaries = bodyStructureById['ovaries']!;
+    await tester.tapAt(_screen(tester, ovaries.anchor));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('body-sheet')), findsOneWidget);
+    tester.state<BodySceneState>(find.byType(BodyScene)).focusOn('ovaries');
+    await tester.pumpAndSettle();
+    final camera = tester
+        .widget<InteractiveViewer>(scene)
+        .transformationController!;
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const Key('body-zoom-out')));
+      await tester.pumpAndSettle();
+    }
+    expect(camera.value.getMaxScaleOnAxis(), 1);
+    final rect = tester.getRect(scene);
+    final anchor = MatrixUtils.transformPoint(
+      camera.value,
+      _screen(tester, ovaries.anchor) - rect.topLeft,
+    );
+    expect(anchor.dy, lessThan(rect.height * .58));
+    await tester.tap(find.byKey(const Key('body-fit')));
+    await tester.pumpAndSettle();
+    expect(camera.value.isIdentity(), isTrue);
+    expect(find.byKey(const Key('body-sheet')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('search focuses the camera on the result', (tester) async {
     await _mount(tester, locale: const Locale('ru'));
     await tester.tap(find.byKey(const Key('body-search-action')));

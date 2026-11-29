@@ -52,16 +52,15 @@ class BodyStructure {
   bool visibleIn(Set<BodyLayer> active) => layers.any(active.contains);
 
   /// A hit score, or `null` for a miss. [tolerance] is in scene units.
-  /// Fills score 0 when the point is inside or within the probe margin;
-  /// strokes score the distance outside their drawn width, so a tap on a
-  /// vessel beats the organ behind it while a tap merely near one does not.
+  /// Fills score 0 inside their outline and a positive score in the probe
+  /// margin. A vessel's visible stroke beats the fill behind it on a tie.
   double? hitScore(Offset point, double tolerance) {
     if (!bounds.inflate(tolerance).contains(point)) return null;
     final width = strokeWidth;
     if (width == null) {
-      return path.contains(point) ||
-              (tolerance > 0 && _nearPathEdge(point, tolerance))
-          ? 0
+      if (path.contains(point)) return 0;
+      return tolerance > 0 && _nearPathEdge(point, tolerance)
+          ? tolerance
           : null;
     }
     var nearest = double.infinity;
@@ -120,6 +119,27 @@ Path _blob(List<Offset> p) {
 Path _oval(Offset center, double rx, double ry) =>
     Path()
       ..addOval(Rect.fromCenter(center: center, width: rx * 2, height: ry * 2));
+
+Path _kidney(Offset center, {required int medialDirection}) {
+  final path = Path()..moveTo(center.dx + 4 * medialDirection, center.dy - 29);
+  void curve(double ax, double ay, double bx, double by, double cx, double cy) {
+    path.cubicTo(
+      center.dx + ax * medialDirection,
+      center.dy + ay,
+      center.dx + bx * medialDirection,
+      center.dy + by,
+      center.dx + cx * medialDirection,
+      center.dy + cy,
+    );
+  }
+
+  curve(-14, -33, -23, -14, -20, 5);
+  curve(-17, 27, -4, 34, 8, 27);
+  curve(19, 20, 19, 11, 10, 7);
+  curve(1, 2, 2, -5, 10, -9);
+  curve(19, -16, 16, -24, 4, -29);
+  return path..close();
+}
 
 Path _polyline(List<Offset> points) {
   final path = Path()..moveTo(points.first.dx, points.first.dy);
@@ -186,6 +206,60 @@ const _skeleton = {BodyLayer.skeleton};
 const _organs = {BodyLayer.organs};
 const _glands = {BodyLayer.organs, BodyLayer.endocrine};
 const _vessels = {BodyLayer.vascular};
+
+/// Contour lines in the anterior view, painted inside each structure.
+final bodySurfaceDetails = <String, Path>{
+  'brain': Path()
+    ..moveTo(200, 30)
+    ..cubicTo(192, 44, 203, 56, 199, 80)
+    ..moveTo(172, 51)
+    ..cubicTo(182, 43, 187, 55, 196, 54)
+    ..moveTo(171, 65)
+    ..cubicTo(185, 58, 182, 75, 197, 71)
+    ..moveTo(207, 45)
+    ..cubicTo(219, 39, 225, 49, 231, 51)
+    ..moveTo(205, 63)
+    ..cubicTo(217, 55, 223, 71, 232, 66),
+  'lungs': Path()
+    // The anatomical right lung is on the viewer's left.
+    ..moveTo(110, 240)
+    ..quadraticBezierTo(132, 248, 154, 242)
+    ..moveTo(111, 291)
+    ..quadraticBezierTo(143, 267, 174, 225)
+    ..moveTo(225, 224)
+    ..quadraticBezierTo(254, 277, 291, 293),
+  'heart': Path()
+    ..moveTo(223, 231)
+    ..cubicTo(214, 248, 219, 272, 247, 300)
+    ..moveTo(219, 251)
+    ..quadraticBezierTo(208, 257, 199, 266)
+    ..moveTo(225, 272)
+    ..quadraticBezierTo(237, 268, 246, 271),
+  'liver': Path()
+    ..moveTo(185, 338)
+    ..cubicTo(173, 350, 174, 378, 164, 401),
+  'stomach': Path()
+    ..moveTo(268, 346)
+    ..cubicTo(286, 361, 290, 394, 266, 407),
+  'small_intestine': Path()
+    ..moveTo(171, 467)
+    ..cubicTo(188, 452, 234, 458, 229, 473)
+    ..cubicTo(226, 491, 170, 474, 173, 492)
+    ..cubicTo(177, 508, 234, 489, 230, 508)
+    ..cubicTo(227, 525, 179, 503, 181, 520)
+    ..cubicTo(186, 536, 213, 521, 223, 530),
+  'trachea': Path()
+    ..moveTo(194, 162)
+    ..quadraticBezierTo(200, 165, 206, 162)
+    ..moveTo(194, 171)
+    ..quadraticBezierTo(200, 174, 206, 171)
+    ..moveTo(194, 180)
+    ..quadraticBezierTo(200, 183, 206, 180)
+    ..moveTo(194, 189)
+    ..quadraticBezierTo(200, 192, 206, 189)
+    ..moveTo(194, 198)
+    ..quadraticBezierTo(200, 201, 206, 198),
+};
 
 const boneColor = Color(0xFFEDE6D6);
 const endocrineColor = Color(0xFFF2A64D);
@@ -477,33 +551,26 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
     'lungs',
     _organs,
     [
-      _blob(const [
-        Offset(150, 172),
-        Offset(175, 178),
-        Offset(186, 210),
-        Offset(184, 260),
-        Offset(176, 310),
-        Offset(150, 330),
-        Offset(118, 320),
-        Offset(106, 280),
-        Offset(108, 225),
-        Offset(125, 185),
-      ]),
-      _blob(const [
-        Offset(250, 172),
-        Offset(225, 178),
-        Offset(216, 205),
-        Offset(222, 240),
-        Offset(238, 275),
-        Offset(236, 310),
-        Offset(255, 328),
-        Offset(284, 318),
-        Offset(294, 280),
-        Offset(292, 225),
-        Offset(275, 185),
-      ]),
+      Path()
+        ..moveTo(156, 172)
+        ..cubicTo(174, 166, 184, 187, 184, 208)
+        ..cubicTo(185, 228, 174, 237, 177, 249)
+        ..cubicTo(182, 271, 180, 303, 174, 320)
+        ..cubicTo(154, 308, 130, 315, 111, 327)
+        ..cubicTo(101, 302, 104, 262, 112, 228)
+        ..cubicTo(118, 200, 133, 179, 156, 172)
+        ..close(),
+      Path()
+        ..moveTo(246, 172)
+        ..cubicTo(264, 174, 282, 196, 289, 220)
+        ..cubicTo(299, 252, 301, 305, 287, 328)
+        ..cubicTo(270, 318, 253, 317, 236, 323)
+        ..cubicTo(231, 308, 239, 286, 246, 272)
+        ..cubicTo(248, 260, 230, 251, 223, 239)
+        ..cubicTo(212, 214, 219, 176, 246, 172)
+        ..close(),
     ],
-    color: const Color(0xFFA7C8DE),
+    color: const Color(0xFFD59A9B),
     depth: 1,
     anchor: const Offset(140, 250),
   ),
@@ -511,20 +578,17 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
     'heart',
     _organs,
     [
-      _blob(const [
-        Offset(210, 222),
-        Offset(228, 214),
-        Offset(246, 222),
-        Offset(254, 244),
-        Offset(246, 272),
-        Offset(228, 296),
-        Offset(206, 300),
-        Offset(190, 284),
-        Offset(186, 256),
-        Offset(194, 234),
-      ]),
+      Path()
+        ..moveTo(211, 226)
+        ..cubicTo(222, 212, 228, 215, 234, 224)
+        ..cubicTo(250, 220, 259, 234, 254, 250)
+        ..cubicTo(250, 266, 259, 286, 251, 303)
+        ..cubicTo(240, 303, 229, 295, 216, 289)
+        ..cubicTo(192, 283, 182, 269, 189, 251)
+        ..cubicTo(191, 237, 203, 232, 211, 226)
+        ..close(),
     ],
-    color: const Color(0xFFD9706E),
+    color: const Color(0xFFB45257),
     depth: 4,
     anchor: const Offset(236, 268),
   ),
@@ -555,7 +619,7 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
         Offset(102, 366),
       ]),
     ],
-    color: const Color(0xFFB3745A),
+    color: const Color(0xFFAE695A),
     depth: 3,
     anchor: const Offset(136, 366),
   ),
@@ -570,18 +634,16 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
     'stomach',
     _organs,
     [
-      _blob(const [
-        Offset(226, 342),
-        Offset(252, 336),
-        Offset(282, 350),
-        Offset(296, 378),
-        Offset(288, 406),
-        Offset(264, 420),
-        Offset(240, 414),
-        Offset(228, 396),
-        Offset(236, 374),
-        Offset(224, 358),
-      ]),
+      Path()
+        ..moveTo(228, 342)
+        ..cubicTo(239, 336, 245, 353, 253, 350)
+        ..cubicTo(255, 329, 274, 330, 285, 347)
+        ..cubicTo(300, 369, 297, 398, 276, 412)
+        ..cubicTo(256, 425, 235, 416, 220, 408)
+        ..cubicTo(211, 405, 211, 393, 221, 393)
+        ..cubicTo(232, 393, 244, 401, 249, 389)
+        ..cubicTo(255, 375, 237, 365, 234, 355)
+        ..close(),
     ],
     color: const Color(0xFFE8B98B),
     depth: 4,
@@ -590,7 +652,15 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
   _fill(
     'spleen',
     _organs,
-    [_oval(const Offset(302, 372), 13, 24)],
+    [
+      Path()
+        ..moveTo(307, 347)
+        ..cubicTo(322, 356, 315, 385, 301, 396)
+        ..cubicTo(294, 399, 287, 390, 290, 381)
+        ..cubicTo(299, 374, 290, 365, 296, 356)
+        ..cubicTo(300, 351, 303, 348, 307, 347)
+        ..close(),
+    ],
     color: const Color(0xFF9C5B7A),
     depth: 2,
   ),
@@ -619,10 +689,10 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
     'kidneys',
     _organs,
     [
-      _oval(const Offset(124, 450), 17, 29),
-      _oval(const Offset(276, 452), 17, 29),
+      _kidney(const Offset(124, 451), medialDirection: 1),
+      _kidney(const Offset(276, 445), medialDirection: -1),
     ],
-    color: const Color(0xFF8E6B9E),
+    color: const Color(0xFFAA6567),
     depth: 1,
     anchor: const Offset(120, 452),
   ),
@@ -716,8 +786,24 @@ final List<BodyStructure> bodyStructures = List.unmodifiable([
     'ovaries',
     _glands,
     [
-      _oval(const Offset(166, 552), 7, 10),
-      _oval(const Offset(234, 552), 7, 10),
+      _blob(const [
+        Offset(168, 542),
+        Offset(174, 549),
+        Offset(168, 562),
+        Offset(160, 565),
+        Offset(158, 558),
+        Offset(161, 548),
+      ]),
+      _blob(
+        _mirrorAll(const [
+          Offset(168, 542),
+          Offset(174, 549),
+          Offset(168, 562),
+          Offset(160, 565),
+          Offset(158, 558),
+          Offset(161, 548),
+        ]),
+      ),
     ],
     color: endocrineColor,
     depth: 6,

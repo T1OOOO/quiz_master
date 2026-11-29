@@ -73,6 +73,12 @@ class BodySceneState extends State<BodyScene>
   Size _view = Size.zero;
   late List<BodyStructure> _visible = visibleStructures(widget.layers);
   final _labelCache = <String, TextPainter>{};
+  final _cameraMoving = ValueNotifier(false);
+  late Listenable _labelUpdates = Listenable.merge([
+    widget.controller,
+    _cameraMoving,
+  ]);
+  Timer? _labelIdle;
 
   /// Structures of the active layers in paint order (skeleton behind organs,
   /// glands and vessels on top).
@@ -86,6 +92,7 @@ class BodySceneState extends State<BodyScene>
   @override
   void initState() {
     super.initState();
+    widget.controller.addListener(_updateMotion);
     _camera.addListener(() {
       if (_frames != null) widget.controller.value = _frames!.value;
     });
@@ -94,13 +101,30 @@ class BodySceneState extends State<BodyScene>
   @override
   void didUpdateWidget(covariant BodyScene oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_updateMotion);
+      widget.controller.addListener(_updateMotion);
+      _labelUpdates = Listenable.merge([widget.controller, _cameraMoving]);
+    }
     if (!setEquals(oldWidget.layers, widget.layers)) {
       _visible = visibleStructures(widget.layers);
     }
   }
 
+  void _updateMotion() {
+    _cameraMoving.value = true;
+    _labelIdle?.cancel();
+    _labelIdle = Timer(
+      const Duration(milliseconds: 130),
+      () => _cameraMoving.value = false,
+    );
+  }
+
   @override
   void dispose() {
+    widget.controller.removeListener(_updateMotion);
+    _labelIdle?.cancel();
+    _cameraMoving.dispose();
     _doubleTapTimer?.cancel();
     _camera.dispose();
     for (final painter in _labelCache.values) {
@@ -124,14 +148,13 @@ class BodySceneState extends State<BodyScene>
   );
   double get scale => widget.controller.value.getMaxScaleOnAxis();
 
-  /// Keep the viewport over the scene; gestures get the same limit from
-  /// `boundaryMargin: EdgeInsets.zero`.
+  /// Keep the available viewport over the scene, including the area above a card.
   Matrix4 _clamp(Matrix4 target) {
     final s = target.getMaxScaleOnAxis();
     final t = target.getTranslation();
     return target..setTranslationRaw(
       t.x.clamp(_view.width * (1 - s), 0.0),
-      t.y.clamp(_view.height * (1 - s), 0.0),
+      t.y.clamp(_view.height * (widget.visibleFraction - s), 0.0),
       0,
     );
   }
@@ -163,7 +186,7 @@ class BodySceneState extends State<BodyScene>
 
   void zoomBy(double factor, [Offset? focalPoint]) {
     final next = (scale * factor).clamp(minScale, maxScale).toDouble();
-    if (next == minScale) return fit();
+    if (next == minScale && widget.visibleFraction == 1) return fit();
     final center =
         focalPoint ??
         Offset(_view.width / 2, _view.height * widget.visibleFraction / 2);
@@ -280,34 +303,40 @@ class BodySceneState extends State<BodyScene>
       return Stack(
         fit: StackFit.expand,
         children: [
-          InteractiveViewer(
-            key: const Key('body-scene'),
-            transformationController: widget.controller,
-            minScale: minScale,
-            maxScale: maxScale,
-            boundaryMargin: EdgeInsets.zero,
-            child: SizedBox(
-              width: _view.width,
-              height: _view.height,
-              child: Semantics(
-                container: true,
-                label: widget.semanticsLabel,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: _onTapUp,
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      size: _view,
-                      painter: _BodyPainter(
-                        visible: _visible,
-                        selectedId: widget.selectedId,
-                        relatedIds: widget.relatedIds,
-                        colors: theme.colorScheme,
-                        fit: _fit,
-                        origin: _origin,
-                        names: widget.names,
-                        onSelect: widget.onSelect,
-                        textDirection: Directionality.of(context),
+          Listener(
+            onPointerDown: (_) => _camera.stop(),
+            child: InteractiveViewer(
+              key: const Key('body-scene'),
+              transformationController: widget.controller,
+              minScale: minScale,
+              maxScale: maxScale,
+              boundaryMargin: EdgeInsets.only(
+                bottom: _view.height * (1 - widget.visibleFraction),
+              ),
+              onInteractionStart: (_) => _camera.stop(),
+              child: SizedBox(
+                width: _view.width,
+                height: _view.height,
+                child: Semantics(
+                  container: true,
+                  label: widget.semanticsLabel,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: _onTapUp,
+                    child: RepaintBoundary(
+                      child: CustomPaint(
+                        size: _view,
+                        painter: _BodyPainter(
+                          visible: _visible,
+                          selectedId: widget.selectedId,
+                          relatedIds: widget.relatedIds,
+                          colors: theme.colorScheme,
+                          fit: _fit,
+                          origin: _origin,
+                          names: widget.names,
+                          onSelect: widget.onSelect,
+                          textDirection: Directionality.of(context),
+                        ),
                       ),
                     ),
                   ),
@@ -317,11 +346,13 @@ class BodySceneState extends State<BodyScene>
           ),
           Positioned.fill(
             child: IgnorePointer(
-              child: ValueListenableBuilder<Matrix4>(
-                valueListenable: widget.controller,
-                builder: (context, transform, _) => CustomPaint(
+              child: AnimatedBuilder(
+                animation: _labelUpdates,
+                builder: (context, _) => CustomPaint(
                   painter: _LabelPainter(
-                    transform: transform,
+                    transform: widget.controller.value,
+                    moving: _cameraMoving.value,
+                    visibleFraction: widget.visibleFraction,
                     visible: _visible,
                     selectedId: widget.selectedId,
                     relatedIds: widget.relatedIds,
@@ -425,7 +456,41 @@ class _BodyPainter extends CustomPainter {
             ..strokeJoin = StrokeJoin.round,
         );
       } else {
-        canvas.drawPath(s.path, Paint()..color = color);
+        final tissue =
+            s.layers.contains(BodyLayer.organs) ||
+            s.layers.contains(BodyLayer.endocrine);
+        final fill = Paint()..color = color;
+        if (tissue) {
+          fill.color = Colors.white;
+          fill.shader = LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(color, Colors.white, .24)!.withValues(alpha: color.a),
+              color,
+              Color.lerp(color, Colors.black, .26)!.withValues(alpha: color.a),
+            ],
+            stops: const [0, .48, 1],
+          ).createShader(s.bounds);
+        }
+        canvas.drawPath(s.path, fill);
+        if (bodySurfaceDetails[s.id] case final detail?) {
+          canvas.save();
+          canvas.clipPath(s.path);
+          canvas.drawPath(
+            detail,
+            Paint()
+              ..color = Color.lerp(
+                s.color,
+                Colors.black,
+                .6,
+              )!.withValues(alpha: color.a * .65)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2
+              ..strokeCap = StrokeCap.round,
+          );
+          canvas.restore();
+        }
         canvas.drawPath(s.path, edge);
         if (highlight != null) {
           canvas.drawPath(
@@ -475,6 +540,8 @@ class _BodyPainter extends CustomPainter {
 class _LabelPainter extends CustomPainter {
   const _LabelPainter({
     required this.transform,
+    required this.moving,
+    required this.visibleFraction,
     required this.visible,
     required this.selectedId,
     required this.relatedIds,
@@ -488,6 +555,8 @@ class _LabelPainter extends CustomPainter {
     required this.cache,
   });
   final Matrix4 transform;
+  final bool moving;
+  final double visibleFraction;
   final List<BodyStructure> visible;
   final String? selectedId;
   final Set<String> relatedIds;
@@ -509,15 +578,18 @@ class _LabelPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Labels near the edge must not spill over the chips or the side panel.
-    canvas.clipRect(Offset.zero & size);
-    final ordered = [...visible]
-      ..sort((a, b) {
-        final rank = _priority(b).compareTo(_priority(a));
-        return rank != 0 ? rank : b.area.compareTo(a.area);
-      });
+    final view = Offset.zero & Size(size.width, size.height * visibleFraction);
+    canvas.clipRect(view);
+    final ordered =
+        [
+          for (final structure in visible)
+            if (!moving || structure.id == selectedId) structure,
+        ]..sort((a, b) {
+          final rank = _priority(b).compareTo(_priority(a));
+          return rank != 0 ? rank : b.area.compareTo(a.area);
+        });
     // The zoom controls sit in the top-right corner; keep labels out of it.
     final placed = <Rect>[Rect.fromLTWH(size.width - 64, 0, 64, 168)];
-    final view = Offset.zero & size;
     final leader = Paint()
       ..color = colors.onSurfaceVariant
       ..strokeWidth = 1;
@@ -554,7 +626,7 @@ class _LabelPainter extends CustomPainter {
         )..layout(maxWidth: 150),
       );
       final w = painter.width + 12, h = painter.height + 6;
-      final right = at.dx >= size.width / 2;
+      final right = s.anchor.dx >= bodySceneSize.width / 2;
       var rect = Rect.fromLTWH(
         right ? at.dx + 14 : at.dx - 14 - w,
         at.dy - h / 2,
@@ -565,9 +637,14 @@ class _LabelPainter extends CustomPainter {
         rect = rect.translate(size.width - 2 - rect.right, 0);
       }
       if (rect.left < 2) rect = rect.translate(2 - rect.left, 0);
+      if (rect.top < 2 || rect.bottom > view.bottom - 2) continue;
       if (placed.any((other) => other.overlaps(rect.inflate(2)))) {
         if (!selected) continue;
         rect = rect.translate(0, h + 4);
+        if (rect.bottom > view.bottom - 2 ||
+            placed.any((other) => other.overlaps(rect.inflate(2)))) {
+          continue;
+        }
       }
       placed.add(rect);
       final attach = Offset(
@@ -595,6 +672,11 @@ class _LabelPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _LabelPainter old) =>
       old.transform != transform ||
+      old.moving != moving ||
+      old.visibleFraction != visibleFraction ||
+      old.textStyle != textStyle ||
+      old.textScaler != textScaler ||
+      old.textDirection != textDirection ||
       old.visible != visible ||
       old.selectedId != selectedId ||
       !setEquals(old.relatedIds, relatedIds) ||
@@ -1107,7 +1189,10 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
               key: const Key('body-fit'),
               tooltip: _t('Whole body', 'Всё тело'),
               constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-              onPressed: () => _sceneKey.currentState?.fit(),
+              onPressed: () {
+                if (visibleFraction < 1) _select(null);
+                _sceneKey.currentState?.fit();
+              },
               icon: const Icon(Icons.fit_screen_outlined),
             ),
           ],
