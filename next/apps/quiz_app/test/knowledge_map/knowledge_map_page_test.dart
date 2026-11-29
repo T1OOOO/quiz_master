@@ -332,25 +332,96 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
-  testWidgets('icon-only menu can start either country practice mode', (
+  testWidgets('atlas groups its tools and shows country data above them', (
     tester,
   ) async {
+    await tester.binding.setSurfaceSize(const Size(361, 682));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    late void Function(String?) select;
     await tester.pumpWidget(
       MaterialApp(
         home: KnowledgeMapPage.test(
           bundle: MapFixtureBundle(),
-          mapBuilder: (_, _) => const SizedBox.expand(),
+          mapBuilder: (_, callback) {
+            select = callback;
+            return const SizedBox.expand();
+          },
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Menu'), findsNothing);
-    await openMapSection(tester, 'Guess by outline');
-    expect(find.text('Which country is outlined?'), findsOneWidget);
-    await tester.tap(find.byTooltip('Exit practice'));
+    final toolbar = find.byKey(const ValueKey('atlas-bottom-tools'));
+    for (final name in [
+      'Map menu',
+      'Map layers',
+      'Browse places',
+      'Practice',
+    ]) {
+      expect(
+        find.descendant(of: toolbar, matching: find.byTooltip(name)),
+        findsOneWidget,
+      );
+    }
+    select('FR');
     await tester.pumpAndSettle();
-    await openMapSection(tester, 'Find a country');
-    expect(find.text('Find the country on the map'), findsOneWidget);
+    final preview = find.byKey(const ValueKey('atlas-country-preview'));
+    expect(
+      find.descendant(of: preview, matching: find.text('France')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('Capital: Paris')),
+      findsOneWidget,
+    );
+    expect(
+      tester.getRect(preview).bottom,
+      lessThan(tester.getRect(toolbar).top),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('practice lists distinct modes and docks beside a wide map', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(682, 361));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const map = ValueKey('practice-wide-map');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: MapFixtureBundle(),
+          mapBuilder: (_, _) => const SizedBox.expand(key: map),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Practice'));
+    await tester.pumpAndSettle();
+    final panel = find.byKey(const ValueKey('atlas-practice-panel'));
+    final fit = find.byTooltip('Whole map');
+    expect(fit.hitTestable(), findsOneWidget);
+    expect(tester.getRect(fit).right, lessThan(tester.getRect(panel).left));
+    expect(
+      tester.getRect(find.byKey(map)).right,
+      lessThanOrEqualTo(tester.getRect(panel).left),
+    );
+    await tester.tap(find.byTooltip('Practice mode'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find on the map'), findsOneWidget);
+    expect(find.text('Identify the outline'), findsOneWidget);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → name'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(OutlinedButton, 'France'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+    expect(find.text('1 correct'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsNothing);
+    expect(find.text('Question 2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(
@@ -741,14 +812,14 @@ void main() {
     select('FR');
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('country-bottom-panel')), findsNothing);
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('country-bottom-panel')), findsOneWidget);
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('country-bottom-panel')), findsNothing);
-    expect(find.text('Country details'), findsOneWidget);
-    await tester.tap(find.text('Country details'));
+    expect(find.byTooltip('Country details'), findsOneWidget);
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     expect(find.text('Capital: Paris'), findsOneWidget);
     await toggleMapData(tester);
@@ -789,7 +860,7 @@ void main() {
     final before = tester.getSize(find.byKey(const ValueKey('map-area')));
     select('FR');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     final after = tester.getSize(find.byKey(const ValueKey('map-area')));
     expect(
@@ -843,7 +914,7 @@ void main() {
     await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     final map = find.byKey(const ValueKey('map-area'));
     final height = tester.getSize(map).height;
@@ -926,7 +997,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Country details'));
+      await tester.tap(find.byTooltip('Country details'));
       await tester.pumpAndSettle();
       final panel = find.byKey(const ValueKey('country-bottom-panel'));
       final map = find.byKey(const ValueKey('map-area'));
@@ -952,6 +1023,8 @@ void main() {
   testWidgets('practice checks a map selection and can be exited', (
     tester,
   ) async {
+    await tester.binding.setSurfaceSize(const Size(361, 682));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     late void Function(String?) select;
     await tester.pumpWidget(
       MaterialApp(
@@ -965,11 +1038,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await openMapSection(tester, 'Practice');
+    await tester.tap(find.byTooltip('Practice'));
     await tester.pumpAndSettle();
     expect(
       tester.getRect(find.byKey(const ValueKey('practice-map'))).bottom,
-      lessThanOrEqualTo(tester.getRect(find.byType(DropdownButton<int>)).top),
+      lessThanOrEqualTo(tester.getRect(find.byTooltip('Practice mode')).top),
     );
     expect(find.text('Find the country on the map'), findsOneWidget);
     for (var i = 1; i <= 5; i++) {
@@ -986,9 +1059,11 @@ void main() {
     select('FR');
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
-    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Map → name').last);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → name'),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Which country is outlined?'), findsOneWidget);
     await tester.tap(find.widgetWithText(OutlinedButton, 'France'));
@@ -1013,18 +1088,22 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await openMapSection(tester, 'Practice');
+    await tester.tap(find.byTooltip('Practice'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Flag → map').last);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Flag → map'),
+    );
     await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
-    await tester.tap(find.byType(DropdownButton<int>));
+    await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Map → flag').last);
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → flag'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byType(OutlinedButton).last);
     await tester.pumpAndSettle();
@@ -1222,7 +1301,7 @@ void main() {
     await tester.tap(find.text('Show on map'));
     await tester.pumpAndSettle();
     expect(tester.testTextInput.isVisible, isFalse);
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Capital: Paris'), findsOneWidget);
     expect(find.textContaining('Area: ≈ 550 thousand'), findsOneWidget);
@@ -1243,8 +1322,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Show on map'));
     await tester.pumpAndSettle();
-    expect(find.text('Country details'), findsOneWidget);
-    await tester.tap(find.text('Country details'));
+    expect(find.byTooltip('Country details'), findsOneWidget);
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     expect(find.text('Monaco'), findsOneWidget);
     expect(tester.testTextInput.isVisible, isFalse);
@@ -1346,7 +1425,7 @@ void main() {
     await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     hover('FR', const Offset(790, 590));
     await tester.pump();
@@ -1443,7 +1522,7 @@ void main() {
     expect(find.byTooltip('Map menu'), findsOneWidget);
     select('FR');
     await tester.pump();
-    await tester.tap(find.text('Country details'));
+    await tester.tap(find.byTooltip('Country details'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('country-bottom-panel')), findsOneWidget);
     expect(
@@ -1515,7 +1594,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Show on map'));
       await tester.pumpAndSettle();
-      expect(find.text('Country details'), findsOneWidget);
+      expect(find.byTooltip('Country details'), findsOneWidget);
       expect(find.widgetWithText(ListTile, 'France'), findsNothing);
     },
   );
@@ -1548,7 +1627,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ListTile, 'France'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Country details'));
+      await tester.tap(find.byTooltip('Country details'));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Source'));
       expect(find.text('Source').hitTestable(), findsOneWidget);
@@ -1677,7 +1756,7 @@ void main() {
       await tester.pumpAndSettle();
       select('FR');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Country details'));
+      await tester.tap(find.byTooltip('Country details'));
       await tester.pumpAndSettle();
       final material = tester.widget<Material>(
         find
@@ -1702,7 +1781,7 @@ void main() {
       final second = current();
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Country details'));
+      await tester.tap(find.byTooltip('Country details'));
       await tester.pumpAndSettle();
       expect(current(), isNot(second));
       final reopened = current();
@@ -1758,7 +1837,7 @@ void main() {
     await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('О стране'));
+    await tester.tap(find.byTooltip('О стране'));
     await tester.pumpAndSettle();
     expect(find.text('Столица: Париж'), findsOneWidget);
     expect(find.text('Языки: французский, Unknown language'), findsOneWidget);

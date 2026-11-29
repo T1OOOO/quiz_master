@@ -22,15 +22,22 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  test(
-    'map preview has a standalone route outside the global navigation shell',
-    () {
-      final router = createRouter(initialLocation: '/atlas/map-preview');
-      addTearDown(router.dispose);
-      expect(
-        router.configuration.routes.whereType<GoRoute>().map((r) => r.path),
-        containsAll(['/atlas/map-preview', '/atlas/history-map']),
-      );
-    },
-  );
+  test('atlas routes use their own shell outside the global navigation', () {
+    final router = createRouter(initialLocation: '/atlas/map-preview');
+    addTearDown(router.dispose);
+    final shells = router.configuration.routes.whereType<ShellRoute>();
+    Iterable<String> paths(ShellRoute shell) =>
+        shell.routes.whereType<GoRoute>().map((route) => route.path);
+    final atlas = shells.singleWhere(
+      (shell) => paths(shell).contains('/atlas/map-preview'),
+    );
+    final main = shells.singleWhere(
+      (shell) => paths(shell).contains('/quizipedia'),
+    );
+    expect(atlas, isNot(same(main)));
+    expect(
+      paths(atlas),
+      unorderedEquals(['/atlas/map-preview', '/atlas/history-map']),
+    );
+  });
 }

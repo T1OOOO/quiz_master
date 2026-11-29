@@ -3,6 +3,17 @@ import 'package:quiz_app/knowledge_map/map_state.dart';
 import 'package:quiz_app/knowledge_map/practice_hints.dart';
 
 void main() {
+  test(
+    'outline questions zoom in on small countries and keep the zoom bounded',
+    () {
+      expect(practiceOutlineZoom(551695), closeTo(3, 0.15));
+      expect(practiceOutlineZoom(30), greaterThan(9));
+      expect(practiceOutlineZoom(0.44), 10.5);
+      expect(practiceOutlineZoom(0), 3);
+      expect(practiceOutlineZoom(null), 3);
+    },
+  );
+
   test('hints progressively exclude other known regions without excluding the answer', () {
     const countries = [
       MapCountry(
