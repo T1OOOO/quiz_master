@@ -509,10 +509,13 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         final scene = _getScene(size);
         String? polityAt(Offset point) {
           if ((point - scene.center).distance > scene.radius) return null;
-          return scene.polities.reversed
-              .where((polity) => polity.$2.contains(point))
-              .firstOrNull
-              ?.$1;
+          String? overlay;
+          for (final (name, path, _) in scene.polities.reversed) {
+            if (!path.contains(point)) continue;
+            if (!name.startsWith('(')) return name;
+            overlay ??= name;
+          }
+          return overlay;
         }
 
         Offset? screenPoint(double longitude, double latitude) {

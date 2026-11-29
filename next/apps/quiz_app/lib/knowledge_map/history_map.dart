@@ -108,7 +108,7 @@ class _HistoryMapState extends State<HistoryMap> {
   bool layersOpen = false;
   bool showEventMarkers = false;
   bool showRelief = false;
-  bool showPolityNames = false;
+  bool showPolityNames = true;
   bool showPolityFlags = true;
   Map? reading;
   List<Map>? nearbyRows;
@@ -143,15 +143,17 @@ class _HistoryMapState extends State<HistoryMap> {
     applyPeriod(choice);
   }
 
-  void applyPeriod(PeriodChoice choice) => setState(() {
-    year = choice.$1;
-    periodLength = choice.$2;
-    customRange = choice.$3;
-    resetReader();
-    selectedEvent = null;
-    selected = null;
-    hovered = null;
-  });
+  void applyPeriod(PeriodChoice choice) {
+    setState(() {
+      year = choice.$1;
+      periodLength = choice.$2;
+      customRange = choice.$3;
+      resetReader();
+      selectedEvent = null;
+      hovered = null;
+    });
+    unawaited(refreshPolityFilter());
+  }
 
   late bool globe = widget.initialGlobe;
   Map? selectedEvent;
@@ -161,6 +163,7 @@ class _HistoryMapState extends State<HistoryMap> {
   late String? country = widget.initialCountry;
   late List<MapCountry> countryNames = widget.countries;
   _Polity? selected, hovered;
+  Set<Map>? selectedPolityEvents;
   final transform = TransformationController();
   final packs = <int, Future<List<_Polity>>>{};
   ui.Image? relief;
@@ -170,8 +173,76 @@ class _HistoryMapState extends State<HistoryMap> {
   String polityName(String id) =>
       widget.russian ? (polityNames[id] as String? ?? id) : id;
   String get regionName {
+    if (selected case final polity?) return polityName(polity.name);
     final r = countryNames.where((c) => c.id == country).firstOrNull;
     return r == null ? t('Все страны', 'All countries') : name(r);
+  }
+
+  String? countryCodeOf(_Polity polity) {
+    final flagCode = historicalFlagCode(polity.name, year)?.toUpperCase();
+    return countryNames
+        .where((c) => c.nameEn == polity.name || c.id == flagCode)
+        .firstOrNull
+        ?.id;
+  }
+
+  Offset? regionInsidePolity(Map event, _Polity polity) =>
+      (event['countries'] as List)
+          .map((id) => regionAnchors[id])
+          .whereType<Offset>()
+          .where(polity.contains)
+          .firstOrNull;
+
+  void selectPolity(_Polity? polity, List<Map> events) {
+    if (selected == polity && country == null) return;
+    setState(() {
+      updatePolityFilter(polity, events);
+      hovered = null;
+      country = null;
+      resetReader();
+      selectedEvent = null;
+    });
+  }
+
+  void updatePolityFilter(_Polity? polity, List<Map> events) {
+    final countryCode = polity == null ? null : countryCodeOf(polity);
+    selected = polity;
+    selectedPolityEvents = polity == null
+        ? null
+        : events.where((event) {
+            if (countryCode != null &&
+                (event['countries'] as List).contains(countryCode)) {
+              return true;
+            }
+            final xy = event['location'];
+            if (xy is List) {
+              return polity.contains(
+                Offset((xy[0] as num).toDouble(), (xy[1] as num).toDouble()),
+              );
+            }
+            return regionInsidePolity(event, polity) != null;
+          }).toSet();
+  }
+
+  Future<void> refreshPolityFilter() async {
+    final previous = selected;
+    if (previous == null) return;
+    final targetYear = year;
+    try {
+      final pack = await _load(historyCentury(targetYear));
+      final (_, events) = await base;
+      if (!mounted || year != targetYear || selected != previous) return;
+      bool activeInYear(_Polity p) =>
+          p.start <= targetYear && p.end >= targetYear;
+      final active = pack.contains(previous) && activeInYear(previous)
+          ? previous
+          : pack.reversed
+                .where((p) => p.name == previous.name && activeInYear(p))
+                .firstOrNull;
+      setState(() => updatePolityFilter(active, events));
+    } catch (_) {
+      // The map's FutureBuilder displays a boundary loading error.
+    }
   }
 
   @override
@@ -297,11 +368,11 @@ class _HistoryMapState extends State<HistoryMap> {
     if (v == year && selectedEvent == null) return;
     setState(() {
       year = v;
-      selected = null;
       hovered = null;
       resetReader();
       selectedEvent = null;
     });
+    unawaited(refreshPolityFilter());
   }
 
   HistoryEventPin? lastFlatFocus;
@@ -380,7 +451,7 @@ class _HistoryMapState extends State<HistoryMap> {
                 children: [
                   ListTile(
                     title: Text(t('Все страны', 'All countries')),
-                    selected: country == null,
+                    selected: country == null && selected == null,
                     onTap: () => Navigator.pop(context, ''),
                   ),
                   for (final c in choices.where(
@@ -401,6 +472,8 @@ class _HistoryMapState extends State<HistoryMap> {
     if (mounted && choice != null) {
       setState(() {
         country = choice.isEmpty ? null : choice;
+        selected = hovered = null;
+        selectedPolityEvents = null;
         resetReader();
         selectedEvent = null;
       });
@@ -453,7 +526,7 @@ class _HistoryMapState extends State<HistoryMap> {
   }
 
   void switchToWorld() => widget.onWorld?.call((
-    country: country,
+    country: selected == null ? country : countryCodeOf(selected!),
     globe: globe,
     camera: globe ? globeCamera : flatCamera(),
   ));
@@ -475,17 +548,19 @@ class _HistoryMapState extends State<HistoryMap> {
       .map(name)
       .join(', ');
 
-  void focusEvent(Map event, bool jump) => setState(() {
-    showEventMarkers = true;
-    if (jump) {
-      year = event['start'];
-      selected = null;
-      nearbyRows = null;
-    }
-    selectedEvent = event;
-    reading = event;
-    readerOpen = false;
-  });
+  void focusEvent(Map event, bool jump) {
+    setState(() {
+      showEventMarkers = true;
+      if (jump) {
+        year = event['start'];
+        nearbyRows = null;
+      }
+      selectedEvent = event;
+      reading = event;
+      readerOpen = false;
+    });
+    if (jump) unawaited(refreshPolityFilter());
+  }
 
   void toggleReader() {
     if (readerOpen) {
@@ -646,17 +721,19 @@ class _HistoryMapState extends State<HistoryMap> {
                 (event) => historyEventMatchesCategory(event, eventCategory),
               )
               .toList();
+          final calendarEvents = [
+            for (final event in categoryEvents)
+              if ((selectedPolityEvents?.contains(event) ?? true) &&
+                  (country == null ||
+                      (event['countries'] as List).contains(country)))
+                event,
+          ];
           final rows = historyEventsFor(
-            categoryEvents,
+            calendarEvents,
             period.$1,
             period.$2,
-            country,
+            null,
           );
-          final calendarEvents = country == null
-              ? categoryEvents
-              : categoryEvents
-                    .where((r) => (r['countries'] as List).contains(country))
-                    .toList();
           final lang = widget.russian ? 'ru' : 'en';
           final topControlsHeight = selected == null ? 60.0 : 108.0;
           HistoryEventPin pinFor(Map row, Offset point) => (
@@ -675,7 +752,10 @@ class _HistoryMapState extends State<HistoryMap> {
             final region = country ?? r['countries'].first as String;
             final point = xy is List
                 ? Offset((xy[0] as num).toDouble(), (xy[1] as num).toDouble())
-                : regionAnchors[region];
+                : (selected == null
+                          ? null
+                          : regionInsidePolity(r, selected!)) ??
+                      regionAnchors[region];
             if (point == null) continue;
             final pin = pinFor(r, point);
             pinRecords[pin] = r;
@@ -730,12 +810,17 @@ class _HistoryMapState extends State<HistoryMap> {
                           flag: null,
                         ),
                 ];
-                final highlighted = showPolityNames && visible.contains(hovered)
-                    ? hovered
-                    : selected;
+                final active = visible.reversed
+                    .where((p) => p.name == selected?.name)
+                    .firstOrNull;
+                final highlighted =
+                    active ??
+                    (showPolityNames && visible.contains(hovered)
+                        ? hovered
+                        : null);
                 final flag =
                     highlighted == null ||
-                        (!showPolityFlags && highlighted != selected)
+                        (!showPolityFlags && highlighted != active)
                     ? null
                     : historicalFlagCode(highlighted.name, year);
                 return Stack(
@@ -759,16 +844,17 @@ class _HistoryMapState extends State<HistoryMap> {
                           relief: showRelief ? relief : null,
                           onEventTap: (pin) => openPins([pin]),
                           onGroupTap: openPins,
-                          selectedName: selected?.name,
+                          selectedName: active?.name,
                           onHover: (id) => hoverPolity(
                             visible.reversed
                                 .where((polity) => polity.name == id)
                                 .firstOrNull,
                           ),
-                          onSelect: (name) => setState(
-                            () => selected = visible
+                          onSelect: (name) => selectPolity(
+                            visible.reversed
                                 .where((p) => p.name == name)
                                 .firstOrNull,
+                            events,
                           ),
                         ),
                       )
@@ -820,9 +906,13 @@ class _HistoryMapState extends State<HistoryMap> {
                             revealFlatPin(focus, box.biggest, offset, s);
                             _Polity? polityAt(Offset position) {
                               final point = (position - offset) / s;
-                              return visible.reversed
-                                  .where((p) => p.path.contains(point))
-                                  .firstOrNull;
+                              _Polity? overlay;
+                              for (final polity in visible.reversed) {
+                                if (!polity.path.contains(point)) continue;
+                                if (!polity.name.startsWith('(')) return polity;
+                                overlay ??= polity;
+                              }
+                              return overlay;
                             }
 
                             return Stack(
@@ -840,10 +930,9 @@ class _HistoryMapState extends State<HistoryMap> {
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
                                       excludeFromSemantics: true,
-                                      onTapUp: (tap) => setState(
-                                        () => selected = polityAt(
-                                          tap.localPosition,
-                                        ),
+                                      onTapUp: (tap) => selectPolity(
+                                        polityAt(tap.localPosition),
+                                        events,
                                       ),
                                       child: Stack(
                                         fit: StackFit.expand,
@@ -852,7 +941,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                             painter: _Painter(
                                               land,
                                               visible,
-                                              selected,
+                                              active,
                                               offset,
                                               s,
                                               transform,
@@ -966,9 +1055,8 @@ class _HistoryMapState extends State<HistoryMap> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            onDeleted: highlighted == selected
-                                ? () =>
-                                      setState(() => selected = hovered = null)
+                            onDeleted: highlighted == active
+                                ? () => selectPolity(null, events)
                                 : null,
                           ),
                         ),
@@ -1121,6 +1209,8 @@ class _Polity {
   final int start, end;
   final List polygons;
   late final path = _shape(polygons);
+  bool contains(Offset point) =>
+      path.contains(Offset(180 + point.dx, 90 - point.dy));
   late final labelArea = path.getBounds().width * path.getBounds().height;
   late final labelAnchor = countryLabelAnchor({
     'geometry': {'type': 'MultiPolygon', 'coordinates': polygons},
