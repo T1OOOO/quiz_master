@@ -24,26 +24,44 @@
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Quiz Master">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Квизипедия">
+  <meta name="theme-color" content="#13251d">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=quizipedia">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png?v=quizipedia"/>
 
-  <title>Quiz Master</title>
+  <title>Квизипедия</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="startup.css">
 </head>
 <body>
   <div id="app-startup" role="status" aria-live="polite">
-    <div class="startup-mark" aria-hidden="true">Q</div>
-    <h1>Quiz Master</h1>
-    <a id="startup-home-atlas" href="#/atlas/map-preview" hidden>Открыть атлас мира</a>
-    <p id="startup-message">Загружаем квизы и учебные материалы…</p>
-    <div class="startup-spinner" aria-hidden="true"></div>
+    <div class="startup-panel">
+      <img class="startup-cover" src="icons/quizipedia-cover.webp" alt="" width="900" height="600">
+      <div class="startup-copy">
+        <div class="startup-brand">
+          <img src="icons/Icon-192.png?v=quizipedia" alt="" width="42" height="42">
+          <h1>Квизипедия</h1>
+        </div>
+        <p id="startup-message">Загружаем квизы и учебные материалы…</p>
+        <div class="startup-progress" aria-hidden="true"></div>
+        <a id="startup-home-atlas" href="#/atlas/map-preview" hidden>Открыть атлас мира <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
     <button id="startup-retry" hidden>Повторить загрузку</button>
     <noscript>Для работы приложения включите JavaScript в браузере.</noscript>
   </div>
+  <template id="atlas-startup-template">
+    <div class="atlas-start-status">
+      <img src="icons/Icon-192.png?v=quizipedia" alt="" width="34" height="34">
+      <div>
+        <strong>Квизипедия</strong>
+        <span>Загружаем карту…</span>
+        <div class="startup-progress"></div>
+      </div>
+    </div>
+  </template>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

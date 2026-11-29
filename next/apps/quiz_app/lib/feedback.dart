@@ -286,44 +286,113 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final labels = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final surface = dark ? const Color(0xff202b25) : const Color(0xfffcf8ef);
+    final ink = dark ? const Color(0xffe2efe5) : const Color(0xff233b31);
+    final accent = dark ? const Color(0xffb4d4bd) : const Color(0xff315644);
+    final field = dark ? const Color(0xff2b3a31) : const Color(0xfff1eee3);
+    final border = dark ? const Color(0xff53665a) : const Color(0xffd7d9ca);
+    final colors = theme.colorScheme.copyWith(
+      primary: accent,
+      onPrimary: dark ? const Color(0xff173323) : Colors.white,
+      surface: surface,
+      onSurface: ink,
+      onSurfaceVariant: ink,
+    );
+    final categories = {
+      'ui': labels.feedbackApplicationProblem,
+      'content': labels.feedbackQuestionProblem,
+      'idea': labels.feedbackSuggestion,
+    };
     final comment = _comment.text.trim();
+
     return PopScope(
       canPop: !_sending,
-      child: AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-        title: Text(AppLocalizations.of(context)!.feedbackFeedback),
-        content: SizedBox(
-          width: 480,
-          child: SingleChildScrollView(
+      child: Theme(
+        data: theme.copyWith(
+          colorScheme: colors,
+          inputDecorationTheme: InputDecorationThemeData(
+            filled: true,
+            fillColor: field,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: BorderSide(color: border),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: BorderSide(color: border),
+            ),
+          ),
+        ),
+        child: AlertDialog(
+          backgroundColor: surface,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: border),
+          ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
+          titlePadding: const EdgeInsets.fromLTRB(18, 14, 8, 8),
+          contentPadding: const EdgeInsets.fromLTRB(18, 4, 18, 10),
+          actionsPadding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
+          scrollable: true,
+          title: Row(
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: field,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Icon(Icons.chat_bubble_outline_rounded, color: accent),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  labels.feedbackFeedback,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: ink,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: labels.feedbackClose,
+                onPressed: _sending
+                    ? null
+                    : () => Navigator.of(context).pop(false),
+                icon: const Icon(Icons.close_rounded),
+              ),
+            ],
+          ),
+          content: SizedBox(
+            width: 412,
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 DropdownButtonFormField<String>(
                   initialValue: _type,
                   isExpanded: true,
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.label_outline_rounded),
+                  ),
                   items: [
-                    DropdownMenuItem(
-                      value: 'ui',
-                      child: Text(
-                        AppLocalizations.of(context)!
-                            .feedbackApplicationProblem,
-                        overflow: TextOverflow.ellipsis,
+                    for (final category in categories.entries)
+                      DropdownMenuItem(
+                        value: category.key,
+                        child: Text(
+                          category.value,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
-                    DropdownMenuItem(
-                      value: 'content',
-                      child: Text(
-                        AppLocalizations.of(context)!.feedbackQuestionProblem,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    DropdownMenuItem(
-                      value: 'idea',
-                      child: Text(
-                        AppLocalizations.of(context)!.feedbackSuggestion,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
                   ],
                   onChanged: _sending
                       ? null
@@ -332,6 +401,7 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
                           _changed();
                         },
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: _comment,
                   enabled: !_sending,
@@ -340,11 +410,12 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
                   maxLines: 6,
                   onChanged: (_) => _changed(),
                   decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context)!.feedbackComment,
+                    alignLabelWithHint: true,
+                    labelText: labels.feedbackComment,
                   ),
                 ),
                 CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 2),
                   value: _attach,
                   onChanged: _sending || widget.screenshot == null
                       ? null
@@ -352,44 +423,55 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
                           _attach = value ?? false;
                           _changed();
                         },
-                  title: Text(
-                    AppLocalizations.of(context)!.feedbackAttachScreenshot,
-                  ),
+                  secondary: const Icon(Icons.photo_outlined, size: 20),
+                  title: Text(labels.feedbackAttachScreenshot),
                 ),
                 if (widget.screenshot == null)
                   Text(
-                    AppLocalizations.of(context)!
-                        .feedbackScreenshotUnavailableYouCanSendAComment,
+                    labels.feedbackScreenshotUnavailableYouCanSendAComment,
+                    style: theme.textTheme.bodySmall?.copyWith(color: ink),
                   ),
                 if (_failed)
-                  Text(
-                    AppLocalizations.of(context)!
-                        .feedbackCouldNotSendYourTextIsSavedPleaseRetry,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      labels.feedbackCouldNotSendYourTextIsSavedPleaseRetry,
+                      style: TextStyle(color: colors.error),
                     ),
                   ),
               ],
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: _sending ? null : () => Navigator.of(context).pop(false),
-            child: Text(AppLocalizations.of(context)!.feedbackCancel),
-          ),
-          FilledButton(
-            onPressed:
-                _sending || comment.isEmpty || comment.runes.length > 5000
-                ? null
-                : _send,
-            child: Text(
-              _sending
-                  ? (AppLocalizations.of(context)!.feedbackSending)
-                  : (AppLocalizations.of(context)!.feedbackSend),
+          actions: [
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed:
+                    _sending || comment.isEmpty || comment.runes.length > 5000
+                    ? null
+                    : _send,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (_sending)
+                      const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else
+                      const Icon(Icons.arrow_upward_rounded, size: 19),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        _sending ? labels.feedbackSending : labels.feedbackSend,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

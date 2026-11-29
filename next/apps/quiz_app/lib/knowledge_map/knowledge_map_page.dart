@@ -331,6 +331,13 @@ class KnowledgeMapPage extends StatefulWidget {
 }
 
 class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
+  // Keep these labels inside their outlines and clear of their neighbors
+  // at the regional overview scale.
+  static const _regionalLabelAnchors = {
+    'KE': (36.90, 0.54),
+    'SS': (31.45, 5.01),
+  };
+
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
   static const countryIconOffset = [0, -2 * compactCountryFlagCenterY];
   static const countryIconScale = [
@@ -672,11 +679,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       waterways = jsonDecode(texts[1]) as Map<String, dynamic>;
       countryLabels = jsonDecode(texts[2]) as Map<String, dynamic>;
       _overviewOutlines = countries!['features'] as List;
-      _countryCenters = visibleCountryLabelAnchors(
-        countryLabels!['features'] as List,
-        _overviewOutlines,
-        const GeoViewport(west: -180, east: 180, south: -85, north: 85),
-      );
+      _countryCenters = {
+        ...visibleCountryLabelAnchors(
+          countryLabels!['features'] as List,
+          _overviewOutlines,
+          const GeoViewport(west: -180, east: 180, south: -85, north: 85),
+        ),
+        ..._regionalLabelAnchors,
+      };
       final facts =
           (jsonDecode(texts[3]) as Map<String, dynamic>)['countries'] as List;
       final byId = {for (final f in facts) f['id']: f};
@@ -5163,11 +5173,60 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 fit: BoxFit.cover,
                                 excludeFromSemantics: true,
                               ),
-                              Center(
-                                child: CircularProgressIndicator(
-                                  semanticsLabel: tr(
-                                    'Loading the map',
-                                    'Загружается карта',
+                              PositionedDirectional(
+                                start: 12,
+                                bottom: 12,
+                                child: Material(
+                                  color: const Color(0xff192b21),
+                                  borderRadius: BorderRadius.circular(15),
+                                  elevation: 3,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.public_rounded,
+                                          color: Color(0xffe4cb88),
+                                          size: 22,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        SizedBox(
+                                          width: 124,
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                tr(
+                                                  'Loading the map…',
+                                                  'Загружаем карту…',
+                                                ),
+                                                style: const TextStyle(
+                                                  color: Color(0xfffff6e5),
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 5),
+                                              LinearProgressIndicator(
+                                                color: const Color(0xffe4cb88),
+                                                backgroundColor: const Color(
+                                                  0xff516050,
+                                                ),
+                                                minHeight: 3,
+                                                value:
+                                                    MediaQuery.disableAnimationsOf(
+                                                      context,
+                                                    )
+                                                    ? .35
+                                                    : null,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
