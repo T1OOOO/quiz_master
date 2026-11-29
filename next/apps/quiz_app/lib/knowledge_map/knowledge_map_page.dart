@@ -344,8 +344,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     'XK': (21.16, 42.77),
     'MK': (22.60, 41.60),
     'TJ': (70.30, 38.58),
-    'CG': (16.10, 2.40),
-    'GQ': (10.20, 2.24),
+    'CG': (16.30, 2.40),
+    'GQ': (10.27, 2.16),
   };
 
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
@@ -3331,6 +3331,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 ...labelOverrides,
                 ?selectedId: ?selectedCenter,
               },
+              preferred: _regionalLabelAnchors,
               recenter: recenter,
               selectedId: selectedId,
               safeViewport: GeoViewport(

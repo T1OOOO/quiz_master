@@ -32,17 +32,24 @@ void main() {
       };
       const small = GeoViewport(west: 0.5, east: 10.5, south: 0, north: 10);
       const large = GeoViewport(west: 4, east: 14, south: 0, north: 10);
-      Map<String, (double, double)> labelsIn(GeoViewport next) =>
-          visibleCountryLabelAnchors(
-            [label],
-            [outline],
-            next,
-            previous: const {'FR': (5, 5)},
-            safeViewport: next,
-            recenter: next.changedSubstantiallySince(view),
-          );
+      Map<String, (double, double)> labelsIn(
+        GeoViewport next, {
+        Map<String, (double, double)> preferred = const {},
+      }) => visibleCountryLabelAnchors(
+        [label],
+        [outline],
+        next,
+        previous: const {'FR': (5, 5)},
+        preferred: preferred,
+        safeViewport: next,
+        recenter: next.changedSubstantiallySince(view),
+      );
       expect(labelsIn(small)['FR'], (5.0, 5.0));
       expect(labelsIn(large)['FR'], (8.0, 5.0));
+      const preferred = {'FR': (5.0, 5.0)};
+      expect(labelsIn(large, preferred: preferred)['FR'], (5.0, 5.0));
+      const shifted = GeoViewport(west: 6, east: 16, south: 0, north: 10);
+      expect(labelsIn(shifted, preferred: preferred)['FR'], (9.0, 5.0));
     },
   );
 
