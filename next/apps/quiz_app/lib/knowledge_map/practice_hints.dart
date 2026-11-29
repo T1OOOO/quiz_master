@@ -2,6 +2,13 @@ import 'dart:math' as math;
 
 import 'map_state.dart';
 
+double practiceOutlineZoom(num? areaKm2) {
+  if (areaKm2 == null || !areaKm2.isFinite || areaKm2 <= 0) return 3;
+  // Zoom scales linear dimensions, while the country catalogue gives areas.
+  final zoom = 3 + math.log(600000 / areaKm2) / (2 * math.ln2);
+  return zoom.clamp(3, 10.5).toDouble();
+}
+
 /// Country label coordinates are used only to rule out other countries.
 Set<String> practiceHintExcluded(
   List<MapCountry> countries,

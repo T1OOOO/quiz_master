@@ -362,7 +362,8 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
                   child: Text(
                     widget.title ??
                         (widget.russian ? 'Слои карты' : 'Map layers'),
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 ?widget.actions,
@@ -401,8 +402,9 @@ Widget atlasLayerSwitch(
   ValueChanged<bool> onChanged,
 ) => SwitchListTile.adaptive(
   dense: true,
+  visualDensity: VisualDensity.compact,
   contentPadding: EdgeInsets.zero,
-  secondary: Icon(icon, size: 20),
+  secondary: Icon(icon, size: 18),
   title: Text(label),
   value: value,
   onChanged: onChanged,
@@ -433,7 +435,8 @@ class AtlasCameraControls extends StatelessWidget {
   static Rect bounds(Size viewport, {required bool search}) {
     final length = 44.0 * (search ? 4 : 3);
     final horizontal =
-        viewport.height < length + 88 && viewport.width >= length + 24;
+        viewport.height < length + 88 &&
+        viewport.width >= length + (search ? 200 : 24);
     return Rect.fromLTWH(
       math.max(0, viewport.width - 12 - (horizontal ? length : 44)),
       math.max(0, viewport.height - 12 - (horizontal ? 44 : length)),

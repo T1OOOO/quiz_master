@@ -210,11 +210,13 @@ class CountryFactReader extends StatefulWidget {
     required this.facts,
     required this.rotation,
     required this.russian,
+    this.compact = false,
   });
   final String countryId;
   final List<MapInterestingFact> facts;
   final CountryFactRotation rotation;
   final bool russian;
+  final bool compact;
 
   @override
   State<CountryFactReader> createState() => _CountryFactReaderState();
@@ -264,7 +266,9 @@ class _CountryFactReaderState extends State<CountryFactReader> {
     final ru = widget.russian;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
+      padding: widget.compact
+          ? const EdgeInsets.fromLTRB(12, 8, 8, 2)
+          : const EdgeInsets.fromLTRB(16, 12, 12, 6),
       decoration: BoxDecoration(
         color: const Color(0xffecf3ed),
         borderRadius: BorderRadius.circular(14),
@@ -291,10 +295,10 @@ class _CountryFactReaderState extends State<CountryFactReader> {
             child: Text(
               ru ? story.textRu : story.textEn,
               key: const ValueKey('current-country-fact'),
-              style: const TextStyle(
-                fontSize: 18,
-                height: 1.48,
-                color: Color(0xff172e2a),
+              style: TextStyle(
+                fontSize: widget.compact ? 15 : 18,
+                height: widget.compact ? 1.36 : 1.48,
+                color: const Color(0xff172e2a),
               ),
             ),
           ),

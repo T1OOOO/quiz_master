@@ -24,6 +24,7 @@ import 'countries_browser.dart';
 import 'map_state.dart';
 import 'map_projection.dart';
 import 'atlas_controls.dart';
+import 'atlas_practice_panel.dart';
 import 'atlas_view.dart';
 import 'world_globe.dart';
 import 'geography_lines.dart';
@@ -434,7 +435,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   int practiceMode = 0;
   String? practiceTarget;
   List<MapCountry> practiceOptions = [];
-  bool? practiceResult;
+  String? practiceAnswer;
+  bool get practiceSolved =>
+      practiceAnswer != null && practiceAnswer == practiceTarget;
+  int practiceRound = 0, practiceCorrect = 0;
   int practiceHintLevel = 0;
   final GlobalKey practicePanelKey = GlobalKey();
   double practicePanelExtent = 0;
@@ -1914,7 +1918,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final target = state?.countryById(practiceTarget);
     if (!practice ||
         practiceBusy ||
-        practiceResult == true ||
+        practiceSolved ||
         practiceMode >= 2 ||
         practiceHintLevel >= 5) {
       return false;
@@ -1985,30 +1989,29 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         setState(() {
           practiceTarget = null;
           practiceOptions = [];
-          practiceResult = null;
+          practiceAnswer = null;
+          practiceHintLevel = 0;
         });
         return;
       }
-      final target = candidates.first;
-      final options = candidates.take(4).toList()..shuffle();
+      final target = candidates.firstWhere(
+        (country) => country.id != practiceTarget,
+        orElse: () => candidates.first,
+      );
+      final options = [
+        target,
+        ...candidates.where((country) => country.id != target.id).take(3),
+      ]..shuffle();
       setState(() {
         practiceTarget = target.id;
         practiceOptions = options;
-        practiceResult = null;
+        practiceAnswer = null;
+        practiceRound++;
         practiceHintLevel = 0;
       });
       final c = controller;
       if (c == null || !ready) return;
-      await c.setFilter('practice-excluded', [
-        'in',
-        ['get', 'country_id'],
-        ['literal', <String>[]],
-      ]);
-      await c.setFilter('practice-region', [
-        'in',
-        ['get', 'country_id'],
-        ['literal', <String>[]],
-      ]);
+      await clearPracticeHints(c);
       await _setSelectedCountry(c, practiceMode >= 2 ? target.id : '');
       if (!mounted || !practice || practiceMode < 2) return;
       final matches = (countryLabels?['features'] as List? ?? const []).where(
@@ -2022,7 +2025,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               (coordinates[1] as num).toDouble(),
               (coordinates[0] as num).toDouble(),
             ),
-            3,
+            practiceOutlineZoom(target.area),
           ),
         );
       }
@@ -2034,11 +2037,19 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
+  Future<void> clearPracticeHints(MapLibreMapController controller) async {
+    final filter = _countryContextFilter('country_id', const []);
+    await controller.setFilter('practice-excluded', filter);
+    await controller.setFilter('practice-region', filter);
+  }
+
   Future<void> setPractice(bool value) async {
     if (!mounted || practiceBusy) return;
     clearHover();
     setState(() {
       practice = value;
+      practiceTarget = practiceAnswer = null;
+      practiceRound = practiceCorrect = 0;
       practiceHintLevel = 0;
       practicePanelExtent = 0;
       practiceBusy = true;
@@ -2048,10 +2059,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       browserOpen = false;
       placesOpen = false;
       visibleOpen = false;
+      mapMenuOpen = layersOpen = false;
+      countryDetailsOpen = false;
     });
     queueHoverFilter();
     unawaited(_highlightCountryContext());
     try {
+      final c = controller;
+      if (!value && ready && c != null) {
+        await clearPracticeHints(c);
+        await _setSelectedCountry(c, '');
+      }
       await practiceVisibility(!value);
     } catch (error, stack) {
       debugPrint('Knowledge map: practice visibility failed: $error\n$stack');
@@ -2060,6 +2078,34 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (mounted) setState(() => practiceBusy = false);
     }
     if (value && mounted && practice && !failed) await nextPractice();
+  }
+
+  void changePracticeMode(int mode) {
+    if (practiceBusy || practiceMode == mode) return;
+    setState(() {
+      practiceMode = mode;
+      practiceRound = practiceCorrect = 0;
+      practiceTarget = practiceAnswer = null;
+    });
+    unawaited(nextPractice());
+  }
+
+  Future<void> answerPractice(String id) async {
+    if (practiceBusy || !practice || practiceSolved || practiceTarget == null) {
+      return;
+    }
+    setState(() {
+      practiceAnswer = id;
+      if (practiceSolved) practiceCorrect++;
+    });
+    final c = controller;
+    if (c != null && ready && practiceSolved && practiceMode < 2) {
+      try {
+        await c.setFilter('selected', _selectedCountryFilter(id));
+      } catch (error) {
+        debugPrint('Knowledge map: practice outline unavailable: $error');
+      }
+    }
   }
 
   List<Object> _countryContextFilter(String property, List<String> ids) => [
@@ -2141,12 +2187,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> select(String? id, {bool move = false}) async {
     if (!mounted) return;
     if (practice) {
-      if (!practiceBusy &&
-          practiceMode < 2 &&
-          id != null &&
-          practiceResult != true) {
-        setState(() => practiceResult = id == practiceTarget);
-      }
+      if (practiceMode < 2 && id != null) await answerPractice(id);
       return;
     }
     tapRequests.invalidate();
@@ -4118,16 +4159,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       for (final (id, label, icon) in [
         ('countries', tr('Countries', 'Страны'), Icons.public),
         (
-          'find',
-          tr('Find a country', 'Найти страну'),
-          Icons.touch_app_outlined,
-        ),
-        (
-          'guess',
-          tr('Guess by outline', 'Угадать по контуру'),
-          Icons.quiz_outlined,
-        ),
-        (
           'visible',
           tr('Visible countries', 'Страны на карте'),
           Icons.crop_free,
@@ -4139,7 +4170,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           tr('Historical map', 'Историческая карта'),
           Icons.history_edu_outlined,
         ),
-        ('practice', tr('Practice', 'Тренировка'), Icons.flag_outlined),
       ])
         ListTile(
           dense: true,
@@ -4158,14 +4188,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     switch (section) {
       case 'history':
         await _switchAtlas();
-      case 'practice':
-        setPractice(true);
-      case 'find':
-        setState(() => practiceMode = 0);
-        await setPractice(true);
-      case 'guess':
-        setState(() => practiceMode = 2);
-        await setPractice(true);
       case 'data':
         await _openDataDialog(context);
       case 'places':
@@ -4178,6 +4200,164 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           countryDetailsOpen = false;
         });
     }
+  }
+
+  Widget _bottomTools(bool showOverlayTools, bool showPracticeLabel) {
+    final practiceLabel = tr('Practice', 'Тренировка');
+    return PointerInterceptor(
+      child: Material(
+        key: const ValueKey('atlas-bottom-tools'),
+        color: const Color(0xfffcf7ed),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: Color(0xffdfd1bd)),
+        ),
+        elevation: 2,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (icon, label, active, action) in [
+              (
+                Icons.menu,
+                tr('Map menu', 'Меню карты'),
+                mapMenuOpen,
+                () => setState(() {
+                  mapMenuOpen = !mapMenuOpen;
+                  layersOpen = false;
+                }),
+              ),
+              if (showOverlayTools) ...[
+                (
+                  Icons.layers_outlined,
+                  tr('Map layers', 'Слои карты'),
+                  layersOpen,
+                  () => setState(() {
+                    layersOpen = !layersOpen;
+                    mapMenuOpen = false;
+                  }),
+                ),
+                (
+                  Icons.place_outlined,
+                  tr('Browse places', 'Список мест'),
+                  false,
+                  showPlaces,
+                ),
+              ],
+            ])
+              SizedBox.square(
+                dimension: 44,
+                child: IconButton(
+                  tooltip: label,
+                  isSelected: active,
+                  icon: Icon(icon, size: 20),
+                  onPressed: action,
+                  style: IconButton.styleFrom(
+                    backgroundColor: active ? const Color(0xffe9decb) : null,
+                    foregroundColor: const Color(0xff634a34),
+                  ),
+                ),
+              ),
+            if (showPracticeLabel)
+              Tooltip(
+                message: practiceLabel,
+                excludeFromSemantics: true,
+                child: TextButton.icon(
+                  onPressed: () => setPractice(true),
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xff285a49),
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  icon: const Icon(Icons.quiz_outlined, size: 19),
+                  label: Text(practiceLabel),
+                ),
+              )
+            else
+              SizedBox.square(
+                dimension: 44,
+                child: IconButton(
+                  tooltip: practiceLabel,
+                  color: const Color(0xff285a49),
+                  onPressed: () => setPractice(true),
+                  icon: const Icon(Icons.quiz_outlined, size: 20),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _countryPreview(MapCountry country, String? capital) {
+    final encoded = flags[country.id] as String?;
+    final metadata = [
+      if (country.population != null)
+        '${formatCountryNumber(country.population, russian: ru)} ${tr('people', 'чел.')}',
+      if (country.area != null)
+        thematicNumberLabel(country.area, russian: ru, area: true),
+    ].join(' · ');
+    return PointerInterceptor(
+      child: Material(
+        key: const ValueKey('atlas-country-preview'),
+        color: const Color(0xfffcf7ed),
+        elevation: 2,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: Tooltip(
+          message: tr('Country details', 'О стране'),
+          child: InkWell(
+            onTap: () => setState(() => countryDetailsOpen = true),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
+              child: Row(
+                children: [
+                  if (encoded != null) ...[
+                    Image.memory(
+                      flagImageBytes(encoded),
+                      width: 25,
+                      height: 17,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          ru ? country.nameRu : country.nameEn,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (capital != null)
+                          Text(
+                            "${tr('Capital', 'Столица')}: $capital",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        if (metadata.isNotEmpty)
+                          Text(
+                            metadata,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 20),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _detailCard({
@@ -4312,7 +4492,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 20,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.w700,
                                       color: Color(0xff47362a),
                                     ),
@@ -4449,15 +4629,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   ? (countryPanelHeight ?? _initialCountryPanelHeight(viewport))
                         .clamp(viewport.height * 0.2, viewport.height * 0.8)
                   : 0.0;
-              final panelWidth = panelOpen && countryPanelOnSide
+              final practiceOnSide =
+                  practice &&
+                  viewport.width >= 570 &&
+                  viewport.width > viewport.height;
+              final panelWidth = practiceOnSide
+                  ? math.min(330.0, viewport.width * .42) + 12
+                  : panelOpen && countryPanelOnSide
                   ? math.min(340.0, viewport.width * .4)
                   : 0.0;
               final compactDirectory = viewport.width <= 520 && !keyboardOpen;
               final menuBottom = math.min(
-                panelHeight + 116,
-                viewport.height - 132,
+                panelHeight + 64,
+                viewport.height - 120,
               );
-              if (practice) {
+              if (practice && !practiceOnSide) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted || !practice) return;
                   final box = practicePanelKey.currentContext
@@ -4470,7 +4656,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   }
                 });
               }
-              final mapBottom = practice
+              final mapBottom = practice && !practiceOnSide
                   ? math.min(
                       viewport.height,
                       practicePanelExtent > 0
@@ -4482,6 +4668,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 viewport.width - panelWidth,
                 viewport.height - mapBottom,
               );
+              final cameraBounds = AtlasCameraControls.bounds(
+                currentMapViewport,
+                search: true,
+              );
+              final showPracticeLabel =
+                  cameraBounds.left >=
+                  176 + MediaQuery.textScalerOf(context).scale(104);
               if (currentMapViewport != mapViewport) {
                 mapViewport = currentMapViewport;
                 visibleRequest++;
@@ -4795,70 +4988,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     Positioned(
                       bottom: panelHeight + 12,
                       left: 12,
-                      child: PointerInterceptor(
-                        child: Material(
-                          color: const Color(0xfffff9e9),
-                          borderRadius: BorderRadius.circular(14),
-                          elevation: 2,
-                          child: SizedBox.square(
-                            dimension: 44,
-                            child: IconButton(
-                              tooltip: tr('Map menu', 'Меню карты'),
-                              style: atlasToolButtonStyle(),
-                              icon: Icon(
-                                mapMenuOpen ? Icons.close : Icons.menu,
-                              ),
-                              onPressed: () => setState(() {
-                                mapMenuOpen = !mapMenuOpen;
-                                layersOpen = false;
-                              }),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (!practice &&
-                      ready &&
-                      selectedLandmark == null &&
-                      feature == null &&
-                      !panelOpen &&
-                      !browserOpen &&
-                      !placesOpen &&
-                      !visibleOpen)
-                    Positioned(
-                      bottom: 68,
-                      left: 12,
-                      child: PointerInterceptor(
-                        child: Row(
-                          children: [
-                            if (viewport.height >= 240) ...[
-                              FloatingActionButton.small(
-                                heroTag: null,
-                                tooltip: tr('Map layers', 'Слои карты'),
-                                backgroundColor: const Color(0xfffff9e9),
-                                foregroundColor: const Color(0xff725134),
-                                onPressed: () => setState(() {
-                                  layersOpen = !layersOpen;
-                                  mapMenuOpen = false;
-                                }),
-                                child: Icon(
-                                  layersOpen
-                                      ? Icons.layers
-                                      : Icons.layers_outlined,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                            ],
-                            FloatingActionButton.small(
-                              heroTag: null,
-                              tooltip: tr('Browse places', 'Список мест'),
-                              backgroundColor: const Color(0xfffff9e9),
-                              foregroundColor: const Color(0xff725134),
-                              onPressed: showPlaces,
-                              child: const Icon(Icons.place_outlined),
-                            ),
-                          ],
-                        ),
+                      child: _bottomTools(
+                        selectedLandmark == null &&
+                            feature == null &&
+                            !panelOpen &&
+                            !browserOpen &&
+                            !placesOpen &&
+                            !visibleOpen,
+                        showPracticeLabel,
                       ),
                     ),
                   if (layersOpen &&
@@ -4870,14 +5007,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       !visibleOpen &&
                       selectedLandmark == null &&
                       feature == null &&
-                      viewport.height >= 240)
+                      viewport.height >= 180)
                     Positioned(
                       left: 12,
-                      bottom: 116,
-                      width: math.min(390, viewport.width - 24),
+                      bottom: 64,
+                      width: math.min(390, viewport.width - 76),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: math.min(375, viewport.height - 180),
+                          maxHeight: math.min(350, viewport.height - 125),
                         ),
                         child: _layerPanel(),
                       ),
@@ -4950,261 +5087,54 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       !panelOpen &&
                       !visibleOpen &&
                       !browserOpen &&
-                      !placesOpen)
+                      !placesOpen &&
+                      !layersOpen &&
+                      !mapMenuOpen)
                     Positioned(
-                      bottom: 12,
-                      left: viewport.width > 450 ? 138 : 68,
-                      right: 69,
-                      child: Center(
-                        child: PointerInterceptor(
-                          child: FilledButton.tonalIcon(
-                            onPressed: () =>
-                                setState(() => countryDetailsOpen = true),
-                            icon: const Icon(Icons.info_outline),
-                            label: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(tr('Country details', 'О стране')),
-                                if (selectedCapital != null)
-                                  Text(
-                                    '${tr('Capital', 'Столица')}: $selectedCapital',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontSize: 12),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
+                      bottom: 64,
+                      left: 12,
+                      width: math.min(315, viewport.width - 76),
+                      child: _countryPreview(selected, selectedCapital),
                     ),
                   if (practice)
                     Positioned(
-                      left: 12,
+                      left: practiceOnSide ? null : 12,
                       right: 12,
+                      top: practiceOnSide ? 12 : null,
                       bottom: 12,
+                      width: practiceOnSide ? panelWidth - 12 : null,
                       child: PointerInterceptor(
                         child: Material(
                           key: practicePanelKey,
-                          elevation: 4,
+                          color: const Color(0xfffcf7ed),
+                          elevation: 3,
                           borderRadius: BorderRadius.circular(16),
+                          clipBehavior: Clip.antiAlias,
                           child: ConstrainedBox(
                             constraints: BoxConstraints(
-                              maxHeight: viewport.height * 0.48,
+                              maxHeight: practiceOnSide
+                                  ? viewport.height - 24
+                                  : viewport.height * 0.48,
                             ),
-                            child: SingleChildScrollView(
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: DropdownButton<int>(
-                                            value: practiceMode,
-                                            isExpanded: true,
-                                            items: [
-                                              DropdownMenuItem(
-                                                value: 0,
-                                                child: Text(
-                                                  tr(
-                                                    'Name → map',
-                                                    'Название → карта',
-                                                  ),
-                                                ),
-                                              ),
-                                              DropdownMenuItem(
-                                                value: 1,
-                                                child: Text(
-                                                  tr(
-                                                    'Flag → map',
-                                                    'Флаг → карта',
-                                                  ),
-                                                ),
-                                              ),
-                                              DropdownMenuItem(
-                                                value: 2,
-                                                child: Text(
-                                                  tr(
-                                                    'Map → name',
-                                                    'Карта → название',
-                                                  ),
-                                                ),
-                                              ),
-                                              DropdownMenuItem(
-                                                value: 3,
-                                                child: Text(
-                                                  tr(
-                                                    'Map → flag',
-                                                    'Карта → флаг',
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                            onChanged: practiceBusy
-                                                ? null
-                                                : (value) {
-                                                    if (value != null) {
-                                                      setState(
-                                                        () => practiceMode =
-                                                            value,
-                                                      );
-                                                      nextPractice();
-                                                    }
-                                                  },
-                                          ),
-                                        ),
-                                        IconButton(
-                                          tooltip: tr(
-                                            'Exit practice',
-                                            'Выйти из тренировки',
-                                          ),
-                                          onPressed: practiceBusy
-                                              ? null
-                                              : () => setPractice(false),
-                                          icon: const Icon(Icons.close),
-                                        ),
-                                      ],
-                                    ),
-                                    if (practiceTarget == null)
-                                      Text(
-                                        tr(
-                                          'No countries available for this mode',
-                                          'Для этого режима нет доступных стран',
-                                        ),
-                                      )
-                                    else ...[
-                                      Text(
-                                        practiceMode < 2
-                                            ? tr(
-                                                'Find the country on the map',
-                                                'Найдите страну на карте',
-                                              )
-                                            : tr(
-                                                'Which country is outlined?',
-                                                'Какая страна выделена?',
-                                              ),
-                                      ),
-                                      if (practiceMode == 0)
-                                        Text(
-                                          ru
-                                              ? state!
-                                                    .countryById(
-                                                      practiceTarget,
-                                                    )!
-                                                    .nameRu
-                                              : state!
-                                                    .countryById(
-                                                      practiceTarget,
-                                                    )!
-                                                    .nameEn,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 18,
-                                          ),
-                                        ),
-                                      if (practiceMode == 1)
-                                        Image.memory(
-                                          flagImageBytes(flags[practiceTarget]),
-                                          width: 72,
-                                          height: 48,
-                                        ),
-                                      if (practiceMode >= 2)
-                                        Wrap(
-                                          spacing: 8,
-                                          children: [
-                                            for (final country
-                                                in practiceOptions)
-                                              OutlinedButton(
-                                                onPressed:
-                                                    practiceResult == true
-                                                    ? null
-                                                    : () => setState(
-                                                        () => practiceResult =
-                                                            country.id ==
-                                                            practiceTarget,
-                                                      ),
-                                                child: practiceMode == 3
-                                                    ? Image.memory(
-                                                        flagImageBytes(
-                                                          flags[country.id],
-                                                        ),
-                                                        width: 48,
-                                                        height: 32,
-                                                      )
-                                                    : Text(
-                                                        ru
-                                                            ? country.nameRu
-                                                            : country.nameEn,
-                                                      ),
-                                              ),
-                                          ],
-                                        ),
-                                      if (practiceResult != null)
-                                        Text(
-                                          practiceResult!
-                                              ? tr('Correct!', 'Верно!')
-                                              : tr(
-                                                  'Try again',
-                                                  'Попробуйте ещё раз',
-                                                ),
-                                        ),
-                                      if (practiceMode < 2)
-                                        Wrap(
-                                          spacing: 8,
-                                          crossAxisAlignment:
-                                              WrapCrossAlignment.center,
-                                          children: [
-                                            for (var i = 0; i < 5; i++)
-                                              IconButton(
-                                                tooltip:
-                                                    '${tr('Hint', 'Подсказка')} ${i + 1}',
-                                                onPressed:
-                                                    canUsePracticeHint &&
-                                                        i == practiceHintLevel
-                                                    ? usePracticeHint
-                                                    : null,
-                                                icon: Icon(
-                                                  i < practiceHintLevel
-                                                      ? Icons.lightbulb
-                                                      : Icons.lightbulb_outline,
-                                                  color: i < practiceHintLevel
-                                                      ? Colors.amber.shade700
-                                                      : null,
-                                                ),
-                                                color: Colors.amber.shade700,
-                                              ),
-                                            if (practiceHintLevel > 0)
-                                              Text(
-                                                practiceHintLevel < 5
-                                                    ? tr(
-                                                        'Search area highlighted',
-                                                        'Область поиска подсвечена',
-                                                      )
-                                                    : tr(
-                                                        'Region highlighted',
-                                                        'Регион подсвечен',
-                                                      ),
-                                              ),
-                                          ],
-                                        ),
-                                      TextButton(
-                                        onPressed: practiceBusy
-                                            ? null
-                                            : nextPractice,
-                                        child: Text(
-                                          practiceResult == true
-                                              ? tr('Next', 'Дальше')
-                                              : tr('Skip', 'Пропустить'),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              ),
+                            child: AtlasPracticePanel(
+                              key: const ValueKey('atlas-practice-panel'),
+                              russian: ru,
+                              mode: practiceMode,
+                              target: state?.countryById(practiceTarget),
+                              options: practiceOptions,
+                              flagBytes: (id) =>
+                                  flagImageBytes(flags[id] as String),
+                              answer: practiceAnswer,
+                              round: practiceRound,
+                              correct: practiceCorrect,
+                              hintLevel: practiceHintLevel,
+                              canUseHint: canUsePracticeHint,
+                              busy: practiceBusy,
+                              onModeChanged: changePracticeMode,
+                              onAnswer: answerPractice,
+                              onHint: usePracticeHint,
+                              onNext: nextPractice,
+                              onClose: () => setPractice(false),
                             ),
                           ),
                         ),
@@ -5240,34 +5170,41 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         ),
                       ),
                     ),
+                  if (state != null &&
+                      !failed &&
+                      !unsupported &&
+                      !browserOpen &&
+                      !placesOpen &&
+                      !visibleOpen)
+                    Positioned(
+                      bottom: mapBottom + 12,
+                      right: panelWidth + 12,
+                      child: PointerInterceptor(
+                        child: AtlasCameraControls(
+                          russian: ru,
+                          viewport: currentMapViewport,
+                          showSearch: !practice,
+                          onSearch: !practice && ready
+                              ? _openAtlasSearch
+                              : null,
+                          onFit: ready ? _fitWorld : null,
+                          onZoomIn: ready
+                              ? () => controller?.animateCamera(
+                                  CameraUpdate.zoomIn(),
+                                )
+                              : null,
+                          onZoomOut: ready
+                              ? () => controller?.animateCamera(
+                                  CameraUpdate.zoomOut(),
+                                )
+                              : null,
+                        ),
+                      ),
+                    ),
                   if (!practice &&
                       state != null &&
                       !failed &&
                       !unsupported) ...[
-                    if (!browserOpen && !placesOpen && !visibleOpen)
-                      Positioned(
-                        bottom: panelHeight + 12,
-                        right: panelWidth + 12,
-                        child: PointerInterceptor(
-                          child: AtlasCameraControls(
-                            russian: ru,
-                            viewport: currentMapViewport,
-                            showSearch: true,
-                            onSearch: ready ? _openAtlasSearch : null,
-                            onFit: ready ? _fitWorld : null,
-                            onZoomIn: ready
-                                ? () => controller?.animateCamera(
-                                    CameraUpdate.zoomIn(),
-                                  )
-                                : null,
-                            onZoomOut: ready
-                                ? () => controller?.animateCamera(
-                                    CameraUpdate.zoomOut(),
-                                  )
-                                : null,
-                          ),
-                        ),
-                      ),
                     if (!visibleOpen &&
                         !browserOpen &&
                         !placesOpen &&
@@ -5531,6 +5468,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     facts: readingLists[selected.id]!,
                                     rotation: factRotation,
                                     russian: ru,
+                                    compact: viewport.width < 700,
                                   ),
                             children: [
                               Text(
@@ -5608,7 +5546,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               ])
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
-                                    vertical: 7,
+                                    vertical: 5,
                                   ),
                                   child: Row(
                                     crossAxisAlignment:
