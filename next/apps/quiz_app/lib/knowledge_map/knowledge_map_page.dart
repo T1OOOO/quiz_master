@@ -3331,6 +3331,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 ...labelOverrides,
                 ?selectedId: ?selectedCenter,
               },
+              preferred: _regionalLabelAnchors,
               recenter: recenter,
               selectedId: selectedId,
               safeViewport: GeoViewport(

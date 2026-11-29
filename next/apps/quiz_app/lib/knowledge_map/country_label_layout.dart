@@ -241,6 +241,7 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
   List<dynamic>? fullOutlines,
   GeoViewport? safeViewport,
   Map<String, (double, double)> previous = const {},
+  Map<String, (double, double)> preferred = const {},
   bool recenter = false,
   String? selectedId,
 }) {
@@ -272,6 +273,13 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
         coords[0] is! num ||
         coords[1] is! num ||
         !outlines.containsKey(id)) {
+      continue;
+    }
+    // Preferred points have already been checked against the full outline.
+    final fixed = preferred[id];
+    if (fixed != null &&
+        (safeViewport ?? viewport).contains(fixed.$1, fixed.$2)) {
+      result[id] = fixed;
       continue;
     }
     final anchor = previous[id];
