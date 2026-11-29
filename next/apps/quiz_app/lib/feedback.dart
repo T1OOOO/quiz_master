@@ -59,7 +59,10 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
     }
   }
 
-  Future<void> _open({String? atlasRoute}) async {
+  Future<void> _open({
+    String? atlasRoute,
+    List<String> mapDetails = const [],
+  }) async {
     if (_opening) return;
     final uri = widget.router.routeInformationProvider.value.uri;
     if (uri.path == '/feedback') return;
@@ -86,7 +89,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
       ),
       'timestamp': DateTime.now().toUtc().toIso8601String(),
     };
-    final items = <String>['screen:$route'];
+    final items = <String>['screen:$route', ...mapDetails];
     final journey = ref.read(journeyProvider);
     final quiz = journey.catalog?.quiz;
     if (quiz != null && route == '/quiz/${quiz.id}' && !journey.loading) {
@@ -155,8 +158,9 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
   Widget build(BuildContext context) {
     if (widget.atlas) {
       return AtlasFeedbackScope(
-        onFeedback: (history) => _open(
+        onFeedback: (history, mapDetails) => _open(
           atlasRoute: history ? '/atlas/history-map' : '/atlas/map-preview',
+          mapDetails: mapDetails,
         ),
         child: RepaintBoundary(key: _boundary, child: widget.child),
       );
@@ -356,12 +360,6 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
                   Text(
                     AppLocalizations.of(context)!
                         .feedbackScreenshotUnavailableYouCanSendAComment,
-                  ),
-                if (_attach && widget.screenshot != null)
-                  Image.memory(
-                    widget.screenshot!,
-                    height: 160,
-                    fit: BoxFit.contain,
                   ),
                 if (_failed)
                   Text(

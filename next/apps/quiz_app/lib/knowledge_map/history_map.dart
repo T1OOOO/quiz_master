@@ -76,6 +76,7 @@ class HistoryMap extends StatefulWidget {
     this.initialYear = 1914,
     this.initialGlobe = false,
     this.onExit,
+    this.onHome,
     this.initialCamera,
     this.onWorld,
   });
@@ -85,6 +86,7 @@ class HistoryMap extends StatefulWidget {
   final int initialYear;
   final bool initialGlobe;
   final VoidCallback? onExit;
+  final VoidCallback? onHome;
   final AtlasCamera? initialCamera;
   final ValueChanged<AtlasView>? onWorld;
   @override
@@ -612,6 +614,18 @@ class _HistoryMapState extends State<HistoryMap> {
                 onBack: readerOpen
                     ? closeReader
                     : widget.onExit ?? () => Navigator.maybePop(context),
+                onHome: readerOpen ? null : widget.onHome,
+                feedbackDetails: () => [
+                  'atlas:history',
+                  'projection:${globe ? '3d' : '2d'}',
+                  'year:$year',
+                  'period:${period.$1}-${period.$2}',
+                  if (country case final code?
+                      when RegExp(r'^[A-Z]{2}$').hasMatch(code))
+                    'country:$code',
+                  'events:$eventCategory',
+                  'layers:${[if (showEventMarkers) 'events', if (showRelief) 'relief', if (showPolityNames) 'names', if (showPolityFlags) 'flags'].join(',')}',
+                ],
                 history: true,
                 showAtlasSwitch: widget.onWorld != null,
                 onAtlasSwitch: loaded && widget.onWorld != null

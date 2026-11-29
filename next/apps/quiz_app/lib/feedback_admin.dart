@@ -138,6 +138,10 @@ class _FeedbackAdminPageState extends ConsumerState<FeedbackAdminPage> {
 
   Future<void> _detail(Map<String, dynamic> report) async {
     final generation = _generation;
+    final items = (report['item_ids'] as List? ?? const []).whereType<String>();
+    final atlasDetails = items.any((id) => id.startsWith('atlas:'))
+        ? items.skip(1).join('\n')
+        : '';
     // The future belongs to this modal; screenshot bytes leave memory with it.
     final Future<Response<List<int>>>? screenshot =
         report['has_screenshot'] == true
@@ -160,6 +164,11 @@ class _FeedbackAdminPageState extends ConsumerState<FeedbackAdminPage> {
                 SelectableText(
                   '${report['comment']}\n\n${const JsonEncoder.withIndent('  ').convert(report['context'])}',
                 ),
+                if (atlasDetails.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: SelectableText(atlasDetails),
+                  ),
                 if (screenshot != null)
                   FutureBuilder<Response<List<int>>>(
                     future: screenshot,

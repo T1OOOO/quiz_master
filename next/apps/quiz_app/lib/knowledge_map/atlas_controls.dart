@@ -47,7 +47,7 @@ class AtlasFeedbackScope extends InheritedWidget {
     required super.child,
   });
 
-  final ValueChanged<bool> onFeedback;
+  final void Function(bool history, List<String> mapDetails) onFeedback;
 
   @override
   bool updateShouldNotify(AtlasFeedbackScope oldWidget) =>
@@ -67,6 +67,8 @@ class AtlasHeader extends StatelessWidget {
     this.showAtlasSwitch = false,
     this.history = false,
     this.onBoundaryLegend,
+    this.onHome,
+    this.feedbackDetails,
   });
 
   final bool russian, globe, showProjection, history, showAtlasSwitch;
@@ -74,6 +76,8 @@ class AtlasHeader extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback? onProjection, onAtlasSwitch;
   final VoidCallback? onBoundaryLegend;
+  final VoidCallback? onHome;
+  final List<String> Function()? feedbackDetails;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -227,9 +231,11 @@ class AtlasHeader extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             action(
-              russian ? 'Назад' : 'Back',
-              Icons.arrow_back_rounded,
-              onBack,
+              onHome == null
+                  ? (russian ? 'Назад' : 'Back')
+                  : (russian ? 'На главную' : 'Home'),
+              onHome == null ? Icons.arrow_back_rounded : Icons.home_outlined,
+              onHome ?? onBack,
             ),
             if (paired)
               if (iconsOnly)
@@ -303,7 +309,7 @@ class AtlasHeader extends StatelessWidget {
               action(
                 AppLocalizations.of(context)!.feedbackSendFeedback,
                 Icons.support_agent,
-                () => feedback(history),
+                () => feedback(history, feedbackDetails?.call() ?? const []),
               ),
           ],
         );

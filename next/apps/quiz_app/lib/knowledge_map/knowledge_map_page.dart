@@ -42,15 +42,26 @@ const _majorCityBands = [
 const _majorCityLabelLayer = 'major-city-labels';
 const _smallFlagLayer = 'country-small-flags';
 const _selectedLabelLayer = 'country-selected-label';
+const _selectedFillLayer = 'country-selection-fill';
+const _countryLabelImage = [
+  'case',
+  ['has', 'data_sprite'],
+  ['get', 'data_sprite'],
+  ['get', 'sprite'],
+];
 const _countryMarkerLayer = 'country-markers';
+const _majorCountryLabelLayer = 'country-major-labels';
 const _atlasToolbarHeight = 56.0;
 const _aboveAtlasToolbar = 12 + _atlasToolbarHeight + 8;
 const _countryLabelLayers = [
-  _countryMarkerLayer,
-  _smallFlagLayer,
+  ..._unselectedCountryLabelLayers,
   _selectedLabelLayer,
 ];
-const _unselectedCountryLabelLayers = [_countryMarkerLayer, _smallFlagLayer];
+const _unselectedCountryLabelLayers = [
+  _countryMarkerLayer,
+  _majorCountryLabelLayer,
+  _smallFlagLayer,
+];
 List<Object> _selectedCountryFilter(String id) => [
   '==',
   ['get', 'country_id'],
@@ -65,6 +76,15 @@ List<Object> _smallFlagFilter(String selected) => [
   'all',
   ['has', 'small_flag'],
   _notSelectedCountryFilter(selected),
+];
+List<Object> _countryLabelFilter(String selected, {required bool major}) => [
+  'all',
+  _notSelectedCountryFilter(selected),
+  [
+    '==',
+    ['get', 'overview_label'],
+    major,
+  ],
 ];
 final _majorCityLayers = [
   _majorCityLabelLayer,
@@ -258,13 +278,17 @@ Future<void> commitCountryLabelsUpdate({
 }
 
 class KnowledgeMapPage extends StatefulWidget {
-  const KnowledgeMapPage({super.key, this.onExit, this.initialView})
-    : mapBuilder = null,
-      hoverMapBuilder = null,
-      landmarkMapBuilder = null,
-      featureMapBuilder = null,
-      visibleCountryIds = null,
-      bundle = null;
+  const KnowledgeMapPage({
+    super.key,
+    this.onExit,
+    this.onHome,
+    this.initialView,
+  }) : mapBuilder = null,
+       hoverMapBuilder = null,
+       landmarkMapBuilder = null,
+       featureMapBuilder = null,
+       visibleCountryIds = null,
+       bundle = null;
   @visibleForTesting
   const KnowledgeMapPage.test({
     super.key,
@@ -275,6 +299,7 @@ class KnowledgeMapPage extends StatefulWidget {
     this.visibleCountryIds,
     this.bundle,
     this.onExit,
+    this.onHome,
     this.initialView,
   });
   final Widget Function(
@@ -298,6 +323,7 @@ class KnowledgeMapPage extends StatefulWidget {
   final AssetBundle? bundle;
   final List<String>? visibleCountryIds;
   final VoidCallback? onExit;
+  final VoidCallback? onHome;
   final AtlasView? initialView;
   final Widget Function(BuildContext, void Function(String?))? mapBuilder;
   @override
@@ -356,7 +382,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool majorCitiesInstalled = false;
   Future<void>? majorCitiesRequest;
   bool layersOpen = false, mapMenuOpen = false;
-  bool showNeighbors = false;
+  bool showNeighbors = true;
   bool showGeographyLines = false;
   bool geographyLinesInstalled = false;
   Future<void> geographyCommands = Future.value();
@@ -572,7 +598,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showMarine = false;
       showMajorCities = false;
       layersOpen = mapMenuOpen = false;
-      showNeighbors = false;
+      showNeighbors = true;
       countryDetailsOpen = false;
       generation++;
     });
@@ -679,6 +705,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
         // MapLibre resolves collisions in ascending sort order.
         final area = (f?['area_km2'] as num?) ?? 0;
+        p['overview_label'] = area >= 1900000;
         // Keep Tajikistan visible at overview zooms beside larger neighbors.
         p['label_priority'] = p['country_id'] == 'TJ' ? -5000000 : -area;
         items.add(
@@ -923,6 +950,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         filter: _countryContextFilter('country_id', const []),
       );
+      await c.addFillLayer(
+        'countries',
+        _selectedFillLayer,
+        const FillLayerProperties(
+          fillColor: '#c88846',
+          fillOpacity: 0.23,
+          fillAntialias: false,
+        ),
+        belowLayerId: 'borders',
+        filter: _selectedCountryFilter(''),
+      );
       await c.addLineLayer(
         'countries',
         'selected',
@@ -1113,33 +1151,32 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         filter: _smallFlagFilter(''),
       );
-      await c.addSymbolLayer(
-        'country-markers',
-        _countryMarkerLayer,
-        const SymbolLayerProperties(
-          iconImage: [
-            'case',
-            ['has', 'data_sprite'],
-            ['get', 'data_sprite'],
-            ['get', 'sprite'],
-          ],
-          iconPadding: 1,
-          iconSize: countryIconScale,
-          iconAnchor: 'top',
-          iconOffset: countryIconOffset,
-          symbolSortKey: ['get', 'label_priority'],
-        ),
-      );
+      // Keep the overview's large-country labels visible at distant zooms.
+      // Their placement still reserves room when smaller names are placed.
+      for (final (layer, major) in [
+        (_countryMarkerLayer, false),
+        (_majorCountryLabelLayer, true),
+      ]) {
+        await c.addSymbolLayer(
+          'country-markers',
+          layer,
+          SymbolLayerProperties(
+            iconImage: _countryLabelImage,
+            iconPadding: 1,
+            iconSize: countryIconScale,
+            iconAnchor: 'top',
+            iconOffset: countryIconOffset,
+            iconAllowOverlap: major,
+            symbolSortKey: const ['get', 'label_priority'],
+          ),
+          filter: _countryLabelFilter('', major: major),
+        );
+      }
       await c.addSymbolLayer(
         'country-markers',
         _selectedLabelLayer,
         const SymbolLayerProperties(
-          iconImage: [
-            'case',
-            ['has', 'data_sprite'],
-            ['get', 'data_sprite'],
-            ['get', 'sprite'],
-          ],
+          iconImage: _countryLabelImage,
           iconSize: countryIconScale,
           iconAnchor: 'top',
           iconOffset: countryIconOffset,
@@ -1859,14 +1896,93 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         .toList();
   }
 
-  Future<void> _setSelectedCountry(MapLibreMapController c, String id) async {
-    final filter = _selectedCountryFilter(id);
-    await Future.wait([
-      c.setFilter('selected', filter),
-      c.setFilter(_selectedLabelLayer, filter),
-      c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
-      c.setFilter(_countryMarkerLayer, _notSelectedCountryFilter(id)),
-    ]);
+  Future<void> _selectionCommands = Future<void>.value();
+  int _selectionRequest = 0;
+
+  Future<void> _setSelectedCountry(MapLibreMapController c, String id) {
+    final request = ++_selectionRequest;
+    final attempt = generation;
+    bool current() =>
+        mounted &&
+        generation == attempt &&
+        controller == c &&
+        request == _selectionRequest;
+    return _selectionCommands = _selectionCommands.catchError((Object _) {}).then((
+      _,
+    ) async {
+      if (!current()) return;
+      final filter = _selectedCountryFilter(id);
+      await Future.wait([
+        c.setFilter('selected', filter),
+        c.setFilter(
+          _selectedFillLayer,
+          practice ? _selectedCountryFilter('') : filter,
+        ),
+        c.setFilter(_selectedLabelLayer, filter),
+        c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
+        c.setFilter(_countryMarkerLayer, _countryLabelFilter(id, major: false)),
+        c.setFilter(
+          _majorCountryLabelLayer,
+          _countryLabelFilter(id, major: true),
+        ),
+      ]);
+      final country = practice ? null : state?.countryById(id);
+      if (!current() || country == null) return;
+      try {
+        final properties =
+            (appliedCountryLabels?['features'] as List? ?? const [])
+                .map((feature) => feature['properties'] as Map)
+                .firstWhere(
+                  (properties) => properties['country_id'] == id,
+                  orElse: () => const {},
+                );
+        final datum = properties['data_label'] as String?;
+        final image =
+            'selected-country-$id-${datum == null ? 'name' : appliedThematic}-${ru ? 'ru' : 'en'}';
+        if (!thematicSprites.contains(image)) {
+          final encoded = flags[id] as String?;
+          final marker = await renderCountryMarker(
+            name: mapCountryName(
+              id,
+              ru ? country.nameRu : country.nameEn,
+              russian: ru,
+            ),
+            flagBytes: encoded == null ? null : flagImageBytes(encoded),
+            selected: true,
+            compact: true,
+            denseCountryLabel: datum == null,
+            maxLines: datum == null ? null : 4,
+            datum: datum,
+            pixelScale: 2,
+          );
+          if (!current()) return;
+          await c.addImage(image, marker);
+          if (generation == attempt && controller == c) {
+            thematicSprites.add(image);
+          }
+        }
+        if (!current()) return;
+        await c.setLayerProperties(
+          _selectedLabelLayer,
+          SymbolLayerProperties(
+            iconImage: [
+              'case',
+              [
+                '==',
+                ['get', 'country_id'],
+                id,
+              ],
+              image,
+              _countryLabelImage,
+            ],
+          ),
+        );
+      } catch (error) {
+        debugPrint(
+          'Knowledge map: selected marker styling unavailable: $error',
+        );
+      }
+    });
   }
 
   Future<void> practiceVisibility(bool show) async {
@@ -2205,7 +2321,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (!ready || c == null) return;
     try {
       await _setSelectedCountry(c, id ?? '');
-      if (!mounted || generation != attempt || controller != c) return;
+      if (!mounted ||
+          generation != attempt ||
+          controller != c ||
+          state?.selectedId != id) {
+        return;
+      }
       if (move &&
           id != null &&
           capitals != null &&
@@ -2560,6 +2681,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           request == thematicSequence;
       Future<void> updateLabel(Map p) async {
         p.remove('data_sprite');
+        p.remove('data_label');
         if (!current() || value == 'none') return;
         final id = p['country_id'] as String;
         final country = countries[id];
@@ -2594,7 +2716,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             await c.addImage(sprite, bytes);
           },
         );
-        if (current()) p['data_sprite'] = sprite;
+        if (current()) {
+          p['data_sprite'] = sprite;
+          p['data_label'] = datum;
+        }
       }
 
       final features = labels['features'] as List;
@@ -2618,6 +2743,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             appliedThematic = value;
           },
         );
+        if (state?.selectedId case final id? when current() && !practice) {
+          await _setSelectedCountry(c, id);
+        }
       }
     } catch (error) {
       if (mounted && generation == attempt && request == thematicSequence) {
@@ -4234,6 +4362,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           Icons.crop_free,
         ),
         ('places', tr('Places', 'Места'), Icons.place_outlined),
+        ('practice', tr('Practice', 'Тренировка'), Icons.quiz_outlined),
         ('data', tr('Map data', 'Данные на карте'), Icons.tune),
         (
           'history',
@@ -4271,6 +4400,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await _openDataDialog(context);
       case 'places':
         showPlaces();
+      case 'practice':
+        await setPractice(true);
       default:
         setState(() {
           browserOpen = section == 'countries';
@@ -4330,11 +4461,39 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     );
   }
 
-  Widget _bottomTools(bool showOverlayTools, double availableWidth) {
+  List<String> _feedbackDetails() {
+    final camera = controller?.cameraPosition;
+    return [
+      'atlas:world',
+      'projection:${globeMode ? '3d' : '2d'}',
+      if (state?.selectedId case final id?) 'country:$id',
+      if (camera != null) ...[
+        'zoom:${camera.zoom.toStringAsFixed(2)}',
+        'center:${camera.target.latitude.toStringAsFixed(2)},'
+            '${camera.target.longitude.toStringAsFixed(2)}',
+      ],
+      'data:$thematic',
+      if (practice) 'practice:$practiceMode',
+      'layers:${[if (showCountryLabels) 'countries', if (showCapitals) 'capitals', if (showNeighbors) 'neighbors', if (showMajorCities) 'cities', if (showRivers) 'rivers', if (showLakes) 'lakes', if (showMarine) 'seas', if (showWaterLabels) 'water-labels', if (showLandmarks) 'places', if (showGeographyLines) 'geographic-lines'].join(',')}',
+    ];
+  }
+
+  void _zoom(CameraUpdate update) => controller?.animateCamera(update);
+
+  Widget _bottomTools(
+    bool showOverlayTools,
+    double availableWidth, {
+    required bool compact,
+  }) {
     final practiceLabel = tr('Practice', 'Тренировка');
-    final count = showOverlayTools ? 4 : 2;
+    final directPractice = !compact || availableWidth >= 7 * 44;
+    final count =
+        1 +
+        (showOverlayTools ? (compact ? 1 : 2) : 0) +
+        (directPractice ? 1 : 0) +
+        (compact ? 4 : 0);
     final width = math.min(availableWidth, count * 74.0);
-    final showCaptions = width >= count * 54;
+    final showCaptions = !compact && width >= count * 54;
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-bottom-tools'),
@@ -4371,21 +4530,53 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       mapMenuOpen = false;
                     }),
                   ),
+                  if (!compact)
+                    (
+                      Icons.place_outlined,
+                      tr('Browse places', 'Список мест'),
+                      tr('Places', 'Места'),
+                      false,
+                      showPlaces,
+                    ),
+                ],
+                if (directPractice)
                   (
-                    Icons.place_outlined,
-                    tr('Browse places', 'Список мест'),
-                    tr('Places', 'Места'),
+                    Icons.quiz_outlined,
+                    practiceLabel,
+                    practiceLabel,
                     false,
-                    showPlaces,
+                    () => setPractice(true),
+                  ),
+                if (compact) ...[
+                  (
+                    Icons.search,
+                    tr('Search', 'Поиск'),
+                    '',
+                    false,
+                    _openAtlasSearch,
+                  ),
+                  (
+                    Icons.fit_screen_outlined,
+                    tr('Whole map', 'Вся карта'),
+                    '',
+                    false,
+                    _fitWorld,
+                  ),
+                  (
+                    Icons.remove,
+                    tr('Zoom out', 'Уменьшить'),
+                    '',
+                    false,
+                    () => _zoom(CameraUpdate.zoomOut()),
+                  ),
+                  (
+                    Icons.add,
+                    tr('Zoom in', 'Увеличить'),
+                    '',
+                    false,
+                    () => _zoom(CameraUpdate.zoomIn()),
                   ),
                 ],
-                (
-                  Icons.quiz_outlined,
-                  practiceLabel,
-                  practiceLabel,
-                  false,
-                  () => setPractice(true),
-                ),
               ])
                 Expanded(
                   child: Tooltip(
@@ -4833,7 +5024,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 currentMapViewport,
                 search: true,
               );
-              final toolbarWidth = math.max(0.0, cameraBounds.left - 24);
+              final compactTools =
+                  ready && !practice && currentMapViewport.width < 600;
+              final toolbarWidth = math.max(
+                0.0,
+                (compactTools ? currentMapViewport.width : cameraBounds.left) -
+                    24,
+              );
               if (currentMapViewport != mapViewport) {
                 mapViewport = currentMapViewport;
                 visibleRequest++;
@@ -5113,9 +5310,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           title: practice
                               ? ''
                               : tr('World atlas', 'Атлас мира'),
-                          onBack:
-                              widget.onExit ??
-                              () => Navigator.maybePop(context),
+                          onBack: practice
+                              ? () => setPractice(false)
+                              : widget.onExit ??
+                                    () => Navigator.maybePop(context),
+                          onHome: practice ? null : widget.onHome,
+                          feedbackDetails: _feedbackDetails,
                           globe: globeMode,
                           onBoundaryLegend: !practice && _controlLines != null
                               ? () => showWorldBoundaryLegend(context, ru)
@@ -5152,6 +5352,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             !placesOpen &&
                             !visibleOpen,
                         toolbarWidth,
+                        compact: compactTools,
                       ),
                     ),
                   if (androidRelease case final release?
@@ -5187,7 +5388,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     Positioned(
                       left: 12,
                       bottom: _aboveAtlasToolbar,
-                      width: math.min(390, viewport.width - 76),
+                      width: math.min(
+                        390,
+                        viewport.width - (compactTools ? 24 : 76),
+                      ),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
                           maxHeight: math.min(
@@ -5272,7 +5476,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     Positioned(
                       bottom: _aboveAtlasToolbar,
                       left: 12,
-                      width: math.min(315, viewport.width - 76),
+                      width: math.min(315, toolbarWidth),
                       child: _countryPreview(selected, selectedCapital),
                     ),
                   if (practice)
@@ -5349,7 +5553,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         ),
                       ),
                     ),
-                  if (state != null &&
+                  if (!compactTools &&
+                      state != null &&
                       !failed &&
                       !unsupported &&
                       !browserOpen &&
@@ -5368,14 +5573,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               : null,
                           onFit: ready ? _fitWorld : null,
                           onZoomIn: ready
-                              ? () => controller?.animateCamera(
-                                  CameraUpdate.zoomIn(),
-                                )
+                              ? () => _zoom(CameraUpdate.zoomIn())
                               : null,
                           onZoomOut: ready
-                              ? () => controller?.animateCamera(
-                                  CameraUpdate.zoomOut(),
-                                )
+                              ? () => _zoom(CameraUpdate.zoomOut())
                               : null,
                         ),
                       ),

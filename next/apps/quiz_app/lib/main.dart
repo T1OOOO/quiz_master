@@ -178,7 +178,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               initialView: state.extra is AtlasView
                   ? state.extra as AtlasView
                   : null,
-              onExit: () => context.go('/quizipedia'),
+              onHome: () => context.go('/quizipedia'),
             ),
           ),
           GoRoute(
@@ -191,6 +191,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               initialCountry: state.uri.queryParameters['country']?.toUpperCase(),
               initialGlobe: state.uri.queryParameters['view'] == 'globe',
               onExit: () => context.go('/atlas/map-preview'),
+              onHome: () => context.go('/quizipedia'),
               onWorld: (view) => context.go('/atlas/map-preview', extra: view),
             ),
           ),

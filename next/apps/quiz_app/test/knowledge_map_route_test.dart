@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
-  testWidgets('Android launches the map and its back button opens Quizipedia', (
+  testWidgets('Android launches the map and its home button opens Quizipedia', (
     tester,
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
@@ -16,7 +16,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(find.byType(KnowledgeMapPage), findsOneWidget);
-    await tester.tap(find.byTooltip('Назад'));
+    await tester.tap(find.byTooltip('На главную'));
     await tester.pumpAndSettle();
     expect(find.byType(QuizipediaPage), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
