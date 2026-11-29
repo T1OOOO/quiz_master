@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Квизипедия</string>
+    <string name="updates">Обновления</string>
+    <string name="web_ready">Обновление готово</string>
+    <string name="apk_ready">Доступна новая версия Android</string>
+    <string name="apk_downloading">Загружаем приложение…</string>
+    <string name="seed_failed">Не удалось открыть встроенную версию Квизипедии.</string>
+    <string name="apply_web">Применить веб-обновление сейчас</string>
+    <string name="install_apk">Установить Android %1$s</string>
+    <string name="check_now">Проверить обновления</string>
+    <string name="version_title">Версия %1$s</string>
+    <string name="no_update">Обновлений пока нет</string>
+    <string name="update_unavailable">Сервер обновлений сейчас недоступен</string>
+    <string name="apk_failed">Не удалось загрузить или открыть обновление Android</string>
+    <string name="browser_unavailable">Браузер недоступен</string>
+</resources>
