@@ -3838,6 +3838,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           initialCountry: view.country,
           initialGlobe: view.globe,
           initialCamera: view.camera,
+          onHome: widget.onHome,
           onWorld: (updated) async {
             if (returning || ModalRoute.of(routeContext)?.isCurrent != true) {
               return;
@@ -3935,6 +3936,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           selectedId: state?.selectedId,
           initialCamera: camera,
           onHistory: _openHistory,
+          onHome: widget.onHome,
           showGeographyLines: showGeographyLines,
           showMajorCities: showMajorCities,
           onGeographyChanged: toggleGeographyLines,

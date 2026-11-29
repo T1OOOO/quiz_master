@@ -332,6 +332,27 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('history opened from the map keeps the atlas home action', (
+    tester,
+  ) async {
+    var homeTaps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: MapFixtureBundle(),
+          mapBuilder: (_, _) => const SizedBox.expand(),
+          onHome: () => homeTaps++,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Historical atlas'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.tap(find.byTooltip('Home').hitTestable());
+    expect(homeTaps, 1);
+  });
+
   testWidgets('atlas groups its tools and shows country data above them', (
     tester,
   ) async {
