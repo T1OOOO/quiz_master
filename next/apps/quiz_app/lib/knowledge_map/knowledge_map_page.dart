@@ -21,7 +21,6 @@ import 'country_fact_reader.dart';
 import 'country_connections.dart';
 import 'relief_basemap.dart';
 import 'country_label_layout.dart';
-import 'country_label_placement.dart';
 import 'landmarks_browser.dart';
 import 'country_number_format.dart';
 import 'countries_browser.dart';
@@ -339,6 +338,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     'KE': (36.90, 0.54),
     'SS': (31.45, 5.01),
     'MD': (28.78, 47.14),
+    'ME': (19.04, 42.79),
+    'XK': (21.16, 42.77),
+    'MK': (22.60, 41.60),
   };
 
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
@@ -446,9 +448,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Map<String, (double, double)> _countryCenters = const {};
   String appliedThematic = 'none';
   Map<String, (double, double)> labelOverrides = {};
-  final _countryArtworkSizes = <String, Size>{};
-  bool _countryArtworkReady = false;
-  Object? _lastCountryPlacement;
   GeoViewport? _labelLayoutViewport;
   bool browserOpen = false;
   bool placesOpen = false;
@@ -575,9 +574,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     visibleRequest++;
     visible = [];
     labelOverrides = {};
-    _countryArtworkSizes.clear();
-    _countryArtworkReady = false;
-    _lastCountryPlacement = null;
     _labelLayoutViewport = null;
     globeMode = false;
     beforeGlobe = null;
@@ -1677,12 +1673,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               );
               if (!current()) return;
               await c.addImage('country-$id', sprite);
-              if (!current()) return;
-              final header = ByteData.sublistView(sprite);
-              _countryArtworkSizes[id] = Size(
-                header.getUint32(16).toDouble(),
-                header.getUint32(20).toDouble(),
-              );
               awaitingPublication.add(id);
               if (flag != null && current()) {
                 await c.addImage(
@@ -1728,10 +1718,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           awaitingPublication.clear();
         }
         await Future<void>.delayed(Duration.zero);
-      }
-      if (current()) {
-        _countryArtworkReady = true;
-        unawaited(updateVisibleCountries());
       }
     } catch (error) {
       debugPrint('Knowledge map: country markers unavailable: $error');
@@ -3214,107 +3200,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return visible;
   }
 
-  Future<void> _placeHiddenCountryLabels(
-    MapLibreMapController controller, {
-    required Set<String> drawn,
-    required Set<String> visible,
-    required List outlines,
-    required GeoViewport viewport,
-    required Size screen,
-    required double zoom,
-    required Map<String, (double, double)> anchors,
-    required bool Function() current,
-  }) async {
-    final available = Rect.fromLTRB(
-      3,
-      62,
-      screen.width - 3,
-      screen.height - _aboveAtlasToolbar,
-    );
-    if (available.isEmpty) return;
-    final positions = <String, (double, double)>{};
-    for (final id in visible) {
-      final point = anchors[id] ?? _countryCenters[id];
-      if (point != null &&
-          viewport.contains(point.$1, point.$2) &&
-          _countryArtworkSizes.containsKey(id)) {
-        positions[id] = point;
-      }
-    }
-    final hidden = positions.keys.where((id) => !drawn.contains(id)).toList()
-      ..sort(
-        (a, b) => (state?.countryById(b)?.area ?? 0).compareTo(
-          state?.countryById(a)?.area ?? 0,
-        ),
-      );
-    if (hidden.isEmpty) return;
-    final projected = await controller.toScreenLocationBatch(
-      positions.values.map((point) => LatLng(point.$2, point.$1)),
-    );
-    if (!current() || projected.length != positions.length) return;
-    final ids = positions.keys.toList();
-    final centers = {
-      for (var i = 0; i < ids.length; i++)
-        ids[i]: Offset(projected[i].x.toDouble(), projected[i].y.toDouble()),
-    };
-    // Match the icon zoom expression used by the country symbol layers.
-    final scale = .46 + .10 * ((zoom - 1) / 6).clamp(0, 1);
-    final captions = [
-      for (final id in drawn)
-        if (centers[id] case final center?)
-          countryLabelBounds(center, _countryArtworkSizes[id]!, scale),
-    ];
-    final byId = {
-      for (final outline in outlines)
-        outline['properties']['country_id']: outline as Map,
-    };
-    final smallFlags = {
-      for (final id in positions.keys.where((id) => !drawn.contains(id)))
-        id: Rect.fromCenter(center: centers[id]!, width: 12, height: 12),
-    };
-
-    // Only try a bounded number of nearby points for the most prominent
-    // hidden countries. Already placed labels keep their positions.
-    for (final id in hidden.take(12)) {
-      final outline = byId[id];
-      if (outline == null) continue;
-      final sprite = _countryArtworkSizes[id]!;
-      final occupied = [
-        ...captions,
-        for (final entry in smallFlags.entries)
-          if (entry.key != id) entry.value,
-      ];
-      final candidates = nearbyCountryLabelCenters(
-        centers[id]!,
-        sprite,
-        scale,
-        available,
-        occupied,
-      );
-      for (final center in candidates.take(24)) {
-        final point = await controller.toLatLng(
-          math.Point(center.dx, center.dy),
-        );
-        if (!current()) return;
-        const margin = .000002;
-        final match = countryLabelAnchor(
-          outline,
-          GeoViewport(
-            west: point.longitude - margin,
-            east: point.longitude + margin,
-            south: point.latitude - margin,
-            north: point.latitude + margin,
-          ),
-        );
-        if (match == null) continue;
-        anchors[id] = (match.longitude, match.latitude);
-        captions.add(countryLabelBounds(center, sprite, scale));
-        smallFlags.remove(id);
-        break;
-      }
-    }
-  }
-
   Future<void> updateVisibleCountries() async {
     if (!mounted) return;
     final c = controller;
@@ -3327,36 +3212,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final scale = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
           ? MediaQuery.devicePixelRatioOf(context)
           : 1.0;
-      final camera = c.cameraPosition;
-      final zoom = camera?.zoom ?? 0;
-      final placementKey = (
-        camera?.target.latitude,
-        camera?.target.longitude,
-        zoom,
-        camera?.bearing,
-        camera?.tilt,
-        size,
-        currentState.selectedId,
-      );
-      final placeHidden =
-          kIsWeb &&
-          _countryArtworkReady &&
-          !globeMode &&
-          !practice &&
-          showCountryLabels &&
-          appliedThematic == 'none' &&
-          zoom >= 3.5 &&
-          _lastCountryPlacement != placementKey;
       final features = await queryVisibleWithRetry(
         () => c.queryRenderedFeaturesInRect(Offset.zero & (size * scale), [
           'land',
-          if (globeMode)
-            ..._countryLabelLayers
-          else if (placeHidden) ...[
-            _countryMarkerLayer,
-            _majorCountryLabelLayer,
-            _selectedLabelLayer,
-          ],
+          if (globeMode) ..._countryLabelLayers,
         ], null),
         current,
         () => Future<void>.delayed(const Duration(milliseconds: 500)),
@@ -3370,12 +3229,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         south: bounds.southwest.latitude,
         north: bounds.northeast.latitude,
       );
-      final land = globeMode || placeHidden
-          ? features
-                .where((feature) => feature['geometry']?['type'] != 'Point')
-                .toList()
-          : features;
-      final visibleIds = visibleCountryIds(land).toSet();
+      final visibleIds = visibleCountryIds(
+        globeMode
+            ? features
+                  .where((feature) => feature['geometry']?['type'] != 'Point')
+                  .toList()
+            : features,
+      ).toSet();
       if (globeMode) {
         try {
           visibleIds.addAll(
@@ -3437,16 +3297,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
       final selectedId = currentState.selectedId;
       final selectedCenter = _countryCenters[selectedId];
-      final outlines = zoom < 4
-          ? _overviewOutlines
-          : countries!['features'] as List;
       final anchors = globeMode
           ? <String, (double, double)>{}
           : visibleCountryLabelAnchors(
               countryLabels!['features'] as List,
-              land,
+              features,
               viewport,
-              fullOutlines: outlines,
+              fullOutlines: (c.cameraPosition?.zoom ?? 0) < 4
+                  ? _overviewOutlines
+                  : countries!['features'] as List,
               previous: {
                 ..._countryCenters,
                 ...labelOverrides,
@@ -3461,35 +3320,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 north: viewport.north - verticalInset,
               ),
             );
-      if (placeHidden) {
-        final drawn = {
-          for (final feature in features)
-            if (feature['properties']?['country_id'] case final String id
-                when feature['geometry']?['type'] == 'Point')
-              id,
-        };
-        if (drawn.isNotEmpty) {
-          try {
-            await _placeHiddenCountryLabels(
-              c,
-              drawn: drawn,
-              visible: visibleIds,
-              outlines: outlines,
-              viewport: viewport,
-              screen: size,
-              zoom: zoom,
-              anchors: anchors,
-              current: current,
-            );
-          } catch (error) {
-            debugPrint(
-              'Knowledge map: nearby label placement unavailable: $error',
-            );
-          }
-          if (!current()) return;
-          _lastCountryPlacement = placementKey;
-        }
-      }
       anchors.removeWhere((id, point) => point == _countryCenters[id]);
       // Updating GeoJSON schedules another idle callback. Leave stable labels
       // in place so MapLibre can finish its collision and fade pass.
