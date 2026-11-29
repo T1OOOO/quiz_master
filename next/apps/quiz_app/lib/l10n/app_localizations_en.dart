@@ -346,6 +346,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackAttachScreenshot => 'Attach screenshot';
 
   @override
+  String get feedbackScreenshotIncluded => 'A screenshot will be attached.';
+
+  @override
   String get feedbackScreenshotUnavailableYouCanSendAComment =>
       'Screenshot unavailable. You can send a comment.';
 

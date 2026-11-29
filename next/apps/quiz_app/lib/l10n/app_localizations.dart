@@ -722,6 +722,12 @@ abstract class AppLocalizations {
   /// **'Attach screenshot'**
   String get feedbackAttachScreenshot;
 
+  /// No description provided for @feedbackScreenshotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'A screenshot will be attached.'**
+  String get feedbackScreenshotIncluded;
+
   /// No description provided for @feedbackScreenshotUnavailableYouCanSendAComment.
   ///
   /// In en, this message translates to:

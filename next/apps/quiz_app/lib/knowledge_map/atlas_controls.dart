@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -40,6 +41,10 @@ Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
       ),
     );
 
+typedef AtlasFeedbackCapture = Future<Uint8List?> Function(
+  Future<Uint8List?> Function() captureUi,
+);
+
 class AtlasFeedbackScope extends InheritedWidget {
   const AtlasFeedbackScope({
     super.key,
@@ -47,7 +52,12 @@ class AtlasFeedbackScope extends InheritedWidget {
     required super.child,
   });
 
-  final void Function(bool history, List<String> mapDetails) onFeedback;
+  final void Function(
+    bool history,
+    List<String> mapDetails,
+    AtlasFeedbackCapture? capture,
+  )
+  onFeedback;
 
   @override
   bool updateShouldNotify(AtlasFeedbackScope oldWidget) =>
@@ -69,6 +79,7 @@ class AtlasHeader extends StatelessWidget {
     this.onBoundaryLegend,
     this.onHome,
     this.feedbackDetails,
+    this.feedbackCapture,
   });
 
   final bool russian, globe, showProjection, history, showAtlasSwitch;
@@ -78,6 +89,7 @@ class AtlasHeader extends StatelessWidget {
   final VoidCallback? onBoundaryLegend;
   final VoidCallback? onHome;
   final List<String> Function()? feedbackDetails;
+  final AtlasFeedbackCapture? feedbackCapture;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -312,7 +324,11 @@ class AtlasHeader extends StatelessWidget {
                 action(
                   AppLocalizations.of(context)!.feedbackSendFeedback,
                   Icons.support_agent,
-                  () => feedback(history, feedbackDetails?.call() ?? const []),
+                  () => feedback(
+                    history,
+                    feedbackDetails?.call() ?? const [],
+                    feedbackCapture,
+                  ),
                 ),
             ],
           ),

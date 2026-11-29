@@ -104,10 +104,8 @@ void main() {
       tester.widget<AlertDialog>(find.byType(AlertDialog)).scrollable,
       isTrue,
     );
-    expect(
-      tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
-      isTrue,
-    );
+    expect(find.byType(CheckboxListTile), findsNothing);
+    expect(find.byType(DropdownButtonFormField<String>), findsNothing);
     expect(
       find.descendant(
         of: find.byType(AlertDialog),
@@ -246,6 +244,7 @@ void main() {
     expect(api.payloads.length, 2);
     expect(api.payloads[0]['request_id'], api.payloads[1]['request_id']);
     expect((api.payloads[0]['context'] as Map)['route'], '/library');
+    expect(api.payloads[0]['type'], 'ui');
     expect(api.payloads[0].containsKey('screenshot'), isFalse);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('Thank you for your feedback'), findsOneWidget);

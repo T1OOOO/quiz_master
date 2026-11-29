@@ -376,7 +376,6 @@ void main() {
       'Map menu',
       'Map layers',
       'Practice',
-      'Search',
       'Whole map',
       'Zoom in',
       'Zoom out',
@@ -387,6 +386,7 @@ void main() {
       );
     }
     expect(find.byType(AtlasCameraControls), findsNothing);
+    expect(find.byTooltip('Search'), findsNothing);
     await tester.tap(find.byTooltip('Map menu'));
     await tester.pumpAndSettle();
     expect(find.text('Places'), findsOneWidget);
@@ -1408,10 +1408,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ListTile, 'Currency'), findsOneWidget);
     expect(find.text('Capitals'), findsOneWidget);
+    expect(find.text('Neighbor outlines'), findsNothing);
     final rivers = find.widgetWithText(FilterChip, 'Rivers');
     final lakes = find.widgetWithText(FilterChip, 'Lakes');
     final seas = find.widgetWithText(FilterChip, 'Seas and oceans');
     expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+    expect(tester.widget<FilterChip>(rivers).showCheckmark, isFalse);
     expect(tester.widget<FilterChip>(lakes).selected, isFalse);
     expect(tester.widget<FilterChip>(seas).selected, isFalse);
     await tester.ensureVisible(rivers);
@@ -2067,7 +2069,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Search'));
+      await openMapSection(tester, 'Search');
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'France');
       await tester.pumpAndSettle();
@@ -2088,7 +2090,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Search'));
+    await openMapSection(tester, 'Search');
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Danube');
     await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -336,6 +337,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   static const _regionalLabelAnchors = {
     'KE': (36.90, 0.54),
     'SS': (31.45, 5.01),
+    'MD': (28.78, 47.14),
   };
 
   // Composite sprites are drawn at 2×. Anchor the flag itself above the name.
@@ -364,6 +366,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   math.Point<double>? pointerOnMap;
 
   MapLibreMapController? controller;
+  ui.Image? _feedbackMapFrame;
   Timer? startupTimer;
   MapState? state;
   Map<String, dynamic>? countries,
@@ -397,7 +400,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool majorCitiesInstalled = false;
   Future<void>? majorCitiesRequest;
   bool layersOpen = false, mapMenuOpen = false;
-  bool showNeighbors = true;
   bool showGeographyLines = false;
   bool geographyLinesInstalled = false;
   Future<void> geographyCommands = Future.value();
@@ -613,7 +615,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showMarine = false;
       showMajorCities = false;
       layersOpen = mapMenuOpen = false;
-      showNeighbors = true;
       countryDetailsOpen = false;
       generation++;
     });
@@ -2301,10 +2302,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ),
           c.setFilter(
             'country-neighbors',
-            _countryContextFilter(
-              'country_id',
-              showNeighbors ? (country?.neighbors ?? const []) : const [],
-            ),
+            _countryContextFilter('country_id', country?.neighbors ?? const []),
           ),
           c.setFilter('country-coasts', _countryContextFilter('id', coasts)),
           c.setFilter('country-lakes', _countryContextFilter('id', lakes)),
@@ -3308,7 +3306,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               previous: {
                 ..._countryCenters,
                 ...labelOverrides,
-                if (selectedCenter != null) selectedId!: selectedCenter,
+                ?selectedId: ?selectedCenter,
               },
               recenter: recenter,
               selectedId: selectedId,
@@ -4095,13 +4093,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showMarine ||
       showMajorCities ||
       showGeographyLines ||
-      showNeighbors ||
       thematic != 'none';
-
-  Future<void> toggleNeighbors(bool value) async {
-    setState(() => showNeighbors = value);
-    await _highlightCountryContext();
-  }
 
   Future<void> clearOverlays({required bool keepCountryLabels}) async {
     await Future.wait([
@@ -4110,7 +4102,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (showLandmarks) toggleLandmarks(false),
       toggleLabels('country-markers', keepCountryLabels),
       if (showWaterLabels) toggleLabels('water-labels', false),
-      if (showNeighbors) toggleNeighbors(false),
       if (showRivers) toggleWater('river', false),
       if (showLakes) toggleWater('lake', false),
       if (showMarine) toggleWater('marine', false),
@@ -4220,12 +4211,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     (v) => toggleLabels('water-labels', v),
                   ),
                   (
-                    Icons.border_outer,
-                    tr('Neighbor outlines', 'Контуры соседей'),
-                    showNeighbors,
-                    toggleNeighbors,
-                  ),
-                  (
                     Icons.language_outlined,
                     tr('Geographic lines', 'Географические линии'),
                     showGeographyLines,
@@ -4236,6 +4221,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 avatar: Icon(icon, size: 16),
                 label: Text(label),
                 selected: enabled,
+                showCheckmark: false,
+                selectedColor: const Color(0xffe3eee3),
+                side: BorderSide(
+                  color: enabled
+                      ? const Color(0xff668371)
+                      : const Color(0xffd9c8b4),
+                ),
                 onSelected: change,
                 labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                 padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -4265,6 +4257,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   FilterChip(
                     label: Text(tr(en, ruLabel)),
                     selected: visiblePlaceCategories.contains(id),
+                    showCheckmark: false,
+                    selectedColor: const Color(0xffe3eee3),
                     onSelected: (value) => togglePlaceCategory(id, value),
                   ),
               ],
@@ -4387,6 +4381,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     onClose: () => setState(() => mapMenuOpen = false),
     children: [
       for (final (id, label, icon) in [
+        ('search', tr('Search', 'Поиск'), Icons.search),
         ('countries', tr('Countries', 'Страны'), Icons.public),
         (
           'visible',
@@ -4426,6 +4421,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> _openMapSection(String section) async {
     setState(() => mapMenuOpen = false);
     switch (section) {
+      case 'search':
+        await _openAtlasSearch();
       case 'history':
         await _switchAtlas();
       case 'data':
@@ -4493,6 +4490,61 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     );
   }
 
+  Future<Uint8List?> _captureMapFeedback(
+    Future<Uint8List?> Function() captureUi,
+  ) async {
+    final map = controller;
+    final viewport = mapViewport;
+    if (map == null || viewport.isEmpty) return null;
+    final elapsed = Stopwatch()..start();
+    ui.Image? frame;
+    Uint8List? mapOnly;
+    try {
+      // MapLibre takes a copy after rendering, without resizing or retaining
+      // the WebGL drawing buffer during regular map use.
+      final png = await map.takeSnapshot().timeout(
+        const Duration(milliseconds: 1250),
+      );
+      final codec = await ui.instantiateImageCodec(png);
+      try {
+        frame = (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+      if (png.lengthInBytes <= 2 * 1024 * 1024 &&
+          frame.width * frame.height <= 4000000) {
+        mapOnly = png;
+      }
+      if (!mounted ||
+          controller != map ||
+          mapViewport != viewport ||
+          elapsed.elapsed >= const Duration(seconds: 2)) {
+        return null;
+      }
+      setState(() => _feedbackMapFrame = frame);
+      await WidgetsBinding.instance.endOfFrame.timeout(
+        const Duration(milliseconds: 450),
+      );
+      return await captureUi().timeout(const Duration(milliseconds: 500)) ??
+          mapOnly;
+    } on Object catch (error) {
+      debugPrint('Knowledge map: feedback screenshot unavailable: $error');
+      return mapOnly;
+    } finally {
+      if (frame != null) {
+        final capturedFrame = frame;
+        if (mounted && identical(_feedbackMapFrame, capturedFrame)) {
+          setState(() => _feedbackMapFrame = null);
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => capturedFrame.dispose(),
+          );
+        } else {
+          capturedFrame.dispose();
+        }
+      }
+    }
+  }
+
   List<String> _feedbackDetails() {
     final camera = controller?.cameraPosition;
     return [
@@ -4506,7 +4558,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       ],
       'data:$thematic',
       if (practice) 'practice:$practiceMode',
-      'layers:${[if (showCountryLabels) 'countries', if (showCapitals) 'capitals', if (showNeighbors) 'neighbors', if (showMajorCities) 'cities', if (showRivers) 'rivers', if (showLakes) 'lakes', if (showMarine) 'seas', if (showWaterLabels) 'water-labels', if (showLandmarks) 'places', if (showGeographyLines) 'geographic-lines'].join(',')}',
+      'layers:${[if (showCountryLabels) 'countries', if (showCapitals) 'capitals', if (!practice) 'neighbors', if (showMajorCities) 'cities', if (showRivers) 'rivers', if (showLakes) 'lakes', if (showMarine) 'seas', if (showWaterLabels) 'water-labels', if (showLandmarks) 'places', if (showGeographyLines) 'geographic-lines'].join(',')}',
     ];
   }
 
@@ -4518,12 +4570,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     required bool compact,
   }) {
     final practiceLabel = tr('Practice', 'Тренировка');
-    final directPractice = !compact || availableWidth >= 7 * 44;
+    final directPractice = !compact || availableWidth >= 6 * 44;
     final count =
         1 +
         (showOverlayTools ? (compact ? 1 : 2) : 0) +
         (directPractice ? 1 : 0) +
-        (compact ? 4 : 0);
+        (compact ? 3 : 0);
     final width = math.min(availableWidth, count * 74.0);
     final showCaptions = !compact && width >= count * 54;
     return PointerInterceptor(
@@ -4580,13 +4632,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     () => setPractice(true),
                   ),
                 if (compact) ...[
-                  (
-                    Icons.search,
-                    tr('Search', 'Поиск'),
-                    '',
-                    false,
-                    _openAtlasSearch,
-                  ),
                   (
                     Icons.fit_screen_outlined,
                     tr('Whole map', 'Вся карта'),
@@ -5054,7 +5099,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               );
               final cameraBounds = AtlasCameraControls.bounds(
                 currentMapViewport,
-                search: true,
+                search: false,
               );
               final compactTools =
                   ready && !practice && currentMapViewport.width < 600;
@@ -5161,6 +5206,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   AttributionButtonPosition.bottomRight,
                             ),
                           ),
+                    ),
+                  if (_feedbackMapFrame case final frame?)
+                    Positioned(
+                      left: 0,
+                      right: panelWidth,
+                      top: 0,
+                      bottom: mapBottom,
+                      child: IgnorePointer(
+                        child: RawImage(image: frame, fit: BoxFit.fill),
+                      ),
                     ),
                   if (ready && !failed && globeProjectionSupported)
                     Positioned(
@@ -5374,6 +5429,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     () => Navigator.maybePop(context),
                           onHome: practice ? null : widget.onHome,
                           feedbackDetails: _feedbackDetails,
+                          feedbackCapture: kIsWeb && ready
+                              ? _captureMapFeedback
+                              : null,
                           globe: globeMode,
                           onBoundaryLegend: !practice && _controlLines != null
                               ? () => showWorldBoundaryLegend(context, ru)
@@ -5625,10 +5683,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         child: AtlasCameraControls(
                           russian: ru,
                           viewport: currentMapViewport,
-                          showSearch: !practice,
-                          onSearch: !practice && ready
-                              ? _openAtlasSearch
-                              : null,
                           onFit: ready ? _fitWorld : null,
                           onZoomIn: ready
                               ? () => _zoom(CameraUpdate.zoomIn())

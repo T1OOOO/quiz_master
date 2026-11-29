@@ -62,6 +62,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
   Future<void> _open({
     String? atlasRoute,
     List<String> mapDetails = const [],
+    AtlasFeedbackCapture? capture,
   }) async {
     if (_opening) return;
     final uri = widget.router.routeInformationProvider.value.uri;
@@ -116,7 +117,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
     // Capture before adding a modal, and never capture the operator page.
     final png = route == '/join/[invite]'
         ? null
-        : await _capture().timeout(
+        : await (capture?.call(_capture) ?? _capture()).timeout(
             const Duration(seconds: 3),
             onTimeout: () => null,
           );
@@ -158,9 +159,10 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
   Widget build(BuildContext context) {
     if (widget.atlas) {
       return AtlasFeedbackScope(
-        onFeedback: (history, mapDetails) => _open(
+        onFeedback: (history, mapDetails, capture) => _open(
           atlasRoute: history ? '/atlas/history-map' : '/atlas/map-preview',
           mapDetails: mapDetails,
+          capture: capture,
         ),
         child: RepaintBoundary(key: _boundary, child: widget.child),
       );
@@ -238,8 +240,6 @@ class _GlobalFeedbackDialog extends StatefulWidget {
 
 class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
   final _comment = TextEditingController();
-  String _type = 'ui';
-  bool _attach = true;
   bool _sending = false;
   bool _failed = false;
   Map<String, Object>? _payload;
@@ -260,11 +260,11 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
     _payload ??= <String, Object>{
       'request_id':
           'frq_${List.generate(16, (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0')).join()}',
-      'type': _type,
+      'type': 'ui',
       'comment': comment,
       'item_ids': widget.items,
       'context': widget.details,
-      if (_attach && widget.screenshot != null)
+      if (widget.screenshot != null)
         'screenshot': base64Encode(widget.screenshot!),
     };
     setState(() {
@@ -301,11 +301,6 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
       onSurface: ink,
       onSurfaceVariant: ink,
     );
-    final categories = {
-      'ui': labels.feedbackApplicationProblem,
-      'content': labels.feedbackQuestionProblem,
-      'idea': labels.feedbackSuggestion,
-    };
     final comment = _comment.text.trim();
 
     return PopScope(
@@ -378,30 +373,6 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DropdownButtonFormField<String>(
-                  initialValue: _type,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.label_outline_rounded),
-                  ),
-                  items: [
-                    for (final category in categories.entries)
-                      DropdownMenuItem(
-                        value: category.key,
-                        child: Text(
-                          category.value,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                  ],
-                  onChanged: _sending
-                      ? null
-                      : (value) {
-                          _type = value!;
-                          _changed();
-                        },
-                ),
-                const SizedBox(height: 12),
                 TextField(
                   controller: _comment,
                   enabled: !_sending,
@@ -414,23 +385,12 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
                     labelText: labels.feedbackComment,
                   ),
                 ),
-                CheckboxListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 2),
-                  value: _attach,
-                  onChanged: _sending || widget.screenshot == null
-                      ? null
-                      : (value) {
-                          _attach = value ?? false;
-                          _changed();
-                        },
-                  secondary: const Icon(Icons.photo_outlined, size: 20),
-                  title: Text(labels.feedbackAttachScreenshot),
+                Text(
+                  widget.screenshot == null
+                      ? labels.feedbackScreenshotUnavailableYouCanSendAComment
+                      : labels.feedbackScreenshotIncluded,
+                  style: theme.textTheme.bodySmall?.copyWith(color: ink),
                 ),
-                if (widget.screenshot == null)
-                  Text(
-                    labels.feedbackScreenshotUnavailableYouCanSendAComment,
-                    style: theme.textTheme.bodySmall?.copyWith(color: ink),
-                  ),
                 if (_failed)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
