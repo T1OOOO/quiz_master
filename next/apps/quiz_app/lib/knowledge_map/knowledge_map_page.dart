@@ -1190,7 +1190,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         filter: _smallFlagFilter(''),
       );
       // MapLibre tries higher layers first. The compact sprite shares its
-      // anchor with the full label, so the two cannot appear together.
+      // anchor with the full label, so the two cannot appear together. Try the
+      // compact sprite at world zoom too when there is room beside other labels.
       for (final (layer, major) in [
         (_compactCountryLabelLayer, false),
         (_countryMarkerLayer, false),
@@ -1219,7 +1220,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             iconAllowOverlap: major,
             symbolSortKey: const ['get', 'label_priority'],
           ),
-          minzoom: compact ? 2 : null,
           filter: _countryLabelFilter('', major: major),
         );
       }
