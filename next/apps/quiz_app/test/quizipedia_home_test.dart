@@ -35,11 +35,16 @@ void main() {
         find.byKey(const Key('quizipedia-all-facts')),
       ]) {
         expect(category.hitTestable(), findsOneWidget);
-        expect(tester.getSize(category).height, greaterThanOrEqualTo(96));
         expect(
-          find.descendant(of: category, matching: find.byType(Image)),
-          findsOneWidget,
+          tester.getSize(category).height,
+          inInclusiveRange(96, size.width == 320 ? 148 : 120),
         );
+        final artwork = find.descendant(
+          of: category,
+          matching: find.byType(Image),
+        );
+        expect(artwork, findsOneWidget);
+        expect(tester.getSize(artwork).height, greaterThanOrEqualTo(56));
       }
       final semantics = tester.ensureSemantics();
       try {
