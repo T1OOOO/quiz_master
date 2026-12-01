@@ -53,16 +53,34 @@ const _countryLabelImage = [
 const _countryMarkerLayer = 'country-markers';
 const _majorCountryLabelLayer = 'country-major-labels';
 const _compactCountryLabelLayer = 'country-compact-labels';
+const _compactCountryIconScale = [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  1,
+  .39,
+  7,
+  .47,
+];
+// The inward padding makes every candidate collide with its own flag in the
+// composite label and with the other candidates for the same name.
+const _countryNamePlacements = {
+  'country-name-left': ('right', [-18, 0], [0, 10, 0, 0]),
+  'country-name-right': ('left', [18, 0], [0, 0, 0, 10]),
+  'country-name-above': ('bottom', [0, -13], [0, 0, 7, 0]),
+  'country-name-below': ('top', [0, 13], [7, 0, 0, 0]),
+};
 const _atlasToolbarHeight = 56.0;
 const _aboveAtlasToolbar = 12 + _atlasToolbarHeight + 8;
-const _countryLabelLayers = [
+final _countryLabelLayers = [
   ..._unselectedCountryLabelLayers,
   _selectedLabelLayer,
 ];
-const _unselectedCountryLabelLayers = [
+final _unselectedCountryLabelLayers = [
   _countryMarkerLayer,
   _majorCountryLabelLayer,
   _compactCountryLabelLayer,
+  if (kIsWeb) ..._countryNamePlacements.keys,
   _smallFlagLayer,
 ];
 List<Object> _selectedCountryFilter(String id) => [
@@ -77,6 +95,12 @@ List<Object> _notSelectedCountryFilter(String id) => [
 ];
 List<Object> _smallFlagFilter(String selected) => [
   'all',
+  ['has', 'small_flag'],
+  _notSelectedCountryFilter(selected),
+];
+List<Object> _countryNameFilter(String selected) => [
+  'all',
+  ['has', 'name_sprite'],
   ['has', 'small_flag'],
   _notSelectedCountryFilter(selected),
 ];
@@ -1189,6 +1213,25 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         filter: _smallFlagFilter(''),
       );
+      if (kIsWeb) {
+        for (final MapEntry(key: layer, value: (anchor, offset, padding))
+            in _countryNamePlacements.entries) {
+          await c.addSymbolLayer(
+            'country-markers',
+            layer,
+            SymbolLayerProperties(
+              iconImage: const ['get', 'name_sprite'],
+              iconSize: _compactCountryIconScale,
+              iconAnchor: anchor,
+              iconOffset: offset,
+              iconPadding: padding,
+              symbolSortKey: const ['get', 'label_priority'],
+            ),
+            minzoom: 3,
+            filter: _countryNameFilter(''),
+          );
+        }
+      }
       // MapLibre tries higher layers first. The compact sprite shares its
       // anchor with the full label, so the two cannot appear together. Try the
       // compact sprite at world zoom too when there is room beside other labels.
@@ -1204,17 +1247,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           SymbolLayerProperties(
             iconImage: _countryLabelImage,
             iconPadding: compact ? 0 : 1,
-            iconSize: compact
-                ? const [
-                    'interpolate',
-                    ['linear'],
-                    ['zoom'],
-                    1,
-                    .39,
-                    7,
-                    .47,
-                  ]
-                : countryIconScale,
+            iconSize: compact ? _compactCountryIconScale : countryIconScale,
             iconAnchor: 'top',
             iconOffset: countryIconOffset,
             iconAllowOverlap: major,
@@ -1350,6 +1383,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await addLabelLayer('water-labels', waterLabels!, 3);
       await addLabelLayer('landmarks', landmarks!, 3.5);
       loadZoomLabels = () async {
+        if (kIsWeb) {
+          unawaited(_installCountryNames(c, attempt, localizedRu));
+        }
         try {
           await drawLabels('water-labels', waterLabels!);
           if (!mounted || generation != attempt || controller != c) return;
@@ -1743,6 +1779,69 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
+  Future<void> _installCountryNames(
+    MapLibreMapController c,
+    int attempt,
+    bool localizedRu,
+  ) async {
+    bool current() => mounted && controller == c && generation == attempt;
+    try {
+      final labels = (countryLabels!['features'] as List)
+          .map((feature) => feature['properties'] as Map)
+          .where(
+            (p) =>
+                p['overview_label'] == false &&
+                flags[p['country_id']] is String,
+          )
+          .toList();
+      final names = <String, String>{};
+      const batchSize = 8;
+      for (var i = 0; i < labels.length; i += batchSize) {
+        if (!current()) return;
+        await Future.wait(
+          labels.skip(i).take(batchSize).map((p) async {
+            final id = p['country_id'] as String;
+            final image = 'country-name-$id';
+            final bytes = await renderCountryMarker(
+              name: mapCountryName(
+                id,
+                p[localizedRu ? 'name_ru' : 'name_en'] as String,
+                russian: localizedRu,
+              ),
+              compact: true,
+              denseCountryLabel: true,
+              pixelScale: 2,
+            );
+            if (!current()) return;
+            await c.addImage(image, bytes);
+            names[id] = image;
+          }),
+        );
+        await Future<void>.delayed(Duration.zero);
+      }
+      if (!current()) return;
+      thematicCommands = thematicCommands.catchError((Object _) {}).then((
+        _,
+      ) async {
+        if (!current() || appliedCountryLabels == null) return;
+        final source = jsonDecode(
+          jsonEncode(appliedCountryLabels),
+        ) as Map<String, dynamic>;
+        for (final feature in source['features'] as List) {
+          final p = feature['properties'] as Map;
+          if (names[p['country_id']] case final image?) {
+            p['name_sprite'] = image;
+          }
+        }
+        await c.setGeoJsonSource('country-markers', source);
+        if (current()) appliedCountryLabels = source;
+      });
+      await thematicCommands;
+    } catch (error) {
+      debugPrint('Knowledge map: alternate country names unavailable: $error');
+    }
+  }
+
   Future<void> installDetailedCountries(
     MapLibreMapController c,
     int attempt,
@@ -1966,6 +2065,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         c.setFilter(_smallFlagLayer, _smallFlagFilter(id)),
         for (final layer in [_countryMarkerLayer, _compactCountryLabelLayer])
           c.setFilter(layer, _countryLabelFilter(id, major: false)),
+        if (kIsWeb)
+          for (final layer in _countryNamePlacements.keys)
+            c.setFilter(layer, _countryNameFilter(id)),
         c.setFilter(
           _majorCountryLabelLayer,
           _countryLabelFilter(id, major: true),
