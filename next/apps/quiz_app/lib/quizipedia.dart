@@ -495,11 +495,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           : 1;
       const gap = 10.0;
       final width = (box.maxWidth - gap * (columns - 1)) / columns;
-      final minHeight = MediaQuery.sizeOf(context).height < 480
-          ? 96.0
-          : box.maxWidth >= 950
-          ? 146.0
-          : 136.0;
+      final narrowTile = width < 176;
 
       void openTopic(String id) {
         final (title, cards) = topics[id]!;
@@ -528,7 +524,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         required String title,
         required String detail,
         required String image,
-        required IconData icon,
         required Color surface,
         required VoidCallback onTap,
         String? label,
@@ -538,95 +533,58 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           width: width,
           child: Material(
             color: surface,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             clipBehavior: Clip.antiAlias,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Image.asset(
-                    image,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          surface.withValues(alpha: .96),
-                          surface.withValues(alpha: .36),
-                        ],
-                      ),
+            child: Semantics(
+              button: true,
+              label: label ?? title,
+              hint: detail,
+              onTap: onTap,
+              excludeSemantics: true,
+              child: InkWell(
+                onTap: onTap,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      image,
+                      height: narrowTile ? 64 : 70,
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
                     ),
-                  ),
-                ),
-                const Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0x08000000), Color(0x88000000)],
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: narrowTile ? 46 : 36,
                       ),
-                    ),
-                  ),
-                ),
-                Semantics(
-                  button: true,
-                  label: label ?? title,
-                  hint: detail,
-                  onTap: onTap,
-                  excludeSemantics: true,
-                  child: InkWell(
-                    onTap: onTap,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: minHeight),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(13, 11, 13, 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
+                        padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
+                        child: Row(
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Icon(icon, color: Colors.white, size: 24),
-                                const Icon(
-                                  Icons.arrow_outward_rounded,
+                            Expanded(
+                              child: Text(
+                                title,
+                                style: const TextStyle(
                                   color: Colors.white,
-                                  size: 17,
-                                  shadows: [Shadow(blurRadius: 7)],
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.12,
                                 ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              title,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                height: 1.1,
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              detail,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                height: 1.2,
-                              ),
+                            const SizedBox(width: 6),
+                            const Icon(
+                              Icons.chevron_right_rounded,
+                              color: Colors.white,
+                              size: 17,
                             ),
                           ],
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         );
@@ -646,7 +604,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               'Страны, флаги и места',
             ),
             image: 'assets/quizipedia/atlas-home-preview.webp',
-            icon: Icons.public,
             surface: const Color(0xff18392e),
             onTap: widget.onOpenMap ?? () => openTopic('geography'),
           ),
@@ -659,7 +616,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               'События, люди, искусство',
             ),
             image: 'assets/quizipedia/preview-history.webp',
-            icon: Icons.history_edu_outlined,
             surface: const Color(0xff422e23),
             onTap: () => openTopic('culture'),
           ),
@@ -668,7 +624,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             title: topics['science']!.$1,
             detail: _t(context, 'Anatomy and chemistry', 'Анатомия и химия'),
             image: 'assets/quizipedia/preview-brain-display.png',
-            icon: Icons.science_outlined,
             surface: const Color(0xff263c4b),
             onTap: () => openTopic('science'),
           ),
@@ -677,7 +632,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             title: topics['nature']!.$1,
             detail: _t(context, 'Animals and stars', 'Животные и созвездия'),
             image: 'assets/quizipedia/media-thumb-animals-macaw.jpg',
-            icon: Icons.brightness_2_outlined,
             surface: const Color(0xff263b2b),
             onTap: () => openTopic('nature'),
           ),
@@ -692,7 +646,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'История, кино, природа',
               ),
               image: 'assets/quizipedia/preview-cinema.webp',
-              icon: Icons.quiz_outlined,
               surface: const Color(0xff442437),
               onTap: openQuizzes,
             ),
@@ -705,7 +658,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               'Вопросы по всем фактам',
             ),
             image: 'assets/quizipedia/preview-music.webp',
-            icon: Icons.lightbulb_outline,
             surface: const Color(0xff403629),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
