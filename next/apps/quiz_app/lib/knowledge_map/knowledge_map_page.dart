@@ -1801,20 +1801,28 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await Future.wait(
           labels.skip(i).take(batchSize).map((p) async {
             final id = p['country_id'] as String;
-            final image = 'country-name-$id';
-            final bytes = await renderCountryMarker(
-              name: mapCountryName(
-                id,
-                p[localizedRu ? 'name_ru' : 'name_en'] as String,
-                russian: localizedRu,
-              ),
-              compact: true,
-              denseCountryLabel: true,
-              pixelScale: 2,
-            );
-            if (!current()) return;
-            await c.addImage(image, bytes);
-            names[id] = image;
+            try {
+              final image = 'country-name-$id';
+              final bytes = await renderCountryMarker(
+                name: mapCountryName(
+                  id,
+                  p[localizedRu ? 'name_ru' : 'name_en'] as String,
+                  russian: localizedRu,
+                ),
+                compact: true,
+                denseCountryLabel: true,
+                pixelScale: 2,
+              );
+              if (!current()) return;
+              await c.addImage(image, bytes);
+              names[id] = image;
+            } catch (error) {
+              if (current()) {
+                debugPrint(
+                  'Knowledge map: country name $id unavailable: $error',
+                );
+              }
+            }
           }),
         );
         await Future<void>.delayed(Duration.zero);
