@@ -1,0 +1,494 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'animal_atlas.dart';
+
+enum _PictureTopic {
+  cats('Породы кошек', 'Cat breeds'),
+  dogs('Породы собак', 'Dog breeds'),
+  birds('Птицы', 'Birds'),
+  animals('Животные', 'Animals'),
+  flags('Страны по флагам', 'Countries by flag'),
+  landmarks('Достопримечательности', 'Landmarks'),
+  cars('Марки машин по эмблемам', 'Car marques by emblem'),
+  plants('Растения', 'Plants'),
+  paintings('Известные картины', 'Famous paintings'),
+  painters('Художники', 'Painters'),
+  works('Классика: произведение', 'Classical music: the work'),
+  composers('Классика: композитор', 'Classical music: the composer'),
+  performers('Классика: исполнитель', 'Classical music: the performer');
+
+  const _PictureTopic(this.ru, this.en);
+  final String ru, en;
+  bool get isAudio => this == works || this == composers || this == performers;
+}
+
+class PictureEntry {
+  const PictureEntry({
+    required this.name,
+    this.asset,
+    this.flag,
+    this.audio,
+    this.fact = '',
+    this.source = '',
+    this.credit = '',
+  });
+
+  final String name, fact, source, credit;
+  final String? asset, flag, audio;
+}
+
+typedef PictureQuestion = ({PictureEntry answer, List<String> options});
+
+List<PictureQuestion> buildPictureRound(
+  List<PictureEntry> entries,
+  Random random,
+) {
+  final distinct = {
+    for (final entry in entries) entry.name: entry,
+  }.values.toList()..shuffle(random);
+  if (distinct.length < 4) return [];
+  return [
+    for (final answer in distinct.take(8))
+      (
+        answer: answer,
+        options: [
+          answer.name,
+          ...((distinct.where((other) => other.name != answer.name).toList()
+                ..shuffle(random))
+              .take(3)
+              .map((other) => other.name)),
+        ]..shuffle(random),
+      ),
+  ];
+}
+
+Future<List<PictureEntry>> _entries(
+  AssetBundle bundle,
+  _PictureTopic topic,
+  bool ru,
+) async {
+  Future<dynamic> read(String name) async =>
+      jsonDecode(await bundle.loadString('assets/quizipedia/$name.json'));
+  String value(dynamic row, String field) => row[field]?.toString() ?? '';
+  String local(dynamic row, String field) =>
+      value(row, '${field}_${ru ? 'ru' : 'en'}');
+
+  if (topic.isAudio) {
+    final tracks = await read('picture_classical') as List;
+    return [
+      for (final row in tracks)
+        if (topic != _PictureTopic.performers ||
+            value(row, 'performer').isNotEmpty)
+          PictureEntry(
+            name: switch (topic) {
+              _PictureTopic.composers => local(row, 'composer'),
+              _PictureTopic.performers => value(row, 'performer'),
+              _ => local(row, 'name'),
+            },
+            audio: value(row, 'asset'),
+            fact: '${local(row, 'composer')} · ${local(row, 'name')}',
+            source: value(row, 'source'),
+            credit: [
+              value(row, 'performer'),
+              value(row, 'license'),
+              ru ? 'Фрагмент записи, 22 с' : '22-second excerpt',
+            ].where((part) => part.isNotEmpty).join(' · '),
+          ),
+    ];
+  }
+
+  if (topic == _PictureTopic.plants) {
+    return [
+      for (final row in await read('picture_plants') as List)
+        PictureEntry(
+          name: local(row, 'name'),
+          asset: value(row, 'asset'),
+          fact: value(row, 'fact'),
+          source: value(row, 'source'),
+          credit: value(row, 'credit'),
+        ),
+    ];
+  }
+
+  if (topic == _PictureTopic.paintings || topic == _PictureTopic.painters) {
+    return [
+      for (final row in await read('picture_paintings') as List)
+        PictureEntry(
+          name: topic == _PictureTopic.painters
+              ? value(row, ru ? 'artist' : 'artist_en')
+              : value(row, ru ? 'name' : 'name_en'),
+          asset: value(row, 'asset'),
+          fact:
+              '${value(row, ru ? 'artist' : 'artist_en')} · ${value(row, ru ? 'name' : 'name_en')} · ${value(row, 'date')}',
+          source: value(row, 'source'),
+          credit: 'The Metropolitan Museum of Art · CC0 1.0',
+        ),
+    ];
+  }
+
+  if (topic == _PictureTopic.flags || topic == _PictureTopic.landmarks) {
+    final catalog = await read('catalog') as Map;
+    if (topic == _PictureTopic.flags) {
+      final flags = (await read('country_flag_images') as Map)['flags'] as Map;
+      return [
+        for (final row in catalog['countries'] as List)
+          if (flags[row['id']] case final String flag)
+            PictureEntry(
+              name: local(row, 'name'),
+              flag: flag,
+              source: 'https://flagcdn.com/',
+              credit: 'Flagpedia / FlagCDN',
+            ),
+      ];
+    }
+    final credits = {
+      for (final row in catalog['credits'] as List) row['id']: row,
+    };
+    return [
+      for (final row in catalog['landmarks'] as List)
+        if (credits[row['credit_id']] case final Map credit)
+          PictureEntry(
+            name: local(row, 'name'),
+            asset: value(row, 'image_asset'),
+            fact: local(row, 'explanation'),
+            source: value(credit, 'source_url'),
+            credit:
+                '${value(credit, 'attribution')} · ${value(credit, 'license')}',
+          ),
+    ];
+  }
+
+  final cars = topic == _PictureTopic.cars;
+  final media = {
+    for (final row in await read('atlas_media') as List)
+      if (row['scope'] == (cars ? 'brands' : 'animals') && row['cell'] == null)
+        row['id']: row,
+  };
+  PictureEntry fromMedia(dynamic photo, String name, String fact) =>
+      PictureEntry(
+        name: name,
+        asset: value(photo, 'asset'),
+        fact: fact,
+        source: value(photo, 'source_url'),
+        credit: [
+          value(photo, 'attribution'),
+          value(photo, 'license'),
+        ].where((part) => part.isNotEmpty).join(' · '),
+      );
+  if (cars) {
+    // Standalone emblems without the full brand name in the picture.
+    const ids = {
+      'audi',
+      'toyota',
+      'honda',
+      'mercedes_benz',
+      'lexus',
+      'volkswagen',
+    };
+    return [
+      for (final row in (await read('brands') as Map)['brands'] as List)
+        if (ids.contains(row['id']))
+          if (media[row['id']] case final Map photo)
+            fromMedia(photo, value(row, 'name'), local(row, 'country')),
+    ];
+  }
+  final group = switch (topic) {
+    _PictureTopic.cats => 'Кошки',
+    _PictureTopic.dogs => 'Собаки',
+    _PictureTopic.birds => 'Птицы',
+    _ => null,
+  };
+  return [
+    for (final animal in await loadAnimals(bundle))
+      if (group == null
+          ? animal.kindRu == 'Вид' && animal.groupRu != 'Птицы'
+          : animal.groupRu == group)
+        if (media[animal.id] case final Map photo)
+          fromMedia(
+            photo,
+            ru ? animal.nameRu : animal.wikiTitle,
+            ru ? animal.factRu : '',
+          ),
+  ];
+}
+
+class PictureQuizPage extends StatelessWidget {
+  const PictureQuizPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ru ? 'Картинки и музыка' : 'Pictures and music'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
+            child: Text(
+              ru ? 'По картинкам' : 'Picture rounds',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          for (final topic in _PictureTopic.values) ...[
+            if (topic == _PictureTopic.works)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+                child: Text(
+                  ru ? 'По фрагментам' : 'Listening rounds',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+            Card(
+              child: ListTile(
+                title: Text(ru ? topic.ru : topic.en),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => _PictureRound(topic: topic, ru: ru),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PictureRound extends StatefulWidget {
+  const _PictureRound({required this.topic, required this.ru});
+  final _PictureTopic topic;
+  final bool ru;
+
+  @override
+  State<_PictureRound> createState() => _PictureRoundState();
+}
+
+class _PictureRoundState extends State<_PictureRound> {
+  final _random = Random();
+  late Future<List<PictureEntry>> _deck;
+  List<PictureQuestion>? _round;
+  int _index = 0, _score = 0;
+  String? _selected;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _deck = _entries(DefaultAssetBundle.of(context), widget.topic, widget.ru);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = widget.ru;
+    return Scaffold(
+      appBar: AppBar(title: Text(ru ? widget.topic.ru : widget.topic.en)),
+      body: FutureBuilder(
+        future: _deck,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                ru
+                    ? 'Не удалось открыть подборку'
+                    : 'Could not open this topic',
+              ),
+            );
+          }
+          if (!snapshot.hasData)
+            return const Center(child: CircularProgressIndicator());
+          final round = _round ??= buildPictureRound(snapshot.data!, _random);
+          if (round.isEmpty)
+            return Center(
+              child: Text(
+                ru
+                    ? 'Мало изображений для раунда'
+                    : 'Not enough pictures for a round',
+              ),
+            );
+          if (_index == round.length) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$_score / ${round.length}',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  FilledButton(
+                    onPressed: () => setState(() {
+                      _round = null;
+                      _index = _score = 0;
+                      _selected = null;
+                    }),
+                    child: Text(ru ? 'Ещё раунд' : 'Play again'),
+                  ),
+                ],
+              ),
+            );
+          }
+          final question = round[_index];
+          final answer = question.answer;
+          final answered = _selected != null;
+          final correct = _selected == answer.name;
+          final media = switch ((answer.audio, answer.flag)) {
+            (final String audio, _) => _ClipPlayer(asset: audio, ru: ru),
+            (_, final String encoded) => Image.memory(
+              base64Decode(encoded),
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+            _ => Image.asset(
+              answer.asset!,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+          };
+          return ListView(
+            key: ValueKey(_index),
+            padding: const EdgeInsets.all(16),
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text('${_index + 1} / ${round.length}'),
+                      const SizedBox(height: 8),
+                      if (widget.topic.isAudio)
+                        media
+                      else
+                        SizedBox(
+                          height: MediaQuery.sizeOf(context).height * .35,
+                          child: media,
+                        ),
+                      const SizedBox(height: 12),
+                      for (final option in question.options)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: OutlinedButton(
+                            onPressed: answered
+                                ? null
+                                : () => setState(() {
+                                    _selected = option;
+                                    if (option == answer.name) _score++;
+                                  }),
+                            child: Text(option, textAlign: TextAlign.center),
+                          ),
+                        ),
+                      if (answered) ...[
+                        Text(
+                          correct
+                              ? (ru ? 'Верно!' : 'Correct!')
+                              : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        if (answer.fact.isNotEmpty) Text(answer.fact),
+                        if (answer.credit.isNotEmpty) Text(answer.credit),
+                        if (Uri.tryParse(answer.source) case final Uri uri
+                            when uri.scheme == 'https')
+                          TextButton(
+                            onPressed: () => launchUrl(
+                              uri,
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            child: Text(
+                              ru ? 'Источник и лицензия' : 'Source and licence',
+                            ),
+                          ),
+                        FilledButton(
+                          onPressed: () => setState(() {
+                            _index++;
+                            _selected = null;
+                          }),
+                          child: Text(ru ? 'Далее' : 'Next'),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ClipPlayer extends StatefulWidget {
+  const _ClipPlayer({required this.asset, required this.ru});
+
+  final String asset;
+  final bool ru;
+
+  @override
+  State<_ClipPlayer> createState() => _ClipPlayerState();
+}
+
+class _ClipPlayerState extends State<_ClipPlayer> {
+  final _player = AudioPlayer();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  Future<void> _toggle() async {
+    setState(() => _busy = true);
+    try {
+      final state = _player.state;
+      if (state == PlayerState.playing) {
+        await _player.pause();
+      } else if (state == PlayerState.paused) {
+        await _player.resume();
+      } else {
+        await _player.play(
+          AssetSource(widget.asset.substring('assets/'.length)),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              widget.ru
+                  ? 'Не удалось включить запись'
+                  : 'Could not play this recording',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder<PlayerState>(
+    stream: _player.onPlayerStateChanged,
+    builder: (context, snapshot) {
+      final playing = snapshot.data == PlayerState.playing;
+      return FilledButton.tonalIcon(
+        onPressed: _busy ? null : _toggle,
+        icon: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
+        label: Text(
+          playing
+              ? (widget.ru ? 'Пауза' : 'Pause')
+              : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
+        ),
+      );
+    },
+  );
+}

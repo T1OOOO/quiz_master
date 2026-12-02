@@ -126,7 +126,8 @@ void main() {
       ('dogs', 'Породы собак', 72),
     ]) {
       final card = find.byKey(Key('home-$group-atlas'));
-      await tester.ensureVisible(card);
+      await Scrollable.ensureVisible(tester.element(card), alignment: .5);
+      await tester.pumpAndSettle();
       await tester.tap(card);
       await tester.pumpAndSettle();
       expect(find.text(title), findsOneWidget);
@@ -136,6 +137,26 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
     }
+  });
+
+  testWidgets('editorial home opens image and listening topics', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('home-picture-quiz')));
+    await tester.pumpAndSettle();
+    expect(find.text('Pictures and music'), findsOneWidget);
+    final plant = find.text('Plants');
+    expect(plant, findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Classical music: the work'),
+      300,
+    );
+    expect(find.text('Classical music: the work'), findsOneWidget);
   });
 
   testWidgets('editorial home gives access to the full topic catalogue', (

@@ -959,7 +959,7 @@ class _CellHintLayout extends SingleChildLayoutDelegate {
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      BoxConstraints(maxWidth: min(280, constraints.maxWidth));
+      BoxConstraints(maxWidth: min(280.0, constraints.maxWidth));
 
   @override
   Offset getPositionForChild(Size size, Size childSize) => positionDependentBox(

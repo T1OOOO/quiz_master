@@ -31,6 +31,7 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'body_atlas.dart';
 import 'periodic_table.dart';
+import 'picture_quiz.dart';
 import 'knowledge_map/android_install.dart';
 
 export 'world_map.dart';
@@ -665,6 +666,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     _t(context, 'All atlases and topics', 'Все атласы и темы'),
                   ),
                 ),
+                TextButton.icon(
+                  key: const Key('home-picture-quiz'),
+                  onPressed: () => open(const PictureQuizPage()),
+                  icon: const Icon(Icons.image_outlined),
+                  label: Text(
+                    _t(context, 'Pictures and music', 'Картинки и музыка'),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -675,7 +684,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 cover(
                   'home-body-atlas',
                   _t(context, 'Human atlas', 'Атлас человека'),
-                  'preview-anatomy-orientation.webp',
+                  'home-anatomy.webp',
                   atlasWidth,
                   atlasHeight,
                   () => open(
@@ -1407,7 +1416,9 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         : _homeTopics(context);
     final theme = Theme.of(context);
     final background = theme.brightness == Brightness.dark
-        ? theme.colorScheme.surface
+        ? (widget.simpleHome
+              ? const Color(0xff15211c)
+              : theme.colorScheme.surface)
         : const Color(0xfff7f3eb);
     return Scaffold(
       backgroundColor: background,

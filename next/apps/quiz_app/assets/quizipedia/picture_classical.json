@@ -1,0 +1,62 @@
+[
+  {
+    "name_ru": "Волшебная флейта",
+    "name_en": "The Magic Flute",
+    "composer_ru": "Вольфганг Амадей Моцарт",
+    "composer_en": "Wolfgang Amadeus Mozart",
+    "performer": "Musopen Symphony Orchestra",
+    "source": "https://commons.wikimedia.org/wiki/File:Mozart_-_Magic_Flute_Overture.ogg",
+    "license": "CC0 1.0",
+    "asset": "assets/quizipedia/classical-clip-01.mp3",
+    "start_s": 4,
+    "duration_s": 22
+  },
+  {
+    "name_ru": "Кармен",
+    "name_en": "Carmen",
+    "composer_ru": "Жорж Бизе",
+    "composer_en": "Georges Bizet",
+    "performer": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg",
+    "license": "CC0 1.0",
+    "asset": "assets/quizipedia/classical-clip-02.mp3",
+    "start_s": 0,
+    "duration_s": 22
+  },
+  {
+    "name_ru": "Щелкунчик",
+    "name_en": "The Nutcracker",
+    "composer_ru": "Пётр Чайковский",
+    "composer_en": "Pyotr Tchaikovsky",
+    "performer": "The U.S. Army Band",
+    "source": "https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_Performed_by_The_U.S._Army_Band_%28c._2019%29.webm",
+    "license": "Public domain in the United States",
+    "asset": "assets/quizipedia/classical-clip-03.mp3",
+    "start_s": 82,
+    "duration_s": 22
+  },
+  {
+    "name_ru": "Сюита для виолончели № 1",
+    "name_en": "Cello Suite No. 1",
+    "composer_ru": "Иоганн Себастьян Бах",
+    "composer_en": "Johann Sebastian Bach",
+    "performer": "John Michel",
+    "source": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-J_S_BACH_CELLO_SUITE_1_in_G_Prelude.ogg",
+    "license": "CC BY-SA 3.0",
+    "asset": "assets/quizipedia/classical-clip-04.mp3",
+    "start_s": 0,
+    "duration_s": 22
+  },
+  {
+    "name_ru": "Кленовый лист",
+    "name_en": "Maple Leaf Rag",
+    "composer_ru": "Скотт Джоплин",
+    "composer_en": "Scott Joplin",
+    "performer": "United States Marine Band",
+    "source": "https://commons.wikimedia.org/wiki/File:1906_-_Scott_Joplin%27s_Maple_Leaf_Rag_%281899%29_played_by_the_United_States_Marine_Band.ogg",
+    "license": "Public Domain Mark 1.0",
+    "asset": "assets/quizipedia/classical-clip-05.mp3",
+    "start_s": 2,
+    "duration_s": 22
+  }
+]
