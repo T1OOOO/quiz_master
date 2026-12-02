@@ -1,4 +1,37 @@
-# Production static asset validation
+# Quizipedia production releases
+
+Run the Web and Android release together for each verified version. From the
+isolated release checkout, build the Flutter output with
+`--dart-define=QM_BUILD_ID=quiz-<first 12 hex digits of the commit>`. Set up JDK 21
+and Android SDK 36 on the publishing host. Keep the previous exact production
+Web output available as the base for the next release.
+
+From the working checkout, run `publish_frontend.ps1` with:
+
+- `-Web` for the verified Flutter Web output
+- `-PreviousWeb` for the retained production Web output
+- `-Commit` for the full Git commit used to build `-Web`
+- `-MapLibre` for the pinned MapLibre GL 6.4.1 archive
+- `-Output` for a new directory to retain the release and its verification logs
+- `-SshKey` for the Quizipedia production host
+
+The command signs the APK with the Quizipedia release certificate, checks the
+existing certificate for upgrades, builds the image, rehearses on a restored
+database, publishes and verifies both channels. Signing uses the secure local
+Quizipedia credential on the Windows publisher or the four signing environment
+variables from the Android README with `-SigningCertificate` set to the expected
+DER certificate file. Keep the signing key in secure backup storage.
+`-InitializeAndroidChannel` is for the first publication.
+
+The Web site serves the current build on the next load. The Android app
+downloads verified Web resources automatically and activates them on the next
+launch. Android's installer confirms APK updates. The same image contains both
+channels. Old versioned resources stay available across normal upgrades and
+unchanged Android files share content-addressed storage. To roll clients forward
+from an already adopted bad version, rebuild the last working source into a new
+release with a higher generation.
+
+## Production static asset validation
 
 `nginx.conf` is the canonical production configuration. Immutable Web packages normalize mtimes for reproducibility. Because Nginx's default ETag depends on mtime and length, different equal-length assets can share a validator. The server disables ETag generation and If-Modified-Since handling, while preserving `Cache-Control: no-cache`. Conditional requests therefore fetch the current bytes. Last-Modified can still appear in responses, but Nginx does not use it to return 304.
 

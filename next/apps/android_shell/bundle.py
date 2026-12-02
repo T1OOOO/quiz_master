@@ -49,6 +49,8 @@ def startup(path: str) -> bool:
             "assets/NOTICES",
             "assets/assets/catalog.json",
             "assets/assets/quizipedia/atlas-home-preview.webp",
+            "assets/assets/quizipedia/preview-cinema.webp",
+            "assets/assets/quizipedia/preview-anatomy-orientation.webp",
             "assets/assets/quizipedia/preview-geography-countries-hero.webp",
             "assets/assets/quizipedia/preview-eiffel.webp",
         }

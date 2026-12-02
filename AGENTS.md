@@ -13,6 +13,11 @@ Do not change the shared broker, other projects' rules, leases or processes.
 Managed Hub workers still implement admission internally; if queued, cancel only
 our own job and use the vendor's official headless CLI for the same finite task.
 
+## Quizipedia production releases
+
+Publish verified user-facing changes to production. Ship the Web build and
+Android updates together using the [production release workflow](next/infra/production/README.md).
+
 This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
 
 ## Quick Reference

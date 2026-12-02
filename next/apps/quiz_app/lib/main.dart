@@ -211,9 +211,17 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quizipedia',
             builder: (context, _) =>
                 QuizipediaPage(
+                  simpleHome: true,
                   onExit: () => context.go('/library'),
                   onOpenMap: () => context.go('/atlas/map-preview'),
                 ),
+          ),
+          GoRoute(
+            path: '/quizipedia/collections',
+            builder: (context, _) => QuizipediaPage(
+              onExit: () => context.go('/library'),
+              onOpenMap: () => context.go('/atlas/map-preview'),
+            ),
           ),
           GoRoute(path: '/study', builder: (_, _) => const StudyLibraryPage()),
           GoRoute(
@@ -279,7 +287,8 @@ class _MainNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final hidden = path == '/feedback' || path.startsWith('/join/');
+    final hidden =
+        path == '/quizipedia' || path == '/feedback' || path.startsWith('/join/');
     return Scaffold(
       body: _FeedbackOverlay(router: GoRouter.of(context), child: child),
       bottomNavigationBar: hidden

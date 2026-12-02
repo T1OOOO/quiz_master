@@ -259,7 +259,7 @@ void main() {
               ),
             ],
             child: const QuizApp(
-              initialLocation: '/quizipedia',
+              initialLocation: '/quizipedia/collections',
               defaultLocale: Locale('en'),
             ),
           ),
@@ -302,6 +302,7 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('world-atlas-preview')), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

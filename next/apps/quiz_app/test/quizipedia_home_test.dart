@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/organ_atlas.dart';
 import 'package:quiz_app/quizipedia.dart';
 
 void main() {
@@ -8,6 +9,40 @@ void main() {
     const Size(844, 390),
     const Size(1280, 800),
   ]) {
+    testWidgets('simple home keeps three entry points at $size', (tester) async {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var mapOpens = 0;
+      var quizOpens = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: QuizipediaPage(
+            simpleHome: true,
+            onOpenMap: () => mapOpens++,
+            onExit: () => quizOpens++,
+          ),
+        ),
+      );
+      final map = find.byKey(const Key('world-atlas-preview'));
+      final quizzes = find.byKey(const Key('home-quiz-library'));
+      final anatomy = find.byKey(const Key('home-body-atlas'));
+      for (final card in [map, quizzes, anatomy]) {
+        expect(card.hitTestable(), findsOneWidget);
+      }
+      expect(find.byKey(const Key('home-category-culture')), findsNothing);
+      expect(find.byKey(const Key('home-topic-geography')), findsNothing);
+      expect(find.byKey(const Key('quizipedia-all-facts')), findsNothing);
+      await tester.tap(map);
+      await tester.tap(quizzes);
+      expect(mapOpens, 1);
+      expect(quizOpens, 1);
+      await tester.tap(anatomy);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(OrganAtlasPage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('home prioritizes atlas, quizzes and topics at $size', (
       tester,
     ) async {

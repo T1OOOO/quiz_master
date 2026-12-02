@@ -14,7 +14,7 @@ android {
         applicationId = "org.kotopedia.quiz.shell"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = providers.gradleProperty("androidVersionCode").map(String::toInt).getOrElse(1)
         versionName = "1.0.0"
     }
     compileOptions {

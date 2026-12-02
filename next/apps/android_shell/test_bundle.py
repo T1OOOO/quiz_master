@@ -37,11 +37,15 @@ class BundleTest(unittest.TestCase):
             releases = root / "app-bundle"
             manifest = bundle.publish(releases, "test", 1, {
                 "index.html": b"home", "assets/AssetManifest.bin.json": b"manifest",
+                "assets/assets/quizipedia/preview-cinema.webp": b"quiz cover",
+                "assets/assets/quizipedia/preview-anatomy-orientation.webp": b"body cover",
                 "assets/assets/quizipedia/map_v2/countries.geojson": b"map",
             })
             seed = root / "seed"
             bundle.seed(seed, releases, manifest)
             self.assertTrue((seed / "index.html").is_file())
+            self.assertTrue((seed / "assets/assets/quizipedia/preview-cinema.webp").is_file())
+            self.assertTrue((seed / "assets/assets/quizipedia/preview-anatomy-orientation.webp").is_file())
             self.assertFalse((seed / "assets/assets/quizipedia/map_v2/countries.geojson").exists())
             self.assertIn("assets/assets/quizipedia/map_v2/countries.geojson", manifest["files"])
 

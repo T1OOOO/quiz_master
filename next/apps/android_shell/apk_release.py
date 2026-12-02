@@ -30,7 +30,7 @@ def inspect(apk: Path, aapt: Path, apksigner: Path, certificate: str) -> tuple[i
     return int(package[2]), package[3]
 
 
-def publish(channel: Path, apk: Path, code: int, name: str) -> dict:
+def publish(channel: Path, apk: Path, code: int, name: str, *, certificate: str | None = None) -> dict:
     if not (0 < code <= 2100000000 and 0 < len(name) <= 64):
         raise ValueError("Invalid Android version")
     size = apk.stat().st_size
@@ -60,6 +60,8 @@ def publish(channel: Path, apk: Path, code: int, name: str) -> dict:
                 temporary.unlink(missing_ok=True)
         metadata = {"versionCode": code, "versionName": name, "file": filename,
                     "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        if certificate:
+            metadata["certificate_sha256"] = certificate
         write_pointer(latest, metadata)
         return metadata
     finally:
@@ -75,7 +77,8 @@ def main() -> None:
     parser.add_argument("--certificate", required=True, help="SHA-256 of the release certificate")
     args = parser.parse_args()
     code, name = inspect(args.apk, args.aapt, args.apksigner, args.certificate)
-    print(json.dumps(publish(args.channel, args.apk, code, name)))
+    print(json.dumps(publish(args.channel, args.apk, code, name,
+                             certificate=args.certificate.replace(":", "").lower())))
 
 
 if __name__ == "__main__":

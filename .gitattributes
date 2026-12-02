@@ -2,6 +2,7 @@
 # Use bd merge for beads JSONL files
 .beads/issues.jsonl merge=beads
 deploy/** text eol=lf
+next/infra/production/deploy_frontend.sh text eol=lf
 
 # Preserve reviewed source bytes and generated Quizipedia manifest hashes.
 quizipedia/*.json -text whitespace=cr-at-eol
