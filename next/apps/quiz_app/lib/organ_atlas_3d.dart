@@ -9,7 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'organ_atlas_models.dart';
 
-const anatomyMeshAsset = 'assets/quizipedia/anatomy-3d.json';
+const _overviewAsset = 'assets/quizipedia/anatomy-3d.json';
+const _detailAsset = 'assets/quizipedia/anatomy-3d-detail.json';
 const _systems = {
   'bones': ('Skeleton', 'Скелет', 0xffe5cfad),
   'nerves': ('Nervous system', 'Нервная система', 0xffecb38b),
@@ -17,6 +18,7 @@ const _systems = {
   'breathing': ('Respiratory system', 'Дыхательная система', 0xffe79499),
   'digestion': ('Digestion', 'Пищеварение', 0xffc67d4f),
   'urinary': ('Urinary system', 'Мочевыделительная система', 0xffbd7779),
+  'lymphatic': ('Lymphatic system', 'Лимфатическая система', 0xff9f6689),
   'glands': ('Glands', 'Железы', 0xffedbd78),
   'reproductive': (
     'Reproductive anatomy',
@@ -52,7 +54,9 @@ class OrganAtlas3D extends StatefulWidget {
 }
 
 class _OrganAtlas3DState extends State<OrganAtlas3D> {
-  late Future<List<_Mesh>> _loading = _load();
+  late Future<List<_Mesh>> _loading = _load(_overviewAsset);
+  Map<String, _Mesh> _detail = {};
+  bool _detailRequested = false;
   final _frame = _Frame();
   String _mode = 'all';
   String? _selected;
@@ -64,9 +68,8 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
   String t(String en, String ru) => _ru ? ru : en;
   String name(OrganStructure item) => _ru ? item.nameRu : item.nameEn;
 
-  Future<List<_Mesh>> _load() async {
-    final rows =
-        jsonDecode(await widget.bundle.loadString(anatomyMeshAsset)) as List;
+  Future<List<_Mesh>> _load(String asset) async {
+    final rows = jsonDecode(await widget.bundle.loadString(asset)) as List;
     final organs = {for (final item in widget.atlas.organs) item.id: item};
     return [
       for (final row in rows)
@@ -78,6 +81,20 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
             List<int>.from(row['faces'] as List),
           ),
     ];
+  }
+
+  Future<void> _loadDetail() async {
+    if (_detailRequested) return;
+    _detailRequested = true;
+    try {
+      final meshes = await _load(_detailAsset);
+      if (mounted) {
+        setState(() => _detail = {for (final m in meshes) m.item.id: m});
+      }
+    } catch (error) {
+      debugPrint('Could not load anatomy close-ups: $error');
+      _detailRequested = false;
+    }
   }
 
   void _reset() {
@@ -118,7 +135,8 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                     t('3D model unavailable', 'Не удалось загрузить 3D-модель'),
                   ),
                   TextButton(
-                    onPressed: () => setState(() => _loading = _load()),
+                    onPressed: () =>
+                        setState(() => _loading = _load(_overviewAsset)),
                     child: Text(t('Retry', 'Повторить')),
                   ),
                   TextButton(
@@ -139,9 +157,15 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                     m.system == _mode,
               )
               .toList();
-          final scene = _isolated
+          final focused = _isolated
               ? visible.where((mesh) => mesh.item.id == _selected).toList()
               : visible;
+          final scene =
+              _isolated ||
+                  (_mode == 'bones' && _zoom >= 1.5) ||
+                  (_mode != 'all' && _mode != 'bones')
+              ? [for (final mesh in focused) _detail[mesh.item.id] ?? mesh]
+              : focused;
           final colors = Theme.of(context).colorScheme;
           return Column(
             children: [
@@ -174,13 +198,15 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                             ),
                         ],
                         onChanged: (value) {
-                          if (value != null)
+                          if (value != null) {
+                            _loadDetail();
                             setState(() {
                               _mode = value;
                               _selected = null;
                               _isolated = false;
                               _reset();
                             });
+                          }
                         },
                       ),
                     ),
@@ -235,29 +261,32 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                             }
                           },
                           onPointerSignal: (event) {
-                            if (event is PointerScrollEvent)
+                            if (event is PointerScrollEvent) {
                               _scale(
                                 _zoom * math.exp(-event.scrollDelta.dy / 600),
                               );
+                            }
                           },
                           child: GestureDetector(
                             key: const Key('anatomy-3d-canvas'),
                             behavior: HitTestBehavior.opaque,
                             onScaleStart: (_) => _gestureZoom = _zoom,
-                            onScaleUpdate: (event) => setState(() {
+                            onScaleUpdate: (event) {
                               if (_mouseDrag) return;
-                              if (event.pointerCount > 1) {
-                                _zoom = (_gestureZoom * event.scale).clamp(
-                                  .65,
-                                  5.0,
-                                );
-                              } else {
-                                _yaw += event.focalPointDelta.dx * .012;
-                                _pitch =
-                                    (_pitch + event.focalPointDelta.dy * .012)
-                                        .clamp(-1.45, 1.45);
-                              }
-                            }),
+                              setState(() {
+                                if (event.pointerCount > 1) {
+                                  _zoom = (_gestureZoom * event.scale).clamp(
+                                    .65,
+                                    5.0,
+                                  );
+                                } else {
+                                  _yaw += event.focalPointDelta.dx * .012;
+                                  _pitch =
+                                      (_pitch + event.focalPointDelta.dy * .012)
+                                          .clamp(-1.45, 1.45);
+                                }
+                              });
+                            },
                             onTapUp: (event) {
                               if (_movement > 12) return;
                               final item = _frame.pick(event.localPosition);
@@ -345,10 +374,13 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                             ),
                       onPressed: _selected == null
                           ? null
-                          : () => setState(() {
-                              _isolated = !_isolated;
-                              _reset();
-                            }),
+                          : () {
+                              _loadDetail();
+                              setState(() {
+                                _isolated = !_isolated;
+                                _reset();
+                              });
+                            },
                       icon: Icon(
                         _isolated
                             ? Icons.layers_outlined
@@ -401,6 +433,41 @@ class _Mesh {
   final OrganStructure item;
   final String system;
   final List<int> points, faces;
+  late final Float32List normals = _surfaceNormals();
+
+  Float32List _surfaceNormals() {
+    final result = Float32List(points.length);
+    for (var i = 0; i < faces.length; i += 3) {
+      final a = faces[i] * 3, b = faces[i + 1] * 3, c = faces[i + 2] * 3;
+      final ux = points[b] - points[a],
+          uy = points[a + 2] - points[b + 2],
+          uz = points[a + 1] - points[b + 1];
+      final vx = points[c] - points[a],
+          vy = points[a + 2] - points[c + 2],
+          vz = points[a + 1] - points[c + 1];
+      final nx = uy * vz - uz * vy,
+          ny = uz * vx - ux * vz,
+          nz = ux * vy - uy * vx;
+      result[a] += nx;
+      result[a + 1] += ny;
+      result[a + 2] += nz;
+      result[b] += nx;
+      result[b + 1] += ny;
+      result[b + 2] += nz;
+      result[c] += nx;
+      result[c + 1] += ny;
+      result[c + 2] += nz;
+    }
+    for (var i = 0; i < result.length; i += 3) {
+      final x = result[i], y = result[i + 1], z = result[i + 2];
+      final length = math.sqrt(x * x + y * y + z * z);
+      if (length == 0) continue;
+      result[i] /= length;
+      result[i + 1] /= length;
+      result[i + 2] /= length;
+    }
+    return result;
+  }
 }
 
 typedef _Triangle = ({
@@ -408,7 +475,9 @@ typedef _Triangle = ({
   Offset b,
   Offset c,
   double z,
-  int color,
+  int colorA,
+  int colorB,
+  int colorC,
   OrganStructure item,
 });
 
@@ -419,8 +488,9 @@ class _Frame {
         (b.dx - a.dx) * (p.dy - a.dy) - (b.dy - a.dy) * (p.dx - a.dx);
     for (final f in triangles.reversed) {
       final x = side(f.a, f.b), y = side(f.b, f.c), z = side(f.c, f.a);
-      if ((x >= 0 && y >= 0 && z >= 0) || (x <= 0 && y <= 0 && z <= 0))
+      if ((x >= 0 && y >= 0 && z >= 0) || (x <= 0 && y <= 0 && z <= 0)) {
         return f.item;
+      }
     }
     return null;
   }
@@ -474,12 +544,14 @@ class _BodyPainter extends CustomPainter {
         sp = math.sin(pitch);
     final triangles = <_Triangle>[];
     for (final m in meshes) {
-      final projected = <Offset>[], depths = <double>[];
-      final color = Color(
-        selected == m.item.id
-            ? 0xffffd277
-            : _structureColors[m.item.id] ?? _systems[m.system]!.$3,
-      );
+      final projected = <Offset>[], depths = <double>[], lights = <int>[];
+      final color = selected == m.item.id
+          ? 0xffffd277
+          : _structureColors[m.item.id] ?? _systems[m.system]!.$3;
+      final red = (color >> 16) & 255,
+          green = (color >> 8) & 255,
+          blue = color & 255;
+      final normals = m.normals;
       for (var i = 0; i < m.points.length; i += 3) {
         final x = (m.points[i] - centerX) * scale,
             v = (m.points[i + 2] - centerY) * scale,
@@ -492,58 +564,74 @@ class _BodyPainter extends CustomPainter {
           ),
         );
         depths.add(v * sp + depth * cp);
+        final nx = normals[i], ny = normals[i + 1], nz = normals[i + 2];
+        final normalDepth = nz * cy - nx * sy;
+        final light =
+            (-.43 * (nx * cy + nz * sy) -
+                    .52 * (ny * cp + normalDepth * sp) +
+                    .74 * (-ny * sp + normalDepth * cp))
+                .abs()
+                .clamp(0.0, 1.0);
+        final brightness = .56 + light * .44;
+        final highlight = math.pow(light, 5) * .18;
+        lights.add(
+          0xff000000 |
+              ((red * brightness + (255 - red) * highlight).round() << 16) |
+              ((green * brightness + (255 - green) * highlight).round() << 8) |
+              (blue * brightness + (255 - blue) * highlight).round(),
+        );
       }
       for (var i = 0; i < m.faces.length; i += 3) {
         final a = m.faces[i], b = m.faces[i + 1], c = m.faces[i + 2];
         final pa = projected[a], pb = projected[b], pc = projected[c];
-        final u = pb - pa,
-            v = pc - pa,
-            uz = depths[b] - depths[a],
-            vz = depths[c] - depths[a];
-        final nx = u.dy * vz - uz * v.dy,
-            ny = uz * v.dx - u.dx * vz,
-            nz = u.dx * v.dy - u.dy * v.dx;
+        if ((pa.dx < 0 && pb.dx < 0 && pc.dx < 0) ||
+            (pa.dy < 0 && pb.dy < 0 && pc.dy < 0) ||
+            (pa.dx > size.width && pb.dx > size.width && pc.dx > size.width) ||
+            (pa.dy > size.height &&
+                pb.dy > size.height &&
+                pc.dy > size.height)) {
+          continue;
+        }
+        final u = pb - pa, v = pc - pa;
+        final nz = u.dx * v.dy - u.dy * v.dx;
         if (nz.abs() < .015) continue;
-        final light =
-            ((nx * -.30 + ny * -.45 + nz * .84) /
-                    math.sqrt(nx * nx + ny * ny + nz * nz))
-                .abs()
-                .clamp(0.0, 1.0);
-        final lit = Color.lerp(
-          Colors.black,
-          color,
-          .48 + .52 * light,
-        )!.toARGB32();
         triangles.add((
           a: pa,
           b: pb,
           c: pc,
           z: (depths[a] + depths[b] + depths[c]) / 3,
-          color: lit,
+          colorA: lights[a],
+          colorB: lights[b],
+          colorC: lights[c],
           item: m.item,
         ));
       }
     }
     triangles.sort((a, b) => a.z.compareTo(b.z));
     frame.triangles = triangles;
-    if (triangles.isEmpty) return;
-    final points = Float32List(triangles.length * 6),
-        colors = Int32List(triangles.length * 3);
-    for (var i = 0; i < triangles.length; i++) {
-      final f = triangles[i], p = i * 6;
-      points[p] = f.a.dx;
-      points[p + 1] = f.a.dy;
-      points[p + 2] = f.b.dx;
-      points[p + 3] = f.b.dy;
-      points[p + 4] = f.c.dx;
-      points[p + 5] = f.c.dy;
-      colors.fillRange(i * 3, i * 3 + 3, f.color);
+    const batchSize = 20000;
+    final paint = Paint();
+    for (var start = 0; start < triangles.length; start += batchSize) {
+      final count = math.min(batchSize, triangles.length - start);
+      final points = Float32List(count * 6), colors = Int32List(count * 3);
+      for (var i = 0; i < count; i++) {
+        final f = triangles[start + i], p = i * 6, c = i * 3;
+        points[p] = f.a.dx;
+        points[p + 1] = f.a.dy;
+        points[p + 2] = f.b.dx;
+        points[p + 3] = f.b.dy;
+        points[p + 4] = f.c.dx;
+        points[p + 5] = f.c.dy;
+        colors[c] = f.colorA;
+        colors[c + 1] = f.colorB;
+        colors[c + 2] = f.colorC;
+      }
+      canvas.drawVertices(
+        ui.Vertices.raw(ui.VertexMode.triangles, points, colors: colors),
+        BlendMode.dst,
+        paint,
+      );
     }
-    canvas.drawVertices(
-      ui.Vertices.raw(ui.VertexMode.triangles, points, colors: colors),
-      BlendMode.dst,
-      Paint(),
-    );
   }
 
   @override

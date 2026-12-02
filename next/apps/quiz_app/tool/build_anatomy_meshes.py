@@ -2,7 +2,7 @@
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution
 4.0 International. https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
-Meshes are grouped, reduced by vertex clustering and rounded to millimetres.
+Meshes are grouped and reduced to separate overview and close-up budgets.
 """
 import argparse
 import csv
@@ -29,12 +29,20 @@ PARTS = [
     ('pancreas', 'digestion', 'pancreas'), ('small_intestine', 'digestion', 'small intestine'),
     ('large_intestine', 'digestion', 'large intestine'),
     ('kidneys', 'urinary', 'left kidney;right kidney'), ('ureters', 'urinary', 'left ureter;right ureter'),
-    ('bladder', 'urinary', 'urinary bladder'),
+    ('bladder', 'urinary', 'urinary bladder'), ('urethra', 'urinary', 'urethra'),
     ('adrenals', 'glands', 'left adrenal gland;right adrenal gland'),
-    ('pituitary', 'glands', 'pituitary gland'), ('thymus', 'glands', 'thymus'),
+    ('pituitary', 'glands', 'pituitary gland'), ('hypothalamus', 'glands', 'hypothalamus'),
+    ('thymus', 'lymphatic', 'thymus'),
     ('eyes', 'nerves', 'left eyeball;right eyeball'),
     ('prostate', 'reproductive', 'prostate'),
     ('skin', 'surface', 'skin'),
+]
+
+ADDITIONAL_PARTS = [
+    ('larynx', 'breathing', 'laryngeal cartilage'),
+    ('spleen', 'lymphatic', 'spleen'),
+    ('testes', 'reproductive', 'left testis;right testis'),
+    ('seminal_vesicles', 'reproductive', 'seminal vesicle'),
 ]
 
 
@@ -51,8 +59,8 @@ def geometry(archive, files, identifiers):
     return vertices, triangles
 
 
-def simplify(vertices, triangles, budget):
-    step = 2.0
+def simplify(vertices, triangles, budget, detailed):
+    step = 1.0 if detailed else 2.0
     while True:
         cells, sums, remap = {}, [], []
         for v in vertices:
@@ -89,29 +97,56 @@ def lung_surfaces(archive, files, terms):
     for name in ('left lung', 'right lung'):
         side, _ = geometry(archive, files, [key for key in dict.fromkeys(terms[name]) if key in files])
         samples = np.asarray(side)
-        low, high = np.percentile(samples, [1.5, 98.5], axis=0)
+        low, high = np.percentile(samples, [.7, 99.3], axis=0)
         samples = samples[((samples >= low) & (samples <= high)).all(axis=1)]
         hull = ConvexHull(samples)
         indices = {int(i): len(vertices) + n for n, i in enumerate(hull.vertices)}
         vertices.extend(tuple(map(float, samples[i])) for i in hull.vertices)
-        triangles.extend(tuple(indices[int(i)] for i in face) for face in hull.simplices)
-    return vertices, triangles
+        for (a, b, c), equation in zip(hull.simplices, hull.equations):
+            if np.dot(np.cross(samples[b] - samples[a], samples[c] - samples[a]), equation[:3]) < 0:
+                b, c = c, b
+            triangles.append((indices[a], indices[b], indices[c]))
+    return subdivide(subdivide((vertices, triangles)))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archive', type=Path)
-    parser.add_argument('elements', type=Path)
-    parser.add_argument('output', type=Path)
-    args = parser.parse_args()
+def subdivide(mesh):
+    # Loop subdivision rounds the envelope while retaining the original outline.
+    import numpy as np
+
+    vertices, faces = mesh
+    vertices = np.asarray(vertices)
+    neighbors = defaultdict(set)
+    edges = defaultdict(list)
+    for a, b, c in faces:
+        for left, right, opposite in ((a, b, c), (b, c, a), (c, a, b)):
+            edges[tuple(sorted((left, right)))].append(opposite)
+            neighbors[left].add(right)
+            neighbors[right].add(left)
+    points = []
+    for i, vertex in enumerate(vertices):
+        nearby = sorted(neighbors[i])
+        weight = 3 / 16 if len(nearby) == 3 else 3 / (8 * len(nearby))
+        points.append((1 - weight * len(nearby)) * vertex + weight * vertices[nearby].sum(axis=0))
+    midpoints = {}
+    for (a, b), (c, d) in edges.items():
+        midpoints[a, b] = len(points)
+        points.append((3 * (vertices[a] + vertices[b]) + vertices[c] + vertices[d]) / 8)
+    result = []
+    for a, b, c in faces:
+        ab, bc, ca = (midpoints[tuple(sorted(edge))] for edge in ((a, b), (b, c), (c, a)))
+        result.extend(((a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)))
+    return points, result
+
+
+def build(archive_path, elements_path, parts):
     terms = defaultdict(list)
-    with args.elements.open(encoding='utf-8') as file:
+    with elements_path.open(encoding='utf-8') as file:
         for row in csv.DictReader(file, delimiter='\t'):
             terms[row['name']].append(row['element file id'])
-    result = []
-    with ZipFile(args.archive) as archive:
+    result, detail = [], []
+    with ZipFile(archive_path) as archive:
         files = {Path(n).stem: n for n in archive.namelist() if n.endswith('.obj')}
-        for id, group, names in PARTS:
+        for id, group, names in parts:
             source_terms = names.split(';')
             if id == 'skeleton-lower-limbs':
                 foot = re.compile(
@@ -124,12 +159,30 @@ def main():
             if not candidates:
                 raise ValueError(f'No source meshes for {id}: {names}')
             vertices, triangles = lung_surfaces(archive, files, terms) if id == 'lungs' else geometry(archive, files, candidates)
-            points, faces = simplify(vertices, triangles, 3800 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2500 if group == 'bones' else 1400)
-            if not faces:
-                raise ValueError(f'No visible faces for {id}')
-            print(id, len(faces)//3)
-            result.append({'id': id, 'system': group, 'sourceTerms': source_terms, 'points': points, 'faces': faces})
-    args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
+            overview_budget = 3600 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2400 if group == 'bones' else 1350
+            closeup_budget = 14000 if id == 'skeleton-skull' else 8500 if group == 'bones' or id == 'skin' else 5000
+            for output, budget, detailed in ((result, overview_budget, False), (detail, closeup_budget, True)):
+                points, faces = simplify(vertices, triangles, budget, detailed)
+                if not faces:
+                    raise ValueError(f'No visible faces for {id}')
+                print(id, 'close-up' if detailed else 'overview', len(faces) // 3)
+                output.append({'id': id, 'system': group, 'sourceTerms': source_terms, 'points': points, 'faces': faces})
+    return result, detail
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path)
+    parser.add_argument('elements', type=Path)
+    parser.add_argument('isa_archive', type=Path)
+    parser.add_argument('isa_elements', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--detail-output', type=Path, required=True)
+    args = parser.parse_args()
+    overview, detail = build(args.archive, args.elements, PARTS)
+    extra_overview, extra_detail = build(args.isa_archive, args.isa_elements, ADDITIONAL_PARTS)
+    for path, data in ((args.output, overview + extra_overview), (args.detail_output, detail + extra_detail)):
+        path.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':
