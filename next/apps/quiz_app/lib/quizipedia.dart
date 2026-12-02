@@ -464,7 +464,14 @@ String _moduleTitle(BuildContext context, _Module module) => switch (module) {
 };
 
 class QuizipediaPage extends StatefulWidget {
-  const QuizipediaPage({super.key, this.bundle, this.onExit, this.onOpenMap});
+  const QuizipediaPage({
+    super.key,
+    this.bundle,
+    this.onExit,
+    this.onOpenMap,
+    this.simpleHome = false,
+  });
+  final bool simpleHome;
   final VoidCallback? onExit;
   final VoidCallback? onOpenMap;
   final AssetBundle? bundle;
@@ -490,7 +497,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
       final columns = box.maxWidth >= 670 * scale
           ? 3
-          : box.maxWidth >= 280 * scale
+          : !widget.simpleHome && box.maxWidth >= 280 * scale
           ? 2
           : 1;
       const gap = 10.0;
@@ -596,7 +603,9 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         children: [
           tile(
             key: const Key('world-atlas-preview'),
-            title: topics['geography']!.$1,
+            title: widget.simpleHome
+                ? _t(context, 'World map', 'Карта мира')
+                : topics['geography']!.$1,
             label: _t(context, 'Open the world atlas', 'Открыть атлас мира'),
             detail: _t(
               context,
@@ -607,38 +616,44 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             surface: const Color(0xff18392e),
             onTap: widget.onOpenMap ?? () => openTopic('geography'),
           ),
-          tile(
-            key: const Key('home-category-culture'),
-            title: topics['culture']!.$1,
-            detail: _t(
-              context,
-              'Events, people, art',
-              'События, люди, искусство',
+          if (!widget.simpleHome) ...[
+            tile(
+              key: const Key('home-category-culture'),
+              title: topics['culture']!.$1,
+              detail: _t(
+                context,
+                'Events, people, art',
+                'События, люди, искусство',
+              ),
+              image: 'assets/quizipedia/preview-history.webp',
+              surface: const Color(0xff422e23),
+              onTap: () => openTopic('culture'),
             ),
-            image: 'assets/quizipedia/preview-history.webp',
-            surface: const Color(0xff422e23),
-            onTap: () => openTopic('culture'),
-          ),
-          tile(
-            key: const Key('home-category-science'),
-            title: topics['science']!.$1,
-            detail: _t(context, 'Anatomy and chemistry', 'Анатомия и химия'),
-            image: 'assets/quizipedia/preview-brain-display.png',
-            surface: const Color(0xff263c4b),
-            onTap: () => openTopic('science'),
-          ),
-          tile(
-            key: const Key('home-category-nature'),
-            title: topics['nature']!.$1,
-            detail: _t(context, 'Animals and stars', 'Животные и созвездия'),
-            image: 'assets/quizipedia/media-thumb-animals-macaw.jpg',
-            surface: const Color(0xff263b2b),
-            onTap: () => openTopic('nature'),
-          ),
+            tile(
+              key: const Key('home-category-science'),
+              title: topics['science']!.$1,
+              detail: _t(context, 'Anatomy and chemistry', 'Анатомия и химия'),
+              image: 'assets/quizipedia/preview-brain-display.png',
+              surface: const Color(0xff263c4b),
+              onTap: () => openTopic('science'),
+            ),
+            tile(
+              key: const Key('home-category-nature'),
+              title: topics['nature']!.$1,
+              detail: _t(context, 'Animals and stars', 'Животные и созвездия'),
+              image: 'assets/quizipedia/media-thumb-animals-macaw.jpg',
+              surface: const Color(0xff263b2b),
+              onTap: () => openTopic('nature'),
+            ),
+          ],
           if (widget.onExit case final openQuizzes?)
             tile(
               key: const Key('home-quiz-library'),
-              title: _t(context, 'Quizzes', 'Викторины'),
+              title: _t(
+                context,
+                'Quizzes',
+                widget.simpleHome ? 'Квизы' : 'Викторины',
+              ),
               label: _t(context, 'All quizzes', 'Все викторины'),
               detail: _t(
                 context,
@@ -649,23 +664,41 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               surface: const Color(0xff442437),
               onTap: openQuizzes,
             ),
-          tile(
-            key: const Key('quizipedia-all-facts'),
-            title: _t(context, 'Practice', 'Тренировка'),
-            detail: _t(
-              context,
-              'Questions on every fact',
-              'Вопросы по всем фактам',
-            ),
-            image: 'assets/quizipedia/preview-music.webp',
-            surface: const Color(0xff403629),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) =>
-                    FactPracticePage(scope: 'all', bundle: widget.bundle),
+          if (widget.simpleHome)
+            tile(
+              key: const Key('home-body-atlas'),
+              title: _t(context, 'Human atlas', 'Атлас человека'),
+              detail: _t(
+                context,
+                'Organs, bones and body systems',
+                'Органы, скелет и системы организма',
+              ),
+              image: 'assets/quizipedia/preview-anatomy-orientation.webp',
+              surface: const Color(0xff263c4b),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => OrganAtlasPage(bundle: widget.bundle),
+                ),
+              ),
+            )
+          else
+            tile(
+              key: const Key('quizipedia-all-facts'),
+              title: _t(context, 'Practice', 'Тренировка'),
+              detail: _t(
+                context,
+                'Questions on every fact',
+                'Вопросы по всем фактам',
+              ),
+              image: 'assets/quizipedia/preview-music.webp',
+              surface: const Color(0xff403629),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      FactPracticePage(scope: 'all', bundle: widget.bundle),
+                ),
               ),
             ),
-          ),
         ],
       );
     },
@@ -1135,7 +1168,9 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
 
   @override
   Widget build(BuildContext context) {
-    final topics = _homeTopics(context);
+    final topics = widget.simpleHome && widget.onOpenMap != null
+        ? <String, (String, List<Widget>)>{}
+        : _homeTopics(context);
     final theme = Theme.of(context);
     final background = theme.brightness == Brightness.dark
         ? theme.colorScheme.surface
@@ -1156,18 +1191,19 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: _t(context, 'Credits', 'Источники'),
-            icon: const Icon(Icons.info_outline),
-            onPressed: () async {
-              try {
-                final catalog = await _load();
-                if (context.mounted) _showCredits(context, catalog);
-              } catch (_) {
-                // The topic screen displays the load error and its retry action.
-              }
-            },
-          ),
+          if (!widget.simpleHome)
+            IconButton(
+              tooltip: _t(context, 'Credits', 'Источники'),
+              icon: const Icon(Icons.info_outline),
+              onPressed: () async {
+                try {
+                  final catalog = await _load();
+                  if (context.mounted) _showCredits(context, catalog);
+                } catch (_) {
+                  // The topic screen displays the load error and its retry action.
+                }
+              },
+            ),
         ],
       ),
       body: LayoutBuilder(
@@ -1179,27 +1215,29 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ),
           children: [
             _homeCategories(context, topics),
-            const SizedBox(height: 12),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton.icon(
-                onPressed: () => setState(() => _challenge = !_challenge),
-                icon: Icon(
-                  _challenge ? Icons.menu_book_outlined : Icons.quiz_outlined,
-                ),
-                label: Text(
-                  _challenge
-                      ? _t(context, 'Explore', 'Изучение')
-                      : _t(context, 'Training', 'Тренировка'),
+            if (!widget.simpleHome) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: () => setState(() => _challenge = !_challenge),
+                  icon: Icon(
+                    _challenge ? Icons.menu_book_outlined : Icons.quiz_outlined,
+                  ),
+                  label: Text(
+                    _challenge
+                        ? _t(context, 'Explore', 'Изучение')
+                        : _t(context, 'Training', 'Тренировка'),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 6),
-            for (final entry in topics.entries)
-              KeyedSubtree(
-                key: Key('home-topic-${entry.key}'),
-                child: _topicSection(context, entry.value.$1, entry.value.$2),
-              ),
+              const SizedBox(height: 6),
+              for (final entry in topics.entries)
+                KeyedSubtree(
+                  key: Key('home-topic-${entry.key}'),
+                  child: _topicSection(context, entry.value.$1, entry.value.$2),
+                ),
+            ],
           ],
         ),
       ),

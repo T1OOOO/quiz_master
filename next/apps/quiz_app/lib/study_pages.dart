@@ -374,6 +374,18 @@ class StudyLibraryPage extends ConsumerWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(AppLocalizations.of(context)!.studyIntro),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            onPressed: () => context.push('/quizipedia/collections'),
+                            icon: const Icon(Icons.auto_stories_outlined),
+                            label: Text(
+                              Localizations.localeOf(context).languageCode == 'ru'
+                                  ? 'Все атласы'
+                                  : 'All atlases',
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 16),
                         LayoutBuilder(
                           builder: (context, box) {
