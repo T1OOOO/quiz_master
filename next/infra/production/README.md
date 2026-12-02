@@ -6,7 +6,8 @@
 - **Native** is the separate Flutter Android app in `next/apps/quiz_app/android`.
 
 Ship Web and Light resources together. From the isolated release checkout,
-build Flutter with `--dart-define=QM_BUILD_ID=quiz-<first 12 hex digits of the commit>`.
+build Flutter with `--pwa-strategy none` and
+`--dart-define=QM_BUILD_ID=quiz-<first 12 hex digits of the commit>`.
 Keep the exact previous production Web output as the base for the next release.
 
 From the working checkout, run `publish_frontend.ps1` with:
