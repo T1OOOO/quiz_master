@@ -16,7 +16,13 @@ from zipfile import ZipFile
 
 # Organ atlas card ID, system, source terms.
 PARTS = [
-    ('skeleton-skull', 'bones', 'skull'),
+    ('skeleton-skull', 'bones', ';'.join([
+        'frontal bone', 'occipital bone', 'sphenoid bone', 'ethmoid', 'vomer', 'mandible',
+        *(f'{side} {bone}' for side in ('left', 'right') for bone in (
+            'parietal bone', 'temporal bone', 'maxilla', 'zygomatic bone',
+            'nasal bone', 'lacrimal bone', 'palatine bone', 'inferior nasal concha',
+        )),
+    ])),
     ('skeleton-vertebral-column', 'bones', 'vertebral column'),
     ('skeleton-thoracic-cage', 'bones', 'left side of rib cage;right side of rib cage;sternum'),
     ('skeleton-pelvic-girdle', 'bones', 'left hip bone;right hip bone'),
