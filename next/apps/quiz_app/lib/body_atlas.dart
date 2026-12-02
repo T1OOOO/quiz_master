@@ -39,6 +39,7 @@ class BodyScene extends StatefulWidget {
     required this.onSelect,
     required this.semanticsLabel,
     this.visibleFraction = 1,
+    this.unnamedStructureLabel,
   });
   final TransformationController controller;
   final Set<BodyLayer> layers;
@@ -49,6 +50,7 @@ class BodyScene extends StatefulWidget {
   /// `null` means a tap on empty space.
   final ValueChanged<String?> onSelect;
   final String semanticsLabel;
+  final String? unnamedStructureLabel;
 
   /// The share of the viewport height not hidden by an inline panel; camera
   /// moves centre structures inside it.
@@ -334,6 +336,7 @@ class BodySceneState extends State<BodyScene>
                           fit: _fit,
                           origin: _origin,
                           names: widget.names,
+                          unnamedStructureLabel: widget.unnamedStructureLabel,
                           onSelect: widget.onSelect,
                           textDirection: Directionality.of(context),
                         ),
@@ -389,6 +392,7 @@ class _BodyPainter extends CustomPainter {
     required this.names,
     required this.onSelect,
     required this.textDirection,
+    this.unnamedStructureLabel,
   });
   final TextDirection textDirection;
   final List<BodyStructure> visible;
@@ -398,6 +402,7 @@ class _BodyPainter extends CustomPainter {
   final double fit;
   final Offset origin;
   final Map<String, String> names;
+  final String? unnamedStructureLabel;
   final ValueChanged<String?> onSelect;
 
   @override
@@ -527,7 +532,11 @@ class _BodyPainter extends CustomPainter {
               origin + s.bounds.bottomRight * fit,
             ),
             properties: SemanticsProperties(
-              label: names[s.id] ?? s.id,
+              label:
+                  names[s.id] ??
+                  (unnamedStructureLabel == null
+                      ? s.id
+                      : '$unnamedStructureLabel ${visible.indexOf(s) + 1}'),
               textDirection: textDirection,
               button: true,
               selected: s.id == selectedId,

@@ -310,6 +310,7 @@ class KnowledgeMapPage extends StatefulWidget {
     this.onExit,
     this.onHome,
     this.initialView,
+    this.initialPracticeMode,
   }) : mapBuilder = null,
        hoverMapBuilder = null,
        landmarkMapBuilder = null,
@@ -328,6 +329,7 @@ class KnowledgeMapPage extends StatefulWidget {
     this.onExit,
     this.onHome,
     this.initialView,
+    this.initialPracticeMode,
   });
   final Widget Function(
     BuildContext,
@@ -352,6 +354,7 @@ class KnowledgeMapPage extends StatefulWidget {
   final VoidCallback? onExit;
   final VoidCallback? onHome;
   final AtlasView? initialView;
+  final int? initialPracticeMode;
   final Widget Function(BuildContext, void Function(String?))? mapBuilder;
   @override
   State<KnowledgeMapPage> createState() => _KnowledgeMapPageState();
@@ -507,6 +510,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool practice = false;
   bool practiceBusy = false;
   int practiceMode = 0;
+  bool _initialPracticeStarted = false;
   String? practiceTarget;
   List<MapCountry> practiceOptions = [];
   String? practiceAnswer;
@@ -842,6 +846,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           }
           ready = widget.mapBuilder != null;
         });
+        if (ready) await _startInitialPractice();
         unawaited(loadSupplementaryData(attempt));
       }
     } catch (error, stack) {
@@ -1515,6 +1520,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await _restoreAtlasView(widget.initialView!);
         if (!mounted || c != controller) return;
       }
+      await _startInitialPractice();
+      if (!mounted || generation != attempt || c != controller) return;
       unawaited(_installCountryMarkers(c, attempt, localizedRu));
       if (thematic != 'none') unawaited(setThematic(thematic));
       unawaited(relief.install(c, belowLayerId: 'thematic-countries'));
@@ -2304,6 +2311,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final filter = _countryContextFilter('country_id', const []);
     await controller.setFilter('practice-excluded', filter);
     await controller.setFilter('practice-region', filter);
+  }
+
+  Future<void> _startInitialPractice() async {
+    final mode = widget.initialPracticeMode;
+    if (mode == null || _initialPracticeStarted) return;
+    _initialPracticeStarted = true;
+    practiceMode = mode;
+    await setPractice(true);
+  }
+
+  void _closePractice() {
+    if (widget.initialPracticeMode != null && widget.onExit != null) {
+      widget.onExit!();
+    } else {
+      unawaited(setPractice(false));
+    }
   }
 
   Future<void> setPractice(bool value) async {
@@ -5531,7 +5554,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               ? ''
                               : tr('World atlas', 'Атлас мира'),
                           onBack: practice
-                              ? () => setPractice(false)
+                              ? _closePractice
                               : widget.onExit ??
                                     () => Navigator.maybePop(context),
                           onHome: practice ? null : widget.onHome,
@@ -5740,7 +5763,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               onAnswer: answerPractice,
                               onHint: usePracticeHint,
                               onNext: nextPractice,
-                              onClose: () => setPractice(false),
+                              onClose: _closePractice,
                             ),
                           ),
                         ),

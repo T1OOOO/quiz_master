@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/body_atlas.dart';
+import 'package:quiz_app/body_quiz.dart';
 import 'package:quiz_app/body_scene_geometry.dart';
+import 'package:quiz_app/organ_atlas.dart';
 
 Future<void> _mount(
   WidgetTester tester, {
@@ -53,6 +55,40 @@ Offset _screen(WidgetTester tester, Offset scenePoint) {
 }
 
 void main() {
+  for (final layer in [BodyLayer.organs, BodyLayer.skeleton]) {
+    testWidgets('anatomy quiz grades every unlabelled structure in $layer', (
+      tester,
+    ) async {
+      final atlas = await tester.runAsync(loadOrganAtlas);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(MaterialApp(home: BodyQuizPage(layer: layer)));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      });
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 6; i++) {
+        final prompt = tester
+            .widget<Text>(find.byKey(const Key('body-quiz-prompt')))
+            .data!;
+        final target = atlas!.organs.firstWhere(
+          (organ) => prompt == 'Find on the diagram: ${organ.nameEn}',
+        );
+        expect(tester.widget<BodyScene>(find.byType(BodyScene)).names, isEmpty);
+        await tester.tapAt(
+          _screen(tester, bodyStructureById[target.id]!.anchor),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Correct'), findsOneWidget, reason: target.id);
+        expect(
+          tester.widget<BodyScene>(find.byType(BodyScene)).selectedId,
+          target.id,
+        );
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('6 / 6'), findsOneWidget);
+    });
+  }
+
   test('every drawn structure has a card in the shipped atlases', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final organs =

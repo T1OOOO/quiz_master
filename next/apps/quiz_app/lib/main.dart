@@ -21,6 +21,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
 import 'picture_quiz.dart';
+import 'body_atlas.dart' show BodyLayer;
+import 'body_quiz.dart';
 import 'question_articles.dart';
 import 'knowledge_map/atlas_controls.dart';
 import 'knowledge_map/knowledge_map_page.dart';
@@ -176,6 +178,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(
             path: '/atlas/map-preview',
             builder: (context, state) => KnowledgeMapPage(
+              key: ValueKey(state.uri.path + (state.uri.queryParameters['practice'] ?? '')),
+              initialPracticeMode: switch (state.uri.queryParameters['practice']) {
+                'find' => 0,
+                'outline' => 2,
+                _ => null,
+              },
+              onExit: state.uri.queryParameters.containsKey('practice')
+                  ? () => context.go('/library')
+                  : null,
               initialView: state.extra is AtlasView
                   ? state.extra as AtlasView
                   : null,

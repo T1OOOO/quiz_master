@@ -1,5 +1,8 @@
 part of 'main.dart';
 
+String _atlasQuizLabel(BuildContext context, String en, String ru) =>
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+
 int questionRoundCount(int questions) {
   if (questions < 20) return 0;
   final fullRounds = questions ~/ 20;
@@ -236,6 +239,63 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                   const PictureQuizPage(textTests: true),
                             ),
                           ),
+                        ),
+                      if (widget.folder.isEmpty &&
+                          query.isEmpty &&
+                          widget.difficulty == null)
+                        ExpansionTile(
+                          key: const Key('interactive-atlas-quizzes'),
+                          tilePadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.touch_app_outlined),
+                          title: Text(
+                            _atlasQuizLabel(
+                              context,
+                              'Interactive atlas quizzes',
+                              'Интерактивные тесты по атласам',
+                            ),
+                          ),
+                          children: [
+                            for (final (mode, en, ru) in [
+                              (
+                                'find',
+                                'Find a country on the map',
+                                'Найди страну на карте',
+                              ),
+                              (
+                                'outline',
+                                'Name the outlined country',
+                                'Угадай страну по контуру',
+                              ),
+                            ])
+                              ListTile(
+                                leading: const Icon(Icons.public),
+                                title: Text(_atlasQuizLabel(context, en, ru)),
+                                onTap: () => context.push(
+                                  '/atlas/map-preview?practice=$mode',
+                                ),
+                              ),
+                            for (final (layer, en, ru) in [
+                              (
+                                BodyLayer.organs,
+                                'Find the organ',
+                                'Найди орган',
+                              ),
+                              (
+                                BodyLayer.skeleton,
+                                'Find the bones',
+                                'Найди кости',
+                              ),
+                            ])
+                              ListTile(
+                                leading: const Icon(Icons.accessibility_new),
+                                title: Text(_atlasQuizLabel(context, en, ru)),
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => BodyQuizPage(layer: layer),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       if (packs.any((pack) => pack.difficultyCounts != null))
                         Wrap(

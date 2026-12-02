@@ -333,6 +333,22 @@ class MapFixtureBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('quiz entry starts a map question without opening the menu', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeMapPage.test(
+          bundle: MapFixtureBundle(),
+          mapBuilder: (_, _) => const SizedBox.expand(),
+          initialPracticeMode: 2,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Which country is outlined?'), findsOneWidget);
+  });
+
   testWidgets('history opened from the map keeps the atlas home action', (
     tester,
   ) async {
