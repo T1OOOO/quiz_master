@@ -518,7 +518,7 @@ class _BodyPainter extends CustomPainter {
     }
     canvas.drawVertices(
       ui.Vertices.raw(ui.VertexMode.triangles, points, colors: colors),
-      BlendMode.src,
+      BlendMode.dst,
       Paint(),
     );
   }
