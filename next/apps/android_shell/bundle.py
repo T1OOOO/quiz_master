@@ -48,6 +48,13 @@ def startup(path: str) -> bool:
         or path in {
             "assets/NOTICES",
             "assets/assets/catalog.json",
+            "assets/assets/fonts/PlayfairDisplay.ttf",
+            "assets/assets/quizipedia/home-earth.webp",
+            "assets/assets/quizipedia/home-quizzes.webp",
+            "assets/assets/quizipedia/home-chemistry.webp",
+            "assets/assets/quizipedia/home-anatomy.webp",
+            "assets/assets/quizipedia/media-animals-maine_coon.jpg",
+            "assets/assets/quizipedia/media-animals-border_collie.jpg",
             "assets/assets/quizipedia/atlas-home-preview.webp",
             "assets/assets/quizipedia/preview-cinema.webp",
             "assets/assets/quizipedia/preview-anatomy-orientation.webp",
