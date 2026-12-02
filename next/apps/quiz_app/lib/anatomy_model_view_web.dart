@@ -1,0 +1,70 @@
+import 'dart:js_interop';
+
+import 'package:flutter/widgets.dart';
+import 'package:web/web.dart' as web;
+
+const supportsAnatomy3D = true;
+const _messagePrefix = 'quiz-anatomy:';
+
+class AnatomyModelView extends StatefulWidget {
+  const AnatomyModelView({
+    super.key,
+    required this.language,
+    required this.onStructure,
+  });
+
+  final String language;
+  final ValueChanged<String> onStructure;
+
+  @override
+  State<AnatomyModelView> createState() => _AnatomyModelViewState();
+}
+
+class _AnatomyModelViewState extends State<AnatomyModelView> {
+  web.HTMLIFrameElement? _frame;
+  late final JSFunction _listener = _onMessage.toJS;
+
+  @override
+  void initState() {
+    super.initState();
+    web.window.addEventListener('message', _listener);
+  }
+
+  void _onMessage(web.Event event) {
+    final message = event as web.MessageEvent;
+    final frame = _frame;
+    if (frame == null ||
+        message.origin != web.window.location.origin ||
+        message.source != frame.contentWindow) {
+      return;
+    }
+    final data = message.data;
+    if (!data.isA<JSString>()) return;
+    final value = (data as JSString).toDart;
+    if (value.startsWith(_messagePrefix)) {
+      widget.onStructure(value.substring(_messagePrefix.length));
+    }
+  }
+
+  @override
+  void dispose() {
+    web.window.removeEventListener('message', _listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => HtmlElementView.fromTagName(
+    tagName: 'iframe',
+    onElementCreated: (element) {
+      final frame = element as web.HTMLIFrameElement;
+      _frame = frame
+        ..title = widget.language == 'ru'
+            ? 'Атлас человека в 3D'
+            : '3D human atlas'
+        ..src = 'assets/anatomy/index.html?lang=${widget.language}'
+        ..style.border = '0'
+        ..style.width = '100%'
+        ..style.height = '100%';
+    },
+  );
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Атлас человека · Квизипедия</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="viewer.bundle.js" type="module"></script>
+</head>
+<body>
+  <main class="atlas">
+    <div id="stage" class="stage" aria-label="Анатомическая модель"></div>
+    <header class="tools">
+      <button id="layers-button" class="layers-button" type="button" aria-haspopup="dialog">Слои</button>
+      <label class="body-select">
+        <span class="sr-only" id="model-label">Модель тела</span>
+        <select id="body-model" aria-labelledby="model-label">
+          <option value="male">Мужская</option><option value="female">Женская</option>
+        </select>
+      </label>
+      <label class="structure-select">
+        <span class="sr-only" id="structure-label">Структура</span>
+        <select id="structures" aria-labelledby="structure-label" disabled></select>
+      </label>
+    </header>
+    <aside class="camera">
+      <button id="zoom-in" type="button" aria-label="Приблизить">+</button>
+      <button id="zoom-out" type="button" aria-label="Отдалить">−</button>
+      <button id="reset" type="button" aria-label="Вернуть общий вид">◎</button>
+    </aside>
+    <div class="status" id="status" role="status">Загружаем скелет…</div>
+    <div class="selection" id="selection" hidden>
+      <strong id="structure-name"></strong>
+      <button id="focus" type="button">Крупный план</button>
+      <button id="isolate" type="button" aria-pressed="false">Изолировать</button>
+      <button id="details" type="button" hidden>Карточка</button>
+      <button id="clear" type="button" aria-label="Снять выделение">×</button>
+    </div>
+    <a id="credits" class="credits" href="licenses.txt" target="_blank" rel="noopener">Источники и лицензии</a>
+  </main>
+  <dialog id="layers">
+    <form method="dialog">
+      <div class="dialog-title"><strong id="layers-label">Слои тела</strong><button id="done" type="submit">Готово</button></div>
+      <div class="layer-list" id="layer-list"></div>
+      <label class="opacity" for="skin-opacity">
+        <span id="opacity-label">Плотность кожи</span>
+        <input id="skin-opacity" type="range" min="10" max="100" step="5" value="30" disabled>
+      </label>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,347 @@
+import {
+  AmbientLight, Box3, Color, DirectionalLight, Group, HemisphereLight,
+  MeshStandardMaterial, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3,
+  WebGLRenderer, ACESFilmicToneMapping,
+} from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'meshoptimizer/decoder';
+import { labels, cardIds } from './structures.js';
+
+const $ = (id) => document.getElementById(id);
+const ru = new URLSearchParams(location.search).get('lang') !== 'en';
+const embedded = window.parent !== window;
+const t = (russian, english) => ru ? russian : english;
+const layers = {
+  skeleton: [t('Скелет', 'Skeleton'), '#ded0aa'],
+  organs: [t('Органы', 'Organs'), '#ad6471'],
+  muscles: [t('Мышцы', 'Muscles'), '#9e4e45'],
+  arteries: [t('Артерии', 'Arteries'), '#bd3838'],
+  veins: [t('Вены', 'Veins'), '#406d9c'],
+  nerves: [t('Нервы', 'Nerves'), '#d39c50'],
+  skin: [t('Кожа', 'Skin'), '#c49377'],
+};
+const organColors = {
+  brain: '#c58b83', cerebellum: '#b0776a', brainstem: '#bd8475',
+  heart: '#9f4047', liver: '#88414e', stomach: '#cc8181', gallbladder: '#767548',
+  spleen: '#724565', pancreas: '#d8a07a', colon: '#b18172', small_intestine: '#c28078',
+  trachea: '#bb9388', bronchi: '#bb9388', bladder: '#d5a08b', larynx: '#bb9388',
+  lung: '#be797e', kidney: '#985350', ureter: '#c8997f', adrenal: '#e6af76',
+};
+if (!ru) {
+  document.documentElement.lang = 'en';
+  for (const [id, name] of Object.entries({
+    'layers-button': 'Layers', 'model-label': 'Body model', 'structure-label': 'Structure',
+    'structure-name': '', 'focus': 'Close-up', 'isolate': 'Isolate',
+    'details': 'Details', 'credits': 'Sources and licenses',
+    'layers-label': 'Body layers', 'done': 'Done', 'opacity-label': 'Skin opacity',
+  })) $(id).textContent = name;
+  $('body-model').options[0].text = 'Male';
+  $('body-model').options[1].text = 'Female';
+  for (const [id, name] of Object.entries({
+    'stage': 'Anatomical model', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out',
+    'reset': 'Return to full body', 'clear': 'Clear selection',
+  })) $(id).setAttribute('aria-label', name);
+}
+
+const active = new Set(['skeleton']);
+const scene = new Scene();
+const body = new Group();
+scene.add(body);
+scene.add(new HemisphereLight('#faf8eb', '#9a8474', 2.05));
+scene.add(new AmbientLight('#fff3dd', .36));
+for (const [color, intensity, position] of [
+  ['#fff2d7', 2.75, [-2.8, 4.2, 4.4]],
+  ['#e5f8ff', 1.40, [3.5, 1.7, -2.8]],
+  ['#edf6ff', .58, [2.9, .5, 3.0]],
+]) {
+  const light = new DirectionalLight(color, intensity);
+  light.position.set(...position);
+  scene.add(light);
+}
+
+let renderer;
+try {
+  renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'default' });
+} catch {
+  $('status').textContent = t('Для 3D нужен WebGL. Откройте атлас в современном браузере.', 'This view needs WebGL. Open the atlas in a modern browser.');
+}
+if (renderer) initialize();
+
+function initialize() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.04;
+  const stage = $('stage');
+  stage.append(renderer.domElement);
+  const camera = new PerspectiveCamera(33, 1, .003, 20);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.minDistance = .055;
+  controls.maxDistance = 8;
+  controls.zoomSpeed = .8;
+  controls.rotateSpeed = .7;
+  controls.enableDamping = false;
+
+  let scheduled = false;
+  function render() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; renderer.render(scene, camera); });
+  }
+  controls.addEventListener('change', render);
+  const resize = () => {
+    const { clientWidth: width, clientHeight: height } = stage;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    render();
+  };
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  let sex = $('body-model').value;
+  let generation = 0;
+  let layerRevision = 0;
+  let selected = null;
+  let isolated = false;
+  let catalog = new Map();
+  const requests = new Map();
+  const groups = new Map();
+  const key = (mesh) => mesh.name;
+  const baseKey = (name) => name.replace(/_[lr]$/, '');
+  function displayName(name) {
+    if (!ru) return catalog.get(name)?.label ?? name;
+    const label = labels[name] ?? labels[baseKey(name)];
+    if (!label) return catalog.get(name)?.label ?? name;
+    if (labels[name] || name === baseKey(name)) return label;
+    return label + (name.endsWith('_l') ? ' · слева' : ' · справа');
+  }
+
+  function skinOpacity() {
+    const opacity = Number($('skin-opacity').value) / 100;
+    groups.get('skin')?.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      mesh.material.opacity = opacity;
+      mesh.material.transparent = opacity < 1;
+      mesh.material.depthWrite = opacity === 1;
+      mesh.material.needsUpdate = true;
+      mesh.renderOrder = opacity < 1 ? 2 : 0;
+    });
+    render();
+  }
+  function separateMaterial(mesh, layer) {
+    mesh.material = new MeshStandardMaterial({
+      color: organColors[key(mesh)] ?? organColors[baseKey(key(mesh))] ?? layers[layer][1],
+      metalness: 0,
+      roughness: layer === 'organs' ? .60 : .80,
+    });
+  }
+  function dispose(group) {
+    group.traverse((item) => {
+      if (item.isMesh) { item.geometry.dispose(); item.material.dispose(); }
+    });
+    group.removeFromParent();
+  }
+  function load(layer) {
+    if (requests.has(layer)) return requests.get(layer);
+    const token = generation;
+    const request = loader.loadAsync(`./${sex}-${layer}.glb`).then(({ scene: group }) => {
+      if (token !== generation) { dispose(group); return; }
+      group.traverse((mesh) => {
+        if (mesh.isMesh) separateMaterial(mesh, layer);
+      });
+      group.visible = false;
+      body.add(group);
+      groups.set(layer, group);
+      if (layer === 'skin') skinOpacity();
+    }).catch((error) => {
+      if (token === generation) requests.delete(layer);
+      throw error;
+    });
+    requests.set(layer, request);
+    return request;
+  }
+
+  const fullCenter = new Vector3(0, .87, 0);
+  function placeCamera(target, radius) {
+    const offset = new Vector3(.20, .02, 1).normalize().multiplyScalar(radius);
+    controls.target.copy(target);
+    camera.position.copy(target).add(offset);
+    controls.update();
+  }
+  function reset() {
+    const distance = 3.55 * Math.max(1, .54 / Math.max(camera.aspect, .22));
+    placeCamera(fullCenter, distance);
+    render();
+  }
+  reset();
+
+  function updateChoices() {
+    const field = $('structures');
+    const options = [];
+    for (const [layer, group] of groups) {
+      if (!group.visible) continue;
+      const base = document.createElement('optgroup');
+      base.label = layers[layer][0];
+      const objects = [];
+      group.traverse((mesh) => { if (mesh.isMesh) objects.push(mesh); });
+      objects.sort((a, b) => displayName(key(a)).localeCompare(displayName(key(b)), ru ? 'ru' : 'en'));
+      for (const mesh of objects) base.append(new Option(displayName(key(mesh)), key(mesh)));
+      options.push(base);
+    }
+    field.replaceChildren(new Option(t('Структура', 'Structure'), ''), ...options);
+    field.disabled = options.length === 0;
+    if (selected) field.value = key(selected);
+  }
+  function select(mesh) {
+    if (selected) selected.material.emissive.setRGB(0, 0, 0);
+    if (mesh !== selected && isolated) isolate(false);
+    selected = mesh;
+    $('selection').hidden = !selected;
+    if (selected) {
+      selected.material.emissive.set(new Color('#cba357'));
+      selected.material.emissiveIntensity = .28;
+      $('structure-name').textContent = displayName(key(selected));
+      $('details').hidden = !embedded || !cardIds[key(selected)];
+    }
+    $('structures').value = selected ? key(selected) : '';
+    render();
+  }
+  function focus() {
+    if (!selected) return;
+    const box = new Box3().setFromObject(selected);
+    const dimensions = box.getSize(new Vector3());
+    const radius = Math.max(dimensions.y, dimensions.x / Math.max(camera.aspect, .35), dimensions.z, .04);
+    placeCamera(box.getCenter(new Vector3()), radius * 2.40);
+    render();
+  }
+  function isolate(enabled) {
+    isolated = enabled;
+    for (const group of groups.values()) group.traverse((mesh) => {
+      if (mesh.isMesh) mesh.visible = !isolated || mesh === selected;
+    });
+    $('isolate').setAttribute('aria-pressed', String(isolated));
+    $('isolate').textContent = isolated
+      ? t('Показать слои', 'Show layers') : t('Изолировать', 'Isolate');
+    render();
+  }
+  async function refresh() {
+    const revision = ++layerRevision;
+    const checked = [...active];
+    const needsDownload = checked.some((layer) => !groups.has(layer));
+    if (needsDownload) {
+      $('status').textContent = t('Загружаем модели…', 'Loading models…');
+      $('status').hidden = false;
+    }
+    const results = await Promise.allSettled(checked.map(load));
+    if (revision !== layerRevision) return;
+    if (selected && [...groups].some(([layer, group]) =>
+      !active.has(layer) && group.getObjectByName(key(selected)) === selected)) select(null);
+    for (const [layer, group] of groups) group.visible = active.has(layer);
+    if (isolated) isolate(true);
+    $('skin-opacity').disabled = !active.has('skin');
+    $('status').hidden = checked.length > 0 && results.every((result) => result.status === 'fulfilled');
+    if (!$('status').hidden) {
+      $('status').textContent = checked.length
+        ? t('Слой не загрузился. Повторите выбор в меню слоёв.', 'A layer could not load. Select it again from Layers.')
+        : t('Выберите слои тела', 'Select body layers');
+    }
+    updateChoices();
+    render();
+  }
+  $('body-model').addEventListener('change', () => {
+    sex = $('body-model').value;
+    generation++;
+    select(null);
+    requests.clear();
+    for (const group of groups.values()) dispose(group);
+    groups.clear();
+    updateChoices();
+    refresh();
+  });
+  for (const [layer, [label]] of Object.entries(layers)) {
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = layer;
+    input.checked = active.has(layer);
+    const option = document.createElement('label');
+    option.append(input, label);
+    $('layer-list').append(option);
+    input.addEventListener('change', () => {
+      if (input.checked) active.add(layer); else active.delete(layer);
+      refresh();
+    });
+  }
+  $('layers-button').addEventListener('click', () => $('layers').showModal());
+  $('skin-opacity').addEventListener('input', skinOpacity);
+  $('reset').addEventListener('click', reset);
+  $('zoom-in').addEventListener('click', () => zoom(.8));
+  $('zoom-out').addEventListener('click', () => zoom(1.25));
+  function zoom(multiplier) {
+    const relative = camera.position.clone().sub(controls.target);
+    relative.setLength(Math.max(controls.minDistance, Math.min(controls.maxDistance, relative.length() * multiplier)));
+    camera.position.copy(controls.target).add(relative);
+    controls.update();
+  }
+  $('focus').addEventListener('click', focus);
+  $('isolate').addEventListener('click', () => {
+    if (selected) {
+      isolate(!isolated);
+      if (isolated) focus();
+    }
+  });
+  $('clear').addEventListener('click', () => select(null));
+  $('structures').addEventListener('change', () => {
+    const name = $('structures').value;
+    select(name ? body.getObjectByName(name) : null);
+    if (selected) focus();
+  });
+  $('details').addEventListener('click', () => {
+    const id = selected && cardIds[key(selected)];
+    if (id && embedded) window.parent.postMessage(`quiz-anatomy:${id}`, location.origin);
+  });
+
+  const ray = new Raycaster();
+  const pointers = new Set();
+  let press = null;
+  const canvas = renderer.domElement;
+  canvas.addEventListener('pointerdown', (event) => {
+    pointers.add(event.pointerId);
+    press = pointers.size === 1 && event.button === 0 ? new Vector2(event.clientX, event.clientY) : null;
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    pointers.delete(event.pointerId);
+    if (!press || pointers.size || press.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) {
+      press = null;
+      return;
+    }
+    press = null;
+    const rect = canvas.getBoundingClientRect();
+    ray.setFromCamera(new Vector2(
+      (event.clientX - rect.left) / rect.width * 2 - 1,
+      -(event.clientY - rect.top) / rect.height * 2 + 1,
+    ), camera);
+    const targets = [];
+    for (const [layer, group] of groups) {
+      if (!group.visible || (layer === 'skin' && Number($('skin-opacity').value) < 75 &&
+          active.size > 1 && !isolated)) continue;
+      group.traverse((mesh) => {
+        if (mesh.isMesh && mesh.visible) targets.push(mesh);
+      });
+    }
+    const hit = ray.intersectObjects(targets, false)[0];
+    select(hit?.object ?? null);
+  });
+  canvas.addEventListener('pointercancel', (event) => { pointers.delete(event.pointerId); press = null; });
+
+  fetch('./catalog.json').then((response) => {
+    if (!response.ok) throw Error('Catalog unavailable');
+    return response.json();
+  }).then((data) => {
+    catalog = new Map(data.catalog.map((item) => [item.key, item]));
+    updateChoices();
+  }).catch((error) => console.warn(error));
+  refresh();
+}

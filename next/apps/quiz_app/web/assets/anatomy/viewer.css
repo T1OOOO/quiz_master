@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  font: 15px/1.35 system-ui, sans-serif;
+  color: #182e2b;
+  background: #e5e9e1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select, input { font: inherit; }
+button, select {
+  border: 1px solid #b3c2b6;
+  border-radius: 10px;
+  padding: .48rem .72rem;
+  color: inherit;
+  background: #f9fbf5;
+}
+button { cursor: pointer; white-space: nowrap; }
+button:hover, select:hover { background: #e2eee4; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 2px solid #226c57;
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+.atlas {
+  height: 100dvh;
+  min-height: 180px;
+  display: grid;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 43%, #f9f8ed 0%, #e0e7dd 62%, #becfc1 100%);
+}
+.stage, .stage canvas { width: 100%; height: 100%; }
+.stage { position: absolute; inset: 0; }
+canvas { display: block; cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+.tools {
+  position: absolute;
+  inset: 9px 9px auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.tools > *, .tools select { pointer-events: auto; min-width: 0; }
+.tools select { max-width: 100%; }
+.layers-button { background: #285146; color: white; font-weight: 650; border-color: #285146; }
+.layers-button:hover { background: #34675a; }
+.structure-select { max-width: min(42vw, 275px); }
+.camera {
+  position: absolute;
+  display: grid;
+  gap: 3px;
+  right: 10px;
+  bottom: 26px;
+}
+.camera button { width: 40px; height: 36px; padding: 0; font-size: 20px; }
+.status, .selection {
+  position: absolute;
+  border: 1px solid #c5cec2;
+  border-radius: 12px;
+  background: #fcfcf6;
+  padding: .42rem .55rem;
+  box-shadow: 0 4px 15px #23382d1b;
+}
+.status { top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 78%; }
+.selection {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  bottom: 25px;
+  left: 10px;
+  max-width: min(calc(100% - 70px), 650px);
+}
+.selection strong { padding: 0 .35rem; }
+.selection button { padding: .35rem .52rem; }
+.credits { position: absolute; left: 10px; bottom: 5px; color: #314d43; font-size: 11px; }
+dialog {
+  border: 1px solid #a8b9ac;
+  border-radius: 15px;
+  color: inherit;
+  width: min(410px, calc(100% - 18px));
+  max-height: calc(100% - 18px);
+  padding: .72rem;
+  background: #fbfcf7;
+}
+dialog::backdrop { background: #182e2b42; }
+.dialog-title { display: flex; justify-content: space-between; align-items: center; }
+.layer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .38rem;
+  margin: .65rem 0;
+}
+.layer-list label {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  padding: .36rem;
+  border: 1px solid #d5ddd1;
+  border-radius: 8px;
+}
+.layer-list label:has(:checked) { background: #e2eee1; border-color: #a5bfaf; }
+input { accent-color: #285146; }
+.opacity { display: flex; gap: .5rem; align-items: center; }
+.opacity input { flex: 1; min-width: 50px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip-path: inset(50%);
+}
+@media (max-width: 430px), (max-height: 370px) {
+  .tools { top: 5px; left: 5px; right: 5px; gap: 4px; }
+  .tools button, .tools select { font-size: 13px; padding: .4rem; }
+  .structure-select { flex: 1; max-width: 100%; }
+  .structure-select select { width: 100%; }
+  .camera { right: 6px; bottom: 18px; }
+  .camera button { height: 31px; width: 33px; }
+  .selection { left: 6px; bottom: 18px; max-width: calc(100% - 48px); font-size: 13px; }
+  .credits { left: 6px; bottom: 2px; font-size: 10px; }
+}

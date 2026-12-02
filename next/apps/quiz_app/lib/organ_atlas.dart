@@ -320,10 +320,9 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
         );
       }
       if (_training) return _quiz(atlas);
-      if (_show3D) {
+      if (supportsAnatomy3D && _show3D) {
         return OrganAtlas3D(
           atlas: atlas,
-          bundle: widget.bundle ?? rootBundle,
           onDetails: _select,
           onDiagrams: () => setState(() => _show3D = false),
           onPractice: () => _start(atlas, _visible(atlas)),
@@ -384,7 +383,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       appBar: AppBar(
         title: Text(_scopeTitle()),
         actions: [
-          if (widget.initialScope == OrganAtlasScope.all)
+          if (supportsAnatomy3D && widget.initialScope == OrganAtlasScope.all)
             TextButton(
               onPressed: () => setState(() => _show3D = true),
               child: const Text('3D'),

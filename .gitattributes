@@ -7,6 +7,8 @@ deploy/** text eol=lf
 quizipedia/*.json -text whitespace=cr-at-eol
 quizipedia/sources/** -text whitespace=cr-at-eol
 next/apps/quiz_app/assets/quizipedia/** -text
+next/apps/quiz_app/web/assets/anatomy/** -text
+next/apps/quiz_app/web/assets/anatomy/viewer.bundle.js whitespace=-blank-at-eol,-space-before-tab linguist-generated=true
 
 # These exact reviewed bytes are used by content acceptance and release checks.
 study/drafts/feedback43-anatomy-20261019.json -text
