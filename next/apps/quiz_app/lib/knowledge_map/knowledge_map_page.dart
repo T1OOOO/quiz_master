@@ -5195,7 +5195,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               final practiceHeight = math.min(
                 viewport.height * .48,
                 MediaQuery.textScalerOf(context)
-                    .scale(practiceMode < 2 ? 194 : 228),
+                    .scale(practiceMode < 2 ? 212 : 228),
               );
               final mapBottom = practice && !practiceOnSide
                   ? practiceHeight + 12
