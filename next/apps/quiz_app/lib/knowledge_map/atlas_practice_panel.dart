@@ -60,7 +60,7 @@ class AtlasPracticePanel extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                PopupMenuButton<int>(
+                child: PopupMenuButton<int>(
                   tooltip: tr('Practice mode', 'Режим тренировки'),
                   enabled: !busy,
                   position: PopupMenuPosition.under,
