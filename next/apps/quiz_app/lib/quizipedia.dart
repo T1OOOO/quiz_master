@@ -754,7 +754,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               surface: const Color(0xff263c4b),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => OrganAtlasPage(bundle: widget.bundle),
+                  builder: (_) =>
+                      OrganAtlasPage(bundle: widget.bundle, startIn3D: true),
                 ),
               ),
             )

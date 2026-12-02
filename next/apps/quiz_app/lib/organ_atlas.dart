@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'organ_atlas_models.dart';
+import 'organ_atlas_3d.dart';
 import 'map_interaction.dart';
 import 'anatomy_scene.dart';
 
@@ -33,10 +34,11 @@ class OrganAtlasPage extends StatefulWidget {
     super.key,
     this.bundle,
     this.training = false,
+    this.startIn3D = false,
     this.initialScope = OrganAtlasScope.all,
   });
   final AssetBundle? bundle;
-  final bool training;
+  final bool training, startIn3D;
   final OrganAtlasScope initialScope;
   @override
   State<OrganAtlasPage> createState() => _OrganAtlasPageState();
@@ -67,6 +69,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   Set<String>? _sceneIds;
   OrganStructure? _selected;
   bool _endocrineView = false;
+  late bool _show3D = widget.startIn3D;
   bool _training = false, _checked = false, _finished = false, _review = false;
   List<OrganQuestion> _round = [], _missed = [];
   int _index = 0, _score = 0, _seed = 31;
@@ -316,7 +319,17 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           ),
         );
       }
-      return _training ? _quiz(atlas) : _browse(atlas);
+      if (_training) return _quiz(atlas);
+      if (_show3D) {
+        return OrganAtlas3D(
+          atlas: atlas,
+          bundle: widget.bundle ?? rootBundle,
+          onDetails: _select,
+          onDiagrams: () => setState(() => _show3D = false),
+          onPractice: () => _start(atlas, _visible(atlas)),
+        );
+      }
+      return _browse(atlas);
     },
   );
   Widget _shell(Widget child, {Widget? action}) => Scaffold(
@@ -371,6 +384,11 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       appBar: AppBar(
         title: Text(_scopeTitle()),
         actions: [
+          if (widget.initialScope == OrganAtlasScope.all)
+            TextButton(
+              onPressed: () => setState(() => _show3D = true),
+              child: const Text('3D'),
+            ),
           PopupMenuButton<OrganAtlasScope>(
             key: const Key('anatomy-scope-menu'),
             tooltip: _t('Explore anatomy', 'Разделы атласа'),
