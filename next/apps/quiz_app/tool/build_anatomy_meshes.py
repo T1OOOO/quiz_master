@@ -19,7 +19,7 @@ PARTS = [
     ('skeleton-pelvic-girdle', 'bones', 'left hip bone;right hip bone'),
     ('skeleton-pectoral-girdle', 'bones', 'left clavicle;right clavicle;left scapula;right scapula'),
     ('skeleton-upper-limbs', 'bones', 'left humerus;right humerus;left radius;right radius;left ulna;right ulna;skeleton of left hand proper;skeleton of right hand proper'),
-    ('skeleton-lower-limbs', 'bones', 'left femur;right femur;left tibia;right tibia;left fibula;right fibula;left patella;right patella;skeleton of left foot proper;skeleton of right foot proper'),
+    ('skeleton-lower-limbs', 'bones', 'left femur;right femur;left tibia;right tibia;left fibula;right fibula;left patella;right patella'),
     ('brain', 'nerves', 'brain'), ('spinal_cord', 'nerves', 'spinal cord'),
     ('heart', 'circulation', 'heart'), ('blood_vessels', 'circulation', 'aorta;inferior vena cava;superior vena cava'),
     ('lungs', 'breathing', 'left lung;right lung'), ('trachea', 'breathing', 'trachea'),
@@ -92,15 +92,20 @@ def main():
     with ZipFile(args.archive) as archive:
         files = {Path(n).stem: n for n in archive.namelist() if n.endswith('.obj')}
         for id, group, names in PARTS:
-            candidates = dict.fromkeys(key for name in names.split(';') for key in terms[name] if key in files)
+            source_terms = names.split(';')
+            if id == 'skeleton-lower-limbs':
+                source_terms.extend(name for name in terms if any(
+                    word in name for word in (' calcaneus', ' talus', ' metatarsal bone', ' cuboid bone', ' cuneiform bone', 'navicular bone of', 'phalanx of')
+                ) and ('phalanx of' not in name or name.endswith(' toe')))
+            candidates = dict.fromkeys(key for name in source_terms for key in terms[name] if key in files)
             if not candidates:
                 raise ValueError(f'No source meshes for {id}: {names}')
             vertices, triangles = geometry(archive, files, candidates)
-            points, faces = simplify(vertices, triangles, 2500 if group == 'bones' else 1400)
+            points, faces = simplify(vertices, triangles, 3800 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2500 if group == 'bones' else 1400)
             if not faces:
                 raise ValueError(f'No visible faces for {id}')
             print(id, len(faces)//3)
-            result.append({'id': id, 'system': group, 'sourceTerms': names.split(';'), 'points': points, 'faces': faces})
+            result.append({'id': id, 'system': group, 'sourceTerms': source_terms, 'points': points, 'faces': faces})
     args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8')
 
 

@@ -57,6 +57,8 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
   String _mode = 'all';
   String? _selected;
   bool _isolated = false;
+  bool _mouseDrag = false;
+  double _movement = 0;
   double _yaw = .20, _pitch = .04, _zoom = 1, _gestureZoom = 1;
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
   String t(String en, String ru) => _ru ? ru : en;
@@ -213,6 +215,23 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                     children: [
                       RepaintBoundary(
                         child: Listener(
+                          onPointerDown: (event) {
+                            _mouseDrag = event.kind == PointerDeviceKind.mouse;
+                            _movement = 0;
+                          },
+                          onPointerMove: (event) {
+                            _movement += event.delta.distance;
+                            if (_mouseDrag &&
+                                event.buttons == kPrimaryMouseButton) {
+                              setState(() {
+                                _yaw += event.delta.dx * .012;
+                                _pitch = (_pitch + event.delta.dy * .012).clamp(
+                                  -1.45,
+                                  1.45,
+                                );
+                              });
+                            }
+                          },
                           onPointerSignal: (event) {
                             if (event is PointerScrollEvent)
                               _scale(
@@ -224,6 +243,7 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                             behavior: HitTestBehavior.opaque,
                             onScaleStart: (_) => _gestureZoom = _zoom,
                             onScaleUpdate: (event) => setState(() {
+                              if (_mouseDrag) return;
                               if (event.pointerCount > 1) {
                                 _zoom = (_gestureZoom * event.scale).clamp(
                                   .65,
@@ -237,6 +257,7 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                               }
                             }),
                             onTapUp: (event) {
+                              if (_movement > 12) return;
                               final item = _frame.pick(event.localPosition);
                               if (item != null) {
                                 setState(() => _selected = item.id);
