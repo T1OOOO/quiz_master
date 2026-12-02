@@ -78,6 +78,25 @@ def simplify(vertices, triangles, budget):
             [compact[i] for f in faces.values() for i in f])
 
 
+def lung_surfaces(archive, files, terms):
+    # The PART-OF archive distributes internal pieces. Fit a simplified external
+    # envelope to each side separately (SciPy is needed only to regenerate data).
+    import numpy as np
+    from scipy.spatial import ConvexHull
+
+    vertices, triangles = [], []
+    for name in ('left lung', 'right lung'):
+        side, _ = geometry(archive, files, [key for key in dict.fromkeys(terms[name]) if key in files])
+        samples = np.asarray(side)
+        low, high = np.percentile(samples, [1.5, 98.5], axis=0)
+        samples = samples[((samples >= low) & (samples <= high)).all(axis=1)]
+        hull = ConvexHull(samples)
+        indices = {int(i): len(vertices) + n for n, i in enumerate(hull.vertices)}
+        vertices.extend(tuple(map(float, samples[i])) for i in hull.vertices)
+        triangles.extend(tuple(indices[int(i)] for i in face) for face in hull.simplices)
+    return vertices, triangles
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
@@ -100,13 +119,13 @@ def main():
             candidates = dict.fromkeys(key for name in source_terms for key in terms[name] if key in files)
             if not candidates:
                 raise ValueError(f'No source meshes for {id}: {names}')
-            vertices, triangles = geometry(archive, files, candidates)
+            vertices, triangles = lung_surfaces(archive, files, terms) if id == 'lungs' else geometry(archive, files, candidates)
             points, faces = simplify(vertices, triangles, 3800 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2500 if group == 'bones' else 1400)
             if not faces:
                 raise ValueError(f'No visible faces for {id}')
             print(id, len(faces)//3)
             result.append({'id': id, 'system': group, 'sourceTerms': source_terms, 'points': points, 'faces': faces})
-    args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8')
+    args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':
