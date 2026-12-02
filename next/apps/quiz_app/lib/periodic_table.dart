@@ -98,6 +98,8 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
   PeriodicView _view = PeriodicView.table;
   ElementColorMode _mode = ElementColorMode.category;
   String? _filterKey;
+  bool _radioactiveOnly = false;
+  bool get _hasFilters => _filterKey != null || _radioactiveOnly;
   int? _selected, _cursor, _hovered;
   (int, int)? _zoomTarget;
   var _zoomRevision = 0;
@@ -110,14 +112,12 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
     super.dispose();
   }
 
-  List<PeriodicElement> get _matches => searchElements(_query);
+  bool _passesFilters(PeriodicElement e) =>
+      (!_radioactiveOnly || e.hasNoStableIsotopes) &&
+      (_filterKey == null || e.colorKey(_mode) == _filterKey);
 
-  bool _isDimmed(PeriodicElement e) {
-    if (_query.trim().isNotEmpty) {
-      return !_matches.any((m) => m.number == e.number);
-    }
-    return _filterKey != null && e.colorKey(_mode) != _filterKey;
-  }
+  List<PeriodicElement> get _matches =>
+      searchElements(_query).where(_passesFilters).toList();
 
   bool _wide(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= periodicWideBreakpoint;
@@ -275,6 +275,17 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _controls(context),
+        ExpansionTile(
+          leading: const Icon(Icons.filter_list),
+          title: Text(
+            _hasFilters
+                ? _t(context, 'Filters active', 'Фильтры включены')
+                : _t(context, 'Filters', 'Фильтры'),
+          ),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [_legend(context)],
+        ),
         const SizedBox(height: 8),
         if (_view == PeriodicView.table) ...[
           MapInteraction(
@@ -296,7 +307,6 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
-          _legend(context),
         ] else
           _elementList(context, scrollable: false),
       ],
@@ -399,11 +409,44 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
 
   Widget _grid(BuildContext context, {required bool zoomable}) {
     final brightness = Theme.of(context).brightness;
+    final matches =
+        (_query.trim().isEmpty
+                ? periodicElements.where(_passesFilters)
+                : _matches)
+            .map((e) => e.number)
+            .toSet();
     return _PeriodicGrid(
       key: const Key('periodic-grid'),
       russian: _isRussian(context),
       colorOf: (e) => elementColor(e, _mode, brightness),
-      isDimmed: _isDimmed,
+      isDimmed: (e) => !matches.contains(e.number),
+      hoverMessage: (e) {
+        final ru = _isRussian(context);
+        final name = ru ? e.nameRu : e.name;
+        final colour = legendEntries(_mode, russian: ru)
+            .firstWhere(
+              (entry) => entry.$1 == e.colorKey(_mode),
+              orElse: () => ('', familySingular(e.family, russian: ru)),
+            )
+            .$2;
+        final position = [
+          _t(context, 'Period ${e.period}', 'Период ${e.period}'),
+          if (e.group case final group?)
+            _t(context, 'Group $group', 'Группа $group'),
+        ].join(' · ');
+        return [
+          '${e.symbol} — $name',
+          _t(
+            context,
+            'Atomic number: ${e.number} ${e.number == 1 ? 'proton' : 'protons'}',
+            'Атомный номер: ${e.number} — число протонов',
+          ),
+          position,
+          _t(context, 'Colour: $colour', 'Цвет: $colour'),
+          if (e.hasNoStableIsotopes)
+            _t(context, 'No stable isotopes', 'Нет стабильных изотопов'),
+        ].join('\n');
+      },
       selected: _selected,
       cursor: _cursor,
       hovered: _hovered,
@@ -477,6 +520,26 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                 onSelected: (_) =>
                     setState(() => _filterKey = _filterKey == key ? null : key),
               ),
+            FilterChip(
+              key: const Key('filter-radioactive'),
+              label: Text(_t(context, 'Radioactive', 'Радиоактивные')),
+              tooltip: _t(
+                context,
+                'No stable isotopes',
+                'Нет стабильных изотопов',
+              ),
+              selected: _radioactiveOnly,
+              onSelected: (value) => setState(() => _radioactiveOnly = value),
+            ),
+            if (_hasFilters)
+              TextButton(
+                key: const Key('clear-periodic-filters'),
+                onPressed: () => setState(() {
+                  _filterKey = null;
+                  _radioactiveOnly = false;
+                }),
+                child: Text(_t(context, 'Clear filters', 'Сбросить фильтры')),
+              ),
           ],
         ),
       ],
@@ -544,10 +607,9 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
   Widget _elementList(BuildContext context, {required bool scrollable}) {
     final russian = _isRussian(context);
     final brightness = Theme.of(context).brightness;
-    final items = [
-      for (final e in _query.trim().isEmpty ? periodicElements : _matches)
-        if (_filterKey == null || e.colorKey(_mode) == _filterKey) e,
-    ];
+    final items = _query.trim().isEmpty
+        ? periodicElements.where(_passesFilters).toList()
+        : _matches;
     Widget tile(PeriodicElement e) => ListTile(
       key: Key('element-tile-${e.number}'),
       leading: _SymbolTile(element: e, mode: _mode, size: 44),
@@ -632,6 +694,7 @@ class _PeriodicGrid extends StatefulWidget {
     this.cursor,
     this.hovered,
     this.onHover,
+    this.hoverMessage,
     this.marks = const {},
     this.zoomable = false,
     this.tapZoomsWhenSmall = false,
@@ -646,6 +709,7 @@ class _PeriodicGrid extends StatefulWidget {
   final bool Function(PeriodicElement) isDimmed;
   final ValueChanged<PeriodicElement> onSelect;
   final ValueChanged<PeriodicElement?>? onHover;
+  final String Function(PeriodicElement)? hoverMessage;
   final int? selected, cursor, hovered;
 
   /// Fill overrides, e.g. correct/wrong answers in training.
@@ -667,6 +731,22 @@ class _PeriodicGrid extends StatefulWidget {
 }
 
 class _PeriodicGridState extends State<_PeriodicGrid> {
+  final _hoverOverlay = OverlayPortalController();
+  PeriodicElement? _hintElement;
+  Offset _hintPosition = Offset.zero;
+
+  void _updateHover(PeriodicElement? element, [Offset? position]) {
+    if (_hintElement == element) return;
+    _hintElement = element;
+    widget.onHover?.call(element);
+    if (element == null || position == null) {
+      _hoverOverlay.hide();
+    } else {
+      _hintPosition = position;
+      _hoverOverlay.show();
+    }
+  }
+
   static const minScale = 1.0, maxScale = 6.0;
   TransformationController? _ownController;
   TransformationController get _controller =>
@@ -814,28 +894,85 @@ class _PeriodicGridState extends State<_PeriodicGrid> {
       onSelect: widget.onSelect,
     );
     Widget paint = MouseRegion(
-      onHover: widget.onHover == null
+      onHover: widget.hoverMessage == null
           ? null
-          : (event) =>
-                widget.onHover!(geometry.hitElement(event.localPosition)),
-      onExit: widget.onHover == null ? null : (_) => widget.onHover!(null),
+          : (event) => _updateHover(
+              geometry.hitElement(event.localPosition),
+              event.position,
+            ),
+      onExit: widget.hoverMessage == null ? null : (_) => _updateHover(null),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapUp: _onTapUp,
+        onTapUp: (details) {
+          _updateHover(null);
+          _onTapUp(details);
+        },
         child: CustomPaint(size: geometry.size, painter: painter),
       ),
     );
     if (widget.zoomable) {
       paint = InteractiveViewer(
         transformationController: _controller,
+        onInteractionStart: (_) => _updateHover(null),
         minScale: minScale,
         maxScale: maxScale,
         boundaryMargin: EdgeInsets.zero,
         child: SizedBox(width: width, height: height, child: paint),
       );
     }
-    return paint;
+    if (widget.hoverMessage == null) return paint;
+    return OverlayPortal(
+      controller: _hoverOverlay,
+      overlayChildBuilder: (context) => IgnorePointer(
+        child: ExcludeSemantics(
+          child: CustomSingleChildLayout(
+            delegate: _CellHintLayout(_hintPosition),
+            child: Material(
+              elevation: 4,
+              color: theme.colorScheme.inverseSurface,
+              borderRadius: BorderRadius.circular(10),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                child: Text(
+                  widget.hoverMessage!(_hintElement!),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onInverseSurface,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      child: paint,
+    );
   }
+}
+
+class _CellHintLayout extends SingleChildLayoutDelegate {
+  const _CellHintLayout(this.anchor);
+
+  final Offset anchor;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      BoxConstraints(maxWidth: min(280, constraints.maxWidth));
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) => positionDependentBox(
+    size: size,
+    childSize: childSize,
+    target: anchor,
+    preferBelow: true,
+    verticalOffset: 16,
+  );
+
+  @override
+  bool shouldRelayout(_CellHintLayout oldDelegate) =>
+      oldDelegate.anchor != anchor;
 }
 
 /// Cell layout of the drawn grid inside a box of [size]; exposed so tests

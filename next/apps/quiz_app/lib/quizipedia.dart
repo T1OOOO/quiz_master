@@ -490,6 +490,283 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     return QuizipediaCatalog.fromJson(_record(jsonDecode(source), 'catalog'));
   }
 
+  Widget _editorialHome(BuildContext context, VoidCallback openMap) {
+    void open(Widget page) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => page));
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
+        final wide = box.maxWidth >= 800 * scale;
+        final paired = box.maxWidth >= 280 * scale;
+        const gap = 12.0;
+        final atlasColumns = wide
+            ? 4
+            : paired
+            ? 2
+            : 1;
+        final atlasWidth =
+            (box.maxWidth - gap * (atlasColumns - 1)) / atlasColumns;
+        final mapWidth = wide
+            ? (box.maxWidth - gap) * .58
+            : paired
+            ? (box.maxWidth - gap) / 2
+            : box.maxWidth;
+        final quizWidth = paired ? box.maxWidth - gap - mapWidth : box.maxWidth;
+        final tall = MediaQuery.sizeOf(context).height >= 520;
+        final featureHeight = math.max(
+          wide && tall ? 300.0 : 155.0,
+          95 * scale,
+        );
+        final atlasHeight = math.max(wide && tall ? 220.0 : 145.0, 100 * scale);
+
+        Widget heading(String title, double size) => Text(
+          title,
+          style: TextStyle(
+            fontFamily: 'Playfair Display',
+            fontSize: size,
+            fontWeight: FontWeight.w700,
+            height: 1.12,
+          ),
+        );
+
+        Widget cover(
+          String id,
+          String title,
+          String image,
+          double width,
+          double height,
+          VoidCallback onTap, {
+          String? label,
+        }) => SizedBox(
+          key: Key(id),
+          width: width,
+          height: height,
+          child: Material(
+            color: const Color(0xff17362b),
+            borderRadius: BorderRadius.circular(18),
+            clipBehavior: Clip.antiAlias,
+            child: Semantics(
+              label: label ?? title,
+              button: true,
+              onTap: onTap,
+              excludeSemantics: true,
+              child: InkWell(
+                onTap: onTap,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      'assets/quizipedia/$image',
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                    ),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [.28, 1],
+                          colors: [Colors.transparent, Color(0xff101e17)],
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: Padding(
+                        padding: EdgeInsets.all(wide ? 18 : 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                title,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'Playfair Display',
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.05,
+                                  fontSize: wide
+                                      ? (height == featureHeight ? 32 : 24)
+                                      : 17,
+                                ),
+                              ),
+                            ),
+                            if (width >= 135) ...[
+                              const SizedBox(width: 4),
+                              const CircleAvatar(
+                                radius: 13,
+                                backgroundColor: Color(0xff28583e),
+                                child: Icon(
+                                  Icons.arrow_forward_rounded,
+                                  color: Colors.white,
+                                  size: 16,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            heading(
+              _t(context, 'What will you explore?', 'Что изучим сегодня?'),
+              wide ? 42 : 28,
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                cover(
+                  'world-atlas-preview',
+                  _t(context, 'World map', 'Карта мира'),
+                  'home-earth.webp',
+                  widget.onExit == null ? box.maxWidth : mapWidth,
+                  featureHeight,
+                  openMap,
+                  label: _t(
+                    context,
+                    'Open the world atlas',
+                    'Открыть атлас мира',
+                  ),
+                ),
+                if (widget.onExit case final openQuizzes?)
+                  cover(
+                    'home-quiz-library',
+                    _t(context, 'Quizzes', 'Квизы'),
+                    'home-quizzes.webp',
+                    quizWidth,
+                    featureHeight,
+                    openQuizzes,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 22),
+            Wrap(
+              spacing: 16,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                heading(_t(context, 'Atlases', 'Атласы'), wide ? 34 : 25),
+                TextButton(
+                  key: const Key('home-all-atlases'),
+                  onPressed: _openAtlasDirectory,
+                  child: Text(
+                    _t(context, 'All atlases and topics', 'Все атласы и темы'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                cover(
+                  'home-body-atlas',
+                  _t(context, 'Human atlas', 'Атлас человека'),
+                  'preview-anatomy-orientation.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(
+                    OrganAtlasPage(bundle: widget.bundle, startIn3D: true),
+                  ),
+                ),
+                cover(
+                  'home-periodic-table',
+                  _t(context, 'Periodic table', 'Таблица Менделеева'),
+                  'home-chemistry.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(const PeriodicTablePage()),
+                ),
+                cover(
+                  'home-cats-atlas',
+                  _t(context, 'Cats', 'Кошки'),
+                  'media-animals-maine_coon.jpg',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(
+                    AnimalsPage(bundle: widget.bundle, breeds: BreedAtlas.cats),
+                  ),
+                ),
+                cover(
+                  'home-dogs-atlas',
+                  _t(context, 'Dogs', 'Собаки'),
+                  'media-animals-border_collie.jpg',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(
+                    AnimalsPage(bundle: widget.bundle, breeds: BreedAtlas.dogs),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _openAtlasDirectory() {
+    final topics = _homeTopics(context);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            title: Text(
+              _t(context, 'All atlases and topics', 'Все атласы и темы'),
+            ),
+          ),
+          body: LayoutBuilder(
+            builder: (context, box) => ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
+                vertical: 16,
+              ),
+              children: [
+                for (final (title, cards) in topics.values)
+                  _topicSection(context, title, cards),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openHomeTopic(BuildContext context, (String, List<Widget>) topic) {
+    final (title, cards) = topic;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: LayoutBuilder(
+            builder: (context, box) => ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
+                vertical: 16,
+              ),
+              children: [
+                _topicSection(context, title, cards, showTitle: false),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _homeCategories(
     BuildContext context,
     Map<String, (String, List<Widget>)> topics,
@@ -498,34 +775,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
       final columns = box.maxWidth >= 670 * scale
           ? 3
-          : !widget.simpleHome && box.maxWidth >= 280 * scale
+          : box.maxWidth >= 280 * scale
           ? 2
           : 1;
       const gap = 10.0;
       final width = (box.maxWidth - gap * (columns - 1)) / columns;
       final narrowTile = width < 176;
-
-      void openTopic(String id) {
-        final (title, cards) = topics[id]!;
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (context) => Scaffold(
-              appBar: AppBar(title: Text(title)),
-              body: LayoutBuilder(
-                builder: (context, box) => ListView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
-                    vertical: 16,
-                  ),
-                  children: [
-                    _topicSection(context, title, cards, showTitle: false),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      }
 
       Widget tile({
         required Key key,
@@ -536,82 +791,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         required VoidCallback onTap,
         String? label,
       }) {
-        if (widget.simpleHome) {
-          final cover = key == const Key('world-atlas-preview');
-          final artwork = Image.asset(
-            image,
-            height: cover ? 90 : 92,
-            width: cover ? null : math.min(width * .36, 145),
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-          );
-          final text = Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        detail,
-                        style: const TextStyle(
-                          color: Color(0xffe4e8df),
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.arrow_forward_rounded,
-                  color: Colors.white,
-                  size: 18,
-                ),
-              ],
-            ),
-          );
-          return SizedBox(
-            key: key,
-            width: width,
-            child: Material(
-              color: surface,
-              borderRadius: BorderRadius.circular(16),
-              clipBehavior: Clip.antiAlias,
-              child: Semantics(
-                button: true,
-                label: label ?? title,
-                hint: detail,
-                onTap: onTap,
-                excludeSemantics: true,
-                child: InkWell(
-                  onTap: onTap,
-                  child: cover
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [artwork, text],
-                        )
-                      : Row(
-                          children: [
-                            artwork,
-                            Expanded(child: text),
-                          ],
-                        ),
-                ),
-              ),
-            ),
-          );
-        }
         return SizedBox(
           key: key,
           width: width,
@@ -680,9 +859,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         children: [
           tile(
             key: const Key('world-atlas-preview'),
-            title: widget.simpleHome
-                ? _t(context, 'World map', 'Карта мира')
-                : topics['geography']!.$1,
+            title: topics['geography']!.$1,
             label: _t(context, 'Open the world atlas', 'Открыть атлас мира'),
             detail: _t(
               context,
@@ -691,9 +868,11 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             ),
             image: 'assets/quizipedia/atlas-home-preview.webp',
             surface: const Color(0xff18392e),
-            onTap: widget.onOpenMap ?? () => openTopic('geography'),
+            onTap:
+                widget.onOpenMap ??
+                () => _openHomeTopic(context, topics['geography']!),
           ),
-          if (!widget.simpleHome) ...[
+          ...[
             tile(
               key: const Key('home-category-culture'),
               title: topics['culture']!.$1,
@@ -704,7 +883,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               ),
               image: 'assets/quizipedia/preview-history.webp',
               surface: const Color(0xff422e23),
-              onTap: () => openTopic('culture'),
+              onTap: () => _openHomeTopic(context, topics['culture']!),
             ),
             tile(
               key: const Key('home-category-science'),
@@ -712,7 +891,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               detail: _t(context, 'Anatomy and chemistry', 'Анатомия и химия'),
               image: 'assets/quizipedia/preview-brain-display.png',
               surface: const Color(0xff263c4b),
-              onTap: () => openTopic('science'),
+              onTap: () => _openHomeTopic(context, topics['science']!),
             ),
             tile(
               key: const Key('home-category-nature'),
@@ -720,17 +899,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               detail: _t(context, 'Animals and stars', 'Животные и созвездия'),
               image: 'assets/quizipedia/media-thumb-animals-macaw.jpg',
               surface: const Color(0xff263b2b),
-              onTap: () => openTopic('nature'),
+              onTap: () => _openHomeTopic(context, topics['nature']!),
             ),
           ],
           if (widget.onExit case final openQuizzes?)
             tile(
               key: const Key('home-quiz-library'),
-              title: _t(
-                context,
-                'Quizzes',
-                widget.simpleHome ? 'Квизы' : 'Викторины',
-              ),
+              title: _t(context, 'Quizzes', 'Викторины'),
               label: _t(context, 'All quizzes', 'Все викторины'),
               detail: _t(
                 context,
@@ -741,42 +916,23 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               surface: const Color(0xff442437),
               onTap: openQuizzes,
             ),
-          if (widget.simpleHome)
-            tile(
-              key: const Key('home-body-atlas'),
-              title: _t(context, 'Human atlas', 'Атлас человека'),
-              detail: _t(
-                context,
-                'Organs, bones and body systems',
-                'Органы, скелет и системы организма',
-              ),
-              image: 'assets/quizipedia/preview-anatomy-orientation.webp',
-              surface: const Color(0xff263c4b),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      OrganAtlasPage(bundle: widget.bundle, startIn3D: true),
-                ),
-              ),
-            )
-          else
-            tile(
-              key: const Key('quizipedia-all-facts'),
-              title: _t(context, 'Practice', 'Тренировка'),
-              detail: _t(
-                context,
-                'Questions on every fact',
-                'Вопросы по всем фактам',
-              ),
-              image: 'assets/quizipedia/preview-music.webp',
-              surface: const Color(0xff403629),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      FactPracticePage(scope: 'all', bundle: widget.bundle),
-                ),
+          tile(
+            key: const Key('quizipedia-all-facts'),
+            title: _t(context, 'Practice', 'Тренировка'),
+            detail: _t(
+              context,
+              'Questions on every fact',
+              'Вопросы по всем фактам',
+            ),
+            image: 'assets/quizipedia/preview-music.webp',
+            surface: const Color(0xff403629),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    FactPracticePage(scope: 'all', bundle: widget.bundle),
               ),
             ),
+          ),
         ],
       );
     },
@@ -1252,7 +1408,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     final theme = Theme.of(context);
     final background = theme.brightness == Brightness.dark
         ? theme.colorScheme.surface
-        : const Color(0xfff6f5ef);
+        : const Color(0xfff7f3eb);
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
@@ -1319,23 +1475,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             vertical: 12,
           ),
           children: [
-            _homeCategories(context, topics),
             if (widget.simpleHome)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: const Key('home-periodic-table'),
-                  icon: const Icon(Icons.science_outlined),
-                  label: Text(
-                    _t(context, 'Periodic table', 'Таблица Менделеева'),
-                  ),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PeriodicTablePage(),
-                    ),
-                  ),
-                ),
-              ),
+              _editorialHome(
+                context,
+                widget.onOpenMap ??
+                    () => _openHomeTopic(context, topics['geography']!),
+              )
+            else
+              _homeCategories(context, topics),
             if (!widget.simpleHome) ...[
               const SizedBox(height: 12),
               Align(

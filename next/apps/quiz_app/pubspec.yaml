@@ -64,6 +64,11 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  fonts:
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay.ttf
+          weight: 700
   generate: true
 
   # The following line ensures that the Material Icons font is
@@ -74,6 +79,7 @@ flutter:
     - shaders/history_globe.frag
   assets:
     - assets/fonts/Bravura.otf
+    - assets/fonts/PlayfairDisplay-OFL.txt
     - assets/catalog.json
     - assets/home-alone-bg.jpg
     - assets/library-bg-v1.png

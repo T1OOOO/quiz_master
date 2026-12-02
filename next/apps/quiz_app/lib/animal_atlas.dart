@@ -104,11 +104,25 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
     ),
 ];
 
+enum BreedAtlas {
+  cats('Кошки', 'Породы кошек'),
+  dogs('Собаки', 'Породы собак');
+
+  const BreedAtlas(this.group, this.title);
+  final String group, title;
+}
+
 class AnimalsPage extends StatefulWidget {
-  const AnimalsPage({super.key, this.bundle, this.training = false});
+  const AnimalsPage({
+    super.key,
+    this.bundle,
+    this.training = false,
+    this.breeds,
+  });
 
   final AssetBundle? bundle;
   final bool training;
+  final BreedAtlas? breeds;
 
   @override
   State<AnimalsPage> createState() => _AnimalsPageState();
@@ -120,8 +134,15 @@ class _AnimalsPageState extends State<AnimalsPage> {
   AnimalRecord? _selected;
   late final Future<List<AnimalRecord>> _animals = _load();
 
-  Future<List<AnimalRecord>> _load() =>
-      loadAnimals(widget.bundle ?? DefaultAssetBundle.of(context));
+  Future<List<AnimalRecord>> _load() async {
+    final breeds = widget.breeds;
+    final animals = await loadAnimals(
+      widget.bundle ?? DefaultAssetBundle.of(context),
+    );
+    return breeds == null
+        ? animals
+        : animals.where((animal) => animal.groupRu == breeds.group).toList();
+  }
 
   @override
   void dispose() {
@@ -132,7 +153,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('Животные'),
+      title: Text(widget.breeds?.title ?? 'Животные'),
       actions: [
         FutureBuilder<List<AnimalRecord>>(
           future: _animals,
@@ -182,33 +203,36 @@ class _AnimalsPageState extends State<AnimalsPage> {
                 key: const Key('animal-search'),
                 controller: _search,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  labelText: 'Найти животное',
-                  prefixIcon: Icon(Icons.search),
+                decoration: InputDecoration(
+                  labelText: widget.breeds == null
+                      ? 'Найти животное'
+                      : 'Найти породу',
+                  prefixIcon: const Icon(Icons.search),
                 ),
               ),
               const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  ChoiceChip(
-                    key: const Key('animal-group-all'),
-                    label: Text('Все (${animals.length})'),
-                    selected: _group == null,
-                    onSelected: (_) => setState(() => _group = null),
-                  ),
-                  for (final group in groups)
+              if (widget.breeds == null)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
                     ChoiceChip(
-                      key: Key('animal-group-$group'),
-                      label: Text(
-                        '$group (${animals.where((animal) => animal.groupRu == group).length})',
-                      ),
-                      selected: _group == group,
-                      onSelected: (_) => setState(() => _group = group),
+                      key: const Key('animal-group-all'),
+                      label: Text('Все (${animals.length})'),
+                      selected: _group == null,
+                      onSelected: (_) => setState(() => _group = null),
                     ),
-                ],
-              ),
+                    for (final group in groups)
+                      ChoiceChip(
+                        key: Key('animal-group-$group'),
+                        label: Text(
+                          '$group (${animals.where((animal) => animal.groupRu == group).length})',
+                        ),
+                        selected: _group == group,
+                        onSelected: (_) => setState(() => _group = group),
+                      ),
+                  ],
+                ),
               const SizedBox(height: 12),
               Text(
                 'Найдено: ${visible.length}',

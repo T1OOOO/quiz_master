@@ -86,6 +86,9 @@ class PeriodicElement {
   /// PubChem lists an isotope mass for elements without a stable isotope.
   bool get massIsIsotope => number == 43 || number == 61 || number >= 84;
 
+  // Bi-209 decay was measured experimentally: doi:10.1038/nature01541.
+  bool get hasNoStableIsotopes => massIsIsotope || number == 83;
+
   String get pubChemUrl => 'https://pubchem.ncbi.nlm.nih.gov/element/$number';
 
   /// Legend key for the given colouring.

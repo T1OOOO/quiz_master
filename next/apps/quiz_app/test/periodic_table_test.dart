@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -153,6 +155,40 @@ void main() {
   });
 
   group('table page', () {
+    testWidgets('hover explains a cell and disappears on exit', (tester) async {
+      await pumpTable(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(cellCenter(tester, 26));
+      await tester.pumpAndSettle();
+      final hint = find.textContaining('Fe — Iron\nAtomic number: 26 protons');
+      expect(hint, findsOneWidget);
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+      expect(hint, findsNothing);
+      await mouse.removePointer();
+    });
+
+    testWidgets('mobile filters combine with search and reset', (tester) async {
+      await pumpTable(tester, size: const Size(375, 812));
+      await tester.tap(find.text('Filters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('filter-radioactive')));
+      await tester.pumpAndSettle();
+      final search = find.byKey(const Key('periodic-search'));
+      await tester.enterText(search, 'Bi');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('match-83')), findsOneWidget);
+      await tester.enterText(search, 'H');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('match-1')), findsNothing);
+      final reset = find.byKey(const Key('clear-periodic-filters'));
+      await tester.ensureVisible(reset);
+      await tester.tap(reset);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('match-1')), findsOneWidget);
+    });
+
     testWidgets('desktop shows the whole table and a side panel on selection', (
       tester,
     ) async {

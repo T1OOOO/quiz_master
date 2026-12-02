@@ -1,6 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/quizipedia.dart';
+
+class _AnimalsBundle extends CachingAssetBundle {
+  _AnimalsBundle(this.json);
+  final String json;
+
+  @override
+  Future<ByteData> load(String key) => rootBundle.load(key);
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async => json;
+}
 
 void main() {
   for (final size in [
@@ -23,6 +35,8 @@ void main() {
         ),
       );
       final entry = find.byKey(const Key('home-periodic-table'));
+      await Scrollable.ensureVisible(tester.element(entry), alignment: .5);
+      await tester.pumpAndSettle();
       expect(entry.hitTestable(), findsOneWidget);
       await tester.tap(entry);
       await tester.pumpAndSettle();
@@ -91,4 +105,52 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('home opens separate breed catalogues', (tester) async {
+    final json = await tester.runAsync(
+      () => rootBundle.loadString('assets/quizipedia/animals.json'),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(
+          simpleHome: true,
+          bundle: _AnimalsBundle(json!),
+          onOpenMap: () {},
+          onExit: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final (group, title, count) in [
+      ('cats', 'Породы кошек', 50),
+      ('dogs', 'Породы собак', 72),
+    ]) {
+      final card = find.byKey(Key('home-$group-atlas'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Найдено: $count'), findsOneWidget);
+      expect(find.textContaining('Не удалось'), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('editorial home gives access to the full topic catalogue', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    final directory = find.byKey(const Key('home-all-atlases'));
+    await tester.ensureVisible(directory);
+    await tester.tap(directory);
+    await tester.pumpAndSettle();
+    expect(find.text('All atlases and topics'), findsOneWidget);
+    expect(find.text('World history'), findsOneWidget);
+  });
 }
