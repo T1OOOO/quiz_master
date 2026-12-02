@@ -7,6 +7,7 @@ Meshes are grouped, reduced by vertex clustering and rounded to millimetres.
 import argparse
 import csv
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
@@ -113,9 +114,12 @@ def main():
         for id, group, names in PARTS:
             source_terms = names.split(';')
             if id == 'skeleton-lower-limbs':
-                source_terms.extend(name for name in terms if any(
-                    word in name for word in (' calcaneus', ' talus', ' metatarsal bone', ' cuboid bone', ' cuneiform bone', 'navicular bone of', 'phalanx of')
-                ) and ('phalanx of' not in name or name.endswith(' toe')))
+                foot = re.compile(
+                    r'(left|right) (calcaneus|talus|(first|second|third|fourth|fifth) metatarsal bone|cuboid bone|(medial|intermediate|lateral) cuneiform bone)'
+                    r'|navicular bone of (left|right) foot'
+                    r'|(proximal|middle|distal) phalanx of (left|right) (big|second|third|fourth|little) toe'
+                )
+                source_terms.extend(name for name in terms if foot.fullmatch(name))
             candidates = dict.fromkeys(key for name in source_terms for key in terms[name] if key in files)
             if not candidates:
                 raise ValueError(f'No source meshes for {id}: {names}')

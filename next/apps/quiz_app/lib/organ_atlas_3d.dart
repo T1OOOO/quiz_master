@@ -219,6 +219,8 @@ class _OrganAtlas3DState extends State<OrganAtlas3D> {
                             _mouseDrag = event.kind == PointerDeviceKind.mouse;
                             _movement = 0;
                           },
+                          onPointerUp: (_) => _mouseDrag = false,
+                          onPointerCancel: (_) => _mouseDrag = false,
                           onPointerMove: (event) {
                             _movement += event.delta.distance;
                             if (_mouseDrag &&
