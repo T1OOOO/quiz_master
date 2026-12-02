@@ -319,9 +319,31 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       return _training ? _quiz(atlas) : _browse(atlas);
     },
   );
-  Widget _shell(Widget child) => Scaffold(
-    appBar: AppBar(title: Text(_scopeTitle())),
+  Widget _shell(Widget child, {Widget? action}) => Scaffold(
+    appBar: AppBar(
+      leading: _training
+          ? BackButton(onPressed: () => setState(() => _training = false))
+          : null,
+      title: Text(
+        _training
+            ? _t('Anatomy practice', 'Тренировка по анатомии')
+            : _scopeTitle(),
+      ),
+    ),
     body: SafeArea(child: child),
+    bottomNavigationBar: action == null
+        ? null
+        : SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Center(
+              heightFactor: 1,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: SizedBox(width: double.infinity, child: action),
+              ),
+            ),
+          ),
   );
   Widget _browse(OrganAtlas atlas) {
     final shown = _visible(atlas);
@@ -368,16 +390,6 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             bundle: widget.bundle,
             entityIds: shown.map((item) => item.id).toSet(),
           ),
-          IconButton(
-            tooltip: _t('Anatomy questions', switch (widget.initialScope) {
-              OrganAtlasScope.bones => 'Вопросы о костях',
-              OrganAtlasScope.brain => 'Вопросы о мозге',
-              OrganAtlasScope.systems => 'Вопросы о системах организма',
-              _ => 'Вопросы об органах',
-            }),
-            onPressed: () => _start(atlas, shown),
-            icon: const Icon(Icons.quiz_outlined),
-          ),
         ],
       ),
       body: SafeArea(
@@ -387,6 +399,38 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (widget.initialScope == OrganAtlasScope.all)
+                    for (final (scope, en, ru) in [
+                      (OrganAtlasScope.bones, 'Bones', 'Кости'),
+                      (OrganAtlasScope.brain, 'Brain', 'Мозг'),
+                      (OrganAtlasScope.systems, 'Body systems', 'Системы'),
+                    ])
+                      ActionChip(
+                        label: Text(_t(en, ru)),
+                        onPressed: () => _openScope(scope),
+                      ),
+                  Tooltip(
+                    message: _t('Anatomy questions', switch (widget
+                        .initialScope) {
+                      OrganAtlasScope.bones => 'Вопросы о костях',
+                      OrganAtlasScope.brain => 'Вопросы о мозге',
+                      OrganAtlasScope.systems => 'Вопросы о системах организма',
+                      _ => 'Вопросы об органах',
+                    }),
+                    child: FilledButton.tonalIcon(
+                      onPressed: () => _start(atlas, shown),
+                      icon: const Icon(Icons.quiz_outlined, size: 19),
+                      label: Text(_t('Practice', 'Тренировка')),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               if (widget.initialScope == OrganAtlasScope.all ||
                   widget.initialScope == OrganAtlasScope.organs) ...[
                 Wrap(
@@ -860,150 +904,157 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
     final correct = atlas.organ(question.correctId);
     return _shell(
       SingleChildScrollView(
+        key: ValueKey((question.id, _checked)),
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              _t(
-                'Local unranked practice · ${_index + 1}/${_round.length}',
-                'Локальная тренировка без рейтинга · ${_index + 1}/${_round.length}',
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              _v(question.stemEn, question.stemRu),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            for (final item in options) ...[
-              Builder(
-                builder: (context) {
-                  final correctOption =
-                      _checked && item.id == question.correctId;
-                  final wrongSelection =
-                      _checked && item.id == _answer && !correctOption;
-                  final scheme = Theme.of(context).colorScheme;
-                  final icon = correctOption
-                      ? Icons.check_circle_outline
-                      : wrongSelection
-                      ? Icons.cancel_outlined
-                      : null;
-                  final status = correctOption
-                      ? _t('Correct', 'Верный ответ')
-                      : wrongSelection
-                      ? _t('Your answer', 'Ваш ответ')
-                      : null;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Semantics(
-                      label: status == null
-                          ? _name(item)
-                          : '$status: ${_name(item)}',
-                      child: OutlinedButton(
-                        key: Key('organ-option-${item.id}'),
-                        onPressed: _checked
-                            ? null
-                            : () => setState(() => _answer = item.id),
-                        style: OutlinedButton.styleFrom(
-                          disabledForegroundColor: wrongSelection
-                              ? scheme.onErrorContainer
-                              : correctOption
-                              ? scheme.onPrimaryContainer
-                              : scheme.onSurface,
-                          disabledBackgroundColor: wrongSelection
-                              ? scheme.errorContainer
-                              : correctOption
-                              ? scheme.primaryContainer
-                              : null,
-                          minimumSize: const Size(44, 48),
-                          backgroundColor: _answer == item.id && !_checked
-                              ? scheme.secondaryContainer
-                              : null,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  _t(
+                    'Question ${_index + 1} of ${_round.length}',
+                    'Вопрос ${_index + 1} из ${_round.length}',
+                  ),
+                ),
+                const SizedBox(height: 6),
+                LinearProgressIndicator(
+                  value: (_index + (_checked ? 1 : 0)) / _round.length,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  _v(question.stemEn, question.stemRu),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                for (final item in options) ...[
+                  Builder(
+                    builder: (context) {
+                      final correctOption =
+                          _checked && item.id == question.correctId;
+                      final wrongSelection =
+                          _checked && item.id == _answer && !correctOption;
+                      final scheme = Theme.of(context).colorScheme;
+                      final icon = correctOption
+                          ? Icons.check_circle_outline
+                          : wrongSelection
+                          ? Icons.cancel_outlined
+                          : null;
+                      final status = correctOption
+                          ? _t('Correct', 'Верный ответ')
+                          : wrongSelection
+                          ? _t('Your answer', 'Ваш ответ')
+                          : null;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Semantics(
+                          label: status == null
+                              ? _name(item)
+                              : '$status: ${_name(item)}',
+                          child: OutlinedButton(
+                            key: Key('organ-option-${item.id}'),
+                            onPressed: _checked
+                                ? null
+                                : () => setState(() => _answer = item.id),
+                            style: OutlinedButton.styleFrom(
+                              disabledForegroundColor: wrongSelection
+                                  ? scheme.onErrorContainer
+                                  : correctOption
+                                  ? scheme.onPrimaryContainer
+                                  : scheme.onSurface,
+                              disabledBackgroundColor: wrongSelection
+                                  ? scheme.errorContainer
+                                  : correctOption
+                                  ? scheme.primaryContainer
+                                  : null,
+                              minimumSize: const Size(44, 48),
+                              backgroundColor: _answer == item.id && !_checked
+                                  ? scheme.secondaryContainer
+                                  : null,
+                            ),
+                            child: Row(
+                              children: [
+                                if (icon != null) ...[
+                                  Icon(icon),
+                                  const SizedBox(width: 8),
+                                ],
+                                Expanded(child: Text(_name(item))),
+                                if (status != null) Text(status),
+                              ],
+                            ),
+                          ),
                         ),
-                        child: Row(
-                          children: [
-                            if (icon != null) ...[
-                              Icon(icon),
-                              const SizedBox(width: 8),
-                            ],
-                            Expanded(child: Text(_name(item))),
-                            if (status != null) Text(status),
-                          ],
-                        ),
+                      );
+                    },
+                  ),
+                ],
+                if (_checked) ...[
+                  _answerSummary(
+                    key: const Key('organ-feedback-your'),
+                    icon: _answer == question.correctId
+                        ? Icons.check_circle_outline
+                        : Icons.cancel_outlined,
+                    label: _t('Your answer', 'Ваш ответ'),
+                    value: _name(atlas.organ(_answer!)),
+                    color: _answer == question.correctId
+                        ? Theme.of(context).colorScheme.primaryContainer
+                        : Theme.of(context).colorScheme.errorContainer,
+                  ),
+                  if (_answer != question.correctId)
+                    _answerSummary(
+                      key: const Key('organ-feedback-correct'),
+                      icon: Icons.check_circle_outline,
+                      label: _t('Correct answer', 'Правильный ответ'),
+                      value: _name(correct),
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                    ),
+                  Text(
+                    _answer == question.correctId
+                        ? _t('Correct.', 'Верно.')
+                        : _t('Not quite.', 'Не совсем.'),
+                  ),
+                  Text(_v(question.explanationEn, question.explanationRu)),
+                  ExpansionTile(
+                    key: const Key('organ-option-explanations'),
+                    title: Text(
+                      _t(
+                        'Explanations for the options',
+                        'Пояснения к вариантам',
                       ),
                     ),
-                  );
-                },
-              ),
-            ],
-            if (!_checked)
-              FilledButton(
-                key: const Key('organ-check'),
-                onPressed: _answer == null ? null : _check,
-                child: Text(_t('Check', 'Проверить')),
-              ),
-            if (_checked) ...[
-              _answerSummary(
-                key: const Key('organ-feedback-your'),
-                icon: _answer == question.correctId
-                    ? Icons.check_circle_outline
-                    : Icons.cancel_outlined,
-                label: _t('Your answer', 'Ваш ответ'),
-                value: _name(atlas.organ(_answer!)),
-                color: _answer == question.correctId
-                    ? Theme.of(context).colorScheme.primaryContainer
-                    : Theme.of(context).colorScheme.errorContainer,
-              ),
-              if (_answer != question.correctId)
-                _answerSummary(
-                  key: const Key('organ-feedback-correct'),
-                  icon: Icons.check_circle_outline,
-                  label: _t('Correct answer', 'Правильный ответ'),
-                  value: _name(correct),
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                ),
-              FilledButton(
-                key: const Key('organ-next'),
-                onPressed: _next,
-                child: Text(_t('Next', 'Далее')),
-              ),
-              Text(
-                _answer == question.correctId
-                    ? _t('Correct.', 'Верно.')
-                    : _t('Not quite.', 'Не совсем.'),
-              ),
-              Text(_v(question.explanationEn, question.explanationRu)),
-              ExpansionTile(
-                key: const Key('organ-option-explanations'),
-                title: Text(
-                  _t('Explanations for the options', 'Пояснения к вариантам'),
-                ),
-                children: [
-                  for (final item in options)
-                    if (_choiceExplanation(item).isNotEmpty)
-                      ExpansionTile(
-                        key: Key('organ-option-explanation-${item.id}'),
-                        title: Text(
-                          _t('About ${_name(item)}', 'О ${_name(item)}'),
-                        ),
-                        childrenPadding: const EdgeInsets.fromLTRB(
-                          16,
-                          0,
-                          16,
-                          12,
-                        ),
-                        children: [Text(_choiceExplanation(item))],
-                      ),
+                    children: [
+                      for (final item in options)
+                        if (_choiceExplanation(item).isNotEmpty)
+                          ExpansionTile(
+                            key: Key('organ-option-explanation-${item.id}'),
+                            title: Text(
+                              _t('About ${_name(item)}', 'О ${_name(item)}'),
+                            ),
+                            childrenPadding: const EdgeInsets.fromLTRB(
+                              16,
+                              0,
+                              16,
+                              12,
+                            ),
+                            children: [Text(_choiceExplanation(item))],
+                          ),
+                    ],
+                  ),
+                  for (final source in question.sourceIds)
+                    Text(
+                      '${_t('Source', 'Источник')}: ${learningSourceTitle(atlas.source(source).title, russian: _ru)}',
+                    ),
                 ],
-              ),
-              for (final source in question.sourceIds)
-                Text(
-                  '${_t('Source', 'Источник')}: ${learningSourceTitle(atlas.source(source).title, russian: _ru)}',
-                ),
-            ],
-          ],
+              ],
+            ),
+          ),
         ),
+      ),
+      action: FilledButton(
+        key: Key(_checked ? 'organ-next' : 'organ-check'),
+        onPressed: _checked ? _next : (_answer == null ? null : _check),
+        child: Text(_checked ? _t('Next', 'Далее') : _t('Check', 'Проверить')),
       ),
     );
   }
@@ -1549,6 +1600,35 @@ class _Detail extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
+          const SizedBox(height: 8),
+          Text(
+            v(item.functionEn, item.functionRu),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 12),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    v('Facts', 'Интересные факты'),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  for (final fact in item.facts)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(v(fact.textEn, fact.textRu)),
+                    ),
+                ],
+              ),
+            ),
+          ),
           AtlasMedia(scope: 'organs', entityId: item.id, hideWhenMissing: true),
           if (item.nameLa != null)
             ExpansionTile(
@@ -1572,17 +1652,9 @@ class _Detail extends StatelessWidget {
           Text(
             '${v('Position', 'Положение')}: ${v(item.positionEn, item.positionRu)}',
           ),
-          Text(
-            '${v('Function', 'Функция')}: ${v(item.functionEn, item.functionRu)}',
-          ),
           if (item.secretionsEn.isNotEmpty)
             Text(
               '${v('Secretions', 'Секреции')}: ${(russian ? item.secretionsRu : item.secretionsEn).join(', ')}',
-            ),
-          for (final fact in item.facts)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text('• ${v(fact.textEn, fact.textRu)}'),
             ),
           if (v(item.noteEn, item.noteRu).isNotEmpty)
             Text('${v('Note', 'Примечание')}: ${v(item.noteEn, item.noteRu)}'),

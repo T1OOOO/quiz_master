@@ -8,6 +8,28 @@ void main() {
     const Size(844, 390),
     const Size(1280, 800),
   ]) {
+    testWidgets('compact home opens the periodic table at $size', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: QuizipediaPage(
+            simpleHome: true,
+            onOpenMap: () {},
+            onExit: () {},
+          ),
+        ),
+      );
+      final entry = find.byKey(const Key('home-periodic-table'));
+      expect(entry.hitTestable(), findsOneWidget);
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('periodic-grid')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('home prioritizes atlas, quizzes and topics at $size', (
       tester,
     ) async {

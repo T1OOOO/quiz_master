@@ -240,6 +240,16 @@ void main() {
       expect(find.byKey(const Key('element-tile-1')), findsNothing);
     });
 
+    testWidgets('landscape opens a sourced fact about gallium', (tester) async {
+      await pumpTable(tester, size: const Size(740, 340));
+      await tester.enterText(find.byKey(const Key('periodic-search')), '31');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('match-31')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('29.8 °C'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('Russian labels appear on the cells and in the panel', (
       tester,
     ) async {

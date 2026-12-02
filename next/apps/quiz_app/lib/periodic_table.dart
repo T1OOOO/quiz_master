@@ -373,40 +373,25 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                   ),
           ),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            SegmentedButton<PeriodicView>(
-              showSelectedIcon: false,
-              style: const ButtonStyle(
-                visualDensity: VisualDensity.compact,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SegmentedButton<PeriodicView>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: PeriodicView.table,
+                label: Text(_t(context, 'Table', 'Таблица')),
+                tooltip: _t(context, 'Table', 'Таблица'),
               ),
-              segments: [
-                ButtonSegment(
-                  value: PeriodicView.table,
-                  icon: const Icon(Icons.grid_view_outlined),
-                  tooltip: _t(context, 'Table', 'Таблица'),
-                ),
-                ButtonSegment(
-                  value: PeriodicView.list,
-                  icon: const Icon(Icons.view_list_outlined),
-                  tooltip: _t(context, 'List', 'Список'),
-                ),
-              ],
-              selected: {_view},
-              onSelectionChanged: (s) => setState(() => _view = s.first),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                _view == PeriodicView.table
-                    ? _t(context, 'Table', 'Таблица')
-                    : _t(context, 'List of elements', 'Список элементов'),
-                style: Theme.of(context).textTheme.labelLarge,
-                overflow: TextOverflow.ellipsis,
+              ButtonSegment(
+                value: PeriodicView.list,
+                label: Text(_t(context, 'List', 'Список')),
+                tooltip: _t(context, 'List', 'Список'),
               ),
-            ),
-          ],
+            ],
+            selected: {_view},
+            onSelectionChanged: (s) => setState(() => _view = s.first),
+          ),
         ),
       ],
     );
@@ -1227,6 +1212,29 @@ class _SymbolTile extends StatelessWidget {
 }
 
 /// Element details for the side panel and the bottom sheet.
+const _elementFacts = {
+  'He': (
+    'Astronomers identified helium in sunlight before it was found on Earth.',
+    'Гелий впервые заметили в спектре Солнца, ещё до того, как нашли на Земле.',
+    'helium',
+  ),
+  'Ga': (
+    'Gallium melts at about 29.8 °C, below normal body temperature.',
+    'Галлий плавится примерно при 29,8 °C. Это ниже температуры человеческого тела.',
+    'gallium',
+  ),
+  'W': (
+    'Tungsten melts at about 3,414 °C. It was used for incandescent bulb filaments.',
+    'Вольфрам плавится примерно при 3414 °C. Из него делали нити накала ламп.',
+    'tungsten',
+  ),
+  'Ne': (
+    'Pure neon glows reddish orange in an electric discharge tube.',
+    'Чистый неон светится красно-оранжевым цветом в газоразрядной трубке.',
+    'neon',
+  ),
+};
+
 class _ElementDetails extends StatelessWidget {
   const _ElementDetails({
     required this.element,
@@ -1262,6 +1270,7 @@ class _ElementDetails extends StatelessWidget {
       MatterState.gas => t('gas', 'газ'),
       MatterState.unknown => t('unknown', 'неизвестно'),
     };
+    final story = _elementFacts[e.symbol];
     final predicted = t(' (predicted)', ' (предсказание)');
     final facts = <(String, String, String?)>[
       (
@@ -1391,6 +1400,38 @@ class _ElementDetails extends StatelessWidget {
           ],
         ),
         const Divider(height: 24),
+        if (story != null)
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: theme.colorScheme.secondaryContainer,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t(story.$1, story.$2), style: theme.textTheme.bodyLarge),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.https(
+                      'periodic-table.rsc.org',
+                      '/element/${e.number}/${story.$3}',
+                    ),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(
+                    t(
+                      'Royal Society of Chemistry',
+                      'Королевское химическое общество',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         for (final (label, value, note) in facts)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),

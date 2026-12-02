@@ -512,6 +512,13 @@
           "source_ids": [
             "openstax-respiratory"
           ]
+        },
+        {
+          "text_ru": "На левом лёгком есть выемка, которая оставляет место для сердца.",
+          "text_en": "A notch in the left lung makes room for the heart.",
+          "source_ids": [
+            "openstax-respiratory"
+          ]
         }
       ],
       "note_ru": "",
@@ -937,6 +944,13 @@
         {
           "text_ru": "Моча проходит из почек по мочеточникам к мочевому пузырю.",
           "text_en": "Urine travels from kidneys through ureters to the bladder.",
+          "source_ids": [
+            "niddk-kidneys"
+          ]
+        },
+        {
+          "text_ru": "Большая часть воды, прошедшей через почечный фильтр, возвращается в кровь через почечные канальцы.",
+          "text_en": "Most of the water that passes through the kidney filters is returned to the blood by the tubules.",
           "source_ids": [
             "niddk-kidneys"
           ]

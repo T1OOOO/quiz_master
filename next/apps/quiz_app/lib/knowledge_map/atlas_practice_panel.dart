@@ -60,9 +60,70 @@ class AtlasPracticePanel extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  tr('Map practice', 'Тренировка на карте'),
-                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                PopupMenuButton<int>(
+                  tooltip: tr('Practice mode', 'Режим тренировки'),
+                  enabled: !busy,
+                  position: PopupMenuPosition.under,
+                  initialValue: mode,
+                  onSelected: onModeChanged,
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      enabled: false,
+                      height: 34,
+                      child: Text(tr('Find on the map', 'Показать на карте')),
+                    ),
+                    for (final index in [0, 1])
+                      CheckedPopupMenuItem(
+                        value: index,
+                        checked: index == mode,
+                        child: Text(modes[index]),
+                      ),
+                    const PopupMenuDivider(),
+                    PopupMenuItem(
+                      enabled: false,
+                      height: 34,
+                      child: Text(
+                        tr('Identify the outline', 'Узнать по контуру'),
+                      ),
+                    ),
+                    for (final index in [2, 3])
+                      CheckedPopupMenuItem(
+                        value: index,
+                        checked: index == mode,
+                        child: Text(modes[index]),
+                      ),
+                  ],
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            mode < 2
+                                ? Icons.touch_app_outlined
+                                : Icons.quiz_outlined,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              modes[mode],
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Icon(Icons.expand_more, size: 18),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
               IconButton(
@@ -77,65 +138,6 @@ class AtlasPracticePanel extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  PopupMenuButton<int>(
-                    tooltip: tr('Practice mode', 'Режим тренировки'),
-                    enabled: !busy,
-                    position: PopupMenuPosition.under,
-                    initialValue: mode,
-                    onSelected: onModeChanged,
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        enabled: false,
-                        height: 34,
-                        child: Text(tr('Find on the map', 'Показать на карте')),
-                      ),
-                      for (final index in [0, 1])
-                        CheckedPopupMenuItem(
-                          value: index,
-                          checked: index == mode,
-                          child: Text(modes[index]),
-                        ),
-                      const PopupMenuDivider(),
-                      PopupMenuItem(
-                        enabled: false,
-                        height: 34,
-                        child: Text(
-                          tr('Identify the outline', 'Узнать по контуру'),
-                        ),
-                      ),
-                      for (final index in [2, 3])
-                        CheckedPopupMenuItem(
-                          value: index,
-                          checked: index == mode,
-                          child: Text(modes[index]),
-                        ),
-                    ],
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              mode < 2
-                                  ? Icons.touch_app_outlined
-                                  : Icons.quiz_outlined,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(child: Text(modes[mode])),
-                            const Icon(Icons.expand_more, size: 18),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 8),
                   if (subject == null)
                     Text(
@@ -178,8 +180,16 @@ class AtlasPracticePanel extends StatelessWidget {
                           height: 34,
                         ),
                       ),
-                    if (mode >= 2) _choices(context, colors, solved),
-                    if (mode < 2)
+                    if (mode >= 2 && !solved) _choices(context, colors),
+                    if (solved && mode != 0)
+                      Text(name(subject), style: text.titleMedium),
+                    if (subject.capital case final capital?
+                        when solved && capital.isNotEmpty)
+                      Text(
+                        '${tr('Capital', 'Столица')}: $capital',
+                        style: text.bodySmall,
+                      ),
+                    if (mode < 2 && !solved)
                       Wrap(
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
@@ -266,7 +276,7 @@ class AtlasPracticePanel extends StatelessWidget {
     );
   }
 
-  Widget _choices(BuildContext context, ColorScheme colors, bool solved) {
+  Widget _choices(BuildContext context, ColorScheme colors) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 6.0;
@@ -285,7 +295,7 @@ class AtlasPracticePanel extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: OutlinedButton(
-                  onPressed: solved || busy ? null : () => onAnswer(country.id),
+                  onPressed: busy ? null : () => onAnswer(country.id),
                   style: OutlinedButton.styleFrom(
                     alignment: mode == 3
                         ? Alignment.center
@@ -297,12 +307,6 @@ class AtlasPracticePanel extends StatelessWidget {
                     ),
                     backgroundColor: country.id == answer
                         ? colors.errorContainer
-                        : null,
-                    disabledBackgroundColor: solved && country.id == answer
-                        ? colors.primaryContainer
-                        : null,
-                    disabledForegroundColor: solved && country.id == answer
-                        ? colors.onPrimaryContainer
                         : null,
                   ),
                   child: mode == 3

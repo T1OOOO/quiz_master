@@ -514,8 +514,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       practiceAnswer != null && practiceAnswer == practiceTarget;
   int practiceRound = 0, practiceCorrect = 0;
   int practiceHintLevel = 0;
-  final GlobalKey practicePanelKey = GlobalKey();
-  double practicePanelExtent = 0;
   bool get ru => Localizations.localeOf(context).languageCode == 'ru';
   String tr(String en, String russian) => ru ? russian : en;
 
@@ -2316,7 +2314,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       practiceTarget = practiceAnswer = null;
       practiceRound = practiceCorrect = 0;
       practiceHintLevel = 0;
-      practicePanelExtent = 0;
       practiceBusy = true;
       state?.select(null);
       selectedFeature = null;
@@ -4565,7 +4562,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Widget _androidOffer(AndroidInstallRelease release) {
     return PointerInterceptor(
       child: Material(
-        color: const Color(0xfffcf7ed),
+        color: const Color(0xfff8fbf6),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: const BorderSide(color: Color(0xffdfd1bd)),
@@ -4698,7 +4695,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-bottom-tools'),
-        color: const Color(0xfffcf7ed),
+        color: const Color(0xfff8fbf6),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: const BorderSide(color: Color(0xffdfd1bd)),
@@ -4841,7 +4838,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-country-preview'),
-        color: const Color(0xfffcf7ed),
+        color: const Color(0xfff8fbf6),
         elevation: 2,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
@@ -5195,26 +5192,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 panelHeight + _aboveAtlasToolbar,
                 viewport.height - 120,
               );
-              if (practice && !practiceOnSide) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (!mounted || !practice) return;
-                  final box = practicePanelKey.currentContext
-                      ?.findRenderObject();
-                  if (box is RenderBox && box.hasSize) {
-                    final height = box.size.height + 12;
-                    if ((practicePanelExtent - height).abs() > 1) {
-                      setState(() => practicePanelExtent = height);
-                    }
-                  }
-                });
-              }
+              final practiceHeight = math.min(
+                viewport.height * .48,
+                MediaQuery.textScalerOf(context)
+                    .scale(practiceMode < 2 ? 194 : 228),
+              );
               final mapBottom = practice && !practiceOnSide
-                  ? math.min(
-                      viewport.height,
-                      practicePanelExtent > 0
-                          ? practicePanelExtent
-                          : viewport.height * 0.48 + 12,
-                    )
+                  ? practiceHeight + 12
                   : panelHeight;
               final currentMapViewport = Size(
                 viewport.width - panelWidth,
@@ -5725,10 +5709,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       top: practiceOnSide ? 12 : null,
                       bottom: 12,
                       width: practiceOnSide ? panelWidth - 12 : null,
+                      height: practiceOnSide ? null : practiceHeight,
                       child: PointerInterceptor(
                         child: Material(
-                          key: practicePanelKey,
-                          color: const Color(0xfffcf7ed),
+                          color: const Color(0xfff8fbf6),
                           elevation: 3,
                           borderRadius: BorderRadius.circular(16),
                           clipBehavior: Clip.antiAlias,
@@ -5736,7 +5720,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             constraints: BoxConstraints(
                               maxHeight: practiceOnSide
                                   ? viewport.height - 24
-                                  : viewport.height * 0.48,
+                                  : practiceHeight,
                             ),
                             child: AtlasPracticePanel(
                               key: const ValueKey('atlas-practice-panel'),

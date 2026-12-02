@@ -31,6 +31,7 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'body_atlas.dart';
 import 'periodic_table.dart';
+import 'knowledge_map/android_install.dart';
 
 export 'world_map.dart';
 
@@ -535,6 +536,82 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         required VoidCallback onTap,
         String? label,
       }) {
+        if (widget.simpleHome) {
+          final cover = key == const Key('world-atlas-preview');
+          final artwork = Image.asset(
+            image,
+            height: cover ? 90 : 92,
+            width: cover ? null : math.min(width * .36, 145),
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+          );
+          final text = Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        detail,
+                        style: const TextStyle(
+                          color: Color(0xffe4e8df),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 18,
+                ),
+              ],
+            ),
+          );
+          return SizedBox(
+            key: key,
+            width: width,
+            child: Material(
+              color: surface,
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
+              child: Semantics(
+                button: true,
+                label: label ?? title,
+                hint: detail,
+                onTap: onTap,
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: onTap,
+                  child: cover
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [artwork, text],
+                        )
+                      : Row(
+                          children: [
+                            artwork,
+                            Expanded(child: text),
+                          ],
+                        ),
+                ),
+              ),
+            ),
+          );
+        }
         return SizedBox(
           key: key,
           width: width,
@@ -1191,6 +1268,33 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ],
         ),
         actions: [
+          if (widget.simpleHome && AndroidInstallRelease.canDownloadFromBrowser)
+            TextButton.icon(
+              key: const Key('home-light-download'),
+              icon: const Icon(Icons.download_rounded, size: 20),
+              label: Text(_t(context, 'Get Light', 'Скачать Light')),
+              onPressed: () async {
+                final release = await AndroidInstallRelease.check(
+                  anyBrowser: true,
+                );
+                if (!context.mounted) return;
+                if (release != null) {
+                  release.download();
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        _t(
+                          context,
+                          'Light download is temporarily unavailable',
+                          'Скачивание Light временно недоступно',
+                        ),
+                      ),
+                    ),
+                  );
+                }
+              },
+            ),
           if (!widget.simpleHome)
             IconButton(
               tooltip: _t(context, 'Credits', 'Источники'),
@@ -1215,6 +1319,22 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ),
           children: [
             _homeCategories(context, topics),
+            if (widget.simpleHome)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('home-periodic-table'),
+                  icon: const Icon(Icons.science_outlined),
+                  label: Text(
+                    _t(context, 'Periodic table', 'Таблица Менделеева'),
+                  ),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PeriodicTablePage(),
+                    ),
+                  ),
+                ),
+              ),
             if (!widget.simpleHome) ...[
               const SizedBox(height: 12),
               Align(

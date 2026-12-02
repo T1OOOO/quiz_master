@@ -57,9 +57,19 @@ class AndroidInstallRelease {
     );
   }
 
-  static Future<AndroidInstallRelease?> check() async {
+  static bool get canDownloadFromBrowser {
+    final agent = browserUserAgent.toLowerCase();
+    return agent.isNotEmpty &&
+        !agent.contains('; wv') &&
+        !agent.contains('quizipediaandroidshell');
+  }
+
+  static Future<AndroidInstallRelease?> check({bool anyBrowser = false}) async {
     final origin = Uri.base;
-    if (!isAndroidInstallBrowser(browserUserAgent) || !_canLoad(origin)) {
+    if (!(anyBrowser
+            ? canDownloadFromBrowser
+            : isAndroidInstallBrowser(browserUserAgent)) ||
+        !_canLoad(origin)) {
       return null;
     }
     final client = Dio(
