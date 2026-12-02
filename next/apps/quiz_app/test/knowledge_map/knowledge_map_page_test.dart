@@ -1089,12 +1089,19 @@ void main() {
       tester.getRect(find.byKey(const ValueKey('practice-map'))).bottom,
       lessThanOrEqualTo(tester.getRect(find.byTooltip('Practice mode')).top),
     );
+    final initialMap = tester.getRect(
+      find.byKey(const ValueKey('practice-map')),
+    );
     expect(find.text('Find the country on the map'), findsOneWidget);
     for (var i = 1; i <= 5; i++) {
       await tester.tap(find.byTooltip('Hint $i'));
       await tester.pumpAndSettle();
     }
     expect(find.text('Region highlighted'), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const ValueKey('practice-map'))),
+      initialMap,
+    );
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     expect(find.text('Region highlighted'), findsNothing);
@@ -1104,6 +1111,10 @@ void main() {
     select('FR');
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const ValueKey('practice-map'))),
+      initialMap,
+    );
     await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
     await tester.tap(

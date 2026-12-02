@@ -189,47 +189,34 @@ class AtlasPracticePanel extends StatelessWidget {
                         '${tr('Capital', 'Столица')}: $capital',
                         style: text.bodySmall,
                       ),
-                    if (mode < 2 && !solved)
-                      Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          for (var i = 0; i < 5; i++)
-                            IconButton(
-                              tooltip: "${tr('Hint', 'Подсказка')} ${i + 1}",
-                              onPressed: canUseHint && i == hintLevel
-                                  ? onHint
-                                  : null,
-                              color: Colors.amber.shade900,
-                              icon: Icon(
-                                i < hintLevel
-                                    ? Icons.lightbulb
-                                    : Icons.lightbulb_outline,
-                                size: 20,
-                                color: i < hintLevel
-                                    ? Colors.amber.shade800
-                                    : null,
-                              ),
-                            ),
-                          if (hintLevel > 0)
-                            Text(
-                              hintLevel < 5
-                                  ? tr(
-                                      'Search area highlighted',
-                                      'Область поиска подсвечена',
-                                    )
-                                  : tr(
-                                      'Region highlighted',
-                                      'Регион подсвечен',
-                                    ),
-                              style: text.bodySmall,
-                            ),
-                        ],
-                      ),
                   ],
                 ],
               ),
             ),
           ),
+          if (subject != null && mode < 2 && !solved)
+            Row(
+              children: [
+                for (var i = 0; i < 5; i++)
+                  Expanded(
+                    child: IconButton(
+                      tooltip: "${tr('Hint', 'Подсказка')} ${i + 1}",
+                      onPressed: canUseHint && i == hintLevel ? onHint : null,
+                      color: Colors.amber.shade900,
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                        padding: EdgeInsets.zero,
+                      ),
+                      icon: Icon(
+                        i < hintLevel
+                            ? Icons.lightbulb
+                            : Icons.lightbulb_outline,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           if (subject != null)
             Row(
               children: [
@@ -238,7 +225,16 @@ class AtlasPracticePanel extends StatelessWidget {
                     liveRegion: true,
                     child: answer == null
                         ? Text(
-                            tr('Question $round', 'Вопрос $round'),
+                            hintLevel == 5
+                                ? tr('Region highlighted', 'Регион подсвечен')
+                                : hintLevel > 0
+                                ? tr(
+                                    'Search area highlighted',
+                                    'Область поиска подсвечена',
+                                  )
+                                : tr('Question $round', 'Вопрос $round'),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: text.bodySmall,
                           )
                         : Text(
