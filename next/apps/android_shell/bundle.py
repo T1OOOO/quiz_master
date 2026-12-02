@@ -170,16 +170,18 @@ def seed(destination: Path, channel: Path, manifest: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("web", "maplibre", "channel", "seed"):
+    for option in ("web", "maplibre", "channel"):
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--seed", type=Path)
     parser.add_argument("--build-id", required=True)
     parser.add_argument("--generation", type=int, required=True)
     args = parser.parse_args()
-    if args.seed.exists():
+    if args.seed and args.seed.exists():
         parser.error("Choose a new output location for --seed")
     manifest = publish(args.channel, args.build_id, args.generation, web_files(args.web, args.maplibre))
-    seed(args.seed, args.channel, manifest)
-    print(f"{args.build_id}: {len(manifest['files'])} files, startup bundle in {args.seed}")
+    if args.seed:
+        seed(args.seed, args.channel, manifest)
+    print(f"{args.build_id}: {len(manifest['files'])} files")
 
 
 if __name__ == "__main__":

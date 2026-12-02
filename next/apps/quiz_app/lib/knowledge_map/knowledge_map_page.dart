@@ -477,7 +477,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Map<String, (double, double)> _countryCenters = const {};
   String appliedThematic = 'none';
   Map<String, (double, double)> labelOverrides = {};
-  GeoViewport? _labelLayoutViewport;
   bool browserOpen = false;
   bool placesOpen = false;
   AndroidInstallRelease? androidRelease;
@@ -603,7 +602,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     visibleRequest++;
     visible = [];
     labelOverrides = {};
-    _labelLayoutViewport = null;
     globeMode = false;
     beforeGlobe = null;
     visibleOpen = false;
@@ -3411,22 +3409,20 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final width = viewport.east >= viewport.west
           ? viewport.east - viewport.west
           : viewport.east + 360 - viewport.west;
-      final horizontalInset = width * math.min(0.3, 56 / size.width);
-      final verticalInset =
-          (viewport.north - viewport.south) * math.min(0.3, 32 / size.height);
-      final checkpoint = _labelLayoutViewport;
-      final recenter =
-          checkpoint != null && viewport.changedSubstantiallySince(checkpoint);
-      void commitLayoutViewport() {
-        if (globeMode) {
-          _labelLayoutViewport = null;
-        } else if (checkpoint == null || recenter) {
-          _labelLayoutViewport = viewport;
-        }
+      GeoViewport insetViewport(double horizontal, double vertical) {
+        final x = width * math.min(0.3, horizontal / size.width);
+        final y =
+            (viewport.north - viewport.south) *
+            math.min(0.3, vertical / size.height);
+        return GeoViewport(
+          west: viewport.west + x,
+          east: viewport.west + width - x,
+          south: viewport.south + y,
+          north: viewport.north - y,
+        );
       }
 
       final selectedId = currentState.selectedId;
-      final selectedCenter = _countryCenters[selectedId];
       final anchors = globeMode
           ? <String, (double, double)>{}
           : visibleCountryLabelAnchors(
@@ -3436,28 +3432,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               fullOutlines: (c.cameraPosition?.zoom ?? 0) < 4
                   ? _overviewOutlines
                   : countries!['features'] as List,
-              previous: {
-                ..._countryCenters,
-                ...labelOverrides,
-                ?selectedId: ?selectedCenter,
-              },
+              previous: {..._countryCenters, ...labelOverrides},
               preferred: _regionalLabelAnchors,
-              recenter: recenter,
               selectedId: selectedId,
-              safeViewport: GeoViewport(
-                west: viewport.west + horizontalInset,
-                east: viewport.west + width - horizontalInset,
-                south: viewport.south + verticalInset,
-                north: viewport.north - verticalInset,
-              ),
+              safeViewport: insetViewport(56, 32),
+              retainViewport: insetViewport(28, 18),
             );
       anchors.removeWhere((id, point) => point == _countryCenters[id]);
       // Updating GeoJSON schedules another idle callback. Leave stable labels
       // in place so MapLibre can finish its collision and fade pass.
-      if (mapEquals(anchors, labelOverrides)) {
-        commitLayoutViewport();
-        return;
-      }
+      if (mapEquals(anchors, labelOverrides)) return;
       thematicCommands = thematicCommands.catchError((Object _) {}).then((
         _,
       ) async {
@@ -3485,7 +3469,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         if (current()) {
           appliedCountryLabels = labels;
           labelOverrides = anchors;
-          commitLayoutViewport();
         }
       });
       await thematicCommands;

@@ -15,8 +15,10 @@ our own job and use the vendor's official headless CLI for the same finite task.
 
 ## Quizipedia production releases
 
-Publish verified user-facing changes to production. Ship the Web build and
-Android updates together using the [production release workflow](next/infra/production/README.md).
+Publish verified user-facing changes to production. Ship Web and Light resources
+together via the [production release workflow](next/infra/production/README.md).
+Publish a Light APK when the Android shell changes. Publish the Native Android
+app separately when its installed code or device integrations change.
 
 This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
 

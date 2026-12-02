@@ -1,10 +1,13 @@
 # Quizipedia production releases
 
-Run the Web and Android release together for each verified version. From the
-isolated release checkout, build the Flutter output with
-`--dart-define=QM_BUILD_ID=quiz-<first 12 hex digits of the commit>`. Set up JDK 21
-and Android SDK 36 on the publishing host. Keep the previous exact production
-Web output available as the base for the next release.
+- **Web** is the site and its installable browser app.
+- **Light** is the Android shell (`org.kotopedia.quiz.shell`). It downloads Web
+  resources from the versioned bundle channel.
+- **Native** is the separate Flutter Android app in `next/apps/quiz_app/android`.
+
+Ship Web and Light resources together. From the isolated release checkout,
+build Flutter with `--dart-define=QM_BUILD_ID=quiz-<first 12 hex digits of the commit>`.
+Keep the exact previous production Web output as the base for the next release.
 
 From the working checkout, run `publish_frontend.ps1` with:
 
@@ -15,15 +18,17 @@ From the working checkout, run `publish_frontend.ps1` with:
 - `-Output` for a new directory to retain the release and its verification logs
 - `-SshKey` for the Quizipedia production host
 
-The command signs the APK with the Quizipedia release certificate, checks the
-existing certificate for upgrades, builds the image, rehearses on a restored
-database, publishes and verifies both channels. Signing uses the secure local
-Quizipedia credential on the Windows publisher or the four signing environment
-variables from the Android README with `-SigningCertificate` set to the expected
-DER certificate file. Keep the signing key in secure backup storage.
-`-InitializeAndroidChannel` is for the first publication.
+The command builds the image, rehearses on a restored database, and publishes
+and verifies Web and Light resources. It reuses the published Light APK for
+frontend-only releases. Changes to the shell's Android code or build settings
+trigger a new signed Light APK. `-UpdateLightApk` explicitly rebuilds the APK
+for a shell release, and `-InitializeAndroidChannel` is for first publication.
+For a new Light APK the publisher needs JDK 21, Android SDK 36, and the signing
+credential from the [Light README](../../apps/android_shell/README.md).
+The Native app has its own release when its installed code or device
+integrations change.
 
-The Web site serves the current build on the next load. The Android app
+The Web site serves the current build on the next load. Light
 downloads verified Web resources automatically and activates them on the next
 launch. Android's installer confirms APK updates. The same image contains both
 channels. Old versioned resources stay available across normal upgrades and

@@ -1,14 +1,48 @@
 import hashlib
 import io
+import json
 import tarfile
 import tempfile
 import unittest
 from pathlib import Path
 
-from pack_frontend import add_android_files
+from pack_frontend import add_android_files, pack, sha
 
 
 class AndroidArchiveTest(unittest.TestCase):
+    def test_frontend_only_release_does_not_publish_an_apk(self):
+        import bundle
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            web, base_web = root / "web", root / "base"
+            web.mkdir()
+            base_web.mkdir()
+            (base_web / "main.dart.js").write_bytes(b"old")
+            (web / "main.dart.js").write_bytes(b"quiz-new")
+            base = {"build_id": "quiz-old", "api_sha256": "safe", "js_sha256": sha(b"old")}
+            (web / "version.json").write_text(json.dumps({
+                **base, "build_id": "quiz-new", "js_sha256": sha(b"quiz-new"),
+            }))
+            channel = root / "channel"
+            first = bundle.publish(channel, "quiz-old", 53, {"index.html": b"old"})
+            bundle.publish(channel, "quiz-new", 54, {"index.html": b"new"})
+            apk = {
+                "file": "quizipedia-53.apk", "versionCode": 53, "size": 123,
+                "sha256": "b" * 64, "certificate_sha256": "a" * 64,
+            }
+            nginx = root / "nginx.conf"
+            nginx.write_text("test config")
+            pack(web, base_web, base, channel, {**first, "object_store": 1},
+                 nginx, root, existing_apk=apk)
+            with tarfile.open(root / "quiz-new.tar.gz") as archive:
+                self.assertFalse(any("/app-bundle/android/" in name for name in archive.getnames()))
+                manifest = json.load(archive.extractfile("web/app-bundle/manifest.json"))
+                self.assertEqual(manifest["generation"], 54)
+            metadata = json.loads((root / "candidate.json").read_text())
+            self.assertEqual(metadata["apk"], apk)
+            self.assertFalse(metadata["apk_updated"])
+
     def test_new_version_reuses_unchanged_bytes_and_keeps_old_paths(self):
         import bundle
 

@@ -61,7 +61,7 @@ def add_android_files(archive, channel, manifest, previous):
     put(archive, f"{root}/manifest.json", json_bytes({**manifest, "object_store": 1}))
 
 
-def pack(web, base_web, base_version, channel, previous, nginx, output):
+def pack(web, base_web, base_version, channel, previous, nginx, output, *, existing_apk=None):
     version = read_json(web / "version.json")
     manifest = read_json(channel / "manifest.json")
     tag = version["build_id"]
@@ -79,21 +79,29 @@ def pack(web, base_web, base_version, channel, previous, nginx, output):
         raise ValueError("Previous Android channel does not match production")
 
     android = channel / "android"
-    apk = read_json(android / "latest.json")
-    if (apk["versionCode"] != manifest["generation"]
+    apk_updated = existing_apk is None
+    apk = read_json(android / "latest.json") if apk_updated else existing_apk
+    if (not 0 < apk["versionCode"] <= manifest["generation"]
             or apk["file"] != f"quizipedia-{apk['versionCode']}.apk"
+            or not 0 < apk["size"] <= 100 * 1024 * 1024
+            or not re.fullmatch(DIGEST, apk["sha256"])
             or not re.fullmatch(DIGEST, apk.get("certificate_sha256", ""))):
-        raise ValueError("APK and resource bundle versions differ")
-    apk_bytes = (android / apk["file"]).read_bytes()
-    if len(apk_bytes) != apk["size"] or sha(apk_bytes) != apk["sha256"]:
-        raise ValueError("APK does not match its release metadata")
-    with ZipFile(io.BytesIO(apk_bytes)) as package:
-        root = "assets/web/"
-        if json.loads(package.read(root + "bundle-manifest.json")) != manifest:
-            raise ValueError("APK embeds a different resource release")
-        for path, entry in manifest["files"].items():
-            if entry["startup"] and sha(package.read(root + path)) != entry["sha256"]:
-                raise ValueError(f"APK startup asset differs: {path}")
+        raise ValueError("Invalid Light APK metadata")
+    if apk_updated:
+        if apk["versionCode"] != manifest["generation"]:
+            raise ValueError("New Light APK must embed the current resource release")
+        apk_bytes = (android / apk["file"]).read_bytes()
+        if len(apk_bytes) != apk["size"] or sha(apk_bytes) != apk["sha256"]:
+            raise ValueError("APK does not match its release metadata")
+        with ZipFile(io.BytesIO(apk_bytes)) as package:
+            root = "assets/web/"
+            if json.loads(package.read(root + "bundle-manifest.json")) != manifest:
+                raise ValueError("APK embeds a different resource release")
+            for path, entry in manifest["files"].items():
+                if entry["startup"] and sha(package.read(root + path)) != entry["sha256"]:
+                    raise ValueError(f"APK startup asset differs: {path}")
+    elif not previous or apk["versionCode"] > previous["generation"] or (android / "latest.json").exists():
+        raise ValueError("The retained Light APK must already be part of the previous release")
 
     output.mkdir(parents=True, exist_ok=True)
     destination = output / f"{tag}.tar.gz"
@@ -112,8 +120,9 @@ def pack(web, base_web, base_version, channel, previous, nginx, output):
             changed.append(name)
             put(archive, f"web/{name}", data)
         add_android_files(archive, channel, manifest, previous)
-        put(archive, f"web/app-bundle/android/{apk['file']}", apk_bytes)
-        put(archive, "web/app-bundle/android/latest.json", json_bytes(apk))
+        if apk_updated:
+            put(archive, f"web/app-bundle/android/{apk['file']}", apk_bytes)
+            put(archive, "web/app-bundle/android/latest.json", json_bytes(apk))
         put(archive, "nginx.conf", nginx.read_bytes())
         put(archive, "Dockerfile", (
             f"FROM docker.io/library/quiz-master:{base_tag}\n"
@@ -121,7 +130,7 @@ def pack(web, base_web, base_version, channel, previous, nginx, output):
         ).encode())
     metadata = {
         "build": version, "archive": destination.name, "archive_sha256": sha(destination.read_bytes()),
-        "apk": apk, "changed_web_files": changed,
+        "apk": apk, "apk_updated": apk_updated, "changed_web_files": changed,
     }
     (output / "candidate.json").write_bytes(json_bytes(metadata))
     print(json.dumps(metadata))
@@ -132,6 +141,8 @@ if __name__ == "__main__":
     for option in ("web", "base-web", "base-version", "channel", "nginx", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--existing-apk", type=Path)
     args = parser.parse_args()
     pack(args.web, args.base_web, read_json(args.base_version), args.channel,
-         read_json(args.previous) if args.previous else None, args.nginx, args.output)
+         read_json(args.previous) if args.previous else None, args.nginx, args.output,
+         existing_apk=read_json(args.existing_apk) if args.existing_apk else None)

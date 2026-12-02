@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [Parameter(Mandatory)] [string] $SshKey,
     [string] $SigningCertificate,
+    [switch] $UpdateLightApk,
     [switch] $InitializeAndroidChannel
 )
 
@@ -29,6 +30,21 @@ function Assert-CommandSuccess($name) {
     if ($LASTEXITCODE -ne 0) { throw "$name failed (exit $LASTEXITCODE)." }
 }
 
+$lightPaths = @(
+    'next/apps/android_shell/app/src/main',
+    'next/apps/android_shell/app/build.gradle.kts',
+    'next/apps/android_shell/settings.gradle.kts',
+    'next/apps/android_shell/gradle.properties',
+    'next/apps/android_shell/gradle/wrapper'
+)
+function Get-LightSource($ref) {
+    $entries = git -C $root ls-tree -r --full-tree $ref -- @lightPaths
+    Assert-CommandSuccess 'Read Light native source'
+    if (-not $entries) { throw 'Light native source tree is missing.' }
+    $bytes = [Text.Encoding]::UTF8.GetBytes($entries -join "`n")
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+}
+
 $base = Invoke-RestMethod "$site/version.json" -TimeoutSec 15
 if ($base.build_id -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$' -or
     $base.js_sha256 -notmatch '^[0-9a-f]{64}$' -or $base.api_sha256 -notmatch '^[0-9a-f]{64}$' -or
@@ -49,6 +65,7 @@ if ($images.Count -ne 1 -or $images[0] -notmatch '^docker\.io/library/quiz-maste
 $digest = $Matches[1]
 
 $previousArgs = @()
+$liveApk = $null
 try { $previous = Invoke-RestMethod "$site/app-bundle/manifest.json" -TimeoutSec 12 }
 catch {
     if (-not $InitializeAndroidChannel -or [int]$_.Exception.Response.StatusCode -ne 404) { throw }
@@ -63,6 +80,26 @@ if ($previous -is [string] -or $null -eq $previous) {
     }
     $previous | ConvertTo-Json -Depth 12 -Compress | Set-Content "$out/previous.json" -Encoding utf8NoBOM
     $previousArgs = @('--previous', "$out/previous.json")
+    $liveApk = Invoke-RestMethod "$site/app-bundle/android/latest.json" -TimeoutSec 12
+    if ($liveApk.versionCode -lt 1 -or $liveApk.versionCode -ge $generation -or
+        $liveApk.certificate_sha256 -notmatch '^[0-9a-f]{64}$') {
+        throw 'The current Light APK does not match the production release chain.'
+    }
+}
+$lightSource = Get-LightSource 'HEAD'
+$previousLightSource = $liveApk.light_source
+if ($liveApk.versionCode -eq 53 -and -not $previousLightSource) {
+    # The first official Light APK predates source fingerprints in latest.json.
+    $previousLightSource = Get-LightSource '325459b0'
+}
+if ($liveApk -and $previousLightSource -notmatch '^[0-9a-f]{64}$') {
+    throw 'The published Light source fingerprint is missing.'
+}
+$buildLight = -not $liveApk -or $UpdateLightApk -or $lightSource -ne $previousLightSource
+if ($buildLight) {
+    $pending = git -C $root status --porcelain -- @lightPaths
+    Assert-CommandSuccess 'Check Light release source'
+    if ($pending) { throw 'Commit Light native changes before building a production APK.' }
 }
 $base | ConvertTo-Json -Depth 10 -Compress | Set-Content "$out/base.json" -Encoding utf8NoBOM
 $version = Get-Content "$webPath/version.json" -Raw | ConvertFrom-Json -AsHashtable
@@ -74,45 +111,50 @@ $version | ConvertTo-Json -Compress | Set-Content "$webPath/version.json" -Encod
 
 $channel = "$out/app-bundle"
 $shell = "$root/next/apps/android_shell"
-python "$shell/bundle.py" --web $webPath --maplibre $maplibrePath --channel $channel --seed "$out/seed/web" --build-id $tag --generation $generation
-Assert-CommandSuccess 'Prepare Android web resources'
+$seedArgs = if ($buildLight) { @('--seed', "$out/seed/web") } else { @() }
+python "$shell/bundle.py" --web $webPath --maplibre $maplibrePath --channel $channel --build-id $tag --generation $generation @seedArgs
+Assert-CommandSuccess 'Prepare Light web resources'
 
-$envNames = @('QM_ANDROID_KEYSTORE', 'QM_ANDROID_STORE_PASSWORD', 'QM_ANDROID_KEY_ALIAS', 'QM_ANDROID_KEY_PASSWORD')
-$saved = @{}
-foreach ($name in $envNames) { $saved[$name] = [Environment]::GetEnvironmentVariable($name) }
-try {
-    if (@($envNames | Where-Object { -not $saved[$_] }).Count -gt 0) {
-        if (@($envNames | Where-Object { $saved[$_] }).Count -gt 0) { throw 'Android signing configuration is incomplete.' }
-        $signing = "$env:LOCALAPPDATA/QuizipediaRelease"
-        $credential = Import-Clixml "$signing/credential.xml"
-        $env:QM_ANDROID_KEYSTORE = (Resolve-Path "$signing/quizipedia-release.p12").Path
-        $env:QM_ANDROID_KEY_ALIAS = $credential.UserName
-        $env:QM_ANDROID_STORE_PASSWORD = $credential.GetNetworkCredential().Password
-        $env:QM_ANDROID_KEY_PASSWORD = $env:QM_ANDROID_STORE_PASSWORD
-        if (-not $SigningCertificate) { $SigningCertificate = "$signing/certificate.der" }
-    }
-    if (-not $SigningCertificate) { throw 'Supply the expected Android signing certificate.' }
-    $certificate = (Get-FileHash $SigningCertificate).Hash.ToLowerInvariant()
-    if ($previousArgs.Count -gt 0) {
-        $liveApk = Invoke-RestMethod "$site/app-bundle/android/latest.json" -TimeoutSec 12
-        if ($liveApk.certificate_sha256 -ne $certificate -or $liveApk.versionCode -ge $generation) {
-            throw 'The signing certificate or version does not follow the installed Android release.'
+$apkArgs = @()
+if ($buildLight) {
+    $envNames = @('QM_ANDROID_KEYSTORE', 'QM_ANDROID_STORE_PASSWORD', 'QM_ANDROID_KEY_ALIAS', 'QM_ANDROID_KEY_PASSWORD')
+    $saved = @{}
+    foreach ($name in $envNames) { $saved[$name] = [Environment]::GetEnvironmentVariable($name) }
+    try {
+        if (@($envNames | Where-Object { -not $saved[$_] }).Count -gt 0) {
+            if (@($envNames | Where-Object { $saved[$_] }).Count -gt 0) { throw 'Android signing configuration is incomplete.' }
+            $signing = "$env:LOCALAPPDATA/QuizipediaRelease"
+            $credential = Import-Clixml "$signing/credential.xml"
+            $env:QM_ANDROID_KEYSTORE = (Resolve-Path "$signing/quizipedia-release.p12").Path
+            $env:QM_ANDROID_KEY_ALIAS = $credential.UserName
+            $env:QM_ANDROID_STORE_PASSWORD = $credential.GetNetworkCredential().Password
+            $env:QM_ANDROID_KEY_PASSWORD = $env:QM_ANDROID_STORE_PASSWORD
+            if (-not $SigningCertificate) { $SigningCertificate = "$signing/certificate.der" }
         }
+        if (-not $SigningCertificate) { throw 'Supply the expected Android signing certificate.' }
+        $certificate = (Get-FileHash $SigningCertificate).Hash.ToLowerInvariant()
+        if ($liveApk -and $liveApk.certificate_sha256 -ne $certificate) {
+            throw 'The signing certificate differs from the installed Light release.'
+        }
+        & "$shell/gradlew.bat" -p $shell --no-daemon :app:testDebugUnitTest :app:assembleRelease "-PseedDir=$out/seed" "-PandroidVersionCode=$generation"
+        Assert-CommandSuccess 'Build signed Android APK'
+    } finally {
+        foreach ($name in $envNames) { [Environment]::SetEnvironmentVariable($name, $saved[$name]) }
     }
-    & "$shell/gradlew.bat" -p $shell --no-daemon :app:testDebugUnitTest :app:assembleRelease "-PseedDir=$out/seed" "-PandroidVersionCode=$generation"
-    Assert-CommandSuccess 'Build signed Android APK'
-} finally {
-    foreach ($name in $envNames) { [Environment]::SetEnvironmentVariable($name, $saved[$name]) }
-}
 
-$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA/Android/Sdk" }
-$buildTools = Get-ChildItem "$sdk/build-tools/*/aapt2.exe" |
-    Where-Object { $_.Directory.Name -match '^\d+\.\d+\.\d+$' -and (Test-Path "$($_.DirectoryName)/apksigner.bat") } |
-    Sort-Object { [version]$_.Directory.Name } -Descending | Select-Object -First 1
-if (-not $buildTools) { throw 'Android build-tools with AAPT2 and apksigner are required.' }
-python "$shell/apk_release.py" "$shell/app/build/outputs/apk/release/app-release.apk" --channel $channel --aapt $buildTools.FullName --apksigner "$($buildTools.DirectoryName)/apksigner.bat" --certificate $certificate
-Assert-CommandSuccess 'Verify and prepare signed APK'
-python "$PSScriptRoot/pack_frontend.py" --web $webPath --base-web $baseWebPath --base-version "$out/base.json" --channel $channel --nginx "$PSScriptRoot/nginx.conf" --output $out @previousArgs
+    $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA/Android/Sdk" }
+    $buildTools = Get-ChildItem "$sdk/build-tools/*/aapt2.exe" |
+        Where-Object { $_.Directory.Name -match '^\d+\.\d+\.\d+$' -and (Test-Path "$($_.DirectoryName)/apksigner.bat") } |
+        Sort-Object { [version]$_.Directory.Name } -Descending | Select-Object -First 1
+    if (-not $buildTools) { throw 'Android build-tools with AAPT2 and apksigner are required.' }
+    python "$shell/apk_release.py" "$shell/app/build/outputs/apk/release/app-release.apk" --channel $channel --aapt $buildTools.FullName --apksigner "$($buildTools.DirectoryName)/apksigner.bat" --certificate $certificate --light-source $lightSource
+    Assert-CommandSuccess 'Verify and prepare signed APK'
+} else {
+    $liveApk | ConvertTo-Json -Depth 6 -Compress | Set-Content "$out/existing-apk.json" -Encoding utf8NoBOM
+    $apkArgs = @('--existing-apk', "$out/existing-apk.json")
+    Write-Output "Reusing Light APK $($liveApk.versionCode)."
+}
+python "$PSScriptRoot/pack_frontend.py" --web $webPath --base-web $baseWebPath --base-version "$out/base.json" --channel $channel --nginx "$PSScriptRoot/nginx.conf" --output $out @previousArgs @apkArgs
 Assert-CommandSuccess 'Package the joint Web and Android release'
 
 $candidate = Get-Content "$out/candidate.json" -Raw | ConvertFrom-Json
@@ -125,7 +167,7 @@ $controllerHash = (Get-FileHash $controller).Hash.ToLowerInvariant()
 $remoteHash = ssh @opts $server "sha256sum $remote/$tag-release.sh"
 Assert-CommandSuccess 'Verify release controller'
 if (($remoteHash -split ' ')[0] -ne $controllerHash) { throw 'Release controller changed during upload.' }
-$arguments = "$tag $($candidate.archive_sha256) $($version.js_sha256) $($version.api_sha256) $($current.revision) $($base.build_id) $digest $baseJs"
+$arguments = "$tag $($candidate.archive_sha256) $($version.js_sha256) $($version.api_sha256) $($current.revision) $($base.build_id) $digest $baseJs $($candidate.apk.versionCode) $($candidate.apk.sha256)"
 foreach ($action in 'stage', 'rollout') {
     ssh @opts $server "bash $remote/$tag-release.sh $action $arguments" 2>&1 | Tee-Object "$out/$action.log"
     Assert-CommandSuccess "Production $action"

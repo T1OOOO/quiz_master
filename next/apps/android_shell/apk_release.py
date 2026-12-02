@@ -30,7 +30,8 @@ def inspect(apk: Path, aapt: Path, apksigner: Path, certificate: str) -> tuple[i
     return int(package[2]), package[3]
 
 
-def publish(channel: Path, apk: Path, code: int, name: str, *, certificate: str | None = None) -> dict:
+def publish(channel: Path, apk: Path, code: int, name: str, *,
+            certificate: str | None = None, light_source: str | None = None) -> dict:
     if not (0 < code <= 2100000000 and 0 < len(name) <= 64):
         raise ValueError("Invalid Android version")
     size = apk.stat().st_size
@@ -62,6 +63,8 @@ def publish(channel: Path, apk: Path, code: int, name: str, *, certificate: str 
                     "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
         if certificate:
             metadata["certificate_sha256"] = certificate
+        if light_source:
+            metadata["light_source"] = light_source
         write_pointer(latest, metadata)
         return metadata
     finally:
@@ -75,10 +78,14 @@ def main() -> None:
     parser.add_argument("--aapt", type=Path, required=True)
     parser.add_argument("--apksigner", type=Path, required=True)
     parser.add_argument("--certificate", required=True, help="SHA-256 of the release certificate")
+    parser.add_argument("--light-source", help="SHA-256 of the Light native source tree")
     args = parser.parse_args()
     code, name = inspect(args.apk, args.aapt, args.apksigner, args.certificate)
+    if args.light_source and not re.fullmatch(r"[0-9a-f]{64}", args.light_source):
+        parser.error("Invalid Light source fingerprint")
     print(json.dumps(publish(args.channel, args.apk, code, name,
-                             certificate=args.certificate.replace(":", "").lower())))
+                             certificate=args.certificate.replace(":", "").lower(),
+                             light_source=args.light_source)))
 
 
 if __name__ == "__main__":

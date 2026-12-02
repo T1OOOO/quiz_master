@@ -7,7 +7,7 @@ import 'dart:io';
 void main() {
   const view = GeoViewport(west: 0, east: 10, south: 0, north: 10);
   test(
-    'keeps a visible anchor on a small pan and recenters after a large one',
+    'keeps a visible anchor across pans and moves it away from the edge',
     () {
       final label = {
         'properties': {'country_id': 'FR'},
@@ -31,7 +31,7 @@ void main() {
         },
       };
       const small = GeoViewport(west: 0.5, east: 10.5, south: 0, north: 10);
-      const large = GeoViewport(west: 4, east: 14, south: 0, north: 10);
+      const large = GeoViewport(west: 3.5, east: 13.5, south: 0, north: 10);
       Map<String, (double, double)> labelsIn(
         GeoViewport next, {
         Map<String, (double, double)> preferred = const {},
@@ -41,22 +41,34 @@ void main() {
         next,
         previous: const {'FR': (5, 5)},
         preferred: preferred,
-        safeViewport: next,
-        recenter: next.changedSubstantiallySince(view),
+        safeViewport: GeoViewport(
+          west: next.west + 2,
+          east: next.east - 2,
+          south: 1,
+          north: 9,
+        ),
+        retainViewport: GeoViewport(
+          west: next.west + 1,
+          east: next.east - 1,
+          south: 1,
+          north: 9,
+        ),
       );
       expect(labelsIn(small)['FR'], (5.0, 5.0));
-      expect(labelsIn(large)['FR'], (8.0, 5.0));
-      const preferred = {'FR': (5.0, 5.0)};
+      expect(labelsIn(large)['FR'], (5.0, 5.0));
+      const preferred = {'FR': (8.0, 5.0)};
       expect(labelsIn(large, preferred: preferred)['FR'], (5.0, 5.0));
       const shifted = GeoViewport(west: 6, east: 16, south: 0, north: 10);
-      expect(labelsIn(shifted, preferred: preferred)['FR'], (9.0, 5.0));
+      expect(labelsIn(shifted, preferred: preferred)['FR'], (8.0, 5.0));
+      expect(labelsIn(shifted)['FR'], (10.0, 5.0));
     },
   );
 
-  test('a small pan across the date line does not reset anchors', () {
-    const previous = GeoViewport(west: 167, east: -173, south: 0, north: 15);
+  test('retention bounds work on both sides of the date line', () {
     const next = GeoViewport(west: 172, east: -168, south: 0, north: 15);
-    expect(next.changedSubstantiallySince(previous), isFalse);
+    expect(next.contains(178, 5), isTrue);
+    expect(next.contains(-178, 5), isTrue);
+    expect(next.contains(-160, 5), isFalse);
   });
 
   test('keeps visible anchors until they approach the viewport edge', () {
@@ -105,6 +117,14 @@ void main() {
     )['b']!;
     expect(selected.$1, closeTo(1, .001));
     expect(selected.$2, closeTo(5, .001));
+    final clipped = visibleCountryLabelAnchors(
+      labels,
+      outlines,
+      const GeoViewport(west: 2.5, east: 12.5, south: 0, north: 10),
+      previous: const {'b': (2.8, 5.0)},
+      safeViewport: const GeoViewport(west: 4, east: 11, south: 1, north: 9),
+    );
+    expect(clipped['b'], (2.8, 5.0));
   });
   test(
     'anchors near the edge move into the visible interior when possible',
@@ -248,7 +268,7 @@ void main() {
     },
   );
 
-  test('recenters even when the old anchor remains in view', () {
+  test('places a new country label inside its visible outline', () {
     final labels = [
       {
         'properties': {'country_id': 'RU'},

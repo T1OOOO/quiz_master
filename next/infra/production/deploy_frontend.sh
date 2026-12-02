@@ -12,11 +12,15 @@ revision=$6
 base_tag=$7
 base_digest=$8
 base_js=$9
+apk_code=${10}
+apk_sha=${11}
 [[ $mode == stage || $mode == rollout ]]
 [[ $tag =~ ^quiz-[0-9a-f]{12}$ && $base_tag =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$ && $tag != "$base_tag" ]]
 [[ $revision =~ ^[1-9][0-9]*$ && $base_digest =~ ^sha256:[0-9a-f]{64}$ ]]
 [[ $archive_sha =~ ^[0-9a-f]{64}$ && $js_sha =~ ^[0-9a-f]{64}$ && $api_sha =~ ^[0-9a-f]{64}$ && $base_js =~ ^[0-9a-f]{64}$ ]]
+[[ $apk_code =~ ^[1-9][0-9]*$ && $apk_sha =~ ^[0-9a-f]{64}$ ]]
 generation=$((revision + 1))
+(( apk_code <= generation ))
 home=/opt/quiz-master/atlas-20261119
 chart=/opt/quiz-master/migration-20261119/runtime/chart
 namespace=quiz-master
@@ -82,12 +86,12 @@ PY
 
 
 verify_channel() {
-  python3 - "$1" "$2" "$tag" "$generation" <<'PY'
+  python3 - "$1" "$2" "$tag" "$generation" "$apk_code" "$apk_sha" <<'PY'
 import hashlib, json, sys
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-origin, depth, tag, generation = sys.argv[1:]
+origin, depth, tag, generation, apk_code, apk_sha = sys.argv[1:]
 channel = origin + "/app-bundle/"
 def get(path):
     with urlopen(channel + path, timeout=25) as response:
@@ -116,7 +120,8 @@ else:
 version = json.loads(get(tag + "/version.json"))
 assert version["build_id"] == tag
 apk = json.loads(get("android/latest.json"))
-assert apk["file"] == f"quizipedia-{generation}.apk" and apk["versionCode"] == int(generation)
+assert apk["file"] == f"quizipedia-{apk_code}.apk" and apk["versionCode"] == int(apk_code)
+assert apk["sha256"] == apk_sha
 verify("android/" + apk["file"], apk)
 try:
     get(tag + "/not-a-release-file")
@@ -124,7 +129,7 @@ except HTTPError as error:
     assert error.code == 404
 else:
     raise AssertionError("Missing Android assets must return 404")
-print("Android resource channel and signed APK match the Web release")
+print(f"Web and Light resources are on generation {generation}; verified Light APK {apk_code}")
 PY
 }
 
