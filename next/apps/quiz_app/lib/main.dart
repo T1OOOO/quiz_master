@@ -20,6 +20,7 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
+import 'picture_quiz.dart';
 import 'question_articles.dart';
 import 'knowledge_map/atlas_controls.dart';
 import 'knowledge_map/knowledge_map_page.dart';

@@ -20,10 +20,15 @@ enum _PictureTopic {
   painters('Художники', 'Painters'),
   works('Классика: произведение', 'Classical music: the work'),
   composers('Классика: композитор', 'Classical music: the composer'),
-  performers('Классика: исполнитель', 'Classical music: the performer');
+  performers('Классика: исполнитель', 'Classical music: the performer'),
+  artTest('Живопись', 'Painting', isTest: true),
+  classicalTest('Классическая музыка', 'Classical music', isTest: true),
+  operaTest('Опера', 'Opera', isTest: true),
+  balletTest('Балет', 'Ballet', isTest: true);
 
-  const _PictureTopic(this.ru, this.en);
+  const _PictureTopic(this.ru, this.en, {this.isTest = false});
   final String ru, en;
+  final bool isTest;
   bool get isAudio => this == works || this == composers || this == performers;
 }
 
@@ -33,13 +38,16 @@ class PictureEntry {
     this.asset,
     this.flag,
     this.audio,
+    this.prompt,
+    this.choices,
     this.fact = '',
     this.source = '',
     this.credit = '',
   });
 
   final String name, fact, source, credit;
-  final String? asset, flag, audio;
+  final String? asset, flag, audio, prompt;
+  final List<String>? choices;
 }
 
 typedef PictureQuestion = ({PictureEntry answer, List<String> options});
@@ -49,7 +57,7 @@ List<PictureQuestion> buildPictureRound(
   Random random,
 ) {
   final distinct = {
-    for (final entry in entries) entry.name: entry,
+    for (final entry in entries) entry.prompt ?? entry.name: entry,
   }.values.toList()..shuffle(random);
   if (distinct.length < 4) return [];
   return [
@@ -57,11 +65,16 @@ List<PictureQuestion> buildPictureRound(
       (
         answer: answer,
         options: [
-          answer.name,
-          ...((distinct.where((other) => other.name != answer.name).toList()
-                ..shuffle(random))
-              .take(3)
-              .map((other) => other.name)),
+          ...(answer.choices ??
+              [
+                answer.name,
+                ...((distinct
+                        .where((other) => other.name != answer.name)
+                        .toList()
+                      ..shuffle(random))
+                    .take(3)
+                    .map((other) => other.name)),
+              ]),
         ]..shuffle(random),
       ),
   ];
@@ -77,6 +90,20 @@ Future<List<PictureEntry>> _entries(
   String value(dynamic row, String field) => row[field]?.toString() ?? '';
   String local(dynamic row, String field) =>
       value(row, '${field}_${ru ? 'ru' : 'en'}');
+
+  if (topic.isTest) {
+    final tests = await read('culture_tests') as Map;
+    return [
+      for (final row in tests[topic.name] as List)
+        PictureEntry(
+          prompt: row[0] as String,
+          choices: (row[1] as List).cast<String>(),
+          name: row[1][0] as String,
+          fact: row[2] as String,
+          source: row[3] as String,
+        ),
+    ];
+  }
 
   if (topic.isAudio) {
     final tracks = await read('picture_classical') as List;
@@ -218,26 +245,35 @@ Future<List<PictureEntry>> _entries(
 }
 
 class PictureQuizPage extends StatelessWidget {
-  const PictureQuizPage({super.key});
+  const PictureQuizPage({super.key, this.textTests = false});
+
+  final bool textTests;
 
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Scaffold(
       appBar: AppBar(
-        title: Text(ru ? 'Картинки и музыка' : 'Pictures and music'),
+        title: Text(
+          textTests
+              ? (ru ? 'Тесты по искусству и музыке' : 'Art and music quizzes')
+              : (ru ? 'Картинки и музыка' : 'Pictures and music'),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(
-              ru ? 'По картинкам' : 'Picture rounds',
-              style: Theme.of(context).textTheme.titleLarge,
+          if (!textTests)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
+              child: Text(
+                ru ? 'По картинкам' : 'Picture rounds',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ),
-          ),
-          for (final topic in _PictureTopic.values) ...[
+          for (final topic in _PictureTopic.values.where(
+            (topic) => topic.isTest == textTests,
+          )) ...[
             if (topic == _PictureTopic.works)
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
@@ -249,6 +285,13 @@ class PictureQuizPage extends StatelessWidget {
             Card(
               child: ListTile(
                 title: Text(ru ? topic.ru : topic.en),
+                subtitle: textTests
+                    ? Text(
+                        ru
+                            ? '6 вопросов · Без рейтинга'
+                            : '6 questions · Unranked',
+                      )
+                    : null,
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -339,9 +382,13 @@ class _PictureRoundState extends State<_PictureRound> {
           final answer = question.answer;
           final answered = _selected != null;
           final correct = _selected == answer.name;
-          final media = switch ((answer.audio, answer.flag)) {
-            (final String audio, _) => _ClipPlayer(asset: audio, ru: ru),
-            (_, final String encoded) => Image.memory(
+          final media = switch ((answer.prompt, answer.audio, answer.flag)) {
+            (final String prompt, _, _) => Text(
+              prompt,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            (_, final String audio, _) => _ClipPlayer(asset: audio, ru: ru),
+            (_, _, final String encoded) => Image.memory(
               base64Decode(encoded),
               fit: BoxFit.contain,
               excludeFromSemantics: true,
@@ -364,7 +411,7 @@ class _PictureRoundState extends State<_PictureRound> {
                     children: [
                       Text('${_index + 1} / ${round.length}'),
                       const SizedBox(height: 8),
-                      if (widget.topic.isAudio)
+                      if (widget.topic.isAudio || widget.topic.isTest)
                         media
                       else
                         SizedBox(
@@ -402,7 +449,11 @@ class _PictureRoundState extends State<_PictureRound> {
                               mode: LaunchMode.externalApplication,
                             ),
                             child: Text(
-                              ru ? 'Источник и лицензия' : 'Source and licence',
+                              widget.topic.isTest
+                                  ? (ru ? 'Источник' : 'Source')
+                                  : (ru
+                                        ? 'Источник и лицензия'
+                                        : 'Source and licence'),
                             ),
                           ),
                         FilledButton(

@@ -8,6 +8,42 @@ import 'package:quiz_app/picture_quiz.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'authored quizzes have four distinct options and keep repeated answers',
+    () async {
+      final packs = jsonDecode(
+        await rootBundle.loadString('assets/quizipedia/culture_tests.json'),
+      ) as Map;
+      expect(
+        packs.keys,
+        unorderedEquals([
+          'artTest',
+          'classicalTest',
+          'operaTest',
+          'balletTest',
+        ]),
+      );
+      for (final rows in packs.values.cast<List>()) {
+        expect(rows, hasLength(6));
+        final entries = rows.map((row) {
+          final options = (row[1] as List).cast<String>();
+          expect(options.toSet(), hasLength(4));
+          expect(Uri.parse(row[3] as String).scheme, 'https');
+          return PictureEntry(
+            name: options.first,
+            prompt: row[0] as String,
+            choices: options,
+          );
+        }).toList();
+        final round = buildPictureRound(entries, Random(42));
+        expect(round, hasLength(6));
+        for (final item in round) {
+          expect(item.answer.choices, unorderedEquals(item.options));
+        }
+      }
+    },
+  );
+
   test('licensed media has working asset paths and source metadata', () async {
     for (final (pack, count) in [
       ('paintings', 8),

@@ -217,6 +217,26 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                         ),
                       ),
                       const SizedBox(height: 8),
+                      if (widget.folder.isEmpty &&
+                          query.isEmpty &&
+                          widget.difficulty == null)
+                        ListTile(
+                          key: const Key('culture-text-quizzes'),
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.quiz_outlined),
+                          title: Text(
+                            Localizations.localeOf(context).languageCode == 'ru'
+                                ? 'Тесты по искусству и музыке'
+                                : 'Art and music quizzes',
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  const PictureQuizPage(textTests: true),
+                            ),
+                          ),
+                        ),
                       if (packs.any((pack) => pack.difficultyCounts != null))
                         Wrap(
                           spacing: 8,
