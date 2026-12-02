@@ -541,8 +541,9 @@ Future<BrandAtlas> loadBrandAtlas([AssetBundle? bundle]) async {
 }
 
 class BrandAtlasPage extends StatefulWidget {
-  const BrandAtlasPage({super.key, this.bundle});
+  const BrandAtlasPage({super.key, this.bundle, this.initialBrand});
   final AssetBundle? bundle;
+  final String? initialBrand;
   @override
   State<BrandAtlasPage> createState() => _BrandAtlasPageState();
 }
@@ -553,7 +554,8 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
   final _practiceScroll = ScrollController();
   String _query = '', _sort = 'name';
   bool _ascending = true, _practice = false;
-  String? _sector, _selectedBrand, _selectedOwner, _chosen;
+  late String? _selectedBrand = widget.initialBrand;
+  String? _sector, _selectedOwner, _chosen;
   BrandQuestionKind? _topic;
   int _question = 0, _correct = 0;
   final List<BrandQuestion> _missed = [],

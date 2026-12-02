@@ -118,11 +118,13 @@ class AnimalsPage extends StatefulWidget {
     this.bundle,
     this.training = false,
     this.breeds,
+    this.initialAnimal,
   });
 
   final AssetBundle? bundle;
   final bool training;
   final BreedAtlas? breeds;
+  final AnimalRecord? initialAnimal;
 
   @override
   State<AnimalsPage> createState() => _AnimalsPageState();
@@ -131,7 +133,7 @@ class AnimalsPage extends StatefulWidget {
 class _AnimalsPageState extends State<AnimalsPage> {
   final _search = TextEditingController();
   String? _group;
-  AnimalRecord? _selected;
+  late AnimalRecord? _selected = widget.initialAnimal;
   late final Future<List<AnimalRecord>> _animals = _load();
 
   Future<List<AnimalRecord>> _load() async {

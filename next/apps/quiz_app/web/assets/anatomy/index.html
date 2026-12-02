@@ -18,6 +18,9 @@
           <option value="male">Мужская</option><option value="female">Женская</option>
         </select>
       </label>
+      <select id="practice-mode" aria-label="Режим 3D-атласа" disabled>
+        <option value="">Атлас</option><option value="organs">Найди орган</option><option value="skeleton">Найди кость</option>
+      </select>
       <label class="structure-select">
         <span class="sr-only" id="structure-label">Структура</span>
         <select id="structures" aria-labelledby="structure-label" disabled></select>
@@ -38,6 +41,17 @@
     </div>
     <a id="credits" class="credits" href="licenses.txt" target="_blank" rel="noopener">Источники и лицензии</a>
   </main>
+  <section id="practice" class="practice" aria-label="Тренировка" hidden>
+    <div aria-live="polite">
+      <small id="practice-progress"></small>
+      <strong id="practice-prompt"></strong>
+      <small id="practice-feedback"></small>
+    </div>
+    <div class="practice-actions">
+      <button id="practice-show" type="button" hidden>Показать слой</button>
+      <button id="practice-next" type="button" hidden>Далее</button>
+    </div>
+  </section>
   <dialog id="layers">
     <form method="dialog">
       <div class="dialog-title"><strong id="layers-label">Слои тела</strong><button id="done" type="submit">Готово</button></div>

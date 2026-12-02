@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'anatomy_practice.dart';
 import 'organ_atlas_models.dart';
 import 'organ_atlas_3d.dart';
 import 'map_interaction.dart';
@@ -35,10 +36,12 @@ class OrganAtlasPage extends StatefulWidget {
     this.bundle,
     this.training = false,
     this.startIn3D = false,
+    this.practice3D,
     this.initialScope = OrganAtlasScope.all,
   });
   final AssetBundle? bundle;
   final bool training, startIn3D;
+  final AnatomyPractice? practice3D;
   final OrganAtlasScope initialScope;
   @override
   State<OrganAtlasPage> createState() => _OrganAtlasPageState();
@@ -325,7 +328,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           atlas: atlas,
           onDetails: _select,
           onDiagrams: () => setState(() => _show3D = false),
-          onPractice: () => _start(atlas, _visible(atlas)),
+          practice: widget.practice3D,
         );
       }
       return _browse(atlas);

@@ -21,8 +21,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
 import 'picture_quiz.dart';
+import 'anatomy_practice.dart';
 import 'body_atlas.dart' show BodyLayer;
 import 'body_quiz.dart';
+import 'organ_atlas.dart';
+import 'organ_atlas_3d.dart' show supportsAnatomy3D;
 import 'question_articles.dart';
 import 'knowledge_map/atlas_controls.dart';
 import 'knowledge_map/knowledge_map_page.dart';

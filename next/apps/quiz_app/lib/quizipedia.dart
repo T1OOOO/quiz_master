@@ -23,6 +23,7 @@ import 'map_interaction.dart';
 import 'world_map.dart';
 import 'constellation_atlas.dart';
 import 'knowledge_atlas.dart';
+import 'atlas_search.dart';
 import 'brand_atlas.dart';
 import 'food_atlas.dart';
 import 'belief_atlas.dart';
@@ -1436,6 +1437,15 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: _t(context, 'Search atlases', 'Поиск по атласам'),
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => AtlasSearchPage(bundle: widget.bundle),
+              ),
+            ),
+          ),
           if (widget.simpleHome && AndroidInstallRelease.canDownloadFromBrowser)
             TextButton.icon(
               key: const Key('home-light-download'),

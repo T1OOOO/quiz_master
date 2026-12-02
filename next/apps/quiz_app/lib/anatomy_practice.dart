@@ -1,0 +1,1 @@
+enum AnatomyPractice { organs, skeleton }

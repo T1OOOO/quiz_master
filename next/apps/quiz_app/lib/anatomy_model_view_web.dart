@@ -3,6 +3,8 @@ import 'dart:js_interop';
 import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
+import 'anatomy_practice.dart';
+
 const supportsAnatomy3D = true;
 const _messagePrefix = 'quiz-anatomy:';
 
@@ -10,10 +12,12 @@ class AnatomyModelView extends StatefulWidget {
   const AnatomyModelView({
     super.key,
     required this.language,
+    this.practice,
     required this.onStructure,
   });
 
   final String language;
+  final AnatomyPractice? practice;
   final ValueChanged<String> onStructure;
 
   @override
@@ -61,7 +65,13 @@ class _AnatomyModelViewState extends State<AnatomyModelView> {
         ..title = widget.language == 'ru'
             ? 'Атлас человека в 3D'
             : '3D human atlas'
-        ..src = 'assets/anatomy/index.html?lang=${widget.language}'
+        ..src = Uri(
+          path: 'assets/anatomy/index.html',
+          queryParameters: {
+            'lang': widget.language,
+            if (widget.practice != null) 'practice': widget.practice!.name,
+          },
+        ).toString()
         ..style.border = '0'
         ..style.width = '100%'
         ..style.height = '100%';

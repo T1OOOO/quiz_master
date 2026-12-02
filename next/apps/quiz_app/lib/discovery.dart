@@ -291,7 +291,14 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                 title: Text(_atlasQuizLabel(context, en, ru)),
                                 onTap: () => Navigator.of(context).push(
                                   MaterialPageRoute<void>(
-                                    builder: (_) => BodyQuizPage(layer: layer),
+                                    builder: (_) => supportsAnatomy3D
+                                        ? OrganAtlasPage(
+                                            startIn3D: true,
+                                            practice3D: layer == BodyLayer.organs
+                                                ? AnatomyPractice.organs
+                                                : AnatomyPractice.skeleton,
+                                          )
+                                        : BodyQuizPage(layer: layer),
                                   ),
                                 ),
                               ),

@@ -19,8 +19,9 @@ Future<FoodAtlas> loadFoodAtlas([AssetBundle? bundle]) async {
 }
 
 class FoodAtlasPage extends StatefulWidget {
-  const FoodAtlasPage({super.key, this.bundle});
+  const FoodAtlasPage({super.key, this.bundle, this.initialDish});
   final AssetBundle? bundle;
+  final FoodDish? initialDish;
   @override
   State<FoodAtlasPage> createState() => _FoodAtlasPageState();
 }
@@ -33,7 +34,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
       _checked = false,
       _finished = false,
       _reviewing = false;
-  FoodDish? _selected;
+  late FoodDish? _selected = widget.initialDish;
   List<FoodQuestion> _questions = [], _missed = [];
   int _index = 0, _score = 0, _roundSeed = 17;
   int? _firstScore;

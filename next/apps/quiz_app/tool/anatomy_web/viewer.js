@@ -7,9 +7,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { labels, cardIds } from './structures.js';
+import { decks, drawRound, matches } from './practice.js';
 
 const $ = (id) => document.getElementById(id);
-const ru = new URLSearchParams(location.search).get('lang') !== 'en';
+const params = new URLSearchParams(location.search);
+const ru = params.get('lang') !== 'en';
 const embedded = window.parent !== window;
 const t = (russian, english) => ru ? russian : english;
 const layers = {
@@ -36,6 +38,12 @@ if (!ru) {
     'details': 'Details', 'credits': 'Sources and licenses',
     'layers-label': 'Body layers', 'done': 'Done', 'opacity-label': 'Skin opacity',
   })) $(id).textContent = name;
+  for (const [i, label] of ['Explore', 'Find an organ', 'Find a bone'].entries()) {
+    $('practice-mode').options[i].text = label;
+  }
+  $('practice-mode').ariaLabel = '3D atlas mode';
+  $('practice').ariaLabel = 'Practice';
+  $('practice-show').textContent = 'Show layer';
   $('body-model').options[0].text = 'Male';
   $('body-model').options[1].text = 'Female';
   for (const [id, name] of Object.entries({
@@ -107,6 +115,14 @@ function initialize() {
   let selected = null;
   let isolated = false;
   let catalog = new Map();
+  const mode = $('practice-mode');
+  let practiceLayer = '';
+  let round = [];
+  let index = 0;
+  let score = 0;
+  let result = '';
+  let browseLayers = [...active];
+  let framePracticeLayer = false;
   const requests = new Map();
   const groups = new Map();
   const key = (mesh) => mesh.name;
@@ -172,13 +188,23 @@ function initialize() {
     controls.update();
   }
   function reset() {
-    const distance = 3.55 * Math.max(1, .54 / Math.max(camera.aspect, .22));
-    placeCamera(fullCenter, distance);
+    const group = groups.get(practiceLayer);
+    if (group) {
+      const box = new Box3().setFromObject(group);
+      const size = box.getSize(new Vector3());
+      const span = Math.max(size.y, size.x / Math.max(camera.aspect, .22));
+      const distance = .67 * span / Math.tan(camera.fov * Math.PI / 360) + size.z * .5;
+      placeCamera(box.getCenter(new Vector3()), distance);
+    } else {
+      const distance = 3.55 * Math.max(1, .54 / Math.max(camera.aspect, .22));
+      placeCamera(fullCenter, distance);
+    }
     render();
   }
   reset();
 
   function updateChoices() {
+    if (practiceLayer) return;
     const field = $('structures');
     const options = [];
     for (const [layer, group] of groups) {
@@ -199,7 +225,7 @@ function initialize() {
     if (selected) selected.material.emissive.setRGB(0, 0, 0);
     if (mesh !== selected && isolated) isolate(false);
     selected = mesh;
-    $('selection').hidden = !selected;
+    $('selection').hidden = !selected || Boolean(practiceLayer);
     if (selected) {
       selected.material.emissive.set(new Color('#cba357'));
       selected.material.emissiveIntensity = .28;
@@ -240,6 +266,9 @@ function initialize() {
     if (selected && [...groups].some(([layer, group]) =>
       !active.has(layer) && group.getObjectByName(key(selected)) === selected)) select(null);
     for (const [layer, group] of groups) group.visible = active.has(layer);
+    if (!selected && result && round[index] && active.has(practiceLayer)) {
+      select(answerModel(round[index][0]));
+    }
     if (isolated) isolate(true);
     $('skin-opacity').disabled = !active.has('skin');
     $('status').hidden = checked.length > 0 && results.every((result) => result.status === 'fulfilled');
@@ -248,9 +277,96 @@ function initialize() {
         ? t('Слой не загрузился. Повторите выбор в меню слоёв.', 'A layer could not load. Select it again from Layers.')
         : t('Выберите слои тела', 'Select body layers');
     }
+    if (framePracticeLayer && active.has(practiceLayer) && groups.has(practiceLayer)) {
+      framePracticeLayer = false;
+      reset();
+    }
     updateChoices();
+    updatePractice();
     render();
   }
+
+  function setLayers(visible) {
+    active.clear();
+    for (const layer of visible) active.add(layer);
+    for (const input of $('layer-list').querySelectorAll('input')) {
+      input.checked = active.has(input.name);
+    }
+    refresh();
+  }
+
+  function startPractice(layer) {
+    if (!practiceLayer) browseLayers = [...active];
+    select(null);
+    const next = Object.hasOwn(decks, layer) ? layer : '';
+    const modeChanged = next !== practiceLayer;
+    practiceLayer = next;
+    if (modeChanged) framePracticeLayer = Boolean(practiceLayer);
+    mode.value = practiceLayer;
+    $('practice').hidden = !practiceLayer;
+    $('structures').closest('label').hidden = Boolean(practiceLayer);
+    if (practiceLayer) {
+      round = drawRound(practiceLayer);
+      index = score = 0;
+      result = '';
+    }
+    if (modeChanged) setLayers(practiceLayer ? [practiceLayer] : browseLayers);
+    updatePractice();
+  }
+
+  function updatePractice() {
+    if (!practiceLayer) return;
+    const question = round[index];
+    const visible = active.has(practiceLayer);
+    $('practice-progress').textContent = question
+      ? t(`Вопрос ${index + 1} из ${round.length} · Верно: ${score}`, `Question ${index + 1} of ${round.length} · Correct: ${score}`)
+      : t('Раунд завершён', 'Round complete');
+    $('practice-prompt').textContent = question
+      ? t(`Найди на модели: ${question[1]}`, `Find on the model: ${question[2]}`)
+      : t(`Результат: ${score} из ${round.length}`, `Score: ${score} of ${round.length}`);
+    $('practice-feedback').textContent = result || (question && !visible
+      ? t('Открой нужный слой, чтобы ответить.', 'Show the question layer to answer.') : '');
+    $('practice-show').hidden = !question || visible;
+    $('practice-next').hidden = Boolean(question) && !result;
+    $('practice-next').textContent = question ? t('Далее', 'Next') : t('Ещё раунд', 'Play again');
+  }
+
+  function answerModel(name) {
+    const group = groups.get(practiceLayer);
+    return [name, name + '_l', name + '_r']
+      .map((id) => group?.getObjectByName(id)).find(Boolean) ?? null;
+  }
+
+  function answer(mesh) {
+    const question = round[index];
+    if (!question || result || !mesh) return;
+    const group = groups.get(practiceLayer);
+    if (!group || group.getObjectByName(key(mesh)) !== mesh) {
+      $('practice-feedback').textContent = t('Нажми на орган или кость в нужном слое.', 'Tap an organ or bone in the question layer.');
+      return;
+    }
+    if (matches(question[0], key(mesh))) {
+      score++;
+      result = t('Верно!', 'Correct!');
+      select(mesh);
+    } else {
+      result = t(`Ты выбрал: ${displayName(key(mesh))}. Ответ подсвечен.`, `You picked: ${displayName(key(mesh))}. The answer is highlighted.`);
+      select(answerModel(question[0]));
+    }
+    updatePractice();
+  }
+
+  mode.disabled = false;
+  mode.addEventListener('change', () => startPractice(mode.value));
+  $('practice-show').addEventListener('click', () => setLayers([...active, practiceLayer]));
+  $('practice-next').addEventListener('click', () => {
+    if (index === round.length) { startPractice(practiceLayer); return; }
+    select(null);
+    index++;
+    result = '';
+    updatePractice();
+  });
+
   $('body-model').addEventListener('change', () => {
     sex = $('body-model').value;
     generation++;
@@ -311,6 +427,9 @@ function initialize() {
     pointers.add(event.pointerId);
     press = pointers.size === 1 && event.button === 0 ? new Vector2(event.clientX, event.clientY) : null;
   });
+  canvas.addEventListener('pointermove', (event) => {
+    if (press?.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) press = null;
+  });
   canvas.addEventListener('pointerup', (event) => {
     pointers.delete(event.pointerId);
     if (!press || pointers.size || press.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) {
@@ -325,14 +444,15 @@ function initialize() {
     ), camera);
     const targets = [];
     for (const [layer, group] of groups) {
-      if (!group.visible || (layer === 'skin' && Number($('skin-opacity').value) < 75 &&
+      if (!active.has(layer) || !group.visible || (layer === 'skin' && Number($('skin-opacity').value) < 75 &&
           active.size > 1 && !isolated)) continue;
       group.traverse((mesh) => {
         if (mesh.isMesh && mesh.visible) targets.push(mesh);
       });
     }
     const hit = ray.intersectObjects(targets, false)[0];
-    select(hit?.object ?? null);
+    if (practiceLayer) answer(hit?.object);
+    else select(hit?.object ?? null);
   });
   canvas.addEventListener('pointercancel', (event) => { pointers.delete(event.pointerId); press = null; });
 
@@ -343,5 +463,7 @@ function initialize() {
     catalog = new Map(data.catalog.map((item) => [item.key, item]));
     updateChoices();
   }).catch((error) => console.warn(error));
-  refresh();
+  const initialMode = params.get('practice');
+  if (Object.hasOwn(decks, initialMode)) startPractice(initialMode);
+  else refresh();
 }

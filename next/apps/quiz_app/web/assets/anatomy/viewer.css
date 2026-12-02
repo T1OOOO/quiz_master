@@ -118,3 +118,25 @@ input { accent-color: #285146; }
   .selection { left: 6px; bottom: 18px; max-width: calc(100% - 48px); font-size: 13px; }
   .credits { left: 6px; bottom: 2px; font-size: 10px; }
 }
+body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.atlas { height: auto; min-height: 0; }
+.practice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  background: #fcfcf6;
+  border-top: 1px solid #b3c2b6;
+  padding: .42rem .65rem;
+  overflow: auto;
+  max-height: 34dvh;
+  min-height: 70px;
+}
+.practice :is(strong, small) { display: block; }
+.practice small:empty { display: none; }
+.practice-actions { display: grid; gap: .2rem; }
+#practice-mode { max-width: 133px; }
+@media (min-width: 680px) and (max-height: 520px) {
+  body:has(.practice:not([hidden])) { grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: minmax(0, 1fr); }
+  .practice { flex-direction: column; justify-content: center; align-items: stretch; max-height: none; border-top: 0; border-left: 1px solid #b3c2b6; }
+}
