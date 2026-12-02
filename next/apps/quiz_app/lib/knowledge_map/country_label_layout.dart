@@ -11,20 +11,6 @@ class GeoViewport {
   bool contains(double lon, double lat) =>
       lat >= south && lat <= north && _x(lon) >= 0 && _x(lon) <= _width;
   double get _width => east >= west ? east - west : east + 360 - west;
-  bool changedSubstantiallySince(GeoViewport previous) {
-    const change = .25;
-    final height = north - south;
-    final previousHeight = previous.north - previous.south;
-    final moveX = _normalize(
-      west + _width / 2 - previous.west - previous._width / 2,
-    ).abs();
-    final moveY = ((south + north - previous.south - previous.north) / 2).abs();
-    return moveX > previous._width * change ||
-        moveY > previousHeight * change ||
-        (_width - previous._width).abs() > previous._width * change ||
-        (height - previousHeight).abs() > previousHeight * change;
-  }
-
   double _x(double lon) {
     var x = lon;
     while (x < west) {
@@ -240,9 +226,9 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
   GeoViewport viewport, {
   List<dynamic>? fullOutlines,
   GeoViewport? safeViewport,
+  GeoViewport? retainViewport,
   Map<String, (double, double)> previous = const {},
   Map<String, (double, double)> preferred = const {},
-  bool recenter = false,
   String? selectedId,
 }) {
   final outlines = <String, Map>{};
@@ -259,6 +245,8 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
     }
   }
   final result = <String, (double, double)>{};
+  final placementBounds = safeViewport ?? viewport;
+  final retentionBounds = retainViewport ?? placementBounds;
   for (final item in labels) {
     if (item is! Map ||
         item['properties'] is! Map ||
@@ -275,22 +263,19 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
         !outlines.containsKey(id)) {
       continue;
     }
-    // Preferred points have already been checked against the full outline.
-    final fixed = preferred[id];
-    if (fixed != null &&
-        (safeViewport ?? viewport).contains(fixed.$1, fixed.$2)) {
-      result[id] = fixed;
-      continue;
-    }
+    // Use a larger retention area so labels don't jump back on a short pan.
     final anchor = previous[id];
-    final fits =
-        anchor != null && safeViewport?.contains(anchor.$1, anchor.$2) == true;
-    if (fits && !recenter) {
+    if (anchor != null && retentionBounds.contains(anchor.$1, anchor.$2)) {
       result[id] = anchor;
       continue;
     }
+    final fixed = preferred[id];
+    if (fixed != null && placementBounds.contains(fixed.$1, fixed.$2)) {
+      result[id] = fixed;
+      continue;
+    }
     final outline = outlines[id]!;
-    if (id == selectedId && !fits && anchor != null && safeViewport != null) {
+    if (id == selectedId && anchor != null && safeViewport != null) {
       final point = _fitSelectedAnchor(outline, anchor, safeViewport);
       if (point != null) {
         result[id] = (point.longitude, point.latitude);
@@ -300,15 +285,14 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
     final interior = safeViewport == null
         ? null
         : countryLabelAnchor(outline, safeViewport);
-    final point = interior ?? countryLabelAnchor(outline, viewport);
-    if (fits &&
-        (point == null ||
-            (_normalize(point.longitude - anchor.$1).abs() <
-                    viewport._width * .08 &&
-                (point.latitude - anchor.$2).abs() <
-                    (viewport.north - viewport.south) * .08))) {
+    if (interior == null &&
+        anchor != null &&
+        viewport.contains(anchor.$1, anchor.$2)) {
       result[id] = anchor;
-    } else if (point != null) {
+      continue;
+    }
+    final point = interior ?? countryLabelAnchor(outline, viewport);
+    if (point != null) {
       result[id] = (point.longitude, point.latitude);
     }
   }
