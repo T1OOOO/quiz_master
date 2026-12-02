@@ -2,7 +2,9 @@
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution
 4.0 International. https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
-Meshes are grouped and reduced to separate overview and close-up budgets.
+Meshes from the PART-OF and IS-A downloads are grouped and reduced to separate
+overview and close-up budgets. Install numpy, scipy and fast-simplification to
+regenerate both files.
 """
 import argparse
 import csv
@@ -60,31 +62,29 @@ def geometry(archive, files, identifiers):
 
 
 def simplify(vertices, triangles, budget, detailed):
-    step = 1.0 if detailed else 2.0
-    while True:
-        cells, sums, remap = {}, [], []
-        for v in vertices:
-            key = tuple(round(x / step) for x in v)
-            if key not in cells:
-                cells[key] = len(sums)
-                sums.append([0., 0., 0., 0])
-            i = cells[key]
-            remap.append(i)
-            for axis in range(3):
-                sums[i][axis] += v[axis]
-            sums[i][3] += 1
-        faces = {}
-        for a, b, c in triangles:
-            face = (remap[a], remap[b], remap[c])
-            unique = tuple(sorted(face))
-            if unique[0] != unique[1] and unique[1] != unique[2]:
-                faces.setdefault(unique, face)
-        if len(faces) <= budget:
-            break
-        step *= 1.3
-    compact = {i: j for j, i in enumerate(sorted({i for f in faces.values() for i in f}))}
-    return ([round(x/n) for i in compact for *v,n in [sums[i]] for x in v],
-            [compact[i] for f in faces.values() for i in f])
+    import numpy as np
+    from fast_simplification import simplify as reduce_mesh
+
+    points = np.asarray(vertices, dtype=np.float64)
+    faces = np.asarray(triangles, dtype=np.int32)
+    if len(faces) > budget:
+        points, faces = reduce_mesh(points, faces, target_count=budget)
+    # Some source meshes have open boundaries the reducer preserves. Limit
+    # the whole-body view's cost while keeping that geometry in close-up.
+    if not detailed and len(faces) > budget * 1.2:
+        step = 2.0
+        original_points, original_faces = points, faces
+        while len(faces) > budget:
+            _, inverse = np.unique(np.rint(original_points / step), axis=0, return_inverse=True)
+            counts = np.bincount(inverse)
+            points = np.column_stack([np.bincount(inverse, weights=axis) / counts for axis in original_points.T])
+            faces = inverse[original_faces]
+            a, b, c = faces.T
+            faces = faces[(a != b) & (a != c) & (b != c)]
+            _, unique = np.unique(np.sort(faces, axis=1), axis=0, return_index=True)
+            faces = faces[np.sort(unique)]
+            step *= 1.3
+    return np.rint(points).astype(np.int32).ravel().tolist(), faces.ravel().tolist()
 
 
 def lung_surfaces(archive, files, terms):
@@ -97,7 +97,7 @@ def lung_surfaces(archive, files, terms):
     for name in ('left lung', 'right lung'):
         side, _ = geometry(archive, files, [key for key in dict.fromkeys(terms[name]) if key in files])
         samples = np.asarray(side)
-        low, high = np.percentile(samples, [.7, 99.3], axis=0)
+        low, high = np.percentile(samples, [1.5, 98.5], axis=0)
         samples = samples[((samples >= low) & (samples <= high)).all(axis=1)]
         hull = ConvexHull(samples)
         indices = {int(i): len(vertices) + n for n, i in enumerate(hull.vertices)}
@@ -159,8 +159,8 @@ def build(archive_path, elements_path, parts):
             if not candidates:
                 raise ValueError(f'No source meshes for {id}: {names}')
             vertices, triangles = lung_surfaces(archive, files, terms) if id == 'lungs' else geometry(archive, files, candidates)
-            overview_budget = 3600 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2400 if group == 'bones' else 1350
-            closeup_budget = 14000 if id == 'skeleton-skull' else 8500 if group == 'bones' or id == 'skin' else 5000
+            overview_budget = 4600 if id == 'skeleton-thoracic-cage' else 3600 if id in ('skeleton-lower-limbs', 'skeleton-skull') else 2400 if group == 'bones' else 1350
+            closeup_budget = 14000 if id == 'skeleton-skull' else 10000 if group == 'bones' or id == 'skin' else 5000
             for output, budget, detailed in ((result, overview_budget, False), (detail, closeup_budget, True)):
                 points, faces = simplify(vertices, triangles, budget, detailed)
                 if not faces:
