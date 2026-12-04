@@ -131,6 +131,55 @@ const _quizPreparations = {
     cover: 'philology.jpg',
   ),
   'vocabulary-society': (title: 'Этикет и общество', cover: 'philology.jpg'),
+  'home-alone-1-part-1': (
+    title: 'Один дома. Семья и отъезд',
+    cover: 'cinema.jpg',
+  ),
+  'home-alone-1-part-2': (
+    title: 'Один дома. Реквизит и развязка',
+    cover: 'cinema.jpg',
+  ),
+  'home-alone-1-part-3': (
+    title: 'Один дома. Съёмки и сцены',
+    cover: 'cinema.jpg',
+  ),
+  'home-alone-1-part-4': (
+    title: 'Один дома. Виннетка и соседи',
+    cover: 'cinema.jpg',
+  ),
+  'home-alone-1-part-5': (
+    title: 'Один дома. Реквизит и фильм внутри фильма',
+    cover: 'cinema.jpg',
+  ),
+  'nature-raccoons-anatomy': (
+    title: 'Еноты. Анатомия и способности',
+    cover: 'nature.jpg',
+  ),
+  'nature-raccoons-behavior': (
+    title: 'Еноты. Привычки и поведение',
+    cover: 'nature.jpg',
+  ),
+  'nature-raccoons-habitat': (
+    title: 'Еноты. Ареал и среда обитания',
+    cover: 'nature.jpg',
+  ),
+  'tf-animation-series': (
+    title: 'Трансформеры. Мультвселенная',
+    cover: 'cinema.jpg',
+  ),
+  'tf-general': (title: 'Трансформеры. Вселенная', cover: 'cinema.jpg'),
+  'tf-movies-bayverse': (
+    title: 'Трансформеры. Эпоха Майкла Бэя',
+    cover: 'cinema.jpg',
+  ),
+  'tf-movies-modern': (
+    title: 'Трансформеры. Новые герои и предыстории',
+    cover: 'cinema.jpg',
+  ),
+  'theme-harry-potter': (
+    title: 'Гарри Поттер. Хогвартс и книжный канон',
+    cover: 'cinema.jpg',
+  ),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
