@@ -81,6 +81,8 @@ void main() {
   testWidgets('brain list is available without scrolling past the diagram', (
     tester,
   ) async {
+    await tester.binding.setSurfaceSize(const Size(361, 692));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final data = jsonDecode(jsonEncode(_atlas)) as Map<String, dynamic>;
     final rows = data['organs'] as List;
     rows.add({

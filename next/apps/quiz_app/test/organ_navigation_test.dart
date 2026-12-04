@@ -22,19 +22,25 @@ void main() {
               key: await rootBundle.loadString(key),
           });
           await tester.pumpWidget(
-            MaterialApp(home: QuizipediaPage(bundle: bundle, simpleHome: true)),
+            MaterialApp(home: QuizipediaPage(bundle: bundle)),
           );
           await tester.pump();
           expect(find.byType(FutureBuilder<QuizipediaCatalog>), findsNothing);
         });
         await tester.pumpAndSettle();
-        final hub = find.byKey(const Key('home-body-atlas'));
-        await tester.ensureVisible(hub);
+        if (training) {
+          final trainingMode = find.text('Training');
+          await tester.scrollUntilVisible(trainingMode, 160);
+          await tester.tap(trainingMode);
+          await tester.pumpAndSettle();
+        }
+        final hub = find.text('Human atlas');
+        await tester.scrollUntilVisible(hub, 200);
+        await Scrollable.ensureVisible(tester.element(hub), alignment: .3);
+        await tester.pumpAndSettle();
         await tester.tap(hub);
         await tester.pumpAndSettle();
-        final entry = training
-            ? find.byKey(const Key('practice-organs'))
-            : find.text('Human organs and glands');
+        final entry = find.text('Human organs and glands');
         await tester.ensureVisible(entry);
         await tester.tap(entry);
         await tester.pumpAndSettle();

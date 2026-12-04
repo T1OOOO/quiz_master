@@ -779,11 +779,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Endocrine system'), findsNothing);
-      await tester.scrollUntilVisible(
-        find.text('Human organs and glands'),
-        200,
-      );
+      final hub = find.text('Human atlas');
+      await tester.scrollUntilVisible(hub, 200);
+      await tester.tap(hub);
+      await tester.pumpAndSettle();
       expect(find.text('Human organs and glands'), findsOneWidget);
+      expect(find.text('Endocrine system'), findsNothing);
     },
   );
 
