@@ -1,0 +1,178 @@
+part of 'main.dart';
+
+const _quizPreparationDirectory = 'assets/study/quiz-prep/';
+const _quizPreparationTitles = {
+  'prep-ballet': 'Балет',
+  'gastronomy-cooking-techniques': 'Секреты шеф-повара',
+  'prep-opera': 'Опера',
+  'prep-compositions': 'Музыкальные произведения — композиторы',
+};
+
+final _quizPreparationMarkdown = FutureProvider.autoDispose
+    .family<String, String>(
+      (_, id) => rootBundle.loadString('$_quizPreparationDirectory$id.md'),
+    );
+
+class _QuizPreparationPage extends ConsumerWidget {
+  const _QuizPreparationPage({
+    super.key,
+    required this.quizId,
+    required this.location,
+  });
+
+  final String quizId;
+  final Uri location;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final reading = location.queryParameters['read'] == '1';
+    final options = Map.of(location.queryParameters)..remove('read');
+    final title = _quizPreparationTitles[quizId]!;
+    final start = FilledButton.icon(
+      key: const Key('quiz-prep-start'),
+      onPressed: () => context.go(
+        location
+            .replace(
+              path: '/quiz/$quizId',
+              queryParameters: {...options, 'play': '1'},
+            )
+            .toString(),
+      ),
+      icon: const Icon(Icons.play_arrow),
+      label: Text(l10n.startQuiz),
+    );
+
+    return SourceScaffold(
+      compact: true,
+      title: reading ? title : null,
+      backLocation: reading
+          ? location.replace(queryParameters: options).toString()
+          : '/library',
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: reading
+              ? Column(
+                  children: [
+                    Expanded(child: _reader(context, ref)),
+                    Padding(padding: const EdgeInsets.all(12), child: start),
+                  ],
+                )
+              : ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                  children: [
+                    _SourceCover(
+                      imageKey: const Key('quiz-prep-cover'),
+                      asset: quizId == 'gastronomy-cooking-techniques'
+                          ? 'assets/categories/food.jpg'
+                          : 'assets/categories/music.jpg',
+                      title: title,
+                    ),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        OutlinedButton.icon(
+                          key: const Key('quiz-prep-read'),
+                          onPressed: () => context.go(
+                            location
+                                .replace(
+                                  queryParameters: {...options, 'read': '1'},
+                                )
+                                .toString(),
+                          ),
+                          icon: const Icon(Icons.menu_book_outlined),
+                          label: Text(l10n.studyRead),
+                        ),
+                        start,
+                      ],
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _reader(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final article = _quizPreparationMarkdown(quizId);
+    return ref
+        .watch(article)
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l10n.studyLoadError),
+                TextButton(
+                  onPressed: () => ref.invalidate(article),
+                  child: Text(l10n.retry),
+                ),
+              ],
+            ),
+          ),
+          data: (markdown) => SingleChildScrollView(
+            key: const Key('quiz-prep-article'),
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+            child: _StudyPaperCard(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SelectionArea(
+                    child: constraints.maxWidth >= 540
+                        ? _markdownBody(context, markdown)
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final block in _studyMobileBlocks(markdown))
+                                switch (block) {
+                                  _StudyMarkdownBlock(:final markdown) =>
+                                    _markdownBody(context, markdown),
+                                  _StudyTableBlock(
+                                    :final headers,
+                                    :final rows,
+                                  ) =>
+                                    _StudyMobileTable(
+                                      headers: headers,
+                                      rows: rows,
+                                    ),
+                                },
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+  }
+
+  Widget _markdownBody(BuildContext context, String markdown) => MarkdownBody(
+    data: markdown,
+    styleSheet: _studyMarkdownStyle(context),
+    onTapLink: (_, url, _) => _openStudyUrl(url),
+    imageBuilder: (uri, _, alt) {
+      final asset = Uri(path: _quizPreparationDirectory).resolveUri(uri).path;
+      if (uri.hasScheme ||
+          uri.hasAuthority ||
+          !(asset.startsWith('assets/categories/') ||
+              asset.startsWith('assets/quizipedia/'))) {
+        return _StudyImageFallback(label: alt);
+      }
+      return Image.asset(
+        asset,
+        semanticLabel: alt,
+        width: double.infinity,
+        height: 210,
+        fit: BoxFit.contain,
+        cacheWidth: _studyImageCacheWidth(context),
+        errorBuilder: (_, _, _) => _StudyImageFallback(label: alt),
+      );
+    },
+  );
+}

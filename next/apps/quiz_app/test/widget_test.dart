@@ -647,6 +647,61 @@ void main() {
     expect(find.text('Display name'), findsNothing);
     expect(find.text('Question 1'), findsOneWidget);
   });
+  testWidgets('quiz preparation waits for Start and keeps round options', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 730));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final api = await _QuizTestServer.start()
+      ..quizId = 'prep-ballet';
+    addTearDown(api.close);
+    final client = QuizApiClient(baseUri: api.baseUri);
+    final adapter = _QuizTestAdapter(api);
+    client.dio.httpClientAdapter = adapter;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [quizApiProvider.overrideWithValue(client)],
+        child: const QuizApp(
+          initialLocation: '/quiz/prep-ballet?round=0&difficulty=easy',
+          defaultLocale: Locale('ru'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final read = find.byKey(const Key('quiz-prep-read'));
+    final start = find.byKey(const Key('quiz-prep-start'));
+    expect(read.hitTestable(), findsOneWidget);
+    expect(start.hitTestable(), findsOneWidget);
+    expect(adapter.selectedAttempt, isNull);
+
+    await tester.tap(read);
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Кто написал музыку к спектаклю', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.semanticLabel ==
+                'Иллюстрация к музыкальному разделу Quiz Master',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('study-image-fallback')), findsNothing);
+    expect(adapter.selectedAttempt, isNull);
+    expect(start.hitTestable(), findsOneWidget);
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(adapter.selectedAttempt, 'prep-ballet');
+    expect(find.text('Question 1'), findsOneWidget);
+    final router = GoRouter.of(tester.element(find.byType(QuestionCard)));
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(uri.queryParameters['round'], '0');
+    expect(uri.queryParameters['difficulty'], 'easy');
+  });
+
   testWidgets('selected quiz opens directly without asking for a name', (
     tester,
   ) async {
@@ -1085,6 +1140,7 @@ class _QuizTestServer {
   var historyCount = 0;
   var feedbackCount = 0;
   var flagMedia = false;
+  var quizId = 'quiz-many';
   Map<String, Object>? firstQuestion;
 
   static Future<_QuizTestServer> start({
@@ -1120,7 +1176,11 @@ class _QuizTestServer {
         status = 503;
         response = _retryableError;
       } else {
-        response = _catalogJson(empty: empty, flagMedia: flagMedia);
+        response = _catalogJson(
+          empty: empty,
+          flagMedia: flagMedia,
+          quizId: quizId,
+        );
         if (firstQuestion != null) {
           ((response as Map)['quiz']['questions'] as List)[0] = firstQuestion;
         }
@@ -1250,24 +1310,33 @@ const _retryableError = <String, Object>{
 Map<String, Object> _catalogJson({
   required bool empty,
   bool flagMedia = false,
+  String quizId = 'quiz-many',
 }) => {
   'bundle_version': 'v25',
   'bundle_sha256': 'a' * 64,
   'quiz': {
-    'quiz_id': 'quiz-many',
+    'quiz_id': quizId,
     'revision': {'number': 1, 'sha256': 'b' * 64},
     'locale': 'en',
     'questions': empty
         ? <Object>[]
         : [
             for (var index = 1; index <= 25; index++)
-              _questionJson(index, flagMedia: flagMedia && index == 1),
+              _questionJson(
+                index,
+                flagMedia: flagMedia && index == 1,
+                quizId: quizId,
+              ),
           ],
   },
 };
 
-Map<String, Object> _questionJson(int index, {bool flagMedia = false}) => {
-  'quiz_id': 'quiz-many',
+Map<String, Object> _questionJson(
+  int index, {
+  bool flagMedia = false,
+  String quizId = 'quiz-many',
+}) => {
+  'quiz_id': quizId,
   'question_id': 'q-${index.toString().padLeft(3, '0')}',
   'revision': {'number': index, 'sha256': '${index % 10}' * 64},
   'stem': 'Question $index',

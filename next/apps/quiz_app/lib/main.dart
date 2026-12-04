@@ -39,6 +39,7 @@ part 'journey_pages.dart';
 part 'discovery.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
+part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';
 
@@ -261,7 +262,27 @@ GoRouter createRouter({String initialLocation = '/'}) {
           ),
           GoRoute(path: '/', builder: (_, _) => const CatalogPage()),
           GoRoute(
+            path: '/quiz/:quizId/prepare',
+            redirect: (_, state) {
+              final id = playableQuizId(state.pathParameters['quizId']!);
+              return _quizPreparationTitles.containsKey(id) ? null : '/quiz/$id';
+            },
+            builder: (_, state) => _QuizPreparationPage(
+              key: ValueKey(state.uri),
+              quizId: playableQuizId(state.pathParameters['quizId']!),
+              location: state.uri,
+            ),
+          ),
+          GoRoute(
             path: '/quiz/:quizId',
+            redirect: (_, state) {
+              final id = playableQuizId(state.pathParameters['quizId']!);
+              if (state.uri.queryParameters['play'] == '1' ||
+                  !_quizPreparationTitles.containsKey(id)) {
+                return null;
+              }
+              return state.uri.replace(path: '/quiz/$id/prepare').toString();
+            },
             builder: (_, state) => CatalogPage(
               key: ValueKey(state.uri.toString()),
               quizId: state.pathParameters['quizId']!,

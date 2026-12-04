@@ -1,6 +1,6 @@
 # Опера. Как узнать композитора по сцене
 
-![Фасад Венской государственной оперы](../../../next/apps/quiz_app/assets/quizipedia/media-countries-vienna-state-opera.jpg)
+![Фасад Венской государственной оперы](../../quizipedia/media-countries-vienna-state-opera.jpg)
 
 *Венская государственная опера. Фото Wiener Staatsoper GmbH, кадр из атласа Quiz Master. [Оригинал фотографии](https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)*
 
