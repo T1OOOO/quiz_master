@@ -180,6 +180,63 @@ const _quizPreparations = {
     title: 'Гарри Поттер. Хогвартс и книжный канон',
     cover: 'cinema.jpg',
   ),
+  'cats-behavior-and-psychology': (
+    title: 'Поведение и психология кошек',
+    cover: 'nature.jpg',
+  ),
+  'cats-biology-senses-part-1': (
+    title: 'Органы чувств кошек. Часть 1',
+    cover: 'nature.jpg',
+  ),
+  'cats-biology-senses-part-2': (
+    title: 'Органы чувств кошек. Часть 2',
+    cover: 'nature.jpg',
+  ),
+  'cats-biology-senses-part-3': (
+    title: 'Органы чувств кошек. Часть 3',
+    cover: 'nature.jpg',
+  ),
+  'cats-biology-senses-part-4': (
+    title: 'Органы чувств кошек. Часть 4',
+    cover: 'nature.jpg',
+  ),
+  'dogs-biology-senses-part-1': (
+    title: 'Органы чувств собак. Часть 1',
+    cover: 'nature.jpg',
+  ),
+  'dogs-biology-senses-part-2': (
+    title: 'Органы чувств собак. Часть 2',
+    cover: 'nature.jpg',
+  ),
+  'dogs-biology-senses-part-3': (
+    title: 'Органы чувств собак. Часть 3',
+    cover: 'nature.jpg',
+  ),
+  'nature-raccoons-culture': (
+    title: 'Еноты. Поп-культура и легенды',
+    cover: 'nature.jpg',
+  ),
+  'nature-raccoons-science': (
+    title: 'Еноты. Наука и классификация',
+    cover: 'nature.jpg',
+  ),
+  'nature-raccoons-trivia': (
+    title: 'Еноты. Продвинутая эрудиция',
+    cover: 'nature.jpg',
+  ),
+  'tf-animation-unicron-tech': (
+    title: 'Трансформеры. Юникрон и технологии',
+    cover: 'cinema.jpg',
+  ),
+  'tf-hardcore': (
+    title: 'Трансформеры. Хардкорная викторина',
+    cover: 'cinema.jpg',
+  ),
+  'tf-lore': (title: 'Трансформеры. Комиксы и легенды', cover: 'cinema.jpg'),
+  'tf-toys': (
+    title: 'Трансформеры. Японские сериалы и игрушки',
+    cover: 'cinema.jpg',
+  ),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
