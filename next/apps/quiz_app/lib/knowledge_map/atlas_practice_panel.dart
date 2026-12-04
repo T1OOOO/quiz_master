@@ -367,7 +367,9 @@ class AtlasPracticePanel extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: OutlinedButton(
-                  onPressed: busy || solved ? null : () => onAnswer(country.id),
+                  onPressed: busy || solved || guesses.contains(country.id)
+                      ? null
+                      : () => onAnswer(country.id),
                   style: OutlinedButton.styleFrom(
                     alignment: mode == 3
                         ? Alignment.center

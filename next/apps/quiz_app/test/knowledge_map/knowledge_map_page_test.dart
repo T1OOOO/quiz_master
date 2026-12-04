@@ -1125,6 +1125,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Try again'), findsOneWidget);
     expect(find.text('Attempts: 1'), findsOneWidget);
+    select('MC');
+    await tester.pumpAndSettle();
+    expect(find.text('Attempts: 1'), findsOneWidget);
     select('FR');
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);

@@ -391,7 +391,7 @@ class _HistoryMapState extends State<HistoryMap> {
     unawaited(refreshPolityFilter());
   }
 
-  (HistoryEventPin, Size)? lastFlatFocus;
+  int? lastFlatFocus;
 
   void revealFlatPin(
     HistoryEventPin? pin,
@@ -403,7 +403,7 @@ class _HistoryMapState extends State<HistoryMap> {
       lastFlatFocus = null;
       return;
     }
-    final focus = (pin, size);
+    final focus = focusRequest;
     if (focus == lastFlatFocus) return;
     lastFlatFocus = focus;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -593,12 +593,12 @@ class _HistoryMapState extends State<HistoryMap> {
     transform.value = Matrix4.diagonal3Values(zoom, zoom, zoom)
       ..setTranslationRaw(
         (center.dx - scene.dx * zoom).clamp(
-          math.min(0.0, size.width * (1 - zoom)),
-          math.max(0.0, size.width * (1 - zoom)),
+          math.min(size.width * (1 - 1.5 * zoom), size.width * .5 * zoom),
+          math.max(size.width * (1 - 1.5 * zoom), size.width * .5 * zoom),
         ),
         (center.dy - scene.dy * zoom).clamp(
-          math.min(0.0, size.height * (1 - zoom)),
-          math.max(0.0, size.height * (1 - zoom)),
+          math.min(size.height * (1 - 1.5 * zoom), size.height * .5 * zoom),
+          math.max(size.height * (1 - 1.5 * zoom), size.height * .5 * zoom),
         ),
         0,
       );
@@ -1014,6 +1014,10 @@ class _HistoryMapState extends State<HistoryMap> {
                                   transformationController: transform,
                                   minScale: flatMinScale,
                                   maxScale: flatMaxScale,
+                                  boundaryMargin: EdgeInsets.symmetric(
+                                    horizontal: box.maxWidth / 2,
+                                    vertical: box.maxHeight / 2,
+                                  ),
                                   child: MouseRegion(
                                     onHover: (event) => hoverPolity(
                                       polityAt(event.localPosition),

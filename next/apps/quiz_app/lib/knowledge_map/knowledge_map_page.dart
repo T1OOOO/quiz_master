@@ -2290,6 +2290,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       }
       if (practiceRound >= practiceLength) {
         setState(() => practiceFinished = true);
+        final map = controller;
+        if (map != null && ready) {
+          await clearPracticeHints(map);
+          await map.setFilter(
+            'practice-guesses',
+            _countryContextFilter('country_id', const []),
+          );
+          await _setSelectedCountry(map, '');
+        }
         return;
       }
       final candidates = practiceCountries..shuffle();
@@ -2433,10 +2442,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         !practice ||
         practiceFinished ||
         practiceSolved ||
-        practiceTarget == null) {
+        practiceTarget == null ||
+        practiceGuesses.contains(id)) {
       return;
     }
+    final c = controller;
+    final showOnMap = c != null && ready && practiceMode < 2;
     setState(() {
+      practiceBusy = showOnMap;
       practiceAnswer = id;
       practiceGuesses.add(id);
       if (practiceSolved) {
@@ -2445,8 +2458,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         if (country != null) recordPractice(country, solved: true);
       }
     });
-    final c = controller;
-    if (c != null && ready && practiceMode < 2) {
+    if (showOnMap) {
       try {
         await c.setFilter(
           'practice-guesses',
@@ -2463,6 +2475,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
       } catch (error) {
         debugPrint('Knowledge map: practice outline unavailable: $error');
+      } finally {
+        if (mounted) setState(() => practiceBusy = false);
       }
     }
   }
@@ -4083,11 +4097,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         transitionDuration: duration,
         reverseTransitionDuration: duration,
         pageBuilder: (routeContext, _, _) {
-          Future<void> returnToWorld(AtlasView updated) async {
+          Future<void> returnToWorld(
+            AtlasView updated, {
+            String? section,
+          }) async {
             if (returning || ModalRoute.of(routeContext)?.isCurrent != true) {
               return;
             }
             returning = true;
+            worldSection = section;
             var restored = false;
             try {
               if (restoreBeforeReturn) {
@@ -4115,10 +4133,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             initialCamera: view.camera,
             onHome: widget.onHome,
             onWorld: returnToWorld,
-            onWorldSection: (section, currentView) {
-              worldSection = section;
-              unawaited(returnToWorld(currentView));
-            },
+            onWorldSection: (section, currentView) =>
+                unawaited(returnToWorld(currentView, section: section)),
           );
         },
         transitionsBuilder: (_, animation, _, child) => FadeTransition(
