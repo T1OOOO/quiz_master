@@ -633,17 +633,18 @@ class _QuestionCardState extends State<QuestionCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            MarkdownBody(
-              data: widget.question.stem,
-              selectable: true,
-              imageBuilder: (_, _, _) => const SizedBox.shrink(),
-              styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                  .copyWith(
-                    p: compact
-                        ? Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontSize: 18)
-                        : Theme.of(context).textTheme.titleLarge,
-                  ),
+            SelectionArea(
+              child: MarkdownBody(
+                data: widget.question.stem,
+                imageBuilder: (_, _, _) => const SizedBox.shrink(),
+                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                    .copyWith(
+                      p: compact
+                          ? Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontSize: 18)
+                          : Theme.of(context).textTheme.titleLarge,
+                    ),
+              ),
             ),
             if (questionImage != null) ...[
               const SizedBox(height: 12),
@@ -903,12 +904,13 @@ class ExplanationPanel extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            MarkdownBody(
-              data: reveal.explanation,
-              selectable: true,
-              imageBuilder: (_, _, _) => const SizedBox.shrink(),
-              styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-                p: DefaultTextStyle.of(context).style,
+            SelectionArea(
+              child: MarkdownBody(
+                data: reveal.explanation,
+                imageBuilder: (_, _, _) => const SizedBox.shrink(),
+                styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+                  p: DefaultTextStyle.of(context).style,
+                ),
               ),
             ),
             if (reveal.quizId != null &&

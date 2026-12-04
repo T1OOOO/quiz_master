@@ -1000,7 +1000,11 @@ void main() {
         matching: find.byType(MarkdownBody),
       );
       expect(markdown, findsOneWidget);
-      expect(tester.widget<MarkdownBody>(markdown).selectable, isTrue);
+      expect(
+        find.ancestor(of: markdown, matching: find.byType(SelectionArea)),
+        findsOneWidget,
+      );
+      expect(find.byType(SelectableText), findsNothing);
       expect(find.text('**Spoons** — a table utensil.'), findsNothing);
       expect(find.text('Spoons — a table utensil.'), findsOneWidget);
     },
