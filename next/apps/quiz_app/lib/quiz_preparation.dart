@@ -1,13 +1,42 @@
 part of 'main.dart';
 
 const _quizPreparationDirectory = 'assets/study/quiz-prep/';
-const _quizPreparationTitles = {
-  'prep-ballet': 'Балет',
-  'gastronomy-cooking-techniques': 'Секреты шеф-повара',
-  'prep-opera': 'Опера',
-  'prep-compositions': 'Музыкальные произведения — композиторы',
-  'prep-musicals': 'Мюзиклы',
-  'prep-wave20-paintings': 'Картины: детали и контекст',
+const _quizPreparations = {
+  'prep-ballet': (title: 'Балет', cover: 'music.jpg'),
+  'gastronomy-cooking-techniques': (
+    title: 'Секреты шеф-повара',
+    cover: 'food.jpg',
+  ),
+  'prep-opera': (title: 'Опера', cover: 'music.jpg'),
+  'prep-compositions': (
+    title: 'Музыкальные произведения — композиторы',
+    cover: 'music.jpg',
+  ),
+  'prep-musicals': (title: 'Мюзиклы', cover: 'music.jpg'),
+  'prep-wave20-paintings': (
+    title: 'Картины: детали и контекст',
+    cover: 'history-art-cover.webp',
+  ),
+  'prep-greek-mythology': (
+    title: 'Греция: боги и герои',
+    cover: 'mythology-greece-cover.webp',
+  ),
+  'prep-history-events': (
+    title: 'События, которые изменили мир',
+    cover: 'history.jpg',
+  ),
+  'prep-capitals-1': (
+    title: 'Столицы: отличай известный город от столицы',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-film-actors-1': (
+    title: 'Кино и актёры: роли в популярных фильмах',
+    cover: 'cinema.jpg',
+  ),
+  'preparation-books-classic': (
+    title: 'Литература: классика — авторы',
+    cover: 'philology.jpg',
+  ),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
@@ -30,7 +59,7 @@ class _QuizPreparationPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final reading = location.queryParameters['read'] == '1';
     final options = Map.of(location.queryParameters)..remove('read');
-    final title = _quizPreparationTitles[quizId]!;
+    final (:title, :cover) = _quizPreparations[quizId]!;
     final start = FilledButton.icon(
       key: const Key('quiz-prep-start'),
       onPressed: () => context.go(
@@ -73,13 +102,7 @@ class _QuizPreparationPage extends ConsumerWidget {
                   children: [
                     _SourceCover(
                       imageKey: const Key('quiz-prep-cover'),
-                      asset: switch (quizId) {
-                        'gastronomy-cooking-techniques' =>
-                          'assets/categories/food.jpg',
-                        'prep-wave20-paintings' =>
-                          'assets/categories/history-art-cover.webp',
-                        _ => 'assets/categories/music.jpg',
-                      },
+                      asset: 'assets/categories/$cover',
                       title: title,
                     ),
                     const SizedBox(height: 20),
@@ -174,7 +197,7 @@ class _QuizPreparationPage extends ConsumerWidget {
           uri.hasAuthority ||
           !(asset.startsWith('assets/categories/') ||
               asset.startsWith('assets/quizipedia/') ||
-              asset.startsWith(_quizPreparationDirectory))) {
+              asset.startsWith('assets/study/'))) {
         return _StudyImageFallback(label: alt);
       }
       return Image.asset(

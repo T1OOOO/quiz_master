@@ -1,6 +1,6 @@
 # Кино и актёры. Как запомнить роль вместе с исполнителем
 
-![Иллюстрация к разделу кино Quiz Master](../../../next/apps/quiz_app/assets/categories/cinema.jpg)
+![Иллюстрация к разделу кино Quiz Master](../../categories/cinema.jpg)
 
 В одной сцене Харрисон Форд управляет «Тысячелетним соколом», в другой — пытается добыть древний артефакт. Лицо знакомое, а персонажи разные. Запоминайте роль вместе с названием фильма и годом выхода: тогда подсказка восстановит нужного героя, а не просто фамилию актёра.
 
@@ -10,7 +10,7 @@
 
 ## Прототип, персонаж и исполнитель
 
-Если по сюжету знаете, кто такой Сальери, сделайте ещё один шаг: в «Амадее» его играет Ф. Мюррей Абрахам. Так же можно запомнить Лиама Нисона в роли Оскара Шиндлера и Киллиана Мёрфи в роли Роберта Оппенгеймера. В «Крёстном отце» фамилия Корлеоне тоже требует уточнения: Аль Пачино играет Майкла, сына Вито. [Каталог Американского института кино](https://catalog.afi.com/) · [«Оппенгеймер» у Universal](https://www.universalpictures.com/movies/oppenheimer)
+Если по сюжету знаете, кто такой Сальери, сделайте ещё один шаг: в «Амадее» его играет Ф. Мюррей Абрахам. Так же можно запомнить Лиама Нисона в роли Оскара Шиндлера и Киллиана Мёрфи в роли Роберта Оппенгеймера. В «Крёстном отце» фамилия Корлеоне тоже требует уточнения: Аль Пачино играет Майкла, сына Вито. [«Оппенгеймер» у Universal](https://www.universalpictures.com/movies/oppenheimer)
 
 ## Версия, возраст и голос
 
@@ -48,3 +48,11 @@
 | «Холодное сердце» (2013) | взрослая Эльза (оригинальная английская версия, озвучивание) | Идина Мензел |
 | «Паразиты» (2019) | Ким Ки-у | Чхве У-щик |
 | «Оппенгеймер» (2023) | Дж. Роберт Оппенгеймер | Киллиан Мёрфи |
+
+## Титры и каталоги фильмов
+
+- [«Унесённые ветром» (1939)](https://catalog.afi.com/Catalog/MovieDetails/1181) · [«Семь самураев» (1954)](https://www.criterion.com/films/165-seven-samurai) · [«Крёстный отец» (1972)](https://catalog.afi.com/Catalog/MovieDetails/54023) · [«Звёздные войны. Эпизод IV: Новая надежда» (1977)](https://www.starwars.com/news/exclusive-ebooks-videoaudio-complete-contents-revealed)
+- [«Чужой» (1979)](https://catalog.afi.com/Catalog/PersonDetails/240758) · [«Индиана Джонс: В поисках утраченного ковчега» (1981)](https://catalog.afi.com/Film/67250-RAIDERS-OFTHELOSTARK) · [«Амадей» (1984)](https://catalog.afi.com/Film/56996-AMADEUS) · [«Молчание ягнят» (1991)](https://catalog.afi.com/Film/55200-THE-SILENCEOFTHELAMBS)
+- [«Список Шиндлера» (1993)](https://catalog.afi.com/Film/67172-SCHINDLERS-LIST?cxt=ymal) · [«Криминальное чтиво» (1994)](https://catalog.afi.com/Catalog/moviedetails/55207) · [«Титаник» (1997)](https://catalog.afi.com/Catalog/moviedetails/55202) · [«Матрица» (1999)](https://catalog.afi.com/Catalog/moviedetails/61230)
+- [«Амели» (2001)](https://www.bfi.org.uk/film/2828d25a-1b4d-517f-9da7-99cac2e45c2e/amelie) · [«Властелин колец: Братство Кольца» (2001)](https://catalog.afi.com/Catalog/moviedetails/53926) · [«Лабиринт Фавна» (2006)](https://www.festival-cannes.com/en/f/el-laberinto-del-fauno/) · [«Тёмный рыцарь» (2008)](https://catalog.afi.com/Catalog/moviedetails/55498)
+- [«1+1» (ориг. Intouchables, 2011)](https://www.gaumont.com/fr/actualites/incollables-sur-intouchables) · [«Холодное сердце» (2013)](https://movies.disney.com/frozen/) · [«Паразиты» (2019)](https://cdn-media.festival-cannes.com/film_film/0002/54/b39cba1a6b84f896148436843dcaea423ff51442.pdf#page=15) · [«Оппенгеймер» (2023)](https://www.universalpicturesathome.com/press-release/oppenheimer-press-release)

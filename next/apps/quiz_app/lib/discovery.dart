@@ -489,7 +489,7 @@ String _quizLocation(
   queryParameters: {
     if (round != null) 'round': '$round',
     if (difficulty != null) 'difficulty': difficulty.wireName,
-    if (play && _quizPreparationTitles.containsKey(quizId)) 'play': '1',
+    if (play && _quizPreparations.containsKey(quizId)) 'play': '1',
   },
 ).toString();
 

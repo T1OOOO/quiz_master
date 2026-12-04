@@ -10,7 +10,8 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +47,8 @@ part 'feedback_admin.dart';
 void main() => runApp(
   ProviderScope(
     child: QuizApp(
-      initialLocation: !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+      initialLocation:
+          !kIsWeb && defaultTargetPlatform == TargetPlatform.android
           ? '/atlas/map-preview'
           : '/quizipedia',
       defaultLocale: const Locale('ru'),
@@ -125,12 +127,14 @@ ThemeData _theme(Brightness brightness) {
     brightness: brightness,
     surface: dark ? const Color(0xff111923) : const Color(0xfff5f7fb),
   );
-  final colors = dark ? seeded.copyWith(
-    primaryContainer:const Color(0xff203b55),
-    onPrimaryContainer:const Color(0xffd6e9ff),
-    errorContainer:const Color(0xff3a2830),
-    onErrorContainer:const Color(0xffffd9de),
-  ) : seeded;
+  final colors = dark
+      ? seeded.copyWith(
+          primaryContainer: const Color(0xff203b55),
+          onPrimaryContainer: const Color(0xffd6e9ff),
+          errorContainer: const Color(0xff3a2830),
+          onErrorContainer: const Color(0xffffd9de),
+        )
+      : seeded;
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
@@ -182,12 +186,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(
             path: '/atlas/map-preview',
             builder: (context, state) => KnowledgeMapPage(
-              key: ValueKey(state.uri.path + (state.uri.queryParameters['practice'] ?? '')),
-              initialPracticeMode: switch (state.uri.queryParameters['practice']) {
-                'find' => 0,
-                'outline' => 2,
-                _ => null,
-              },
+              key: ValueKey(
+                state.uri.path + (state.uri.queryParameters['practice'] ?? ''),
+              ),
+              initialPracticeMode:
+                  switch (state.uri.queryParameters['practice']) {
+                    'find' => 0,
+                    'outline' => 2,
+                    _ => null,
+                  },
               onExit: state.uri.queryParameters.containsKey('practice')
                   ? () => context.go('/library')
                   : null,
@@ -204,7 +211,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
               russian: Localizations.localeOf(context).languageCode == 'ru',
               initialYear:
                   int.tryParse(state.uri.queryParameters['year'] ?? '') ?? 1914,
-              initialCountry: state.uri.queryParameters['country']?.toUpperCase(),
+              initialCountry: state.uri.queryParameters['country']
+                  ?.toUpperCase(),
               initialGlobe: state.uri.queryParameters['view'] == 'globe',
               onExit: () => context.go('/atlas/map-preview'),
               onHome: () => context.go('/quizipedia'),
@@ -225,12 +233,11 @@ GoRouter createRouter({String initialLocation = '/'}) {
         routes: [
           GoRoute(
             path: '/quizipedia',
-            builder: (context, _) =>
-                QuizipediaPage(
-                  simpleHome: true,
-                  onExit: () => context.go('/library'),
-                  onOpenMap: () => context.go('/atlas/map-preview'),
-                ),
+            builder: (context, _) => QuizipediaPage(
+              simpleHome: true,
+              onExit: () => context.go('/library'),
+              onOpenMap: () => context.go('/atlas/map-preview'),
+            ),
           ),
           GoRoute(
             path: '/quizipedia/collections',
@@ -265,7 +272,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quiz/:quizId/prepare',
             redirect: (_, state) {
               final id = playableQuizId(state.pathParameters['quizId']!);
-              return _quizPreparationTitles.containsKey(id)
+              return _quizPreparations.containsKey(id)
                   ? null
                   : state.uri.replace(path: '/quiz/$id').toString();
             },
@@ -280,7 +287,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
             redirect: (_, state) {
               final id = playableQuizId(state.pathParameters['quizId']!);
               if (state.uri.queryParameters['play'] == '1' ||
-                  !_quizPreparationTitles.containsKey(id)) {
+                  !_quizPreparations.containsKey(id)) {
                 return null;
               }
               return state.uri.replace(path: '/quiz/$id/prepare').toString();
@@ -619,7 +626,10 @@ class _QuestionCardState extends State<QuestionCard> {
                 onChanged: disabled ? null : (id) => _selectSingle(id!),
                 title: Text(
                   option.text,
-                  style: TextStyle(fontSize: compact ? 16 : null, color: Theme.of(context).colorScheme.onSurface),
+                  style: TextStyle(
+                    fontSize: compact ? 16 : null,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ),
               ),
             ),
@@ -642,7 +652,10 @@ class _QuestionCardState extends State<QuestionCard> {
                 onChanged: disabled ? null : (_) => _toggleMultiple(option.id),
                 title: Text(
                   option.text,
-                  style: TextStyle(fontSize: compact ? 16 : null, color: Theme.of(context).colorScheme.onSurface),
+                  style: TextStyle(
+                    fontSize: compact ? 16 : null,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ),
               ),
             ),
@@ -931,9 +944,8 @@ class ExplanationPanel extends StatelessWidget {
               child: MarkdownBody(
                 data: reveal.explanation,
                 imageBuilder: (_, _, _) => const SizedBox.shrink(),
-                styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-                  p: DefaultTextStyle.of(context).style,
-                ),
+                styleSheet: MarkdownStyleSheet.fromTheme(theme)
+                    .copyWith(p: DefaultTextStyle.of(context).style),
               ),
             ),
             if (reveal.quizId != null &&
