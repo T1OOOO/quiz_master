@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,74 @@ import 'package:quiz_app/main.dart';
 import 'package:quiz_app/quizipedia.dart';
 
 void main() {
+  for (final width in [390.0, 1440.0]) {
+    testWidgets(
+      'quiz preparation fills the $width viewport with a readable preview',
+      (tester) async {
+        await tester.binding.setSurfaceSize(Size(width, 900));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        const articlePath =
+            'assets/study/quiz-prep/gastronomy-traditions-and-etiquette.md';
+        addTearDown(() => rootBundle.evict(articlePath));
+        await tester.runAsync(() => rootBundle.loadString(articlePath));
+        final api = await _QuizTestServer.start()
+          ..quizId = 'gastronomy-traditions-and-etiquette';
+        addTearDown(api.close);
+        final client = QuizApiClient(baseUri: api.baseUri);
+        final adapter = _QuizTestAdapter(api);
+        client.dio.httpClientAdapter = adapter;
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [quizApiProvider.overrideWithValue(client)],
+            child: const QuizApp(
+              initialLocation: '/quiz/gastronomy-traditions-and-etiquette',
+              defaultLocale: Locale('ru'),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final cover = find.byKey(const Key('quiz-prep-cover'));
+        final read = find.byKey(const Key('quiz-prep-read'));
+        final start = find.byKey(const Key('quiz-prep-start'));
+        expect(tester.getTopLeft(cover).dy, lessThan(125));
+        expect(tester.getSize(cover).height, greaterThanOrEqualTo(180));
+        expect(tester.getSize(read), tester.getSize(start));
+        expect(tester.getSize(read).height, greaterThanOrEqualTo(48));
+        expect(Theme.of(tester.element(read)).brightness, Brightness.light);
+        final preview = find.byKey(const Key('quiz-prep-preview'));
+        for (var frame = 0; frame < 60 && preview.evaluate().isEmpty; frame++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        expect(preview, findsOneWidget);
+        if (width < 500) {
+          final previewBody = find.descendant(
+            of: preview,
+            matching: find.byType(MarkdownBody),
+          );
+          expect(tester.getRect(previewBody).right, lessThanOrEqualTo(330));
+        }
+        expect(
+          find.textContaining(
+            'ЮНЕСКО описывает французскую гастрономическую трапезу',
+            findRichText: true,
+          ),
+          findsOneWidget,
+        );
+        expect(adapter.selectedAttempt, isNull);
+        await tester.tap(read);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('quiz-prep-article')), findsOneWidget);
+        expect(adapter.selectedAttempt, isNull);
+      },
+    );
+  }
+
   testWidgets('question grid stays above the global feedback button', (
     tester,
   ) async {

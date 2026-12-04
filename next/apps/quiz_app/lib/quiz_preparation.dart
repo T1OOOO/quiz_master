@@ -398,6 +398,7 @@ class _QuizPreparationPage extends ConsumerWidget {
     final options = Map.of(location.queryParameters)..remove('read');
     final (:title, :cover) = _quizPreparations[quizId]!;
     final start = FilledButton.icon(
+      style: _actionStyle,
       key: const Key('quiz-prep-start'),
       onPressed: () => context.go(
         location
@@ -411,7 +412,16 @@ class _QuizPreparationPage extends ConsumerWidget {
       label: Text(l10n.startQuiz),
     );
 
-    return SourceScaffold(
+    final read = OutlinedButton.icon(
+      style: _actionStyle,
+      key: const Key('quiz-prep-read'),
+      onPressed: () => context.go(
+        location.replace(queryParameters: {...options, 'read': '1'}).toString(),
+      ),
+      icon: const Icon(Icons.menu_book_outlined),
+      label: Text(l10n.studyRead),
+    );
+    final page = SourceScaffold(
       compact: true,
       title: reading ? title : null,
       backLocation: reading
@@ -423,50 +433,201 @@ class _QuizPreparationPage extends ConsumerWidget {
                   'difficulty': difficulty,
               },
             ).toString(),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: reading
-              ? Column(
+      body: reading
+          ? Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(
                   children: [
-                    Expanded(child: _reader(context, ref)),
+                    Expanded(
+                      child: Builder(
+                        builder: (context) => _reader(context, ref),
+                      ),
+                    ),
                     Padding(padding: const EdgeInsets.all(12), child: start),
                   ],
-                )
-              : ListView(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-                  children: [
-                    _SourceCover(
-                      imageKey: const Key('quiz-prep-cover'),
-                      asset: 'assets/categories/$cover',
-                      title: title,
-                    ),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        OutlinedButton.icon(
-                          key: const Key('quiz-prep-read'),
-                          onPressed: () => context.go(
-                            location
-                                .replace(
-                                  queryParameters: {...options, 'read': '1'},
-                                )
-                                .toString(),
-                          ),
-                          icon: const Icon(Icons.menu_book_outlined),
-                          label: Text(l10n.studyRead),
-                        ),
-                        start,
-                      ],
-                    ),
-                  ],
                 ),
+              ),
+            )
+          : _landing(
+              title,
+              cover,
+              read,
+              start,
+              ref.watch(_quizPreparationMarkdown(quizId)).value,
+            ),
+    );
+
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.brightness == Brightness.light
+          ? theme
+          : _theme(Brightness.light),
+      child: page,
+    );
+  }
+
+  Widget _landing(
+    String title,
+    String cover,
+    Widget read,
+    Widget start,
+    String? markdown,
+  ) => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+    child: Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 992),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final theme = Theme.of(context);
+            final colors = theme.colorScheme;
+            final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+            final wide = constraints.maxWidth >= 780 * textScale;
+            final artwork = SizedBox(
+              width: double.infinity,
+              height: wide ? 320 : 196,
+              child: Image.asset(
+                'assets/categories/$cover',
+                key: const Key('quiz-prep-cover'),
+                fit: BoxFit.cover,
+                cacheWidth: wide ? 1000 : 820,
+                excludeFromSemantics: true,
+              ),
+            );
+            final actions = Padding(
+              padding: EdgeInsets.all(wide ? 30 : 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style:
+                          (wide
+                                  ? theme.textTheme.headlineLarge
+                                  : theme.textTheme.headlineSmall)
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  _actions(read, start),
+                ],
+              ),
+            );
+            final intro = markdown == null ? null : _previewMarkdown(markdown);
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Material(
+                  color: colors.surfaceContainerLowest,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                    side: BorderSide(color: colors.outlineVariant),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: wide
+                      ? Row(
+                          children: [
+                            Expanded(flex: 11, child: actions),
+                            Expanded(flex: 10, child: artwork),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [artwork, actions],
+                        ),
+                ),
+                if (intro != null) ...[
+                  const SizedBox(height: 20),
+                  Card(
+                    key: const Key('quiz-prep-preview'),
+                    margin: EdgeInsets.zero,
+                    color: colors.surfaceContainerLowest,
+                    child: Padding(
+                      padding: wide
+                          ? const EdgeInsets.all(28)
+                          : const EdgeInsetsDirectional.fromSTEB(
+                              20,
+                              20,
+                              52,
+                              20,
+                            ),
+                      child: MarkdownBody(
+                        data: intro,
+                        onTapLink: (_, url, _) => _openStudyUrl(url),
+                        styleSheet: MarkdownStyleSheet.fromTheme(theme)
+                            .copyWith(
+                              h2: theme.textTheme.titleLarge,
+                              p: theme.textTheme.bodyLarge?.copyWith(
+                                height: 1.55,
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ),
-    );
+    ),
+  );
+
+  static const _actionStyle = ButtonStyle(
+    minimumSize: WidgetStatePropertyAll(Size(0, 52)),
+    padding: WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    ),
+  );
+
+  Widget _actions(Widget read, Widget start) => LayoutBuilder(
+    builder: (context, constraints) {
+      final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+      final sideBySide = constraints.maxWidth >= 410 * textScale;
+      if (!sideBySide) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [read, const SizedBox(height: 10), start],
+        );
+      }
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: read),
+            const SizedBox(width: 12),
+            Expanded(child: start),
+          ],
+        ),
+      );
+    },
+  );
+
+  String? _previewMarkdown(String markdown) {
+    final blocks = markdown.split(RegExp(r'\r?\n[ \t]*\r?\n'));
+    final metadata = RegExp(r'^(?:#|!\[|\[|\||>|<|```|[-+*] |\d+\. )');
+    String? heading;
+    for (final block in blocks) {
+      final text = block.trim();
+      if (text.startsWith('## ')) {
+        heading = text;
+      }
+      final caption =
+          text.startsWith('*') &&
+          !text.startsWith('**') &&
+          text.endsWith('*') &&
+          !text.endsWith('**');
+      if (text.isEmpty || metadata.hasMatch(text) || caption) continue;
+      return heading == null ? text : '$heading\n\n$text';
+    }
+    return null;
   }
 
   Widget _reader(BuildContext context, WidgetRef ref) {
