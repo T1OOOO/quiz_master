@@ -203,6 +203,8 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           final segments = widget.folder.isEmpty
               ? <String>[]
               : widget.folder.split('/');
+          final viewport = MediaQuery.sizeOf(context);
+          final showCover = viewport.height >= 620 || viewport.width >= 760;
           return ListView(
             padding: EdgeInsets.all(compact ? 12 : 20),
             children: [
@@ -212,7 +214,9 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (segments.isNotEmpty && query.isEmpty) ...[
+                      if (showCover &&
+                          segments.isNotEmpty &&
+                          query.isEmpty) ...[
                         _SourceCover(
                           imageKey: const Key('category-hub-cover'),
                           asset: categoryCoverAsset(widget.folder),
@@ -306,7 +310,8 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                     builder: (_) => supportsAnatomy3D
                                         ? OrganAtlasPage(
                                             startIn3D: true,
-                                            practice3D: layer == BodyLayer.organs
+                                            practice3D:
+                                                layer == BodyLayer.organs
                                                 ? AnatomyPractice.organs
                                                 : AnatomyPractice.skeleton,
                                           )

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'russian_learning_text.dart';
 
 final _mediaByBundle = Expando<Future<Map<String, Map<String, dynamic>>>>();
@@ -32,11 +33,12 @@ class AtlasMedia extends StatelessWidget {
     this.fieldPath,
     this.compact = false,
     this.thumbnailSize = 52,
+    this.preferFullAsset = false,
     this.hideWhenMissing = false,
   });
   final String scope, entityId;
   final String? fieldPath;
-  final bool compact, hideWhenMissing;
+  final bool compact, preferFullAsset, hideWhenMissing;
   final double thumbnailSize;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
@@ -60,6 +62,7 @@ class AtlasMedia extends StatelessWidget {
       !value.contains('..');
 
   Widget _buildImage(
+    BuildContext context,
     String asset,
     Object? rawCell,
     Widget Function() fallback,
@@ -106,6 +109,9 @@ class AtlasMedia extends StatelessWidget {
       asset,
       width: compact ? thumbnailSize : double.infinity,
       height: compact ? thumbnailSize : 240,
+      cacheHeight: compact && preferFullAsset
+          ? (thumbnailSize * MediaQuery.devicePixelRatioOf(context)).ceil()
+          : null,
       fit: compact && scope != 'brands' ? BoxFit.cover : BoxFit.contain,
       errorBuilder: (context, error, stack) => fallback(),
     );
@@ -125,11 +131,19 @@ class AtlasMedia extends StatelessWidget {
             )
           : const SizedBox.shrink();
       if (row == null) return fallback();
-      final asset = row[compact ? 'thumbnail_asset' : 'asset'] ?? row['asset'];
+      final useThumbnail = compact && !preferFullAsset;
+      final asset =
+          row[useThumbnail ? 'thumbnail_asset' : 'asset'] ??
+          row[useThumbnail ? 'asset' : 'thumbnail_asset'];
       if (!_validAssetPath(asset)) {
         return fallback();
       }
-      final image = _buildImage(asset as String, row['cell'], fallback);
+      final image = _buildImage(
+        context,
+        asset as String,
+        row['cell'],
+        fallback,
+      );
       final displayImage = scope == 'brands' && row['cell'] == null
           ? ColoredBox(
               color: Colors.white,
@@ -170,7 +184,9 @@ class AtlasMedia extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${row['attribution']}\n${russianLearningText('${row['license']}')}'),
+                          Text(
+                            '${row['attribution']}\n${russianLearningText('${row['license']}')}',
+                          ),
                           TextButton(
                             onPressed: () => _open(row['source_url']),
                             child: const Text('Источник изображения'),

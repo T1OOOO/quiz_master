@@ -70,7 +70,9 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
         finish == null &&
         !journey.loading) {
       final viewport = MediaQuery.sizeOf(context);
-      final largeCover = viewport.width >= 980 && viewport.height >= 690;
+      final regularText = MediaQuery.textScalerOf(context).scale(14) <= 20;
+      final largeCover =
+          regularText && viewport.width >= 980 && viewport.height >= 690;
       // Category artwork stays independent of the current question.
       final category = pack?.category.split('/').first;
       final cover =
@@ -82,7 +84,9 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
           : l10n.roundLabel(widget.round! + 1);
       return SourceScaffold(
         title: largeCover || title.isEmpty ? null : title,
-        titleCover: largeCover ? null : cover,
+        titleCover: !largeCover && regularText && viewport.width >= 360
+            ? cover
+            : null,
         compact: true,
         body: Center(
           child: ConstrainedBox(
@@ -343,6 +347,33 @@ class _QuestionStep extends ConsumerWidget {
     final reveal =
         journey.feedback?.reveal ??
         (reviewing ? journey.reviewRevealAt(journey.index) : null);
+    final canNavigate = !journey.submitting && journey.feedback == null;
+    final russian = Localizations.localeOf(context).languageCode == 'ru';
+
+    Widget unansweredArrow(int step, IconData icon, String tooltip) {
+      int? target;
+      if (canNavigate) {
+        for (
+          var index = journey.index + step;
+          index >= 0 && index < attempt.snapshots.length;
+          index += step
+        ) {
+          if (!journey.isAnsweredAt(index)) {
+            target = index;
+            break;
+          }
+        }
+      }
+      final index = target;
+      return IconButton(
+        tooltip: tooltip,
+        onPressed: index == null
+            ? null
+            : () => ref.read(journeyProvider.notifier).goToQuestion(index),
+        icon: Icon(icon),
+      );
+    }
+
     return Column(
       children: [
         LinearProgressIndicator(
@@ -355,10 +386,35 @@ class _QuestionStep extends ConsumerWidget {
             Expanded(
               child: SizedBox(
                 height: 48,
-                child: _QuestionNavigator(journey: journey),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final navigator = _QuestionNavigator(journey: journey);
+                    if (constraints.maxWidth < 210) return navigator;
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        unansweredArrow(
+                          -1,
+                          Icons.chevron_left,
+                          russian
+                              ? 'Предыдущий вопрос без ответа'
+                              : 'Previous unanswered question',
+                        ),
+                        Flexible(child: navigator),
+                        unansweredArrow(
+                          1,
+                          Icons.chevron_right,
+                          russian
+                              ? 'Следующий вопрос без ответа'
+                              : 'Next unanswered question',
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
-            if (MediaQuery.sizeOf(context).width < 360 ||
+            if (MediaQuery.sizeOf(context).width < 480 ||
                 MediaQuery.textScalerOf(context).scale(14) > 20)
               IconButton(
                 key: const Key('mark-question-uncertain'),

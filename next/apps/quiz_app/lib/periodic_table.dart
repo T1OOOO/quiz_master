@@ -495,6 +495,32 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                     : _t(context, 'Filters', 'Фильтры'),
               ),
             ),
+            if (_view == PeriodicView.table)
+              IconButton(
+                tooltip: _t(context, 'Periods and groups', 'Периоды и группы'),
+                icon: const Icon(Icons.help_outline),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    scrollable: true,
+                    title: Text(
+                      _t(context, 'Periods and groups', 'Периоды и группы'),
+                    ),
+                    content: Text(
+                      '${_t(context, 'Period', 'Период')} — ${_axisDescription(context, period: true)}\n\n'
+                      '${_t(context, 'Group', 'Группа')} — ${_axisDescription(context, period: false)}',
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(
+                          MaterialLocalizations.of(context).closeButtonLabel,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
         ),
       ],
@@ -780,10 +806,10 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
   );
 }
 
-/// The grid itself: a CustomPaint that fits its constraints, with per-cell
-/// semantics, hover, optional pinch zoom and manual double-tap detection.
 typedef _PeriodicHint = (String title, List<(String emoji, String text)> lines);
 
+/// The grid itself: a CustomPaint that fits its constraints, with per-cell
+/// semantics, hover, optional pinch zoom and manual double-tap detection.
 class _PeriodicGrid extends StatefulWidget {
   const _PeriodicGrid({
     super.key,
@@ -1095,29 +1121,23 @@ _PeriodicHint _axisHint(
 ) => axis.period
     ? (
         _t(context, 'Period ${axis.number}', 'Период ${axis.number}'),
-        [
-          (
-            '↔️',
-            _t(
-              context,
-              'Horizontal row. The elements are ordered by atomic number.',
-              'Горизонтальный ряд. Элементы идут по возрастанию атомного номера.',
-            ),
-          ),
-        ],
+        [('↔️', _axisDescription(context, period: true))],
       )
     : (
         _t(context, 'Group ${axis.number}', 'Группа ${axis.number}'),
-        [
-          (
-            '↕️',
-            _t(
-              context,
-              'Vertical column. Its elements often share chemical properties.',
-              'Вертикальный столбец. У его элементов часто схожие химические свойства.',
-            ),
-          ),
-        ],
+        [('↕️', _axisDescription(context, period: false))],
+      );
+
+String _axisDescription(BuildContext context, {required bool period}) => period
+    ? _t(
+        context,
+        'Horizontal row. The elements are ordered by atomic number.',
+        'Горизонтальный ряд. Элементы идут по возрастанию атомного номера.',
+      )
+    : _t(
+        context,
+        'Vertical column. Its elements often share chemical properties.',
+        'Вертикальный столбец. У его элементов часто схожие химические свойства.',
       );
 
 class _PeriodicEmoji extends StatelessWidget {

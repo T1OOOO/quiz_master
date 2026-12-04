@@ -43,11 +43,16 @@ const _animalsJson = '''{
       ]
     }''';
 
-Widget _app({BreedAtlas? breeds}) {
-  final bundle = _Bundle();
+Widget _app({BreedAtlas? breeds, _Bundle? assets, double textScale = 1}) {
+  final bundle = assets ?? _Bundle();
   return DefaultAssetBundle(
     bundle: bundle,
     child: MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: AnimalsPage(bundle: bundle, breeds: breeds),
     ),
   );
@@ -125,10 +130,27 @@ void main() {
       matching: find.byType(AtlasMedia),
     );
     expect(tester.getSize(image).width, greaterThanOrEqualTo(96));
+    expect(tester.widget<AtlasMedia>(image).preferFullAsset, isTrue);
     expect(
       find.widgetWithText(FilledButton, 'Тренировка').hitTestable(),
       findsOneWidget,
     );
+  });
+
+  testWidgets('wide animal cards fit two lines of each label at large text', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(850, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final bundle = _Bundle(
+      _animalsJson
+          .replaceAll('Собаки', 'Очень длинное название группы животных')
+          .replaceFirst('Бигль', 'Очень длинное название породы собак'),
+    );
+    await tester.pumpWidget(_app(assets: bundle, textScale: 2));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('animal-beagle')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('group filter distinguishes breeds from species records', (

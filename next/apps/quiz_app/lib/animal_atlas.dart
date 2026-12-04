@@ -202,7 +202,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
                         : 1;
                     final cardHeight = math.max(
                       122.0,
-                      MediaQuery.textScalerOf(context).scale(66) + 26,
+                      MediaQuery.textScalerOf(context).scale(92) + 28,
                     );
                     return CustomScrollView(
                       slivers: [
@@ -366,6 +366,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
       entityId: animal.id,
       compact: true,
       thumbnailSize: wide ? 96 : 52,
+      preferFullAsset: wide,
     );
     void open() => setState(() => _selected = animal);
     if (!wide) {

@@ -635,6 +635,7 @@ class _QuestionCardState extends State<QuestionCard> {
           children: [
             MarkdownBody(
               data: widget.question.stem,
+              selectable: true,
               imageBuilder: (_, _, _) => const SizedBox.shrink(),
               styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
                   .copyWith(
@@ -891,16 +892,25 @@ class ExplanationPanel extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              reveal.answer,
-              key: const Key('reveal-answer'),
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w600,
+            SelectionArea(
+              child: Text(
+                reveal.answer,
+                key: const Key('reveal-answer'),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             const SizedBox(height: 8),
-            Text(reveal.explanation),
+            MarkdownBody(
+              data: reveal.explanation,
+              selectable: true,
+              imageBuilder: (_, _, _) => const SizedBox.shrink(),
+              styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+                p: DefaultTextStyle.of(context).style,
+              ),
+            ),
             if (reveal.quizId != null &&
                 reveal.questionId != null &&
                 reveal.revision != null)

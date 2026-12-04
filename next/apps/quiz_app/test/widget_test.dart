@@ -422,6 +422,46 @@ void main() {
     },
   );
 
+  testWidgets('question arrows skip answered questions in both directions', (
+    tester,
+  ) async {
+    final api = await _QuizTestServer.start();
+    addTearDown(api.close);
+    final client = QuizApiClient(baseUri: api.baseUri);
+    client.dio.httpClientAdapter = _QuizTestAdapter(api);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [quizApiProvider.overrideWithValue(client)],
+        child: const QuizApp(
+          initialLocation: '/quiz/quiz-many',
+          defaultLocale: Locale('en'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final previous = find.byWidgetPredicate(
+      (widget) =>
+          widget is IconButton &&
+          widget.tooltip == 'Previous unanswered question',
+    );
+    final next = find.byTooltip('Next unanswered question');
+    expect(tester.widget<IconButton>(previous).onPressed, isNull);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 25'), findsOneWidget);
+    await tester.tap(find.text('Option 4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('feedback-next')));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 25'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.text('3 / 25'), findsOneWidget);
+    await tester.tap(previous);
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 25'), findsOneWidget);
+  });
+
   testWidgets('reselecting Quizipedia closes the open atlas', (tester) async {
     await tester.pumpWidget(
       const ProviderScope(child: QuizApp(initialLocation: '/quizipedia')),
@@ -938,6 +978,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Каталог викторин'), findsOneWidget);
   });
+  testWidgets(
+    'answer explanation keeps Markdown formatting and supports selection',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: ExplanationPanel(
+              reveal: Reveal(
+                answer: 'Spoons',
+                explanation: '**Spoons** — a table utensil.',
+              ),
+            ),
+          ),
+        ),
+      );
+      final markdown = find.descendant(
+        of: find.byType(ExplanationPanel),
+        matching: find.byType(MarkdownBody),
+      );
+      expect(markdown, findsOneWidget);
+      expect(tester.widget<MarkdownBody>(markdown).selectable, isTrue);
+      expect(find.text('**Spoons** — a table utensil.'), findsNothing);
+      expect(find.text('Spoons — a table utensil.'), findsOneWidget);
+    },
+  );
+
   for (final (contextName, foreground) in [
     ('result', const Color(0xffe7d8c4)),
     ('feedback modal', const Color(0xff655444)),

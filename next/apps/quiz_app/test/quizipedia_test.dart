@@ -118,7 +118,13 @@ void main() {
   testWidgets('anatomy cards expose one practice action per scope', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: QuizipediaPage()));
+    await tester.pumpWidget(
+      const MaterialApp(home: QuizipediaPage(simpleHome: true)),
+    );
+    await tester.pumpAndSettle();
+    final anatomy = find.byKey(const Key('home-body-atlas'));
+    await tester.scrollUntilVisible(anatomy, 180);
+    await tester.tap(anatomy);
     await tester.pumpAndSettle();
     for (final scope in ['organs', 'bones', 'brain', 'systems']) {
       await tester.scrollUntilVisible(find.byKey(Key('practice-$scope')), 180);
@@ -271,6 +277,10 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
+      final directory = find.byKey(const Key('home-all-atlases'));
+      await tester.scrollUntilVisible(directory, 170);
+      await tester.tap(directory);
+      await tester.pumpAndSettle();
       final countryAtlas = find.text('Countries of the world');
       await tester.scrollUntilVisible(countryAtlas, 170);
       await tester.pumpAndSettle();
@@ -281,6 +291,8 @@ void main() {
       });
       await settleLoadedSection(tester);
       expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       final library = find.byKey(const Key('home-quiz-library'));
