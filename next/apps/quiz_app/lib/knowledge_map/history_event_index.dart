@@ -287,10 +287,19 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
       if (entry != null && entry['location'] == null)
         t('Регион события', 'Event region'),
     ].join(' · ');
-    return Material(
-      color: paper,
-      child: Theme(
-        data: ThemeData.light(useMaterial3: true),
+    return Theme(
+      data: ThemeData(
+        useMaterial3: true,
+        colorScheme: const ColorScheme.light(
+          primary: Color(0xff345d50),
+          secondaryContainer: Color(0xffdce9df),
+          onSecondaryContainer: ink,
+          surface: paper,
+          onSurface: ink,
+        ),
+      ),
+      child: Material(
+        color: paper,
         child: LayoutBuilder(
           builder: (context, box) {
             final pinnedActions = entry != null && box.maxHeight >= 170;
