@@ -237,6 +237,44 @@ const _quizPreparations = {
     title: 'Трансформеры. Японские сериалы и игрушки',
     cover: 'cinema.jpg',
   ),
+  'gastronomy-animal-products': (
+    title: 'Продукты животного происхождения',
+    cover: 'food.jpg',
+  ),
+  'gastronomy-drinks-and-alcohol': (title: 'Мир напитков', cover: 'food.jpg'),
+  'gastronomy-fruits-and-vegetables': (
+    title: 'Сад и огород',
+    cover: 'food.jpg',
+  ),
+  'home-alone-2': (
+    title: 'Один дома 2. Затерянный в Нью-Йорке',
+    cover: 'cinema.jpg',
+  ),
+  'new-year-arts-literature': (
+    title: 'Новогодние музыка и литература',
+    cover: 'music.jpg',
+  ),
+  'new-year-cinema-intl': (
+    title: 'Зарубежное новогоднее кино',
+    cover: 'cinema.jpg',
+  ),
+  'new-year-cinema-ru': (
+    title: 'Отечественное новогоднее кино',
+    cover: 'cinema.jpg',
+  ),
+  'new-year-food-drinks': (
+    title: 'Праздничная еда и напитки',
+    cover: 'food.jpg',
+  ),
+  'philias-abstract-other': (
+    title: 'Филии. Абстрактные и необычные понятия',
+    cover: 'philology.jpg',
+  ),
+  'philias-animals': (
+    title: 'Филии. Любовь к животным',
+    cover: 'philology.jpg',
+  ),
+  'philias-people': (title: 'Филии. Отношение к людям', cover: 'philology.jpg'),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
