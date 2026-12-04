@@ -1,6 +1,6 @@
 # Игровые миры
 
-![Иллюстрация к разделу игровых миров Quiz Master](../../../next/apps/quiz_app/assets/categories/cinema.jpg)
+![Иллюстрация к разделу игровых миров Quiz Master](../../categories/cinema.jpg)
 
 ## Способности и миры Zelda, Mario и Pokémon
 

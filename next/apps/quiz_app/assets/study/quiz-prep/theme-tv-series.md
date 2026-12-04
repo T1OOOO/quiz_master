@@ -1,6 +1,6 @@
 # Телесериалы: «Игра престолов» и другие миры
 
-![Иллюстрация к разделу кино Quiz Master](../../../next/apps/quiz_app/assets/categories/cinema.jpg)
+![Иллюстрация к разделу кино Quiz Master](../../categories/cinema.jpg)
 
 ## Фантастика и драма: Netflix, AMC и Lucasfilm
 
@@ -44,3 +44,7 @@
 - [Первый сезон «Очень странных дел» в пересказе Netflix](https://www.netflix.com/tudum/articles/stranger-things-season-1-recap)
 - [Кассиан Андор в официальном справочнике Lucasfilm](https://www.starwars.com/databank/cassian-andor)
 - [Места съёмок «Игры престолов» от туристического управления Северной Ирландии](https://discovernorthernireland.com/things-to-do/tv-and-film/game-of-thrones/)
+- [Второй сезон «Очень странных дел» в пересказе Netflix](https://www.netflix.com/tudum/articles/stranger-things-season-2-recap)
+- [TARDIS в справочнике «Доктора Кто»](https://www.doctorwho.tv/characters/the-tardis)
+- [Оригинальный сценарий первого эпизода «Шерлока»](https://downloads.bbc.co.uk/writersroom/scripts/Sherlock-A-Study-in-Pink-final-shooting-script.pdf)
+- [Официальная карточка «Во все тяжкие» от AMC](https://ce.amc.com/series/breaking-bad)

@@ -93,6 +93,44 @@ const _quizPreparations = {
     title: 'Литература: послевоенная и современная — авторы',
     cover: 'philology.jpg',
   ),
+  'animation-studios-pixar-dreamworks': (
+    title: 'Анимация Pixar и DreamWorks',
+    cover: 'cinema.jpg',
+  ),
+  'cinema-science-fiction-worlds': (
+    title: 'Кинофантастика: «Звёздные войны» и «Терминатор»',
+    cover: 'cinema.jpg',
+  ),
+  'dogs-science-and-experiments': (
+    title: 'Собаки в науке',
+    cover: 'nature.jpg',
+  ),
+  'gastronomy-spices-and-ingredients': (
+    title: 'Специи и соусы',
+    cover: 'food.jpg',
+  ),
+  'gastronomy-sweets-and-desserts': (
+    title: 'Сладкие истории',
+    cover: 'food.jpg',
+  ),
+  'planet-paradoxes-20261010': (
+    title: 'Планетные парадоксы: почему всё устроено иначе',
+    cover: 'nature.jpg',
+  ),
+  'prep-film-actors-2': (
+    title: 'Кино — актёры и роли: большой экран',
+    cover: 'cinema.jpg',
+  ),
+  'theme-game-worlds': (title: 'Игровые миры', cover: 'cinema.jpg'),
+  'theme-tv-series': (
+    title: 'Телесериалы: «Игра престолов» и другие миры',
+    cover: 'cinema.jpg',
+  ),
+  'vocabulary-foreign': (
+    title: 'Иностранные заимствования',
+    cover: 'philology.jpg',
+  ),
+  'vocabulary-society': (title: 'Этикет и общество', cover: 'philology.jpg'),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose

@@ -758,6 +758,61 @@ void main() {
       'Антиутопии, фантастика и мифотворчество',
       'Иллюстрация к разделу литературы Quiz Master',
     ),
+    (
+      'animation-studios-pixar-dreamworks',
+      'Персонажи и внутренние миры Pixar',
+      'Иллюстрация к разделу кино Quiz Master',
+    ),
+    (
+      'cinema-science-fiction-worlds',
+      'от Татуина до Джакку',
+      'Иллюстрация к разделу кино Quiz Master',
+    ),
+    (
+      'dogs-science-and-experiments',
+      'От условного рефлекса до зрения и запаха',
+      'Иллюстрация к разделу природы Quiz Master',
+    ),
+    (
+      'gastronomy-spices-and-ingredients',
+      'Ру, уваривание и эмульсия',
+      'Иллюстрация к разделу гастрономии Quiz Master',
+    ),
+    (
+      'gastronomy-sweets-and-desserts',
+      'Что держит форму и даёт блеск',
+      'Иллюстрация к разделу гастрономии Quiz Master',
+    ),
+    (
+      'planet-paradoxes-20261010',
+      'Когда привычное правило даёт сбой',
+      'Голубой закат в кратере Гейла на Марсе',
+    ),
+    (
+      'prep-film-actors-2',
+      'Классический Голливуд',
+      'Иллюстрация к разделу кино Quiz Master',
+    ),
+    (
+      'theme-game-worlds',
+      'Способности и миры Zelda, Mario и Pokémon',
+      'Иллюстрация к разделу игровых миров Quiz Master',
+    ),
+    (
+      'theme-tv-series',
+      'Фантастика и драма: Netflix',
+      'Иллюстрация к разделу кино Quiz Master',
+    ),
+    (
+      'vocabulary-foreign',
+      'Значение, ситуация и оттенок',
+      'Иллюстрация к разделу филологии Quiz Master',
+    ),
+    (
+      'vocabulary-society',
+      'Ситуации и слова для описания человека',
+      'Иллюстрация к разделу филологии Quiz Master',
+    ),
   ]) {
     testWidgets(
       'quiz preparation for $quizId waits for Start and keeps round options',
