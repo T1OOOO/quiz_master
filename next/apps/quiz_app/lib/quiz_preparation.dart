@@ -275,6 +275,105 @@ const _quizPreparations = {
     cover: 'philology.jpg',
   ),
   'philias-people': (title: 'Филии. Отношение к людям', cover: 'philology.jpg'),
+  'cats-biology-anatomy': (
+    title: 'Кошки: биология и анатомия',
+    cover: 'nature.jpg',
+  ),
+  'cats-breeds': (title: 'Кошки: породы и происхождение', cover: 'nature.jpg'),
+  'cats-history-culture': (
+    title: 'Кошки в истории, мифах и культуре',
+    cover: 'nature.jpg',
+  ),
+  'cats-trivia-records': (title: 'Кошки: факты и рекорды', cover: 'nature.jpg'),
+  'cinema-people-20261011': (
+    title: 'Кино: люди, роли, звук и ремесло',
+    cover: 'cinema.jpg',
+  ),
+  'dogs-biology-anatomy': (
+    title: 'Собаки: биология и анатомия',
+    cover: 'nature.jpg',
+  ),
+  'dogs-breeds': (title: 'Собаки: породы и назначение', cover: 'nature.jpg'),
+  'dogs-history-culture': (
+    title: 'Собаки в истории, мифах и службе',
+    cover: 'nature.jpg',
+  ),
+  'dogs-trivia-records-and-sports-part-1': (
+    title: 'Собачий спорт и факты (ч. 1)',
+    cover: 'nature.jpg',
+  ),
+  'dogs-trivia-records-and-sports-part-2': (
+    title: 'Собачий спорт и факты (ч. 2)',
+    cover: 'nature.jpg',
+  ),
+  'dogs-trivia-records-and-sports-part-3': (
+    title: 'Собачий спорт и факты (ч. 3)',
+    cover: 'nature.jpg',
+  ),
+  'gastronomy-1': (title: 'Гастрономия: общие факты', cover: 'food.jpg'),
+  'gastronomy-traditions-and-etiquette': (
+    title: 'Гастрономический этикет',
+    cover: 'food.jpg',
+  ),
+  'lotr-trilogy': (title: 'Средиземье: книги и фильмы', cover: 'cinema.jpg'),
+  'music-people-20261011': (
+    title: 'Музыка: голоса, студии и записи',
+    cover: 'music.jpg',
+  ),
+  'new-year-history-science-1': (
+    title: 'История и наука Нового года. Часть 1',
+    cover: 'holiday.jpg',
+  ),
+  'new-year-history-science-2': (
+    title: 'История и наука Нового года. Часть 2',
+    cover: 'holiday.jpg',
+  ),
+  'new-year-mythology': (
+    title: 'Новогодняя мифология и фольклор',
+    cover: 'mythology.jpg',
+  ),
+  'new-year-traditions-1': (
+    title: 'Традиции народов мира. Часть 1',
+    cover: 'holiday.jpg',
+  ),
+  'new-year-traditions-2': (
+    title: 'Традиции народов мира. Часть 2',
+    cover: 'holiday.jpg',
+  ),
+  'philias-lifestyle-part-1': (
+    title: 'Филии: Образ жизни (ч. 1)',
+    cover: 'philology.jpg',
+  ),
+  'philias-lifestyle-part-2': (
+    title: 'Филии: Образ жизни (ч. 2)',
+    cover: 'philology.jpg',
+  ),
+  'philias-nature': (title: 'Филии: природа и стихии', cover: 'philology.jpg'),
+  'phobias-animals': (
+    title: 'Страхи и фобии: животные',
+    cover: 'psychology.jpg',
+  ),
+  'phobias-celebrities': (
+    title: 'Личные истории о страхах',
+    cover: 'psychology.jpg',
+  ),
+  'phobias-general': (
+    title: 'Фобии: общие и природные',
+    cover: 'psychology.jpg',
+  ),
+  'phobias-medical': (title: 'Медицинские страхи', cover: 'psychology.jpg'),
+  'pub-connections-20261014': (
+    title: 'Смешанный квиз: связи и логика',
+    cover: 'cinema.jpg',
+  ),
+  'vocabulary-art-intellectual': (
+    title: 'Лексика культуры и интеллектуальной речи',
+    cover: 'philology.jpg',
+  ),
+  'vocabulary-historical': (
+    title: 'Архаизмы и церковнославянизмы',
+    cover: 'philology.jpg',
+  ),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
