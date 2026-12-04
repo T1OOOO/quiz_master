@@ -291,27 +291,29 @@ class AtlasPracticePanel extends StatelessWidget {
                 Expanded(
                   child: Semantics(
                     liveRegion: true,
-                    child: answer == null
+                    child: finished
+                        ? const SizedBox.shrink()
+                        : answer != null
                         ? Text(
-                            hintLevel == 5
-                                ? tr('Region highlighted', 'Регион подсвечен')
-                                : hintLevel > 0
-                                ? tr(
-                                    'Search area highlighted',
-                                    'Область поиска подсвечена',
-                                  )
-                                : tr('Question $round', 'Вопрос $round'),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.bodySmall,
-                          )
-                        : Text(
                             solved
                                 ? tr('Correct!', 'Верно!')
                                 : tr('Try again', 'Попробуйте ещё раз'),
                             style: text.labelLarge?.copyWith(
                               color: solved ? colors.primary : colors.error,
                             ),
+                          )
+                        : hintLevel == 0
+                        ? const SizedBox.shrink()
+                        : Text(
+                            hintLevel == 5
+                                ? tr('Region highlighted', 'Регион подсвечен')
+                                : tr(
+                                    'Search area highlighted',
+                                    'Область поиска подсвечена',
+                                  ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall,
                           ),
                   ),
                 ),

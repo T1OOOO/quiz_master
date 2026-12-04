@@ -481,7 +481,7 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsNothing);
-    expect(find.text('Question 2'), findsOneWidget);
+    expect(find.text('Question 2 of 10 · remaining 9'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

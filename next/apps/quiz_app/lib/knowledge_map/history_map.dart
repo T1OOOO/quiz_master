@@ -663,7 +663,12 @@ class _HistoryMapState extends State<HistoryMap> {
                     borderRadius: BorderRadius.circular(20),
                     child: PopupMenuButton<String>(
                       tooltip: t('Меню карты', 'Map menu'),
-                      icon: const Icon(Icons.grid_view_rounded, size: 20),
+                      color: const Color(0xfffcf7ed),
+                      icon: const Icon(
+                        Icons.grid_view_rounded,
+                        color: Color(0xff634a34),
+                        size: 20,
+                      ),
                       onSelected: (id) {
                         if (id == 'search') {
                           onSearch();
@@ -690,9 +695,20 @@ class _HistoryMapState extends State<HistoryMap> {
                             value: id,
                             child: Row(
                               children: [
-                                Icon(icon, size: 18),
+                                Icon(
+                                  icon,
+                                  color: const Color(0xff634a34),
+                                  size: 18,
+                                ),
                                 const SizedBox(width: 10),
-                                Expanded(child: Text(title)),
+                                Expanded(
+                                  child: Text(
+                                    title,
+                                    style: const TextStyle(
+                                      color: Color(0xff26352d),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
