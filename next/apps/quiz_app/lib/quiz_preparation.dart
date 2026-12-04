@@ -6,6 +6,8 @@ const _quizPreparationTitles = {
   'gastronomy-cooking-techniques': 'Секреты шеф-повара',
   'prep-opera': 'Опера',
   'prep-compositions': 'Музыкальные произведения — композиторы',
+  'prep-musicals': 'Мюзиклы',
+  'prep-wave20-paintings': 'Картины: детали и контекст',
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
@@ -71,9 +73,13 @@ class _QuizPreparationPage extends ConsumerWidget {
                   children: [
                     _SourceCover(
                       imageKey: const Key('quiz-prep-cover'),
-                      asset: quizId == 'gastronomy-cooking-techniques'
-                          ? 'assets/categories/food.jpg'
-                          : 'assets/categories/music.jpg',
+                      asset: switch (quizId) {
+                        'gastronomy-cooking-techniques' =>
+                          'assets/categories/food.jpg',
+                        'prep-wave20-paintings' =>
+                          'assets/categories/history-art-cover.webp',
+                        _ => 'assets/categories/music.jpg',
+                      },
                       title: title,
                     ),
                     const SizedBox(height: 20),
@@ -167,7 +173,8 @@ class _QuizPreparationPage extends ConsumerWidget {
       if (uri.hasScheme ||
           uri.hasAuthority ||
           !(asset.startsWith('assets/categories/') ||
-              asset.startsWith('assets/quizipedia/'))) {
+              asset.startsWith('assets/quizipedia/') ||
+              asset.startsWith(_quizPreparationDirectory))) {
         return _StudyImageFallback(label: alt);
       }
       return Image.asset(

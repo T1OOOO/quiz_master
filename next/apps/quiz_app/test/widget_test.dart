@@ -647,60 +647,76 @@ void main() {
     expect(find.text('Display name'), findsNothing);
     expect(find.text('Question 1'), findsOneWidget);
   });
-  testWidgets('quiz preparation waits for Start and keeps round options', (
-    tester,
-  ) async {
-    await tester.binding.setSurfaceSize(const Size(390, 730));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    final api = await _QuizTestServer.start()
-      ..quizId = 'prep-ballet';
-    addTearDown(api.close);
-    final client = QuizApiClient(baseUri: api.baseUri);
-    final adapter = _QuizTestAdapter(api);
-    client.dio.httpClientAdapter = adapter;
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [quizApiProvider.overrideWithValue(client)],
-        child: const QuizApp(
-          initialLocation: '/quiz/prep-ballet?round=0&difficulty=easy',
-          defaultLocale: Locale('ru'),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final read = find.byKey(const Key('quiz-prep-read'));
-    final start = find.byKey(const Key('quiz-prep-start'));
-    expect(read.hitTestable(), findsOneWidget);
-    expect(start.hitTestable(), findsOneWidget);
-    expect(adapter.selectedAttempt, isNull);
+  for (final (quizId, heading, imageLabel) in [
+    (
+      'prep-ballet',
+      'Кто написал музыку к спектаклю',
+      'Иллюстрация к музыкальному разделу Quiz Master',
+    ),
+    (
+      'prep-musicals',
+      'Кто сочинил музыку, слова и историю',
+      'Иллюстрация к музыкальному атласу',
+    ),
+    (
+      'prep-wave20-paintings',
+      'Как разобраться в деталях и контексте',
+      'Кацусика Хокусай. Большая волна',
+    ),
+  ]) {
+    testWidgets(
+      'quiz preparation for $quizId waits for Start and keeps round options',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 730));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final api = await _QuizTestServer.start()
+          ..quizId = quizId;
+        addTearDown(api.close);
+        final client = QuizApiClient(baseUri: api.baseUri);
+        final adapter = _QuizTestAdapter(api);
+        client.dio.httpClientAdapter = adapter;
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [quizApiProvider.overrideWithValue(client)],
+            child: QuizApp(
+              initialLocation: '/quiz/$quizId?round=0&difficulty=easy',
+              defaultLocale: const Locale('ru'),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final read = find.byKey(const Key('quiz-prep-read'));
+        final start = find.byKey(const Key('quiz-prep-start'));
+        expect(read.hitTestable(), findsOneWidget);
+        expect(start.hitTestable(), findsOneWidget);
+        expect(adapter.selectedAttempt, isNull);
 
-    await tester.tap(read);
-    await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Кто написал музыку к спектаклю', findRichText: true),
-      findsOneWidget,
+        await tester.tap(read);
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining(heading, findRichText: true),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+            (widget) => widget is Image && widget.semanticLabel == imageLabel,
+          ),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('study-image-fallback')), findsNothing);
+        expect(adapter.selectedAttempt, isNull);
+        expect(start.hitTestable(), findsOneWidget);
+        await tester.tap(start);
+        await tester.pumpAndSettle();
+        expect(adapter.selectedAttempt, quizId);
+        expect(find.text('Question 1'), findsOneWidget);
+        final router = GoRouter.of(tester.element(find.byType(QuestionCard)));
+        final uri = router.routerDelegate.currentConfiguration.uri;
+        expect(uri.queryParameters['round'], '0');
+        expect(uri.queryParameters['difficulty'], 'easy');
+      },
     );
-    expect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is Image &&
-            widget.semanticLabel ==
-                'Иллюстрация к музыкальному разделу Quiz Master',
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('study-image-fallback')), findsNothing);
-    expect(adapter.selectedAttempt, isNull);
-    expect(start.hitTestable(), findsOneWidget);
-    await tester.tap(start);
-    await tester.pumpAndSettle();
-    expect(adapter.selectedAttempt, 'prep-ballet');
-    expect(find.text('Question 1'), findsOneWidget);
-    final router = GoRouter.of(tester.element(find.byType(QuestionCard)));
-    final uri = router.routerDelegate.currentConfiguration.uri;
-    expect(uri.queryParameters['round'], '0');
-    expect(uri.queryParameters['difficulty'], 'easy');
-  });
+  }
 
   testWidgets('selected quiz opens directly without asking for a name', (
     tester,
