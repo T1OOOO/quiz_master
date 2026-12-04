@@ -4,9 +4,9 @@
 
 ## Термины и контекст
 
-Трипанофобия относится к страху игл и инъекций, эметофобия — к страху рвоты. Эти слова помогают повторять лексику, но статья не предназначена для диагностики или лечения. [NIMH о фобиях](https://www.nimh.nih.gov/health/publications/phobias-and-phobia-related-disorders)
+В кабинете врача два разных объекта дают два разных термина: трипанофобия относится к страху игл и инъекций, эметофобия к страху рвоты. Эти слова помогают повторять лексику, но статья не предназначена для диагностики или лечения. [NIMH о фобиях](https://www.nimh.nih.gov/health/publications/phobias-and-phobia-related-disorders)
 
-Греческие основы легко перепутать. *Anthos* — цветок, *anthrōpos* — человек, *phōnē* — голос или звук. *Phonos* — другое слово, связанное с убийством, поэтому «звук» требует формы *phōnē*. [Middle Liddell: phōnē](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Amiddle-liddell.perseus-eng2-n35408/) · [LSJ: phonos](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n112060/)
+Греческие основы легко перепутать: *anthos* означает цветок, *anthrōpos* человека, *phōnē* голос или звук. *Phonos* связано с убийством, поэтому «звук» требует формы *phōnē*. [Middle Liddell: phōnē](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Amiddle-liddell.perseus-eng2-n35408/) · [LSJ: phonos](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n112060/)
 
 ## Перед стартом
 

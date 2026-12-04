@@ -4,9 +4,9 @@
 
 ## Три сериала и три способа рассказать о героях
 
-В Beast Wars место привычных машин занимают звериные формы. Оптимус Праймал ведёт Максималов и превращается в гориллу. Читор связан с образом гепарда. Начните с различия между Оптимусом Праймалом и Оптимусом Праймом: сходные имена обозначают разных героев. [Hasbro о Праймале](https://www.hasbro.com/common/instruct/Transformers_Beast_Wars_Maximal_General_Optimus_Primal.pdf) · [Hasbro о Читоре](https://www.hasbro.com/common/instruct/Transformers_Beast_Wars_Cheetor_Maximal.pdf)
+В Beast Wars привычную машину заменяет звериная форма: Оптимус Праймал ведёт Максималов и превращается в гориллу, а Читор получает образ гепарда. Начните с различия между Оптимусом Праймалом и Оптимусом Праймом, потому что сходные имена обозначают разных героев. [Hasbro о Праймале](https://www.hasbro.com/common/instruct/Transformers_Beast_Wars_Maximal_General_Optimus_Primal.pdf) · [Hasbro о Читоре](https://www.hasbro.com/common/instruct/Transformers_Beast_Wars_Cheetor_Maximal.pdf)
 
-В Transformers: Prime вспоминайте сцены через Тёмный энергон и команду Прайма, а в Transformers Animated — через молодого Оптимуса, Оллспарк и его отряд. Поэтому перед ответом полезно найти в вопросе название сериала или узнаваемого участника команды. [Hasbro о версии Animated](https://instructions.hasbro.com/en-us/instruction/transformers-animated-activators-optimus-prime)
+В Transformers: Prime вспоминайте сцены через Тёмный энергон и команду Прайма. В Transformers Animated ориентиром служат молодой Оптимус, Оллспарк и его отряд. Поэтому перед ответом полезно найти в вопросе название сериала или узнаваемого участника команды. [Hasbro о версии Animated](https://instructions.hasbro.com/en-us/instruction/transformers-animated-activators-optimus-prime)
 
 Эта подборка затрагивает также Robots in Disguise, Armada и финал Prime. В Armada мини-коны усиливают более крупных роботов. Среди героев Prime Нокаут известен как медик и превращается в спортивную машину. После третьего сезона история Prime продолжается в телевизионном фильме «Восстание Предаконов». [Персонажи в каталоге Hasbro](https://transformers-bios.hasbro.com/en-us) · [Hasbro о Нокауте](https://transformers-bios.hasbro.com/en-us/knockout-decepticon) · [Анонс финала Prime](https://newsroom.hasbro.com/static-files/10b0787c-b369-4994-917c-1d8811dc25bb)
 

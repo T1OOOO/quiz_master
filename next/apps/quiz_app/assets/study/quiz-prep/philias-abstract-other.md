@@ -4,7 +4,7 @@
 
 ## От философии до библиофилии
 
-По сходству корней можно предположить тему слова. В библиофилии основа отсылает к книгам, а в синефилии — к кино. Слова для любителей книг и фильмов встречаются в английских словарях как bibliophile и cinephile. В вопросах этой подборки сначала узнайте предмет интереса, затем вспомните привычное название. [Bibliophile в Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/bibliophile) · [Cinephile в Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/cinephile)
+На книжной полке библиофил ищет издание, а в кинозале синефил следит за фильмом. По сходству корней можно предположить тему слова, но значение лучше проверить в словаре. [Bibliophile в Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/bibliophile) · [Cinephile в Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/cinephile)
 
 Слово может закрепиться в отдельной области и получить собственное значение. Философия обозначает область исследования и мышления, хотя её название традиционно выводят из понятия любви к мудрости. Названия редких пристрастий лучше проверять отдельно. В некоторых случаях понятнее обычное описание интереса.
 

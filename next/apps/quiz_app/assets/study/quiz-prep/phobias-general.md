@@ -4,7 +4,7 @@
 
 ## Объект и ситуация
 
-Акрофобия связана с высотой, клаустрофобия — с замкнутым пространством, а агорафобия описывает страх ситуаций, где трудно уйти или получить помощь. [NHS](https://www.nhs.uk/mental-health/conditions/phobias/) · [NIMH](https://www.nimh.nih.gov/health/publications/phobias-and-phobia-related-disorders)
+Высота, тесный лифт и переполненная площадь дают три разные учебные сцены. Акрофобия связана с высотой, клаустрофобия с замкнутым пространством, а агорафобия описывает страх ситуаций, где трудно уйти или получить помощь. [NHS](https://www.nhs.uk/mental-health/conditions/phobias/) · [NIMH](https://www.nimh.nih.gov/health/publications/phobias-and-phobia-related-disorders)
 
 В словах помогают основы: *arithmos* напоминает о числе, *xanthos* — о жёлтом цвете, *neos* — о новом. Словообразование помогает повторять материал, а клиническое определение требует контекста.
 

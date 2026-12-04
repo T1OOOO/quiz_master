@@ -4,7 +4,7 @@
 
 ## Имена и роли
 
-Финское Joulupukki означает «рождественский козёл», а современный персонаж приносит подарки. В альпийских преданиях рогатый Крампус сопровождает Святого Николая. У народного образа полезно различать местное имя, роль в празднике и то, как персонажа изображают в разных вариантах обычая. [This Is Finland о Joulupukki](https://finland.fi/christmas/yes-santa-claus-is-from-finland-ten-top-facts-about-father-christmas/) · [Библиотека Конгресса о Крампусе](https://blogs.loc.gov/folklife/2025/12/krampus-origins-and-development-of-a-winter-devil/)
+В финском имени Joulupukki сохранилось буквальное «рождественский козёл», хотя современный герой приносит подарки. В альпийских преданиях рогатый Крампус сопровождает Святого Николая. У народного образа полезно различать местное имя, роль в празднике и то, как персонажа изображают в разных вариантах обычая. [This Is Finland о Joulupukki](https://finland.fi/christmas/yes-santa-claus-is-from-finland-ten-top-facts-about-father-christmas/) · [Библиотека Конгресса о Крампусе](https://blogs.loc.gov/folklife/2025/12/krampus-origins-and-development-of-a-winter-devil/)
 
 ## Мифологический образ и история рекламы
 

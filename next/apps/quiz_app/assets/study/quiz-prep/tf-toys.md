@@ -4,7 +4,7 @@
 
 ## От Diaclone до японских сериалов и Masterpiece
 
-У ранних фигурок есть собственная история, которую полезно помнить отдельно от истории персонажа. Takara создавала преобразуемых роботов в линейках Diaclone и Microman. Hasbro запустила Transformers в США в 1984 году, а годом позже игрушки и анимация вышли под этим брендом в Японии. [История игрушек от Takara Tomy](https://www.takaratomy.co.jp/english/product_release/pdf/p110511_en.pdf)
+История ранней фигурки начинается не с мультфильма. Takara создавала преобразуемых роботов в линейках Diaclone и Microman; Hasbro запустила Transformers в США в 1984 году, а годом позже игрушки и анимация вышли под этим брендом в Японии. [История игрушек от Takara Tomy](https://www.takaratomy.co.jp/english/product_release/pdf/p110511_en.pdf)
 
 В японской анимации встречаются собственные продолжения, среди которых The Headmasters и Super-God Masterforce. Позднее линия Masterpiece возвращала известных героев в новых коллекционных моделях. Запишите пару «персонаж — серия» для анимации и пару «модель — линейка» для фигурок. Один герой может встречаться в нескольких каталогах. [Архив компании Takara Tomy](https://www.takaratomy.co.jp/company/history.html) · [Материалы к юбилею Transformers](https://tf.takaratomy.co.jp/tf40th/)
 

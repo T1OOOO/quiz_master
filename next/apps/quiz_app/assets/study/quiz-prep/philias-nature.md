@@ -4,7 +4,7 @@
 
 ## Основы слов о природе
 
-*Helios* связан с Солнцем, *selēnē* — с Луной, *thalassa* — с морем, *limnē* — с озером, *potamos* — с рекой. *Pluvia* напоминает о дождевых терминах. Гидрофильный материал взаимодействует с водой, а дендрохронология использует годичные кольца деревьев. [Hydrophilic](https://www.merriam-webster.com/dictionary/hydrophilic) · [Dendrochronology](https://www.merriam-webster.com/dictionary/dendrochronology) · [LSJ](https://atlas.perseus.tufts.edu/dictionaries/)
+В слове «гелиотроп» слышится *helios*, то есть Солнце, а в «талассотерапии» — *thalassa*, море. Рядом стоят *selēnē* (Луна), *limnē* (озеро) и *potamos* (река). *Pluvia* напоминает о дождевых терминах. Гидрофильный материал взаимодействует с водой, а дендрохронология использует годичные кольца деревьев. [Hydrophilic](https://www.merriam-webster.com/dictionary/hydrophilic) · [Dendrochronology](https://www.merriam-webster.com/dictionary/dendrochronology) · [LSJ](https://atlas.perseus.tufts.edu/dictionaries/)
 
 ## Перед стартом
 
@@ -29,6 +29,6 @@
 
 ## Пары природных объектов
 
-Сопоставляйте объект и основу: море — *thalasso-*, озеро — *limno-*, река — *potamo-*, гора — *oro-*, пещера — *speleo-*. В другой группе находятся условия среды: *cryo-* — холод, *anemo-* — ветер, *hydro-* — вода. [LSJ](https://atlas.perseus.tufts.edu/dictionaries/) помогает проверить классические основы.
+Сопоставляйте объект и основу: море, *thalasso-*; озеро, *limno-*; река, *potamo-*; гора, *oro-*; пещера, *speleo-*. В другой группе находятся условия среды: *cryo-* означает холод, *anemo-* ветер, *hydro-* воду. [LSJ](https://atlas.perseus.tufts.edu/dictionaries/) помогает проверить классические основы.
 
 Упражнение: возьмите незнакомое слово с одним из этих корней и сначала предположите область значения, затем найдите его целиком в словаре. Не переносите значение корня автоматически на научный термин: например, гидрофильность описывает взаимодействие материала с водой, а не просто «любовь к воде».

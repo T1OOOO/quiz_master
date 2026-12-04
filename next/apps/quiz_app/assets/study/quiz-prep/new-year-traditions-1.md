@@ -4,7 +4,7 @@
 
 ## Как читать сезонный обычай
 
-В Дании прыжок со стула на границе старого и нового года символически открывает январь. Шотландский Хогманай связан с первым гостем после полуночи, а в Греции к Новому году разрезают василопиту с монетой внутри. Во всех трёх случаях можно запомнить одно точное действие и его место в календаре. [VisitDenmark о Новом годе](https://www.visitdenmark.com/denmark/inspiration/seasons/new-years-eve) · [VisitScotland о Хогманае](https://www.visitscotland.com/things-to-do/events/christmas-winter-festivals/hogmanay) · [Visit Greece о василопите](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/st-basils-cake)
+В Дании в полночь прыгают со стула, в Шотландии первый гость переступает порог после полуночи, а в Греции нож разрезает василопиту с монетой внутри. Шотландский Хогманай связан с первым гостем после полуночи, а в Греции к Новому году разрезают василопиту с монетой внутри. Во всех трёх случаях можно запомнить одно точное действие и его место в календаре. [VisitDenmark о Новом годе](https://www.visitdenmark.com/denmark/inspiration/seasons/new-years-eve) · [VisitScotland о Хогманае](https://www.visitscotland.com/things-to-do/events/christmas-winter-festivals/hogmanay) · [Visit Greece о василопите](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/st-basils-cake)
 
 ## Предмет, шествие и время года
 

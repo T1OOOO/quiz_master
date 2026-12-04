@@ -4,7 +4,7 @@
 
 ## Место важнее громкого эпитета
 
-Милештий-Мичь в Молдове известен как крупнейший винный погреб по числу бутылок. Его глубина и протяжённость галерей — другие величины. При географических сравнениях сначала напишите, что считали и в каких границах. Хоббитон — место в мире Толкина. Матамата в Новой Зеландии — город рядом со съёмочной площадкой, которую использовали в фильмах Питера Джексона. [Guinness World Records о винном погребе](https://www.guinnessworldrecords.com/world-records/largest-wine-cellar-by-number-of-bottles) · [Tourism New Zealand о локациях](https://www.newzealand.com/int/feature/the-lord-of-the-rings-trilogy-filming-locations/)
+Милештий-Мичь в Молдове получил рекорд по числу бутылок, а не по глубине галерей. Его глубина и протяжённость галерей — другие величины. При географических сравнениях сначала напишите, что считали и в каких границах. Хоббитон — место в мире Толкина. Матамата в Новой Зеландии — город рядом со съёмочной площадкой, которую использовали в фильмах Питера Джексона. [Guinness World Records о винном погребе](https://www.guinnessworldrecords.com/world-records/largest-wine-cellar-by-number-of-bottles) · [Tourism New Zealand о локациях](https://www.newzealand.com/int/feature/the-lord-of-the-rings-trilogy-filming-locations/)
 
 ## Сказка, мультфильм и настоящая география
 

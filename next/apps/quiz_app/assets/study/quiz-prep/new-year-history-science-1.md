@@ -4,7 +4,7 @@
 
 ## Календарь и природные явления
 
-Навруз связан с весенним обновлением и празднованием нового года в нескольких странах. Хогманай — шотландские проводы года в конце декабря. В финских зимних праздниках Йоулупукки — персонаж Рождества. Запоминайте календарную дату вместе с местом и праздничным образом. [ЮНЕСКО о Наврузе](https://ich.unesco.org/en/RL/nowruz-novruz-nowrouz-nooruz-navruz-nauryz-nevruz-02097) · [VisitScotland о Хогманае](https://www.visitscotland.com/things-to-do/events/christmas-winter-festivals/hogmanay) · [This Is Finland о Йоулупукки](https://finland.fi/christmas/yes-santa-claus-is-from-finland-ten-top-facts-about-father-christmas/)
+21 марта Навруз открывает весенний цикл праздников нового года в нескольких странах, тогда как Хогманай приходится на конец декабря. Хогманай — шотландские проводы года в конце декабря. В финских зимних праздниках Йоулупукки — персонаж Рождества. Запоминайте календарную дату вместе с местом и праздничным образом. [ЮНЕСКО о Наврузе](https://ich.unesco.org/en/RL/nowruz-novruz-nowrouz-nooruz-navruz-nauryz-nevruz-02097) · [VisitScotland о Хогманае](https://www.visitscotland.com/things-to-do/events/christmas-winter-festivals/hogmanay) · [This Is Finland о Йоулупукки](https://finland.fi/christmas/yes-santa-claus-is-from-finland-ten-top-facts-about-father-christmas/)
 
 ## Снег, космос и календарная дата
 
