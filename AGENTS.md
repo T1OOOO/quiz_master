@@ -13,6 +13,13 @@ Do not change the shared broker, other projects' rules, leases or processes.
 Managed Hub workers still implement admission internally; if queued, cancel only
 our own job and use the vendor's official headless CLI for the same finite task.
 
+## Web interface releases
+
+Publish completed Quiz Master web interface changes to `https://quiz.kotopedia.org`
+as part of delivering the work. Verify the public build ID and exercise the
+changed interface on the live site. Use the project's release and rollback
+checks and follow any scope limits the user sets for the current task.
+
 This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
 
 ## Quick Reference
