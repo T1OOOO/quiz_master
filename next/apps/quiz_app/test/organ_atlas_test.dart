@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/anatomy_scene.dart';
 import 'package:quiz_app/organ_atlas.dart';
 import 'package:quiz_app/organ_atlas_models.dart';
 
@@ -77,6 +78,40 @@ class _AtlasBundle extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('brain list is available without scrolling past the diagram', (
+    tester,
+  ) async {
+    final data = jsonDecode(jsonEncode(_atlas)) as Map<String, dynamic>;
+    final rows = data['organs'] as List;
+    rows.add({
+      ...Map<String, dynamic>.from(rows.first as Map),
+      'id': 'brain-frontal-lobe',
+      'name_en': 'Frontal lobe',
+      'name_ru': 'Лобная доля',
+      'kind': 'brain_region',
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: OrganAtlasPage(
+          bundle: _AtlasBundle(data),
+          initialScope: OrganAtlasScope.brain,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AnatomyScene), findsOneWidget);
+    await tester.tap(find.text('Sections list'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AnatomyScene), findsNothing);
+    expect(
+      find.byKey(const Key('organ-list-brain-frontal-lobe')).hitTestable(),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Diagram'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AnatomyScene), findsOneWidget);
+  });
   testWidgets(
     'additional illustrated organs select their own cards at compact scale',
     (tester) async {

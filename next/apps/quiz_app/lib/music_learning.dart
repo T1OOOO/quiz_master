@@ -532,7 +532,14 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       actions: [FactPracticeAction(scope: 'music', bundle: widget.bundle)],
-      title: Text(_t('Music', 'Музыка')),
+      title: Text(
+        _topics || _practice
+            ? _t('Music', 'Музыка')
+            : _t(
+                musicCategories[_category]!.$1,
+                musicCategories[_category]!.$2,
+              ),
+      ),
       leading: _practice
           ? IconButton(
               tooltip: _t('Back to reference', 'К справочнику'),
@@ -575,16 +582,9 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
     children: [
       Text(
         _t('Choose a music topic', 'Выберите тему музыки'),
-        style: Theme.of(context).textTheme.headlineSmall,
+        style: Theme.of(context).textTheme.titleLarge,
       ),
-      const SizedBox(height: 8),
-      Text(
-        _t(
-          'Open a topic for its sourced cards, search and local practice.',
-          'Откройте тему: внутри — карточки с источниками, поиск и локальная тренировка.',
-        ),
-      ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       for (final topic in musicCategories.entries.where(
         (item) => item.key != 'all',
       ))
@@ -606,6 +606,16 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
             }),
           ),
         ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+        child: Text(
+          _t(
+            'A foundation in Western notation plus selected world traditions. Not an exhaustive dictionary of every musical culture. Note examples use treble clef and octave 4 (middle C to B).',
+            'Основы западной нотной записи и избранные традиции мира. Это не полный словарь всех музыкальных культур. Нотные примеры: скрипичный ключ, первая октава (до–си).',
+          ),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
     ],
   );
 
@@ -622,21 +632,21 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
         icon: const Icon(Icons.arrow_back),
         label: Text(_t('All music topics', 'Все темы музыки')),
       ),
-      Text(
-        _t(
-          'Read a score, recognise a sign, discover an instrument',
-          'Прочитай ноту, узнай знак, открой инструмент',
-        ),
-        style: Theme.of(context).textTheme.headlineSmall,
-      ),
       const SizedBox(height: 8),
-      Text(
-        _t(
-          'A foundation in Western notation plus selected world traditions. Not an exhaustive dictionary of every musical culture. Note examples use treble clef and octave 4 (middle C to B).',
-          'Основы западной нотной записи и избранные традиции мира. Это не полный словарь всех музыкальных культур. Нотные примеры: скрипичный ключ, первая октава (до–си).',
+      FilledButton.icon(
+        key: const Key('music-practice'),
+        onPressed: _available.isEmpty
+            ? null
+            : () => setState(() => _startRound()),
+        icon: const Icon(Icons.quiz_outlined),
+        label: Text(
+          _t(
+            'Practise · ${_available.length} questions',
+            'Тренировка · вопросов: ${_available.length}',
+          ),
         ),
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       TextField(
         key: const Key('music-search'),
         decoration: InputDecoration(
@@ -666,26 +676,6 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
             ),
         ],
         onChanged: (value) => setState(() => _category = value ?? 'all'),
-      ),
-      const SizedBox(height: 12),
-      FilledButton.icon(
-        key: const Key('music-practice'),
-        onPressed: _available.isEmpty
-            ? null
-            : () => setState(() => _startRound()),
-        icon: const Icon(Icons.quiz_outlined),
-        label: Text(
-          _t(
-            'Practise · ${_available.length} questions',
-            'Тренировка · вопросов: ${_available.length}',
-          ),
-        ),
-      ),
-      Text(
-        _t(
-          'Local practice · no ranking. Filters choose the questions; all answer choices remain available.',
-          'Локально, без рейтинга. Фильтры выбирают вопросы; варианты ответов сохраняются.',
-        ),
       ),
       const SizedBox(height: 12),
       Text(_t('${_visible.length} cards', 'Карточек: ${_visible.length}')),

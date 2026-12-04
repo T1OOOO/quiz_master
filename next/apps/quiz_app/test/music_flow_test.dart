@@ -215,7 +215,12 @@ void main() {
     expect(find.byKey(const Key('music-entry-a')), findsOneWidget);
     expect(find.byKey(const Key('music-entry-b')), findsNothing);
     expect(find.byKey(const Key('music-back-to-topics')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('music-practice')));
+    final practice = find.byKey(const Key('music-practice'));
+    expect(
+      tester.getTopLeft(practice).dy,
+      lessThan(tester.getTopLeft(find.byKey(const Key('music-search'))).dy),
+    );
+    await tester.tap(practice);
     await tester.pumpAndSettle();
     for (final id in ['a', 'b', 'c', 'd', 'e', 'f']) {
       expect(find.byKey(Key('music-option-$id')), findsOneWidget);
@@ -278,6 +283,14 @@ void main() {
         ),
         findsOneWidget,
       );
+      final notation = find.descendant(
+        of: find.byKey(const Key('music-detail')),
+        matching: find.byType(FutureBuilder<void>),
+      );
+      await tester.runAsync(
+        () => tester.widget<FutureBuilder<void>>(notation.first).future!,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Диез'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.binding.handlePopRoute();

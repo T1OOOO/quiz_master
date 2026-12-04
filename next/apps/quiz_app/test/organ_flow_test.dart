@@ -78,7 +78,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('organ-check')), findsOneWidget);
-    expect(find.textContaining('1/2'), findsOneWidget);
+    expect(find.text('Question 1 of 2'), findsOneWidget);
   });
   testWidgets(
     'finite mistakes review preserves original numerator and denominator',

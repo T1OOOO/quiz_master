@@ -1006,7 +1006,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: _searchField(autofocus: true),
         ),
-      _layerChips(hasVessels),
+      _phoneLayers(hasVessels),
       Expanded(
         // The scene stays mounted under the search results, so the camera
         // and layers survive a search.
@@ -1120,6 +1120,66 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
     ],
   );
 
+  void _toggleLayer(BodyLayer layer, bool visible) => setState(() {
+    _layers = Set.unmodifiable(
+      visible ? {..._layers, layer} : _layers.where((item) => item != layer),
+    );
+  });
+
+  Widget _phoneLayers(bool hasVessels) {
+    final layers = BodyLayer.values.where(
+      (layer) => layer != BodyLayer.vascular || hasVessels,
+    );
+    final active = layers.where(_layers.contains).map(_layerName).join(' · ');
+    final label = _t('Diagram layers', 'Слои схемы');
+    return ListTile(
+      key: const Key('body-layers'),
+      leading: const Icon(Icons.layers_outlined),
+      title: Text(label),
+      subtitle: active.isEmpty
+          ? null
+          : Text(active, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: const Icon(Icons.expand_more),
+      onTap: () => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        useSafeArea: true,
+        isScrollControlled: true,
+        builder: (context) => StatefulBuilder(
+          builder: (context, refreshSheet) => SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  for (final layer in layers)
+                    CheckboxListTile(
+                      key: Key('body-layer-${layer.name}'),
+                      title: Text(_layerName(layer)),
+                      value: _layers.contains(layer),
+                      onChanged: (visible) {
+                        _toggleLayer(layer, visible ?? false);
+                        refreshSheet(() {});
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _layerChips(bool hasVessels) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -1140,11 +1200,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
                   BodyLayer.endocrine => Icons.water_drop_outlined,
                   BodyLayer.vascular => Icons.route_outlined,
                 }, size: 18),
-                onSelected: (on) => setState(() {
-                  _layers = Set.unmodifiable(
-                    on ? {..._layers, layer} : _layers.where((l) => l != layer),
-                  );
-                }),
+                onSelected: (on) => _toggleLayer(layer, on),
               ),
             ),
       ],

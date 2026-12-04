@@ -165,17 +165,26 @@ class _AnimalsPageState extends State<AnimalsPage> {
           return const Center(child: CircularProgressIndicator());
         }
         final animals = snapshot.data!;
-        final groups = <String>{
-          for (final animal in animals) animal.groupRu,
-        }.toList()..sort();
+        final groups = <String, List<AnimalRecord>>{};
+        for (final animal in animals) {
+          (groups[animal.groupRu] ??= []).add(animal);
+        }
+        final groupNames = groups.keys.toList()..sort();
+        final group = groups[_group];
         final query = _search.text.trim().toLowerCase();
-        final visible = animals.where((animal) {
-          return (_group == null || animal.groupRu == _group) &&
-              (query.isEmpty ||
-                  '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
-                    query,
-                  ));
-        }).toList();
+        final visible = <String, List<AnimalRecord>>{};
+        for (final animal in group ?? animals) {
+          if (query.isEmpty ||
+              '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
+                query,
+              )) {
+            (visible[animal.groupRu] ??= []).add(animal);
+          }
+        }
+        final visibleCount = visible.values.fold<int>(
+          0,
+          (count, entries) => count + entries.length,
+        );
         return SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -183,6 +192,37 @@ class _AnimalsPageState extends State<AnimalsPage> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
+                  if (widget.breeds == null) ...[
+                    DropdownButtonFormField<String>(
+                      key: const Key('animal-topic'),
+                      initialValue: _group ?? '',
+                      isExpanded: true,
+                      decoration: const InputDecoration(
+                        labelText: 'Тема',
+                        prefixIcon: Icon(Icons.category_outlined),
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                          key: const Key('animal-group-all'),
+                          value: '',
+                          child: Text('Все (${animals.length})'),
+                        ),
+                        for (final name in groupNames)
+                          DropdownMenuItem(
+                            key: Key('animal-group-$name'),
+                            value: name,
+                            child: Text(
+                              '$name (${groups[name]!.length})',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: (name) =>
+                          setState(() => _group = name == '' ? null : name),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Tooltip(
@@ -193,11 +233,16 @@ class _AnimalsPageState extends State<AnimalsPage> {
                             builder: (_) => FactPracticePage(
                               scope: 'animals',
                               facts: animalStudyFacts(animals),
+                              entityIds: group
+                                  ?.map((animal) => animal.id)
+                                  .toSet(),
                             ),
                           ),
                         ),
                         icon: const Icon(Icons.quiz_outlined),
-                        label: const Text('Тренировка'),
+                        label: Text(
+                          group == null ? 'Тренировка' : 'Тренировка по теме',
+                        ),
                       ),
                     ),
                   ),
@@ -214,31 +259,8 @@ class _AnimalsPageState extends State<AnimalsPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  if (widget.breeds == null)
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        ChoiceChip(
-                          key: const Key('animal-group-all'),
-                          label: Text('Все (${animals.length})'),
-                          selected: _group == null,
-                          onSelected: (_) => setState(() => _group = null),
-                        ),
-                        for (final group in groups)
-                          ChoiceChip(
-                            key: Key('animal-group-$group'),
-                            label: Text(
-                              '$group (${animals.where((animal) => animal.groupRu == group).length})',
-                            ),
-                            selected: _group == group,
-                            onSelected: (_) => setState(() => _group = group),
-                          ),
-                      ],
-                    ),
-                  const SizedBox(height: 12),
                   Text(
-                    'Найдено: ${visible.length}',
+                    'Найдено: $visibleCount',
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),
@@ -247,25 +269,41 @@ class _AnimalsPageState extends State<AnimalsPage> {
                       padding: EdgeInsets.symmetric(vertical: 20),
                       child: Text('По вашему запросу ничего не найдено.'),
                     ),
-                  for (final animal in visible)
-                    Card(
-                      child: ListTile(
-                        key: Key('animal-${animal.id}'),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
+                  for (final section in visible.entries) ...[
+                    if (widget.breeds == null && group == null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+                        child: Semantics(
+                          key: Key('animal-heading-${section.key}'),
+                          header: true,
+                          child: Text(
+                            section.key,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                         ),
-                        leading: AtlasMedia(
-                          scope: 'animals',
-                          entityId: animal.id,
-                          compact: true,
-                        ),
-                        title: Text(animal.nameRu),
-                        subtitle: Text('${animal.kindRu} · ${animal.groupRu}'),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => setState(() => _selected = animal),
                       ),
-                    ),
+                    for (final animal in section.value)
+                      Card(
+                        child: ListTile(
+                          key: Key('animal-${animal.id}'),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
+                          leading: AtlasMedia(
+                            scope: 'animals',
+                            entityId: animal.id,
+                            compact: true,
+                          ),
+                          title: Text(animal.nameRu),
+                          subtitle: Text(
+                            '${animal.kindRu} · ${animal.groupRu}',
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => setState(() => _selected = animal),
+                        ),
+                      ),
+                  ],
                 ],
               ),
             ),

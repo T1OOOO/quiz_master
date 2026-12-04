@@ -72,6 +72,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   Set<String>? _sceneIds;
   OrganStructure? _selected;
   bool _endocrineView = false;
+  bool _showBrainDiagram = true;
   late bool _show3D = widget.startIn3D;
   bool _training = false, _checked = false, _finished = false, _review = false;
   List<OrganQuestion> _round = [], _missed = [];
@@ -513,7 +514,31 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                 ],
               ],
               if (widget.initialScope == OrganAtlasScope.bones) _boneScene(),
-              if (widget.initialScope == OrganAtlasScope.brain) _brainScene(),
+              if (widget.initialScope == OrganAtlasScope.brain) ...[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    ChoiceChip(
+                      label: Text(_t('Diagram', 'Схема')),
+                      selected: _showBrainDiagram,
+                      onSelected: (_) =>
+                          setState(() => _showBrainDiagram = true),
+                    ),
+                    ChoiceChip(
+                      label: Text(_t('Sections list', 'Список отделов')),
+                      selected: !_showBrainDiagram,
+                      onSelected: (_) =>
+                          setState(() => _showBrainDiagram = false),
+                    ),
+                  ],
+                ),
+                Visibility(
+                  visible: _showBrainDiagram,
+                  maintainState: true,
+                  child: _brainScene(),
+                ),
+              ],
               const SizedBox(height: 12),
               TextField(
                 key: const Key('organ-search'),
@@ -567,7 +592,9 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                     _t('No matching structures.', 'Ничего не найдено.'),
                   ),
                 ),
-              if (searching)
+              if (searching ||
+                  (widget.initialScope == OrganAtlasScope.brain &&
+                      !_showBrainDiagram))
                 ...rows
               else
                 ExpansionTile(

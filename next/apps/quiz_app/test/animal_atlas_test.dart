@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/animal_atlas.dart';
+import 'package:quiz_app/fact_practice.dart';
 
 class _Bundle extends CachingAssetBundle {
   _Bundle([this.animalJson = _animalsJson]);
@@ -114,13 +115,26 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     expect(find.text('Все (10)'), findsOneWidget);
-    expect(find.text('Порода · Собаки'), findsNWidgets(2));
+    expect(find.byKey(const Key('animal-heading-Собаки')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('animal-group-Рыбы')));
+    await tester.tap(find.byKey(const Key('animal-topic')));
+    await tester.pumpAndSettle();
+    final fishTopic = find.byKey(const Key('animal-group-Рыбы'));
+    await tester.tap(
+      find.ancestor(of: fishTopic, matching: find.byType(InkWell)).first,
+    );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('animal-goldfish')), findsOneWidget);
     expect(find.byKey(const Key('animal-beagle')), findsNothing);
     expect(find.text('Вид · Рыбы'), findsNWidgets(2));
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Тренировка по теме'));
+    await tester.pumpAndSettle();
+    final practice = tester.widget<FactPracticePage>(
+      find.byType(FactPracticePage),
+    );
+    expect(practice.entityIds, {'goldfish', 'clownfish'});
+    expect(practice.facts, hasLength(10));
   });
 
   testWidgets('search opens a source-linked detail with image fallback', (
