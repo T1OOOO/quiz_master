@@ -154,28 +154,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(widget.breeds?.title ?? 'Животные'),
-      actions: [
-        FutureBuilder<List<AnimalRecord>>(
-          future: _animals,
-          builder: (context, snapshot) => IconButton(
-            tooltip: 'Тренировка по фактам',
-            icon: const Icon(Icons.fact_check_outlined),
-            onPressed: snapshot.hasData
-                ? () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => FactPracticePage(
-                        scope: 'animals',
-                        facts: animalStudyFacts(snapshot.data!),
-                      ),
-                    ),
-                  )
-                : null,
-          ),
-        ),
-      ],
-    ),
+    appBar: AppBar(title: Text(widget.breeds?.title ?? 'Животные')),
     body: FutureBuilder<List<AnimalRecord>>(
       future: _animals,
       builder: (context, snapshot) {
@@ -198,69 +177,98 @@ class _AnimalsPageState extends State<AnimalsPage> {
                   ));
         }).toList();
         return SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              TextField(
-                key: const Key('animal-search'),
-                controller: _search,
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(
-                  labelText: widget.breeds == null
-                      ? 'Найти животное'
-                      : 'Найти породу',
-                  prefixIcon: const Icon(Icons.search),
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (widget.breeds == null)
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    ChoiceChip(
-                      key: const Key('animal-group-all'),
-                      label: Text('Все (${animals.length})'),
-                      selected: _group == null,
-                      onSelected: (_) => setState(() => _group = null),
-                    ),
-                    for (final group in groups)
-                      ChoiceChip(
-                        key: Key('animal-group-$group'),
-                        label: Text(
-                          '$group (${animals.where((animal) => animal.groupRu == group).length})',
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Tooltip(
+                      message: 'Тренировка по фактам',
+                      child: FilledButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => FactPracticePage(
+                              scope: 'animals',
+                              facts: animalStudyFacts(animals),
+                            ),
+                          ),
                         ),
-                        selected: _group == group,
-                        onSelected: (_) => setState(() => _group = group),
+                        icon: const Icon(Icons.quiz_outlined),
+                        label: const Text('Тренировка'),
                       ),
-                  ],
-                ),
-              const SizedBox(height: 12),
-              Text(
-                'Найдено: ${visible.length}',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 4),
-              for (final animal in visible)
-                Card(
-                  child: ListTile(
-                    key: Key('animal-${animal.id}'),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 4,
                     ),
-                    leading: AtlasMedia(
-                      scope: 'animals',
-                      entityId: animal.id,
-                      compact: true,
-                    ),
-                    title: Text(animal.nameRu),
-                    subtitle: Text('${animal.kindRu} · ${animal.groupRu}'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => setState(() => _selected = animal),
                   ),
-                ),
-            ],
+                  const SizedBox(height: 16),
+                  TextField(
+                    key: const Key('animal-search'),
+                    controller: _search,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      labelText: widget.breeds == null
+                          ? 'Найти животное'
+                          : 'Найти породу',
+                      prefixIcon: const Icon(Icons.search),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  if (widget.breeds == null)
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ChoiceChip(
+                          key: const Key('animal-group-all'),
+                          label: Text('Все (${animals.length})'),
+                          selected: _group == null,
+                          onSelected: (_) => setState(() => _group = null),
+                        ),
+                        for (final group in groups)
+                          ChoiceChip(
+                            key: Key('animal-group-$group'),
+                            label: Text(
+                              '$group (${animals.where((animal) => animal.groupRu == group).length})',
+                            ),
+                            selected: _group == group,
+                            onSelected: (_) => setState(() => _group = group),
+                          ),
+                      ],
+                    ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Найдено: ${visible.length}',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  if (visible.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20),
+                      child: Text('По вашему запросу ничего не найдено.'),
+                    ),
+                  for (final animal in visible)
+                    Card(
+                      child: ListTile(
+                        key: Key('animal-${animal.id}'),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
+                        leading: AtlasMedia(
+                          scope: 'animals',
+                          entityId: animal.id,
+                          compact: true,
+                        ),
+                        title: Text(animal.nameRu),
+                        subtitle: Text('${animal.kindRu} · ${animal.groupRu}'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => setState(() => _selected = animal),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         );
       },

@@ -41,11 +41,13 @@ const _animalsJson = '''{
       ]
     }''';
 
-Widget _app() {
+Widget _app({BreedAtlas? breeds}) {
   final bundle = _Bundle();
   return DefaultAssetBundle(
     bundle: bundle,
-    child: MaterialApp(home: AnimalsPage(bundle: bundle)),
+    child: MaterialApp(
+      home: AnimalsPage(bundle: bundle, breeds: breeds),
+    ),
   );
 }
 
@@ -89,6 +91,23 @@ void main() {
     },
   );
 
+  testWidgets('phone exposes the practice action above the breed list', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(361, 692));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(_app(breeds: BreedAtlas.cats));
+    await tester.pumpAndSettle();
+    final practice = find.widgetWithText(FilledButton, 'Тренировка');
+    expect(practice.hitTestable(), findsOneWidget);
+    expect(
+      tester.getTopLeft(practice).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const Key('animal-maine_coon'))).dy,
+      ),
+    );
+  });
+
   testWidgets('group filter distinguishes breeds from species records', (
     tester,
   ) async {
@@ -129,14 +148,16 @@ void main() {
       await rootBundle.loadString('assets/quizipedia/atlas_media.json'),
     ) as List;
     final byScopeId = {
-      for (final r in mediaRows.whereType<Map>())
-        '${r['scope']}:${r['id']}': r,
+      for (final r in mediaRows.whereType<Map>()) '${r['scope']}:${r['id']}': r,
     };
     for (final animal in animals) {
       final media = byScopeId['animals:${animal.id}'];
       expect(media, isNotNull, reason: 'Missing media for animal ${animal.id}');
       expect(await rootBundle.load(media!['asset'] as String), isNotNull);
-      expect(await rootBundle.load(media['thumbnail_asset'] as String), isNotNull);
+      expect(
+        await rootBundle.load(media['thumbnail_asset'] as String),
+        isNotNull,
+      );
     }
   });
 }

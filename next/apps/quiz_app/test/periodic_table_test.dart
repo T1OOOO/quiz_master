@@ -169,11 +169,32 @@ void main() {
       await mouse.removePointer();
     });
 
+    testWidgets('phone can zoom with a visible control', (tester) async {
+      await pumpTable(tester, size: const Size(361, 692));
+      final controller = tester
+          .widget<InteractiveViewer>(
+            find.descendant(
+              of: find.byKey(const Key('periodic-grid')),
+              matching: find.byType(InteractiveViewer),
+            ),
+          )
+          .transformationController!;
+      expect(controller.value.getMaxScaleOnAxis(), 1);
+      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.pumpAndSettle();
+      expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
+      await tester.tap(find.byTooltip('Reset zoom'));
+      await tester.pumpAndSettle();
+      expect(controller.value.getMaxScaleOnAxis(), 1);
+    });
+
     testWidgets('mobile filters combine with search and reset', (tester) async {
       await pumpTable(tester, size: const Size(375, 812));
       await tester.tap(find.text('Filters'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('filter-radioactive')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
       final search = find.byKey(const Key('periodic-search'));
       await tester.enterText(search, 'Bi');
@@ -182,9 +203,13 @@ void main() {
       await tester.enterText(search, 'H');
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('match-1')), findsNothing);
+      await tester.tap(find.text('Filters active'));
+      await tester.pumpAndSettle();
       final reset = find.byKey(const Key('clear-periodic-filters'));
       await tester.ensureVisible(reset);
       await tester.tap(reset);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('match-1')), findsOneWidget);
     });
@@ -236,6 +261,8 @@ void main() {
 
     testWidgets('legend chips switch colour modes and filter', (tester) async {
       await pumpTable(tester);
+      await tester.tap(find.text('Filters'));
+      await tester.pumpAndSettle();
       expect(find.byKey(const Key('legend-Noble gas')), findsOneWidget);
       await tester.tap(find.byKey(const Key('mode-state')));
       await tester.pumpAndSettle();
@@ -267,7 +294,7 @@ void main() {
       tester,
     ) async {
       await pumpTable(tester, size: const Size(375, 812));
-      await tester.tap(find.byTooltip('List'));
+      await tester.tap(find.text('List'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('element-tile-1')), findsOneWidget);
       await tester.enterText(find.byKey(const Key('periodic-search')), 'xen');

@@ -6,10 +6,11 @@ class SourceScaffold extends ConsumerWidget {
     required this.body,
     this.compact = false,
     this.backLocation,
+    this.title,
   });
   final Widget body;
   final bool compact;
-  final String? backLocation;
+  final String? backLocation, title;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -155,14 +156,20 @@ class SourceScaffold extends ConsumerWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Quiz Master',
-                                    style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurface,
-                                      fontSize: compact ? 17 : 24,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                    title ?? 'Quiz Master',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style:
+                                        (compact
+                                                ? Theme.of(context)
+                                                      .textTheme
+                                                      .titleMedium
+                                                : Theme.of(context)
+                                                      .textTheme
+                                                      .titleLarge)
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                            ),
                                   ),
                                 ],
                               ),

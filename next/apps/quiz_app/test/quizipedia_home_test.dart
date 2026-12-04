@@ -91,7 +91,12 @@ void main() {
       await tester.tap(science);
       await tester.pumpAndSettle();
       expect(find.text('Periodic table'), findsOneWidget);
+      expect(find.text('Human atlas'), findsOneWidget);
+      await tester.tap(find.text('Human atlas'));
+      await tester.pumpAndSettle();
       expect(find.text('Bones and skeleton'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tester.pageBack();
       await tester.pumpAndSettle();
       final topic = find.byKey(const Key('home-topic-science'));
@@ -105,6 +110,24 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('human atlas groups its entry points in one place', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(361, 692));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(home: QuizipediaPage(simpleHome: true, onOpenMap: () {})),
+    );
+    final entry = find.byKey(const Key('home-body-atlas'));
+    await tester.ensureVisible(entry);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    expect(find.text('Human atlas'), findsOneWidget);
+    expect(find.text('Bones and skeleton'), findsWidgets);
+    expect(find.text('Brain'), findsWidgets);
+    expect(find.text('Arteries and veins'), findsWidgets);
+  });
 
   testWidgets('home opens separate breed catalogues', (tester) async {
     final json = await tester.runAsync(

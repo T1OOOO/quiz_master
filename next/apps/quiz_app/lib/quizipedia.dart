@@ -28,6 +28,7 @@ import 'brand_atlas.dart';
 import 'food_atlas.dart';
 import 'belief_atlas.dart';
 import 'organ_atlas.dart';
+import 'organ_atlas_3d.dart' show supportsAnatomy3D;
 import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'body_atlas.dart';
@@ -518,20 +519,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         final quizWidth = paired ? box.maxWidth - gap - mapWidth : box.maxWidth;
         final tall = MediaQuery.sizeOf(context).height >= 520;
         final featureHeight = math.max(
-          wide && tall ? 300.0 : 155.0,
+          wide && tall ? 220.0 : 100.0,
           95 * scale,
         );
-        final atlasHeight = math.max(wide && tall ? 220.0 : 145.0, 100 * scale);
+        final atlasHeight = math.max(wide && tall ? 150.0 : 95.0, 75 * scale);
 
-        Widget heading(String title, double size) => Text(
-          title,
-          style: TextStyle(
-            fontFamily: 'Playfair Display',
-            fontSize: size,
-            fontWeight: FontWeight.w700,
-            height: 1.12,
-          ),
-        );
+        final theme = Theme.of(context);
+        final colors = theme.colorScheme;
+
+        Widget heading(String title, TextStyle? style) =>
+            Text(title, style: style?.copyWith(fontWeight: FontWeight.w700));
 
         Widget cover(
           String id,
@@ -544,10 +541,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         }) => SizedBox(
           key: Key(id),
           width: width,
-          height: height,
-          child: Material(
-            color: const Color(0xff17362b),
-            borderRadius: BorderRadius.circular(18),
+          child: Card(
+            margin: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
             child: Semantics(
               label: label ?? title,
@@ -556,57 +551,34 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               excludeSemantics: true,
               child: InkWell(
                 onTap: onTap,
-                child: Stack(
-                  fit: StackFit.expand,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Image.asset(
                       'assets/quizipedia/$image',
+                      height: height,
                       fit: BoxFit.cover,
                       excludeFromSemantics: true,
                     ),
-                    const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [.28, 1],
-                          colors: [Colors.transparent, Color(0xff101e17)],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: paired ? 58 * scale : 48,
                         ),
-                      ),
-                    ),
-                    Align(
-                      alignment: AlignmentDirectional.bottomStart,
-                      child: Padding(
-                        padding: EdgeInsets.all(wide ? 18 : 10),
                         child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Expanded(
                               child: Text(
                                 title,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'Playfair Display',
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.05,
-                                  fontSize: wide
-                                      ? (height == featureHeight ? 32 : 24)
-                                      : 17,
-                                ),
+                                style: theme.textTheme.titleSmall,
                               ),
                             ),
-                            if (width >= 135) ...[
-                              const SizedBox(width: 4),
-                              const CircleAvatar(
-                                radius: 13,
-                                backgroundColor: Color(0xff28583e),
-                                child: Icon(
-                                  Icons.arrow_forward_rounded,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
-                              ),
-                            ],
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              color: colors.primary,
+                              size: 18,
+                            ),
                           ],
                         ),
                       ),
@@ -621,11 +593,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            heading(
-              _t(context, 'What will you explore?', 'Что изучим сегодня?'),
-              wide ? 42 : 28,
-            ),
-            const SizedBox(height: 14),
             Wrap(
               spacing: gap,
               runSpacing: gap,
@@ -659,7 +626,10 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               spacing: 16,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                heading(_t(context, 'Atlases', 'Атласы'), wide ? 34 : 25),
+                heading(
+                  _t(context, 'Atlases', 'Атласы'),
+                  theme.textTheme.titleLarge,
+                ),
                 TextButton(
                   key: const Key('home-all-atlases'),
                   onPressed: _openAtlasDirectory,
@@ -688,9 +658,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   'home-anatomy.webp',
                   atlasWidth,
                   atlasHeight,
-                  () => open(
-                    OrganAtlasPage(bundle: widget.bundle, startIn3D: true),
-                  ),
+                  _openAnatomy,
                 ),
                 cover(
                   'home-periodic-table',
@@ -727,6 +695,155 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       },
     );
   }
+
+  void _openAnatomy() {
+    final title = _t(context, 'Human atlas', 'Атлас человека');
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: SafeArea(
+            child: ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: math.max(
+                  16.0,
+                  (MediaQuery.sizeOf(context).width - 880) / 2,
+                ),
+                vertical: 12,
+              ),
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (supportsAnatomy3D)
+                      FilledButton.icon(
+                        onPressed: () => _openHumanAtlas(startIn3D: true),
+                        icon: const Icon(Icons.view_in_ar_outlined),
+                        label: Text(
+                          _t(context, 'Open 3D model', 'Открыть 3D-модель'),
+                        ),
+                      ),
+                    OutlinedButton.icon(
+                      onPressed: () => _openHumanAtlas(),
+                      icon: const Icon(Icons.format_list_bulleted),
+                      label: Text(
+                        _t(context, 'All structures', 'Все структуры'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _topicSection(
+                  context,
+                  _t(context, 'Anatomy topics', 'Разделы анатомии'),
+                  _anatomyTopics(context),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openHumanAtlas({bool startIn3D = false}) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          OrganAtlasPage(bundle: widget.bundle, startIn3D: startIn3D),
+    ),
+  );
+
+  List<Widget> _anatomyTopics(BuildContext context) => [
+    for (final anatomyCard in [
+      (
+        OrganAtlasScope.organs,
+        Icons.accessibility_new,
+        'Human organs and glands',
+        'Органы и железы',
+      ),
+      (
+        OrganAtlasScope.bones,
+        Icons.accessibility,
+        'Bones and skeleton',
+        'Кости и скелет',
+      ),
+      (OrganAtlasScope.brain, Icons.psychology, 'Brain', 'Головной мозг'),
+      (
+        OrganAtlasScope.systems,
+        Icons.hub_outlined,
+        'Body systems',
+        'Системы организма',
+      ),
+    ])
+      _themeCard(
+        icon: anatomyCard.$2,
+        image: switch (anatomyCard.$1) {
+          OrganAtlasScope.bones =>
+            'assets/quizipedia/preview-skeleton-display.png',
+          OrganAtlasScope.brain =>
+            'assets/quizipedia/preview-brain-display.png',
+          _ => 'assets/quizipedia/preview-anatomy-orientation.webp',
+        },
+        imageFit: switch (anatomyCard.$1) {
+          OrganAtlasScope.bones || OrganAtlasScope.brain => BoxFit.contain,
+          _ => null,
+        },
+        practiceScope: anatomyCard.$1.name,
+        practiceOnTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => OrganAtlasPage(
+              bundle: widget.bundle,
+              training: true,
+              initialScope: anatomyCard.$1,
+            ),
+          ),
+        ),
+        title: _t(context, anatomyCard.$3, anatomyCard.$4),
+        subtitle: _t(context, 'Explore and practise', 'Изучение и тренировка'),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) {
+              final layers = switch (anatomyCard.$1) {
+                OrganAtlasScope.organs => const {
+                  BodyLayer.organs,
+                  BodyLayer.endocrine,
+                },
+                OrganAtlasScope.bones => const {BodyLayer.skeleton},
+                _ => null,
+              };
+              return _challenge || layers == null
+                  ? OrganAtlasPage(
+                      bundle: widget.bundle,
+                      training: _challenge,
+                      initialScope: anatomyCard.$1,
+                    )
+                  : BodyAtlasPage(bundle: widget.bundle, initialLayers: layers);
+            },
+          ),
+        ),
+      ),
+    _themeCard(
+      icon: Icons.route,
+      title: _t(context, 'Arteries and veins', 'Артерии и вены'),
+      subtitle: _t(
+        context,
+        'Body map and major vessels',
+        'Карта тела и основные сосуды',
+      ),
+      practiceScope: 'vascular',
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => _challenge
+              ? FactPracticePage(scope: 'vascular', bundle: widget.bundle)
+              : BodyAtlasPage(
+                  bundle: widget.bundle,
+                  initialLayers: const {BodyLayer.vascular},
+                ),
+        ),
+      ),
+    ),
+  ];
 
   void _openAtlasDirectory() {
     final topics = _homeTopics(context);
@@ -1073,7 +1190,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           if (practiceScope != null)
             IconButton(
               key: Key('practice-$practiceScope'),
-              tooltip: _t(context, 'Practise', 'Тренироваться'),
+              tooltip: _t(context, 'Practise · $title', 'Тренировка · $title'),
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.quiz_outlined, size: 19),
               onPressed:
@@ -1284,100 +1401,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             MaterialPageRoute<void>(builder: (_) => const PeriodicTablePage()),
           ),
         ),
-        for (final anatomyCard in [
-          (
-            OrganAtlasScope.organs,
-            Icons.accessibility_new,
-            'Human organs and glands',
-            'Органы и железы',
-          ),
-          (
-            OrganAtlasScope.bones,
-            Icons.accessibility,
-            'Bones and skeleton',
-            'Кости и скелет',
-          ),
-          (OrganAtlasScope.brain, Icons.psychology, 'Brain', 'Головной мозг'),
-          (
-            OrganAtlasScope.systems,
-            Icons.hub_outlined,
-            'Body systems',
-            'Системы организма',
-          ),
-        ])
-          _themeCard(
-            icon: anatomyCard.$2,
-            image: switch (anatomyCard.$1) {
-              OrganAtlasScope.bones =>
-                'assets/quizipedia/preview-skeleton-display.png',
-              OrganAtlasScope.brain =>
-                'assets/quizipedia/preview-brain-display.png',
-              _ => 'assets/quizipedia/preview-anatomy-orientation.webp',
-            },
-            imageFit: switch (anatomyCard.$1) {
-              OrganAtlasScope.bones || OrganAtlasScope.brain => BoxFit.contain,
-              _ => null,
-            },
-            practiceScope: anatomyCard.$1.name,
-            practiceOnTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => OrganAtlasPage(
-                  bundle: widget.bundle,
-                  training: true,
-                  initialScope: anatomyCard.$1,
-                ),
-              ),
-            ),
-            title: _t(context, anatomyCard.$3, anatomyCard.$4),
-            subtitle: _t(
-              context,
-              'Explore and practise',
-              'Изучение и тренировка',
-            ),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) {
-                  final layers = switch (anatomyCard.$1) {
-                    OrganAtlasScope.organs => const {
-                      BodyLayer.organs,
-                      BodyLayer.endocrine,
-                    },
-                    OrganAtlasScope.bones => const {BodyLayer.skeleton},
-                    _ => null,
-                  };
-                  return _challenge || layers == null
-                      ? OrganAtlasPage(
-                          bundle: widget.bundle,
-                          training: _challenge,
-                          initialScope: anatomyCard.$1,
-                        )
-                      : BodyAtlasPage(
-                          bundle: widget.bundle,
-                          initialLayers: layers,
-                        );
-                },
-              ),
-            ),
-          ),
         _themeCard(
-          icon: Icons.route,
-          title: _t(context, 'Arteries and veins', 'Артерии и вены'),
+          icon: Icons.accessibility_new,
+          image: 'assets/quizipedia/home-anatomy.webp',
+          title: _t(context, 'Human atlas', 'Атлас человека'),
           subtitle: _t(
             context,
-            'Body map and major vessels',
-            'Карта тела и основные сосуды',
+            'Organs, skeleton, brain and body systems',
+            'Органы, скелет, мозг и системы организма',
           ),
-          practiceScope: 'vascular',
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => _challenge
-                  ? FactPracticePage(scope: 'vascular', bundle: widget.bundle)
-                  : BodyAtlasPage(
-                      bundle: widget.bundle,
-                      initialLayers: const {BodyLayer.vascular},
-                    ),
-            ),
-          ),
+          onTap: _openAnatomy,
         ),
       ],
     ),
@@ -1410,17 +1443,32 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     ),
   };
 
+  Future<void> _downloadLight() async {
+    final release = await AndroidInstallRelease.check(anyBrowser: true);
+    if (!mounted) return;
+    if (release != null) {
+      release.download();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _t(
+              context,
+              'Light download is temporarily unavailable',
+              'Скачивание Light временно недоступно',
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final topics = widget.simpleHome && widget.onOpenMap != null
         ? <String, (String, List<Widget>)>{}
         : _homeTopics(context);
-    final theme = Theme.of(context);
-    final background = theme.brightness == Brightness.dark
-        ? (widget.simpleHome
-              ? const Color(0xff15211c)
-              : theme.colorScheme.surface)
-        : const Color(0xfff7f3eb);
+    final background = Theme.of(context).colorScheme.surface;
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
@@ -1447,32 +1495,20 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             ),
           ),
           if (widget.simpleHome && AndroidInstallRelease.canDownloadFromBrowser)
-            TextButton.icon(
-              key: const Key('home-light-download'),
-              icon: const Icon(Icons.download_rounded, size: 20),
-              label: Text(_t(context, 'Get Light', 'Скачать Light')),
-              onPressed: () async {
-                final release = await AndroidInstallRelease.check(
-                  anyBrowser: true,
-                );
-                if (!context.mounted) return;
-                if (release != null) {
-                  release.download();
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        _t(
-                          context,
-                          'Light download is temporarily unavailable',
-                          'Скачивание Light временно недоступно',
-                        ),
-                      ),
-                    ),
-                  );
-                }
-              },
-            ),
+            if (MediaQuery.sizeOf(context).width < 500)
+              IconButton(
+                key: const Key('home-light-download'),
+                icon: const Icon(Icons.download_rounded),
+                tooltip: _t(context, 'Get Light', 'Скачать Light'),
+                onPressed: _downloadLight,
+              )
+            else
+              TextButton.icon(
+                key: const Key('home-light-download'),
+                icon: const Icon(Icons.download_rounded, size: 20),
+                label: Text(_t(context, 'Get Light', 'Скачать Light')),
+                onPressed: _downloadLight,
+              ),
           if (!widget.simpleHome)
             IconButton(
               tooltip: _t(context, 'Credits', 'Источники'),

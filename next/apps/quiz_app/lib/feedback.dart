@@ -132,7 +132,6 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         context: navContext,
         barrierDismissible: false,
         builder: (_) => PointerInterceptor(
-          intercepting: widget.atlas,
           child: _GlobalFeedbackDialog(
             client: client,
             details: details,
@@ -191,7 +190,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
                 PositionedDirectional(
                   end: 12,
                   bottom: 88 + MediaQuery.viewInsetsOf(context).bottom,
-                  child: SafeArea(child: button),
+                  child: SafeArea(child: PointerInterceptor(child: button)),
                 ),
             ],
           );

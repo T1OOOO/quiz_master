@@ -302,43 +302,83 @@ class _MainNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final hidden =
-        path == '/quizipedia' || path == '/feedback' || path.startsWith('/join/');
-    return Scaffold(
-      body: _FeedbackOverlay(router: GoRouter.of(context), child: child),
-      bottomNavigationBar: hidden
-          ? null
-          : NavigationBar(
-              height: 64,
-              selectedIndex: path.startsWith('/quizipedia')
-                  ? 0
-                  : path.startsWith('/study')
-                  ? 2
-                  : 1,
-              onDestinationSelected: (index) {
-                resetPages();
-                final target = const [
-                  '/quizipedia',
-                  '/library',
-                  '/study',
-                ][index];
-                context.go(target);
-              },
-              destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.public),
-                  label: ru ? 'Квизипедия' : 'Quizipedia',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.quiz_outlined),
-                  label: ru ? 'Квизы' : 'Quizzes',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.menu_book_outlined),
-                  label: ru ? 'Статьи' : 'Articles',
-                ),
-              ],
+    final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
+    if (path == '/feedback' || path.startsWith('/join/')) {
+      return Scaffold(body: body);
+    }
+
+    final selected = path.startsWith('/quizipedia')
+        ? 0
+        : path.startsWith('/study')
+        ? 2
+        : 1;
+    final sections = [
+      (
+        '/quizipedia',
+        Icons.auto_stories_outlined,
+        Icons.auto_stories,
+        ru ? 'Квизипедия' : 'Quizipedia',
+      ),
+      ('/library', Icons.quiz_outlined, Icons.quiz, ru ? 'Квизы' : 'Quizzes'),
+      (
+        '/study',
+        Icons.menu_book_outlined,
+        Icons.menu_book,
+        ru ? 'Статьи' : 'Articles',
+      ),
+    ];
+    void select(int index) {
+      resetPages();
+      context.go(sections[index].$1);
+    }
+
+    if (MediaQuery.sizeOf(context).width >= 1120) {
+      return Scaffold(
+        body: Row(
+          // Like bottom navigation, paint the rail after the route so it stays
+          // visible to assistive technology while the route is active.
+          textDirection: Directionality.of(context) == TextDirection.ltr
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+          children: [
+            Expanded(child: body),
+            const VerticalDivider(width: 1),
+            SafeArea(
+              right: false,
+              child: NavigationRail(
+                labelType: NavigationRailLabelType.all,
+                groupAlignment: -1,
+                selectedIndex: selected,
+                onDestinationSelected: select,
+                destinations: [
+                  for (final (_, icon, activeIcon, label) in sections)
+                    NavigationRailDestination(
+                      icon: Icon(icon),
+                      selectedIcon: Icon(activeIcon),
+                      label: Text(label),
+                    ),
+                ],
+              ),
             ),
+          ],
+        ),
+      );
+    }
+    return Scaffold(
+      body: body,
+      bottomNavigationBar: NavigationBar(
+        height: 64,
+        selectedIndex: selected,
+        onDestinationSelected: select,
+        destinations: [
+          for (final (_, icon, activeIcon, label) in sections)
+            NavigationDestination(
+              icon: Icon(icon),
+              selectedIcon: Icon(activeIcon),
+              label: label,
+            ),
+        ],
+      ),
     );
   }
 }

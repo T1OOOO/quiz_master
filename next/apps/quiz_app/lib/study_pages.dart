@@ -368,19 +368,27 @@ class StudyLibraryPage extends ConsumerWidget {
                         Text(
                           AppLocalizations.of(context)!.studyLibrary,
                           style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                              ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 8),
-                        Text(AppLocalizations.of(context)!.studyIntro),
+                        Text(
+                          AppLocalizations.of(context)!.studyIntro,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
                         Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: TextButton.icon(
-                            onPressed: () => context.push('/quizipedia/collections'),
+                            onPressed: () =>
+                                context.push('/quizipedia/collections'),
                             icon: const Icon(Icons.auto_stories_outlined),
                             label: Text(
-                              Localizations.localeOf(context).languageCode == 'ru'
+                              Localizations.localeOf(context).languageCode ==
+                                      'ru'
                                   ? 'Все атласы'
                                   : 'All atlases',
                             ),

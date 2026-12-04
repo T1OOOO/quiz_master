@@ -70,6 +70,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
         finish == null &&
         !journey.loading) {
       return SourceScaffold(
+        title: title.isEmpty ? null : title,
         compact: true,
         body: Center(
           child: ConstrainedBox(
@@ -78,35 +79,16 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        flex: 4,
-                        child: Text(
-                          title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            height: 1.2,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      widget.round == null
+                          ? l10n.allQuestions
+                          : l10n.roundLabel(widget.round! + 1),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          widget.round == null
-                              ? l10n.allQuestions
-                              : l10n.roundLabel(widget.round! + 1),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                   Expanded(
                     child: _QuestionStep(
@@ -228,7 +210,8 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                   Text(
                     l10n.score(finish.score),
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   if (journey.postFinishError != null)

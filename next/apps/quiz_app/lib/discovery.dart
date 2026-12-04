@@ -148,6 +148,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
     final compact = MediaQuery.sizeOf(context).height < 720;
     return SourceScaffold(
       compact: compact,
+      title: l10n.browseQuizzes,
       body: catalog.when(
         loading: () => Center(
           child: Column(
@@ -218,8 +219,11 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                               .where((pack) => pack.questions >= 20)
                               .fold(0, (total, pack) => total + pack.questions),
                         ),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 12),
                       if (widget.folder.isEmpty &&
                           query.isEmpty &&
                           widget.difficulty == null)

@@ -240,10 +240,6 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                     )
                   : _elementList(context, scrollable: true),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              child: _legend(context),
-            ),
           ],
         ),
       ),
@@ -275,41 +271,126 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _controls(context),
-        ExpansionTile(
-          leading: const Icon(Icons.filter_list),
-          title: Text(
-            _hasFilters
-                ? _t(context, 'Filters active', 'Фильтры включены')
-                : _t(context, 'Filters', 'Фильтры'),
-          ),
-          childrenPadding: const EdgeInsets.only(bottom: 8),
-          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [_legend(context)],
-        ),
         const SizedBox(height: 8),
         if (_view == PeriodicView.table) ...[
-          MapInteraction(
-            child: AspectRatio(
-              aspectRatio: _gridColumns / _gridRows,
-              child: _grid(context, zoomable: true),
-            ),
-          ),
+          _mobileGrid(context),
           const SizedBox(height: 8),
           if (_selected != null) _selectedStrip(context),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Text(
-              _t(
-                context,
-                'Tap selects, double tap zooms in, pinch to scale.',
-                'Тап — выбрать, двойной тап — приблизить, щипок — масштаб.',
-              ),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
         ] else
           _elementList(context, scrollable: false),
       ],
+    ),
+  );
+
+  Widget _mobileGrid(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final size = Size(
+        constraints.maxWidth,
+        max(260.0, constraints.maxWidth * _gridRows / _gridColumns),
+      );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: MapInteraction(
+              child: SizedBox(
+                height: size.height,
+                child: _grid(context, zoomable: true),
+              ),
+            ),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ListenableBuilder(
+              listenable: _zoom,
+              builder: (context, _) {
+                final scale = _zoom.value.getMaxScaleOnAxis();
+                return Wrap(
+                  children: [
+                    IconButton(
+                      tooltip: _t(context, 'Zoom out', 'Уменьшить'),
+                      onPressed: scale > 1
+                          ? () => _zoomBy(1 / 1.5, size)
+                          : null,
+                      icon: const Icon(Icons.remove),
+                    ),
+                    Tooltip(
+                      message: _t(context, 'Reset zoom', 'Сбросить масштаб'),
+                      child: TextButton(
+                        onPressed: scale > 1
+                            ? () => _zoom.value = Matrix4.identity()
+                            : null,
+                        child: Text(
+                          '${scale.toStringAsFixed(scale == scale.round() ? 0 : 1)}×',
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: _t(context, 'Zoom in', 'Увеличить'),
+                      onPressed: scale < 6 ? () => _zoomBy(1.5, size) : null,
+                      icon: const Icon(Icons.add),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
+      );
+    },
+  );
+
+  void _zoomBy(double factor, Size size) {
+    final scale = (_zoom.value.getMaxScaleOnAxis() * factor).clamp(1.0, 6.0);
+    final center = size.center(Offset.zero);
+    final oldCenter = _zoom.toScene(center);
+    final x = (center.dx - oldCenter.dx * scale).clamp(
+      size.width * (1 - scale),
+      0.0,
+    );
+    final y = (center.dy - oldCenter.dy * scale).clamp(
+      size.height * (1 - scale),
+      0.0,
+    );
+    _zoom.value = Matrix4.identity()
+      ..translateByDouble(x, y, 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  Future<void> _openFilters() => showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    isScrollControlled: true,
+    builder: (context) => StatefulBuilder(
+      builder: (context, refreshSheet) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _t(context, 'Filters', 'Фильтры'),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            _legend(context, (change) {
+              setState(change);
+              refreshSheet(() {});
+            }),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(_t(context, 'Done', 'Готово')),
+            ),
+          ],
+        ),
+      ),
     ),
   );
 
@@ -383,25 +464,38 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                   ),
           ),
         const SizedBox(height: 8),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: SegmentedButton<PeriodicView>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: PeriodicView.table,
-                label: Text(_t(context, 'Table', 'Таблица')),
-                tooltip: _t(context, 'Table', 'Таблица'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SegmentedButton<PeriodicView>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: PeriodicView.table,
+                  label: Text(_t(context, 'Table', 'Таблица')),
+                ),
+                ButtonSegment(
+                  value: PeriodicView.list,
+                  label: Text(_t(context, 'List', 'Список')),
+                ),
+              ],
+              selected: {_view},
+              onSelectionChanged: (s) => setState(() => _view = s.first),
+            ),
+            OutlinedButton.icon(
+              onPressed: _openFilters,
+              icon: Icon(
+                _hasFilters ? Icons.filter_alt : Icons.filter_alt_outlined,
               ),
-              ButtonSegment(
-                value: PeriodicView.list,
-                label: Text(_t(context, 'List', 'Список')),
-                tooltip: _t(context, 'List', 'Список'),
+              label: Text(
+                _hasFilters
+                    ? _t(context, 'Filters active', 'Фильтры включены')
+                    : _t(context, 'Filters', 'Фильтры'),
               ),
-            ],
-            selected: {_view},
-            onSelectionChanged: (s) => setState(() => _view = s.first),
-          ),
+            ),
+          ],
         ),
       ],
     );
@@ -468,7 +562,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
     );
   }
 
-  Widget _legend(BuildContext context) {
+  Widget _legend(BuildContext context, StateSetter update) {
     final brightness = Theme.of(context).brightness;
     final russian = _isRussian(context);
     final modes = {
@@ -495,7 +589,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                 label: Text(entry.value),
                 selected: _mode == entry.key,
                 visualDensity: VisualDensity.compact,
-                onSelected: (_) => setState(() {
+                onSelected: (_) => update(() {
                   _mode = entry.key;
                   _filterKey = null;
                 }),
@@ -518,7 +612,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                 showCheckmark: false,
                 visualDensity: VisualDensity.compact,
                 onSelected: (_) =>
-                    setState(() => _filterKey = _filterKey == key ? null : key),
+                    update(() => _filterKey = _filterKey == key ? null : key),
               ),
             FilterChip(
               key: const Key('filter-radioactive'),
@@ -529,12 +623,12 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                 'Нет стабильных изотопов',
               ),
               selected: _radioactiveOnly,
-              onSelected: (value) => setState(() => _radioactiveOnly = value),
+              onSelected: (value) => update(() => _radioactiveOnly = value),
             ),
             if (_hasFilters)
               TextButton(
                 key: const Key('clear-periodic-filters'),
-                onPressed: () => setState(() {
+                onPressed: () => update(() {
                   _filterKey = null;
                   _radioactiveOnly = false;
                 }),
