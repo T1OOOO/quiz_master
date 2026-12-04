@@ -44,6 +44,9 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        final backdrop = find.byKey(const Key('quiz-prep-backdrop'));
+        expect(backdrop, findsOneWidget);
+        expect(tester.getSize(backdrop).width, width);
         final cover = find.byKey(const Key('quiz-prep-cover'));
         final read = find.byKey(const Key('quiz-prep-read'));
         final start = find.byKey(const Key('quiz-prep-start'));
@@ -69,7 +72,7 @@ void main() {
         }
         expect(
           find.textContaining(
-            'ЮНЕСКО описывает французскую гастрономическую трапезу',
+            'На французской праздничной трапезе сначала предлагают аперитив',
             findRichText: true,
           ),
           findsOneWidget,
@@ -78,6 +81,7 @@ void main() {
         await tester.tap(read);
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('quiz-prep-article')), findsOneWidget);
+        expect(backdrop, findsNothing);
         expect(adapter.selectedAttempt, isNull);
       },
     );
@@ -759,27 +763,27 @@ void main() {
     ),
     (
       'prep-capitals-africa',
-      'Разведите функции и старые ассоциации.',
+      'В 2018 году Танзания отдельным законом объявила Додому столицей.',
       'Иллюстрация к разделу столиц Quiz Master',
     ),
     (
       'prep-capitals-americas',
-      'Проверьте роль и порядок слов.',
+      'На плане Бразилиа жилые кварталы идут вдоль изогнутой оси.',
       'Иллюстрация к разделу столиц Quiz Master',
     ),
     (
       'prep-capitals-asia-oceania',
-      'Проверяйте формулировку.',
+      'В 1995 году правительство Малайзии утвердило план Путраджаи',
       'Иллюстрация к разделу столиц Quiz Master',
     ),
     (
       'prep-capitals-europe',
-      'Назовите роль города.',
+      'Когда Швейцария стала федерацией в 1848 году',
       'Иллюстрация к разделу столиц Quiz Master',
     ),
     (
       'prep-capitals-world',
-      'Группируйте пары',
+      '26 июля 1865 года парламент Новой Зеландии собрался в Веллингтоне.',
       'Иллюстрация к разделу столиц Quiz Master',
     ),
     (
@@ -789,27 +793,27 @@ void main() {
     ),
     (
       'prep-flags-africa',
-      'Разведите похожие цвета по деталям.',
+      'К независимости Ганы в 1957 году художница Теодосия Око',
       'Иллюстрация к разделу флагов Quiz Master',
     ),
     (
       'prep-flags-americas',
-      'Ищите знак и его место.',
+      '15 февраля 1965 года кленовый лист подняли',
       'Иллюстрация к разделу флагов Quiz Master',
     ),
     (
       'prep-flags-asia-oceania',
-      'Сначала выделите поле и композицию.',
+      'В японском законе 1999 года красному диску отвели точное место',
       'Иллюстрация к разделу флагов Quiz Master',
     ),
     (
       'prep-flags-europe',
-      'Начните с геометрии.',
+      'Скандинавский крест связывает флаги Северных стран',
       'Иллюстрация к разделу флагов Quiz Master',
     ),
     (
       'prep-flags-world',
-      'Разбирайте изображения',
+      'В 2015 году избиратели Новой Зеландии выбрали рисунок флага',
       'Иллюстрация к разделу флагов Quiz Master',
     ),
     (

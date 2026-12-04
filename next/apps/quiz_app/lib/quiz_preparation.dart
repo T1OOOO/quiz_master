@@ -449,12 +449,47 @@ class _QuizPreparationPage extends ConsumerWidget {
                 ),
               ),
             )
-          : _landing(
-              title,
-              cover,
-              read,
-              start,
-              ref.watch(_quizPreparationMarkdown(quizId)).value,
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: 420,
+                  child: Builder(
+                    builder: (context) => IgnorePointer(
+                      child: ShaderMask(
+                        blendMode: BlendMode.dstIn,
+                        shaderCallback: (bounds) => const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Colors.white, Colors.transparent],
+                          stops: [0.15, 1],
+                        ).createShader(bounds),
+                        child: Image.asset(
+                          'assets/categories/$cover',
+                          key: const Key('quiz-prep-backdrop'),
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          cacheWidth: 1200,
+                          color: Theme.of(context).colorScheme.surface
+                              .withValues(alpha: 0.78),
+                          colorBlendMode: BlendMode.srcOver,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                _landing(
+                  title,
+                  cover,
+                  read,
+                  start,
+                  ref.watch(_quizPreparationMarkdown(quizId)).value,
+                ),
+              ],
             ),
     );
 
