@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/animal_atlas.dart';
+import 'package:quiz_app/atlas_media.dart';
 import 'package:quiz_app/fact_practice.dart';
 
 class _Bundle extends CachingAssetBundle {
@@ -106,6 +107,27 @@ void main() {
       lessThan(
         tester.getTopLeft(find.byKey(const Key('animal-maine_coon'))).dy,
       ),
+    );
+  });
+
+  testWidgets('desktop breed cards share a row and show larger photographs', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1536, 825));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(_app(breeds: BreedAtlas.dogs));
+    await tester.pumpAndSettle();
+    final beagle = find.byKey(const Key('animal-beagle'));
+    final poodle = find.byKey(const Key('animal-poodle'));
+    expect(tester.getTopLeft(beagle).dy, tester.getTopLeft(poodle).dy);
+    final image = find.descendant(
+      of: beagle,
+      matching: find.byType(AtlasMedia),
+    );
+    expect(tester.getSize(image).width, greaterThanOrEqualTo(96));
+    expect(
+      find.widgetWithText(FilledButton, 'Тренировка').hitTestable(),
+      findsOneWidget,
     );
   });
 

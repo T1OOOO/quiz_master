@@ -250,6 +250,12 @@ void main() {
         expect(rect.right, lessThanOrEqualTo(size.width));
       }
       expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const Key('folder-Гастрономия')));
+      await tester.pumpAndSettle();
+      final cover = tester.widget<Image>(
+        find.byKey(const Key('category-hub-cover')),
+      );
+      expect(cover.image, isA<ResizeImage>());
     });
   }
   testWidgets('library scrolls by dragging with a mouse', (tester) async {
@@ -624,6 +630,7 @@ void main() {
     expect(find.text('Display name'), findsNothing);
     expect(find.text('Question 1'), findsOneWidget);
     expect(find.textContaining('Unable'), findsNothing);
+    expect(find.byKey(const Key('quiz-cover')).hitTestable(), findsOneWidget);
     expect(adapter.selectedCatalog, 'quiz-many');
     expect(adapter.selectedAttempt, 'quiz-many');
   });

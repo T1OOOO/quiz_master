@@ -161,11 +161,60 @@ void main() {
       await mouse.addPointer(location: Offset.zero);
       await mouse.moveTo(cellCenter(tester, 26));
       await tester.pumpAndSettle();
-      final hint = find.textContaining('Fe — Iron\nAtomic number: 26 protons');
-      expect(hint, findsOneWidget);
+      final hint = find.byKey(const Key('periodic-hover-card'));
+      expect(
+        find.descendant(of: hint, matching: find.text('Fe — Iron')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: hint,
+          matching: find.text('Atomic number: 26 protons'),
+        ),
+        findsOneWidget,
+      );
       await mouse.moveTo(Offset.zero);
       await tester.pumpAndSettle();
       expect(hint, findsNothing);
+      await mouse.removePointer();
+    });
+
+    testWidgets('group and period headers explain the axes on hover', (
+      tester,
+    ) async {
+      await pumpTable(tester);
+      final grid = tester.getRect(find.byKey(const Key('periodic-grid')));
+      final geometry = PeriodicGridGeometry.fit(grid.size);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(
+        grid.topLeft +
+            Offset(
+              geometry.cellRect(0, 7).center.dx,
+              geometry.origin.dy + geometry.headerHeight / 2,
+            ),
+      );
+      await tester.pumpAndSettle();
+      final hint = find.byKey(const Key('periodic-hover-card'));
+      expect(
+        find.descendant(of: hint, matching: find.text('Group 8')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Vertical column'), findsOneWidget);
+
+      await mouse.moveTo(
+        grid.topLeft +
+            Offset(
+              geometry.origin.dx + geometry.labelWidth / 2,
+              geometry.cellRect(3, 0).center.dy,
+            ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: hint, matching: find.text('Period 4')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Horizontal row'), findsOneWidget);
       await mouse.removePointer();
     });
 

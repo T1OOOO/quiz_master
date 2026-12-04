@@ -514,7 +514,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
       russian: _isRussian(context),
       colorOf: (e) => elementColor(e, _mode, brightness),
       isDimmed: (e) => !matches.contains(e.number),
-      hoverMessage: (e) {
+      hoverHint: (e) {
         final ru = _isRussian(context);
         final name = ru ? e.nameRu : e.name;
         final colour = legendEntries(_mode, russian: ru)
@@ -523,23 +523,28 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
               orElse: () => ('', familySingular(e.family, russian: ru)),
             )
             .$2;
-        final position = [
-          _t(context, 'Period ${e.period}', 'Период ${e.period}'),
-          if (e.group case final group?)
-            _t(context, 'Group $group', 'Группа $group'),
-        ].join(' · ');
-        return [
+        return (
           '${e.symbol} — $name',
-          _t(
-            context,
-            'Atomic number: ${e.number} ${e.number == 1 ? 'proton' : 'protons'}',
-            'Атомный номер: ${e.number} — число протонов',
-          ),
-          position,
-          _t(context, 'Colour: $colour', 'Цвет: $colour'),
-          if (e.hasNoStableIsotopes)
-            _t(context, 'No stable isotopes', 'Нет стабильных изотопов'),
-        ].join('\n');
+          [
+            (
+              '⚛️',
+              _t(
+                context,
+                'Atomic number: ${e.number} ${e.number == 1 ? 'proton' : 'protons'}',
+                'Атомный номер: ${e.number} — число протонов',
+              ),
+            ),
+            ('↔️', _t(context, 'Period ${e.period}', 'Период ${e.period}')),
+            if (e.group case final group?)
+              ('↕️', _t(context, 'Group $group', 'Группа $group')),
+            ('🎨', _t(context, 'Colour: $colour', 'Цвет: $colour')),
+            if (e.hasNoStableIsotopes)
+              (
+                '☢️',
+                _t(context, 'No stable isotopes', 'Нет стабильных изотопов'),
+              ),
+          ],
+        );
       },
       selected: _selected,
       cursor: _cursor,
@@ -777,6 +782,8 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
 
 /// The grid itself: a CustomPaint that fits its constraints, with per-cell
 /// semantics, hover, optional pinch zoom and manual double-tap detection.
+typedef _PeriodicHint = (String title, List<(String emoji, String text)> lines);
+
 class _PeriodicGrid extends StatefulWidget {
   const _PeriodicGrid({
     super.key,
@@ -788,7 +795,7 @@ class _PeriodicGrid extends StatefulWidget {
     this.cursor,
     this.hovered,
     this.onHover,
-    this.hoverMessage,
+    this.hoverHint,
     this.marks = const {},
     this.zoomable = false,
     this.tapZoomsWhenSmall = false,
@@ -803,7 +810,7 @@ class _PeriodicGrid extends StatefulWidget {
   final bool Function(PeriodicElement) isDimmed;
   final ValueChanged<PeriodicElement> onSelect;
   final ValueChanged<PeriodicElement?>? onHover;
-  final String Function(PeriodicElement)? hoverMessage;
+  final _PeriodicHint Function(PeriodicElement)? hoverHint;
   final int? selected, cursor, hovered;
 
   /// Fill overrides, e.g. correct/wrong answers in training.
@@ -827,13 +834,19 @@ class _PeriodicGrid extends StatefulWidget {
 class _PeriodicGridState extends State<_PeriodicGrid> {
   final _hoverOverlay = OverlayPortalController();
   PeriodicElement? _hintElement;
+  ({bool period, int number})? _hintAxis;
   Offset _hintPosition = Offset.zero;
 
-  void _updateHover(PeriodicElement? element, [Offset? position]) {
-    if (_hintElement == element) return;
+  void _updateHover(
+    PeriodicElement? element, [
+    Offset? position,
+    ({bool period, int number})? axis,
+  ]) {
+    if (_hintElement == element && _hintAxis == axis) return;
     _hintElement = element;
+    _hintAxis = axis;
     widget.onHover?.call(element);
-    if (element == null || position == null) {
+    if ((element == null && axis == null) || position == null) {
       _hoverOverlay.hide();
     } else {
       _hintPosition = position;
@@ -988,13 +1001,14 @@ class _PeriodicGridState extends State<_PeriodicGrid> {
       onSelect: widget.onSelect,
     );
     Widget paint = MouseRegion(
-      onHover: widget.hoverMessage == null
+      onHover: widget.hoverHint == null
           ? null
           : (event) => _updateHover(
               geometry.hitElement(event.localPosition),
               event.position,
+              geometry._hitAxis(event.localPosition),
             ),
-      onExit: widget.hoverMessage == null ? null : (_) => _updateHover(null),
+      onExit: widget.hoverHint == null ? null : (_) => _updateHover(null),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapUp: (details) {
@@ -1014,36 +1028,104 @@ class _PeriodicGridState extends State<_PeriodicGrid> {
         child: SizedBox(width: width, height: height, child: paint),
       );
     }
-    if (widget.hoverMessage == null) return paint;
+    if (widget.hoverHint == null) return paint;
     return OverlayPortal(
       controller: _hoverOverlay,
-      overlayChildBuilder: (context) => IgnorePointer(
-        child: ExcludeSemantics(
-          child: CustomSingleChildLayout(
-            delegate: _CellHintLayout(_hintPosition),
-            child: Material(
-              elevation: 4,
-              color: theme.colorScheme.inverseSurface,
-              borderRadius: BorderRadius.circular(10),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
+      overlayChildBuilder: (context) {
+        final element = _hintElement;
+        final axis = _hintAxis;
+        if (element == null && axis == null) return const SizedBox.shrink();
+        final (title, lines) = element == null
+            ? _axisHint(context, axis!)
+            : widget.hoverHint!(element);
+        return IgnorePointer(
+          child: ExcludeSemantics(
+            child: CustomSingleChildLayout(
+              delegate: _CellHintLayout(_hintPosition),
+              child: Material(
+                key: const Key('periodic-hover-card'),
+                elevation: 6,
+                color: theme.colorScheme.surfaceContainerHigh,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(color: theme.colorScheme.outlineVariant),
                 ),
-                child: Text(
-                  widget.hoverMessage!(_hintElement!),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onInverseSurface,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: theme.textTheme.titleSmall),
+                      const SizedBox(height: 6),
+                      for (final (emoji, line) in lines)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _PeriodicEmoji(emoji),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  line,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
       child: paint,
     );
   }
+}
+
+_PeriodicHint _axisHint(
+  BuildContext context,
+  ({bool period, int number}) axis,
+) => axis.period
+    ? (
+        _t(context, 'Period ${axis.number}', 'Период ${axis.number}'),
+        [
+          (
+            '↔️',
+            _t(
+              context,
+              'Horizontal row. The elements are ordered by atomic number.',
+              'Горизонтальный ряд. Элементы идут по возрастанию атомного номера.',
+            ),
+          ),
+        ],
+      )
+    : (
+        _t(context, 'Group ${axis.number}', 'Группа ${axis.number}'),
+        [
+          (
+            '↕️',
+            _t(
+              context,
+              'Vertical column. Its elements often share chemical properties.',
+              'Вертикальный столбец. У его элементов часто схожие химические свойства.',
+            ),
+          ),
+        ],
+      );
+
+class _PeriodicEmoji extends StatelessWidget {
+  const _PeriodicEmoji(this.emoji);
+  final String emoji;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(child: Text(emoji));
 }
 
 class _CellHintLayout extends SingleChildLayoutDelegate {
@@ -1106,6 +1188,29 @@ class PeriodicGridGeometry {
     cell,
     cell,
   );
+
+  ({bool period, int number})? _hitAxis(Offset point) {
+    final local = point - origin;
+    if (local.dy >= 0 &&
+        local.dy < headerHeight &&
+        local.dx >= labelWidth &&
+        local.dx < labelWidth + 18 * cell) {
+      return (
+        period: false,
+        number: ((local.dx - labelWidth) / cell).floor() + 1,
+      );
+    }
+    if (local.dx >= 0 &&
+        local.dx < labelWidth &&
+        local.dy >= headerHeight &&
+        local.dy < headerHeight + 7 * cell) {
+      return (
+        period: true,
+        number: ((local.dy - headerHeight) / cell).floor() + 1,
+      );
+    }
+    return null;
+  }
 
   PeriodicElement? hitElement(Offset p) {
     final x = (p.dx - origin.dx - labelWidth) / cell;
@@ -1503,8 +1608,9 @@ class _ElementDetails extends StatelessWidget {
     };
     final story = _elementFacts[e.symbol];
     final predicted = t(' (predicted)', ' (предсказание)');
-    final facts = <(String, String, String?)>[
+    final facts = <(String, String, String, String?)>[
       (
+        '⚖️',
         t('Atomic mass', 'Атомная масса'),
         '${e.mass} ${t('u', 'а. е. м.')}',
         e.massIsIsotope
@@ -1515,41 +1621,53 @@ class _ElementDetails extends StatelessWidget {
             : null,
       ),
       (
+        '🧪',
         t('State at standard conditions', 'Состояние при н. у.'),
         '$stateLabel${e.statePredicted ? predicted : ''}',
         null,
       ),
       (
+        '⚛️',
         t('Electron configuration', 'Электронная конфигурация'),
         '${e.electronConfiguration}${e.configurationPredicted ? predicted : ''}',
         null,
       ),
       if (e.electronegativity.isNotEmpty)
         (
+          '🧲',
           t('Electronegativity (Pauling)', 'Электроотрицательность (Полинг)'),
           e.electronegativity,
           null,
         ),
       if (e.oxidationStates.isNotEmpty)
-        (t('Oxidation states', 'Степени окисления'), e.oxidationStates, null),
+        (
+          '🔁',
+          t('Oxidation states', 'Степени окисления'),
+          e.oxidationStates,
+          null,
+        ),
       (
+        '🌡️',
         t('Melting point', 'Температура плавления'),
         _temperature(e.meltingPointK, russian: russian),
         null,
       ),
       (
+        '♨️',
         t('Boiling point', 'Температура кипения'),
         _temperature(e.boilingPointK, russian: russian),
         null,
       ),
       if (e.density.isNotEmpty)
         (
+          '📦',
           t('Density', 'Плотность'),
           '${e.density} ${t('g/cm³', 'г/см³')}',
           null,
         ),
       if (e.yearDiscovered.isNotEmpty)
         (
+          '📅',
           t('Discovered', 'Открыт'),
           e.yearDiscovered == 'Ancient'
               ? t('known since antiquity', 'известен с древности')
@@ -1663,20 +1781,30 @@ class _ElementDetails extends StatelessWidget {
               ],
             ),
           ),
-        for (final (label, value, note) in facts)
+        for (final (emoji, label, value, note) in facts)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                _PeriodicEmoji(emoji),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(value, style: theme.textTheme.bodyLarge),
+                      if (note != null)
+                        Text(note, style: theme.textTheme.bodySmall),
+                    ],
                   ),
                 ),
-                Text(value, style: theme.textTheme.bodyLarge),
-                if (note != null) Text(note, style: theme.textTheme.bodySmall),
               ],
             ),
           ),

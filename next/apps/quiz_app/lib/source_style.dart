@@ -7,10 +7,11 @@ class SourceScaffold extends ConsumerWidget {
     this.compact = false,
     this.backLocation,
     this.title,
+    this.titleCover,
   });
   final Widget body;
   final bool compact;
-  final String? backLocation, title;
+  final String? backLocation, title, titleCover;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -151,6 +152,21 @@ class SourceScaffold extends ConsumerWidget {
                                 color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
+                            if (titleCover case final asset?) ...[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.asset(
+                                  asset,
+                                  key: const Key('quiz-cover'),
+                                  width: 34,
+                                  height: 34,
+                                  fit: BoxFit.cover,
+                                  cacheWidth: 90,
+                                  excludeFromSemantics: true,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,6 +223,81 @@ class SourceScaffold extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SourceCover extends StatelessWidget {
+  const _SourceCover({
+    required this.imageKey,
+    required this.asset,
+    required this.title,
+    this.subtitle,
+  });
+
+  final Key imageKey;
+  final String asset, title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 560;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerLow,
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: wide ? 20 : 14,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: wide
+                              ? theme.textTheme.headlineSmall
+                              : theme.textTheme.titleMedium,
+                        ),
+                        if (subtitle case final description?) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            description,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                Image.asset(
+                  asset,
+                  key: imageKey,
+                  width: wide ? min(320, constraints.maxWidth * .38) : 88,
+                  height: wide ? 104 : 72,
+                  fit: BoxFit.cover,
+                  cacheWidth: wide ? 600 : 160,
+                  excludeFromSemantics: true,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

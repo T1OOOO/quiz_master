@@ -31,11 +31,13 @@ class AtlasMedia extends StatelessWidget {
     required this.entityId,
     this.fieldPath,
     this.compact = false,
+    this.thumbnailSize = 52,
     this.hideWhenMissing = false,
   });
   final String scope, entityId;
   final String? fieldPath;
   final bool compact, hideWhenMissing;
+  final double thumbnailSize;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
     if (data == null) return null;
@@ -67,9 +69,14 @@ class AtlasMedia extends StatelessWidget {
       final rowIdx = (rawCell[1] as num).toInt();
       final cols = (rawCell[2] as num).toInt();
       final rows = (rawCell[3] as num).toInt();
-      if (cols > 0 && rows > 0 && col >= 0 && col < cols && rowIdx >= 0 && rowIdx < rows) {
-        final boxW = compact ? 52.0 : 300.0;
-        final boxH = compact ? 52.0 : 240.0;
+      if (cols > 0 &&
+          rows > 0 &&
+          col >= 0 &&
+          col < cols &&
+          rowIdx >= 0 &&
+          rowIdx < rows) {
+        final boxW = compact ? thumbnailSize : 300.0;
+        final boxH = compact ? thumbnailSize : 240.0;
         final ax = cols <= 1 ? 0.0 : -1.0 + (2.0 * col) / (cols - 1);
         final ay = rows <= 1 ? 0.0 : -1.0 + (2.0 * rowIdx) / (rows - 1);
         final sliced = SizedBox(
@@ -97,8 +104,8 @@ class AtlasMedia extends StatelessWidget {
     }
     return Image.asset(
       asset,
-      width: compact ? 52 : double.infinity,
-      height: compact ? 52 : 240,
+      width: compact ? thumbnailSize : double.infinity,
+      height: compact ? thumbnailSize : 240,
       fit: compact && scope != 'brands' ? BoxFit.cover : BoxFit.contain,
       errorBuilder: (context, error, stack) => fallback(),
     );
@@ -112,10 +119,9 @@ class AtlasMedia extends StatelessWidget {
     builder: (context, snapshot) {
       final row = _resolveRow(snapshot.data);
       Widget fallback() => compact && !hideWhenMissing
-          ? const SizedBox(
-              width: 52,
-              height: 52,
-              child: Icon(Icons.image_outlined),
+          ? SizedBox.square(
+              dimension: thumbnailSize,
+              child: const Icon(Icons.image_outlined),
             )
           : const SizedBox.shrink();
       if (row == null) return fallback();

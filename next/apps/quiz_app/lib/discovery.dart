@@ -212,6 +212,14 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (segments.isNotEmpty && query.isEmpty) ...[
+                        _SourceCover(
+                          imageKey: const Key('category-hub-cover'),
+                          asset: categoryCoverAsset(widget.folder),
+                          title: segments.last,
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       Text(
                         l10n.catalogInventory(
                           packs.where((pack) => pack.questions >= 20).length,

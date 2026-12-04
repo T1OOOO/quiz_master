@@ -69,27 +69,46 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
         catalog != null &&
         finish == null &&
         !journey.loading) {
+      final viewport = MediaQuery.sizeOf(context);
+      final largeCover = viewport.width >= 980 && viewport.height >= 690;
+      // Category artwork stays independent of the current question.
+      final category = pack?.category.split('/').first;
+      final cover =
+          category == null || category.isEmpty || category == 'General'
+          ? 'assets/quizipedia/home-quizzes.webp'
+          : categoryCoverAsset(category);
+      final roundLabel = widget.round == null
+          ? l10n.allQuestions
+          : l10n.roundLabel(widget.round! + 1);
       return SourceScaffold(
-        title: title.isEmpty ? null : title,
+        title: largeCover || title.isEmpty ? null : title,
+        titleCover: largeCover ? null : cover,
         compact: true,
         body: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
+            constraints: BoxConstraints(maxWidth: largeCover ? 860 : 760),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
               child: Column(
                 children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      widget.round == null
-                          ? l10n.allQuestions
-                          : l10n.roundLabel(widget.round! + 1),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  if (largeCover) ...[
+                    _SourceCover(
+                      imageKey: const Key('quiz-cover'),
+                      asset: cover,
+                      title: title.isEmpty ? 'Quiz Master' : title,
+                      subtitle: roundLabel,
+                    ),
+                    const SizedBox(height: 12),
+                  ] else
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        roundLabel,
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
-                  ),
                   Expanded(
                     child: _QuestionStep(
                       journey: journey,
