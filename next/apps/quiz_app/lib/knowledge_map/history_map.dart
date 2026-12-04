@@ -28,6 +28,17 @@ const _root = 'assets/quizipedia/map_v2/';
 
 // Each entry uses a bundled flag only for the polity and era it represents.
 String? historicalFlagCode(String polity, int year) => switch (polity) {
+  // The atlas data uses the old entity names for later Denmark and Britain.
+  // https://um.dk/estland/en/denmark-and-estonia/national-symbols/danish-national-flag/
+  'Denmark-Norway' => 'dk',
+  // https://www.royal.uk/union-jack
+  'Kingdom of Great Britain' when year >= 1801 => 'gb',
+  // https://www.museu.presidencia.pt/pt/conhecer/simbolos-nacionais/bandeira-nacional/
+  'Portuguese Republic' when year >= 1911 => 'pt',
+  // https://www.prlib.ru/news/1301206
+  'Russian Empire' when year >= 1896 && year <= 1917 => 'ru',
+  // https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/qa/sonota_02.html
+  'Empire of Japan' when year >= 1870 => 'jp',
   // https://www.elysee.fr/la-presidence/le-drapeau-francais
   'French Third Republic' when year >= 1870 => 'fr',
   'French Fourth Republic' when year >= 1946 => 'fr',
@@ -79,6 +90,7 @@ class HistoryMap extends StatefulWidget {
     this.onHome,
     this.initialCamera,
     this.onWorld,
+    this.onWorldSection,
   });
   final List<MapCountry> countries;
   final bool russian;
@@ -89,6 +101,7 @@ class HistoryMap extends StatefulWidget {
   final VoidCallback? onHome;
   final AtlasCamera? initialCamera;
   final ValueChanged<AtlasView>? onWorld;
+  final void Function(String, AtlasView)? onWorldSection;
   @override
   State<HistoryMap> createState() => _HistoryMapState();
 }
@@ -159,6 +172,7 @@ class _HistoryMapState extends State<HistoryMap> {
 
   late bool globe = widget.initialGlobe;
   Map? selectedEvent;
+  int focusRequest = 0;
   final regionAnchors = <String, Offset>{};
   late List landPolygons;
   Map<String, dynamic> polityNames = {};
@@ -377,7 +391,7 @@ class _HistoryMapState extends State<HistoryMap> {
     unawaited(refreshPolityFilter());
   }
 
-  HistoryEventPin? lastFlatFocus;
+  (HistoryEventPin, Size)? lastFlatFocus;
 
   void revealFlatPin(
     HistoryEventPin? pin,
@@ -385,29 +399,22 @@ class _HistoryMapState extends State<HistoryMap> {
     Offset origin,
     double scale,
   ) {
-    if (pin == lastFlatFocus) return;
-    lastFlatFocus = pin;
-    if (pin == null) return;
+    if (pin == null) {
+      lastFlatFocus = null;
+      return;
+    }
+    final focus = (pin, size);
+    if (focus == lastFlatFocus) return;
+    lastFlatFocus = focus;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || globe || lastFlatFocus != pin) return;
+      if (!mounted || globe || lastFlatFocus != focus) return;
       final matrix = transform.value;
       final zoom = matrix.getMaxScaleOnAxis();
-      if (zoom <= 1) return;
       final scene =
           origin + Offset(180 + pin.longitude, 90 - pin.latitude) * scale;
-      final point = MatrixUtils.transformPoint(matrix, scene);
-      if ((Offset.zero & size).deflate(historyPinTarget).contains(point)) {
-        return;
-      }
-      final x = (size.width / 2 - scene.dx * zoom).clamp(
-        size.width * (1 - zoom),
-        0.0,
-      );
-      final y = (size.height / 2 - scene.dy * zoom).clamp(
-        size.height * (1 - zoom),
-        0.0,
-      );
-      transform.value = matrix.clone()..setTranslationRaw(x, y, 0);
+      final translation = size.center(Offset.zero) - scene * zoom;
+      transform.value = matrix.clone()
+        ..setTranslationRaw(translation.dx, translation.dy, 0);
     });
   }
 
@@ -527,11 +534,13 @@ class _HistoryMapState extends State<HistoryMap> {
     );
   }
 
-  void switchToWorld() => widget.onWorld?.call((
+  AtlasView get currentView => (
     country: selected == null ? country : countryCodeOf(selected!),
     globe: globe,
     camera: globe ? globeCamera : flatCamera(),
-  ));
+  );
+
+  void switchToWorld() => widget.onWorld?.call(currentView);
 
   void toggleProjection() => setState(() {
     if (!globe) globeCamera ??= flatCamera();
@@ -558,6 +567,8 @@ class _HistoryMapState extends State<HistoryMap> {
         nearbyRows = null;
       }
       selectedEvent = event;
+      focusRequest++;
+      lastFlatFocus = null;
       reading = event;
       readerOpen = false;
     });
@@ -593,7 +604,11 @@ class _HistoryMapState extends State<HistoryMap> {
       );
   }
 
-  Widget frame(Widget map, {bool loaded = false}) => LayoutBuilder(
+  Widget frame(
+    Widget map, {
+    bool loaded = false,
+    VoidCallback? onSearch,
+  }) => LayoutBuilder(
     builder: (context, box) => Stack(
       fit: StackFit.expand,
       children: [
@@ -642,6 +657,48 @@ class _HistoryMapState extends State<HistoryMap> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (onSearch != null)
+                  Material(
+                    color: const Color(0xfffcf7ed),
+                    borderRadius: BorderRadius.circular(20),
+                    child: PopupMenuButton<String>(
+                      tooltip: t('Меню карты', 'Map menu'),
+                      icon: const Icon(Icons.grid_view_rounded, size: 20),
+                      onSelected: (id) {
+                        if (id == 'search') {
+                          onSearch();
+                        } else if (id == 'events') {
+                          toggleReader();
+                        } else {
+                          widget.onWorldSection?.call(id, currentView);
+                        }
+                      },
+                      itemBuilder: (context) => [
+                        for (final (id, title, icon) in [
+                          ...atlasWorldMenuEntries(widget.russian).where(
+                            (item) =>
+                                item.$1 == 'search' ||
+                                widget.onWorldSection != null,
+                          ),
+                          (
+                            'events',
+                            t('События', 'Events'),
+                            Icons.history_rounded,
+                          ),
+                        ])
+                          PopupMenuItem(
+                            value: id,
+                            child: Row(
+                              children: [
+                                Icon(icon, size: 18),
+                                const SizedBox(width: 10),
+                                Expanded(child: Text(title)),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 IconButton.filledTonal(
                   tooltip: t('Об источнике', 'About the data'),
                   onPressed: about,
@@ -789,7 +846,11 @@ class _HistoryMapState extends State<HistoryMap> {
                   ? [for (final pin in pins) pinRecords[pin]!]
                   : null;
               reading = pins.length == 1 ? pinRecords[pins.first] : null;
-              if (reading != null) selectedEvent = reading;
+              if (reading != null) {
+                selectedEvent = reading;
+                focusRequest++;
+                lastFlatFocus = null;
+              }
             });
           }
 
@@ -849,6 +910,7 @@ class _HistoryMapState extends State<HistoryMap> {
                           polities: globePolities,
                           year: year,
                           focus: focus,
+                          focusRequest: focusRequest,
                           focusCaption: focusCaption,
                           topControlsHeight: topControlsHeight,
                           russian: widget.russian,
@@ -1111,10 +1173,7 @@ class _HistoryMapState extends State<HistoryMap> {
             year: year,
             countriesOf: eventCountries,
             onClose: closeReader,
-            onRead: (event) => setState(() {
-              reading = event;
-              if (event != null && globe) selectedEvent = event;
-            }),
+            onRead: (event) => setState(() => reading = event),
             onMap: focusEvent,
           );
           return PopScope(
@@ -1160,6 +1219,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                 child: map,
                               ),
                               loaded: true,
+                              onSearch: () => chooseCountry(categoryEvents),
                             ),
                           ),
                           if (readerOpen || reading != null)
@@ -1175,9 +1235,13 @@ class _HistoryMapState extends State<HistoryMap> {
                                 child: Material(
                                   elevation: 8,
                                   clipBehavior: Clip.antiAlias,
-                                  borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(wide ? 0 : 16),
-                                  ),
+                                  borderRadius: wide
+                                      ? const BorderRadius.horizontal(
+                                          left: Radius.circular(20),
+                                        )
+                                      : const BorderRadius.vertical(
+                                          top: Radius.circular(20),
+                                        ),
                                   child: reader,
                                 ),
                               ),

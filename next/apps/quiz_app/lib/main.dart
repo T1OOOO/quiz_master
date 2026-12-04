@@ -187,8 +187,11 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/atlas/map-preview',
             builder: (context, state) => KnowledgeMapPage(
               key: ValueKey(
-                state.uri.path + (state.uri.queryParameters['practice'] ?? ''),
+                state.uri.path +
+                    (state.uri.queryParameters['practice'] ?? '') +
+                    (state.uri.queryParameters['section'] ?? ''),
               ),
+              initialSection: state.uri.queryParameters['section'],
               initialPracticeMode:
                   switch (state.uri.queryParameters['practice']) {
                     'find' => 0,
@@ -217,6 +220,13 @@ GoRouter createRouter({String initialLocation = '/'}) {
               onExit: () => context.go('/atlas/map-preview'),
               onHome: () => context.go('/quizipedia'),
               onWorld: (view) => context.go('/atlas/map-preview', extra: view),
+              onWorldSection: (section, view) => context.go(
+                Uri(
+                  path: '/atlas/map-preview',
+                  queryParameters: {'section': section},
+                ).toString(),
+                extra: view,
+              ),
             ),
           ),
         ],

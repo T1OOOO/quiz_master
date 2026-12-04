@@ -47,6 +47,7 @@ class HistoryGlobe extends StatefulWidget {
     required this.onSelect,
     this.selectedName,
     this.focus,
+    this.focusRequest = 0,
     this.focusRegion,
     this.focusCaption,
     this.topControlsHeight = 0,
@@ -81,6 +82,7 @@ class HistoryGlobe extends StatefulWidget {
   final ValueChanged<String?> onSelect;
   final String? selectedName;
   final HistoryEventPin? focus;
+  final int focusRequest;
   final String? focusRegion, focusCaption;
   final double topControlsHeight;
   final bool? russian;
@@ -231,7 +233,8 @@ class _HistoryGlobeState extends State<HistoryGlobe>
   @override
   void didUpdateWidget(covariant HistoryGlobe oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.focus != oldWidget.focus) {
+    if (widget.focus != oldWidget.focus ||
+        widget.focusRequest != oldWidget.focusRequest) {
       flight.stop();
       if (widget.focus case final target?) {
         fromLon = _longitude;

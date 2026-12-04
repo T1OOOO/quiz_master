@@ -56,10 +56,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
   @override
   Widget build(BuildContext context) {
     final entry = widget.detail;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final paper = dark ? const Color(0xff202c2a) : const Color(0xfffffcf3);
-    final ink = dark ? const Color(0xfff4eee0) : const Color(0xff203b35);
-    final rule = dark ? const Color(0xff56645e) : const Color(0xffd7d9c7);
+    const paper = Color(0xfffcf6e9);
+    const ink = Color(0xff203b35);
+    const rule = Color(0xffdfd1bd);
     final title = widget.nearby
         ? t('События рядом', 'Nearby events')
         : t('События', 'Events');
@@ -77,6 +76,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
         )
         .toList();
     final sequence = found.contains(entry) ? found : widget.rows;
+    final visible = entry == null || found.contains(entry)
+        ? found
+        : [entry, ...found];
     final index = entry == null ? -1 : sequence.indexOf(entry);
     final position = index < 0
         ? widget.region
@@ -85,15 +87,15 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
             '${index + 1} of ${sequence.length}',
           );
     final header = Material(
-      color: const Color(0xff23473e),
-      textStyle: const TextStyle(color: Colors.white),
+      color: paper,
+      textStyle: const TextStyle(color: ink),
       child: IconTheme(
-        data: const IconThemeData(color: Colors.white),
+        data: const IconThemeData(color: ink),
         child: Row(
           children: [
             if (entry != null)
               IconButton(
-                color: Colors.white,
+                color: ink,
                 tooltip: t('К списку событий', 'Back to events'),
                 onPressed: () => widget.onRead(null),
                 icon: const Icon(Icons.arrow_back),
@@ -110,7 +112,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: ink,
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),
@@ -119,7 +121,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                       position,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xffdbebdf),
+                        color: Color(0xff526358),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -128,9 +130,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                 ),
               ),
             ),
-            if (entry == null && widget.rows.isNotEmpty)
+            if (widget.rows.isNotEmpty)
               IconButton(
-                color: Colors.white,
+                color: ink,
                 tooltip: t('Поиск событий', 'Search events'),
                 onPressed: () => setState(() {
                   searching = !searching;
@@ -138,7 +140,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                   searchText.clear();
                   if (searching) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted && searching && widget.detail == null) {
+                      if (mounted && searching) {
                         searchFocus.requestFocus();
                       }
                     });
@@ -148,7 +150,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
               ),
             IconButton(
               tooltip: t('Закрыть', 'Close'),
-              color: Colors.white,
+              color: ink,
               onPressed: widget.onClose,
               icon: const Icon(Icons.close),
             ),
@@ -156,7 +158,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
         ),
       ),
     );
-    final list = ListView(
+    ListView eventList(Widget? details) => ListView(
       key: PageStorageKey((
         'events',
         widget.period,
@@ -193,12 +195,12 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                   : t('По этому запросу событий нет.', 'No matching events.'),
             ),
           ),
-        for (var i = 0; i < found.length; i++) ...[
-          if (i == 0 || found[i - 1]['start'] != found[i]['start'])
+        for (var i = 0; i < visible.length; i++) ...[
+          if (i == 0 || visible[i - 1]['start'] != visible[i]['start'])
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Text(
-                '${found[i]["start"]}',
+                '${visible[i]["start"]}',
                 style: TextStyle(
                   color: ink,
                   fontWeight: FontWeight.w800,
@@ -208,9 +210,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
             ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: HistoryEventSeal(found[i]['kind'], size: 28),
+            leading: HistoryEventSeal(visible[i]['kind'], size: 28),
             title: Text(
-              found[i]['title_$lang'],
+              visible[i]['title_$lang'],
               style: TextStyle(
                 color: ink,
                 fontSize: 17,
@@ -220,18 +222,22 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
             ),
             subtitle: Text(
               [
-                if (found[i]['start'] != found[i]['end'])
-                  historyEventDate(found[i]),
-                kind(found[i]),
-                if (place(found[i]).isNotEmpty) place(found[i]),
+                if (visible[i]['start'] != visible[i]['end'])
+                  historyEventDate(visible[i]),
+                kind(visible[i]),
+                if (place(visible[i]).isNotEmpty) place(visible[i]),
               ].join(' · '),
             ),
-            trailing: const Icon(Icons.chevron_right, size: 18),
+            trailing: Icon(
+              visible[i] == entry ? Icons.expand_less : Icons.expand_more,
+              size: 18,
+            ),
             onTap: () {
               FocusScope.of(context).unfocus();
-              widget.onRead(found[i]);
+              widget.onRead(visible[i] == entry ? null : visible[i]);
             },
           ),
+          if (visible[i] == entry && details != null) details,
           Divider(height: 1, color: rule),
         ],
       ],
@@ -283,107 +289,117 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
     ].join(' · ');
     return Material(
       color: paper,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final pinnedActions = entry != null && box.maxHeight >= 170;
-          return Column(
-            children: [
-              header,
-              Expanded(
-                child: entry == null
-                    ? list
-                    : ListView(
-                        key: ValueKey(entry),
-                        padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-                        children: [
-                          Row(
-                            children: [
-                              HistoryEventSeal(entry['kind'], size: 27),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  '${historyEventDate(entry)} · ${kind(entry)}',
+      child: Theme(
+        data: ThemeData.light(useMaterial3: true),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final pinnedActions = entry != null && box.maxHeight >= 170;
+            return Column(
+              children: [
+                header,
+                Expanded(
+                  child: eventList(
+                    entry == null
+                        ? null
+                        : Padding(
+                            padding: const EdgeInsets.fromLTRB(3, 2, 3, 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  entry['summary_$lang'],
                                   style: TextStyle(
                                     color: ink,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16,
+                                    height: 1.45,
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6, bottom: 8),
-                            child: Text(
-                              entry['title_$lang'],
-                              style: TextStyle(
-                                color: ink,
-                                fontFamily: 'serif',
-                                fontSize: 21,
-                                height: 1.15,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            entry['summary_$lang'],
-                            style: TextStyle(
-                              color: ink,
-                              fontSize: 16,
-                              height: 1.45,
-                            ),
-                          ),
-                          if (location.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(
-                                    Icons.place_outlined,
-                                    size: 18,
-                                    color: ink,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Expanded(child: Text(location)),
-                                ],
-                              ),
-                            ),
-                          const SizedBox(height: 12),
-                          Wrap(
-                            spacing: 8,
-                            children: [
-                              TextButton.icon(
-                                icon: const Icon(Icons.open_in_new, size: 16),
-                                onPressed: () => launchUrl(
-                                  Uri.parse(entry['source_url']),
-                                  mode: LaunchMode.externalApplication,
-                                ),
-                                label: Text(t('Источник', 'Source')),
-                              ),
-                              if (widget.year < entry['start'] ||
-                                  widget.year > entry['end'])
-                                TextButton(
-                                  onPressed: () => widget.onMap(entry, true),
-                                  child: Text(
-                                    t(
-                                      'Перейти к ${entry["start"]} году',
-                                      'Go to ${entry["start"]}',
+                                if (entry['details_$lang']
+                                    case final String details)
+                                  for (final paragraph in details.split('\n\n'))
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 9),
+                                      child: Text(
+                                        paragraph,
+                                        style: const TextStyle(
+                                          color: ink,
+                                          fontSize: 15,
+                                          height: 1.45,
+                                        ),
+                                      ),
+                                    ),
+                                if (location.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Icon(
+                                          Icons.place_outlined,
+                                          size: 18,
+                                          color: ink,
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Expanded(child: Text(location)),
+                                      ],
                                     ),
                                   ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    TextButton.icon(
+                                      icon: const Icon(
+                                        Icons.open_in_new,
+                                        size: 16,
+                                      ),
+                                      onPressed: () => launchUrl(
+                                        Uri.parse(entry['source_url']),
+                                        mode: LaunchMode.externalApplication,
+                                      ),
+                                      label: Text(t('Источник', 'Source')),
+                                    ),
+                                    if (entry['detail_source_url']
+                                        case final String source
+                                        when source != entry['source_url'])
+                                      TextButton(
+                                        onPressed: () => launchUrl(
+                                          Uri.parse(source),
+                                          mode: LaunchMode.externalApplication,
+                                        ),
+                                        child: Text(
+                                          t('Подробнее', 'Further reading'),
+                                        ),
+                                      ),
+                                    if (widget.year < entry['start'] ||
+                                        widget.year > entry['end'])
+                                      TextButton(
+                                        onPressed: () =>
+                                            widget.onMap(entry, true),
+                                        child: Text(
+                                          t(
+                                            'Перейти к ${entry["start"]} году',
+                                            'Go to ${entry["start"]}',
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                            ],
+                                if (!pinnedActions) detailActions(entry),
+                              ],
+                            ),
                           ),
-                          if (!pinnedActions) detailActions(entry),
-                        ],
-                      ),
-              ),
-              if (pinnedActions) ...[
-                Divider(height: 1, color: rule),
-                detailActions(entry),
+                  ),
+                ),
+                if (pinnedActions) ...[
+                  Divider(height: 1, color: rule),
+                  detailActions(entry),
+                ],
               ],
-            ],
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

@@ -98,9 +98,9 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
       _lastWidth = maxWidth;
     }
     final style = DefaultTextStyle.of(context).style.copyWith(
-      fontSize: 11.5,
+      fontSize: 12.5,
       height: 1.15,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w600,
       letterSpacing: 0,
     );
     final scaler = MediaQuery.textScalerOf(context);
@@ -219,7 +219,7 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
 
       final flag = polity.flag;
       if (!widget.showPolityNames && flag == null) continue;
-      final flagWidth = flag == null ? 0.0 : 20.0;
+      final flagWidth = flag == null ? 0.0 : 23.0;
       Rect? place(Size label) {
         final centered = Rect.fromCenter(
           center: point,
@@ -240,14 +240,14 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
         final name = measure(
           polity.name,
           1,
-          math.min(118.0, maxWidth) - flagWidth,
+          math.min(132.0, maxWidth) - flagWidth,
         );
         rect = place(
           Size(name.width + 10 + flagWidth, math.max(name.height, 12) + 4),
         );
       }
       final showName = rect != null;
-      if (flag != null) rect ??= place(const Size(22, 16));
+      if (flag != null) rect ??= place(const Size(24, 18));
       if (rect == null) continue;
       placedNames.add(polity.name);
       occupied.add(rect.inflate(2));
@@ -259,7 +259,8 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
               label: showName ? null : polity.name,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: const Color(0xf2e8ecda),
+                  color: const Color(0xfffff9eb),
+                  border: Border.all(color: const Color(0xff9b907d), width: .6),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Padding(
@@ -270,8 +271,8 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
                       if (flag != null)
                         Image.asset(
                           'assets/quizipedia/flag-$flag.png',
-                          width: 16,
-                          height: 12,
+                          width: 19,
+                          height: 13,
                           fit: BoxFit.contain,
                           excludeFromSemantics: true,
                         ),
@@ -283,7 +284,7 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: style.copyWith(
-                              color: const Color(0xff253e36),
+                              color: const Color(0xff23302a),
                             ),
                           ),
                         ),

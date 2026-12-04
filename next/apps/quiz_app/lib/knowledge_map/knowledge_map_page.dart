@@ -311,6 +311,7 @@ class KnowledgeMapPage extends StatefulWidget {
     this.onHome,
     this.initialView,
     this.initialPracticeMode,
+    this.initialSection,
   }) : mapBuilder = null,
        hoverMapBuilder = null,
        landmarkMapBuilder = null,
@@ -330,6 +331,7 @@ class KnowledgeMapPage extends StatefulWidget {
     this.onHome,
     this.initialView,
     this.initialPracticeMode,
+    this.initialSection,
   });
   final Widget Function(
     BuildContext,
@@ -355,6 +357,7 @@ class KnowledgeMapPage extends StatefulWidget {
   final VoidCallback? onHome;
   final AtlasView? initialView;
   final int? initialPracticeMode;
+  final String? initialSection;
   final Widget Function(BuildContext, void Function(String?))? mapBuilder;
   @override
   State<KnowledgeMapPage> createState() => _KnowledgeMapPageState();
@@ -495,13 +498,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   final panelStoryKey = GlobalKey();
   Map<String, List<MapInterestingFact>> readingLists = {};
   bool countryDetailsOpen = false;
-  bool? countryPanelDockOverride;
   bool get countryPanelOnSide {
     final screen = MediaQuery.sizeOf(context);
-    return countryPanelDockOverride ??
-        (screen.width >= 1000 ||
-            (screen.width >= 560 && screen.height <= 500) ||
-            (screen.width >= 760 && screen.width >= screen.height * 1.25));
+    return (screen.width >= 1000 ||
+        (screen.width >= 560 && screen.height <= 500) ||
+        (screen.width >= 760 && screen.width >= screen.height * 1.25));
   }
 
   double _initialCountryPanelHeight(Size viewport) =>
@@ -517,6 +518,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool get practiceSolved =>
       practiceAnswer != null && practiceAnswer == practiceTarget;
   int practiceRound = 0, practiceCorrect = 0;
+  static const practiceLength = 10;
+  final practiceGuesses = <String>[];
+  final practiceResults = <({MapCountry country, int attempts, bool solved})>[];
+  bool practiceFinished = false;
   int practiceHintLevel = 0;
   bool get ru => Localizations.localeOf(context).languageCode == 'ru';
   String tr(String en, String russian) => ru ? russian : en;
@@ -846,7 +851,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           }
           ready = widget.mapBuilder != null;
         });
-        if (ready) await _startInitialPractice();
+        if (ready) await _openInitialMapSection();
         unawaited(loadSupplementaryData(attempt));
       }
     } catch (error, stack) {
@@ -1027,8 +1032,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'selected',
         const LineLayerProperties(
-          lineColor: '#70527f',
-          lineWidth: 1.5,
+          lineColor: '#a56b0e',
+          lineWidth: 2,
           lineJoin: 'round',
           lineCap: 'round',
         ),
@@ -1042,8 +1047,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'hovered',
         const LineLayerProperties(
-          lineColor: '#216d69',
-          lineWidth: 1.1,
+          lineColor: '#27635e',
+          lineWidth: 2,
           lineJoin: 'round',
           lineCap: 'round',
         ),
@@ -1053,6 +1058,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ['get', 'country_id'],
           '',
         ],
+      );
+      await c.addLineLayer(
+        'countries',
+        'practice-guesses',
+        const LineLayerProperties(lineColor: '#b25645', lineWidth: 1.6),
+        belowLayerId: 'hovered',
+        filter: _countryContextFilter('country_id', const []),
       );
       stage = 'waterways';
       await c.addGeoJsonSource('waterways', waterways!);
@@ -1520,7 +1532,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         await _restoreAtlasView(widget.initialView!);
         if (!mounted || c != controller) return;
       }
-      await _startInitialPractice();
+      await _openInitialMapSection();
       if (!mounted || generation != attempt || c != controller) return;
       unawaited(_installCountryMarkers(c, attempt, localizedRu));
       if (thematic != 'none') unawaited(setThematic(thematic));
@@ -2250,10 +2262,36 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
+  void resetPracticeRound() {
+    practiceRound = practiceCorrect = 0;
+    practiceTarget = practiceAnswer = null;
+    practiceFinished = false;
+    practiceGuesses.clear();
+    practiceResults.clear();
+  }
+
+  void recordPractice(MapCountry country, {required bool solved}) {
+    practiceResults.add((
+      country: country,
+      attempts: practiceGuesses.length,
+      solved: solved,
+    ));
+  }
+
   Future<void> nextPractice() async {
     if (practiceBusy || !mounted || !practice) return;
     setState(() => practiceBusy = true);
     try {
+      if (practiceFinished) {
+        resetPracticeRound();
+      } else if (state?.countryById(practiceTarget) case final country?
+          when !practiceSolved) {
+        recordPractice(country, solved: false);
+      }
+      if (practiceRound >= practiceLength) {
+        setState(() => practiceFinished = true);
+        return;
+      }
       final candidates = practiceCountries..shuffle();
       if (candidates.isEmpty) {
         setState(() {
@@ -2265,8 +2303,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         return;
       }
       final target = candidates.firstWhere(
-        (country) => country.id != practiceTarget,
-        orElse: () => candidates.first,
+        (country) =>
+            !practiceResults.any((row) => row.country.id == country.id),
+        orElse: () => candidates.firstWhere(
+          (country) => country.id != practiceTarget,
+          orElse: () => candidates.first,
+        ),
       );
       final options = [
         target,
@@ -2275,6 +2317,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       setState(() {
         practiceTarget = target.id;
         practiceOptions = options;
+        practiceGuesses.clear();
         practiceAnswer = null;
         practiceRound++;
         practiceHintLevel = 0;
@@ -2282,6 +2325,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final c = controller;
       if (c == null || !ready) return;
       await clearPracticeHints(c);
+      await c.setFilter(
+        'practice-guesses',
+        _countryContextFilter('country_id', const []),
+      );
       await _setSelectedCountry(c, practiceMode >= 2 ? target.id : '');
       if (!mounted || !practice || practiceMode < 2) return;
       final matches = (countryLabels?['features'] as List? ?? const []).where(
@@ -2313,12 +2360,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     await controller.setFilter('practice-region', filter);
   }
 
-  Future<void> _startInitialPractice() async {
-    final mode = widget.initialPracticeMode;
-    if (mode == null || _initialPracticeStarted) return;
+  Future<void> _openInitialMapSection() async {
+    if (_initialPracticeStarted) return;
     _initialPracticeStarted = true;
-    practiceMode = mode;
-    await setPractice(true);
+    if (widget.initialPracticeMode case final mode?) {
+      practiceMode = mode;
+      await setPractice(true);
+    } else if (widget.initialSection case final section?
+        when atlasWorldMenuEntries(ru).any((entry) => entry.$1 == section)) {
+      await _openMapSection(section);
+    }
   }
 
   void _closePractice() {
@@ -2334,8 +2385,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     clearHover();
     setState(() {
       practice = value;
-      practiceTarget = practiceAnswer = null;
-      practiceRound = practiceCorrect = 0;
+      resetPracticeRound();
       practiceHintLevel = 0;
       practiceBusy = true;
       state?.select(null);
@@ -2353,6 +2403,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final c = controller;
       if (!value && ready && c != null) {
         await clearPracticeHints(c);
+        await c.setFilter(
+          'practice-guesses',
+          _countryContextFilter('country_id', const []),
+        );
         await _setSelectedCountry(c, '');
       }
       await practiceVisibility(!value);
@@ -2369,24 +2423,44 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (practiceBusy || practiceMode == mode) return;
     setState(() {
       practiceMode = mode;
-      practiceRound = practiceCorrect = 0;
-      practiceTarget = practiceAnswer = null;
+      resetPracticeRound();
     });
     unawaited(nextPractice());
   }
 
   Future<void> answerPractice(String id) async {
-    if (practiceBusy || !practice || practiceSolved || practiceTarget == null) {
+    if (practiceBusy ||
+        !practice ||
+        practiceFinished ||
+        practiceSolved ||
+        practiceTarget == null) {
       return;
     }
     setState(() {
       practiceAnswer = id;
-      if (practiceSolved) practiceCorrect++;
+      practiceGuesses.add(id);
+      if (practiceSolved) {
+        practiceCorrect++;
+        final country = state?.countryById(id);
+        if (country != null) recordPractice(country, solved: true);
+      }
     });
     final c = controller;
-    if (c != null && ready && practiceSolved && practiceMode < 2) {
+    if (c != null && ready && practiceMode < 2) {
       try {
-        await c.setFilter('selected', _selectedCountryFilter(id));
+        await c.setFilter(
+          'practice-guesses',
+          _countryContextFilter(
+            'country_id',
+            practiceGuesses
+                .where((guess) => guess != practiceTarget)
+                .toSet()
+                .toList(),
+          ),
+        );
+        if (practiceSolved) {
+          await c.setFilter('selected', _selectedCountryFilter(id));
+        }
       } catch (error) {
         debugPrint('Knowledge map: practice outline unavailable: $error');
       }
@@ -3731,7 +3805,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   void onMouseMove(math.Point<double> point, LatLng coordinates) {
     pointerOnMap = point;
-    if (!mounted || !ready || controller == null || practice || cameraMoving) {
+    if (!mounted ||
+        !ready ||
+        controller == null ||
+        cameraMoving ||
+        (practice && practiceMode >= 2)) {
       return;
     }
     final request = hover.begin();
@@ -3745,6 +3823,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             generation == attempt &&
             controller == c &&
             hover.isCurrent(request);
+        if (practice) {
+          final land = await c.queryRenderedFeatures(point, ['land'], null);
+          if (!current()) return;
+          final id = land.firstOrNull?['properties']?['country_id'] as String?;
+          if (hover.complete(request, id, Offset(point.x, point.y))) {
+            queueHoverFilter();
+          }
+          return;
+        }
         var features = await c.queryRenderedFeatures(point, [
           'landmarks',
           'landmark-pins',
@@ -3985,23 +4072,18 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<AtlasView?> _openHistory(
     AtlasView view, {
     bool restoreBeforeReturn = false,
-  }) {
+  }) async {
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 260);
     var returning = false;
-    return Navigator.of(context).push<AtlasView>(
+    String? worldSection;
+    final updatedView = await Navigator.of(context).push<AtlasView>(
       PageRouteBuilder(
         transitionDuration: duration,
         reverseTransitionDuration: duration,
-        pageBuilder: (routeContext, _, _) => HistoryMap(
-          countries: state!.countries,
-          russian: ru,
-          initialCountry: view.country,
-          initialGlobe: view.globe,
-          initialCamera: view.camera,
-          onHome: widget.onHome,
-          onWorld: (updated) async {
+        pageBuilder: (routeContext, _, _) {
+          Future<void> returnToWorld(AtlasView updated) async {
             if (returning || ModalRoute.of(routeContext)?.isCurrent != true) {
               return;
             }
@@ -4023,14 +4105,43 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               Navigator.pop(routeContext, restored ? null : updated);
             }
             returning = false;
-          },
-        ),
+          }
+
+          return HistoryMap(
+            countries: state!.countries,
+            russian: ru,
+            initialCountry: view.country,
+            initialGlobe: view.globe,
+            initialCamera: view.camera,
+            onHome: widget.onHome,
+            onWorld: returnToWorld,
+            onWorldSection: (section, currentView) {
+              worldSection = section;
+              unawaited(returnToWorld(currentView));
+            },
+          );
+        },
         transitionsBuilder: (_, animation, _, child) => FadeTransition(
           opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
           child: child,
         ),
       ),
     );
+    if (worldSection case final section? when mounted) {
+      if (ModalRoute.of(context)?.isCurrent != true) {
+        Navigator.of(context).pop();
+      }
+      if (updatedView != null) {
+        await _restoreAtlasView((
+          country: updatedView.country,
+          camera: updatedView.camera,
+          globe: updatedView.globe && globeProjectionSupported,
+        ));
+      }
+      if (mounted) await _openMapSection(section);
+      return null;
+    }
+    return updatedView;
   }
 
   Future<void> _switchAtlas() async {
@@ -4518,16 +4629,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     onClose: () => setState(() => mapMenuOpen = false),
     children: [
       for (final (id, label, icon) in [
-        ('search', tr('Search', 'Поиск'), Icons.search_rounded),
-        ('countries', tr('Countries', 'Страны'), Icons.flag_outlined),
-        (
-          'visible',
-          tr('Visible countries', 'Страны на карте'),
-          Icons.crop_free_rounded,
-        ),
-        ('places', tr('Places', 'Места'), Icons.place_outlined),
-        ('practice', tr('Practice', 'Тренировка'), Icons.school_outlined),
-        ('data', tr('Map data', 'Данные на карте'), Icons.bar_chart_rounded),
+        ...atlasWorldMenuEntries(ru),
         (
           'history',
           tr('Historical map', 'Историческая карта'),
@@ -5011,27 +5113,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         countryPanelOnSide &&
                         box.maxWidth < 190;
                     final actions = <Widget>[
-                      if (countryPanel)
-                        IconButton(
-                          tooltip: countryPanelOnSide
-                              ? tr(
-                                  'Move panel to bottom',
-                                  'Переместить панель вниз',
-                                )
-                              : tr(
-                                  'Move panel to side',
-                                  'Переместить панель вбок',
-                                ),
-                          onPressed: () => setState(
-                            () =>
-                                countryPanelDockOverride = !countryPanelOnSide,
-                          ),
-                          icon: Icon(
-                            countryPanelOnSide
-                                ? Icons.vertical_align_bottom
-                                : Icons.vertical_split_outlined,
-                          ),
-                        ),
                       ?trailingAction,
                       IconButton(
                         tooltip: tr('Close', 'Закрыть'),
@@ -5756,6 +5837,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               answer: practiceAnswer,
                               round: practiceRound,
                               correct: practiceCorrect,
+                              total: practiceLength,
+                              guesses: practiceGuesses,
+                              guessCountry: state?.countryById(practiceAnswer),
+                              results: practiceResults,
+                              finished: practiceFinished,
                               hintLevel: practiceHintLevel,
                               canUseHint: canUsePracticeHint,
                               busy: practiceBusy,

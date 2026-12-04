@@ -11,6 +11,7 @@ import 'package:quiz_app/knowledge_map/history_period.dart'
     show HistoryPeriodMenu;
 
 import 'package:quiz_app/knowledge_map/history_map.dart';
+import 'package:quiz_app/knowledge_map/history_event_index.dart';
 import 'package:quiz_app/knowledge_map/history_globe.dart';
 import 'package:quiz_app/knowledge_map/atlas_view.dart';
 
@@ -340,6 +341,16 @@ void main() {
       await tester.tap(find.widgetWithText(ListTile, 'Voyage'));
       await tester.pumpAndSettle();
       expect(find.text('1 of 2'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.widgetWithText(ListTile, 'Treaty'),
+        85,
+        scrollable: find.descendant(
+          of: find.byType(HistoryEventIndex),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ListTile, 'Treaty'), findsOneWidget);
       expect(
         tester.getRect(find.byTooltip('Zoom in')).bottom,
         lessThan(tester.getRect(find.byTooltip('Close')).top),
@@ -384,6 +395,11 @@ void main() {
       await tester.tap(find.byTooltip('Treaty'));
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
+      final pin = overlay().focus!;
+      expect(
+        (overlay().project(pin)! - overlay().size.center(Offset.zero)).distance,
+        lessThan(1),
+      );
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
       expect(overlay().focus?.title, 'Treaty');

@@ -64,6 +64,19 @@ class AtlasFeedbackScope extends InheritedWidget {
       oldWidget.onFeedback != onFeedback;
 }
 
+List<(String, String, IconData)> atlasWorldMenuEntries(bool russian) => [
+  ('search', russian ? 'Поиск' : 'Search', Icons.search_rounded),
+  ('countries', russian ? 'Страны' : 'Countries', Icons.flag_outlined),
+  (
+    'visible',
+    russian ? 'Страны на карте' : 'Visible countries',
+    Icons.crop_free_rounded,
+  ),
+  ('places', russian ? 'Места' : 'Places', Icons.place_outlined),
+  ('practice', russian ? 'Тренировка' : 'Practice', Icons.school_outlined),
+  ('data', russian ? 'Данные на карте' : 'Map data', Icons.bar_chart_rounded),
+];
+
 class AtlasHeader extends StatelessWidget {
   const AtlasHeader({
     super.key,

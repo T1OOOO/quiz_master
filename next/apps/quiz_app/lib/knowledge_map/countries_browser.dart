@@ -226,6 +226,11 @@ class _CountriesBrowserState extends State<CountriesBrowser> {
                                 '${tr('Area', 'Площадь')}: ${number(c.area)} ${tr('km²', 'км²')}',
                               ),
                             ),
+                          TextButton.icon(
+                            onPressed: () => widget.onSelect(c),
+                            icon: const Icon(Icons.map_outlined),
+                            label: Text(tr('Show on map', 'Показать на карте')),
+                          ),
                           if (stories.isNotEmpty)
                             CountryFactReader(
                               countryId: c.id,
@@ -233,11 +238,6 @@ class _CountriesBrowserState extends State<CountriesBrowser> {
                               russian: ru,
                               rotation: widget.factRotation ?? localRotation,
                             ),
-                          TextButton.icon(
-                            onPressed: () => widget.onSelect(c),
-                            icon: const Icon(Icons.map_outlined),
-                            label: Text(tr('Show on map', 'Показать на карте')),
-                          ),
                         ],
                       );
                     },

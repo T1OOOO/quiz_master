@@ -15,6 +15,11 @@ class AtlasPracticePanel extends StatelessWidget {
     required this.answer,
     required this.round,
     required this.correct,
+    required this.total,
+    required this.guesses,
+    required this.guessCountry,
+    required this.results,
+    required this.finished,
     required this.hintLevel,
     required this.canUseHint,
     required this.busy,
@@ -26,7 +31,11 @@ class AtlasPracticePanel extends StatelessWidget {
   });
 
   final bool russian, canUseHint, busy;
-  final int mode, round, correct, hintLevel;
+  final int mode, round, correct, hintLevel, total;
+  final bool finished;
+  final List<String> guesses;
+  final MapCountry? guessCountry;
+  final List<({MapCountry country, int attempts, bool solved})> results;
   final MapCountry? target;
   final List<MapCountry> options;
   final Uint8List Function(String) flagBytes;
@@ -139,7 +148,19 @@ class AtlasPracticePanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 8),
-                  if (subject == null)
+                  Text(
+                    tr(
+                      'Question $round of $total · remaining ${total - results.length}',
+                      'Вопрос $round из $total · осталось ${total - results.length}',
+                    ),
+                    style: text.bodySmall,
+                  ),
+                  if (finished)
+                    Text(
+                      tr('Round complete', 'Раунд завершён'),
+                      style: text.titleMedium,
+                    )
+                  else if (subject == null)
                     Text(
                       busy
                           ? tr('Preparing a question…', 'Подбираем вопрос…')
@@ -180,9 +201,19 @@ class AtlasPracticePanel extends StatelessWidget {
                           height: 34,
                         ),
                       ),
-                    if (mode >= 2 && !solved) _choices(context, colors),
+                    if (mode >= 2) _choices(context, colors, solved),
                     if (solved && mode != 0)
-                      Text(name(subject), style: text.titleMedium),
+                      Text(name(subject), style: text.titleMedium)
+                    else if (mode < 2 && guessCountry != null)
+                      Text(name(guessCountry!), style: text.bodyMedium),
+                    if (guesses.isNotEmpty)
+                      Text(
+                        tr(
+                          'Attempts: ${guesses.length}',
+                          'Попыток: ${guesses.length}',
+                        ),
+                        style: text.bodySmall,
+                      ),
                     if (subject.capital case final capital?
                         when solved && capital.isNotEmpty)
                       Text(
@@ -190,11 +221,48 @@ class AtlasPracticePanel extends StatelessWidget {
                         style: text.bodySmall,
                       ),
                   ],
+                  if (results.isNotEmpty)
+                    ExpansionTile(
+                      key: PageStorageKey(('atlas-practice-results', finished)),
+                      initiallyExpanded: finished,
+                      tilePadding: EdgeInsets.zero,
+                      dense: true,
+                      title: Text(tr('Round results', 'Результаты раунда')),
+                      children: [
+                        for (final (index, result) in results.indexed)
+                          ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: Icon(
+                              result.solved
+                                  ? Icons.check_circle_outline
+                                  : Icons.cancel_outlined,
+                              color: result.solved
+                                  ? colors.primary
+                                  : colors.error,
+                            ),
+                            title: Text(
+                              '${index + 1}. ${name(result.country)}',
+                            ),
+                            subtitle: Text(
+                              result.solved
+                                  ? tr(
+                                      'Solved on attempt ${result.attempts}',
+                                      'Верно с попытки ${result.attempts}',
+                                    )
+                                  : tr(
+                                      'Skipped · ${result.attempts} attempts',
+                                      'Пропущено · попыток ${result.attempts}',
+                                    ),
+                            ),
+                          ),
+                      ],
+                    ),
                 ],
               ),
             ),
           ),
-          if (subject != null && mode < 2 && !solved)
+          if (!finished && subject != null && mode < 2 && !solved)
             Row(
               children: [
                 for (var i = 0; i < 5; i++)
@@ -262,7 +330,13 @@ class AtlasPracticePanel extends StatelessWidget {
                         )
                       : null,
                   child: Text(
-                    solved ? tr('Next', 'Дальше') : tr('Skip', 'Пропустить'),
+                    finished
+                        ? tr('New round', 'Новый раунд')
+                        : round == total
+                        ? tr('Finish round', 'Завершить раунд')
+                        : solved
+                        ? tr('Next', 'Дальше')
+                        : tr('Skip', 'Пропустить'),
                   ),
                 ),
               ],
@@ -272,7 +346,7 @@ class AtlasPracticePanel extends StatelessWidget {
     );
   }
 
-  Widget _choices(BuildContext context, ColorScheme colors) {
+  Widget _choices(BuildContext context, ColorScheme colors, bool solved) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 6.0;
@@ -291,7 +365,7 @@ class AtlasPracticePanel extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: OutlinedButton(
-                  onPressed: busy ? null : () => onAnswer(country.id),
+                  onPressed: busy || solved ? null : () => onAnswer(country.id),
                   style: OutlinedButton.styleFrom(
                     alignment: mode == 3
                         ? Alignment.center
@@ -301,9 +375,17 @@ class AtlasPracticePanel extends StatelessWidget {
                       horizontal: 8,
                       vertical: 4,
                     ),
-                    backgroundColor: country.id == answer
-                        ? colors.errorContainer
+                    backgroundColor: guesses.contains(country.id)
+                        ? (country.id == target?.id
+                              ? colors.primaryContainer
+                              : colors.errorContainer)
                         : null,
+                    disabledBackgroundColor: guesses.contains(country.id)
+                        ? (country.id == target?.id
+                              ? colors.primaryContainer
+                              : colors.errorContainer)
+                        : null,
+                    disabledForegroundColor: colors.onSurface,
                   ),
                   child: mode == 3
                       ? Image.memory(

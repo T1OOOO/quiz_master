@@ -143,6 +143,20 @@ Future<Uint8List> renderCountryMarker({
             .ceil();
     final recorder = ui.PictureRecorder();
     final canvas = ui.Canvas(recorder)..scale(pixelScale.toDouble());
+    if (selected) {
+      final frame = ui.RRect.fromRectAndRadius(
+        ui.Rect.fromLTWH(1, 1, width - 2, height - 2),
+        const ui.Radius.circular(4),
+      );
+      canvas.drawRRect(frame, ui.Paint()..color = const Color(0xffffe39b));
+      canvas.drawRRect(
+        frame,
+        ui.Paint()
+          ..color = const Color(0xffad741d)
+          ..strokeWidth = 1.2
+          ..style = ui.PaintingStyle.stroke,
+      );
+    }
     if (flag != null) {
       final scale = math.min(
         (capital ? 16 : (compact ? 24 : 32)) / flag.width,
@@ -167,7 +181,7 @@ Future<Uint8List> renderCountryMarker({
             const ui.Radius.circular(2),
           ),
           ui.Paint()
-            ..color = const Color(0xff617164)
+            ..color = const Color(0xffa56b0e)
             ..style = ui.PaintingStyle.stroke
             ..strokeWidth = 1.4,
         );

@@ -953,7 +953,7 @@ void main() {
     expect(builds, greaterThan(0));
   });
 
-  testWidgets('country panel can be resized and docked beside the map', (
+  testWidgets('country panel can be resized and docks automatically', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(800, 660);
@@ -985,10 +985,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.getSize(map).height, lessThan(height));
-    await tester.tap(find.byTooltip('Move panel to side'));
+    expect(find.byTooltip('Move panel to side'), findsNothing);
+    tester.view.physicalSize = const Size(1000, 660);
     await tester.pumpAndSettle();
     expect(tester.getSize(map).height, 660);
-    expect(tester.getSize(map).width, lessThan(800));
+    expect(tester.getSize(map).width, lessThan(1000));
     expect(
       tester.getRect(find.byTooltip('Zoom in')).right,
       lessThanOrEqualTo(tester.getRect(map).right),
@@ -1018,8 +1019,7 @@ void main() {
     expect(tester.takeException(), isNull);
     tester.view.physicalSize = const Size(800, 660);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Move panel to bottom'));
-    await tester.pumpAndSettle();
+    expect(find.byTooltip('Move panel to bottom'), findsNothing);
     expect(tester.getSize(map).width, 800);
     expect(tester.getSize(map).height, lessThan(height));
   });
@@ -1124,6 +1124,7 @@ void main() {
     select('MC');
     await tester.pumpAndSettle();
     expect(find.text('Try again'), findsOneWidget);
+    expect(find.text('Attempts: 1'), findsOneWidget);
     select('FR');
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
@@ -1853,6 +1854,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(current(), isNot(first));
       final second = current();
+      await tester.ensureVisible(find.byTooltip('Previous fact'));
+      await tester.tap(find.byTooltip('Previous fact'));
+      await tester.pumpAndSettle();
+      expect(current(), first);
+      await tester.ensureVisible(find.text('Another fact'));
+      await tester.tap(find.text('Another fact'));
+      await tester.pumpAndSettle();
+      expect(current(), second);
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Country details'));

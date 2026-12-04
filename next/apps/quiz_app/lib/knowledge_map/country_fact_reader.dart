@@ -223,21 +223,40 @@ class CountryFactReader extends StatefulWidget {
 }
 
 class _CountryFactReaderState extends State<CountryFactReader> {
-  late MapInterestingFact story;
+  final pages = <MapInterestingFact>[];
+  int page = 0;
+  MapInterestingFact get story => pages[page];
 
-  void advance() =>
-      story = widget.rotation.next(widget.countryId, widget.facts);
+  void startReading() {
+    page = 0;
+    pages
+      ..clear()
+      ..add(widget.rotation.next(widget.countryId, widget.facts));
+  }
+
+  void advance() {
+    if (page + 1 == pages.length) {
+      final remaining = widget.facts
+          .where((fact) => !pages.contains(fact))
+          .toList();
+      pages.add(widget.rotation.next(widget.countryId, remaining));
+    }
+    page++;
+  }
 
   @override
   void initState() {
     super.initState();
-    advance();
+    startReading();
   }
 
   @override
   void didUpdateWidget(CountryFactReader oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.countryId != widget.countryId) advance();
+    if (oldWidget.countryId != widget.countryId ||
+        oldWidget.facts.length != widget.facts.length) {
+      startReading();
+    }
   }
 
   Future<void> openSource() async {
@@ -305,14 +324,28 @@ class _CountryFactReaderState extends State<CountryFactReader> {
           const SizedBox(height: 4),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 6,
             children: [
-              if (widget.facts.length > 1)
+              if (widget.facts.length > 1) ...[
+                IconButton(
+                  tooltip: ru ? 'Предыдущий факт' : 'Previous fact',
+                  onPressed: page > 0 ? () => setState(() => page--) : null,
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text(
+                  ru
+                      ? '${page + 1} из ${widget.facts.length}'
+                      : '${page + 1} of ${widget.facts.length}',
+                ),
                 TextButton.icon(
-                  onPressed: () => setState(advance),
-                  icon: const Icon(Icons.shuffle, size: 18),
+                  onPressed: page + 1 < widget.facts.length
+                      ? () => setState(advance)
+                      : null,
+                  icon: const Icon(Icons.chevron_right, size: 18),
                   label: Text(ru ? 'Ещё факт' : 'Another fact'),
                 ),
+              ],
               TextButton.icon(
                 onPressed: openSource,
                 icon: const Icon(Icons.open_in_new, size: 15),
