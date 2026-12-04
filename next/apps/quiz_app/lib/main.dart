@@ -265,7 +265,9 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quiz/:quizId/prepare',
             redirect: (_, state) {
               final id = playableQuizId(state.pathParameters['quizId']!);
-              return _quizPreparationTitles.containsKey(id) ? null : '/quiz/$id';
+              return _quizPreparationTitles.containsKey(id)
+                  ? null
+                  : state.uri.replace(path: '/quiz/$id').toString();
             },
             builder: (_, state) => _QuizPreparationPage(
               key: ValueKey(state.uri),

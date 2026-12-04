@@ -70,6 +70,10 @@ void main() {
       feedbackRoute(Uri.parse('/quiz/lotr?answer=secret#secret')),
       '/quiz/lotr',
     );
+    expect(
+      feedbackRoute(Uri.parse('/quiz/prep-ballet/prepare?read=1#private')),
+      '/quiz/prep-ballet/prepare',
+    );
     expect(feedbackRoute(Uri.parse('/unknown/credential')), '/');
   });
 }

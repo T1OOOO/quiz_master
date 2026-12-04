@@ -7,7 +7,8 @@ String feedbackRoute(Uri uri) {
   if (RegExp(
         r'^/(library|gallery|history|quizipedia|study|atlas/map-preview|atlas/history-map)?$',
       ).hasMatch(path) ||
-      RegExp(r'^/(quiz|study)/[a-zA-Z0-9_.-]+(/practice)?$').hasMatch(path)) {
+      RegExp(r'^/(quiz|study)/[a-zA-Z0-9_.-]+(/practice|/prepare)?$')
+          .hasMatch(path)) {
     return path;
   }
   return '/';
@@ -93,7 +94,13 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
     final items = <String>['screen:$route', ...mapDetails];
     final journey = ref.read(journeyProvider);
     final quiz = journey.catalog?.quiz;
-    if (quiz != null && route == '/quiz/${quiz.id}' && !journey.loading) {
+    if (route.startsWith('/quiz/') && route.endsWith('/prepare')) {
+      final id = Uri.parse(route).pathSegments[1];
+      details['quiz_id'] = id;
+      items.add('quiz:$id');
+    } else if (quiz != null &&
+        route == '/quiz/${quiz.id}' &&
+        !journey.loading) {
       details['quiz_id'] = quiz.id;
       items.add('quiz:${quiz.id}');
       final attempt = journey.attempt;
@@ -175,7 +182,10 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         final route = widget.router.routeInformationProvider.value.uri.path;
         final show =
             route != '/feedback' &&
-            !(finished && (route == '/' || route.startsWith('/quiz/')));
+            !(finished &&
+                (route == '/' ||
+                    (route.startsWith('/quiz/') &&
+                        !route.endsWith('/prepare'))));
         final button = FloatingActionButton.small(
           heroTag: 'feedback',
           tooltip: AppLocalizations.of(context)!.feedbackSendFeedback,

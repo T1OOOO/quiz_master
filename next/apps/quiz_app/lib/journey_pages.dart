@@ -254,6 +254,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                           activeQuizId!,
                           widget.round! + 1,
                           widget.difficulty,
+                          play: true,
                         ),
                       ),
                       child: Text(l10n.nextRound),

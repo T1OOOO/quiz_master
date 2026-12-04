@@ -471,7 +471,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
         title: Text(pack.title, maxLines: 2, overflow: TextOverflow.ellipsis),
         subtitle: Text(l10n.questionsCount(pack.questions)),
         trailing: const Icon(Icons.play_arrow),
-        // One round needs no picker: the card itself starts it.
+        // One round needs no picker.
         onTap: () =>
             context.go(_quizLocation(pack.id, null, widget.difficulty)),
       ),
@@ -479,14 +479,19 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
   }
 }
 
-String _quizLocation(String quizId, int? round, DifficultyBand? difficulty) =>
-    Uri(
-      path: '/quiz/$quizId',
-      queryParameters: {
-        if (round != null) 'round': '$round',
-        if (difficulty != null) 'difficulty': difficulty.wireName,
-      },
-    ).toString();
+String _quizLocation(
+  String quizId,
+  int? round,
+  DifficultyBand? difficulty, {
+  bool play = false,
+}) => Uri(
+  path: '/quiz/$quizId',
+  queryParameters: {
+    if (round != null) 'round': '$round',
+    if (difficulty != null) 'difficulty': difficulty.wireName,
+    if (play && _quizPreparationTitles.containsKey(quizId)) 'play': '1',
+  },
+).toString();
 
 String _difficultyLabel(AppLocalizations l10n, DifficultyBand band) =>
     switch (band) {

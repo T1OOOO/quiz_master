@@ -48,7 +48,13 @@ class _QuizPreparationPage extends ConsumerWidget {
       title: reading ? title : null,
       backLocation: reading
           ? location.replace(queryParameters: options).toString()
-          : '/library',
+          : Uri(
+              path: '/library',
+              queryParameters: {
+                if (options['difficulty'] case final difficulty?)
+                  'difficulty': difficulty,
+              },
+            ).toString(),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
