@@ -1,10 +1,20 @@
 # Флаги Европы
 
-![Иллюстрация к разделу флагов Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-flags-cover.webp)
+![Иллюстрация к разделу флагов Quiz Master](../../categories/geography-flags-cover.webp)
 
 **Начните с геометрии.** У Швеции, Норвегии, Финляндии, Исландии и Дании крест смещён к древку. Различайте фон и цвет креста: например, у Швеции фон синий, крест жёлтый, у Финляндии фон белый, крест синий. При горизонтальных полосах проверяйте порядок сверху вниз. При вертикальных — порядок от древка и то, есть ли герб. [Флаги Северных стран](https://www.norden.org/en/information/nordic-flags)
 
 **Флаги для сравнения**
+
+![Флаг: Швеция](flag-example-sweden.png)
+
+*Швеция*
+
+![Флаг: Финляндия](flag-example-finland.png)
+
+*Финляндия*
+
+**Другие примеры из квиза**
 
 [Швеция](https://quiz.kotopedia.org/flags/475c1e628d62b218b10b7581fec823056789c1d9daf6c01d6e54796fc9256887.png) · [Норвегия](https://quiz.kotopedia.org/flags/22a09e44d8121d2ab152b714d1ecef35da50d5c878f9e3f501699e691cb22aca.png) · [Финляндия](https://quiz.kotopedia.org/flags/e109f87f56b559b3d4497be214e902a702b4a656852029fa89820d9c249021dc.png) · [Дания](https://quiz.kotopedia.org/flags/c2d1f782feb85e9f3a91d02e2518284e523e8d66fe711161ae0eae32051bd17e.png) · [Исландия](https://quiz.kotopedia.org/flags/49e20da9b264d9719bfb766876fe4322837ecc35bb2e737742055a380d9dc697.png)
 

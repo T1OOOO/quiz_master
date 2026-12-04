@@ -1,6 +1,6 @@
 # Столицы Африки
 
-![Иллюстрация к разделу столиц Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-capitals-cover.webp)
+![Иллюстрация к разделу столиц Quiz Master](../../categories/geography-capitals-cover.webp)
 
 **Разведите функции и старые ассоциации.** В Бенине конституционная столица — Порто-Ново. [Конституция Бенина, статья 1](https://sgg.gouv.bj/upload/files/documentheque/0750869001535025835.pdf#page=75) В Южной Африке ищите слово «административная»: оно ведёт к Претории. Две страны со словом «Конго» помогают вспомнить города на противоположных берегах реки: Браззавиль относится к Республике Конго, а Киншаса — к Демократической Республике Конго. [Обзор правительства ЮАР](https://www.gov.za/about-sa/south-africa-glance-1) · [ООН о Республике Конго](https://data.un.org/legacy/en/iso/cg.html) · [ООН о ДР Конго](https://data.un.org/legacy/en/iso/cd.html)
 

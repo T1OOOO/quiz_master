@@ -1,6 +1,6 @@
 # Скандинавия: боги и предания
 
-![Иллюстрация к разделу мифологии Quiz Master](../../../next/apps/quiz_app/assets/categories/mythology.jpg)
+![Иллюстрация к разделу мифологии Quiz Master](../../categories/mythology.jpg)
 
 ## «Младшая Эдда» и границы канона
 

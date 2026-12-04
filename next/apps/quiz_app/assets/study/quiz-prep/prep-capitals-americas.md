@@ -1,6 +1,6 @@
 # Столицы Америк
 
-![Иллюстрация к разделу столиц Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-capitals-cover.webp)
+![Иллюстрация к разделу столиц Quiz Master](../../categories/geography-capitals-cover.webp)
 
 **Проверьте роль и порядок слов.** В Боливии Сукре — столица по конституции, а правительство и парламент работают в Ла-Пасе. У двух карибских стран с похожими названиями полезно проговорить название и страны, и города: Доминика — Розо, Доминиканская Республика — Санто-Доминго. Для Бразилии держите в памяти Бразилиа, для Белиза — Бельмопан. [Конституция Боливии](https://www.bcb.gob.bo/webdocs/normativa/CONSTITUCION_POLITICA_DEL_ESTADO.pdf#page=4) · [ООН о Доминике](https://data.un.org/legacy/en/iso/dm.html) · [ООН о Доминиканской Республике](https://data.un.org/legacy/en/iso/do.html)
 

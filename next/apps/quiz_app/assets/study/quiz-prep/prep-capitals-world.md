@@ -1,6 +1,6 @@
 # Столицы мира
 
-![Иллюстрация к разделу столиц Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-capitals-cover.webp)
+![Иллюстрация к разделу столиц Quiz Master](../../categories/geography-capitals-cover.webp)
 
 Группируйте пары по четырём региональным подборкам. В сложной строке сначала определите, зависит ли ответ от государственного устройства, названия источника или даты.
 

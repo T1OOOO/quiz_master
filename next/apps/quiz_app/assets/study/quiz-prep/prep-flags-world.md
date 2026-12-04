@@ -1,6 +1,6 @@
 # Флаги мира
 
-![Иллюстрация к разделу флагов Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-flags-cover.webp)
+![Иллюстрация к разделу флагов Quiz Master](../../categories/geography-flags-cover.webp)
 
 Разбирайте изображения в одном порядке: сначала расположение полос и полей, затем цвета, потом эмблема. Сравнения сгруппированы по региональным выпускам.
 
@@ -9,6 +9,16 @@
 **Начните с геометрии.** У Швеции, Норвегии, Финляндии, Исландии и Дании крест смещён к древку. Различайте фон и цвет креста: например, у Швеции фон синий, крест жёлтый, у Финляндии фон белый, крест синий. При горизонтальных полосах проверяйте порядок сверху вниз. При вертикальных — порядок от древка и то, есть ли герб. [Флаги Северных стран](https://www.norden.org/en/information/nordic-flags)
 
 **Флаги для сравнения**
+
+![Флаг: Швеция](flag-example-sweden.png)
+
+*Швеция*
+
+![Флаг: Финляндия](flag-example-finland.png)
+
+*Финляндия*
+
+**Другие примеры из квиза**
 
 [Швеция](https://quiz.kotopedia.org/flags/475c1e628d62b218b10b7581fec823056789c1d9daf6c01d6e54796fc9256887.png) · [Норвегия](https://quiz.kotopedia.org/flags/22a09e44d8121d2ab152b714d1ecef35da50d5c878f9e3f501699e691cb22aca.png) · [Финляндия](https://quiz.kotopedia.org/flags/e109f87f56b559b3d4497be214e902a702b4a656852029fa89820d9c249021dc.png) · [Дания](https://quiz.kotopedia.org/flags/c2d1f782feb85e9f3a91d02e2518284e523e8d66fe711161ae0eae32051bd17e.png) · [Исландия](https://quiz.kotopedia.org/flags/49e20da9b264d9719bfb766876fe4322837ecc35bb2e737742055a380d9dc697.png)
 
@@ -67,6 +77,16 @@
 **Разведите похожие цвета по деталям.** У Ганы и Буркина-Фасо есть звезда, но у Ганы она чёрная на жёлтой полосе, а у Буркина-Фасо — жёлтая на границе двух полос. У Анголы отличительная деталь составная: часть шестерни, мачете и звезда. Смотрите на число полос и цвет звезды до того, как назовёте страну.
 
 **Флаги для сравнения**
+
+![Флаг: Гана](flag-example-ghana.png)
+
+*Гана*
+
+![Флаг: Буркина-Фасо](flag-example-burkina-faso.png)
+
+*Буркина-Фасо*
+
+**Другие примеры из квиза**
 
 [Ангола](https://quiz.kotopedia.org/flags/6dba47759ac486336e502d6f95cdc899335217fbb2d89d4aa32779b743dc7d63.png) · [Буркина-Фасо](https://quiz.kotopedia.org/flags/0a62181b0b906bf5625728098095516c89fff4295cb9c68fb91fb0437e640459.png) · [Бурунди](https://quiz.kotopedia.org/flags/929148d2e1965bde0f4f886ea75e85f92c754cff95c90dcfda3062396ac5a642.png) · [Бенин](https://quiz.kotopedia.org/flags/f0e14d86c318029086624a2f73716dabe80dd3f5b0294137a18e5456923f817a.png) · [Ботсвана](https://quiz.kotopedia.org/flags/76237084b58bbc787138064efdc1c2bcc0d7726ae54e4bf3b7971109157b534e.png)
 
@@ -135,6 +155,16 @@
 
 **Флаги для сравнения**
 
+![Флаг: Канада](flag-example-canada.png)
+
+*Канада*
+
+![Флаг: Бразилия](flag-example-brazil.png)
+
+*Бразилия*
+
+**Другие примеры из квиза**
+
 [Канада](https://quiz.kotopedia.org/flags/85490776a6998e472e5928719f44ab6e352f5ead15508b6995c931b17053b95a.png) · [Бразилия](https://quiz.kotopedia.org/flags/76f921bcec127a82ac23e7d46eabbe4780c32cbd5447574f984b7e2115ef9750.png) · [Антигуа и Барбуда](https://quiz.kotopedia.org/flags/316ed72eb4bf4a158ea9e15def861bc437c78bee1376c6369e12e439fe599f4f.png) · [Аргентина](https://quiz.kotopedia.org/flags/87eacda2733a09ea105b232fd6f7e60d7d9b86986b96e5bc014aaa9224e2b25c.png) · [Барбадос](https://quiz.kotopedia.org/flags/c447887288e0caa1281ee0bfa09fe356c8fc33b3cd6f05b7b4267a94add68d45.png)
 
 Прикройте названия стран. Восстановите страну сначала по геометрии, затем по цвету и в последнюю очередь по эмблеме. Для обратной проверки опишите флаг вслух по названию страны.
@@ -182,6 +212,16 @@
 **Сначала выделите поле и композицию.** Красный диск на белом у Японии устроен иначе, чем белые полумесяц и звезда на красном у Турции. На флагах Австралии и Новой Зеландии есть британский флаг в верхнем углу. Новозеландский вариант отличают четыре красные звезды с белой каймой. На австралийском варианте есть большая звезда под верхним углом и пять белых звёзд справа. На флаге Непала полезно заметить сам контур до поиска символов. [Министерство культуры Новой Зеландии о флаге](https://www.mch.govt.nz/our-work/flags-anthems-and-emblems/new-zealand-flag) · [Описание флага Австралии](https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/australian-national-flag)
 
 **Флаги для сравнения**
+
+![Флаг: Австралия](flag-example-australia.png)
+
+*Австралия*
+
+![Флаг: Новая Зеландия](flag-example-new-zealand.png)
+
+*Новая Зеландия*
+
+**Другие примеры из квиза**
 
 [Япония](https://quiz.kotopedia.org/flags/d70de87c9b178bf7a4ce09478eb8375df20bafa16d50e34b837f471f2daff8e6.png) · [Турция](https://quiz.kotopedia.org/flags/e50ad4feb4f7d0f03348415bec20ccf61049d3d08968ae175d1c7cb5d98f3a3a.png) · [Израиль](https://quiz.kotopedia.org/flags/7eceedb3e274ed48f38686c24ed5b95e5c42f9b5f99800324a2b9be962c6cbf9.png) · [Объединенные Арабские Эмираты](https://quiz.kotopedia.org/flags/e994b473d43d9ff3a0f57ff5aee33e1f6f14a8cff9744afb1d01a41f4ac482fb.png) · [Афганистан](https://quiz.kotopedia.org/flags/b9cad74265690900d0eae7743a3f836e7fa8200604a46a125505de3dcc1a6d9a.png)
 

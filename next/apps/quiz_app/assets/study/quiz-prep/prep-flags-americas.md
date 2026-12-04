@@ -1,10 +1,20 @@
 # Флаги Америк
 
-![Иллюстрация к разделу флагов Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-flags-cover.webp)
+![Иллюстрация к разделу флагов Quiz Master](../../categories/geography-flags-cover.webp)
 
 **Ищите знак и его место.** Канадский кленовый лист находится в центре белой полосы, у Бразилии заметен жёлтый ромб, а у Антигуа и Барбуды — солнце над полосами. В карибской группе сравнивайте угол у древка, звёзды и треугольники. У Гаити и Лихтенштейна похожие цвета, поэтому на сравнении с Европой полезно вспомнить, где расположен символ.
 
 **Флаги для сравнения**
+
+![Флаг: Канада](flag-example-canada.png)
+
+*Канада*
+
+![Флаг: Бразилия](flag-example-brazil.png)
+
+*Бразилия*
+
+**Другие примеры из квиза**
 
 [Канада](https://quiz.kotopedia.org/flags/85490776a6998e472e5928719f44ab6e352f5ead15508b6995c931b17053b95a.png) · [Бразилия](https://quiz.kotopedia.org/flags/76f921bcec127a82ac23e7d46eabbe4780c32cbd5447574f984b7e2115ef9750.png) · [Антигуа и Барбуда](https://quiz.kotopedia.org/flags/316ed72eb4bf4a158ea9e15def861bc437c78bee1376c6369e12e439fe599f4f.png) · [Аргентина](https://quiz.kotopedia.org/flags/87eacda2733a09ea105b232fd6f7e60d7d9b86986b96e5bc014aaa9224e2b25c.png) · [Барбадос](https://quiz.kotopedia.org/flags/c447887288e0caa1281ee0bfa09fe356c8fc33b3cd6f05b7b4267a94add68d45.png)
 

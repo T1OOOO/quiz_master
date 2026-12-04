@@ -1,6 +1,6 @@
 # Кино и режиссёры: 40 фильмов от классики до XXI века
 
-![Иллюстрация к разделу кино Quiz Master](../../../next/apps/quiz_app/assets/categories/cinema.jpg)
+![Иллюстрация к разделу кино Quiz Master](../../categories/cinema.jpg)
 
 Чтобы не путать постановщиков культовых лент, полезно держать в голове не сорок разрозненных пар, а четыре смысловые линии: школы советского кино, эволюцию американской режиссуры, семейные и соавторские пересечения и границу между литературной основой и конкретной экранной версией.
 
@@ -82,3 +82,8 @@
 - [Фильмография Рязанова](https://www.mosfilm.ru/cinema/persons/ryazanov-eldar-aleksandrovich/)
 - [«Служебный роман»](https://mosfilm.ru/cinema/films/sluzhebnyy-roman/)
 - [Каталог Американского института кино](https://catalog.afi.com/)
+- [Георгий Данелия и его фильмы, Мосфильм](https://www.mosfilm.ru/cinema/persons/daneliya-georgiy-nikolaevich/)
+- [Титры «Кин-дза-дза!»](https://www.mosfilm.ru/cinema/films/kin-dza-dza/)
+- [Архив Мосфильма о «Солярисе» Андрея Тарковского](https://www.mosfilm.ru/about/news/sozdanie-filma-solyaris-andreya-tarkovskogo-arkhivnye-materialy-chast-2/)
+- [Титры «Крёстного отца» в AFI](https://catalog.afi.com/Catalog/MovieDetails/54023)
+- [Титры «Криминального чтива» в AFI](https://catalog.afi.com/Catalog/moviedetails/55207)

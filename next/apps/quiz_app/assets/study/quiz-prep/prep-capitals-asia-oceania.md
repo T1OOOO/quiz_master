@@ -1,6 +1,6 @@
 # Столицы Азии и Океании
 
-![Иллюстрация к разделу столиц Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-capitals-cover.webp)
+![Иллюстрация к разделу столиц Quiz Master](../../categories/geography-capitals-cover.webp)
 
 **Проверяйте формулировку.** Куала-Лумпур — столица Малайзии, Путраджая — административный центр. У Науру нет официальной столицы. Правительственные учреждения находятся в округе Ярен. Формулировка про Кирибати указывает на профиль UNdata: он приводит Байрики в Южной Тараве. В индонезийском вопросе указан профиль UNdata, в котором столица — Джакарта. Конституционный суд разъяснял, что для юридического переноса столицы в Нусантару требуется президентский указ. [Разъяснение от октября 2026 года](https://en.mkri.id/news/details/2026-10-29/Court_Declares_IKN_Law_Petition_Inadmissible) [Профиль Кирибати в UNdata](https://data.un.org/legacy/en/iso/ki.html) · [Профиль Индонезии в UNdata](https://data.un.org/legacy/en/iso/id.html) · [Справка по Науру](https://data.un.org/legacy/en/iso/nr.html)
 

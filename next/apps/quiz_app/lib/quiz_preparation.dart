@@ -37,6 +37,62 @@ const _quizPreparations = {
     title: 'Литература: классика — авторы',
     cover: 'philology.jpg',
   ),
+  'prep-capitals-africa': (
+    title: 'Столицы Африки',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-capitals-americas': (
+    title: 'Столицы Америк',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-capitals-asia-oceania': (
+    title: 'Столицы Азии и Океании',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-capitals-europe': (
+    title: 'Столицы Европы',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-capitals-world': (
+    title: 'Столицы мира: 195 стран',
+    cover: 'geography-capitals-cover.webp',
+  ),
+  'prep-film-directors-1': (
+    title: 'Кино и режиссёры: 40 фильмов',
+    cover: 'cinema.jpg',
+  ),
+  'prep-flags-africa': (
+    title: 'Флаги Африки',
+    cover: 'geography-flags-cover.webp',
+  ),
+  'prep-flags-americas': (
+    title: 'Флаги Америк',
+    cover: 'geography-flags-cover.webp',
+  ),
+  'prep-flags-asia-oceania': (
+    title: 'Флаги Азии и Океании',
+    cover: 'geography-flags-cover.webp',
+  ),
+  'prep-flags-europe': (
+    title: 'Флаги Европы',
+    cover: 'geography-flags-cover.webp',
+  ),
+  'prep-flags-world': (
+    title: 'Флаги мира: 195 вопросов',
+    cover: 'geography-flags-cover.webp',
+  ),
+  'prep-folklore': (
+    title: 'Фольклор — герои и предания',
+    cover: 'mythology.jpg',
+  ),
+  'prep-norse-mythology': (
+    title: 'Скандинавия: боги и предания',
+    cover: 'mythology.jpg',
+  ),
+  'preparation-books-modern': (
+    title: 'Литература: послевоенная и современная — авторы',
+    cover: 'philology.jpg',
+  ),
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose

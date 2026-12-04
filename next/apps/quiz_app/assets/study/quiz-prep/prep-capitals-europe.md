@@ -1,6 +1,6 @@
 # Столицы Европы
 
-![Иллюстрация к разделу столиц Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-capitals-cover.webp)
+![Иллюстрация к разделу столиц Quiz Master](../../categories/geography-capitals-cover.webp)
 
 **Назовите роль города.** В Нидерландах столицей назван Амстердам, а правительство находится в Гааге. Берн в Швейцарии — федеральный город: здесь работают федеральные власти. Для небольших государств полезно проговорить обе части пары. Сан-Марино и Люксембург совпадают с названиями столиц, у Андорры готовая подсказка — Андорра-ла-Велья. [Профиль Нидерландов в ЕС](https://european-union.europa.eu/principles-countries-history/eu-countries/netherlands_en) · [Администрация Берна](https://www.bern.ch/en/politics-and-administration/)
 

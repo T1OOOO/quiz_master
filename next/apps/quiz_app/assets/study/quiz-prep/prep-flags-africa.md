@@ -1,10 +1,20 @@
 # Флаги Африки
 
-![Иллюстрация к разделу флагов Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-flags-cover.webp)
+![Иллюстрация к разделу флагов Quiz Master](../../categories/geography-flags-cover.webp)
 
 **Разведите похожие цвета по деталям.** У Ганы и Буркина-Фасо есть звезда, но у Ганы она чёрная на жёлтой полосе, а у Буркина-Фасо — жёлтая на границе двух полос. У Анголы отличительная деталь составная: часть шестерни, мачете и звезда. Смотрите на число полос и цвет звезды до того, как назовёте страну.
 
 **Флаги для сравнения**
+
+![Флаг: Гана](flag-example-ghana.png)
+
+*Гана*
+
+![Флаг: Буркина-Фасо](flag-example-burkina-faso.png)
+
+*Буркина-Фасо*
+
+**Другие примеры из квиза**
 
 [Ангола](https://quiz.kotopedia.org/flags/6dba47759ac486336e502d6f95cdc899335217fbb2d89d4aa32779b743dc7d63.png) · [Буркина-Фасо](https://quiz.kotopedia.org/flags/0a62181b0b906bf5625728098095516c89fff4295cb9c68fb91fb0437e640459.png) · [Бурунди](https://quiz.kotopedia.org/flags/929148d2e1965bde0f4f886ea75e85f92c754cff95c90dcfda3062396ac5a642.png) · [Бенин](https://quiz.kotopedia.org/flags/f0e14d86c318029086624a2f73716dabe80dd3f5b0294137a18e5456923f817a.png) · [Ботсвана](https://quiz.kotopedia.org/flags/76237084b58bbc787138064efdc1c2bcc0d7726ae54e4bf3b7971109157b534e.png)
 

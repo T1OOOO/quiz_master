@@ -1,6 +1,6 @@
 # Фольклор: герои, духи и книжные предания
 
-![Иллюстрация к разделу фольклора Quiz Master](../../../next/apps/quiz_app/assets/categories/mythology.jpg)
+![Иллюстрация к разделу фольклора Quiz Master](../../categories/mythology.jpg)
 
 ## Устная традиция, пересказы и книжные сборники
 
@@ -14,7 +14,7 @@
 
 ## Японские ёкай: облик, уязвимость и игровая иерархия
 
-Японские представления различают духов по узнаваемым чертам облика и правилам поведения. У горных существ **тэнгу** выделяют два типа: птицеподобного **карасу тэнгу** отличает сильный острый клюв, тогда как **ко но ха тэнгу** узнаётся по **огромному длинному носу на человеческом лице**. Водяной дух **каппа** в одном японском описании соединяет признаки разных животных: **черепашье тело, лягушачьи ноги и обезьянью голову**. Его сила держится на воде в углублении макушки, поэтому в известном японском рассказе вежливый каппа **кланяется в ответ**, проливает воду и теряет мощь.
+Японские представления различают духов по узнаваемым чертам облика и правилам поведения. У горных существ **тэнгу** выделяют два типа: птицеподобного **карасу тэнгу** отличает сильный острый клюв, тогда как **ко но ха тэнгу** узнаётся по **огромному длинному носу на человеческом лице**. В музейном очерке о японских нэцкэ водяной дух **каппа** соединяет признаки разных животных: **черепашье тело, лягушачьи ноги и обезьянью голову**. Его сила держится на воде в углублении макушки, поэтому в известном японском рассказе вежливый каппа **кланяется в ответ**, проливает воду и теряет силу. [Маска тэнгу в коллекции Метрополитен-музея](https://www.metmuseum.org/art/collection/search/23997) · [Очерк о нэцкэ](https://resources.metmuseum.org/resources/metpublications/pdf/Netsuke_The_Metropolitan_Museum_of_Art_Bulletin_v_38_no_2_Fall_1980.pdf) · [Американский музей естественной истории о каппе](https://www.amnh.org/explore/ology/ology-cards/284-kappa?view=modal)
 
 Круговая логика взаимодействия людей и оборотней закреплена в традиционной японской игре жестов **kitsune-ken**: **лисица** может околдовать **старосту**, староста командует охотником, а жест **ружья** побеждает жест **лисицы**.
 
@@ -55,7 +55,10 @@
 - [Библиотека Конгресса о «Тысяче и одной ночи»](https://blogs.loc.gov/international-collections/2017/10/a-thousand-and-one-nights-arabian-story-telling-in-world-literature/)
 - [Архив устных рассказов American Folklife Center](https://wwws.loc.gov/folklife/guide/storytelling.html)
 - [Ксилография о kitsune-ken в Метрополитен-музее](https://www.metmuseum.org/art/collection/search/57034)
-- [Оцифрованное издание «Тысячи и одной ночи»](https://www.loc.gov/resource/gdcmassbookdig.arabiannights00twee/?sp=203&st=text)
+- [Оцифрованное издание сказки об Аладдине](https://tile.loc.gov/storage-services/service/rbc/rbc0001/2003/2003juv28132/2003juv28132.pdf)
 - [Библиотека Конгресса о семи путешествиях Синдбада](https://blogs.loc.gov/international-collections/2017/08/the-seven-voyages-of-sindbad-the-sailor/)
 - [Ананси на выставке Библиотеки Конгресса](https://wwws.loc.gov/exhibits/world/earth.html)
 - [Бестиарий Royal MS 12 C XIX в Британской библиотеке](https://searcharchives.bl.uk/catalog/040-002106732)
+- [Средневековый бестиарий, исследование Метрополитен-музея](https://resources.metmuseum.org/resources/metpublications/pdf/A_Medieval_Bestiary_The_Metropolitan_Museum_of_Art_Bulletin_v_44_no_1_Summer_1986.pdf)
+- [Из какого предания выросли образы единорога](https://www.metmuseum.org/exhibitions/listings/2013/search-for-the-unicorn)
+- [Сказка о Кощее в записи Публичной библиотеки Нэшвилла](https://library.nashville.gov/podcasts/family-folktales/death-koschei-deathless)

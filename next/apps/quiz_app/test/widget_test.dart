@@ -688,6 +688,76 @@ void main() {
       'Как запомнить автора по книге',
       'Иллюстрация к разделу филологии Quiz Master',
     ),
+    (
+      'prep-capitals-africa',
+      'Разведите функции и старые ассоциации.',
+      'Иллюстрация к разделу столиц Quiz Master',
+    ),
+    (
+      'prep-capitals-americas',
+      'Проверьте роль и порядок слов.',
+      'Иллюстрация к разделу столиц Quiz Master',
+    ),
+    (
+      'prep-capitals-asia-oceania',
+      'Проверяйте формулировку.',
+      'Иллюстрация к разделу столиц Quiz Master',
+    ),
+    (
+      'prep-capitals-europe',
+      'Назовите роль города.',
+      'Иллюстрация к разделу столиц Quiz Master',
+    ),
+    (
+      'prep-capitals-world',
+      'Группируйте пары',
+      'Иллюстрация к разделу столиц Quiz Master',
+    ),
+    (
+      'prep-film-directors-1',
+      'Четыре почерка советской комедии и ловушка соавторства',
+      'Иллюстрация к разделу кино Quiz Master',
+    ),
+    (
+      'prep-flags-africa',
+      'Разведите похожие цвета по деталям.',
+      'Иллюстрация к разделу флагов Quiz Master',
+    ),
+    (
+      'prep-flags-americas',
+      'Ищите знак и его место.',
+      'Иллюстрация к разделу флагов Quiz Master',
+    ),
+    (
+      'prep-flags-asia-oceania',
+      'Сначала выделите поле и композицию.',
+      'Иллюстрация к разделу флагов Quiz Master',
+    ),
+    (
+      'prep-flags-europe',
+      'Начните с геометрии.',
+      'Иллюстрация к разделу флагов Quiz Master',
+    ),
+    (
+      'prep-flags-world',
+      'Разбирайте изображения',
+      'Иллюстрация к разделу флагов Quiz Master',
+    ),
+    (
+      'prep-folklore',
+      'Устная традиция, пересказы и книжные сборники',
+      'Иллюстрация к разделу фольклора Quiz Master',
+    ),
+    (
+      'prep-norse-mythology',
+      '«Младшая Эдда» и границы канона',
+      'Иллюстрация к разделу мифологии Quiz Master',
+    ),
+    (
+      'preparation-books-modern',
+      'Антиутопии, фантастика и мифотворчество',
+      'Иллюстрация к разделу литературы Quiz Master',
+    ),
   ]) {
     testWidgets(
       'quiz preparation for $quizId waits for Start and keeps round options',
@@ -730,6 +800,21 @@ void main() {
         );
         expect(find.byKey(const Key('study-image-fallback')), findsNothing);
         expect(adapter.selectedAttempt, isNull);
+        if (quizId == 'prep-capitals-world' || quizId == 'prep-flags-world') {
+          final scrollable = tester.state<ScrollableState>(
+            find.descendant(
+              of: find.byKey(const Key('quiz-prep-article')),
+              matching: find.byType(Scrollable),
+            ),
+          );
+          expect(scrollable.position.maxScrollExtent, greaterThan(10000));
+          scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+          await tester.pumpAndSettle();
+          expect(
+            find.text('Источники', findRichText: true).hitTestable(),
+            findsOneWidget,
+          );
+        }
         expect(start.hitTestable(), findsOneWidget);
         await tester.tap(start);
         await tester.pumpAndSettle();

@@ -1,10 +1,20 @@
 # Флаги Азии и Океании
 
-![Иллюстрация к разделу флагов Quiz Master](../../../next/apps/quiz_app/assets/categories/geography-flags-cover.webp)
+![Иллюстрация к разделу флагов Quiz Master](../../categories/geography-flags-cover.webp)
 
 **Сначала выделите поле и композицию.** Красный диск на белом у Японии устроен иначе, чем белые полумесяц и звезда на красном у Турции. На флагах Австралии и Новой Зеландии есть британский флаг в верхнем углу. Новозеландский вариант отличают четыре красные звезды с белой каймой. На австралийском варианте есть большая звезда под верхним углом и пять белых звёзд справа. На флаге Непала полезно заметить сам контур до поиска символов. [Министерство культуры Новой Зеландии о флаге](https://www.mch.govt.nz/our-work/flags-anthems-and-emblems/new-zealand-flag) · [Описание флага Австралии](https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/australian-national-flag)
 
 **Флаги для сравнения**
+
+![Флаг: Австралия](flag-example-australia.png)
+
+*Австралия*
+
+![Флаг: Новая Зеландия](flag-example-new-zealand.png)
+
+*Новая Зеландия*
+
+**Другие примеры из квиза**
 
 [Япония](https://quiz.kotopedia.org/flags/d70de87c9b178bf7a4ce09478eb8375df20bafa16d50e34b837f471f2daff8e6.png) · [Турция](https://quiz.kotopedia.org/flags/e50ad4feb4f7d0f03348415bec20ccf61049d3d08968ae175d1c7cb5d98f3a3a.png) · [Израиль](https://quiz.kotopedia.org/flags/7eceedb3e274ed48f38686c24ed5b95e5c42f9b5f99800324a2b9be962c6cbf9.png) · [Объединенные Арабские Эмираты](https://quiz.kotopedia.org/flags/e994b473d43d9ff3a0f57ff5aee33e1f6f14a8cff9744afb1d01a41f4ac482fb.png) · [Афганистан](https://quiz.kotopedia.org/flags/b9cad74265690900d0eae7743a3f836e7fa8200604a46a125505de3dcc1a6d9a.png)
 
