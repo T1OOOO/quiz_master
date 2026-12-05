@@ -182,7 +182,7 @@ class _Connections extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              tr('Borders and waters', 'Границы и воды'),
+                              tr('Neighbours and waters', 'Соседи и водоёмы'),
                               style: const TextStyle(color: Colors.white),
                             ),
                           ],

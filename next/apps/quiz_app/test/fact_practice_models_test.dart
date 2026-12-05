@@ -291,16 +291,15 @@ void main() {
           question.options.where((option) => option.id == question.correctId),
           hasLength(1),
         );
+        final fact = question.fact;
+        final answerRu = fact.isBreedPhoto ? fact.nameRu : fact.valueRu;
+        final answerEn = fact.isBreedPhoto ? fact.nameEn : fact.valueEn;
         expect(
-          question.options.where(
-            (option) => option.textRu == question.fact.valueRu,
-          ),
+          question.options.where((option) => option.textRu == answerRu),
           hasLength(1),
         );
         expect(
-          question.options.where(
-            (option) => option.textEn == question.fact.valueEn,
-          ),
+          question.options.where((option) => option.textEn == answerEn),
           hasLength(1),
         );
         expect(

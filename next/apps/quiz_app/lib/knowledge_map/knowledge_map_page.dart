@@ -6155,7 +6155,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               ),
                               icon: const Icon(Icons.public, size: 16),
                               label: Text(
-                                tr('Borders and waters', 'Границы и воды'),
+                                tr('Neighbours and waters', 'Соседи и водоёмы'),
                               ),
                               onPressed: () async {
                                 final id = await showCountryConnections(

@@ -597,6 +597,14 @@ void main() {
         ),
       ),
     );
+    final globeButton = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, '3D'),
+    );
+    expect(globeButton.onPressed, isNull);
+    final disabledInk = globeButton.style?.foregroundColor?.resolve({
+      WidgetState.disabled,
+    });
+    expect(disabledInk?.computeLuminance(), lessThan(.25));
     final world = tester.getRect(find.text('Мир'));
     final size = tester.getSize(find.byKey(header));
     await tester.tap(find.text('История'));

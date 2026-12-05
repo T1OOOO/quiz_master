@@ -172,7 +172,7 @@ class AtlasHeader extends StatelessWidget {
                 onPressed: active ? null : change,
                 style: TextButton.styleFrom(
                   foregroundColor: ink,
-                  disabledForegroundColor: active ? accent : null,
+                  disabledForegroundColor: active ? accent : ink,
                   textStyle: const TextStyle(fontWeight: FontWeight.w700),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(7),
