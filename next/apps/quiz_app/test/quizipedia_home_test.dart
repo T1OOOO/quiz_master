@@ -169,6 +169,13 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Human atlas'), findsOneWidget);
     expect(find.byKey(const Key('human-atlas-context')), findsOneWidget);
     expect(find.byKey(const Key('body-scene')), findsOneWidget);
+    expect(find.byKey(const Key('body-fit')).hitTestable(), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const Key('body-fit'))).bottom,
+      lessThan(
+        tester.getRect(find.byKey(const Key('human-atlas-context'))).bottom,
+      ),
+    );
     expect(find.byKey(const Key('organ-directory-systems')), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();

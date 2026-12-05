@@ -1265,7 +1265,9 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
       Positioned(
         right: 8,
         top: 8,
-        child: Column(
+        child: Flex(
+          direction: widget.showActions ? Axis.vertical : Axis.horizontal,
+          spacing: 4,
           children: [
             IconButton.filledTonal(
               key: const Key('body-zoom-in'),
@@ -1274,7 +1276,6 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
               onPressed: () => _sceneKey.currentState?.zoomBy(1.5),
               icon: const Icon(Icons.add),
             ),
-            const SizedBox(height: 4),
             IconButton.filledTonal(
               key: const Key('body-zoom-out'),
               tooltip: _t('Zoom out', 'Уменьшить'),
@@ -1282,7 +1283,6 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
               onPressed: () => _sceneKey.currentState?.zoomBy(1 / 1.5),
               icon: const Icon(Icons.remove),
             ),
-            const SizedBox(height: 4),
             IconButton.filledTonal(
               key: const Key('body-fit'),
               tooltip: _t('Whole body', 'Всё тело'),
@@ -1296,7 +1296,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
           ],
         ),
       ),
-      if (_selectedId == null)
+      if (_selectedId == null && widget.showActions)
         Positioned(
           left: 12,
           right: 68,
