@@ -333,7 +333,9 @@ void main() {
     final viewer = tester.widget<InteractiveViewer>(scene);
     final before = viewer.transformationController!.value.storage[0];
     expect(viewer.scaleEnabled, isTrue);
-    await tester.tap(find.byTooltip('Zoom in'));
+    final zoomIn = find.byTooltip('Zoom in');
+    await tester.ensureVisible(zoomIn);
+    await tester.tap(zoomIn);
     await tester.pumpAndSettle();
     expect(
       tester

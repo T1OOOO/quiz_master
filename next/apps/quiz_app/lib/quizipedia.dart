@@ -27,11 +27,9 @@ import 'atlas_search.dart';
 import 'brand_atlas.dart';
 import 'food_atlas.dart';
 import 'belief_atlas.dart';
-import 'organ_atlas.dart';
-import 'organ_atlas_3d.dart' show supportsAnatomy3D;
+import 'human_atlas.dart';
 import 'music_learning.dart';
 import 'animal_atlas.dart';
-import 'body_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
 import 'knowledge_map/android_install.dart';
@@ -696,154 +694,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     );
   }
 
-  void _openAnatomy() {
-    final title = _t(context, 'Human atlas', 'Атлас человека');
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => Scaffold(
-          appBar: AppBar(title: Text(title)),
-          body: SafeArea(
-            child: ListView(
-              padding: EdgeInsets.symmetric(
-                horizontal: math.max(
-                  16.0,
-                  (MediaQuery.sizeOf(context).width - 880) / 2,
-                ),
-                vertical: 12,
-              ),
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (supportsAnatomy3D)
-                      FilledButton.icon(
-                        onPressed: () => _openHumanAtlas(startIn3D: true),
-                        icon: const Icon(Icons.view_in_ar_outlined),
-                        label: Text(
-                          _t(context, 'Open 3D model', 'Открыть 3D-модель'),
-                        ),
-                      ),
-                    OutlinedButton.icon(
-                      onPressed: () => _openHumanAtlas(),
-                      icon: const Icon(Icons.format_list_bulleted),
-                      label: Text(
-                        _t(context, 'All structures', 'Все структуры'),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                _topicSection(
-                  context,
-                  _t(context, 'Anatomy topics', 'Разделы анатомии'),
-                  _anatomyTopics(context),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openHumanAtlas({bool startIn3D = false}) => Navigator.of(context).push(
+  void _openAnatomy() => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) =>
-          OrganAtlasPage(bundle: widget.bundle, startIn3D: startIn3D),
+          HumanAtlasPage(bundle: widget.bundle, startInPractice: _challenge),
     ),
   );
-
-  List<Widget> _anatomyTopics(BuildContext context) => [
-    for (final anatomyCard in [
-      (
-        OrganAtlasScope.organs,
-        Icons.accessibility_new,
-        'Human organs and glands',
-        'Органы и железы',
-      ),
-      (
-        OrganAtlasScope.bones,
-        Icons.accessibility,
-        'Bones and skeleton',
-        'Кости и скелет',
-      ),
-      (OrganAtlasScope.brain, Icons.psychology, 'Brain', 'Головной мозг'),
-      (
-        OrganAtlasScope.systems,
-        Icons.hub_outlined,
-        'Body systems',
-        'Системы организма',
-      ),
-    ])
-      _themeCard(
-        icon: anatomyCard.$2,
-        image: switch (anatomyCard.$1) {
-          OrganAtlasScope.bones =>
-            'assets/quizipedia/preview-skeleton-display.png',
-          OrganAtlasScope.brain =>
-            'assets/quizipedia/preview-brain-display.png',
-          _ => 'assets/quizipedia/preview-anatomy-orientation.webp',
-        },
-        imageFit: switch (anatomyCard.$1) {
-          OrganAtlasScope.bones || OrganAtlasScope.brain => BoxFit.contain,
-          _ => null,
-        },
-        practiceScope: anatomyCard.$1.name,
-        practiceOnTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => OrganAtlasPage(
-              bundle: widget.bundle,
-              training: true,
-              initialScope: anatomyCard.$1,
-            ),
-          ),
-        ),
-        title: _t(context, anatomyCard.$3, anatomyCard.$4),
-        subtitle: _t(context, 'Explore and practise', 'Изучение и тренировка'),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) {
-              final layers = switch (anatomyCard.$1) {
-                OrganAtlasScope.organs => const {
-                  BodyLayer.organs,
-                  BodyLayer.endocrine,
-                },
-                OrganAtlasScope.bones => const {BodyLayer.skeleton},
-                _ => null,
-              };
-              return _challenge || layers == null
-                  ? OrganAtlasPage(
-                      bundle: widget.bundle,
-                      training: _challenge,
-                      initialScope: anatomyCard.$1,
-                    )
-                  : BodyAtlasPage(bundle: widget.bundle, initialLayers: layers);
-            },
-          ),
-        ),
-      ),
-    _themeCard(
-      icon: Icons.route,
-      title: _t(context, 'Arteries and veins', 'Артерии и вены'),
-      subtitle: _t(
-        context,
-        'Body map and major vessels',
-        'Карта тела и основные сосуды',
-      ),
-      practiceScope: 'vascular',
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => _challenge
-              ? FactPracticePage(scope: 'vascular', bundle: widget.bundle)
-              : BodyAtlasPage(
-                  bundle: widget.bundle,
-                  initialLayers: const {BodyLayer.vascular},
-                ),
-        ),
-      ),
-    ),
-  ];
 
   void _openAtlasDirectory() {
     final topics = _homeTopics(context);

@@ -35,11 +35,22 @@ class StudyFact {
   final String id, scope, entityId, nameRu, nameEn, fieldPath;
   final String fieldRu, fieldEn, valueRu, valueEn;
   final List<FactSource> sources;
+
+  bool get isBreedPhoto =>
+      scope == 'animals' && fieldPath.startsWith('breed.photo.');
 }
 
 String factQuestionPrompt(StudyFact fact, {required bool russian}) {
   final name = russian ? fact.nameRu : fact.nameEn;
   final field = russian ? fact.fieldRu : fact.fieldEn;
+  if (fact.isBreedPhoto) {
+    return russian ? 'Какая порода на фото?' : 'Which breed is in the photo?';
+  }
+  if (fact.scope == 'animals') {
+    return russian
+        ? 'Чем примечателен вид «$name»?'
+        : 'Which trait is characteristic of “$name”?';
+  }
   if (fact.fieldPath.startsWith('former_names.') &&
       (fact.fieldPath.endsWith('.from_year') ||
           fact.fieldPath.endsWith('.to_year'))) {
@@ -232,15 +243,16 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
   for (final animal in _rows(
     assets['assets/quizipedia/animals.json']?['animals'],
   )) {
+    final breed = _text(animal, 'kind_ru') == 'Порода';
     _add(
       out,
       'animals',
       _text(animal, 'id'),
       _text(animal, 'name_ru'),
       _text(animal, 'wiki_title'),
-      'facts.0',
-      'Факт',
-      'Fact',
+      breed ? animalBreedPhotoPath(_text(animal, 'group_ru')) : 'animal.trait',
+      breed ? 'Порода по фото' : 'Характерная особенность',
+      breed ? 'Identify the breed' : 'Characteristic trait',
       _text(animal, 'fact_ru'),
       _text(animal, 'fact_ru'),
       _urlSource(_text(animal, 'source_url'), 'Источник', 'Source'),
@@ -1438,6 +1450,12 @@ List<FactQuestion> buildFactQuestions(
     forbiddenRuByEntity.putIfAbsent(key, () => {}).add(_normRu(item));
     forbiddenEnByEntity.putIfAbsent(key, () => {}).add(_normEn(item));
   }
+  FactChoice choiceFor(StudyFact item) => FactChoice(
+    id: item.id,
+    textRu: item.isBreedPhoto ? item.nameRu : item.valueRu,
+    textEn: item.isBreedPhoto ? item.nameEn : item.valueEn,
+    reference: item,
+  );
   final result = <FactQuestion>[];
   for (final fact in all) {
     final key = '${fact.scope}\u0000${fact.entityId}';
@@ -1450,22 +1468,8 @@ List<FactQuestion> buildFactQuestions(
       seed,
     );
     final options = <FactChoice>[
-      FactChoice(
-        id: fact.id,
-        textRu: fact.valueRu,
-        textEn: fact.valueEn,
-        reference: fact,
-      ),
-      ...candidates
-          .take(5)
-          .map(
-            (item) => FactChoice(
-              id: item.id,
-              textRu: item.valueRu,
-              textEn: item.valueEn,
-              reference: item,
-            ),
-          ),
+      choiceFor(fact),
+      ...candidates.take(5).map(choiceFor),
     ]..shuffle(Random(seed ^ _hash(fact.id)));
     if (options.length < 2) {
       throw StateError('No fair alternative for ${fact.id}');
@@ -1598,6 +1602,7 @@ String _tupleText(List<dynamic> value, int index) =>
     ? value[index] as String
     : '';
 String _family(String path) {
+  if (path.startsWith('breed.photo.')) return path;
   if (path == 'historical_project') return 'former_names.name';
   final parts = path.split('.');
   final stable = parts
@@ -1622,7 +1627,11 @@ String _family(String path) {
   return stable.last;
 }
 
+String animalBreedPhotoPath(String groupRu) =>
+    groupRu == 'Кошки' ? 'breed.photo.cat' : 'breed.photo.dog';
+
 String _valueKind(StudyFact fact) {
+  if (fact.isBreedPhoto) return 'breed.photo';
   final family = _family(fact.fieldPath);
   if (family == 'former_names.name') return 'historical_name';
   final leaf = family.split('.').last;

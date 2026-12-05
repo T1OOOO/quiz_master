@@ -35,10 +35,11 @@ class AtlasMedia extends StatelessWidget {
     this.thumbnailSize = 52,
     this.preferFullAsset = false,
     this.hideWhenMissing = false,
+    this.imageOnly = false,
   });
   final String scope, entityId;
   final String? fieldPath;
-  final bool compact, preferFullAsset, hideWhenMissing;
+  final bool compact, preferFullAsset, hideWhenMissing, imageOnly;
   final double thumbnailSize;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
@@ -150,7 +151,7 @@ class AtlasMedia extends StatelessWidget {
               child: Padding(padding: const EdgeInsets.all(4), child: image),
             )
           : image;
-      if (compact) {
+      if (compact || imageOnly) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: displayImage,

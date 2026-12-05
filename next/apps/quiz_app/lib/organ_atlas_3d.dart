@@ -13,38 +13,39 @@ class OrganAtlas3D extends StatelessWidget {
     required this.onDetails,
     required this.onDiagrams,
     this.practice,
+    this.embedded = false,
   });
 
   final OrganAtlas atlas;
   final ValueChanged<OrganStructure> onDetails;
   final VoidCallback onDiagrams;
   final AnatomyPractice? practice;
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
     final language = Localizations.localeOf(context).languageCode;
     final ru = language == 'ru';
+    final model = AnatomyModelView(
+      key: ValueKey(language),
+      language: ru ? 'ru' : 'en',
+      practice: practice,
+      onStructure: (id) {
+        for (final organ in atlas.organs) {
+          if (organ.id == id) {
+            onDetails(organ);
+            return;
+          }
+        }
+      },
+    );
+    if (embedded) return model;
     return Scaffold(
       appBar: AppBar(
         title: Text(ru ? 'Атлас человека' : 'Human atlas'),
         actions: [TextButton(onPressed: onDiagrams, child: const Text('2D'))],
       ),
-      body: SafeArea(
-        top: false,
-        child: AnatomyModelView(
-          key: ValueKey(language),
-          language: ru ? 'ru' : 'en',
-          practice: practice,
-          onStructure: (id) {
-            for (final organ in atlas.organs) {
-              if (organ.id == id) {
-                onDetails(organ);
-                return;
-              }
-            }
-          },
-        ),
-      ),
+      body: SafeArea(top: false, child: model),
     );
   }
 }

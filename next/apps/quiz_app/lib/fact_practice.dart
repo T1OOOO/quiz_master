@@ -414,9 +414,19 @@ class _FactPracticePageState extends State<FactPracticePage> {
     }
     final q = _round![_index];
     final f = q.fact;
+    final animal = f.scope == 'animals';
+    final horizontalPadding = animal
+        ? max(16.0, (MediaQuery.sizeOf(context).width - 688) / 2)
+        : 16.0;
+    final answer = q.options.firstWhere((choice) => choice.id == q.correctId);
     return ListView(
       controller: _scroll,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
+      padding: EdgeInsets.fromLTRB(
+        horizontalPadding,
+        16,
+        horizontalPadding,
+        80,
+      ),
       children: [
         Text(
           _t(
@@ -429,6 +439,16 @@ class _FactPracticePageState extends State<FactPracticePage> {
           factQuestionPrompt(f, russian: _ru),
           style: Theme.of(context).textTheme.titleLarge,
         ),
+        if (animal && !_checked) ...[
+          const SizedBox(height: 12),
+          AtlasMedia(
+            scope: f.scope,
+            entityId: _factMediaEntityId(f),
+            fieldPath: f.fieldPath,
+            hideWhenMissing: !f.isBreedPhoto,
+            imageOnly: true,
+          ),
+        ],
         const SizedBox(height: 16),
         if (_checked) ...[
           Card(
@@ -446,8 +466,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
                   const SizedBox(height: 8),
                   Text(
                     _t(
-                      'Правильный ответ: ${f.valueRu}',
-                      'Correct answer: ${f.valueEn}',
+                      'Правильный ответ: ${answer.textRu}',
+                      'Correct answer: ${answer.textEn}',
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -463,9 +483,12 @@ class _FactPracticePageState extends State<FactPracticePage> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   Text(
-                    _ru
-                        ? '${f.nameRu} · ${f.fieldRu}: ${f.valueRu}'
-                        : '${f.nameEn} · ${f.fieldEn}: ${f.valueEn}',
+                    f.isBreedPhoto
+                        ? (_ru ? f.valueRu : f.valueEn)
+                        : _t(
+                            '${f.nameRu} · ${f.fieldRu}: ${f.valueRu}',
+                            '${f.nameEn} · ${f.fieldEn}: ${f.valueEn}',
+                          ),
                   ),
                   for (final contextFact in q.contextFacts)
                     Padding(
@@ -491,9 +514,14 @@ class _FactPracticePageState extends State<FactPracticePage> {
                             contentPadding: EdgeInsets.zero,
                             title: Text(_ru ? option.textRu : option.textEn),
                             subtitle: Text(
-                              _ru
-                                  ? '${reference.nameRu} · ${reference.fieldRu}'
-                                  : '${reference.nameEn} · ${reference.fieldEn}',
+                              f.isBreedPhoto
+                                  ? (_ru
+                                        ? reference.valueRu
+                                        : reference.valueEn)
+                                  : _t(
+                                      '${reference.nameRu} · ${reference.fieldRu}',
+                                      '${reference.nameEn} · ${reference.fieldEn}',
+                                    ),
                             ),
                             trailing: reference.sources.isEmpty
                                 ? null

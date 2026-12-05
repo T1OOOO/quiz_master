@@ -999,8 +999,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'country-neighbors',
         const LineLayerProperties(
-          lineColor: '#765638',
-          lineOpacity: 0.95,
+          lineColor: '#537568',
+          lineOpacity: 0.8,
           lineWidth: [
             'interpolate',
             ['linear'],
@@ -1022,7 +1022,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         _selectedFillLayer,
         const FillLayerProperties(
           fillColor: '#9574a5',
-          fillOpacity: 0.28,
+          fillOpacity: 0.18,
           fillAntialias: false,
         ),
         belowLayerId: 'borders',
@@ -1032,8 +1032,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'countries',
         'selected',
         const LineLayerProperties(
-          lineColor: '#a56b0e',
-          lineWidth: 2,
+          lineColor: '#a8792a',
+          lineOpacity: 0.86,
+          lineWidth: 1.7,
           lineJoin: 'round',
           lineCap: 'round',
         ),
@@ -2569,6 +2570,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       placesOpen = false;
       if (id == null) countryDetailsOpen = false;
       if (id != null) {
+        countryDetailsOpen =
+            countryDetailsOpen || MediaQuery.sizeOf(context).width >= 1000;
         visibleOpen = false;
         browserOpen = false;
       }
@@ -6141,12 +6144,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             countryPanel: true,
                             viewport: viewport,
                             title: ru ? selected.nameRu : selected.nameEn,
-                            headerAction: TextButton.icon(
+                            headerAction: FilledButton.tonalIcon(
                               key: const ValueKey('country-connections'),
-                              style: TextButton.styleFrom(
+                              style: FilledButton.styleFrom(
                                 visualDensity: VisualDensity.compact,
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
+                                  horizontal: 8,
                                 ),
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
@@ -6311,18 +6314,27 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                         dish is Map &&
                                         dish['country_en'] == selected.nameEn,
                                   ))
-                                ExpansionTile(
-                                  title: Text(
-                                    tr(
-                                      'Places and culture',
-                                      'Места и культура',
-                                    ),
-                                  ),
-                                  leading: const Icon(Icons.explore_outlined),
-                                  tilePadding: EdgeInsets.zero,
-                                  expandedCrossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.explore_outlined),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Text(
+                                            tr(
+                                              'Places and culture',
+                                              'Места и культура',
+                                            ),
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
                                     if (state!.landmarks.any(
                                       (item) => item.countryId == selected.id,
                                     ))

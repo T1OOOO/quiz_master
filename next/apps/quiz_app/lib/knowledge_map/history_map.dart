@@ -654,14 +654,19 @@ class _HistoryMapState extends State<HistoryMap> {
           Positioned(
             left: 12,
             bottom: 12,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (onSearch != null)
-                  Material(
-                    color: const Color(0xfffcf7ed),
-                    borderRadius: BorderRadius.circular(20),
-                    child: PopupMenuButton<String>(
+            child: Material(
+              key: const ValueKey('history-bottom-tools'),
+              color: const Color(0xfff8fbf6),
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: const BorderSide(color: Color(0xffdfd1bd)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (onSearch != null)
+                    PopupMenuButton<String>(
                       tooltip: t('Меню карты', 'Map menu'),
                       color: const Color(0xfffcf7ed),
                       icon: const Icon(
@@ -714,21 +719,23 @@ class _HistoryMapState extends State<HistoryMap> {
                           ),
                       ],
                     ),
+                  IconButton(
+                    tooltip: t('Об источнике', 'About the data'),
+                    onPressed: about,
+                    color: const Color(0xff634a34),
+                    icon: const Icon(Icons.info_outline, size: 21),
                   ),
-                IconButton.filledTonal(
-                  tooltip: t('Об источнике', 'About the data'),
-                  onPressed: about,
-                  icon: const Icon(Icons.info_outline, size: 20),
-                ),
-                if (box.maxWidth >= 216 && box.maxHeight >= 148)
-                  IconButton.filledTonal(
-                    tooltip: t('Слои карты', 'Map layers'),
-                    onPressed: () => setState(() => layersOpen = !layersOpen),
-                    icon: Icon(
-                      layersOpen ? Icons.layers : Icons.layers_outlined,
+                  if (box.maxWidth >= 216 && box.maxHeight >= 148)
+                    IconButton(
+                      tooltip: t('Слои карты', 'Map layers'),
+                      onPressed: () => setState(() => layersOpen = !layersOpen),
+                      color: const Color(0xff634a34),
+                      icon: Icon(
+                        layersOpen ? Icons.layers : Icons.layers_outlined,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         if (loaded && layersOpen && box.maxWidth >= 216 && box.maxHeight >= 148)

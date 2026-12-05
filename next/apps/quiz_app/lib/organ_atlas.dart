@@ -38,11 +38,14 @@ class OrganAtlasPage extends StatefulWidget {
     this.startIn3D = false,
     this.practice3D,
     this.initialScope = OrganAtlasScope.all,
+    this.embedded = false,
+    this.onStructureSelected,
   });
   final AssetBundle? bundle;
-  final bool training, startIn3D;
+  final bool training, startIn3D, embedded;
   final AnatomyPractice? practice3D;
   final OrganAtlasScope initialScope;
+  final ValueChanged<String>? onStructureSelected;
   @override
   State<OrganAtlasPage> createState() => _OrganAtlasPageState();
 }
@@ -106,6 +109,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
 
   void _select(OrganStructure value) {
     setState(() => _selected = value);
+    widget.onStructureSelected?.call(value.id);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -330,24 +334,14 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           onDetails: _select,
           onDiagrams: () => setState(() => _show3D = false),
           practice: widget.practice3D,
+          embedded: widget.embedded,
         );
       }
       return _browse(atlas);
     },
   );
-  Widget _shell(Widget child, {Widget? action}) => Scaffold(
-    appBar: AppBar(
-      leading: _training
-          ? BackButton(onPressed: () => setState(() => _training = false))
-          : null,
-      title: Text(
-        _training
-            ? _t('Anatomy practice', 'Тренировка по анатомии')
-            : _scopeTitle(),
-      ),
-    ),
-    body: SafeArea(child: child),
-    bottomNavigationBar: action == null
+  Widget _shell(Widget child, {Widget? action}) {
+    final footer = action == null
         ? null
         : SafeArea(
             top: false,
@@ -359,8 +353,40 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                 child: SizedBox(width: double.infinity, child: action),
               ),
             ),
-          ),
-  );
+          );
+    if (widget.embedded) {
+      return Column(
+        children: [
+          if (_training)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _training = false),
+                icon: const Icon(Icons.arrow_back),
+                label: Text(_t('Back to atlas', 'Вернуться в атлас')),
+              ),
+            ),
+          Expanded(child: child),
+          ?footer,
+        ],
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(
+        leading: _training
+            ? BackButton(onPressed: () => setState(() => _training = false))
+            : null,
+        title: Text(
+          _training
+              ? _t('Anatomy practice', 'Тренировка по анатомии')
+              : _scopeTitle(),
+        ),
+      ),
+      body: SafeArea(child: child),
+      bottomNavigationBar: footer,
+    );
+  }
+
   Widget _browse(OrganAtlas atlas) {
     final shown = _visible(atlas);
     final regions = shown.map((item) => item.region).toSet().toList()..sort();
@@ -383,6 +409,235 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           onTap: () => _select(item),
         ),
     ];
+    final content = MapScrollView(
+      key: const Key('organ-scroll'),
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (!widget.embedded &&
+                  widget.initialScope == OrganAtlasScope.all)
+                for (final (scope, en, ru) in [
+                  (OrganAtlasScope.bones, 'Bones', 'Кости'),
+                  (OrganAtlasScope.brain, 'Brain', 'Мозг'),
+                  (OrganAtlasScope.systems, 'Body systems', 'Системы'),
+                ])
+                  ActionChip(
+                    label: Text(_t(en, ru)),
+                    onPressed: () => _openScope(scope),
+                  ),
+              Tooltip(
+                message: _t('Anatomy questions', switch (widget.initialScope) {
+                  OrganAtlasScope.bones => 'Вопросы о костях',
+                  OrganAtlasScope.brain => 'Вопросы о мозге',
+                  OrganAtlasScope.systems => 'Вопросы о системах организма',
+                  _ => 'Вопросы об органах',
+                }),
+                child: FilledButton.tonalIcon(
+                  onPressed: () => _start(atlas, shown),
+                  icon: const Icon(Icons.quiz_outlined, size: 19),
+                  label: Text(_t('Practice', 'Тренировка')),
+                ),
+              ),
+              if (widget.embedded)
+                FactPracticeAction(
+                  scope: 'organs',
+                  bundle: widget.bundle,
+                  entityIds: shown.map((item) => item.id).toSet(),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (!widget.embedded &&
+              (widget.initialScope == OrganAtlasScope.all ||
+                  widget.initialScope == OrganAtlasScope.organs)) ...[
+            Wrap(
+              key: const Key('organ-view-selector'),
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                ChoiceChip(
+                  key: const Key('organ-view-anterior'),
+                  label: Text(_t('Organs', 'Органы')),
+                  selected: !_endocrineView,
+                  onSelected: (_) => setState(() => _endocrineView = false),
+                ),
+                ChoiceChip(
+                  key: const Key('organ-view-endocrine'),
+                  label: Text(_t('Endocrine glands', 'Эндокринные железы')),
+                  selected: _endocrineView,
+                  onSelected: (_) => setState(() => _endocrineView = true),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (_endocrineView)
+              _endocrineScene(atlas)
+            else ...[
+              _BodyMap(
+                controller: _camera,
+                organs: shown
+                    .where(
+                      (item) =>
+                          item.kind != 'bone' &&
+                          item.kind != 'bone_group' &&
+                          item.kind != 'brain_region',
+                    )
+                    .toList(),
+                selected: _selected,
+                name: _name,
+                onSelected: _select,
+              ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: _t('Zoom in', 'Увеличить'),
+                    icon: const Icon(Icons.add),
+                    onPressed: () => _zoom(1.25),
+                  ),
+                  IconButton(
+                    tooltip: _t('Zoom out', 'Уменьшить'),
+                    icon: const Icon(Icons.remove),
+                    onPressed: () => _zoom(.8),
+                  ),
+                  TextButton.icon(
+                    onPressed: _reset,
+                    icon: const Icon(Icons.center_focus_strong),
+                    label: Text(_t('Fit', 'Вся схема')),
+                  ),
+                ],
+              ),
+            ],
+          ],
+          if (widget.initialScope == OrganAtlasScope.bones) _boneScene(),
+          if (widget.initialScope == OrganAtlasScope.brain) ...[
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                ChoiceChip(
+                  label: Text(_t('Diagram', 'Схема')),
+                  selected: _showBrainDiagram,
+                  onSelected: (_) => setState(() => _showBrainDiagram = true),
+                ),
+                ChoiceChip(
+                  label: Text(_t('Sections list', 'Список отделов')),
+                  selected: !_showBrainDiagram,
+                  onSelected: (_) => setState(() => _showBrainDiagram = false),
+                ),
+              ],
+            ),
+            Visibility(
+              visible: _showBrainDiagram,
+              maintainState: true,
+              child: _brainScene(),
+            ),
+          ],
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('organ-search'),
+            controller: _search,
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              labelText: _t('Search this catalogue', 'Поиск по этому каталогу'),
+            ),
+          ),
+          if (_sceneIds != null || _region.isNotEmpty)
+            TextButton.icon(
+              key: const Key('anatomy-show-all'),
+              onPressed: () => setState(() {
+                _sceneIds = null;
+                _region = '';
+              }),
+              icon: const Icon(Icons.clear),
+              label: Text(_t('Show all', 'Показать всё')),
+            ),
+          ExpansionTile(
+            key: const Key('organ-filters'),
+            title: Text(_t('Filters', 'Фильтры')),
+            children: [
+              _Filters(
+                label: _t('Region', 'Область'),
+                values: regions,
+                selected: _region,
+                onChanged: (v) => setState(() => _region = v),
+              ),
+              _Filters(
+                label: _t('System', 'Система'),
+                values: systems,
+                selected: _system,
+                onChanged: (v) => setState(() => _system = v),
+              ),
+              _Filters(
+                label: _t('Type', 'Тип'),
+                values: kinds,
+                selected: _kind,
+                onChanged: (v) => setState(() => _kind = v),
+              ),
+            ],
+          ),
+          if (shown.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(_t('No matching structures.', 'Ничего не найдено.')),
+            ),
+          if (searching ||
+              (widget.initialScope == OrganAtlasScope.brain &&
+                  !_showBrainDiagram))
+            ...rows
+          else
+            ExpansionTile(
+              key: widget.initialScope == OrganAtlasScope.all
+                  ? const Key('organ-directory')
+                  : Key('organ-directory-${widget.initialScope.name}'),
+              initiallyExpanded: widget.initialScope == OrganAtlasScope.systems,
+              title: Text(_scopeDirectoryTitle()),
+              subtitle: Text(_scopeDirectorySubtitle()),
+              trailing: Text('${shown.length}'),
+              children: widget.initialScope == OrganAtlasScope.systems
+                  ? _systemGroups(shown)
+                  : [
+                      if (widget.initialScope == OrganAtlasScope.all)
+                        ExpansionTile(
+                          key: const Key('organ-system-directory'),
+                          title: Text(
+                            _t(
+                              'Browse by body system',
+                              'По системам организма',
+                            ),
+                          ),
+                          children: _systemGroups(shown),
+                        ),
+                      ...rows,
+                    ],
+            ),
+          TextButton.icon(
+            icon: const Icon(Icons.info_outline),
+            label: Text(_t('About the diagram', 'О схеме и источниках')),
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text(_t('About this atlas', 'О схеме')),
+                content: Text(_v(atlas.coverageNoteEn, atlas.coverageNoteRu)),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(_t('Close', 'Закрыть')),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (widget.embedded) return content;
     return Scaffold(
       appBar: AppBar(
         title: Text(_scopeTitle()),
@@ -413,239 +668,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: MapScrollView(
-          key: const Key('organ-scroll'),
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (widget.initialScope == OrganAtlasScope.all)
-                    for (final (scope, en, ru) in [
-                      (OrganAtlasScope.bones, 'Bones', 'Кости'),
-                      (OrganAtlasScope.brain, 'Brain', 'Мозг'),
-                      (OrganAtlasScope.systems, 'Body systems', 'Системы'),
-                    ])
-                      ActionChip(
-                        label: Text(_t(en, ru)),
-                        onPressed: () => _openScope(scope),
-                      ),
-                  Tooltip(
-                    message: _t('Anatomy questions', switch (widget
-                        .initialScope) {
-                      OrganAtlasScope.bones => 'Вопросы о костях',
-                      OrganAtlasScope.brain => 'Вопросы о мозге',
-                      OrganAtlasScope.systems => 'Вопросы о системах организма',
-                      _ => 'Вопросы об органах',
-                    }),
-                    child: FilledButton.tonalIcon(
-                      onPressed: () => _start(atlas, shown),
-                      icon: const Icon(Icons.quiz_outlined, size: 19),
-                      label: Text(_t('Practice', 'Тренировка')),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              if (widget.initialScope == OrganAtlasScope.all ||
-                  widget.initialScope == OrganAtlasScope.organs) ...[
-                Wrap(
-                  key: const Key('organ-view-selector'),
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    ChoiceChip(
-                      key: const Key('organ-view-anterior'),
-                      label: Text(_t('Organs', 'Органы')),
-                      selected: !_endocrineView,
-                      onSelected: (_) => setState(() => _endocrineView = false),
-                    ),
-                    ChoiceChip(
-                      key: const Key('organ-view-endocrine'),
-                      label: Text(_t('Endocrine glands', 'Эндокринные железы')),
-                      selected: _endocrineView,
-                      onSelected: (_) => setState(() => _endocrineView = true),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                if (_endocrineView)
-                  _endocrineScene(atlas)
-                else ...[
-                  _BodyMap(
-                    controller: _camera,
-                    organs: shown
-                        .where(
-                          (item) =>
-                              item.kind != 'bone' &&
-                              item.kind != 'bone_group' &&
-                              item.kind != 'brain_region',
-                        )
-                        .toList(),
-                    selected: _selected,
-                    name: _name,
-                    onSelected: _select,
-                  ),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    children: [
-                      IconButton(
-                        tooltip: _t('Zoom in', 'Увеличить'),
-                        icon: const Icon(Icons.add),
-                        onPressed: () => _zoom(1.25),
-                      ),
-                      IconButton(
-                        tooltip: _t('Zoom out', 'Уменьшить'),
-                        icon: const Icon(Icons.remove),
-                        onPressed: () => _zoom(.8),
-                      ),
-                      TextButton.icon(
-                        onPressed: _reset,
-                        icon: const Icon(Icons.center_focus_strong),
-                        label: Text(_t('Fit', 'Вся схема')),
-                      ),
-                    ],
-                  ),
-                ],
-              ],
-              if (widget.initialScope == OrganAtlasScope.bones) _boneScene(),
-              if (widget.initialScope == OrganAtlasScope.brain) ...[
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    ChoiceChip(
-                      label: Text(_t('Diagram', 'Схема')),
-                      selected: _showBrainDiagram,
-                      onSelected: (_) =>
-                          setState(() => _showBrainDiagram = true),
-                    ),
-                    ChoiceChip(
-                      label: Text(_t('Sections list', 'Список отделов')),
-                      selected: !_showBrainDiagram,
-                      onSelected: (_) =>
-                          setState(() => _showBrainDiagram = false),
-                    ),
-                  ],
-                ),
-                Visibility(
-                  visible: _showBrainDiagram,
-                  maintainState: true,
-                  child: _brainScene(),
-                ),
-              ],
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('organ-search'),
-                controller: _search,
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  labelText: _t(
-                    'Search this catalogue',
-                    'Поиск по этому каталогу',
-                  ),
-                ),
-              ),
-              if (_sceneIds != null || _region.isNotEmpty)
-                TextButton.icon(
-                  key: const Key('anatomy-show-all'),
-                  onPressed: () => setState(() {
-                    _sceneIds = null;
-                    _region = '';
-                  }),
-                  icon: const Icon(Icons.clear),
-                  label: Text(_t('Show all', 'Показать всё')),
-                ),
-              ExpansionTile(
-                key: const Key('organ-filters'),
-                title: Text(_t('Filters', 'Фильтры')),
-                children: [
-                  _Filters(
-                    label: _t('Region', 'Область'),
-                    values: regions,
-                    selected: _region,
-                    onChanged: (v) => setState(() => _region = v),
-                  ),
-                  _Filters(
-                    label: _t('System', 'Система'),
-                    values: systems,
-                    selected: _system,
-                    onChanged: (v) => setState(() => _system = v),
-                  ),
-                  _Filters(
-                    label: _t('Type', 'Тип'),
-                    values: kinds,
-                    selected: _kind,
-                    onChanged: (v) => setState(() => _kind = v),
-                  ),
-                ],
-              ),
-              if (shown.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    _t('No matching structures.', 'Ничего не найдено.'),
-                  ),
-                ),
-              if (searching ||
-                  (widget.initialScope == OrganAtlasScope.brain &&
-                      !_showBrainDiagram))
-                ...rows
-              else
-                ExpansionTile(
-                  key: widget.initialScope == OrganAtlasScope.all
-                      ? const Key('organ-directory')
-                      : Key('organ-directory-${widget.initialScope.name}'),
-                  initiallyExpanded:
-                      widget.initialScope == OrganAtlasScope.systems,
-                  title: Text(_scopeDirectoryTitle()),
-                  subtitle: Text(_scopeDirectorySubtitle()),
-                  trailing: Text('${shown.length}'),
-                  children: widget.initialScope == OrganAtlasScope.systems
-                      ? _systemGroups(shown)
-                      : [
-                          if (widget.initialScope == OrganAtlasScope.all)
-                            ExpansionTile(
-                              key: const Key('organ-system-directory'),
-                              title: Text(
-                                _t(
-                                  'Browse by body system',
-                                  'По системам организма',
-                                ),
-                              ),
-                              children: _systemGroups(shown),
-                            ),
-                          ...rows,
-                        ],
-                ),
-              TextButton.icon(
-                icon: const Icon(Icons.info_outline),
-                label: Text(_t('About the diagram', 'О схеме и источниках')),
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(_t('About this atlas', 'О схеме')),
-                    content: Text(
-                      _v(atlas.coverageNoteEn, atlas.coverageNoteRu),
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text(_t('Close', 'Закрыть')),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: SafeArea(child: content),
     );
   }
 

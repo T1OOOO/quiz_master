@@ -4,7 +4,7 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
 import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -704,9 +704,14 @@ class BodyAtlasPage extends StatefulWidget {
     super.key,
     this.bundle,
     this.initialLayers = const {BodyLayer.organs, BodyLayer.endocrine},
+    this.embedded = false,
+    this.showActions = true,
+    this.detailSelection,
   });
   final AssetBundle? bundle;
   final Set<BodyLayer> initialLayers;
+  final bool embedded, showActions;
+  final ValueListenable<String?>? detailSelection;
   @override
   State<BodyAtlasPage> createState() => _BodyAtlasPageState();
 }
@@ -748,7 +753,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
   final _searchFocus = FocusNode();
   // Replaced, never mutated: the scene compares old and new layer sets.
   late Set<BodyLayer> _layers = Set.unmodifiable(widget.initialLayers);
-  String? _selectedId;
+  String? _selectedId, _detailId;
   bool _searching = false;
 
   Future<_BodyAtlasData> _load() async {
@@ -766,14 +771,29 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
   void initState() {
     super.initState();
     _search.addListener(() => setState(() {}));
+    widget.detailSelection?.addListener(_syncDetailSelection);
   }
 
   @override
   void dispose() {
+    widget.detailSelection?.removeListener(_syncDetailSelection);
     _camera.dispose();
     _search.dispose();
     _searchFocus.dispose();
     super.dispose();
+  }
+
+  void _syncDetailSelection() {
+    final id = widget.detailSelection?.value;
+    final structure = bodyStructureById[id];
+    if (structure == null) return;
+    setState(() {
+      _selectedId = null;
+      _detailId = id;
+      if (!structure.visibleIn(_layers)) {
+        _layers = Set.unmodifiable({..._layers, structure.layers.first});
+      }
+    });
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
@@ -789,6 +809,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
   void _select(String? id, {bool focus = false}) {
     setState(() {
       _selectedId = id;
+      _detailId = null;
       _searching = false;
       _search.clear();
     });
@@ -926,10 +947,12 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
     },
   );
 
-  Widget _shell(Widget child) => Scaffold(
-    appBar: AppBar(title: Text(_t('Body atlas', 'Атлас тела'))),
-    body: SafeArea(child: child),
-  );
+  Widget _shell(Widget child) => widget.embedded
+      ? child
+      : Scaffold(
+          appBar: AppBar(title: Text(_t('Body atlas', 'Атлас тела'))),
+          body: SafeArea(child: child),
+        );
 
   Widget _page(_BodyAtlasData data) {
     final hasVessels = data.vessels != null;
@@ -937,59 +960,69 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
       for (final s in bodyStructures)
         if (data.byId[s.id] case final entry?) s.id: entry.name(_ru),
     };
-    final related = _related(data, _selectedId);
+    final related = _related(data, _selectedId ?? _detailId);
     final selected = _selectedId == null ? null : data.byId[_selectedId!];
+    final actions = <Widget>[
+      IconButton(
+        key: const Key('body-search-action'),
+        tooltip: _t('Find a structure', 'Найти структуру'),
+        icon: Icon(_searching ? Icons.search_off : Icons.search),
+        onPressed: () => setState(() {
+          _searching = !_searching;
+          if (!_searching) _search.clear();
+        }),
+      ),
+      FactPracticeAction(scope: 'organs', bundle: widget.bundle),
+      if (!widget.embedded)
+        PopupMenuButton<String>(
+          key: const Key('body-catalogue'),
+          tooltip: _t('Catalogues', 'Каталоги'),
+          icon: const Icon(Icons.menu_book_outlined),
+          onSelected: _openCatalogue,
+          itemBuilder: (context) => [
+            PopupMenuItem(
+              value: 'organs',
+              child: Text(_t('Organ catalogue', 'Каталог органов')),
+            ),
+            PopupMenuItem(
+              value: 'bones',
+              child: Text(_t('Bone catalogue', 'Каталог костей')),
+            ),
+            if (hasVessels)
+              PopupMenuItem(
+                value: 'vascular',
+                child: Text(_t('Vessel catalogue', 'Каталог сосудов')),
+              ),
+          ],
+        ),
+    ];
+    final content = Focus(
+      autofocus: !widget.embedded || widget.showActions,
+      onKeyEvent: _onKey,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final wide = constraints.maxWidth >= bodyAtlasWideBreakpoint;
+          return wide
+              ? _wideLayout(data, names, related, selected, hasVessels)
+              : _phoneLayout(data, names, related, selected, hasVessels);
+        },
+      ),
+    );
+    if (widget.embedded) {
+      return Column(
+        children: [
+          if (widget.showActions)
+            Row(mainAxisAlignment: MainAxisAlignment.end, children: actions),
+          Expanded(child: content),
+        ],
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text(_t('Body atlas', 'Атлас тела')),
-        actions: [
-          IconButton(
-            key: const Key('body-search-action'),
-            tooltip: _t('Find a structure', 'Найти структуру'),
-            icon: Icon(_searching ? Icons.search_off : Icons.search),
-            onPressed: () => setState(() {
-              _searching = !_searching;
-              if (!_searching) _search.clear();
-            }),
-          ),
-          FactPracticeAction(scope: 'organs', bundle: widget.bundle),
-          PopupMenuButton<String>(
-            key: const Key('body-catalogue'),
-            tooltip: _t('Catalogues', 'Каталоги'),
-            icon: const Icon(Icons.menu_book_outlined),
-            onSelected: _openCatalogue,
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'organs',
-                child: Text(_t('Organ catalogue', 'Каталог органов')),
-              ),
-              PopupMenuItem(
-                value: 'bones',
-                child: Text(_t('Bone catalogue', 'Каталог костей')),
-              ),
-              if (hasVessels)
-                PopupMenuItem(
-                  value: 'vascular',
-                  child: Text(_t('Vessel catalogue', 'Каталог сосудов')),
-                ),
-            ],
-          ),
-        ],
+        actions: actions,
       ),
-      body: SafeArea(
-        child: Focus(
-          autofocus: true,
-          onKeyEvent: _onKey,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = constraints.maxWidth >= bodyAtlasWideBreakpoint;
-              return wide
-                  ? _wideLayout(data, names, related, selected, hasVessels)
-                  : _phoneLayout(data, names, related, selected, hasVessels);
-            },
-          ),
-        ),
-      ),
+      body: SafeArea(child: content),
     );
   }
 
@@ -1001,7 +1034,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
     bool hasVessels,
   ) => Column(
     children: [
-      if (_searching)
+      if (_searching && widget.showActions)
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: _searchField(autofocus: true),
@@ -1019,7 +1052,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
                 visibleFraction: selected == null ? 1 : .58,
               ),
             ),
-            if (_searching)
+            if (_searching && widget.showActions)
               Positioned.fill(
                 child: Material(
                   color: Theme.of(context).colorScheme.surface,
@@ -1218,7 +1251,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
           key: _sceneKey,
           controller: _camera,
           layers: _layers,
-          selectedId: _selectedId,
+          selectedId: _selectedId ?? _detailId,
           relatedIds: related,
           names: names,
           onSelect: (id) => _select(id),

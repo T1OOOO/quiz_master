@@ -285,6 +285,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
     final ru = widget.russian;
     return Container(
       width: double.infinity,
+      height: widget.compact ? 176 : 220,
       padding: widget.compact
           ? const EdgeInsets.fromLTRB(12, 8, 8, 2)
           : const EdgeInsets.fromLTRB(16, 12, 12, 6),
@@ -307,51 +308,59 @@ class _CountryFactReaderState extends State<CountryFactReader> {
               fontSize: 13,
               color: Color(0xff345d50),
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              ru ? story.textRu : story.textEn,
-              key: const ValueKey('current-country-fact'),
-              style: TextStyle(
-                fontSize: widget.compact ? 15 : 18,
-                height: widget.compact ? 1.36 : 1.48,
-                color: const Color(0xff172e2a),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  ru ? story.textRu : story.textEn,
+                  key: const ValueKey('current-country-fact'),
+                  style: TextStyle(
+                    fontSize: widget.compact ? 15 : 18,
+                    height: widget.compact ? 1.36 : 1.48,
+                    color: const Color(0xff172e2a),
+                  ),
+                ),
               ),
             ),
           ),
           const SizedBox(height: 4),
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 6,
-            children: [
-              if (widget.facts.length > 1) ...[
-                IconButton(
-                  tooltip: ru ? 'Предыдущий факт' : 'Previous fact',
-                  onPressed: page > 0 ? () => setState(() => page--) : null,
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Text(
-                  ru
-                      ? '${page + 1} из ${widget.facts.length}'
-                      : '${page + 1} of ${widget.facts.length}',
-                ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              children: [
+                if (widget.facts.length > 1) ...[
+                  IconButton(
+                    tooltip: ru ? 'Предыдущий факт' : 'Previous fact',
+                    onPressed: page > 0 ? () => setState(() => page--) : null,
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Text(
+                    ru
+                        ? '${page + 1} из ${widget.facts.length}'
+                        : '${page + 1} of ${widget.facts.length}',
+                  ),
+                  IconButton(
+                    tooltip: ru ? 'Следующий факт' : 'Next fact',
+                    onPressed: page + 1 < widget.facts.length
+                        ? () => setState(advance)
+                        : null,
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+                const SizedBox(width: 24),
                 TextButton.icon(
-                  onPressed: page + 1 < widget.facts.length
-                      ? () => setState(advance)
-                      : null,
-                  icon: const Icon(Icons.chevron_right, size: 18),
-                  label: Text(ru ? 'Ещё факт' : 'Another fact'),
+                  onPressed: openSource,
+                  icon: const Icon(Icons.open_in_new, size: 15),
+                  label: Text(ru ? 'Источник' : 'Source'),
                 ),
               ],
-              TextButton.icon(
-                onPressed: openSource,
-                icon: const Icon(Icons.open_in_new, size: 15),
-                label: Text(ru ? 'Источник' : 'Source'),
-              ),
-            ],
+            ),
           ),
         ],
       ),

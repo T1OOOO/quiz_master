@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quiz_app/knowledge_map/country_fact_reader.dart';
@@ -92,4 +93,39 @@ void main() {
       }
     },
   );
+
+  testWidgets('fact reader keeps its card height and uses arrow navigation', (
+    tester,
+  ) async {
+    final facts = List.generate(
+      2,
+      (index) => MapInterestingFact(
+        textRu: index == 0 ? 'Короткий факт' : 'Очень длинный факт ' * 20,
+        textEn: 'Fact $index',
+        source: Uri.https('example.org', '/$index'),
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 320,
+            child: CountryFactReader(
+              countryId: 'FR',
+              facts: facts,
+              rotation: CountryFactRotation(),
+              russian: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    final card = find.byType(CountryFactReader);
+    final initialHeight = tester.getSize(card).height;
+    expect(find.text('Ещё факт'), findsNothing);
+    expect(find.byTooltip('Следующий факт'), findsOneWidget);
+    await tester.tap(find.byTooltip('Следующий факт'));
+    await tester.pump();
+    expect(tester.getSize(card).height, initialHeight);
+  });
 }

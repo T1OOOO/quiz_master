@@ -548,9 +548,13 @@ void main() {
     );
     expect(waterFeatureId({'id': 'ne10-river-1'}), 'ne10-river-1');
   });
-  testWidgets('country click immediately shows the capital outside the panel', (
+  testWidgets('wide country click opens the detail rail immediately', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1200, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     late void Function(String?) select;
     await tester.pumpWidget(
       MaterialApp(
@@ -566,8 +570,8 @@ void main() {
     await tester.pumpAndSettle();
     select('FR');
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('country-bottom-panel')), findsOneWidget);
     expect(find.text('Capital: Paris'), findsOneWidget);
-    expect(find.byKey(const ValueKey('country-bottom-panel')), findsNothing);
   });
 
   testWidgets('atlas mode switch keeps the same bounds and labels', (
@@ -1852,8 +1856,8 @@ void main() {
         tester.getTopLeft(fact).dy,
         lessThan(tester.getTopLeft(find.textContaining('Area:')).dy),
       );
-      await tester.ensureVisible(find.text('Another fact'));
-      await tester.tap(find.text('Another fact'));
+      await tester.ensureVisible(find.byTooltip('Next fact'));
+      await tester.tap(find.byTooltip('Next fact'));
       await tester.pumpAndSettle();
       expect(current(), isNot(first));
       final second = current();
@@ -1861,8 +1865,8 @@ void main() {
       await tester.tap(find.byTooltip('Previous fact'));
       await tester.pumpAndSettle();
       expect(current(), first);
-      await tester.ensureVisible(find.text('Another fact'));
-      await tester.tap(find.text('Another fact'));
+      await tester.ensureVisible(find.byTooltip('Next fact'));
+      await tester.tap(find.byTooltip('Next fact'));
       await tester.pumpAndSettle();
       expect(current(), second);
       await tester.tap(find.byTooltip('Close'));
@@ -1872,8 +1876,6 @@ void main() {
       expect(current(), isNot(second));
       final reopened = current();
       await tester.ensureVisible(find.text('Places and culture'));
-      await tester.tap(find.text('Places and culture'));
-      await tester.pumpAndSettle();
       expect(current(), reopened);
       expect(find.text('Eiffel Tower'), findsOneWidget);
       expect(find.text('Landmarks'), findsOneWidget);

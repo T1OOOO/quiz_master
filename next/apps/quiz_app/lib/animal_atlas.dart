@@ -90,9 +90,15 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
       entityId: animal.id,
       nameRu: animal.nameRu,
       nameEn: animal.wikiTitle,
-      fieldPath: 'fact_ru',
-      fieldRu: 'Факт',
-      fieldEn: 'Fact',
+      fieldPath: animal.kindRu == 'Порода'
+          ? animalBreedPhotoPath(animal.groupRu)
+          : 'animal.trait',
+      fieldRu: animal.kindRu == 'Порода'
+          ? 'Порода по фото'
+          : 'Характерная особенность',
+      fieldEn: animal.kindRu == 'Порода'
+          ? 'Identify the breed'
+          : 'Characteristic trait',
       valueRu: animal.factRu,
       valueEn: animal.factRu,
       sources: [

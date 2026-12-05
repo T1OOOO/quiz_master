@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/animal_atlas.dart';
 import 'package:quiz_app/atlas_media.dart';
 import 'package:quiz_app/fact_practice.dart';
+import 'package:quiz_app/fact_practice_models.dart';
 
 class _Bundle extends CachingAssetBundle {
   _Bundle([this.animalJson = _animalsJson]);
@@ -66,6 +67,85 @@ void main() {
     expect(
       facts.every((fact) => fact.sources.single.url.startsWith('https://')),
       isTrue,
+    );
+  });
+
+  test(
+    'breed practice asks for the pictured breed and offers breed names',
+    () async {
+      final records = await loadAnimals(
+        _Bundle(
+          _animalsJson
+              .replaceAll('Бигль', 'Бишон-фризе')
+              .replaceAll('Beagle', 'Bichon Frise')
+              .replaceAll('Факт бигля', 'Белая кудрявая шерсть бишон-фризе')
+              .replaceAll('Пудель', 'Ликой')
+              .replaceAll('Poodle', 'Lykoi')
+              .replaceAll(
+                'Факт пуделя',
+                'Редкая шерсть роан и голая кожа вокруг глаз у ликоя',
+              ),
+        ),
+      );
+      final facts = animalStudyFacts(
+        records.where(
+          (record) => record.id == 'beagle' || record.id == 'poodle',
+        ),
+      );
+      final lykoi = facts.singleWhere((fact) => fact.nameRu == 'Ликой');
+      final question = buildFactQuestions(facts)
+          .singleWhere((item) => item.fact.id == lykoi.id);
+
+      expect(lykoi.isBreedPhoto, isTrue);
+      expect(factQuestionPrompt(lykoi, russian: true), 'Какая порода на фото?');
+      expect(
+        question.options.map((choice) => choice.textRu),
+        containsAll(['Бишон-фризе', 'Ликой']),
+      );
+    },
+  );
+
+  testWidgets('breed practice shows the animal image with the question', (
+    tester,
+  ) async {
+    final facts = animalStudyFacts([
+      const AnimalRecord(
+        id: 'lykoi',
+        nameRu: 'Ликой',
+        wikiTitle: 'Lykoi',
+        groupRu: 'Кошки',
+        kindRu: 'Порода',
+        factRu: 'Редкая шерсть роан у ликоя',
+        sourceUrl: 'https://example.test/lykoi',
+      ),
+      const AnimalRecord(
+        id: 'bichon_frise',
+        nameRu: 'Бишон-фризе',
+        wikiTitle: 'Bichon Frise',
+        groupRu: 'Собаки',
+        kindRu: 'Порода',
+        factRu: 'Белая кудрявая шерсть бишон-фризе',
+        sourceUrl: 'https://example.test/bichon',
+      ),
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactPracticePage(scope: 'animals', facts: facts),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('fact-open-animals.lykoi.fact')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Which breed is in the photo?'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is AtlasMedia &&
+            widget.scope == 'animals' &&
+            widget.imageOnly,
+      ),
+      findsOneWidget,
     );
   });
 

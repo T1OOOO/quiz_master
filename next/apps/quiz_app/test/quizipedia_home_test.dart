@@ -1,7 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/organ_atlas_models.dart';
 import 'package:quiz_app/quizipedia.dart';
+import 'package:quiz_app/vascular_atlas.dart';
+
+class _AnatomyBundle extends CachingAssetBundle {
+  _AnatomyBundle(this.assets);
+  final Map<String, String> assets;
+
+  @override
+  Future<ByteData> load(String key) => rootBundle.load(key);
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      assets[key] ?? await rootBundle.loadString(key, cache: cache);
+}
+
+Future<_AnatomyBundle?> _anatomyBundle(WidgetTester tester) => tester.runAsync(
+  () async => _AnatomyBundle({
+    for (final asset in [organAtlasAsset, vascularAtlasAsset])
+      asset: await rootBundle.loadString(asset),
+  }),
+);
 
 class _AnimalsBundle extends CachingAssetBundle {
   _AnimalsBundle(this.json);
@@ -49,11 +70,13 @@ void main() {
     ) async {
       await tester.binding.setSurfaceSize(size);
       addTearDown(() => tester.binding.setSurfaceSize(null));
+      final bundle = await _anatomyBundle(tester);
       var atlasOpened = false;
       var quizzesOpened = false;
       await tester.pumpWidget(
         MaterialApp(
           home: QuizipediaPage(
+            bundle: bundle,
             onOpenMap: () => atlasOpened = true,
             onExit: () => quizzesOpened = true,
           ),
@@ -94,7 +117,7 @@ void main() {
       expect(find.text('Human atlas'), findsOneWidget);
       await tester.tap(find.text('Human atlas'));
       await tester.pumpAndSettle();
-      expect(find.text('Bones and skeleton'), findsOneWidget);
+      expect(find.byKey(const Key('human-atlas-body')), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.pageBack();
@@ -111,22 +134,46 @@ void main() {
     });
   }
 
-  testWidgets('human atlas groups its entry points in one place', (
+  testWidgets('human atlas switches detail levels within a single route', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(361, 692));
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    final bundle = await _anatomyBundle(tester);
     await tester.pumpWidget(
-      MaterialApp(home: QuizipediaPage(simpleHome: true, onOpenMap: () {})),
+      MaterialApp(
+        home: QuizipediaPage(
+          simpleHome: true,
+          bundle: bundle,
+          onOpenMap: () {},
+        ),
+      ),
     );
     final entry = find.byKey(const Key('home-body-atlas'));
     await tester.ensureVisible(entry);
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text('Human atlas'), findsOneWidget);
-    expect(find.text('Bones and skeleton'), findsWidgets);
-    expect(find.text('Brain'), findsWidgets);
-    expect(find.text('Arteries and veins'), findsWidgets);
+    final overview = find.byKey(const Key('human-atlas-body'));
+    expect(overview, findsOneWidget);
+    expect(find.byKey(const Key('body-scene')), findsOneWidget);
+    expect(find.text('Skeleton · Organs'), findsOneWidget);
+    final brain = find.byKey(const Key('human-atlas-brain'));
+    final systems = find.byKey(const Key('human-atlas-systems'));
+    await tester.tap(brain);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Human atlas'), findsOneWidget);
+    expect(find.byKey(const Key('anatomy-scene')), findsOneWidget);
+    await tester.tap(systems);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Human atlas'), findsOneWidget);
+    expect(find.byKey(const Key('human-atlas-context')), findsOneWidget);
+    expect(find.byKey(const Key('body-scene')), findsOneWidget);
+    expect(find.byKey(const Key('organ-directory-systems')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(entry, findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('home opens separate breed catalogues', (tester) async {
