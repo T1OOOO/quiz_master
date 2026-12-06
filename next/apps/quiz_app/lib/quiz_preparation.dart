@@ -381,7 +381,7 @@ final _quizPreparationMarkdown = FutureProvider.autoDispose
       (_, id) => rootBundle.loadString('$_quizPreparationDirectory$id.md'),
     );
 
-class _QuizPreparationPage extends ConsumerWidget {
+class _QuizPreparationPage extends ConsumerStatefulWidget {
   const _QuizPreparationPage({
     super.key,
     required this.quizId,
@@ -392,113 +392,119 @@ class _QuizPreparationPage extends ConsumerWidget {
   final Uri location;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final reading = location.queryParameters['read'] == '1';
-    final options = Map.of(location.queryParameters)..remove('read');
-    final (:title, :cover) = _quizPreparations[quizId]!;
-    final start = FilledButton.icon(
-      style: _actionStyle,
-      key: const Key('quiz-prep-start'),
-      onPressed: () => context.go(
-        location
-            .replace(
-              path: '/quiz/$quizId',
-              queryParameters: {...options, 'play': '1'},
-            )
-            .toString(),
-      ),
-      icon: const Icon(Icons.play_arrow),
-      label: Text(l10n.startQuiz),
-    );
+  ConsumerState<_QuizPreparationPage> createState() =>
+      _QuizPreparationPageState();
+}
 
+class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
+  late bool _reading = widget.location.queryParameters['read'] == '1';
+  bool _started = false;
+  String get quizId => widget.quizId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final options = widget.location.queryParameters;
+    final (:title, :cover) = _quizPreparations[quizId]!;
+    final start = Builder(
+      builder: (context) => FilledButton.icon(
+        style: _actionStyle,
+        key: const Key('quiz-prep-start'),
+        onPressed: () {
+          setState(() => _started = true);
+          DefaultTabController.of(context).animateTo(1);
+        },
+        icon: const Icon(Icons.play_arrow),
+        label: Text(l10n.startQuiz),
+      ),
+    );
     final read = OutlinedButton.icon(
       style: _actionStyle,
       key: const Key('quiz-prep-read'),
-      onPressed: () => context.go(
-        location.replace(queryParameters: {...options, 'read': '1'}).toString(),
-      ),
+      onPressed: () => setState(() => _reading = true),
       icon: const Icon(Icons.menu_book_outlined),
       label: Text(l10n.studyRead),
     );
-    final page = SourceScaffold(
+    return SourceScaffold(
       compact: true,
-      title: reading ? title : null,
-      backLocation: reading
-          ? location.replace(queryParameters: options).toString()
-          : Uri(
-              path: '/library',
-              queryParameters: {
-                if (options['difficulty'] case final difficulty?)
-                  'difficulty': difficulty,
-              },
-            ).toString(),
-      body: reading
-          ? Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Builder(
-                        builder: (context) => _reader(context, ref),
+      title: _reading || _started ? title : null,
+      backLocation: Uri(
+        path: '/library',
+        queryParameters: {
+          if (options['difficulty'] case final difficulty?)
+            'difficulty': difficulty,
+        },
+      ).toString(),
+      body: LearningTopicTabs(
+        theory: (_) => _reading
+            ? Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Builder(
+                          builder: (context) => _reader(context, ref),
+                        ),
                       ),
-                    ),
-                    Padding(padding: const EdgeInsets.all(12), child: start),
-                  ],
+                      Padding(padding: const EdgeInsets.all(12), child: start),
+                    ],
+                  ),
                 ),
-              ),
-            )
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 420,
-                  child: Builder(
-                    builder: (context) => IgnorePointer(
-                      child: ShaderMask(
-                        blendMode: BlendMode.dstIn,
-                        shaderCallback: (bounds) => const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Colors.white, Colors.transparent],
-                          stops: [0.15, 1],
-                        ).createShader(bounds),
-                        child: Image.asset(
-                          'assets/categories/$cover',
-                          key: const Key('quiz-prep-backdrop'),
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          cacheWidth: 1200,
-                          color: Theme.of(context).colorScheme.surface
-                              .withValues(alpha: 0.78),
-                          colorBlendMode: BlendMode.srcOver,
-                          excludeFromSemantics: true,
+              )
+            : Stack(
+                fit: StackFit.expand,
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 420,
+                    child: Builder(
+                      builder: (context) => IgnorePointer(
+                        child: ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (bounds) => const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.white, Colors.transparent],
+                            stops: [0.15, 1],
+                          ).createShader(bounds),
+                          child: Image.asset(
+                            'assets/categories/$cover',
+                            key: const Key('quiz-prep-backdrop'),
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                            cacheWidth: 1200,
+                            color: Theme.of(context).colorScheme.surface
+                                .withValues(alpha: 0.78),
+                            colorBlendMode: BlendMode.srcOver,
+                            excludeFromSemantics: true,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                _landing(
-                  title,
-                  cover,
-                  read,
-                  start,
-                  ref.watch(_quizPreparationMarkdown(quizId)).value,
-                ),
-              ],
-            ),
-    );
-
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.brightness == Brightness.light
-          ? theme
-          : _theme(Brightness.light),
-      child: page,
+                  _landing(
+                    title,
+                    cover,
+                    read,
+                    start,
+                    ref.watch(_quizPreparationMarkdown(quizId)).value,
+                  ),
+                ],
+              ),
+        practice: (_) => _started
+            ? CatalogPage(
+                embedded: true,
+                quizId: quizId,
+                round: options.containsKey('round')
+                    ? int.tryParse(options['round']!) ?? -1
+                    : null,
+                difficulty: difficultyBandFromWire(options['difficulty']),
+              )
+            : Center(child: start),
+      ),
     );
   }
 

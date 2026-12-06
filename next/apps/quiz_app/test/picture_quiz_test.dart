@@ -317,6 +317,38 @@ void main() {
       expect(question.options, contains(question.answer.name));
     }
   });
+
+  testWidgets('indexed art opens sourced theory before its practice round', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => PictureQuizPage.indexedArtRound(context, const [
+            {
+              'by': 'Example artist',
+              'artist_en': 'Example artist',
+              'title': 'Example work',
+              'title_ru': 'Пример работы',
+              'info': 'Описание произведения, 1901',
+              'image': 'https://example.test/art!144,144',
+              'url': 'https://example.test/source',
+            },
+          ], artist: false),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Theory'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
+    expect(find.text('Example work'), findsOneWidget);
+    expect(find.textContaining('Описание произведения'), findsOneWidget);
+
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not enough pictures for a round'), findsOneWidget);
+  });
   test(
     'a small artist selection keeps its questions and borrows distractors',
     () {

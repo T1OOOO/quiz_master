@@ -335,109 +335,180 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
   return modules;
 });
 
-class StudyLibraryPage extends ConsumerWidget {
-  const StudyLibraryPage({super.key});
+String _studyCover(StudyModule module) {
+  if (const {
+    'geography-countries',
+    'geography-maps',
+    'greek-mythology',
+    'history',
+    'nature',
+    'nature-evolution',
+  }.contains(module.id)) {
+    return 'assets/study/${module.id}-hero.png';
+  }
+  final illustration = RegExp(
+    r'!\[[^\]]*\]\(resource:(assets/(?:study|quizipedia)/[\w./-]+\.(?:webp|png|jpe?g))\)',
+  ).firstMatch(module.articleMarkdown)?.group(1);
+  return illustration ??
+      switch (module.category) {
+        'Химия' => 'assets/quizipedia/home-chemistry.webp',
+        'Астрономия' || 'Космические миссии' || 'Космонавты и астронавты' =>
+          'assets/quizipedia/media-thumb-atlas-astronomy-01.jpg',
+        'Языковые термины' ||
+        'Поговорки и крылатые фразы' ||
+        'Популярные стихи' => categoryCoverAsset('Филология'),
+        'Танцы' ||
+        'Арии' ||
+        'Номера в операх' ||
+        'Мюзиклы' ||
+        'Классическая музыка' ||
+        'Культовые песни' => categoryCoverAsset('Музыка'),
+        'Редкие фрукты' || 'Виды салатов' => categoryCoverAsset('Гастрономия'),
+        'Телепередачи' ||
+        'Культовые фильмы' ||
+        'Культовые сериалы' => categoryCoverAsset('Кино'),
+        'Исторические судебные процессы' ||
+        'Политические деятели прошлого' => categoryCoverAsset('История'),
+        _ => categoryCoverAsset(module.category),
+      };
+}
+
+class StudyLibraryPage extends ConsumerStatefulWidget {
+  const StudyLibraryPage({super.key, this.category});
+  final String? category;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) => SourceScaffold(
-    backLocation: '/library',
-    body: ref
-        .watch(studyModulesProvider)
-        .when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => _StudyMessage(
-            text: AppLocalizations.of(context)!.studyLoadError,
-            action: FilledButton(
-              onPressed: () => ref.invalidate(studyModulesProvider),
-              child: Text(AppLocalizations.of(context)!.retry),
+  ConsumerState<StudyLibraryPage> createState() => _StudyLibraryPageState();
+}
+
+class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final category = widget.category;
+    return SourceScaffold(
+      title: category ?? l10n.studyLibrary,
+      backLocation: category == null ? '/library' : '/study',
+      body: ref
+          .watch(studyModulesProvider)
+          .when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) => _StudyMessage(
+              text: l10n.studyLoadError,
+              action: FilledButton(
+                onPressed: () => ref.invalidate(studyModulesProvider),
+                child: Text(l10n.retry),
+              ),
             ),
-          ),
-          data: (modules) => modules.isEmpty
-              ? Center(child: Text(AppLocalizations.of(context)!.studyMissing))
-              : Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1032),
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.studyLibrary,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          AppLocalizations.of(context)!.studyIntro,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
+            data: (modules) {
+              final groups = <String, List<StudyModule>>{};
+              for (final module in modules) {
+                (groups[module.category] ??= []).add(module);
+              }
+              final categories = groups.keys.toList()..sort();
+              final folders =
+                  category == null && _query.isEmpty && categories.length > 1;
+              final results =
+                  (category == null
+                          ? modules
+                          : groups[category] ?? const <StudyModule>[])
+                      .where(
+                        (m) => '${m.title} ${m.category}'
+                            .toLowerCase()
+                            .contains(_query),
+                      )
+                      .toList();
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1032),
+                  child: LayoutBuilder(
+                    builder: (context, box) => CustomScrollView(
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                            child: TextField(
+                              onChanged: (value) => setState(
+                                () => _query = value.trim().toLowerCase(),
                               ),
-                        ),
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: TextButton.icon(
-                            onPressed: () =>
-                                context.push('/quizipedia/collections'),
-                            icon: const Icon(Icons.auto_stories_outlined),
-                            label: Text(
-                              Localizations.localeOf(context).languageCode ==
-                                      'ru'
-                                  ? 'Все атласы'
-                                  : 'All atlases',
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.search),
+                                labelText: ru
+                                    ? 'Найти статью'
+                                    : 'Find an article',
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        LayoutBuilder(
-                          builder: (context, box) {
-                            final columns = box.maxWidth > 760
-                                ? 3
-                                : box.maxWidth > 480
-                                ? 2
-                                : 1;
-                            const cardExtent = 248.0;
-                            return GridView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: columns,
-                                    crossAxisSpacing: 14,
-                                    mainAxisSpacing: 14,
-                                    mainAxisExtent: cardExtent,
-                                  ),
-                              itemCount: modules.length,
-                              itemBuilder: (context, index) {
-                                final module = modules[index];
-                                return Semantics(
-                                  button: true,
-                                  child: SourceFolderCard(
-                                    title: module.title,
-                                    category: module.category,
-                                    coverAsset:
-                                        'assets/study/${module.id}-hero.png',
-                                    coverHeight: 112,
-                                    onTap: () => context.push(
-                                      '/study/${Uri.encodeComponent(module.id)}',
-                                    ),
-                                  ),
-                                );
-                              },
-                            );
-                          },
+                        if (!folders && results.isEmpty)
+                          SliverToBoxAdapter(
+                            child: Center(child: Text(l10n.noSearchResults)),
+                          ),
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                          sliver: SliverGrid.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: box.maxWidth >= 760
+                                      ? 3
+                                      : box.maxWidth >= 530
+                                      ? 2
+                                      : 1,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                  mainAxisExtent:
+                                      144 +
+                                      3 *
+                                          MediaQuery.textScalerOf(context)
+                                              .scale(16),
+                                ),
+                            itemCount: folders
+                                ? categories.length
+                                : results.length,
+                            itemBuilder: (context, index) {
+                              final name = folders ? categories[index] : null;
+                              final module = name == null
+                                  ? results[index]
+                                  : groups[name]!.first;
+                              return SourceFolderCard(
+                                title: name ?? module.title,
+                                category: module.category,
+                                coverAsset: _studyCover(module),
+                                coverHeight: 132,
+                                onTap: () => context.push(
+                                  name == null
+                                      ? '/study/${Uri.encodeComponent(module.id)}'
+                                      : Uri(
+                                          path: '/study',
+                                          queryParameters: {'category': name},
+                                        ).toString(),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
-        ),
-  );
+              );
+            },
+          ),
+    );
+  }
 }
 
 class StudyArticlePage extends ConsumerWidget {
-  const StudyArticlePage({super.key, required this.moduleId});
+  const StudyArticlePage({
+    super.key,
+    required this.moduleId,
+    this.startInPractice = false,
+  });
   final String moduleId;
+  final bool startInPractice;
   @override
   Widget build(BuildContext context, WidgetRef ref) => SourceScaffold(
     backLocation: '/study',
@@ -459,49 +530,14 @@ class StudyArticlePage extends ConsumerWidget {
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
-            return Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 920),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                  children: [
-                    _StudyArticleCard(
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              module.title,
-                              style: Theme.of(context).textTheme.headlineMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(module.description),
-                            const SizedBox(height: 12),
-                            Text(
-                              AppLocalizations.of(context)!.studyReadingMinutes(
-                                module.readingMinutesEstimate,
-                              ),
-                            ),
-                            if (module.questions.isNotEmpty) ...[
-                              const SizedBox(height: 16),
-                              FilledButton.icon(
-                                onPressed: () => context.push(
-                                  '/study/${Uri.encodeComponent(module.id)}/practice',
-                                ),
-                                icon: const Icon(Icons.quiz_outlined),
-                                label: Text(
-                                  AppLocalizations.of(context)!
-                                      .studyPractice(module.questions.length),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                    _StudyArticleContent(module: module),
-                    if (module.objectives.isNotEmpty)
+            return LearningTopicTabs(
+              startInPractice: startInPractice,
+              theory: (context) => Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 920),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                    children: [
                       _StudyArticleCard(
                         child: Padding(
                           padding: const EdgeInsets.all(20),
@@ -509,66 +545,137 @@ class StudyArticlePage extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                AppLocalizations.of(context)!.studyObjectives,
-                                style: Theme.of(context).textTheme.titleLarge,
+                                module.title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium,
                               ),
-                              for (final objective in module.objectives)
-                                ListTile(
-                                  dense: true,
-                                  leading: const Icon(
-                                    Icons.check_circle_outline,
+                              const SizedBox(height: 8),
+                              Text(module.description),
+                              const SizedBox(height: 12),
+                              Text(
+                                AppLocalizations.of(context)!
+                                    .studyReadingMinutes(
+                                      module.readingMinutesEstimate,
+                                    ),
+                              ),
+                              if (module.questions.isNotEmpty) ...[
+                                const SizedBox(height: 16),
+                                FilledButton.icon(
+                                  onPressed: () =>
+                                      DefaultTabController.of(context)
+                                          .animateTo(1),
+                                  icon: const Icon(Icons.quiz_outlined),
+                                  label: Text(
+                                    AppLocalizations.of(context)!
+                                        .studyPractice(module.questions.length),
                                   ),
-                                  title: Text(objective),
                                 ),
+                              ],
                             ],
                           ),
                         ),
                       ),
-                    if (module.sources.isNotEmpty)
-                      _StudyArticleCard(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                      _StudyArticleContent(module: module),
+                      if (module.questions.isNotEmpty)
+                        _StudyArticleCard(
+                          child: ExpansionTile(
+                            key: const Key('study-answer-guide'),
+                            title: Text(
+                              Localizations.localeOf(context).languageCode ==
+                                      'ru'
+                                  ? 'Ответы и объяснения'
+                                  : 'Answers and explanations',
+                            ),
+                            childrenPadding: const EdgeInsets.fromLTRB(
+                              20,
+                              0,
+                              20,
+                              16,
+                            ),
                             children: [
-                              Text(
-                                AppLocalizations.of(context)!.studySources,
-                                style: Theme.of(context).textTheme.titleLarge,
-                              ),
-                              for (final source in module.sources)
+                              for (final question in module.questions)
                                 ListTile(
-                                  textColor: Theme.of(context)
-                                      .colorScheme
-                                      .primary,
-                                  iconColor: Theme.of(context)
-                                      .colorScheme
-                                      .primary,
-                                  leading: const Icon(Icons.open_in_new),
-                                  title: Text(source.title),
-                                  onTap: () => _openStudyUrl(source.url),
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(question.text),
+                                  subtitle: Text(
+                                    '${question.options[question.correctAnswer]}\n${question.explanation}',
+                                  ),
                                 ),
                             ],
                           ),
                         ),
-                      ),
-                    if (module.sourceQuizIds.isNotEmpty)
-                      const _StudyArticleCard(
-                        child: Padding(
-                          padding: EdgeInsets.all(20),
-                          child: Text(
-                            'Викторины по материалу',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
+                      if (module.objectives.isNotEmpty)
+                        _StudyArticleCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!.studyObjectives,
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                for (final objective in module.objectives)
+                                  ListTile(
+                                    dense: true,
+                                    leading: const Icon(
+                                      Icons.check_circle_outline,
+                                    ),
+                                    title: Text(objective),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
-                      ),
-                    for (final quizId in module.sourceQuizIds)
-                      _StudyQuizLink(quizId: quizId),
-                  ],
+                      if (module.sources.isNotEmpty)
+                        _StudyArticleCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!.studySources,
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                for (final source in module.sources)
+                                  ListTile(
+                                    textColor: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                    iconColor: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                    leading: const Icon(Icons.open_in_new),
+                                    title: Text(source.title),
+                                    onTap: () => _openStudyUrl(source.url),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      if (module.sourceQuizIds.isNotEmpty)
+                        const _StudyArticleCard(
+                          child: Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Text(
+                              'Викторины по материалу',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      for (final quizId in module.sourceQuizIds)
+                        _StudyQuizLink(quizId: quizId),
+                    ],
+                  ),
                 ),
               ),
+              practice: (_) =>
+                  StudyPracticePage(moduleId: module.id, embedded: true),
             );
           },
         ),
@@ -778,8 +885,13 @@ class _StudyQuizLink extends ConsumerWidget {
 }
 
 class StudyPracticePage extends ConsumerStatefulWidget {
-  const StudyPracticePage({super.key, required this.moduleId});
+  const StudyPracticePage({
+    super.key,
+    required this.moduleId,
+    this.embedded = false,
+  });
   final String moduleId;
+  final bool embedded;
   @override
   ConsumerState<StudyPracticePage> createState() => _StudyPracticePageState();
 }
@@ -880,44 +992,43 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
     ref.listen(studyModulesProvider, (previous, next) {
       if (next.isLoading || next.hasError) _pause();
     });
-    return SourceScaffold(
-      backLocation: '/study/${Uri.encodeComponent(widget.moduleId)}',
-      body: ref
-          .watch(studyModulesProvider)
-          .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => _StudyMessage(
-              text: AppLocalizations.of(context)!.studyLoadError,
-              action: FilledButton(
-                onPressed: () => ref.invalidate(studyModulesProvider),
-                child: Text(AppLocalizations.of(context)!.retry),
-              ),
+    final content = ref
+        .watch(studyModulesProvider)
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => _StudyMessage(
+            text: AppLocalizations.of(context)!.studyLoadError,
+            action: FilledButton(
+              onPressed: () => ref.invalidate(studyModulesProvider),
+              child: Text(AppLocalizations.of(context)!.retry),
             ),
-            data: (modules) {
-              final module = _studyFind(modules, widget.moduleId);
-              if (module == null) {
-                return Center(
-                  child: Text(AppLocalizations.of(context)!.studyMissing),
-                );
-              }
-              _start(module);
-              if (module.questions.isEmpty || _index >= _order.length) {
-                return _StudyMessage(
-                  text:
-                      '${AppLocalizations.of(context)!.studyComplete}\n${AppLocalizations.of(context)!.studyScore(_score, _order.length)}',
-                  action: Wrap(
-                    spacing: 8,
-                    children: [
-                      FilledButton(
-                        onPressed: () => setState(() {
-                          _index = 0;
-                          _score = 0;
-                          _wasCorrect = null;
-                          _order = [];
-                          _start(module);
-                        }),
-                        child: Text(AppLocalizations.of(context)!.studyRetry),
-                      ),
+          ),
+          data: (modules) {
+            final module = _studyFind(modules, widget.moduleId);
+            if (module == null) {
+              return Center(
+                child: Text(AppLocalizations.of(context)!.studyMissing),
+              );
+            }
+            _start(module);
+            if (module.questions.isEmpty || _index >= _order.length) {
+              return _StudyMessage(
+                text:
+                    '${AppLocalizations.of(context)!.studyComplete}\n${AppLocalizations.of(context)!.studyScore(_score, _order.length)}',
+                action: Wrap(
+                  spacing: 8,
+                  children: [
+                    FilledButton(
+                      onPressed: () => setState(() {
+                        _index = 0;
+                        _score = 0;
+                        _wasCorrect = null;
+                        _order = [];
+                        _start(module);
+                      }),
+                      child: Text(AppLocalizations.of(context)!.studyRetry),
+                    ),
+                    if (!widget.embedded)
                       OutlinedButton(
                         onPressed: () => context.go(
                           '/study/${Uri.encodeComponent(module.id)}',
@@ -926,137 +1037,142 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                           AppLocalizations.of(context)!.studyBackArticle,
                         ),
                       ),
-                    ],
-                  ),
-                );
-              }
-              final question = module.questions[_order[_index]];
-              final shuffled = List<int>.generate(
-                question.options.length,
-                (i) => i,
-              )..shuffle(Random(question.id.hashCode));
-              final publicQuestion = PublicQuestion(
-                quizId: 'study-local',
-                id: question.id,
-                revision: Revision(1, '0' * 64),
-                stem: question.text,
-                kind: AnswerKind.singleChoice,
-                options: [
-                  for (final i in shuffled)
-                    PublicOption(
-                      id: 'study-${question.id}-option-$i',
-                      text: question.options[i],
-                    ),
-                ],
+                  ],
+                ),
               );
-              final optionIndexes = {
-                for (var i = 0; i < question.options.length; i++)
-                  'study-${question.id}-option-$i': i,
-              };
-              final wrongOrPaused =
-                  _wasCorrect == false || (_wasCorrect == true && _paused);
-              final reveal = wrongOrPaused
-                  ? Reveal(
-                      answer: question.options[question.correctAnswer],
-                      explanation: question.explanation,
-                      correctOptionIds: {
-                        'study-${question.id}-option-${question.correctAnswer}',
-                      },
-                    )
-                  : null;
-              return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      ExcludeFocus(
+            }
+            final question = module.questions[_order[_index]];
+            final shuffled = List<int>.generate(
+              question.options.length,
+              (i) => i,
+            )..shuffle(Random(question.id.hashCode));
+            final publicQuestion = PublicQuestion(
+              quizId: 'study-local',
+              id: question.id,
+              revision: Revision(1, '0' * 64),
+              stem: question.text,
+              kind: AnswerKind.singleChoice,
+              options: [
+                for (final i in shuffled)
+                  PublicOption(
+                    id: 'study-${question.id}-option-$i',
+                    text: question.options[i],
+                  ),
+              ],
+            );
+            final optionIndexes = {
+              for (var i = 0; i < question.options.length; i++)
+                'study-${question.id}-option-$i': i,
+            };
+            final wrongOrPaused =
+                _wasCorrect == false || (_wasCorrect == true && _paused);
+            final reveal = wrongOrPaused
+                ? Reveal(
+                    answer: question.options[question.correctAnswer],
+                    explanation: question.explanation,
+                    correctOptionIds: {
+                      'study-${question.id}-option-${question.correctAnswer}',
+                    },
+                  )
+                : null;
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 820),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    ExcludeFocus(
+                      excluding: _wasCorrect != null,
+                      child: ExcludeSemantics(
                         excluding: _wasCorrect != null,
-                        child: ExcludeSemantics(
-                          excluding: _wasCorrect != null,
-                          child: AbsorbPointer(
-                            absorbing: _wasCorrect != null,
-                            child: ListView(
-                              padding: const EdgeInsets.all(20),
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        AppLocalizations.of(context)!
-                                            .studyUnranked,
-                                        key: const Key('study-unranked-label'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium,
-                                      ),
-                                    ),
-                                    Text('${_index + 1} / ${_order.length}'),
-                                  ],
-                                ),
-                                const SizedBox(height: 12),
-                                LinearProgressIndicator(
-                                  value: (_index + 1) / _order.length,
-                                ),
-                                const SizedBox(height: 20),
-                                QuestionCard(
-                                  key: ValueKey(question.id),
-                                  question: publicQuestion,
-                                  submitting: _wasCorrect != null,
-                                  reveal: null,
-                                  showExplanation: false,
-                                  onAnswer: (value) => _answer(
-                                    question,
-                                    value as String,
-                                    optionIndexes,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      if (_wasCorrect != null)
-                        Positioned.fill(
-                          child: Stack(
+                        child: AbsorbPointer(
+                          absorbing: _wasCorrect != null,
+                          child: ListView(
+                            padding: const EdgeInsets.all(20),
                             children: [
-                              const Positioned.fill(
-                                child: ModalBarrier(
-                                  key: Key('study-feedback-barrier'),
-                                  dismissible: false,
-                                  color: Color(0xaa1b100b),
-                                ),
-                              ),
-                              Center(
-                                child: SingleChildScrollView(
-                                  padding: const EdgeInsets.all(20),
-                                  child: FocusScope(
-                                    node: _feedbackScope,
-                                    autofocus: true,
-                                    child: BlockSemantics(
-                                      child: _StudyFeedbackDialog(
-                                        question: question,
-                                        module: module,
-                                        reveal: reveal,
-                                        correct: _wasCorrect!,
-                                        paused: _paused,
-                                        onPause: _pause,
-                                        onContinue: _advance,
-                                      ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      AppLocalizations.of(context)!
+                                          .studyUnranked,
+                                      key: const Key('study-unranked-label'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
                                     ),
                                   ),
+                                  Text('${_index + 1} / ${_order.length}'),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              LinearProgressIndicator(
+                                value: (_index + 1) / _order.length,
+                              ),
+                              const SizedBox(height: 20),
+                              QuestionCard(
+                                key: ValueKey(question.id),
+                                question: publicQuestion,
+                                submitting: _wasCorrect != null,
+                                reveal: null,
+                                showExplanation: false,
+                                onAnswer: (value) => _answer(
+                                  question,
+                                  value as String,
+                                  optionIndexes,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                    ),
+                    if (_wasCorrect != null)
+                      Positioned.fill(
+                        child: Stack(
+                          children: [
+                            const Positioned.fill(
+                              child: ModalBarrier(
+                                key: Key('study-feedback-barrier'),
+                                dismissible: false,
+                                color: Color(0xaa1b100b),
+                              ),
+                            ),
+                            Center(
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.all(20),
+                                child: FocusScope(
+                                  node: _feedbackScope,
+                                  autofocus: true,
+                                  child: BlockSemantics(
+                                    child: _StudyFeedbackDialog(
+                                      question: question,
+                                      module: module,
+                                      reveal: reveal,
+                                      correct: _wasCorrect!,
+                                      paused: _paused,
+                                      onPause: _pause,
+                                      onContinue: _advance,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
-              );
-            },
-          ),
-    );
+              ),
+            );
+          },
+        );
+    return widget.embedded
+        ? content
+        : SourceScaffold(
+            backLocation: '/study/${Uri.encodeComponent(widget.moduleId)}',
+            body: content,
+          );
   }
 }
 

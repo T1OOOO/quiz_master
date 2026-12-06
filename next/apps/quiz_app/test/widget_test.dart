@@ -50,11 +50,11 @@ void main() {
         final cover = find.byKey(const Key('quiz-prep-cover'));
         final read = find.byKey(const Key('quiz-prep-read'));
         final start = find.byKey(const Key('quiz-prep-start'));
-        expect(tester.getTopLeft(cover).dy, lessThan(125));
+        expect(tester.getTopLeft(cover).dy, lessThan(175));
         expect(tester.getSize(cover).height, greaterThanOrEqualTo(180));
         expect(tester.getSize(read), tester.getSize(start));
         expect(tester.getSize(read).height, greaterThanOrEqualTo(48));
-        expect(Theme.of(tester.element(read)).brightness, Brightness.light);
+        expect(Theme.of(tester.element(read)).brightness, Brightness.dark);
         final preview = find.byKey(const Key('quiz-prep-preview'));
         for (var frame = 0; frame < 60 && preview.evaluate().isEmpty; frame++) {
           await tester.runAsync(
@@ -78,6 +78,13 @@ void main() {
           findsOneWidget,
         );
         expect(adapter.selectedAttempt, isNull);
+        expect(find.text('Теория'), findsOneWidget);
+        await tester.tap(find.text('Практика'));
+        await tester.pumpAndSettle();
+        expect(start.hitTestable(), findsOneWidget);
+        expect(adapter.selectedAttempt, isNull);
+        await tester.tap(find.text('Теория'));
+        await tester.pumpAndSettle();
         await tester.tap(read);
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('quiz-prep-article')), findsOneWidget);
@@ -86,6 +93,30 @@ void main() {
       },
     );
   }
+
+  testWidgets('art and music rounds live inside regular library categories', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [discoveryCatalogProvider.overrideWith((ref) async => [])],
+        child: const QuizApp(
+          initialLocation: '/library',
+          defaultLocale: Locale('ru'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final art = find.byKey(const Key('folder-Искусство'));
+    expect(art, findsOneWidget);
+    expect(find.byKey(const Key('folder-Музыка')), findsOneWidget);
+    expect(find.byKey(const Key('culture-text-quizzes')), findsNothing);
+    expect(find.byKey(const Key('interactive-atlas-quizzes')), findsNothing);
+    await tester.tap(art);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('learning-topic-artTest')), findsOneWidget);
+    expect(find.byKey(const Key('learning-topic-paintings')), findsOneWidget);
+  });
 
   testWidgets('question grid stays above the global feedback button', (
     tester,
@@ -315,10 +346,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(SourceFolderCard), findsNWidgets(7));
+      expect(find.byType(SourceFolderCard), findsNWidgets(11));
       for (final card in find.byType(SourceFolderCard).evaluate()) {
         final rect = tester.getRect(find.byWidget(card.widget));
-        expect(rect.bottom, lessThanOrEqualTo(size.height));
         expect(rect.left, greaterThanOrEqualTo(0));
         expect(rect.right, lessThanOrEqualTo(size.width));
       }

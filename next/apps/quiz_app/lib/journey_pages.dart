@@ -1,10 +1,17 @@
 part of 'main.dart';
 
 class CatalogPage extends ConsumerStatefulWidget {
-  const CatalogPage({super.key, this.quizId, this.round, this.difficulty});
+  const CatalogPage({
+    super.key,
+    this.quizId,
+    this.round,
+    this.difficulty,
+    this.embedded = false,
+  });
   final String? quizId;
   final int? round;
   final DifficultyBand? difficulty;
+  final bool embedded;
   @override
   ConsumerState<CatalogPage> createState() => _CatalogPageState();
 }
@@ -72,7 +79,10 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
       final viewport = MediaQuery.sizeOf(context);
       final regularText = MediaQuery.textScalerOf(context).scale(14) <= 20;
       final largeCover =
-          regularText && viewport.width >= 980 && viewport.height >= 690;
+          !widget.embedded &&
+          regularText &&
+          viewport.width >= 980 &&
+          viewport.height >= 690;
       // Category artwork stays independent of the current question.
       final category = pack?.category.split('/').first;
       final cover =
@@ -82,53 +92,56 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
       final roundLabel = widget.round == null
           ? l10n.allQuestions
           : l10n.roundLabel(widget.round! + 1);
-      return SourceScaffold(
-        title: largeCover || title.isEmpty ? null : title,
-        titleCover: !largeCover && regularText && viewport.width >= 360
-            ? cover
-            : null,
-        compact: true,
-        body: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: largeCover ? 860 : 760),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-              child: Column(
-                children: [
-                  if (largeCover) ...[
-                    _SourceCover(
-                      imageKey: const Key('quiz-cover'),
-                      asset: cover,
-                      title: title.isEmpty ? 'Quiz Master' : title,
-                      subtitle: roundLabel,
-                    ),
-                    const SizedBox(height: 12),
-                  ] else
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        roundLabel,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+      final body = Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: largeCover ? 860 : 760),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+            child: Column(
+              children: [
+                if (largeCover) ...[
+                  _SourceCover(
+                    imageKey: const Key('quiz-cover'),
+                    asset: cover,
+                    title: title.isEmpty ? 'Quiz Master' : title,
+                    subtitle: roundLabel,
+                  ),
+                  const SizedBox(height: 12),
+                ] else
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      roundLabel,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
-                    ),
-                  Expanded(
-                    child: _QuestionStep(
-                      journey: journey,
-                      question: _orderedQuestion(
-                        catalog,
-                        attempt.snapshots[journey.index],
-                      ),
-                      fitScreen: true,
                     ),
                   ),
-                ],
-              ),
+                Expanded(
+                  child: _QuestionStep(
+                    journey: journey,
+                    question: _orderedQuestion(
+                      catalog,
+                      attempt.snapshots[journey.index],
+                    ),
+                    fitScreen: true,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       );
+      return widget.embedded
+          ? body
+          : SourceScaffold(
+              title: largeCover || title.isEmpty ? null : title,
+              titleCover: !largeCover && regularText && viewport.width >= 360
+                  ? cover
+                  : null,
+              compact: true,
+              body: body,
+            );
     }
     final body = ListView(
       padding: const EdgeInsets.all(16),
@@ -315,6 +328,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
         ),
       ],
     );
+    if (widget.embedded) return body;
     return widget.quizId == null
         ? AppScaffold(title: l10n.catalogTitle, body: body)
         : SourceScaffold(compact: true, body: body);

@@ -187,14 +187,14 @@ void main() {
     },
   );
 
-  testWidgets('phone exposes the practice action above the breed list', (
+  testWidgets('phone exposes theory and practice above the breed list', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(361, 692));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(breeds: BreedAtlas.cats));
     await tester.pumpAndSettle();
-    final practice = find.widgetWithText(FilledButton, 'Тренировка');
+    final practice = find.text('Practice');
     expect(practice.hitTestable(), findsOneWidget);
     expect(
       tester.getTopLeft(practice).dy,
@@ -202,6 +202,24 @@ void main() {
         tester.getTopLeft(find.byKey(const Key('animal-maine_coon'))).dy,
       ),
     );
+  });
+
+  testWidgets('breed routes open theory before the photo practice tab', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(breeds: BreedAtlas.dogs));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Theory'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
+    // Theory lists the same individually photographed breed records that the
+    // practice deck will ask about; it must not start as a four-photo collage.
+    expect(find.byKey(const Key('animal-beagle')), findsOneWidget);
+    expect(find.byKey(const Key('animal-poodle')), findsOneWidget);
+
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FactPracticePage), findsOneWidget);
   });
 
   testWidgets('desktop breed cards share a row and show larger photographs', (
@@ -220,10 +238,7 @@ void main() {
     );
     expect(tester.getSize(image).width, greaterThanOrEqualTo(96));
     expect(tester.widget<AtlasMedia>(image).preferFullAsset, isTrue);
-    expect(
-      find.widgetWithText(FilledButton, 'Тренировка').hitTestable(),
-      findsOneWidget,
-    );
+    expect(find.text('Practice').hitTestable(), findsOneWidget);
   });
 
   testWidgets('wide animal cards fit two lines of each label at large text', (

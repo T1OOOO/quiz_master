@@ -5,10 +5,18 @@ import 'organ_atlas.dart';
 import 'organ_atlas_models.dart';
 
 class BodyQuizPage extends StatefulWidget {
-  const BodyQuizPage({super.key, required this.layer, this.bundle});
+  const BodyQuizPage({
+    super.key,
+    required this.layer,
+    this.bundle,
+    this.embedded = false,
+  });
 
   final BodyLayer layer;
   final AssetBundle? bundle;
+
+  /// Lets a library tab provide the surrounding app bar without nesting one.
+  final bool embedded;
 
   @override
   State<BodyQuizPage> createState() => _BodyQuizPageState();
@@ -51,57 +59,57 @@ class _BodyQuizPageState extends State<BodyQuizPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        widget.layer == BodyLayer.skeleton
-            ? _t('Find the bones', 'Найди кости')
-            : _t('Find the organ', 'Найди орган'),
-      ),
-    ),
-    body: SafeArea(
-      child: FutureBuilder<OrganAtlas>(
-        future: _atlas,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: TextButton(
-                onPressed: () =>
-                    setState(() => _atlas = loadOrganAtlas(widget.bundle)),
-                child: Text(
-                  _t('Reload the atlas', 'Повторить загрузку атласа'),
+  Widget build(BuildContext context) {
+    final content = FutureBuilder<OrganAtlas>(
+      future: _atlas,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Center(
+            child: TextButton(
+              onPressed: () =>
+                  setState(() => _atlas = loadOrganAtlas(widget.bundle)),
+              child: Text(_t('Reload the atlas', 'Повторить загрузку атласа')),
+            ),
+          );
+        }
+        if (!snapshot.hasData)
+          return const Center(child: CircularProgressIndicator());
+        if (_index == _round.length) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$_score / ${_round.length}',
+                  key: const Key('body-quiz-score'),
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
-              ),
-            );
-          }
-          if (!snapshot.hasData)
-            return const Center(child: CircularProgressIndicator());
-          if (_index == _round.length) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '$_score / ${_round.length}',
-                    key: const Key('body-quiz-score'),
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  FilledButton(
-                    onPressed: () => setState(() {
-                      _round.shuffle();
-                      _index = _score = 0;
-                    }),
-                    child: Text(_t('Play again', 'Ещё раунд')),
-                  ),
-                ],
-              ),
-            );
-          }
-          return _question(snapshot.data!);
-        },
+                FilledButton(
+                  onPressed: () => setState(() {
+                    _round.shuffle();
+                    _index = _score = 0;
+                  }),
+                  child: Text(_t('Play again', 'Ещё раунд')),
+                ),
+              ],
+            ),
+          );
+        }
+        return _question(snapshot.data!);
+      },
+    );
+    if (widget.embedded) return SafeArea(child: content);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.layer == BodyLayer.skeleton
+              ? _t('Find the bones', 'Найди кости')
+              : _t('Find the organ', 'Найди орган'),
+        ),
       ),
-    ),
-  );
+      body: SafeArea(child: content),
+    );
+  }
 
   Widget _question(OrganAtlas atlas) {
     final target = atlas.organ(_round[_index]);

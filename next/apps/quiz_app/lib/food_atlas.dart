@@ -13,6 +13,112 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'food_atlas_models.dart';
 
+const _foodPhotoOverrides = <String, _FoodPhoto>{
+  // The shared atlas-media manifest predates the standalone Wikimedia image.
+  // Do not fall back to its decorative atlas cell: it is not a dish photograph.
+  'bibimbap': _FoodPhoto(
+    asset: 'assets/quizipedia/world-dish-bibimbap.webp',
+    attribution: 'Sous Chef · Wikimedia Commons',
+    license: 'CC BY 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  ),
+};
+
+String? foodDishPhotoAsset(String dishId) => _foodPhotoOverrides[dishId]?.asset;
+
+class _FoodPhoto {
+  const _FoodPhoto({
+    required this.asset,
+    required this.attribution,
+    required this.license,
+    required this.sourceUrl,
+    required this.licenseUrl,
+  });
+
+  final String asset, attribution, license, sourceUrl, licenseUrl;
+}
+
+class FoodDishMedia extends StatelessWidget {
+  const FoodDishMedia({
+    super.key,
+    required this.dishId,
+    this.compact = false,
+    this.thumbnailSize = 52,
+  });
+
+  final String dishId;
+  final bool compact;
+  final double thumbnailSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = _foodPhotoOverrides[dishId];
+    if (photo == null) {
+      return AtlasMedia(
+        scope: 'food',
+        entityId: dishId,
+        compact: compact,
+        thumbnailSize: thumbnailSize,
+      );
+    }
+
+    Widget missing() => compact
+        ? SizedBox.square(
+            dimension: thumbnailSize,
+            child: const Icon(Icons.image_outlined),
+          )
+        : const SizedBox.shrink();
+    final image = Image.asset(
+      photo.asset,
+      width: compact ? thumbnailSize : double.infinity,
+      height: compact ? thumbnailSize : 240,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stack) => missing(),
+    );
+    if (compact) {
+      return ClipRRect(borderRadius: BorderRadius.circular(8), child: image);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(borderRadius: BorderRadius.circular(8), child: image),
+        TextButton.icon(
+          icon: const Icon(Icons.info_outline, size: 16),
+          label: const Text('Изображение и автор'),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (dialogContext) => AlertDialog(
+              title: const Text('Об изображении'),
+              content: Text('${photo.attribution}\n${photo.license}'),
+              actions: [
+                TextButton(
+                  onPressed: () => launchUrl(
+                    Uri.parse(photo.sourceUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: const Text('Источник изображения'),
+                ),
+                TextButton(
+                  onPressed: () => launchUrl(
+                    Uri.parse(photo.licenseUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: const Text('Условия использования'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Закрыть'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 Future<FoodAtlas> loadFoodAtlas([AssetBundle? bundle]) async {
   final raw = await (bundle ?? rootBundle).loadString(foodAtlasAsset);
   return FoodAtlas.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
@@ -232,11 +338,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
               Card(
                 child: ListTile(
                   key: Key('food-${dish.id}'),
-                  leading: AtlasMedia(
-                    scope: 'food',
-                    entityId: dish.id,
-                    compact: true,
-                  ),
+                  leading: FoodDishMedia(dishId: dish.id, compact: true),
                   title: Text(_name(dish)),
                   subtitle: Text(
                     '${_claim(dish.countryRu, dish.countryEn)} · ${_region(dish)}\n${_claim(dish.summaryRu, dish.summaryEn)}',
@@ -259,7 +361,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AtlasMedia(scope: 'food', entityId: dish.id),
+          FoodDishMedia(dishId: dish.id),
           Row(
             children: [
               Expanded(

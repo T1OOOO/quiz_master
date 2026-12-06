@@ -23,9 +23,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'quizipedia.dart';
 import 'science_page.dart';
 import 'topic_collections.dart';
+import 'learning_topic.dart';
 import 'picture_quiz.dart';
 import 'anatomy_practice.dart';
-import 'body_atlas.dart' show BodyLayer;
+import 'body_atlas.dart' show BodyAtlasPage, BodyLayer;
 import 'body_quiz.dart';
 import 'organ_atlas.dart';
 import 'organ_atlas_3d.dart' show supportsAnatomy3D;
@@ -266,11 +267,19 @@ GoRouter createRouter({String initialLocation = '/'}) {
             ),
           ),
           GoRoute(path: '/science', builder: (_, _) => const SciencePage()),
-          GoRoute(path: '/study', builder: (_, _) => const StudyLibraryPage()),
+          GoRoute(
+            path: '/study',
+            builder: (_, state) => StudyLibraryPage(
+              key: ValueKey(state.uri),
+              category: state.uri.queryParameters['category'],
+            ),
+          ),
           GoRoute(
             path: '/study/:moduleId/practice',
-            builder: (_, state) =>
-                StudyPracticePage(moduleId: state.pathParameters['moduleId']!),
+            builder: (_, state) => StudyArticlePage(
+              moduleId: state.pathParameters['moduleId']!,
+              startInPractice: true,
+            ),
           ),
           GoRoute(
             path: '/study/:moduleId',

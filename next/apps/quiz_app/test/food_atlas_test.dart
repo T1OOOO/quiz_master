@@ -7,6 +7,44 @@ import 'package:quiz_app/food_atlas.dart';
 import 'package:quiz_app/food_atlas_models.dart';
 
 void main() {
+  test('Bibimbap maps to its dedicated real dish photograph', () {
+    expect(
+      foodDishPhotoAsset('bibimbap'),
+      'assets/quizipedia/world-dish-bibimbap.webp',
+    );
+  });
+
+  testWidgets('Bibimbap uses its photo in compact and detail media', (
+    tester,
+  ) async {
+    final bundle = _PhotoBundle();
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: bundle,
+        child: const MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                FoodDishMedia(dishId: 'bibimbap', compact: true),
+                FoodDishMedia(dishId: 'bibimbap'),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      bundle.requested,
+      contains('assets/quizipedia/world-dish-bibimbap.webp'),
+    );
+    expect(
+      bundle.requested,
+      isNot(contains('assets/quizipedia/media-atlas-food-01.jpg')),
+    );
+  });
+
   test('a dish may omit undocumented variants', () {
     final data = _fixture();
     (data['dishes'] as List).first['variants'] = <Object>[];
@@ -187,6 +225,19 @@ class _RecoveryBundle extends _Bundle {
   Future<String> loadString(String key, {bool cache = true}) async {
     if (++loads == 1) throw const FormatException('broken asset');
     return super.loadString(key, cache: cache);
+  }
+}
+
+class _PhotoBundle extends CachingAssetBundle {
+  final requested = <String>[];
+
+  @override
+  Future<ByteData> load(String key) async {
+    requested.add(key);
+    if (key == 'AssetManifest.bin') {
+      return const StandardMessageCodec().encodeMessage(<String, Object>{})!;
+    }
+    throw FlutterError('Image deliberately unavailable');
   }
 }
 

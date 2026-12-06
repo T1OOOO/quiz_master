@@ -197,7 +197,7 @@ void main() {
   );
 
   testWidgets(
-    'study deep link has article back navigation and shared home menu',
+    'study practice deep link opens the same article and has shared navigation',
     (tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -212,9 +212,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('nav-back')));
+      expect(find.byType(StudyArticlePage), findsOneWidget);
+      expect(find.byType(QuestionCard), findsOneWidget);
+      await tester.tap(find.text('Theory'));
       await tester.pumpAndSettle();
       expect(find.byType(StudyArticlePage), findsOneWidget);
+      expect(find.byType(QuestionCard), findsNothing);
+      expect(find.byKey(const Key('study-contents')), findsOneWidget);
       await tester.tap(find.byKey(const Key('nav-back')));
       await tester.pumpAndSettle();
       expect(find.byType(StudyLibraryPage), findsOneWidget);
@@ -321,6 +325,25 @@ void main() {
       expect(find.text('A primary source'), findsOneWidget);
       expect(find.text('World History'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'theory shows every correct answer and explanation for its round',
+    (tester) async {
+      final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
+      await _pumpStudyArticle(tester, module);
+      final guide = find.byKey(const Key('study-answer-guide'));
+      await tester.ensureVisible(guide);
+      await tester.tap(guide);
+      await tester.pumpAndSettle();
+      expect(find.text(module.questions.first.text), findsOneWidget);
+      expect(find.text(module.questions.last.text), findsOneWidget);
+      expect(find.text('Choice C\nReason from the source.'), findsNWidgets(2));
+      await tester.tap(find.text('Practice'));
+      await tester.pumpAndSettle();
+      expect(find.byType(QuestionCard), findsOneWidget);
+      expect(find.text('1 / 2'), findsOneWidget);
     },
   );
 

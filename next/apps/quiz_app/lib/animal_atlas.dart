@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'atlas_media.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
+import 'learning_topic.dart';
 
 const _animalsAsset = 'assets/quizipedia/animals.json';
 
@@ -131,6 +132,7 @@ class AnimalsPage extends StatefulWidget {
     this.rareOnly = false,
     this.initialGroup,
     this.photoPractice,
+    this.embedded = false,
   });
 
   final AssetBundle? bundle;
@@ -139,6 +141,7 @@ class AnimalsPage extends StatefulWidget {
   final AnimalRecord? initialAnimal;
   final String? initialGroup;
   final Widget Function(BuildContext context, String? group)? photoPractice;
+  final bool embedded;
 
   @override
   State<AnimalsPage> createState() => _AnimalsPageState();
@@ -170,226 +173,269 @@ class _AnimalsPageState extends State<AnimalsPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        widget.rareOnly
-            ? 'Редкие животные'
-            : widget.breeds?.title ?? 'Животные',
-      ),
-      actions: [
-        if (widget.photoPractice case final practice?)
-          IconButton(
-            tooltip: 'Угадай по фото',
-            icon: const Icon(Icons.quiz_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => practice(context, _group),
+  Widget build(BuildContext context) {
+    // Cats and dogs are learned as individual, source-linked records before
+    // their image questions.  Keeping this at the catalogue entry point also
+    // covers search/deep links that construct AnimalsPage directly.
+    if (widget.breeds case final breeds? when !widget.embedded) {
+      return LearningTopicPage(
+        title: breeds.title,
+        theory: (_) => AnimalsPage(
+          bundle: widget.bundle,
+          breeds: breeds,
+          initialAnimal: widget.initialAnimal,
+          embedded: true,
+        ),
+        practice: (_) => _BreedPractice(bundle: widget.bundle, breeds: breeds),
+      );
+    }
+    return Scaffold(
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              title: Text(
+                widget.rareOnly
+                    ? 'Редкие животные'
+                    : widget.breeds?.title ?? 'Животные',
               ),
+              actions: [
+                if (widget.photoPractice case final practice?
+                    when !widget.embedded)
+                  IconButton(
+                    tooltip: 'Угадай по фото',
+                    icon: const Icon(Icons.quiz_outlined),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => practice(context, _group),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-          ),
-      ],
-    ),
-    body: FutureBuilder<List<AnimalRecord>>(
-      future: _animals,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Center(child: Text('Не удалось загрузить каталог животных.'));
-        }
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final animals = snapshot.data!;
-        final groups = <String, List<AnimalRecord>>{};
-        for (final animal in animals) {
-          (groups[animal.groupRu] ??= []).add(animal);
-        }
-        final groupNames = groups.keys.toList()..sort();
-        final group = groups[_group];
-        final query = _search.text.trim().toLowerCase();
-        final visible = <String, List<AnimalRecord>>{};
-        for (final animal in group ?? animals) {
-          if (query.isEmpty ||
-              '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
-                query,
-              )) {
-            (visible[animal.groupRu] ??= []).add(animal);
+      body: FutureBuilder<List<AnimalRecord>>(
+        future: _animals,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: Text('Не удалось загрузить каталог животных.'),
+            );
           }
-        }
-        final visibleCount = visible.values.fold<int>(
-          0,
-          (count, entries) => count + entries.length,
-        );
-        return SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1180),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final width = constraints.maxWidth;
-                    final columns = width >= 1080
-                        ? 3
-                        : width >= 780
-                        ? 2
-                        : 1;
-                    final cardHeight = math.max(
-                      122.0,
-                      MediaQuery.textScalerOf(context).scale(92) + 28,
-                    );
-                    return CustomScrollView(
-                      slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.only(top: 8),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (widget.breeds == null) ...[
-                                  DropdownButtonFormField<String>(
-                                    key: const Key('animal-topic'),
-                                    initialValue: _group ?? '',
-                                    isExpanded: true,
-                                    decoration: const InputDecoration(
-                                      labelText: 'Тема',
-                                      prefixIcon: Icon(Icons.category_outlined),
-                                    ),
-                                    items: [
-                                      DropdownMenuItem(
-                                        key: const Key('animal-group-all'),
-                                        value: '',
-                                        child: Text('Все (${animals.length})'),
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final animals = snapshot.data!;
+          final groups = <String, List<AnimalRecord>>{};
+          for (final animal in animals) {
+            (groups[animal.groupRu] ??= []).add(animal);
+          }
+          final groupNames = groups.keys.toList()..sort();
+          final group = groups[_group];
+          final query = _search.text.trim().toLowerCase();
+          final visible = <String, List<AnimalRecord>>{};
+          for (final animal in group ?? animals) {
+            if (query.isEmpty ||
+                '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
+                  query,
+                )) {
+              (visible[animal.groupRu] ??= []).add(animal);
+            }
+          }
+          final visibleCount = visible.values.fold<int>(
+            0,
+            (count, entries) => count + entries.length,
+          );
+          return SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1180),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final width = constraints.maxWidth;
+                      final columns = width >= 1080
+                          ? 3
+                          : width >= 780
+                          ? 2
+                          : 1;
+                      final cardHeight = math.max(
+                        122.0,
+                        MediaQuery.textScalerOf(context).scale(92) + 28,
+                      );
+                      return CustomScrollView(
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.only(top: 8),
+                            sliver: SliverToBoxAdapter(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (widget.breeds == null) ...[
+                                    DropdownButtonFormField<String>(
+                                      key: const Key('animal-topic'),
+                                      initialValue: _group ?? '',
+                                      isExpanded: true,
+                                      decoration: const InputDecoration(
+                                        labelText: 'Тема',
+                                        prefixIcon: Icon(
+                                          Icons.category_outlined,
+                                        ),
                                       ),
-                                      for (final name in groupNames)
+                                      items: [
                                         DropdownMenuItem(
-                                          key: Key('animal-group-$name'),
-                                          value: name,
+                                          key: const Key('animal-group-all'),
+                                          value: '',
                                           child: Text(
-                                            '$name (${groups[name]!.length})',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
+                                            'Все (${animals.length})',
                                           ),
                                         ),
-                                    ],
-                                    onChanged: (name) => setState(
-                                      () => _group = name == '' ? null : name,
+                                        for (final name in groupNames)
+                                          DropdownMenuItem(
+                                            key: Key('animal-group-$name'),
+                                            value: name,
+                                            child: Text(
+                                              '$name (${groups[name]!.length})',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                      ],
+                                      onChanged: (name) => setState(
+                                        () => _group = name == '' ? null : name,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                  ],
+                                  if (!widget.embedded)
+                                    Align(
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: Tooltip(
+                                        message: 'Тренировка по фактам',
+                                        child: FilledButton.icon(
+                                          onPressed: () => Navigator.of(context)
+                                              .push(
+                                                MaterialPageRoute<void>(
+                                                  builder: (_) =>
+                                                      FactPracticePage(
+                                                        scope: 'animals',
+                                                        facts: animalStudyFacts(
+                                                          animals,
+                                                        ),
+                                                        entityIds: group
+                                                            ?.map(
+                                                              (animal) =>
+                                                                  animal.id,
+                                                            )
+                                                            .toSet(),
+                                                      ),
+                                                ),
+                                              ),
+                                          icon: const Icon(Icons.quiz_outlined),
+                                          label: Text(
+                                            group == null
+                                                ? 'Тренировка'
+                                                : 'Тренировка по теме',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  const SizedBox(height: 16),
+                                  TextField(
+                                    key: const Key('animal-search'),
+                                    controller: _search,
+                                    onChanged: (_) => setState(() {}),
+                                    decoration: InputDecoration(
+                                      labelText: widget.breeds == null
+                                          ? 'Найти животное'
+                                          : 'Найти породу',
+                                      prefixIcon: const Icon(Icons.search),
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-                                ],
-                                Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Tooltip(
-                                    message: 'Тренировка по фактам',
-                                    child: FilledButton.icon(
-                                      onPressed: () => Navigator.of(context)
-                                          .push(
-                                            MaterialPageRoute<void>(
-                                              builder: (_) => FactPracticePage(
-                                                scope: 'animals',
-                                                facts: animalStudyFacts(
-                                                  animals,
-                                                ),
-                                                entityIds: group
-                                                    ?.map((animal) => animal.id)
-                                                    .toSet(),
-                                              ),
-                                            ),
-                                          ),
-                                      icon: const Icon(Icons.quiz_outlined),
-                                      label: Text(
-                                        group == null
-                                            ? 'Тренировка'
-                                            : 'Тренировка по теме',
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                TextField(
-                                  key: const Key('animal-search'),
-                                  controller: _search,
-                                  onChanged: (_) => setState(() {}),
-                                  decoration: InputDecoration(
-                                    labelText: widget.breeds == null
-                                        ? 'Найти животное'
-                                        : 'Найти породу',
-                                    prefixIcon: const Icon(Icons.search),
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  'Найдено: $visibleCount',
-                                  style: Theme.of(context).textTheme.titleSmall,
-                                ),
-                                const SizedBox(height: 8),
-                                if (visible.isEmpty)
-                                  const Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 20),
-                                    child: Text(
-                                      'По вашему запросу ничего не найдено.',
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        for (final section in visible.entries) ...[
-                          if (widget.breeds == null && group == null)
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-                                child: Semantics(
-                                  key: Key('animal-heading-${section.key}'),
-                                  header: true,
-                                  child: Text(
-                                    section.key,
+                                  Text(
+                                    'Найдено: $visibleCount',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .titleMedium,
+                                        .titleSmall,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  if (visible.isEmpty)
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 20,
+                                      ),
+                                      child: Text(
+                                        'По вашему запросу ничего не найдено.',
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          for (final section in visible.entries) ...[
+                            if (widget.breeds == null && group == null)
+                              SliverToBoxAdapter(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    4,
+                                    12,
+                                    4,
+                                    4,
+                                  ),
+                                  child: Semantics(
+                                    key: Key('animal-heading-${section.key}'),
+                                    header: true,
+                                    child: Text(
+                                      section.key,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          if (columns > 1)
-                            SliverGrid.builder(
-                              itemCount: section.value.length,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: columns,
-                                    crossAxisSpacing: 12,
-                                    mainAxisSpacing: 12,
-                                    mainAxisExtent: cardHeight,
-                                  ),
-                              itemBuilder: (_, index) =>
-                                  _animalCard(section.value[index], wide: true),
-                            )
-                          else
-                            SliverList.builder(
-                              itemCount: section.value.length,
-                              itemBuilder: (_, index) =>
-                                  _animalCard(section.value[index]),
-                            ),
+                            if (columns > 1)
+                              SliverGrid.builder(
+                                itemCount: section.value.length,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: columns,
+                                      crossAxisSpacing: 12,
+                                      mainAxisSpacing: 12,
+                                      mainAxisExtent: cardHeight,
+                                    ),
+                                itemBuilder: (_, index) => _animalCard(
+                                  section.value[index],
+                                  wide: true,
+                                ),
+                              )
+                            else
+                              SliverList.builder(
+                                itemCount: section.value.length,
+                                itemBuilder: (_, index) =>
+                                    _animalCard(section.value[index]),
+                              ),
+                          ],
+                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
                         ],
-                        const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                      ],
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
-          ),
-        );
-      },
-    ),
-    bottomSheet: _selected == null
-        ? null
-        : _AnimalDetails(
-            animal: _selected!,
-            onClose: () => setState(() => _selected = null),
-          ),
-  );
+          );
+        },
+      ),
+      bottomSheet: _selected == null
+          ? null
+          : _AnimalDetails(
+              animal: _selected!,
+              onClose: () => setState(() => _selected = null),
+            ),
+    );
+  }
 
   Widget _animalCard(AnimalRecord animal, {bool wide = false}) {
     final key = Key('animal-${animal.id}');
@@ -464,6 +510,33 @@ class _AnimalsPageState extends State<AnimalsPage> {
       ),
     );
   }
+}
+
+class _BreedPractice extends StatelessWidget {
+  const _BreedPractice({required this.bundle, required this.breeds});
+
+  final AssetBundle? bundle;
+  final BreedAtlas breeds;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<AnimalRecord>>(
+    future: loadAnimals(bundle ?? DefaultAssetBundle.of(context)),
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return const Center(child: Text('Не удалось загрузить породы.'));
+      }
+      if (!snapshot.hasData) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      final animals = snapshot.data!
+          .where((animal) => animal.groupRu == breeds.group)
+          .toList();
+      return FactPracticePage(
+        scope: 'animals',
+        facts: animalStudyFacts(animals),
+      );
+    },
+  );
 }
 
 class _AnimalDetails extends StatelessWidget {

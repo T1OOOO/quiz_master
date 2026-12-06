@@ -55,6 +55,23 @@ Offset _screen(WidgetTester tester, Offset scenePoint) {
 }
 
 void main() {
+  testWidgets('embedded anatomy quiz leaves its host app bar intact', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: BodyQuizPage(layer: BodyLayer.organs, embedded: true),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.byKey(const Key('body-quiz-prompt')), findsOneWidget);
+  });
+
   for (final layer in [BodyLayer.organs, BodyLayer.skeleton]) {
     testWidgets('anatomy quiz grades every unlabelled structure in $layer', (
       tester,

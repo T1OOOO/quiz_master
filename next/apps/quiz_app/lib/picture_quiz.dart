@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'animal_atlas.dart';
+import 'learning_topic.dart';
 
 enum _PictureTopic {
   cats('Породы кошек', 'Cat breeds'),
@@ -440,7 +441,7 @@ class PictureQuizPage extends StatelessWidget {
     BuildContext context,
     String collection, {
     String? group,
-  }) => _PictureRound(
+  }) => _PictureTopicPage(
     topic: switch (collection) {
       'arias' => _PictureTopic.ariaWorks,
       'classical' => _PictureTopic.works,
@@ -484,7 +485,7 @@ class PictureQuizPage extends StatelessWidget {
       );
     }
 
-    return _PictureRound(
+    return _PictureTopicPage(
       topic: artist ? _PictureTopic.painters : _PictureTopic.paintings,
       ru: ru,
       optionEntries: [
@@ -505,7 +506,7 @@ class PictureQuizPage extends StatelessWidget {
     BuildContext context, {
     required bool performer,
     String? region,
-  }) => _PictureRound(
+  }) => _PictureTopicPage(
     topic: performer ? _PictureTopic.songPerformers : _PictureTopic.songTitles,
     ru: Localizations.localeOf(context).languageCode == 'ru',
     region: region,
@@ -514,20 +515,27 @@ class PictureQuizPage extends StatelessWidget {
   static Widget classicalRound(
     BuildContext context, {
     required bool composer,
-  }) => _PictureRound(
+  }) => _PictureTopicPage(
     topic: composer ? _PictureTopic.composers : _PictureTopic.works,
     ru: Localizations.localeOf(context).languageCode == 'ru',
   );
 
-  static Widget balletRound(BuildContext context) => _PictureRound(
+  static Widget balletRound(BuildContext context) => _PictureTopicPage(
     topic: _PictureTopic.balletTest,
     ru: Localizations.localeOf(context).languageCode == 'ru',
   );
 
-  static Widget operaRound(BuildContext context) => _PictureRound(
+  static Widget operaRound(BuildContext context) => _PictureTopicPage(
     topic: _PictureTopic.operaTest,
     ru: Localizations.localeOf(context).languageCode == 'ru',
   );
+
+  /// A stable route for catalogue rows that store a PictureTopic name.
+  static Widget namedRound(BuildContext context, String topicName) =>
+      _PictureTopicPage(
+        topic: _PictureTopic.values.byName(topicName),
+        ru: Localizations.localeOf(context).languageCode == 'ru',
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -576,7 +584,7 @@ class PictureQuizPage extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => _PictureRound(topic: topic, ru: ru),
+                    builder: (_) => _PictureTopicPage(topic: topic, ru: ru),
                   ),
                 ),
               ),
@@ -588,6 +596,196 @@ class PictureQuizPage extends StatelessWidget {
   }
 }
 
+class _PictureTopicPage extends StatelessWidget {
+  const _PictureTopicPage({
+    required this.topic,
+    required this.ru,
+    this.region,
+    this.group,
+    this.entries,
+    this.optionEntries = const [],
+  });
+
+  final _PictureTopic topic;
+  final bool ru;
+  final String? region, group;
+  final List<PictureEntry>? entries;
+  final List<PictureEntry> optionEntries;
+
+  @override
+  Widget build(BuildContext context) => LearningTopicPage(
+    title: ru ? topic.ru : topic.en,
+    theory: (_) => _PictureTheory(
+      topic: topic,
+      ru: ru,
+      region: region,
+      group: group,
+      entries: entries,
+    ),
+    practice: (_) => _PictureRound(
+      topic: topic,
+      ru: ru,
+      region: region,
+      group: group,
+      entries: entries,
+      optionEntries: optionEntries,
+      embedded: true,
+    ),
+  );
+}
+
+class _PictureTheory extends StatefulWidget {
+  const _PictureTheory({
+    required this.topic,
+    required this.ru,
+    this.region,
+    this.group,
+    this.entries,
+  });
+
+  final _PictureTopic topic;
+  final bool ru;
+  final String? region, group;
+  final List<PictureEntry>? entries;
+
+  @override
+  State<_PictureTheory> createState() => _PictureTheoryState();
+}
+
+class _PictureTheoryState extends State<_PictureTheory> {
+  late Future<List<PictureEntry>> _deck;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final entries = widget.entries;
+    _deck = entries != null
+        ? Future.value(entries)
+        : _entries(
+            DefaultAssetBundle.of(context),
+            widget.topic,
+            widget.ru,
+          ).then(
+            (items) => items
+                .where(
+                  (item) =>
+                      (widget.region == null || item.region == widget.region) &&
+                      (widget.group == null ||
+                          item.comparisonGroup == widget.group),
+                )
+                .toList(),
+          );
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<PictureEntry>>(
+    future: _deck,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return Center(
+          child: Text(
+            widget.ru
+                ? 'Не удалось открыть подборку'
+                : 'Could not open this topic',
+          ),
+        );
+      }
+      if (!snapshot.hasData)
+        return const Center(child: CircularProgressIndicator());
+      return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          for (final entry in snapshot.data!)
+            Card(
+              key: Key('picture-theory-${entry.name}'),
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (entry.prompt != null) ...[
+                      Text(
+                        entry.prompt!,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      Text('${widget.ru ? 'Ответ' : 'Answer'}: ${entry.name}'),
+                    ] else
+                      Text(
+                        entry.name,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    if (_hasMedia(entry)) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 220,
+                        child: Center(child: _pictureMedia(entry, widget.ru)),
+                      ),
+                    ],
+                    if (entry.fact.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(entry.fact),
+                    ],
+                    if (entry.credit.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        entry.credit,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                    if (Uri.tryParse(entry.source) case final Uri uri
+                        when uri.scheme == 'https')
+                      TextButton(
+                        onPressed: () => launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        child: Text(widget.ru ? 'Источник' : 'Source'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+bool _hasMedia(PictureEntry entry) =>
+    entry.asset != null ||
+    entry.imageUrl != null ||
+    entry.flag != null ||
+    entry.audio != null;
+
+Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
+  entry.audio,
+  entry.flag,
+  entry.imageUrl,
+)) {
+  (final String audio, _, _) => AudioExcerptPlayer(asset: audio, ru: ru),
+  (_, final String encoded, _) => Image.memory(
+    base64Decode(encoded),
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  ),
+  (_, _, final String imageUrl) => Image.network(
+    imageUrl,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+    webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+    errorBuilder: (_, _, _) => Center(
+      child: Text(ru ? 'Репродукция недоступна' : 'Artwork image unavailable'),
+    ),
+  ),
+  _ => Image.asset(
+    entry.asset!,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  ),
+};
+
 class _PictureRound extends StatefulWidget {
   const _PictureRound({
     required this.topic,
@@ -596,12 +794,14 @@ class _PictureRound extends StatefulWidget {
     this.group,
     this.entries,
     this.optionEntries = const [],
+    this.embedded = false,
   });
   final _PictureTopic topic;
   final bool ru;
   final String? region, group;
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
+  final bool embedded;
 
   @override
   State<_PictureRound> createState() => _PictureRoundState();
@@ -640,7 +840,9 @@ class _PictureRoundState extends State<_PictureRound> {
   Widget build(BuildContext context) {
     final ru = widget.ru;
     return Scaffold(
-      appBar: AppBar(title: Text(ru ? widget.topic.ru : widget.topic.en)),
+      appBar: widget.embedded
+          ? null
+          : AppBar(title: Text(ru ? widget.topic.ru : widget.topic.en)),
       body: FutureBuilder(
         future: _deck,
         builder: (context, snapshot) {
@@ -706,31 +908,7 @@ class _PictureRoundState extends State<_PictureRound> {
               prompt,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            (_, final String audio, _, _) => AudioExcerptPlayer(
-              asset: audio,
-              ru: ru,
-            ),
-            (_, _, final String encoded, _) => Image.memory(
-              base64Decode(encoded),
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            ),
-            (_, _, _, final String imageUrl) => Image.network(
-              imageUrl,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-              errorBuilder: (_, _, _) => Center(
-                child: Text(
-                  ru ? 'Репродукция недоступна' : 'Artwork image unavailable',
-                ),
-              ),
-            ),
-            _ => Image.asset(
-              answer.asset!,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            ),
+            _ => _pictureMedia(answer, ru),
           };
           return ListView(
             key: ValueKey(_index),

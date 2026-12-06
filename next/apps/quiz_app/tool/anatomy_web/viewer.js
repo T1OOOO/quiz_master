@@ -113,6 +113,7 @@ function initialize() {
   let generation = 0;
   let layerRevision = 0;
   let selected = null;
+  let hovered = null;
   let isolated = false;
   let catalog = new Map();
   const mode = $('practice-mode');
@@ -222,9 +223,11 @@ function initialize() {
     if (selected) field.value = key(selected);
   }
   function select(mesh) {
-    if (selected) selected.material.emissive.setRGB(0, 0, 0);
+    const previous = selected;
     if (mesh !== selected && isolated) isolate(false);
     selected = mesh;
+    paintHighlight(previous);
+    paintHighlight(selected);
     $('selection').hidden = !selected || Boolean(practiceLayer);
     if (selected) {
       selected.material.emissive.set(new Color('#cba357'));
@@ -233,6 +236,31 @@ function initialize() {
       $('details').hidden = !embedded || !cardIds[key(selected)];
     }
     $('structures').value = selected ? key(selected) : '';
+    render();
+  }
+  // Meshes receive separate materials on load, so a transient hover colour
+  // cannot change a sibling structure or the source GLB. Keep the selected
+  // answer stronger than hover feedback; click/drag state remains separate.
+  function paintHighlight(mesh) {
+    if (!mesh) return;
+    if (mesh === selected) {
+      mesh.material.emissive.set(new Color('#cba357'));
+      mesh.material.emissiveIntensity = .28;
+    } else if (mesh === hovered) {
+      mesh.material.emissive.set(new Color('#4f9f86'));
+      mesh.material.emissiveIntensity = .24;
+    } else {
+      mesh.material.emissive.setRGB(0, 0, 0);
+      mesh.material.emissiveIntensity = 1;
+    }
+  }
+  function setHovered(mesh) {
+    if (mesh === hovered) return;
+    const previous = hovered;
+    hovered = mesh;
+    paintHighlight(previous);
+    paintHighlight(hovered);
+    canvas.style.cursor = hovered ? 'pointer' : 'grab';
     render();
   }
   function focus() {
@@ -423,20 +451,7 @@ function initialize() {
   const pointers = new Set();
   let press = null;
   const canvas = renderer.domElement;
-  canvas.addEventListener('pointerdown', (event) => {
-    pointers.add(event.pointerId);
-    press = pointers.size === 1 && event.button === 0 ? new Vector2(event.clientX, event.clientY) : null;
-  });
-  canvas.addEventListener('pointermove', (event) => {
-    if (press?.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) press = null;
-  });
-  canvas.addEventListener('pointerup', (event) => {
-    pointers.delete(event.pointerId);
-    if (!press || pointers.size || press.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) {
-      press = null;
-      return;
-    }
-    press = null;
+  function pick(event) {
     const rect = canvas.getBoundingClientRect();
     ray.setFromCamera(new Vector2(
       (event.clientX - rect.left) / rect.width * 2 - 1,
@@ -450,11 +465,30 @@ function initialize() {
         if (mesh.isMesh && mesh.visible) targets.push(mesh);
       });
     }
-    const hit = ray.intersectObjects(targets, false)[0];
-    if (practiceLayer) answer(hit?.object);
-    else select(hit?.object ?? null);
+    return ray.intersectObjects(targets, false)[0]?.object ?? null;
+  }
+  canvas.addEventListener('pointerdown', (event) => {
+    pointers.add(event.pointerId);
+    press = pointers.size === 1 && event.button === 0 ? new Vector2(event.clientX, event.clientY) : null;
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (press?.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) press = null;
+    // Hover is mouse-only, and never runs during a drag/pinch gesture.
+    if (event.pointerType === 'mouse' && pointers.size === 0) setHovered(pick(event));
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    pointers.delete(event.pointerId);
+    if (!press || pointers.size || press.distanceTo(new Vector2(event.clientX, event.clientY)) > 7) {
+      press = null;
+      return;
+    }
+    press = null;
+    const hit = pick(event);
+    if (practiceLayer) answer(hit);
+    else select(hit);
   });
   canvas.addEventListener('pointercancel', (event) => { pointers.delete(event.pointerId); press = null; });
+  canvas.addEventListener('pointerleave', () => setHovered(null));
 
   fetch('./catalog.json').then((response) => {
     if (!response.ok) throw Error('Catalog unavailable');

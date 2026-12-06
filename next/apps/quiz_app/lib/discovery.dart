@@ -3,6 +3,89 @@ part of 'main.dart';
 String _atlasQuizLabel(BuildContext context, String en, String ru) =>
     Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
 
+class _LibraryTopic {
+  const _LibraryTopic(this.id, this.folder, this.title, this.open);
+  final String id, folder, title;
+  final WidgetBuilder open;
+}
+
+List<_LibraryTopic> _libraryTopics(BuildContext context) => [
+  for (final (id, folder, en, ru) in [
+    ('artTest', 'Искусство', 'Painting', 'Живопись'),
+    ('paintings', 'Искусство', 'Famous paintings', 'Известные картины'),
+    ('painters', 'Искусство', 'Painters', 'Художники'),
+    ('balletTest', 'Искусство', 'Ballet', 'Балет'),
+    ('classicalTest', 'Музыка', 'Classical music', 'Классическая музыка'),
+    ('operaTest', 'Музыка', 'Opera', 'Опера'),
+    (
+      'works',
+      'Музыка',
+      'Identify a classical work',
+      'Угадай классическое произведение',
+    ),
+    ('composers', 'Музыка', 'Identify the composer', 'Угадай композитора'),
+    (
+      'performers',
+      'Музыка',
+      'Identify the classical performer',
+      'Угадай исполнителя классики',
+    ),
+    ('ariaWorks', 'Музыка', 'Identify the aria', 'Угадай арию'),
+    ('songTitles', 'Музыка', 'Identify the song', 'Угадай песню'),
+    (
+      'songPerformers',
+      'Музыка',
+      'Identify the singer',
+      'Угадай исполнителя песни',
+    ),
+    ('cats', 'Природа', 'Cat breeds', 'Породы кошек'),
+    ('dogs', 'Природа', 'Dog breeds', 'Породы собак'),
+    ('birds', 'Природа', 'Birds', 'Птицы'),
+  ])
+    _LibraryTopic(
+      id,
+      folder,
+      _atlasQuizLabel(context, en, ru),
+      (context) => PictureQuizPage.namedRound(context, id),
+    ),
+  for (final (mode, en, ru) in [
+    (0, 'Find a country on the map', 'Найди страну на карте'),
+    (2, 'Name the outlined country', 'Угадай страну по контуру'),
+  ])
+    _LibraryTopic(
+      'map-$mode',
+      'География',
+      _atlasQuizLabel(context, en, ru),
+      (context) => LearningTopicPage(
+        title: _atlasQuizLabel(context, en, ru),
+        theory: (_) => const KnowledgeMapPage(),
+        practice: (_) => KnowledgeMapPage(initialPracticeMode: mode),
+      ),
+    ),
+  for (final (layer, en, ru) in [
+    (BodyLayer.organs, 'Find the organ', 'Найди орган'),
+    (BodyLayer.skeleton, 'Find the bones', 'Найди кости'),
+  ])
+    _LibraryTopic(
+      layer.name,
+      'Биология/Анатомия',
+      _atlasQuizLabel(context, en, ru),
+      (context) => LearningTopicPage(
+        title: _atlasQuizLabel(context, en, ru),
+        theory: (_) => BodyAtlasPage(embedded: true, initialLayers: {layer}),
+        practice: (_) => supportsAnatomy3D
+            ? OrganAtlasPage(
+                embedded: true,
+                startIn3D: true,
+                practice3D: layer == BodyLayer.organs
+                    ? AnatomyPractice.organs
+                    : AnatomyPractice.skeleton,
+              )
+            : BodyQuizPage(layer: layer, embedded: true),
+      ),
+    ),
+];
+
 int questionRoundCount(int questions) {
   if (questions < 20) return 0;
   final fullRounds = questions ~/ 20;
@@ -198,6 +281,27 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
               folders.add(rest.split('/').first);
             }
           }
+          final topics = <_LibraryTopic>[];
+          if (widget.difficulty == null) {
+            for (final topic in _libraryTopics(context)) {
+              if (query.isNotEmpty) {
+                if ('${topic.title} ${topic.folder}'.toLowerCase().contains(
+                  query,
+                )) {
+                  topics.add(topic);
+                }
+              } else if (topic.folder == widget.folder) {
+                topics.add(topic);
+              } else if (widget.folder.isEmpty ||
+                  topic.folder.startsWith('${widget.folder}/')) {
+                final rest = widget.folder.isEmpty
+                    ? topic.folder
+                    : topic.folder.substring(widget.folder.length + 1);
+                folders.add(rest.split('/').first);
+              }
+            }
+          }
+          topics.sort((a, b) => a.title.compareTo(b.title));
           visible.sort((a, b) => a.title.compareTo(b.title));
           final sortedFolders = folders.toList()..sort();
           final segments = widget.folder.isEmpty
@@ -236,91 +340,6 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      if (widget.folder.isEmpty &&
-                          query.isEmpty &&
-                          widget.difficulty == null)
-                        ListTile(
-                          key: const Key('culture-text-quizzes'),
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.quiz_outlined),
-                          title: Text(
-                            Localizations.localeOf(context).languageCode == 'ru'
-                                ? 'Тесты по искусству и музыке'
-                                : 'Art and music quizzes',
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  const PictureQuizPage(textTests: true),
-                            ),
-                          ),
-                        ),
-                      if (widget.folder.isEmpty &&
-                          query.isEmpty &&
-                          widget.difficulty == null)
-                        ExpansionTile(
-                          key: const Key('interactive-atlas-quizzes'),
-                          tilePadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.touch_app_outlined),
-                          title: Text(
-                            _atlasQuizLabel(
-                              context,
-                              'Interactive atlas quizzes',
-                              'Интерактивные тесты по атласам',
-                            ),
-                          ),
-                          children: [
-                            for (final (mode, en, ru) in [
-                              (
-                                'find',
-                                'Find a country on the map',
-                                'Найди страну на карте',
-                              ),
-                              (
-                                'outline',
-                                'Name the outlined country',
-                                'Угадай страну по контуру',
-                              ),
-                            ])
-                              ListTile(
-                                leading: const Icon(Icons.public),
-                                title: Text(_atlasQuizLabel(context, en, ru)),
-                                onTap: () => context.push(
-                                  '/atlas/map-preview?practice=$mode',
-                                ),
-                              ),
-                            for (final (layer, en, ru) in [
-                              (
-                                BodyLayer.organs,
-                                'Find the organ',
-                                'Найди орган',
-                              ),
-                              (
-                                BodyLayer.skeleton,
-                                'Find the bones',
-                                'Найди кости',
-                              ),
-                            ])
-                              ListTile(
-                                leading: const Icon(Icons.accessibility_new),
-                                title: Text(_atlasQuizLabel(context, en, ru)),
-                                onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => supportsAnatomy3D
-                                        ? OrganAtlasPage(
-                                            startIn3D: true,
-                                            practice3D:
-                                                layer == BodyLayer.organs
-                                                ? AnatomyPractice.organs
-                                                : AnatomyPractice.skeleton,
-                                          )
-                                        : BodyQuizPage(layer: layer),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
                       if (packs.any((pack) => pack.difficultyCounts != null))
                         Wrap(
                           spacing: 8,
@@ -429,8 +448,28 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                           },
                         ),
                       ],
-                      for (final pack in visible) _packCard(pack, l10n),
-                      if (sortedFolders.isEmpty && visible.isEmpty)
+                      for (final topic in topics)
+                        _libraryCard(
+                          key: Key('learning-topic-${topic.id}'),
+                          title: topic.title,
+                          category: topic.folder,
+                          onTap: () => Navigator.of(
+                            context,
+                          ).push(MaterialPageRoute<void>(builder: topic.open)),
+                        ),
+                      for (final pack in visible)
+                        _libraryCard(
+                          key: Key('pack-${pack.id}'),
+                          title: pack.title,
+                          category: pack.category,
+                          subtitle: l10n.questionsCount(pack.questions),
+                          onTap: () => context.go(
+                            _quizLocation(pack.id, null, widget.difficulty),
+                          ),
+                        ),
+                      if (sortedFolders.isEmpty &&
+                          visible.isEmpty &&
+                          topics.isEmpty)
                         Padding(
                           padding: const EdgeInsets.all(24),
                           child: Text(
@@ -450,33 +489,35 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
     );
   }
 
-  Widget _packCard(CatalogPack pack, AppLocalizations l10n) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      child: ListTile(
-        key: Key('pack-${pack.id}'),
-        minVerticalPadding: 8,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Image.asset(
-            categoryCoverAsset(pack.category),
-            width: 64,
-            height: 64,
-            fit: BoxFit.cover,
-            cacheWidth: 160,
-            excludeFromSemantics: true,
-          ),
+  Widget _libraryCard({
+    required Key key,
+    required String title,
+    required String category,
+    required VoidCallback onTap,
+    String? subtitle,
+  }) => Card(
+    margin: const EdgeInsets.symmetric(vertical: 4),
+    child: ListTile(
+      key: key,
+      minVerticalPadding: 8,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+      leading: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.asset(
+          categoryCoverAsset(category),
+          width: 64,
+          height: 64,
+          fit: BoxFit.cover,
+          cacheWidth: 160,
+          excludeFromSemantics: true,
         ),
-        title: Text(pack.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-        subtitle: Text(l10n.questionsCount(pack.questions)),
-        trailing: const Icon(Icons.play_arrow),
-        // One round needs no picker.
-        onTap: () =>
-            context.go(_quizLocation(pack.id, null, widget.difficulty)),
       ),
-    );
-  }
+      title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }
 
 String _quizLocation(

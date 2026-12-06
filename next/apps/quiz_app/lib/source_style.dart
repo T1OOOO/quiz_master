@@ -360,6 +360,12 @@ class SourceFolderCard extends StatelessWidget {
 }
 
 String categoryCoverAsset(String category) {
+  switch (category.split('/').first) {
+    case 'Искусство':
+      return 'assets/categories/history-art-cover.webp';
+    case 'Биология':
+      return 'assets/quizipedia/home-anatomy.webp';
+  }
   const topicCovers = {
     'География/Столицы': 'assets/categories/geography-capitals-cover.webp',
     'География/Флаги': 'assets/categories/geography-flags-cover.webp',
