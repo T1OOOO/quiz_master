@@ -143,6 +143,22 @@ class TopicCollections extends StatelessWidget {
       'Species, adaptations and habitats',
     ),
     (
+      'rare-birds',
+      Icons.flutter_dash_outlined,
+      'Редкие птицы',
+      'Rare birds',
+      'Птицы с фотографиями и фактами',
+      'Birds with photos and facts',
+    ),
+    (
+      'rare-fish',
+      Icons.set_meal_outlined,
+      'Редкие рыбы',
+      'Rare fish',
+      'Обитатели рек, озёр и океанов',
+      'Freshwater and marine species',
+    ),
+    (
       'opera',
       Icons.theater_comedy_outlined,
       'Номера в операх',
@@ -1214,11 +1230,17 @@ class TopicCollections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (collection == 'animals') {
+    if (const {'animals', 'rare-birds', 'rare-fish'}.contains(collection)) {
       return AnimalsPage(
+        key: ValueKey(collection),
         rareOnly: true,
-        photoPractice: (context) =>
-            PictureQuizPage.collectionRound(context, 'animals'),
+        initialGroup: switch (collection) {
+          'rare-birds' => 'Птицы',
+          'rare-fish' => 'Рыбы',
+          _ => null,
+        },
+        photoPractice: (context, group) =>
+            PictureQuizPage.collectionRound(context, 'animals', group: group),
       );
     }
     if (collection == 'rare-plants') {

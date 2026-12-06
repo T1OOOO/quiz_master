@@ -129,6 +129,7 @@ class AnimalsPage extends StatefulWidget {
     this.breeds,
     this.initialAnimal,
     this.rareOnly = false,
+    this.initialGroup,
     this.photoPractice,
   });
 
@@ -136,7 +137,8 @@ class AnimalsPage extends StatefulWidget {
   final bool training, rareOnly;
   final BreedAtlas? breeds;
   final AnimalRecord? initialAnimal;
-  final WidgetBuilder? photoPractice;
+  final String? initialGroup;
+  final Widget Function(BuildContext context, String? group)? photoPractice;
 
   @override
   State<AnimalsPage> createState() => _AnimalsPageState();
@@ -144,7 +146,7 @@ class AnimalsPage extends StatefulWidget {
 
 class _AnimalsPageState extends State<AnimalsPage> {
   final _search = TextEditingController();
-  String? _group;
+  late String? _group = widget.initialGroup;
   late AnimalRecord? _selected = widget.initialAnimal;
   late final Future<List<AnimalRecord>> _animals = _load();
 
@@ -176,13 +178,15 @@ class _AnimalsPageState extends State<AnimalsPage> {
             : widget.breeds?.title ?? 'Животные',
       ),
       actions: [
-        if (widget.photoPractice case final WidgetBuilder practice)
+        if (widget.photoPractice case final practice?)
           IconButton(
             tooltip: 'Угадай по фото',
             icon: const Icon(Icons.quiz_outlined),
-            onPressed: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: practice)),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => practice(context, _group),
+              ),
+            ),
           ),
       ],
     ),

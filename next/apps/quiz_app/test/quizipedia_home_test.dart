@@ -263,6 +263,8 @@ void main() {
       'Unusual fruits',
       'Salads',
       'Rare animals',
+      'Rare birds',
+      'Rare fish',
       'Opera numbers',
       'Musicals',
       'Arias',

@@ -44,7 +44,12 @@ const _animalsJson = '''{
       ]
     }''';
 
-Widget _app({BreedAtlas? breeds, _Bundle? assets, double textScale = 1}) {
+Widget _app({
+  BreedAtlas? breeds,
+  _Bundle? assets,
+  double textScale = 1,
+  String? initialGroup,
+}) {
   final bundle = assets ?? _Bundle();
   return DefaultAssetBundle(
     bundle: bundle,
@@ -54,7 +59,11 @@ Widget _app({BreedAtlas? breeds, _Bundle? assets, double textScale = 1}) {
             .copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
-      home: AnimalsPage(bundle: bundle, breeds: breeds),
+      home: AnimalsPage(
+        bundle: bundle,
+        breeds: breeds,
+        initialGroup: initialGroup,
+      ),
     ),
   );
 }
@@ -259,6 +268,14 @@ void main() {
     );
     expect(practice.entityIds, {'goldfish', 'clownfish'});
     expect(practice.facts, hasLength(10));
+  });
+
+  testWidgets('a fish deep link opens with fish selected', (tester) async {
+    await tester.pumpWidget(_app(initialGroup: 'Рыбы'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('animal-goldfish')), findsOneWidget);
+    expect(find.byKey(const Key('animal-clownfish')), findsOneWidget);
+    expect(find.byKey(const Key('animal-lion')), findsNothing);
   });
 
   testWidgets('search opens a source-linked detail with image fallback', (

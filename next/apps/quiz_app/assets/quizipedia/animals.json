@@ -4714,6 +4714,1206 @@
         "В отличие от многих мелких речных раков, этот вид очень медленно взрослеет."
       ],
       "source_url": "https://en.wikipedia.org/wiki/Tasmanian_giant_freshwater_crayfish"
+    },
+    {
+      "id": "goblin_shark",
+      "name_ru": "Акула-домовой",
+      "wiki_title": "Goblin shark",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У глубоководной акулы длинное уплощённое рыло и вытягивающиеся вперёд челюсти.",
+      "highlights_ru": [
+        "Большинство находок связано с континентальными склонами."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Goblin_shark"
+    },
+    {
+      "id": "megamouth",
+      "name_ru": "Большеротая акула",
+      "wiki_title": "Megamouth shark",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Пасть большеротой акулы находится ближе к концу головы, чем у многих других акул.",
+      "highlights_ru": [
+        "Это одна из крупных акул, питающихся мелкими планктонными организмами."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Megamouth_shark"
+    },
+    {
+      "id": "largetooth_sawfish",
+      "name_ru": "Крупнозубая рыба-пила",
+      "wiki_title": "Largetooth sawfish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "На длинном рыле по обеим сторонам расположены крупные зубцы.",
+      "highlights_ru": [
+        "Вид способен подниматься из прибрежных вод в реки."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Largetooth_sawfish"
+    },
+    {
+      "id": "zebra_shark",
+      "name_ru": "Зебровая акула",
+      "wiki_title": "Zebra shark",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У молодых акул светлые полосы на тёмном фоне, а у взрослых на светлой коже видны тёмные пятна.",
+      "highlights_ru": [
+        "У взрослых вдоль спины тянутся заметные продольные гребни."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zebra_shark"
+    },
+    {
+      "id": "angelshark",
+      "name_ru": "Европейский морской ангел",
+      "wiki_title": "Squatina squatina",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Широкие грудные плавники и плоское тело помогают акуле скрываться на песчаном дне.",
+      "highlights_ru": [
+        "Она подстерегает добычу из засады."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Squatina_squatina"
+    },
+    {
+      "id": "greenland_shark",
+      "name_ru": "Гренландская полярная акула",
+      "wiki_title": "Greenland shark",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот вид встречается в холодных водах Северной Атлантики и Арктики.",
+      "highlights_ru": [
+        "Возраст акул изучают в том числе по белкам хрусталика глаза."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Greenland_shark"
+    },
+    {
+      "id": "sandtiger_shark",
+      "name_ru": "Обыкновенная песчаная акула",
+      "wiki_title": "Sand tiger shark",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Длинные узкие зубы видны даже при почти закрытой пасти.",
+      "highlights_ru": [
+        "Акула может заглатывать воздух у поверхности, чтобы регулировать плавучесть."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sand_tiger_shark"
+    },
+    {
+      "id": "giant_freshwater_stingray",
+      "name_ru": "Гигантский пресноводный скат",
+      "wiki_title": "Giant freshwater stingray",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Крупный скат с широким плоским диском обитает в реках Юго-Восточной Азии.",
+      "highlights_ru": [
+        "У него длинный тонкий хвост."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Giant_freshwater_stingray"
+    },
+    {
+      "id": "bowmouth_guitarfish",
+      "name_ru": "Гребнехвостый рохлевый скат",
+      "wiki_title": "Rhina ancylostomus",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Голова и передняя часть тела широкие, а задняя часть напоминает тело акулы.",
+      "highlights_ru": [
+        "Над глазами и на спине имеются ряды крупных шипов."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Rhina_ancylostomus"
+    },
+    {
+      "id": "reef_manta",
+      "name_ru": "Рифовая манта",
+      "wiki_title": "Reef manta ray",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У рта манты есть парные головные лопасти, которые направляют воду с пищей.",
+      "highlights_ru": [
+        "Рифовые манты регулярно посещают участки, где мелкие рыбы очищают их кожу."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Reef_manta_ray"
+    },
+    {
+      "id": "pallid_sturgeon",
+      "name_ru": "Бледный лопатонос",
+      "wiki_title": "Pallid sturgeon",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Рыло уплощено и расширено, а усики помогают находить корм у дна.",
+      "highlights_ru": [
+        "Дикие популяции принадлежат бассейну Миссисипи и Миссури."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Pallid_sturgeon"
+    },
+    {
+      "id": "alabama_sturgeon",
+      "name_ru": "Алабамский лопатонос",
+      "wiki_title": "Alabama sturgeon",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот небольшой осётр известен из речной системы Мобил в США.",
+      "highlights_ru": [
+        "Во время поисков отдельных рыб метили, чтобы проследить их перемещения."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Alabama_sturgeon"
+    },
+    {
+      "id": "lake_sturgeon",
+      "name_ru": "Озёрный осётр",
+      "wiki_title": "Lake sturgeon",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот североамериканский осётр большую часть жизни проводит в пресной воде.",
+      "highlights_ru": [
+        "Молодые рыбы имеют более заметные костные щитки, чем крупные взрослые."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lake_sturgeon"
+    },
+    {
+      "id": "american_paddlefish",
+      "name_ru": "Американский веслонос",
+      "wiki_title": "American paddlefish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Длинное рыло напоминает весло и несёт чувствительные рецепторы.",
+      "highlights_ru": [
+        "Взрослые веслоносы фильтруют мелкие организмы из воды."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/American_paddlefish"
+    },
+    {
+      "id": "mekong_giant_catfish",
+      "name_ru": "Гигантский меконгский сом",
+      "wiki_title": "Mekong giant catfish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот крупный сом принадлежит речной системе Меконга.",
+      "highlights_ru": [
+        "У взрослых рыб привычные для сомов длинные усики отсутствуют."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Mekong_giant_catfish"
+    },
+    {
+      "id": "giant_barb",
+      "name_ru": "Гигантский усач",
+      "wiki_title": "Giant barb",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта крупная карповая рыба обитает в бассейнах рек Юго-Восточной Азии.",
+      "highlights_ru": [
+        "Её считают национальной рыбой Камбоджи."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Giant_barb"
+    },
+    {
+      "id": "sakhalin_taimen",
+      "name_ru": "Сахалинский таймень",
+      "wiki_title": "Sakhalin taimen",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Крупный лососёвый хищник встречается в северо-западной части Тихоокеанского региона.",
+      "highlights_ru": [
+        "Отдельные популяции проводят часть жизни в прибрежном море."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sakhalin_taimen"
+    },
+    {
+      "id": "huchen",
+      "name_ru": "Дунайский лосось",
+      "wiki_title": "Huchen",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Это крупная пресноводная лососёвая рыба бассейна Дуная.",
+      "highlights_ru": [
+        "У взрослых рыб на боках нередко заметны тёмные пятна."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Huchen"
+    },
+    {
+      "id": "bull_trout",
+      "name_ru": "Большеголовый голец",
+      "wiki_title": "Bull trout",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот североамериканский голец предпочитает холодную воду.",
+      "highlights_ru": [
+        "На тёмном теле видны светлые пятна."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bull_trout"
+    },
+    {
+      "id": "apache_trout",
+      "name_ru": "Форель апачей",
+      "wiki_title": "Apache trout",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Естественный ареал этой рыбы связан с горными водотоками Аризоны.",
+      "highlights_ru": [
+        "На золотистых боках заметны тёмные точки."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Apache_trout"
+    },
+    {
+      "id": "gila_trout",
+      "name_ru": "Форель реки Хила",
+      "wiki_title": "Gila trout",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта лососёвая рыба происходит из бассейна реки Хила на юго-западе США.",
+      "highlights_ru": [
+        "Тёмные пятна на боках чаще заметны ближе к спине."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gila_trout"
+    },
+    {
+      "id": "european_eel",
+      "name_ru": "Европейский речной угорь",
+      "wiki_title": "European eel",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Для размножения европейские угри мигрируют из рек и прибрежных вод к Саргассову морю.",
+      "highlights_ru": [
+        "Молодые личинки прозрачны и имеют форму листа."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/European_eel"
+    },
+    {
+      "id": "japanese_eel",
+      "name_ru": "Японский угорь",
+      "wiki_title": "Japanese eel",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот проходной угорь растёт в пресных и прибрежных водах Восточной Азии.",
+      "highlights_ru": [
+        "Для размножения он уходит далеко в открытый океан."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Japanese_eel"
+    },
+    {
+      "id": "napoleon_wrasse",
+      "name_ru": "Рыба-наполеон",
+      "wiki_title": "Humphead wrasse",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У крупных взрослых рыб над глазами выражен лобный горб.",
+      "highlights_ru": [
+        "Массивные челюсти помогают справляться с твёрдой добычей."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Humphead_wrasse"
+    },
+    {
+      "id": "bumphead_parrotfish",
+      "name_ru": "Зелёная горбатая рыба-попугай",
+      "wiki_title": "Green humphead parrotfish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Сросшиеся зубы образуют клюв, которым рыба откусывает кусочки рифового субстрата.",
+      "highlights_ru": [
+        "На лбу взрослых рыб вырастает выраженный выступ."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Green_humphead_parrotfish"
+    },
+    {
+      "id": "knysna_seahorse",
+      "name_ru": "Книснинский морской конёк",
+      "wiki_title": "Knysna seahorse",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот южноафриканский конёк обитает в нескольких эстуариях.",
+      "highlights_ru": [
+        "Хвост помогает удерживаться среди водных растений."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Knysna_seahorse"
+    },
+    {
+      "id": "white_seahorse",
+      "name_ru": "Морской конёк Уайта",
+      "wiki_title": "New Holland seahorse",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот вид встречается у восточного побережья Австралии.",
+      "highlights_ru": [
+        "Морские коньки используют хвост, чтобы держаться за опору."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/New_Holland_seahorse"
+    },
+    {
+      "id": "spotted_handfish",
+      "name_ru": "Пятнистая рыба-рука",
+      "wiki_title": "Spotted handfish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Грудные плавники похожи на маленькие лапки. Рыба передвигается по дну, опираясь на них.",
+      "highlights_ru": [
+        "Известные популяции связаны с юго-востоком Тасмании."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Spotted_handfish"
+    },
+    {
+      "id": "grotto_sculpin",
+      "name_ru": "Пещерный подкаменщик",
+      "wiki_title": "Grotto sculpin",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта небольшая североамериканская рыба связана с пещерными ручьями штата Миссури.",
+      "highlights_ru": [
+        "У пещерных особей глаза уменьшены."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Grotto_sculpin"
+    },
+    {
+      "id": "white_river_springfish",
+      "name_ru": "Родниковая рыба Уайт-Ривер",
+      "wiki_title": "White River springfish",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта рыба обитает в системе источников и небольших водотоков Невады.",
+      "highlights_ru": [
+        "Её естественные популяции разделены участками пустынного ландшафта."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/White_River_springfish"
+    },
+    {
+      "id": "moapa_dace",
+      "name_ru": "Елец Моапы",
+      "wiki_title": "Moapa dace",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот небольшой карповый вид связан с тёплыми источниками Невады.",
+      "highlights_ru": [
+        "В природе его находят в верховьях реки Мадди."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Moapa_dace"
+    },
+    {
+      "id": "blackside_dace",
+      "name_ru": "Чернобокий елец",
+      "wiki_title": "Blackside dace",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "По боку рыбы проходит тёмная полоса.",
+      "highlights_ru": [
+        "Естественный ареал находится в небольших водотоках бассейна Камберленда."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Blackside_dace"
+    },
+    {
+      "id": "candy_darter",
+      "name_ru": "Пёстрый дартер",
+      "wiki_title": "Etheostoma osburni",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У взрослых самцов яркие цветные полосы на боках.",
+      "highlights_ru": [
+        "Вид связан с речными системами в бассейне Нью-Ривер."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Etheostoma_osburni"
+    },
+    {
+      "id": "snail_darter",
+      "name_ru": "Улитковый дартер",
+      "wiki_title": "Snail darter",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Мелкая окуневая рыба ищет беспозвоночных на дне рек.",
+      "highlights_ru": [
+        "Часть рациона составляют небольшие водные улитки."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Snail_darter"
+    },
+    {
+      "id": "butterfly_splitfin",
+      "name_ru": "Бабочковая амека",
+      "wiki_title": "Butterfly splitfin",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Самцы отличаются жёлтым краем хвостового плавника.",
+      "highlights_ru": [
+        "Вид происходит из речной системы западной Мексики."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Butterfly_splitfin"
+    },
+    {
+      "id": "tequila_splitfin",
+      "name_ru": "Зоогонетикус текила",
+      "wiki_title": "Zoogoneticus tequila",
+      "group_ru": "Рыбы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У самца по краю хвоста проходит яркая оранжевая полоса.",
+      "highlights_ru": [
+        "Вид возвращали в природные водоёмы Мексики после разведения в неволе."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zoogoneticus_tequila"
+    },
+    {
+      "id": "rowi",
+      "name_ru": "Киви рови",
+      "wiki_title": "Okarito kiwi",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Рови живёт на западе Южного острова Новой Зеландии.",
+      "highlights_ru": [
+        "Как и другие киви, он ведёт преимущественно ночной образ жизни."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Okarito_kiwi"
+    },
+    {
+      "id": "chatham_petrel",
+      "name_ru": "Чатемский тайфунник",
+      "wiki_title": "Chatham Islands petrel",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Морская птица гнездится в норах на островах архипелага Чатем.",
+      "highlights_ru": [
+        "В остальное время она проводит большую часть жизни над океаном."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Chatham_Islands_petrel"
+    },
+    {
+      "id": "magenta_petrel",
+      "name_ru": "Тайфунник таико",
+      "wiki_title": "Magenta petrel",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот редкий морской вид гнездится на острове Чатем.",
+      "highlights_ru": [
+        "Для гнездования птица использует норы в лесу."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Magenta_petrel"
+    },
+    {
+      "id": "zepas_petrel",
+      "name_ru": "Мадейрский тайфунник",
+      "wiki_title": "Zino's petrel",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот тайфунник гнездится высоко в горах Мадейры.",
+      "highlights_ru": [
+        "На гнездовые скалы птицы возвращаются в сумерках и ночью."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Zino%27s_petrel"
+    },
+    {
+      "id": "black_capped_petrel",
+      "name_ru": "Черношапочный тайфунник",
+      "wiki_title": "Black-capped petrel",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У этого морского тайфунника тёмная верхняя часть головы.",
+      "highlights_ru": [
+        "Известные места гнездования находятся на крутых склонах Карибского региона."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Black-capped_petrel"
+    },
+    {
+      "id": "new_zealand_storm_petrel",
+      "name_ru": "Новозеландская качурка",
+      "wiki_title": "New Zealand storm petrel",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эту маленькую птицу узнают по тёмным полосам на белой нижней стороне тела.",
+      "highlights_ru": [
+        "После долгого отсутствия наблюдений её вновь заметили в начале XXI века."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/New_Zealand_storm_petrel"
+    },
+    {
+      "id": "yellow_eyed_penguin",
+      "name_ru": "Желтоглазый пингвин",
+      "wiki_title": "Yellow-eyed penguin",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У взрослых птиц глаза жёлтые и видна светлая полоса, огибающая голову.",
+      "highlights_ru": [
+        "Для гнездования этот вид часто выбирает укрытые растительностью места."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Yellow-eyed_penguin"
+    },
+    {
+      "id": "erect_crested_penguin",
+      "name_ru": "Большой хохлатый пингвин",
+      "wiki_title": "Erect-crested penguin",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Жёлтые перья над глазами направлены вверх.",
+      "highlights_ru": [
+        "Основные гнездовые острова лежат к югу от Новой Зеландии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Erect-crested_penguin"
+    },
+    {
+      "id": "african_penguin",
+      "name_ru": "Очковый пингвин",
+      "wiki_title": "African penguin",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Над глазами видны участки голой розоватой кожи.",
+      "highlights_ru": [
+        "Вокруг юга Африки вид образует колонии на островах и в прибрежных районах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/African_penguin"
+    },
+    {
+      "id": "siberian_crane",
+      "name_ru": "Стерх",
+      "wiki_title": "Siberian crane",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Взрослых стерхов легко заметить по белому оперению и красному участку вокруг клюва.",
+      "highlights_ru": [
+        "На пролёте и зимовке они зависят от водно-болотных угодий."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Siberian_crane"
+    },
+    {
+      "id": "sarus_crane",
+      "name_ru": "Индийский журавль",
+      "wiki_title": "Sarus crane",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У взрослых индийских журавлей верх шеи и голова покрыты красной голой кожей.",
+      "highlights_ru": [
+        "Птица часто кормится в болотистых местах и на полях."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Sarus_crane"
+    },
+    {
+      "id": "white_naped_crane",
+      "name_ru": "Даурский журавль",
+      "wiki_title": "White-naped crane",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Светлая полоса проходит по задней части шеи.",
+      "highlights_ru": [
+        "Птицы мигрируют между северо-восточной Азией и более южными зимовками."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/White-naped_crane"
+    },
+    {
+      "id": "great_indian_bustard",
+      "name_ru": "Большая индийская дрофа",
+      "wiki_title": "Great Indian bustard",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта тяжёлая наземная птица связана с открытыми сухими равнинами.",
+      "highlights_ru": [
+        "У взрослых самцов выражена тёмная шапочка на голове."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Great_Indian_bustard"
+    },
+    {
+      "id": "bengal_florican",
+      "name_ru": "Бенгальская дрофа",
+      "wiki_title": "Bengal florican",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Самцы этой дрофы во время брачной демонстрации высоко подскакивают над травой.",
+      "highlights_ru": [
+        "Большую часть времени птица проводит на открытых травянистых участках."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bengal_florican"
+    },
+    {
+      "id": "akikiki",
+      "name_ru": "Кауаиская цветочница",
+      "wiki_title": "ʻAkikiki",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Небольшая серая птица ищет насекомых и пауков на коре и ветках.",
+      "highlights_ru": [
+        "Её природный ареал ограничен островом Кауаи."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBAkikiki"
+    },
+    {
+      "id": "akiapolaau",
+      "name_ru": "Акиаполаау",
+      "wiki_title": "ʻAkiapōlāʻau",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Длинное загнутое надклювье резко отличается от короткой нижней части клюва.",
+      "highlights_ru": [
+        "Нижней частью клюва птица вскрывает кору, а верхней извлекает добычу."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBAkiap%C5%8Dl%C4%81%CA%BBau"
+    },
+    {
+      "id": "iiwi",
+      "name_ru": "Гавайская цветочница ииви",
+      "wiki_title": "ʻIʻiwi",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Ярко-красная птица имеет длинный изогнутый клюв.",
+      "highlights_ru": [
+        "Она кормится нектаром и посещает цветущие деревья в горных лесах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBI%CA%BBiwi"
+    },
+    {
+      "id": "maui_parrotbill",
+      "name_ru": "Мауийская хохлатая цветочница",
+      "wiki_title": "Maui parrotbill",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У кивикиу крупный загнутый клюв, которым она вскрывает веточки.",
+      "highlights_ru": [
+        "Этот вид известен с острова Мауи."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Maui_parrotbill"
+    },
+    {
+      "id": "luzon_bleeding_heart",
+      "name_ru": "Лусонский кровавогрудый голубь",
+      "wiki_title": "Luzon bleeding-heart",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Красное пятно на светлой груди напоминает каплю крови.",
+      "highlights_ru": [
+        "Птица проводит немало времени на лесной подстилке."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Luzon_bleeding-heart"
+    },
+    {
+      "id": "negros_bleeding_heart",
+      "name_ru": "Негросский кровавогрудый голубь",
+      "wiki_title": "Negros bleeding-heart pigeon",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "На груди заметно красно-оранжевое пятно.",
+      "highlights_ru": [
+        "Вид связан с лесами островов Негрос и Панай."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Negros_bleeding-heart_pigeon"
+    },
+    {
+      "id": "nicobar_pigeon",
+      "name_ru": "Гривистый голубь",
+      "wiki_title": "Nicobar pigeon",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "На шее взрослой птицы свисают длинные металлически блестящие перья.",
+      "highlights_ru": [
+        "Вид часто встречается на небольших морских островах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nicobar_pigeon"
+    },
+    {
+      "id": "victoria_crowned_pigeon",
+      "name_ru": "Веероносный венценосный голубь",
+      "wiki_title": "Victoria crowned pigeon",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Кружевной хохол с белыми кончиками складывается в широкий веер.",
+      "highlights_ru": [
+        "Эта крупная птица ходит по подстилке лесов Новой Гвинеи."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Victoria_crowned_pigeon"
+    },
+    {
+      "id": "norfolk_parakeet",
+      "name_ru": "Норфолкский прыгающий попугай",
+      "wiki_title": "Norfolk parakeet",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У зелёного попугая красная полоса на лбу.",
+      "highlights_ru": [
+        "Его природный ареал ограничен островом Норфолк."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Norfolk_parakeet"
+    },
+    {
+      "id": "swift_parrot",
+      "name_ru": "Ласточковый попугай",
+      "wiki_title": "Swift parrot",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Быстрый попугай с узкими крыльями размножается на Тасмании.",
+      "highlights_ru": [
+        "Зимой птицы перемещаются на материковую часть Австралии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Swift_parrot"
+    },
+    {
+      "id": "thick_billed_parrot",
+      "name_ru": "Толстоклювый ара",
+      "wiki_title": "Thick-billed parrot",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У крупного зелёного попугая крепкий клюв и красные отметины на голове и крыльях.",
+      "highlights_ru": [
+        "В горных лесах Мексики он питается семенами хвойных."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Thick-billed_parrot"
+    },
+    {
+      "id": "lear_macaw",
+      "name_ru": "Индиговый ара",
+      "wiki_title": "Lear's macaw",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Тёмно-синее оперение контрастирует с жёлтой кожей у основания клюва.",
+      "highlights_ru": [
+        "В Бразилии важную часть его рациона составляют плоды пальмы лику́ри."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Lear%27s_macaw"
+    },
+    {
+      "id": "blue_throated_macaw",
+      "name_ru": "Синегорлый ара",
+      "wiki_title": "Blue-throated macaw",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Цветовое пятно под клювом отличает его от похожего сине-жёлтого ары.",
+      "highlights_ru": [
+        "Природные популяции живут в саваннах и пальмовых рощах Боливии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Blue-throated_macaw"
+    },
+    {
+      "id": "red_fronted_macaw",
+      "name_ru": "Краснолобый ара",
+      "wiki_title": "Red-fronted macaw",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Красные перья на лбу и плечах выделяются на зелёном оперении.",
+      "highlights_ru": [
+        "Вид родом из засушливых межгорных долин Боливии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Red-fronted_macaw"
+    },
+    {
+      "id": "modest_tiger_parrot",
+      "name_ru": "Скромный тигровый попугай",
+      "wiki_title": "Modest tiger parrot",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У этого попугая из Новой Гвинеи оперение спины напоминает узор из поперечных полос.",
+      "highlights_ru": [
+        "Вид встречается в горных лесах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Modest_tiger_parrot"
+    },
+    {
+      "id": "madagascar_pochard",
+      "name_ru": "Мадагаскарский нырок",
+      "wiki_title": "Madagascar pochard",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта утка добывает корм, ныряя в пресных водоёмах.",
+      "highlights_ru": [
+        "После долгого перерыва в наблюдениях диких птиц вновь обнаружили в XXI веке."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Madagascar_pochard"
+    },
+    {
+      "id": "brazilian_merganser",
+      "name_ru": "Бразильский крохаль",
+      "wiki_title": "Brazilian merganser",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Узкий клюв с зазубренными краями помогает удерживать рыбу.",
+      "highlights_ru": [
+        "Птица связана с прозрачными реками и быстрым течением."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Brazilian_merganser"
+    },
+    {
+      "id": "laysan_duck",
+      "name_ru": "Лайсанская кряква",
+      "wiki_title": "Laysan duck",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У небольшой бурой утки заметно светлое кольцо вокруг глаза.",
+      "highlights_ru": [
+        "Вид родом с острова Лайсан в северо-западной части Гавайского архипелага."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Laysan_duck"
+    },
+    {
+      "id": "baers_pochard",
+      "name_ru": "Нырок Бэра",
+      "wiki_title": "Baer's pochard",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта восточноазиатская утка часто погружается под воду в поисках корма.",
+      "highlights_ru": [
+        "У взрослых самцов тёмная голова имеет зеленоватый отлив."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Baer%27s_pochard"
+    },
+    {
+      "id": "sao_tome_grosbeak",
+      "name_ru": "Сан-томейский дубонос",
+      "wiki_title": "São Tomé grosbeak",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Очень мощный клюв выделяет птицу среди других обитателей леса Сан-Томе.",
+      "highlights_ru": [
+        "Вид известен только с этого острова."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_grosbeak"
+    },
+    {
+      "id": "new_zealand_falcon",
+      "name_ru": "Новозеландский сокол",
+      "wiki_title": "New Zealand falcon",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Сокол способен преследовать добычу среди деревьев.",
+      "highlights_ru": [
+        "Этот вид встречается только в Новой Зеландии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/New_Zealand_falcon"
+    },
+    {
+      "id": "kirtlands_warbler",
+      "name_ru": "Певун Киртланда",
+      "wiki_title": "Kirtland's warbler",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот североамериканский певун гнездится в молодых сосновых насаждениях.",
+      "highlights_ru": [
+        "Зимой основная часть популяции перемещается на Багамские острова."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Kirtland%27s_warbler"
+    },
+    {
+      "id": "white_rumped_vulture",
+      "name_ru": "Бенгальский гриф",
+      "wiki_title": "White-rumped vulture",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Белое надхвостье выделяется на фоне тёмных крыльев.",
+      "highlights_ru": [
+        "Птица ищет падаль, паря над открытыми участками."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/White-rumped_vulture"
+    },
+    {
+      "id": "red_headed_vulture",
+      "name_ru": "Красноголовый гриф",
+      "wiki_title": "Red-headed vulture",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У взрослых птиц голова и часть шеи голые и красноватые.",
+      "highlights_ru": [
+        "В полёте заметно контрастное белое основание пуховых перьев на бёдрах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Red-headed_vulture"
+    },
+    {
+      "id": "cape_vulture",
+      "name_ru": "Капский сип",
+      "wiki_title": "Cape vulture",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Взрослые птицы светлые, с тёмными маховыми перьями.",
+      "highlights_ru": [
+        "Гнёзда часто расположены колониями на скальных уступах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Cape_vulture"
+    },
+    {
+      "id": "bearded_vulture",
+      "name_ru": "Бородач",
+      "wiki_title": "Bearded vulture",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта крупная хищная птица питается в том числе костями.",
+      "highlights_ru": [
+        "Крупные кости бородач может сбрасывать на камни, чтобы разбить."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bearded_vulture"
+    },
+    {
+      "id": "black_stilt",
+      "name_ru": "Чёрный ходулочник",
+      "wiki_title": "Black stilt",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Взрослые птицы почти целиком чёрные и имеют очень длинные ноги.",
+      "highlights_ru": [
+        "Вид связан с мелководьями и речными долинами Южного острова Новой Зеландии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Black_stilt"
+    },
+    {
+      "id": "chatham_oystercatcher",
+      "name_ru": "Чатемский кулик-сорока",
+      "wiki_title": "Chatham Islands oystercatcher",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Оранжево-красный клюв длинный, прямой и заметен издалека.",
+      "highlights_ru": [
+        "Птицы кормятся на берегах островов архипелага Чатем."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Chatham_Islands_oystercatcher"
+    },
+    {
+      "id": "shore_plover",
+      "name_ru": "Береговой зуёк",
+      "wiki_title": "Shore plover",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У взрослых птиц светлая полоса на лбу отделяет тёмные участки головы.",
+      "highlights_ru": [
+        "Вид связан с каменистыми берегами Новой Зеландии и соседних островов."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Shore_plover"
+    },
+    {
+      "id": "socorro_dove",
+      "name_ru": "Сокоррский голубь",
+      "wiki_title": "Socorro dove",
+      "group_ru": "Птицы",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот островной голубь сохранился благодаря разведению в неволе.",
+      "highlights_ru": [
+        "Его естественный ареал — остров Сокорро у тихоокеанского побережья Мексики."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Socorro_dove"
+    },
+    {
+      "id": "giant_sable",
+      "name_ru": "Гигантская чёрная антилопа",
+      "wiki_title": "Giant sable antelope",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Это крупный анголезский подвид чёрной антилопы, известный длинными загнутыми назад рогами.",
+      "highlights_ru": [
+        "У самцов окраска обычно темнее, чем у самок."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Giant_sable_antelope"
+    },
+    {
+      "id": "nilgiri_tahr",
+      "name_ru": "Нилгирийский тар",
+      "wiki_title": "Nilgiri tahr",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот горный копытный обитает в южной части Западных Гат Индии.",
+      "highlights_ru": [
+        "У взрослых самцов на спине часто заметно светлое седловидное пятно."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Nilgiri_tahr"
+    },
+    {
+      "id": "ethiopian_ibex",
+      "name_ru": "Валийский козерог",
+      "wiki_title": "Walia ibex",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У самцов длинные дугообразные рога с выступами на передней стороне.",
+      "highlights_ru": [
+        "Этот вид встречается в горном массиве Сымен в Эфиопии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Walia_ibex"
+    },
+    {
+      "id": "formosan_serow",
+      "name_ru": "Тайваньский серау",
+      "wiki_title": "Taiwan serow",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Небольшой тёмный серау живёт на лесистых склонах Тайваня.",
+      "highlights_ru": [
+        "И у самцов, и у самок есть короткие рога."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Taiwan_serow"
+    },
+    {
+      "id": "monito_del_monte",
+      "name_ru": "Чилийский опоссум",
+      "wiki_title": "Monito del monte",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот маленький сумчатый зверёк населяет влажные леса Чили и Аргентины.",
+      "highlights_ru": [
+        "Вместе с пищей он рассеивает семена лесных растений."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Monito_del_monte"
+    },
+    {
+      "id": "solenodon",
+      "name_ru": "Гаитянский щелезуб",
+      "wiki_title": "Hispaniolan solenodon",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У этого ночного зверька вытянутая подвижная морда.",
+      "highlights_ru": [
+        "Добычу он ищет среди листьев, камней и рыхлой почвы."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Hispaniolan_solenodon"
+    },
+    {
+      "id": "tiger_quoll",
+      "name_ru": "Пятнистохвостая сумчатая куница",
+      "wiki_title": "Tiger quoll",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Белые пятна есть и на теле, и на хвосте — полезный признак для различения видов сумчатых куниц.",
+      "highlights_ru": [
+        "В природе зверёк живёт на востоке Австралии, в том числе на Тасмании."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Tiger_quoll"
+    },
+    {
+      "id": "bridled_nail_tail_wallaby",
+      "name_ru": "Уздечковый когтехвостый валлаби",
+      "wiki_title": "Bridled nail-tail wallaby",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "По плечам проходят светлые полосы, напоминающие уздечку.",
+      "highlights_ru": [
+        "На кончике хвоста находится небольшой роговой выступ."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Bridled_nail-tail_wallaby"
+    },
+    {
+      "id": "mala",
+      "name_ru": "Рыжий зайцевидный кенгуру",
+      "wiki_title": "Rufous hare-wallaby",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Это небольшое австралийское сумчатое обычно активно в сумерках и ночью.",
+      "highlights_ru": [
+        "Днём животное скрывается под травой или в неглубокой ямке."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Rufous_hare-wallaby"
+    },
+    {
+      "id": "potoroo",
+      "name_ru": "Потору Гильберта",
+      "wiki_title": "Gilbert's potoroo",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот редкий сумчатый живёт в густых зарослях юго-запада Австралии.",
+      "highlights_ru": [
+        "Подземные плодовые тела грибов составляют важную часть рациона."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Gilbert%27s_potoroo"
+    },
+    {
+      "id": "long_beaked_echidna",
+      "name_ru": "Проехидна Брюйна",
+      "wiki_title": "Western long-beaked echidna",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Длинное рыло помогает проехидне искать корм в мягкой почве.",
+      "highlights_ru": [
+        "Подобно другим однопроходным, самка откладывает яйцо."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Western_long-beaked_echidna"
+    },
+    {
+      "id": "numfor_tree_kangaroo",
+      "name_ru": "Древесный кенгуру Гудфеллоу",
+      "wiki_title": "Goodfellow's tree-kangaroo",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Этот кенгуру передвигается по деревьям горных лесов Новой Гвинеи.",
+      "highlights_ru": [
+        "Длинный хвост помогает сохранять равновесие на ветвях."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Goodfellow%27s_tree-kangaroo"
+    },
+    {
+      "id": "bactrian_wild_camel",
+      "name_ru": "Дикий двугорбый верблюд",
+      "wiki_title": "Wild Bactrian camel",
+      "group_ru": "Дикие млекопитающие",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Дикие бактрианы обитают в отдельных пустынных районах Монголии и Китая.",
+      "highlights_ru": [
+        "Это самостоятельный вид, отличный от домашнего двугорбого верблюда."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Wild_Bactrian_camel"
+    },
+    {
+      "id": "angonoka_cousin",
+      "name_ru": "Мадагаскарская большеголовая черепаха",
+      "wiki_title": "Madagascan big-headed turtle",
+      "group_ru": "Рептилии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "У этой пресноводной черепахи крупная голова и сильные челюсти.",
+      "highlights_ru": [
+        "Вид обитает в реках и озёрах западного Мадагаскара."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Madagascan_big-headed_turtle"
+    },
+    {
+      "id": "jamaican_iguana",
+      "name_ru": "Ямайская игуана",
+      "wiki_title": "Jamaican iguana",
+      "group_ru": "Рептилии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Эта крупная островная игуана сохранилась в сухих лесах Ямайки.",
+      "highlights_ru": [
+        "Взрослые игуаны питаются в основном листьями, цветками и плодами."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Jamaican_iguana"
+    },
+    {
+      "id": "fiji_crested_iguana",
+      "name_ru": "Фиджийская гребенчатая игуана",
+      "wiki_title": "Fiji crested iguana",
+      "group_ru": "Рептилии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "По верхней стороне тела проходит гребень из удлинённых чешуй.",
+      "highlights_ru": [
+        "На зелёных боках заметны контрастные светлые полосы."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Fiji_crested_iguana"
+    },
+    {
+      "id": "satanic_leaf_tailed_gecko",
+      "name_ru": "Фантастический листохвостый геккон",
+      "wiki_title": "Uroplatus phantasticus",
+      "group_ru": "Рептилии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Плоский хвост с неровными краями маскируется под сухой лист.",
+      "highlights_ru": [
+        "Этот мадагаскарский геккон активен ночью."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Uroplatus_phantasticus"
+    },
+    {
+      "id": "panamanian_golden_frog",
+      "name_ru": "Панамская золотая жаба",
+      "wiki_title": "Panamanian golden frog",
+      "group_ru": "Амфибии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Многие особи ярко-жёлтые, часто с тёмными пятнами.",
+      "highlights_ru": [
+        "Вблизи шумных ручьёв лягушки общаются в том числе движениями лап."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Panamanian_golden_frog"
+    },
+    {
+      "id": "corroboree_frog",
+      "name_ru": "Южная лягушка корробори",
+      "wiki_title": "Southern corroboree frog",
+      "group_ru": "Амфибии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "Чёрные полосы на жёлтом теле образуют контрастный рисунок.",
+      "highlights_ru": [
+        "Вид происходит из высокогорных районов юго-восточной Австралии."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Southern_corroboree_frog"
+    },
+    {
+      "id": "oregon_spotted_frog",
+      "name_ru": "Орегонская пятнистая лягушка",
+      "wiki_title": "Oregon spotted frog",
+      "group_ru": "Амфибии",
+      "kind_ru": "Редкий вид",
+      "fact_ru": "На теле заметны тёмные пятна с более светлыми участками вокруг них.",
+      "highlights_ru": [
+        "В течение большей части года лягушка остаётся в болотах и других водоёмах."
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Oregon_spotted_frog"
     }
   ]
 }

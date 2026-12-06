@@ -397,20 +397,24 @@ class PictureQuizPage extends StatelessWidget {
 
   final bool textTests;
 
-  static Widget collectionRound(BuildContext context, String collection) =>
-      _PictureRound(
-        topic: switch (collection) {
-          'arias' => _PictureTopic.ariaWorks,
-          'classical' => _PictureTopic.works,
-          'paintings' => _PictureTopic.paintings,
-          'devices' => _PictureTopic.deviceTest,
-          'animals' => _PictureTopic.rareAnimals,
-          'world-dishes' => _PictureTopic.worldDishes,
-          'rare-plants' => _PictureTopic.rarePlants,
-          _ => throw ArgumentError.value(collection),
-        },
-        ru: Localizations.localeOf(context).languageCode == 'ru',
-      );
+  static Widget collectionRound(
+    BuildContext context,
+    String collection, {
+    String? group,
+  }) => _PictureRound(
+    topic: switch (collection) {
+      'arias' => _PictureTopic.ariaWorks,
+      'classical' => _PictureTopic.works,
+      'paintings' => _PictureTopic.paintings,
+      'devices' => _PictureTopic.deviceTest,
+      'animals' => _PictureTopic.rareAnimals,
+      'world-dishes' => _PictureTopic.worldDishes,
+      'rare-plants' => _PictureTopic.rarePlants,
+      _ => throw ArgumentError.value(collection),
+    },
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+    group: group,
+  );
 
   static Widget indexedArtRound(
     BuildContext context,
@@ -548,12 +552,13 @@ class _PictureRound extends StatefulWidget {
     required this.topic,
     required this.ru,
     this.region,
+    this.group,
     this.entries,
     this.optionEntries = const [],
   });
   final _PictureTopic topic;
   final bool ru;
-  final String? region;
+  final String? region, group;
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
 
@@ -579,9 +584,14 @@ class _PictureRoundState extends State<_PictureRound> {
             widget.topic,
             widget.ru,
           ).then(
-            (items) => widget.region == null
-                ? items
-                : items.where((item) => item.region == widget.region).toList(),
+            (items) => items
+                .where(
+                  (item) =>
+                      (widget.region == null || item.region == widget.region) &&
+                      (widget.group == null ||
+                          item.comparisonGroup == widget.group),
+                )
+                .toList(),
           );
   }
 

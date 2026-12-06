@@ -76,8 +76,8 @@ void main() {
         row['id']: StudyModule.fromJson(row),
     };
     for (final (pack, minimum) in [
-      ('picture_rare_plants', 45),
-      ('study_drinks', 80),
+      ('picture_rare_plants', 85),
+      ('study_drinks', 125),
       ('world_dishes', 95),
     ]) {
       final rows = jsonDecode(
@@ -88,7 +88,7 @@ void main() {
         final drinks = rows.where((row) => row['kind'] == 'drink');
         expect(
           drinks.where((row) => row['alcoholic'] == true).length,
-          greaterThanOrEqualTo(10),
+          greaterThanOrEqualTo(40),
         );
         expect(
           drinks.where((row) => row['alcoholic'] != true).length,
