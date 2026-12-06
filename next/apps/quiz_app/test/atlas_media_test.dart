@@ -10,6 +10,9 @@ class _MediaBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     requested.add(key);
+    if (key == 'AssetManifest.bin') {
+      return const StandardMessageCodec().encodeMessage(<String, Object>{})!;
+    }
     if (key.endsWith('atlas_media.json')) {
       return ByteData.sublistView(
         Uint8List.fromList(
