@@ -302,6 +302,22 @@ void main() {
     },
   );
 
+  testWidgets('article loads an illustrated catalog photo', (tester) async {
+    const asset = 'assets/quizipedia/world-dish-mansaf.webp';
+    await _pumpStudyArticle(
+      tester,
+      _moduleWithMarkdown('![Mansaf](resource:$asset)'),
+    );
+    final assetImages = tester.widgetList<Image>(find.byType(Image));
+    expect(
+      assetImages
+          .map((image) => image.image)
+          .whereType<ResizeImage>()
+          .map((image) => image.imageProvider),
+      contains(const AssetImage(asset)),
+    );
+  });
+
   testWidgets('article keeps paper text and tables readable in dark mode', (
     tester,
   ) async {

@@ -497,9 +497,8 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                               icon: const Icon(Icons.quiz_outlined),
                               label: Text(
-                                AppLocalizations.of(context)!.studyPractice(
-                                  module.questions.length,
-                                ),
+                                AppLocalizations.of(context)!
+                                    .studyPractice(module.questions.length),
                               ),
                             ),
                           ],
@@ -623,7 +622,9 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
     styleSheet: _studyMarkdownStyle(context),
     onTapLink: (_, href, _) => _openStudyUrl(href),
     imageBuilder: (uri, title, alt) =>
-        uri.scheme == 'resource' && uri.path.startsWith('assets/study/')
+        uri.scheme == 'resource' &&
+            (uri.path.startsWith('assets/study/') ||
+                uri.path.startsWith('assets/quizipedia/'))
         ? ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: ConstrainedBox(
