@@ -14,6 +14,22 @@ class TopicCollections extends StatelessWidget {
 
   static const _groups = <TopicLink>[
     (
+      'athletes',
+      Icons.emoji_events_outlined,
+      'Известные спортсмены',
+      'Famous athletes',
+      'Портреты, достижения и виды спорта',
+      'Portraits, achievements and sports',
+    ),
+    (
+      'sports-teams',
+      Icons.groups_outlined,
+      'Команды и клубы',
+      'Teams and clubs',
+      'Клубы, сборные и домашние арены',
+      'Clubs, national teams and home venues',
+    ),
+    (
       'world-dishes',
       Icons.restaurant_menu_outlined,
       'Блюда мира',
@@ -1265,6 +1281,18 @@ class TopicCollections extends StatelessWidget {
         title: ('Напитки', 'Drinks'),
         asset: 'study_drinks',
         kind: 'drink',
+      );
+    }
+    if (collection == 'athletes' || collection == 'sports-teams') {
+      final athletes = collection == 'athletes';
+      return PhotoStudyDirectory(
+        key: ValueKey(collection),
+        title: athletes
+            ? const ('Известные спортсмены', 'Famous athletes')
+            : const ('Команды и клубы', 'Teams and clubs'),
+        asset: athletes ? 'sports_athletes' : 'sports_teams',
+        practice: (context) =>
+            PictureQuizPage.collectionRound(context, collection!),
       );
     }
     if (collection == 'world-dishes') {

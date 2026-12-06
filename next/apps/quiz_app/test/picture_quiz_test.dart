@@ -125,6 +125,63 @@ void main() {
     }
   });
 
+  test('sports photos have sourced cards and same-sport distractors', () {
+    final catalog =
+        jsonDecode(File('assets/study/catalog.json').readAsStringSync()) as Map;
+    final modules = {
+      for (final row in catalog['modules'])
+        row['id']: StudyModule.fromJson(row),
+    };
+    final photos = <String>{};
+    for (final (pack, minimum) in [
+      ('sports_athletes', 90),
+      ('sports_teams', 55),
+    ]) {
+      final rows = (jsonDecode(
+        File('assets/quizipedia/$pack.json').readAsStringSync(),
+      ) as List).cast<Map<String, dynamic>>();
+      expect(rows.length, greaterThanOrEqualTo(minimum));
+      final groups = <String, String>{
+        for (final row in rows) row['name_ru']: row['comparison_group'],
+      };
+      final counts = <String, int>{};
+      for (final row in rows.where((row) => row['photo_quiz'] != false)) {
+        counts.update(row['comparison_group'], (n) => n + 1, ifAbsent: () => 1);
+      }
+      final entries = <PictureEntry>[];
+      for (final row in rows) {
+        final asset = row['asset'] as String;
+        expect(photos.add(row['source']), isTrue);
+        expect(File(asset).lengthSync(), greaterThan(4000));
+        expect(File(row['thumbnail_asset']).lengthSync(), greaterThan(1000));
+        expect(row['credit'], isNotEmpty);
+        expect(Uri.parse(row['license_url']).scheme, 'https');
+        final article = modules[row['article_id']]!;
+        expect(article.articleMarkdown, contains(asset));
+        expect(
+          article.sources.map((source) => source.url),
+          contains(row['source']),
+        );
+        final group = row['comparison_group'] as String;
+        if ((counts[group] ?? 0) >= 4 && row['photo_quiz'] != false) {
+          entries.add(
+            PictureEntry(name: row['name_ru'], comparisonGroup: group),
+          );
+        }
+      }
+      for (var seed = 0; seed < 8; seed++) {
+        final round = buildPictureRound(entries, Random(seed));
+        expect(round, hasLength(8));
+        for (final question in round) {
+          expect(question.options.toSet(), hasLength(4));
+          for (final name in question.options) {
+            expect(groups[name], question.answer.comparisonGroup);
+          }
+        }
+      }
+    }
+  });
+
   test('song clips cover both catalogs and credit the recordings', () {
     final songs = jsonDecode(
       File('assets/quizipedia/picture_songs.json').readAsStringSync(),

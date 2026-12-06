@@ -490,17 +490,19 @@ class StudyArticlePage extends ConsumerWidget {
                                 module.readingMinutesEstimate,
                               ),
                             ),
-                            const SizedBox(height: 16),
-                            FilledButton.icon(
-                              onPressed: () => context.push(
-                                '/study/${Uri.encodeComponent(module.id)}/practice',
+                            if (module.questions.isNotEmpty) ...[
+                              const SizedBox(height: 16),
+                              FilledButton.icon(
+                                onPressed: () => context.push(
+                                  '/study/${Uri.encodeComponent(module.id)}/practice',
+                                ),
+                                icon: const Icon(Icons.quiz_outlined),
+                                label: Text(
+                                  AppLocalizations.of(context)!
+                                      .studyPractice(module.questions.length),
+                                ),
                               ),
-                              icon: const Icon(Icons.quiz_outlined),
-                              label: Text(
-                                AppLocalizations.of(context)!
-                                    .studyPractice(module.questions.length),
-                              ),
-                            ),
+                            ],
                           ],
                         ),
                       ),

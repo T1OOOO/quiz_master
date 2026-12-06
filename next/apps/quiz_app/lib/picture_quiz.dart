@@ -16,6 +16,8 @@ enum _PictureTopic {
   landmarks('Достопримечательности', 'Landmarks'),
   cars('Марки машин по эмблемам', 'Car marques by emblem'),
   plants('Растения', 'Plants'),
+  athletes('Известные спортсмены', 'Famous athletes'),
+  sportsTeams('Команды и клубы', 'Teams and clubs'),
   worldDishes('Блюда мира', 'World dishes'),
   rarePlants('Редкие растения', 'Rare plants'),
   rareAnimals('Редкие животные', 'Rare animals'),
@@ -44,12 +46,16 @@ enum _PictureTopic {
       this == composers ||
       this == performers;
   String? get questionRu => switch (this) {
+    athletes => 'Кто на фотографии?',
+    sportsTeams => 'Какая сборная или чей стадион на фото?',
     ariaWorks => 'Какая ария звучит?',
     songTitles => 'Какая песня звучит?',
     songPerformers => 'Кто исполняет этот фрагмент?',
     _ => null,
   };
   String? get questionEn => switch (this) {
+    athletes => 'Who is in the photo?',
+    sportsTeams => 'Which team or home venue is shown?',
     ariaWorks => 'Which aria is playing?',
     songTitles => 'Which song is playing?',
     songPerformers => 'Who performs this excerpt?',
@@ -252,6 +258,39 @@ Future<List<PictureEntry>> _entries(
     ];
   }
 
+  if (topic == _PictureTopic.athletes || topic == _PictureTopic.sportsTeams) {
+    final rows =
+        (await read(
+              topic == _PictureTopic.athletes
+                  ? 'sports_athletes'
+                  : 'sports_teams',
+            ) as List)
+            .cast<Map<String, dynamic>>()
+            .where((row) => row['photo_quiz'] != false)
+            .toList();
+    final groupCounts = <String, int>{};
+    for (final row in rows) {
+      groupCounts.update(
+        value(row, 'comparison_group'),
+        (count) => count + 1,
+        ifAbsent: () => 1,
+      );
+    }
+    return [
+      for (final row in rows)
+        if ((groupCounts[value(row, 'comparison_group')] ?? 0) >= 4)
+          PictureEntry(
+            name: local(row, 'name'),
+            asset: value(row, 'asset'),
+            fact: ru ? local(row, 'fact') : local(row, 'caption'),
+            comparisonGroup: value(row, 'comparison_group'),
+            source: value(row, 'source'),
+            credit: value(row, 'credit'),
+            licenseUrl: value(row, 'license_url'),
+          ),
+    ];
+  }
+
   if (topic == _PictureTopic.worldDishes) {
     return [
       for (final row in await read('world_dishes') as List)
@@ -408,6 +447,8 @@ class PictureQuizPage extends StatelessWidget {
       'paintings' => _PictureTopic.paintings,
       'devices' => _PictureTopic.deviceTest,
       'animals' => _PictureTopic.rareAnimals,
+      'athletes' => _PictureTopic.athletes,
+      'sports-teams' => _PictureTopic.sportsTeams,
       'world-dishes' => _PictureTopic.worldDishes,
       'rare-plants' => _PictureTopic.rarePlants,
       _ => throw ArgumentError.value(collection),

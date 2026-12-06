@@ -247,6 +247,8 @@ void main() {
     await tester.tap(collections);
     await tester.pumpAndSettle();
     for (final label in [
+      'Famous athletes',
+      'Teams and clubs',
       'World dishes',
       'Cocktails',
       'Drinks',
