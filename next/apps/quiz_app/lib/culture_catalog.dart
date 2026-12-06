@@ -189,8 +189,8 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                   : 'Popular recordings according to ListenBrainz',
             _ =>
               ru
-                  ? 'Популярные произведения 23 композиторов по данным Open Opus'
-                  : 'Popular works by 23 composers from Open Opus',
+                  ? 'Произведения 23 композиторов из полного каталога Open Opus'
+                  : 'Works from the full Open Opus catalogues of 23 composers',
           };
     return Scaffold(
       appBar: AppBar(

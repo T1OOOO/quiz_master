@@ -70,7 +70,7 @@ void main() {
     final songs = jsonDecode(
       File('assets/quizipedia/picture_songs.json').readAsStringSync(),
     ) as List;
-    expect(songs, hasLength(greaterThanOrEqualTo(18)));
+    expect(songs, hasLength(greaterThanOrEqualTo(32)));
     expect(
       songs.where((row) => row['region'] == 'ru').length,
       greaterThanOrEqualTo(4),
@@ -152,17 +152,17 @@ void main() {
         jsonDecode(File('assets/quizipedia/$name.json').readAsStringSync())
             as Map;
     final music = read('music_catalog');
-    expect(music['ru'], hasLength(greaterThanOrEqualTo(90)));
-    expect(music['world'], hasLength(greaterThanOrEqualTo(450)));
-    expect(music['classical'], hasLength(greaterThanOrEqualTo(150)));
+    expect(music['ru'], hasLength(greaterThanOrEqualTo(240)));
+    expect(music['world'], hasLength(greaterThanOrEqualTo(950)));
+    expect(music['classical'], hasLength(greaterThanOrEqualTo(6800)));
     final art = read('art_catalog_index');
     final works = art['artworks'] as List;
-    expect(works, hasLength(greaterThanOrEqualTo(350)));
+    expect(works, hasLength(greaterThanOrEqualTo(2900)));
     expect(
       works.map((work) => work['by']).toSet(),
-      hasLength(greaterThanOrEqualTo(30)),
+      hasLength(greaterThanOrEqualTo(1000)),
     );
-    expect(art['galleries'], hasLength(greaterThanOrEqualTo(12)));
+    expect(art['galleries'], hasLength(greaterThanOrEqualTo(24)));
     for (final rows in [...music.values, ...art.values].cast<List>()) {
       for (final row in rows) {
         expect(row['title'], isNotEmpty);
