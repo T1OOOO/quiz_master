@@ -18,6 +18,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'question_articles.dart';
 import 'photo_thumbnails.dart';
 import 'science_page.dart';
+import 'topic_collections.dart';
 import 'country_learning.dart';
 import 'country_labels_ru.dart';
 import 'map_interaction.dart';
@@ -641,6 +642,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   onPressed: _openScience,
                   icon: const Icon(Icons.science_outlined),
                   label: Text(_t(context, 'Science', 'Наука')),
+                ),
+                TextButton.icon(
+                  key: const Key('home-topic-collections'),
+                  onPressed: () => open(const TopicCollections()),
+                  icon: const Icon(Icons.collections_bookmark_outlined),
+                  label: Text(_t(context, 'Collections', 'Подборки')),
                 ),
                 TextButton.icon(
                   key: const Key('home-picture-quiz'),

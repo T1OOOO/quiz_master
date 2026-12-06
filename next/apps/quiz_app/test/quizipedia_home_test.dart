@@ -236,6 +236,31 @@ void main() {
     expect(find.text('Classical music: the work'), findsOneWidget);
   });
 
+  testWidgets('home opens all seven topic collections', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    final collections = find.byKey(const Key('home-topic-collections'));
+    await tester.ensureVisible(collections);
+    await tester.tap(collections);
+    await tester.pumpAndSettle();
+    for (final label in [
+      'Dances',
+      'Language terms',
+      'Unusual fruits',
+      'Salads',
+      'Rare animals',
+      'Opera numbers',
+      'Musicals',
+    ]) {
+      final result = find.text(label);
+      await tester.scrollUntilVisible(result, 140);
+      expect(result, findsOneWidget);
+    }
+  });
+
   testWidgets('home opens the six science disciplines', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

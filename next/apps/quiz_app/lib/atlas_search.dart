@@ -66,7 +66,7 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
       for (final animal in animals)
         if (animal.groupRu == BreedAtlas.cats.group ||
             animal.groupRu == BreedAtlas.dogs.group ||
-            animal.kindRu == 'Редкий вид')
+            animal.isRare)
           (
             collection: animal.groupRu == BreedAtlas.cats.group
                 ? _Collection.cats

@@ -249,6 +249,16 @@ class PictureQuizPage extends StatelessWidget {
 
   final bool textTests;
 
+  static Widget balletRound(BuildContext context) => _PictureRound(
+    topic: _PictureTopic.balletTest,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+  );
+
+  static Widget operaRound(BuildContext context) => _PictureRound(
+    topic: _PictureTopic.operaTest,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+  );
+
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';

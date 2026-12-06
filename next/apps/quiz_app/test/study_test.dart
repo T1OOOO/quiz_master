@@ -69,9 +69,39 @@ void main() {
       final modules = await tester.runAsync(
         () => container.read(studyModulesProvider.future),
       );
-      expect(modules, hasLength(12));
+      expect(modules, isNotNull);
+      const oldIds = {
+        'nature',
+        'geography-countries',
+        'history',
+        'greek-mythology',
+        'nature-evolution',
+        'geography-maps',
+      };
       final science = modules!.where((item) => item.id.startsWith('science-'));
-      final original = modules.where((item) => !item.id.startsWith('science-'));
+      final original = modules.where((item) => oldIds.contains(item.id));
+      final additions = modules
+          .where(
+            (item) =>
+                !oldIds.contains(item.id) && !item.id.startsWith('science-'),
+          )
+          .toList();
+      expect(additions, hasLength(28));
+      expect(
+        additions.fold(0, (total, module) => total + module.questions.length),
+        57,
+      );
+      for (final module in additions) {
+        final sourceIds = module.sources.map((item) => item.id).toSet();
+        expect(module.articleMarkdown, isNotEmpty);
+        expect(module.questions, isNotEmpty);
+        for (final question in module.questions) {
+          expect(question.options.toSet(), hasLength(4));
+          expect(question.correctAnswer, inInclusiveRange(0, 3));
+          expect(question.sourceRefs, isNotEmpty);
+          expect(question.sourceRefs.every(sourceIds.contains), isTrue);
+        }
+      }
       expect(
         science.map((module) => module.id),
         unorderedEquals([

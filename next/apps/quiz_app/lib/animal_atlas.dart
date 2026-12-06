@@ -28,6 +28,8 @@ class AnimalRecord {
   final String id, nameRu, wikiTitle, groupRu, kindRu, factRu, sourceUrl;
   final List<String> highlightsRu;
 
+  bool get isRare => kindRu == 'Редкий вид';
+
   factory AnimalRecord.fromJson(Map<String, dynamic> json) {
     final sourceUrl = _requiredAnimalString(json, 'source_url');
     final source = Uri.tryParse(sourceUrl);
@@ -126,10 +128,11 @@ class AnimalsPage extends StatefulWidget {
     this.training = false,
     this.breeds,
     this.initialAnimal,
+    this.rareOnly = false,
   });
 
   final AssetBundle? bundle;
-  final bool training;
+  final bool training, rareOnly;
   final BreedAtlas? breeds;
   final AnimalRecord? initialAnimal;
 
@@ -148,6 +151,9 @@ class _AnimalsPageState extends State<AnimalsPage> {
     final animals = await loadAnimals(
       widget.bundle ?? DefaultAssetBundle.of(context),
     );
+    if (widget.rareOnly) {
+      return animals.where((animal) => animal.isRare).toList();
+    }
     return breeds == null
         ? animals
         : animals.where((animal) => animal.groupRu == breeds.group).toList();
@@ -161,7 +167,13 @@ class _AnimalsPageState extends State<AnimalsPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(widget.breeds?.title ?? 'Животные')),
+    appBar: AppBar(
+      title: Text(
+        widget.rareOnly
+            ? 'Редкие животные'
+            : widget.breeds?.title ?? 'Животные',
+      ),
+    ),
     body: FutureBuilder<List<AnimalRecord>>(
       future: _animals,
       builder: (context, snapshot) {

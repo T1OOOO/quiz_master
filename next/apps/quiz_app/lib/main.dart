@@ -22,6 +22,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
 import 'science_page.dart';
+import 'topic_collections.dart';
 import 'picture_quiz.dart';
 import 'anatomy_practice.dart';
 import 'body_atlas.dart' show BodyLayer;
@@ -255,6 +256,13 @@ GoRouter createRouter({String initialLocation = '/'}) {
             builder: (context, _) => QuizipediaPage(
               onExit: () => context.go('/library'),
               onOpenMap: () => context.go('/atlas/map-preview'),
+            ),
+          ),
+          GoRoute(path: '/topics', builder: (_, _) => const TopicCollections()),
+          GoRoute(
+            path: '/topics/:collection',
+            builder: (_, state) => TopicCollections(
+              collection: state.pathParameters['collection'],
             ),
           ),
           GoRoute(path: '/science', builder: (_, _) => const SciencePage()),
