@@ -94,7 +94,10 @@ void main() {
       for (final module in additions) {
         final sourceIds = module.sources.map((item) => item.id).toSet();
         expect(module.articleMarkdown, isNotEmpty);
-        expect(module.questions, isNotEmpty);
+        final usesPhotoPractice =
+            module.id.startsWith('sport-athlete-') ||
+            module.id.startsWith('sport-team-');
+        if (!usesPhotoPractice) expect(module.questions, isNotEmpty);
         for (final question in module.questions) {
           expect(question.options.toSet(), hasLength(4));
           expect(question.correctAnswer, inInclusiveRange(0, 3));
