@@ -59,6 +59,7 @@ class AtlasMedia extends StatelessWidget {
       value is String &&
       (value.startsWith('assets/quizipedia/media-') ||
           value.startsWith('assets/quizipedia/landmark-') ||
+          value.startsWith('assets/quizipedia/rare-animal-') ||
           value.startsWith('assets/quizipedia/thumb-')) &&
       !value.contains('..');
 
