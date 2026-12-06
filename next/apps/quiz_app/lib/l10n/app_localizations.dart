@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyIntro.
   ///
   /// In en, this message translates to:
-  /// **'Understand a topic through examples and connections, then try a twenty-question self-check.'**
+  /// **'Understand a topic through examples and connections, then check what you learned.'**
   String get studyIntro;
 
   /// No description provided for @studyRead.
@@ -455,8 +455,8 @@ abstract class AppLocalizations {
   /// No description provided for @studyPractice.
   ///
   /// In en, this message translates to:
-  /// **'Self-check · 20 questions'**
-  String get studyPractice;
+  /// **'Self-check · {count, plural, one{{count} question} other{{count} questions}}'**
+  String studyPractice(int count);
 
   /// No description provided for @studySources.
   ///

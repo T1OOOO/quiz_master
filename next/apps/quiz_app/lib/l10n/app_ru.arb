@@ -64,10 +64,10 @@
   ,"autoAdvanceIn": "Следующий через {seconds} с · Пауза"
   ,"@autoAdvanceIn": {"placeholders": {"seconds": {"type": "int"}}}
   ,"studyLibrary": "Учебная библиотека"
-  ,"studyIntro": "Разберитесь в теме через примеры и связи, затем проверьте себя на 20 вопросах."
+  ,"studyIntro": "Разберитесь в теме через примеры и связи, затем проверьте себя."
   ,"studyRead": "Читать материал"
   ,"studyContents": "Содержание"
-  ,"studyPractice": "Самопроверка · 20 вопросов"
+  ,"studyPractice": "Самопроверка · {count, plural, one{{count} вопрос} few{{count} вопроса} many{{count} вопросов} other{{count} вопроса}}"
   ,"studySources": "Источники и дальнейшее чтение"
   ,"studyObjectives": "После изучения вы сможете"
   ,"studyUnranked": "Учебная самопроверка · без рейтинга"

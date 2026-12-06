@@ -122,6 +122,16 @@ void main() {
     },
   );
 
+  testWidgets('article shows the actual self-check question count', (
+    tester,
+  ) async {
+    await _pumpStudyArticle(
+      tester,
+      _moduleWithMarkdown('A short lesson.', questionCount: 3),
+    );
+    expect(find.text('Self-check · 3 questions'), findsOneWidget);
+  });
+
   testWidgets(
     'twenty answers finish once with exact score and retry resets state',
     (tester) async {
@@ -477,7 +487,10 @@ final moduleFixture = StudyModule(
   ],
 );
 
-StudyModule _moduleWithMarkdown(String articleMarkdown) => StudyModule(
+StudyModule _moduleWithMarkdown(
+  String articleMarkdown, {
+  int questionCount = 20,
+}) => StudyModule(
   id: moduleFixture.id,
   title: moduleFixture.title,
   description: moduleFixture.description,
@@ -487,5 +500,5 @@ StudyModule _moduleWithMarkdown(String articleMarkdown) => StudyModule(
   objectives: moduleFixture.objectives,
   sourceQuizIds: moduleFixture.sourceQuizIds,
   sources: moduleFixture.sources,
-  questions: moduleFixture.questions,
+  questions: moduleFixture.questions.take(questionCount).toList(),
 );

@@ -64,10 +64,11 @@
   ,"autoAdvanceIn": "Next in {seconds}s · Pause"
   ,"@autoAdvanceIn": {"placeholders": {"seconds": {"type": "int"}}}
   ,"studyLibrary": "Study library"
-  ,"studyIntro": "Understand a topic through examples and connections, then try a twenty-question self-check."
+  ,"studyIntro": "Understand a topic through examples and connections, then check what you learned."
   ,"studyRead": "Read the article"
   ,"studyContents": "Contents"
-  ,"studyPractice": "Self-check · 20 questions"
+  ,"studyPractice": "Self-check · {count, plural, one{{count} question} other{{count} questions}}"
+  ,"@studyPractice": {"placeholders": {"count": {"type": "int"}}}
   ,"studySources": "Sources and further reading"
   ,"studyObjectives": "After studying, you will be able to"
   ,"studyUnranked": "Study self-check · unranked"

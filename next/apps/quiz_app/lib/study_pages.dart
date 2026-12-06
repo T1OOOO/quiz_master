@@ -497,7 +497,9 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                               icon: const Icon(Icons.quiz_outlined),
                               label: Text(
-                                AppLocalizations.of(context)!.studyPractice,
+                                AppLocalizations.of(context)!.studyPractice(
+                                  module.questions.length,
+                                ),
                               ),
                             ),
                           ],

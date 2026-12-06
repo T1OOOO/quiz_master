@@ -197,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyIntro =>
-      'Understand a topic through examples and connections, then try a twenty-question self-check.';
+      'Understand a topic through examples and connections, then check what you learned.';
 
   @override
   String get studyRead => 'Read the article';
@@ -206,7 +206,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyContents => 'Contents';
 
   @override
-  String get studyPractice => 'Self-check · 20 questions';
+  String studyPractice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '$count question',
+    );
+    return 'Self-check · $_temp0';
+  }
 
   @override
   String get studySources => 'Sources and further reading';
