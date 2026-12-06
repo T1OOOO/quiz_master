@@ -76,14 +76,29 @@ void main() {
         row['id']: StudyModule.fromJson(row),
     };
     for (final (pack, minimum) in [
-      ('picture_rare_plants', 10),
-      ('study_drinks', 24),
+      ('picture_rare_plants', 45),
+      ('study_drinks', 80),
       ('world_dishes', 95),
     ]) {
       final rows = jsonDecode(
         File('assets/quizipedia/$pack.json').readAsStringSync(),
       ) as List;
       expect(rows.length, greaterThanOrEqualTo(minimum));
+      if (pack == 'study_drinks') {
+        final drinks = rows.where((row) => row['kind'] == 'drink');
+        expect(
+          drinks.where((row) => row['alcoholic'] == true).length,
+          greaterThanOrEqualTo(10),
+        );
+        expect(
+          drinks.where((row) => row['alcoholic'] != true).length,
+          greaterThanOrEqualTo(20),
+        );
+        expect(
+          rows.where((row) => row['kind'] == 'cocktail').length,
+          greaterThanOrEqualTo(55),
+        );
+      }
       expect(
         rows.map((row) => row['article_id']).toSet(),
         hasLength(rows.length),

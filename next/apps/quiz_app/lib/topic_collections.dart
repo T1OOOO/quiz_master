@@ -34,8 +34,8 @@ class TopicCollections extends StatelessWidget {
       Icons.emoji_food_beverage_outlined,
       'Напитки',
       'Drinks',
-      'Кофе, чай, лимонады и другие рецепты',
-      'Coffee, tea, lemonade and more',
+      'Алкогольные и безалкогольные рецепты',
+      'Alcoholic and alcohol-free recipes',
     ),
     (
       'rare-plants',

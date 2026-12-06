@@ -24,6 +24,7 @@ class PhotoStudyDirectory extends StatefulWidget {
 class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
   late Future<List<Map<String, dynamic>>> _rows;
   String _search = '';
+  bool? _alcoholic;
 
   @override
   void didChangeDependencies() {
@@ -79,6 +80,29 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                     ),
                   ),
                 ),
+                if (widget.kind == 'drink')
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final (isAlcoholic, label) in [
+                            (null, ru ? 'Все' : 'All'),
+                            (true, ru ? 'С алкоголем' : 'Alcoholic'),
+                            (false, ru ? 'Без алкоголя' : 'Alcohol-free'),
+                          ])
+                            ChoiceChip(
+                              label: Text(label),
+                              selected: _alcoholic == isAlcoholic,
+                              onSelected: (_) =>
+                                  setState(() => _alcoholic = isAlcoholic),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 Expanded(
                   child: FutureBuilder(
                     future: _rows,
@@ -99,7 +123,10 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                       final visible = rows.where((row) {
                         final terms =
                             '${row['name_ru']} ${row['name_en']} ${row['caption_ru']} ${row['caption_en']} ${row['latin'] ?? ''}';
-                        return _normalize(terms).contains(_search);
+                        final alcoholic = row['alcoholic'] == true;
+                        return (_alcoholic == null ||
+                                _alcoholic == alcoholic) &&
+                            _normalize(terms).contains(_search);
                       }).toList();
                       if (visible.isEmpty) {
                         return Center(
