@@ -35,6 +35,14 @@ class AndroidArchiveTest(unittest.TestCase):
             nginx.write_text("test config")
             pack(web, base_web, base, channel, {**first, "object_store": 1},
                  nginx, root, existing_apk=apk)
+            split = {**first, "build_id": "quiz-old-light", "object_store": 1}
+            with self.assertRaisesRegex(ValueError, "Previous Android channel"):
+                pack(web, base_web, base, channel, split, nginx, root, existing_apk=apk)
+            with self.assertRaisesRegex(ValueError, "Previous Android channel"):
+                pack(web, base_web, base, channel, split, nginx, root,
+                     existing_apk=apk, previous_light_build="quiz-other-light")
+            pack(web, base_web, base, channel, split, nginx, root,
+                 existing_apk=apk, previous_light_build="quiz-old-light")
             with tarfile.open(root / "quiz-new.tar.gz") as archive:
                 self.assertFalse(any("/app-bundle/android/" in name for name in archive.getnames()))
                 manifest = json.load(archive.extractfile("web/app-bundle/manifest.json"))

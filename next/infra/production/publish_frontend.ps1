@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [Parameter(Mandatory)] [string] $SshKey,
     [string] $SigningCertificate,
+    [string] $PreviousLightBuild,
     [switch] $UpdateLightApk,
     [switch] $InitializeAndroidChannel
 )
@@ -64,6 +65,11 @@ if ($images.Count -ne 1 -or $images[0] -notmatch '^docker\.io/library/quiz-maste
 }
 $digest = $Matches[1]
 
+# A Web-only deployment may leave a separate Light resource baseline.
+if ($PreviousLightBuild -and $PreviousLightBuild -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$') {
+    throw 'Pass the exact previous Light resource build ID.'
+}
+$expectedLight = if ($PreviousLightBuild) { $PreviousLightBuild } else { $base.build_id }
 $previousArgs = @()
 $liveApk = $null
 try { $previous = Invoke-RestMethod "$site/app-bundle/manifest.json" -TimeoutSec 12 }
@@ -72,14 +78,15 @@ catch {
     $previous = $null
 }
 if ($previous -is [string] -or $null -eq $previous) {
-    if (-not $InitializeAndroidChannel) { throw 'The previous Android update manifest is unavailable.' }
+    if (-not $InitializeAndroidChannel -or $PreviousLightBuild) { throw 'The previous Android update manifest is unavailable.' }
 } else {
     if ($previous.schema -ne 1 -or $previous.object_store -ne 1 -or
-        $previous.build_id -ne $base.build_id -or $previous.generation -ge $generation) {
+        $previous.build_id -ne $expectedLight -or $previous.generation -ge $generation) {
         throw 'Previous Android update channel does not match production.'
     }
     $previous | ConvertTo-Json -Depth 12 -Compress | Set-Content "$out/previous.json" -Encoding utf8NoBOM
     $previousArgs = @('--previous', "$out/previous.json")
+    if ($PreviousLightBuild) { $previousArgs += @('--previous-light-build', $PreviousLightBuild) }
     $liveApk = Invoke-RestMethod "$site/app-bundle/android/latest.json" -TimeoutSec 12
     if ($liveApk.versionCode -lt 1 -or $liveApk.versionCode -ge $generation -or
         $liveApk.certificate_sha256 -notmatch '^[0-9a-f]{64}$') {

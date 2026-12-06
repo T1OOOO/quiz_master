@@ -61,7 +61,8 @@ def add_android_files(archive, channel, manifest, previous):
     put(archive, f"{root}/manifest.json", json_bytes({**manifest, "object_store": 1}))
 
 
-def pack(web, base_web, base_version, channel, previous, nginx, output, *, existing_apk=None):
+def pack(web, base_web, base_version, channel, previous, nginx, output, *,
+         existing_apk=None, previous_light_build=None):
     version = read_json(web / "version.json")
     manifest = read_json(channel / "manifest.json")
     tag = version["build_id"]
@@ -75,7 +76,10 @@ def pack(web, base_web, base_version, channel, previous, nginx, output, *, exist
     javascript = (web / "main.dart.js").read_bytes()
     if sha(javascript) != version["js_sha256"] or tag.encode() not in javascript:
         raise ValueError("New Web JavaScript does not match its build ID or digest")
-    if previous and (previous.get("object_store") != 1 or previous["build_id"] != base_tag):
+    expected_light = previous_light_build or base_tag
+    if not re.fullmatch(TAG, expected_light) or (previous_light_build and not previous):
+        raise ValueError("Missing or invalid previous Android channel")
+    if previous and (previous.get("object_store") != 1 or previous["build_id"] != expected_light):
         raise ValueError("Previous Android channel does not match production")
 
     android = channel / "android"
@@ -141,8 +145,10 @@ if __name__ == "__main__":
     for option in ("web", "base-web", "base-version", "channel", "nginx", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--previous-light-build")
     parser.add_argument("--existing-apk", type=Path)
     args = parser.parse_args()
     pack(args.web, args.base_web, read_json(args.base_version), args.channel,
          read_json(args.previous) if args.previous else None, args.nginx, args.output,
-         existing_apk=read_json(args.existing_apk) if args.existing_apk else None)
+         existing_apk=read_json(args.existing_apk) if args.existing_apk else None,
+         previous_light_build=args.previous_light_build)
