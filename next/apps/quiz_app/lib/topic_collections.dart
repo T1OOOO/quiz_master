@@ -256,7 +256,7 @@ class TopicCollections extends StatelessWidget {
     'drinks': 'assets/quizipedia/drink-ayran-thumb.webp',
     'rare-plants': 'assets/quizipedia/rare-plant-wollemia-thumb.webp',
     'paintings': 'assets/quizipedia/picture-art-436535.webp',
-    'animals': 'assets/quizipedia/rare-animal-akikiki-thumb.webp',
+    'animals': 'assets/quizipedia/rare-animal-anoa-thumb.webp',
     'rare-birds': 'assets/quizipedia/rare-animal-akikiki-thumb.webp',
     'rare-fish': 'assets/quizipedia/rare-animal-alabama_sturgeon-thumb.webp',
   };
@@ -1321,6 +1321,7 @@ class TopicCollections extends StatelessWidget {
     if (collection == 'classical-catalog') {
       return const CultureCatalogPage(classical: true);
     }
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
     final group = _groups.where((item) => item.$1 == collection).firstOrNull;
     if (group == null) {
       return TopicDirectory(
@@ -1333,22 +1334,21 @@ class TopicCollections extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Localizations.localeOf(context).languageCode == 'ru'
-                      ? 'Музыкальный фрагмент'
-                      : 'Music excerpt',
+                  ru ? 'Музыкальный фрагмент' : 'Music excerpt',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  Localizations.localeOf(context).languageCode == 'ru'
+                  ru
                       ? '«Волшебная флейта» — из классической подборки'
                       : 'The Magic Flute — from the classical collection',
                 ),
                 const SizedBox(height: 12),
-                AudioExcerptPlayer(
-                  asset: 'assets/quizipedia/classical-clip-01.mp3',
-                  ru: Localizations.localeOf(context).languageCode == 'ru',
-                ),
+                if (ModalRoute.isCurrentOf(context) != false)
+                  AudioExcerptPlayer(
+                    asset: 'assets/quizipedia/classical-clip-01.mp3',
+                    ru: ru,
+                  ),
               ],
             ),
           ),
@@ -1360,7 +1360,6 @@ class TopicCollections extends StatelessWidget {
         ],
       );
     }
-    final ru = Localizations.localeOf(context).languageCode == 'ru';
     final showCatalog = const {
       'songs',
       'classical',

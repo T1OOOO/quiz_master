@@ -26,4 +26,24 @@ void main() {
     );
     expect(find.byKey(const Key('topic-cover-paintings')), findsOneWidget);
   });
+
+  testWidgets('leaving the top-level collection disposes its audio player', (
+    tester,
+  ) async {
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(navigatorKey: navigator, home: const TopicCollections()),
+    );
+    expect(find.byType(AudioExcerptPlayer), findsOneWidget);
+
+    navigator.currentState!.push<void>(
+      MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Topic'))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AudioExcerptPlayer, skipOffstage: false), findsNothing);
+
+    navigator.currentState!.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(AudioExcerptPlayer), findsOneWidget);
+  });
 }

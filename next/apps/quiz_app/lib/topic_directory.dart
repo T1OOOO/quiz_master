@@ -22,6 +22,8 @@ class TopicDirectory extends StatelessWidget {
   Widget build(BuildContext context) {
     final russian = Localizations.localeOf(context).languageCode == 'ru';
     final colors = Theme.of(context).colorScheme;
+    final thumbnailPixels = (56 * MediaQuery.devicePixelRatioOf(context))
+        .ceil();
     return Scaffold(
       appBar: AppBar(title: Text(russian ? title.$1 : title.$2)),
       body: SafeArea(
@@ -43,22 +45,20 @@ class TopicDirectory extends StatelessWidget {
                         vertical: 6,
                       ),
                       leading: switch (mediaAssets[path.split('/').last]) {
-                        final asset? => Semantics(
-                          image: true,
-                          label: russian ? 'Обложка: $ru' : 'Cover: $en',
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(
-                              asset,
-                              key: Key('topic-cover-${path.split('/').last}'),
-                              width: 56,
-                              height: 56,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => CircleAvatar(
-                                backgroundColor: colors.secondaryContainer,
-                                foregroundColor: colors.onSecondaryContainer,
-                                child: Icon(icon),
-                              ),
+                        final asset? => ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            asset,
+                            key: Key('topic-cover-${path.split('/').last}'),
+                            width: 56,
+                            height: 56,
+                            cacheWidth: thumbnailPixels,
+                            fit: BoxFit.cover,
+                            excludeFromSemantics: true,
+                            errorBuilder: (_, _, _) => CircleAvatar(
+                              backgroundColor: colors.secondaryContainer,
+                              foregroundColor: colors.onSecondaryContainer,
+                              child: Icon(icon),
                             ),
                           ),
                         ),
