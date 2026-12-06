@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/picture_quiz.dart';
+import 'package:quiz_app/main.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -17,14 +19,15 @@ void main() {
       expect(
         packs.keys,
         unorderedEquals([
+          'deviceTest',
           'artTest',
           'classicalTest',
           'operaTest',
           'balletTest',
         ]),
       );
-      for (final rows in packs.values.cast<List>()) {
-        expect(rows, hasLength(6));
+      for (final MapEntry(key: pack, value: rows) in packs.entries) {
+        expect(rows, hasLength(pack == 'deviceTest' ? 8 : 6));
         final entries = rows.map((row) {
           final options = (row[1] as List).cast<String>();
           expect(options.toSet(), hasLength(4));
@@ -36,7 +39,7 @@ void main() {
           );
         }).toList();
         final round = buildPictureRound(entries, Random(42));
-        expect(round, hasLength(6));
+        expect(round, hasLength(rows.length as int));
         for (final item in round) {
           expect(item.answer.choices, unorderedEquals(item.options));
         }
@@ -46,9 +49,9 @@ void main() {
 
   test('licensed media has working asset paths and source metadata', () async {
     for (final (pack, count) in [
-      ('paintings', 8),
+      ('paintings', 16),
       ('plants', 6),
-      ('classical', 5),
+      ('classical', 14),
     ]) {
       final rows = jsonDecode(
         await rootBundle.loadString('assets/quizipedia/picture_$pack.json'),
@@ -59,6 +62,111 @@ void main() {
         expect(row['license'], isNotEmpty);
         final media = await rootBundle.load(row['asset'] as String);
         expect(media.lengthInBytes, greaterThan(4096));
+      }
+    }
+  });
+
+  test('song clips cover both catalogs and credit the recordings', () {
+    final songs = jsonDecode(
+      File('assets/quizipedia/picture_songs.json').readAsStringSync(),
+    ) as List;
+    expect(songs, hasLength(greaterThanOrEqualTo(18)));
+    expect(
+      songs.where((row) => row['region'] == 'ru').length,
+      greaterThanOrEqualTo(4),
+    );
+    expect(
+      songs.where((row) => row['region'] == 'world').length,
+      greaterThanOrEqualTo(4),
+    );
+    expect(
+      songs
+          .map((row) => row['performer_ru'])
+          .whereType<String>()
+          .toSet()
+          .length,
+      greaterThanOrEqualTo(8),
+    );
+    for (final row in songs) {
+      expect(row['seconds'], inInclusiveRange(6, 15));
+      expect(Uri.parse(row['source'] as String).scheme, 'https');
+      expect(Uri.parse(row['license_url'] as String).scheme, 'https');
+      expect(row['credit'], isNotEmpty);
+      expect(File(row['asset'] as String).lengthSync(), greaterThan(4096));
+    }
+  });
+
+  test('the new reading collections parse with sourced questions', () {
+    final catalog =
+        jsonDecode(File('assets/study/catalog.json').readAsStringSync()) as Map;
+    final modules = [
+      for (final row in catalog['modules']) StudyModule.fromJson(row),
+    ];
+    expect(modules.map((m) => m.id).toSet(), hasLength(modules.length));
+    for (final prefix in [
+      'devices-',
+      'films-',
+      'series-',
+      'television-',
+      'statespeople-',
+      'paintings-',
+      'classical-',
+      'song-recording-',
+    ]) {
+      final collection = modules.where((item) => item.id.startsWith(prefix));
+      expect(collection.length, greaterThanOrEqualTo(4), reason: prefix);
+      for (final article in collection) {
+        expect(article.sources, isNotEmpty);
+        expect(article.questions, isNotEmpty);
+        for (final question in article.questions) {
+          expect(question.options.toSet(), hasLength(4));
+          expect(question.correctAnswer, inInclusiveRange(0, 3));
+          expect(
+            question.sourceRefs,
+            everyElement(isIn(article.sources.map((source) => source.id))),
+          );
+        }
+      }
+    }
+  });
+
+  test('a song round contains Russian and international recordings', () {
+    final entries = [
+      for (final region in ['ru', 'world'])
+        for (var i = 0; i < 10; i++)
+          PictureEntry(
+            name: '$region $i',
+            audio: '$region-$i.mp3',
+            region: region,
+          ),
+    ];
+    for (var seed = 0; seed < 12; seed++) {
+      final round = buildPictureRound(entries, Random(seed));
+      expect(round, hasLength(8));
+      expect(round.where((q) => q.answer.region == 'ru'), hasLength(4));
+    }
+  });
+
+  test('catalogues contain the lookup data for all sections', () {
+    Map read(String name) =>
+        jsonDecode(File('assets/quizipedia/$name.json').readAsStringSync())
+            as Map;
+    final music = read('music_catalog');
+    expect(music['ru'], hasLength(greaterThanOrEqualTo(90)));
+    expect(music['world'], hasLength(greaterThanOrEqualTo(450)));
+    expect(music['classical'], hasLength(greaterThanOrEqualTo(150)));
+    final art = read('art_catalog_index');
+    final works = art['artworks'] as List;
+    expect(works, hasLength(greaterThanOrEqualTo(350)));
+    expect(
+      works.map((work) => work['by']).toSet(),
+      hasLength(greaterThanOrEqualTo(30)),
+    );
+    expect(art['galleries'], hasLength(greaterThanOrEqualTo(12)));
+    for (final rows in [...music.values, ...art.values].cast<List>()) {
+      for (final row in rows) {
+        expect(row['title'], isNotEmpty);
+        expect(Uri.parse(row['url'] as String).scheme, 'https');
       }
     }
   });

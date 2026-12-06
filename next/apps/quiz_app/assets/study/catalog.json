@@ -5580,6 +5580,3135 @@
           "url": "https://www.nirvana.com/releases-archive/nevermind/"
         }
       ]
+    },
+    {
+      "id": "song-pack",
+      "title": "Пачка сигарет",
+      "description": "Кино · русский рок",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Пачка сигарет»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песня входит в альбом «Звезда по имени Солнце». Права на опубликованную запись указаны на странице релиза.",
+      "questions": [
+        {
+          "id": "song-pack-1",
+          "options": [
+            "Звезда по имени Солнце",
+            "Группа крови",
+            "45",
+            "Начальник Камчатки"
+          ],
+          "explanation": "Песня входит в альбом «Звезда по имени Солнце». Права на опубликованную запись указаны на странице релиза.",
+          "type": "choice",
+          "text": "Как называется альбом, в который вошла песня?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Официальный аудиорелиз",
+          "url": "https://www.youtube.com/watch?v=w7GTLIhNO1g",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-million-roses",
+      "title": "Миллион алых роз",
+      "description": "Алла Пугачёва · эстрада",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Миллион алых роз»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песню исполняет Алла Пугачёва. Музыку написал Раймонд Паулс, русский текст — Андрей Вознесенский.",
+      "questions": [
+        {
+          "id": "song-million-roses-1",
+          "options": [
+            "Раймонд Паулс",
+            "Александр Зацепин",
+            "Александра Пахмутова",
+            "Давид Тухманов"
+          ],
+          "explanation": "Песню исполняет Алла Пугачёва. Музыку написал Раймонд Паулс, русский текст — Андрей Вознесенский.",
+          "type": "choice",
+          "text": "Кто написал музыку песни?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Фирма «Мелодия»",
+          "url": "https://melody.su/catalog/estrade/61420/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-katyusha",
+      "title": "Катюша",
+      "description": "Матвей Блантер и Михаил Исаковский",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Катюша»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Музыку «Катюши» написал Матвей Блантер, слова — Михаил Исаковский. В коллекции Президентской библиотеки есть нотное издание песни.",
+      "questions": [
+        {
+          "id": "song-katyusha-1",
+          "options": [
+            "Михаил Исаковский",
+            "Алексей Фатьянов",
+            "Булат Окуджава",
+            "Роберт Рождественский"
+          ],
+          "explanation": "Музыку «Катюши» написал Матвей Блантер, слова — Михаил Исаковский. В коллекции Президентской библиотеки есть нотное издание песни.",
+          "type": "choice",
+          "text": "Кто написал слова «Катюши»?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Президентская библиотека",
+          "url": "https://www.prlib.ru/item/417603",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-moscow-nights",
+      "title": "Подмосковные вечера",
+      "description": "Василий Соловьёв-Седой и Михаил Матусовский",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Подмосковные вечера»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Композитор Василий Соловьёв-Седой и поэт Михаил Матусовский создали песню, которую в кинохронике исполнил Владимир Трошин.",
+      "questions": [
+        {
+          "id": "song-moscow-nights-1",
+          "options": [
+            "Владимир Трошин",
+            "Марк Бернес",
+            "Иосиф Кобзон",
+            "Леонид Утёсов"
+          ],
+          "explanation": "Композитор Василий Соловьёв-Седой и поэт Михаил Матусовский создали песню, которую в кинохронике исполнил Владимир Трошин.",
+          "type": "choice",
+          "text": "С чьим голосом связана известная ранняя запись?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "История песни · Радио Дача",
+          "url": "https://www.radiodacha.ru/news/istoriya-pesni-podmoskovnye-vechera",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-vladivostok",
+      "title": "Владивосток 2000",
+      "description": "Мумий Тролль · «Морская»",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Владивосток 2000»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Альбом «Морская» сделал песню о родном для группы Владивостоке одним из её самых узнаваемых номеров.",
+      "questions": [
+        {
+          "id": "song-vladivostok-1",
+          "options": [
+            "Мумий Тролль",
+            "Би-2",
+            "Сплин",
+            "Чайф"
+          ],
+          "explanation": "Альбом «Морская» сделал песню о родном для группы Владивостоке одним из её самых узнаваемых номеров.",
+          "type": "choice",
+          "text": "Из репертуара какой группы эта песня?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Мумий Тролль · история альбома",
+          "url": "https://mumiytroll.com/news/2878",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-colonel",
+      "title": "Полковнику никто не пишет",
+      "description": "Би-2 · саундтрек",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Полковнику никто не пишет»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песня «Би-2» звучит в фильме Алексея Балабанова «Брат 2». В клипе использованы кадры из фильма.",
+      "questions": [
+        {
+          "id": "song-colonel-1",
+          "options": [
+            "Брат 2",
+            "Сёстры",
+            "Жмурки",
+            "Бумер"
+          ],
+          "explanation": "Песня «Би-2» звучит в фильме Алексея Балабанова «Брат 2». В клипе использованы кадры из фильма.",
+          "type": "choice",
+          "text": "В каком фильме прозвучала песня?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Би-2 · видео",
+          "url": "https://www.youtube.com/watch?v=1u7WN2zBEDc",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-not-gonna",
+      "title": "Нас не догонят",
+      "description": "t.A.T.u. · поп",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Нас не догонят»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Русскоязычная песня дуэта t.A.T.u. вышла в альбоме «200 по встречной». Позже для международного релиза появилась англоязычная версия.",
+      "questions": [
+        {
+          "id": "song-not-gonna-1",
+          "options": [
+            "Not Gonna Get Us",
+            "All the Things She Said",
+            "Show Me Love",
+            "All About Us"
+          ],
+          "explanation": "Русскоязычная песня дуэта t.A.T.u. вышла в альбоме «200 по встречной». Позже для международного релиза появилась англоязычная версия.",
+          "type": "choice",
+          "text": "Как называется англоязычная версия?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Официальный аудиорелиз",
+          "url": "https://www.youtube.com/watch?v=KA3Jb6eA0uo",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-black-sea",
+      "title": "У Чёрного моря",
+      "description": "Леонид Утёсов · эстрада",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «У Чёрного моря»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В песне из репертуара Леонида Утёсова Чёрное море связано с Одессой, родным городом певца.",
+      "questions": [
+        {
+          "id": "song-black-sea-1",
+          "options": [
+            "Одесса",
+            "Сочи",
+            "Ялта",
+            "Новороссийск"
+          ],
+          "explanation": "В песне из репертуара Леонида Утёсова Чёрное море связано с Одессой, родным городом певца.",
+          "type": "choice",
+          "text": "Какой город воспет в этой песне?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Архив Леонида Утёсова",
+          "url": "https://leonid-utesov.ru/?m=25&r=1&s=379",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-hey-jude",
+      "title": "Hey Jude",
+      "description": "The Beatles · 1968",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Hey Jude»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Hey Jude вышла синглом в 1968 году. Второй стороной пластинки была Revolution.",
+      "questions": [
+        {
+          "id": "song-hey-jude-1",
+          "options": [
+            "Revolution",
+            "Something",
+            "Come Together",
+            "Penny Lane"
+          ],
+          "explanation": "Hey Jude вышла синглом в 1968 году. Второй стороной пластинки была Revolution.",
+          "type": "choice",
+          "text": "Какая песня была на второй стороне сингла?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Beatles · дискография",
+          "url": "https://www.thebeatles.com/hey-jude-0",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-dancing-queen",
+      "title": "Dancing Queen",
+      "description": "ABBA · Arrival",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Dancing Queen»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "ABBA выпустили Dancing Queen в 1976 году. Песня открывает вторую сторону оригинального альбома Arrival.",
+      "questions": [
+        {
+          "id": "song-dancing-queen-1",
+          "options": [
+            "Arrival",
+            "Voulez-Vous",
+            "The Album",
+            "Super Trouper"
+          ],
+          "explanation": "ABBA выпустили Dancing Queen в 1976 году. Песня открывает вторую сторону оригинального альбома Arrival.",
+          "type": "choice",
+          "text": "На каком альбоме вышла Dancing Queen?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "ABBA · дискография",
+          "url": "https://abbasite.com/discography/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-rolling-stone",
+      "title": "Like a Rolling Stone",
+      "description": "Боб Дилан · 1965",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Like a Rolling Stone»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песня Боба Дилана вошла в Highway 61 Revisited. Она открывает альбом.",
+      "questions": [
+        {
+          "id": "song-rolling-stone-1",
+          "options": [
+            "Highway 61 Revisited",
+            "Nashville Skyline",
+            "Desire",
+            "Blood on the Tracks"
+          ],
+          "explanation": "Песня Боба Дилана вошла в Highway 61 Revisited. Она открывает альбом.",
+          "type": "choice",
+          "text": "На каком альбоме прозвучала песня?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Боб Дилан · каталог песен",
+          "url": "https://www.bobdylan.com/songs/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-always-love",
+      "title": "I Will Always Love You",
+      "description": "Уитни Хьюстон · «Телохранитель»",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «I Will Always Love You»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Уитни Хьюстон записала для фильма «Телохранитель» песню, которую написала и ранее исполнила Долли Партон.",
+      "questions": [
+        {
+          "id": "song-always-love-1",
+          "options": [
+            "Долли Партон",
+            "Уитни Хьюстон",
+            "Арета Франклин",
+            "Кэрол Кинг"
+          ],
+          "explanation": "Уитни Хьюстон записала для фильма «Телохранитель» песню, которую написала и ранее исполнила Долли Партон.",
+          "type": "choice",
+          "text": "Кто написал песню?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Уитни Хьюстон · история записи",
+          "url": "https://www.whitneyhouston.com/news/how-i-will-always-love-you-became-the-song-for-the-bodyguard/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-satisfaction",
+      "title": "(I Can’t Get No) Satisfaction",
+      "description": "The Rolling Stones · 1965",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «(I Can’t Get No) Satisfaction»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Кит Ричардс сыграл гитарный рифф через эффект фузза. Рифф стал отличительной чертой записи The Rolling Stones.",
+      "questions": [
+        {
+          "id": "song-satisfaction-1",
+          "options": [
+            "Электрогитара",
+            "Труба",
+            "Саксофон",
+            "Фортепиано"
+          ],
+          "explanation": "Кит Ричардс сыграл гитарный рифф через эффект фузза. Рифф стал отличительной чертой записи The Rolling Stones.",
+          "type": "choice",
+          "text": "Какой инструмент играет основной рифф оригинала?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Библиотека Конгресса · реестр записей",
+          "url": "https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-respect",
+      "title": "Respect",
+      "description": "Арета Франклин · 1967",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Respect»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Арета Франклин превратила песню Отиса Реддинга в собственный хит. Её запись внесли в Национальный реестр звукозаписей США.",
+      "questions": [
+        {
+          "id": "song-respect-1",
+          "options": [
+            "Отис Реддинг",
+            "Сэм Кук",
+            "Рэй Чарльз",
+            "Джеймс Браун"
+          ],
+          "explanation": "Арета Франклин превратила песню Отиса Реддинга в собственный хит. Её запись внесли в Национальный реестр звукозаписей США.",
+          "type": "choice",
+          "text": "Кто записал песню до Ареты Франклин?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Библиотека Конгресса · реестр записей",
+          "url": "https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-rainbow",
+      "title": "Over the Rainbow",
+      "description": "Джуди Гарленд · «Волшебник страны Оз»",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Over the Rainbow»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песню поёт Дороти в музыкальном фильме «Волшебник страны Оз». В этой роли снялась Джуди Гарленд.",
+      "questions": [
+        {
+          "id": "song-rainbow-1",
+          "options": [
+            "Дороти",
+            "Элиза",
+            "Мария",
+            "Салли"
+          ],
+          "explanation": "Песню поёт Дороти в музыкальном фильме «Волшебник страны Оз». В этой роли снялась Джуди Гарленд.",
+          "type": "choice",
+          "text": "Как зовут героиню, которая поёт эту песню?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Библиотека Конгресса · реестр записей",
+          "url": "https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/complete-national-recording-registry-listing/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-johnny",
+      "title": "Johnny B. Goode",
+      "description": "Чак Берри · рок-н-ролл",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Johnny B. Goode»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Герой песни Чака Берри — талантливый гитарист. Запись включена в Национальный реестр звукозаписей США.",
+      "questions": [
+        {
+          "id": "song-johnny-1",
+          "options": [
+            "На гитаре",
+            "На рояле",
+            "На саксофоне",
+            "На барабанах"
+          ],
+          "explanation": "Герой песни Чака Берри — талантливый гитарист. Запись включена в Национальный реестр звукозаписей США.",
+          "type": "choice",
+          "text": "На чём играет герой песни?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Библиотека Конгресса · реестр записей",
+          "url": "https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/complete-national-recording-registry-listing/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-curta",
+      "title": "Карманный калькулятор Curta",
+      "description": "Вычисления без батареек",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Карманный калькулятор Curta»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Цифры вводили ползунками на боковой части цилиндра, а рукоятка сверху приводила механизм в действие. Прибор выполнял арифметические операции.",
+      "questions": [
+        {
+          "id": "devices-curta-1",
+          "options": [
+            "Приводить в действие счётный механизм",
+            "Взводить затвор камеры",
+            "Настраивать радиостанцию",
+            "Натягивать пружину метронома"
+          ],
+          "explanation": "Цифры вводили ползунками на боковой части цилиндра, а рукоятка сверху приводила механизм в действие. Прибор выполнял арифметические операции.",
+          "type": "choice",
+          "text": "Для чего нужна рукоятка цилиндра Curta?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co410029/curta-model-ii-mechanical-calculator-and-screw-fastened-lidded-case",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-otis-king",
+      "title": "Цилиндрическая линейка Отиса Кинга",
+      "description": "Логарифмы на спирали",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Цилиндрическая линейка Отиса Кинга»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "На цилиндре спиралью намечены логарифмические шкалы. Спираль позволяла уместить длинную шкалу в небольшом переносном приборе.",
+      "questions": [
+        {
+          "id": "devices-otis-king-1",
+          "options": [
+            "Чтобы уместить более длинную шкалу",
+            "Чтобы указывать направление ветра",
+            "Чтобы измерять шаг резьбы",
+            "Чтобы отсчитывать время суток"
+          ],
+          "explanation": "На цилиндре спиралью намечены логарифмические шкалы. Спираль позволяла уместить длинную шкалу в небольшом переносном приборе.",
+          "type": "choice",
+          "text": "Зачем шкалы нанесены по спирали?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co60251/otis-kings-patent-calculator-in-case-a-spiral-logarithmic-slide-rule",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-hearing-stick",
+      "title": "Трость-слуховой аппарат",
+      "description": "Звук через рукоять",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Трость-слуховой аппарат»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В трость встроено акустическое устройство. Оно направляло звук к уху, позволяя пользоваться повседневным предметом вместо отдельного слухового рожка.",
+      "questions": [
+        {
+          "id": "devices-hearing-stick-1",
+          "options": [
+            "Помогала слышать",
+            "Показывала глубину воды",
+            "Измеряла длину шага",
+            "Подсвечивала дорогу"
+          ],
+          "explanation": "В трость встроено акустическое устройство. Оно направляло звук к уху, позволяя пользоваться повседневным предметом вместо отдельного слухового рожка.",
+          "type": "choice",
+          "text": "Какой дополнительной функцией обладала трость?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co77849/walking-stick-hearing-aid",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-camera-lucida",
+      "title": "Камера-люцида",
+      "description": "Рисование с призмой",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Камера-люцида»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Призма помогает совместить в поле зрения рисовальщика предмет и лист бумаги. Так можно передать пропорции и обвести контуры, продолжая видеть карандаш.",
+      "questions": [
+        {
+          "id": "devices-camera-lucida-1",
+          "options": [
+            "Для зарисовки предмета с натуры",
+            "Для записи звука на валик",
+            "Для проявки фотоплёнки",
+            "Для измерения температуры"
+          ],
+          "explanation": "Призма помогает совместить в поле зрения рисовальщика предмет и лист бумаги. Так можно передать пропорции и обвести контуры, продолжая видеть карандаш.",
+          "type": "choice",
+          "text": "Для какого занятия пригодится камера-люцида?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co4515/ross-type-camera-lucida",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-zoetrope",
+      "title": "Зоотроп",
+      "description": "Движение из рисунков",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Зоотроп»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Внутри барабана расположена лента с последовательными фазами движения. При вращении зритель смотрит на рисунки через прорези и видит анимацию.",
+      "questions": [
+        {
+          "id": "devices-zoetrope-1",
+          "options": [
+            "Разделять видимые фазы движения",
+            "Выпускать пар",
+            "Считать обороты по звуку",
+            "Вставлять батарейки"
+          ],
+          "explanation": "Внутри барабана расположена лента с последовательными фазами движения. При вращении зритель смотрит на рисунки через прорези и видит анимацию.",
+          "type": "choice",
+          "text": "Для чего нужны прорези в барабане?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co18312/zoetrope",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-planimeter",
+      "title": "Планиметр Санга",
+      "description": "Площадь через обводку границы",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Планиметр Санга»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Механический планиметр работает с плоскими фигурами. Оператор обводит контур, а показание прибора позволяет определить площадь внутри него.",
+      "questions": [
+        {
+          "id": "devices-planimeter-1",
+          "options": [
+            "Площадь фигуры",
+            "Массу чертежа",
+            "Угол наклона бумаги",
+            "Среднюю толщину линии"
+          ],
+          "explanation": "Механический планиметр работает с плоскими фигурами. Оператор обводит контур, а показание прибора позволяет определить площадь внутри него.",
+          "type": "choice",
+          "text": "Что определяли, обводя контур этим прибором?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co60776/sangs-platometer-planimeter",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-radiometer",
+      "title": "Радиометр Крукса",
+      "description": "Вращение в стеклянной колбе",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Радиометр Крукса»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "У этого прибора лопасти с тёмной и светлой сторонами вращаются при освещении. В колбе есть разреженный газ, участвующий в движении из-за разницы температур у поверхностей.",
+      "questions": [
+        {
+          "id": "devices-radiometer-1",
+          "options": [
+            "Разность температур вызывает действие газа у лопастей",
+            "Он работает как жидкое топливо",
+            "Он служит электролитом батареи",
+            "Он окрашивает свет"
+          ],
+          "explanation": "У этого прибора лопасти с тёмной и светлой сторонами вращаются при освещении. В колбе есть разреженный газ, участвующий в движении из-за разницы температур у поверхностей.",
+          "type": "choice",
+          "text": "Почему для работы прибора важен газ в колбе?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co2629/crookes-radiometer",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "devices-astrolabe",
+      "title": "Астролябия Арсениуса",
+      "description": "Высота светил и время",
+      "category": "История техники",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Астролябия Арсениуса»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Астролябия сочетает угломер и модель видимого неба. По измеренной высоте Солнца или звезды и шкалам можно находить время.",
+      "questions": [
+        {
+          "id": "devices-astrolabe-1",
+          "options": [
+            "Высоту светила над горизонтом",
+            "Направление морского течения",
+            "Цвет полярного сияния",
+            "Скорость падения камня"
+          ],
+          "explanation": "Астролябия сочетает угломер и модель видимого неба. По измеренной высоте Солнца или звезды и шкалам можно находить время.",
+          "type": "choice",
+          "text": "Какое наблюдение использовала астролябия?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co57278/astrolabe-by-ferdinand-arsenius-astrolabe",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-iron-tsar",
+      "title": "Иван Васильевич меняет профессию",
+      "description": "Леонид Гайдай · 1973",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Иван Васильевич меняет профессию»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Машина времени меняет местами Ивана Грозного и советского управдома. Гайдай поставил комедию по пьесе Михаила Булгакова.",
+      "questions": [
+        {
+          "id": "films-iron-tsar-1",
+          "options": [
+            "Михаил Булгаков",
+            "Илья Ильф",
+            "Евгений Шварц",
+            "Александр Островский"
+          ],
+          "explanation": "Машина времени меняет местами Ивана Грозного и советского управдома. Гайдай поставил комедию по пьесе Михаила Булгакова.",
+          "type": "choice",
+          "text": "Кто написал пьесу, по которой сняли фильм?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Мосфильм · карточка фильма",
+          "url": "https://mosfilm.ru/cinema/films/ivan-vasilevich-menyaet-professiyu/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-diamond",
+      "title": "Бриллиантовая рука",
+      "description": "Леонид Гайдай · 1968",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Бриллиантовая рука»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Герой Юрия Никулина случайно получает гипс, в котором спрятали драгоценности. Контрабандисты пытаются вернуть тайник.",
+      "questions": [
+        {
+          "id": "films-diamond-1",
+          "options": [
+            "Гипсовую повязку",
+            "Чемодан с двойным дном",
+            "Зонт",
+            "Аккордеон"
+          ],
+          "explanation": "Герой Юрия Никулина случайно получает гипс, в котором спрятали драгоценности. Контрабандисты пытаются вернуть тайник.",
+          "type": "choice",
+          "text": "Что используют как тайник?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Мосфильм · карточка фильма",
+          "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-solaris",
+      "title": "Солярис",
+      "description": "Андрей Тарковский · 1972",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Солярис»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "На орбитальной станции возле Соляриса учёные сталкиваются с воплощениями собственных воспоминаний. В основе фильма роман Станислава Лема.",
+      "questions": [
+        {
+          "id": "films-solaris-1",
+          "options": [
+            "Станислав Лем",
+            "Борис Стругацкий",
+            "Айзек Азимов",
+            "Рэй Брэдбери"
+          ],
+          "explanation": "На орбитальной станции возле Соляриса учёные сталкиваются с воплощениями собственных воспоминаний. В основе фильма роман Станислава Лема.",
+          "type": "choice",
+          "text": "Кто автор романа «Солярис»?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Мосфильм · карточка фильма",
+          "url": "https://www.mosfilm.ru/cinema/films/solyaris/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-stalker",
+      "title": "Сталкер",
+      "description": "Андрей Тарковский · 1979",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Сталкер»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Сталкер проводит Писателя и Профессора в Зону. Они ищут Комнату, которой приписывают способность исполнять желания.",
+      "questions": [
+        {
+          "id": "films-stalker-1",
+          "options": [
+            "В Зону",
+            "На орбитальную станцию",
+            "На остров",
+            "В подземный город"
+          ],
+          "explanation": "Сталкер проводит Писателя и Профессора в Зону. Они ищут Комнату, которой приписывают способность исполнять желания.",
+          "type": "choice",
+          "text": "Куда проводник ведёт героев?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Мосфильм · карточка фильма",
+          "url": "https://mosfilm.ru/cinema/films/stalker/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-vertigo",
+      "title": "Головокружение",
+      "description": "Альфред Хичкок · 1958",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Головокружение»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Бывшего детектива Скотти преследует страх высоты. Знакомый нанимает его следить за женщиной, поведение которой кажется необъяснимым.",
+      "questions": [
+        {
+          "id": "films-vertigo-1",
+          "options": [
+            "Страх высоты",
+            "Страх открытых пространств",
+            "Страх воды",
+            "Страх темноты"
+          ],
+          "explanation": "Бывшего детектива Скотти преследует страх высоты. Знакомый нанимает его следить за женщиной, поведение которой кажется необъяснимым.",
+          "type": "choice",
+          "text": "От какой фобии страдает Скотти?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · Sight and Sound",
+          "url": "https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-seven",
+      "title": "Семь самураев",
+      "description": "Акира Куросава · 1954",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Семь самураев»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Жители деревни нанимают семерых самураев, чтобы защитить урожай и дома от разбойников. Акира Куросава показывает, как деревня готовится к нападению.",
+      "questions": [
+        {
+          "id": "films-seven-1",
+          "options": [
+            "Чтобы отбиться от разбойников",
+            "Чтобы вернуть украденную реликвию",
+            "Чтобы отыскать пропавшего правителя",
+            "Чтобы пересечь море"
+          ],
+          "explanation": "Жители деревни нанимают семерых самураев, чтобы защитить урожай и дома от разбойников. Акира Куросава показывает, как деревня готовится к нападению.",
+          "type": "choice",
+          "text": "Зачем жители деревни нанимают самураев?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · Sight and Sound",
+          "url": "https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-spaceodyssey",
+      "title": "2001 год: Космическая одиссея",
+      "description": "Стэнли Кубрик · 1968",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «2001 год: Космическая одиссея»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Путешествие к Юпитеру связано с таинственным монолитом. На борту корабля экипаж зависит от компьютера HAL 9000.",
+      "questions": [
+        {
+          "id": "films-spaceodyssey-1",
+          "options": [
+            "HAL 9000",
+            "Deep Thought",
+            "Skynet",
+            "Mother"
+          ],
+          "explanation": "Путешествие к Юпитеру связано с таинственным монолитом. На борту корабля экипаж зависит от компьютера HAL 9000.",
+          "type": "choice",
+          "text": "Как называется бортовой компьютер?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "AFI · 100 фильмов",
+          "url": "https://www.afi.com/afis-100-years-100-movies/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "films-godfather",
+      "title": "Крёстный отец",
+      "description": "Фрэнсис Форд Коппола · 1972",
+      "category": "Культовые фильмы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Крёстный отец»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Майкл Корлеоне поначалу держится в стороне от преступных дел семьи. После нападения на отца он всё глубже втягивается в них.",
+      "questions": [
+        {
+          "id": "films-godfather-1",
+          "options": [
+            "Корлеоне",
+            "Сопрано",
+            "Барзини",
+            "Татталья"
+          ],
+          "explanation": "Майкл Корлеоне поначалу держится в стороне от преступных дел семьи. После нападения на отца он всё глубже втягивается в них.",
+          "type": "choice",
+          "text": "Какую фамилию носит семья в центре истории?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "AFI · 100 фильмов",
+          "url": "https://www.afi.com/afis-100-years-100-movies/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-spring",
+      "title": "Семнадцать мгновений весны",
+      "description": "СССР · 1973",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Семнадцать мгновений весны»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Штирлиц — советский разведчик, работающий под прикрытием в нацистской Германии. Действие происходит в последние месяцы Второй мировой войны.",
+      "questions": [
+        {
+          "id": "series-spring-1",
+          "options": [
+            "Советский разведчик",
+            "Британский дипломат",
+            "Французский врач",
+            "Немецкий журналист"
+          ],
+          "explanation": "Штирлиц — советский разведчик, работающий под прикрытием в нацистской Германии. Действие происходит в последние месяцы Второй мировой войны.",
+          "type": "choice",
+          "text": "Кто Штирлиц на самом деле?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Кинопоиск · карточка сериала",
+          "url": "https://www.kinopoisk.ru/series/89540/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-meeting",
+      "title": "Место встречи изменить нельзя",
+      "description": "СССР · 1979",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Место встречи изменить нельзя»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "После войны Владимир Шарапов поступает на службу в Московский уголовный розыск. Вместе с Глебом Жегловым он ищет банду «Чёрная кошка».",
+      "questions": [
+        {
+          "id": "series-meeting-1",
+          "options": [
+            "Чёрная кошка",
+            "Лесные братья",
+            "Кровавая краля",
+            "Белый волк"
+          ],
+          "explanation": "После войны Владимир Шарапов поступает на службу в Московский уголовный розыск. Вместе с Глебом Жегловым он ищет банду «Чёрная кошка».",
+          "type": "choice",
+          "text": "Как называется банда, которую ищут герои?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Кинопоиск · карточка сериала",
+          "url": "https://www.kinopoisk.ru/series/77202/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-sopranos",
+      "title": "Клан Сопрано",
+      "description": "HBO · США",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Клан Сопрано»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Тони Сопрано пытается совмещать семейную жизнь с руководством преступной группой. Разговоры с психотерапевтом показывают, как эти роли влияют на его жизнь.",
+      "questions": [
+        {
+          "id": "series-sopranos-1",
+          "options": [
+            "К психотерапевту",
+            "К спортивному тренеру",
+            "К налоговому инспектору",
+            "К архитектору"
+          ],
+          "explanation": "Тони Сопрано пытается совмещать семейную жизнь с руководством преступной группой. Разговоры с психотерапевтом показывают, как эти роли влияют на его жизнь.",
+          "type": "choice",
+          "text": "К кому обращается Тони после панических атак?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Television Academy",
+          "url": "https://www.televisionacademy.com/shows/sopranos",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-doctor-who",
+      "title": "Доктор Кто",
+      "description": "BBC · Великобритания",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Доктор Кто»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Доктор путешествует во времени и пространстве на корабле ТАРДИС. Снаружи корабль похож на британскую полицейскую будку.",
+      "questions": [
+        {
+          "id": "series-doctor-who-1",
+          "options": [
+            "ТАРДИС",
+            "Серенити",
+            "Энтерпрайз",
+            "Галактика"
+          ],
+          "explanation": "Доктор путешествует во времени и пространстве на корабле ТАРДИС. Снаружи корабль похож на британскую полицейскую будку.",
+          "type": "choice",
+          "text": "Как называется корабль Доктора?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · история телевидения BBC",
+          "url": "https://www.bfi.org.uk/lists/100-bbc-tv-gamechangers",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-fawlty",
+      "title": "Башни Фолти",
+      "description": "BBC · Великобритания",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Башни Фолти»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Бэзил Фолти и его жена Сибил держат гостиницу в Торки. Комедия строится на попытках Бэзила скрыть ошибки от гостей.",
+      "questions": [
+        {
+          "id": "series-fawlty-1",
+          "options": [
+            "Гостиницей",
+            "Музеем",
+            "Школой",
+            "Железнодорожной станцией"
+          ],
+          "explanation": "Бэзил Фолти и его жена Сибил держат гостиницу в Торки. Комедия строится на попытках Бэзила скрыть ошибки от гостей.",
+          "type": "choice",
+          "text": "Чем управляет Бэзил Фолти?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · история телевидения BBC",
+          "url": "https://www.bfi.org.uk/lists/100-bbc-tv-gamechangers",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-jeopardy",
+      "title": "Jeopardy!",
+      "description": "США · телевикторина",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Jeopardy!»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Игрок выбирает тему и стоимость задания. Ведущий зачитывает подсказку, а ответ нужно сформулировать в виде вопроса.",
+      "questions": [
+        {
+          "id": "television-jeopardy-1",
+          "options": [
+            "В форме вопроса",
+            "В форме рифмы",
+            "В форме жеста",
+            "В форме числа без слов"
+          ],
+          "explanation": "Игрок выбирает тему и стоимость задания. Ведущий зачитывает подсказку, а ответ нужно сформулировать в виде вопроса.",
+          "type": "choice",
+          "text": "В какой форме дают ответ?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Jeopardy! · правила",
+          "url": "https://www.jeopardy.com/about",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-monty",
+      "title": "Летающий цирк Монти Пайтона",
+      "description": "BBC · скетч-шоу",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Летающий цирк Монти Пайтона»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Комики объединяли короткие сценки, абсурд и анимацию Терри Гиллиама. Сюжеты и оформление регулярно нарушали привычные правила телевизионного скетча.",
+      "questions": [
+        {
+          "id": "television-monty-1",
+          "options": [
+            "Терри Гиллиам",
+            "Джон Клиз",
+            "Эрик Айдл",
+            "Майкл Пэйлин"
+          ],
+          "explanation": "Комики объединяли короткие сценки, абсурд и анимацию Терри Гиллиама. Сюжеты и оформление регулярно нарушали привычные правила телевизионного скетча.",
+          "type": "choice",
+          "text": "Кто создавал анимационные вставки?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · история телевидения BBC",
+          "url": "https://www.bfi.org.uk/lists/100-bbc-tv-gamechangers",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-planet",
+      "title": "Планета Земля",
+      "description": "BBC · документальный цикл",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Планета Земля»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Документальная команда BBC снимала животных в разных средах обитания. Отдельные выпуски посвящены, например, пещерам, пустыням и океану.",
+      "questions": [
+        {
+          "id": "television-planet-1",
+          "options": [
+            "По средам обитания",
+            "По буквам алфавита",
+            "По столицам",
+            "По фамилиям исследователей"
+          ],
+          "explanation": "Документальная команда BBC снимала животных в разных средах обитания. Отдельные выпуски посвящены, например, пещерам, пустыням и океану.",
+          "type": "choice",
+          "text": "Как организованы выпуски цикла?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · история телевидения BBC",
+          "url": "https://www.bfi.org.uk/lists/100-bbc-tv-gamechangers",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-top-gear",
+      "title": "Top Gear",
+      "description": "BBC · автомобили",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Top Gear»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Автомобильная передача BBC сочетает обзоры, испытания и соревнования. В выпусках с Кларксоном, Хаммондом и Мэем ведущие часто получали необычные автомобильные задания.",
+      "questions": [
+        {
+          "id": "television-top-gear-1",
+          "options": [
+            "Автомобили",
+            "Кулинария",
+            "Архитектура",
+            "Лёгкая атлетика"
+          ],
+          "explanation": "Автомобильная передача BBC сочетает обзоры, испытания и соревнования. В выпусках с Кларксоном, Хаммондом и Мэем ведущие часто получали необычные автомобильные задания.",
+          "type": "choice",
+          "text": "Какая тема объединяет испытания Top Gear?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "BFI · история телевидения BBC",
+          "url": "https://www.bfi.org.uk/lists/100-bbc-tv-gamechangers",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "aria-vissi",
+      "title": "Vissi d’arte",
+      "description": "Пуччини · «Тоска», действие II",
+      "category": "Арии",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Vissi d’arte»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Тоска обращается к Богу после требований Скарпиа. Ария раскрывает её потрясение и заставляет вспомнить, чему она посвятила жизнь.",
+      "questions": [
+        {
+          "id": "aria-vissi-1",
+          "options": [
+            "Флория Тоска",
+            "Лю Чио-Чио-сан",
+            "Мими",
+            "Кармен"
+          ],
+          "explanation": "Тоска обращается к Богу после требований Скарпиа. Ария раскрывает её потрясение и заставляет вспомнить, чему она посвятила жизнь.",
+          "type": "choice",
+          "text": "Какой персонаж исполняет арию?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Историческое исполнение Эмми Дестинн",
+          "url": "https://commons.wikimedia.org/wiki/File:Emmy_Destinn,_Vissi_d%27arte_(Tosca).ogg",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "aria-donna",
+      "title": "La donna è mobile",
+      "description": "Верди · «Риголетто», действие III",
+      "category": "Арии",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «La donna è mobile»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песенка герцога Мантуанского возвращается ближе к финалу. По его голосу Риголетто понимает, что герцог жив.",
+      "questions": [
+        {
+          "id": "aria-donna-1",
+          "options": [
+            "Герцог Мантуанский",
+            "Риголетто",
+            "Спарафучиле",
+            "Граф Монтероне"
+          ],
+          "explanation": "Песенка герцога Мантуанского возвращается ближе к финалу. По его голосу Риголетто понимает, что герцог жив.",
+          "type": "choice",
+          "text": "Кто поёт этот номер?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Историческая запись · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:La_Donna_E_Mobile_Rigoletto.ogg",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-peter",
+      "title": "Пётр I",
+      "description": "Россия · 1672–1725",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Пётр I»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Пётр I проводил военные и государственные реформы. Санкт-Петербург заложили в 1703 году, а в 1721 году Пётр принял титул императора.",
+      "questions": [
+        {
+          "id": "statespeople-peter-1",
+          "options": [
+            "Санкт-Петербург",
+            "Псков",
+            "Казань",
+            "Архангельск"
+          ],
+          "explanation": "Пётр I проводил военные и государственные реформы. Санкт-Петербург заложили в 1703 году, а в 1721 году Пётр принял титул императора.",
+          "type": "choice",
+          "text": "Какой город основан при Петре I в устье Невы?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Британская энциклопедия",
+          "url": "https://www.britannica.com/biography/Peter-the-Great",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-catherine",
+      "title": "Екатерина II",
+      "description": "Россия · 1729–1796",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Екатерина II»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Екатерина II взошла на престол в 1762 году. В 1767 году созвала Уложенную комиссию, для которой составила «Наказ».",
+      "questions": [
+        {
+          "id": "statespeople-catherine-1",
+          "options": [
+            "Наказ",
+            "Русская правда",
+            "Соборное уложение",
+            "Табель о рангах"
+          ],
+          "explanation": "Екатерина II взошла на престол в 1762 году. В 1767 году созвала Уложенную комиссию, для которой составила «Наказ».",
+          "type": "choice",
+          "text": "Как назывался документ для Уложенной комиссии?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Британская энциклопедия",
+          "url": "https://www.britannica.com/biography/Catherine-the-Great",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-lincoln",
+      "title": "Авраам Линкольн",
+      "description": "США · 1809–1865",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Авраам Линкольн»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Линкольн возглавлял США во время Гражданской войны. Его Прокламация об освобождении вступила в силу в 1863 году и касалась людей, которых удерживали в рабстве на территориях, восставших против Союза.",
+      "questions": [
+        {
+          "id": "statespeople-lincoln-1",
+          "options": [
+            "Гражданская война в США",
+            "Война за независимость США",
+            "Война 1812 года",
+            "Первая мировая война"
+          ],
+          "explanation": "Линкольн возглавлял США во время Гражданской войны. Его Прокламация об освобождении вступила в силу в 1863 году и касалась людей, которых удерживали в рабстве на территориях, восставших против Союза.",
+          "type": "choice",
+          "text": "Какое событие пришлось на президентство Линкольна?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Белый дом · биографии президентов",
+          "url": "https://www.whitehouse.gov/presidents/abraham-lincoln/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-mandela",
+      "title": "Нельсон Мандела",
+      "description": "Южная Африка · 1918–2013",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Нельсон Мандела»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "После многолетнего заключения Мандела участвовал в переговорах о прекращении апартеида. В 1994 году он стал президентом Южно-Африканской Республики.",
+      "questions": [
+        {
+          "id": "statespeople-mandela-1",
+          "options": [
+            "ЮАР",
+            "Намибия",
+            "Ботсвана",
+            "Кения"
+          ],
+          "explanation": "После многолетнего заключения Мандела участвовал в переговорах о прекращении апартеида. В 1994 году он стал президентом Южно-Африканской Республики.",
+          "type": "choice",
+          "text": "В какой стране Мандела стал президентом?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Фонд Нельсона Манделы",
+          "url": "https://www.nelsonmandela.org/biography/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-tokugawa",
+      "title": "Токугава Иэясу",
+      "description": "Япония · 1543–1616",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Токугава Иэясу»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Победа при Сэкигахаре укрепила власть Иэясу. В 1603 году он стал сёгуном и основал династию, правившую из Эдо.",
+      "questions": [
+        {
+          "id": "statespeople-tokugawa-1",
+          "options": [
+            "Сёгун",
+            "Император",
+            "Кампаку",
+            "Канцлер"
+          ],
+          "explanation": "Победа при Сэкигахаре укрепила власть Иэясу. В 1603 году он стал сёгуном и основал династию, правившую из Эдо.",
+          "type": "choice",
+          "text": "Какой титул Иэясу получил в 1603 году?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Британская энциклопедия",
+          "url": "https://www.britannica.com/biography/Tokugawa-Ieyasu",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-bolivar",
+      "title": "Симон Боливар",
+      "description": "Южная Америка · 1783–1830",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Симон Боливар»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Боливар возглавлял кампании за независимость от Испании. После освобождения Новой Гранады он стал президентом республики, известной сегодня как Великая Колумбия.",
+      "questions": [
+        {
+          "id": "statespeople-bolivar-1",
+          "options": [
+            "Великая Колумбия",
+            "Республика Техас",
+            "Гаитянская республика",
+            "Парагвай"
+          ],
+          "explanation": "Боливар возглавлял кампании за независимость от Испании. После освобождения Новой Гранады он стал президентом республики, известной сегодня как Великая Колумбия.",
+          "type": "choice",
+          "text": "С какой республикой связана политическая карьера Боливара?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Британская энциклопедия",
+          "url": "https://www.britannica.com/biography/Simon-Bolivar",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-toussaint",
+      "title": "Туссен-Лувертюр",
+      "description": "Сен-Доменг · ок. 1743–1803",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Туссен-Лувертюр»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Туссен-Лувертюр стал одним из руководителей революции во французской колонии Сен-Доменг. Он умер в заключении во Франции до провозглашения независимости Гаити.",
+      "questions": [
+        {
+          "id": "statespeople-toussaint-1",
+          "options": [
+            "Сен-Доменг",
+            "Мартиника",
+            "Гваделупа",
+            "Новая Франция"
+          ],
+          "explanation": "Туссен-Лувертюр стал одним из руководителей революции во французской колонии Сен-Доменг. Он умер в заключении во Франции до провозглашения независимости Гаити.",
+          "type": "choice",
+          "text": "Как называлась колония, в которой действовал Туссен?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Британская энциклопедия",
+          "url": "https://www.britannica.com/biography/Toussaint-Louverture",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "statespeople-washington",
+      "title": "Джордж Вашингтон",
+      "description": "США · 1732–1799",
+      "category": "Политические деятели прошлого",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Джордж Вашингтон»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Вашингтон командовал Континентальной армией во время войны за независимость, а позже стал первым президентом США.",
+      "questions": [
+        {
+          "id": "statespeople-washington-1",
+          "options": [
+            "Континентальной армией",
+            "Потомакской армией",
+            "Северной армией Конфедерации",
+            "Французской армией"
+          ],
+          "explanation": "Вашингтон командовал Континентальной армией во время войны за независимость, а позже стал первым президентом США.",
+          "type": "choice",
+          "text": "Какой армией командовал Вашингтон в войне за независимость?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Белый дом · биографии президентов",
+          "url": "https://www.whitehouse.gov/presidents/george-washington/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-breaking-bad",
+      "title": "Во все тяжкие",
+      "description": "США · криминальная драма",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Во все тяжкие»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Школьный учитель Уолтер Уайт после тяжёлого диагноза начинает двойную жизнь. Его бывший ученик Джесси Пинкман становится его напарником.",
+      "questions": [
+        {
+          "id": "series-breaking-bad-1",
+          "options": [
+            "Химию",
+            "Историю",
+            "Биологию",
+            "Географию"
+          ],
+          "explanation": "Школьный учитель Уолтер Уайт после тяжёлого диагноза начинает двойную жизнь. Его бывший ученик Джесси Пинкман становится его напарником.",
+          "type": "choice",
+          "text": "Какой предмет Уолтер преподавал в школе?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Netflix · страница сериала",
+          "url": "https://www.netflix.com/title/70143836",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "series-stranger",
+      "title": "Очень странные дела",
+      "description": "США · фантастика",
+      "category": "Культовые сериалы",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Очень странные дела»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В городе Хокинс исчезает мальчик. Его друзья знакомятся с девочкой с необычными способностями и пытаются понять, что произошло.",
+      "questions": [
+        {
+          "id": "series-stranger-1",
+          "options": [
+            "Хокинс",
+            "Твин-Пикс",
+            "Спрингфилд",
+            "Смолвиль"
+          ],
+          "explanation": "В городе Хокинс исчезает мальчик. Его друзья знакомятся с девочкой с необычными способностями и пытаются понять, что произошло.",
+          "type": "choice",
+          "text": "В каком вымышленном городе начинается история?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Netflix · страница сериала",
+          "url": "https://www.netflix.com/title/80057281",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-sesame",
+      "title": "Улица Сезам",
+      "description": "США · детская передача",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Улица Сезам»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Программа Sesame Workshop использует кукол, песни и короткие сценки, чтобы помогать дошкольникам учиться. В числе узнаваемых героев — Большая Птица и Элмо.",
+      "questions": [
+        {
+          "id": "television-sesame-1",
+          "options": [
+            "Для дошкольников",
+            "Для студентов",
+            "Для профессиональных актёров",
+            "Для водителей"
+          ],
+          "explanation": "Программа Sesame Workshop использует кукол, песни и короткие сценки, чтобы помогать дошкольникам учиться. В числе узнаваемых героев — Большая Птица и Элмо.",
+          "type": "choice",
+          "text": "Для какой аудитории создавалась программа?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sesame Workshop",
+          "url": "https://sesameworkshop.org/our-work/shows/sesame-street/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-what-where-when",
+      "title": "Что? Где? Когда?",
+      "description": "Россия · интеллектуальная игра",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Что? Где? Когда?»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Команда знатоков отвечает на вопросы телезрителей. После обсуждения капитан выбирает, кто даст ответ.",
+      "questions": [
+        {
+          "id": "television-what-where-when-1",
+          "options": [
+            "Телезрители",
+            "Соперники из другой команды",
+            "Спортивные судьи",
+            "Сами знатоки"
+          ],
+          "explanation": "Команда знатоков отвечает на вопросы телезрителей. После обсуждения капитан выбирает, кто даст ответ.",
+          "type": "choice",
+          "text": "Кто задаёт вопросы знатокам в формате игры?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Первый канал · страница передачи",
+          "url": "https://www.1tv.ru/shows/chto-gde-kogda",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-kvn",
+      "title": "КВН",
+      "description": "Россия · командное шоу",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «КВН»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В Клубе весёлых и находчивых команды готовят сценические выступления. Жюри оценивает конкурсы и выставляет баллы.",
+      "questions": [
+        {
+          "id": "television-kvn-1",
+          "options": [
+            "Команды",
+            "Отдельные певцы",
+            "Кинооператоры",
+            "Клубы болельщиков без конкурсной программы"
+          ],
+          "explanation": "В Клубе весёлых и находчивых команды готовят сценические выступления. Жюри оценивает конкурсы и выставляет баллы.",
+          "type": "choice",
+          "text": "Что выступает в КВН?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Первый канал · страница передачи",
+          "url": "https://www.1tv.ru/shows/kvn",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "television-field",
+      "title": "Поле чудес",
+      "description": "Россия · телевикторина",
+      "category": "Телепередачи",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Поле чудес»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Игроки крутят барабан и предлагают буквы, пытаясь отгадать зашифрованное слово. На табло постепенно открываются совпадения.",
+      "questions": [
+        {
+          "id": "television-field-1",
+          "options": [
+            "Буквы слова",
+            "Имена зрителей",
+            "Музыкальные ноты",
+            "Названия всех призов"
+          ],
+          "explanation": "Игроки крутят барабан и предлагают буквы, пытаясь отгадать зашифрованное слово. На табло постепенно открываются совпадения.",
+          "type": "choice",
+          "text": "Что открывают на табло по ходу игры?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Первый канал · страница передачи",
+          "url": "https://www.1tv.ru/shows/pole-chudes",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "aria-un-bel-di",
+      "title": "Un bel dì, vedremo",
+      "description": "Пуччини · «Мадам Баттерфляй»",
+      "category": "Арии",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Un bel dì, vedremo»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Чио-Чио-сан воображает день, когда корабль Пинкертона появится на горизонте. Ария даёт услышать её надежду на возвращение мужа.",
+      "questions": [
+        {
+          "id": "aria-un-bel-di-1",
+          "options": [
+            "Пинкертона",
+            "Шарплеса",
+            "Кавалера де Грие",
+            "Альфреда Жермона"
+          ],
+          "explanation": "Чио-Чио-сан воображает день, когда корабль Пинкертона появится на горизонте. Ария даёт услышать её надежду на возвращение мужа.",
+          "type": "choice",
+          "text": "Чьего возвращения ждёт героиня?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · National Jukebox",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-opera/use/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "aria-factotum",
+      "title": "Largo al factotum",
+      "description": "Россини · «Севильский цирюльник»",
+      "category": "Арии",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Largo al factotum»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Фигаро появляется на сцене и с удовольствием рассказывает о своей востребованности. Быстрый темп подчёркивает его энергию и самоуверенность.",
+      "questions": [
+        {
+          "id": "aria-factotum-1",
+          "options": [
+            "Фигаро",
+            "Граф Альмавива",
+            "Дон Бартоло",
+            "Дон Базилио"
+          ],
+          "explanation": "Фигаро появляется на сцене и с удовольствием рассказывает о своей востребованности. Быстрый темп подчёркивает его энергию и самоуверенность.",
+          "type": "choice",
+          "text": "Кто поёт арию?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · National Jukebox",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-opera/use/",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-46",
+      "title": "Благовещение",
+      "description": "Ян ван Эйк · c. 1434/1436",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Благовещение»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Сцена разворачивается в интерьере церкви, где архангел Гавриил обращается к Марии.\n\n![Благовещение](resource:assets/quizipedia/picture-art-nga-46.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-46-1",
+          "options": [
+            "Ян ван Эйк",
+            "Ян Вермеер",
+            "Леонардо да Винчи",
+            "Гилберт Стюарт"
+          ],
+          "explanation": "Сцена разворачивается в интерьере церкви, где архангел Гавриил обращается к Марии.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/46-annunciation",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-60",
+      "title": "Девушка в красной шляпе",
+      "description": "Ян Вермеер · c. 1669",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Девушка в красной шляпе»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "На небольшой панели яркая шляпа выделяется на тёмном фоне.\n\n![Девушка в красной шляпе](resource:assets/quizipedia/picture-art-nga-60.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-60-1",
+          "options": [
+            "Ян Вермеер",
+            "Леонардо да Винчи",
+            "Гилберт Стюарт",
+            "Рафаэль"
+          ],
+          "explanation": "На небольшой панели яркая шляпа выделяется на тёмном фоне.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/60-girl-red-hat",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-50724",
+      "title": "Джиневра де Бенчи",
+      "description": "Леонардо да Винчи · c. 1474/1478",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Джиневра де Бенчи»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Редкий женский портрет Леонардо. За фигурой виден можжевельник, название которого созвучно имени Джиневра.\n\n![Джиневра де Бенчи](resource:assets/quizipedia/picture-art-nga-50724.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-50724-1",
+          "options": [
+            "Леонардо да Винчи",
+            "Гилберт Стюарт",
+            "Рафаэль",
+            "Томас Коул"
+          ],
+          "explanation": "Редкий женский портрет Леонардо. За фигурой виден можжевельник, название которого созвучно имени Джиневра.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-39729",
+      "title": "Конькобежец",
+      "description": "Гилберт Стюарт · 1782",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Конькобежец»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Портрет показывает Уильяма Гранта на льду, в полный рост и в движении.\n\n![Конькобежец](resource:assets/quizipedia/picture-art-nga-39729.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-39729-1",
+          "options": [
+            "Гилберт Стюарт",
+            "Рафаэль",
+            "Томас Коул",
+            "Эдуар Мане"
+          ],
+          "explanation": "Портрет показывает Уильяма Гранта на льду, в полный рост и в движении.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/39729-skater-portrait-william-grant",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-26",
+      "title": "Мадонна Альба",
+      "description": "Рафаэль · c. 1510",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Мадонна Альба»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Композицию круглой картины образуют Мария, младенец Христос и Иоанн Креститель.\n\n![Мадонна Альба](resource:assets/quizipedia/picture-art-nga-26.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-26-1",
+          "options": [
+            "Рафаэль",
+            "Томас Коул",
+            "Эдуар Мане",
+            "Клод Моне"
+          ],
+          "explanation": "Композицию круглой картины образуют Мария, младенец Христос и Иоанн Креститель.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/26-alba-madonna",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-52450",
+      "title": "Путешествие жизни: детство",
+      "description": "Томас Коул · 1842",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Путешествие жизни: детство»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В первой картине цикла ребёнок и ангел плывут в лодке мимо пышной растительности.\n\n![Путешествие жизни: детство](resource:assets/quizipedia/picture-art-nga-52450.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-52450-1",
+          "options": [
+            "Томас Коул",
+            "Эдуар Мане",
+            "Клод Моне",
+            "Ян ван Эйк"
+          ],
+          "explanation": "В первой картине цикла ребёнок и ангел плывут в лодке мимо пышной растительности.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/52450-voyage-life-childhood",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-46637",
+      "title": "Старый музыкант",
+      "description": "Эдуар Мане · 1862",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Старый музыкант»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Скрипач сидит среди людей, собравшихся на окраине города.\n\n![Старый музыкант](resource:assets/quizipedia/picture-art-nga-46637.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-46637-1",
+          "options": [
+            "Эдуар Мане",
+            "Клод Моне",
+            "Ян ван Эйк",
+            "Ян Вермеер"
+          ],
+          "explanation": "Скрипач сидит среди людей, собравшихся на окраине города.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/46637-old-musician",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "paintings-nga-74796",
+      "title": "Японский мостик",
+      "description": "Клод Моне · 1899",
+      "category": "Живопись",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Японский мостик»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Моне написал изогнутый мостик над прудом с кувшинками в своём саду в Живерни.\n\n![Японский мостик](resource:assets/quizipedia/picture-art-nga-74796.webp)",
+      "questions": [
+        {
+          "id": "paintings-nga-74796-1",
+          "options": [
+            "Клод Моне",
+            "Ян ван Эйк",
+            "Ян Вермеер",
+            "Леонардо да Винчи"
+          ],
+          "explanation": "Моне написал изогнутый мостик над прудом с кувшинками в своём саду в Живерни.",
+          "type": "choice",
+          "text": "Кто создал это произведение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Gallery of Art · карточка произведения",
+          "url": "https://www.nga.gov/artworks/74796-japanese-footbridge",
+          "id": "main"
+        },
+        {
+          "title": "National Gallery of Art · открытые изображения",
+          "url": "https://www.nga.gov/artworks/free-images-and-open-access",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "classical-blue-danube",
+      "title": "На прекрасном голубом Дунае",
+      "description": "Иоганн Штраус (сын)",
+      "category": "Классическая музыка",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «На прекрасном голубом Дунае»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Иоганн Штраус-сын написал «На прекрасном голубом Дунае» как вальс. В разных версиях его исполняют с хором или как чисто инструментальную пьесу.",
+      "questions": [
+        {
+          "id": "classical-blue-danube-1",
+          "options": [
+            "Вальс",
+            "Рэгтайм",
+            "Мазурка",
+            "Фуга"
+          ],
+          "explanation": "Иоганн Штраус-сын написал «На прекрасном голубом Дунае» как вальс. В разных версиях его исполняют с хором или как чисто инструментальную пьесу.",
+          "type": "choice",
+          "text": "К какому жанру относится сочинение?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · фрагмент записи",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/remix/?itemId=jukebox-118067&itemStart=8000",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "classical-moonlight",
+      "title": "Лунная соната",
+      "description": "Людвиг ван Бетховен",
+      "category": "Классическая музыка",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Лунная соната»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "«Лунной» называют фортепианную сонату № 14 Бетховена. Относительно медленная первая часть контрастирует с быстрым финалом.",
+      "questions": [
+        {
+          "id": "classical-moonlight-1",
+          "options": [
+            "Фортепиано",
+            "Флейта",
+            "Виолончель",
+            "Гобой"
+          ],
+          "explanation": "«Лунной» называют фортепианную сонату № 14 Бетховена. Относительно медленная первая часть контрастирует с быстрым финалом.",
+          "type": "choice",
+          "text": "Для какого инструмента написана соната?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · фрагмент записи",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/remix/?itemId=jukebox-130233&itemStart=75000",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "classical-rhapsody",
+      "title": "Венгерская рапсодия № 12",
+      "description": "Ференц Лист",
+      "category": "Классическая музыка",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Венгерская рапсодия № 12»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Ференц Лист использовал в рапсодиях танцевальные и песенные интонации, связанные с венгерской музыкой. Национальный архив хранит и оркестровые версии фортепианных сочинений.",
+      "questions": [
+        {
+          "id": "classical-rhapsody-1",
+          "options": [
+            "Ференц Лист",
+            "Антонин Дворжак",
+            "Фредерик Шопен",
+            "Бедржих Сметана"
+          ],
+          "explanation": "Ференц Лист использовал в рапсодиях танцевальные и песенные интонации, связанные с венгерской музыкой. Национальный архив хранит и оркестровые версии фортепианных сочинений.",
+          "type": "choice",
+          "text": "Кто создал Венгерские рапсодии?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · фрагмент записи",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/remix/?itemId=jukebox-129725&itemStart=13000",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "classical-william-tell",
+      "title": "Увертюра к «Вильгельму Теллю»",
+      "description": "Джоаккино Россини",
+      "category": "Классическая музыка",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Увертюра к «Вильгельму Теллю»»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Увертюра к опере Россини «Вильгельм Телль» разворачивается от медленного начала к быстрому финалу. В архивной записи играет оркестр Артура Прайора.",
+      "questions": [
+        {
+          "id": "classical-william-tell-1",
+          "options": [
+            "Вильгельм Телль",
+            "Севильский цирюльник",
+            "Золушка",
+            "Семирамида"
+          ],
+          "explanation": "Увертюра к опере Россини «Вильгельм Телль» разворачивается от медленного начала к быстрому финалу. В архивной записи играет оркестр Артура Прайора.",
+          "type": "choice",
+          "text": "К какой опере относится увертюра?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Library of Congress · фрагмент записи",
+          "url": "https://citizen-dj.labs.loc.gov/loc-jukebox-classical/remix/?itemId=jukebox-119734&itemStart=2000",
+          "id": "main"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-kalinka",
+      "title": "Калинка",
+      "description": "Альберт Янпольский",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Калинка»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Иван Ларионов написал «Калинку» в народном стиле. Эта запись выпущена Victor Records в 1910 году.",
+      "questions": [
+        {
+          "id": "song-recording-kalinka-1",
+          "options": [
+            "Альберт Янпольский",
+            "Фёдор Шаляпин",
+            "Лена Селянина",
+            "Gnosandes"
+          ],
+          "explanation": "Иван Ларионов написал «Калинку» в народном стиле. Эта запись выпущена Victor Records в 1910 году.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%28IA_78_kalinka_albert-janpolski_gbia0420126a%29.flac",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://www.copyright.gov/music-modernization/pre1972-soundrecordings/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-boatmen",
+      "title": "Эй, ухнем!",
+      "description": "Фёдор Шаляпин",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Эй, ухнем!»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Шаляпин записал бурлацкую песню «Эй, ухнем!» в 1902 году.",
+      "questions": [
+        {
+          "id": "song-recording-boatmen-1",
+          "options": [
+            "Фёдор Шаляпин",
+            "Лена Селянина",
+            "Gnosandes",
+            "Оркестр Армии США"
+          ],
+          "explanation": "Шаляпин записал бурлацкую песню «Эй, ухнем!» в 1902 году.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%B9%2C_%D1%83%D1%85%D0%BD%D0%B5%D0%BC%21_-_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-ne-vecher",
+      "title": "Ой, да не вечер",
+      "description": "Лена Селянина",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Ой, да не вечер»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Лена Селянина исполняет народную песню в собственной аранжировке.",
+      "questions": [
+        {
+          "id": "song-recording-ne-vecher-1",
+          "options": [
+            "Лена Селянина",
+            "Gnosandes",
+            "Оркестр Армии США",
+            "Airmen of Note"
+          ],
+          "explanation": "Лена Селянина исполняет народную песню в собственной аранжировке.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Lena_Selyanina_-_Oi_Da_Ne_Vecher.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/licenses/by/3.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-vorot",
+      "title": "Как у наших у ворот",
+      "description": "Gnosandes",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Как у наших у ворот»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "В этом фрагменте звучит народный напев «Как у наших у ворот» в версии Gnosandes.",
+      "questions": [
+        {
+          "id": "song-recording-vorot-1",
+          "options": [
+            "Gnosandes",
+            "Оркестр Армии США",
+            "Airmen of Note",
+            "Альберт Фаррингтон"
+          ],
+          "explanation": "В этом фрагменте звучит народный напев «Как у наших у ворот» в версии Gnosandes.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Kak_u_nashix_u_vorot.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-auld",
+      "title": "Auld Lang Syne",
+      "description": "Оркестр Армии США",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Auld Lang Syne»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песня на шотландский текст, записанный Робертом Бёрнсом, стала традиционной на Новый год.",
+      "questions": [
+        {
+          "id": "song-recording-auld-1",
+          "options": [
+            "Оркестр Армии США",
+            "Airmen of Note",
+            "Альберт Фаррингтон",
+            "Энрико Карузо"
+          ],
+          "explanation": "Песня на шотландский текст, записанный Робертом Бёрнсом, стала традиционной на Новый год.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_U.S._Army_Band.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-grace",
+      "title": "Amazing Grace",
+      "description": "Airmen of Note",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Amazing Grace»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Старинный гимн звучит в джазовой аранжировке Алана Бейлока.",
+      "questions": [
+        {
+          "id": "song-recording-grace-1",
+          "options": [
+            "Airmen of Note",
+            "Альберт Фаррингтон",
+            "Энрико Карузо",
+            "Франческо Дадди"
+          ],
+          "explanation": "Старинный гимн звучит в джазовой аранжировке Алана Бейлока.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Amazing_Grace_%28USAFB_jazz_vocal%29.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-tipperary",
+      "title": "It’s a Long Way to Tipperary",
+      "description": "Альберт Фаррингтон",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «It’s a Long Way to Tipperary»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Британская песня мюзик-холла стала широко известна в годы Первой мировой войны.",
+      "questions": [
+        {
+          "id": "song-recording-tipperary-1",
+          "options": [
+            "Альберт Фаррингтон",
+            "Энрико Карузо",
+            "Франческо Дадди",
+            "Альберт Янпольский"
+          ],
+          "explanation": "Британская песня мюзик-холла стала широко известна в годы Первой мировой войны.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:It%27s_a_Long%2C_Long_Way_to_Tipperary_%281915%29.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://www.copyright.gov/music-modernization/pre1972-soundrecordings/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-over-there",
+      "title": "Over There",
+      "description": "Энрико Карузо",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Over There»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Американскую песню Джорджа Кохана записал итальянский тенор Энрико Карузо.",
+      "questions": [
+        {
+          "id": "song-recording-over-there-1",
+          "options": [
+            "Энрико Карузо",
+            "Франческо Дадди",
+            "Альберт Янпольский",
+            "Фёдор Шаляпин"
+          ],
+          "explanation": "Американскую песню Джорджа Кохана записал итальянский тенор Энрико Карузо.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso_-_Over_There.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://www.copyright.gov/music-modernization/pre1972-soundrecordings/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-funiculi",
+      "title": "Funiculì, Funiculà",
+      "description": "Франческо Дадди",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Funiculì, Funiculà»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Песня Луиджи Денцы посвящена фуникулёру на Везувии. Здесь поёт тенор Франческо Дадди.",
+      "questions": [
+        {
+          "id": "song-recording-funiculi-1",
+          "options": [
+            "Франческо Дадди",
+            "Альберт Янпольский",
+            "Фёдор Шаляпин",
+            "Лена Селянина"
+          ],
+          "explanation": "Песня Луиджи Денцы посвящена фуникулёру на Везувии. Здесь поёт тенор Франческо Дадди.",
+          "type": "choice",
+          "text": "Кто исполнил запись, указанную в карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Funicul%C3%AC_Funicul%C3%A0_Daddi_3569e.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://www.copyright.gov/music-modernization/pre1972-soundrecordings/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-marseillaise",
+      "title": "Марсельеза",
+      "description": "Историческая мелодия",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Марсельеза»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Автор «Марсельезы» — Клод Жозеф Руже де Лиль. Запись предоставил Шведский центр народной музыки и джаза.",
+      "questions": [
+        {
+          "id": "song-recording-marseillaise-1",
+          "options": [
+            "Марсельеза",
+            "Greensleeves",
+            "Калинка",
+            "Эй, ухнем!"
+          ],
+          "explanation": "Автор «Марсельезы» — Клод Жозеф Руже де Лиль. Запись предоставил Шведский центр народной музыки и джаза.",
+          "type": "choice",
+          "text": "Как называется песня в этой карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:La_marseillaise_-_SMV_-_SVAB20260114FR120.wav",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "id": "source-1"
+        }
+      ]
+    },
+    {
+      "id": "song-recording-greensleeves",
+      "title": "Greensleeves",
+      "description": "Историческая мелодия",
+      "category": "Культовые песни",
+      "reading_minutes_estimate": 2,
+      "objectives": [
+        "Разобраться в теме «Greensleeves»."
+      ],
+      "source_quiz_ids": [],
+      "article_markdown": "Старинная английская мелодия известна как Greensleeves. Здесь звучит инструментальная версия.",
+      "questions": [
+        {
+          "id": "song-recording-greensleeves-1",
+          "options": [
+            "Greensleeves",
+            "Калинка",
+            "Эй, ухнем!",
+            "Ой, да не вечер"
+          ],
+          "explanation": "Старинная английская мелодия известна как Greensleeves. Здесь звучит инструментальная версия.",
+          "type": "choice",
+          "text": "Как называется песня в этой карточке?",
+          "correct_answer": 0,
+          "source_refs": [
+            "main"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Запись и сведения о правах",
+          "url": "https://commons.wikimedia.org/wiki/File:Greensleeves.ogg",
+          "id": "main"
+        },
+        {
+          "title": "Условия использования",
+          "url": "https://creativecommons.org/licenses/by/3.0/",
+          "id": "source-1"
+        }
+      ]
     }
   ]
 }

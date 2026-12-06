@@ -236,7 +236,7 @@ void main() {
     expect(find.text('Classical music: the work'), findsOneWidget);
   });
 
-  testWidgets('home opens all fourteen topic collections', (tester) async {
+  testWidgets('home opens the thematic collections', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
@@ -247,6 +247,13 @@ void main() {
     await tester.tap(collections);
     await tester.pumpAndSettle();
     for (final label in [
+      'Classical works',
+      'Famous artworks',
+      'Historical political figures',
+      'Iconic TV shows',
+      'Iconic series',
+      'Iconic films',
+      'Devices from the past',
       'Dances',
       'Language terms',
       'Unusual fruits',

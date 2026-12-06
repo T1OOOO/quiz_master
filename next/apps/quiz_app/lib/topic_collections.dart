@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'animal_atlas.dart';
+import 'culture_catalog.dart';
 import 'picture_quiz.dart';
 import 'topic_directory.dart';
 
@@ -10,6 +12,62 @@ class TopicCollections extends StatelessWidget {
   final String? collection;
 
   static const _groups = <TopicLink>[
+    (
+      "classical",
+      Icons.piano_outlined,
+      "Классические произведения",
+      "Classical works",
+      "Пьесы, увертюры и старые записи",
+      "Pieces, overtures and old recordings",
+    ),
+    (
+      "paintings",
+      Icons.palette_outlined,
+      "Известные картины",
+      "Famous artworks",
+      "Произведения из музейных каталогов",
+      "Works from museum catalogues",
+    ),
+    (
+      "statespeople",
+      Icons.account_balance_outlined,
+      "Политические деятели прошлого",
+      "Historical political figures",
+      "Реформы, власть и общественные движения",
+      "Reform, government and political movements",
+    ),
+    (
+      "television",
+      Icons.tv_outlined,
+      "Культовые телепередачи",
+      "Iconic TV shows",
+      "Викторины, документалистика и шоу",
+      "Game shows, documentaries and variety",
+    ),
+    (
+      "series",
+      Icons.video_library_outlined,
+      "Культовые сериалы",
+      "Iconic series",
+      "Истории и герои телевидения",
+      "Stories and characters from TV",
+    ),
+    (
+      "films",
+      Icons.movie_outlined,
+      "Культовые фильмы",
+      "Iconic films",
+      "Советское и мировое кино",
+      "Soviet and world cinema",
+    ),
+    (
+      "devices",
+      Icons.precision_manufacturing_outlined,
+      "Устройства из прошлого",
+      "Devices from the past",
+      "Исторические изобретения и их назначение",
+      "Historical inventions and what they did",
+    ),
     (
       'dances',
       Icons.music_note_outlined,
@@ -336,6 +394,34 @@ class TopicCollections extends StatelessWidget {
         ],
         "arias": [
           (
+            "aria-un-bel-di",
+            "Un bel dì, vedremo",
+            "Un bel dì, vedremo",
+            "Пуччини · «Мадам Баттерфляй»",
+            "Пуччини · «Мадам Баттерфляй»",
+          ),
+          (
+            "aria-factotum",
+            "Largo al factotum",
+            "Largo al factotum",
+            "Россини · «Севильский цирюльник»",
+            "Россини · «Севильский цирюльник»",
+          ),
+          (
+            "aria-vissi",
+            "Vissi d’arte",
+            "Vissi d’arte",
+            "Пуччини · «Тоска», действие II",
+            "Пуччини · «Тоска», действие II",
+          ),
+          (
+            "aria-donna",
+            "La donna è mobile",
+            "La donna è mobile",
+            "Верди · «Риголетто», действие III",
+            "Верди · «Риголетто», действие III",
+          ),
+          (
             "aria-habanera",
             "Хабанера",
             "Habanera",
@@ -500,7 +586,490 @@ class TopicCollections extends StatelessWidget {
             "Afanasy Fet",
           ),
         ],
+        "devices": [
+          (
+            "devices-curta",
+            "Карманный калькулятор Curta",
+            "Curta calculator",
+            "Вычисления без батареек",
+            "Вычисления без батареек",
+          ),
+          (
+            "devices-otis-king",
+            "Цилиндрическая линейка Отиса Кинга",
+            "Otis King calculator",
+            "Логарифмы на спирали",
+            "Логарифмы на спирали",
+          ),
+          (
+            "devices-hearing-stick",
+            "Трость-слуховой аппарат",
+            "Walking stick hearing aid",
+            "Звук через рукоять",
+            "Звук через рукоять",
+          ),
+          (
+            "devices-camera-lucida",
+            "Камера-люцида",
+            "Camera lucida",
+            "Рисование с призмой",
+            "Рисование с призмой",
+          ),
+          (
+            "devices-zoetrope",
+            "Зоотроп",
+            "Zoetrope",
+            "Движение из рисунков",
+            "Движение из рисунков",
+          ),
+          (
+            "devices-planimeter",
+            "Планиметр Санга",
+            "Sang’s planimeter",
+            "Площадь через обводку границы",
+            "Площадь через обводку границы",
+          ),
+          (
+            "devices-radiometer",
+            "Радиометр Крукса",
+            "Crookes radiometer",
+            "Вращение в стеклянной колбе",
+            "Вращение в стеклянной колбе",
+          ),
+          (
+            "devices-astrolabe",
+            "Астролябия Арсениуса",
+            "Arsenius astrolabe",
+            "Высота светил и время",
+            "Высота светил и время",
+          ),
+        ],
+        "films": [
+          (
+            "films-iron-tsar",
+            "Иван Васильевич меняет профессию",
+            "Ivan Vasilievich Changes Profession",
+            "Леонид Гайдай · 1973",
+            "Леонид Гайдай · 1973",
+          ),
+          (
+            "films-diamond",
+            "Бриллиантовая рука",
+            "The Diamond Arm",
+            "Леонид Гайдай · 1968",
+            "Леонид Гайдай · 1968",
+          ),
+          (
+            "films-solaris",
+            "Солярис",
+            "Solaris",
+            "Андрей Тарковский · 1972",
+            "Андрей Тарковский · 1972",
+          ),
+          (
+            "films-stalker",
+            "Сталкер",
+            "Stalker",
+            "Андрей Тарковский · 1979",
+            "Андрей Тарковский · 1979",
+          ),
+          (
+            "films-vertigo",
+            "Головокружение",
+            "Vertigo",
+            "Альфред Хичкок · 1958",
+            "Альфред Хичкок · 1958",
+          ),
+          (
+            "films-seven",
+            "Семь самураев",
+            "Seven Samurai",
+            "Акира Куросава · 1954",
+            "Акира Куросава · 1954",
+          ),
+          (
+            "films-spaceodyssey",
+            "2001 год: Космическая одиссея",
+            "2001: A Space Odyssey",
+            "Стэнли Кубрик · 1968",
+            "Стэнли Кубрик · 1968",
+          ),
+          (
+            "films-godfather",
+            "Крёстный отец",
+            "The Godfather",
+            "Фрэнсис Форд Коппола · 1972",
+            "Фрэнсис Форд Коппола · 1972",
+          ),
+        ],
+        "series": [
+          (
+            "series-breaking-bad",
+            "Во все тяжкие",
+            "Breaking Bad",
+            "США · криминальная драма",
+            "США · криминальная драма",
+          ),
+          (
+            "series-stranger",
+            "Очень странные дела",
+            "Stranger Things",
+            "США · фантастика",
+            "США · фантастика",
+          ),
+          (
+            "series-spring",
+            "Семнадцать мгновений весны",
+            "Seventeen Moments of Spring",
+            "СССР · 1973",
+            "СССР · 1973",
+          ),
+          (
+            "series-meeting",
+            "Место встречи изменить нельзя",
+            "The Meeting Place Cannot Be Changed",
+            "СССР · 1979",
+            "СССР · 1979",
+          ),
+          (
+            "series-sopranos",
+            "Клан Сопрано",
+            "The Sopranos",
+            "HBO · США",
+            "HBO · США",
+          ),
+          (
+            "series-doctor-who",
+            "Доктор Кто",
+            "Doctor Who",
+            "BBC · Великобритания",
+            "BBC · Великобритания",
+          ),
+          (
+            "series-fawlty",
+            "Башни Фолти",
+            "Fawlty Towers",
+            "BBC · Великобритания",
+            "BBC · Великобритания",
+          ),
+        ],
+        "television": [
+          (
+            "television-sesame",
+            "Улица Сезам",
+            "Sesame Street",
+            "США · детская передача",
+            "США · детская передача",
+          ),
+          (
+            "television-what-where-when",
+            "Что? Где? Когда?",
+            "What? Where? When?",
+            "Россия · интеллектуальная игра",
+            "Россия · интеллектуальная игра",
+          ),
+          (
+            "television-kvn",
+            "КВН",
+            "KVN",
+            "Россия · командное шоу",
+            "Россия · командное шоу",
+          ),
+          (
+            "television-field",
+            "Поле чудес",
+            "Field of Miracles",
+            "Россия · телевикторина",
+            "Россия · телевикторина",
+          ),
+          (
+            "television-jeopardy",
+            "Jeopardy!",
+            "Jeopardy!",
+            "США · телевикторина",
+            "США · телевикторина",
+          ),
+          (
+            "television-monty",
+            "Летающий цирк Монти Пайтона",
+            "Monty Python’s Flying Circus",
+            "BBC · скетч-шоу",
+            "BBC · скетч-шоу",
+          ),
+          (
+            "television-planet",
+            "Планета Земля",
+            "Planet Earth",
+            "BBC · документальный цикл",
+            "BBC · документальный цикл",
+          ),
+          (
+            "television-top-gear",
+            "Top Gear",
+            "Top Gear",
+            "BBC · автомобили",
+            "BBC · автомобили",
+          ),
+        ],
+        "statespeople": [
+          (
+            "statespeople-peter",
+            "Пётр I",
+            "Peter the Great",
+            "Россия · 1672–1725",
+            "Россия · 1672–1725",
+          ),
+          (
+            "statespeople-catherine",
+            "Екатерина II",
+            "Catherine the Great",
+            "Россия · 1729–1796",
+            "Россия · 1729–1796",
+          ),
+          (
+            "statespeople-lincoln",
+            "Авраам Линкольн",
+            "Abraham Lincoln",
+            "США · 1809–1865",
+            "США · 1809–1865",
+          ),
+          (
+            "statespeople-mandela",
+            "Нельсон Мандела",
+            "Nelson Mandela",
+            "Южная Африка · 1918–2013",
+            "Южная Африка · 1918–2013",
+          ),
+          (
+            "statespeople-tokugawa",
+            "Токугава Иэясу",
+            "Tokugawa Ieyasu",
+            "Япония · 1543–1616",
+            "Япония · 1543–1616",
+          ),
+          (
+            "statespeople-bolivar",
+            "Симон Боливар",
+            "Simón Bolívar",
+            "Южная Америка · 1783–1830",
+            "Южная Америка · 1783–1830",
+          ),
+          (
+            "statespeople-toussaint",
+            "Туссен-Лувертюр",
+            "Toussaint Louverture",
+            "Сен-Доменг · ок. 1743–1803",
+            "Сен-Доменг · ок. 1743–1803",
+          ),
+          (
+            "statespeople-washington",
+            "Джордж Вашингтон",
+            "George Washington",
+            "США · 1732–1799",
+            "США · 1732–1799",
+          ),
+        ],
+        "paintings": [
+          (
+            "paintings-nga-46",
+            "Благовещение",
+            "The Annunciation",
+            "Ян ван Эйк · c. 1434/1436",
+            "Ян ван Эйк · c. 1434/1436",
+          ),
+          (
+            "paintings-nga-60",
+            "Девушка в красной шляпе",
+            "Girl with the Red Hat",
+            "Ян Вермеер · c. 1669",
+            "Ян Вермеер · c. 1669",
+          ),
+          (
+            "paintings-nga-50724",
+            "Джиневра де Бенчи",
+            "Ginevra de' Benci [obverse]",
+            "Леонардо да Винчи · c. 1474/1478",
+            "Леонардо да Винчи · c. 1474/1478",
+          ),
+          (
+            "paintings-nga-39729",
+            "Конькобежец",
+            "The Skater (Portrait of William Grant)",
+            "Гилберт Стюарт · 1782",
+            "Гилберт Стюарт · 1782",
+          ),
+          (
+            "paintings-nga-26",
+            "Мадонна Альба",
+            "The Alba Madonna",
+            "Рафаэль · c. 1510",
+            "Рафаэль · c. 1510",
+          ),
+          (
+            "paintings-nga-52450",
+            "Путешествие жизни: детство",
+            "The Voyage of Life: Childhood",
+            "Томас Коул · 1842",
+            "Томас Коул · 1842",
+          ),
+          (
+            "paintings-nga-46637",
+            "Старый музыкант",
+            "The Old Musician",
+            "Эдуар Мане · 1862",
+            "Эдуар Мане · 1862",
+          ),
+          (
+            "paintings-nga-74796",
+            "Японский мостик",
+            "The Japanese Footbridge",
+            "Клод Моне · 1899",
+            "Клод Моне · 1899",
+          ),
+        ],
+        "classical": [
+          (
+            "classical-blue-danube",
+            "На прекрасном голубом Дунае",
+            "The Blue Danube",
+            "Иоганн Штраус (сын)",
+            "Иоганн Штраус (сын)",
+          ),
+          (
+            "classical-moonlight",
+            "Лунная соната",
+            "Moonlight Sonata",
+            "Людвиг ван Бетховен",
+            "Людвиг ван Бетховен",
+          ),
+          (
+            "classical-rhapsody",
+            "Венгерская рапсодия № 12",
+            "Hungarian Rhapsody No. 12",
+            "Ференц Лист",
+            "Ференц Лист",
+          ),
+          (
+            "classical-william-tell",
+            "Увертюра к «Вильгельму Теллю»",
+            "William Tell Overture",
+            "Джоаккино Россини",
+            "Джоаккино Россини",
+          ),
+        ],
         "songs": [
+          (
+            "song-pack",
+            "Пачка сигарет",
+            "Pack of Cigarettes",
+            "Кино · русский рок",
+            "Кино · русский рок",
+          ),
+          (
+            "song-million-roses",
+            "Миллион алых роз",
+            "A Million Scarlet Roses",
+            "Алла Пугачёва · эстрада",
+            "Алла Пугачёва · эстрада",
+          ),
+          (
+            "song-katyusha",
+            "Катюша",
+            "Katyusha",
+            "Матвей Блантер и Михаил Исаковский",
+            "Матвей Блантер и Михаил Исаковский",
+          ),
+          (
+            "song-moscow-nights",
+            "Подмосковные вечера",
+            "Moscow Nights",
+            "Василий Соловьёв-Седой и Михаил Матусовский",
+            "Василий Соловьёв-Седой и Михаил Матусовский",
+          ),
+          (
+            "song-vladivostok",
+            "Владивосток 2000",
+            "Vladivostok 2000",
+            "Мумий Тролль · «Морская»",
+            "Мумий Тролль · «Морская»",
+          ),
+          (
+            "song-colonel",
+            "Полковнику никто не пишет",
+            "No One Writes to the Colonel",
+            "Би-2 · саундтрек",
+            "Би-2 · саундтрек",
+          ),
+          (
+            "song-not-gonna",
+            "Нас не догонят",
+            "Not Gonna Get Us",
+            "t.A.T.u. · поп",
+            "t.A.T.u. · поп",
+          ),
+          (
+            "song-black-sea",
+            "У Чёрного моря",
+            "By the Black Sea",
+            "Леонид Утёсов · эстрада",
+            "Леонид Утёсов · эстрада",
+          ),
+          (
+            "song-hey-jude",
+            "Hey Jude",
+            "Hey Jude",
+            "The Beatles · 1968",
+            "The Beatles · 1968",
+          ),
+          (
+            "song-dancing-queen",
+            "Dancing Queen",
+            "Dancing Queen",
+            "ABBA · Arrival",
+            "ABBA · Arrival",
+          ),
+          (
+            "song-rolling-stone",
+            "Like a Rolling Stone",
+            "Like a Rolling Stone",
+            "Боб Дилан · 1965",
+            "Боб Дилан · 1965",
+          ),
+          (
+            "song-always-love",
+            "I Will Always Love You",
+            "I Will Always Love You",
+            "Уитни Хьюстон · «Телохранитель»",
+            "Уитни Хьюстон · «Телохранитель»",
+          ),
+          (
+            "song-satisfaction",
+            "(I Can’t Get No) Satisfaction",
+            "(I Can’t Get No) Satisfaction",
+            "The Rolling Stones · 1965",
+            "The Rolling Stones · 1965",
+          ),
+          (
+            "song-respect",
+            "Respect",
+            "Respect",
+            "Арета Франклин · 1967",
+            "Арета Франклин · 1967",
+          ),
+          (
+            "song-rainbow",
+            "Over the Rainbow",
+            "Over the Rainbow",
+            "Джуди Гарленд · «Волшебник страны Оз»",
+            "Джуди Гарленд · «Волшебник страны Оз»",
+          ),
+          (
+            "song-johnny",
+            "Johnny B. Goode",
+            "Johnny B. Goode",
+            "Чак Берри · рок-н-ролл",
+            "Чак Берри · рок-н-ролл",
+          ),
           (
             "song-bohemian",
             "Bohemian Rhapsody",
@@ -529,12 +1098,93 @@ class TopicCollections extends StatelessWidget {
             "Nirvana · Nevermind, 1991",
             "Nirvana · Nevermind, 1991",
           ),
+          (
+            "song-recording-kalinka",
+            "Калинка",
+            "Kalinka",
+            "Альберт Янпольский",
+            "Альберт Янпольский",
+          ),
+          (
+            "song-recording-boatmen",
+            "Эй, ухнем!",
+            "Song of the Volga Boatmen",
+            "Фёдор Шаляпин",
+            "Фёдор Шаляпин",
+          ),
+          (
+            "song-recording-ne-vecher",
+            "Ой, да не вечер",
+            "Oi, da ne vecher",
+            "Лена Селянина",
+            "Лена Селянина",
+          ),
+          (
+            "song-recording-vorot",
+            "Как у наших у ворот",
+            "Kak u nashikh u vorot",
+            "Gnosandes",
+            "Gnosandes",
+          ),
+          (
+            "song-recording-auld",
+            "Auld Lang Syne",
+            "Auld Lang Syne",
+            "Оркестр Армии США",
+            "Оркестр Армии США",
+          ),
+          (
+            "song-recording-grace",
+            "Amazing Grace",
+            "Amazing Grace",
+            "Airmen of Note",
+            "Airmen of Note",
+          ),
+          (
+            "song-recording-tipperary",
+            "It’s a Long Way to Tipperary",
+            "It’s a Long Way to Tipperary",
+            "Альберт Фаррингтон",
+            "Альберт Фаррингтон",
+          ),
+          (
+            "song-recording-over-there",
+            "Over There",
+            "Over There",
+            "Энрико Карузо",
+            "Энрико Карузо",
+          ),
+          (
+            "song-recording-funiculi",
+            "Funiculì, Funiculà",
+            "Funiculì, Funiculà",
+            "Франческо Дадди",
+            "Франческо Дадди",
+          ),
+          (
+            "song-recording-marseillaise",
+            "Марсельеза",
+            "La Marseillaise",
+            "Историческая мелодия",
+            "Историческая мелодия",
+          ),
+          (
+            "song-recording-greensleeves",
+            "Greensleeves",
+            "Greensleeves",
+            "Историческая мелодия",
+            "Историческая мелодия",
+          ),
         ],
       };
 
   @override
   Widget build(BuildContext context) {
     if (collection == 'animals') return const AnimalsPage(rareOnly: true);
+    if (collection == 'art-catalog') return const CultureCatalogPage(art: true);
+    if (collection == 'music-catalog') return const CultureCatalogPage();
+    if (collection == 'classical-catalog')
+      return const CultureCatalogPage(classical: true);
     final group = _groups.where((item) => item.$1 == collection).firstOrNull;
     if (group == null) {
       return TopicDirectory(
@@ -546,12 +1196,98 @@ class TopicCollections extends StatelessWidget {
       );
     }
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final showCatalog = const {
+      'songs',
+      'classical',
+      'paintings',
+    }.contains(group.$1);
+    final catalogLink = showCatalog
+        ? ListTile(
+            key: const Key('culture-catalog-link'),
+            leading: const Icon(Icons.library_books_outlined),
+            title: Text(
+              group.$1 == 'paintings'
+                  ? (ru
+                        ? 'Каталог работ, художников и галерей'
+                        : 'Artworks, artists and galleries')
+                  : (ru ? 'Музыкальный каталог' : 'Music catalogue'),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(switch (group.$1) {
+              'paintings' => '/topics/art-catalog',
+              'classical' => '/topics/classical-catalog',
+              _ => '/topics/music-catalog',
+            }),
+          )
+        : null;
     return TopicDirectory(
       title: (group.$3, group.$4),
       items: [
         for (final (id, ru, en, detailRu, detailEn) in _chapters[group.$1]!)
           ('/study/$id', group.$2, ru, en, detailRu, detailEn),
       ],
+      header: switch (group.$1) {
+        'songs' => Card(
+          child: Column(
+            children: [
+              ?catalogLink,
+              for (final performer in [false, true])
+                ListTile(
+                  leading: Icon(
+                    performer ? Icons.mic_outlined : Icons.headphones_rounded,
+                  ),
+                  title: Text(
+                    performer
+                        ? (ru ? 'Угадай исполнителя' : 'Name the performer')
+                        : (ru ? 'Угадай песню' : 'Name the song'),
+                  ),
+                  subtitle: Text(
+                    ru
+                        ? '8 вопросов по аудиофрагментам'
+                        : '8 listening questions',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => PictureQuizPage.songRound(
+                        context,
+                        performer: performer,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        'arias' || 'classical' || 'paintings' || 'devices' => Card(
+          child: Column(
+            children: [
+              ?catalogLink,
+              ListTile(
+                leading: const Icon(Icons.quiz_outlined),
+                title: Text(switch (group.$1) {
+                  'arias' =>
+                    ru ? 'Угадай арию по записи' : 'Name the aria by ear',
+                  'classical' =>
+                    ru
+                        ? 'Угадай произведение по записи'
+                        : 'Name the work by ear',
+                  'paintings' => ru ? 'Угадай картину' : 'Name the artwork',
+                  _ => ru ? 'Угадай назначение' : 'Guess the device’s purpose',
+                }),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (context) =>
+                        PictureQuizPage.collectionRound(context, group.$1),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        _ => null,
+      },
       footer: switch (group.$1) {
         'dances' || 'opera' => ListTile(
           leading: const Icon(Icons.quiz_outlined),

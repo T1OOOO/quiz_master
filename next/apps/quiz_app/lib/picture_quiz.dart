@@ -21,6 +21,10 @@ enum _PictureTopic {
   works('Классика: произведение', 'Classical music: the work'),
   composers('Классика: композитор', 'Classical music: the composer'),
   performers('Классика: исполнитель', 'Classical music: the performer'),
+  ariaWorks('Угадай арию', 'Name the aria'),
+  songTitles('Угадай песню', 'Name the song'),
+  songPerformers('Угадай исполнителя', 'Name the performer'),
+  deviceTest('Угадай назначение', 'Guess the device’s purpose', isTest: true),
   artTest('Живопись', 'Painting', isTest: true),
   classicalTest('Классическая музыка', 'Classical music', isTest: true),
   operaTest('Опера', 'Opera', isTest: true),
@@ -29,7 +33,25 @@ enum _PictureTopic {
   const _PictureTopic(this.ru, this.en, {this.isTest = false});
   final String ru, en;
   final bool isTest;
-  bool get isAudio => this == works || this == composers || this == performers;
+  bool get isSongs => this == songTitles || this == songPerformers;
+  bool get isAudio =>
+      isSongs ||
+      this == ariaWorks ||
+      this == works ||
+      this == composers ||
+      this == performers;
+  String? get questionRu => switch (this) {
+    ariaWorks => 'Какая ария звучит?',
+    songTitles => 'Какая песня звучит?',
+    songPerformers => 'Кто исполняет этот фрагмент?',
+    _ => null,
+  };
+  String? get questionEn => switch (this) {
+    ariaWorks => 'Which aria is playing?',
+    songTitles => 'Which song is playing?',
+    songPerformers => 'Who performs this excerpt?',
+    _ => null,
+  };
 }
 
 class PictureEntry {
@@ -43,9 +65,11 @@ class PictureEntry {
     this.fact = '',
     this.source = '',
     this.credit = '',
+    this.licenseUrl = '',
+    this.region = '',
   });
 
-  final String name, fact, source, credit;
+  final String name, fact, source, credit, licenseUrl, region;
   final String? asset, flag, audio, prompt;
   final List<String>? choices;
 }
@@ -56,12 +80,22 @@ List<PictureQuestion> buildPictureRound(
   List<PictureEntry> entries,
   Random random,
 ) {
+  final shuffled = entries.toList()..shuffle(random);
   final distinct = {
-    for (final entry in entries) entry.prompt ?? entry.name: entry,
-  }.values.toList()..shuffle(random);
+    for (final entry in shuffled) entry.prompt ?? entry.name: entry,
+  }.values.toList();
   if (distinct.length < 4) return [];
+  final songs = distinct.any((entry) => entry.region.isNotEmpty);
+  final chosen = songs
+      ? {
+          ...distinct.where((e) => e.region == 'ru').take(4),
+          ...distinct.where((e) => e.region == 'world').take(4),
+          ...distinct,
+        }.take(8).toList()
+      : distinct.take(8).toList();
+  if (songs) chosen.shuffle(random);
   return [
-    for (final answer in distinct.take(8))
+    for (final answer in chosen)
       (
         answer: answer,
         options: [
@@ -105,12 +139,36 @@ Future<List<PictureEntry>> _entries(
     ];
   }
 
+  if (topic.isSongs) {
+    final tracks = await read('picture_songs') as List;
+    return [
+      for (final row in tracks)
+        if (topic == _PictureTopic.songTitles ||
+            local(row, 'performer').isNotEmpty)
+          PictureEntry(
+            name: local(
+              row,
+              topic == _PictureTopic.songTitles ? 'name' : 'performer',
+            ),
+            audio: value(row, 'asset'),
+            fact: local(row, 'fact'),
+            source: value(row, 'source'),
+            licenseUrl: value(row, 'license_url'),
+            region: value(row, 'region'),
+            credit: ru
+                ? "${value(row, 'credit')} · ${value(row, 'license')} · Сокращено до ${row['seconds']} с"
+                : "${value(row, 'credit')} · ${value(row, 'license')} · Trimmed to ${row['seconds']} s",
+          ),
+    ];
+  }
+
   if (topic.isAudio) {
     final tracks = await read('picture_classical') as List;
     return [
       for (final row in tracks)
-        if (topic != _PictureTopic.performers ||
-            value(row, 'performer').isNotEmpty)
+        if ((topic != _PictureTopic.performers ||
+                value(row, 'performer').isNotEmpty) &&
+            (topic != _PictureTopic.ariaWorks || value(row, 'kind') == 'aria'))
           PictureEntry(
             name: switch (topic) {
               _PictureTopic.composers => local(row, 'composer'),
@@ -118,12 +176,20 @@ Future<List<PictureEntry>> _entries(
               _ => local(row, 'name'),
             },
             audio: value(row, 'asset'),
-            fact: '${local(row, 'composer')} · ${local(row, 'name')}',
+            fact: [
+              local(row, 'composer'),
+              local(row, 'name'),
+              local(row, 'fact'),
+            ].where((part) => part.isNotEmpty).join(' · '),
             source: value(row, 'source'),
+            licenseUrl: value(row, 'license_url'),
             credit: [
               value(row, 'performer'),
+              value(row, 'credit'),
               value(row, 'license'),
-              ru ? 'Фрагмент записи, 22 с' : '22-second excerpt',
+              ru
+                  ? 'Фрагмент записи, ${row['duration_s']} с'
+                  : "${row['duration_s']}-second excerpt",
             ].where((part) => part.isNotEmpty).join(' · '),
           ),
     ];
@@ -150,10 +216,18 @@ Future<List<PictureEntry>> _entries(
               ? value(row, ru ? 'artist' : 'artist_en')
               : value(row, ru ? 'name' : 'name_en'),
           asset: value(row, 'asset'),
-          fact:
-              '${value(row, ru ? 'artist' : 'artist_en')} · ${value(row, ru ? 'name' : 'name_en')} · ${value(row, 'date')}',
+          fact: [
+            value(row, ru ? 'artist' : 'artist_en'),
+            value(row, ru ? 'name' : 'name_en'),
+            value(row, 'date'),
+            local(row, 'fact'),
+          ].where((part) => part.isNotEmpty).join(' · '),
           source: value(row, 'source'),
-          credit: 'The Metropolitan Museum of Art · CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          credit: [
+            row['institution'] ?? 'The Metropolitan Museum of Art',
+            value(row, 'license'),
+          ].join(' · '),
         ),
     ];
   }
@@ -249,6 +323,26 @@ class PictureQuizPage extends StatelessWidget {
 
   final bool textTests;
 
+  static Widget collectionRound(BuildContext context, String collection) =>
+      _PictureRound(
+        topic: switch (collection) {
+          'arias' => _PictureTopic.ariaWorks,
+          'classical' => _PictureTopic.works,
+          'paintings' => _PictureTopic.paintings,
+          'devices' => _PictureTopic.deviceTest,
+          _ => throw ArgumentError.value(collection),
+        },
+        ru: Localizations.localeOf(context).languageCode == 'ru',
+      );
+
+  static Widget songRound(BuildContext context, {required bool performer}) =>
+      _PictureRound(
+        topic: performer
+            ? _PictureTopic.songPerformers
+            : _PictureTopic.songTitles,
+        ru: Localizations.localeOf(context).languageCode == 'ru',
+      );
+
   static Widget balletRound(BuildContext context) => _PictureRound(
     topic: _PictureTopic.balletTest,
     ru: Localizations.localeOf(context).languageCode == 'ru',
@@ -282,7 +376,8 @@ class PictureQuizPage extends StatelessWidget {
               ),
             ),
           for (final topic in _PictureTopic.values.where(
-            (topic) => topic.isTest == textTests,
+            (topic) =>
+                topic.isTest == textTests && topic != _PictureTopic.deviceTest,
           )) ...[
             if (topic == _PictureTopic.works)
               Padding(
@@ -392,6 +487,7 @@ class _PictureRoundState extends State<_PictureRound> {
           final answer = question.answer;
           final answered = _selected != null;
           final correct = _selected == answer.name;
+          final prompt = ru ? widget.topic.questionRu : widget.topic.questionEn;
           final media = switch ((answer.prompt, answer.audio, answer.flag)) {
             (final String prompt, _, _) => Text(
               prompt,
@@ -421,6 +517,14 @@ class _PictureRoundState extends State<_PictureRound> {
                     children: [
                       Text('${_index + 1} / ${round.length}'),
                       const SizedBox(height: 8),
+                      if (prompt != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            prompt,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
                       if (widget.topic.isAudio || widget.topic.isTest)
                         media
                       else
@@ -464,6 +568,17 @@ class _PictureRoundState extends State<_PictureRound> {
                                   : (ru
                                         ? 'Источник и лицензия'
                                         : 'Source and licence'),
+                            ),
+                          ),
+                        if (Uri.tryParse(answer.licenseUrl) case final Uri uri
+                            when uri.scheme == 'https')
+                          TextButton(
+                            onPressed: () => launchUrl(
+                              uri,
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            child: Text(
+                              ru ? 'Условия лицензии' : 'Licence terms',
                             ),
                           ),
                         FilledButton(

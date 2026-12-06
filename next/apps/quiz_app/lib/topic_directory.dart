@@ -8,12 +8,13 @@ class TopicDirectory extends StatelessWidget {
     super.key,
     required this.title,
     required this.items,
+    this.header,
     this.footer,
   });
 
   final (String, String) title;
   final List<TopicLink> items;
-  final Widget? footer;
+  final Widget? header, footer;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +29,7 @@ class TopicDirectory extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
+                ?header,
                 for (final (path, icon, ru, en, detailRu, detailEn) in items)
                   Card(
                     margin: const EdgeInsets.only(bottom: 10),
