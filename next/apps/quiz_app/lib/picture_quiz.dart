@@ -58,6 +58,7 @@ class PictureEntry {
   const PictureEntry({
     required this.name,
     this.asset,
+    this.imageUrl,
     this.flag,
     this.audio,
     this.prompt,
@@ -70,7 +71,7 @@ class PictureEntry {
   });
 
   final String name, fact, source, credit, licenseUrl, region;
-  final String? asset, flag, audio, prompt;
+  final String? asset, flag, audio, prompt, imageUrl;
   final List<String>? choices;
 }
 
@@ -78,13 +79,15 @@ typedef PictureQuestion = ({PictureEntry answer, List<String> options});
 
 List<PictureQuestion> buildPictureRound(
   List<PictureEntry> entries,
-  Random random,
-) {
+  Random random, {
+  List<String> extraOptions = const [],
+}) {
   final shuffled = entries.toList()..shuffle(random);
   final distinct = {
     for (final entry in shuffled) entry.prompt ?? entry.name: entry,
   }.values.toList();
-  if (distinct.length < 4) return [];
+  final optionPool = {...distinct.map((entry) => entry.name), ...extraOptions};
+  if (distinct.length < 4 && optionPool.length < 4) return [];
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
       ? {
@@ -102,12 +105,9 @@ List<PictureQuestion> buildPictureRound(
           ...(answer.choices ??
               [
                 answer.name,
-                ...((distinct
-                        .where((other) => other.name != answer.name)
-                        .toList()
+                ...((optionPool.where((name) => name != answer.name).toList()
                       ..shuffle(random))
-                    .take(3)
-                    .map((other) => other.name)),
+                    .take(3)),
               ]),
         ]..shuffle(random),
       ),
@@ -335,13 +335,59 @@ class PictureQuizPage extends StatelessWidget {
         ru: Localizations.localeOf(context).languageCode == 'ru',
       );
 
-  static Widget songRound(BuildContext context, {required bool performer}) =>
-      _PictureRound(
-        topic: performer
-            ? _PictureTopic.songPerformers
-            : _PictureTopic.songTitles,
-        ru: Localizations.localeOf(context).languageCode == 'ru',
-      );
+  static Widget indexedArtRound(
+    BuildContext context,
+    List<Map<String, dynamic>> works, {
+    required bool artist,
+    List<Map<String, dynamic>> alternateWorks = const [],
+  }) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return _PictureRound(
+      topic: artist ? _PictureTopic.painters : _PictureTopic.paintings,
+      ru: ru,
+      extraOptions: [
+        for (final work in alternateWorks)
+          artist
+              ? (ru ? work['by'] : work['artist_en']) as String
+              : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
+      ],
+      entries: [
+        for (final work in works)
+          if ((work['image'] as String?)?.startsWith('https://') == true)
+            PictureEntry(
+              name: artist
+                  ? (ru ? work['by'] : work['artist_en']) as String
+                  : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
+              imageUrl: (work['image'] as String).replaceFirst(
+                '!144,144',
+                '!720,720',
+              ),
+              fact: '${work['by']} · ${work['title']} · ${work['info']}',
+              source: work['url'] as String,
+              licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+              credit: 'National Gallery of Art, Washington · CC0 1.0',
+            ),
+      ],
+    );
+  }
+
+  static Widget songRound(
+    BuildContext context, {
+    required bool performer,
+    String? region,
+  }) => _PictureRound(
+    topic: performer ? _PictureTopic.songPerformers : _PictureTopic.songTitles,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+    region: region,
+  );
+
+  static Widget classicalRound(
+    BuildContext context, {
+    required bool composer,
+  }) => _PictureRound(
+    topic: composer ? _PictureTopic.composers : _PictureTopic.works,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+  );
 
   static Widget balletRound(BuildContext context) => _PictureRound(
     topic: _PictureTopic.balletTest,
@@ -413,9 +459,18 @@ class PictureQuizPage extends StatelessWidget {
 }
 
 class _PictureRound extends StatefulWidget {
-  const _PictureRound({required this.topic, required this.ru});
+  const _PictureRound({
+    required this.topic,
+    required this.ru,
+    this.region,
+    this.entries,
+    this.extraOptions = const [],
+  });
   final _PictureTopic topic;
   final bool ru;
+  final String? region;
+  final List<PictureEntry>? entries;
+  final List<String> extraOptions;
 
   @override
   State<_PictureRound> createState() => _PictureRoundState();
@@ -431,7 +486,18 @@ class _PictureRoundState extends State<_PictureRound> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _deck = _entries(DefaultAssetBundle.of(context), widget.topic, widget.ru);
+    final entries = widget.entries;
+    _deck = entries != null
+        ? Future.value(entries)
+        : _entries(
+            DefaultAssetBundle.of(context),
+            widget.topic,
+            widget.ru,
+          ).then(
+            (items) => widget.region == null
+                ? items
+                : items.where((item) => item.region == widget.region).toList(),
+          );
   }
 
   @override
@@ -453,7 +519,11 @@ class _PictureRoundState extends State<_PictureRound> {
           }
           if (!snapshot.hasData)
             return const Center(child: CircularProgressIndicator());
-          final round = _round ??= buildPictureRound(snapshot.data!, _random);
+          final round = _round ??= buildPictureRound(
+            snapshot.data!,
+            _random,
+            extraOptions: widget.extraOptions,
+          );
           if (round.isEmpty)
             return Center(
               child: Text(
@@ -488,16 +558,35 @@ class _PictureRoundState extends State<_PictureRound> {
           final answered = _selected != null;
           final correct = _selected == answer.name;
           final prompt = ru ? widget.topic.questionRu : widget.topic.questionEn;
-          final media = switch ((answer.prompt, answer.audio, answer.flag)) {
-            (final String prompt, _, _) => Text(
+          final media = switch ((
+            answer.prompt,
+            answer.audio,
+            answer.flag,
+            answer.imageUrl,
+          )) {
+            (final String prompt, _, _, _) => Text(
               prompt,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            (_, final String audio, _) => _ClipPlayer(asset: audio, ru: ru),
-            (_, _, final String encoded) => Image.memory(
+            (_, final String audio, _, _) => AudioExcerptPlayer(
+              asset: audio,
+              ru: ru,
+            ),
+            (_, _, final String encoded, _) => Image.memory(
               base64Decode(encoded),
               fit: BoxFit.contain,
               excludeFromSemantics: true,
+            ),
+            (_, _, _, final String imageUrl) => Image.network(
+              imageUrl,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              errorBuilder: (_, _, _) => Center(
+                child: Text(
+                  ru ? 'Репродукция недоступна' : 'Artwork image unavailable',
+                ),
+              ),
             ),
             _ => Image.asset(
               answer.asset!,
@@ -545,6 +634,12 @@ class _PictureRoundState extends State<_PictureRound> {
                                   }),
                             child: Text(option, textAlign: TextAlign.center),
                           ),
+                        ),
+                      if (!answered &&
+                          (widget.topic.isAudio || answer.imageUrl != null))
+                        TextButton(
+                          onPressed: () => setState(() => _selected = ''),
+                          child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                         ),
                       if (answered) ...[
                         Text(
@@ -601,17 +696,17 @@ class _PictureRoundState extends State<_PictureRound> {
   }
 }
 
-class _ClipPlayer extends StatefulWidget {
-  const _ClipPlayer({required this.asset, required this.ru});
+class AudioExcerptPlayer extends StatefulWidget {
+  const AudioExcerptPlayer({super.key, required this.asset, required this.ru});
 
   final String asset;
   final bool ru;
 
   @override
-  State<_ClipPlayer> createState() => _ClipPlayerState();
+  State<AudioExcerptPlayer> createState() => _AudioExcerptPlayerState();
 }
 
-class _ClipPlayerState extends State<_ClipPlayer> {
+class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
   final _player = AudioPlayer();
   bool _busy = false;
 

@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:quiz_app/culture_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
@@ -184,4 +186,79 @@ void main() {
       expect(question.options, contains(question.answer.name));
     }
   });
+  test(
+    'a small artist selection keeps its questions and borrows distractors',
+    () {
+      const small = [PictureEntry(name: 'One painting', asset: 'art.webp')];
+      final round = buildPictureRound(
+        small,
+        Random(1),
+        extraOptions: ['One painting', 'Other A', 'Other B', 'Other C'],
+      );
+      expect(round.single.answer, small.single);
+      expect(
+        round.single.options,
+        unorderedEquals(['One painting', 'Other A', 'Other B', 'Other C']),
+      );
+    },
+  );
+
+  for (final size in [const Size(390, 844), const Size(844, 390)]) {
+    testWidgets(
+      'gallery viewer browses adjacent entries and returns to the list at $size',
+      (tester) async {
+        await tester.binding.setSurfaceSize(size);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(
+          DefaultAssetBundle(
+            bundle: _CatalogueBundle(),
+            child: const MaterialApp(home: CultureCatalogPage(art: true)),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Galleries'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('First gallery'));
+        await tester.pumpAndSettle();
+        expect(find.text('First collection details'), findsOneWidget);
+        expect(find.text('1 / 2'), findsOneWidget);
+        await tester.tap(find.byTooltip('Next card'));
+        await tester.pumpAndSettle();
+        expect(find.text('Second collection details'), findsOneWidget);
+        expect(find.text('2 / 2'), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.text('Art catalogue'), findsOneWidget);
+        expect(find.text('Second gallery'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+}
+
+class _CatalogueBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) => throw UnsupportedError(key);
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    if (!key.endsWith('art_catalog_index.json')) throw UnsupportedError(key);
+    return jsonEncode({
+      'artworks': [],
+      'galleries': [
+        {
+          'title': 'First gallery',
+          'by': 'City A',
+          'info': 'First collection details',
+          'url': 'https://www.nga.gov/artworks',
+        },
+        {
+          'title': 'Second gallery',
+          'by': 'City B',
+          'info': 'Second collection details',
+          'url': 'https://collections.louvre.fr/en/',
+        },
+      ],
+    });
+  }
 }

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'picture_quiz.dart';
+
 class CultureCatalogPage extends StatefulWidget {
   const CultureCatalogPage({
     super.key,
@@ -25,10 +27,50 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final name = widget.art ? 'art_catalog_index' : 'music_catalog';
-    _catalog = DefaultAssetBundle.of(context)
-        .loadString('assets/quizipedia/$name.json')
-        .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
+    _catalog = _load(
+      DefaultAssetBundle.of(context),
+      Localizations.localeOf(context).languageCode == 'ru',
+    );
+  }
+
+  Future<Map<String, dynamic>> _load(AssetBundle bundle, bool ru) async {
+    Future<dynamic> read(String name) async =>
+        jsonDecode(await bundle.loadString('assets/quizipedia/$name.json'));
+    if (widget.art) {
+      return await read('art_catalog_index') as Map<String, dynamic>;
+    }
+    final catalog = await read('music_catalog') as Map<String, dynamic>;
+    final songs = await read('picture_songs') as List;
+    final classical = await read('picture_classical') as List;
+    catalog['audio'] = [
+      for (final song in songs)
+        <String, dynamic>{
+          'title': song[ru ? 'name_ru' : 'name_en'],
+          'by': (song[ru ? 'performer_ru' : 'performer_en'] as String).isEmpty
+              ? song['credit']
+              : song[ru ? 'performer_ru' : 'performer_en'],
+          'info': song[ru ? 'fact_ru' : 'fact_en'],
+          'url': song['source'],
+          'audio': song['asset'],
+          'license_url': song['license_url'],
+          'license': song['license'],
+          'credit': song['credit'],
+          'seconds': song['seconds'],
+        },
+      for (final track in classical)
+        <String, dynamic>{
+          'title': track[ru ? 'name_ru' : 'name_en'],
+          'by': track[ru ? 'composer_ru' : 'composer_en'],
+          'info': track[ru ? 'fact_ru' : 'fact_en'] ?? '',
+          'url': track['source'],
+          'audio': track['asset'],
+          'license_url': track['license_url'] ?? track['source'],
+          'license': track['license'],
+          'credit': track['credit'] ?? track['performer'],
+          'seconds': track['duration_s'],
+        },
+    ];
+    return catalog;
   }
 
   @override
@@ -47,10 +89,100 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
 
   String _normalize(String value) => value.toLowerCase().replaceAll('ё', 'е');
 
+  String _title(Map<String, dynamic> row, bool ru) =>
+      ((ru ? row['title_ru'] : null) ?? row['title']) as String;
+
+  Future<void> _train(Map<String, dynamic> catalog, bool ru) async {
+    final classical = !widget.art && _section == 2;
+    final artist = await showModalBottomSheet<bool>(
+      context: context,
+      useSafeArea: true,
+      builder: (sheet) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final mode in [false, true])
+            if (!(widget.art && _artist != null && mode))
+              ListTile(
+                leading: Icon(
+                  mode ? Icons.person_outline : Icons.quiz_outlined,
+                ),
+                title: Text(switch ((widget.art, classical, mode)) {
+                  (true, _, false) =>
+                    ru ? 'Угадай картину' : 'Name the artwork',
+                  (true, _, true) =>
+                    ru ? 'Угадай художника' : 'Name the artist',
+                  (_, true, false) =>
+                    ru ? 'Угадай произведение' : 'Name the work',
+                  (_, true, true) =>
+                    ru ? 'Угадай композитора' : 'Name the composer',
+                  (_, _, false) => ru ? 'Угадай песню' : 'Name the song',
+                  (_, _, true) =>
+                    ru ? 'Угадай исполнителя' : 'Name the performer',
+                }),
+                onTap: () => Navigator.pop(sheet, mode),
+              ),
+        ],
+      ),
+    );
+    if (artist == null || !mounted) return;
+    final region = switch (_section) {
+      0 => 'ru',
+      1 => 'world',
+      _ => null,
+    };
+    final works = widget.art
+        ? (catalog['artworks'] as List).cast<Map<String, dynamic>>()
+        : null;
+    final query = _normalize(_search.text.trim());
+    final selection = works
+        ?.where(
+          (row) =>
+              (_artist == null || row['by'] == _artist) &&
+              _normalize(
+                '${row['title']} ${row['title_ru'] ?? ''} ${row['by']} ${row['artist_en'] ?? ''} ${row['info']}',
+              ).contains(query),
+        )
+        .toList();
+    if (works != null && selection!.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            ru
+                ? 'По этому запросу нет картин'
+                : 'No artworks match this search',
+          ),
+        ),
+      );
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) {
+          if (selection != null) {
+            return PictureQuizPage.indexedArtRound(
+              context,
+              selection,
+              artist: artist,
+              alternateWorks: works!,
+            );
+          }
+          if (classical) {
+            return PictureQuizPage.classicalRound(context, composer: artist);
+          }
+          return PictureQuizPage.songRound(
+            context,
+            performer: artist,
+            region: region,
+          );
+        },
+      ),
+    );
+  }
+
   Widget _catalogList(Map<String, dynamic> catalog, bool ru) {
     final key = widget.art
         ? (_section == 2 ? 'galleries' : 'artworks')
-        : const ['ru', 'world', 'classical'][_section];
+        : const ['ru', 'world', 'classical', 'audio'][_section];
     final rows = (catalog[key] as List).cast<Map<String, dynamic>>();
     final query = _normalize(_search.text.trim());
     bool matches(String value) => _normalize(value).contains(query);
@@ -114,7 +246,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
             itemCount: visible.length,
             itemBuilder: (_, i) {
               final row = visible[i];
-              final target = Uri.tryParse(row['url'] as String);
+
               final by = !ru
                   ? row['artist_en'] as String? ?? row['by'] as String
                   : row['by'] as String;
@@ -144,18 +276,15 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                             ? Icons.account_balance_outlined
                             : Icons.music_note_outlined,
                       ),
-                title: Text(
-                  (ru ? row['title_ru'] : null) as String? ??
-                      row['title'] as String,
-                ),
+                title: Text(_title(row, ru)),
                 subtitle: Text(detail),
-                trailing: const Icon(Icons.open_in_new, size: 18),
-                onTap: target?.scheme == 'https'
-                    ? () => launchUrl(
-                        target!,
-                        mode: LaunchMode.externalApplication,
-                      )
-                    : null,
+                trailing: const Icon(Icons.chevron_right, size: 19),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        _CultureViewer(rows: visible, initialIndex: i, ru: ru),
+                  ),
+                ),
               );
             },
           ),
@@ -172,8 +301,8 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
               ? const ['Работы', 'Художники', 'Галереи']
               : const ['Artworks', 'Artists', 'Galleries'])
         : (ru
-              ? const ['Русские', 'Мировые', 'Классика']
-              : const ['Russian', 'World', 'Classical']);
+              ? const ['Русские', 'Мировые', 'Классика', 'Аудио']
+              : const ['Russian', 'World', 'Classical', 'Audio']);
     final note = widget.art
         ? (ru
               ? 'Работы из открытого каталога National Gallery of Art'
@@ -187,6 +316,10 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
               ru
                   ? 'Популярные записи по данным ListenBrainz'
                   : 'Popular recordings according to ListenBrainz',
+            3 =>
+              ru
+                  ? 'Фрагменты, доступные для прослушивания'
+                  : 'Excerpts available in the player',
             _ =>
               ru
                   ? 'Произведения 23 композиторов из полного каталога Open Opus'
@@ -199,6 +332,20 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
               ? (ru ? 'Каталог живописи' : 'Art catalogue')
               : (ru ? 'Музыкальный каталог' : 'Music catalogue'),
         ),
+        actions: [
+          if (!widget.art || _section != 2)
+            FutureBuilder(
+              future: _catalog,
+              builder: (context, snapshot) {
+                final catalog = snapshot.data;
+                return TextButton.icon(
+                  onPressed: catalog != null ? () => _train(catalog, ru) : null,
+                  icon: const Icon(Icons.quiz_outlined),
+                  label: Text(ru ? 'Тренировка' : 'Practice'),
+                );
+              },
+            ),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -278,6 +425,229 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CultureViewer extends StatefulWidget {
+  const _CultureViewer({
+    required this.rows,
+    required this.initialIndex,
+    required this.ru,
+  });
+
+  final List<Map<String, dynamic>> rows;
+  final int initialIndex;
+  final bool ru;
+
+  @override
+  State<_CultureViewer> createState() => _CultureViewerState();
+}
+
+class _CultureViewerState extends State<_CultureViewer> {
+  late final _pages = PageController(initialPage: widget.initialIndex);
+  late int _index = widget.initialIndex;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _move(int by) => _pages.animateToPage(
+    _index + by,
+    duration: const Duration(milliseconds: 180),
+    curve: Curves.easeOut,
+  );
+
+  Image _image(String url, BoxFit fit) => Image.network(
+    url,
+    fit: fit,
+    excludeFromSemantics: true,
+    webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+    errorBuilder: (_, _, _) =>
+        const Center(child: Icon(Icons.image_not_supported_outlined)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = widget.ru;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${_index + 1} / ${widget.rows.length}'),
+        actions: [
+          IconButton(
+            tooltip: ru ? 'Предыдущая карточка' : 'Previous card',
+            onPressed: _index > 0 ? () => _move(-1) : null,
+            icon: const Icon(Icons.chevron_left),
+          ),
+          IconButton(
+            tooltip: ru ? 'Следующая карточка' : 'Next card',
+            onPressed: _index < widget.rows.length - 1 ? () => _move(1) : null,
+            icon: const Icon(Icons.chevron_right),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: PageView.builder(
+        controller: _pages,
+        itemCount: widget.rows.length,
+        onPageChanged: (index) => setState(() => _index = index),
+        itemBuilder: (context, index) {
+          final row = widget.rows[index];
+          final title =
+              ((ru ? row['title_ru'] : null) ?? row['title']) as String;
+          final by = (ru ? row['by'] : row['artist_en'] ?? row['by']) as String;
+          final thumb = row['image'] as String?;
+          final image = thumb?.replaceFirst('!144,144', '!900,900');
+          final target = Uri.tryParse(row['url'] as String);
+          final detail = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: 8),
+              Text(by, style: Theme.of(context).textTheme.titleMedium),
+              if ((row['info'] as String).isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(row['info'] as String),
+              ],
+              if (row['listens'] case final int n)
+                Text(
+                  ru
+                      ? '$n прослушиваний в ListenBrainz'
+                      : '$n ListenBrainz plays',
+                ),
+              if (image != null) ...[
+                const SizedBox(height: 8),
+                const Text('National Gallery of Art, Washington · CC0'),
+              ],
+              if (row['audio'] case final String audio) ...[
+                const SizedBox(height: 16),
+                if (index == _index)
+                  AudioExcerptPlayer(
+                    key: ValueKey(audio),
+                    asset: audio,
+                    ru: ru,
+                  ),
+                const SizedBox(height: 8),
+                Text(
+                  [
+                    row['credit'] as String,
+                    row['license'] as String,
+                    ru ? "${row['seconds']} с" : "${row['seconds']} s",
+                  ].where((text) => text.isNotEmpty).join(' · '),
+                ),
+                if (Uri.tryParse(row['license_url'] as String)
+                    case final Uri license when license.scheme == 'https')
+                  TextButton(
+                    onPressed: () => launchUrl(
+                      license,
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(ru ? 'Условия использования' : 'Reuse terms'),
+                  ),
+              ],
+              if (target?.scheme == 'https') ...[
+                const SizedBox(height: 16),
+                FilledButton.tonalIcon(
+                  onPressed: () =>
+                      launchUrl(target!, mode: LaunchMode.externalApplication),
+                  icon: const Icon(Icons.open_in_new),
+                  label: Text(ru ? 'Открыть источник' : 'Open source'),
+                ),
+              ],
+            ],
+          );
+          final art = image == null
+              ? null
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _image(image, BoxFit.contain),
+                    PositionedDirectional(
+                      end: 8,
+                      bottom: 8,
+                      child: IconButton.filledTonal(
+                        tooltip: ru ? 'Увеличить репродукцию' : 'Zoom artwork',
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (dialog) => Dialog.fullscreen(
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                InteractiveViewer(
+                                  maxScale: 5,
+                                  child: _image(image, BoxFit.contain),
+                                ),
+                                PositionedDirectional(
+                                  top: 8,
+                                  end: 8,
+                                  child: SafeArea(
+                                    child: IconButton.filledTonal(
+                                      tooltip: MaterialLocalizations.of(dialog)
+                                          .closeButtonTooltip,
+                                      icon: const Icon(Icons.close),
+                                      onPressed: () => Navigator.pop(dialog),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.zoom_in),
+                      ),
+                    ),
+                  ],
+                );
+          return SafeArea(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final sideBySide = art != null && box.maxWidth >= 620;
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1020),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                      child: sideBySide
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    height: (box.maxHeight - 36)
+                                        .clamp(170, 530)
+                                        .toDouble(),
+                                    child: art,
+                                  ),
+                                ),
+                                const SizedBox(width: 18),
+                                Expanded(child: detail),
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (art != null) ...[
+                                  SizedBox(
+                                    height: (box.maxHeight * .5)
+                                        .clamp(180, 470)
+                                        .toDouble(),
+                                    child: art,
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                                detail,
+                              ],
+                            ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }
