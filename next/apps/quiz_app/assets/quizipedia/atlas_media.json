@@ -225676,5 +225676,25 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "atlas_asset": "assets/quizipedia/media-atlas-coatsofarms-16.jpg",
     "atlas_title_ru": "Визуальный атлас: Гербы государств мира — лист 16"
+  },
+  {
+    "scope": "animals",
+    "id": "addax",
+    "asset": "assets/quizipedia/media-animals-addax.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-animals-addax.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Addax_nasomaculatus.jpg",
+    "attribution": "Dezidor · Wikimedia Commons (уменьшено)",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "scope": "animals",
+    "id": "mountain_pygmy_possum",
+    "asset": "assets/quizipedia/media-animals-mountain_pygmy_possum.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-animals-mountain_pygmy_possum.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mountain-pygmy-possum.jpg",
+    "attribution": "Porqaz · Wikimedia Commons (уменьшено)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ]

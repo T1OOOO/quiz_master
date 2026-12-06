@@ -236,7 +236,7 @@ void main() {
     expect(find.text('Classical music: the work'), findsOneWidget);
   });
 
-  testWidgets('home opens all seven topic collections', (tester) async {
+  testWidgets('home opens all fourteen topic collections', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
@@ -254,6 +254,13 @@ void main() {
       'Rare animals',
       'Opera numbers',
       'Musicals',
+      'Arias',
+      'Historical trials',
+      'Space missions',
+      'Cosmonauts and astronauts',
+      'Sayings and quotations',
+      'Popular poems',
+      'Iconic songs',
     ]) {
       final result = find.text(label);
       await tester.scrollUntilVisible(result, 140);
