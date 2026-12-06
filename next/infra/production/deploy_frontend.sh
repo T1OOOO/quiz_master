@@ -173,7 +173,7 @@ if [[ $mode == stage ]]; then
   web_container=$(docker run --rm -d --network "container:$api_container" --user 10001:10001 \
     --read-only --tmpfs /tmp:uid=10001,gid=10001,mode=1777 --entrypoint nginx "$repo:$tag" -g 'daemon off;')
   origin="http://$(docker port "$api_container" 8080/tcp)"
-  curl --retry 8 --retry-connrefused -fsS "$origin/health/ready" -o /dev/null
+  curl --retry 8 --retry-all-errors --connect-timeout 3 --max-time 10 -fsS "$origin/health/ready" -o /dev/null
   [[ $(curl -fsS "$origin/main.dart.js" | sha256sum | cut -d' ' -f1) == "$js_sha" ]]
   curl -fsS "$origin/v1/catalog" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d; print("candidate catalog response parsed")'
   verify_channel "$origin" full
@@ -215,7 +215,7 @@ PY
   web_container=''
   web_container=$(docker run --rm -d --network "container:$api_container" --user 10001:10001 \
     --read-only --tmpfs /tmp:uid=10001,gid=10001,mode=1777 --entrypoint nginx "$base_docker" -g 'daemon off;')
-  curl --retry 8 --retry-connrefused -fsS "$origin/health/ready" -o /dev/null
+  curl --retry 8 --retry-all-errors --connect-timeout 3 --max-time 10 -fsS "$origin/health/ready" -o /dev/null
   curl -fsS "$origin/version.json" | python3 -c 'import json,sys; assert json.load(sys.stdin)["build_id"]==sys.argv[1]; print("Previous Web image started successfully with the restored database")' "$base_tag"
   [[ $(curl -fsS "$origin/main.dart.js" | sha256sum | cut -d' ' -f1) == "$base_js" ]]
   cleanup
