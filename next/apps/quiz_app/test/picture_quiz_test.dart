@@ -95,6 +95,23 @@ void main() {
       expect(Uri.parse(row['license_url'] as String).scheme, 'https');
       expect(row['credit'], isNotEmpty);
       expect(File(row['asset'] as String).lengthSync(), greaterThan(4096));
+      for (final locale in ['ru', 'en']) {
+        for (final (mode, field) in [
+          ('song', 'name'),
+          ('performer', 'performer'),
+        ]) {
+          final correct = row['${field}_$locale'] as String;
+          if (correct.isEmpty) continue;
+          final choices = (row['${mode}_choices_$locale'] as List)
+              .cast<String>();
+          expect(
+            choices.toSet(),
+            hasLength(4),
+            reason: '${row['id']} $mode $locale',
+          );
+          expect(choices, contains(correct));
+        }
+      }
     }
   });
 
@@ -202,6 +219,49 @@ void main() {
       );
     },
   );
+
+  test('art training prioritizes related distractors over unrelated works', () {
+    const playing = PictureEntry(
+      name: 'A painting',
+      comparisonGroup: 'Monet',
+      year: 1890,
+    );
+    final round = buildPictureRound(
+      [playing],
+      Random(8),
+      optionEntries: const [
+        PictureEntry(
+          name: 'Another canvas',
+          comparisonGroup: 'Monet',
+          year: 1891,
+        ),
+        PictureEntry(
+          name: 'Garden study',
+          comparisonGroup: 'Monet',
+          year: 1879,
+        ),
+        PictureEntry(
+          name: 'Contemporary work',
+          comparisonGroup: 'Renoir',
+          year: 1892,
+        ),
+        PictureEntry(
+          name: 'Renaissance panel',
+          comparisonGroup: 'Raphael',
+          year: 1510,
+        ),
+      ],
+    );
+    expect(
+      round.single.options,
+      unorderedEquals([
+        'A painting',
+        'Another canvas',
+        'Garden study',
+        'Contemporary work',
+      ]),
+    );
+  });
 
   for (final size in [const Size(390, 844), const Size(844, 390)]) {
     testWidgets(

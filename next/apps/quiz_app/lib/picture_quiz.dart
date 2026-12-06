@@ -68,9 +68,12 @@ class PictureEntry {
     this.credit = '',
     this.licenseUrl = '',
     this.region = '',
+    this.comparisonGroup = '',
+    this.year,
   });
 
-  final String name, fact, source, credit, licenseUrl, region;
+  final String name, fact, source, credit, licenseUrl, region, comparisonGroup;
+  final int? year;
   final String? asset, flag, audio, prompt, imageUrl;
   final List<String>? choices;
 }
@@ -81,12 +84,16 @@ List<PictureQuestion> buildPictureRound(
   List<PictureEntry> entries,
   Random random, {
   List<String> extraOptions = const [],
+  List<PictureEntry> optionEntries = const [],
 }) {
   final shuffled = entries.toList()..shuffle(random);
   final distinct = {
     for (final entry in shuffled) entry.prompt ?? entry.name: entry,
   }.values.toList();
-  final optionPool = {...distinct.map((entry) => entry.name), ...extraOptions};
+  final details = {
+    for (final entry in [...optionEntries, ...distinct]) entry.name: entry,
+  };
+  final optionPool = {...details.keys, ...extraOptions};
   if (distinct.length < 4 && optionPool.length < 4) return [];
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
@@ -97,18 +104,38 @@ List<PictureQuestion> buildPictureRound(
         }.take(8).toList()
       : distinct.take(8).toList();
   if (songs) chosen.shuffle(random);
+
+  int relevance(PictureEntry answer, String name) {
+    final other = details[name];
+    if (other == null) return 0;
+    final sameGroup =
+        answer.comparisonGroup.isNotEmpty &&
+        answer.comparisonGroup == other.comparisonGroup;
+    final year = answer.year;
+    final otherYear = other.year;
+    final distance = year == null || otherYear == null
+        ? 100
+        : (year - otherYear).abs();
+    return (sameGroup ? 150 : 0) + (100 - distance.clamp(0, 100));
+  }
+
+  List<String> distractors(PictureEntry answer) {
+    final available = optionPool.where((name) => name != answer.name).toList()
+      ..shuffle(random);
+    if (answer.comparisonGroup.isNotEmpty || answer.year != null) {
+      available.sort(
+        (a, b) => relevance(answer, b).compareTo(relevance(answer, a)),
+      );
+    }
+    return available.take(3).toList();
+  }
+
   return [
     for (final answer in chosen)
       (
         answer: answer,
         options: [
-          ...(answer.choices ??
-              [
-                answer.name,
-                ...((optionPool.where((name) => name != answer.name).toList()
-                      ..shuffle(random))
-                    .take(3)),
-              ]),
+          ...(answer.choices ?? [answer.name, ...distractors(answer)]),
         ]..shuffle(random),
       ),
   ];
@@ -155,6 +182,10 @@ Future<List<PictureEntry>> _entries(
             source: value(row, 'source'),
             licenseUrl: value(row, 'license_url'),
             region: value(row, 'region'),
+            choices:
+                (row["${topic == _PictureTopic.songTitles ? 'song' : 'performer'}_choices_${ru ? 'ru' : 'en'}"]
+                        as List)
+                    .cast<String>(),
             credit: ru
                 ? "${value(row, 'credit')} · ${value(row, 'license')} · Сокращено до ${row['seconds']} с"
                 : "${value(row, 'credit')} · ${value(row, 'license')} · Trimmed to ${row['seconds']} s",
@@ -176,6 +207,9 @@ Future<List<PictureEntry>> _entries(
               _ => local(row, 'name'),
             },
             audio: value(row, 'asset'),
+            comparisonGroup: topic == _PictureTopic.works
+                ? local(row, 'composer')
+                : value(row, 'kind'),
             fact: [
               local(row, 'composer'),
               local(row, 'name'),
@@ -216,6 +250,12 @@ Future<List<PictureEntry>> _entries(
               ? value(row, ru ? 'artist' : 'artist_en')
               : value(row, ru ? 'name' : 'name_en'),
           asset: value(row, 'asset'),
+          comparisonGroup: topic == _PictureTopic.paintings
+              ? value(row, 'artist')
+              : '',
+          year: int.tryParse(
+            RegExp(r'\d{4}').firstMatch(value(row, 'date'))?.group(0) ?? '',
+          ),
           fact: [
             value(row, ru ? 'artist' : 'artist_en'),
             value(row, ru ? 'name' : 'name_en'),
@@ -342,31 +382,39 @@ class PictureQuizPage extends StatelessWidget {
     List<Map<String, dynamic>> alternateWorks = const [],
   }) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    PictureEntry toEntry(Map<String, dynamic> work) {
+      final description = work['info'] as String;
+      final date = RegExp(r'\d{4}').firstMatch(description)?.group(0);
+      return PictureEntry(
+        name: artist
+            ? (ru ? work['by'] : work['artist_en']) as String
+            : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
+        comparisonGroup: artist ? '' : work['by'] as String,
+        year: date == null ? null : int.tryParse(date),
+        imageUrl: (work['image'] as String).replaceFirst(
+          '!144,144',
+          '!720,720',
+        ),
+        fact: "${work['by']} · ${work['title']} · $description",
+        source: work['url'] as String,
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        credit: 'National Gallery of Art, Washington · CC0 1.0',
+      );
+    }
+
     return _PictureRound(
       topic: artist ? _PictureTopic.painters : _PictureTopic.paintings,
       ru: ru,
-      extraOptions: [
-        for (final work in alternateWorks)
-          artist
-              ? (ru ? work['by'] : work['artist_en']) as String
-              : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
+      optionEntries: [
+        if (alternateWorks.length > works.length)
+          for (final work in alternateWorks)
+            if ((work['image'] as String?)?.startsWith('https://') == true)
+              toEntry(work),
       ],
       entries: [
         for (final work in works)
           if ((work['image'] as String?)?.startsWith('https://') == true)
-            PictureEntry(
-              name: artist
-                  ? (ru ? work['by'] : work['artist_en']) as String
-                  : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
-              imageUrl: (work['image'] as String).replaceFirst(
-                '!144,144',
-                '!720,720',
-              ),
-              fact: '${work['by']} · ${work['title']} · ${work['info']}',
-              source: work['url'] as String,
-              licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-              credit: 'National Gallery of Art, Washington · CC0 1.0',
-            ),
+            toEntry(work),
       ],
     );
   }
@@ -464,13 +512,13 @@ class _PictureRound extends StatefulWidget {
     required this.ru,
     this.region,
     this.entries,
-    this.extraOptions = const [],
+    this.optionEntries = const [],
   });
   final _PictureTopic topic;
   final bool ru;
   final String? region;
   final List<PictureEntry>? entries;
-  final List<String> extraOptions;
+  final List<PictureEntry> optionEntries;
 
   @override
   State<_PictureRound> createState() => _PictureRoundState();
@@ -522,7 +570,7 @@ class _PictureRoundState extends State<_PictureRound> {
           final round = _round ??= buildPictureRound(
             snapshot.data!,
             _random,
-            extraOptions: widget.extraOptions,
+            optionEntries: widget.optionEntries,
           );
           if (round.isEmpty)
             return Center(

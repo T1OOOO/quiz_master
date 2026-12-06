@@ -14,7 +14,31 @@
     "offset_seconds": 37,
     "seconds": 12,
     "fact_ru": "Иван Ларионов написал «Калинку» в народном стиле. Эта запись выпущена Victor Records в 1910 году.",
-    "fact_en": "Ivan Larionov wrote Kalinka in a folk style. Victor Records issued this recording in 1910."
+    "fact_en": "Ivan Larionov wrote Kalinka in a folk style. Victor Records issued this recording in 1910.",
+    "song_choices_ru": [
+      "Калинка",
+      "Как у наших у ворот",
+      "Коробейники",
+      "Дубинушка"
+    ],
+    "performer_choices_ru": [
+      "Альберт Янпольский",
+      "Фёдор Шаляпин",
+      "Надежда Плевицкая",
+      "Бернардо Ольшанский"
+    ],
+    "song_choices_en": [
+      "Kalinka",
+      "Kak u nashikh u vorot",
+      "Korobeiniki",
+      "Dubinushka"
+    ],
+    "performer_choices_en": [
+      "Albert Janpolski",
+      "Feodor Chaliapin",
+      "Nadezhda Plevitskaya",
+      "Bernardo Olshansky"
+    ]
   },
   {
     "id": "boatmen",
@@ -31,7 +55,31 @@
     "offset_seconds": 26,
     "seconds": 12,
     "fact_ru": "Шаляпин записал бурлацкую песню «Эй, ухнем!» в 1902 году.",
-    "fact_en": "Chaliapin recorded this Volga boatmen’s song in 1902."
+    "fact_en": "Chaliapin recorded this Volga boatmen’s song in 1902.",
+    "song_choices_ru": [
+      "Эй, ухнем!",
+      "Дубинушка",
+      "Ой, да не вечер",
+      "Как у наших у ворот"
+    ],
+    "performer_choices_ru": [
+      "Фёдор Шаляпин",
+      "Альберт Янпольский",
+      "Бернардо Ольшанский",
+      "Леонид Собинов"
+    ],
+    "song_choices_en": [
+      "Song of the Volga Boatmen",
+      "Dubinushka",
+      "Oi, da ne vecher",
+      "Kak u nashikh u vorot"
+    ],
+    "performer_choices_en": [
+      "Feodor Chaliapin",
+      "Albert Janpolski",
+      "Bernardo Olshansky",
+      "Leonid Sobinov"
+    ]
   },
   {
     "id": "ne-vecher",
@@ -48,7 +96,31 @@
     "offset_seconds": 78,
     "seconds": 12,
     "fact_ru": "Лена Селянина исполняет народную песню в собственной аранжировке.",
-    "fact_en": "Lena Selyanina performs this traditional song in her own arrangement."
+    "fact_en": "Lena Selyanina performs this traditional song in her own arrangement.",
+    "song_choices_ru": [
+      "Ой, да не вечер",
+      "Дубинушка",
+      "Эй, ухнем!",
+      "Как у наших у ворот"
+    ],
+    "performer_choices_ru": [
+      "Лена Селянина",
+      "Пелагея",
+      "Жанна Бичевская",
+      "Марина Капуро"
+    ],
+    "song_choices_en": [
+      "Oi, da ne vecher",
+      "Dubinushka",
+      "Song of the Volga Boatmen",
+      "Kak u nashikh u vorot"
+    ],
+    "performer_choices_en": [
+      "Lena Selyanina",
+      "Pelageya",
+      "Zhanna Bichevskaya",
+      "Marina Kapuro"
+    ]
   },
   {
     "id": "vorot",
@@ -65,7 +137,31 @@
     "offset_seconds": 5,
     "seconds": 12,
     "fact_ru": "В этом фрагменте звучит народный напев «Как у наших у ворот» в версии Gnosandes.",
-    "fact_en": "This clip comes from Gnosandes’s version of a Russian folk tune."
+    "fact_en": "This clip comes from Gnosandes’s version of a Russian folk tune.",
+    "song_choices_ru": [
+      "Как у наших у ворот",
+      "Калинка",
+      "Коробейники",
+      "Ой, да не вечер"
+    ],
+    "performer_choices_ru": [
+      "Gnosandes",
+      "Pracchia-78",
+      "Maxime Lorant",
+      "CambridgeBayWeather"
+    ],
+    "song_choices_en": [
+      "Kak u nashikh u vorot",
+      "Kalinka",
+      "Korobeiniki",
+      "Oi, da ne vecher"
+    ],
+    "performer_choices_en": [
+      "Gnosandes",
+      "Pracchia-78",
+      "Maxime Lorant",
+      "CambridgeBayWeather"
+    ]
   },
   {
     "id": "auld",
@@ -82,7 +178,31 @@
     "offset_seconds": 4,
     "seconds": 12,
     "fact_ru": "Песня на шотландский текст, записанный Робертом Бёрнсом, стала традиционной на Новый год.",
-    "fact_en": "The Scottish song written down by Robert Burns became a New Year tradition."
+    "fact_en": "The Scottish song written down by Robert Burns became a New Year tradition.",
+    "song_choices_ru": [
+      "Auld Lang Syne",
+      "The Blue Bells of Scotland",
+      "Greensleeves",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_ru": [
+      "Оркестр Армии США",
+      "Оркестр ВМС США",
+      "Оркестр Корпуса морской пехоты США",
+      "Оркестр ВВС США"
+    ],
+    "song_choices_en": [
+      "Auld Lang Syne",
+      "The Blue Bells of Scotland",
+      "Greensleeves",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_en": [
+      "U.S. Army Band",
+      "U.S. Navy Band",
+      "U.S. Marine Band",
+      "U.S. Air Force Band"
+    ]
   },
   {
     "id": "grace",
@@ -99,7 +219,31 @@
     "offset_seconds": 54,
     "seconds": 12,
     "fact_ru": "Старинный гимн звучит в джазовой аранжировке Алана Бейлока.",
-    "fact_en": "The traditional hymn is heard in a jazz arrangement by Alan Baylock."
+    "fact_en": "The traditional hymn is heard in a jazz arrangement by Alan Baylock.",
+    "song_choices_ru": [
+      "Amazing Grace",
+      "Stille Nacht",
+      "Home! Sweet Home!",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_ru": [
+      "Airmen of Note",
+      "The U.S. Army Blues",
+      "The Commodores",
+      "The Glenn Miller Orchestra"
+    ],
+    "song_choices_en": [
+      "Amazing Grace",
+      "Silent Night",
+      "Home! Sweet Home!",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_en": [
+      "Airmen of Note",
+      "The U.S. Army Blues",
+      "The Commodores",
+      "The Glenn Miller Orchestra"
+    ]
   },
   {
     "id": "tipperary",
@@ -116,7 +260,31 @@
     "offset_seconds": 44,
     "seconds": 12,
     "fact_ru": "Британская песня мюзик-холла стала широко известна в годы Первой мировой войны.",
-    "fact_en": "This British music-hall song became widely known during the First World War."
+    "fact_en": "This British music-hall song became widely known during the First World War.",
+    "song_choices_ru": [
+      "It’s a Long Way to Tipperary",
+      "Over There",
+      "Yankee Doodle",
+      "The Blue Bells of Scotland"
+    ],
+    "performer_choices_ru": [
+      "Альберт Фаррингтон",
+      "Джон Маккормак",
+      "Билли Мюррей",
+      "Гарри Лодер"
+    ],
+    "song_choices_en": [
+      "It’s a Long Way to Tipperary",
+      "Over There",
+      "Yankee Doodle",
+      "The Blue Bells of Scotland"
+    ],
+    "performer_choices_en": [
+      "Albert Farrington",
+      "John McCormack",
+      "Billy Murray",
+      "Harry Lauder"
+    ]
   },
   {
     "id": "over-there",
@@ -133,7 +301,31 @@
     "offset_seconds": 48,
     "seconds": 12,
     "fact_ru": "Американскую песню Джорджа Кохана записал итальянский тенор Энрико Карузо.",
-    "fact_en": "The Italian tenor Enrico Caruso recorded George M. Cohan’s American song."
+    "fact_en": "The Italian tenor Enrico Caruso recorded George M. Cohan’s American song.",
+    "song_choices_ru": [
+      "Over There",
+      "It’s a Long Way to Tipperary",
+      "Марсельеза",
+      "Yankee Doodle"
+    ],
+    "performer_choices_ru": [
+      "Энрико Карузо",
+      "Джон Маккормак",
+      "Франческо Дадди",
+      "Билли Мюррей"
+    ],
+    "song_choices_en": [
+      "Over There",
+      "It’s a Long Way to Tipperary",
+      "La Marseillaise",
+      "Yankee Doodle"
+    ],
+    "performer_choices_en": [
+      "Enrico Caruso",
+      "John McCormack",
+      "Francesco Daddi",
+      "Billy Murray"
+    ]
   },
   {
     "id": "funiculi",
@@ -150,7 +342,31 @@
     "offset_seconds": 36,
     "seconds": 12,
     "fact_ru": "Песня Луиджи Денцы посвящена фуникулёру на Везувии. Здесь поёт тенор Франческо Дадди.",
-    "fact_en": "Luigi Denza’s song celebrates the Vesuvius funicular. The singer is tenor Francesco Daddi."
+    "fact_en": "Luigi Denza’s song celebrates the Vesuvius funicular. The singer is tenor Francesco Daddi.",
+    "song_choices_ru": [
+      "Funiculì, Funiculà",
+      "Frère Jacques",
+      "Марсельеза",
+      "Poor Butterfly"
+    ],
+    "performer_choices_ru": [
+      "Франческо Дадди",
+      "Энрико Карузо",
+      "Алессандро Бончи",
+      "Фернандо де Лучиа"
+    ],
+    "song_choices_en": [
+      "Funiculì, Funiculà",
+      "Frère Jacques",
+      "La Marseillaise",
+      "Poor Butterfly"
+    ],
+    "performer_choices_en": [
+      "Francesco Daddi",
+      "Enrico Caruso",
+      "Alessandro Bonci",
+      "Fernando De Lucia"
+    ]
   },
   {
     "id": "marseillaise",
@@ -167,7 +383,19 @@
     "offset_seconds": 20,
     "seconds": 12,
     "fact_ru": "Автор «Марсельезы» — Клод Жозеф Руже де Лиль. Запись предоставил Шведский центр народной музыки и джаза.",
-    "fact_en": "Claude Joseph Rouget de Lisle wrote La Marseillaise. This recording comes from Sweden’s Centre for Folk Music and Jazz Research."
+    "fact_en": "Claude Joseph Rouget de Lisle wrote La Marseillaise. This recording comes from Sweden’s Centre for Folk Music and Jazz Research.",
+    "song_choices_ru": [
+      "Марсельеза",
+      "Over There",
+      "It’s a Long Way to Tipperary",
+      "Yankee Doodle"
+    ],
+    "song_choices_en": [
+      "La Marseillaise",
+      "Over There",
+      "It’s a Long Way to Tipperary",
+      "Yankee Doodle"
+    ]
   },
   {
     "id": "greensleeves",
@@ -184,7 +412,19 @@
     "offset_seconds": 2,
     "seconds": 12,
     "fact_ru": "Старинная английская мелодия известна как Greensleeves. Здесь звучит инструментальная версия.",
-    "fact_en": "Greensleeves is an old English tune. This is an instrumental version."
+    "fact_en": "Greensleeves is an old English tune. This is an instrumental version.",
+    "song_choices_ru": [
+      "Greensleeves",
+      "The Blue Bells of Scotland",
+      "The Last Rose of Summer",
+      "Auld Lang Syne"
+    ],
+    "song_choices_en": [
+      "Greensleeves",
+      "The Blue Bells of Scotland",
+      "The Last Rose of Summer",
+      "Auld Lang Syne"
+    ]
   },
   {
     "id": "dubina",
@@ -201,7 +441,31 @@
     "offset_seconds": 28,
     "seconds": 12,
     "fact_ru": "В исторической записи Фёдор Шаляпин исполняет песню, восходящую к рабочим напевам.",
-    "fact_en": "Feodor Chaliapin sings this song with roots in work chants."
+    "fact_en": "Feodor Chaliapin sings this song with roots in work chants.",
+    "song_choices_ru": [
+      "Дубинушка",
+      "Эй, ухнем!",
+      "Ой, да не вечер",
+      "Коробейники"
+    ],
+    "performer_choices_ru": [
+      "Фёдор Шаляпин",
+      "Альберт Янпольский",
+      "Бернардо Ольшанский",
+      "Иван Ершов"
+    ],
+    "song_choices_en": [
+      "Dubinushka",
+      "Song of the Volga Boatmen",
+      "Oi, da ne vecher",
+      "Korobeiniki"
+    ],
+    "performer_choices_en": [
+      "Feodor Chaliapin",
+      "Albert Janpolski",
+      "Bernardo Olshansky",
+      "Ivan Yershov"
+    ]
   },
   {
     "id": "korobeiniki",
@@ -218,7 +482,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Напев традиционно связывают со стихотворением Некрасова. Позже мелодию использовали в игре Tetris.",
-    "fact_en": "This traditional tune is associated with a poem by Nekrasov and was later used in Tetris."
+    "fact_en": "This traditional tune is associated with a poem by Nekrasov and was later used in Tetris.",
+    "song_choices_ru": [
+      "Коробейники",
+      "Калинка",
+      "Как у наших у ворот",
+      "Ой, да не вечер"
+    ],
+    "song_choices_en": [
+      "Korobeiniki",
+      "Kalinka",
+      "Kak u nashikh u vorot",
+      "Oi, da ne vecher"
+    ]
   },
   {
     "id": "frere",
@@ -235,7 +511,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Французскую детскую песню часто поют каноном: голоса начинают одну и ту же мелодию в разное время.",
-    "fact_en": "This French children's tune is often sung in a round, with voices entering at different times."
+    "fact_en": "This French children's tune is often sung in a round, with voices entering at different times.",
+    "song_choices_ru": [
+      "Frère Jacques",
+      "Greensleeves",
+      "Turkey in the Straw",
+      "Как у наших у ворот"
+    ],
+    "song_choices_en": [
+      "Frère Jacques",
+      "Greensleeves",
+      "Turkey in the Straw",
+      "Kak u nashikh u vorot"
+    ]
   },
   {
     "id": "silent-night",
@@ -252,7 +540,31 @@
     "offset_seconds": 31,
     "seconds": 12,
     "fact_ru": "Песню на слова Йозефа Мора написал Франц Ксавер Грубер. В этом фрагменте звучит голос Эрнестины Шуман-Хайнк.",
-    "fact_en": "Franz Xaver Gruber set Joseph Mohr’s words. This recording features Ernestine Schumann-Heink."
+    "fact_en": "Franz Xaver Gruber set Joseph Mohr’s words. This recording features Ernestine Schumann-Heink.",
+    "song_choices_ru": [
+      "Stille Nacht",
+      "Amazing Grace",
+      "Home! Sweet Home!",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_ru": [
+      "Эрнестина Шуман-Хайнк",
+      "Альма Глюк",
+      "Эмма Кальве",
+      "Луиза Тетраццини"
+    ],
+    "song_choices_en": [
+      "Silent Night",
+      "Amazing Grace",
+      "Home! Sweet Home!",
+      "The Last Rose of Summer"
+    ],
+    "performer_choices_en": [
+      "Ernestine Schumann-Heink",
+      "Alma Gluck",
+      "Emma Calvé",
+      "Luisa Tetrazzini"
+    ]
   },
   {
     "id": "home-sweet-home",
@@ -269,7 +581,19 @@
     "offset_seconds": 105,
     "seconds": 6,
     "fact_ru": "Слова Джона Говарда Пейна положены на музыку Генри Бишопа. Песня связана с оперой «Клари, или Миланская девушка».",
-    "fact_en": "Henry Bishop set John Howard Payne’s words for the opera Clari, or the Maid of Milan."
+    "fact_en": "Henry Bishop set John Howard Payne’s words for the opera Clari, or the Maid of Milan.",
+    "song_choices_ru": [
+      "Home! Sweet Home!",
+      "When You and I Were Young, Maggie",
+      "Silver Threads Among the Gold",
+      "The Last Rose of Summer"
+    ],
+    "song_choices_en": [
+      "Home! Sweet Home!",
+      "When You and I Were Young, Maggie",
+      "Silver Threads Among the Gold",
+      "The Last Rose of Summer"
+    ]
   },
   {
     "id": "maggie",
@@ -286,7 +610,19 @@
     "offset_seconds": 15,
     "seconds": 8,
     "fact_ru": "Канадский поэт Джордж Джонсон посвятил стихотворение своей жене Маргарет. Музыку к песне написал Джеймс Остин Баттерфилд.",
-    "fact_en": "Canadian poet George Johnson wrote the words for his wife Margaret. James Austin Butterfield wrote the tune."
+    "fact_en": "Canadian poet George Johnson wrote the words for his wife Margaret. James Austin Butterfield wrote the tune.",
+    "song_choices_ru": [
+      "When You and I Were Young, Maggie",
+      "The Last Rose of Summer",
+      "Home! Sweet Home!",
+      "Silver Threads Among the Gold"
+    ],
+    "song_choices_en": [
+      "When You and I Were Young, Maggie",
+      "The Last Rose of Summer",
+      "Home! Sweet Home!",
+      "Silver Threads Among the Gold"
+    ]
   },
   {
     "id": "yankee",
@@ -303,7 +639,19 @@
     "offset_seconds": 8,
     "seconds": 10,
     "fact_ru": "Мелодия связана с эпохой Американской революции. Позднее её сделали официальной песней штата Коннектикут.",
-    "fact_en": "This tune is associated with the American Revolution and became Connecticut’s state song."
+    "fact_en": "This tune is associated with the American Revolution and became Connecticut’s state song.",
+    "song_choices_ru": [
+      "Yankee Doodle",
+      "Turkey in the Straw",
+      "Over There",
+      "It’s a Long Way to Tipperary"
+    ],
+    "song_choices_en": [
+      "Yankee Doodle",
+      "Turkey in the Straw",
+      "Over There",
+      "It’s a Long Way to Tipperary"
+    ]
   },
   {
     "id": "straw",
@@ -320,7 +668,19 @@
     "offset_seconds": 1,
     "seconds": 12,
     "fact_ru": "Американский танцевальный напев известен в нескольких вариантах. В архиве сохранилась запись попурри, в котором звучит эта мелодия.",
-    "fact_en": "This American dance tune has several variants. The archival medley includes the tune."
+    "fact_en": "This American dance tune has several variants. The archival medley includes the tune.",
+    "song_choices_ru": [
+      "Turkey in the Straw",
+      "Yankee Doodle",
+      "Tiger Rag",
+      "Greensleeves"
+    ],
+    "song_choices_en": [
+      "Turkey in the Straw",
+      "Yankee Doodle",
+      "Tiger Rag",
+      "Greensleeves"
+    ]
   },
   {
     "id": "silver-threads",
@@ -337,7 +697,19 @@
     "offset_seconds": 17,
     "seconds": 8,
     "fact_ru": "Эта песня XIX века о любви в старости входила в репертуар ранних коммерческих звукозаписей.",
-    "fact_en": "This 19th-century song about growing old together appeared on early commercial recordings."
+    "fact_en": "This 19th-century song about growing old together appeared on early commercial recordings.",
+    "song_choices_ru": [
+      "Silver Threads Among the Gold",
+      "Home! Sweet Home!",
+      "When You and I Were Young, Maggie",
+      "The Last Rose of Summer"
+    ],
+    "song_choices_en": [
+      "Silver Threads Among the Gold",
+      "Home! Sweet Home!",
+      "When You and I Were Young, Maggie",
+      "The Last Rose of Summer"
+    ]
   },
   {
     "id": "blue-bells",
@@ -354,7 +726,19 @@
     "offset_seconds": 5,
     "seconds": 12,
     "fact_ru": "Шотландская песня вошла и в репертуар инструментальных исполнителей. Архив хранит один из ранних вариантов.",
-    "fact_en": "This Scottish song became part of the instrumental repertoire as well."
+    "fact_en": "This Scottish song became part of the instrumental repertoire as well.",
+    "song_choices_ru": [
+      "The Blue Bells of Scotland",
+      "Greensleeves",
+      "Auld Lang Syne",
+      "The Last Rose of Summer"
+    ],
+    "song_choices_en": [
+      "The Blue Bells of Scotland",
+      "Greensleeves",
+      "Auld Lang Syne",
+      "The Last Rose of Summer"
+    ]
   },
   {
     "id": "alice-blue",
@@ -371,7 +755,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Песня связана с американской музыкальной комедией «Айрин». Голубое платье из названия становится центром воспоминаний героини.",
-    "fact_en": "The song comes from the musical comedy Irene. A blue dress is at the centre of the singer’s memory."
+    "fact_en": "The song comes from the musical comedy Irene. A blue dress is at the centre of the singer’s memory.",
+    "song_choices_ru": [
+      "Alice Blue Gown",
+      "Poor Butterfly",
+      "Peg o’ My Heart",
+      "By the Light of the Silv’ry Moon"
+    ],
+    "song_choices_en": [
+      "Alice Blue Gown",
+      "Poor Butterfly",
+      "Peg o’ My Heart",
+      "By the Light of the Silv’ry Moon"
+    ]
   },
   {
     "id": "poor-butterfly",
@@ -388,7 +784,19 @@
     "offset_seconds": 48,
     "seconds": 12,
     "fact_ru": "Американская песня отсылает к истории героини «Мадам Баттерфляй», ожидающей возвращения любимого.",
-    "fact_en": "This American song alludes to the heroine of Madama Butterfly awaiting her lover’s return."
+    "fact_en": "This American song alludes to the heroine of Madama Butterfly awaiting her lover’s return.",
+    "song_choices_ru": [
+      "Poor Butterfly",
+      "Alice Blue Gown",
+      "By the Light of the Silv’ry Moon",
+      "Peg o’ My Heart"
+    ],
+    "song_choices_en": [
+      "Poor Butterfly",
+      "Alice Blue Gown",
+      "By the Light of the Silv’ry Moon",
+      "Peg o’ My Heart"
+    ]
   },
   {
     "id": "last-rose",
@@ -405,7 +813,19 @@
     "offset_seconds": 60,
     "seconds": 7,
     "fact_ru": "Томас Мур написал стихи на ирландскую мелодию. Песня стала частью концертного репертуара певцов.",
-    "fact_en": "Thomas Moore’s words are set to an Irish melody. The song entered the vocal recital repertoire."
+    "fact_en": "Thomas Moore’s words are set to an Irish melody. The song entered the vocal recital repertoire.",
+    "song_choices_ru": [
+      "The Last Rose of Summer",
+      "When You and I Were Young, Maggie",
+      "The Blue Bells of Scotland",
+      "Greensleeves"
+    ],
+    "song_choices_en": [
+      "The Last Rose of Summer",
+      "When You and I Were Young, Maggie",
+      "The Blue Bells of Scotland",
+      "Greensleeves"
+    ]
   },
   {
     "id": "silvery-moon",
@@ -422,7 +842,19 @@
     "offset_seconds": 26,
     "seconds": 12,
     "fact_ru": "Американская песня начала XX века стала известной и дала название музыкальному фильму 1953 года.",
-    "fact_en": "This early 20th-century American song later gave its name to a 1953 film musical."
+    "fact_en": "This early 20th-century American song later gave its name to a 1953 film musical.",
+    "song_choices_ru": [
+      "By the Light of the Silv’ry Moon",
+      "Alice Blue Gown",
+      "Whispering",
+      "Peg o’ My Heart"
+    ],
+    "song_choices_en": [
+      "By the Light of the Silv’ry Moon",
+      "Alice Blue Gown",
+      "Whispering",
+      "Peg o’ My Heart"
+    ]
   },
   {
     "id": "st-louis-blues",
@@ -439,7 +871,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Автор песни — Уильям Кристофер Хэнди. Номер стал стандартом и звучит в самых разных джазовых и блюзовых обработках.",
-    "fact_en": "W. C. Handy composed the song, which became a standard in both jazz and blues."
+    "fact_en": "W. C. Handy composed the song, which became a standard in both jazz and blues.",
+    "song_choices_ru": [
+      "St. Louis Blues",
+      "After You’ve Gone",
+      "Swanee",
+      "Tiger Rag"
+    ],
+    "song_choices_en": [
+      "St. Louis Blues",
+      "After You’ve Gone",
+      "Swanee",
+      "Tiger Rag"
+    ]
   },
   {
     "id": "after-gone",
@@ -456,7 +900,19 @@
     "offset_seconds": 60,
     "seconds": 12,
     "fact_ru": "Песня на музыку Тёрнера Лейтона и слова Генри Кримера стала джазовым стандартом. Её исполняют в разных темпах.",
-    "fact_en": "Turner Layton and Henry Creamer wrote this jazz standard, which performers play at a variety of tempos."
+    "fact_en": "Turner Layton and Henry Creamer wrote this jazz standard, which performers play at a variety of tempos.",
+    "song_choices_ru": [
+      "After You’ve Gone",
+      "St. Louis Blues",
+      "Avalon",
+      "Whispering"
+    ],
+    "song_choices_en": [
+      "After You’ve Gone",
+      "St. Louis Blues",
+      "Avalon",
+      "Whispering"
+    ]
   },
   {
     "id": "avalon",
@@ -473,7 +929,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Американская песня 1920 года вошла в репертуар джазовых ансамблей. Название отсылает к городу Авалон на острове Санта-Каталина.",
-    "fact_en": "The 1920 song entered the jazz repertoire. The title refers to Avalon on Santa Catalina Island."
+    "fact_en": "The 1920 song entered the jazz repertoire. The title refers to Avalon on Santa Catalina Island.",
+    "song_choices_ru": [
+      "Avalon",
+      "Whispering",
+      "Swanee",
+      "After You’ve Gone"
+    ],
+    "song_choices_en": [
+      "Avalon",
+      "Whispering",
+      "Swanee",
+      "After You’ve Gone"
+    ]
   },
   {
     "id": "swanee",
@@ -490,7 +958,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Музыку написал Джордж Гершвин. Эта песня помогла ему стать широко известным в начале карьеры.",
-    "fact_en": "George Gershwin wrote the music. The song helped establish his reputation early in his career."
+    "fact_en": "George Gershwin wrote the music. The song helped establish his reputation early in his career.",
+    "song_choices_ru": [
+      "Swanee",
+      "Avalon",
+      "Whispering",
+      "After You’ve Gone"
+    ],
+    "song_choices_en": [
+      "Swanee",
+      "Avalon",
+      "Whispering",
+      "After You’ve Gone"
+    ]
   },
   {
     "id": "tiger-rag",
@@ -507,7 +987,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Быстрый инструментальный номер вошёл в ранний джазовый репертуар и часто служил основой для импровизации.",
-    "fact_en": "This fast instrumental number became an early jazz staple and a vehicle for improvisation."
+    "fact_en": "This fast instrumental number became an early jazz staple and a vehicle for improvisation.",
+    "song_choices_ru": [
+      "Tiger Rag",
+      "St. Louis Blues",
+      "Whispering",
+      "Avalon"
+    ],
+    "song_choices_en": [
+      "Tiger Rag",
+      "St. Louis Blues",
+      "Whispering",
+      "Avalon"
+    ]
   },
   {
     "id": "whispering",
@@ -524,7 +1016,19 @@
     "offset_seconds": 0,
     "seconds": 12,
     "fact_ru": "Популярная песня начала 1920-х годов стала стандартом для танцевальных оркестров.",
-    "fact_en": "This popular song of the early 1920s became a dance-band standard."
+    "fact_en": "This popular song of the early 1920s became a dance-band standard.",
+    "song_choices_ru": [
+      "Whispering",
+      "Avalon",
+      "Swanee",
+      "After You’ve Gone"
+    ],
+    "song_choices_en": [
+      "Whispering",
+      "Avalon",
+      "Swanee",
+      "After You’ve Gone"
+    ]
   },
   {
     "id": "peg-heart",
@@ -541,6 +1045,18 @@
     "offset_seconds": 62,
     "seconds": 12,
     "fact_ru": "Американская песня начала XX века появилась ещё в эпоху акустической записи и позже получила новые версии.",
-    "fact_en": "This American song first appeared in the acoustic recording era and was later recorded in many other versions."
+    "fact_en": "This American song first appeared in the acoustic recording era and was later recorded in many other versions.",
+    "song_choices_ru": [
+      "Peg o’ My Heart",
+      "Alice Blue Gown",
+      "Poor Butterfly",
+      "By the Light of the Silv’ry Moon"
+    ],
+    "song_choices_en": [
+      "Peg o’ My Heart",
+      "Alice Blue Gown",
+      "Poor Butterfly",
+      "By the Light of the Silv’ry Moon"
+    ]
   }
 ]
