@@ -28,7 +28,7 @@ void main() {
       );
       for (final MapEntry(key: pack, value: rows) in packs.entries) {
         expect(rows, hasLength(pack == 'deviceTest' ? 8 : 6));
-        final entries = rows.map((row) {
+        final entries = (rows as List).map((row) {
           final options = (row[1] as List).cast<String>();
           expect(options.toSet(), hasLength(4));
           expect(Uri.parse(row[3] as String).scheme, 'https');
@@ -39,7 +39,7 @@ void main() {
           );
         }).toList();
         final round = buildPictureRound(entries, Random(42));
-        expect(round, hasLength(rows.length as int));
+        expect(round, hasLength(rows.length));
         for (final item in round) {
           expect(item.answer.choices, unorderedEquals(item.options));
         }
