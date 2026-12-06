@@ -687,7 +687,7 @@ class _QuizPreparationPage extends ConsumerWidget {
           data: (markdown) => SingleChildScrollView(
             key: const Key('quiz-prep-article'),
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-            child: _StudyPaperCard(
+            child: _StudyArticleCard(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: LayoutBuilder(

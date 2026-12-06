@@ -6,6 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:quiz_app/main.dart';
 
+double _contrast(Color first, Color second) {
+  final a = first.computeLuminance() + .05;
+  final b = second.computeLuminance() + .05;
+  return a >= b ? a / b : b / a;
+}
+
 void main() {
   testWidgets('study card uses its own illustrated cover', (tester) async {
     await _pump(tester, const StudyLibraryPage());
@@ -222,14 +228,27 @@ void main() {
       expect(find.byType(StudyLibraryPage), findsOneWidget);
     },
   );
-  testWidgets('article prose uses dark ink on parchment surfaces', (
+  testWidgets('article follows the light theme and keeps its title readable', (
     tester,
   ) async {
     await _pump(tester, const StudyArticlePage(moduleId: 'history'));
-    final context = tester.element(find.text('A short lesson'));
-    expect(DefaultTextStyle.of(context).style.color, const Color(0xff3f2f23));
-    final heading = tester.widget<Text>(find.text(moduleFixture.title).first);
-    expect(heading.style!.color, const Color(0xff655444));
+    final description = find.text('A short lesson');
+    final context = tester.element(description);
+    final palette = Theme.of(context).colorScheme;
+    final surface = tester
+        .widget<Card>(
+          find.ancestor(of: description, matching: find.byType(Card)),
+        )
+        .color!;
+    expect(surface, palette.surfaceContainerLow);
+    for (final text in [description, find.text(moduleFixture.title).first]) {
+      final style = tester.widget<Text>(text).style;
+      final inherited = DefaultTextStyle.of(tester.element(text)).style;
+      expect(
+        _contrast(surface, (style?.color ?? inherited.color)!),
+        greaterThan(4.5),
+      );
+    }
   });
   testWidgets(
     'correct choice uses stable option ID and advances after one second',
@@ -306,75 +325,92 @@ void main() {
   );
 
   testWidgets('article loads an illustrated catalog photo', (tester) async {
-    const asset = 'assets/quizipedia/world-dish-mansaf.webp';
+    const asset = 'assets/quizipedia/drink-mojito.webp';
     await _pumpStudyArticle(
       tester,
-      _moduleWithMarkdown('![Mansaf](resource:$asset)'),
+      _moduleWithMarkdown('![Mojito](resource:$asset)'),
     );
-    final assetImages = tester.widgetList<Image>(find.byType(Image));
-    expect(
-      assetImages
-          .map((image) => image.image)
-          .whereType<ResizeImage>()
-          .map((image) => image.imageProvider),
-      contains(const AssetImage(asset)),
-    );
+    final photo = tester
+        .widgetList<Image>(find.byType(Image))
+        .singleWhere(
+          (image) =>
+              image.image is ResizeImage &&
+              (image.image as ResizeImage).imageProvider ==
+                  const AssetImage(asset),
+        );
+    expect(photo.fit, BoxFit.contain);
+    expect(photo.semanticLabel, 'Mojito');
   });
 
-  testWidgets('article keeps paper text and tables readable in dark mode', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(361, 682);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.binding.setSurfaceSize(const Size(361, 682));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          studyModulesProvider.overrideWith((ref) async => [moduleFixture]),
-          _quizCatalogOverride,
-        ],
-        child: MaterialApp(
-          theme: ThemeData.dark(),
-          darkTheme: ThemeData.dark(),
-          themeMode: ThemeMode.dark,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: const StudyArticlePage(moduleId: 'history'),
+  testWidgets(
+    'article follows the dark theme and keeps all sections readable',
+    (tester) async {
+      tester.view.physicalSize = const Size(361, 682);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.binding.setSurfaceSize(const Size(361, 682));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyModulesProvider.overrideWith((ref) async => [moduleFixture]),
+            _quizCatalogOverride,
+          ],
+          child: MaterialApp(
+            theme: ThemeData.dark(),
+            darkTheme: ThemeData.dark(),
+            themeMode: ThemeMode.dark,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('en'),
+            home: const StudyArticlePage(moduleId: 'history'),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    final markdown = tester.widget<MarkdownBody>(
-      find.byType(MarkdownBody).first,
-    );
-    final style = markdown.styleSheet!;
-    expect(style.p!.color, const Color(0xff3f2f23));
-    expect(style.a!.color, const Color(0xff005f52));
-    expect(style.tableBody!.color, const Color(0xff3f2f23));
-    final paper = tester.widget<Card>(find.byType(Card).first).color!;
-    final contrast =
-        (paper.computeLuminance() + .05) /
-        (style.p!.color!.computeLuminance() + .05);
-    expect(contrast, greaterThan(4.5));
-    expect(find.byKey(const Key('study-mobile-table')), findsOneWidget);
-    expect(find.text('Heading'), findsOneWidget);
-    expect(find.text('Detail'), findsOneWidget);
-    expect(find.text('One'), findsOneWidget);
-    expect(
-      find.text(
-        'A longer detail that remains visible in a labeled card on a narrow screen.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.byType(Table), findsNothing);
-    expect(find.byType(SingleChildScrollView), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      final markdown = tester.widget<MarkdownBody>(
+        find.byType(MarkdownBody).first,
+      );
+      final style = markdown.styleSheet!;
+      final scheme = Theme.of(tester.element(find.byType(MarkdownBody).first))
+          .colorScheme;
+      final surface = tester.widget<Card>(find.byType(Card).first).color!;
+      expect(surface, scheme.surfaceContainerLow);
+      expect(style.p!.color, scheme.onSurface);
+      expect(style.a!.color, scheme.primary);
+      expect(style.tableBody!.color, scheme.onSurface);
+      expect(_contrast(surface, style.p!.color!), greaterThan(4.5));
+      expect(_contrast(surface, style.a!.color!), greaterThan(4.5));
+      expect(find.byKey(const Key('study-mobile-table')), findsOneWidget);
+      expect(find.text('Heading'), findsOneWidget);
+      expect(find.text('Detail'), findsOneWidget);
+      expect(find.text('One'), findsOneWidget);
+      expect(
+        find.text(
+          'A longer detail that remains visible in a labeled card on a narrow screen.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(Table), findsNothing);
+      expect(find.byType(SingleChildScrollView), findsNothing);
+      await tester.drag(find.byType(ListView).first, const Offset(0, -1500));
+      await tester.pumpAndSettle();
+      final source = find.ancestor(
+        of: find.text('A primary source'),
+        matching: find.byType(ListTile),
+      );
+      final sourceColor = DefaultTextStyle.of(
+        tester.element(find.text('A primary source')),
+      ).style.color!;
+      final sourceSurface = tester
+          .widget<Card>(find.ancestor(of: source, matching: find.byType(Card)))
+          .color!;
+      expect(_contrast(sourceSurface, sourceColor), greaterThan(4.5));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('article keeps its Markdown table on desktop widths', (
     tester,

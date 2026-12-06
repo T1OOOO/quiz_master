@@ -10,11 +10,13 @@ class TopicDirectory extends StatelessWidget {
     required this.items,
     this.header,
     this.footer,
+    this.mediaAssets = const {},
   });
 
   final (String, String) title;
   final List<TopicLink> items;
   final Widget? header, footer;
+  final Map<String, String> mediaAssets;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +42,32 @@ class TopicDirectory extends StatelessWidget {
                         horizontal: 16,
                         vertical: 6,
                       ),
-                      leading: CircleAvatar(
-                        backgroundColor: colors.secondaryContainer,
-                        foregroundColor: colors.onSecondaryContainer,
-                        child: Icon(icon),
-                      ),
+                      leading: switch (mediaAssets[path.split('/').last]) {
+                        final asset? => Semantics(
+                          image: true,
+                          label: russian ? 'Обложка: $ru' : 'Cover: $en',
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.asset(
+                              asset,
+                              key: Key('topic-cover-${path.split('/').last}'),
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => CircleAvatar(
+                                backgroundColor: colors.secondaryContainer,
+                                foregroundColor: colors.onSecondaryContainer,
+                                child: Icon(icon),
+                              ),
+                            ),
+                          ),
+                        ),
+                        null => CircleAvatar(
+                          backgroundColor: colors.secondaryContainer,
+                          foregroundColor: colors.onSecondaryContainer,
+                          child: Icon(icon),
+                        ),
+                      },
                       title: Text(russian ? ru : en),
                       subtitle: Text(russian ? detailRu : detailEn),
                       trailing: const Icon(Icons.arrow_forward_rounded),

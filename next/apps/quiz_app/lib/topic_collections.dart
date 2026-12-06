@@ -248,6 +248,19 @@ class TopicCollections extends StatelessWidget {
     ),
   ];
 
+  static const _collectionCovers = <String, String>{
+    'athletes': 'assets/quizipedia/sport-athlete-pele-thumb.webp',
+    'sports-teams': 'assets/quizipedia/sport-team-ajax-thumb.webp',
+    'world-dishes': 'assets/quizipedia/world-dish-lamington-thumb.webp',
+    'cocktails': 'assets/quizipedia/drink-mojito-thumb.webp',
+    'drinks': 'assets/quizipedia/drink-ayran-thumb.webp',
+    'rare-plants': 'assets/quizipedia/rare-plant-wollemia-thumb.webp',
+    'paintings': 'assets/quizipedia/picture-art-436535.webp',
+    'animals': 'assets/quizipedia/rare-animal-akikiki-thumb.webp',
+    'rare-birds': 'assets/quizipedia/rare-animal-akikiki-thumb.webp',
+    'rare-fish': 'assets/quizipedia/rare-animal-alabama_sturgeon-thumb.webp',
+  };
+
   static const _chapters =
       <String, List<(String, String, String, String, String)>>{
         'dances': [
@@ -1312,6 +1325,35 @@ class TopicCollections extends StatelessWidget {
     if (group == null) {
       return TopicDirectory(
         title: const ('Тематические подборки', 'Topic collections'),
+        header: Card(
+          key: const Key('topic-audio-preview'),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  Localizations.localeOf(context).languageCode == 'ru'
+                      ? 'Музыкальный фрагмент'
+                      : 'Music excerpt',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  Localizations.localeOf(context).languageCode == 'ru'
+                      ? '«Волшебная флейта» — из классической подборки'
+                      : 'The Magic Flute — from the classical collection',
+                ),
+                const SizedBox(height: 12),
+                AudioExcerptPlayer(
+                  asset: 'assets/quizipedia/classical-clip-01.mp3',
+                  ru: Localizations.localeOf(context).languageCode == 'ru',
+                ),
+              ],
+            ),
+          ),
+        ),
+        mediaAssets: _collectionCovers,
         items: [
           for (final (id, icon, ru, en, detailRu, detailEn) in _groups)
             ('/topics/$id', icon, ru, en, detailRu, detailEn),

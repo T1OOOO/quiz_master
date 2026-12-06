@@ -1,58 +1,54 @@
 part of 'main.dart';
 
-const _studyPaperInk = Color(0xff3f2f23);
-const _studyPaperLink = Color(0xff005f52);
-const _studyPaperLine = Color(0xffb89b78);
-const _studyPaperSurface = Color(0xffead9bf);
-
 MarkdownStyleSheet _studyMarkdownStyle(BuildContext context) {
-  final base = MarkdownStyleSheet.fromTheme(Theme.of(context));
-  final body = base.p!.copyWith(color: _studyPaperInk, height: 1.55);
+  final theme = Theme.of(context);
+  final colors = theme.colorScheme;
+  final base = MarkdownStyleSheet.fromTheme(theme);
+  final body = base.p!.copyWith(color: colors.onSurface, height: 1.55);
   return base.copyWith(
     p: body,
     a: body.copyWith(
-      color: _studyPaperLink,
+      color: colors.primary,
       decoration: TextDecoration.underline,
-      decorationColor: _studyPaperLink,
+      decorationColor: colors.primary,
     ),
-    h1: base.h1!.copyWith(color: _studyPaperInk),
-    h2: base.h2!.copyWith(color: _studyPaperInk),
-    h3: base.h3!.copyWith(color: _studyPaperInk),
-    h4: base.h4!.copyWith(color: _studyPaperInk),
-    h5: base.h5!.copyWith(color: _studyPaperInk),
-    h6: base.h6!.copyWith(color: _studyPaperInk),
+    h1: base.h1!.copyWith(color: colors.onSurface),
+    h2: base.h2!.copyWith(color: colors.onSurface),
+    h3: base.h3!.copyWith(color: colors.onSurface),
+    h4: base.h4!.copyWith(color: colors.onSurface),
+    h5: base.h5!.copyWith(color: colors.onSurface),
+    h6: base.h6!.copyWith(color: colors.onSurface),
     listBullet: body,
-    code: body.copyWith(backgroundColor: const Color(0xfffff5e8)),
+    code: body.copyWith(backgroundColor: colors.surfaceContainerHighest),
     blockquote: body,
-    blockquoteDecoration: const BoxDecoration(
-      color: Color(0xfffff5e8),
-      border: Border(left: BorderSide(color: _studyPaperLink, width: 3)),
+    blockquoteDecoration: BoxDecoration(
+      color: colors.surfaceContainerHighest,
+      border: Border(left: BorderSide(color: colors.primary, width: 3)),
     ),
     tableHead: body.copyWith(fontWeight: FontWeight.w700),
     tableBody: body,
-    tableBorder: TableBorder.all(color: _studyPaperLine),
+    tableBorder: TableBorder.all(color: colors.outlineVariant),
     tableColumnWidth: const FlexColumnWidth(),
     tableCellsPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     tableHeadCellsPadding: const EdgeInsets.symmetric(
       horizontal: 12,
       vertical: 10,
     ),
-    tableCellsDecoration: const BoxDecoration(color: Color(0xfffffbf4)),
-    tableHeadCellsDecoration: const BoxDecoration(color: Color(0xffffecd2)),
+    tableCellsDecoration: BoxDecoration(color: colors.surfaceContainer),
+    tableHeadCellsDecoration: BoxDecoration(
+      color: colors.surfaceContainerHighest,
+    ),
   );
 }
 
-class _StudyPaperCard extends StatelessWidget {
-  const _StudyPaperCard({super.key, required this.child});
+class _StudyArticleCard extends StatelessWidget {
+  const _StudyArticleCard({super.key, required this.child});
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Card(
-    color: _studyPaperSurface,
-    child: DefaultTextStyle.merge(
-      style: const TextStyle(color: _studyPaperInk),
-      child: child,
-    ),
+    color: Theme.of(context).colorScheme.surfaceContainerLow,
+    child: child,
   );
 }
 
@@ -169,47 +165,44 @@ class _StudyMobileTable extends StatelessWidget {
   final List<List<String>> rows;
 
   @override
-  Widget build(BuildContext context) => Column(
-    key: const Key('study-mobile-table'),
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (var rowIndex = 0; rowIndex < rows.length; rowIndex++)
-        Container(
-          key: Key('study-mobile-table-row-$rowIndex'),
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: const Color(0xfffffbf4),
-            border: Border.all(color: _studyPaperLine),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (
-                var cellIndex = 0;
-                cellIndex < headers.length;
-                cellIndex++
-              ) ...[
-                if (cellIndex > 0) const Divider(color: _studyPaperLine),
-                Text(
-                  headers[cellIndex],
-                  style: const TextStyle(
-                    color: _studyPaperInk,
-                    fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      key: const Key('study-mobile-table'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var rowIndex = 0; rowIndex < rows.length; rowIndex++)
+          Container(
+            key: Key('study-mobile-table-row-$rowIndex'),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainer,
+              border: Border.all(color: colors.outlineVariant),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (
+                  var cellIndex = 0;
+                  cellIndex < headers.length;
+                  cellIndex++
+                ) ...[
+                  if (cellIndex > 0) Divider(color: colors.outlineVariant),
+                  Text(
+                    headers[cellIndex],
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  rows[rowIndex][cellIndex],
-                  style: const TextStyle(color: _studyPaperInk),
-                ),
+                  const SizedBox(height: 3),
+                  Text(rows[rowIndex][cellIndex]),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class _StudyImageFallback extends StatelessWidget {
@@ -219,6 +212,7 @@ class _StudyImageFallback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final visibleLabel = label?.trim().isNotEmpty == true
         ? label!
         : loading
@@ -232,22 +226,22 @@ class _StudyImageFallback extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xfffff5e8),
+          color: colors.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _studyPaperLine),
+          border: Border.all(color: colors.outlineVariant),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               loading ? Icons.image_outlined : Icons.broken_image_outlined,
-              color: _studyPaperInk,
+              color: colors.onSurfaceVariant,
             ),
             const SizedBox(height: 8),
             Text(
               visibleLabel,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: _studyPaperInk),
+              style: TextStyle(color: colors.onSurfaceVariant),
             ),
           ],
         ),
@@ -471,7 +465,7 @@ class StudyArticlePage extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                   children: [
-                    _StudyPaperCard(
+                    _StudyArticleCard(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(
@@ -479,8 +473,7 @@ class StudyArticlePage extends ConsumerWidget {
                           children: [
                             Text(
                               module.title,
-                              style: Theme.of(context).textTheme.headlineMedium
-                                  ?.copyWith(color: const Color(0xff655444)),
+                              style: Theme.of(context).textTheme.headlineMedium,
                             ),
                             const SizedBox(height: 8),
                             Text(module.description),
@@ -509,7 +502,7 @@ class StudyArticlePage extends ConsumerWidget {
                     ),
                     _StudyArticleContent(module: module),
                     if (module.objectives.isNotEmpty)
-                      _StudyPaperCard(
+                      _StudyArticleCard(
                         child: Padding(
                           padding: const EdgeInsets.all(20),
                           child: Column(
@@ -532,7 +525,7 @@ class StudyArticlePage extends ConsumerWidget {
                         ),
                       ),
                     if (module.sources.isNotEmpty)
-                      _StudyPaperCard(
+                      _StudyArticleCard(
                         child: Padding(
                           padding: const EdgeInsets.all(20),
                           child: Column(
@@ -544,6 +537,12 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                               for (final source in module.sources)
                                 ListTile(
+                                  textColor: Theme.of(context)
+                                      .colorScheme
+                                      .primary,
+                                  iconColor: Theme.of(context)
+                                      .colorScheme
+                                      .primary,
                                   leading: const Icon(Icons.open_in_new),
                                   title: Text(source.title),
                                   onTap: () => _openStudyUrl(source.url),
@@ -553,13 +552,12 @@ class StudyArticlePage extends ConsumerWidget {
                         ),
                       ),
                     if (module.sourceQuizIds.isNotEmpty)
-                      const _StudyPaperCard(
+                      const _StudyArticleCard(
                         child: Padding(
                           padding: EdgeInsets.all(20),
                           child: Text(
                             'Викторины по материалу',
                             style: TextStyle(
-                              color: _studyPaperInk,
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
                             ),
@@ -627,22 +625,28 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
         uri.scheme == 'resource' &&
             (uri.path.startsWith('assets/study/') ||
                 uri.path.startsWith('assets/quizipedia/'))
-        ? ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+        ? Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 220),
-              child: Image.asset(
-                uri.path,
-                width: double.infinity,
-                cacheWidth: _studyImageCacheWidth(context),
-                semanticLabel: alt?.isEmpty ?? true ? null : alt,
-                excludeFromSemantics: alt?.isEmpty ?? true,
-                fit: BoxFit.cover,
-                frameBuilder: (_, child, frame, wasSynchronouslyLoaded) =>
-                    wasSynchronouslyLoaded || frame != null
-                    ? child
-                    : _StudyImageFallback(label: alt, loading: true),
-                errorBuilder: (_, _, _) => _StudyImageFallback(label: alt),
+              constraints: BoxConstraints(
+                maxHeight: (MediaQuery.sizeOf(context).height * .5).clamp(
+                  240.0,
+                  420.0,
+                ),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  uri.path,
+                  cacheWidth: _studyImageCacheWidth(context),
+                  semanticLabel: alt?.isEmpty ?? true ? null : alt,
+                  excludeFromSemantics: alt?.isEmpty ?? true,
+                  fit: BoxFit.contain,
+                  frameBuilder: (_, child, frame, wasSynchronouslyLoaded) =>
+                      wasSynchronouslyLoaded || frame != null
+                      ? child
+                      : _StudyImageFallback(label: alt, loading: true),
+                  errorBuilder: (_, _, _) => _StudyImageFallback(label: alt),
+                ),
               ),
             ),
           )
@@ -654,7 +658,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (sections.length > 1)
-        _StudyPaperCard(
+        _StudyArticleCard(
           key: const Key('study-contents'),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -675,7 +679,6 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                       child: TextButton.icon(
                         key: Key('study-contents-item-$i'),
                         style: TextButton.styleFrom(
-                          foregroundColor: _studyPaperLink,
                           alignment: Alignment.centerLeft,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
@@ -700,7 +703,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
             ),
           ),
         ),
-      _StudyPaperCard(
+      _StudyArticleCard(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -761,7 +764,7 @@ class _StudyQuizLink extends ConsumerWidget {
               : '${word[0].toUpperCase()}${word.substring(1)}',
         )
         .join(' ');
-    return _StudyPaperCard(
+    return _StudyArticleCard(
       child: ListTile(
         leading: const Icon(Icons.quiz_outlined),
         title: Text(pack?.title ?? readableId),
