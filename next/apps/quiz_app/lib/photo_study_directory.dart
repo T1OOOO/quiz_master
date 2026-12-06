@@ -1,0 +1,160 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class PhotoStudyDirectory extends StatefulWidget {
+  const PhotoStudyDirectory({
+    super.key,
+    required this.title,
+    required this.asset,
+    this.kind,
+    this.practice,
+  });
+
+  final (String, String) title;
+  final String asset;
+  final String? kind;
+  final WidgetBuilder? practice;
+
+  @override
+  State<PhotoStudyDirectory> createState() => _PhotoStudyDirectoryState();
+}
+
+class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
+  late Future<List<Map<String, dynamic>>> _rows;
+  String _search = '';
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _rows = DefaultAssetBundle.of(context)
+        .loadString('assets/quizipedia/${widget.asset}.json')
+        .then((raw) {
+          final rows = (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+          final kind = widget.kind;
+          return kind == null
+              ? rows
+              : rows.where((row) => row['kind'] == kind).toList();
+        });
+  }
+
+  String _normalize(String value) => value.toLowerCase().replaceAll('ё', 'е');
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final lang = ru ? 'ru' : 'en';
+    final practice = widget.practice;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ru ? widget.title.$1 : widget.title.$2),
+        actions: [
+          if (practice != null)
+            IconButton(
+              icon: const Icon(Icons.quiz_outlined),
+              tooltip: ru ? 'Угадай по фото' : 'Identify by photo',
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: practice)),
+            ),
+        ],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: TextField(
+                    onChanged: (value) =>
+                        setState(() => _search = _normalize(value.trim())),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: ru ? 'Поиск по подборке' : 'Search collection',
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: FutureBuilder(
+                    future: _rows,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Text(
+                            ru
+                                ? 'Подборка недоступна'
+                                : 'Collection unavailable',
+                          ),
+                        );
+                      }
+                      final rows = snapshot.data;
+                      if (rows == null) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      final visible = rows.where((row) {
+                        final terms =
+                            '${row['name_ru']} ${row['name_en']} ${row['caption_ru']} ${row['caption_en']} ${row['latin'] ?? ''}';
+                        return _normalize(terms).contains(_search);
+                      }).toList();
+                      if (visible.isEmpty) {
+                        return Center(
+                          child: Text(ru ? 'Ничего не найдено' : 'No matches'),
+                        );
+                      }
+                      return ListView.builder(
+                        itemCount: visible.length + 1,
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.fromLTRB(8, 2, 8, 6),
+                              child: Text(
+                                ru
+                                    ? 'Найдено: ${visible.length}'
+                                    : 'Found: ${visible.length}',
+                              ),
+                            );
+                          }
+                          final row = visible[index - 1];
+                          return Card(
+                            clipBehavior: Clip.antiAlias,
+                            child: ListTile(
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              leading: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: Image.asset(
+                                  row['thumbnail_asset'] as String,
+                                  width: 68,
+                                  height: 56,
+                                  fit: BoxFit.cover,
+                                  excludeFromSemantics: true,
+                                ),
+                              ),
+                              title: Text(row['name_$lang'] as String),
+                              subtitle: Text(row['caption_$lang'] as String),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: () =>
+                                  context.push('/study/${row['article_id']}'),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -68,6 +68,48 @@ void main() {
     }
   });
 
+  test('illustrated collections have assets and sourced study cards', () {
+    final catalog =
+        jsonDecode(File('assets/study/catalog.json').readAsStringSync()) as Map;
+    final modules = {
+      for (final row in catalog['modules'])
+        row['id']: StudyModule.fromJson(row),
+    };
+    for (final (pack, minimum) in [
+      ('picture_rare_plants', 10),
+      ('study_drinks', 24),
+      ('world_dishes', 95),
+    ]) {
+      final rows = jsonDecode(
+        File('assets/quizipedia/$pack.json').readAsStringSync(),
+      ) as List;
+      expect(rows.length, greaterThanOrEqualTo(minimum));
+      expect(
+        rows.map((row) => row['article_id']).toSet(),
+        hasLength(rows.length),
+      );
+      for (final row in rows) {
+        expect(File(row['asset'] as String).lengthSync(), greaterThan(4000));
+        expect(
+          File(row['thumbnail_asset'] as String).lengthSync(),
+          greaterThan(1000),
+        );
+        expect(Uri.parse(row['source'] as String).scheme, 'https');
+        expect(Uri.parse(row['license_url'] as String).scheme, 'https');
+        final article = modules[row['article_id']];
+        expect(article, isNotNull);
+        expect(article!.articleMarkdown, contains(row['asset']));
+        expect(article.sources.length, greaterThanOrEqualTo(2));
+        expect(article.questions.single.options.toSet(), hasLength(4));
+        if (pack == 'study_drinks') {
+          for (final section in ['Ингредиенты', 'Приготовление', 'Подача']) {
+            expect(article.articleMarkdown, contains(section));
+          }
+        }
+      }
+    }
+  });
+
   test('song clips cover both catalogs and credit the recordings', () {
     final songs = jsonDecode(
       File('assets/quizipedia/picture_songs.json').readAsStringSync(),

@@ -16,6 +16,9 @@ enum _PictureTopic {
   landmarks('Достопримечательности', 'Landmarks'),
   cars('Марки машин по эмблемам', 'Car marques by emblem'),
   plants('Растения', 'Plants'),
+  worldDishes('Блюда мира', 'World dishes'),
+  rarePlants('Редкие растения', 'Rare plants'),
+  rareAnimals('Редкие животные', 'Rare animals'),
   paintings('Известные картины', 'Famous paintings'),
   painters('Художники', 'Painters'),
   works('Классика: произведение', 'Classical music: the work'),
@@ -229,14 +232,36 @@ Future<List<PictureEntry>> _entries(
     ];
   }
 
-  if (topic == _PictureTopic.plants) {
+  if (topic == _PictureTopic.plants || topic == _PictureTopic.rarePlants) {
+    final rare = topic == _PictureTopic.rarePlants;
     return [
-      for (final row in await read('picture_plants') as List)
+      for (final row in await read(
+        rare ? 'picture_rare_plants' : 'picture_plants',
+      ) as List)
         PictureEntry(
           name: local(row, 'name'),
           asset: value(row, 'asset'),
-          fact: value(row, 'fact'),
+          fact: rare
+              ? "${value(row, 'latin')} · ${local(row, 'fact')}"
+              : value(row, 'fact'),
+          comparisonGroup: value(row, 'comparison_group'),
           source: value(row, 'source'),
+          licenseUrl: value(row, 'license_url'),
+          credit: value(row, 'credit'),
+        ),
+    ];
+  }
+
+  if (topic == _PictureTopic.worldDishes) {
+    return [
+      for (final row in await read('world_dishes') as List)
+        PictureEntry(
+          name: local(row, 'name'),
+          asset: value(row, 'asset'),
+          fact: local(row, 'caption'),
+          comparisonGroup: value(row, 'comparison_group'),
+          source: value(row, 'source'),
+          licenseUrl: value(row, 'license_url'),
           credit: value(row, 'credit'),
         ),
     ];
@@ -310,17 +335,23 @@ Future<List<PictureEntry>> _entries(
       if (row['scope'] == (cars ? 'brands' : 'animals') && row['cell'] == null)
         row['id']: row,
   };
-  PictureEntry fromMedia(dynamic photo, String name, String fact) =>
-      PictureEntry(
-        name: name,
-        asset: value(photo, 'asset'),
-        fact: fact,
-        source: value(photo, 'source_url'),
-        credit: [
-          value(photo, 'attribution'),
-          value(photo, 'license'),
-        ].where((part) => part.isNotEmpty).join(' · '),
-      );
+  PictureEntry fromMedia(
+    dynamic photo,
+    String name,
+    String fact, {
+    String group = '',
+  }) => PictureEntry(
+    name: name,
+    asset: value(photo, 'asset'),
+    fact: fact,
+    comparisonGroup: group,
+    source: value(photo, 'source_url'),
+    licenseUrl: value(photo, 'license_url'),
+    credit: [
+      value(photo, 'attribution'),
+      value(photo, 'license'),
+    ].where((part) => part.isNotEmpty).join(' · '),
+  );
   if (cars) {
     // Standalone emblems without the full brand name in the picture.
     const ids = {
@@ -346,14 +377,17 @@ Future<List<PictureEntry>> _entries(
   };
   return [
     for (final animal in await loadAnimals(bundle))
-      if (group == null
-          ? animal.kindRu == 'Вид' && animal.groupRu != 'Птицы'
-          : animal.groupRu == group)
+      if (topic == _PictureTopic.rareAnimals
+          ? animal.isRare
+          : (group == null
+                ? animal.kindRu == 'Вид' && animal.groupRu != 'Птицы'
+                : animal.groupRu == group))
         if (media[animal.id] case final Map photo)
           fromMedia(
             photo,
             ru ? animal.nameRu : animal.wikiTitle,
             ru ? animal.factRu : '',
+            group: topic == _PictureTopic.rareAnimals ? animal.groupRu : '',
           ),
   ];
 }
@@ -370,6 +404,9 @@ class PictureQuizPage extends StatelessWidget {
           'classical' => _PictureTopic.works,
           'paintings' => _PictureTopic.paintings,
           'devices' => _PictureTopic.deviceTest,
+          'animals' => _PictureTopic.rareAnimals,
+          'world-dishes' => _PictureTopic.worldDishes,
+          'rare-plants' => _PictureTopic.rarePlants,
           _ => throw ArgumentError.value(collection),
         },
         ru: Localizations.localeOf(context).languageCode == 'ru',
@@ -565,14 +602,15 @@ class _PictureRoundState extends State<_PictureRound> {
               ),
             );
           }
-          if (!snapshot.hasData)
+          if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
+          }
           final round = _round ??= buildPictureRound(
             snapshot.data!,
             _random,
             optionEntries: widget.optionEntries,
           );
-          if (round.isEmpty)
+          if (round.isEmpty) {
             return Center(
               child: Text(
                 ru
@@ -580,6 +618,7 @@ class _PictureRoundState extends State<_PictureRound> {
                     : 'Not enough pictures for a round',
               ),
             );
+          }
           if (_index == round.length) {
             return Center(
               child: Column(

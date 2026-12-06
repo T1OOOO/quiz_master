@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import 'animal_atlas.dart';
 import 'culture_catalog.dart';
+import 'photo_study_directory.dart';
 import 'picture_quiz.dart';
 import 'topic_directory.dart';
 
@@ -12,6 +13,39 @@ class TopicCollections extends StatelessWidget {
   final String? collection;
 
   static const _groups = <TopicLink>[
+    (
+      'world-dishes',
+      Icons.restaurant_menu_outlined,
+      'Блюда мира',
+      'World dishes',
+      'Необычные блюда по странам',
+      'Distinctive dishes from around the world',
+    ),
+    (
+      'cocktails',
+      Icons.local_bar_outlined,
+      'Коктейли',
+      'Cocktails',
+      'Пропорции, приготовление и подача',
+      'Measures, mixing and serving',
+    ),
+    (
+      'drinks',
+      Icons.emoji_food_beverage_outlined,
+      'Напитки',
+      'Drinks',
+      'Кофе, чай, лимонады и другие рецепты',
+      'Coffee, tea, lemonade and more',
+    ),
+    (
+      'rare-plants',
+      Icons.local_florist_outlined,
+      'Редкие растения',
+      'Rare plants',
+      'Фотографии и места обитания',
+      'Photos and natural ranges',
+    ),
+
     (
       "classical",
       Icons.piano_outlined,
@@ -1180,11 +1214,50 @@ class TopicCollections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (collection == 'animals') return const AnimalsPage(rareOnly: true);
+    if (collection == 'animals') {
+      return AnimalsPage(
+        rareOnly: true,
+        photoPractice: (context) =>
+            PictureQuizPage.collectionRound(context, 'animals'),
+      );
+    }
+    if (collection == 'rare-plants') {
+      return PhotoStudyDirectory(
+        title: const ('Редкие растения', 'Rare plants'),
+        asset: 'picture_rare_plants',
+        practice: (context) =>
+            PictureQuizPage.collectionRound(context, 'rare-plants'),
+      );
+    }
+    if (collection == 'cocktails') {
+      return const PhotoStudyDirectory(
+        key: ValueKey('cocktails'),
+        title: ('Коктейли', 'Cocktails'),
+        asset: 'study_drinks',
+        kind: 'cocktail',
+      );
+    }
+    if (collection == 'drinks') {
+      return const PhotoStudyDirectory(
+        key: ValueKey('drinks'),
+        title: ('Напитки', 'Drinks'),
+        asset: 'study_drinks',
+        kind: 'drink',
+      );
+    }
+    if (collection == 'world-dishes') {
+      return PhotoStudyDirectory(
+        title: const ('Блюда мира', 'World dishes'),
+        asset: 'world_dishes',
+        practice: (context) =>
+            PictureQuizPage.collectionRound(context, 'world-dishes'),
+      );
+    }
     if (collection == 'art-catalog') return const CultureCatalogPage(art: true);
     if (collection == 'music-catalog') return const CultureCatalogPage();
-    if (collection == 'classical-catalog')
+    if (collection == 'classical-catalog') {
       return const CultureCatalogPage(classical: true);
+    }
     final group = _groups.where((item) => item.$1 == collection).firstOrNull;
     if (group == null) {
       return TopicDirectory(

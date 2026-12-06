@@ -247,6 +247,10 @@ void main() {
     await tester.tap(collections);
     await tester.pumpAndSettle();
     for (final label in [
+      'World dishes',
+      'Cocktails',
+      'Drinks',
+      'Rare plants',
       'Classical works',
       'Famous artworks',
       'Historical political figures',

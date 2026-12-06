@@ -129,12 +129,14 @@ class AnimalsPage extends StatefulWidget {
     this.breeds,
     this.initialAnimal,
     this.rareOnly = false,
+    this.photoPractice,
   });
 
   final AssetBundle? bundle;
   final bool training, rareOnly;
   final BreedAtlas? breeds;
   final AnimalRecord? initialAnimal;
+  final WidgetBuilder? photoPractice;
 
   @override
   State<AnimalsPage> createState() => _AnimalsPageState();
@@ -173,6 +175,16 @@ class _AnimalsPageState extends State<AnimalsPage> {
             ? 'Редкие животные'
             : widget.breeds?.title ?? 'Животные',
       ),
+      actions: [
+        if (widget.photoPractice case final WidgetBuilder practice)
+          IconButton(
+            tooltip: 'Угадай по фото',
+            icon: const Icon(Icons.quiz_outlined),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: practice)),
+          ),
+      ],
     ),
     body: FutureBuilder<List<AnimalRecord>>(
       future: _animals,
