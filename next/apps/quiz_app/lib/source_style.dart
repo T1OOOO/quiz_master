@@ -336,6 +336,10 @@ class SourceFolderCard extends StatelessWidget {
               fit: BoxFit.cover,
               cacheWidth: 600,
               excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => SizedBox(
+                height: coverHeight,
+                child: const Center(child: Icon(Icons.auto_stories_outlined)),
+              ),
             ),
             Padding(
               padding: coverHeight < 112

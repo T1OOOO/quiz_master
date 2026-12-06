@@ -443,6 +443,23 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                             ),
                           ),
                         ),
+                        if (category == null && _query.isEmpty)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: TextButton.icon(
+                                  onPressed: () =>
+                                      context.push('/quizipedia/collections'),
+                                  icon: const Icon(Icons.auto_stories_outlined),
+                                  label: Text(
+                                    ru ? 'Все атласы' : 'All atlases',
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
                         if (!folders && results.isEmpty)
                           SliverToBoxAdapter(
                             child: Center(child: Text(l10n.noSearchResults)),
@@ -909,6 +926,12 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _order = [];
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.embedded && !TickerMode.of(context)) _pause();
   }
 
   @override

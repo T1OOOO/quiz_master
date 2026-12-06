@@ -534,6 +534,7 @@ class _BreedPractice extends StatelessWidget {
       return FactPracticePage(
         scope: 'animals',
         facts: animalStudyFacts(animals),
+        embedded: true,
       );
     },
   );

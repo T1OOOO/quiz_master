@@ -71,11 +71,13 @@ class FactPracticePage extends StatefulWidget {
     this.bundle,
     this.facts,
     this.entityIds,
+    this.embedded = false,
   });
   final String scope;
   final AssetBundle? bundle;
   final List<StudyFact>? facts;
   final Set<String>? entityIds;
+  final bool embedded;
   @override
   State<FactPracticePage> createState() => _FactPracticePageState();
 }
@@ -171,7 +173,9 @@ class _FactPracticePageState extends State<FactPracticePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(_t('Тренировка по фактам', 'Fact practice'))),
+    appBar: widget.embedded
+        ? null
+        : AppBar(title: Text(_t('Тренировка по фактам', 'Fact practice'))),
     body: SafeArea(
       child: FutureBuilder<List<FactQuestion>>(
         future: _future,

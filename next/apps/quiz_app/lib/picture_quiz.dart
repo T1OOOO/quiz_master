@@ -764,7 +764,11 @@ Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
   entry.flag,
   entry.imageUrl,
 )) {
-  (final String audio, _, _) => AudioExcerptPlayer(asset: audio, ru: ru),
+  (final String audio, _, _) => Builder(
+    builder: (context) => TickerMode.of(context)
+        ? AudioExcerptPlayer(asset: audio, ru: ru)
+        : const SizedBox.shrink(),
+  ),
   (_, final String encoded, _) => Image.memory(
     base64Decode(encoded),
     fit: BoxFit.contain,
