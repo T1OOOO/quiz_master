@@ -236,6 +236,30 @@ void main() {
     expect(find.text('Classical music: the work'), findsOneWidget);
   });
 
+  testWidgets('home opens the six science disciplines', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    final science = find.byKey(const Key('home-science'));
+    await tester.ensureVisible(science);
+    await tester.tap(science);
+    await tester.pumpAndSettle();
+    for (final label in [
+      'Biology',
+      'Chemistry',
+      'Physics',
+      'Astronomy',
+      'Geology',
+      'Ecology',
+    ]) {
+      final result = find.text(label);
+      await tester.scrollUntilVisible(result, 140);
+      expect(result, findsOneWidget);
+    }
+  });
+
   testWidgets('editorial home gives access to the full topic catalogue', (
     tester,
   ) async {

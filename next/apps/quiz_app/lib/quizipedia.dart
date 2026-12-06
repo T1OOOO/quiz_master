@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'question_articles.dart';
 import 'photo_thumbnails.dart';
+import 'science_page.dart';
 import 'country_learning.dart';
 import 'country_labels_ru.dart';
 import 'map_interaction.dart';
@@ -636,6 +637,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   ),
                 ),
                 TextButton.icon(
+                  key: const Key('home-science'),
+                  onPressed: _openScience,
+                  icon: const Icon(Icons.science_outlined),
+                  label: Text(_t(context, 'Science', 'Наука')),
+                ),
+                TextButton.icon(
                   key: const Key('home-picture-quiz'),
                   onPressed: () => open(const PictureQuizPage()),
                   icon: const Icon(Icons.image_outlined),
@@ -693,6 +700,10 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       },
     );
   }
+
+  void _openScience() => Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => const SciencePage()),
+  );
 
   void _openAnatomy() => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -1245,6 +1256,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     'science': (
       _t(context, 'Science and the body', 'Наука и человек'),
       [
+        _themeCard(
+          icon: Icons.biotech_outlined,
+          title: _t(context, 'Science disciplines', 'Области науки'),
+          subtitle: _t(
+            context,
+            'Biology, chemistry, physics, astronomy, geology and ecology',
+            'Биология, химия, физика, астрономия, геология и экология',
+          ),
+          onTap: _openScience,
+        ),
         _themeCard(
           icon: Icons.science_outlined,
           title: _t(context, 'Periodic table', 'Таблица Менделеева'),

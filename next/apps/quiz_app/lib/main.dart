@@ -21,6 +21,7 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
+import 'science_page.dart';
 import 'picture_quiz.dart';
 import 'anatomy_practice.dart';
 import 'body_atlas.dart' show BodyLayer;
@@ -256,6 +257,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               onOpenMap: () => context.go('/atlas/map-preview'),
             ),
           ),
+          GoRoute(path: '/science', builder: (_, _) => const SciencePage()),
           GoRoute(path: '/study', builder: (_, _) => const StudyLibraryPage()),
           GoRoute(
             path: '/study/:moduleId/practice',

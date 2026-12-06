@@ -62,15 +62,39 @@ void main() {
   });
 
   testWidgets(
-    'bundled library loads six real chapters and 120 sourced questions',
+    'bundled library retains existing chapters and adds six science primers',
     (tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final modules = await tester.runAsync(
         () => container.read(studyModulesProvider.future),
       );
-      expect(modules, hasLength(6));
-      expect(modules!.map((module) => module.id).toSet(), {
+      expect(modules, hasLength(12));
+      final science = modules!.where((item) => item.id.startsWith('science-'));
+      final original = modules.where((item) => !item.id.startsWith('science-'));
+      expect(
+        science.map((module) => module.id),
+        unorderedEquals([
+          'science-biology',
+          'science-chemistry',
+          'science-physics',
+          'science-astronomy',
+          'science-geology',
+          'science-ecology',
+        ]),
+      );
+      for (final module in science) {
+        final sourceIds = module.sources.map((source) => source.id).toSet();
+        expect(module.articleMarkdown, isNotEmpty);
+        expect(module.questions, hasLength(3));
+        for (final question in module.questions) {
+          expect(question.options.toSet(), hasLength(4));
+          expect(question.correctAnswer, inInclusiveRange(0, 3));
+          expect(question.sourceRefs, isNotEmpty);
+          expect(question.sourceRefs.every(sourceIds.contains), isTrue);
+        }
+      }
+      expect(original.map((module) => module.id).toSet(), {
         'nature',
         'geography-countries',
         'history',
@@ -78,7 +102,7 @@ void main() {
         'nature-evolution',
         'geography-maps',
       });
-      for (final module in modules) {
+      for (final module in original) {
         expect(module.questions, hasLength(20));
         expect(module.articleMarkdown, contains('resource:assets/study/'));
         expect(
