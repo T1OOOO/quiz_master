@@ -1,0 +1,867 @@
+{
+  "image_attributions": {
+    "media-people-welles.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Orson_Welles_1937_cr3-4.jpg",
+      "image_credit": "Carl Van Vechten",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-curtiz.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Curtiz_1928_portrait.jpg",
+      "image_credit": "Unknown author",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-coppola.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Lena_Herzog_Francis_Ford_Coppola_Wernder_Herzog_Venice_Film_Festival_(cropped).jpg",
+      "image_credit": "Colleen Sturtevant",
+      "image_license": "CC BY-SA 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "media-people-pacino.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Al_Pacino_-_Killing_Castro_-_Q%26A_-_Tribeca_2026_-_by_@JJxFile-23_(cropped).jpg",
+      "image_credit": "Jorge Jaramillo",
+      "image_license": "CC BY-SA 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "media-people-kurosawa.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+      "image_credit": "映画の友",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-hitchcock.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Hitchcock,_Alfred_02.jpg",
+      "image_credit": "Ante Brkan",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-lucas.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:George_Lucas_by_Gage_Skidmore.jpg",
+      "image_credit": "Gage Skidmore",
+      "image_license": "CC BY-SA 3.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "media-people-hamill.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Mark_Hamill_at_Fan_Expo_Anaheim_2026-1_(3x4_cropped).jpg",
+      "image_credit": "Kevin Paul",
+      "image_license": "CC BY 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "media-people-garland.png": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Judy_Garland_publicity_photo.png",
+      "image_credit": "Eric Carpenter for Metro-Goldwyn-Mayer",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-miyazaki.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:HayaoMiyazakiCCJuly09.jpg",
+      "image_credit": "Natasha Baucas",
+      "image_license": "CC BY 2.0",
+      "image_license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "media-people-jackson.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Peter_Jackson_SDCC_2014.jpg",
+      "image_credit": "Gage Skidmore",
+      "image_license": "CC BY-SA 2.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "media-people-bong.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Bong_Joon_Ho_at_Busan_Film_Festival,_smaller.jpg",
+      "image_credit": "Jay Dixit",
+      "image_license": "CC BY-SA 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "media-people-mifune.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Toshiro_Mifune_1954_Scan10003_160913.jpg",
+      "image_credit": "映画世界社",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-bergman.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Ingrid_Bergman_by_Whitey_Schafer_1940.jpg",
+      "image_credit": "Whitey Schafer",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-wood.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Elijah_Wood_(55223197178)_(cropped).jpg",
+      "image_credit": "Miguel Discart and Kiri Karma",
+      "image_license": "CC BY-SA 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "media-people-song.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Song_Gangho_2016.jpg",
+      "image_credit": "Ministry of Information and Broadcasting",
+      "image_license": "GODL-India",
+      "image_license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"
+    },
+    "media-people-miranda.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:LinManuelMiranda-byPhilipRomano.jpg",
+      "image_credit": "PhilipRomano",
+      "image_license": "CC BY-SA 4.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "screen-audrey-hepburn.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Audrey_Hepburn_1954.jpg",
+      "image_credit": "Paramount / Dell Publications",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "image_changed": true
+    },
+    "screen-charlie-chaplin.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait.jpg",
+      "image_credit": "Strauss-Peyton Studio",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "image_changed": true
+    },
+    "screen-denzel-washington.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Denzel_Washington_2018.jpg",
+      "image_credit": "MTV UK",
+      "image_license": "CC BY 3.0",
+      "image_license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "screen-meryl-streep.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Meryl_Streep_December_2018.jpg",
+      "image_credit": "Montclair Film",
+      "image_license": "CC BY 2.0",
+      "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "image_changed": true
+    },
+    "screen-amitabh-bachchan.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Amitabh_Bachchan_2013.jpg",
+      "image_credit": "TeachAIDS (TeachAIDS.org)",
+      "image_license": "CC BY-SA 2.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "screen-cabiria-poster.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Cabiria_poster.jpg",
+      "image_credit": "Pier Luigi Caldanzano",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "image_changed": true
+    },
+    "screen-carmen-miranda.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Carmen_Miranda_%281944%29.jpg",
+      "image_credit": "Unknown author",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "image_changed": true
+    },
+    "screen-michelle-yeoh.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh_%282023%29.jpg",
+      "image_credit": "U.S. Embassy Kuala Lumpur",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-bogart.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Humphrey_Bogart_by_Elmer_Fryer_(cropped).jpg",
+      "image_credit": "Elmer Fryer",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-brando.png": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Marlon_Brando_publicity_for_One-Eyed_Jacks.png",
+      "image_credit": "None visible/Paramount Pictures",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-perkins.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:APerkinsPublicityStill.jpg",
+      "image_credit": "Unknown (Paramount Pictures)",
+      "image_license": "Public domain",
+      "image_license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
+    },
+    "media-people-fisher.jpg": {
+      "image_source": "https://commons.wikimedia.org/wiki/File:Carrie_Fisher_2013-a_straightened.jpg",
+      "image_credit": "By Riccardo Ghilardi - Crop of File:Actress Carrie Fisher © Riccardo Ghilardi photographer.jpg, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=55103929",
+      "image_license": "CC BY-SA 3.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "films": [
+    {
+      "title": "Гражданин Кейн",
+      "year": "1941",
+      "credit": "Орсон Уэллс",
+      "summary": "Дебют Уэллса в полнометражном кино, история медиамагната Чарльза Фостера Кейна.",
+      "image": "assets/quizipedia/media-people-welles.jpg",
+      "image_caption": "Орсон Уэллс, режиссёр и исполнитель главной роли",
+      "source": "https://www.britannica.com/topic/Citizen-Kane",
+      "role": "Орсон Уэллс — режиссёр, Кейн",
+      "en": {
+        "title": "Citizen Kane",
+        "credit": "Orson Welles",
+        "summary": "Welles's feature debut follows the life of newspaper magnate Charles Foster Kane.",
+        "image_caption": "Orson Welles, director and lead actor",
+        "role": "Orson Welles as Charles Foster Kane"
+      }
+    },
+    {
+      "title": "Касабланка",
+      "year": "1942",
+      "credit": "Майкл Кёртис",
+      "summary": "Мелодрама о Рике Блейне в Марокко времён Второй мировой войны.",
+      "image": "assets/quizipedia/media-people-curtiz.jpg",
+      "image_caption": "Майкл Кёртис, режиссёр",
+      "source": "https://www.britannica.com/topic/Casablanca-film",
+      "role": "Майкл Кёртис — режиссёр",
+      "en": {
+        "title": "Casablanca",
+        "credit": "Michael Curtiz",
+        "summary": "Rick Blaine runs a nightclub in Morocco during the Second World War.",
+        "image_caption": "Michael Curtiz, director",
+        "role": "Humphrey Bogart as Rick Blaine"
+      }
+    },
+    {
+      "title": "Крёстный отец",
+      "year": "1972",
+      "credit": "Фрэнсис Форд Коппола",
+      "summary": "Экранизация романа Марио Пьюзо о семье Корлеоне.",
+      "image": "assets/quizipedia/media-people-coppola.jpg",
+      "image_caption": "Фрэнсис Форд Коппола, режиссёр",
+      "source": "https://www.britannica.com/topic/The-Godfather-film-by-Coppola",
+      "role": "Марлон Брандо — Вито Корлеоне",
+      "en": {
+        "title": "The Godfather",
+        "credit": "Francis Ford Coppola",
+        "summary": "An adaptation of Mario Puzo's novel about the Corleone family.",
+        "image_caption": "Francis Ford Coppola, director",
+        "role": "Marlon Brando as Vito Corleone"
+      }
+    },
+    {
+      "title": "Крёстный отец 2",
+      "year": "1974",
+      "credit": "Фрэнсис Форд Коппола",
+      "summary": "Продолжение и предыстория с двумя временными линиями семьи Корлеоне.",
+      "image": "assets/quizipedia/media-people-pacino.jpg",
+      "image_caption": "Аль Пачино, Майкл Корлеоне",
+      "source": "https://www.britannica.com/topic/The-Godfather-Part-II",
+      "role": "Аль Пачино — Майкл Корлеоне",
+      "en": {
+        "title": "The Godfather Part II",
+        "credit": "Francis Ford Coppola",
+        "summary": "A sequel and a prequel that follows two generations of the Corleone family.",
+        "image_caption": "Al Pacino, who plays Michael Corleone",
+        "role": "Al Pacino as Michael Corleone"
+      }
+    },
+    {
+      "title": "Семь самураев",
+      "year": "1954",
+      "credit": "Акира Куросава",
+      "summary": "Самураи защищают деревню от бандитов. Фильм стал важной точкой для приключенческого кино.",
+      "image": "assets/quizipedia/media-people-kurosawa.jpg",
+      "image_caption": "Акира Куросава, режиссёр",
+      "source": "https://www.britannica.com/topic/Seven-Samurai",
+      "role": "Акира Куросава — режиссёр",
+      "en": {
+        "title": "Seven Samurai",
+        "credit": "Akira Kurosawa",
+        "summary": "Samurai defend a village from bandits in a film that influenced generations of adventure movies.",
+        "image_caption": "Akira Kurosawa, director",
+        "role": "Directed by Akira Kurosawa"
+      }
+    },
+    {
+      "title": "Психо",
+      "year": "1960",
+      "credit": "Альфред Хичкок",
+      "summary": "Триллер о мотеле Бейтса и исчезновении Мэрион Крейн.",
+      "image": "assets/quizipedia/media-people-hitchcock.jpg",
+      "image_caption": "Альфред Хичкок, режиссёр",
+      "source": "https://www.britannica.com/topic/Psycho-film",
+      "role": "Энтони Перкинс — Норман Бейтс",
+      "en": {
+        "title": "Psycho",
+        "credit": "Alfred Hitchcock",
+        "summary": "The disappearance of Marion Crane leads to the Bates Motel.",
+        "image_caption": "Alfred Hitchcock, director",
+        "role": "Anthony Perkins as Norman Bates"
+      }
+    },
+    {
+      "title": "Звёздные войны. Новая надежда",
+      "year": "1977",
+      "credit": "Джордж Лукас",
+      "summary": "Космическая опера, начавшая историю Люка Скайуокера и Альянса повстанцев.",
+      "image": "assets/quizipedia/media-people-lucas.jpg",
+      "image_caption": "Джордж Лукас, режиссёр",
+      "source": "https://www.britannica.com/topic/Star-Wars-film",
+      "role": "Марк Хэмилл — Люк Скайуокер",
+      "en": {
+        "title": "Star Wars: A New Hope",
+        "credit": "George Lucas",
+        "summary": "The space opera that introduced Luke Skywalker and the Rebel Alliance.",
+        "image_caption": "George Lucas, director",
+        "role": "Mark Hamill as Luke Skywalker"
+      }
+    },
+    {
+      "title": "Империя наносит ответный удар",
+      "year": "1980",
+      "credit": "Ирвин Кершнер",
+      "summary": "Вторая глава классической трилогии развивает конфликт Люка и Дарта Вейдера.",
+      "image": "assets/quizipedia/media-people-hamill.jpg",
+      "image_caption": "Марк Хэмилл, Люк Скайуокер",
+      "source": "https://www.britannica.com/topic/The-Empire-Strikes-Back",
+      "role": "Марк Хэмилл — Люк Скайуокер",
+      "en": {
+        "title": "The Empire Strikes Back",
+        "credit": "Irvin Kershner",
+        "summary": "The second film in the original trilogy deepens the conflict between Luke and Darth Vader.",
+        "image_caption": "Mark Hamill as Luke Skywalker",
+        "role": "Mark Hamill as Luke Skywalker"
+      }
+    },
+    {
+      "title": "Волшебник страны Оз",
+      "year": "1939",
+      "credit": "Виктор Флеминг",
+      "summary": "Музыкальная сказка о Дороти, попавшей в страну Оз.",
+      "image": "assets/quizipedia/media-people-garland.png",
+      "image_caption": "Джуди Гарленд, Дороти",
+      "source": "https://www.britannica.com/topic/The-Wizard-of-Oz-film-1939",
+      "role": "Джуди Гарленд — Дороти Гейл",
+      "en": {
+        "title": "The Wizard of Oz",
+        "credit": "Victor Fleming",
+        "summary": "A musical fantasy about Dorothy's journey through the land of Oz.",
+        "image_caption": "Judy Garland, who plays Dorothy",
+        "role": "Judy Garland as Dorothy Gale"
+      }
+    },
+    {
+      "title": "Унесённые призраками",
+      "year": "2001",
+      "credit": "Хаяо Миядзаки",
+      "summary": "Анимационный фильм Studio Ghibli о Тихиро в мире духов.",
+      "image": "assets/quizipedia/media-people-miyazaki.jpg",
+      "image_caption": "Хаяо Миядзаки, режиссёр",
+      "source": "https://www.britannica.com/topic/Spirited-Away",
+      "role": "Хаяо Миядзаки — режиссёр",
+      "en": {
+        "title": "Spirited Away",
+        "credit": "Hayao Miyazaki",
+        "summary": "A Studio Ghibli animated film about Chihiro's journey into the spirit world.",
+        "image_caption": "Hayao Miyazaki, director",
+        "role": "Directed by Hayao Miyazaki"
+      }
+    },
+    {
+      "title": "Властелин колец. Братство кольца",
+      "year": "2001",
+      "credit": "Питер Джексон",
+      "summary": "Первая часть экранизации Толкина о пути Хранителей кольца.",
+      "image": "assets/quizipedia/media-people-jackson.jpg",
+      "image_caption": "Питер Джексон, режиссёр",
+      "source": "https://www.britannica.com/topic/The-Lord-of-the-Rings-The-Fellowship-of-the-Ring",
+      "role": "Питер Джексон — режиссёр",
+      "en": {
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "credit": "Peter Jackson",
+        "summary": "The first film in Jackson's adaptation follows the Fellowship as it sets out to destroy the Ring.",
+        "image_caption": "Peter Jackson, director",
+        "role": "Directed by Peter Jackson"
+      }
+    },
+    {
+      "title": "Паразиты",
+      "year": "2019",
+      "credit": "Пон Джун-хо",
+      "summary": "Социальная трагикомедия о двух семьях и классовом неравенстве.",
+      "image": "assets/quizipedia/media-people-bong.jpg",
+      "image_caption": "Пон Джун-хо, режиссёр",
+      "source": "https://www.britannica.com/topic/Parasite-film",
+      "role": "Пон Джун-хо — режиссёр",
+      "en": {
+        "title": "Parasite",
+        "credit": "Bong Joon Ho",
+        "summary": "A dark comedy and tragedy about two families divided by class.",
+        "image_caption": "Bong Joon Ho, director",
+        "role": "Directed by Bong Joon Ho"
+      }
+    },
+    {
+      "title": "Завтрак у Тиффани",
+      "year": "1961",
+      "credit": "Блейк Эдвардс",
+      "summary": "Романтическая комедия по новелле Трумена Капоте.",
+      "image": "assets/quizipedia/screen-audrey-hepburn.jpg",
+      "image_caption": "Одри Хепбёрн, исполнительница главной роли",
+      "source": "https://www.britannica.com/topic/Breakfast-at-Tiffanys-film",
+      "role": "Одри Хепбёрн — Холли Голайтли",
+      "en": {
+        "title": "Breakfast at Tiffany’s",
+        "credit": "Blake Edwards",
+        "summary": "A romantic comedy adapted from Truman Capote's novella.",
+        "image_caption": "Audrey Hepburn, who plays Holly Golightly",
+        "role": "Audrey Hepburn as Holly Golightly"
+      }
+    },
+    {
+      "title": "Новые времена",
+      "year": "1936",
+      "credit": "Чарли Чаплин",
+      "summary": "Комедия Чаплина о Маленьком Бродяге в индустриальном мире.",
+      "image": "assets/quizipedia/screen-charlie-chaplin.jpg",
+      "image_caption": "Чарли Чаплин, автор и исполнитель",
+      "source": "https://www.britannica.com/topic/Modern-Times-film",
+      "role": "Чарли Чаплин — режиссёр и Маленький Бродяга",
+      "en": {
+        "title": "Modern Times",
+        "credit": "Charlie Chaplin",
+        "summary": "Chaplin's Little Tramp tries to make a living in an industrial world.",
+        "image_caption": "Charlie Chaplin, writer, director and actor",
+        "role": "Charlie Chaplin as the Little Tramp"
+      }
+    },
+    {
+      "title": "Расёмон",
+      "year": "1950",
+      "credit": "Акира Куросава",
+      "summary": "Одно событие рассказано несколькими противоречивыми свидетелями.",
+      "image": "assets/quizipedia/media-people-mifune.jpg",
+      "image_caption": "Тосиро Мифунэ, актёр фильма",
+      "source": "https://www.britannica.com/topic/Rashomon",
+      "role": "Тосиро Мифунэ — бандит Тадзёмару",
+      "en": {
+        "title": "Rashomon",
+        "credit": "Akira Kurosawa",
+        "summary": "Witnesses give conflicting accounts of the same event.",
+        "image_caption": "Toshiro Mifune, who plays Tajomaru",
+        "role": "Toshiro Mifune as the bandit Tajomaru"
+      }
+    },
+    {
+      "title": "Тренировочный день",
+      "year": "2001",
+      "credit": "Антуан Фукуа",
+      "summary": "Криминальная драма, за которую Дензел Вашингтон получил премию «Оскар».",
+      "image": "assets/quizipedia/screen-denzel-washington.jpg",
+      "image_caption": "Дензел Вашингтон, исполнитель главной роли",
+      "source": "https://www.britannica.com/topic/Training-Day",
+      "role": "Дензел Вашингтон — Алонзо Харрис",
+      "en": {
+        "title": "Training Day",
+        "credit": "Antoine Fuqua",
+        "summary": "Denzel Washington won an Academy Award for his performance in this crime drama.",
+        "image_caption": "Denzel Washington, who plays Alonzo Harris",
+        "role": "Denzel Washington as Alonzo Harris"
+      }
+    },
+    {
+      "title": "Дьявол носит Prada",
+      "year": "2006",
+      "credit": "Дэвид Фрэнкел",
+      "summary": "Комедия о редакции модного журнала по роману Лорен Вайсбергер.",
+      "image": "assets/quizipedia/screen-meryl-streep.jpg",
+      "image_caption": "Мэрил Стрип, исполнительница главной роли",
+      "source": "https://www.britannica.com/topic/The-Devil-Wears-Prada",
+      "role": "Мэрил Стрип — Миранда Пристли",
+      "en": {
+        "title": "The Devil Wears Prada",
+        "credit": "David Frankel",
+        "summary": "A comedy about a fashion magazine, adapted from Lauren Weisberger's novel.",
+        "image_caption": "Meryl Streep, who plays Miranda Priestly",
+        "role": "Meryl Streep as Miranda Priestly"
+      }
+    },
+    {
+      "title": "Месть и закон",
+      "year": "1975",
+      "credit": "Рамеш Сиппи",
+      "summary": "Индийский фильм о двух друзьях, нанятых бывшим полицейским против бандита.",
+      "image": "assets/quizipedia/screen-amitabh-bachchan.jpg",
+      "image_caption": "Амитабх Баччан, исполнитель роли Джая",
+      "source": "https://www.britannica.com/topic/Sholay",
+      "role": "Амитабх Баччан — Джай",
+      "en": {
+        "title": "Sholay",
+        "credit": "Ramesh Sippy",
+        "summary": "A former police officer hires two friends to capture a bandit.",
+        "image_caption": "Amitabh Bachchan, who plays Jai",
+        "role": "Amitabh Bachchan as Jai"
+      }
+    },
+    {
+      "title": "Дурная слава",
+      "year": "1946",
+      "credit": "Альфред Хичкок",
+      "summary": "Шпионский триллер Хичкока с Ингрид Бергман и Кэри Грантом.",
+      "image": "assets/quizipedia/media-people-bergman.jpg",
+      "image_caption": "Ингрид Бергман, исполнительница главной роли",
+      "source": "https://www.britannica.com/topic/Notorious-film",
+      "role": "Ингрид Бергман — Алисия Хуберман",
+      "en": {
+        "title": "Notorious",
+        "credit": "Alfred Hitchcock",
+        "summary": "A spy thriller starring Ingrid Bergman and Cary Grant.",
+        "image_caption": "Ingrid Bergman, who plays Alicia Huberman",
+        "role": "Ingrid Bergman as Alicia Huberman"
+      }
+    },
+    {
+      "title": "Кабирия",
+      "year": "1914",
+      "credit": "Джованни Пастроне",
+      "summary": "Немой итальянский эпос о девочке, разлучённой с семьёй во время Пунических войн. Фильм известен масштабными декорациями и движением камеры.",
+      "image": "assets/quizipedia/screen-cabiria-poster.jpg",
+      "image_caption": "Оригинальная афиша фильма, 1914",
+      "source": "https://kinolorber.com/film/cabiria",
+      "role": "Джованни Пастроне — режиссёр",
+      "en": {
+        "title": "Cabiria",
+        "credit": "Giovanni Pastrone",
+        "summary": "A silent Italian epic about a girl separated from her family during the Punic Wars, known for its large sets and moving camera.",
+        "image_caption": "Original film poster, 1914",
+        "role": "Directed by Giovanni Pastrone"
+      }
+    }
+  ],
+  "actors": [
+    {
+      "title": "Аль Пачино",
+      "years": "1940–",
+      "credit": "Актёр",
+      "summary": "Американский актёр, известный по ролям Майкла Корлеоне, Тони Монтаны и Фрэнка Слейда.",
+      "image": "assets/quizipedia/media-people-pacino.jpg",
+      "image_caption": "Аль Пачино",
+      "source": "https://www.britannica.com/biography/Al-Pacino",
+      "role": "Майкл Корлеоне в «Крёстном отце»",
+      "en": {
+        "title": "Al Pacino",
+        "credit": "Actor",
+        "summary": "American actor known for playing Michael Corleone, Tony Montana and Frank Slade.",
+        "image_caption": "Al Pacino",
+        "role": "Michael Corleone in The Godfather"
+      }
+    },
+    {
+      "title": "Хамфри Богарт",
+      "years": "1899–1957",
+      "credit": "Актёр",
+      "summary": "Американский актёр классического Голливуда, сыгравший Рика Блейна в «Касабланке».",
+      "image": "assets/quizipedia/media-people-bogart.jpg",
+      "image_caption": "Хамфри Богарт",
+      "source": "https://www.britannica.com/biography/Humphrey-Bogart",
+      "role": "Рик Блейн в «Касабланке»",
+      "en": {
+        "title": "Humphrey Bogart",
+        "credit": "Actor",
+        "summary": "A star of classic Hollywood who played Rick Blaine in Casablanca.",
+        "image_caption": "Humphrey Bogart",
+        "role": "Rick Blaine in Casablanca"
+      }
+    },
+    {
+      "title": "Марлон Брандо",
+      "years": "1924–2004",
+      "credit": "Актёр",
+      "summary": "Американский актёр, получивший «Оскар» за роли в «В порту» и «Крёстном отце».",
+      "image": "assets/quizipedia/media-people-brando.png",
+      "image_caption": "Марлон Брандо",
+      "source": "https://www.britannica.com/biography/Marlon-Brando",
+      "role": "Вито Корлеоне в «Крёстном отце»",
+      "en": {
+        "title": "Marlon Brando",
+        "credit": "Actor",
+        "summary": "American actor who won Oscars for On the Waterfront and The Godfather.",
+        "image_caption": "Marlon Brando",
+        "role": "Vito Corleone in The Godfather"
+      }
+    },
+    {
+      "title": "Тосиро Мифунэ",
+      "years": "1920–1997",
+      "credit": "Актёр",
+      "summary": "Японский актёр и ключевой исполнитель во многих фильмах Акиры Куросавы.",
+      "image": "assets/quizipedia/media-people-mifune.jpg",
+      "image_caption": "Тосиро Мифунэ",
+      "source": "https://www.britannica.com/biography/Mifune-Toshiro",
+      "role": "Тадзёмару в «Расёмоне»",
+      "en": {
+        "title": "Toshiro Mifune",
+        "credit": "Actor",
+        "summary": "Japanese actor who starred in many of Akira Kurosawa's films.",
+        "image_caption": "Toshiro Mifune",
+        "role": "Tajomaru in Rashomon"
+      }
+    },
+    {
+      "title": "Джуди Гарленд",
+      "years": "1922–1969",
+      "credit": "Актриса и певица",
+      "summary": "Исполнительница роли Дороти в «Волшебнике страны Оз».",
+      "image": "assets/quizipedia/media-people-garland.png",
+      "image_caption": "Джуди Гарленд",
+      "source": "https://www.britannica.com/biography/Judy-Garland",
+      "role": "Дороти Гейл в «Волшебнике страны Оз»",
+      "en": {
+        "title": "Judy Garland",
+        "credit": "Actor and singer",
+        "summary": "American performer who played Dorothy in The Wizard of Oz.",
+        "image_caption": "Judy Garland",
+        "role": "Dorothy Gale in The Wizard of Oz"
+      }
+    },
+    {
+      "title": "Энтони Перкинс",
+      "years": "1932–1992",
+      "credit": "Актёр",
+      "summary": "Американский актёр, прежде всего известный как Норман Бейтс в «Психо».",
+      "image": "assets/quizipedia/media-people-perkins.jpg",
+      "image_caption": "Энтони Перкинс",
+      "source": "https://www.britannica.com/biography/Anthony-Perkins",
+      "role": "Норман Бейтс в «Психо»",
+      "en": {
+        "title": "Anthony Perkins",
+        "credit": "Actor",
+        "summary": "American actor best known for playing Norman Bates in Psycho.",
+        "image_caption": "Anthony Perkins",
+        "role": "Norman Bates in Psycho"
+      }
+    },
+    {
+      "title": "Кэрри Фишер",
+      "years": "1956–2016",
+      "credit": "Актриса и писательница",
+      "summary": "Сыграла принцессу Лею в оригинальной трилогии «Звёздных войн».",
+      "image": "assets/quizipedia/media-people-fisher.jpg",
+      "image_caption": "Кэрри Фишер",
+      "source": "https://www.britannica.com/biography/Carrie-Fisher",
+      "role": "Принцесса Лея в «Звёздных войнах»",
+      "en": {
+        "title": "Carrie Fisher",
+        "credit": "Actor and writer",
+        "summary": "She played Princess Leia in the original Star Wars trilogy.",
+        "image_caption": "Carrie Fisher",
+        "role": "Princess Leia in Star Wars"
+      }
+    },
+    {
+      "title": "Марк Хэмилл",
+      "years": "1951–",
+      "credit": "Актёр",
+      "summary": "Американский актёр, исполнивший роль Люка Скайуокера.",
+      "image": "assets/quizipedia/media-people-hamill.jpg",
+      "image_caption": "Марк Хэмилл",
+      "source": "https://www.britannica.com/biography/Mark-Hamill",
+      "role": "Люк Скайуокер в «Звёздных войнах»",
+      "en": {
+        "title": "Mark Hamill",
+        "credit": "Actor",
+        "summary": "American actor who played Luke Skywalker.",
+        "image_caption": "Mark Hamill",
+        "role": "Luke Skywalker in Star Wars"
+      }
+    },
+    {
+      "title": "Кармен Миранда",
+      "years": "1909–1955",
+      "credit": "Актриса и певица",
+      "summary": "Бразильско-португальская артистка, ставшая звездой музыкальных фильмов Голливуда.",
+      "image": "assets/quizipedia/screen-carmen-miranda.jpg",
+      "image_caption": "Кармен Миранда",
+      "source": "https://www.britannica.com/biography/Carmen-Miranda",
+      "role": "Дорита в «The Gang’s All Here»",
+      "en": {
+        "title": "Carmen Miranda",
+        "credit": "Actor and singer",
+        "summary": "Portuguese-born Brazilian performer who became a star of Hollywood musicals.",
+        "image_caption": "Carmen Miranda",
+        "role": "Dorita in The Gang’s All Here"
+      }
+    },
+    {
+      "title": "Орсон Уэллс",
+      "years": "1915–1985",
+      "credit": "Актёр и режиссёр",
+      "summary": "Автор и исполнитель главной роли в «Гражданине Кейне».",
+      "image": "assets/quizipedia/media-people-welles.jpg",
+      "image_caption": "Орсон Уэллс",
+      "source": "https://www.britannica.com/biography/Orson-Welles",
+      "role": "Чарльз Фостер Кейн в «Гражданине Кейне»",
+      "en": {
+        "title": "Orson Welles",
+        "credit": "Actor and director",
+        "summary": "He co-wrote and directed Citizen Kane and played its title character.",
+        "image_caption": "Orson Welles",
+        "role": "Charles Foster Kane in Citizen Kane"
+      }
+    },
+    {
+      "title": "Одри Хепбёрн",
+      "years": "1929–1993",
+      "credit": "Актриса",
+      "summary": "Британская актриса, сыгравшая Холли Голайтли в «Завтраке у Тиффани».",
+      "image": "assets/quizipedia/screen-audrey-hepburn.jpg",
+      "image_caption": "Одри Хепбёрн",
+      "source": "https://www.britannica.com/biography/Audrey-Hepburn",
+      "role": "Холли Голайтли в «Завтраке у Тиффани»",
+      "en": {
+        "title": "Audrey Hepburn",
+        "credit": "Actor",
+        "summary": "British actor who played Holly Golightly in Breakfast at Tiffany’s.",
+        "image_caption": "Audrey Hepburn",
+        "role": "Holly Golightly in Breakfast at Tiffany’s"
+      }
+    },
+    {
+      "title": "Элайджа Вуд",
+      "years": "1981–",
+      "credit": "Актёр",
+      "summary": "Американский актёр, сыгравший Фродо Бэггинса в трилогии «Властелин колец».",
+      "image": "assets/quizipedia/media-people-wood.jpg",
+      "image_caption": "Элайджа Вуд",
+      "source": "https://catalog.afi.com/Person/41212-Elijah-Wood",
+      "role": "Фродо Бэггинс во «Властелине колец»",
+      "en": {
+        "title": "Elijah Wood",
+        "credit": "Actor",
+        "summary": "American actor who played Frodo Baggins in The Lord of the Rings trilogy.",
+        "image_caption": "Elijah Wood",
+        "role": "Frodo Baggins in The Lord of the Rings"
+      }
+    },
+    {
+      "title": "Чарли Чаплин",
+      "years": "1889–1977",
+      "credit": "Актёр и режиссёр",
+      "summary": "Создатель образа Маленького Бродяги и один из основателей экранной комедии.",
+      "image": "assets/quizipedia/screen-charlie-chaplin.jpg",
+      "image_caption": "Чарли Чаплин",
+      "source": "https://www.britannica.com/biography/Charlie-Chaplin",
+      "role": "Маленький Бродяга",
+      "en": {
+        "title": "Charlie Chaplin",
+        "credit": "Actor and director",
+        "summary": "Silent-film comedy pioneer and creator of the Little Tramp.",
+        "image_caption": "Charlie Chaplin",
+        "role": "The Little Tramp"
+      }
+    },
+    {
+      "title": "Ингрид Бергман",
+      "years": "1915–1982",
+      "credit": "Актриса",
+      "summary": "Шведская актриса, сыгравшая Ильзу Лунд в «Касабланке».",
+      "image": "assets/quizipedia/media-people-bergman.jpg",
+      "image_caption": "Ингрид Бергман",
+      "source": "https://www.britannica.com/biography/Ingrid-Bergman",
+      "role": "Ильза Лунд в «Касабланке»",
+      "en": {
+        "title": "Ingrid Bergman",
+        "credit": "Actor",
+        "summary": "Swedish actor who played Ilsa Lund in Casablanca.",
+        "image_caption": "Ingrid Bergman",
+        "role": "Ilsa Lund in Casablanca"
+      }
+    },
+    {
+      "title": "Дензел Вашингтон",
+      "years": "1954–",
+      "credit": "Актёр",
+      "summary": "Американский актёр и режиссёр, дважды лауреат премии «Оскар».",
+      "image": "assets/quizipedia/screen-denzel-washington.jpg",
+      "image_caption": "Дензел Вашингтон",
+      "source": "https://www.britannica.com/biography/Denzel-Washington",
+      "role": "Малькольм Икс в «Малькольм Икс»",
+      "en": {
+        "title": "Denzel Washington",
+        "credit": "Actor",
+        "summary": "American actor and director who has won two Academy Awards.",
+        "image_caption": "Denzel Washington",
+        "role": "Malcolm X in Malcolm X"
+      }
+    },
+    {
+      "title": "Мэрил Стрип",
+      "years": "1949–",
+      "credit": "Актриса",
+      "summary": "Американская актриса, рекордсменка по числу номинаций на премию «Оскар».",
+      "image": "assets/quizipedia/screen-meryl-streep.jpg",
+      "image_caption": "Мэрил Стрип",
+      "source": "https://www.britannica.com/biography/Meryl-Streep",
+      "role": "Маргарет Тэтчер в «Железной леди»",
+      "en": {
+        "title": "Meryl Streep",
+        "credit": "Actor",
+        "summary": "American actor with a record number of Academy Award nominations for acting.",
+        "image_caption": "Meryl Streep",
+        "role": "Margaret Thatcher in The Iron Lady"
+      }
+    },
+    {
+      "title": "Сон Кан Хо",
+      "years": "1967–",
+      "credit": "Актёр",
+      "summary": "Южнокорейский актёр, сыгравший Ким Ки Тхэка в «Паразитах».",
+      "image": "assets/quizipedia/media-people-song.jpg",
+      "image_caption": "Сон Кан Хо",
+      "source": "https://www.oscars.org/oscars/ceremonies/2020",
+      "role": "Ким Ки Тхэк в «Паразитах»",
+      "en": {
+        "title": "Song Kang-ho",
+        "credit": "Actor",
+        "summary": "South Korean actor who played Kim Ki-taek in Parasite.",
+        "image_caption": "Song Kang-ho",
+        "role": "Kim Ki-taek in Parasite"
+      }
+    },
+    {
+      "title": "Лин-Мануэль Миранда",
+      "years": "1980–",
+      "credit": "Актёр и автор",
+      "summary": "Американский актёр и автор мюзикла «Гамильтон», сыгравший Джека в «Мэри Поппинс возвращается».",
+      "image": "assets/quizipedia/media-people-miranda.jpg",
+      "image_caption": "Лин-Мануэль Миранда",
+      "source": "https://www.loc.gov/item/2022630104/",
+      "role": "Джек в «Мэри Поппинс возвращается»",
+      "en": {
+        "title": "Lin-Manuel Miranda",
+        "credit": "Actor and writer",
+        "summary": "The creator of Hamilton played Jack in Mary Poppins Returns.",
+        "image_caption": "Lin-Manuel Miranda",
+        "role": "Jack in Mary Poppins Returns"
+      }
+    },
+    {
+      "title": "Амитабх Баччан",
+      "years": "1942–",
+      "credit": "Актёр",
+      "summary": "Индийский актёр, одна из крупнейших звезд кино на хинди.",
+      "image": "assets/quizipedia/screen-amitabh-bachchan.jpg",
+      "image_caption": "Амитабх Баччан",
+      "source": "https://www.britannica.com/biography/Amitabh-Bachchan",
+      "role": "Джай в «Мести и законе»",
+      "en": {
+        "title": "Amitabh Bachchan",
+        "credit": "Actor",
+        "summary": "Indian actor and one of the biggest stars of Hindi cinema.",
+        "image_caption": "Amitabh Bachchan",
+        "role": "Jai in Sholay"
+      }
+    },
+    {
+      "title": "Мишель Йео",
+      "years": "1962–",
+      "credit": "Актриса",
+      "summary": "Малайзийская актриса, получившая «Оскар» за главную роль в фильме «Всё везде и сразу».",
+      "image": "assets/quizipedia/screen-michelle-yeoh.jpg",
+      "image_caption": "Мишель Йео",
+      "source": "https://www.britannica.com/biography/Michelle-Yeoh",
+      "role": "Эвелин Ван в «Всё везде и сразу»",
+      "en": {
+        "title": "Michelle Yeoh",
+        "credit": "Actor",
+        "summary": "Malaysian actor who won an Oscar for her lead performance in Everything Everywhere All at Once.",
+        "image_caption": "Michelle Yeoh",
+        "role": "Evelyn Wang in Everything Everywhere All at Once"
+      }
+    }
+  ]
+}

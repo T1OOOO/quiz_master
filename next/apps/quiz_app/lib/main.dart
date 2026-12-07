@@ -22,6 +22,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
 import 'science_page.dart';
+import 'screen_catalog.dart';
 import 'topic_collections.dart';
 import 'learning_topic.dart';
 import 'picture_quiz.dart';
@@ -46,6 +47,7 @@ part 'discovery.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
 part 'popular_music.dart';
+part 'band_catalog.dart';
 part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';

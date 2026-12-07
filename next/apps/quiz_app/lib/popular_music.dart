@@ -5,6 +5,7 @@ typedef _PopularSong = ({
   String title,
   String artist,
   int year,
+  String genre,
   String video,
   String url,
 });
@@ -43,6 +44,7 @@ Future<List<_PopularSong>> _readPopularSongs() async {
       title: row['title'] as String,
       artist: row['artist'] as String,
       year: row['year'] as int,
+      genre: row['genre'] as String,
       video: id,
       url: url.toString(),
     ));
@@ -114,12 +116,20 @@ class _PopularMusicTheory extends StatefulWidget {
 
 class _PopularMusicTheoryState extends State<_PopularMusicTheory> {
   int? _decade;
+  String _genre = '';
 
   @override
   Widget build(BuildContext context) {
     final decades = <int, List<_PopularSong>>{};
+    final genres = widget.songs.map((song) => song.genre).toSet();
+    final filtered = <int, List<_PopularSong>>{};
     for (final song in widget.songs) {
-      (decades[song.year ~/ 10 * 10] ??= []).add(song);
+      final decade = song.year ~/ 10 * 10;
+      (decades[decade] ??= []).add(song);
+      if ((_genre.isEmpty || song.genre == _genre) &&
+          (_decade == null || _decade == decade)) {
+        (filtered[decade] ??= []).add(song);
+      }
     }
     final label = _atlasQuizLabel(
       context,
@@ -135,6 +145,47 @@ class _PopularMusicTheoryState extends State<_PopularMusicTheory> {
             children: [
               Text(_popularMusicCount(context, widget.songs.length)),
               const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  DropdownButton<String>(
+                    key: const ValueKey('hits-genre'),
+                    value: _genre,
+                    items: [
+                      DropdownMenuItem(
+                        value: '',
+                        child: Text(
+                          _atlasQuizLabel(context, 'All genres', 'Все жанры'),
+                        ),
+                      ),
+                      for (final genre in _musicGenres.keys.where(
+                        genres.contains,
+                      ))
+                        DropdownMenuItem(
+                          value: genre,
+                          child: Text(_musicGenreLabel(context, genre)),
+                        ),
+                    ],
+                    onChanged: (value) => setState(() => _genre = value ?? ''),
+                  ),
+                  TextButton.icon(
+                    icon: const Icon(Icons.groups_outlined),
+                    label: Text(
+                      _atlasQuizLabel(
+                        context,
+                        'Bands and lead singers',
+                        'Группы и солисты',
+                      ),
+                    ),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _BandCatalogPage(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -160,38 +211,46 @@ class _PopularMusicTheoryState extends State<_PopularMusicTheory> {
                     ),
                 ],
               ),
-              for (final MapEntry(key: decade, value: tracks)
-                  in decades.entries)
-                if (_decade == null || _decade == decade) ...[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16, bottom: 6),
-                    child: Text(
-                      _atlasQuizLabel(context, '${decade}s', '$decade-е'),
-                      style: Theme.of(context).textTheme.titleLarge,
+              if (filtered.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Text(
+                    _atlasQuizLabel(
+                      context,
+                      'No songs match these filters.',
+                      'Нет песен с такими фильтрами.',
                     ),
                   ),
-                  for (final song in tracks)
-                    Card(
-                      child: ListTile(
-                        title: Text(song.title),
-                        subtitle: Text('${song.artist} · ${song.year}'),
-                        onTap: () => _openPopularSong(context, song),
-                        trailing: constraints.maxWidth >= 560
-                            ? TextButton.icon(
-                                icon: const Icon(Icons.play_arrow),
-                                label: Text(label),
-                                onPressed: () =>
-                                    _openPopularSong(context, song),
-                              )
-                            : IconButton(
-                                icon: const Icon(Icons.play_arrow),
-                                tooltip: label,
-                                onPressed: () =>
-                                    _openPopularSong(context, song),
-                              ),
-                      ),
+                ),
+              for (final MapEntry(key: decade, value: tracks)
+                  in filtered.entries) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 16, bottom: 6),
+                  child: Text(
+                    _atlasQuizLabel(context, '${decade}s', '$decade-е'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                for (final song in tracks)
+                  Card(
+                    child: ListTile(
+                      title: Text(song.title),
+                      subtitle: Text('${song.artist} · ${song.year}'),
+                      onTap: () => _openPopularSong(context, song),
+                      trailing: constraints.maxWidth >= 560
+                          ? TextButton.icon(
+                              icon: const Icon(Icons.play_arrow),
+                              label: Text(label),
+                              onPressed: () => _openPopularSong(context, song),
+                            )
+                          : IconButton(
+                              icon: const Icon(Icons.play_arrow),
+                              tooltip: label,
+                              onPressed: () => _openPopularSong(context, song),
+                            ),
                     ),
-                ],
+                  ),
+              ],
             ],
           ),
         ),
@@ -205,22 +264,34 @@ StudyQuestion _popularSongQuestion(
   _PopularSong song,
   List<_PopularSong> songs,
 ) {
-  final nearest = songs.where((other) => other.artist != song.artist).toList()
+  final credits = _musicCreditKeys(song.artist).toSet();
+  final duplicateTitle = songs.any(
+    (other) => other.id != song.id && other.title == song.title,
+  );
+  final title = duplicateTitle
+      ? '«${song.title}» (${song.year})'
+      : '«${song.title}»';
+  final nearest = songs.where((other) => other.title != song.title).toList()
     ..sort(
       (a, b) =>
           (a.year - song.year).abs().compareTo((b.year - song.year).abs()),
     );
+  final options = [song.artist];
+  for (final other in nearest) {
+    final otherCredits = _musicCreditKeys(other.artist).toSet();
+    if (otherCredits.any(credits.contains)) continue;
+    credits.addAll(otherCredits);
+    options.add(other.artist);
+    if (options.length == 4) break;
+  }
   return StudyQuestion(
     id: song.id,
     text: _atlasQuizLabel(
       context,
-      'Which artist released “${song.title}”?',
-      'Кто выпустил песню «${song.title}»?',
+      'Which artist released $title?',
+      'Кто выпустил песню $title?',
     ),
-    options: [
-      song.artist,
-      ...nearest.map((other) => other.artist).toSet().take(3),
-    ],
+    options: options,
     correctAnswer: 0,
     explanation: '${song.artist} · ${song.title} · ${song.year}',
     sourceRefs: const [],

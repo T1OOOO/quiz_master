@@ -1,0 +1,2163 @@
+[
+  {
+    "id": "the-beatles",
+    "name": "The Beatles",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Ливерпульская группа, чьи основные авторы и вокалисты делили ведущие партии; состав менялся до мировой известности.",
+    "summary_en": "Liverpool group whose principal writers and singers shared lead parts; its lineup changed before global fame.",
+    "members": [
+      {
+        "name": "John Lennon",
+        "role_ru": "вокал, ритм-гитара",
+        "role_en": "vocals, rhythm guitar",
+        "period": "1960–1970"
+      },
+      {
+        "name": "Paul McCartney",
+        "role_ru": "вокал, бас-гитара",
+        "role_en": "vocals, bass guitar",
+        "period": "1960–1970"
+      },
+      {
+        "name": "George Harrison",
+        "role_ru": "вокал, соло-гитара",
+        "role_en": "vocals, lead guitar",
+        "period": "1960–1970"
+      },
+      {
+        "name": "Ringo Starr",
+        "role_ru": "ударные, вокал",
+        "role_en": "drums, vocals",
+        "period": "1962–1970"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1960,
+        "text_ru": "Пит Бест стал ранним барабанщиком группы.",
+        "text_en": "Pete Best became the group's early drummer."
+      },
+      {
+        "year": 1962,
+        "text_ru": "Беста заменил Ринго Старр; этот квартет стал классическим составом.",
+        "text_en": "Ringo Starr replaced Best; this quartet became the classic lineup."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Beatles — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/beatles"
+      },
+      {
+        "title": "The Beatles — Britannica",
+        "url": "https://www.britannica.com/topic/the-Beatles"
+      }
+    ]
+  },
+  {
+    "id": "the-rolling-stones",
+    "name": "The Rolling Stones",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Британская рок-группа с Миком Джаггером как основным вокалистом и Китом Ричардсом как ключевым гитаристом/автором.",
+    "summary_en": "British rock group with Mick Jagger as principal singer and Keith Richards as a key guitarist and writer.",
+    "members": [
+      {
+        "name": "Mick Jagger",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1962–present"
+      },
+      {
+        "name": "Keith Richards",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1962–present"
+      },
+      {
+        "name": "Charlie Watts",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1963–2021"
+      },
+      {
+        "name": "Ronnie Wood",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1975–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1969,
+        "text_ru": "Брайан Джонс покинул группу и вскоре умер; его сменил Мик Тейлор.",
+        "text_en": "Brian Jones left and soon died; Mick Taylor succeeded him."
+      },
+      {
+        "year": 1975,
+        "text_ru": "Ронни Вуд сменил Мика Тейлора.",
+        "text_en": "Ronnie Wood replaced Mick Taylor."
+      },
+      {
+        "year": 2021,
+        "text_ru": "После смерти Чарли Уоттса за ударными на концертах играл Стив Джордан.",
+        "text_en": "After Charlie Watts's death, Steve Jordan played drums in concert."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Rolling Stones — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/rolling-stones"
+      },
+      {
+        "title": "The Rolling Stones — Britannica",
+        "url": "https://www.britannica.com/topic/the-Rolling-Stones"
+      }
+    ]
+  },
+  {
+    "id": "queen",
+    "name": "Queen",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Британская группа, где Фредди Меркьюри был ведущим вокалистом, а Брайан Мэй — гитаристом и автором; классический квартет сохранялся до смерти Меркьюри.",
+    "summary_en": "British band with Freddie Mercury as lead singer and Brian May as guitarist and writer; the classic quartet remained until Mercury's death.",
+    "members": [
+      {
+        "name": "Freddie Mercury",
+        "role_ru": "ведущий вокал, фортепиано",
+        "role_en": "lead vocals, piano",
+        "period": "1970–1991"
+      },
+      {
+        "name": "Brian May",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1970–present"
+      },
+      {
+        "name": "Roger Taylor",
+        "role_ru": "ударные, вокал",
+        "role_en": "drums, vocals",
+        "period": "1970–present"
+      },
+      {
+        "name": "John Deacon",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1971–1997"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1971,
+        "text_ru": "Джон Дикон стал басистом, завершив классический состав.",
+        "text_en": "John Deacon joined on bass, completing the classic lineup."
+      },
+      {
+        "year": 1991,
+        "text_ru": "После смерти Фредди Меркьюри группа перестала записываться в прежнем составе.",
+        "text_en": "After Freddie Mercury's death, the group could no longer record in its former lineup."
+      },
+      {
+        "year": 1997,
+        "text_ru": "Джон Дикон ушёл из публичной музыкальной деятельности.",
+        "text_en": "John Deacon withdrew from public music activity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Queen — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/queen"
+      },
+      {
+        "title": "Queen — Britannica",
+        "url": "https://www.britannica.com/topic/Queen-British-rock-group"
+      }
+    ]
+  },
+  {
+    "id": "abba",
+    "name": "ABBA",
+    "genres": [
+      "pop"
+    ],
+    "summary_ru": "Шведский поп-квартет с Агнетой Фельтског и Анни-Фрид Лингстад как основными вокалистками.",
+    "summary_en": "Swedish pop quartet with Agnetha Fältskog and Anni-Frid Lyngstad as principal singers.",
+    "members": [
+      {
+        "name": "Agnetha Fältskog",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1972–1982; 2016–present"
+      },
+      {
+        "name": "Anni-Frid Lyngstad",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1972–1982; 2016–present"
+      },
+      {
+        "name": "Benny Andersson",
+        "role_ru": "клавишные, вокал",
+        "role_en": "keyboards, vocals",
+        "period": "1972–1982; 2016–present"
+      },
+      {
+        "name": "Björn Ulvaeus",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1972–1982; 2016–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1982,
+        "text_ru": "После последних сессий группа фактически прекратила деятельность.",
+        "text_en": "After its final sessions, the group effectively ceased activity."
+      },
+      {
+        "year": 2016,
+        "text_ru": "Участники объявили о новом совместном проекте; позже вышел альбом Voyage.",
+        "text_en": "Members announced a new joint project; the Voyage album later followed."
+      }
+    ],
+    "sources": [
+      {
+        "title": "ABBA — official site",
+        "url": "https://www.abbasite.com/"
+      },
+      {
+        "title": "ABBA — Britannica",
+        "url": "https://www.britannica.com/topic/ABBA"
+      }
+    ]
+  },
+  {
+    "id": "fleetwood-mac",
+    "name": "Fleetwood Mac",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Группа прошла путь от британского блюз-рока к поп-року; в эпоху Rumours вокальные партии делили Стиви Никс, Кристин Макви и Линдси Бакингем.",
+    "summary_en": "The group evolved from British blues rock to pop rock; in the Rumours era Stevie Nicks, Christine McVie and Lindsey Buckingham shared vocal parts.",
+    "members": [
+      {
+        "name": "Mick Fleetwood",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1967–present"
+      },
+      {
+        "name": "John McVie",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1967–present"
+      },
+      {
+        "name": "Christine McVie",
+        "role_ru": "клавишные, вокал",
+        "role_en": "keyboards, vocals",
+        "period": "1970–1998; 2014–2022"
+      },
+      {
+        "name": "Stevie Nicks",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1975–present"
+      },
+      {
+        "name": "Lindsey Buckingham",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1975–1987; 1997–2018"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1970,
+        "text_ru": "Кристин Макви присоединилась как участница.",
+        "text_en": "Christine McVie joined as a member."
+      },
+      {
+        "year": 1975,
+        "text_ru": "Стиви Никс и Линдси Бакингем вошли в состав.",
+        "text_en": "Stevie Nicks and Lindsey Buckingham joined."
+      },
+      {
+        "year": 2018,
+        "text_ru": "Линдси Бакингема заменили Майк Кэмпбелл и Нил Финн на гастролях.",
+        "text_en": "Lindsey Buckingham was replaced for touring by Mike Campbell and Neil Finn."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fleetwood Mac — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/fleetwood-mac"
+      },
+      {
+        "title": "Fleetwood Mac — Britannica",
+        "url": "https://www.britannica.com/topic/Fleetwood-Mac"
+      }
+    ]
+  },
+  {
+    "id": "pink-floyd",
+    "name": "Pink Floyd",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Британская прогрессив-рок-группа: Сид Барретт был ранним фронтменом, а Дэвид Гилмор позднее стал одним из ключевых вокалистов и гитаристов.",
+    "summary_en": "British progressive-rock band: Syd Barrett was an early frontman, while David Gilmour later became a key singer and guitarist.",
+    "members": [
+      {
+        "name": "Syd Barrett",
+        "role_ru": "вокал, гитара",
+        "role_en": "vocals, guitar",
+        "period": "1965–1968"
+      },
+      {
+        "name": "Roger Waters",
+        "role_ru": "бас-гитара, вокал",
+        "role_en": "bass guitar, vocals",
+        "period": "1965–1985"
+      },
+      {
+        "name": "David Gilmour",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1967–1994; 2012–2014"
+      },
+      {
+        "name": "Nick Mason",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1965–1994; 2012–2014"
+      },
+      {
+        "name": "Richard Wright",
+        "role_ru": "клавишные, вокал",
+        "role_en": "keyboards, vocals",
+        "period": "1965–1979; 1987–1994; 2012–2014"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1968,
+        "text_ru": "Из-за состояния Барретта он ушёл; Гилмор стал полноправным участником.",
+        "text_en": "Barrett left amid health difficulties; Gilmour became a full member."
+      },
+      {
+        "year": 1985,
+        "text_ru": "Роджер Уотерс покинул группу.",
+        "text_en": "Roger Waters left the band."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Pink Floyd — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/pink-floyd"
+      },
+      {
+        "title": "Pink Floyd — Britannica",
+        "url": "https://www.britannica.com/topic/Pink-Floyd"
+      }
+    ]
+  },
+  {
+    "id": "van-halen",
+    "name": "Van Halen",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Американская рок-группа, где смена ведущих вокалистов стала центральной частью её истории.",
+    "summary_en": "American rock band whose lead-singer changes became a central part of its history.",
+    "members": [
+      {
+        "name": "Eddie Van Halen",
+        "role_ru": "гитара, клавишные",
+        "role_en": "guitar, keyboards",
+        "period": "1972–2020"
+      },
+      {
+        "name": "Alex Van Halen",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1972–2020"
+      },
+      {
+        "name": "David Lee Roth",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1974–1985; 2007–2020"
+      },
+      {
+        "name": "Sammy Hagar",
+        "role_ru": "ведущий вокал, гитара",
+        "role_en": "lead vocals, guitar",
+        "period": "1985–1996; 2003–2005"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1985,
+        "text_ru": "Дэвид Ли Рот ушёл, и ведущим вокалистом стал Сэмми Хейгар.",
+        "text_en": "David Lee Roth left and Sammy Hagar became lead singer."
+      },
+      {
+        "year": 1996,
+        "text_ru": "Хейгар ушёл; кратко выступал Гэри Чероне.",
+        "text_en": "Hagar left; Gary Cherone served briefly as singer."
+      },
+      {
+        "year": 2007,
+        "text_ru": "Рот вернулся для воссоединения и концертов.",
+        "text_en": "Roth returned for the reunion and touring."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Van Halen — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/van-halen"
+      },
+      {
+        "title": "Van Halen — Britannica",
+        "url": "https://www.britannica.com/topic/Van-Halen"
+      }
+    ]
+  },
+  {
+    "id": "nirvana",
+    "name": "Nirvana",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Группа из Сиэтла, где Курт Кобейн был ведущим вокалистом, гитаристом и главным автором; барабанщик менялся до прихода Дэйва Грола.",
+    "summary_en": "Seattle band in which Kurt Cobain was lead singer, guitarist and principal writer; drummers changed before Dave Grohl joined.",
+    "members": [
+      {
+        "name": "Kurt Cobain",
+        "role_ru": "вокал, гитара",
+        "role_en": "vocals, guitar",
+        "period": "1987–1994"
+      },
+      {
+        "name": "Krist Novoselic",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1987–1994"
+      },
+      {
+        "name": "Dave Grohl",
+        "role_ru": "ударные, вокал",
+        "role_en": "drums, vocals",
+        "period": "1990–1994"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1990,
+        "text_ru": "Дэйв Грол сменил Чеда Ченнинга на ударных.",
+        "text_en": "Dave Grohl replaced Chad Channing on drums."
+      },
+      {
+        "year": 1994,
+        "text_ru": "После смерти Кобейна группа прекратила деятельность.",
+        "text_en": "After Cobain's death, the band ended."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nirvana — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/nirvana"
+      },
+      {
+        "title": "Nirvana — Britannica",
+        "url": "https://www.britannica.com/topic/Nirvana-American-rock-group"
+      }
+    ]
+  },
+  {
+    "id": "journey",
+    "name": "Journey",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Американская рок-группа, известная эпохой вокалиста Стива Перри; позднее роль ведущего вокалиста переходила к другим певцам.",
+    "summary_en": "American rock band known for the Steve Perry era; the lead-singer role later passed to other singers.",
+    "members": [
+      {
+        "name": "Neal Schon",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1973–present"
+      },
+      {
+        "name": "Steve Perry",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1977–1987; 1995–1998"
+      },
+      {
+        "name": "Jonathan Cain",
+        "role_ru": "клавишные, вокал",
+        "role_en": "keyboards, vocals",
+        "period": "1980–present"
+      },
+      {
+        "name": "Arnel Pineda",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "2007–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1977,
+        "text_ru": "Стив Перри присоединился как ведущий вокалист.",
+        "text_en": "Steve Perry joined as lead singer."
+      },
+      {
+        "year": 1998,
+        "text_ru": "Перри не продолжил с группой после воссоединения; вокал менялся в последующие годы.",
+        "text_en": "Perry did not continue after the reunion; vocals changed in the following years."
+      },
+      {
+        "year": 2007,
+        "text_ru": "Арнел Пинеда стал ведущим вокалистом.",
+        "text_en": "Arnel Pineda became lead singer."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Journey — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/journey"
+      },
+      {
+        "title": "Journey — Britannica",
+        "url": "https://www.britannica.com/topic/Journey-American-rock-group"
+      }
+    ]
+  },
+  {
+    "id": "deep-purple",
+    "name": "Deep Purple",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Британская хард-рок-группа с несколькими классическими составами; ведущий вокал и гитарист менялись неоднократно.",
+    "summary_en": "British hard-rock band with several classic lineups; lead singer and guitarist changed repeatedly.",
+    "members": [
+      {
+        "name": "Ian Paice",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1968–present"
+      },
+      {
+        "name": "Ritchie Blackmore",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1968–1975; 1984–1993"
+      },
+      {
+        "name": "Ian Gillan",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1969–1973; 1984–1989; 1992–present"
+      },
+      {
+        "name": "David Coverdale",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1973–1976"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1969,
+        "text_ru": "Ян Гиллан и Роджер Гловер вошли в состав Mark II.",
+        "text_en": "Ian Gillan and Roger Glover joined the Mark II lineup."
+      },
+      {
+        "year": 1973,
+        "text_ru": "Гиллана сменил Дэвид Ковердейл.",
+        "text_en": "David Coverdale replaced Gillan."
+      },
+      {
+        "year": 1993,
+        "text_ru": "Ричи Блэкмор ушёл; гитаристом стал Стив Морс.",
+        "text_en": "Ritchie Blackmore left; Steve Morse became guitarist."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Deep Purple — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/deep-purple"
+      },
+      {
+        "title": "Deep Purple — Britannica",
+        "url": "https://www.britannica.com/topic/Deep-Purple"
+      }
+    ]
+  },
+  {
+    "id": "genesis",
+    "name": "Genesis",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Британская группа, где Питер Гэбриел был ранним ведущим вокалистом, а после его ухода эту роль взял на себя барабанщик Фил Коллинз.",
+    "summary_en": "British group in which Peter Gabriel was the early lead singer; after his departure drummer Phil Collins assumed that role.",
+    "members": [
+      {
+        "name": "Peter Gabriel",
+        "role_ru": "ведущий вокал, флейта",
+        "role_en": "lead vocals, flute",
+        "period": "1967–1975"
+      },
+      {
+        "name": "Phil Collins",
+        "role_ru": "ударные, ведущий вокал",
+        "role_en": "drums, lead vocals",
+        "period": "1970–1996; 2006–2007; 2020–2022"
+      },
+      {
+        "name": "Tony Banks",
+        "role_ru": "клавишные",
+        "role_en": "keyboards",
+        "period": "1967–2022"
+      },
+      {
+        "name": "Mike Rutherford",
+        "role_ru": "гитара, бас-гитара",
+        "role_en": "guitar, bass guitar",
+        "period": "1967–2022"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1975,
+        "text_ru": "Питер Гэбриел ушёл из группы.",
+        "text_en": "Peter Gabriel left the band."
+      },
+      {
+        "year": 1976,
+        "text_ru": "Фил Коллинз стал ведущим вокалистом на студийных записях.",
+        "text_en": "Phil Collins became the lead singer on studio recordings."
+      },
+      {
+        "year": 1996,
+        "text_ru": "Коллинз ушёл; вокальные партии в следующую эпоху исполнял Рэй Уилсон.",
+        "text_en": "Collins left; Ray Wilson handled lead vocals in the next era."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Genesis — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/genesis"
+      },
+      {
+        "title": "Genesis — Britannica",
+        "url": "https://www.britannica.com/topic/Genesis-British-rock-group"
+      }
+    ]
+  },
+  {
+    "id": "black-sabbath",
+    "name": "Black Sabbath",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Английская хэви-метал-группа, в классическом составе которой Оззи Осборн был ведущим вокалистом; после него в группе пели другие вокалисты.",
+    "summary_en": "English heavy-metal band whose classic lineup featured Ozzy Osbourne on lead vocals; other singers followed him.",
+    "members": [
+      {
+        "name": "Ozzy Osbourne",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1968–1979; 1997–2006; 2011–2017"
+      },
+      {
+        "name": "Tony Iommi",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1968–2017"
+      },
+      {
+        "name": "Geezer Butler",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1968–1984; 1990–1994; 1997–2017"
+      },
+      {
+        "name": "Bill Ward",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1968–1980; 1982–1985; 1994; 1997–2006"
+      },
+      {
+        "name": "Ronnie James Dio",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1979–1982; 1991–1992"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1979,
+        "text_ru": "Оззи Осборна сменил Ронни Джеймс Дио.",
+        "text_en": "Ronnie James Dio replaced Ozzy Osbourne."
+      },
+      {
+        "year": 1983,
+        "text_ru": "Иэн Гиллан стал вокалистом после эпохи Дио.",
+        "text_en": "Ian Gillan became singer after the Dio era."
+      },
+      {
+        "year": 1997,
+        "text_ru": "Осборн и Батлер вернулись для реюниона классического состава.",
+        "text_en": "Osbourne and Butler returned for a classic-lineup reunion."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Black Sabbath — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/black-sabbath"
+      },
+      {
+        "title": "Black Sabbath — Britannica",
+        "url": "https://www.britannica.com/topic/Black-Sabbath"
+      }
+    ]
+  },
+  {
+    "id": "ac-dc",
+    "name": "AC/DC",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Австралийская рок-группа, где Бон Скотт был ранним ведущим вокалистом, а Брайан Джонсон сменил его после смерти Скотта.",
+    "summary_en": "Australian rock band in which Bon Scott was the early lead singer and Brian Johnson replaced him after Scott's death.",
+    "members": [
+      {
+        "name": "Angus Young",
+        "role_ru": "соло-гитара",
+        "role_en": "lead guitar",
+        "period": "1973–present"
+      },
+      {
+        "name": "Malcolm Young",
+        "role_ru": "ритм-гитара",
+        "role_en": "rhythm guitar",
+        "period": "1973–2014"
+      },
+      {
+        "name": "Bon Scott",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1974–1980"
+      },
+      {
+        "name": "Brian Johnson",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1980–2016; 2018–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1974,
+        "text_ru": "Бон Скотт сменил Дэйва Эванса как ведущий вокалист.",
+        "text_en": "Bon Scott replaced Dave Evans as lead singer."
+      },
+      {
+        "year": 1980,
+        "text_ru": "После смерти Скотта ведущим вокалистом стал Брайан Джонсон.",
+        "text_en": "After Scott's death, Brian Johnson became lead singer."
+      },
+      {
+        "year": 2014,
+        "text_ru": "Малкольм Янг прекратил выступления по состоянию здоровья; его заменил Стиви Янг.",
+        "text_en": "Malcolm Young stopped performing for health reasons; Stevie Young replaced him."
+      }
+    ],
+    "sources": [
+      {
+        "title": "AC/DC — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/acdc"
+      },
+      {
+        "title": "AC/DC — Britannica",
+        "url": "https://www.britannica.com/topic/AC-DC"
+      }
+    ]
+  },
+  {
+    "id": "blondie",
+    "name": "Blondie",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Нью-йоркская группа, где Дебби Харри — ведущая вокалистка; состав менялся до воссоединения и после него.",
+    "summary_en": "New York band with Debbie Harry as lead singer; its lineup changed before and after reunion.",
+    "members": [
+      {
+        "name": "Debbie Harry",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1974–1982; 1997–present"
+      },
+      {
+        "name": "Chris Stein",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1974–1982; 1997–present"
+      },
+      {
+        "name": "Clem Burke",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1975–1982; 1997–2025"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1975,
+        "text_ru": "Клем Бёрк сменил ранних барабанщиков.",
+        "text_en": "Clem Burke replaced the early drummers."
+      },
+      {
+        "year": 1982,
+        "text_ru": "Группа распалась.",
+        "text_en": "The band split up."
+      },
+      {
+        "year": 1997,
+        "text_ru": "Блонди воссоединились с Харри, Стейном и Бёрком.",
+        "text_en": "Blondie reunited with Harry, Stein and Burke."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Blondie — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/blondie"
+      },
+      {
+        "title": "Blondie — Britannica",
+        "url": "https://www.britannica.com/topic/Blondie"
+      }
+    ]
+  },
+  {
+    "id": "destinys-child",
+    "name": "Destiny's Child",
+    "genres": [
+      "pop",
+      "soul"
+    ],
+    "summary_ru": "Американская вокальная группа, чья наиболее известная финальная тройка состояла из Бейонсе Ноулз, Келли Роуленд и Мишель Уильямс.",
+    "summary_en": "American vocal group whose best-known final trio was Beyoncé Knowles, Kelly Rowland and Michelle Williams.",
+    "members": [
+      {
+        "name": "Beyoncé Knowles",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1990–2006"
+      },
+      {
+        "name": "Kelly Rowland",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1990–2006"
+      },
+      {
+        "name": "Michelle Williams",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2000–2006"
+      },
+      {
+        "name": "LaTavia Roberson",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1990–2000"
+      },
+      {
+        "name": "LeToya Luckett",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1990–2000"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2000,
+        "text_ru": "LaTavia Roberson и LeToya Luckett ушли; в группе появились Мишель Уильямс и Фарра Франклин.",
+        "text_en": "LaTavia Roberson and LeToya Luckett left; Michelle Williams and Farrah Franklin joined."
+      },
+      {
+        "year": 2000,
+        "text_ru": "Фарра Франклин вскоре ушла, и закрепился состав из трёх участниц.",
+        "text_en": "Farrah Franklin left soon after, establishing the trio."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Destiny's Child — Britannica",
+        "url": "https://www.britannica.com/topic/Destinys-Child"
+      },
+      {
+        "title": "Destiny's Child — official artist page",
+        "url": "https://www.destinyschild.com/"
+      }
+    ]
+  },
+  {
+    "id": "spice-girls",
+    "name": "Spice Girls",
+    "genres": [
+      "pop"
+    ],
+    "summary_ru": "Британская поп-группа из пяти участниц с распределёнными вокальными партиями; в 1998 году Джери Холлиуэлл ушла из состава.",
+    "summary_en": "British pop group of five members with shared vocal parts; Geri Halliwell left the lineup in 1998.",
+    "members": [
+      {
+        "name": "Melanie Brown",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1994–2000; 2007–2008; 2012; 2018–2019"
+      },
+      {
+        "name": "Melanie Chisholm",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1994–2000; 2007–2008; 2012; 2018–2019"
+      },
+      {
+        "name": "Emma Bunton",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1994–2000; 2007–2008; 2012; 2018–2019"
+      },
+      {
+        "name": "Geri Halliwell",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1994–1998; 2007–2008; 2012; 2018–2019"
+      },
+      {
+        "name": "Victoria Beckham",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1994–2000; 2007–2008; 2012"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1998,
+        "text_ru": "Джери Холлиуэлл покинула группу во время мирового тура.",
+        "text_en": "Geri Halliwell left the group during its world tour."
+      },
+      {
+        "year": 2007,
+        "text_ru": "Все пять участниц воссоединились для тура.",
+        "text_en": "All five members reunited for a tour."
+      },
+      {
+        "year": 2018,
+        "text_ru": "Четыре участницы гастролировали без Виктории Бекхэм.",
+        "text_en": "Four members toured without Victoria Beckham."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Spice Girls — Britannica",
+        "url": "https://www.britannica.com/topic/Spice-Girls"
+      },
+      {
+        "title": "Spice Girls — official site",
+        "url": "https://thespicegirls.com/"
+      }
+    ]
+  },
+  {
+    "id": "fifth-harmony",
+    "name": "Fifth Harmony",
+    "genres": [
+      "pop"
+    ],
+    "summary_ru": "Американская вокальная группа, сформированная на The X Factor; Камилла Кабельо ушла до последнего периода работы квартета.",
+    "summary_en": "American vocal group formed on The X Factor; Camila Cabello left before the quartet's final period.",
+    "members": [
+      {
+        "name": "Ally Brooke",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2012–2018"
+      },
+      {
+        "name": "Normani",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2012–2018"
+      },
+      {
+        "name": "Dinah Jane",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2012–2018"
+      },
+      {
+        "name": "Lauren Jauregui",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2012–2018"
+      },
+      {
+        "name": "Camila Cabello",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2012–2016"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2016,
+        "text_ru": "Камила Кабельо ушла; оставшиеся участницы продолжили как квартет.",
+        "text_en": "Camila Cabello left; the remaining members continued as a quartet."
+      },
+      {
+        "year": 2018,
+        "text_ru": "Группа объявила бессрочный перерыв.",
+        "text_en": "The group announced an indefinite hiatus."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fifth Harmony — official site",
+        "url": "https://www.fifthharmony.com/"
+      },
+      {
+        "title": "Fifth Harmony — Britannica",
+        "url": "https://www.britannica.com/topic/Fifth-Harmony"
+      }
+    ]
+  },
+  {
+    "id": "linkin-park",
+    "name": "Linkin Park",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Американская рок-группа, в которой Честер Беннингтон и Майк Шинода делили вокальные функции; в 2024 году Эмили Армстронг стала новой вокалисткой.",
+    "summary_en": "American rock band in which Chester Bennington and Mike Shinoda shared vocal duties; Emily Armstrong became a new singer in 2024.",
+    "members": [
+      {
+        "name": "Mike Shinoda",
+        "role_ru": "вокал, рэп, клавишные",
+        "role_en": "vocals, rap, keyboards",
+        "period": "1996–present"
+      },
+      {
+        "name": "Brad Delson",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1996–present"
+      },
+      {
+        "name": "Dave Farrell",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar"
+      },
+      {
+        "name": "Joe Hahn",
+        "role_ru": "диджей, семплы",
+        "role_en": "DJ, samples"
+      },
+      {
+        "name": "Rob Bourdon",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1996–2017"
+      },
+      {
+        "name": "Chester Bennington",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1999–2017"
+      },
+      {
+        "name": "Emily Armstrong",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "2024–present"
+      },
+      {
+        "name": "Colin Brittain",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "2024–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2017,
+        "text_ru": "После смерти Честера Беннингтона группа взяла паузу.",
+        "text_en": "After Chester Bennington's death, the group paused."
+      },
+      {
+        "year": 2024,
+        "text_ru": "Эмили Армстронг стала вокалисткой, Колин Бриттен — барабанщиком. Роб Бурдон не участвовал в возвращении.",
+        "text_en": "Emily Armstrong joined on vocals and Colin Brittain on drums. Rob Bourdon did not take part in the return."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Linkin Park — official biography",
+        "url": "https://linkinpark.com/about"
+      },
+      {
+        "title": "Associated Press — From Zero",
+        "url": "https://apnews.com/article/61e0de30548b90932fe1d4102a07641d"
+      }
+    ]
+  },
+  {
+    "id": "oasis",
+    "name": "Oasis",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Британская рок-группа с Лиамом Галлахером как ведущим вокалистом и Ноэлом Галлахером как гитаристом, автором и вокалистом отдельных песен.",
+    "summary_en": "British rock band with Liam Gallagher as lead singer and Noel Gallagher as guitarist, principal writer and occasional lead singer.",
+    "members": [
+      {
+        "name": "Liam Gallagher",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1991–2009; 2024–present"
+      },
+      {
+        "name": "Noel Gallagher",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1991–2009; 2024–present"
+      },
+      {
+        "name": "Paul Arthurs",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1991–1999; 2024–present"
+      },
+      {
+        "name": "Paul McGuigan",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1991–1999"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1999,
+        "text_ru": "Пол Артурс и Пол Макгиган ушли во время работы над Standing on the Shoulder of Giants.",
+        "text_en": "Paul Arthurs and Paul McGuigan left during work on Standing on the Shoulder of Giants."
+      },
+      {
+        "year": 2009,
+        "text_ru": "Ноэл Галлахер ушёл, после чего Oasis прекратили деятельность.",
+        "text_en": "Noel Gallagher left, after which Oasis ceased activity."
+      },
+      {
+        "year": 2024,
+        "text_ru": "Братья Галлахеры объявили о возвращении для концертов 2025 года.",
+        "text_en": "The Gallagher brothers announced a return for 2025 concerts."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Oasis — official site",
+        "url": "https://oasisinet.com/"
+      },
+      {
+        "title": "Oasis — Britannica",
+        "url": "https://www.britannica.com/topic/Oasis-British-rock-group"
+      }
+    ]
+  },
+  {
+    "id": "no-doubt",
+    "name": "No Doubt",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Американская группа, где Гвен Стефани стала ведущей вокалисткой после смерти раннего вокалиста Джона Спенса.",
+    "summary_en": "American band in which Gwen Stefani became lead singer after the death of early singer John Spence.",
+    "members": [
+      {
+        "name": "Gwen Stefani",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1986–present"
+      },
+      {
+        "name": "Tom Dumont",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1988–present"
+      },
+      {
+        "name": "Tony Kanal",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1987–present"
+      },
+      {
+        "name": "Adrian Young",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1989–present"
+      },
+      {
+        "name": "John Spence",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1986–1987"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1987,
+        "text_ru": "После смерти Джона Спенса ведущий вокал перешёл к Гвен Стефани.",
+        "text_en": "After John Spence's death, Gwen Stefani assumed lead vocals."
+      },
+      {
+        "year": 1989,
+        "text_ru": "Адриан Янг стал барабанщиком.",
+        "text_en": "Adrian Young became the drummer."
+      }
+    ],
+    "sources": [
+      {
+        "title": "No Doubt — official site",
+        "url": "https://www.nodoubt.com/"
+      },
+      {
+        "title": "No Doubt — Britannica",
+        "url": "https://www.britannica.com/topic/No-Doubt"
+      }
+    ]
+  },
+  {
+    "id": "metallica",
+    "name": "Metallica",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Американская метал-группа с Джеймсом Хэтфилдом как ведущим вокалистом и ритм-гитаристом; басист и барабанщик менялись в ранние годы.",
+    "summary_en": "American metal band with James Hetfield as lead singer and rhythm guitarist; its bassist and drummer changed in the early years.",
+    "members": [
+      {
+        "name": "James Hetfield",
+        "role_ru": "ведущий вокал, ритм-гитара",
+        "role_en": "lead vocals, rhythm guitar",
+        "period": "1981–present"
+      },
+      {
+        "name": "Lars Ulrich",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1981–present"
+      },
+      {
+        "name": "Kirk Hammett",
+        "role_ru": "соло-гитара",
+        "role_en": "lead guitar",
+        "period": "1983–present"
+      },
+      {
+        "name": "Robert Trujillo",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "2003–present"
+      },
+      {
+        "name": "Cliff Burton",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1982–1986"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1983,
+        "text_ru": "Кирк Хэмметт сменил Дэйва Мастейна на соло-гитаре.",
+        "text_en": "Kirk Hammett replaced Dave Mustaine on lead guitar."
+      },
+      {
+        "year": 1986,
+        "text_ru": "После смерти Клиффа Бёртона басистом стал Джейсон Ньюстед.",
+        "text_en": "After Cliff Burton's death, Jason Newsted became bassist."
+      },
+      {
+        "year": 2003,
+        "text_ru": "Роберт Трухильо сменил Ньюстеда.",
+        "text_en": "Robert Trujillo replaced Newsted."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Metallica — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/metallica"
+      },
+      {
+        "title": "Metallica — Britannica",
+        "url": "https://www.britannica.com/topic/Metallica"
+      }
+    ]
+  },
+  {
+    "id": "green-day",
+    "name": "Green Day",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Американское трио, в котором Билли Джо Армстронг — ведущий вокалист и гитарист; Тре Кул сменил раннего барабанщика до прорыва группы.",
+    "summary_en": "American trio in which Billie Joe Armstrong is lead singer and guitarist; Tré Cool replaced the early drummer before the band's breakthrough.",
+    "members": [
+      {
+        "name": "Billie Joe Armstrong",
+        "role_ru": "ведущий вокал, гитара",
+        "role_en": "lead vocals, guitar",
+        "period": "1987–present"
+      },
+      {
+        "name": "Mike Dirnt",
+        "role_ru": "бас-гитара, вокал",
+        "role_en": "bass guitar, vocals",
+        "period": "1987–present"
+      },
+      {
+        "name": "Tré Cool",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1990–present"
+      },
+      {
+        "name": "John Kiffmeyer",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1987–1990"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1990,
+        "text_ru": "Тре Кул сменил Джона Киффмейера на ударных.",
+        "text_en": "Tré Cool replaced John Kiffmeyer on drums."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Green Day — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/green-day"
+      },
+      {
+        "title": "Green Day — Britannica",
+        "url": "https://www.britannica.com/topic/Green-Day"
+      }
+    ]
+  },
+  {
+    "id": "bts",
+    "name": "BTS",
+    "genres": [
+      "pop",
+      "hiphop"
+    ],
+    "summary_ru": "Южнокорейская группа из семи участников; вокальные и рэп-партии распределены между несколькими участниками.",
+    "summary_en": "South Korean group of seven members; vocal and rap parts are distributed among several members.",
+    "members": [
+      {
+        "name": "RM",
+        "role_ru": "рэп, лидер",
+        "role_en": "rap, leader",
+        "period": "2013–present"
+      },
+      {
+        "name": "Jin",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2013–present"
+      },
+      {
+        "name": "SUGA",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "2013–present"
+      },
+      {
+        "name": "j-hope",
+        "role_ru": "рэп, танец",
+        "role_en": "rap, dance",
+        "period": "2013–present"
+      },
+      {
+        "name": "Jimin",
+        "role_ru": "вокал, танец",
+        "role_en": "vocals, dance",
+        "period": "2013–present"
+      },
+      {
+        "name": "V",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2013–present"
+      },
+      {
+        "name": "Jung Kook",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2013–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2022,
+        "text_ru": "Участники сосредоточились на сольной деятельности, сохраняя группу.",
+        "text_en": "Members focused on solo activities while retaining the group."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BTS — official profile",
+        "url": "https://ibighit.com/bts/eng/profile/"
+      },
+      {
+        "title": "BTS — GRAMMY.com",
+        "url": "https://grammy.com/artists/bts/287739"
+      }
+    ]
+  },
+  {
+    "id": "blackpink",
+    "name": "BLACKPINK",
+    "genres": [
+      "pop"
+    ],
+    "summary_ru": "Южнокорейский квартет, в котором вокальные и рэп-партии распределяются между Джису, Дженни, Розэ и Лисой.",
+    "summary_en": "South Korean quartet whose vocal and rap parts are distributed among Jisoo, Jennie, Rosé and Lisa.",
+    "members": [
+      {
+        "name": "JISOO",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2016–present"
+      },
+      {
+        "name": "JENNIE",
+        "role_ru": "вокал, рэп",
+        "role_en": "vocals, rap",
+        "period": "2016–present"
+      },
+      {
+        "name": "ROSÉ",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "2016–present"
+      },
+      {
+        "name": "LISA",
+        "role_ru": "рэп, вокал, танец",
+        "role_en": "rap, vocals, dance",
+        "period": "2016–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2023,
+        "text_ru": "Участницы продлили контракт на групповую деятельность с YG Entertainment.",
+        "text_en": "The members renewed their group-activity contract with YG Entertainment."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BLACKPINK — official site",
+        "url": "https://www.blackpinkmusic.com/"
+      },
+      {
+        "title": "BLACKPINK — GRAMMY.com",
+        "url": "https://grammy.com/artists/blackpink/287692"
+      }
+    ]
+  },
+  {
+    "id": "paramore",
+    "name": "Paramore",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Американская группа с Хейли Уильямс как ведущей вокалисткой; братья Фарро и басисты покидали состав в разные периоды.",
+    "summary_en": "American band with Hayley Williams as lead singer; the Farro brothers and bass players left at different times.",
+    "members": [
+      {
+        "name": "Hayley Williams",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "2004–present"
+      },
+      {
+        "name": "Taylor York",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "2007–present"
+      },
+      {
+        "name": "Zac Farro",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "2004–2010; 2016–present"
+      },
+      {
+        "name": "Josh Farro",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "2004–2010"
+      },
+      {
+        "name": "Jeremy Davis",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "2004–2005; 2005–2015"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2010,
+        "text_ru": "Джош и Зак Фарро ушли из группы.",
+        "text_en": "Josh and Zac Farro left the band."
+      },
+      {
+        "year": 2015,
+        "text_ru": "Джереми Дэвис ушёл.",
+        "text_en": "Jeremy Davis left."
+      },
+      {
+        "year": 2016,
+        "text_ru": "Зак Фарро вернулся на ударные.",
+        "text_en": "Zac Farro returned on drums."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Paramore — official site",
+        "url": "https://paramore.net/"
+      },
+      {
+        "title": "Paramore — GRAMMY.com",
+        "url": "https://grammy.com/artists/paramore/5125"
+      }
+    ]
+  },
+  {
+    "id": "the-supremes",
+    "name": "The Supremes",
+    "genres": [
+      "soul",
+      "pop"
+    ],
+    "summary_ru": "Motown-трио, в котором Дайана Росс стала ведущей вокалисткой; позже на её месте выступала Джин Террелл.",
+    "summary_en": "Motown trio in which Diana Ross became lead singer; Jean Terrell later sang in her place.",
+    "members": [
+      {
+        "name": "Diana Ross",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1959–1970"
+      },
+      {
+        "name": "Mary Wilson",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1959–1977"
+      },
+      {
+        "name": "Florence Ballard",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1959–1967"
+      },
+      {
+        "name": "Jean Terrell",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1970–1973"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1967,
+        "text_ru": "Флоренс Баллард сменила Синди Бёрдсонг.",
+        "text_en": "Cindy Birdsong replaced Florence Ballard."
+      },
+      {
+        "year": 1970,
+        "text_ru": "Дайана Росс ушла для сольной карьеры; её сменила Джин Террелл.",
+        "text_en": "Diana Ross left for a solo career; Jean Terrell replaced her."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Supremes — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/supremes"
+      },
+      {
+        "title": "The Supremes — Britannica",
+        "url": "https://www.britannica.com/topic/the-Supremes"
+      }
+    ]
+  },
+  {
+    "id": "the-temptations",
+    "name": "The Temptations",
+    "genres": [
+      "soul",
+      "pop"
+    ],
+    "summary_ru": "Motown-вокальная группа с несколькими ведущими вокалистами; особенно известна сменой вокалистов и продолжительной историей состава.",
+    "summary_en": "Motown vocal group with multiple lead singers, notably known for changing vocalists and a long lineup history.",
+    "members": [
+      {
+        "name": "Otis Williams",
+        "role_ru": "вокал",
+        "role_en": "vocals",
+        "period": "1961–present"
+      },
+      {
+        "name": "David Ruffin",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1964–1968"
+      },
+      {
+        "name": "Eddie Kendricks",
+        "role_ru": "ведущий вокал, фальцет",
+        "role_en": "lead vocals, falsetto",
+        "period": "1961–1971"
+      },
+      {
+        "name": "Dennis Edwards",
+        "role_ru": "ведущий вокал",
+        "role_en": "lead vocals",
+        "period": "1968–1977; 1980–1984; 1987–1989"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1964,
+        "text_ru": "Дэвид Раффин сменил Элбриджа Брайанта.",
+        "text_en": "David Ruffin replaced Elbridge Bryant."
+      },
+      {
+        "year": 1968,
+        "text_ru": "Деннис Эдвардс сменил Раффина.",
+        "text_en": "Dennis Edwards replaced Ruffin."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Temptations — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/temptations"
+      },
+      {
+        "title": "The Temptations — Britannica",
+        "url": "https://www.britannica.com/topic/the-Temptations"
+      }
+    ]
+  },
+  {
+    "id": "earth-wind-fire",
+    "name": "Earth, Wind & Fire",
+    "genres": [
+      "soul",
+      "pop",
+      "jazz"
+    ],
+    "summary_ru": "Американская группа, основанная Морисом Уайтом; Филип Бейли — один из её характерных ведущих вокалистов.",
+    "summary_en": "American group founded by Maurice White; Philip Bailey is one of its distinctive lead vocalists.",
+    "members": [
+      {
+        "name": "Maurice White",
+        "role_ru": "вокал, ударные, калимба",
+        "role_en": "vocals, drums, kalimba",
+        "period": "1969–2016"
+      },
+      {
+        "name": "Philip Bailey",
+        "role_ru": "вокал, перкуссия",
+        "role_en": "vocals, percussion",
+        "period": "1972–present"
+      },
+      {
+        "name": "Verdine White",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1970–present"
+      },
+      {
+        "name": "Ralph Johnson",
+        "role_ru": "ударные, вокал",
+        "role_en": "drums, vocals",
+        "period": "1972–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1972,
+        "text_ru": "Филип Бейли и Ральф Джонсон вошли в состав в период его расширения.",
+        "text_en": "Philip Bailey and Ralph Johnson joined during the band's expansion."
+      },
+      {
+        "year": 2016,
+        "text_ru": "Основатель Морис Уайт умер; группа продолжила выступать.",
+        "text_en": "Founder Maurice White died; the group continued performing."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Earth, Wind & Fire — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/earth-wind-fire"
+      },
+      {
+        "title": "Earth, Wind & Fire — Britannica",
+        "url": "https://www.britannica.com/topic/Earth-Wind-and-Fire"
+      }
+    ]
+  },
+  {
+    "id": "the-clash",
+    "name": "The Clash",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Британская панк-группа, где Джо Страммер и Мик Джонс делили вокальные и авторские функции; состав изменился перед распадом.",
+    "summary_en": "British punk band in which Joe Strummer and Mick Jones shared vocal and writing duties; the lineup changed before breakup.",
+    "members": [
+      {
+        "name": "Joe Strummer",
+        "role_ru": "вокал, ритм-гитара",
+        "role_en": "vocals, rhythm guitar",
+        "period": "1976–1986"
+      },
+      {
+        "name": "Mick Jones",
+        "role_ru": "гитара, вокал",
+        "role_en": "guitar, vocals",
+        "period": "1976–1983"
+      },
+      {
+        "name": "Paul Simonon",
+        "role_ru": "бас-гитара, вокал",
+        "role_en": "bass guitar, vocals",
+        "period": "1976–1986"
+      },
+      {
+        "name": "Topper Headon",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1977–1982"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1977,
+        "text_ru": "Топпер Хидон сменил Терри Чаймса на ударных.",
+        "text_en": "Topper Headon replaced Terry Chimes on drums."
+      },
+      {
+        "year": 1983,
+        "text_ru": "Мик Джонс был уволен из группы.",
+        "text_en": "Mick Jones was dismissed from the band."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Clash — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/clash"
+      },
+      {
+        "title": "The Clash — Britannica",
+        "url": "https://www.britannica.com/topic/the-Clash"
+      }
+    ]
+  },
+  {
+    "id": "talking-heads",
+    "name": "Talking Heads",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Американская новая волна, в которой Дэвид Бирн был ведущим вокалистом и гитаристом; расширенный концертный состав не менял ядро квартета.",
+    "summary_en": "American new-wave band in which David Byrne was lead singer and guitarist; an expanded touring ensemble did not replace the core quartet.",
+    "members": [
+      {
+        "name": "David Byrne",
+        "role_ru": "ведущий вокал, гитара",
+        "role_en": "lead vocals, guitar",
+        "period": "1975–1991"
+      },
+      {
+        "name": "Tina Weymouth",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1975–1991"
+      },
+      {
+        "name": "Chris Frantz",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1975–1991"
+      },
+      {
+        "name": "Jerry Harrison",
+        "role_ru": "клавишные, гитара",
+        "role_en": "keyboards, guitar",
+        "period": "1977–1991"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1977,
+        "text_ru": "Джерри Харрисон присоединился как четвёртый постоянный участник.",
+        "text_en": "Jerry Harrison joined as the fourth permanent member."
+      },
+      {
+        "year": 1991,
+        "text_ru": "Группа прекратила деятельность после ухода Дэвида Бирна.",
+        "text_en": "The band ended after David Byrne's departure."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Talking Heads — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/talking-heads"
+      },
+      {
+        "title": "Talking Heads — Britannica",
+        "url": "https://www.britannica.com/topic/Talking-Heads"
+      }
+    ]
+  },
+  {
+    "id": "the-police",
+    "name": "The Police",
+    "genres": [
+      "rock",
+      "pop"
+    ],
+    "summary_ru": "Британское трио с Стингом как ведущим вокалистом и басистом; Энди Саммерс вошёл в группу после краткого раннего квартета.",
+    "summary_en": "British trio with Sting as lead singer and bassist; Andy Summers joined after a brief early quartet.",
+    "members": [
+      {
+        "name": "Sting",
+        "role_ru": "ведущий вокал, бас-гитара",
+        "role_en": "lead vocals, bass guitar",
+        "period": "1977–1986; 2007–2008"
+      },
+      {
+        "name": "Andy Summers",
+        "role_ru": "гитара",
+        "role_en": "guitar",
+        "period": "1977–1986; 2007–2008"
+      },
+      {
+        "name": "Stewart Copeland",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1977–1986; 2007–2008"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1977,
+        "text_ru": "После ухода Генри Падовани группа стала трио со Саммерсом.",
+        "text_en": "After Henry Padovani left, the group became a trio with Summers."
+      },
+      {
+        "year": 1986,
+        "text_ru": "После последнего концерта эпохи Synchronicity участники сосредоточились на других проектах.",
+        "text_en": "After the final Synchronicity-era concert, members focused on other projects."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Police — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/police"
+      },
+      {
+        "title": "The Police — Britannica",
+        "url": "https://www.britannica.com/topic/the-Police"
+      }
+    ]
+  },
+  {
+    "id": "wu-tang-clan",
+    "name": "Wu-Tang Clan",
+    "genres": [
+      "hiphop"
+    ],
+    "summary_ru": "Американский хип-хоп-коллектив с несколькими MC; RZA выполняет роль продюсера и организатора, а ведущий вокал не закреплён за одним участником.",
+    "summary_en": "American hip-hop collective with multiple MCs; RZA serves as producer and organizer, with no single fixed lead vocalist.",
+    "members": [
+      {
+        "name": "RZA",
+        "role_ru": "рэп, продюсер",
+        "role_en": "rap, producer",
+        "period": "1992–present"
+      },
+      {
+        "name": "GZA",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1992–present"
+      },
+      {
+        "name": "Method Man",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1992–present"
+      },
+      {
+        "name": "Ol' Dirty Bastard",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1992–2004"
+      },
+      {
+        "name": "Raekwon",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1992–present"
+      }
+    ],
+    "changes": [
+      {
+        "year": 2004,
+        "text_ru": "Ol' Dirty Bastard умер; коллектив продолжил деятельность без него.",
+        "text_en": "Ol' Dirty Bastard died; the collective continued without him."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wu-Tang Clan — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/wu-tang-clan"
+      },
+      {
+        "title": "Wu-Tang Clan — Britannica",
+        "url": "https://www.britannica.com/topic/Wu-Tang-Clan"
+      }
+    ]
+  },
+  {
+    "id": "nwa",
+    "name": "N.W.A",
+    "genres": [
+      "hiphop"
+    ],
+    "summary_ru": "Рэп-группа из Комптона с несколькими MC; Ice Cube, Eazy-E, Dr. Dre и MC Ren исполняли разные ведущие куплеты.",
+    "summary_en": "Compton rap group with several MCs; Ice Cube, Eazy-E, Dr. Dre and MC Ren each handled lead verses.",
+    "members": [
+      {
+        "name": "Eazy-E",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1986–1991"
+      },
+      {
+        "name": "Dr. Dre",
+        "role_ru": "рэп, продюсер",
+        "role_en": "rap, producer",
+        "period": "1986–1991"
+      },
+      {
+        "name": "Ice Cube",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1986–1989"
+      },
+      {
+        "name": "MC Ren",
+        "role_ru": "рэп",
+        "role_en": "rap",
+        "period": "1987–1991"
+      },
+      {
+        "name": "DJ Yella",
+        "role_ru": "диджей, продюсер",
+        "role_en": "DJ, producer",
+        "period": "1986–1991"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1989,
+        "text_ru": "Ice Cube ушёл из N.W.A. из-за спора о финансовых вопросах.",
+        "text_en": "Ice Cube left N.W.A. amid a financial dispute."
+      },
+      {
+        "year": 1991,
+        "text_ru": "Dr. Dre ушёл, и группа вскоре распалась.",
+        "text_en": "Dr. Dre left, and the group soon dissolved."
+      }
+    ],
+    "sources": [
+      {
+        "title": "N.W.A — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/nwa"
+      },
+      {
+        "title": "N.W.A — Britannica",
+        "url": "https://www.britannica.com/topic/NWA"
+      }
+    ]
+  },
+  {
+    "id": "kraftwerk",
+    "name": "Kraftwerk",
+    "genres": [
+      "electronic"
+    ],
+    "summary_ru": "Немецкая электронная группа, основанная Ральфом Хюттером и Флорианом Шнайдером; основной вокал долго исполнял Хюттер.",
+    "summary_en": "German electronic group founded by Ralf Hütter and Florian Schneider; Hütter handled much of the group's lead voice.",
+    "members": [
+      {
+        "name": "Ralf Hütter",
+        "role_ru": "вокал, клавишные",
+        "role_en": "vocals, keyboards",
+        "period": "1970–present"
+      },
+      {
+        "name": "Florian Schneider",
+        "role_ru": "электроника, вокодер",
+        "role_en": "electronics, vocoder",
+        "period": "1970–2008"
+      },
+      {
+        "name": "Karl Bartos",
+        "role_ru": "электронные ударные, клавишные",
+        "role_en": "electronic drums, keyboards",
+        "period": "1975–1990"
+      },
+      {
+        "name": "Wolfgang Flür",
+        "role_ru": "электронные ударные",
+        "role_en": "electronic drums",
+        "period": "1973–1987"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1987,
+        "text_ru": "Вольфганг Флюр ушёл из группы.",
+        "text_en": "Wolfgang Flür left the group."
+      },
+      {
+        "year": 2008,
+        "text_ru": "Флориан Шнайдер покинул Kraftwerk; Ральф Хюттер продолжил выступления с новым составом.",
+        "text_en": "Florian Schneider left Kraftwerk; Ralf Hütter continued with a new lineup."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kraftwerk — Rock & Roll Hall of Fame",
+        "url": "https://www.rockhall.com/inductees/kraftwerk"
+      },
+      {
+        "title": "Kraftwerk — Britannica",
+        "url": "https://www.britannica.com/topic/Kraftwerk"
+      }
+    ]
+  },
+  {
+    "id": "kino",
+    "name": "Кино",
+    "alias": "Kino",
+    "genres": [
+      "rock"
+    ],
+    "summary_ru": "Советская рок-группа, где Виктор Цой был ведущим вокалистом, гитаристом и основным автором; после его смерти участники прекратили работу, а позднее проект возвращался к концертам.",
+    "summary_en": "Soviet rock band in which Viktor Tsoi was lead singer, guitarist and principal writer; after his death the members stopped, while the project later returned to concerts.",
+    "members": [
+      {
+        "name": "Виктор Цой",
+        "role_ru": "ведущий вокал, гитара",
+        "role_en": "lead vocals, guitar",
+        "period": "1981–1990"
+      },
+      {
+        "name": "Юрий Каспарян",
+        "role_ru": "соло-гитара",
+        "role_en": "lead guitar",
+        "period": "1983–1990; 2021–present"
+      },
+      {
+        "name": "Александр Титов",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1985–1986; 2021–present"
+      },
+      {
+        "name": "Игорь Тихомиров",
+        "role_ru": "бас-гитара",
+        "role_en": "bass guitar",
+        "period": "1986–1990; 2021–present"
+      },
+      {
+        "name": "Георгий Гурьянов",
+        "role_ru": "ударные",
+        "role_en": "drums",
+        "period": "1984–1990"
+      }
+    ],
+    "changes": [
+      {
+        "year": 1983,
+        "text_ru": "Юрий Каспарян стал постоянным гитаристом.",
+        "text_en": "Yuri Kasparyan became the permanent guitarist."
+      },
+      {
+        "year": 1990,
+        "text_ru": "После смерти Виктора Цоя группа прекратила работу.",
+        "text_en": "After Viktor Tsoi's death, the band ceased activity."
+      },
+      {
+        "year": 2021,
+        "text_ru": "Группа вернулась на сцену. На концертах звучит оцифрованный голос Цоя из оригинальных записей.",
+        "text_en": "The band returned to the stage, using Tsoi’s digitised vocals from the original recordings."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Кино — официальный сайт",
+        "url": "https://kino.band/"
+      },
+      {
+        "title": "Кино — состав концертного тура 2025",
+        "url": "https://kino.band/kontserty/2025/kino-tur_15.html"
+      }
+    ]
+  }
+]

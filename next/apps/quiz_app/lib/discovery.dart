@@ -66,6 +66,24 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
     questionCount: (_) async => (await _loadPopularSongs()).length,
     countLabel: _popularMusicCount,
   ),
+  _LibraryTopic(
+    'music-groups',
+    'Музыка',
+    _atlasQuizLabel(context, 'Bands and lead singers', 'Группы и солисты'),
+    (_) => const _BandCatalogPage(),
+  ),
+  _LibraryTopic(
+    'screen-films',
+    'Кино',
+    _atlasQuizLabel(context, 'Illustrated film guide', 'Фильмы с иллюстрациями'),
+    (_) => const ScreenCatalogPage(actors: false),
+  ),
+  _LibraryTopic(
+    'screen-actors',
+    'Кино',
+    _atlasQuizLabel(context, 'Actors and roles', 'Актёры и роли'),
+    (_) => const ScreenCatalogPage(actors: true),
+  ),
   for (final (mode, en, ru) in [
     (0, 'Find a country on the map', 'Найди страну на карте'),
     (2, 'Name the outlined country', 'Угадай страну по контуру'),
