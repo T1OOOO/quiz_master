@@ -263,11 +263,13 @@ class StudyQuestion {
     required this.correctAnswer,
     required this.explanation,
     required this.sourceRefs,
+    this.citedSources,
   });
   final String id, text, explanation;
   final List<String> options;
   final int correctAnswer;
   final List<String> sourceRefs;
+  final List<StudySource>? citedSources;
 }
 
 class StudyModule {
@@ -383,15 +385,31 @@ List<StudyQuestion> _studyTopicQuestions(
   final questions = <String, StudyQuestion>{};
   void addQuestions(StudyModule chapter) {
     for (final question in chapter.questions) {
+      final stem = question.text.trim().toLowerCase();
+      final answer = question.options[question.correctAnswer]
+          .trim()
+          .toLowerCase();
+      final titleShowsAnswer = chapter.title.toLowerCase().contains(answer);
+      if (titleShowsAnswer &&
+          RegExp(
+            r'\bthis\b|\bthese\b|(?:^|\s)эт(от|а|ой|ом|у|ого|и)(?:\s|[?!,.]|$)',
+          ).hasMatch(stem)) {
+        continue;
+      }
       questions.putIfAbsent(
-        question.text.trim().toLowerCase(),
+        '$stem\n$answer',
         () => StudyQuestion(
           id: question.id,
-          text: '${chapter.title}\n${question.text}',
+          text: titleShowsAnswer
+              ? question.text
+              : '${chapter.title}\n${question.text}',
           options: question.options,
           correctAnswer: question.correctAnswer,
           explanation: question.explanation,
           sourceRefs: question.sourceRefs,
+          citedSources: chapter.sources
+              .where((source) => question.sourceRefs.contains(source.id))
+              .toList(),
         ),
       );
     }
@@ -1341,9 +1359,11 @@ class _StudyFeedbackDialog extends StatelessWidget {
   final VoidCallback onPause, onContinue;
   @override
   Widget build(BuildContext context) {
-    final referenced = module.sources.where(
-      (source) => question.sourceRefs.contains(source.id),
-    );
+    final referenced =
+        question.citedSources ??
+        module.sources.where(
+          (source) => question.sourceRefs.contains(source.id),
+        );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),

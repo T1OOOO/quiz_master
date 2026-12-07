@@ -16,7 +16,7 @@ void main() {
     'authored quizzes have four distinct options and keep repeated answers',
     () async {
       final packs = jsonDecode(
-        await rootBundle.loadString('assets/quizipedia/culture_tests.json'),
+        File('assets/quizipedia/culture_tests.json').readAsStringSync(),
       ) as Map;
       expect(
         packs.keys,
@@ -67,11 +67,7 @@ void main() {
         audio: 'assets/quizipedia/clip-$index.mp3',
       ),
     );
-    final round = buildPictureRound(
-      entries,
-      Random(7),
-      maxQuestions: 20,
-    );
+    final round = buildPictureRound(entries, Random(7), maxQuestions: 20);
     expect(round, hasLength(20));
     expect(round.map((item) => item.answer.name).toSet(), hasLength(20));
   });
@@ -100,12 +96,15 @@ void main() {
       File('assets/quizipedia/picture_classical.json').readAsStringSync(),
     ) as List;
     expect(tracks, hasLength(greaterThanOrEqualTo(14)));
-    final portraits = tracks
-        .cast<Map<String, dynamic>>()
-        .where((row) => (row['portrait_asset'] as String?)?.isNotEmpty == true);
+    final portraits = tracks.cast<Map<String, dynamic>>().where(
+      (row) => (row['portrait_asset'] as String?)?.isNotEmpty == true,
+    );
     expect(portraits, hasLength(greaterThanOrEqualTo(14)));
     for (final row in portraits) {
-      expect(File(row['portrait_asset'] as String).lengthSync(), greaterThan(4096));
+      expect(
+        File(row['portrait_asset'] as String).lengthSync(),
+        greaterThan(4096),
+      );
       expect(Uri.parse(row['portrait_source'] as String).scheme, 'https');
       expect(row['portrait_credit'], isNotEmpty);
       expect(row['portrait_license'], isNotEmpty);

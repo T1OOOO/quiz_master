@@ -554,6 +554,7 @@ class PictureQuizPage extends StatelessWidget {
   static Widget operaRound(BuildContext context) => _PictureTopicPage(
     topic: _PictureTopic.operaTest,
     ru: Localizations.localeOf(context).languageCode == 'ru',
+    fullRound: true,
   );
 
   /// A stable route for catalogue rows that store a PictureTopic name.
@@ -746,10 +747,11 @@ class _PictureTheoryState extends State<_PictureTheory> {
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
       final entries = snapshot.data!;
-      final practiceCount = min(
-        entries.length,
-        widget.fullRound ? 20 : _roundQuestionLimit(widget.topic),
-      );
+      final practiceCount = buildPictureRound(
+        entries,
+        Random(0),
+        maxQuestions: widget.fullRound ? 20 : _roundQuestionLimit(widget.topic),
+      ).length;
       final introduction = widget.topic == _PictureTopic.operaTest
           ? (widget.ru
                 ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'
@@ -830,13 +832,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       const SizedBox(height: 12),
                       LayoutBuilder(
                         builder: (context, constraints) {
-                          final player = AudioExcerptPlayer(
-                            asset: entry.audio!,
-                            ru: widget.ru,
-                            knownDuration: entry.durationSeconds == null
-                                ? null
-                                : Duration(seconds: entry.durationSeconds!),
-                          );
+                          final player = _pictureMedia(entry, widget.ru);
                           final portrait = SizedBox(
                             height: 176,
                             child: Center(
@@ -863,13 +859,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       ),
                     ] else if (entry.audio != null) ...[
                       const SizedBox(height: 12),
-                      AudioExcerptPlayer(
-                        asset: entry.audio!,
-                        ru: widget.ru,
-                        knownDuration: entry.durationSeconds == null
-                            ? null
-                            : Duration(seconds: entry.durationSeconds!),
-                      ),
+                      _pictureMedia(entry, widget.ru),
                     ] else if (_hasVisual(entry)) ...[
                       const SizedBox(height: 12),
                       SizedBox(
@@ -1332,6 +1322,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
       } else {
         await _player.play(
           AssetSource(widget.asset.substring('assets/'.length)),
+          position: _position == Duration.zero ? null : _position,
         );
       }
     } catch (_) {
@@ -1357,6 +1348,14 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
     return '$minutes:$seconds';
   }
 
+  void _seek(Duration position) {
+    setState(() => _position = position);
+    if (_player.state == PlayerState.playing ||
+        _player.state == PlayerState.paused) {
+      unawaited(_player.seek(position));
+    }
+  }
+
   @override
   Widget build(BuildContext context) => StreamBuilder<PlayerState>(
     stream: _player.onPlayerStateChanged,
@@ -1367,7 +1366,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
           : _duration;
       final maximum = duration.inMilliseconds.toDouble();
       final current = _position.inMilliseconds
-          .clamp(0, _duration.inMilliseconds)
+          .clamp(0, duration.inMilliseconds)
           .toDouble();
       return Semantics(
         label: widget.ru ? 'Проигрыватель фрагмента' : 'Excerpt player',
@@ -1396,9 +1395,11 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
                   child: Slider(
                     value: maximum == 0 ? 0 : current,
                     max: maximum == 0 ? 1 : maximum,
-                    onChanged: maximum == 0
+                    semanticFormatterCallback: (milliseconds) =>
+                        _time(Duration(milliseconds: milliseconds.round())),
+                    onChanged: maximum == 0 || _busy
                         ? null
-                        : (milliseconds) => _player.seek(
+                        : (milliseconds) => _seek(
                             Duration(milliseconds: milliseconds.round()),
                           ),
                   ),

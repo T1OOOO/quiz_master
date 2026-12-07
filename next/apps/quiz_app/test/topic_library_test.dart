@@ -35,6 +35,15 @@ void main() {
     await tester.tap(find.byKey(const Key('study-topic-practice')));
     await tester.pumpAndSettle();
     expect(find.text('1 / 20'), findsOneWidget);
+    final question = tester.widget<QuestionCard>(find.byType(QuestionCard));
+    final sourceNumber = question.question.stem
+        .split('\n')
+        .first
+        .split(' ')
+        .last;
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+    expect(find.text('Источник $sourceNumber'), findsOneWidget);
   });
 }
 
@@ -47,7 +56,13 @@ StudyModule _module(int index) => StudyModule(
   articleMarkdown: 'Текст статьи',
   objectives: const [],
   sourceQuizIds: const [],
-  sources: const [],
+  sources: [
+    StudySource(
+      id: 'main',
+      title: 'Источник $index',
+      url: 'https://example.org/$index',
+    ),
+  ],
   questions: [
     StudyQuestion(
       id: 'terms-question-$index',
@@ -55,7 +70,7 @@ StudyModule _module(int index) => StudyModule(
       options: const ['A', 'B', 'C', 'D'],
       correctAnswer: 2,
       explanation: 'Пояснение',
-      sourceRefs: const [],
+      sourceRefs: const ['main'],
     ),
   ],
 );
