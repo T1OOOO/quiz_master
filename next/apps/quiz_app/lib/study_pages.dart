@@ -1031,6 +1031,8 @@ class _StudyQuizLink extends ConsumerWidget {
   }
 }
 
+const _studyPracticeRoundLimit = 20;
+
 class StudyPracticePage extends ConsumerStatefulWidget {
   const StudyPracticePage({
     super.key,
@@ -1106,7 +1108,7 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
       _order = (List<int>.generate(
         questions.length,
         (i) => i,
-      )..shuffle(Random())).take(20).toList();
+      )..shuffle(Random())).take(_studyPracticeRoundLimit).toList();
     }
   }
 

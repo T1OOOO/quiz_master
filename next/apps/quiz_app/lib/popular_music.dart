@@ -11,6 +11,15 @@ typedef _PopularSong = ({
 
 Future<List<_PopularSong>>? _popularSongs;
 
+String _popularMusicCount(BuildContext context, int songs) {
+  final round = min(songs, _studyPracticeRoundLimit);
+  return _atlasQuizLabel(
+    context,
+    '$songs songs · $round questions per round',
+    '$songs песен · $round вопросов за раунд',
+  );
+}
+
 Future<List<_PopularSong>> _loadPopularSongs() =>
     _popularSongs ??= _readPopularSongs();
 
@@ -65,10 +74,6 @@ class _PopularMusicPage extends StatelessWidget {
             ),
           );
         }
-        final decades = <int, List<_PopularSong>>{};
-        for (final song in songs) {
-          (decades[song.year ~/ 10 * 10] ??= []).add(song);
-        }
         final questions = [
           for (final song in songs) _popularSongQuestion(context, song, songs),
         ];
@@ -86,40 +91,7 @@ class _PopularMusicPage extends StatelessWidget {
         );
         return LearningTopicPage(
           title: title,
-          theory: (context) => Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!
-                        .questionsCount(questions.length),
-                  ),
-                  for (final MapEntry(key: decade, value: tracks)
-                      in decades.entries) ...[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 16, bottom: 6),
-                      child: Text(
-                        _atlasQuizLabel(context, '${decade}s', '$decade-е'),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    for (final song in tracks)
-                      Card(
-                        child: ListTile(
-                          leading: const Icon(Icons.play_circle_outline),
-                          title: Text(song.title),
-                          subtitle: Text('${song.artist} · ${song.year}'),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => _openPopularSong(context, song),
-                        ),
-                      ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+          theory: (_) => _PopularMusicTheory(songs: songs),
           practice: (_) => StudyPracticePage(
             moduleId: module.id,
             localModule: module,
@@ -127,6 +99,103 @@ class _PopularMusicPage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _PopularMusicTheory extends StatefulWidget {
+  const _PopularMusicTheory({required this.songs});
+
+  final List<_PopularSong> songs;
+
+  @override
+  State<_PopularMusicTheory> createState() => _PopularMusicTheoryState();
+}
+
+class _PopularMusicTheoryState extends State<_PopularMusicTheory> {
+  int? _decade;
+
+  @override
+  Widget build(BuildContext context) {
+    final decades = <int, List<_PopularSong>>{};
+    for (final song in widget.songs) {
+      (decades[song.year ~/ 10 * 10] ??= []).add(song);
+    }
+    final label = _atlasQuizLabel(
+      context,
+      'Play full track',
+      'Слушать полностью',
+    );
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: LayoutBuilder(
+          builder: (context, constraints) => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(_popularMusicCount(context, widget.songs.length)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final decade in <int?>[null, ...decades.keys])
+                    ChoiceChip(
+                      key: ValueKey('hits-decade-${decade ?? 'all'}'),
+                      label: Text(
+                        decade == null
+                            ? _atlasQuizLabel(
+                                context,
+                                'All decades',
+                                'Все десятилетия',
+                              )
+                            : _atlasQuizLabel(
+                                context,
+                                '${decade}s',
+                                '$decade-е',
+                              ),
+                      ),
+                      selected: _decade == decade,
+                      onSelected: (_) => setState(() => _decade = decade),
+                    ),
+                ],
+              ),
+              for (final MapEntry(key: decade, value: tracks)
+                  in decades.entries)
+                if (_decade == null || _decade == decade) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16, bottom: 6),
+                    child: Text(
+                      _atlasQuizLabel(context, '${decade}s', '$decade-е'),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  for (final song in tracks)
+                    Card(
+                      child: ListTile(
+                        title: Text(song.title),
+                        subtitle: Text('${song.artist} · ${song.year}'),
+                        onTap: () => _openPopularSong(context, song),
+                        trailing: constraints.maxWidth >= 560
+                            ? TextButton.icon(
+                                icon: const Icon(Icons.play_arrow),
+                                label: Text(label),
+                                onPressed: () =>
+                                    _openPopularSong(context, song),
+                              )
+                            : IconButton(
+                                icon: const Icon(Icons.play_arrow),
+                                tooltip: label,
+                                onPressed: () =>
+                                    _openPopularSong(context, song),
+                              ),
+                      ),
+                    ),
+                ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -165,29 +234,32 @@ void _openPopularSong(BuildContext context, _PopularSong song) {
   }
   showDialog<void>(
     context: context,
-    builder: (context) => AlertDialog(
-      scrollable: true,
-      title: Text(song.title),
-      content: SizedBox(
-        width: 720,
-        child: AspectRatio(
-          aspectRatio: 16 / 9,
+    builder: (context) {
+      final width = min(720.0, MediaQuery.sizeOf(context).width - 64);
+      return AlertDialog(
+        scrollable: true,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        contentPadding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        title: Text(song.title),
+        content: SizedBox(
+          width: width,
+          height: max(200, width * (9 / 16)),
           child: MusicVideo(id: song.video, title: song.title),
         ),
-      ),
-      actions: [
-        TextButton.icon(
-          onPressed: () => _openStudyUrl(song.url),
-          icon: const Icon(Icons.open_in_new),
-          label: Text(
-            _atlasQuizLabel(context, 'Open in YouTube', 'Открыть на YouTube'),
+        actions: [
+          TextButton.icon(
+            onPressed: () => _openStudyUrl(song.url),
+            icon: const Icon(Icons.open_in_new),
+            label: Text(
+              _atlasQuizLabel(context, 'Open in YouTube', 'Открыть на YouTube'),
+            ),
           ),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(MaterialLocalizations.of(context).closeButtonLabel),
-        ),
-      ],
-    ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+          ),
+        ],
+      );
+    },
   );
 }

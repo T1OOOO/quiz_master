@@ -10,10 +10,12 @@ class _LibraryTopic {
     this.title,
     this.open, {
     this.questionCount,
+    this.countLabel,
   });
   final String id, folder, title;
   final WidgetBuilder open;
   final Future<int> Function(BuildContext)? questionCount;
+  final String Function(BuildContext, int)? countLabel;
 }
 
 List<_LibraryTopic> _libraryTopics(BuildContext context) => [
@@ -62,6 +64,7 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
     _atlasQuizLabel(context, 'Popular songs since the 1960s', 'Хиты с 1960-х'),
     (_) => const _PopularMusicPage(),
     questionCount: (_) async => (await _loadPopularSongs()).length,
+    countLabel: _popularMusicCount,
   ),
   for (final (mode, en, ru) in [
     (0, 'Find a country on the map', 'Найди страну на карте'),
@@ -496,7 +499,13 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                   future: topic.questionCount!(context),
                                   builder: (context, count) =>
                                       (count.data ?? 0) > 0
-                                      ? Text(l10n.questionsCount(count.data!))
+                                      ? Text(
+                                          topic.countLabel?.call(
+                                                context,
+                                                count.data!,
+                                              ) ??
+                                              l10n.questionsCount(count.data!),
+                                        )
                                       : const SizedBox.shrink(),
                                 ),
                           onTap: () => Navigator.of(

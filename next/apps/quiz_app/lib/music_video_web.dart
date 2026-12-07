@@ -12,10 +12,13 @@ class MusicVideo extends StatelessWidget {
       final frame = element as web.HTMLIFrameElement;
       frame
         ..title = title
-        ..allow = 'encrypted-media; picture-in-picture; fullscreen'
+        ..allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
         ..allowFullscreen = true
         ..referrerPolicy = 'strict-origin-when-cross-origin'
-        ..src = 'https://www.youtube-nocookie.com/embed/$id';
+        ..src = Uri.https('www.youtube-nocookie.com', '/embed/$id', {
+          'autoplay': '1',
+          'origin': Uri.base.origin,
+        }).toString();
       frame.style
         ..width = '100%'
         ..height = '100%'
