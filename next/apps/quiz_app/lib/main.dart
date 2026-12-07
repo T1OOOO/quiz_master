@@ -23,6 +23,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'quizipedia.dart';
 import 'science_page.dart';
 import 'screen_catalog.dart';
+import 'literature_catalog.dart';
 import 'topic_collections.dart';
 import 'learning_topic.dart';
 import 'picture_quiz.dart';
@@ -305,6 +306,13 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(
             path: '/library/cinema-music',
             builder: (_, _) => const _CinemaMusicPage(),
+          ),
+          GoRoute(
+            path: '/library/literature',
+            builder: (context, _) => LiteratureCatalogPage(
+              onBack: () =>
+                  context.canPop() ? context.pop() : context.go('/library'),
+            ),
           ),
           GoRoute(path: '/', builder: (_, _) => const CatalogPage()),
           GoRoute(

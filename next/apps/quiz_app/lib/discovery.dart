@@ -417,6 +417,22 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                             ),
                           ),
                         ),
+                      if (query.isEmpty &&
+                          widget.difficulty == null &&
+                          (widget.folder.isEmpty ||
+                              widget.folder.startsWith('Филология') ||
+                              widget.folder.startsWith('Литература')))
+                        TextButton.icon(
+                          onPressed: () => context.push('/library/literature'),
+                          icon: const Icon(Icons.menu_book_outlined),
+                          label: Text(
+                            _atlasQuizLabel(
+                              context,
+                              'Literature',
+                              'Литература',
+                            ),
+                          ),
+                        ),
                       const SizedBox(height: 12),
                       if (packs.any((pack) => pack.difficultyCounts != null))
                         Wrap(

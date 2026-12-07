@@ -104,6 +104,16 @@ class _CinemaMusicPageState extends State<_CinemaMusicPage> {
                         ).push(MaterialPageRoute<void>(builder: (_) => page)),
                       ),
                     ),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: () => context.push('/library/literature'),
+                      icon: const Icon(Icons.menu_book_outlined),
+                      label: Text(
+                        _atlasQuizLabel(context, 'Literature', 'Литература'),
+                      ),
+                    ),
+                  ),
                 ],
               );
             },

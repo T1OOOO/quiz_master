@@ -556,6 +556,19 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                   ),
                   const SizedBox(height: 24),
                   _actions(read, start),
+                  if (quizId == 'preparation-books-classic' ||
+                      quizId == 'preparation-books-modern')
+                    TextButton.icon(
+                      onPressed: () => context.push('/library/literature'),
+                      icon: const Icon(Icons.menu_book_outlined),
+                      label: Text(
+                        _atlasQuizLabel(
+                          context,
+                          'Browse works and authors',
+                          'Произведения и авторы',
+                        ),
+                      ),
+                    ),
                 ],
               ),
             );
