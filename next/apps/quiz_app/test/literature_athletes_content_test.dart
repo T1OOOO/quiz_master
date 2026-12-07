@@ -33,7 +33,11 @@ void main() {
         .cast<Map<String, dynamic>>();
     final ids = athletes.map((row) => row['article_id']).toSet();
     final articles = {for (final row in modules) row['id']: row};
-    expect(athletes.length, greaterThanOrEqualTo(135));
+    expect(athletes.length, greaterThanOrEqualTo(300));
+    expect(
+      athletes.map((row) => row['comparison_group']).toSet().length,
+      greaterThanOrEqualTo(45),
+    );
     expect(ids.length, athletes.length);
     for (final row in athletes) {
       final article = articles[row['article_id']];
