@@ -335,6 +335,82 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
   return modules;
 });
 
+String _studyLibraryFolder(String category) => switch (category) {
+  'Арии' || 'Номера в операх' => 'Музыка/Опера',
+  'Культовые песни' => 'Музыка/Песни/Культовые песни',
+  'Классическая музыка' || 'Мюзиклы' || 'Танцы' => 'Музыка/$category',
+  'Блюда мира' ||
+  'Напитки' ||
+  'Коктейли' ||
+  'Редкие фрукты' ||
+  'Виды салатов' => 'Гастрономия/$category',
+  'Языковые термины' ||
+  'Поговорки и крылатые фразы' ||
+  'Популярные стихи' => 'Филология/$category',
+  'Культовые фильмы' ||
+  'Культовые сериалы' ||
+  'Телепередачи' => 'Кино/$category',
+  'История техники' ||
+  'Исторические судебные процессы' ||
+  'Политические деятели прошлого' => 'История/$category',
+  'Редкие растения' || 'Экология' => 'Природа/$category',
+  'Известные спортсмены' || 'Команды и клубы' => 'Спорт/$category',
+  'Астрономия' ||
+  'Космические миссии' ||
+  'Космонавты и астронавты' => 'Наука/Астрономия',
+  'Физика' || 'Химия' || 'Геология' => 'Наука/$category',
+  'Живопись' => 'Искусство/Живопись',
+  'География и страны' => 'География/Страны',
+  _ => category,
+};
+
+String _studyPracticeGroup(String category) => switch (category) {
+  'Языковые термины' || 'Поговорки и крылатые фразы' => 'Язык',
+  'Арии' || 'Номера в операх' => 'Опера',
+  'Культовые фильмы' || 'Культовые сериалы' || 'Телепередачи' => 'Кино и ТВ',
+  'Космические миссии' || 'Космонавты и астронавты' => 'Космос',
+  _ => category,
+};
+
+List<StudyQuestion> _studyTopicQuestions(
+  StudyModule module,
+  List<StudyModule> modules,
+) {
+  if (module.questions.isEmpty || module.questions.length >= 20) {
+    return module.questions;
+  }
+  final group = _studyPracticeGroup(module.category);
+  final questions = <String, StudyQuestion>{};
+  void addQuestions(StudyModule chapter) {
+    for (final question in chapter.questions) {
+      questions.putIfAbsent(
+        question.text.trim().toLowerCase(),
+        () => StudyQuestion(
+          id: question.id,
+          text: '${chapter.title}\n${question.text}',
+          options: question.options,
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation,
+          sourceRefs: question.sourceRefs,
+        ),
+      );
+    }
+  }
+
+  addQuestions(module);
+  for (final related in modules) {
+    if (related.id == module.id ||
+        _studyPracticeGroup(related.category) != group) {
+      continue;
+    }
+    addQuestions(related);
+    if (questions.length >= 20) {
+      return questions.values.take(20).toList(growable: false);
+    }
+  }
+  return module.questions;
+}
+
 String _studyCover(StudyModule module) {
   if (const {
     'geography-countries',
@@ -547,6 +623,12 @@ class StudyArticlePage extends ConsumerWidget {
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
+            final questions = _studyTopicQuestions(module, modules);
+            final fullRound = questions.length >= 20;
+            final l10n = AppLocalizations.of(context)!;
+            final count = l10n.questionsCount(
+              fullRound ? 20 : questions.length,
+            );
             return LearningTopicTabs(
               startInPractice: startInPractice,
               theory: (context) => Center(
@@ -579,13 +661,15 @@ class StudyArticlePage extends ConsumerWidget {
                               if (module.questions.isNotEmpty) ...[
                                 const SizedBox(height: 16),
                                 FilledButton.icon(
+                                  key: const Key('study-topic-practice'),
                                   onPressed: () =>
                                       DefaultTabController.of(context)
                                           .animateTo(1),
                                   icon: const Icon(Icons.quiz_outlined),
                                   label: Text(
-                                    AppLocalizations.of(context)!
-                                        .studyPractice(module.questions.length),
+                                    fullRound
+                                        ? '${_atlasQuizLabel(context, 'Topic quiz', 'Квиз по теме')} · $count'
+                                        : l10n.studyPractice(questions.length),
                                   ),
                                 ),
                               ],
@@ -594,7 +678,7 @@ class StudyArticlePage extends ConsumerWidget {
                         ),
                       ),
                       _StudyArticleContent(module: module),
-                      if (module.questions.isNotEmpty)
+                      if (questions.isNotEmpty)
                         _StudyArticleCard(
                           child: ExpansionTile(
                             key: const Key('study-answer-guide'),
@@ -611,14 +695,8 @@ class StudyArticlePage extends ConsumerWidget {
                               16,
                             ),
                             children: [
-                              for (final question in module.questions)
-                                ListTile(
-                                  contentPadding: EdgeInsets.zero,
-                                  title: Text(question.text),
-                                  subtitle: Text(
-                                    '${question.options[question.correctAnswer]}\n${question.explanation}',
-                                  ),
-                                ),
+                              for (final question in questions)
+                                _StudyAnswer(question: question),
                             ],
                           ),
                         ),
@@ -691,12 +769,46 @@ class StudyArticlePage extends ConsumerWidget {
                   ),
                 ),
               ),
-              practice: (_) =>
-                  StudyPracticePage(moduleId: module.id, embedded: true),
+              practice: (_) => StudyPracticePage(
+                moduleId: module.id,
+                embedded: true,
+                topicQuestions: questions,
+              ),
             );
           },
         ),
   );
+}
+
+class _StudyAnswer extends StatelessWidget {
+  const _StudyAnswer({required this.question});
+  final StudyQuestion question;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final answer = question.options[question.correctAnswer];
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          Text(question.text, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Text(
+            "${_atlasQuizLabel(context, 'Answer', 'Ответ')}: $answer",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(question.explanation, style: theme.textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
 }
 
 class _StudyArticleContent extends StatefulWidget {
@@ -906,9 +1018,13 @@ class StudyPracticePage extends ConsumerStatefulWidget {
     super.key,
     required this.moduleId,
     this.embedded = false,
+    this.topicQuestions,
+    this.localModule,
   });
   final String moduleId;
   final bool embedded;
+  final List<StudyQuestion>? topicQuestions;
+  final StudyModule? localModule;
   @override
   ConsumerState<StudyPracticePage> createState() => _StudyPracticePageState();
 }
@@ -967,10 +1083,10 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
     if (state != AppLifecycleState.resumed) _pause();
   }
 
-  void _start(StudyModule module) {
+  void _start(List<StudyQuestion> questions) {
     if (_order.isEmpty) {
       _order = (List<int>.generate(
-        module.questions.length,
+        questions.length,
         (i) => i,
       )..shuffle(Random())).take(20).toList();
     }
@@ -1012,12 +1128,14 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(studyModulesProvider, (previous, next) {
-      if (next.isLoading || next.hasError) _pause();
-    });
-    final content = ref
-        .watch(studyModulesProvider)
-        .when(
+    final local = widget.localModule;
+    if (local == null) {
+      ref.listen(studyModulesProvider, (previous, next) {
+        if (next.isLoading || next.hasError) _pause();
+      });
+    }
+    final content =
+        (local == null ? ref.watch(studyModulesProvider) : AsyncData([local])).when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) => _StudyMessage(
             text: AppLocalizations.of(context)!.studyLoadError,
@@ -1033,8 +1151,9 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
-            _start(module);
-            if (module.questions.isEmpty || _index >= _order.length) {
+            final questions = widget.topicQuestions ?? module.questions;
+            _start(questions);
+            if (questions.isEmpty || _index >= _order.length) {
               return _StudyMessage(
                 text:
                     '${AppLocalizations.of(context)!.studyComplete}\n${AppLocalizations.of(context)!.studyScore(_score, _order.length)}',
@@ -1047,7 +1166,7 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                         _score = 0;
                         _wasCorrect = null;
                         _order = [];
-                        _start(module);
+                        _start(questions);
                       }),
                       child: Text(AppLocalizations.of(context)!.studyRetry),
                     ),
@@ -1064,7 +1183,13 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                 ),
               );
             }
-            final question = module.questions[_order[_index]];
+            if (_order.any((index) => index >= questions.length)) {
+              _order = [];
+              _index = _score = 0;
+              _wasCorrect = null;
+              _start(questions);
+            }
+            final question = questions[_order[_index]];
             final shuffled = List<int>.generate(
               question.options.length,
               (i) => i,

@@ -4,9 +4,16 @@ String _atlasQuizLabel(BuildContext context, String en, String ru) =>
     Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
 
 class _LibraryTopic {
-  const _LibraryTopic(this.id, this.folder, this.title, this.open);
+  const _LibraryTopic(
+    this.id,
+    this.folder,
+    this.title,
+    this.open, {
+    this.questionCount,
+  });
   final String id, folder, title;
   final WidgetBuilder open;
+  final Future<int> Function(BuildContext)? questionCount;
 }
 
 List<_LibraryTopic> _libraryTopics(BuildContext context) => [
@@ -16,7 +23,7 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
     ('painters', 'Искусство', 'Painters', 'Художники'),
     ('balletTest', 'Искусство', 'Ballet', 'Балет'),
     ('classicalTest', 'Музыка', 'Classical music', 'Классическая музыка'),
-    ('operaTest', 'Музыка', 'Opera', 'Опера'),
+    ('operaTest', 'Музыка/Опера', 'Opera quiz', 'Квиз по опере'),
     (
       'works',
       'Музыка',
@@ -30,11 +37,11 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
       'Identify the classical performer',
       'Угадай исполнителя классики',
     ),
-    ('ariaWorks', 'Музыка', 'Identify the aria', 'Угадай арию'),
-    ('songTitles', 'Музыка', 'Identify the song', 'Угадай песню'),
+    ('ariaWorks', 'Музыка/Опера', 'Identify the aria', 'Угадай арию'),
+    ('songTitles', 'Музыка/Песни', 'Identify the song', 'Угадай песню'),
     (
       'songPerformers',
-      'Музыка',
+      'Музыка/Песни',
       'Identify the singer',
       'Угадай исполнителя песни',
     ),
@@ -47,7 +54,15 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
       folder,
       _atlasQuizLabel(context, en, ru),
       (context) => PictureQuizPage.namedRound(context, id),
+      questionCount: (context) => PictureQuizPage.questionCount(context, id),
     ),
+  _LibraryTopic(
+    'popular-music',
+    'Музыка/Песни',
+    _atlasQuizLabel(context, 'Popular songs since the 1960s', 'Хиты с 1960-х'),
+    (_) => const _PopularMusicPage(),
+    questionCount: (_) async => (await _loadPopularSongs()).length,
+  ),
   for (final (mode, en, ru) in [
     (0, 'Find a country on the map', 'Найди страну на карте'),
     (2, 'Name the outlined country', 'Угадай страну по контуру'),
@@ -228,6 +243,8 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final catalog = ref.watch(discoveryCatalogProvider);
+    final study =
+        ref.watch(studyModulesProvider).value ?? const <StudyModule>[];
     final compact = MediaQuery.sizeOf(context).height < 720;
     return SourceScaffold(
       compact: compact,
@@ -259,6 +276,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           final query = widget.query.trim().toLowerCase();
           final folders = <String>{};
           final visible = <CatalogPack>[];
+          final articles = <StudyModule>[];
           for (final pack in packs) {
             if (pack.questions < 20) continue;
             if (widget.difficulty != null &&
@@ -283,6 +301,24 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           }
           final topics = <_LibraryTopic>[];
           if (widget.difficulty == null) {
+            for (final module in study) {
+              final folder = _studyLibraryFolder(module.category);
+              if (query.isNotEmpty) {
+                if ('${module.title} ${module.description} $folder'
+                    .toLowerCase()
+                    .contains(query)) {
+                  articles.add(module);
+                }
+              } else if (folder == widget.folder) {
+                articles.add(module);
+              } else if (widget.folder.isEmpty ||
+                  folder.startsWith('${widget.folder}/')) {
+                final rest = widget.folder.isEmpty
+                    ? folder
+                    : folder.substring(widget.folder.length + 1);
+                folders.add(rest.split('/').first);
+              }
+            }
             for (final topic in _libraryTopics(context)) {
               if (query.isNotEmpty) {
                 if ('${topic.title} ${topic.folder}'.toLowerCase().contains(
@@ -303,6 +339,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           }
           topics.sort((a, b) => a.title.compareTo(b.title));
           visible.sort((a, b) => a.title.compareTo(b.title));
+          articles.sort((a, b) => a.title.compareTo(b.title));
           final sortedFolders = folders.toList()..sort();
           final segments = widget.folder.isEmpty
               ? <String>[]
@@ -453,6 +490,15 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                           key: Key('learning-topic-${topic.id}'),
                           title: topic.title,
                           category: topic.folder,
+                          details: topic.questionCount == null
+                              ? null
+                              : FutureBuilder<int>(
+                                  future: topic.questionCount!(context),
+                                  builder: (context, count) =>
+                                      (count.data ?? 0) > 0
+                                      ? Text(l10n.questionsCount(count.data!))
+                                      : const SizedBox.shrink(),
+                                ),
                           onTap: () => Navigator.of(
                             context,
                           ).push(MaterialPageRoute<void>(builder: topic.open)),
@@ -462,14 +508,34 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                           key: Key('pack-${pack.id}'),
                           title: pack.title,
                           category: pack.category,
-                          subtitle: l10n.questionsCount(pack.questions),
+                          details: Text(
+                            l10n.questionsCount(
+                              widget.difficulty == null
+                                  ? pack.questions
+                                  : pack.count(widget.difficulty!)!,
+                            ),
+                          ),
                           onTap: () => context.go(
                             _quizLocation(pack.id, null, widget.difficulty),
                           ),
                         ),
+                      for (final article in articles)
+                        _libraryCard(
+                          key: Key('study-module-${article.id}'),
+                          title: article.title,
+                          category: _studyLibraryFolder(article.category),
+                          cover: _studyCover(article),
+                          details: Text(
+                            _atlasQuizLabel(context, 'Article', 'Статья'),
+                          ),
+                          onTap: () => context.push(
+                            '/study/${Uri.encodeComponent(article.id)}',
+                          ),
+                        ),
                       if (sortedFolders.isEmpty &&
                           visible.isEmpty &&
-                          topics.isEmpty)
+                          topics.isEmpty &&
+                          articles.isEmpty)
                         Padding(
                           padding: const EdgeInsets.all(24),
                           child: Text(
@@ -494,7 +560,8 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
     required String title,
     required String category,
     required VoidCallback onTap,
-    String? subtitle,
+    String? cover,
+    Widget? details,
   }) => Card(
     margin: const EdgeInsets.symmetric(vertical: 4),
     child: ListTile(
@@ -504,7 +571,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Image.asset(
-          categoryCoverAsset(category),
+          cover ?? categoryCoverAsset(category),
           width: 64,
           height: 64,
           fit: BoxFit.cover,
@@ -513,7 +580,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
         ),
       ),
       title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: subtitle == null ? null : Text(subtitle),
+      subtitle: details,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     ),

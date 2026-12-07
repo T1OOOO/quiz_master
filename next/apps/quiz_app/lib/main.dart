@@ -25,6 +25,8 @@ import 'science_page.dart';
 import 'topic_collections.dart';
 import 'learning_topic.dart';
 import 'picture_quiz.dart';
+import 'music_video_stub.dart'
+    if (dart.library.js_interop) 'music_video_web.dart';
 import 'anatomy_practice.dart';
 import 'body_atlas.dart' show BodyAtlasPage, BodyLayer;
 import 'body_quiz.dart';
@@ -43,6 +45,7 @@ part 'journey_pages.dart';
 part 'discovery.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
+part 'popular_music.dart';
 part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';
@@ -366,11 +369,7 @@ class _MainNavigation extends StatelessWidget {
       return Scaffold(body: body);
     }
 
-    final selected = path.startsWith('/quizipedia')
-        ? 0
-        : path.startsWith('/study')
-        ? 2
-        : 1;
+    final selected = path.startsWith('/quizipedia') ? 0 : 1;
     final sections = [
       (
         '/quizipedia',
@@ -378,12 +377,11 @@ class _MainNavigation extends StatelessWidget {
         Icons.auto_stories,
         ru ? 'Квизипедия' : 'Quizipedia',
       ),
-      ('/library', Icons.quiz_outlined, Icons.quiz, ru ? 'Квизы' : 'Quizzes'),
       (
-        '/study',
-        Icons.menu_book_outlined,
-        Icons.menu_book,
-        ru ? 'Статьи' : 'Articles',
+        '/library',
+        Icons.quiz_outlined,
+        Icons.quiz,
+        ru ? 'Квизы и статьи' : 'Quizzes and articles',
       ),
     ];
     void select(int index) {

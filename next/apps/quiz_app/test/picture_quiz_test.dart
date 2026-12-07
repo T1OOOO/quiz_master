@@ -29,7 +29,12 @@ void main() {
         ]),
       );
       for (final MapEntry(key: pack, value: rows) in packs.entries) {
-        expect(rows, hasLength(pack == 'deviceTest' ? 8 : 6));
+        final expectedCount = switch (pack) {
+          'deviceTest' => 8,
+          'operaTest' => 20,
+          _ => 6,
+        };
+        expect(rows, hasLength(expectedCount));
         final entries = (rows as List).map((row) {
           final options = (row[1] as List).cast<String>();
           expect(options.toSet(), hasLength(4));
@@ -40,7 +45,11 @@ void main() {
             choices: options,
           );
         }).toList();
-        final round = buildPictureRound(entries, Random(42));
+        final round = buildPictureRound(
+          entries,
+          Random(42),
+          maxQuestions: pack == 'operaTest' ? 20 : 8,
+        );
         expect(round, hasLength(rows.length));
         for (final item in round) {
           expect(item.answer.choices, unorderedEquals(item.options));
@@ -48,6 +57,24 @@ void main() {
       }
     },
   );
+
+  test('extended listening rounds keep 20 distinct sourced answers', () {
+    final entries = List.generate(
+      24,
+      (index) => PictureEntry(
+        name: 'Track $index',
+        region: index.isEven ? 'ru' : 'world',
+        audio: 'assets/quizipedia/clip-$index.mp3',
+      ),
+    );
+    final round = buildPictureRound(
+      entries,
+      Random(7),
+      maxQuestions: 20,
+    );
+    expect(round, hasLength(20));
+    expect(round.map((item) => item.answer.name).toSet(), hasLength(20));
+  });
 
   test('licensed media has working asset paths and source metadata', () async {
     for (final (pack, count) in [
@@ -65,6 +92,41 @@ void main() {
         final media = await rootBundle.load(row['asset'] as String);
         expect(media.lengthInBytes, greaterThan(4096));
       }
+    }
+  });
+
+  test('classical clips have a credited composer portrait when available', () {
+    final tracks = jsonDecode(
+      File('assets/quizipedia/picture_classical.json').readAsStringSync(),
+    ) as List;
+    expect(tracks, hasLength(greaterThanOrEqualTo(14)));
+    final portraits = tracks
+        .cast<Map<String, dynamic>>()
+        .where((row) => (row['portrait_asset'] as String?)?.isNotEmpty == true);
+    expect(portraits, hasLength(greaterThanOrEqualTo(14)));
+    for (final row in portraits) {
+      expect(File(row['portrait_asset'] as String).lengthSync(), greaterThan(4096));
+      expect(Uri.parse(row['portrait_source'] as String).scheme, 'https');
+      expect(row['portrait_credit'], isNotEmpty);
+      expect(row['portrait_license'], isNotEmpty);
+    }
+  });
+
+  test('public-domain song excerpts keep optional lyrics sourced', () {
+    final tracks = jsonDecode(
+      File('assets/quizipedia/picture_songs.json').readAsStringSync(),
+    ) as List;
+    final withLyrics = tracks
+        .cast<Map<String, dynamic>>()
+        .where(
+          (row) =>
+              (row['lyrics_ru'] as String?)?.isNotEmpty == true ||
+              (row['lyrics_en'] as String?)?.isNotEmpty == true,
+        )
+        .toList();
+    expect(withLyrics, hasLength(greaterThanOrEqualTo(5)));
+    for (final row in withLyrics) {
+      expect(Uri.parse(row['lyrics_source'] as String).scheme, 'https');
     }
   });
 

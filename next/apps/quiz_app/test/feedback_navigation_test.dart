@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
-  testWidgets('wide layout connects all three sections using a rail', (
+  testWidgets('wide layout opens the combined library using a rail', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 800);
@@ -28,8 +28,7 @@ void main() {
     expect(rail, findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     for (final (label, index) in [
-      ('Quizzes', 1),
-      ('Articles', 2),
+      ('Quizzes and articles', 1),
       ('Quizipedia', 0),
     ]) {
       await tester.tap(find.descendant(of: rail, matching: find.text(label)));
@@ -40,9 +39,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Russian phone menu opens library and study without a drawer', (
-    tester,
-  ) async {
+  testWidgets('Russian phone menu opens the combined library', (tester) async {
     tester.view.physicalSize = const Size(320, 680);
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
@@ -61,16 +58,16 @@ void main() {
     await tester.pumpAndSettle();
     final menu = find.byType(NavigationBar);
     expect(menu, findsOneWidget);
-    for (final label in ['Квизипедия', 'Квизы', 'Статьи']) {
+    for (final label in ['Квизипедия', 'Квизы и статьи']) {
       expect(
         find.descendant(of: menu, matching: find.text(label)).hitTestable(),
         findsOneWidget,
       );
     }
-    await tester.tap(find.descendant(of: menu, matching: find.text('Статьи')));
-    await tester.pumpAndSettle();
-    expect(find.byType(StudyLibraryPage), findsOneWidget);
-    await tester.tap(find.descendant(of: menu, matching: find.text('Квизы')));
+    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(2));
+    await tester.tap(
+      find.descendant(of: menu, matching: find.text('Квизы и статьи')),
+    );
     await tester.pumpAndSettle();
     expect(find.byType(DiscoveryPage), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -73,6 +73,12 @@ class PictureEntry {
     this.audio,
     this.prompt,
     this.choices,
+    this.illustration,
+    this.lyrics,
+    this.lyricsSource = '',
+    this.portraitSource = '',
+    this.portraitCredit = '',
+    this.durationSeconds,
     this.fact = '',
     this.source = '',
     this.credit = '',
@@ -83,8 +89,12 @@ class PictureEntry {
   });
 
   final String name, fact, source, credit, licenseUrl, region, comparisonGroup;
-  final int? year;
-  final String? asset, flag, audio, prompt, imageUrl;
+  final String lyricsSource, portraitSource, portraitCredit;
+  final int? year, durationSeconds;
+
+  /// A visual accompaniment for an audio entry. It is deliberately separate
+  /// from [audio], so a recording can keep its own asset path.
+  final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
   final List<String>? choices;
 }
 
@@ -95,6 +105,7 @@ List<PictureQuestion> buildPictureRound(
   Random random, {
   List<String> extraOptions = const [],
   List<PictureEntry> optionEntries = const [],
+  int maxQuestions = 8,
 }) {
   final shuffled = entries.toList()..shuffle(random);
   final distinct = {
@@ -108,11 +119,11 @@ List<PictureQuestion> buildPictureRound(
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
       ? {
-          ...distinct.where((e) => e.region == 'ru').take(4),
-          ...distinct.where((e) => e.region == 'world').take(4),
+          ...distinct.where((e) => e.region == 'ru').take(maxQuestions ~/ 2),
+          ...distinct.where((e) => e.region == 'world').take(maxQuestions ~/ 2),
           ...distinct,
-        }.take(8).toList()
-      : distinct.take(8).toList();
+        }.take(maxQuestions).toList()
+      : distinct.take(maxQuestions).toList();
   if (songs) chosen.shuffle(random);
 
   int relevance(PictureEntry answer, String name) {
@@ -188,6 +199,11 @@ Future<List<PictureEntry>> _entries(
               topic == _PictureTopic.songTitles ? 'name' : 'performer',
             ),
             audio: value(row, 'asset'),
+            lyrics: local(row, 'lyrics').isNotEmpty
+                ? local(row, 'lyrics')
+                : value(row, 'lyrics_${ru ? 'en' : 'ru'}'),
+            lyricsSource: value(row, 'lyrics_source'),
+            durationSeconds: int.tryParse(value(row, 'seconds')),
             fact: local(row, 'fact'),
             source: value(row, 'source'),
             licenseUrl: value(row, 'license_url'),
@@ -217,6 +233,16 @@ Future<List<PictureEntry>> _entries(
               _ => local(row, 'name'),
             },
             audio: value(row, 'asset'),
+            durationSeconds: int.tryParse(value(row, 'duration_s')),
+            illustration: value(row, 'image_asset').isEmpty
+                ? value(row, 'portrait_asset')
+                : value(row, 'image_asset'),
+            imageUrl: value(row, 'image_url'),
+            portraitSource: value(row, 'portrait_source'),
+            portraitCredit: [
+              value(row, 'portrait_credit'),
+              value(row, 'portrait_license'),
+            ].where((part) => part.isNotEmpty).join(' · '),
             comparisonGroup: topic == _PictureTopic.works
                 ? local(row, 'composer')
                 : value(row, 'kind'),
@@ -533,9 +559,28 @@ class PictureQuizPage extends StatelessWidget {
   /// A stable route for catalogue rows that store a PictureTopic name.
   static Widget namedRound(BuildContext context, String topicName) =>
       _PictureTopicPage(
-        topic: _PictureTopic.values.byName(topicName),
+        topic: _topicForName(topicName),
         ru: Localizations.localeOf(context).languageCode == 'ru',
+        region: topicName == 'songTraditional' ? 'ru' : null,
+        fullRound: true,
       );
+
+  static _PictureTopic _topicForName(String name) => switch (name) {
+    'songTraditional' => _PictureTopic.songTitles,
+    _ => _PictureTopic.values.byName(name),
+  };
+
+  /// Returns the number of distinct questions available after the same
+  /// filtering used by the named topic route.
+  static Future<int> questionCount(BuildContext context, String name) async {
+    final topic = _topicForName(name);
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final entries = await _entries(DefaultAssetBundle.of(context), topic, ru);
+    final selected = name == 'songTraditional'
+        ? entries.where((entry) => entry.region == 'ru').toList()
+        : entries;
+    return buildPictureRound(selected, Random(0), maxQuestions: 20).length;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -596,6 +641,8 @@ class PictureQuizPage extends StatelessWidget {
   }
 }
 
+int _roundQuestionLimit(_PictureTopic topic) => topic.isAudio ? 20 : 8;
+
 class _PictureTopicPage extends StatelessWidget {
   const _PictureTopicPage({
     required this.topic,
@@ -604,6 +651,7 @@ class _PictureTopicPage extends StatelessWidget {
     this.group,
     this.entries,
     this.optionEntries = const [],
+    this.fullRound = false,
   });
 
   final _PictureTopic topic;
@@ -611,6 +659,7 @@ class _PictureTopicPage extends StatelessWidget {
   final String? region, group;
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
+  final bool fullRound;
 
   @override
   Widget build(BuildContext context) => LearningTopicPage(
@@ -621,6 +670,7 @@ class _PictureTopicPage extends StatelessWidget {
       region: region,
       group: group,
       entries: entries,
+      fullRound: fullRound,
     ),
     practice: (_) => _PictureRound(
       topic: topic,
@@ -630,6 +680,7 @@ class _PictureTopicPage extends StatelessWidget {
       entries: entries,
       optionEntries: optionEntries,
       embedded: true,
+      fullRound: fullRound,
     ),
   );
 }
@@ -641,12 +692,14 @@ class _PictureTheory extends StatefulWidget {
     this.region,
     this.group,
     this.entries,
+    this.fullRound = false,
   });
 
   final _PictureTopic topic;
   final bool ru;
   final String? region, group;
   final List<PictureEntry>? entries;
+  final bool fullRound;
 
   @override
   State<_PictureTheory> createState() => _PictureTheoryState();
@@ -692,10 +745,53 @@ class _PictureTheoryState extends State<_PictureTheory> {
       }
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
+      final entries = snapshot.data!;
+      final practiceCount = min(
+        entries.length,
+        widget.fullRound ? 20 : _roundQuestionLimit(widget.topic),
+      );
+      final introduction = widget.topic == _PictureTopic.operaTest
+          ? (widget.ru
+                ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'
+                : 'Every practice question is collected below, with separate question, answer, and explanation sections.')
+          : (widget.ru
+                ? 'Прослушайте фрагменты и сверяйте детали перед тренировкой.'
+                : 'Play the excerpts and review the details before practice.');
       return ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(
+          horizontal: max(16, (MediaQuery.sizeOf(context).width - 900) / 2),
+          vertical: 16,
+        ),
         children: [
-          for (final entry in snapshot.data!)
+          Card(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.topic == _PictureTopic.operaTest
+                        ? (widget.ru ? 'Разбор оперы' : 'Opera review')
+                        : (widget.ru
+                              ? 'Материал к практике'
+                              : 'Practice guide'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    practiceCount.toString() +
+                        (widget.ru ? ' вопросов' : ' prompts'),
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(introduction),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (final entry in entries)
             Card(
               key: Key('picture-theory-${entry.name}'),
               clipBehavior: Clip.antiAlias,
@@ -706,26 +802,103 @@ class _PictureTheoryState extends State<_PictureTheory> {
                   children: [
                     if (entry.prompt != null) ...[
                       Text(
+                        widget.ru ? 'ВОПРОС' : 'QUESTION',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
                         entry.prompt!,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),
+                      Text(
+                        widget.ru ? 'ОТВЕТ' : 'ANSWER',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
                       Text('${widget.ru ? 'Ответ' : 'Answer'}: ${entry.name}'),
                     ] else
                       Text(
                         entry.name,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                    if (_hasMedia(entry)) ...[
+                    if (entry.audio != null && _hasVisual(entry)) ...[
+                      const SizedBox(height: 12),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final player = AudioExcerptPlayer(
+                            asset: entry.audio!,
+                            ru: widget.ru,
+                            knownDuration: entry.durationSeconds == null
+                                ? null
+                                : Duration(seconds: entry.durationSeconds!),
+                          );
+                          final portrait = SizedBox(
+                            height: 176,
+                            child: Center(
+                              child: _entryVisual(entry, widget.ru)!,
+                            ),
+                          );
+                          if (constraints.maxWidth < 640) {
+                            return Column(
+                              children: [
+                                player,
+                                const SizedBox(height: 12),
+                                portrait,
+                              ],
+                            );
+                          }
+                          return Row(
+                            children: [
+                              Expanded(child: player),
+                              const SizedBox(width: 24),
+                              SizedBox(width: 210, child: portrait),
+                            ],
+                          );
+                        },
+                      ),
+                    ] else if (entry.audio != null) ...[
+                      const SizedBox(height: 12),
+                      AudioExcerptPlayer(
+                        asset: entry.audio!,
+                        ru: widget.ru,
+                        knownDuration: entry.durationSeconds == null
+                            ? null
+                            : Duration(seconds: entry.durationSeconds!),
+                      ),
+                    ] else if (_hasVisual(entry)) ...[
                       const SizedBox(height: 12),
                       SizedBox(
                         height: 220,
-                        child: Center(child: _pictureMedia(entry, widget.ru)),
+                        child: Center(child: _entryVisual(entry, widget.ru)!),
                       ),
                     ],
                     if (entry.fact.isNotEmpty) ...[
                       const SizedBox(height: 12),
+                      Text(
+                        widget.ru ? 'ПОЯСНЕНИЕ' : 'EXPLANATION',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
                       Text(entry.fact),
+                    ],
+                    if (entry.lyrics case final String lyrics
+                        when lyrics.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        widget.ru ? 'ТЕКСТ ФРАГМЕНТА' : 'EXCERPT LYRICS',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(lyrics),
                     ],
                     if (entry.credit.isNotEmpty) ...[
                       const SizedBox(height: 8),
@@ -734,15 +907,45 @@ class _PictureTheoryState extends State<_PictureTheory> {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
-                    if (Uri.tryParse(entry.source) case final Uri uri
-                        when uri.scheme == 'https')
-                      TextButton(
-                        onPressed: () => launchUrl(
-                          uri,
-                          mode: LaunchMode.externalApplication,
-                        ),
-                        child: Text(widget.ru ? 'Источник' : 'Source'),
-                      ),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final (url, label) in [
+                          (
+                            entry.source,
+                            entry.audio == null
+                                ? (widget.ru ? 'Источник' : 'Source')
+                                : (widget.ru
+                                      ? 'Полная запись'
+                                      : 'Full recording'),
+                          ),
+                          (
+                            entry.licenseUrl,
+                            widget.ru ? 'Лицензия' : 'License',
+                          ),
+                          (
+                            entry.lyricsSource,
+                            widget.ru ? 'Источник текста' : 'Lyrics source',
+                          ),
+                          if (entry.portraitCredit.isNotEmpty)
+                            (
+                              entry.portraitSource,
+                              widget.ru
+                                  ? 'Портрет: ${entry.portraitCredit}'
+                                  : 'Portrait: ${entry.portraitCredit}',
+                            ),
+                        ])
+                          if (Uri.tryParse(url) case final Uri uri
+                              when uri.scheme == 'https')
+                            TextButton(
+                              onPressed: () => launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                              ),
+                              child: Text(label),
+                            ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -753,11 +956,44 @@ class _PictureTheoryState extends State<_PictureTheory> {
   );
 }
 
-bool _hasMedia(PictureEntry entry) =>
-    entry.asset != null ||
-    entry.imageUrl != null ||
+bool _hasVisual(PictureEntry entry) =>
+    (entry.illustration?.isNotEmpty ?? false) ||
+    (entry.imageUrl?.isNotEmpty ?? false) ||
     entry.flag != null ||
-    entry.audio != null;
+    (entry.audio == null && entry.asset != null);
+
+Widget? _entryVisual(PictureEntry entry, bool ru) => switch ((
+  entry.flag,
+  entry.imageUrl,
+  entry.illustration,
+  entry.audio == null ? entry.asset : null,
+)) {
+  (final String encoded, _, _, _) => Image.memory(
+    base64Decode(encoded),
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  ),
+  (_, final String imageUrl, _, _) when imageUrl.isNotEmpty => Image.network(
+    imageUrl,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+    webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+    errorBuilder: (_, _, _) => Center(
+      child: Text(ru ? 'Изображение недоступно' : 'Image unavailable'),
+    ),
+  ),
+  (_, _, final String asset, _) when asset.isNotEmpty => Image.asset(
+    asset,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  ),
+  (_, _, _, final String asset) => Image.asset(
+    asset,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  ),
+  _ => null,
+};
 
 Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
   entry.audio,
@@ -766,7 +1002,13 @@ Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
 )) {
   (final String audio, _, _) => Builder(
     builder: (context) => TickerMode.of(context)
-        ? AudioExcerptPlayer(asset: audio, ru: ru)
+        ? AudioExcerptPlayer(
+            asset: audio,
+            ru: ru,
+            knownDuration: entry.durationSeconds == null
+                ? null
+                : Duration(seconds: entry.durationSeconds!),
+          )
         : const SizedBox.shrink(),
   ),
   (_, final String encoded, _) => Image.memory(
@@ -799,6 +1041,7 @@ class _PictureRound extends StatefulWidget {
     this.entries,
     this.optionEntries = const [],
     this.embedded = false,
+    this.fullRound = false,
   });
   final _PictureTopic topic;
   final bool ru;
@@ -806,6 +1049,7 @@ class _PictureRound extends StatefulWidget {
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
   final bool embedded;
+  final bool fullRound;
 
   @override
   State<_PictureRound> createState() => _PictureRoundState();
@@ -866,6 +1110,9 @@ class _PictureRoundState extends State<_PictureRound> {
             snapshot.data!,
             _random,
             optionEntries: widget.optionEntries,
+            maxQuestions: widget.fullRound
+                ? 20
+                : _roundQuestionLimit(widget.topic),
           );
           if (round.isEmpty) {
             return Center(
@@ -962,6 +1209,13 @@ class _PictureRoundState extends State<_PictureRound> {
                           child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                         ),
                       if (answered) ...[
+                        if (_hasVisual(answer)) ...[
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            height: 180,
+                            child: Center(child: _entryVisual(answer, ru)!),
+                          ),
+                        ],
                         Text(
                           correct
                               ? (ru ? 'Верно!' : 'Correct!')
@@ -969,6 +1223,15 @@ class _PictureRoundState extends State<_PictureRound> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         if (answer.fact.isNotEmpty) Text(answer.fact),
+                        if (answer.lyrics case final String lyrics
+                            when lyrics.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            ru ? 'Текст фрагмента' : 'Excerpt lyrics',
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                          Text(lyrics),
+                        ],
                         if (answer.credit.isNotEmpty) Text(answer.credit),
                         if (Uri.tryParse(answer.source) case final Uri uri
                             when uri.scheme == 'https')
@@ -1017,10 +1280,16 @@ class _PictureRoundState extends State<_PictureRound> {
 }
 
 class AudioExcerptPlayer extends StatefulWidget {
-  const AudioExcerptPlayer({super.key, required this.asset, required this.ru});
+  const AudioExcerptPlayer({
+    super.key,
+    required this.asset,
+    required this.ru,
+    this.knownDuration,
+  });
 
   final String asset;
   final bool ru;
+  final Duration? knownDuration;
 
   @override
   State<AudioExcerptPlayer> createState() => _AudioExcerptPlayerState();
@@ -1029,6 +1298,22 @@ class AudioExcerptPlayer extends StatefulWidget {
 class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
   final _player = AudioPlayer();
   bool _busy = false;
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _player.onPositionChanged.listen((position) {
+      if (mounted) setState(() => _position = position);
+    });
+    _player.onDurationChanged.listen((duration) {
+      if (mounted) setState(() => _duration = duration);
+    });
+    _player.onPlayerComplete.listen((_) {
+      if (mounted) setState(() => _position = Duration.zero);
+    });
+  }
 
   @override
   void dispose() {
@@ -1066,18 +1351,65 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
     }
   }
 
+  String _time(Duration value) {
+    final minutes = value.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final seconds = value.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
+
   @override
   Widget build(BuildContext context) => StreamBuilder<PlayerState>(
     stream: _player.onPlayerStateChanged,
     builder: (context, snapshot) {
       final playing = snapshot.data == PlayerState.playing;
-      return FilledButton.tonalIcon(
-        onPressed: _busy ? null : _toggle,
-        icon: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
-        label: Text(
-          playing
-              ? (widget.ru ? 'Пауза' : 'Pause')
-              : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
+      final duration = _duration == Duration.zero
+          ? widget.knownDuration ?? Duration.zero
+          : _duration;
+      final maximum = duration.inMilliseconds.toDouble();
+      final current = _position.inMilliseconds
+          .clamp(0, _duration.inMilliseconds)
+          .toDouble();
+      return Semantics(
+        label: widget.ru ? 'Проигрыватель фрагмента' : 'Excerpt player',
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FilledButton.tonalIcon(
+              onPressed: _busy ? null : _toggle,
+              icon: Icon(
+                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+              ),
+              label: Text(
+                playing
+                    ? (widget.ru ? 'Пауза' : 'Pause')
+                    : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Text(
+                  _time(_position),
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                Expanded(
+                  child: Slider(
+                    value: maximum == 0 ? 0 : current,
+                    max: maximum == 0 ? 1 : maximum,
+                    onChanged: maximum == 0
+                        ? null
+                        : (milliseconds) => _player.seek(
+                            Duration(milliseconds: milliseconds.round()),
+                          ),
+                  ),
+                ),
+                Text(
+                  _time(duration),
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+              ],
+            ),
+          ],
         ),
       );
     },

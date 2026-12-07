@@ -339,7 +339,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(module.questions.first.text), findsOneWidget);
       expect(find.text(module.questions.last.text), findsOneWidget);
-      expect(find.text('Choice C\nReason from the source.'), findsNWidgets(2));
+      expect(find.text('Answer: Choice C'), findsNWidgets(2));
+      expect(find.text('Reason from the source.'), findsNWidgets(2));
       await tester.tap(find.text('Practice'));
       await tester.pumpAndSettle();
       expect(find.byType(QuestionCard), findsOneWidget);
