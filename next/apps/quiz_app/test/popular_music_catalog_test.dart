@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('the popular music library covers every decade with 30 distinct hits and multiple genres', () {
+  test('the popular music library covers every decade with at least 35 distinct hits and multiple genres', () {
     final data = jsonDecode(
       File('assets/quizipedia/music_popular.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -34,7 +34,8 @@ void main() {
       byDecade.keys,
       unorderedEquals([1960, 1970, 1980, 1990, 2000, 2010, 2020]),
     );
-    expect(byDecade.values, everyElement(30));
+    expect(byDecade.values, everyElement(greaterThanOrEqualTo(35)));
+    expect(tracks.length, greaterThanOrEqualTo(320));
     expect(
       genres,
       unorderedEquals([

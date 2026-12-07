@@ -374,14 +374,14 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
           DefaultAssetBundle.of(context),
           widget.actors,
           Localizations.localeOf(context).languageCode == 'ru',
-        ).then(
-          (entries) => widget.actors
+        ).then((entries) {
+          final roundPool = widget.actors
               ? entries
-              : (entries
+              : entries
                     .where((entry) => !entry.credit.contains(' / '))
-                    .toList()
-                  ..shuffle(Random(_roundSeed))),
-        );
+                    .toList();
+          return roundPool..shuffle(Random(_roundSeed));
+        });
   }
 
   @override
