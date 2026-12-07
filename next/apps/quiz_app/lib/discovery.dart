@@ -75,7 +75,7 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
   _LibraryTopic(
     'screen-films',
     'Кино',
-    _atlasQuizLabel(context, 'Illustrated film guide', 'Фильмы с иллюстрациями'),
+    _atlasQuizLabel(context, 'Films and posters', 'Фильмы и афиши'),
     (_) => const ScreenCatalogPage(actors: false),
   ),
   _LibraryTopic(
@@ -397,6 +397,26 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
+                      if (query.isEmpty &&
+                          widget.difficulty == null &&
+                          [
+                            '',
+                            'Кино',
+                            'Музыка',
+                            'Музыка/Песни',
+                          ].contains(widget.folder))
+                        TextButton.icon(
+                          onPressed: () =>
+                              context.push('/library/cinema-music'),
+                          icon: const Icon(Icons.video_library_outlined),
+                          label: Text(
+                            _atlasQuizLabel(
+                              context,
+                              'Cinema and music',
+                              'Кино и музыка',
+                            ),
+                          ),
+                        ),
                       const SizedBox(height: 12),
                       if (packs.any((pack) => pack.difficultyCounts != null))
                         Wrap(

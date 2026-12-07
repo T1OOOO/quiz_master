@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show AssetBundle;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'learning_topic.dart';
@@ -12,12 +12,20 @@ class ScreenCatalogPage extends StatelessWidget {
 
   final bool actors;
 
+  static Future<(int films, int actors)> counts(AssetBundle bundle) async {
+    final screens = await _screenData(bundle);
+    return (
+      (screens['films'] as List).length,
+      (screens['actors'] as List).length,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final title = actors
         ? (ru ? 'Актёры и роли' : 'Actors and roles')
-        : (ru ? 'Фильмы с иллюстрациями' : 'Illustrated film guide');
+        : (ru ? 'Фильмы и афиши' : 'Films and posters');
     return LearningTopicPage(
       title: title,
       theory: (_) => _Catalog(actors: actors),
@@ -26,14 +34,16 @@ class ScreenCatalogPage extends StatelessWidget {
   }
 }
 
+Future<Map<String, dynamic>> _screenData(AssetBundle bundle) async =>
+    jsonDecode(await bundle.loadString('assets/quizipedia/screen_catalog.json'))
+        as Map<String, dynamic>;
+
 Future<List<_ScreenEntry>> _entries(
   AssetBundle bundle,
   bool actors,
   bool ru,
 ) async {
-  final decoded = jsonDecode(
-    await bundle.loadString('assets/quizipedia/screen_catalog.json'),
-  ) as Map<String, dynamic>;
+  final decoded = await _screenData(bundle);
   final rows = (decoded[actors ? 'actors' : 'films'] as List).cast<Map>();
   final attributions = decoded['image_attributions'] as Map<String, dynamic>;
   return rows.map((row) {
@@ -61,6 +71,7 @@ class _Catalog extends StatefulWidget {
 class _CatalogState extends State<_Catalog> {
   late Future<List<_ScreenEntry>> _entriesFuture;
   String _query = '';
+  int? _decade;
 
   @override
   void didChangeDependencies() {
@@ -89,8 +100,13 @@ class _CatalogState extends State<_Catalog> {
                 : const CircularProgressIndicator(),
           );
         }
-        final visible = snapshot.data!
+        final entries = snapshot.data!;
+        final decades = widget.actors
+            ? const <int>[]
+            : (entries.map((entry) => entry.decade).toSet().toList()..sort());
+        final visible = entries
             .where((entry) => entry.searchable.contains(_query))
+            .where((entry) => _decade == null || entry.decade == _decade)
             .toList();
         return Column(
           children: [
@@ -109,37 +125,58 @@ class _CatalogState extends State<_Catalog> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                ru
-                    ? '${visible.length} из ${snapshot.data!.length}'
-                    : '${visible.length} of ${snapshot.data!.length}',
-                style: Theme.of(context).textTheme.bodySmall,
+              child: Wrap(
+                spacing: 16,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (decades.isNotEmpty)
+                    DropdownButton<int?>(
+                      key: const Key('film-decade'),
+                      value: _decade,
+                      items: [
+                        DropdownMenuItem(
+                          child: Text(ru ? 'Все десятилетия' : 'All decades'),
+                        ),
+                        for (final decade in decades)
+                          DropdownMenuItem(
+                            value: decade,
+                            child: Text(ru ? '$decade-е' : '${decade}s'),
+                          ),
+                      ],
+                      onChanged: (decade) => setState(() => _decade = decade),
+                    ),
+                  Text(
+                    ru
+                        ? '${visible.length} из ${entries.length}'
+                        : '${visible.length} of ${entries.length}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ),
             ),
             Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final columns = constraints.maxWidth >= 720 ? 3 : 2;
-                  return GridView.builder(
-                    padding: const EdgeInsets.all(16),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      childAspectRatio: columns == 3 ? .76 : .69,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                    ),
-                    itemCount: visible.length,
-                    itemBuilder: (context, index) => _EntryTile(
-                      entry: visible[index],
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => _EntryDetails(entry: visible[index]),
+              child: visible.isEmpty
+                  ? Center(child: Text(ru ? 'Ничего не найдено' : 'No results'))
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: widget.actors ? 340 : 232,
+                        childAspectRatio: .69,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                      ),
+                      itemCount: visible.length,
+                      itemBuilder: (context, index) => _EntryTile(
+                        entry: visible[index],
+                        actors: widget.actors,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                _EntryDetails(entry: visible[index]),
+                          ),
                         ),
                       ),
                     ),
-                  );
-                },
-              ),
             ),
           ],
         );
@@ -149,42 +186,51 @@ class _CatalogState extends State<_Catalog> {
 }
 
 class _EntryTile extends StatelessWidget {
-  const _EntryTile({required this.entry, required this.onTap});
+  const _EntryTile({
+    required this.entry,
+    required this.actors,
+    required this.onTap,
+  });
   final _ScreenEntry entry;
+  final bool actors;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: entry.title,
-    child: Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: _ScreenImage(entry: entry)),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 9, 12, 2),
-              child: Text(
-                entry.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall,
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              child: _ScreenImage(
+                entry: entry,
+                fit: actors ? BoxFit.cover : BoxFit.contain,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-              child: Text(
-                '${entry.years} · ${entry.credit}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 9, 12, 2),
+            child: Text(
+              entry.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleSmall,
             ),
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+            child: Text(
+              '${entry.years} · ${entry.credit}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -253,13 +299,17 @@ class _EntryDetails extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text('${entry.years} · ${entry.credit}'),
-                  const SizedBox(height: 16),
-                  Text(entry.summary),
-                  const SizedBox(height: 14),
-                  Text(
-                    entry.role,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  if (entry.summary.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(entry.summary),
+                  ],
+                  if (entry.role.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      entry.role,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ],
                   if (source?.scheme == 'https') ...[
                     const SizedBox(height: 20),
                     FilledButton.tonalIcon(
@@ -310,6 +360,7 @@ class _ScreenPractice extends StatefulWidget {
 }
 
 class _ScreenPracticeState extends State<_ScreenPractice> {
+  final int _roundSeed = Random().nextInt(1 << 31);
   int _index = 0;
   String? _answer;
   int _score = 0;
@@ -318,11 +369,19 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _entriesFuture = _entries(
-      DefaultAssetBundle.of(context),
-      widget.actors,
-      Localizations.localeOf(context).languageCode == 'ru',
-    );
+    _entriesFuture =
+        _entries(
+          DefaultAssetBundle.of(context),
+          widget.actors,
+          Localizations.localeOf(context).languageCode == 'ru',
+        ).then(
+          (entries) => widget.actors
+              ? entries
+              : (entries
+                    .where((entry) => !entry.credit.contains(' / '))
+                    .toList()
+                  ..shuffle(Random(_roundSeed))),
+        );
   }
 
   @override
@@ -371,7 +430,10 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                   : 'Question ${_index + 1} of $count',
             ),
             const SizedBox(height: 12),
-            Text(entry.title, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              widget.actors ? entry.title : '${entry.title} (${entry.years})',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: 10),
             Text(
               widget.actors
@@ -458,6 +520,7 @@ class _ScreenEntry {
   final String? imageSource, imageCredit, imageLicense, imageLicenseUrl;
   final bool imageChanged;
   final String searchAlias;
+  int get decade => (int.tryParse(years) ?? 0) ~/ 10 * 10;
   String get searchable => '$title $searchAlias $years $credit $summary $role'
       .toLowerCase()
       .replaceAll('ё', 'е');

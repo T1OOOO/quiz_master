@@ -48,6 +48,7 @@ part 'source_style.dart';
 part 'study_pages.dart';
 part 'popular_music.dart';
 part 'band_catalog.dart';
+part 'cinema_music.dart';
 part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';
@@ -300,6 +301,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 state.uri.queryParameters['difficulty'],
               ),
             ),
+          ),
+          GoRoute(
+            path: '/library/cinema-music',
+            builder: (_, _) => const _CinemaMusicPage(),
           ),
           GoRoute(path: '/', builder: (_, _) => const CatalogPage()),
           GoRoute(
