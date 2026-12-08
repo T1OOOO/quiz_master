@@ -130,32 +130,6 @@
     }
   },
   {
-    "id": "Q355113",
-    "name_ru": "Аделина Дмитриевна Сотникова",
-    "name_en": "Adelina Sotnikova",
-    "caption_ru": "Культура · 1996",
-    "caption_en": "Culture · 1996",
-    "thumbnail_asset": "assets/quizipedia/people-child-q355113-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q355113.webp",
-      "date_ru": "2008",
-      "date_en": "2008",
-      "source": "https://commons.wikimedia.org/wiki/File:Adelina_Sotnikova_-_2009_Russian_Championships_-_01.jpg",
-      "license": "CC BY 4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0",
-      "credit": "Министерство спорта Республики Татарстан"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q355113.webp",
-      "date_ru": "2014",
-      "date_en": "2014",
-      "source": "https://commons.wikimedia.org/wiki/File:Adelina_Sotnikova_Sochi_Medal_Ceremony_05_(cropped).jpg",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "credit": "Korea.net"
-    }
-  },
-  {
     "id": "Q110192415",
     "name_ru": "Аделия Тиграновна Петросян",
     "name_en": "Adeliia Petrosian",
@@ -491,58 +465,6 @@
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "credit": "Divmel ic"
-    }
-  },
-  {
-    "id": "Q24456716",
-    "name_ru": "Аманда Анисимова",
-    "name_en": "Amanda Anisimova",
-    "caption_ru": "Культура · 2001",
-    "caption_en": "Culture · 2001",
-    "thumbnail_asset": "assets/quizipedia/people-child-q24456716-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q24456716.webp",
-      "date_ru": "2017",
-      "date_en": "2017",
-      "source": "https://commons.wikimedia.org/wiki/File:Amanda_Anisimova_(cropped).jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "credit": "Sportsfan77777"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q24456716.webp",
-      "date_ru": "2019",
-      "date_en": "2019",
-      "source": "https://commons.wikimedia.org/wiki/File:Anisimova_RG19_(32)_(48199400552).jpg",
-      "license": "CC BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-      "credit": "si.robi"
-    }
-  },
-  {
-    "id": "Q21084143",
-    "name_ru": "Анастасия Ильинична Скопцова",
-    "name_en": "Anastasia Skoptsova",
-    "caption_ru": "Спорт · 2000",
-    "caption_en": "Sport · 2000",
-    "thumbnail_asset": "assets/quizipedia/people-child-q21084143-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q21084143.webp",
-      "date_ru": "2015",
-      "date_en": "2015",
-      "source": "https://commons.wikimedia.org/wiki/File:2015_ISU_Junior_Grand_Prix_Final_Anastasia_Skoptcova_Kirill_Aleshin_IMG_6777.JPG",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "credit": "Luu"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q21084143.webp",
-      "date_ru": "2018",
-      "date_en": "2018",
-      "source": "https://commons.wikimedia.org/wiki/File:Anastasia_Skoptsova_and_Kirill_Aleshin_at_the_2018_World_Junior_Championships.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "credit": "David W. Carmichael"
     }
   },
   {
@@ -1037,6 +959,32 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0",
       "credit": "Raph_PH"
+    }
+  },
+  {
+    "id": "Q104358",
+    "name_ru": "Билли Холидей",
+    "name_en": "Billie Holiday",
+    "caption_ru": "Культура · 1915",
+    "caption_en": "Culture · 1915",
+    "thumbnail_asset": "assets/quizipedia/people-child-q104358-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q104358.webp",
+      "date_ru": "2 года",
+      "date_en": "age 2",
+      "source": "https://commons.wikimedia.org/wiki/File:Billie_Holiday_1917.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Unknown author Unknown author"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q104358.webp",
+      "date_ru": "1947",
+      "date_en": "1947",
+      "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Billie_Holiday_and_Mister,_Downbeat,_New_York,_N.Y.,_ca._Feb._1947_(LOC,_5020400274,_cropped).jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "William P. Gottlieb"
     }
   },
   {
@@ -2210,32 +2158,6 @@
     }
   },
   {
-    "id": "Q19482705",
-    "name_ru": "Диана Никитина",
-    "name_en": "Diāna Ņikitina",
-    "caption_ru": "Спорт · 2000",
-    "caption_en": "Sport · 2000",
-    "thumbnail_asset": "assets/quizipedia/people-child-q19482705-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q19482705.webp",
-      "date_ru": "2017",
-      "date_en": "2017",
-      "source": "https://commons.wikimedia.org/wiki/File:Di%C4%81na_%C5%85ikitina_2016.png",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "credit": "Fsphotos2015"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q19482705.webp",
-      "date_ru": "2018",
-      "date_en": "2018",
-      "source": "https://commons.wikimedia.org/wiki/File:2018_EC_Di%C4%81na_%C5%85ikitina_2018-01-18_14-52-37_(2).jpg",
-      "license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "credit": "Luu"
-    }
-  },
-  {
     "id": "Q17515",
     "name_ru": "Диего Марадона",
     "name_en": "Diego Maradona",
@@ -2363,32 +2285,6 @@
       "license": "Public domain",
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "credit": "David Gahr"
-    }
-  },
-  {
-    "id": "Q447345",
-    "name_ru": "Дорис Итон Трэвис",
-    "name_en": "Doris Eaton Travis",
-    "caption_ru": "Культура · 1904",
-    "caption_en": "Culture · 1904",
-    "thumbnail_asset": "assets/quizipedia/people-child-q447345-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q447345.webp",
-      "date_ru": "1918–1920",
-      "date_en": "1918–1920",
-      "source": "https://commons.wikimedia.org/wiki/File:Doris_Eaton_Travis_in_her_youth_2.jpg",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "credit": "Unknown author Unknown author"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q447345.webp",
-      "date_ru": "1922",
-      "date_en": "1922",
-      "source": "https://commons.wikimedia.org/wiki/File:DEaton_1922.jpg",
-      "license": "Public domain",
-      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "credit": "Unknown author Unknown author"
     }
   },
   {
@@ -3172,6 +3068,32 @@
     }
   },
   {
+    "id": "Q106418",
+    "name_ru": "Катрин Денёв",
+    "name_en": "Catherine Deneuve",
+    "caption_ru": "Культура · 1943",
+    "caption_en": "Culture · 1943",
+    "thumbnail_asset": "assets/quizipedia/people-child-q106418-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q106418.webp",
+      "date_ru": "9 лет",
+      "date_en": "age 9",
+      "source": "https://commons.wikimedia.org/wiki/File:Deneuve-1952-Harcourt.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Studio Harcourt"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q106418.webp",
+      "date_ru": "2017",
+      "date_en": "2017",
+      "source": "https://commons.wikimedia.org/wiki/File:Catherine_Deneuve_Berlinale_2017.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Martin Kraft"
+    }
+  },
+  {
     "id": "Q297442",
     "name_ru": "Кейт Смит",
     "name_en": "Kate Smith",
@@ -3692,32 +3614,6 @@
     }
   },
   {
-    "id": "Q20882159",
-    "name_ru": "Ли Сяннин",
-    "name_en": "Li Xiangning",
-    "caption_ru": "Спорт · 2000",
-    "caption_en": "Sport · 2000",
-    "thumbnail_asset": "assets/quizipedia/people-child-q20882159-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q20882159.webp",
-      "date_ru": "2016",
-      "date_en": "2016",
-      "source": "https://commons.wikimedia.org/wiki/File:Li_-_2016_Junior_Worlds_-_1.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "credit": "David W. Carmichael"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q20882159.webp",
-      "date_ru": "2018",
-      "date_en": "2018",
-      "source": "https://commons.wikimedia.org/wiki/File:Li_Xiangning_-_2018_Four_Continents_-_01.jpg",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "credit": "David W. Carmichael"
-    }
-  },
-  {
     "id": "Q24945",
     "name_ru": "Ли Хай",
     "name_en": "Lee Hi",
@@ -4027,6 +3923,32 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "credit": "Erik Drost"
+    }
+  },
+  {
+    "id": "Q236229",
+    "name_ru": "Любовь Орлова",
+    "name_en": "Lyubov Orlova",
+    "caption_ru": "Культура · 1902",
+    "caption_en": "Culture · 1902",
+    "thumbnail_asset": "assets/quizipedia/people-child-q236229-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q236229.webp",
+      "date_ru": "2 года",
+      "date_en": "age 2",
+      "source": "https://commons.wikimedia.org/wiki/File:Lyubov_Orlova_in_1904_by_Ivan_Varenik,_Orel.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Ivan Varenik"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q236229.webp",
+      "date_ru": "1945",
+      "date_en": "1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Lyubov_Orlova_in_1945.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "1945"
     }
   },
   {
@@ -4495,6 +4417,32 @@
       "license": "CC BY-SA 3.0 de",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
       "credit": "Richard Peter"
+    }
+  },
+  {
+    "id": "Q14544318",
+    "name_ru": "Мартин Гаррикс",
+    "name_en": "Martin Garrix",
+    "caption_ru": "Культура · 1996",
+    "caption_en": "Culture · 1996",
+    "thumbnail_asset": "assets/quizipedia/people-child-q14544318-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q14544318.webp",
+      "date_ru": "17 лет",
+      "date_en": "age 17",
+      "source": "https://commons.wikimedia.org/wiki/File:Martin_Garrix_2013.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Jasper K"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q14544318.webp",
+      "date_ru": "2026",
+      "date_en": "2026",
+      "source": "https://commons.wikimedia.org/wiki/File:Martin_Garrix_(December_2026).png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "SandraMicova"
     }
   },
   {
@@ -6656,6 +6604,32 @@
     }
   },
   {
+    "id": "Q41408",
+    "name_ru": "Федерико Гарсиа Лорка",
+    "name_en": "Federico García Lorca",
+    "caption_ru": "Культура · 1898",
+    "caption_en": "Culture · 1898",
+    "thumbnail_asset": "assets/quizipedia/people-child-q41408-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q41408.webp",
+      "date_ru": "6 лет",
+      "date_en": "age 6",
+      "source": "https://commons.wikimedia.org/wiki/File:Federico_Garc%C3%ADa_Lorca_a_los_seis_a%C3%B1os_de_edad.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Unknown author Unknown author"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q41408.webp",
+      "date_ru": "1932",
+      "date_en": "1932",
+      "source": "https://commons.wikimedia.org/wiki/File:Federico_Garc%C3%ADa_Lorca._Huerta_de_San_Vicente,_Granada.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Anonymous Unknown author"
+    }
+  },
+  {
     "id": "Q26308335",
     "name_ru": "Финн Вулфхард",
     "name_en": "Finn Wolfhard",
@@ -6679,6 +6653,32 @@
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "credit": "HEYFOMO"
+    }
+  },
+  {
+    "id": "Q16228754",
+    "name_ru": "Флёри Хэйдн",
+    "name_en": "Haydn Fleury",
+    "caption_ru": "Культура · 1996",
+    "caption_en": "Culture · 1996",
+    "thumbnail_asset": "assets/quizipedia/people-child-q16228754-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q16228754.webp",
+      "date_ru": "17 лет",
+      "date_en": "age 17",
+      "source": "https://commons.wikimedia.org/wiki/File:Haydn_Fleury.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "5of7"
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q16228754.webp",
+      "date_ru": "2023",
+      "date_en": "2023",
+      "source": "https://commons.wikimedia.org/wiki/File:Haydn_Fleury_Tampa_Bay_Lightning.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "Jenn G"
     }
   },
   {
@@ -6783,6 +6783,32 @@
       "license": "Public domain",
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "credit": "Gates-Buckles.jpg : Cherie A. Thurlby. soldiersmediacenter derivative work: ← fetch comms"
+    }
+  },
+  {
+    "id": "Q40912",
+    "name_ru": "Фрэнк Синатра",
+    "name_en": "Frank Sinatra",
+    "caption_ru": "Культура · 1915",
+    "caption_en": "Culture · 1915",
+    "thumbnail_asset": "assets/quizipedia/people-child-q40912-thumb.webp",
+    "child": {
+      "asset": "assets/quizipedia/people-child-q40912.webp",
+      "date_ru": "3 года",
+      "date_en": "age 3",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Sinatra_as_a_small_boy.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Portrait by an unknown photographer, probably commissioned by Frank's parents, Dolly and Anthony Martin Sinatra ."
+    },
+    "adult": {
+      "asset": "assets/quizipedia/people-adult-q40912.webp",
+      "date_ru": "1957",
+      "date_en": "1957",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Sinatra_(1957_studio_portrait_close-up).jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Photograph by Capitol Records , per a credit found in the 1959 edition of the International Celebrity Register at page 696 . No known source credits an individual photographer."
     }
   },
   {
@@ -7017,32 +7043,6 @@
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "credit": "vagueonthehow from Tadcaster, York, England"
-    }
-  },
-  {
-    "id": "Q83648587",
-    "name_ru": "Чарли Д’Амелио",
-    "name_en": "Charli D'Amelio",
-    "caption_ru": "Культура · 2004",
-    "caption_en": "Culture · 2004",
-    "thumbnail_asset": "assets/quizipedia/people-child-q83648587-thumb.webp",
-    "child": {
-      "asset": "assets/quizipedia/people-child-q83648587.webp",
-      "date_ru": "2020",
-      "date_en": "2020",
-      "source": "https://commons.wikimedia.org/wiki/File:Charli_D%27Amelio_in_2020.jpg",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "credit": "Brad Mondo"
-    },
-    "adult": {
-      "asset": "assets/quizipedia/people-adult-q83648587.webp",
-      "date_ru": "2022",
-      "date_en": "2022",
-      "source": "https://commons.wikimedia.org/wiki/File:Charli_D%27Amelio_at_KCA_2022.jpg",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0",
-      "credit": "NickRewind"
     }
   },
   {
