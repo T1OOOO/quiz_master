@@ -10,14 +10,22 @@ class AdultPerformerCatalog extends StatelessWidget {
   Widget build(BuildContext context) => PhotoStudyDirectory(
     title: const ('Актрисы кино для взрослых', 'Adult film actresses'),
     asset: 'adult_performers',
-    detailBuilder: (entry) => _Profile(entry: entry),
+    detailBuilder: (entry) => PhotoStudyDetail(
+      entry: entry,
+      sourceLabel: ('Источник биографии', 'Biography source'),
+    ),
   );
 }
 
-class _Profile extends StatelessWidget {
-  const _Profile({required this.entry});
+class PhotoStudyDetail extends StatelessWidget {
+  const PhotoStudyDetail({
+    super.key,
+    required this.entry,
+    this.sourceLabel = ('Источник', 'Reference'),
+  });
 
   final Map<String, dynamic> entry;
+  final (String, String) sourceLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +66,7 @@ class _Profile extends StatelessWidget {
                 const SizedBox(height: 10),
                 Wrap(
                   children: [
-                    _link(
-                      ru ? 'Источник биографии' : 'Biography source',
-                      'source',
-                    ),
+                    _link(ru ? sourceLabel.$1 : sourceLabel.$2, 'source'),
                     _link(entry['credit'] as String, 'photo_source'),
                     _link(entry['license'] as String, 'license_url'),
                   ],

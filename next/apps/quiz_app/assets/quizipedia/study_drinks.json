@@ -11,7 +11,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0072.jpg",
     "credit": "Ralf Roletschek · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Ром, лайм, сахар, мята и содовая.",
+    "prompt_en": "White rum, lime, sugar, mint and soda water.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/mojito/"
   },
   {
     "article_id": "drink-negroni",
@@ -25,7 +31,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:C%C3%B3ctel_Negroni_Campari.jpg",
     "credit": "Desdealbert00 · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Джин, красный сладкий вермут и Campari в равных пропорциях.",
+    "prompt_en": "Equal parts gin, sweet red vermouth and Campari.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/negroni/"
   },
   {
     "article_id": "drink-daiquiri",
@@ -39,7 +51,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Classic_Daiquiri_in_Cocktail_Glass.jpg",
     "credit": "Will Shenton · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Белый ром, сок лайма и сахар.",
+    "prompt_en": "White rum, lime juice and sugar.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/daiquiri/"
   },
   {
     "article_id": "drink-margarita",
@@ -53,7 +71,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg",
     "credit": "Akke Monasso · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Текила, трипл-сек и сок лайма.",
+    "prompt_en": "Tequila, triple sec and lime juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "agave",
+    "practice_source": "https://iba-world.com/iba-cocktail/margarita/"
   },
   {
     "article_id": "drink-moscow-mule",
@@ -67,7 +91,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cocktail_Moscow_Mule_im_Kupferbecher_mit_Minze.jpg",
     "credit": "Gordito1869 · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Водка, имбирное пиво и сок лайма.",
+    "prompt_en": "Vodka, ginger beer and lime juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "vodka",
+    "practice_source": "https://iba-world.com/iba-cocktail/moscow-mule/"
   },
   {
     "article_id": "drink-cuba-libre",
@@ -81,7 +111,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0056.jpg",
     "credit": "Ralf Roletschek · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Белый ром, кола и сок лайма.",
+    "prompt_en": "White rum, cola and lime juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/cuba-libre/"
   },
   {
     "article_id": "drink-espresso-martini",
@@ -95,7 +131,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bistrot_Bruno_Loubet,_Clerkenwell,_London_(4574785649).jpg",
     "credit": "Ewan Munro from London, UK · Wikimedia Commons, уменьшено · CC BY-SA 2.0",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "prompt_ru": "Водка, кофейный ликёр, эспрессо и сахарный сироп.",
+    "prompt_en": "Vodka, coffee liqueur, espresso and sugar syrup.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "vodka",
+    "practice_source": "https://iba-world.com/iba-cocktail/espresso-martini/"
   },
   {
     "article_id": "drink-pina-colada",
@@ -109,7 +151,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Colada.jpg",
     "credit": "Mario Trefz · Wikimedia Commons, уменьшено · Public domain",
     "license": "Public domain",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "prompt_ru": "Белый ром, кокосовые сливки и ананасовый сок.",
+    "prompt_en": "White rum, coconut cream and pineapple juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/pina-colada/"
   },
   {
     "article_id": "drink-aperol-spritz",
@@ -123,7 +171,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Aperol_Spritz_aboard_Viking_Mariella.jpg",
     "credit": "JIP · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Просекко, Aperol и немного содовой.",
+    "prompt_en": "Prosecco, Aperol and a splash of soda water.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "wine",
+    "practice_source": "https://iba-world.com/iba-cocktail/spritz/"
   },
   {
     "article_id": "drink-whiskey-sour",
@@ -137,7 +191,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Whiskey_Sour.jpg",
     "credit": "Jgilgamesh · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Бурбон, лимонный сок и сахарный сироп. Яичный белок добавляют по желанию.",
+    "prompt_en": "Bourbon, lemon juice and sugar syrup, with optional egg white.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/whiskey-sour/"
   },
   {
     "article_id": "drink-americano",
@@ -151,7 +211,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Americano_cocktail_at_Nightwood_Restaurant.jpg",
     "credit": "Conrad and Peter · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Campari, красный сладкий вермут и содовая.",
+    "prompt_en": "Campari, sweet red vermouth and soda water.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "bitter",
+    "practice_source": "https://iba-world.com/iba-cocktail/americano/"
   },
   {
     "article_id": "drink-cosmopolitan",
@@ -165,7 +231,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cosmopolitan_(5076906532).jpg",
     "credit": "TheCulinaryGeek from Chicago, USA · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Цитрусовая водка, Cointreau, клюквенный сок и сок лайма.",
+    "prompt_en": "Citrus vodka, Cointreau, cranberry juice and lime juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "vodka",
+    "practice_source": "https://iba-world.com/iba-cocktail/cosmopolitan/"
   },
   {
     "article_id": "drink-lemonade",
@@ -347,7 +419,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:A_Manhattan.jpg",
     "credit": "Graeme Maclean from Glasgow, UK · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Ржаной виски, сладкий красный вермут и Angostura.",
+    "prompt_en": "Rye whiskey, sweet red vermouth and Angostura bitters.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/manhattan/"
   },
   {
     "article_id": "drink-sidecar",
@@ -361,7 +439,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sidecar-cocktail.jpg",
     "credit": "Evan Swigart from Chicago, USA · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Коньяк, трипл-сек и сок лимона.",
+    "prompt_en": "Cognac, triple sec and lemon juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "brandy",
+    "practice_source": "https://iba-world.com/iba-cocktail/sidecar/"
   },
   {
     "article_id": "drink-bellini",
@@ -375,7 +459,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bellini_Cipriani,_Macaroni_Grill,_Dunwoody_GA.jpg",
     "credit": "John Phelan · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Просекко и пюре из белого персика.",
+    "prompt_en": "Prosecco and white peach purée.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "wine",
+    "practice_source": "https://iba-world.com/iba-cocktail/bellini/"
   },
   {
     "article_id": "drink-old-fashioned",
@@ -389,7 +479,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Whiskey_Old_Fashioned1.jpg",
     "credit": "Erich Wagner ( www.eventografie.de ) · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Бурбон или ржаной виски, сахар, ароматический биттер и немного воды.",
+    "prompt_en": "Bourbon or rye whiskey, sugar, aromatic bitters and a little water.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/old-fashioned/"
   },
   {
     "article_id": "drink-dry-martini",
@@ -403,7 +499,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0084.jpg",
     "credit": "Ralf Roletschek · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Джин и сухой вермут. Подача с оливкой или лимонной цедрой.",
+    "prompt_en": "Gin and dry vermouth, served with an olive or a lemon twist.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/dry-martini/"
   },
   {
     "article_id": "drink-french-75",
@@ -417,7 +519,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:French_75.jpg",
     "credit": "Gary J. Wood · Wikimedia Commons, уменьшено · CC BY-SA 2.0",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "prompt_ru": "Джин, лимонный сок, сахарный сироп и шампанское.",
+    "prompt_en": "Gin, lemon juice, sugar syrup and Champagne.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/french-75/"
   },
   {
     "article_id": "drink-bloody-mary",
@@ -431,7 +539,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bloody_Mary_Coctail_with_celery_stalk_-_Evan_Swigart.jpg",
     "credit": "Evan Swigart from Chicago, USA · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Водка, томатный и лимонный сок, вустерский соус, острая приправа, соль и перец.",
+    "prompt_en": "Vodka, tomato and lemon juices, Worcestershire sauce, hot seasoning, salt and pepper.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "vodka",
+    "practice_source": "https://iba-world.com/iba-cocktail/bloody-mary/"
   },
   {
     "article_id": "drink-caipirinha",
@@ -445,7 +559,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Caipirinha_and_Cacha%C3%A7a.jpg",
     "credit": "Hg1982 · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Кашаса, свежий лайм и сахар.",
+    "prompt_en": "Cachaça, fresh lime and sugar.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/caipirinha/"
   },
   {
     "article_id": "drink-paloma",
@@ -459,7 +579,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Paloma_Cocktail2.jpg",
     "credit": "Erich Wagner ( www.eventografie.de ) · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Текила, сок лайма, грейпфрутовая газировка и немного соли.",
+    "prompt_en": "Tequila, lime juice, grapefruit soda and a little salt.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "agave",
+    "practice_source": "https://iba-world.com/iba-cocktail/paloma/"
   },
   {
     "article_id": "drink-black-russian",
@@ -473,7 +599,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Black_Russian.jpg",
     "credit": "Will Shenton · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Водка и кофейный ликёр со льдом.",
+    "prompt_en": "Vodka and coffee liqueur over ice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "vodka",
+    "practice_source": "https://iba-world.com/iba-cocktail/black-russian/"
   },
   {
     "article_id": "drink-aviation",
@@ -487,7 +619,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Aviation_Cocktail.jpg",
     "credit": "Bskinner112 at English Wikipedia · Wikimedia Commons, уменьшено · Public domain",
     "license": "Public domain",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "prompt_ru": "Джин, мараскино, фиалковый ликёр и лимонный сок.",
+    "prompt_en": "Gin, maraschino, crème de violette and lemon juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/aviation/"
   },
   {
     "article_id": "drink-boulevardier",
@@ -501,7 +639,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:VTR_Happy_Hour_-_Boulevardier.jpg",
     "credit": "Edsel Little · Wikimedia Commons, уменьшено · CC BY-SA 2.0",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "prompt_ru": "Бурбон или ржаной виски, Campari и сладкий красный вермут.",
+    "prompt_en": "Bourbon or rye whiskey, Campari and sweet red vermouth.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/boulevardier/"
   },
   {
     "article_id": "drink-alexander",
@@ -546,7 +690,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bee%27s_Knees.jpg",
     "credit": "Will Shenton · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Джин, медовый сироп, лимонный и апельсиновый сок по рецепту IBA.",
+    "prompt_en": "Gin, honey syrup, lemon juice and orange juice in the IBA recipe.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/bees-knees/"
   },
   {
     "article_id": "drink-bramble",
@@ -561,7 +711,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bramble_Cocktail1.jpg",
     "credit": "Erich Wagner ( www.eventografie.de ) · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Джин, лимонный сок и сахарный сироп. Сверху добавляют ежевичный ликёр.",
+    "prompt_en": "Gin, lemon juice and sugar syrup, finished with blackberry liqueur.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/bramble/"
   },
   {
     "article_id": "drink-clover-club",
@@ -576,7 +732,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cloverclub.jpg",
     "credit": "Bskinner112 ( talk ) · Wikimedia Commons, уменьшено · Public domain",
     "license": "Public domain",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "prompt_ru": "Джин, малиновый сироп, лимонный сок и яичный белок.",
+    "prompt_en": "Gin, raspberry syrup, lemon juice and egg white.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/clover-club/"
   },
   {
     "article_id": "drink-corpse-reviver",
@@ -606,7 +768,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:DarknStormy.jpg",
     "credit": "GXBltd · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Тёмный ром Goslings и имбирное пиво.",
+    "prompt_en": "Goslings dark rum and ginger beer.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "rum",
+    "practice_source": "https://iba-world.com/iba-cocktail/dark-n-stormy/"
   },
   {
     "article_id": "drink-fernandito",
@@ -651,7 +819,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Garibaldi_cocktail_bright.jpg",
     "credit": "User:BanjoZebra · Wikimedia Commons, уменьшено · CC BY 4.0",
     "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0"
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "prompt_ru": "Campari и апельсиновый сок.",
+    "prompt_en": "Campari and orange juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "bitter",
+    "practice_source": "https://iba-world.com/iba-cocktail/garibaldi/"
   },
   {
     "article_id": "drink-gin-basil-smash",
@@ -666,7 +840,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gin_Basil_Smash.jpg",
     "credit": "Erich Wagner ( www.eventografie.de ) · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Джин, свежий базилик, лимонный сок и сахарный сироп.",
+    "prompt_en": "Gin, fresh basil, lemon juice and sugar syrup.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/gin-basil-smash/"
   },
   {
     "article_id": "drink-gin-fizz",
@@ -696,7 +876,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Grasshopper_cocktail.jpg",
     "credit": "TexasDex · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Зелёный мятный ликёр, белый какао-ликёр и сливки.",
+    "prompt_en": "Green crème de menthe, white crème de cacao and cream.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "bitter",
+    "practice_source": "https://iba-world.com/iba-cocktail/grasshopper/"
   },
   {
     "article_id": "drink-hanky-panky",
@@ -756,7 +942,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Kir_cocktail.jpg",
     "credit": "Stuart Webster from Southampton, England · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Белое вино и черносмородиновый ликёр.",
+    "prompt_en": "White wine and crème de cassis.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "wine",
+    "practice_source": "https://iba-world.com/iba-cocktail/kir/"
   },
   {
     "article_id": "drink-last-word",
@@ -771,7 +963,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:The_Last_Word_cocktail_raised.jpg",
     "credit": "Don LaVange · Wikimedia Commons, уменьшено · CC BY-SA 2.0",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "prompt_ru": "Джин, зелёный шартрёз, мараскино и лайм в равных частях.",
+    "prompt_en": "Equal parts gin, green Chartreuse, maraschino and lime juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/last-word/"
   },
   {
     "article_id": "drink-lemon-drop-martini",
@@ -861,7 +1059,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mimosa_cocktail.jpg",
     "credit": "Rick Audet from San Francisco, USA · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Апельсиновый сок и игристое вино в равных частях.",
+    "prompt_en": "Equal parts orange juice and sparkling wine.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "wine",
+    "practice_source": "https://iba-world.com/iba-cocktail/mimosa/"
   },
   {
     "article_id": "drink-mint-julep",
@@ -876,7 +1080,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mint_Julep_im_Silberbecher.jpg",
     "credit": "Cocktailmarler · Wikimedia Commons, уменьшено · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "prompt_ru": "Бурбон, мята, сахар и немного воды. Подают с дроблёным льдом.",
+    "prompt_en": "Bourbon, mint, sugar and a little water. Served over crushed ice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/mint-julep/"
   },
   {
     "article_id": "drink-naked-famous",
@@ -921,7 +1131,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Taub_Family_Outpost_-_June_11_2021_-_Sarah_Stierch_02.jpg",
     "credit": "Missvain · Wikimedia Commons, уменьшено · CC BY 4.0",
     "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0"
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "prompt_ru": "Бурбон, Aperol, Amaro Nonino и лимонный сок в равных частях.",
+    "prompt_en": "Equal parts bourbon, Aperol, Amaro Nonino and lemon juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/paper-plane/"
   },
   {
     "article_id": "drink-penicillin",
@@ -936,7 +1152,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:The_Spotted_Owl_-_Penicillin.jpg",
     "credit": "Edsel Little · Wikimedia Commons, уменьшено · CC BY-SA 2.0",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "prompt_ru": "Купажированный скотч, лимон, мёд и имбирь. Сверху добавляют немного торфяного виски с Айлы.",
+    "prompt_en": "Blended Scotch, lemon, honey and ginger, topped with a little peated Islay whisky.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "whiskey",
+    "practice_source": "https://iba-world.com/iba-cocktail/penicillin/"
   },
   {
     "article_id": "drink-pisco-sour",
@@ -951,7 +1173,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Pisco_sour_20100613b.JPG",
     "credit": "Dtarazona · Wikimedia Commons, уменьшено · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "prompt_ru": "Писко, лимонный сок, сахарный сироп и яичный белок. Сверху — несколько капель биттера.",
+    "prompt_en": "Pisco, lemon juice, sugar syrup and egg white, garnished with a few drops of bitters.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "brandy",
+    "practice_source": "https://iba-world.com/iba-cocktail/pisco-sour/"
   },
   {
     "article_id": "drink-sazerac",
@@ -1026,7 +1254,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tequila_Sunrise_(5084102035).jpg",
     "credit": "TheCulinaryGeek from Chicago, USA · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Текила, апельсиновый сок и гренадин.",
+    "prompt_en": "Tequila, orange juice and grenadine.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "agave",
+    "practice_source": "https://iba-world.com/iba-cocktail/tequila-sunrise/"
   },
   {
     "article_id": "drink-vesper",
@@ -1056,7 +1290,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:White_Lady_-_Beefeater_gin,_Cointreau,_fresh_lemon_juice_(12403540403).jpg",
     "credit": "City Foodsters · Wikimedia Commons, уменьшено · CC BY 2.0",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "prompt_ru": "Джин, трипл-сек и лимонный сок.",
+    "prompt_en": "Gin, triple sec and lemon juice.",
+    "fact_ru": "Состав по справочнику IBA.",
+    "fact_en": "Ingredients from the IBA reference.",
+    "comparison_group": "gin",
+    "practice_source": "https://iba-world.com/iba-cocktail/white-lady/"
   },
   {
     "article_id": "drink-mulled-wine",

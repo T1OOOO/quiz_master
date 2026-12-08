@@ -21,6 +21,13 @@ enum _PictureTopic {
   athletes('Известные спортсмены', 'Famous athletes'),
   sportsTeams('Команды и клубы', 'Teams and clubs'),
   worldDishes('Блюда мира', 'World dishes'),
+  pasta('Виды пасты', 'Pasta shapes'),
+  dumplings('Пельмени и вареники мира', 'Dumplings of the world'),
+  salads('Виды салатов', 'Salads'),
+  bread('Хлеб и лепёшки', 'Breads and flatbreads'),
+  cocktails('Коктейли по составу', 'Cocktails by ingredients'),
+  presenters('Телеведущие', 'TV presenters'),
+  notablePeople('Известные люди', 'Notable people'),
   rarePlants('Редкие растения', 'Rare plants'),
   rareAnimals('Редкие животные', 'Rare animals'),
   paintings('Известные картины', 'Famous paintings'),
@@ -48,7 +55,12 @@ enum _PictureTopic {
       this == composers ||
       this == performers;
   String? get questionRu => switch (this) {
-    athletes => 'Кто на фотографии?',
+    athletes || presenters || notablePeople => 'Кто на фотографии?',
+    pasta => 'Как называется эта форма пасты?',
+    dumplings => 'Угадайте блюдо по описанию',
+    salads => 'Как называется этот салат?',
+    bread => 'Как называется этот хлеб?',
+    cocktails => 'Какой коктейль готовят из этих ингредиентов?',
     sportsTeams => 'Какая сборная или чей стадион на фото?',
     ariaWorks => 'Какая ария звучит?',
     songTitles => 'Какая песня звучит?',
@@ -56,7 +68,12 @@ enum _PictureTopic {
     _ => null,
   };
   String? get questionEn => switch (this) {
-    athletes => 'Who is in the photo?',
+    athletes || presenters || notablePeople => 'Who is in the photo?',
+    pasta => 'What is this pasta shape called?',
+    dumplings => 'Name the dish from the description',
+    salads => 'Which salad is described?',
+    bread => 'Which bread is shown?',
+    cocktails => 'Which cocktail uses these ingredients?',
     sportsTeams => 'Which team or home venue is shown?',
     ariaWorks => 'Which aria is playing?',
     songTitles => 'Which song is playing?',
@@ -82,6 +99,7 @@ class PictureEntry {
     this.durationSeconds,
     this.fact = '',
     this.source = '',
+    this.factSource = '',
     this.credit = '',
     this.licenseUrl = '',
     this.region = '',
@@ -90,7 +108,7 @@ class PictureEntry {
   });
 
   final String name, fact, source, credit, licenseUrl, region, comparisonGroup;
-  final String lyricsSource, portraitSource, portraitCredit;
+  final String lyricsSource, portraitSource, portraitCredit, factSource;
   final int? year, durationSeconds;
 
   /// A visual accompaniment for an audio entry. It is deliberately separate
@@ -319,6 +337,41 @@ Future<List<PictureEntry>> _entries(
     ];
   }
 
+  final collection = switch (topic) {
+    _PictureTopic.pasta ||
+    _PictureTopic.dumplings ||
+    _PictureTopic.salads ||
+    _PictureTopic.bread => ('food_varieties', topic.name),
+    _PictureTopic.presenters => ('notable_people', 'tv'),
+    _PictureTopic.notablePeople => ('notable_people', 'notable'),
+    _PictureTopic.cocktails => ('study_drinks', 'cocktail'),
+    _ => null,
+  };
+  if (collection != null) {
+    final (asset, kind) = collection;
+    return [
+      for (final row in await read(asset) as List)
+        if (value(row, 'kind') == kind &&
+            (topic != _PictureTopic.cocktails ||
+                local(row, 'prompt').isNotEmpty))
+          PictureEntry(
+            name: local(row, 'name'),
+            asset: value(row, 'asset'),
+            prompt: local(row, 'prompt').isEmpty ? null : local(row, 'prompt'),
+            fact: local(row, 'fact'),
+            comparisonGroup: value(row, 'comparison_group'),
+            source: topic == _PictureTopic.cocktails
+                ? value(row, 'source')
+                : value(row, 'photo_source'),
+            factSource: topic == _PictureTopic.cocktails
+                ? value(row, 'practice_source')
+                : value(row, 'source'),
+            credit: value(row, 'credit'),
+            licenseUrl: value(row, 'license_url'),
+          ),
+    ];
+  }
+
   if (topic == _PictureTopic.worldDishes) {
     return [
       for (final row in await read('world_dishes') as List)
@@ -478,6 +531,13 @@ class PictureQuizPage extends StatelessWidget {
       'athletes' => _PictureTopic.athletes,
       'sports-teams' => _PictureTopic.sportsTeams,
       'world-dishes' => _PictureTopic.worldDishes,
+      'pasta' => _PictureTopic.pasta,
+      'dumplings' => _PictureTopic.dumplings,
+      'salad-varieties' => _PictureTopic.salads,
+      'bread' => _PictureTopic.bread,
+      'cocktails' => _PictureTopic.cocktails,
+      'presenters' => _PictureTopic.presenters,
+      'notable-people' => _PictureTopic.notablePeople,
       'rare-plants' => _PictureTopic.rarePlants,
       _ => throw ArgumentError.value(collection),
     },
@@ -1172,7 +1232,9 @@ class _PictureRoundState extends State<_PictureRound> {
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ),
-                      if (widget.topic.isAudio || widget.topic.isTest)
+                      if (widget.topic.isAudio ||
+                          widget.topic.isTest ||
+                          answer.prompt != null)
                         media
                       else
                         SizedBox(
@@ -1224,6 +1286,17 @@ class _PictureRoundState extends State<_PictureRound> {
                           Text(lyrics),
                         ],
                         if (answer.credit.isNotEmpty) Text(answer.credit),
+                        if (Uri.tryParse(answer.factSource) case final Uri uri
+                            when uri.scheme == 'https')
+                          TextButton(
+                            onPressed: () => launchUrl(
+                              uri,
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            child: Text(
+                              ru ? 'Источник факта' : 'Fact reference',
+                            ),
+                          ),
                         if (Uri.tryParse(answer.source) case final Uri uri
                             when uri.scheme == 'https')
                           TextButton(

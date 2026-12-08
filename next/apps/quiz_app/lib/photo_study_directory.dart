@@ -10,6 +10,7 @@ class PhotoStudyDirectory extends StatefulWidget {
     required this.asset,
     this.kind,
     this.practice,
+    this.practiceLabel = ('Угадай по фото', 'Identify by photo'),
     this.detailBuilder,
   });
 
@@ -17,6 +18,7 @@ class PhotoStudyDirectory extends StatefulWidget {
   final String asset;
   final String? kind;
   final WidgetBuilder? practice;
+  final (String, String) practiceLabel;
   final Widget Function(Map<String, dynamic>)? detailBuilder;
 
   @override
@@ -56,7 +58,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
           if (practice != null)
             IconButton(
               icon: const Icon(Icons.quiz_outlined),
-              tooltip: ru ? 'Угадай по фото' : 'Identify by photo',
+              tooltip: ru ? widget.practiceLabel.$1 : widget.practiceLabel.$2,
               onPressed: () =>
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: practice)),

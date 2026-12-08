@@ -118,6 +118,28 @@ class _CinemaMusicPageState extends State<_CinemaMusicPage> {
                       onTap: () => context.push('/topics/adult-performers'),
                     ),
                   ),
+                  for (final (route, icon, en, ru) in const [
+                    (
+                      'presenters',
+                      Icons.mic_outlined,
+                      'TV presenters',
+                      'Телеведущие',
+                    ),
+                    (
+                      'notable-people',
+                      Icons.people_outline,
+                      'Notable people',
+                      'Известные люди',
+                    ),
+                  ])
+                    Card(
+                      child: ListTile(
+                        leading: Icon(icon),
+                        title: Text(_atlasQuizLabel(context, en, ru)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.push('/topics/$route'),
+                      ),
+                    ),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(

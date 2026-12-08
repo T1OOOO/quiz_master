@@ -15,6 +15,46 @@ class TopicCollections extends StatelessWidget {
 
   static const _groups = <TopicLink>[
     (
+      'presenters',
+      Icons.mic_outlined,
+      'Телеведущие',
+      'TV presenters',
+      'Портреты и программы',
+      'Portraits and programmes',
+    ),
+    (
+      'notable-people',
+      Icons.people_outline,
+      'Известные люди',
+      'Notable people',
+      'Учёные, исследователи и общественные деятели',
+      'Scientists, explorers and public figures',
+    ),
+    (
+      'pasta',
+      Icons.restaurant_outlined,
+      'Виды пасты',
+      'Pasta shapes',
+      'Ракушки, трубочки, ленты и спирали',
+      'Shells, tubes, ribbons and spirals',
+    ),
+    (
+      'dumplings',
+      Icons.ramen_dining_outlined,
+      'Пельмени и вареники мира',
+      'Dumplings of the world',
+      'От хинкали и мантов до димсамов',
+      'From khinkali and manti to dim sum',
+    ),
+    (
+      'bread',
+      Icons.bakery_dining_outlined,
+      'Хлеб и лепёшки',
+      'Breads and flatbreads',
+      'Багет, фокачча, инжера и другие',
+      'Baguette, focaccia, injera and more',
+    ),
+    (
       'adult-performers',
       Icons.theaters_outlined,
       'Актрисы кино для взрослых',
@@ -1290,11 +1330,14 @@ class TopicCollections extends StatelessWidget {
       );
     }
     if (collection == 'cocktails') {
-      return const PhotoStudyDirectory(
-        key: ValueKey('cocktails'),
-        title: ('Коктейли', 'Cocktails'),
+      return PhotoStudyDirectory(
+        key: const ValueKey('cocktails'),
+        title: const ('Коктейли', 'Cocktails'),
         asset: 'study_drinks',
         kind: 'cocktail',
+        practiceLabel: const ('Угадай по составу', 'Identify by ingredients'),
+        practice: (context) =>
+            PictureQuizPage.collectionRound(context, 'cocktails'),
       );
     }
     if (collection == 'drinks') {
@@ -1335,6 +1378,27 @@ class TopicCollections extends StatelessWidget {
     }
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final group = _groups.where((item) => item.$1 == collection).firstOrNull;
+    final photoCollection = switch (collection) {
+      'pasta' || 'dumplings' || 'bread' => ('food_varieties', collection!),
+      'salad-varieties' => ('food_varieties', 'salads'),
+      'presenters' => ('notable_people', 'tv'),
+      'notable-people' => ('notable_people', 'notable'),
+      _ => null,
+    };
+    if (photoCollection != null) {
+      return PhotoStudyDirectory(
+        key: ValueKey(collection),
+        title: group == null
+            ? const ('Виды салатов', 'Salads')
+            : (group.$3, group.$4),
+        asset: photoCollection.$1,
+        kind: photoCollection.$2,
+        practiceLabel: const ('Начать тренировку', 'Start practice'),
+        practice: (context) =>
+            PictureQuizPage.collectionRound(context, collection!),
+        detailBuilder: (entry) => PhotoStudyDetail(entry: entry),
+      );
+    }
     if (group == null) {
       return TopicDirectory(
         title: const ('Тематические подборки', 'Topic collections'),
@@ -1403,6 +1467,14 @@ class TopicCollections extends StatelessWidget {
           ('/study/$id', group.$2, ru, en, detailRu, detailEn),
       ],
       header: switch (group.$1) {
+        'salads' => Card(
+          child: ListTile(
+            leading: const Icon(Icons.quiz_outlined),
+            title: Text(ru ? 'Фотокаталог и квиз' : 'Photo catalogue and quiz'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/topics/salad-varieties'),
+          ),
+        ),
         'songs' => Card(
           child: Column(
             children: [
