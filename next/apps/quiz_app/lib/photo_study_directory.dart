@@ -10,12 +10,14 @@ class PhotoStudyDirectory extends StatefulWidget {
     required this.asset,
     this.kind,
     this.practice,
+    this.detailBuilder,
   });
 
   final (String, String) title;
   final String asset;
   final String? kind;
   final WidgetBuilder? practice;
+  final Widget Function(Map<String, dynamic>)? detailBuilder;
 
   @override
   State<PhotoStudyDirectory> createState() => _PhotoStudyDirectoryState();
@@ -168,8 +170,18 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                               title: Text(row['name_$lang'] as String),
                               subtitle: Text(row['caption_$lang'] as String),
                               trailing: const Icon(Icons.chevron_right_rounded),
-                              onTap: () =>
-                                  context.push('/study/${row['article_id']}'),
+                              onTap: () {
+                                final detail = widget.detailBuilder;
+                                if (detail == null) {
+                                  context.push('/study/${row['article_id']}');
+                                } else {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => detail(row),
+                                    ),
+                                  );
+                                }
+                              },
                             ),
                           );
                         },

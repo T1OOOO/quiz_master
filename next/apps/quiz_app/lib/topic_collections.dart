@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'animal_atlas.dart';
 import 'culture_catalog.dart';
 import 'photo_study_directory.dart';
+import 'childhood_photo_pair.dart';
 import 'picture_quiz.dart';
 import 'topic_directory.dart';
 
@@ -13,6 +14,14 @@ class TopicCollections extends StatelessWidget {
   final String? collection;
 
   static const _groups = <TopicLink>[
+    (
+      'childhood-photos',
+      Icons.photo_library_outlined,
+      'Известные люди в детстве и взрослыми',
+      'Childhood and adult portraits',
+      'Архивные фотографии разных поколений',
+      'Archival photographs across generations',
+    ),
     (
       'athletes',
       Icons.emoji_events_outlined,
@@ -1306,6 +1315,16 @@ class TopicCollections extends StatelessWidget {
         asset: athletes ? 'sports_athletes' : 'sports_teams',
         practice: (context) =>
             PictureQuizPage.collectionRound(context, collection!),
+      );
+    }
+    if (collection == 'childhood-photos') {
+      return PhotoStudyDirectory(
+        title: const (
+          'Известные люди в детстве и взрослыми',
+          'Childhood and adult portraits',
+        ),
+        asset: 'childhood_photos',
+        detailBuilder: (row) => ChildhoodPhotoPairPage(entry: row),
       );
     }
     if (collection == 'world-dishes') {
