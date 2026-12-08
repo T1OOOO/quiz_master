@@ -101,7 +101,7 @@ void main() {
       ProviderScope(
         overrides: [discoveryCatalogProvider.overrideWith((ref) async => [])],
         child: const QuizApp(
-          initialLocation: '/library',
+          initialLocation: '/library?browse=1',
           defaultLocale: Locale('ru'),
         ),
       ),
@@ -340,7 +340,7 @@ void main() {
             ),
           ],
           child: const QuizApp(
-            initialLocation: '/library',
+            initialLocation: '/library?browse=1',
             defaultLocale: Locale('ru'),
           ),
         ),
@@ -389,7 +389,7 @@ void main() {
           ),
         ],
         child: const QuizApp(
-          initialLocation: '/library',
+          initialLocation: '/library?browse=1',
           defaultLocale: Locale('en'),
         ),
       ),
@@ -593,7 +593,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Квизипедия'),
+        matching: find.text('Играть'),
       ),
     );
     await tester.pump();
@@ -744,7 +744,7 @@ void main() {
           ),
         ],
         child: const QuizApp(
-          initialLocation: '/library',
+          initialLocation: '/library?browse=1',
           defaultLocale: Locale('en'),
         ),
       ),
@@ -1523,16 +1523,18 @@ void main() {
     expect(find.text('Завершённых викторин пока нет'), findsOneWidget);
   });
 
-  testWidgets('shows the localized quiz catalog home', (tester) async {
+  testWidgets('shows the localized play home', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: QuizApp()));
 
-    expect(find.text('Каталог викторин'), findsOneWidget);
+    expect(find.text('Во что сыграем?'), findsOneWidget);
   });
 
   testWidgets('switches catalog labels between English and Russian', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: QuizApp()));
+    await tester.pumpWidget(
+      const ProviderScope(child: QuizApp(initialLocation: '/session')),
+    );
 
     expect(find.text('Каталог викторин'), findsOneWidget);
 
@@ -1750,7 +1752,10 @@ Future<void> _pumpApiApp(WidgetTester tester, _QuizTestServer api) {
   return tester.pumpWidget(
     ProviderScope(
       overrides: [quizApiProvider.overrideWithValue(client)],
-      child: const QuizApp(defaultLocale: Locale('en')),
+      child: const QuizApp(
+        initialLocation: '/session',
+        defaultLocale: Locale('en'),
+      ),
     ),
   );
 }

@@ -549,6 +549,59 @@ class PictureQuizPage extends StatelessWidget {
 
   final bool textTests;
 
+  static Iterable<({String id, String title, String topic})> games(
+    bool ru,
+  ) sync* {
+    for (final game in _PictureTopic.values) {
+      final topic = switch (game) {
+        _PictureTopic.flags || _PictureTopic.landmarks => 'География',
+        _PictureTopic.cats ||
+        _PictureTopic.dogs ||
+        _PictureTopic.birds ||
+        _PictureTopic.animals ||
+        _PictureTopic.plants ||
+        _PictureTopic.rarePlants ||
+        _PictureTopic.rareAnimals => 'Природа',
+        _PictureTopic.worldDishes ||
+        _PictureTopic.pasta ||
+        _PictureTopic.dumplings ||
+        _PictureTopic.salads ||
+        _PictureTopic.bread ||
+        _PictureTopic.cocktails => 'Гастрономия',
+        _PictureTopic.athletes || _PictureTopic.sportsTeams => 'Спорт',
+        _PictureTopic.presenters ||
+        _PictureTopic.notablePeople ||
+        _PictureTopic.childhoodPhotos => 'Люди',
+        _PictureTopic.paintings ||
+        _PictureTopic.painters ||
+        _PictureTopic.artTest ||
+        _PictureTopic.balletTest => 'Искусство',
+        _PictureTopic.cars || _PictureTopic.deviceTest => 'Техника',
+        _PictureTopic.works ||
+        _PictureTopic.composers ||
+        _PictureTopic.performers ||
+        _PictureTopic.ariaWorks ||
+        _PictureTopic.songTitles ||
+        _PictureTopic.songPerformers ||
+        _PictureTopic.classicalTest ||
+        _PictureTopic.operaTest => 'Музыка',
+      };
+      yield (id: game.name, title: ru ? game.ru : game.en, topic: topic);
+    }
+  }
+
+  static Widget? play(BuildContext context, String id) {
+    final game = _PictureTopic.values
+        .where((value) => value.name == id)
+        .firstOrNull;
+    return game == null
+        ? null
+        : _PictureRound(
+            topic: game,
+            ru: Localizations.localeOf(context).languageCode == 'ru',
+          );
+  }
+
   static Widget childhoodRound(BuildContext context) => _PictureRound(
     topic: _PictureTopic.childhoodPhotos,
     ru: Localizations.localeOf(context).languageCode == 'ru',

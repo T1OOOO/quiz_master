@@ -475,8 +475,10 @@ class QuizipediaPage extends StatefulWidget {
     this.onExit,
     this.onOpenMap,
     this.simpleHome = false,
+    this.homeContent,
   });
   final bool simpleHome;
+  final Widget? homeContent;
   final VoidCallback? onExit;
   final VoidCallback? onOpenMap;
   final AssetBundle? bundle;
@@ -1422,15 +1424,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: _t(context, 'Search atlases', 'Поиск по атласам'),
-            icon: const Icon(Icons.search),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => AtlasSearchPage(bundle: widget.bundle),
+          if (widget.homeContent == null)
+            IconButton(
+              tooltip: _t(context, 'Search atlases', 'Поиск по атласам'),
+              icon: const Icon(Icons.search),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => AtlasSearchPage(bundle: widget.bundle),
+                ),
               ),
             ),
-          ),
           if (widget.simpleHome && AndroidInstallRelease.canDownloadFromBrowser)
             if (MediaQuery.sizeOf(context).width < 500)
               IconButton(
@@ -1461,48 +1464,56 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, box) => ListView(
-          scrollCacheExtent: const ScrollCacheExtent.pixels(0),
-          padding: EdgeInsets.symmetric(
-            horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
-            vertical: 12,
-          ),
-          children: [
-            if (widget.simpleHome)
-              _editorialHome(
-                context,
-                widget.onOpenMap ??
-                    () => _openHomeTopic(context, topics['geography']!),
-              )
-            else
-              _homeCategories(context, topics),
-            if (!widget.simpleHome) ...[
-              const SizedBox(height: 12),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  onPressed: () => setState(() => _challenge = !_challenge),
-                  icon: Icon(
-                    _challenge ? Icons.menu_book_outlined : Icons.quiz_outlined,
-                  ),
-                  label: Text(
-                    _challenge
-                        ? _t(context, 'Explore', 'Изучение')
-                        : _t(context, 'Training', 'Тренировка'),
-                  ),
-                ),
+      body:
+          widget.homeContent ??
+          LayoutBuilder(
+            builder: (context, box) => ListView(
+              scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+              padding: EdgeInsets.symmetric(
+                horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
+                vertical: 12,
               ),
-              const SizedBox(height: 6),
-              for (final entry in topics.entries)
-                KeyedSubtree(
-                  key: Key('home-topic-${entry.key}'),
-                  child: _topicSection(context, entry.value.$1, entry.value.$2),
-                ),
-            ],
-          ],
-        ),
-      ),
+              children: [
+                if (widget.simpleHome)
+                  _editorialHome(
+                    context,
+                    widget.onOpenMap ??
+                        () => _openHomeTopic(context, topics['geography']!),
+                  )
+                else
+                  _homeCategories(context, topics),
+                if (!widget.simpleHome) ...[
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      onPressed: () => setState(() => _challenge = !_challenge),
+                      icon: Icon(
+                        _challenge
+                            ? Icons.menu_book_outlined
+                            : Icons.quiz_outlined,
+                      ),
+                      label: Text(
+                        _challenge
+                            ? _t(context, 'Explore', 'Изучение')
+                            : _t(context, 'Training', 'Тренировка'),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final entry in topics.entries)
+                    KeyedSubtree(
+                      key: Key('home-topic-${entry.key}'),
+                      child: _topicSection(
+                        context,
+                        entry.value.$1,
+                        entry.value.$2,
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
     );
   }
 }

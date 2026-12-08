@@ -72,12 +72,13 @@ class FactPracticePage extends StatefulWidget {
     this.facts,
     this.entityIds,
     this.embedded = false,
+    this.startImmediately = false,
   });
   final String scope;
   final AssetBundle? bundle;
   final List<StudyFact>? facts;
   final Set<String>? entityIds;
-  final bool embedded;
+  final bool embedded, startImmediately;
   @override
   State<FactPracticePage> createState() => _FactPracticePageState();
 }
@@ -108,9 +109,15 @@ class _FactPracticePageState extends State<FactPracticePage> {
         await loadStudyFacts(widget.scope, bundle: widget.bundle);
     final questions = buildFactQuestions(facts);
     final entityIds = widget.entityIds;
-    return entityIds == null
+    final eligible = entityIds == null
         ? questions
         : questions.where((q) => entityIds.contains(q.fact.entityId)).toList();
+    if (widget.startImmediately && eligible.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _round == null) _start(eligible);
+      });
+    }
+    return eligible;
   }
 
   @override

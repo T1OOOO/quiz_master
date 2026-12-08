@@ -53,7 +53,8 @@ Future<List<_PopularSong>> _readPopularSongs() async {
 }
 
 class _PopularMusicPage extends StatelessWidget {
-  const _PopularMusicPage();
+  const _PopularMusicPage({this.startInPractice = false});
+  final bool startInPractice;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +93,7 @@ class _PopularMusicPage extends StatelessWidget {
           questions: questions,
         );
         return LearningTopicPage(
+          startInPractice: startInPractice,
           title: title,
           theory: (_) => _PopularMusicTheory(songs: songs),
           practice: (_) => StudyPracticePage(

@@ -28,8 +28,8 @@ void main() {
     expect(rail, findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     for (final (label, index) in [
-      ('Quizzes and articles', 1),
-      ('Quizipedia', 0),
+      ('Library', 1),
+      ('Play', 0),
     ]) {
       await tester.tap(find.descendant(of: rail, matching: find.text(label)));
       await tester.pumpAndSettle();
@@ -52,13 +52,13 @@ void main() {
           discoveryCatalogProvider.overrideWith((ref) async => []),
           studyModulesProvider.overrideWith((ref) async => []),
         ],
-        child: const QuizApp(initialLocation: '/library'),
+        child: const QuizApp(initialLocation: '/library?browse=1'),
       ),
     );
     await tester.pumpAndSettle();
     final menu = find.byType(NavigationBar);
     expect(menu, findsOneWidget);
-    for (final label in ['Квизипедия', 'Квизы и статьи']) {
+    for (final label in ['Играть', 'Библиотека']) {
       expect(
         find.descendant(of: menu, matching: find.text(label)).hitTestable(),
         findsOneWidget,
@@ -66,7 +66,7 @@ void main() {
     }
     expect(tester.widget<NavigationBar>(menu).destinations, hasLength(2));
     await tester.tap(
-      find.descendant(of: menu, matching: find.text('Квизы и статьи')),
+      find.descendant(of: menu, matching: find.text('Библиотека')),
     );
     await tester.pumpAndSettle();
     expect(find.byType(DiscoveryPage), findsOneWidget);

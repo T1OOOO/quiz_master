@@ -21,6 +21,8 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
+import 'fact_practice.dart';
+import 'periodic_table.dart';
 import 'science_page.dart';
 import 'screen_catalog.dart';
 import 'literature_catalog.dart';
@@ -45,6 +47,7 @@ part 'api_repository.dart';
 part 'journey.dart';
 part 'journey_pages.dart';
 part 'discovery.dart';
+part 'play_home.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
 part 'popular_music.dart';
@@ -88,7 +91,7 @@ class LocaleController extends Notifier<Locale?> {
 class QuizApp extends ConsumerStatefulWidget {
   const QuizApp({
     super.key,
-    this.initialLocation = '/',
+    this.initialLocation = '/quizipedia',
     this.defaultLocale = const Locale('ru'),
   });
   final String initialLocation;
@@ -210,7 +213,9 @@ GoRouter createRouter({String initialLocation = '/'}) {
                     _ => null,
                   },
               onExit: state.uri.queryParameters.containsKey('practice')
-                  ? () => context.go('/library')
+                  ? () => context.canPop()
+                        ? context.pop()
+                        : context.go('/quizipedia')
                   : null,
               initialView: state.extra is AtlasView
                   ? state.extra as AtlasView
@@ -254,10 +259,26 @@ GoRouter createRouter({String initialLocation = '/'}) {
         routes: [
           GoRoute(
             path: '/quizipedia',
+            builder: (context, state) => QuizipediaPage(
+              simpleHome: true,
+              homeContent: _PlayHome(topic: state.uri.queryParameters['topic']),
+              onOpenMap: () => context.push('/atlas/map-preview'),
+            ),
+          ),
+          GoRoute(
+            path: '/play/:id',
+            redirect: (_, state) => _validGameId(state.pathParameters['id']!)
+                ? null
+                : '/quizipedia',
+            builder: (context, state) =>
+                _directGame(context, state.pathParameters['id']!)!,
+          ),
+          GoRoute(
+            path: '/atlases',
             builder: (context, _) => QuizipediaPage(
               simpleHome: true,
-              onExit: () => context.push('/library'),
-              onOpenMap: () => context.go('/atlas/map-preview'),
+              onExit: () => context.push('/quizipedia'),
+              onOpenMap: () => context.push('/atlas/map-preview'),
             ),
           ),
           GoRoute(
@@ -300,6 +321,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
           ),
           GoRoute(
             path: '/library',
+            redirect: (_, state) =>
+                state.uri.queryParameters.isEmpty ? '/quizipedia' : null,
             builder: (_, state) => DiscoveryPage(
               folder: state.uri.queryParameters['folder'] ?? '',
               query: state.uri.queryParameters['q'] ?? '',
@@ -319,7 +342,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
                   context.canPop() ? context.pop() : context.go('/library'),
             ),
           ),
-          GoRoute(path: '/', builder: (_, _) => const CatalogPage()),
+          GoRoute(path: '/', redirect: (_, _) => '/quizipedia'),
+          GoRoute(path: '/session', builder: (_, _) => const CatalogPage()),
           GoRoute(
             path: '/quiz/:quizId/prepare',
             redirect: (_, state) {
@@ -389,19 +413,24 @@ class _MainNavigation extends StatelessWidget {
       return Scaffold(body: body);
     }
 
-    final selected = path.startsWith('/quizipedia') ? 0 : 1;
+    final selected =
+        path.startsWith('/quizipedia') ||
+            path.startsWith('/quiz/') ||
+            path.startsWith('/play/')
+        ? 0
+        : 1;
     final sections = [
       (
         '/quizipedia',
         Icons.auto_stories_outlined,
         Icons.auto_stories,
-        ru ? 'Квизипедия' : 'Quizipedia',
+        ru ? 'Играть' : 'Play',
       ),
       (
-        '/library',
-        Icons.quiz_outlined,
-        Icons.quiz,
-        ru ? 'Квизы и статьи' : 'Quizzes and articles',
+        '/library?browse=1',
+        Icons.local_library_outlined,
+        Icons.local_library,
+        ru ? 'Библиотека' : 'Library',
       ),
     ];
     void select(int index) {

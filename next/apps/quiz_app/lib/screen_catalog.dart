@@ -8,9 +8,13 @@ import 'learning_topic.dart';
 
 /// Illustrated, source-linked introductions to landmark films and performers.
 class ScreenCatalogPage extends StatelessWidget {
-  const ScreenCatalogPage({super.key, required this.actors});
+  const ScreenCatalogPage({
+    super.key,
+    required this.actors,
+    this.startInPractice = false,
+  });
 
-  final bool actors;
+  final bool actors, startInPractice;
 
   static Future<(int films, int actors)> counts(AssetBundle bundle) async {
     final screens = await _screenData(bundle);
@@ -28,6 +32,7 @@ class ScreenCatalogPage extends StatelessWidget {
         : (ru ? 'Фильмы и афиши' : 'Films and posters');
     return LearningTopicPage(
       title: title,
+      startInPractice: startInPractice,
       theory: (_) => _Catalog(actors: actors),
       practice: (_) => _ScreenPractice(actors: actors),
     );

@@ -4,6 +4,7 @@ String feedbackRoute(Uri uri) {
   if (uri.path.startsWith('/join/')) return '/join/[invite]';
   // Send only known public routes; arbitrary paths may contain credentials.
   final path = uri.path;
+  if (path.startsWith('/play/') && _validGameId(path.substring(6))) return path;
   if (RegExp(
         r'^/(library|gallery|history|quizipedia|study|atlas/map-preview|atlas/history-map)?$',
       ).hasMatch(path) ||

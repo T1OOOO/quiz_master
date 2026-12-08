@@ -15,7 +15,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Quizzes and articles'),
+        matching: find.text('Library'),
       ),
     );
     await tester.pumpAndSettle();
@@ -82,7 +82,7 @@ void main() {
                 ],
               ),
             ],
-            child: QuizApp(initialLocation: '/library'),
+            child: QuizApp(initialLocation: '/library?browse=1'),
           ),
         );
         await tester.pumpAndSettle();
@@ -145,7 +145,7 @@ void main() {
             studyModulesProvider.overrideWith((ref) async => []),
           ],
           child: const QuizApp(
-            initialLocation: '/library',
+            initialLocation: '/library?browse=1',
             defaultLocale: Locale('en'),
           ),
         ),
@@ -162,7 +162,7 @@ void main() {
   testWidgets('full catalog can be browsed without creating a guest', (
     tester,
   ) async {
-    await _pumpDiscovery(tester, '/library');
+    await _pumpDiscovery(tester, '/library?browse=1');
     // Feedback rep_ff3e/rep_c63e: no title search and no root crumb on the root.
     expect(find.byKey(const Key('catalog-search')), findsNothing);
     expect(find.byKey(const Key('catalog-root')), findsNothing);
@@ -216,7 +216,7 @@ void main() {
               ],
             ),
           ],
-          child: QuizApp(initialLocation: '/library'),
+          child: QuizApp(initialLocation: '/library?browse=1'),
         ),
       );
       await tester.pumpAndSettle();
@@ -228,7 +228,7 @@ void main() {
   );
 
   testWidgets('geography has its own category cover', (tester) async {
-    await _pumpDiscovery(tester, '/library');
+    await _pumpDiscovery(tester, '/library?browse=1');
     final cover = tester.widget<Image>(
       find.descendant(
         of: find.byKey(const Key('folder-География')),

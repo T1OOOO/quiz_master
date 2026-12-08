@@ -292,6 +292,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
   ]) => Uri(
     path: '/library',
     queryParameters: {
+      if (folder.isEmpty && query.isEmpty && difficulty == null) 'browse': '1',
       if (folder.isNotEmpty) 'folder': folder,
       if (query.isNotEmpty) 'q': query,
       if (difficulty != null) 'difficulty': difficulty.wireName,

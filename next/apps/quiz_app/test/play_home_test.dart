@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:quiz_app/main.dart';
+
+void main() {
+  for (final route in ['/', '/library', '/quizipedia']) {
+    testWidgets('$route opens games and searches without submitting', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith(
+              (_) async => [
+                const CatalogPack(
+                  'prep-capitals-world',
+                  'Столицы мира',
+                  'Города и столицы',
+                  'География',
+                  20,
+                ),
+              ],
+            ),
+            studyModulesProvider.overrideWith((_) async => []),
+          ],
+          child: QuizApp(initialLocation: route),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Во что сыграем?'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'столицы');
+      await tester.pumpAndSettle();
+      final game = find.byKey(
+        const ValueKey('/quiz/prep-capitals-world?play=1'),
+      );
+      expect(game, findsOneWidget);
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      final topic = find.text('География');
+      await tester.ensureVisible(topic);
+      await tester.tap(topic);
+      await tester.pumpAndSettle();
+      final item = find.byKey(const ValueKey('/play/flags'));
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pump();
+      expect(
+        GoRouter.of(tester.element(find.byType(NavigationBar)))
+            .routeInformationProvider
+            .value
+            .uri
+            .path,
+        '/play/flags',
+      );
+      expect(find.text('Практика'), findsNothing);
+    });
+  }
+}
