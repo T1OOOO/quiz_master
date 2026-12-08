@@ -29,6 +29,7 @@ import 'literature_catalog.dart';
 import 'topic_collections.dart';
 import 'learning_topic.dart';
 import 'picture_quiz.dart';
+import 'playable_counts.dart';
 import 'music_video_stub.dart'
     if (dart.library.js_interop) 'music_video_web.dart';
 import 'anatomy_practice.dart';
@@ -41,6 +42,7 @@ import 'knowledge_map/atlas_controls.dart';
 import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
+import 'cat_theme_art.dart';
 
 part 'api_models.dart';
 part 'api_repository.dart';
@@ -264,6 +266,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               homeContent: _PlayHome(
                 key: ValueKey(state.uri.queryParameters['topic']),
                 topic: state.uri.queryParameters['topic'],
+                mode: state.uri.queryParameters['mode'],
               ),
               onOpenMap: () => context.push('/atlas/map-preview'),
             ),
@@ -273,8 +276,11 @@ GoRouter createRouter({String initialLocation = '/'}) {
             redirect: (_, state) => _validGameId(state.pathParameters['id']!)
                 ? null
                 : '/quizipedia',
-            builder: (context, state) =>
-                _directGame(context, state.pathParameters['id']!)!,
+            builder: (context, state) => _directGame(
+              context,
+              state.pathParameters['id']!,
+              read: state.uri.queryParameters['read'] == '1',
+            )!,
           ),
           GoRoute(
             path: '/atlases',
@@ -417,24 +423,19 @@ class _MainNavigation extends StatelessWidget {
       return Scaffold(body: body);
     }
 
-    final selected =
-        path.startsWith('/quizipedia') ||
-            path.startsWith('/quiz/') ||
-            path.startsWith('/play/')
-        ? 0
-        : 1;
+    final selected = path == '/atlases' || path.startsWith('/atlas/') ? 1 : 0;
     final sections = [
       (
         '/quizipedia',
-        Icons.auto_stories_outlined,
-        Icons.auto_stories,
-        ru ? 'Играть' : 'Play',
+        Icons.dashboard_outlined,
+        Icons.dashboard_rounded,
+        ru ? 'Темы' : 'Topics',
       ),
       (
-        '/library?browse=1',
-        Icons.local_library_outlined,
-        Icons.local_library,
-        ru ? 'Библиотека' : 'Library',
+        '/atlases',
+        Icons.explore_outlined,
+        Icons.explore_rounded,
+        ru ? 'Атласы' : 'Atlases',
       ),
     ];
     void select(int index) {

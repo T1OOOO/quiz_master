@@ -5,6 +5,7 @@ typedef _GameLink = ({
   String topic,
   String path,
   String keywords,
+  int questionCount,
 });
 
 const _specialGames = [
@@ -41,7 +42,19 @@ String _factTopic(String scope) => switch (scope) {
   _ => 'История',
 };
 
-Widget? _directGame(BuildContext context, String id) {
+Widget? _directGame(BuildContext context, String id, {bool read = false}) {
+  if (read) {
+    if (PictureQuizPage.games(false).any((game) => game.id == id)) {
+      return PictureQuizPage.namedRound(context, id);
+    }
+    if (id == 'films' || id == 'actors')
+      return ScreenCatalogPage(actors: id == 'actors');
+    if (id == 'hits') return const _PopularMusicPage();
+    if (id == 'elements' || id == 'name-element')
+      return const PeriodicTablePage();
+    if (id == 'organs' || id == 'bones')
+      return const OrganAtlasPage(startIn3D: true);
+  }
   return switch (id) {
     'elements' => const ElementTrainingPage(),
     'name-element' => const ElementTrainingPage(
@@ -72,8 +85,9 @@ Widget? _directGame(BuildContext context, String id) {
 }
 
 class _PlayHome extends ConsumerStatefulWidget {
-  const _PlayHome({super.key, this.topic});
+  const _PlayHome({super.key, this.topic, this.mode});
   final String? topic;
+  final String? mode;
   @override
   ConsumerState<_PlayHome> createState() => _PlayHomeState();
 }
@@ -81,6 +95,7 @@ class _PlayHome extends ConsumerStatefulWidget {
 class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _search = TextEditingController();
   String _query = '';
+  late bool _theory = widget.mode == 'theory';
   @override
   void dispose() {
     _search.dispose();
@@ -104,6 +119,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           keywords: item.id == 'childhoodPhotos'
               ? 'в детстве и взрослыми знаменитости childhood'
               : '',
+          questionCount: playableQuestionCount(item.id),
         ),
       for (final (id, category, russian, english) in _specialGames)
         (
@@ -111,6 +127,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           topic: category,
           path: '/play/$id',
           keywords: '',
+          questionCount: playableQuestionCount(id),
         ),
       for (final entry in factPracticeSections.entries)
         (
@@ -118,6 +135,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           topic: _factTopic(entry.key),
           path: '/play/fact-${entry.key}',
           keywords: '',
+          questionCount: playableQuestionCount('fact-${entry.key}'),
         ),
       for (final (mode, russian, english) in [
         ('find', 'Найди страну на карте', 'Find a country on the map'),
@@ -128,6 +146,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           topic: 'География',
           path: '/atlas/map-preview?practice=$mode',
           keywords: 'атлас atlas',
+          questionCount: playableQuestionCount(mode),
         ),
       for (final pack in packs.value ?? const <CatalogPack>[])
         if (pack.questions >= 20)
@@ -141,6 +160,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               play: true,
             ),
             keywords: pack.searchableText,
+            questionCount: pack.questions,
           ),
       for (final module in modules.value ?? const <StudyModule>[])
         if (module.questions.isNotEmpty)
@@ -149,11 +169,18 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             topic: _studyLibraryFolder(module.category).split('/').first,
             path: '/study/${Uri.encodeComponent(module.id)}/practice',
             keywords: '${module.category} ${module.description}',
+            questionCount: module.questions.length,
           ),
     ];
     final groups = <String, List<_GameLink>>{};
     for (final game in games) {
       groups.putIfAbsent(game.topic, () => []).add(game);
+    }
+    final readOnly = <String, int>{};
+    for (final module in modules.value ?? const <StudyModule>[]) {
+      if (module.questions.isNotEmpty) continue;
+      final topic = _studyLibraryFolder(module.category).split('/').first;
+      readOnly.update(topic, (n) => n + 1, ifAbsent: () => 1);
     }
     final categories = groups.keys.toList()
       ..sort((a, b) {
@@ -203,10 +230,64 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               topic;
     final current = widget.topic;
     final overview = current == null && _query.trim().isEmpty;
+    final theory = current == null ? false : _theory;
+    final theoryResults = <_GameLink>[
+      for (final game in games)
+        if (game.topic == current &&
+            game.path.startsWith('/play/') &&
+            !game.path.startsWith('/play/fact-') &&
+            !{'/play/bones', '/play/name-element'}.contains(game.path))
+          (
+            title: game.title,
+            topic: game.topic,
+            keywords: game.keywords,
+            path: '${game.path}?read=1',
+            questionCount: game.questionCount,
+          ),
+      ...(modules.value ?? const <StudyModule>[])
+          .where(
+            (module) =>
+                current == null ||
+                _studyLibraryFolder(module.category).split('/').first ==
+                    current,
+          )
+          .map(
+            (module) => (
+              title: module.title,
+              topic:
+                  current ??
+                  _studyLibraryFolder(module.category).split('/').first,
+              path: '/study/${Uri.encodeComponent(module.id)}',
+              keywords: '${module.category} ${module.description}',
+              questionCount: module.questions.length,
+            ),
+          ),
+      ...(packs.value ?? const <CatalogPack>[])
+          .where(
+            (pack) =>
+                (current == null ||
+                    pack.category.split('/').first == current) &&
+                _quizPreparations.containsKey(playableQuizId(pack.id)),
+          )
+          .map(
+            (pack) => (
+              title: pack.title,
+              topic: current ?? pack.category.split('/').first,
+              path:
+                  '/quiz/${Uri.encodeComponent(playableQuizId(pack.id))}/prepare?read=1',
+              keywords: pack.searchableText,
+              questionCount: pack.questions,
+            ),
+          ),
+    ]..sort((a, b) => a.title.compareTo(b.title));
     final words = _query.toLowerCase().trim().split(RegExp(r'\s+'));
     final results = overview
         ? const <_GameLink>[]
-        : (current == null ? games : groups[current] ?? const <_GameLink>[])
+        : (theory
+                  ? theoryResults
+                  : (current == null
+                        ? games
+                        : groups[current] ?? const <_GameLink>[]))
               .where((g) {
                 final text =
                     '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}'
@@ -216,7 +297,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               .toList();
     final header = Text(
       overview
-          ? t('Во что сыграем?', 'What would you like to play?')
+          ? t('Что исследуем?', 'What will you explore?')
           : current == null
           ? t('Найти квиз', 'Find a quiz')
           : label(current),
@@ -248,10 +329,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search_rounded),
             hintText: current == null
-                ? t(
-                    'Найти игру по названию или теме',
-                    'Search games and topics',
-                  )
+                ? t('Найти квиз или тему', 'Search games and topics')
                 : t('Поиск в теме', 'Search this topic'),
             suffixIcon: _query.isEmpty
                 ? null
@@ -285,6 +363,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               ? context.pop()
                               : context.go('/quizipedia'),
                         ),
+                      ),
+                    if (current != null)
+                      SegmentedButton<bool>(
+                        key: const Key('topic-mode-toggle'),
+                        segments: [
+                          ButtonSegment(
+                            value: false,
+                            label: Text(t('Практика', 'Practice')),
+                            icon: const Icon(Icons.play_arrow_rounded),
+                          ),
+                          ButtonSegment(
+                            value: true,
+                            label: Text(t('Теория', 'Theory')),
+                            icon: const Icon(Icons.menu_book_outlined),
+                          ),
+                        ],
+                        selected: {theory},
+                        onSelectionChanged: (selection) =>
+                            setState(() => _theory = selection.first),
                       ),
                     if (short)
                       Row(
@@ -331,15 +428,33 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           Expanded(
                             child: Text(
-                              t('Темы квизов', 'Quiz topics'),
+                              t('Выбрать тему', 'Choose a topic'),
                               style: theme.textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
-                          TextButton(
-                            onPressed: () => open('/atlases'),
-                            child: Text(t('Атласы', 'Atlases')),
+                          PopupMenuButton<String>(
+                            tooltip: t('Ещё', 'More'),
+                            icon: const Icon(Icons.more_horiz_rounded),
+                            onSelected: open,
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: '/library?browse=1',
+                                child: Text(
+                                  t('Фильтры каталога', 'Catalog filters'),
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: '/session',
+                                child: Text(
+                                  t(
+                                    'Сеанс и настройки',
+                                    'Session and settings',
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           TextButton.icon(
                             key: const Key('world-atlas-preview'),
@@ -365,6 +480,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     .take(2)
                                     .map((game) => game.title)
                                     .join(' · '),
+                                quizCount:
+                                    groups[topic]!.length +
+                                    (readOnly[topic] ?? 0),
+                                questionCount: groups[topic]!.fold(
+                                  0,
+                                  (sum, game) => sum + game.questionCount,
+                                ),
                                 onTap: () => open(
                                   Uri(
                                     path: '/quizipedia',
@@ -437,9 +559,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         bottom: BorderSide(color: colors.outlineVariant),
                       ),
                       title: Text(game.title),
-                      subtitle: Text(label(game.topic)),
+                      subtitle: Text(
+                        game.questionCount > 0
+                            ? '${label(game.topic)} · ${ru ? "Вопросов" : "Questions"}: ${game.questionCount}'
+                            : label(game.topic),
+                      ),
                       trailing: Icon(
-                        Icons.play_circle_fill_rounded,
+                        theory
+                            ? Icons.menu_book_rounded
+                            : Icons.play_circle_fill_rounded,
                         color: colors.primary,
                       ),
                       onTap: () => open(game.path),
@@ -461,72 +589,193 @@ class _TopicCover extends StatelessWidget {
     required this.title,
     required this.topic,
     required this.examples,
+    required this.quizCount,
+    required this.questionCount,
     required this.onTap,
   });
+
   final bool compact;
   final String title, topic, examples;
+  final int quizCount, questionCount;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
     final theme = Theme.of(context);
-    final art = switch (topic) {
-      'Люди' =>
-        'assets/quizipedia/media-thumb-countries-carl-sagan-astronomer.jpg',
-      'Спорт' => 'assets/quizipedia/sport-athlete-aliya-mustafina-thumb.webp',
-      'Игры' => 'assets/quizipedia/sport-athlete-anatoly-karpov-thumb.webp',
-      'Техника' || 'Наука' => 'assets/quizipedia/home-chemistry.webp',
-      'Подготовка' => null,
-      _ => categoryCoverAsset(topic),
-    };
-    final cover = art == null
-        ? Icon(Icons.school_outlined, color: theme.colorScheme.primary)
-        : Image.asset(
-            art,
-            cacheWidth: 400,
-            fit: BoxFit.cover,
-            alignment: topic == 'Люди' ? Alignment.topCenter : Alignment.center,
-            excludeFromSemantics: true,
-          );
-    final caption = Padding(
-      padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+    final colors = theme.colorScheme;
+    String quantity(int n, List<String> forms, String singular, String plural) {
+      final last = n % 10;
+      final index = n % 100 >= 11 && n % 100 <= 14
+          ? 2
+          : last == 1
+          ? 0
+          : last >= 2 && last <= 4
+          ? 1
+          : 2;
+      final word = ru
+          ? forms[index]
+          : n == 1
+          ? singular
+          : plural;
+      final formatted = n.toString().replaceAllMapped(
+        RegExp(r'\B(?=(\d{3})+(?!\d))'),
+        (_) => ru ? ' ' : ',',
+      );
+      return '$formatted $word';
+    }
+
+    final topics = quantity(
+      quizCount,
+      ['подтема', 'подтемы', 'подтем'],
+      'subtopic',
+      'subtopics',
+    );
+    final questions = quantity(
+      questionCount,
+      ['вопрос', 'вопроса', 'вопросов'],
+      'question',
+      'questions',
+    );
+    final art = Image.asset(
+      catThemeArtAsset(topic),
+      cacheWidth: compact ? 160 : 490,
+      fit: BoxFit.cover,
+      alignment: const Alignment(0, -.32),
+      excludeFromSemantics: true,
+    );
+    final titleStyle = theme.textTheme.titleMedium!.copyWith(
+      fontWeight: FontWeight.w800,
+      letterSpacing: -.3,
+    );
+    final meta = theme.textTheme.labelMedium!.copyWith(
+      color: colors.onSurfaceVariant,
+      fontWeight: FontWeight.w600,
+    );
+    return Semantics(
+      button: true,
+      label: '$title, $topics, $questions',
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: Material(
+          color: colors.surfaceContainerHigh,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(
+              color: colors.outlineVariant.withValues(alpha: .55),
             ),
           ),
-          Text(
-            examples,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall,
+          child: InkWell(
+            onTap: onTap,
+            child: compact
+                ? Row(
+                    children: [
+                      SizedBox(width: 60, height: 82, child: art),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 5,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: titleStyle,
+                              ),
+                              Text(topics, style: meta),
+                              Text(questions, style: meta),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AspectRatio(
+                        aspectRatio: 1.8,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            art,
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.transparent,
+                                    Color(0xE5191717),
+                                  ],
+                                  stops: [.38, 1],
+                                ),
+                              ),
+                            ),
+                            Align(
+                              alignment: Alignment.bottomLeft,
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  12,
+                                  6,
+                                  10,
+                                  8,
+                                ),
+                                child: Text(
+                                  title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: titleStyle.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 9, 10, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              examples,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 5),
+                            LayoutBuilder(
+                              builder: (context, bounds) {
+                                final narrow =
+                                    bounds.maxWidth <
+                                    MediaQuery.textScalerOf(context).scale(195);
+                                return Flex(
+                                  direction: narrow
+                                      ? Axis.vertical
+                                      : Axis.horizontal,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: narrow ? 0 : 8,
+                                  children: [
+                                    Text(topics, style: meta),
+                                    Text(questions, style: meta),
+                                  ],
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
           ),
-        ],
-      ),
-    );
-    return Material(
-      clipBehavior: Clip.antiAlias,
-      color: theme.colorScheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        child: compact
-            ? Row(
-                children: [
-                  SizedBox(width: 48, height: 56, child: cover),
-                  Expanded(child: caption),
-                ],
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: 64, child: cover),
-                  caption,
-                ],
-              ),
+        ),
       ),
     );
   }

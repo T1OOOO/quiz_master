@@ -15,7 +15,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Library'),
+        matching: find.text('Topics'),
       ),
     );
     await tester.pumpAndSettle();

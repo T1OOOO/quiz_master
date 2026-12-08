@@ -1526,7 +1526,7 @@ void main() {
   testWidgets('shows the localized play home', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: QuizApp()));
 
-    expect(find.text('Во что сыграем?'), findsOneWidget);
+    expect(find.text('Что исследуем?'), findsOneWidget);
   });
 
   testWidgets('switches catalog labels between English and Russian', (
@@ -1679,7 +1679,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Во что сыграем?'), findsOneWidget);
+    expect(find.text('Что исследуем?'), findsOneWidget);
   });
   testWidgets(
     'answer explanation keeps Markdown formatting and supports selection',

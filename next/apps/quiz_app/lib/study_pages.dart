@@ -327,12 +327,20 @@ class StudyModule {
 }
 
 final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
-  final data = jsonDecode(
-    await rootBundle.loadString('assets/study/catalog.json'),
-  ) as Map<String, dynamic>;
-  final modules = (data['modules'] as List)
-      .map((v) => StudyModule.fromJson(v as Map<String, dynamic>))
-      .toList(growable: false);
+  final files = await Future.wait(
+    [
+      'catalog',
+      'chess-practice',
+      'logic-practice',
+    ].map((name) => rootBundle.loadString('assets/study/$name.json')),
+  );
+  final catalog = jsonDecode(files.first) as Map<String, dynamic>;
+  final modules = [
+    for (final item in catalog['modules'] as List)
+      StudyModule.fromJson(item as Map<String, dynamic>),
+    for (final file in files.skip(1))
+      StudyModule.fromJson(jsonDecode(file) as Map<String, dynamic>),
+  ];
   if (modules.map((m) => m.id).toSet().length != modules.length) {
     throw const FormatException('duplicate study module id');
   }

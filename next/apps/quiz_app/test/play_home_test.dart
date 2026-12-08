@@ -48,7 +48,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Во что сыграем?'), findsOneWidget);
+      expect(find.text('Что исследуем?'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'столицы');
       await tester.pumpAndSettle();
       final game = find.byKey(
@@ -76,4 +76,41 @@ void main() {
       expect(find.text('Практика'), findsNothing);
     });
   }
+
+  testWidgets('selected topic switches between theory and practice', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith(
+            (_) async => [
+              const CatalogPack(
+                'prep-capitals-world',
+                'Столицы мира',
+                'Города и столицы',
+                'География',
+                20,
+              ),
+            ],
+          ),
+          studyModulesProvider.overrideWith((_) async => []),
+        ],
+        child: const QuizApp(initialLocation: '/quizipedia?topic=География'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('topic-mode-toggle')), findsOneWidget);
+    expect(find.text('Практика'), findsOneWidget);
+    await tester.tap(find.text('Теория'));
+    await tester.pump();
+    expect(find.text('Теория'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('/quiz/prep-capitals-world/prepare?read=1')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Практика'));
+    await tester.pump();
+    expect(find.text('Столицы мира'), findsOneWidget);
+  });
 }

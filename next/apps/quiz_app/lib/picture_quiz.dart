@@ -726,13 +726,23 @@ class PictureQuizPage extends StatelessWidget {
 
   /// Returns the number of distinct questions available after the same
   /// filtering used by the named topic route.
-  static Future<int> questionCount(BuildContext context, String name) async {
+  static Future<int> questionCount(
+    BuildContext context,
+    String name, {
+    bool fullPool = false,
+  }) async {
     final topic = _topicForName(name);
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final entries = await _entries(DefaultAssetBundle.of(context), topic, ru);
     final selected = name == 'songTraditional'
         ? entries.where((entry) => entry.region == 'ru').toList()
         : entries;
+    if (fullPool) {
+      final prompts = {
+        for (final entry in selected) entry.prompt ?? entry.name,
+      };
+      return prompts.length >= 4 ? prompts.length : 0;
+    }
     return buildPictureRound(selected, Random(0), maxQuestions: 20).length;
   }
 

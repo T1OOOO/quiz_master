@@ -409,6 +409,7 @@ class SourceFolderCard extends StatelessWidget {
 }
 
 String categoryCoverAsset(String category) {
+  if (catThemeCovers[category] case final cover?) return cover;
   switch (category.split('/').first) {
     case 'Искусство':
       return 'assets/categories/history-art-cover.webp';
