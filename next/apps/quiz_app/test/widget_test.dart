@@ -1592,7 +1592,12 @@ void main() {
 
   testWidgets('offers light dark and system theme controls', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: QuizApp(defaultLocale: Locale('en'))),
+      const ProviderScope(
+        child: QuizApp(
+          initialLocation: '/session',
+          defaultLocale: Locale('en'),
+        ),
+      ),
     );
 
     await tester.tap(find.byTooltip('Light theme'));
@@ -1613,7 +1618,12 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const ProviderScope(child: QuizApp(defaultLocale: Locale('en'))),
+      const ProviderScope(
+        child: QuizApp(
+          initialLocation: '/session',
+          defaultLocale: Locale('en'),
+        ),
+      ),
     );
     final router = tester
         .widget<MaterialApp>(find.byType(MaterialApp))
@@ -1669,7 +1679,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Каталог викторин'), findsOneWidget);
+    expect(find.text('Во что сыграем?'), findsOneWidget);
   });
   testWidgets(
     'answer explanation keeps Markdown formatting and supports selection',

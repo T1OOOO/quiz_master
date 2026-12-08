@@ -184,7 +184,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         final show =
             route != '/feedback' &&
             !(finished &&
-                (route == '/' ||
+                (route == '/session' ||
                     (route.startsWith('/quiz/') &&
                         !route.endsWith('/prepare'))));
         final button = FloatingActionButton.small(

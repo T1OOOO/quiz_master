@@ -204,15 +204,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final current = widget.topic;
     final overview = current == null && _query.trim().isEmpty;
     final words = _query.toLowerCase().trim().split(RegExp(r'\s+'));
-    final results =
-        (current == null ? games : groups[current] ?? const <_GameLink>[])
-            .where((g) {
-              final text =
-                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}'
-                      .toLowerCase();
-              return words.every(text.contains);
-            })
-            .toList();
+    final results = overview
+        ? const <_GameLink>[]
+        : (current == null ? games : groups[current] ?? const <_GameLink>[])
+              .where((g) {
+                final text =
+                    '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}'
+                        .toLowerCase();
+                return words.every(text.contains);
+              })
+              .toList();
     final header = Text(
       overview
           ? t('Во что сыграем?', 'What would you like to play?')
@@ -357,7 +358,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                     ],
                     if (packs.isLoading || modules.isLoading)
-                      const LinearProgressIndicator(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          t(
+                            'Загружаем остальные темы…',
+                            'Loading more topics…',
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
                     if (packs.hasError || modules.hasError)
                       TextButton.icon(
                         icon: const Icon(Icons.refresh),

@@ -69,6 +69,20 @@ class SourceScaffold extends ConsumerWidget {
                         context.push('/history');
                       },
                     ),
+                    ListTile(
+                      leading: const Icon(Icons.tune_rounded),
+                      title: Text(
+                        _atlasQuizLabel(
+                          context,
+                          'Session and settings',
+                          'Сеанс и настройки',
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/session');
+                      },
+                    ),
                     for (final locale in [
                       const Locale('ru'),
                       const Locale('en'),
