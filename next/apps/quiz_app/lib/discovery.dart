@@ -84,6 +84,26 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
     _atlasQuizLabel(context, 'Actors and roles', 'Актёры и роли'),
     (_) => const ScreenCatalogPage(actors: true),
   ),
+  for (final (id, folder, en, ru) in [
+    ('presenters', 'Кино', 'TV presenters', 'Телеведущие'),
+    ('notable-people', 'История', 'Notable people', 'Известные люди'),
+    ('pasta', 'Кулинария', 'Pasta shapes', 'Виды пасты'),
+    (
+      'dumplings',
+      'Кулинария',
+      'Dumplings of the world',
+      'Пельмени и вареники мира',
+    ),
+    ('salad-varieties', 'Кулинария', 'Salads', 'Виды салатов'),
+    ('bread', 'Кулинария', 'Breads and flatbreads', 'Хлеб и лепёшки'),
+    ('cocktails', 'Кулинария', 'Cocktails', 'Коктейли'),
+  ])
+    _LibraryTopic(
+      id,
+      folder,
+      _atlasQuizLabel(context, en, ru),
+      (_) => TopicCollections(collection: id),
+    ),
   for (final (mode, en, ru) in [
     (0, 'Find a country on the map', 'Найди страну на карте'),
     (2, 'Name the outlined country', 'Угадай страну по контуру'),
