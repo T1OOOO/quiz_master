@@ -72,7 +72,7 @@ Widget? _directGame(BuildContext context, String id) {
 }
 
 class _PlayHome extends ConsumerStatefulWidget {
-  const _PlayHome({this.topic});
+  const _PlayHome({super.key, this.topic});
   final String? topic;
   @override
   ConsumerState<_PlayHome> createState() => _PlayHomeState();
@@ -235,8 +235,36 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final margin = max(16.0, (box.maxWidth - 1000) / 2);
         final width = box.maxWidth - 2 * margin;
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-        final cols = (width / (162 * scale)).floor().clamp(1, 4);
+        final short =
+            MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
+        final cols = (width / ((short ? 185 : 142) * scale)).floor().clamp(
+          1,
+          4,
+        );
         final tileWidth = (width - (cols - 1) * 10) / cols;
+        final searchBox = TextField(
+          controller: _search,
+          onChanged: (value) => setState(() => _query = value),
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search_rounded),
+            hintText: current == null
+                ? t(
+                    'Найти игру по названию или теме',
+                    'Search games and topics',
+                  )
+                : t('Поиск в теме', 'Search this topic'),
+            suffixIcon: _query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: t('Очистить', 'Clear'),
+                    icon: const Icon(Icons.close),
+                    onPressed: () {
+                      _search.clear();
+                      setState(() => _query = '');
+                    },
+                  ),
+          ),
+        );
         return CustomScrollView(
           key: PageStorageKey('play-home-${current ?? "all"}'),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -258,57 +286,47 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               : context.go('/quizipedia'),
                         ),
                       ),
-                    header,
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _search,
-                      onChanged: (value) => setState(() => _query = value),
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        hintText: current == null
-                            ? t(
-                                'Найти игру по названию или теме',
-                                'Search games and topics',
-                              )
-                            : t('Поиск в теме', 'Search this topic'),
-                        suffixIcon: _query.isEmpty
-                            ? null
-                            : IconButton(
-                                tooltip: t('Очистить', 'Clear'),
-                                icon: const Icon(Icons.close),
-                                onPressed: () {
-                                  _search.clear();
-                                  setState(() => _query = '');
-                                },
-                              ),
-                      ),
-                    ),
-                    if (overview) ...[
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
+                    if (short)
+                      Row(
                         children: [
-                          for (final id in [
-                            'flags',
-                            'childhoodPhotos',
-                            'songTitles',
-                          ])
-                            ActionChip(
-                              avatar: const Icon(
-                                Icons.play_arrow_rounded,
-                                size: 16,
-                              ),
-                              label: Text(
-                                games
-                                    .firstWhere((g) => g.path == '/play/$id')
-                                    .title,
-                              ),
-                              onPressed: () => open('/play/$id'),
-                            ),
+                          Flexible(child: header),
+                          const SizedBox(width: 16),
+                          Expanded(flex: 2, child: searchBox),
                         ],
-                      ),
-                      const SizedBox(height: 16),
+                      )
+                    else ...[
+                      header,
+                      const SizedBox(height: 12),
+                      searchBox,
+                    ],
+                    if (overview) ...[
+                      if (!short) ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            for (final id in [
+                              'flags',
+                              'songTitles',
+                              'childhoodPhotos',
+                            ])
+                              OutlinedButton.icon(
+                                icon: const Icon(
+                                  Icons.play_arrow_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  games
+                                      .firstWhere((g) => g.path == '/play/$id')
+                                      .title,
+                                ),
+                                onPressed: () => open('/play/$id'),
+                              ),
+                          ],
+                        ),
+                      ],
+                      SizedBox(height: short ? 4 : 16),
                       Row(
                         children: [
                           Expanded(
@@ -340,6 +358,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             SizedBox(
                               width: tileWidth,
                               child: _TopicCover(
+                                compact: short,
                                 title: label(topic),
                                 topic: topic,
                                 examples: groups[topic]!
@@ -438,11 +457,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
 class _TopicCover extends StatelessWidget {
   const _TopicCover({
+    required this.compact,
     required this.title,
     required this.topic,
     required this.examples,
     required this.onTap,
   });
+  final bool compact;
   final String title, topic, examples;
   final VoidCallback onTap;
   @override
@@ -457,64 +478,55 @@ class _TopicCover extends StatelessWidget {
       'Подготовка' => null,
       _ => categoryCoverAsset(topic),
     };
+    final cover = art == null
+        ? Icon(Icons.school_outlined, color: theme.colorScheme.primary)
+        : Image.asset(
+            art,
+            cacheWidth: 400,
+            fit: BoxFit.cover,
+            alignment: topic == 'Люди' ? Alignment.topCenter : Alignment.center,
+            excludeFromSemantics: true,
+          );
+    final caption = Padding(
+      padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            examples,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
     return Material(
       clipBehavior: Clip.antiAlias,
       color: theme.colorScheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (art != null)
-              Image.asset(
-                art,
-                height: 64,
-                cacheWidth: 400,
-                fit: BoxFit.cover,
-                excludeFromSemantics: true,
-              )
-            else
-              SizedBox(
-                height: 64,
-                child: Icon(
-                  topic == 'Спорт'
-                      ? Icons.sports_soccer
-                      : topic == 'Игры'
-                      ? Icons.casino_outlined
-                      : Icons.school_outlined,
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 9, 10, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: compact
+            ? Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right, size: 18),
-                    ],
-                  ),
-                  Text(
-                    examples,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall,
-                  ),
+                  SizedBox(width: 48, height: 56, child: cover),
+                  Expanded(child: caption),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: 64, child: cover),
+                  caption,
                 ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }

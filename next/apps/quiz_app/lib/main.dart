@@ -261,7 +261,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quizipedia',
             builder: (context, state) => QuizipediaPage(
               simpleHome: true,
-              homeContent: _PlayHome(topic: state.uri.queryParameters['topic']),
+              homeContent: _PlayHome(
+                key: ValueKey(state.uri.queryParameters['topic']),
+                topic: state.uri.queryParameters['topic'],
+              ),
               onOpenMap: () => context.push('/atlas/map-preview'),
             ),
           ),
@@ -277,7 +280,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/atlases',
             builder: (context, _) => QuizipediaPage(
               simpleHome: true,
-              onExit: () => context.push('/quizipedia'),
+              onExit: () =>
+                  context.canPop() ? context.pop() : context.go('/quizipedia'),
               onOpenMap: () => context.push('/atlas/map-preview'),
             ),
           ),

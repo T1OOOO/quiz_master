@@ -5,6 +5,23 @@ import 'package:go_router/go_router.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  testWidgets('landscape shows topic names before scrolling', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(844, 390));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith((_) async => []),
+          studyModulesProvider.overrideWith((_) async => []),
+        ],
+        child: const QuizApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final name in ['География', 'Природа', 'Кино', 'Музыка']) {
+      expect(find.text(name).hitTestable(), findsOneWidget);
+    }
+  });
   for (final route in ['/', '/library', '/quizipedia']) {
     testWidgets('$route opens games and searches without submitting', (
       tester,
