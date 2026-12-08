@@ -11,6 +11,7 @@ class PhotoStudyDirectory extends StatefulWidget {
     this.kind,
     this.practice,
     this.practiceLabel = ('Угадай по фото', 'Identify by photo'),
+    this.primaryPractice = false,
     this.detailBuilder,
   });
 
@@ -19,6 +20,7 @@ class PhotoStudyDirectory extends StatefulWidget {
   final String? kind;
   final WidgetBuilder? practice;
   final (String, String) practiceLabel;
+  final bool primaryPractice;
   final Widget Function(Map<String, dynamic>)? detailBuilder;
 
   @override
@@ -51,17 +53,17 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final lang = ru ? 'ru' : 'en';
     final practice = widget.practice;
+    void openPractice(WidgetBuilder builder) =>
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
     return Scaffold(
       appBar: AppBar(
         title: Text(ru ? widget.title.$1 : widget.title.$2),
         actions: [
-          if (practice != null)
+          if (practice != null && !widget.primaryPractice)
             IconButton(
               icon: const Icon(Icons.quiz_outlined),
               tooltip: ru ? widget.practiceLabel.$1 : widget.practiceLabel.$2,
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: practice)),
+              onPressed: () => openPractice(practice),
             ),
         ],
       ),
@@ -71,6 +73,22 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
             constraints: const BoxConstraints(maxWidth: 800),
             child: Column(
               children: [
+                if (practice != null && widget.primaryPractice)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: () => openPractice(practice),
+                        icon: const Icon(Icons.quiz_outlined),
+                        label: Text(
+                          ru
+                              ? widget.practiceLabel.$1
+                              : widget.practiceLabel.$2,
+                        ),
+                      ),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                   child: TextField(

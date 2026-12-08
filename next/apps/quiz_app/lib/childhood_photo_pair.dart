@@ -35,7 +35,7 @@ class ChildhoodPhotoPairPage extends StatelessWidget {
                       ])
                         SizedBox(
                           width: stack ? width : (width - 12) / 2,
-                          child: _Portrait(
+                          child: ChildhoodPortrait(
                             name: name,
                             title: title,
                             photo: (entry[key] as Map).cast<String, String>(),
@@ -54,8 +54,9 @@ class ChildhoodPhotoPairPage extends StatelessWidget {
   }
 }
 
-class _Portrait extends StatelessWidget {
-  const _Portrait({
+class ChildhoodPortrait extends StatelessWidget {
+  const ChildhoodPortrait({
+    super.key,
     required this.name,
     required this.title,
     required this.photo,

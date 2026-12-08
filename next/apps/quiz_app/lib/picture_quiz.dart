@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'animal_atlas.dart';
+import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
 
 enum _PictureTopic {
@@ -28,6 +29,7 @@ enum _PictureTopic {
   cocktails('Коктейли по составу', 'Cocktails by ingredients'),
   presenters('Телеведущие', 'TV presenters'),
   notablePeople('Известные люди', 'Notable people'),
+  childhoodPhotos('Угадай по детскому фото', 'Guess from a childhood photo'),
   rarePlants('Редкие растения', 'Rare plants'),
   rareAnimals('Редкие животные', 'Rare animals'),
   paintings('Известные картины', 'Famous paintings'),
@@ -55,6 +57,7 @@ enum _PictureTopic {
       this == composers ||
       this == performers;
   String? get questionRu => switch (this) {
+    childhoodPhotos => 'Кто на детской фотографии?',
     athletes || presenters || notablePeople => 'Кто на фотографии?',
     pasta => 'Как называется эта форма пасты?',
     dumplings => 'Угадайте блюдо по описанию',
@@ -68,6 +71,7 @@ enum _PictureTopic {
     _ => null,
   };
   String? get questionEn => switch (this) {
+    childhoodPhotos => 'Who is in this childhood photo?',
     athletes || presenters || notablePeople => 'Who is in the photo?',
     pasta => 'What is this pasta shape called?',
     dumplings => 'Name the dish from the description',
@@ -92,6 +96,7 @@ class PictureEntry {
     this.prompt,
     this.choices,
     this.illustration,
+    this.reveal,
     this.lyrics,
     this.lyricsSource = '',
     this.portraitSource = '',
@@ -115,6 +120,7 @@ class PictureEntry {
   /// from [audio], so a recording can keep its own asset path.
   final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
   final List<String>? choices;
+  final WidgetBuilder? reveal;
 }
 
 typedef PictureQuestion = ({PictureEntry answer, List<String> options});
@@ -191,6 +197,32 @@ Future<List<PictureEntry>> _entries(
   String value(dynamic row, String field) => row[field]?.toString() ?? '';
   String local(dynamic row, String field) =>
       value(row, '${field}_${ru ? 'ru' : 'en'}');
+
+  if (topic == _PictureTopic.childhoodPhotos) {
+    return [
+      for (final row in await read('childhood_photos') as List)
+        PictureEntry(
+          name: local(row, 'name'),
+          asset: value(row['child'], 'asset'),
+          source: value(row['child'], 'source'),
+          credit: value(row['child'], 'credit'),
+          licenseUrl: value(row['child'], 'license_url'),
+          comparisonGroup: local(row, 'caption').split(' · ').first,
+          year: int.tryParse(local(row, 'caption').split(' · ').last),
+          reveal: (_) => Center(
+            child: SizedBox(
+              width: 220,
+              child: ChildhoodPortrait(
+                name: local(row, 'name'),
+                title: ru ? 'Во взрослом возрасте' : 'Adulthood',
+                photo: (row['adult'] as Map).cast<String, String>(),
+                ru: ru,
+              ),
+            ),
+          ),
+        ),
+    ];
+  }
 
   if (topic.isTest) {
     final tests = await read('culture_tests') as Map;
@@ -516,6 +548,11 @@ class PictureQuizPage extends StatelessWidget {
   const PictureQuizPage({super.key, this.textTests = false});
 
   final bool textTests;
+
+  static Widget childhoodRound(BuildContext context) => _PictureRound(
+    topic: _PictureTopic.childhoodPhotos,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+  );
 
   static Widget collectionRound(
     BuildContext context,
@@ -1111,11 +1148,28 @@ class _PictureRound extends StatefulWidget {
 }
 
 class _PictureRoundState extends State<_PictureRound> {
+  final _revealKey = GlobalKey();
   final _random = Random();
   late Future<List<PictureEntry>> _deck;
   List<PictureQuestion>? _round;
   int _index = 0, _score = 0;
   String? _selected;
+
+  void _selectAnswer(PictureEntry answer, String option) {
+    setState(() {
+      _selected = option;
+      if (option == answer.name) _score++;
+    });
+    if (answer.reveal == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_revealKey.currentContext case final target?) {
+        Scrollable.ensureVisible(
+          target,
+          duration: const Duration(milliseconds: 220),
+        );
+      }
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -1203,6 +1257,7 @@ class _PictureRoundState extends State<_PictureRound> {
           final answer = question.answer;
           final answered = _selected != null;
           final correct = _selected == answer.name;
+          final reveal = answer.reveal;
           final prompt = ru ? widget.topic.questionRu : widget.topic.questionEn;
           final media = switch ((
             answer.prompt,
@@ -1252,10 +1307,7 @@ class _PictureRoundState extends State<_PictureRound> {
                           child: OutlinedButton(
                             onPressed: answered
                                 ? null
-                                : () => setState(() {
-                                    _selected = option;
-                                    if (option == answer.name) _score++;
-                                  }),
+                                : () => _selectAnswer(answer, option),
                             child: Text(option, textAlign: TextAlign.center),
                           ),
                         ),
@@ -1266,7 +1318,7 @@ class _PictureRoundState extends State<_PictureRound> {
                           child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                         ),
                       if (answered) ...[
-                        if (_hasVisual(answer)) ...[
+                        if (reveal == null && _hasVisual(answer)) ...[
                           const SizedBox(height: 12),
                           SizedBox(
                             height: 180,
@@ -1279,6 +1331,11 @@ class _PictureRoundState extends State<_PictureRound> {
                               : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
+                        if (reveal != null) ...[
+                          if (correct) Text(answer.name),
+                          const SizedBox(height: 8),
+                          KeyedSubtree(key: _revealKey, child: reveal(context)),
+                        ],
                         if (answer.fact.isNotEmpty) Text(answer.fact),
                         if (answer.lyrics case final String lyrics
                             when lyrics.isNotEmpty) ...[

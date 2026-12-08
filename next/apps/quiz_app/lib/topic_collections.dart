@@ -1377,11 +1377,14 @@ class TopicCollections extends StatelessWidget {
     }
     if (collection == 'childhood-photos') {
       return PhotoStudyDirectory(
-        title: const (
-          'В детстве и взрослыми',
-          'Childhood and adult portraits',
-        ),
+        title: const ('В детстве и взрослыми', 'Childhood and adult portraits'),
         asset: 'childhood_photos',
+        practice: PictureQuizPage.childhoodRound,
+        practiceLabel: const (
+          'Угадай по детскому фото',
+          'Guess from a childhood photo',
+        ),
+        primaryPractice: true,
         detailBuilder: (row) => ChildhoodPhotoPairPage(entry: row),
       );
     }
