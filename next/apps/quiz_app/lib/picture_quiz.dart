@@ -521,6 +521,7 @@ class PictureQuizPage extends StatelessWidget {
     BuildContext context,
     String collection, {
     String? group,
+    bool startInPractice = false,
   }) => _PictureTopicPage(
     topic: switch (collection) {
       'arias' => _PictureTopic.ariaWorks,
@@ -543,6 +544,7 @@ class PictureQuizPage extends StatelessWidget {
     },
     ru: Localizations.localeOf(context).languageCode == 'ru',
     group: group,
+    startInPractice: startInPractice,
   );
 
   static Widget indexedArtRound(
@@ -714,6 +716,7 @@ class _PictureTopicPage extends StatelessWidget {
     this.entries,
     this.optionEntries = const [],
     this.fullRound = false,
+    this.startInPractice = false,
   });
 
   final _PictureTopic topic;
@@ -721,11 +724,12 @@ class _PictureTopicPage extends StatelessWidget {
   final String? region, group;
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
-  final bool fullRound;
+  final bool fullRound, startInPractice;
 
   @override
   Widget build(BuildContext context) => LearningTopicPage(
     title: ru ? topic.ru : topic.en,
+    startInPractice: startInPractice,
     theory: (_) => _PictureTheory(
       topic: topic,
       ru: ru,

@@ -1336,8 +1336,11 @@ class TopicCollections extends StatelessWidget {
         asset: 'study_drinks',
         kind: 'cocktail',
         practiceLabel: const ('Угадай по составу', 'Identify by ingredients'),
-        practice: (context) =>
-            PictureQuizPage.collectionRound(context, 'cocktails'),
+        practice: (context) => PictureQuizPage.collectionRound(
+          context,
+          'cocktails',
+          startInPractice: true,
+        ),
       );
     }
     if (collection == 'drinks') {
@@ -1394,8 +1397,11 @@ class TopicCollections extends StatelessWidget {
         asset: photoCollection.$1,
         kind: photoCollection.$2,
         practiceLabel: const ('Начать тренировку', 'Start practice'),
-        practice: (context) =>
-            PictureQuizPage.collectionRound(context, collection!),
+        practice: (context) => PictureQuizPage.collectionRound(
+          context,
+          collection!,
+          startInPractice: true,
+        ),
         detailBuilder: (entry) => PhotoStudyDetail(entry: entry),
       );
     }
