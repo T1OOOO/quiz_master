@@ -87,6 +87,12 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
   for (final (id, folder, en, ru) in [
     ('presenters', 'Кино', 'TV presenters', 'Телеведущие'),
     ('notable-people', 'История', 'Notable people', 'Известные люди'),
+    (
+      'childhood-photos',
+      'История',
+      'Childhood and adult portraits',
+      'В детстве и взрослыми',
+    ),
     ('pasta', 'Кулинария', 'Pasta shapes', 'Виды пасты'),
     (
       'dumplings',

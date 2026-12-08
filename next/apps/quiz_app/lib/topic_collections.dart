@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'animal_atlas.dart';
+import 'childhood_photo_pair.dart';
 import 'culture_catalog.dart';
 import 'photo_study_directory.dart';
 import 'adult_performer_catalog.dart';
@@ -29,6 +30,14 @@ class TopicCollections extends StatelessWidget {
       'Notable people',
       'Учёные, исследователи и общественные деятели',
       'Scientists, explorers and public figures',
+    ),
+    (
+      'childhood-photos',
+      Icons.photo_library_outlined,
+      'В детстве и взрослыми',
+      'Childhood and adult portraits',
+      'Архивные фотографии известных людей',
+      'Archival photos of notable people',
     ),
     (
       'pasta',
@@ -1365,6 +1374,16 @@ class TopicCollections extends StatelessWidget {
     }
     if (collection == 'adult-performers') {
       return const AdultPerformerCatalog();
+    }
+    if (collection == 'childhood-photos') {
+      return PhotoStudyDirectory(
+        title: const (
+          'В детстве и взрослыми',
+          'Childhood and adult portraits',
+        ),
+        asset: 'childhood_photos',
+        detailBuilder: (row) => ChildhoodPhotoPairPage(entry: row),
+      );
     }
     if (collection == 'world-dishes') {
       return PhotoStudyDirectory(
