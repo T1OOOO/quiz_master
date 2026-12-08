@@ -528,7 +528,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
             final wide = constraints.maxWidth >= 780 * textScale;
             final artwork = SizedBox(
               width: double.infinity,
-              height: wide ? 320 : 196,
+              height: wide ? 292 : 180,
               child: Image.asset(
                 'assets/categories/$cover',
                 key: const Key('quiz-prep-cover'),
@@ -648,16 +648,16 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
       if (!sideBySide) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [read, const SizedBox(height: 10), start],
+          children: [start, const SizedBox(height: 10), read],
         );
       }
       return IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: read),
-            const SizedBox(width: 12),
             Expanded(child: start),
+            const SizedBox(width: 12),
+            Expanded(child: read),
           ],
         ),
       );

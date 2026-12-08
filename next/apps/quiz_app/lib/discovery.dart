@@ -420,6 +420,33 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      TextFormField(
+                        key: ValueKey('catalog-search-${widget.query}'),
+                        initialValue: widget.query,
+                        textInputAction: TextInputAction.search,
+                        onFieldSubmitted: (value) => context.push(
+                          _location('', value.trim(), widget.difficulty),
+                        ),
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.search_rounded),
+                          hintText: _atlasQuizLabel(
+                            context,
+                            'Search quizzes and topics',
+                            'Поиск квизов и тем',
+                          ),
+                          suffixIcon: query.isEmpty
+                              ? null
+                              : IconButton(
+                                  tooltip: MaterialLocalizations.of(context)
+                                      .deleteButtonTooltip,
+                                  onPressed: () => context.go(
+                                    _location('', '', widget.difficulty),
+                                  ),
+                                  icon: const Icon(Icons.close_rounded),
+                                ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       if (showCover &&
                           segments.isNotEmpty &&
                           query.isEmpty) ...[
@@ -564,17 +591,13 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                         context,
                                         folders[folder]!,
                                       ),
-                                      coverHeight: columns == 2
-                                          ? 40
-                                          : sortedFolders.length > 8
-                                          ? 37
-                                          : 86,
+                                      coverHeight: compact ? 64 : 92,
                                       category: [
                                         if (widget.folder.isNotEmpty)
                                           widget.folder,
                                         folder,
                                       ].join('/'),
-                                      onTap: () => context.go(
+                                      onTap: () => context.push(
                                         _location(
                                           [
                                             if (widget.folder.isNotEmpty)
@@ -628,7 +651,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                   : pack.count(widget.difficulty!)!,
                             ),
                           ),
-                          onTap: () => context.go(
+                          onTap: () => context.push(
                             _quizLocation(pack.id, null, widget.difficulty),
                           ),
                         ),

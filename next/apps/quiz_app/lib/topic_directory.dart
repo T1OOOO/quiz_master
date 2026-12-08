@@ -35,8 +35,11 @@ class TopicDirectory extends StatelessWidget {
               children: [
                 ?header,
                 for (final (path, icon, ru, en, detailRu, detailEn) in items)
-                  Card(
-                    margin: const EdgeInsets.only(bottom: 10),
+                  Material(
+                    color: colors.surface,
+                    shape: Border(
+                      bottom: BorderSide(color: colors.outlineVariant),
+                    ),
                     clipBehavior: Clip.antiAlias,
                     child: ListTile(
                       key: Key(path.split('/').last),
@@ -70,7 +73,7 @@ class TopicDirectory extends StatelessWidget {
                       },
                       title: Text(russian ? ru : en),
                       subtitle: Text(russian ? detailRu : detailEn),
-                      trailing: const Icon(Icons.arrow_forward_rounded),
+                      trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(path),
                     ),
                   ),

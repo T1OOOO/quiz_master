@@ -50,15 +50,36 @@ class LearningTopicTabs extends StatelessWidget {
             alignment: Alignment.center,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
-              child: TabBar(
-                tabs: [
-                  Tab(text: ru ? 'Теория' : 'Theory'),
-                  Tab(text: ru ? 'Практика' : 'Practice'),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: TabBar(
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    indicator: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    dividerColor: Colors.transparent,
+                    labelColor: Theme.of(context).colorScheme.onPrimary,
+                    tabs: [
+                      Tab(text: ru ? 'Теория' : 'Theory'),
+                      Tab(text: ru ? 'Практика' : 'Practice'),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
-          const Divider(height: 1),
+
           Expanded(child: _LearningPanes(builders: [theory, practice])),
         ],
       ),

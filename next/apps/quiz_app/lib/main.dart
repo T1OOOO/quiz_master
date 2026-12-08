@@ -133,14 +133,14 @@ class _QuizAppState extends ConsumerState<QuizApp> {
 ThemeData _theme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final seeded = ColorScheme.fromSeed(
-    seedColor: const Color(0xff477ab5),
+    seedColor: const Color(0xff286447),
     brightness: brightness,
-    surface: dark ? const Color(0xff111923) : const Color(0xfff5f7fb),
+    surface: dark ? const Color(0xff131b17) : const Color(0xfffaf9f5),
   );
   final colors = dark
       ? seeded.copyWith(
-          primaryContainer: const Color(0xff203b55),
-          onPrimaryContainer: const Color(0xffd6e9ff),
+          primaryContainer: const Color(0xff234735),
+          onPrimaryContainer: const Color(0xffc4efd6),
           errorContainer: const Color(0xff3a2830),
           onErrorContainer: const Color(0xffffd9de),
         )
@@ -182,6 +182,7 @@ ThemeData _theme(Brightness brightness) {
 }
 
 GoRouter createRouter({String initialLocation = '/'}) {
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   final contentNavigator = GlobalKey<NavigatorState>();
   return GoRouter(
     initialLocation: initialLocation,
@@ -255,7 +256,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quizipedia',
             builder: (context, _) => QuizipediaPage(
               simpleHome: true,
-              onExit: () => context.go('/library'),
+              onExit: () => context.push('/library'),
               onOpenMap: () => context.go('/atlas/map-preview'),
             ),
           ),
@@ -265,6 +266,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
               onExit: () => context.go('/library'),
               onOpenMap: () => context.go('/atlas/map-preview'),
             ),
+          ),
+          GoRoute(
+            path: '/picture-quizzes',
+            builder: (_, _) => const PictureQuizPage(),
           ),
           GoRoute(path: '/topics', builder: (_, _) => const TopicCollections()),
           GoRoute(
@@ -707,7 +712,7 @@ class _QuestionCardState extends State<QuestionCard> {
         .toList();
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(compact ? 8 : 16),
+        padding: EdgeInsets.all(compact ? 14 : 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -718,8 +723,11 @@ class _QuestionCardState extends State<QuestionCard> {
                 styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
                     .copyWith(
                       p: compact
-                          ? Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(fontSize: 18)
+                          ? Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
+                            )
                           : Theme.of(context).textTheme.titleLarge,
                     ),
               ),

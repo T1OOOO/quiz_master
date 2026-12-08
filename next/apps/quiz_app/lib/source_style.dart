@@ -146,7 +146,7 @@ class SourceScaffold extends ConsumerWidget {
                                       'ru'
                                   ? 'Домой'
                                   : 'Home',
-                              onPressed: () => context.go('/library'),
+                              onPressed: () => context.go('/quizipedia'),
                               icon: Icon(
                                 Icons.home_outlined,
                                 color: Theme.of(context).colorScheme.onSurface,
@@ -172,7 +172,7 @@ class SourceScaffold extends ConsumerWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    title ?? 'Quiz Master',
+                                    title ?? 'Quizipedia',
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style:
@@ -343,46 +343,51 @@ class SourceFolderCard extends StatelessWidget {
       child: InkWell(
         key: Key('folder-$title'),
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Image.asset(
-              coverAsset ?? categoryCoverAsset(category),
-              height: coverHeight,
-              fit: BoxFit.cover,
-              cacheWidth: 600,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => SizedBox(
-                height: coverHeight,
-                child: const Center(child: Icon(Icons.auto_stories_outlined)),
+        child: Padding(
+          padding: const EdgeInsets.all(7),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  coverAsset ?? categoryCoverAsset(category),
+                  height: compact ? 44 : 58,
+                  width: compact ? 40 : 54,
+                  fit: BoxFit.cover,
+                  cacheWidth: 176,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.auto_stories_outlined),
+                ),
               ),
-            ),
-            Padding(
-              padding: coverHeight < 112
-                  ? const EdgeInsets.all(8)
-                  : const EdgeInsets.fromLTRB(12, 12, 12, 14),
-              child: meta == null
-                  ? titleText
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height:
-                              MediaQuery.textScalerOf(context)
-                                  .scale(titleStyle.fontSize!) *
-                              2.5,
-                          child: titleText,
-                        ),
-                        Text(
-                          meta,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height:
+                          MediaQuery.textScalerOf(context)
+                              .scale(titleStyle.fontSize!) *
+                          2.5,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: titleText,
+                      ),
                     ),
-            ),
-          ],
+                    if (meta != null)
+                      Text(
+                        meta,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1281,7 +1281,16 @@ class _PictureRoundState extends State<_PictureRound> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text('${_index + 1} / ${round.length}'),
+                      LinearProgressIndicator(
+                        value: (_index + 1) / round.length,
+                        minHeight: 4,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${_index + 1} / ${round.length}',
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
                       const SizedBox(height: 8),
                       if (prompt != null)
                         Padding(
@@ -1305,10 +1314,30 @@ class _PictureRoundState extends State<_PictureRound> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 6),
                           child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              alignment: AlignmentDirectional.centerStart,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 12,
+                              ),
+                              minimumSize: const Size.fromHeight(48),
+                              backgroundColor: answered && option == answer.name
+                                  ? Theme.of(context)
+                                        .colorScheme
+                                        .primaryContainer
+                                  : answered && option == _selected
+                                  ? Theme.of(context).colorScheme.errorContainer
+                                  : Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerLow,
+                              disabledForegroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface,
+                            ),
                             onPressed: answered
                                 ? null
                                 : () => _selectAnswer(answer, option),
-                            child: Text(option, textAlign: TextAlign.center),
+                            child: Text(option),
                           ),
                         ),
                       if (!answered &&

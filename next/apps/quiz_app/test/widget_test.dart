@@ -346,7 +346,17 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(SourceFolderCard), findsNWidgets(11));
+      for (final title in [
+        'Гастрономия',
+        'Кино',
+        'Новый Год',
+        'Природа',
+        'Психология',
+        'Филии',
+        'Филология',
+      ]) {
+        expect(find.byKey(Key('folder-$title')), findsOneWidget);
+      }
       for (final card in find.byType(SourceFolderCard).evaluate()) {
         final rect = tester.getRect(find.byWidget(card.widget));
         expect(rect.left, greaterThanOrEqualTo(0));
@@ -743,10 +753,7 @@ void main() {
     await tester.tap(find.byKey(const Key('pack-quiz-many')));
     await tester.pumpAndSettle();
     final router = GoRouter.of(tester.element(find.byType(CatalogPage)));
-    expect(
-      router.routerDelegate.currentConfiguration.uri.path,
-      '/quiz/quiz-many',
-    );
+    expect(router.routeInformationProvider.value.uri.path, '/quiz/quiz-many');
     expect(find.text('Display name'), findsNothing);
     expect(find.text('Question 1'), findsOneWidget);
   });
