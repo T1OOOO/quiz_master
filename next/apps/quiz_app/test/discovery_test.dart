@@ -94,7 +94,7 @@ void main() {
           );
         }
         const covers = {
-          'Литература': 'philology',
+          'Литература': 'literature',
           'Музыка': 'music',
           'История': 'history',
           'Мифология': 'mythology',
@@ -111,7 +111,7 @@ void main() {
             isA<AssetImage>().having(
               (asset) => asset.assetName,
               'assetName',
-              'assets/categories/${entry.value}.jpg',
+              'assets/categories/cat-atlas/${entry.value}.webp',
             ),
           );
         }
@@ -240,7 +240,7 @@ void main() {
       isA<AssetImage>().having(
         (image) => image.assetName,
         'assetName',
-        'assets/categories/geography.jpg',
+        'assets/categories/cat-atlas/geography.webp',
       ),
     );
   });

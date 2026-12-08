@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quiz_app/main.dart';
+import 'package:quiz_app/cat_theme_art.dart';
 
 void main() {
   testWidgets('landscape shows topic names before scrolling', (tester) async {
@@ -111,6 +112,46 @@ void main() {
     );
     await tester.tap(find.text('Практика'));
     await tester.pump();
-    expect(find.text('Столицы мира'), findsOneWidget);
+    expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
   });
+  testWidgets(
+    'every shipped theme has unique art and at least fifty available questions',
+    (tester) async {
+      final data = ProviderContainer();
+      addTearDown(data.dispose);
+      final packs = await tester.runAsync(
+        () => data.read(discoveryCatalogProvider.future),
+      );
+      final modules = await tester.runAsync(
+        () => data.read(studyModulesProvider.future),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => packs!),
+            studyModulesProvider.overrideWith((_) async => modules!),
+          ],
+          child: const QuizApp(initialLocation: '/quizipedia'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final seen = <String>{};
+      for (final semantics in tester.widgetList<Semantics>(
+        find.byType(Semantics),
+      )) {
+        final label = semantics.properties.label ?? '';
+        final match = RegExp(r'^([^,]+), [\d ]+ подтем[^,]*, ([\d ]+) вопрос')
+            .firstMatch(label);
+        if (match == null) continue;
+        expect(
+          int.parse(match[2]!.replaceAll(' ', '')),
+          greaterThanOrEqualTo(50),
+          reason: label,
+        );
+        seen.add(match[1]!);
+      }
+      expect(seen, catThemeCovers.keys.toSet());
+      expect(catThemeCovers.values.toSet(), hasLength(seen.length));
+    },
+  );
 }

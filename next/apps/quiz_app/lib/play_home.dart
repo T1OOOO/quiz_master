@@ -751,23 +751,12 @@ class _TopicCover extends StatelessWidget {
                               style: theme.textTheme.bodySmall,
                             ),
                             const SizedBox(height: 5),
-                            LayoutBuilder(
-                              builder: (context, bounds) {
-                                final narrow =
-                                    bounds.maxWidth <
-                                    MediaQuery.textScalerOf(context).scale(195);
-                                return Flex(
-                                  direction: narrow
-                                      ? Axis.vertical
-                                      : Axis.horizontal,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  spacing: narrow ? 0 : 8,
-                                  children: [
-                                    Text(topics, style: meta),
-                                    Text(questions, style: meta),
-                                  ],
-                                );
-                              },
+                            Wrap(
+                              spacing: 8,
+                              children: [
+                                Text(topics, style: meta),
+                                Text(questions, style: meta),
+                              ],
                             ),
                           ],
                         ),
