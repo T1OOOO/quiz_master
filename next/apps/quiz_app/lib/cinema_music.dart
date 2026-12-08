@@ -104,6 +104,20 @@ class _CinemaMusicPageState extends State<_CinemaMusicPage> {
                         ).push(MaterialPageRoute<void>(builder: (_) => page)),
                       ),
                     ),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.theaters_outlined),
+                      title: Text(
+                        _atlasQuizLabel(
+                          context,
+                          'Adult film actresses',
+                          'Актрисы кино для взрослых',
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/topics/adult-performers'),
+                    ),
+                  ),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(

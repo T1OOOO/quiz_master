@@ -122,6 +122,18 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
     ),
 ];
 
+String _folderSummary(BuildContext context, (int, int) inventory) {
+  final (topics, questions) = inventory;
+  final topicCount = _atlasQuizLabel(
+    context,
+    'Topics: $topics',
+    'Тем: $topics',
+  );
+  return questions == 0
+      ? topicCount
+      : '$topicCount · ${AppLocalizations.of(context)!.questionsCount(questions)}';
+}
+
 int questionRoundCount(int questions) {
   if (questions < 20) return 0;
   final fullRounds = questions ~/ 20;
@@ -295,7 +307,13 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
         ),
         data: (packs) {
           final query = widget.query.trim().toLowerCase();
-          final folders = <String>{};
+          final folders = <String, (int, int)>{};
+          void addFolder(String folder, int questions) {
+            final name = folder.split('/').first;
+            final (topics, count) = folders[name] ?? (0, 0);
+            folders[name] = (topics + 1, count + questions);
+          }
+
           final visible = <CatalogPack>[];
           final articles = <StudyModule>[];
           for (final pack in packs) {
@@ -317,7 +335,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
               final rest = widget.folder.isEmpty
                   ? pack.category
                   : pack.category.substring(widget.folder.length + 1);
-              folders.add(rest.split('/').first);
+              addFolder(rest, pack.questionsFor(widget.difficulty));
             }
           }
           final topics = <_LibraryTopic>[];
@@ -337,7 +355,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                 final rest = widget.folder.isEmpty
                     ? folder
                     : folder.substring(widget.folder.length + 1);
-                folders.add(rest.split('/').first);
+                addFolder(rest, module.questions.length);
               }
             }
             for (final topic in _libraryTopics(context)) {
@@ -354,14 +372,14 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                 final rest = widget.folder.isEmpty
                     ? topic.folder
                     : topic.folder.substring(widget.folder.length + 1);
-                folders.add(rest.split('/').first);
+                addFolder(rest, 0);
               }
             }
           }
           topics.sort((a, b) => a.title.compareTo(b.title));
           visible.sort((a, b) => a.title.compareTo(b.title));
           articles.sort((a, b) => a.title.compareTo(b.title));
-          final sortedFolders = folders.toList()..sort();
+          final sortedFolders = folders.keys.toList()..sort();
           final segments = widget.folder.isEmpty
               ? <String>[]
               : widget.folder.split('/');
@@ -498,7 +516,12 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                         const SizedBox(height: 12),
                         LayoutBuilder(
                           builder: (context, constraints) {
-                            final columns = constraints.maxWidth < 600 ? 2 : 4;
+                            final columns = constraints.maxWidth < 600
+                                ? 2
+                                : viewport.height < 620 &&
+                                      constraints.maxWidth >= 880
+                                ? 5
+                                : 4;
                             final width =
                                 (constraints.maxWidth - 12 * (columns - 1)) /
                                 columns;
@@ -511,14 +534,15 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                     width: width,
                                     child: SourceFolderCard(
                                       title: folder,
-                                      coverHeight: compact
-                                          ? (columns == 2 ||
-                                                    sortedFolders.length > 8
-                                                ? 40
-                                                : 72)
-                                          : (sortedFolders.length > 8
-                                                ? 72
-                                                : 112),
+                                      summary: _folderSummary(
+                                        context,
+                                        folders[folder]!,
+                                      ),
+                                      coverHeight: columns == 2
+                                          ? 40
+                                          : sortedFolders.length > 8
+                                          ? 37
+                                          : 86,
                                       category: [
                                         if (widget.folder.isNotEmpty)
                                           widget.folder,

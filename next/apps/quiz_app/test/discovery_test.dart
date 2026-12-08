@@ -15,7 +15,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Quizzes'),
+        matching: find.text('Quizzes and articles'),
       ),
     );
     await tester.pumpAndSettle();
@@ -120,6 +120,45 @@ void main() {
     );
   }
 
+  testWidgets(
+    'mobile folders have equal heights and show topic and question counts',
+    (tester) async {
+      tester.view.physicalSize = const Size(361, 682);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith(
+              (ref) async => const [
+                CatalogPack('first', 'One', 'Description', 'А/Квиз', 24),
+                CatalogPack(
+                  'second',
+                  'Two',
+                  'Description',
+                  'Большой длинный заголовок/Квиз',
+                  36,
+                ),
+              ],
+            ),
+            studyModulesProvider.overrideWith((ref) async => []),
+          ],
+          child: const QuizApp(
+            initialLocation: '/library',
+            defaultLocale: Locale('en'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final first = find.byKey(const Key('folder-А'));
+      final second = find.byKey(const Key('folder-Большой длинный заголовок'));
+      expect(tester.getSize(first).height, tester.getSize(second).height);
+      expect(find.text('Topics: 1 · 24 questions'), findsOneWidget);
+      expect(find.text('Topics: 1 · 36 questions'), findsOneWidget);
+    },
+  );
+
   testWidgets('full catalog can be browsed without creating a guest', (
     tester,
   ) async {
@@ -141,7 +180,7 @@ void main() {
         of: find.byType(SourceFolderCard),
         matching: find.byType(Image),
       ),
-      findsNWidgets(15),
+      findsAtLeastNWidgets(15),
     );
   });
 

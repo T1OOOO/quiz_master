@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'animal_atlas.dart';
 import 'culture_catalog.dart';
 import 'photo_study_directory.dart';
+import 'adult_performer_catalog.dart';
 import 'picture_quiz.dart';
 import 'topic_directory.dart';
 
@@ -13,6 +14,14 @@ class TopicCollections extends StatelessWidget {
   final String? collection;
 
   static const _groups = <TopicLink>[
+    (
+      'adult-performers',
+      Icons.theaters_outlined,
+      'Актрисы кино для взрослых',
+      'Adult film actresses',
+      'Биографии и портреты',
+      'Biographies and portraits',
+    ),
     (
       'athletes',
       Icons.emoji_events_outlined,
@@ -1307,6 +1316,9 @@ class TopicCollections extends StatelessWidget {
         practice: (context) =>
             PictureQuizPage.collectionRound(context, collection!),
       );
+    }
+    if (collection == 'adult-performers') {
+      return const AdultPerformerCatalog();
     }
     if (collection == 'world-dishes') {
       return PhotoStudyDirectory(

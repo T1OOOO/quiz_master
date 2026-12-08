@@ -310,13 +310,29 @@ class SourceFolderCard extends StatelessWidget {
     required this.onTap,
     this.coverHeight = 112,
     this.coverAsset,
+    this.summary,
   });
   final String title, category;
   final VoidCallback onTap;
   final double coverHeight;
   final String? coverAsset;
+  final String? summary;
   @override
   Widget build(BuildContext context) {
+    final compact = coverHeight < 112;
+    final titleStyle = TextStyle(
+      color: Theme.of(context).colorScheme.onSurface,
+      fontSize: compact ? 14 : 16,
+      height: 1.25,
+      fontWeight: FontWeight.w600,
+    );
+    final titleText = Text(
+      title,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: titleStyle,
+    );
+    final meta = summary;
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerLow,
       shape: RoundedRectangleBorder(
@@ -345,16 +361,26 @@ class SourceFolderCard extends StatelessWidget {
               padding: coverHeight < 112
                   ? const EdgeInsets.all(8)
                   : const EdgeInsets.fromLTRB(12, 12, 12, 14),
-              child: Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
-                  fontSize: coverHeight < 112 ? 14 : 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: meta == null
+                  ? titleText
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height:
+                              MediaQuery.textScalerOf(context)
+                                  .scale(titleStyle.fontSize!) *
+                              2.5,
+                          child: titleText,
+                        ),
+                        Text(
+                          meta,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
             ),
           ],
         ),

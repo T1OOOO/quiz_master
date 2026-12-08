@@ -263,12 +263,14 @@ class StudyQuestion {
     required this.correctAnswer,
     required this.explanation,
     required this.sourceRefs,
+    this.illustrationAsset,
     this.citedSources,
   });
   final String id, text, explanation;
   final List<String> options;
   final int correctAnswer;
   final List<String> sourceRefs;
+  final String? illustrationAsset;
   final List<StudySource>? citedSources;
 }
 
@@ -406,6 +408,7 @@ List<StudyQuestion> _studyTopicQuestions(
           options: question.options,
           correctAnswer: question.correctAnswer,
           explanation: question.explanation,
+          illustrationAsset: _studyIllustration(chapter),
           sourceRefs: question.sourceRefs,
           citedSources: chapter.sources
               .where((source) => question.sourceRefs.contains(source.id))
@@ -429,6 +432,10 @@ List<StudyQuestion> _studyTopicQuestions(
   return module.questions;
 }
 
+String? _studyIllustration(StudyModule module) => RegExp(
+  r'!\[[^\]]*\]\(resource:(assets/(?:study|quizipedia)/[\w./-]+\.(?:webp|png|jpe?g))\)',
+).firstMatch(module.articleMarkdown)?.group(1);
+
 String _studyCover(StudyModule module) {
   if (const {
     'geography-countries',
@@ -440,10 +447,7 @@ String _studyCover(StudyModule module) {
   }.contains(module.id)) {
     return 'assets/study/${module.id}-hero.png';
   }
-  final illustration = RegExp(
-    r'!\[[^\]]*\]\(resource:(assets/(?:study|quizipedia)/[\w./-]+\.(?:webp|png|jpe?g))\)',
-  ).firstMatch(module.articleMarkdown)?.group(1);
-  return illustration ??
+  return _studyIllustration(module) ??
       switch (module.category) {
         'Химия' => 'assets/quizipedia/home-chemistry.webp',
         'Астрономия' || 'Космические миссии' || 'Космонавты и астронавты' =>
@@ -571,8 +575,8 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   crossAxisSpacing: 12,
                                   mainAxisSpacing: 12,
                                   mainAxisExtent:
-                                      144 +
-                                      3 *
+                                      154 +
+                                      4 *
                                           MediaQuery.textScalerOf(context)
                                               .scale(16),
                                 ),
@@ -586,6 +590,18 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   : groups[name]!.first;
                               return SourceFolderCard(
                                 title: name ?? module.title,
+                                summary: name == null
+                                    ? l10n.questionsCount(
+                                        module.questions.length,
+                                      )
+                                    : _folderSummary(context, (
+                                        groups[name]!.length,
+                                        groups[name]!.fold(
+                                          0,
+                                          (count, article) =>
+                                              count + article.questions.length,
+                                        ),
+                                      )),
                                 category: module.category,
                                 coverAsset: _studyCover(module),
                                 coverHeight: 132,
@@ -698,24 +714,44 @@ class StudyArticlePage extends ConsumerWidget {
                       _StudyArticleContent(module: module),
                       if (questions.isNotEmpty)
                         _StudyArticleCard(
-                          child: ExpansionTile(
-                            key: const Key('study-answer-guide'),
-                            title: Text(
-                              Localizations.localeOf(context).languageCode ==
-                                      'ru'
-                                  ? 'Ответы и объяснения'
-                                  : 'Answers and explanations',
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _atlasQuizLabel(
+                                    context,
+                                    'Answers and explanations',
+                                    'Ответы и объяснения',
+                                  ),
+                                  key: const Key('study-answer-heading'),
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                _StudyAnswer(
+                                  question: questions.first,
+                                  module: module,
+                                ),
+                                if (questions.length > 1)
+                                  ExpansionTile(
+                                    key: const Key('study-answer-guide'),
+                                    title: Text(
+                                      _atlasQuizLabel(
+                                        context,
+                                        'More answers (${questions.length - 1})',
+                                        'Ещё ответы (${questions.length - 1})',
+                                      ),
+                                    ),
+                                    children: [
+                                      for (final question in questions.skip(1))
+                                        _StudyAnswer(
+                                          question: question,
+                                          module: module,
+                                        ),
+                                    ],
+                                  ),
+                              ],
                             ),
-                            childrenPadding: const EdgeInsets.fromLTRB(
-                              20,
-                              0,
-                              20,
-                              16,
-                            ),
-                            children: [
-                              for (final question in questions)
-                                _StudyAnswer(question: question),
-                            ],
                           ),
                         ),
                       if (module.objectives.isNotEmpty)
@@ -799,13 +835,25 @@ class StudyArticlePage extends ConsumerWidget {
 }
 
 class _StudyAnswer extends StatelessWidget {
-  const _StudyAnswer({required this.question});
+  const _StudyAnswer({required this.question, required this.module});
   final StudyQuestion question;
+  final StudyModule module;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final answer = question.options[question.correctAnswer];
+    final ownQuestion = module.questions.any((item) => item.id == question.id);
+    final photo =
+        question.illustrationAsset ??
+        (ownQuestion ? _studyIllustration(module) : null);
+    final sources =
+        question.citedSources ??
+        (ownQuestion
+            ? module.sources.where(
+                (source) => question.sourceRefs.contains(source.id),
+              )
+            : const <StudySource>[]);
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
@@ -823,6 +871,25 @@ class _StudyAnswer extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(question.explanation, style: theme.textTheme.bodyMedium),
+          if (photo != null) ...[
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                photo,
+                width: 144,
+                height: 90,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ],
+          for (final source in sources)
+            TextButton.icon(
+              onPressed: () => _openStudyUrl(source.url),
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: Text(source.title),
+            ),
         ],
       ),
     );

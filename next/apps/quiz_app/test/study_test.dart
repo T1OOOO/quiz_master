@@ -281,7 +281,7 @@ void main() {
       await tester.tap(find.byKey(const Key('study-pause')));
       await tester.pump();
       expect(find.text('Reason from the source.'), findsOneWidget);
-      expect(find.text('A primary source'), findsOneWidget);
+      expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
       expect(_currentQuestion(tester), firstQuestion);
     },
@@ -322,7 +322,7 @@ void main() {
       expect(find.byKey(const Key('study-contents')), findsOneWidget);
       await tester.drag(find.byType(ListView).first, const Offset(0, -1600));
       await tester.pumpAndSettle();
-      expect(find.text('A primary source'), findsOneWidget);
+      expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
       expect(find.text('World History'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -333,8 +333,13 @@ void main() {
     (tester) async {
       final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
       await _pumpStudyArticle(tester, module);
-      final guide = find.byKey(const Key('study-answer-guide'));
-      await tester.ensureVisible(guide);
+      final guide = find.text('More answers (1)');
+      await tester.scrollUntilVisible(
+        guide,
+        110,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(guide);
       await tester.pumpAndSettle();
       expect(find.text(module.questions.first.text), findsOneWidget);

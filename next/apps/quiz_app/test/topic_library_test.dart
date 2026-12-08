@@ -32,6 +32,11 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text('Материал 0'), findsOneWidget);
+    final heading = find.byKey(const Key('study-answer-heading'));
+    await tester.scrollUntilVisible(heading, 100);
+    expect(heading, findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Источник 0'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));
     await tester.tap(find.byKey(const Key('study-topic-practice')));
     await tester.pumpAndSettle();
     expect(find.text('1 / 20'), findsOneWidget);
