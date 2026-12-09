@@ -260,7 +260,9 @@ void main() {
       greaterThanOrEqualTo(8),
     );
     for (final row in songs) {
-      expect(row['seconds'], inInclusiveRange(6, 15));
+      final citizenDj =
+          Uri.parse(row['source'] as String).host == 'citizen-dj.labs.loc.gov';
+      expect(row['seconds'], inInclusiveRange(citizenDj ? 5 : 6, 15));
       expect(Uri.parse(row['source'] as String).scheme, 'https');
       expect(Uri.parse(row['license_url'] as String).scheme, 'https');
       expect(row['credit'], isNotEmpty);

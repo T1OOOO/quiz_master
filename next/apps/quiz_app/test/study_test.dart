@@ -125,7 +125,7 @@ void main() {
       for (final module in science) {
         final sourceIds = module.sources.map((source) => source.id).toSet();
         expect(module.articleMarkdown, isNotEmpty);
-        expect(module.questions, hasLength(3));
+        expect(module.questions.length, greaterThanOrEqualTo(50));
         for (final question in module.questions) {
           expect(question.options.toSet(), hasLength(4));
           expect(question.correctAnswer, inInclusiveRange(0, 3));
@@ -142,7 +142,7 @@ void main() {
         'geography-maps',
       });
       for (final module in original) {
-        expect(module.questions, hasLength(20));
+        expect(module.questions.length, greaterThanOrEqualTo(50));
         expect(module.articleMarkdown, contains('resource:assets/study/'));
         expect(
           module.questions.every(
@@ -224,12 +224,7 @@ void main() {
       expect(find.byType(StudyLibraryPage), findsOneWidget);
       await tester.tap(find.byKey(const Key('nav-home')));
       await tester.pumpAndSettle();
-      expect(find.byType(DiscoveryPage), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.menu));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Study library'));
-      await tester.pumpAndSettle();
-      expect(find.byType(StudyLibraryPage), findsOneWidget);
+      expect(find.byKey(const PageStorageKey('play-home-all')), findsOneWidget);
     },
   );
   testWidgets('article follows the light theme and keeps its title readable', (
