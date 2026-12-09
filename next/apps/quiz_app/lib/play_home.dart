@@ -608,7 +608,56 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       setState(() => _query = '');
                     },
                   ),
+            filled: true,
+            fillColor: colors.surfaceContainerLow,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide(color: colors.primary, width: 1.5),
+            ),
           ),
+        );
+        final disciplineMenu = DropdownButtonFormField<String>(
+          key: ValueKey((current, theory, selectedSection)),
+          initialValue: selectedSection ?? '',
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: t('Вид спорта', 'Sport discipline'),
+            isDense: true,
+            filled: true,
+            fillColor: colors.surfaceContainerLow,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+          ),
+          items: [
+            DropdownMenuItem(
+              value: '',
+              child: Text(t('Все дисциплины', 'All disciplines')),
+            ),
+            for (final section in sections)
+              DropdownMenuItem(
+                value: section,
+                child: Text(
+                  ru ? section : sports?.english[section] ?? section,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+          onChanged: (value) => setSection(value == '' ? null : value),
         );
         return CustomScrollView(
           key: PageStorageKey('play-home-${current ?? "all"}'),
@@ -675,63 +724,83 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     if (current != null && sections.length > 1)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
-                        child: DropdownButtonFormField<String>(
-                          key: ValueKey((current, theory, selectedSection)),
-                          initialValue: selectedSection ?? '',
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: current == 'Спорт'
-                                ? t('Вид спорта', 'Sport discipline')
-                                : t('Подтема', 'Subtopic'),
-                            isDense: true,
-                          ),
-                          items: [
-                            DropdownMenuItem(
-                              value: '',
-                              child: Text(t('Все подтемы', 'All subtopics')),
-                            ),
-                            for (final section in sections)
-                              DropdownMenuItem(
-                                value: section,
-                                child: Text(
-                                  ru
-                                      ? section
-                                      : sports?.english[section] ?? section,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                        child: current == 'Спорт'
+                            ? width >= 560
+                                  ? Row(
+                                      children: [
+                                        SizedBox(
+                                          width: min(270, width * .42),
+                                          child: disciplineMenu,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: _query.trim().isEmpty
+                                              ? _SportQuickFilters(
+                                                  sections: sections,
+                                                  selectedSection:
+                                                      selectedSection,
+                                                  english:
+                                                      sports?.english ??
+                                                      const {},
+                                                  ru: ru,
+                                                  onSelect: setSection,
+                                                )
+                                              : const SizedBox.shrink(),
+                                        ),
+                                      ],
+                                    )
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        disciplineMenu,
+                                        const SizedBox(height: 6),
+                                        if (_query.trim().isEmpty)
+                                          _SportQuickFilters(
+                                            sections: sections,
+                                            selectedSection: selectedSection,
+                                            english:
+                                                sports?.english ?? const {},
+                                            ru: ru,
+                                            onSelect: setSection,
+                                          ),
+                                      ],
+                                    )
+                            : DropdownButtonFormField<String>(
+                                key: ValueKey((
+                                  current,
+                                  theory,
+                                  selectedSection,
+                                )),
+                                initialValue: selectedSection ?? '',
+                                isExpanded: true,
+                                decoration: InputDecoration(
+                                  labelText: t('Подтема', 'Subtopic'),
+                                  isDense: true,
                                 ),
-                              ),
-                          ],
-                          onChanged: (value) =>
-                              setSection(value == '' ? null : value),
-                        ),
-                      ),
-                    if (current == 'Спорт' &&
-                        sports != null &&
-                        _query.trim().isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            for (final sport in [
-                              'Футбол',
-                              'Хоккей',
-                              'Баскетбол',
-                              'Теннис',
-                            ])
-                              if (sections.contains(sport))
-                                FilterChip(
-                                  label: Text(
-                                    ru ? sport : sports.english[sport] ?? sport,
+                                items: [
+                                  DropdownMenuItem(
+                                    value: '',
+                                    child: Text(
+                                      t('Все подтемы', 'All subtopics'),
+                                    ),
                                   ),
-                                  selected: selectedSection == sport,
-                                  onSelected: (on) =>
-                                      setSection(on ? sport : null),
-                                ),
-                          ],
-                        ),
+                                  for (final section in sections)
+                                    DropdownMenuItem(
+                                      value: section,
+                                      child: Text(
+                                        ru
+                                            ? section
+                                            : sports?.english[section] ??
+                                                  section,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                ],
+                                onChanged: (value) =>
+                                    setSection(value == '' ? null : value),
+                              ),
                       ),
                     if (overview) ...[
                       if (!short) ...[
@@ -919,6 +988,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           width: 56,
                           height: 56,
                           fit: BoxFit.cover,
+                          alignment: current == 'Спорт'
+                              ? Alignment.topCenter
+                              : Alignment.center,
                           cacheWidth: 168,
                           errorBuilder: (context, error, stackTrace) =>
                               ColoredBox(
@@ -954,6 +1026,42 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ],
         );
       },
+    );
+  }
+}
+
+class _SportQuickFilters extends StatelessWidget {
+  const _SportQuickFilters({
+    required this.sections,
+    required this.selectedSection,
+    required this.english,
+    required this.ru,
+    required this.onSelect,
+  });
+
+  final List<String> sections;
+  final String? selectedSection;
+  final Map<String, String> english;
+  final bool ru;
+  final ValueChanged<String?> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final quick = const ['Футбол', 'Хоккей', 'Баскетбол', 'Теннис'];
+    return Wrap(
+      spacing: 6,
+      runSpacing: 4,
+      children: [
+        for (final sport in quick)
+          if (sections.contains(sport))
+            ChoiceChip(
+              label: Text(ru ? sport : english[sport] ?? sport),
+              selected: selectedSection == sport,
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              onSelected: (on) => onSelect(on ? sport : null),
+            ),
+      ],
     );
   }
 }
@@ -1033,25 +1141,22 @@ class _TopicCover extends StatelessWidget {
       onTap: onTap,
       child: ExcludeSemantics(
         child: Material(
-          color: colors.surfaceContainerHigh,
+          color: colors.surfaceContainerLow,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(
-              color: colors.outlineVariant.withValues(alpha: .55),
-            ),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: InkWell(
             onTap: onTap,
             child: compact
                 ? Row(
                     children: [
-                      SizedBox(width: 60, height: 82, child: art),
+                      SizedBox(width: 76, height: 92, child: art),
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 5,
+                            horizontal: 13,
+                            vertical: 8,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1074,7 +1179,7 @@ class _TopicCover extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       AspectRatio(
-                        aspectRatio: 1.8,
+                        aspectRatio: 1.62,
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
@@ -1086,7 +1191,7 @@ class _TopicCover extends StatelessWidget {
                                   end: Alignment.bottomCenter,
                                   colors: [
                                     Colors.transparent,
-                                    Color(0xE5191717),
+                                    Color(0xD91A1715),
                                   ],
                                   stops: [.38, 1],
                                 ),
@@ -1096,10 +1201,10 @@ class _TopicCover extends StatelessWidget {
                               alignment: Alignment.bottomLeft,
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(
-                                  12,
-                                  6,
-                                  10,
+                                  15,
                                   8,
+                                  12,
+                                  12,
                                 ),
                                 child: Text(
                                   title,
@@ -1115,7 +1220,7 @@ class _TopicCover extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 9, 10, 10),
+                        padding: const EdgeInsets.fromLTRB(15, 12, 13, 14),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

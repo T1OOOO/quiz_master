@@ -1357,6 +1357,7 @@ class _PictureRoundState extends State<_PictureRound> {
           final answered = _selected != null;
           final correct = _selected == answer.name;
           final reveal = answer.reveal;
+          final colors = Theme.of(context).colorScheme;
           final prompt = ru ? widget.topic.questionRu : widget.topic.questionEn;
           final media = switch ((
             answer.prompt,
@@ -1421,22 +1422,48 @@ class _PictureRoundState extends State<_PictureRound> {
                               ),
                               minimumSize: const Size.fromHeight(48),
                               backgroundColor: answered && option == answer.name
-                                  ? Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer
+                                  ? colors.primaryContainer
                                   : answered && option == _selected
-                                  ? Theme.of(context).colorScheme.errorContainer
-                                  : Theme.of(context)
-                                        .colorScheme
-                                        .surfaceContainerLow,
-                              disabledForegroundColor: Theme.of(context)
-                                  .colorScheme
-                                  .onSurface,
+                                  ? colors.errorContainer
+                                  : colors.surfaceContainerLow,
+                              foregroundColor: answered && option == answer.name
+                                  ? colors.onPrimaryContainer
+                                  : answered && option == _selected
+                                  ? colors.onErrorContainer
+                                  : colors.onSurface,
+                              disabledForegroundColor: colors.onSurface,
+                              side: BorderSide(
+                                color: answered && option == answer.name
+                                    ? colors.primary
+                                    : answered && option == _selected
+                                    ? colors.error
+                                    : colors.outlineVariant,
+                                width: answered ? 1.5 : 1,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
                             ),
                             onPressed: answered
                                 ? null
                                 : () => _selectAnswer(answer, option),
-                            child: Text(option),
+                            child: Row(
+                              children: [
+                                Expanded(child: Text(option)),
+                                if (answered && option == answer.name)
+                                  Icon(
+                                    Icons.check_circle_rounded,
+                                    color: colors.primary,
+                                    semanticLabel: ru ? 'Правильно' : 'Correct',
+                                  )
+                                else if (answered && option == _selected)
+                                  Icon(
+                                    Icons.cancel_rounded,
+                                    color: colors.error,
+                                    semanticLabel: ru ? 'Ошибка' : 'Incorrect',
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       if (!answered &&

@@ -69,7 +69,7 @@ void main() {
       Uri(path: '/quizipedia', queryParameters: {'topic': 'Спорт'}).toString(),
     );
     await tester.pumpAndSettle();
-    final football = find.widgetWithText(FilterChip, 'Футбол');
+    final football = find.widgetWithText(ChoiceChip, 'Футбол');
     for (var i = 0; football.evaluate().isEmpty && i < 20; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),

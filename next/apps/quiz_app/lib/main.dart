@@ -159,16 +159,20 @@ class _QuizAppState extends ConsumerState<QuizApp> {
 ThemeData _theme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final seeded = ColorScheme.fromSeed(
-    seedColor: const Color(0xff286447),
+    // A warm terracotta/amber seed keeps the atlas and quiz surfaces
+    // welcoming without sacrificing Material's contrast calculations.
+    seedColor: const Color(0xffb85c38),
     brightness: brightness,
-    surface: dark ? const Color(0xff131b17) : const Color(0xfffaf9f5),
+    surface: dark ? const Color(0xff211814) : const Color(0xfffff8f1),
   );
   final colors = dark
       ? seeded.copyWith(
-          primaryContainer: const Color(0xff234735),
-          onPrimaryContainer: const Color(0xffc4efd6),
-          errorContainer: const Color(0xff3a2830),
-          onErrorContainer: const Color(0xffffd9de),
+          primaryContainer: const Color(0xff5a2f22),
+          onPrimaryContainer: const Color(0xffffd9c9),
+          secondaryContainer: const Color(0xff4d3a20),
+          onSecondaryContainer: const Color(0xffffdfaa),
+          errorContainer: const Color(0xff4a2420),
+          onErrorContainer: const Color(0xffffdad4),
         )
       : seeded;
   return ThemeData(
@@ -192,7 +196,50 @@ ThemeData _theme(Brightness brightness) {
       filled: true,
       fillColor: colors.surfaceContainerLow,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: colors.outlineVariant),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: colors.primary, width: 2),
+      ),
     ),
+    chipTheme: ChipThemeData(
+      backgroundColor: colors.surfaceContainerLow,
+      selectedColor: colors.secondaryContainer,
+      checkmarkColor: colors.onSecondaryContainer,
+      side: BorderSide(color: colors.outlineVariant),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size(48, 44)),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+      ),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: colors.surfaceContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      elevation: 3,
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: colors.surface,
+      indicatorColor: colors.secondaryContainer,
+      height: 72,
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(fontWeight: FontWeight.w700, color: colors.onSurface),
+      ),
+    ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: colors.surface,
+      indicatorColor: colors.secondaryContainer,
+      labelType: NavigationRailLabelType.all,
+    ),
+    dividerTheme: DividerThemeData(color: colors.outlineVariant),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 48),
@@ -371,7 +418,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
               final entry = _libraryTopics(context)
                   .where((topic) => topic.id == id)
                   .firstOrNull;
-              return entry?.open(context) ?? const DiscoveryPage(folder: '', query: '');
+              return entry?.open(context) ??
+                  const DiscoveryPage(folder: '', query: '');
             },
           ),
           GoRoute(
