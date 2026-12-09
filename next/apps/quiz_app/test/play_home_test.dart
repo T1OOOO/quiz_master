@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quiz_app/main.dart';
 import 'package:quiz_app/cat_theme_art.dart';
+import 'package:quiz_app/topic_collections.dart';
 
 void main() {
   testWidgets(
@@ -161,6 +162,28 @@ void main() {
       final modules = await tester.runAsync(
         () => data.read(studyModulesProvider.future),
       );
+      final router = createRouter();
+      addTearDown(router.dispose);
+      final paths = [
+        for (final pack in packs!) '/quiz/${Uri.encodeComponent(pack.id)}',
+        for (final article in modules!) ...[
+          '/study/${Uri.encodeComponent(article.id)}',
+          if (article.questions.isNotEmpty)
+            '/study/${Uri.encodeComponent(article.id)}/practice',
+        ],
+        for (final theme in TopicCollections.groups)
+          '/topics/${Uri.encodeComponent(theme.$1)}',
+        '/atlas/map-preview',
+        '/atlas/history-map',
+        '/atlases',
+      ];
+      for (final path in paths) {
+        expect(
+          router.configuration.findMatch(Uri.parse(path)).isError,
+          isFalse,
+          reason: path,
+        );
+      }
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
