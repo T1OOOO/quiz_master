@@ -175,7 +175,12 @@ Widget? _directGame(
           : BodyQuizPage(
               layer: id == 'organs' ? BodyLayer.organs : BodyLayer.skeleton,
             ),
-    _ => PictureQuizPage.play(context, id, group: group),
+    _ => PictureQuizPage.namedRound(
+      context,
+      id,
+      group: group,
+      startInPractice: true,
+    ),
   };
 }
 
@@ -890,13 +895,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             path: '/atlas/map-preview',
           ),
           (
-            key: const Key('home-quick-theory'),
-            title: t('Библиотека теории', 'Study library'),
-            subtitle: t('Статьи и справочник', 'Articles & study guide'),
-            image: 'assets/categories/cat-atlas/literature.webp',
-            path: '/study',
-          ),
-          (
             key: const Key('home-all-atlases-quick'),
             title: t('Все атласы', 'All atlases'),
             subtitle: t('Анатомия, химия, мир', 'Anatomy, chemistry, world'),
@@ -909,6 +907,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             subtitle: t('Угадай флаг страны', 'Flag practice'),
             image: 'assets/quizipedia/preview-geography-countries-hero.webp',
             path: '/play/flags',
+          ),
+          (
+            key: const Key('home-quick-songs'),
+            title: t('Угадай песню', 'Name the song'),
+            subtitle: t('Музыкальные фрагменты', 'Audio excerpts'),
+            image: 'assets/quizipedia/preview-music.webp',
+            path: '/play/songTitles',
           ),
         ];
 

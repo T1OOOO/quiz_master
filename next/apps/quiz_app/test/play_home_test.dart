@@ -172,7 +172,9 @@ void main() {
             .path,
         '/play/flags',
       );
-      expect(find.text('Практика'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Теория'), findsOneWidget);
+      expect(find.text('Практика'), findsOneWidget);
     });
   }
 

@@ -754,12 +754,14 @@ class PictureQuizPage extends StatelessWidget {
     BuildContext context,
     String topicName, {
     String? group,
+    bool startInPractice = false,
   }) => _PictureTopicPage(
     topic: _topicForName(topicName),
     group: group,
     ru: Localizations.localeOf(context).languageCode == 'ru',
     region: topicName == 'songTraditional' ? 'ru' : null,
     fullRound: true,
+    startInPractice: startInPractice,
   );
 
   static _PictureTopic _topicForName(String name) => switch (name) {
