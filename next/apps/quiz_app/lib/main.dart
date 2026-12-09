@@ -46,6 +46,7 @@ import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
+import 'ui_theme.dart';
 
 part 'api_models.dart';
 part 'api_repository.dart';
@@ -158,58 +159,85 @@ class _QuizAppState extends ConsumerState<QuizApp> {
 
 ThemeData _theme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
+  final palette = QmPalette.fromBrightness(brightness);
   final seeded = ColorScheme.fromSeed(
-    // A warm terracotta/amber seed keeps the atlas and quiz surfaces
-    // welcoming without sacrificing Material's contrast calculations.
-    seedColor: const Color(0xffb85c38),
+    seedColor: const Color(0xFFB8560A),
     brightness: brightness,
-    surface: dark ? const Color(0xff211814) : const Color(0xfffff8f1),
+    surface: palette.backdrop,
   );
-  final colors = dark
-      ? seeded.copyWith(
-          primaryContainer: const Color(0xff5a2f22),
-          onPrimaryContainer: const Color(0xffffd9c9),
-          secondaryContainer: const Color(0xff4d3a20),
-          onSecondaryContainer: const Color(0xffffdfaa),
-          errorContainer: const Color(0xff4a2420),
-          onErrorContainer: const Color(0xffffdad4),
-        )
-      : seeded;
+  final colors = seeded.copyWith(
+    surface: palette.backdrop,
+    surfaceContainerLowest: palette.backdrop,
+    surfaceContainerLow: palette.core,
+    surfaceContainer: palette.tile,
+    surfaceContainerHigh: palette.tile,
+    surfaceContainerHighest: palette.sectionHeaderWarm,
+    primary: palette.accent,
+    onPrimary: dark ? const Color(0xFF331C08) : Colors.white,
+    primaryContainer: dark ? const Color(0xFF5A2F22) : const Color(0xFFFFDFC2),
+    onPrimaryContainer: palette.text,
+    secondaryContainer: palette.softAccent,
+    onSecondaryContainer: palette.text,
+    outlineVariant: palette.coreBorder,
+    onSurface: palette.text,
+    onSurfaceVariant: palette.muted,
+    errorContainer: dark ? const Color(0xFF4A2420) : const Color(0xFFFFDAD4),
+    onErrorContainer: dark ? const Color(0xFFFFDAD4) : const Color(0xFF410002),
+  );
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: colors,
-    scaffoldBackgroundColor: colors.surface,
+    scaffoldBackgroundColor: palette.backdrop,
     appBarTheme: AppBarTheme(
-      backgroundColor: colors.surface,
+      backgroundColor: palette.core,
+      foregroundColor: palette.text,
       surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: Border(
+        bottom: BorderSide(
+          color: palette.coreBorder.withValues(alpha: 0.45),
+        ),
+      ),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: colors.surfaceContainerLow,
+      color: palette.core,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.outlineVariant.withValues(alpha: .5)),
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: palette.coreBorder),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: colors.surfaceContainerLow,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      fillColor: palette.core,
+      hintStyle: TextStyle(color: palette.muted),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: palette.coreBorder),
+      ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: colors.outlineVariant),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: palette.coreBorder),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: colors.primary, width: 2),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: palette.accent, width: 2),
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: colors.surfaceContainerLow,
-      selectedColor: colors.secondaryContainer,
-      checkmarkColor: colors.onSecondaryContainer,
-      side: BorderSide(color: colors.outlineVariant),
+      backgroundColor: palette.core,
+      selectedColor: palette.action,
+      checkmarkColor: palette.onAction,
+      labelStyle: TextStyle(
+        color: palette.text,
+        fontWeight: FontWeight.w600,
+      ),
+      secondaryLabelStyle: TextStyle(
+        color: palette.onAction,
+        fontWeight: FontWeight.w700,
+      ),
+      side: BorderSide(color: palette.coreBorder),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
@@ -222,33 +250,67 @@ ThemeData _theme(Brightness brightness) {
       ),
     ),
     popupMenuTheme: PopupMenuThemeData(
-      color: colors.surfaceContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      elevation: 3,
+      color: palette.core,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.coreBorder),
+      ),
+      elevation: 4,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: colors.surface,
-      indicatorColor: colors.secondaryContainer,
-      height: 72,
-      labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(fontWeight: FontWeight.w700, color: colors.onSurface),
+      backgroundColor: palette.core,
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: palette.softAccent,
+      height: 68,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? palette.accent
+              : palette.muted,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontWeight: FontWeight.w700,
+          color: states.contains(WidgetState.selected)
+              ? palette.accent
+              : palette.muted,
+        ),
       ),
     ),
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: colors.surface,
-      indicatorColor: colors.secondaryContainer,
+      backgroundColor: palette.core,
+      indicatorColor: palette.softAccent,
       labelType: NavigationRailLabelType.all,
+      selectedIconTheme: IconThemeData(color: palette.accent),
+      unselectedIconTheme: IconThemeData(color: palette.muted),
+      selectedLabelTextStyle: TextStyle(
+        fontWeight: FontWeight.w700,
+        color: palette.accent,
+      ),
+      unselectedLabelTextStyle: TextStyle(
+        fontWeight: FontWeight.w600,
+        color: palette.muted,
+      ),
     ),
-    dividerTheme: DividerThemeData(color: colors.outlineVariant),
+    dividerTheme: DividerThemeData(
+      color: palette.coreBorder.withValues(alpha: 0.45),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 48),
+        backgroundColor: palette.action,
+        foregroundColor: palette.onAction,
+        minimumSize: const Size(48, 46),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontWeight: FontWeight.w800),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        foregroundColor: palette.accent,
+        side: BorderSide(color: palette.accent, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
     ),
   );
@@ -329,15 +391,25 @@ GoRouter createRouter({String initialLocation = '/'}) {
         routes: [
           GoRoute(
             path: '/quizipedia',
-            builder: (context, state) => QuizipediaPage(
-              simpleHome: true,
-              homeContent: _PlayHome(
-                key: ValueKey(state.uri.queryParameters['topic']),
-                topic: state.uri.queryParameters['topic'],
-                mode: state.uri.queryParameters['mode'],
-                section: state.uri.queryParameters['section'],
-              ),
-              onOpenMap: () => context.push('/atlas/map-preview'),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) {
+                final isDark = Theme.of(context).brightness == Brightness.dark;
+                return QuizipediaPage(
+                  simpleHome: true,
+                  homeContent: _PlayHome(
+                    key: ValueKey(state.uri.queryParameters['topic']),
+                    topic: state.uri.queryParameters['topic'],
+                    mode: state.uri.queryParameters['mode'],
+                    section: state.uri.queryParameters['section'],
+                  ),
+                  onOpenMap: () => context.push('/atlas/map-preview'),
+                  onOpenSettings: () => context.push('/session'),
+                  isDark: isDark,
+                  onToggleTheme: () => ref
+                      .read(themeModeProvider.notifier)
+                      .select(isDark ? ThemeMode.light : ThemeMode.dark),
+                );
+              },
             ),
           ),
           GoRoute(
@@ -354,11 +426,22 @@ GoRouter createRouter({String initialLocation = '/'}) {
           ),
           GoRoute(
             path: '/atlases',
-            builder: (context, _) => QuizipediaPage(
-              simpleHome: true,
-              onExit: () =>
-                  context.canPop() ? context.pop() : context.go('/quizipedia'),
-              onOpenMap: () => context.push('/atlas/map-preview'),
+            builder: (context, _) => Consumer(
+              builder: (context, ref, _) {
+                final isDark = Theme.of(context).brightness == Brightness.dark;
+                return QuizipediaPage(
+                  simpleHome: true,
+                  onExit: () => context.canPop()
+                      ? context.pop()
+                      : context.go('/quizipedia'),
+                  onOpenMap: () => context.push('/atlas/map-preview'),
+                  onOpenSettings: () => context.push('/session'),
+                  isDark: isDark,
+                  onToggleTheme: () => ref
+                      .read(themeModeProvider.notifier)
+                      .select(isDark ? ThemeMode.light : ThemeMode.dark),
+                );
+              },
             ),
           ),
           GoRoute(
@@ -524,6 +607,7 @@ class _MainNavigation extends StatelessWidget {
       context.go(sections[index].$1);
     }
 
+    final palette = QmPalette.of(context);
     if (MediaQuery.sizeOf(context).width >= 1120) {
       return Scaffold(
         body: Row(
@@ -534,7 +618,10 @@ class _MainNavigation extends StatelessWidget {
               : TextDirection.ltr,
           children: [
             Expanded(child: body),
-            const VerticalDivider(width: 1),
+            VerticalDivider(
+              width: 1,
+              color: palette.coreBorder.withValues(alpha: 0.45),
+            ),
             SafeArea(
               right: false,
               child: NavigationRail(
@@ -558,18 +645,27 @@ class _MainNavigation extends StatelessWidget {
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        height: 64,
-        selectedIndex: selected,
-        onDestinationSelected: select,
-        destinations: [
-          for (final (_, icon, activeIcon, label) in sections)
-            NavigationDestination(
-              icon: Icon(icon),
-              selectedIcon: Icon(activeIcon),
-              label: label,
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: palette.coreBorder.withValues(alpha: 0.45),
             ),
-        ],
+          ),
+        ),
+        child: NavigationBar(
+          height: 64,
+          selectedIndex: selected,
+          onDestinationSelected: select,
+          destinations: [
+            for (final (_, icon, activeIcon, label) in sections)
+              NavigationDestination(
+                icon: Icon(icon),
+                selectedIcon: Icon(activeIcon),
+                label: label,
+              ),
+          ],
+        ),
       ),
     );
   }

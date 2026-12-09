@@ -36,6 +36,7 @@ import 'animal_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
 import 'knowledge_map/android_install.dart';
+import 'ui_theme.dart';
 
 export 'world_map.dart';
 
@@ -476,11 +477,17 @@ class QuizipediaPage extends StatefulWidget {
     this.onOpenMap,
     this.simpleHome = false,
     this.homeContent,
+    this.onOpenSettings,
+    this.onToggleTheme,
+    this.isDark,
   });
   final bool simpleHome;
   final Widget? homeContent;
   final VoidCallback? onExit;
   final VoidCallback? onOpenMap;
+  final VoidCallback? onOpenSettings;
+  final VoidCallback? onToggleTheme;
+  final bool? isDark;
   final AssetBundle? bundle;
   @override
   State<QuizipediaPage> createState() => _QuizipediaPageState();
@@ -512,33 +519,33 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
 
     return LayoutBuilder(
       builder: (context, box) {
+        final palette = QmPalette.of(context);
+        final innerWidth = math.max(200.0, box.maxWidth - 28);
         final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
-        final wide = box.maxWidth >= 800 * scale;
-        final paired = box.maxWidth >= 280 * scale;
-        const gap = 12.0;
+        final wide = box.maxWidth >= 720 * scale;
+        final paired = innerWidth >= 280 * scale;
+        const gap = 10.0;
         final atlasColumns = wide
             ? 4
             : paired
             ? 2
             : 1;
         final atlasWidth =
-            (box.maxWidth - gap * (atlasColumns - 1)) / atlasColumns;
+            (innerWidth - gap * (atlasColumns - 1) - 1) / atlasColumns;
         final mapWidth = wide
-            ? (box.maxWidth - gap) * .58
+            ? (innerWidth - gap) * .58
             : paired
-            ? (box.maxWidth - gap) / 2
-            : box.maxWidth;
-        final quizWidth = paired ? box.maxWidth - gap - mapWidth : box.maxWidth;
-        final tall = MediaQuery.sizeOf(context).height >= 520;
+            ? (innerWidth - gap) / 2
+            : innerWidth;
+        final quizWidth = paired
+            ? math.max(100.0, innerWidth - gap - mapWidth - 1)
+            : innerWidth;
+        final tall = MediaQuery.sizeOf(context).height >= 700;
         final featureHeight = math.max(
-          wide && tall ? 220.0 : 100.0,
-          95 * scale,
+          wide && tall ? 175.0 : 92.0,
+          88 * scale,
         );
-        final atlasHeight = math.max(wide && tall ? 150.0 : 95.0, 75 * scale);
-
-        final theme = Theme.of(context);
-        Widget heading(String title, TextStyle? style) =>
-            Text(title, style: style?.copyWith(fontWeight: FontWeight.w700));
+        final atlasHeight = math.max(wide && tall ? 125.0 : 84.0, 70 * scale);
 
         Widget cover(
           String id,
@@ -562,7 +569,10 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               child: Material(
                 color: const Color(0xff172923),
                 clipBehavior: Clip.antiAlias,
-                borderRadius: BorderRadius.circular(feature ? 24 : 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(feature ? 20 : 16),
+                  side: BorderSide(color: palette.tileBorder),
+                ),
                 child: InkWell(
                   onTap: onTap,
                   child: Stack(
@@ -615,8 +625,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                                   color: Colors.white,
                                   fontWeight: FontWeight.w700,
                                   fontSize: feature
-                                      ? (wide ? 34 : 23)
-                                      : (wide ? 22 : 18),
+                                      ? (wide ? 32 : 22)
+                                      : (wide ? 20 : 17),
                                   height: 1.12,
                                 ),
                               ),
@@ -633,129 +643,160 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         }
 
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                cover(
-                  'world-atlas-preview',
-                  _t(context, 'World map', 'Карта мира'),
-                  'home-earth.webp',
-                  widget.onExit == null ? box.maxWidth : mapWidth,
-                  featureHeight,
-                  openMap,
-                  label: _t(
-                    context,
-                    'Open the world atlas',
-                    'Открыть атлас мира',
+            QmSectionFrame(
+              title: _t(context, 'Explore the world', 'Главные разделы'),
+              icon: Icons.public_rounded,
+              headerColor: palette.headerMint,
+              compact: !wide,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      cover(
+                        'world-atlas-preview',
+                        _t(context, 'World map', 'Карта мира'),
+                        'home-earth.webp',
+                        widget.onExit == null ? innerWidth : mapWidth,
+                        featureHeight,
+                        openMap,
+                        label: _t(
+                          context,
+                          'Open the world atlas',
+                          'Открыть атлас мира',
+                        ),
+                      ),
+                      if (widget.onExit case final openQuizzes?)
+                        cover(
+                          'home-quiz-library',
+                          _t(context, 'Quizzes', 'Квизы'),
+                          'home-quizzes.webp',
+                          quizWidth,
+                          featureHeight,
+                          openQuizzes,
+                        ),
+                    ],
                   ),
-                ),
-                if (widget.onExit case final openQuizzes?)
-                  cover(
-                    'home-quiz-library',
-                    _t(context, 'Quizzes', 'Квизы'),
-                    'home-quizzes.webp',
-                    quizWidth,
-                    featureHeight,
-                    openQuizzes,
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      QmButton.tonal(
+                        key: const Key('home-picture-quiz'),
+                        compact: true,
+                        onPressed: () => destination(
+                          '/picture-quizzes',
+                          const PictureQuizPage(),
+                        ),
+                        icon: Icons.photo_library_outlined,
+                        label: _t(
+                          context,
+                          'Pictures and music',
+                          'Картинки и музыка',
+                        ),
+                      ),
+                      QmButton.tonal(
+                        key: const Key('home-topic-collections'),
+                        compact: true,
+                        onPressed: () =>
+                            destination('/topics', const TopicCollections()),
+                        icon: Icons.collections_bookmark_outlined,
+                        label: _t(context, 'Collections', 'Подборки'),
+                      ),
+                    ],
                   ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                OutlinedButton.icon(
-                  key: const Key('home-picture-quiz'),
-                  onPressed: () =>
-                      destination('/picture-quizzes', const PictureQuizPage()),
-                  icon: const Icon(Icons.photo_library_outlined, size: 18),
-                  label: Text(
-                    _t(context, 'Pictures and music', 'Картинки и музыка'),
+            QmSectionFrame(
+              title: _t(context, 'Atlases', 'Атласы'),
+              icon: Icons.auto_stories_rounded,
+              headerColor: palette.headerAmber,
+              compact: !wide,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      cover(
+                        'home-body-atlas',
+                        _t(context, 'Human atlas', 'Атлас человека'),
+                        'home-anatomy.webp',
+                        atlasWidth,
+                        atlasHeight,
+                        _openAnatomy,
+                      ),
+                      cover(
+                        'home-periodic-table',
+                        _t(context, 'Periodic table', 'Таблица Менделеева'),
+                        'home-chemistry.webp',
+                        atlasWidth,
+                        atlasHeight,
+                        () => open(const PeriodicTablePage()),
+                      ),
+                      cover(
+                        'home-cats-atlas',
+                        _t(context, 'Cats', 'Кошки'),
+                        'media-animals-maine_coon.jpg',
+                        atlasWidth,
+                        atlasHeight,
+                        () => open(
+                          AnimalsPage(
+                            bundle: widget.bundle,
+                            breeds: BreedAtlas.cats,
+                          ),
+                        ),
+                      ),
+                      cover(
+                        'home-dogs-atlas',
+                        _t(context, 'Dogs', 'Собаки'),
+                        'media-animals-border_collie.jpg',
+                        atlasWidth,
+                        atlasHeight,
+                        () => open(
+                          AnimalsPage(
+                            bundle: widget.bundle,
+                            breeds: BreedAtlas.dogs,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('home-topic-collections'),
-                  onPressed: () =>
-                      destination('/topics', const TopicCollections()),
-                  icon: const Icon(
-                    Icons.collections_bookmark_outlined,
-                    size: 18,
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      QmButton.secondary(
+                        key: const Key('home-all-atlases'),
+                        compact: true,
+                        onPressed: _openAtlasDirectory,
+                        icon: Icons.apps_rounded,
+                        label: _t(
+                          context,
+                          'All atlases and topics',
+                          'Все атласы и темы',
+                        ),
+                      ),
+                      QmButton.secondary(
+                        key: const Key('home-science'),
+                        compact: true,
+                        onPressed: _openScience,
+                        icon: Icons.science_outlined,
+                        label: _t(context, 'Science', 'Наука'),
+                      ),
+                    ],
                   ),
-                  label: Text(_t(context, 'Collections', 'Подборки')),
-                ),
-              ],
-            ),
-            const SizedBox(height: 22),
-            heading(
-              _t(context, 'Atlases', 'Атласы'),
-              theme.textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                cover(
-                  'home-body-atlas',
-                  _t(context, 'Human atlas', 'Атлас человека'),
-                  'home-anatomy.webp',
-                  atlasWidth,
-                  atlasHeight,
-                  _openAnatomy,
-                ),
-                cover(
-                  'home-periodic-table',
-                  _t(context, 'Periodic table', 'Таблица Менделеева'),
-                  'home-chemistry.webp',
-                  atlasWidth,
-                  atlasHeight,
-                  () => open(const PeriodicTablePage()),
-                ),
-                cover(
-                  'home-cats-atlas',
-                  _t(context, 'Cats', 'Кошки'),
-                  'media-animals-maine_coon.jpg',
-                  atlasWidth,
-                  atlasHeight,
-                  () => open(
-                    AnimalsPage(bundle: widget.bundle, breeds: BreedAtlas.cats),
-                  ),
-                ),
-                cover(
-                  'home-dogs-atlas',
-                  _t(context, 'Dogs', 'Собаки'),
-                  'media-animals-border_collie.jpg',
-                  atlasWidth,
-                  atlasHeight,
-                  () => open(
-                    AnimalsPage(bundle: widget.bundle, breeds: BreedAtlas.dogs),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 16,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                TextButton(
-                  key: const Key('home-all-atlases'),
-                  onPressed: _openAtlasDirectory,
-                  child: Text(
-                    _t(context, 'All atlases and topics', 'Все атласы и темы'),
-                  ),
-                ),
-                TextButton.icon(
-                  key: const Key('home-science'),
-                  onPressed: _openScience,
-                  icon: const Icon(Icons.science_outlined),
-                  label: Text(_t(context, 'Science', 'Наука')),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         );
@@ -999,43 +1040,42 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     String title,
     List<Widget> cards, {
     bool showTitle = true,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (showTitle) ...[
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 10),
-        ],
-        LayoutBuilder(
-          builder: (context, box) {
-            final scale = math.max(
-              1.0,
-              MediaQuery.textScalerOf(context).scale(16) / 16,
-            );
-            final columns = box.maxWidth >= 950 * scale
-                ? 3
-                : box.maxWidth >= 640 * scale
-                ? 2
-                : 1;
-            final width = (box.maxWidth - 10 * (columns - 1)) / columns;
-            return Wrap(
-              spacing: 10,
-              runSpacing: 8,
-              children: [
-                for (final card in cards) SizedBox(width: width, child: card),
-              ],
-            );
-          },
-        ),
-      ],
-    ),
-  );
+  }) {
+    final palette = QmPalette.of(context);
+    final grid = LayoutBuilder(
+      builder: (context, box) {
+        final scale = math.max(
+          1.0,
+          MediaQuery.textScalerOf(context).scale(16) / 16,
+        );
+        final columns = box.maxWidth >= 950 * scale
+            ? 3
+            : box.maxWidth >= 640 * scale
+            ? 2
+            : 1;
+        final width = (box.maxWidth - 10 * (columns - 1)) / columns;
+        return Wrap(
+          spacing: 10,
+          runSpacing: 8,
+          children: [
+            for (final card in cards) SizedBox(width: width, child: card),
+          ],
+        );
+      },
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: showTitle
+          ? QmSectionFrame(
+              title: title,
+              icon: Icons.auto_stories_rounded,
+              headerColor: palette.sectionHeaderWarm,
+              trailing: QmBadge(text: '${cards.length}'),
+              child: grid,
+            )
+          : grid,
+    );
+  }
 
   Widget _themeCard({
     required String title,
@@ -1048,12 +1088,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     required VoidCallback onTap,
   }) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final palette = QmPalette.of(context);
     return Material(
-      color: colors.surface,
+      color: palette.tile,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-        side: BorderSide(color: colors.outlineVariant.withValues(alpha: .6)),
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: palette.tileBorder),
       ),
       clipBehavior: Clip.antiAlias,
       child: Row(
@@ -1064,17 +1104,21 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 72),
                 child: Padding(
-                  padding: const EdgeInsets.all(9),
+                  padding: const EdgeInsets.all(10),
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(11),
                         child: SizedBox.square(
-                          dimension: 48,
+                          dimension: 52,
                           child: image == null
                               ? ColoredBox(
-                                  color: colors.secondaryContainer,
-                                  child: Icon(icon, size: 23),
+                                  color: palette.softAccent,
+                                  child: Icon(
+                                    icon,
+                                    size: 24,
+                                    color: palette.accent,
+                                  ),
                                 )
                               : Image.asset(
                                   image,
@@ -1083,7 +1127,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                                 ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 11),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1091,6 +1135,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                             Text(
                               title,
                               style: theme.textTheme.titleSmall?.copyWith(
+                                color: palette.text,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -1101,7 +1146,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colors.onSurfaceVariant,
+                                  color: palette.muted,
                                 ),
                               ),
                             ],
@@ -1109,7 +1154,11 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                         ),
                       ),
                       if (practiceScope == null)
-                        const Icon(Icons.chevron_right_rounded, size: 20),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: palette.muted,
+                        ),
                     ],
                   ),
                 ),
@@ -1117,21 +1166,36 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             ),
           ),
           if (practiceScope != null)
-            IconButton(
-              key: Key('practice-$practiceScope'),
-              tooltip: _t(context, 'Practise · $title', 'Тренировка · $title'),
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.quiz_outlined, size: 19),
-              onPressed:
-                  practiceOnTap ??
-                  () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => FactPracticePage(
-                        scope: practiceScope,
-                        bundle: widget.bundle,
-                      ),
-                    ),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: Material(
+                color: palette.softAccent,
+                borderRadius: BorderRadius.circular(10),
+                child: IconButton(
+                  key: Key('practice-$practiceScope'),
+                  tooltip: _t(
+                    context,
+                    'Practise · $title',
+                    'Тренировка · $title',
                   ),
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    Icons.quiz_outlined,
+                    size: 19,
+                    color: palette.accent,
+                  ),
+                  onPressed:
+                      practiceOnTap ??
+                      () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => FactPracticePage(
+                            scope: practiceScope,
+                            bundle: widget.bundle,
+                          ),
+                        ),
+                      ),
+                ),
+              ),
             ),
         ],
       ),
@@ -1156,7 +1220,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       _Module.map => 'assets/quizipedia/preview-geography-countries-hero.webp',
       _Module.anatomy => 'assets/quizipedia/preview-endocrine.webp',
       _Module.landmarks => 'assets/quizipedia/preview-eiffel.webp',
-      _Module.sky => null,
+      _Module.sky => 'assets/categories/cat-atlas/science.webp',
     },
     onTap: () => Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -1247,12 +1311,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             },
             image: switch (section) {
               'history' => 'assets/quizipedia/preview-history.webp',
-              'culture' || 'people' => 'assets/quizipedia/preview-cinema.webp',
-              'brands' => 'assets/quizipedia/preview-history.webp',
+              'culture' => 'assets/categories/cat-atlas/art.webp',
+              'people' => 'assets/categories/cat-atlas/people.webp',
+              'brands' => 'assets/categories/cat-atlas/technology.webp',
               'food' => 'assets/quizipedia/preview-food.webp',
               'greek' || 'religions' =>
                 'assets/quizipedia/preview-mythology-greece-cover.webp',
-              _ => null,
+              _ => 'assets/quizipedia/preview-cinema.webp',
             },
             title: switch (section) {
               'history' => _t(context, 'World history', 'История человечества'),
@@ -1320,6 +1385,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       [
         _themeCard(
           icon: Icons.biotech_outlined,
+          image: 'assets/categories/cat-atlas/science.webp',
           title: _t(context, 'Science disciplines', 'Области науки'),
           subtitle: _t(
             context,
@@ -1330,6 +1396,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         ),
         _themeCard(
           icon: Icons.science_outlined,
+          image: 'assets/quizipedia/home-chemistry.webp',
           title: _t(context, 'Periodic table', 'Таблица Менделеева'),
           subtitle: _t(
             context,
@@ -1359,6 +1426,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         _homeModuleCard(context, _Module.sky),
         _themeCard(
           icon: Icons.pets,
+          image: 'assets/quizipedia/media-animals-maine_coon.jpg',
           practiceScope: 'animals',
           title: _t(
             context,
@@ -1407,20 +1475,30 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     final topics = widget.simpleHome && widget.onOpenMap != null
         ? <String, (String, List<Widget>)>{}
         : _homeTopics(context);
-    final background = Theme.of(context).colorScheme.surface;
+    final palette = QmPalette.of(context);
+    final background = palette.backdrop;
     return Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: false,
-        backgroundColor: background,
+        backgroundColor: palette.core,
+        foregroundColor: palette.text,
         scrolledUnderElevation: 0,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.auto_stories_outlined, size: 23),
+            Icon(Icons.auto_stories_outlined, size: 23, color: palette.accent),
             const SizedBox(width: 10),
-            Flexible(child: Text(_t(context, 'Quizipedia', 'Квизипедия'))),
+            Flexible(
+              child: Text(
+                _t(context, 'Quizipedia', 'Квизипедия'),
+                style: TextStyle(
+                  color: palette.text,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
           ],
         ),
         actions: [
@@ -1449,6 +1527,26 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 label: Text(_t(context, 'Get Light', 'Скачать Light')),
                 onPressed: _downloadLight,
               ),
+          if (widget.onToggleTheme != null)
+            IconButton(
+              key: const Key('home-theme-toggle'),
+              tooltip: (widget.isDark ?? palette.isDark)
+                  ? _t(context, 'Light theme', 'Светлая тема')
+                  : _t(context, 'Dark theme', 'Тёмная тема'),
+              icon: Icon(
+                (widget.isDark ?? palette.isDark)
+                    ? Icons.light_mode_outlined
+                    : Icons.dark_mode_outlined,
+              ),
+              onPressed: widget.onToggleTheme,
+            ),
+          if (widget.onOpenSettings != null)
+            IconButton(
+              key: const Key('home-settings-button'),
+              tooltip: _t(context, 'Session and settings', 'Сеанс и настройки'),
+              icon: const Icon(Icons.tune_rounded),
+              onPressed: widget.onOpenSettings,
+            ),
           if (!widget.simpleHome)
             IconButton(
               tooltip: _t(context, 'Credits', 'Источники'),
