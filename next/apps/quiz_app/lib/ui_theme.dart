@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Warm glass-panel design tokens modeled on Language Learner's `GlassPalette`.
+/// "Атлас" Midnight Indigo / Royal Sapphire glass-panel design tokens.
+/// Modeled on Language Learner's double-rim glass grammar with a distinct
+/// deep-indigo & sapphire-teal color identity.
 @immutable
 class QmPalette {
   const QmPalette({required this.isDark});
@@ -14,57 +16,115 @@ class QmPalette {
   final bool isDark;
 
   Color get backdrop =>
-      isDark ? const Color(0xFF1B110B) : const Color(0xFFF6EFE6);
+      isDark ? const Color(0xFF0F1624) : const Color(0xFFEEF3F9);
 
-  Color get core => isDark ? const Color(0xFF352115) : const Color(0xFFFFFDF9);
+  Color get rim => isDark
+      ? const Color(0xFF4F8CE8).withValues(alpha: 0.16)
+      : Colors.white.withValues(alpha: 0.62);
 
-  Color get coreBorder =>
-      isDark ? const Color(0x99E5A45C) : const Color(0xFFE8DED1);
+  Color get rimBorder => isDark
+      ? const Color(0xFF7AB3FF).withValues(alpha: 0.36)
+      : Colors.white.withValues(alpha: 0.92);
 
-  Color get tile => isDark ? const Color(0xFF462C1C) : const Color(0xFFFAF3E8);
+  Color get core => isDark ? const Color(0xFF182336) : Colors.white;
 
-  Color get tileBorder =>
-      isDark ? const Color(0x55E5A45C) : const Color(0x40E0CDBC);
+  Color get coreBorder => isDark
+      ? const Color(0xFF6FA8E8).withValues(alpha: 0.42)
+      : const Color(0xFFD3DFEE);
+
+  Color get tile => isDark ? const Color(0xFF22314A) : const Color(0xFFF4F8FD);
+
+  Color get tileBorder => isDark
+      ? const Color(0xFF7DB4F0).withValues(alpha: 0.28)
+      : const Color(0xFFC8D8EC);
 
   Color get sectionHeaderWarm =>
-      isDark ? const Color(0xFF422814) : const Color(0xFFFFDFC2);
+      isDark ? const Color(0xFF233554) : const Color(0xFFDCE8FA);
 
   Color get headerMint =>
-      isDark ? const Color(0xFF234435) : const Color(0xFFE2F2E8);
+      isDark ? const Color(0xFF163B3A) : const Color(0xFFD8F1EB);
 
   Color get headerPeach =>
-      isDark ? const Color(0xFF5A3722) : const Color(0xFFF8E2D4);
+      isDark ? const Color(0xFF32234A) : const Color(0xFFEAE0FA);
 
   Color get headerAmber =>
-      isDark ? const Color(0xFF543A1D) : const Color(0xFFFBEBD2);
+      isDark ? const Color(0xFF3A301A) : const Color(0xFFFBF0D5);
 
-  Color get text => isDark ? const Color(0xFFFFF7EB) : const Color(0xFF25170C);
+  Color get text => isDark ? const Color(0xFFF4F7FC) : const Color(0xFF132033);
 
   Color get muted =>
-      isDark ? const Color(0xFFD8B493) : const Color(0xFF6E563C);
+      isDark ? const Color(0xFFA8BCD6) : const Color(0xFF526680);
 
   Color get accent =>
-      isDark ? const Color(0xFFF49C43) : const Color(0xFFA85008);
+      isDark ? const Color(0xFF56CCF2) : const Color(0xFF1A5EC2);
 
   /// High-contrast CTA fill paired with white [onAction] in both themes.
   Color get action =>
-      isDark ? const Color(0xFFB8560A) : const Color(0xFFA85008);
+      isDark ? const Color(0xFF1E6FD9) : const Color(0xFF1A5EC2);
 
   Color get onAction => Colors.white;
 
-  Color get softAccent =>
-      isDark ? const Color(0x30FFA94D) : const Color(0xFFFDE9D5);
+  Color get softAccent => isDark
+      ? const Color(0xFF56CCF2).withValues(alpha: 0.16)
+      : const Color(0xFFDFECFF);
 
   List<BoxShadow> get cardShadow => [
     BoxShadow(
-      color: isDark ? const Color(0x40000000) : const Color(0x165C4228),
+      color: isDark ? const Color(0x4D040914) : const Color(0x18132033),
       blurRadius: 14,
       offset: const Offset(0, 4),
     ),
   ];
 }
 
-/// Framed surface container with warm border and optional shadow.
+/// Miniature rounded artwork thumbnail used inside buttons, tabs, and nav items.
+class QmMiniArt extends StatelessWidget {
+  const QmMiniArt(
+    this.asset, {
+    super.key,
+    this.size = 22,
+    this.radius = 6,
+    this.highlighted = false,
+    this.fallbackIcon = Icons.auto_stories_rounded,
+  });
+
+  final String asset;
+  final double size;
+  final double radius;
+  final bool highlighted;
+  final IconData fallbackIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = QmPalette.of(context);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(
+          color: highlighted ? palette.accent : palette.tileBorder,
+          width: highlighted ? 1.6 : 1.0,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        asset,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        cacheWidth: (size * 3).round(),
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => ColoredBox(
+          color: palette.softAccent,
+          child: Icon(fallbackIcon, size: size * 0.6, color: palette.accent),
+        ),
+      ),
+    );
+  }
+}
+
+/// Framed surface container with warm/indigo border and optional shadow.
 class QmPanel extends StatelessWidget {
   const QmPanel({
     super.key,
@@ -89,7 +149,8 @@ class QmPanel extends StatelessWidget {
         color: useTile ? palette.tile : palette.core,
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
-          color: borderColor ?? (useTile ? palette.tileBorder : palette.coreBorder),
+          color:
+              borderColor ?? (useTile ? palette.tileBorder : palette.coreBorder),
         ),
         boxShadow: useTile ? null : palette.cardShadow,
       ),
@@ -99,7 +160,7 @@ class QmPanel extends StatelessWidget {
   }
 }
 
-/// Framed section card with a tinted header strip, icon badge, and body.
+/// Double-rim glass section frame modeled on Language Learner's `AppGlassPanel`.
 class QmSectionFrame extends StatelessWidget {
   const QmSectionFrame({
     super.key,
@@ -124,76 +185,86 @@ class QmSectionFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = QmPalette.of(context);
     final theme = Theme.of(context);
-    final radius = compact ? 16.0 : 22.0;
+    final outerRadius = compact ? 18.0 : 26.0;
+    final innerRadius = compact ? 15.0 : 21.0;
+    final rimInset = compact ? 3.0 : 5.0;
     final tint = headerColor ?? palette.sectionHeaderWarm;
     return Container(
       decoration: BoxDecoration(
-        color: palette.core,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: palette.coreBorder),
+        color: palette.rim,
+        borderRadius: BorderRadius.circular(outerRadius),
+        border: Border.all(color: palette.rimBorder),
         boxShadow: palette.cardShadow,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: tint,
-              border: Border(
-                bottom: BorderSide(
-                  color: palette.coreBorder.withValues(alpha: 0.45),
+      padding: EdgeInsets.all(rimInset),
+      child: Container(
+        decoration: BoxDecoration(
+          color: palette.core,
+          borderRadius: BorderRadius.circular(innerRadius),
+          border: Border.all(color: palette.coreBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: tint,
+                border: Border(
+                  bottom: BorderSide(
+                    color: palette.coreBorder.withValues(alpha: 0.45),
+                  ),
                 ),
               ),
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: compact ? 10 : 14,
-              vertical: compact ? 6 : 10,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: compact ? 22 : 26,
-                  height: compact ? 22 : 26,
-                  decoration: BoxDecoration(
-                    color: palette.core.withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: palette.tileBorder),
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? 10 : 14,
+                vertical: compact ? 6 : 10,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: compact ? 22 : 26,
+                    height: compact ? 22 : 26,
+                    decoration: BoxDecoration(
+                      color: palette.core.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: palette.tileBorder),
+                    ),
+                    child: Icon(
+                      icon,
+                      size: compact ? 14 : 16,
+                      color: palette.accent,
+                    ),
                   ),
-                  child: Icon(
-                    icon,
-                    size: compact ? 14 : 16,
-                    color: palette.accent,
+                  SizedBox(width: compact ? 8 : 10),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: (compact
+                              ? theme.textTheme.titleSmall
+                              : theme.textTheme.titleMedium)
+                          ?.copyWith(
+                            color: palette.text,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.2,
+                          ),
+                    ),
                   ),
-                ),
-                SizedBox(width: compact ? 8 : 10),
-                Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: (compact
-                            ? theme.textTheme.titleSmall
-                            : theme.textTheme.titleMedium)
-                        ?.copyWith(
-                          color: palette.text,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.2,
-                        ),
-                  ),
-                ),
-                if (trailing != null) ...[
-                  const SizedBox(width: 8),
-                  trailing!,
+                  if (trailing != null) ...[
+                    const SizedBox(width: 8),
+                    trailing!,
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          Padding(
-            padding: bodyPadding ?? EdgeInsets.all(compact ? 8 : 12),
-            child: child,
-          ),
-        ],
+            Padding(
+              padding: bodyPadding ?? EdgeInsets.all(compact ? 8 : 12),
+              child: child,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -201,13 +272,14 @@ class QmSectionFrame extends StatelessWidget {
 
 enum QmButtonKind { primary, secondary, tonal }
 
-/// Tactile button matching Language Learner's `AppButton` hierarchy.
+/// Tactile button with optional miniature artwork picture (`imageAsset`).
 class QmButton extends StatelessWidget {
   const QmButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
+    this.imageAsset,
     this.kind = QmButtonKind.primary,
     this.expand = false,
     this.compact = false,
@@ -218,6 +290,7 @@ class QmButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.imageAsset,
     this.expand = false,
     this.compact = false,
   }) : kind = QmButtonKind.primary;
@@ -227,6 +300,7 @@ class QmButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.imageAsset,
     this.expand = false,
     this.compact = false,
   }) : kind = QmButtonKind.secondary;
@@ -236,6 +310,7 @@ class QmButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.imageAsset,
     this.expand = false,
     this.compact = false,
   }) : kind = QmButtonKind.tonal;
@@ -243,6 +318,7 @@ class QmButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final String? imageAsset;
   final QmButtonKind kind;
   final bool expand;
   final bool compact;
@@ -254,8 +330,8 @@ class QmButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
     );
     final padding = EdgeInsets.symmetric(
-      horizontal: compact ? 12 : 16,
-      vertical: compact ? 8 : 12,
+      horizontal: compact ? 10 : 14,
+      vertical: compact ? 7 : 11,
     );
     final minSize = Size(compact ? 0 : 48, compact ? 36 : 44);
     final textStyle = TextStyle(
@@ -263,13 +339,24 @@ class QmButton extends StatelessWidget {
       fontSize: compact ? 13 : 14,
     );
 
+    final Widget? leading = imageAsset != null
+        ? QmMiniArt(
+            imageAsset!,
+            size: compact ? 20 : 22,
+            radius: 6,
+            fallbackIcon: icon ?? Icons.auto_stories_rounded,
+          )
+        : icon != null
+        ? Icon(icon, size: compact ? 16 : 18)
+        : null;
+
     final Widget content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (icon != null) ...[
-          Icon(icon, size: compact ? 16 : 18),
-          const SizedBox(width: 6),
+        if (leading != null) ...[
+          leading,
+          const SizedBox(width: 7),
         ],
         Flexible(
           child: Text(
@@ -322,7 +409,8 @@ class QmButton extends StatelessWidget {
   }
 }
 
-/// Pill switcher with Theory on the LEFT and Practice on the RIGHT.
+/// Pill switcher with Theory on the LEFT and Practice on the RIGHT,
+/// optionally illustrated with miniature artwork thumbnails.
 class QmModeSwitcher extends StatelessWidget {
   const QmModeSwitcher({
     super.key,
@@ -330,47 +418,61 @@ class QmModeSwitcher extends StatelessWidget {
     required this.theoryLabel,
     required this.practiceLabel,
     required this.onChanged,
+    this.theoryImage,
+    this.practiceImage,
   });
 
   final bool theorySelected;
   final String theoryLabel;
   final String practiceLabel;
   final ValueChanged<bool> onChanged;
+  final String? theoryImage;
+  final String? practiceImage;
 
   @override
   Widget build(BuildContext context) {
     final palette = QmPalette.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: palette.core,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: palette.coreBorder),
+        color: palette.rim,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: palette.rimBorder),
       ),
-      padding: const EdgeInsets.all(4),
-      child: Row(
-        children: [
-          Expanded(
-            child: _ModeTabButton(
-              selected: theorySelected,
-              icon: Icons.menu_book_rounded,
-              label: theoryLabel,
-              onTap: () {
-                if (!theorySelected) onChanged(true);
-              },
+      padding: const EdgeInsets.all(3),
+      child: Container(
+        decoration: BoxDecoration(
+          color: palette.core,
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: palette.coreBorder),
+        ),
+        padding: const EdgeInsets.all(3),
+        child: Row(
+          children: [
+            Expanded(
+              child: _ModeTabButton(
+                selected: theorySelected,
+                icon: Icons.menu_book_rounded,
+                imageAsset: theoryImage,
+                label: theoryLabel,
+                onTap: () {
+                  if (!theorySelected) onChanged(true);
+                },
+              ),
             ),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: _ModeTabButton(
-              selected: !theorySelected,
-              icon: Icons.play_arrow_rounded,
-              label: practiceLabel,
-              onTap: () {
-                if (theorySelected) onChanged(false);
-              },
+            const SizedBox(width: 4),
+            Expanded(
+              child: _ModeTabButton(
+                selected: !theorySelected,
+                icon: Icons.play_arrow_rounded,
+                imageAsset: practiceImage,
+                label: practiceLabel,
+                onTap: () {
+                  if (theorySelected) onChanged(false);
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -382,12 +484,14 @@ class _ModeTabButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.imageAsset,
   });
 
   final bool selected;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final String? imageAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -399,16 +503,25 @@ class _ModeTabButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 18,
-                color: selected ? palette.onAction : palette.muted,
-              ),
-              const SizedBox(width: 6),
+              if (imageAsset != null)
+                QmMiniArt(
+                  imageAsset!,
+                  size: 22,
+                  radius: 6,
+                  highlighted: selected,
+                  fallbackIcon: icon,
+                )
+              else
+                Icon(
+                  icon,
+                  size: 18,
+                  color: selected ? palette.onAction : palette.muted,
+                ),
+              const SizedBox(width: 7),
               Flexible(
                 child: Text(
                   label,

@@ -161,7 +161,7 @@ ThemeData _theme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final palette = QmPalette.fromBrightness(brightness);
   final seeded = ColorScheme.fromSeed(
-    seedColor: const Color(0xFFB8560A),
+    seedColor: const Color(0xFF1E6FD9),
     brightness: brightness,
     surface: palette.backdrop,
   );
@@ -173,8 +173,8 @@ ThemeData _theme(Brightness brightness) {
     surfaceContainerHigh: palette.tile,
     surfaceContainerHighest: palette.sectionHeaderWarm,
     primary: palette.accent,
-    onPrimary: dark ? const Color(0xFF331C08) : Colors.white,
-    primaryContainer: dark ? const Color(0xFF5A2F22) : const Color(0xFFFFDFC2),
+    onPrimary: dark ? const Color(0xFF0A1D36) : Colors.white,
+    primaryContainer: dark ? const Color(0xFF1C3A66) : const Color(0xFFDCE8FA),
     onPrimaryContainer: palette.text,
     secondaryContainer: palette.softAccent,
     onSecondaryContainer: palette.text,
@@ -591,14 +591,14 @@ class _MainNavigation extends StatelessWidget {
     final sections = [
       (
         '/quizipedia',
+        'assets/categories/cat-atlas/geography.webp',
         Icons.dashboard_outlined,
-        Icons.dashboard_rounded,
         ru ? 'Темы' : 'Topics',
       ),
       (
         '/atlases',
+        'assets/quizipedia/home-earth.webp',
         Icons.explore_outlined,
-        Icons.explore_rounded,
         ru ? 'Атласы' : 'Atlases',
       ),
     ];
@@ -630,10 +630,21 @@ class _MainNavigation extends StatelessWidget {
                 selectedIndex: selected,
                 onDestinationSelected: select,
                 destinations: [
-                  for (final (_, icon, activeIcon, label) in sections)
+                  for (final (_, image, fallbackIcon, label) in sections)
                     NavigationRailDestination(
-                      icon: Icon(icon),
-                      selectedIcon: Icon(activeIcon),
+                      icon: QmMiniArt(
+                        image,
+                        size: 26,
+                        radius: 8,
+                        fallbackIcon: fallbackIcon,
+                      ),
+                      selectedIcon: QmMiniArt(
+                        image,
+                        size: 26,
+                        radius: 8,
+                        highlighted: true,
+                        fallbackIcon: fallbackIcon,
+                      ),
                       label: Text(label),
                     ),
                 ],
@@ -658,10 +669,21 @@ class _MainNavigation extends StatelessWidget {
           selectedIndex: selected,
           onDestinationSelected: select,
           destinations: [
-            for (final (_, icon, activeIcon, label) in sections)
+            for (final (_, image, fallbackIcon, label) in sections)
               NavigationDestination(
-                icon: Icon(icon),
-                selectedIcon: Icon(activeIcon),
+                icon: QmMiniArt(
+                  image,
+                  size: 26,
+                  radius: 8,
+                  fallbackIcon: fallbackIcon,
+                ),
+                selectedIcon: QmMiniArt(
+                  image,
+                  size: 26,
+                  radius: 8,
+                  highlighted: true,
+                  fallbackIcon: fallbackIcon,
+                ),
                 label: label,
               ),
           ],

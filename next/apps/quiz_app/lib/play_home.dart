@@ -664,18 +664,42 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   ),
                   const SizedBox(width: 10),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MediaQuery.sizeOf(context).width >= 520
+                          ? 12
+                          : 10,
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: isRead ? palette.softAccent : palette.action,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
-                      isRead ? Icons.menu_book_rounded : Icons.play_arrow_rounded,
-                      size: 20,
-                      color: isRead ? palette.accent : palette.onAction,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          isRead
+                              ? Icons.menu_book_rounded
+                              : Icons.play_arrow_rounded,
+                          size: 18,
+                          color: isRead ? palette.accent : palette.onAction,
+                        ),
+                        if (MediaQuery.sizeOf(context).width >= 520) ...[
+                          const SizedBox(width: 5),
+                          Text(
+                            isRead
+                                ? t('Читать', 'Read')
+                                : t('Играть', 'Play'),
+                            style: TextStyle(
+                              color: isRead
+                                  ? palette.accent
+                                  : palette.onAction,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
@@ -693,7 +717,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
             MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
-        final innerWidth = short ? width : max(200.0, width - 28);
+        final innerWidth = short ? width : max(200.0, width - 38);
         final cols = (innerWidth / ((short ? 185 : 152) * scale)).floor().clamp(
           1,
           4,
@@ -774,7 +798,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       path: '/quizipedia',
                       queryParameters: {
                         'topic': topic,
-                        if (!groups.containsKey(topic)) 'mode': 'theory',
+                        if (_theory || !groups.containsKey(topic))
+                          'mode': 'theory',
                       },
                     ).toString(),
                   ),
@@ -864,26 +889,34 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             path: '/atlas/map-preview',
           ),
           (
+            key: const Key('home-quick-theory'),
+            title: t('Библиотека теории', 'Study library'),
+            subtitle: t('Статьи и справочник', 'Articles & study guide'),
+            image: 'assets/categories/cat-atlas/literature.webp',
+            path: '/study',
+          ),
+          (
             key: const Key('home-all-atlases-quick'),
             title: t('Все атласы', 'All atlases'),
             subtitle: t('Анатомия, химия, мир', 'Anatomy, chemistry, world'),
             image: 'assets/quizipedia/home-anatomy.webp',
             path: '/atlases',
           ),
-          (
-            key: const Key('home-quick-flags'),
-            title: t('Страны по флагам', 'Countries by flag'),
-            subtitle: t('Угадай флаг страны', 'Flag practice'),
-            image: 'assets/quizipedia/preview-geography-countries-hero.webp',
-            path: '/play/flags',
-          ),
-          (
-            key: const Key('home-quick-songs'),
-            title: t('Угадай песню', 'Name the song'),
-            subtitle: t('Музыкальные фрагменты', 'Audio excerpts'),
-            image: 'assets/quizipedia/preview-music.webp',
-            path: '/play/songTitles',
-          ),
+          _theory
+              ? (
+                  key: const Key('home-quick-body'),
+                  title: t('Атлас человека', 'Human atlas'),
+                  subtitle: t('Органы и скелет', 'Organs & skeleton'),
+                  image: 'assets/quizipedia/preview-endocrine.webp',
+                  path: '/play/organs?read=1',
+                )
+              : (
+                  key: const Key('home-quick-flags'),
+                  title: t('Страны по флагам', 'Countries by flag'),
+                  subtitle: t('Угадай флаг страны', 'Flag practice'),
+                  image: 'assets/quizipedia/preview-geography-countries-hero.webp',
+                  path: '/play/flags',
+                ),
         ];
 
         return CustomScrollView(
@@ -902,6 +935,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           QmButton.tonal(
                             compact: true,
+                            imageAsset:
+                                'assets/categories/cat-atlas/preparation.webp',
                             icon: Icons.arrow_back_rounded,
                             label: t('Все темы', 'All topics'),
                             onPressed: () => context.canPop()
@@ -918,6 +953,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         theorySelected: theory,
                         theoryLabel: t('Теория', 'Theory'),
                         practiceLabel: t('Практика', 'Practice'),
+                        theoryImage:
+                            'assets/categories/cat-atlas/literature.webp',
+                        practiceImage: 'assets/quizipedia/home-quizzes.webp',
                         onChanged: (isTheory) => context.replace(
                           Uri(
                             path: '/quizipedia',
@@ -941,9 +979,59 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       )
                     else ...[
-                      header,
+                      if (overview && width >= 520)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(child: header),
+                            const SizedBox(width: 12),
+                            SizedBox(
+                              width: min(320, width * 0.48),
+                              child: QmModeSwitcher(
+                                key: const Key('home-mode-toggle'),
+                                theorySelected: _theory,
+                                theoryLabel: t('Теория', 'Theory'),
+                                practiceLabel: t('Практика', 'Practice'),
+                                theoryImage:
+                                    'assets/categories/cat-atlas/literature.webp',
+                                practiceImage:
+                                    'assets/quizipedia/home-quizzes.webp',
+                                onChanged: (isTheory) => context.replace(
+                                  Uri(
+                                    path: '/quizipedia',
+                                    queryParameters: {
+                                      if (isTheory) 'mode': 'theory',
+                                    },
+                                  ).toString(),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      else
+                        header,
                       const SizedBox(height: 10),
                       searchBox,
+                      if (overview && width < 520) ...[
+                        const SizedBox(height: 10),
+                        QmModeSwitcher(
+                          key: const Key('home-mode-toggle'),
+                          theorySelected: _theory,
+                          theoryLabel: t('Теория', 'Theory'),
+                          practiceLabel: t('Практика', 'Practice'),
+                          theoryImage:
+                              'assets/categories/cat-atlas/literature.webp',
+                          practiceImage: 'assets/quizipedia/home-quizzes.webp',
+                          onChanged: (isTheory) => context.replace(
+                            Uri(
+                              path: '/quizipedia',
+                              queryParameters: {
+                                if (isTheory) 'mode': 'theory',
+                              },
+                            ).toString(),
+                          ),
+                        ),
+                      ],
                     ],
                     if (current != null && sections.length > 1)
                       Padding(
@@ -1403,122 +1491,153 @@ class _TopicCover extends StatelessWidget {
       color: palette.muted,
       fontWeight: FontWeight.w600,
     );
+    final stacked = !compact && quizCount > 1;
+    final cardBody = Material(
+      color: palette.tile,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: palette.tileBorder),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: compact
+            ? Row(
+                children: [
+                  SizedBox(width: 76, height: 92, child: art),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 8,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: titleStyle,
+                          ),
+                          Text(topics, style: meta),
+                          Text(questions, style: meta),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AspectRatio(
+                    aspectRatio: 1.62,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        art,
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Color(0xD90B1324),
+                              ],
+                              stops: [.38, 1],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          top: 8,
+                          right: 8,
+                          child: QmBadge(
+                            icon: Icons.layers_rounded,
+                            text: topics,
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(
+                              15,
+                              8,
+                              12,
+                              12,
+                            ),
+                            child: Text(
+                              title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: titleStyle.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(13, 10, 12, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (examples.isNotEmpty) ...[
+                          Text(
+                            examples,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: palette.muted,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                        ],
+                        QmBadge(
+                          icon: Icons.quiz_outlined,
+                          text: questions,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+
+    Widget buildStackEdge(double offset) => Positioned.fill(
+      left: offset,
+      top: offset,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: palette.core,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: palette.tileBorder),
+        ),
+      ),
+    );
+
     return Semantics(
       button: true,
       label: '$title, $topics, $questions',
       onTap: onTap,
       child: ExcludeSemantics(
-        child: Material(
-          color: palette.tile,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: palette.tileBorder),
-          ),
-          child: InkWell(
-            onTap: onTap,
-            child: compact
-                ? Row(
-                    children: [
-                      SizedBox(width: 76, height: 92, child: art),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
-                            vertical: 8,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: titleStyle,
-                              ),
-                              Text(topics, style: meta),
-                              Text(questions, style: meta),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AspectRatio(
-                        aspectRatio: 1.62,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            art,
-                            const DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Colors.transparent,
-                                    Color(0xD91A1715),
-                                  ],
-                                  stops: [.38, 1],
-                                ),
-                              ),
-                            ),
-                            Align(
-                              alignment: Alignment.bottomLeft,
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  15,
-                                  8,
-                                  12,
-                                  12,
-                                ),
-                                child: Text(
-                                  title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: titleStyle.copyWith(
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(13, 10, 12, 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (examples.isNotEmpty) ...[
-                              Text(
-                                examples,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: palette.muted,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                            ],
-                            Wrap(
-                              spacing: 6,
-                              runSpacing: 4,
-                              children: [
-                                QmBadge(text: topics),
-                                QmBadge(text: questions),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+        child: stacked
+            ? Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  buildStackEdge(6),
+                  buildStackEdge(3),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6, bottom: 6),
+                    child: cardBody,
                   ),
-          ),
-        ),
+                ],
+              )
+            : cardBody,
       ),
     );
   }

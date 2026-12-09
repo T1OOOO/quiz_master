@@ -520,9 +520,9 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     return LayoutBuilder(
       builder: (context, box) {
         final palette = QmPalette.of(context);
-        final innerWidth = math.max(200.0, box.maxWidth - 28);
         final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
         final wide = box.maxWidth >= 720 * scale;
+        final innerWidth = math.max(200.0, box.maxWidth - (wide ? 38 : 30));
         final paired = innerWidth >= 280 * scale;
         const gap = 10.0;
         final atlasColumns = wide
@@ -693,6 +693,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                           '/picture-quizzes',
                           const PictureQuizPage(),
                         ),
+                        imageAsset: 'assets/quizipedia/preview-music.webp',
                         icon: Icons.photo_library_outlined,
                         label: _t(
                           context,
@@ -705,6 +706,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                         compact: true,
                         onPressed: () =>
                             destination('/topics', const TopicCollections()),
+                        imageAsset: 'assets/categories/cat-atlas/art.webp',
                         icon: Icons.collections_bookmark_outlined,
                         label: _t(context, 'Collections', 'Подборки'),
                       ),
@@ -779,6 +781,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                         key: const Key('home-all-atlases'),
                         compact: true,
                         onPressed: _openAtlasDirectory,
+                        imageAsset: 'assets/quizipedia/home-earth.webp',
                         icon: Icons.apps_rounded,
                         label: _t(
                           context,
@@ -790,6 +793,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                         key: const Key('home-science'),
                         compact: true,
                         onPressed: _openScience,
+                        imageAsset: 'assets/categories/cat-atlas/science.webp',
                         icon: Icons.science_outlined,
                         label: _t(context, 'Science', 'Наука'),
                       ),
