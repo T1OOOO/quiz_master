@@ -471,9 +471,34 @@ Future<List<PictureEntry>> _entries(
     };
     final landmarkRows = (catalog['landmarks'] as List).cast<Map>();
     final known = landmarkRows.map((row) => row['id']).toSet();
-    final media = (await read('atlas_media') as List).where(
-      (row) => row['scope'] == 'landmarks' && !known.contains(row['id']),
-    );
+    final mediaByLandmark = <String, Map>{};
+    for (final row in await read('atlas_media') as List) {
+      if (row['scope'] != 'landmarks') continue;
+      final base = value(row, 'id').split(':').first;
+      if (!known.contains(base)) mediaByLandmark.putIfAbsent(base, () => row);
+    }
+    const extraNames = <String, (String, String, String)>{
+      'abu-simbel': (
+        'Храмы Абу-Симбела',
+        'Temples of Abu Simbel',
+        'Скальные храмы Абу-Симбела перенесли выше уровня воды при строительстве Асуанской плотины.',
+      ),
+      'acropolis': (
+        'Афинский Акрополь',
+        'Acropolis of Athens',
+        'Акрополь возвышается над Афинами и включает Парфенон, посвящённый богине Афине.',
+      ),
+      'ahu-tongariki': (
+        'Аху-Тонгарики',
+        'Ahu Tongariki',
+        'Аху-Тонгарики — крупнейшая церемониальная платформа острова Пасхи с пятнадцатью моаи.',
+      ),
+      'angkor-wat': (
+        'Ангкор-Ват',
+        'Angkor Wat',
+        'Ангкор-Ват начинался как индуистский храм Вишну и позднее стал буддийским святилищем.',
+      ),
+    };
     return [
       for (final row in landmarkRows)
         if (credits[row['credit_id']] is Map)
@@ -485,13 +510,13 @@ Future<List<PictureEntry>> _entries(
             credit:
                 '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
           ),
-      for (final row in media)
-        if (row['source_url'] case final String source)
+      for (final entry in extraNames.entries)
+        if (mediaByLandmark[entry.key] case final Map row)
           PictureEntry(
-            name: value(row, 'id'),
+            name: ru ? entry.value.$1 : entry.value.$2,
             asset: value(row, 'asset'),
-            fact: value(row, 'attribution'),
-            source: source,
+            fact: entry.value.$3,
+            source: value(row, 'source_url'),
             credit: '${value(row, 'attribution')} · ${value(row, 'license')}',
           ),
     ];
