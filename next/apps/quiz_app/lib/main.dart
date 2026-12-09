@@ -370,7 +370,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               final entry = _libraryTopics(context)
                   .where((topic) => topic.id == id)
                   .firstOrNull;
-              return entry?.open(context) ?? const DiscoveryPage();
+              return entry?.open(context) ?? const DiscoveryPage(folder: '', query: '');
             },
           ),
           GoRoute(
