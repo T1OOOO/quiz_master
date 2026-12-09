@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,12 +60,30 @@ void main() {
         child: const QuizApp(),
       ),
     );
+    for (final file in ['sports_athletes', 'sports_teams']) {
+      rootBundle.evict('assets/quizipedia/$file.json');
+    }
+    await tester.pumpAndSettle();
     final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
     router.go(
       Uri(path: '/quizipedia', queryParameters: {'topic': 'Спорт'}).toString(),
     );
     await tester.pumpAndSettle();
     final football = find.widgetWithText(FilterChip, 'Футбол');
+    for (var i = 0; football.evaluate().isEmpty && i < 20; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      football,
+      findsOneWidget,
+      reason: tester
+          .widgetList<Text>(find.byType(Text))
+          .map((w) => w.data)
+          .join(' | '),
+    );
     await tester.ensureVisible(football);
     await tester.tap(football);
     await tester.pumpAndSettle();
@@ -80,7 +99,7 @@ void main() {
     );
     expect(find.text('Хоккей · Спортсмены'), findsNothing);
     await tester.tap(tile);
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(router.state.uri.queryParameters['group'], 'Футбол');
     expect(tester.takeException(), isNull);
   });
