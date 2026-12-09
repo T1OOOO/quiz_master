@@ -476,12 +476,14 @@ class QuizipediaPage extends StatefulWidget {
     this.onExit,
     this.onOpenMap,
     this.simpleHome = false,
+    this.atlasesOnly = false,
     this.homeContent,
     this.onOpenSettings,
     this.onToggleTheme,
     this.isDark,
   });
   final bool simpleHome;
+  final bool atlasesOnly;
   final Widget? homeContent;
   final VoidCallback? onExit;
   final VoidCallback? onOpenMap;
@@ -501,6 +503,394 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       _catalogAsset,
     );
     return QuizipediaCatalog.fromJson(_record(jsonDecode(source), 'catalog'));
+  }
+
+  Widget _interactiveAtlasesHome(BuildContext context, VoidCallback openMap) {
+    void open(Widget page) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => page));
+
+    void openModule(_Module module) => open(
+      _CatalogModulePage(
+        load: _load,
+        builder: (catalog) => module == _Module.map
+            ? CountryAtlasPage(
+                catalog: catalog,
+                challenge: _challenge,
+                locationTrainingBuilder: (_, facts) =>
+                    quizipediaLocationTraining(catalog, countryFacts: facts),
+              )
+            : module == _Module.sky
+            ? ConstellationAtlasPage(
+                catalog: catalog,
+                challenge: _challenge,
+                trainingBuilder: (_) => _QuizGame(
+                  catalog: catalog,
+                  module: _Module.sky,
+                  challenge: true,
+                  bundle: widget.bundle ?? rootBundle,
+                ),
+              )
+            : _QuizGame(
+                catalog: catalog,
+                module: module,
+                challenge: _challenge,
+                bundle: widget.bundle ?? rootBundle,
+              ),
+      ),
+    );
+
+    void openHistoryMap() {
+      final router = GoRouter.maybeOf(context);
+      if (router != null) {
+        router.push('/atlas/history-map');
+      } else {
+        open(
+          KnowledgeAtlasPage(
+            section: 'history',
+            bundle: widget.bundle,
+            historyEventMapBuilder: (
+              context, {
+              required countryIds,
+              required selectedCountryId,
+              required onCountrySelected,
+            }) => _LazyHistoryEventMap(
+              load: _load,
+              countryIds: countryIds,
+              selectedCountryId: selectedCountryId,
+              onCountrySelected: onCountrySelected,
+            ),
+          ),
+        );
+      }
+    }
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        final palette = QmPalette.of(context);
+        final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
+        final wide = box.maxWidth >= 720 * scale;
+        final innerWidth = math.max(200.0, box.maxWidth - (wide ? 38 : 30));
+        final paired = innerWidth >= 280 * scale;
+        const gap = 10.0;
+        final cols = wide ? 4 : (paired ? 2 : 1);
+        final tileWidth = (innerWidth - gap * (cols - 1) - 1) / cols;
+        final tall = MediaQuery.sizeOf(context).height >= 700;
+        final tileHeight = math.max(wide && tall ? 132.0 : 90.0, 74 * scale);
+
+        Widget atlasTile({
+          Key? key,
+          required String title,
+          required String subtitle,
+          required String image,
+          required VoidCallback onTap,
+        }) {
+          final assetPath =
+              image.startsWith('assets/') ? image : 'assets/quizipedia/$image';
+          return SizedBox(
+            key: key,
+            width: tileWidth,
+            child: Semantics(
+              button: true,
+              label: '$title, $subtitle',
+              onTap: onTap,
+              excludeSemantics: true,
+              child: Material(
+                color: const Color(0xff122033),
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: palette.tileBorder),
+                ),
+                child: InkWell(
+                  onTap: onTap,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: Ink.image(
+                          image: AssetImage(assetPath),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const Positioned.fill(
+                        child: IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Colors.transparent, Color(0xE0091322)],
+                                stops: [.15, 1],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: tileHeight + 20),
+                        child: Padding(
+                          padding: EdgeInsets.all(wide ? 14 : 11),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: wide ? 17 : 15,
+                                  height: 1.15,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                subtitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.82),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            QmSectionFrame(
+              title: _t(
+                context,
+                'Geography & History',
+                'География и история',
+              ),
+              icon: Icons.public_rounded,
+              headerColor: palette.headerMint,
+              compact: !wide,
+              trailing: const QmBadge(text: '4'),
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  atlasTile(
+                    key: const Key('world-atlas-preview'),
+                    title: _t(context, 'World map', 'Карта мира'),
+                    subtitle: _t(
+                      context,
+                      'Countries, capitals & flags',
+                      'Страны, столицы и флаги',
+                    ),
+                    image: 'home-earth.webp',
+                    onTap: openMap,
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-history-map'),
+                    title: _t(context, 'Historical map', 'Историческая карта'),
+                    subtitle: _t(
+                      context,
+                      'Empires & borders',
+                      'События на карте мира',
+                    ),
+                    image: 'preview-history.webp',
+                    onTap: openHistoryMap,
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-history-timeline'),
+                    title: _t(context, 'World timeline', 'Лента истории'),
+                    subtitle: _t(
+                      context,
+                      'Eras & milestones',
+                      'Эпохи и ключевые даты',
+                    ),
+                    image: 'assets/categories/cat-atlas/history.webp',
+                    onTap: () => open(
+                      KnowledgeAtlasPage(
+                        section: 'history',
+                        bundle: widget.bundle,
+                        historyEventMapBuilder: (
+                          context, {
+                          required countryIds,
+                          required selectedCountryId,
+                          required onCountrySelected,
+                        }) => _LazyHistoryEventMap(
+                          load: _load,
+                          countryIds: countryIds,
+                          selectedCountryId: selectedCountryId,
+                          onCountrySelected: onCountrySelected,
+                        ),
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-landmarks'),
+                    title: _t(context, 'Landmarks', 'Достопримечательности'),
+                    subtitle: _t(
+                      context,
+                      'Monuments & wonders',
+                      'Памятники и архитектура',
+                    ),
+                    image: 'preview-eiffel.webp',
+                    onTap: () => openModule(_Module.landmarks),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            QmSectionFrame(
+              title: _t(
+                context,
+                'Science, Body & Space',
+                'Наука, человек и космос',
+              ),
+              icon: Icons.science_rounded,
+              headerColor: palette.headerAmber,
+              compact: !wide,
+              trailing: const QmBadge(text: '4'),
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  atlasTile(
+                    key: const Key('home-body-atlas'),
+                    title: _t(context, 'Human atlas', 'Атлас человека'),
+                    subtitle: _t(
+                      context,
+                      'Organs, skeleton & 3D',
+                      'Органы, скелет и 3D',
+                    ),
+                    image: 'home-anatomy.webp',
+                    onTap: _openAnatomy,
+                  ),
+                  atlasTile(
+                    key: const Key('home-periodic-table'),
+                    title: _t(context, 'Periodic table', 'Таблица Менделеева'),
+                    subtitle: _t(
+                      context,
+                      'All 118 elements',
+                      'Все 118 элементов',
+                    ),
+                    image: 'home-chemistry.webp',
+                    onTap: () => open(const PeriodicTablePage()),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-sky'),
+                    title: _t(context, 'Starry sky', 'Звёздное небо'),
+                    subtitle: _t(
+                      context,
+                      'Constellations & stars',
+                      'Созвездия и звёзды',
+                    ),
+                    image: 'assets/categories/cat-atlas/science.webp',
+                    onTap: () => openModule(_Module.sky),
+                  ),
+                  atlasTile(
+                    key: const Key('home-science'),
+                    title: _t(context, 'Science disciplines', 'Области науки'),
+                    subtitle: _t(
+                      context,
+                      'Physics, biology, ecology',
+                      'Физика, биология, химия',
+                    ),
+                    image: 'assets/categories/cat-atlas/biology.webp',
+                    onTap: _openScience,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            QmSectionFrame(
+              title: _t(
+                context,
+                'Culture & Reference',
+                'Культура и справочники',
+              ),
+              icon: Icons.auto_stories_rounded,
+              headerColor: palette.headerPeach,
+              compact: !wide,
+              trailing: const QmBadge(text: '4'),
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  atlasTile(
+                    key: const Key('atlas-music'),
+                    title: _t(context, 'Music atlas', 'Музыка и ноты'),
+                    subtitle: _t(
+                      context,
+                      'Notes, signs & instruments',
+                      'Ноты, знаки и инструменты',
+                    ),
+                    image: 'preview-music.webp',
+                    onTap: () => open(
+                      MusicLearningPage(
+                        bundle: widget.bundle,
+                        training: _challenge,
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-food'),
+                    title: _t(context, 'World cuisine', 'Блюда и кухни'),
+                    subtitle: _t(
+                      context,
+                      'Dishes & traditions',
+                      'Национальные блюда',
+                    ),
+                    image: 'preview-food.webp',
+                    onTap: () => open(FoodAtlasPage(bundle: widget.bundle)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-brands'),
+                    title: _t(context, 'Brands & companies', 'Бренды и компании'),
+                    subtitle: _t(
+                      context,
+                      'Logos & origins',
+                      'История марок и логотипы',
+                    ),
+                    image: 'assets/categories/cat-atlas/technology.webp',
+                    onTap: () => open(BrandAtlasPage(bundle: widget.bundle)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-beliefs'),
+                    title: _t(
+                      context,
+                      'Mythology & beliefs',
+                      'Мифология и религии',
+                    ),
+                    subtitle: _t(
+                      context,
+                      'Greek gods & traditions',
+                      'Боги, мифы и традиции',
+                    ),
+                    image: 'preview-mythology-greece-cover.webp',
+                    onTap: () => open(
+                      BeliefAtlasPage(
+                        bundle: widget.bundle,
+                        initialSection: 'greek',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _editorialHome(BuildContext context, VoidCallback openMap) {
@@ -1576,7 +1966,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 vertical: 12,
               ),
               children: [
-                if (widget.simpleHome)
+                if (widget.simpleHome && widget.atlasesOnly)
+                  _interactiveAtlasesHome(
+                    context,
+                    widget.onOpenMap ??
+                        () => _openHomeTopic(context, topics['geography']!),
+                  )
+                else if (widget.simpleHome)
                   _editorialHome(
                     context,
                     widget.onOpenMap ??

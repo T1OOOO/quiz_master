@@ -431,9 +431,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 final isDark = Theme.of(context).brightness == Brightness.dark;
                 return QuizipediaPage(
                   simpleHome: true,
-                  onExit: () => context.canPop()
-                      ? context.pop()
-                      : context.go('/quizipedia'),
+                  atlasesOnly: true,
                   onOpenMap: () => context.push('/atlas/map-preview'),
                   onOpenSettings: () => context.push('/session'),
                   isDark: isDark,

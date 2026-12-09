@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'ui_theme.dart';
+
 class LearningTopicPage extends StatelessWidget {
   const LearningTopicPage({
     super.key,
@@ -41,6 +43,7 @@ class LearningTopicTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final palette = QmPalette.of(context);
     return DefaultTabController(
       length: 2,
       initialIndex: startInPractice ? 1 : 0,
@@ -49,31 +52,92 @@ class LearningTopicTabs extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
+              constraints: const BoxConstraints(maxWidth: 460),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
-                  vertical: 4,
+                  vertical: 6,
                 ),
-                child: DecoratedBox(
+                child: Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(24),
+                    color: palette.rim,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: palette.rimBorder),
                   ),
-                  child: TabBar(
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
-                      borderRadius: BorderRadius.circular(24),
+                  padding: const EdgeInsets.all(3),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: palette.core,
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(color: palette.coreBorder),
                     ),
-                    dividerColor: Colors.transparent,
-                    labelColor: Theme.of(context).colorScheme.onPrimary,
-                    tabs: [
-                      Tab(text: ru ? 'Теория' : 'Theory'),
-                      Tab(text: ru ? 'Практика' : 'Practice'),
-                    ],
+                    padding: const EdgeInsets.all(3),
+                    child: TabBar(
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      indicator: BoxDecoration(
+                        color: palette.action,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      dividerColor: Colors.transparent,
+                      labelColor: palette.onAction,
+                      unselectedLabelColor: palette.muted,
+                      labelStyle: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                      ),
+                      unselectedLabelStyle: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
+                      tabs: [
+                        Tab(
+                          height: 40,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const QmMiniArt(
+                                'assets/categories/cat-atlas/literature.webp',
+                                size: 20,
+                                radius: 6,
+                                fallbackIcon: Icons.menu_book_rounded,
+                              ),
+                              const SizedBox(width: 7),
+                              Flexible(
+                                child: Text(
+                                  ru ? 'Теория' : 'Theory',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Tab(
+                          height: 40,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const QmMiniArt(
+                                'assets/quizipedia/home-quizzes.webp',
+                                size: 20,
+                                radius: 6,
+                                fallbackIcon: Icons.play_arrow_rounded,
+                              ),
+                              const SizedBox(width: 7),
+                              Flexible(
+                                child: Text(
+                                  ru ? 'Практика' : 'Practice',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

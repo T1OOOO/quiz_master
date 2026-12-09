@@ -10,6 +10,7 @@ import 'animal_atlas.dart';
 import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
 import 'playable_counts.dart';
+import 'ui_theme.dart';
 
 enum _PictureTopic {
   cats('Породы кошек', 'Cat breeds'),
@@ -1371,187 +1372,405 @@ class _PictureRoundState extends State<_PictureRound> {
             ),
             _ => _pictureMedia(answer, ru),
           };
-          return ListView(
+          Widget optionButton(String option) => OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              alignment: AlignmentDirectional.centerStart,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              minimumSize: const Size.fromHeight(44),
+              backgroundColor: answered && option == answer.name
+                  ? colors.primaryContainer
+                  : answered && option == _selected
+                  ? colors.errorContainer
+                  : colors.surfaceContainerLow,
+              foregroundColor: answered && option == answer.name
+                  ? colors.onPrimaryContainer
+                  : answered && option == _selected
+                  ? colors.onErrorContainer
+                  : colors.onSurface,
+              disabledForegroundColor: colors.onSurface,
+              side: BorderSide(
+                color: answered && option == answer.name
+                    ? colors.primary
+                    : answered && option == _selected
+                    ? colors.error
+                    : colors.outlineVariant,
+                width: answered ? 1.5 : 1,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            onPressed: answered ? null : () => _selectAnswer(answer, option),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    option,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (answered && option == answer.name)
+                  Icon(
+                    Icons.check_circle_rounded,
+                    size: 18,
+                    color: colors.primary,
+                    semanticLabel: ru ? 'Правильно' : 'Correct',
+                  )
+                else if (answered && option == _selected)
+                  Icon(
+                    Icons.cancel_rounded,
+                    size: 18,
+                    color: colors.error,
+                    semanticLabel: ru ? 'Ошибка' : 'Incorrect',
+                  ),
+              ],
+            ),
+          );
+
+          return LayoutBuilder(
             key: ValueKey(_index),
-            padding: const EdgeInsets.all(16),
-            children: [
-              Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 620),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      LinearProgressIndicator(
-                        value: (_index + 1) / round.length,
-                        minHeight: 4,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${_index + 1} / ${round.length}',
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      if (prompt != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            prompt,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ),
-                      if (widget.topic.isAudio ||
-                          widget.topic.isTest ||
-                          answer.prompt != null)
-                        media
-                      else
-                        SizedBox(
-                          height: MediaQuery.sizeOf(context).height * .35,
-                          child: media,
-                        ),
-                      const SizedBox(height: 12),
-                      for (final option in question.options)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              alignment: AlignmentDirectional.centerStart,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 12,
-                              ),
-                              minimumSize: const Size.fromHeight(48),
-                              backgroundColor: answered && option == answer.name
-                                  ? colors.primaryContainer
-                                  : answered && option == _selected
-                                  ? colors.errorContainer
-                                  : colors.surfaceContainerLow,
-                              foregroundColor: answered && option == answer.name
-                                  ? colors.onPrimaryContainer
-                                  : answered && option == _selected
-                                  ? colors.onErrorContainer
-                                  : colors.onSurface,
-                              disabledForegroundColor: colors.onSurface,
-                              side: BorderSide(
-                                color: answered && option == answer.name
-                                    ? colors.primary
-                                    : answered && option == _selected
-                                    ? colors.error
-                                    : colors.outlineVariant,
-                                width: answered ? 1.5 : 1,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+            builder: (context, box) {
+              final twoCols = box.maxWidth >= 340 && question.options.length > 1;
+              final maxMediaH =
+                  (box.maxHeight * (answered ? 0.22 : 0.32)).clamp(100.0, 210.0);
+              final palette = QmPalette.of(context);
+              final hasBottomDetails =
+                  answer.fact.isNotEmpty ||
+                  (answer.lyrics?.isNotEmpty ?? false) ||
+                  answer.credit.isNotEmpty ||
+                  answer.factSource.isNotEmpty ||
+                  answer.source.isNotEmpty ||
+                  answer.licenseUrl.isNotEmpty;
+
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 660),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: LinearProgressIndicator(
+                                value: (_index + 1) / round.length,
+                                minHeight: 5,
+                                borderRadius: BorderRadius.circular(4),
                               ),
                             ),
-                            onPressed: answered
-                                ? null
-                                : () => _selectAnswer(answer, option),
-                            child: Row(
+                            const SizedBox(width: 10),
+                            Text(
+                              '${_index + 1} / ${round.length}',
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Expanded(child: Text(option)),
-                                if (answered && option == answer.name)
-                                  Icon(
-                                    Icons.check_circle_rounded,
-                                    color: colors.primary,
-                                    semanticLabel: ru ? 'Правильно' : 'Correct',
-                                  )
-                                else if (answered && option == _selected)
-                                  Icon(
-                                    Icons.cancel_rounded,
-                                    color: colors.error,
-                                    semanticLabel: ru ? 'Ошибка' : 'Incorrect',
+                                if (prompt != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 6),
+                                    child: Text(
+                                      prompt,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
                                   ),
+                                if (widget.topic.isAudio ||
+                                    widget.topic.isTest ||
+                                    answer.prompt != null)
+                                  media
+                                else
+                                  SizedBox(
+                                    height: maxMediaH,
+                                    child: media,
+                                  ),
+                                const SizedBox(height: 10),
+                                if (twoCols)
+                                  for (var i = 0;
+                                      i < question.options.length;
+                                      i += 2)
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 8),
+                                      child: IntrinsicHeight(
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            Expanded(
+                                              child: optionButton(
+                                                question.options[i],
+                                              ),
+                                            ),
+                                            if (i + 1 <
+                                                question.options.length) ...[
+                                              const SizedBox(width: 8),
+                                              Expanded(
+                                                child: optionButton(
+                                                  question.options[i + 1],
+                                                ),
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                else
+                                  for (final option in question.options)
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 6),
+                                      child: optionButton(option),
+                                    ),
+                                if (!answered &&
+                                    (widget.topic.isAudio ||
+                                        answer.imageUrl != null))
+                                  Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: TextButton(
+                                      onPressed: () =>
+                                          setState(() => _selected = ''),
+                                      child: Text(
+                                        ru ? 'Не знаю' : 'Reveal answer',
+                                      ),
+                                    ),
+                                  ),
+                                if (answered &&
+                                    reveal == null &&
+                                    _hasVisual(answer)) ...[
+                                  const SizedBox(height: 8),
+                                  SizedBox(
+                                    height: 110,
+                                    child: Center(
+                                      child: _entryVisual(answer, ru)!,
+                                    ),
+                                  ),
+                                ],
+                                if (answered && reveal != null) ...[
+                                  if (correct) Text(answer.name),
+                                  const SizedBox(height: 6),
+                                  KeyedSubtree(
+                                    key: _revealKey,
+                                    child: reveal(context),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
                         ),
-                      if (!answered &&
-                          (widget.topic.isAudio || answer.imageUrl != null))
-                        TextButton(
-                          onPressed: () => setState(() => _selected = ''),
-                          child: Text(ru ? 'Не знаю' : 'Reveal answer'),
-                        ),
-                      if (answered) ...[
-                        if (reveal == null && _hasVisual(answer)) ...[
-                          const SizedBox(height: 12),
-                          SizedBox(
-                            height: 180,
-                            child: Center(child: _entryVisual(answer, ru)!),
-                          ),
-                        ],
-                        Text(
-                          correct
-                              ? (ru ? 'Верно!' : 'Correct!')
-                              : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        if (reveal != null) ...[
-                          if (correct) Text(answer.name),
+                        if (answered) ...[
                           const SizedBox(height: 8),
-                          KeyedSubtree(key: _revealKey, child: reveal(context)),
+                          QmPanel(
+                            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                            radius: 16,
+                            borderColor: correct
+                                ? const Color(0xFF22C55E)
+                                : const Color(0xFFEF4444),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      correct
+                                          ? Icons.check_circle_rounded
+                                          : Icons.cancel_rounded,
+                                      color: correct
+                                          ? const Color(0xFF22C55E)
+                                          : const Color(0xFFEF4444),
+                                      size: 20,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        correct
+                                            ? (ru ? 'Верно!' : 'Correct!')
+                                            : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall
+                                            ?.copyWith(
+                                              color: palette.text,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    FilledButton(
+                                      style: FilledButton.styleFrom(
+                                        minimumSize: const Size(88, 40),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 8,
+                                        ),
+                                      ),
+                                      onPressed: () => setState(() {
+                                        _index++;
+                                        _selected = null;
+                                      }),
+                                      child: Text(ru ? 'Далее' : 'Next'),
+                                    ),
+                                  ],
+                                ),
+                                if (hasBottomDetails) ...[
+                                  const SizedBox(height: 6),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxHeight: 88,
+                                    ),
+                                    child: SingleChildScrollView(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          if (answer.fact.isNotEmpty)
+                                            Text(
+                                              answer.fact,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    color: palette.text,
+                                                  ),
+                                            ),
+                                          if (answer.lyrics
+                                              case final String lyrics
+                                              when lyrics.isNotEmpty) ...[
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              ru
+                                                  ? 'Текст фрагмента'
+                                                  : 'Excerpt lyrics',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelSmall
+                                                  ?.copyWith(
+                                                    color: palette.muted,
+                                                  ),
+                                            ),
+                                            Text(
+                                              lyrics,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
+                                            ),
+                                          ],
+                                          if (answer.credit.isNotEmpty)
+                                            Text(
+                                              answer.credit,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelSmall
+                                                  ?.copyWith(
+                                                    color: palette.muted,
+                                                  ),
+                                            ),
+                                          Wrap(
+                                            spacing: 4,
+                                            children: [
+                                              if (Uri.tryParse(
+                                                    answer.factSource,
+                                                  )
+                                                  case final Uri uri
+                                                  when uri.scheme == 'https')
+                                                TextButton(
+                                                  style: TextButton.styleFrom(
+                                                    visualDensity:
+                                                        VisualDensity.compact,
+                                                    tapTargetSize:
+                                                        MaterialTapTargetSize
+                                                            .shrinkWrap,
+                                                  ),
+                                                  onPressed: () => launchUrl(
+                                                    uri,
+                                                    mode: LaunchMode
+                                                        .externalApplication,
+                                                  ),
+                                                  child: Text(
+                                                    ru
+                                                        ? 'Источник факта'
+                                                        : 'Fact reference',
+                                                  ),
+                                                ),
+                                              if (Uri.tryParse(answer.source)
+                                                  case final Uri uri
+                                                  when uri.scheme == 'https')
+                                                TextButton(
+                                                  style: TextButton.styleFrom(
+                                                    visualDensity:
+                                                        VisualDensity.compact,
+                                                    tapTargetSize:
+                                                        MaterialTapTargetSize
+                                                            .shrinkWrap,
+                                                  ),
+                                                  onPressed: () => launchUrl(
+                                                    uri,
+                                                    mode: LaunchMode
+                                                        .externalApplication,
+                                                  ),
+                                                  child: Text(
+                                                    widget.topic.isTest
+                                                        ? (ru
+                                                              ? 'Источник'
+                                                              : 'Source')
+                                                        : (ru
+                                                              ? 'Источник и лицензия'
+                                                              : 'Source and licence'),
+                                                  ),
+                                                ),
+                                              if (Uri.tryParse(
+                                                    answer.licenseUrl,
+                                                  )
+                                                  case final Uri uri
+                                                  when uri.scheme == 'https')
+                                                TextButton(
+                                                  style: TextButton.styleFrom(
+                                                    visualDensity:
+                                                        VisualDensity.compact,
+                                                    tapTargetSize:
+                                                        MaterialTapTargetSize
+                                                            .shrinkWrap,
+                                                  ),
+                                                  onPressed: () => launchUrl(
+                                                    uri,
+                                                    mode: LaunchMode
+                                                        .externalApplication,
+                                                  ),
+                                                  child: Text(
+                                                    ru
+                                                        ? 'Условия лицензии'
+                                                        : 'Licence terms',
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ],
-                        if (answer.fact.isNotEmpty) Text(answer.fact),
-                        if (answer.lyrics case final String lyrics
-                            when lyrics.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            ru ? 'Текст фрагмента' : 'Excerpt lyrics',
-                            style: Theme.of(context).textTheme.labelLarge,
-                          ),
-                          Text(lyrics),
-                        ],
-                        if (answer.credit.isNotEmpty) Text(answer.credit),
-                        if (Uri.tryParse(answer.factSource) case final Uri uri
-                            when uri.scheme == 'https')
-                          TextButton(
-                            onPressed: () => launchUrl(
-                              uri,
-                              mode: LaunchMode.externalApplication,
-                            ),
-                            child: Text(
-                              ru ? 'Источник факта' : 'Fact reference',
-                            ),
-                          ),
-                        if (Uri.tryParse(answer.source) case final Uri uri
-                            when uri.scheme == 'https')
-                          TextButton(
-                            onPressed: () => launchUrl(
-                              uri,
-                              mode: LaunchMode.externalApplication,
-                            ),
-                            child: Text(
-                              widget.topic.isTest
-                                  ? (ru ? 'Источник' : 'Source')
-                                  : (ru
-                                        ? 'Источник и лицензия'
-                                        : 'Source and licence'),
-                            ),
-                          ),
-                        if (Uri.tryParse(answer.licenseUrl) case final Uri uri
-                            when uri.scheme == 'https')
-                          TextButton(
-                            onPressed: () => launchUrl(
-                              uri,
-                              mode: LaunchMode.externalApplication,
-                            ),
-                            child: Text(
-                              ru ? 'Условия лицензии' : 'Licence terms',
-                            ),
-                          ),
-                        FilledButton(
-                          onPressed: () => setState(() {
-                            _index++;
-                            _selected = null;
-                          }),
-                          child: Text(ru ? 'Далее' : 'Next'),
-                        ),
                       ],
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              );
+            },
           );
         },
       ),

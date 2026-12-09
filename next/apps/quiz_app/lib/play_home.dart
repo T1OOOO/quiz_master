@@ -286,7 +286,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             questionCount: pack.questions,
           ),
       for (final module in modules.value ?? const <StudyModule>[])
-        if (module.questions.isNotEmpty)
+        if (module.questions.length >= 20)
           (
             title: module.title,
             topic: _studyLibraryFolder(module.category).split('/').first,
@@ -301,7 +301,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     }
     final readOnly = <String, int>{};
     for (final module in modules.value ?? const <StudyModule>[]) {
-      if (module.questions.isNotEmpty) continue;
+      if (module.questions.length >= 20) continue;
       final topic = _studyLibraryFolder(module.category).split('/').first;
       readOnly.update(topic, (n) => n + 1, ifAbsent: () => 1);
     }
@@ -383,7 +383,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   _studyLibraryFolder(module.category).split('/').first,
               path: '/study/${Uri.encodeComponent(module.id)}',
               keywords: '${module.category} ${module.description}',
-              questionCount: module.questions.length,
+              questionCount: module.questions.length >= 20
+                  ? module.questions.length
+                  : 0,
             ),
           ),
       ...(packs.value ?? const <CatalogPack>[])
@@ -798,8 +800,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       path: '/quizipedia',
                       queryParameters: {
                         'topic': topic,
-                        if (_theory || !groups.containsKey(topic))
-                          'mode': 'theory',
+                        if (!groups.containsKey(topic)) 'mode': 'theory',
                       },
                     ).toString(),
                   ),
@@ -902,21 +903,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             image: 'assets/quizipedia/home-anatomy.webp',
             path: '/atlases',
           ),
-          _theory
-              ? (
-                  key: const Key('home-quick-body'),
-                  title: t('Атлас человека', 'Human atlas'),
-                  subtitle: t('Органы и скелет', 'Organs & skeleton'),
-                  image: 'assets/quizipedia/preview-endocrine.webp',
-                  path: '/play/organs?read=1',
-                )
-              : (
-                  key: const Key('home-quick-flags'),
-                  title: t('Страны по флагам', 'Countries by flag'),
-                  subtitle: t('Угадай флаг страны', 'Flag practice'),
-                  image: 'assets/quizipedia/preview-geography-countries-hero.webp',
-                  path: '/play/flags',
-                ),
+          (
+            key: const Key('home-quick-flags'),
+            title: t('Страны по флагам', 'Countries by flag'),
+            subtitle: t('Угадай флаг страны', 'Flag practice'),
+            image: 'assets/quizipedia/preview-geography-countries-hero.webp',
+            path: '/play/flags',
+          ),
         ];
 
         return CustomScrollView(
@@ -979,59 +972,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       )
                     else ...[
-                      if (overview && width >= 520)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(child: header),
-                            const SizedBox(width: 12),
-                            SizedBox(
-                              width: min(320, width * 0.48),
-                              child: QmModeSwitcher(
-                                key: const Key('home-mode-toggle'),
-                                theorySelected: _theory,
-                                theoryLabel: t('Теория', 'Theory'),
-                                practiceLabel: t('Практика', 'Practice'),
-                                theoryImage:
-                                    'assets/categories/cat-atlas/literature.webp',
-                                practiceImage:
-                                    'assets/quizipedia/home-quizzes.webp',
-                                onChanged: (isTheory) => context.replace(
-                                  Uri(
-                                    path: '/quizipedia',
-                                    queryParameters: {
-                                      if (isTheory) 'mode': 'theory',
-                                    },
-                                  ).toString(),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        header,
+                      header,
                       const SizedBox(height: 10),
                       searchBox,
-                      if (overview && width < 520) ...[
-                        const SizedBox(height: 10),
-                        QmModeSwitcher(
-                          key: const Key('home-mode-toggle'),
-                          theorySelected: _theory,
-                          theoryLabel: t('Теория', 'Theory'),
-                          practiceLabel: t('Практика', 'Practice'),
-                          theoryImage:
-                              'assets/categories/cat-atlas/literature.webp',
-                          practiceImage: 'assets/quizipedia/home-quizzes.webp',
-                          onChanged: (isTheory) => context.replace(
-                            Uri(
-                              path: '/quizipedia',
-                              queryParameters: {
-                                if (isTheory) 'mode': 'theory',
-                              },
-                            ).toString(),
-                          ),
-                        ),
-                      ],
                     ],
                     if (current != null && sections.length > 1)
                       Padding(
