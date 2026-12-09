@@ -40,6 +40,7 @@ canvas:active { cursor: grabbing; }
   align-items: center;
   gap: 6px;
   pointer-events: none;
+  flex-wrap: wrap;
 }
 .tools > *, .tools select { pointer-events: auto; min-width: 0; }
 .tools select { max-width: 100%; }
@@ -99,6 +100,7 @@ dialog::backdrop { background: #182e2b42; }
   padding: .36rem;
   border: 1px solid #d5ddd1;
   border-radius: 8px;
+  min-height: 42px;
 }
 .layer-list label:has(:checked) { background: #e2eee1; border-color: #a5bfaf; }
 input { accent-color: #285146; }
@@ -113,10 +115,20 @@ input { accent-color: #285146; }
   .tools button, .tools select { font-size: 13px; padding: .4rem; }
   .structure-select { flex: 1; max-width: 100%; }
   .structure-select select { width: 100%; }
+  .tools { max-width: calc(100% - 10px); }
+  .tools > * { flex: 0 1 auto; }
+  .tools .structure-select { flex-basis: 100%; }
+  .tools .structure-select select { min-height: 38px; }
   .camera { right: 6px; bottom: 18px; }
   .camera button { height: 31px; width: 33px; }
   .selection { left: 6px; bottom: 18px; max-width: calc(100% - 48px); font-size: 13px; }
   .credits { left: 6px; bottom: 2px; font-size: 10px; }
+}
+@media (max-width: 430px) {
+  dialog { padding: .55rem; }
+  .layer-list { grid-template-columns: 1fr; gap: .3rem; }
+  .layer-list label { min-height: 44px; padding: .5rem .45rem; }
+  .opacity { min-height: 42px; }
 }
 body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .atlas { height: auto; min-height: 0; }

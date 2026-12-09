@@ -61,17 +61,20 @@ class _AnatomyModelViewState extends State<AnatomyModelView> {
     tagName: 'iframe',
     onElementCreated: (element) {
       final frame = element as web.HTMLIFrameElement;
+      final viewerUrl = Uri.base.resolve('assets/anatomy/index.html');
       _frame = frame
         ..title = widget.language == 'ru'
             ? 'Атлас человека в 3D'
             : '3D human atlas'
-        ..src = Uri(
-          path: 'assets/anatomy/index.html',
-          queryParameters: {
-            'lang': widget.language,
-            if (widget.practice != null) 'practice': widget.practice!.name,
-          },
-        ).toString()
+        // Resolve against the app's <base href>, so hosted sub-paths work too.
+        ..src = viewerUrl
+            .replace(
+              queryParameters: {
+                'lang': widget.language,
+                if (widget.practice != null) 'practice': widget.practice!.name,
+              },
+            )
+            .toString()
         ..style.border = '0'
         ..style.width = '100%'
         ..style.height = '100%';

@@ -97,6 +97,7 @@ class PictureEntry {
     this.flag,
     this.audio,
     this.prompt,
+    this.questionId,
     this.choices,
     this.illustration,
     this.reveal,
@@ -122,6 +123,8 @@ class PictureEntry {
   /// A visual accompaniment for an audio entry. It is deliberately separate
   /// from [audio], so a recording can keep its own asset path.
   final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
+  final String? questionId;
+  String get questionKey => questionId ?? prompt ?? name;
   final List<String>? choices;
   final WidgetBuilder? reveal;
 }
@@ -136,9 +139,9 @@ List<PictureQuestion> buildPictureRound(
   int maxQuestions = 8,
 }) {
   final shuffled = entries.toList()..shuffle(random);
-  final distinct = {
-    for (final entry in shuffled) entry.prompt ?? entry.name: entry,
-  }.values.toList();
+  final distinct = {for (final entry in shuffled) entry.questionKey: entry}
+      .values
+      .toList();
   final details = {
     for (final entry in [...optionEntries, ...distinct]) entry.name: entry,
   };
@@ -447,6 +450,7 @@ Future<List<PictureEntry>> _entries(
     return [
       for (final row in await read('picture_paintings') as List)
         PictureEntry(
+          questionId: topic == _PictureTopic.painters ? value(row, 'id') : null,
           name: topic == _PictureTopic.painters
               ? value(row, ru ? 'artist' : 'artist_en')
               : value(row, ru ? 'name' : 'name_en'),
@@ -683,6 +687,7 @@ class PictureQuizPage extends StatelessWidget {
         name: artist
             ? (ru ? work['by'] : work['artist_en']) as String
             : ((ru ? work['title_ru'] : null) ?? work['title']) as String,
+        questionId: artist ? work['image'] as String : null,
         comparisonGroup: artist ? '' : work['by'] as String,
         year: date == null ? null : int.tryParse(date),
         imageUrl: (work['image'] as String).replaceFirst(
@@ -770,9 +775,7 @@ class PictureQuizPage extends StatelessWidget {
         ? entries.where((entry) => entry.region == 'ru').toList()
         : entries;
     if (fullPool) {
-      final prompts = {
-        for (final entry in selected) entry.prompt ?? entry.name,
-      };
+      final prompts = {for (final entry in selected) entry.questionKey};
       return prompts.length >= 4 ? prompts.length : 0;
     }
     return buildPictureRound(selected, Random(0), maxQuestions: 20).length;
@@ -944,10 +947,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
       final entries = snapshot.data!;
-      final practiceCount = entries
-          .map((e) => e.prompt ?? e.name)
-          .toSet()
-          .length;
+      final practiceCount = entries.map((e) => e.questionKey).toSet().length;
       final introduction = widget.topic == _PictureTopic.operaTest
           ? (widget.ru
                 ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'
@@ -991,7 +991,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
           const SizedBox(height: 12),
           for (final entry in entries)
             Card(
-              key: Key('picture-theory-${entry.prompt ?? entry.name}'),
+              key: Key('picture-theory-${entry.questionKey}'),
               clipBehavior: Clip.antiAlias,
               child: Padding(
                 padding: const EdgeInsets.all(16),

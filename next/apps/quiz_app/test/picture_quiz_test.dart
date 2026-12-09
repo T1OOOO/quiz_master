@@ -10,6 +10,24 @@ import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test('different paintings by the same artist are distinct prompts', () {
+    final entries = [
+      for (final pair in [
+        ('one', 'A'),
+        ('two', 'A'),
+        ('three', 'B'),
+        ('four', 'C'),
+        ('five', 'D'),
+      ])
+        PictureEntry(name: pair.$2, questionId: pair.$1),
+    ];
+    final round = buildPictureRound(entries, Random(7));
+    expect(round.map((q) => q.answer.questionKey).toSet(), hasLength(5));
+    for (final q in round) {
+      expect(q.options.toSet(), hasLength(4));
+    }
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
@@ -84,6 +102,26 @@ void main() {
         expect(media.lengthInBytes, greaterThan(4096));
       }
     }
+  });
+
+  test('NGA art bank keeps distinct works and open-access attribution', () {
+    final rows = (jsonDecode(
+      File('assets/quizipedia/picture_paintings.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>();
+    final nga = rows.where((row) => (row['id'] as String).startsWith('nga-'));
+    expect(nga, hasLength(greaterThanOrEqualTo(180)));
+    expect(nga.map((row) => row['id']).toSet(), hasLength(nga.length));
+    expect(nga.map((row) => row['asset']).toSet(), hasLength(nga.length));
+    expect(
+      nga.every(
+        (row) =>
+            row['license'] == 'CC0 1.0' &&
+            (row['source'] as String).startsWith(
+              'https://www.nga.gov/artworks/',
+            ),
+      ),
+      isTrue,
+    );
   });
 
   test('classical clips have a credited composer portrait when available', () {
@@ -171,7 +209,10 @@ void main() {
         expect(article, isNotNull);
         expect(article!.articleMarkdown, contains(row['asset']));
         expect(article.sources.length, greaterThanOrEqualTo(2));
-        expect(article.questions.single.options.toSet(), hasLength(4));
+        expect(article.questions, isNotEmpty);
+        for (final question in article.questions) {
+          expect(question.options.toSet(), hasLength(4));
+        }
         if (pack == 'study_drinks') {
           for (final section in ['Ингредиенты', 'Приготовление', 'Подача']) {
             expect(article.articleMarkdown, contains(section));

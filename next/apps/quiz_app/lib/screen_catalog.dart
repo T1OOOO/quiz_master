@@ -177,7 +177,7 @@ class _CatalogState extends State<_Catalog> {
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) =>
-                                _EntryDetails(entry: visible[index]),
+                                _EntryDetails(entries: visible, index: index),
                           ),
                         ),
                       ),
@@ -242,12 +242,14 @@ class _EntryTile extends StatelessWidget {
 }
 
 class _EntryDetails extends StatelessWidget {
-  const _EntryDetails({required this.entry});
-  final _ScreenEntry entry;
+  const _EntryDetails({required this.entries, required this.index});
+  final List<_ScreenEntry> entries;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final entry = entries[index];
     final source = Uri.tryParse(entry.source);
     return Scaffold(
       appBar: AppBar(title: Text(entry.title)),
@@ -315,6 +317,15 @@ class _EntryDetails extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ],
+                  if (entry.awards.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      ru ? 'Награды и признание' : 'Awards and recognition',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(entry.awards),
+                  ],
                   if (source?.scheme == 'https') ...[
                     const SizedBox(height: 20),
                     FilledButton.tonalIcon(
@@ -326,6 +337,43 @@ class _EntryDetails extends StatelessWidget {
                       label: Text(ru ? 'Открыть источник' : 'Open source'),
                     ),
                   ],
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      OutlinedButton.icon(
+                        key: const Key('screen-previous'),
+                        onPressed: index == 0
+                            ? null
+                            : () => Navigator.of(context).pushReplacement(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => _EntryDetails(
+                                    entries: entries,
+                                    index: index - 1,
+                                  ),
+                                ),
+                              ),
+                        icon: const Icon(Icons.arrow_back),
+                        label: Text(ru ? 'Предыдущий' : 'Previous'),
+                      ),
+                      Text('${index + 1} / ${entries.length}'),
+                      OutlinedButton.icon(
+                        key: const Key('screen-next'),
+                        onPressed: index == entries.length - 1
+                            ? null
+                            : () => Navigator.of(context).pushReplacement(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => _EntryDetails(
+                                    entries: entries,
+                                    index: index + 1,
+                                  ),
+                                ),
+                              ),
+                        icon: const Icon(Icons.arrow_forward),
+                        label: Text(ru ? 'Следующий' : 'Next'),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -503,6 +551,7 @@ class _ScreenEntry {
     required this.imageChanged,
     required this.source,
     required this.role,
+    required this.awards,
     required this.searchAlias,
   });
   factory _ScreenEntry.fromJson(Map<String, dynamic> json) => _ScreenEntry(
@@ -519,9 +568,18 @@ class _ScreenEntry {
     imageChanged: json['image_changed'] == true,
     source: json['source'] as String,
     role: json['role'] as String,
+    awards: (json['awards'] ?? '') as String,
     searchAlias: json['search_alias'] as String,
   );
-  final String title, years, credit, summary, image, imageCaption, source, role;
+  final String title,
+      years,
+      credit,
+      summary,
+      image,
+      imageCaption,
+      source,
+      role,
+      awards;
   final String? imageSource, imageCredit, imageLicense, imageLicenseUrl;
   final bool imageChanged;
   final String searchAlias;

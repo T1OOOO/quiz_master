@@ -15,13 +15,13 @@ const ru = params.get('lang') !== 'en';
 const embedded = window.parent !== window;
 const t = (russian, english) => ru ? russian : english;
 const layers = {
-  skeleton: [t('Скелет', 'Skeleton'), '#ded0aa'],
-  organs: [t('Органы', 'Organs'), '#ad6471'],
-  muscles: [t('Мышцы', 'Muscles'), '#9e4e45'],
-  arteries: [t('Артерии', 'Arteries'), '#bd3838'],
-  veins: [t('Вены', 'Veins'), '#406d9c'],
-  nerves: [t('Нервы', 'Nerves'), '#d39c50'],
-  skin: [t('Кожа', 'Skin'), '#c49377'],
+  skeleton: [t('Скелет', 'Skeleton'), '#ead7b0'],
+  organs: [t('Органы', 'Organs'), '#c65d70'],
+  muscles: [t('Мышцы', 'Muscles'), '#a94b43'],
+  arteries: [t('Артерии', 'Arteries'), '#d3303b'],
+  veins: [t('Вены', 'Veins'), '#3b78b3'],
+  nerves: [t('Нервы', 'Nerves'), '#d69b3b'],
+  skin: [t('Кожа', 'Skin'), '#c78d72'],
 };
 const organColors = {
   brain: '#c58b83', cerebellum: '#b0776a', brainstem: '#bd8475',
@@ -79,7 +79,7 @@ if (renderer) initialize();
 function initialize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 1.12;
   const stage = $('stage');
   stage.append(renderer.domElement);
   const camera = new PerspectiveCamera(33, 1, .003, 20);
@@ -149,10 +149,12 @@ function initialize() {
     render();
   }
   function separateMaterial(mesh, layer) {
+    if (!mesh.geometry.getAttribute('normal')) mesh.geometry.computeVertexNormals();
     mesh.material = new MeshStandardMaterial({
       color: organColors[key(mesh)] ?? organColors[baseKey(key(mesh))] ?? layers[layer][1],
       metalness: 0,
-      roughness: layer === 'organs' ? .60 : .80,
+      roughness: layer === 'skeleton' ? .68 : layer === 'skin' ? .76 : .58,
+      envMapIntensity: layer === 'skin' ? .72 : .9,
     });
   }
   function dispose(group) {
