@@ -805,7 +805,10 @@ class PictureQuizPage extends StatelessWidget {
   }
 }
 
-int _roundQuestionLimit(_PictureTopic topic) => topic.isAudio ? 20 : 8;
+// A topic is a standalone collection. Keep its practice round large enough
+// to expose the complete minimum bank instead of silently truncating it to
+// the old 8-question preview.
+int _roundQuestionLimit(_PictureTopic topic) => 50;
 
 class _PictureTopicPage extends StatelessWidget {
   const _PictureTopicPage({
@@ -915,7 +918,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
       final practiceCount = buildPictureRound(
         entries,
         Random(0),
-        maxQuestions: widget.fullRound ? 20 : _roundQuestionLimit(widget.topic),
+        maxQuestions: widget.fullRound ? 50 : _roundQuestionLimit(widget.topic),
       ).length;
       final introduction = widget.topic == _PictureTopic.operaTest
           ? (widget.ru
@@ -1283,7 +1286,7 @@ class _PictureRoundState extends State<_PictureRound> {
             _random,
             optionEntries: widget.optionEntries,
             maxQuestions: widget.fullRound
-                ? 20
+                ? 50
                 : _roundQuestionLimit(widget.topic),
           );
           if (round.isEmpty) {
