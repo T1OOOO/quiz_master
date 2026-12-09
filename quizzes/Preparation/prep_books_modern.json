@@ -1,7 +1,7 @@
 {
   "id": "preparation-books-modern",
   "title": "Литература: послевоенная и современная — авторы",
-  "description": "42 вопроса о послевоенной и современной литературе: авторы, герои, сюжеты и премии. 22 лёгких и 20 средних вопросов с объяснениями.",
+  "description": "Послевоенная и современная литература: авторы, герои, сюжеты и литературные премии.",
   "category": "Литература/Авторы",
   "questions": [
     {
@@ -591,6 +591,126 @@
       "correct_answer": 3,
       "difficulty": 4,
       "explanation": "Страница Букеровской премии называет «Обещание» романом Дэймона Гэлгута и победителем 2021 года. Поэтому правильный ответ — «Обещание». Другие варианты: Джентльмен в Москве: Роман Амора Таулза.; Пачинко: Роман Мин Джин Ли.; Пиранези: Роман Сьюзанны Кларк."
+    },
+    {
+      "id": "feedback50-books-modern-01",
+      "type": "choice",
+      "text": "Лауреатом какой премии стал роман «Нормальные люди» Салли Руни?",
+      "options": [
+        "Премии Costa за лучший роман",
+        "Пулитцеровской премии",
+        "Нобелевской премии",
+        "Премии Хьюго"
+      ],
+      "correct_answer": 0,
+      "explanation": "Роман «Нормальные люди» получил Costa Book Award в категории Novel of the Year. Источник: https://www.penguinrandomhouse.com/books/592625/normal-people-by-sally-rooney/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-02",
+      "type": "choice",
+      "text": "Кто написал роман «Клара и Солнце»?",
+      "options": [
+        "Кадзуо Исигуро",
+        "Иэн Макьюэн",
+        "Донна Тартт",
+        "Ю Несбё"
+      ],
+      "correct_answer": 0,
+      "explanation": "Автор романа «Клара и Солнце» — Кадзуо Исигуро. Источник: https://www.faber.co.uk/product/klara-and-the-sun/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-03",
+      "type": "choice",
+      "text": "Как называется роман Мадлен Миллер о колдунье с острова Эя?",
+      "options": [
+        "Цирцея",
+        "Песнь Ахилла",
+        "Гнев",
+        "Медея"
+      ],
+      "correct_answer": 0,
+      "explanation": "Роман Мадлен Миллер о Цирцее называется «Цирцея». Источник: https://www.bloomsbury.com/uk/circe-9781408885278/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-04",
+      "type": "choice",
+      "text": "Кто автор романа «Щегол», получившего Пулитцеровскую премию?",
+      "options": [
+        "Донна Тартт",
+        "Элена Ферранте",
+        "Джойс Кэрол Оутс",
+        "Зэди Смит"
+      ],
+      "correct_answer": 0,
+      "explanation": "«Щегол» написала Донна Тартт; роман получил Пулитцеровскую премию. Источник: https://www.littlebrown.com/titles/donna-tartt/the-goldfinch/9780316055444/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-05",
+      "type": "choice",
+      "text": "В каком городе начинается действие романа «Тень ветра» Карлоса Руиса Сафона?",
+      "options": [
+        "Барселона",
+        "Мадрид",
+        "Лиссабон",
+        "Севилья"
+      ],
+      "correct_answer": 0,
+      "explanation": "Действие «Тени ветра» начинается в Барселоне. Источник: https://www.penguinrandomhouse.com/books/313751/the-shadow-of-the-wind-by-carlos-ruiz-zafon/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-06",
+      "type": "choice",
+      "text": "Кто написал антиутопию «Рассказ служанки»?",
+      "options": [
+        "Маргарет Этвуд",
+        "Наоми Олдерман",
+        "Энн Леки",
+        "Кадзуо Исигуро"
+      ],
+      "correct_answer": 0,
+      "explanation": "Автор антиутопии «Рассказ служанки» — Маргарет Этвуд. Источник: https://www.penguinrandomhouse.com/books/53803/the-handmaids-tale-by-margaret-atwood/",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-07",
+      "type": "choice",
+      "text": "Какой роман Энтони Дорра получил Пулитцеровскую премию в 2015 году?",
+      "options": [
+        "Весь невидимый нам свет",
+        "Облачный атлас",
+        "Жизнь Пи",
+        "Свет, который мы потеряли"
+      ],
+      "correct_answer": 0,
+      "explanation": "Пулитцеровскую премию получил роман «Весь невидимый нам свет». Источник: https://www.simonandschuster.com/books/All-the-Light-We-Cannot-See/Anthony-Doerr/9781501173219",
+      "correct_multi": null,
+      "difficulty": 4
+    },
+    {
+      "id": "feedback50-books-modern-08",
+      "type": "choice",
+      "text": "Кто автор романа «Проект Рози»?",
+      "options": [
+        "Грэм Симсион",
+        "Мэтт Хейг",
+        "Фредрик Бакман",
+        "Николас Спаркс"
+      ],
+      "correct_answer": 0,
+      "explanation": "«Проект Рози» написал Грэм Симсион. Источник: https://www.simonandschuster.com/books/The-Rosie-Project/Graeme-Simsion/9781476729091",
+      "correct_multi": null,
+      "difficulty": 4
     }
   ]
 }
