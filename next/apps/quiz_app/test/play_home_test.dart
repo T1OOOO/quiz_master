@@ -43,6 +43,48 @@ void main() {
     },
   );
 
+  testWidgets('sports discipline selects illustrated rounds on a phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(361, 682);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith((_) async => []),
+          studyModulesProvider.overrideWith((_) async => []),
+        ],
+        child: const QuizApp(),
+      ),
+    );
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    router.go(
+      Uri(path: '/quizipedia', queryParameters: {'topic': 'Спорт'}).toString(),
+    );
+    await tester.pumpAndSettle();
+    final football = find.widgetWithText(FilterChip, 'Футбол');
+    await tester.ensureVisible(football);
+    await tester.tap(football);
+    await tester.pumpAndSettle();
+    final path = Uri(
+      path: '/play/athletes',
+      queryParameters: {'group': 'Футбол'},
+    ).toString();
+    final tile = find.byKey(ValueKey(path));
+    await tester.ensureVisible(tile);
+    expect(
+      find.descendant(of: tile, matching: find.byType(Image)),
+      findsOneWidget,
+    );
+    expect(find.text('Хоккей · Спортсмены'), findsNothing);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(router.state.uri.queryParameters['group'], 'Футбол');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('landscape shows topic names before scrolling', (tester) async {
     tester.view.physicalSize = const Size(844, 390);
     tester.view.devicePixelRatio = 1;

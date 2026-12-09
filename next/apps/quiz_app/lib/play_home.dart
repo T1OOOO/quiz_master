@@ -8,6 +8,96 @@ typedef _GameLink = ({
   int questionCount,
 });
 
+// Use the same eligibility rule as the photo round: a comparison group needs
+// four photographed entries to supply three plausible alternatives.
+final _sportsDirectory = FutureProvider((ref) async {
+  final sections = <String, String>{};
+  final photos = <String, String>{};
+  final english = <String, String>{};
+  final rounds = <({String id, String group, int count, String photo})>[];
+  for (final (id, file) in [
+    ('athletes', 'sports_athletes'),
+    ('sportsTeams', 'sports_teams'),
+  ]) {
+    final rows = jsonDecode(
+      await rootBundle.loadString('assets/quizipedia/$file.json'),
+    ) as List;
+    final members = <String, List<Map>>{};
+    for (final row in rows.cast<Map>()) {
+      final article = row['article_id'] as String;
+      final group = row['comparison_group'] as String;
+      final discipline = group.split(' · ').first;
+      final caption = (row['caption_en'] as String).split(' · ');
+      if (caption.length > 1) english[discipline] = caption[1];
+      sections[article] = discipline;
+      photos[article] = row['thumbnail_asset'] as String;
+      if (row['photo_quiz'] != false)
+        members.putIfAbsent(group, () => []).add(row);
+    }
+    for (final MapEntry(key: group, value: rows) in members.entries) {
+      if (rows.length >= 4)
+        rounds.add((
+          id: id,
+          group: group,
+          count: rows.map((r) => r['name_ru']).toSet().length,
+          photo: rows.first['thumbnail_asset'] as String,
+        ));
+    }
+  }
+  return (sections: sections, photos: photos, english: english, rounds: rounds);
+});
+
+final _articleCover = RegExp(r'^!\[[^\]]*\]\(resource:(assets/[^)]+)\)');
+const _gameCovers = {
+  '/play/athletes': 'sport-athlete-pele-thumb.webp',
+  '/play/sportsTeams': 'sport-team-ajax-thumb.webp',
+  '/play/pasta': 'quiz-pasta-12638661.webp',
+  '/play/dumplings': 'quiz-dumplings-1134713.webp',
+  '/play/salads': 'quiz-salads-10563741.webp',
+  '/play/bread': 'quiz-bread-1080035.webp',
+  '/play/worldDishes': 'world-dish-lamington-thumb.webp',
+  '/play/cocktails': 'drink-mojito-thumb.webp',
+  '/play/paintings': 'picture-art-436535.webp',
+  '/play/painters': 'picture-art-nga-42441.webp',
+  '/play/cars': 'quiz-cars-417851.webp',
+  '/play/landmarks': 'quiz-landmarks-1659910.webp',
+  '/play/rarePlants': 'rare-plant-wollemia-thumb.webp',
+  '/play/plants': 'picture-plant-maple.webp',
+  '/play/birds': 'rare-animal-akikiki-thumb.webp',
+  '/play/rareAnimals': 'rare-animal-anoa-thumb.webp',
+  '/play/notablePeople': 'notable-person-q100948-thumb.webp',
+  '/play/ariaWorks': 'opera-magic-flute-schinkel.webp',
+};
+const _pictureSections = {
+  'Домашние животные': ['cats', 'dogs'],
+  'Дикая природа': ['birds', 'animals', 'rareAnimals'],
+  'Растения': ['plants', 'rarePlants'],
+  'Блюда и продукты': [
+    'worldDishes',
+    'pasta',
+    'dumplings',
+    'salads',
+    'bread',
+    'fact-food',
+  ],
+  'Напитки': ['cocktails'],
+  'Классическая музыка': ['works', 'composers', 'performers', 'classicalTest'],
+  'Музыкальный театр': ['ariaWorks', 'operaTest', 'balletTest'],
+  'Песни': ['songTitles', 'songPerformers', 'hits'],
+  'Люди': ['presenters', 'notablePeople', 'childhoodPhotos'],
+  'Живопись': ['paintings', 'painters'],
+  'Страны': ['flags', 'fact-countries'],
+  'Достопримечательности': ['landmarks', 'fact-landmarks'],
+  'Анатомия': [
+    'organs',
+    'bones',
+    'fact-organs',
+    'fact-vascular',
+    'fact-endocrine',
+  ],
+  'Химия': ['elements', 'name-element'],
+};
+
 const _specialGames = [
   ('elements', 'Наука', 'Найди элемент в таблице', 'Find the chemical element'),
   (
@@ -42,10 +132,15 @@ String _factTopic(String scope) => switch (scope) {
   _ => 'История',
 };
 
-Widget? _directGame(BuildContext context, String id, {bool read = false}) {
+Widget? _directGame(
+  BuildContext context,
+  String id, {
+  bool read = false,
+  String? group,
+}) {
   if (read) {
     if (PictureQuizPage.games(false).any((game) => game.id == id)) {
-      return PictureQuizPage.namedRound(context, id);
+      return PictureQuizPage.namedRound(context, id, group: group);
     }
     if (id == 'films' || id == 'actors')
       return ScreenCatalogPage(actors: id == 'actors');
@@ -80,7 +175,7 @@ Widget? _directGame(BuildContext context, String id, {bool read = false}) {
           : BodyQuizPage(
               layer: id == 'organs' ? BodyLayer.organs : BodyLayer.skeleton,
             ),
-    _ => PictureQuizPage.play(context, id),
+    _ => PictureQuizPage.play(context, id, group: group),
   };
 }
 
@@ -110,6 +205,35 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final colors = theme.colorScheme;
     final packs = ref.watch(discoveryCatalogProvider);
     final modules = ref.watch(studyModulesProvider);
+    final current = widget.topic;
+    final sports = current == 'Спорт' || _query.trim().isNotEmpty
+        ? ref.watch(_sportsDirectory).value
+        : null;
+    final groupSections = <String, String>{};
+    final groupPhotos = <String, String>{};
+    final sportGames = <_GameLink>[];
+    for (final r in sports?.rounds ?? []) {
+      final path = Uri(
+        path: '/play/${r.id}',
+        queryParameters: {'group': r.group},
+      ).toString();
+      final discipline = r.group.split(' · ').first as String;
+      final sport = ru ? discipline : sports!.english[discipline] ?? discipline;
+      final kind = r.id == 'athletes'
+          ? t('Спортсмены', 'Athletes')
+          : r.group.endsWith('Сборная')
+          ? t('Сборные', 'National teams')
+          : t('Клубы и арены', 'Clubs and venues');
+      groupPhotos[path] = r.photo;
+      groupSections[path] = discipline;
+      sportGames.add((
+        title: '$sport · $kind',
+        topic: 'Спорт',
+        path: path,
+        keywords: r.group,
+        questionCount: r.count,
+      ));
+    }
     final games = <_GameLink>[
       for (final item in PictureQuizPage.games(ru))
         (
@@ -228,11 +352,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 'Филии': 'Philias',
               }[topic] ??
               topic;
-    final current = widget.topic;
     final overview = current == null && _query.trim().isEmpty;
     final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
-      for (final game in games)
+      for (final game in [...games, ...sportGames])
         if (game.topic == current &&
             game.path.startsWith('/play/') &&
             !game.path.startsWith('/play/fact-') &&
@@ -241,7 +364,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             title: game.title,
             topic: game.topic,
             keywords: game.keywords,
-            path: '${game.path}?read=1',
+            path: game.path.contains('?')
+                ? '${game.path}&read=1'
+                : '${game.path}?read=1',
             questionCount: game.questionCount,
           ),
       ...(modules.value ?? const <StudyModule>[])
@@ -335,10 +460,26 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ),
     ];
     String normalize(String value) => value.toLowerCase().replaceAll('ё', 'е');
-    final sectionByPath = <String, String>{};
+    final sectionByPath = <String, String>{
+      for (final e in _pictureSections.entries)
+        for (final id in e.value) '/play/$id': e.key,
+      for (final e in _pictureSections.entries)
+        for (final id in e.value) '/play/$id?read=1': e.key,
+      ...groupSections,
+      for (final e in groupSections.entries) '${e.key}&read=1': e.value,
+    };
+    final articleArt = <String, String>{};
+
     for (final m in modules.value ?? const <StudyModule>[]) {
       final path = '/study/${Uri.encodeComponent(m.id)}';
-      sectionByPath[path] = sectionByPath['$path/practice'] = m.category;
+      sectionByPath[path] = sectionByPath['$path/practice'] =
+          sports?.sections[m.id] ?? m.category;
+      final photo =
+          sports?.photos[m.id] ??
+          (overview ? null : _articleCover.firstMatch(m.articleMarkdown))
+              ?.group(1);
+      if (photo != null)
+        articleArt[path] = articleArt['$path/practice'] = photo;
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
       final id = playableQuizId(p.id);
@@ -348,7 +489,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           section;
     }
     final sections =
-        (theory ? theoryResults : groups[current] ?? const <_GameLink>[])
+        (theory
+                ? theoryResults
+                : [...?groups[current], if (current == 'Спорт') ...sportGames])
             .map((g) => sectionByPath[g.path])
             .whereType<String>()
             .toSet()
@@ -375,14 +518,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   : (current == null
                         ? [
                             ...games,
+                            ...sportGames,
                             ...references,
                             ...theoryResults.where((g) => g.questionCount == 0),
                           ]
-                        : groups[current] ?? const <_GameLink>[]))
+                        : [
+                            ...?groups[current],
+                            if (current == 'Спорт') ...sportGames,
+                          ]))
               .where((g) {
                 if (current != null &&
                     selectedSection != null &&
                     sectionByPath[g.path] != selectedSection)
+                  return false;
+                if (current == 'Спорт' &&
+                    _query.trim().isEmpty &&
+                    selectedSection == null &&
+                    groupSections.containsKey(
+                      g.path.replaceFirst('&read=1', ''),
+                    ))
                   return false;
                 final text = normalize(
                   '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}',
@@ -499,6 +653,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             queryParameters: {
                               'topic': current,
                               if (selection.first) 'mode': 'theory',
+                              if (selectedSection != null)
+                                'section': selectedSection,
                             },
                           ).toString(),
                         ),
@@ -524,7 +680,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           initialValue: selectedSection ?? '',
                           isExpanded: true,
                           decoration: InputDecoration(
-                            labelText: t('Подтема', 'Subtopic'),
+                            labelText: current == 'Спорт'
+                                ? t('Вид спорта', 'Sport discipline')
+                                : t('Подтема', 'Subtopic'),
                             isDense: true,
                           ),
                           items: [
@@ -536,7 +694,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               DropdownMenuItem(
                                 value: section,
                                 child: Text(
-                                  section,
+                                  ru
+                                      ? section
+                                      : sports?.english[section] ?? section,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -544,6 +704,33 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ],
                           onChanged: (value) =>
                               setSection(value == '' ? null : value),
+                        ),
+                      ),
+                    if (current == 'Спорт' &&
+                        sports != null &&
+                        _query.trim().isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            for (final sport in [
+                              'Футбол',
+                              'Хоккей',
+                              'Баскетбол',
+                              'Теннис',
+                            ])
+                              if (sections.contains(sport))
+                                FilterChip(
+                                  label: Text(
+                                    ru ? sport : sports.english[sport] ?? sport,
+                                  ),
+                                  selected: selectedSection == sport,
+                                  onSelected: (on) =>
+                                      setSection(on ? sport : null),
+                                ),
+                          ],
                         ),
                       ),
                     if (overview) ...[
@@ -711,6 +898,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   itemCount: results.length,
                   itemBuilder: (context, i) {
                     final game = results[i];
+                    final coverFile = _gameCovers[game.path.split('?').first];
                     return ListTile(
                       key: ValueKey(game.path),
                       contentPadding: const EdgeInsets.symmetric(
@@ -719,6 +907,31 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                       shape: Border(
                         bottom: BorderSide(color: colors.outlineVariant),
+                      ),
+                      leading: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          groupPhotos[game.path.replaceFirst('&read=1', '')] ??
+                              articleArt[game.path] ??
+                              (coverFile == null
+                                  ? catThemeArtAsset(game.topic)
+                                  : 'assets/quizipedia/$coverFile'),
+                          width: 56,
+                          height: 56,
+                          fit: BoxFit.cover,
+                          cacheWidth: 168,
+                          errorBuilder: (context, error, stackTrace) =>
+                              ColoredBox(
+                                color: colors.surfaceContainerHighest,
+                                child: const SizedBox(
+                                  width: 56,
+                                  height: 56,
+                                  child: Icon(
+                                    Icons.collections_bookmark_outlined,
+                                  ),
+                                ),
+                              ),
+                        ),
                       ),
                       title: Text(game.title),
                       subtitle: Text(

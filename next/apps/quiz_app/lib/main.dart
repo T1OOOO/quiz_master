@@ -302,6 +302,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               context,
               state.pathParameters['id']!,
               read: state.uri.queryParameters['read'] == '1',
+              group: state.uri.queryParameters['group'],
             )!,
           ),
           GoRoute(

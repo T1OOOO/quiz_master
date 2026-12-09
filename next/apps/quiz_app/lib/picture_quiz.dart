@@ -626,7 +626,7 @@ class PictureQuizPage extends StatelessWidget {
     }
   }
 
-  static Widget? play(BuildContext context, String id) {
+  static Widget? play(BuildContext context, String id, {String? group}) {
     final game = _PictureTopic.values
         .where((value) => value.name == id)
         .firstOrNull;
@@ -634,6 +634,7 @@ class PictureQuizPage extends StatelessWidget {
         ? null
         : _PictureRound(
             topic: game,
+            group: group,
             ru: Localizations.localeOf(context).languageCode == 'ru',
           );
   }
@@ -748,13 +749,17 @@ class PictureQuizPage extends StatelessWidget {
   );
 
   /// A stable route for catalogue rows that store a PictureTopic name.
-  static Widget namedRound(BuildContext context, String topicName) =>
-      _PictureTopicPage(
-        topic: _topicForName(topicName),
-        ru: Localizations.localeOf(context).languageCode == 'ru',
-        region: topicName == 'songTraditional' ? 'ru' : null,
-        fullRound: true,
-      );
+  static Widget namedRound(
+    BuildContext context,
+    String topicName, {
+    String? group,
+  }) => _PictureTopicPage(
+    topic: _topicForName(topicName),
+    group: group,
+    ru: Localizations.localeOf(context).languageCode == 'ru',
+    region: topicName == 'songTraditional' ? 'ru' : null,
+    fullRound: true,
+  );
 
   static _PictureTopic _topicForName(String name) => switch (name) {
     'songTraditional' => _PictureTopic.songTitles,
