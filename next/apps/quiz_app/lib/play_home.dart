@@ -281,6 +281,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ),
     ]..sort((a, b) => a.title.compareTo(b.title));
     final references = <_GameLink>[
+      for (final item in _libraryTopics(context))
+        if (_libraryTopicPath(item.id).startsWith('/library/topic/'))
+          (
+            title: item.title,
+            topic: item.folder.split('/').first,
+            keywords: item.folder,
+            path: _libraryTopicPath(item.id),
+            questionCount: 0,
+          ),
+
       for (final item in TopicCollections.groups)
         (
           title: ru ? item.$3 : item.$4,

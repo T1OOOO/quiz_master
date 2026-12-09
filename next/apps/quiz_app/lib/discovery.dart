@@ -18,6 +18,18 @@ class _LibraryTopic {
   final String Function(BuildContext, int)? countLabel;
 }
 
+String _libraryTopicPath(String id) => switch (id) {
+  'map-1' => '/atlas/map-preview?practice=find',
+  'map-2' => '/atlas/map-preview?practice=outline',
+  'organs' ||
+  'skeleton' => '/play/${id == 'skeleton' ? 'bones' : 'organs'}?read=1',
+  'screen-films' => '/play/films?read=1',
+  'screen-actors' => '/play/actors?read=1',
+  'popular-music' => '/play/hits?read=1',
+  _ when _validGameId(id) => '/play/$id?read=1',
+  _ => '/library/topic/${Uri.encodeComponent(id)}',
+};
+
 List<_LibraryTopic> _libraryTopics(BuildContext context) => [
   for (final (id, folder, en, ru) in [
     ('artTest', 'Искусство', 'Painting', 'Живопись'),
@@ -56,7 +68,8 @@ List<_LibraryTopic> _libraryTopics(BuildContext context) => [
       folder,
       _atlasQuizLabel(context, en, ru),
       (context) => PictureQuizPage.namedRound(context, id),
-      questionCount: (context) => PictureQuizPage.questionCount(context, id),
+      questionCount: (context) =>
+          PictureQuizPage.questionCount(context, id, fullPool: true),
     ),
   _LibraryTopic(
     'popular-music',
@@ -646,9 +659,8 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                         )
                                       : const SizedBox.shrink(),
                                 ),
-                          onTap: () => Navigator.of(
-                            context,
-                          ).push(MaterialPageRoute<void>(builder: topic.open)),
+                          onTap: () =>
+                              context.push(_libraryTopicPath(topic.id)),
                         ),
                       for (final pack in visible)
                         _libraryCard(

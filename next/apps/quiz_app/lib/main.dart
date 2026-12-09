@@ -364,6 +364,16 @@ GoRouter createRouter({String initialLocation = '/'}) {
             ),
           ),
           GoRoute(
+            path: '/library/topic/:id',
+            builder: (context, state) {
+              final id = state.pathParameters['id'];
+              final entry = _libraryTopics(context)
+                  .where((topic) => topic.id == id)
+                  .firstOrNull;
+              return entry?.open(context) ?? const DiscoveryPage();
+            },
+          ),
+          GoRoute(
             path: '/library/cinema-music',
             builder: (_, _) => const _CinemaMusicPage(),
           ),
