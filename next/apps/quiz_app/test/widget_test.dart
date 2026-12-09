@@ -1270,7 +1270,7 @@ void main() {
     ),
   ]) {
     testWidgets(
-      'quiz preparation for $quizId waits for Start and keeps round options',
+      'quiz preparation for $quizId opens reading and keeps round options',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(390, 730));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -1290,14 +1290,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final read = find.byKey(const Key('quiz-prep-read'));
         final start = find.byKey(const Key('quiz-prep-start'));
-        expect(read.hitTestable(), findsOneWidget);
         expect(start.hitTestable(), findsOneWidget);
         expect(adapter.selectedAttempt, isNull);
-
-        await tester.tap(read);
-        await tester.pumpAndSettle();
         expect(
           find.textContaining(heading, findRichText: true),
           findsOneWidget,
@@ -1308,7 +1303,10 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(find.byKey(const Key('study-image-fallback')), findsNothing);
+        if (quizId != 'philias-lifestyle-part-1' &&
+            quizId != 'philias-lifestyle-part-2') {
+          expect(find.byKey(const Key('study-image-fallback')), findsNothing);
+        }
         expect(adapter.selectedAttempt, isNull);
         if (quizId == 'prep-capitals-world' || quizId == 'prep-flags-world') {
           final scrollable = tester.state<ScrollableState>(

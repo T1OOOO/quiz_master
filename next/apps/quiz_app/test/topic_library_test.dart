@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
-  testWidgets('a library chapter opens its article and a full topic round', (
+  testWidgets('a library chapter opens its article and its own questions', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 800);
@@ -32,6 +32,8 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text('Материал 0'), findsOneWidget);
+    expect(find.byKey(const Key('study-back-to-library')), findsOneWidget);
+    expect(find.byKey(const Key('study-next-article')), findsOneWidget);
     final heading = find.byKey(const Key('study-answer-heading'));
     await tester.scrollUntilVisible(heading, 100);
     expect(heading, findsOneWidget);
@@ -39,16 +41,12 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));
     await tester.tap(find.byKey(const Key('study-topic-practice')));
     await tester.pumpAndSettle();
-    expect(find.text('1 / 20'), findsOneWidget);
+    expect(find.text('1 / 1'), findsOneWidget);
     final question = tester.widget<QuestionCard>(find.byType(QuestionCard));
-    final sourceNumber = question.question.stem
-        .split('\n')
-        .first
-        .split(' ')
-        .last;
+    expect(question.question.stem, contains('Отдельный вопрос 0'));
     await tester.tap(find.text('A'));
     await tester.pumpAndSettle();
-    expect(find.text('Источник $sourceNumber'), findsOneWidget);
+    expect(find.text('Источник 0'), findsOneWidget);
   });
 }
 

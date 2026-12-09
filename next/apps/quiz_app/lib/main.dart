@@ -20,6 +20,9 @@ import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'runtime_feedback_stub.dart'
+    if (dart.library.js_interop) 'runtime_feedback_web.dart'
+    as runtime;
 import 'quizipedia.dart';
 import 'fact_practice.dart';
 import 'periodic_table.dart';
@@ -59,17 +62,20 @@ part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';
 
-void main() => runApp(
-  ProviderScope(
-    child: QuizApp(
-      initialLocation:
-          !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-          ? '/atlas/map-preview'
-          : '/quizipedia',
-      defaultLocale: const Locale('ru'),
+void main() {
+  runtime.reportBuild(const String.fromEnvironment('QM_BUILD_ID'));
+  runApp(
+    ProviderScope(
+      child: QuizApp(
+        initialLocation:
+            !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+            ? '/atlas/map-preview'
+            : '/quizipedia',
+        defaultLocale: const Locale('ru'),
+      ),
     ),
-  ),
-);
+  );
+}
 
 final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(
   ThemeModeController.new,
@@ -104,6 +110,7 @@ class QuizApp extends ConsumerStatefulWidget {
 }
 
 class _QuizAppState extends ConsumerState<QuizApp> {
+  final _lastBoundary = Stopwatch();
   late final GoRouter _router = createRouter(
     initialLocation: widget.initialLocation,
   );
@@ -125,6 +132,20 @@ class _QuizAppState extends ConsumerState<QuizApp> {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
+      builder: (_, child) => NotificationListener<OverscrollNotification>(
+        onNotification: (event) {
+          if (event.dragDetails != null &&
+              (!_lastBoundary.isRunning ||
+                  _lastBoundary.elapsedMilliseconds > 300)) {
+            _lastBoundary
+              ..reset()
+              ..start();
+            runtime.boundaryTick();
+          }
+          return false;
+        },
+        child: child!,
+      ),
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {
           ...const MaterialScrollBehavior().dragDevices,
@@ -267,6 +288,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 key: ValueKey(state.uri.queryParameters['topic']),
                 topic: state.uri.queryParameters['topic'],
                 mode: state.uri.queryParameters['mode'],
+                section: state.uri.queryParameters['section'],
               ),
               onOpenMap: () => context.push('/atlas/map-preview'),
             ),

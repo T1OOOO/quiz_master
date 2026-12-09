@@ -1,4 +1,37 @@
 (() => {
+  let lastBuild = null;
+  let checking = false;
+
+  const checkForUpdate = async () => {
+    if (!lastBuild || checking || document.visibilityState !== 'visible') return;
+    checking = true;
+    try {
+      const response = await fetch('/version.json?resume=' + Date.now(), {
+        cache: 'no-store',
+        headers: {'Cache-Control': 'no-cache'},
+      });
+      if (!response.ok) return;
+      const version = await response.json();
+      if (version.build_id && version.build_id !== lastBuild &&
+          !document.getElementById('quiz-update-available')) {
+        const banner = document.createElement('button');
+        banner.type = 'button';
+        banner.id = 'quiz-update-available';
+        banner.textContent = 'Доступна новая версия. Обновить';
+        banner.style.cssText =
+            'position:fixed;z-index:10000;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:#1d3557;color:#fff;font:14px sans-serif;cursor:pointer;box-shadow:0 4px 16px #0004';
+        banner.addEventListener('click', () => window.location.reload());
+        document.body.append(banner);
+      }
+    } catch (_) {
+      // A transient network failure must not interrupt the current quiz.
+    } finally {
+      checking = false;
+    }
+  };
+  window.quizRuntimeBuild = (id) => { lastBuild = id; checkForUpdate(); };
+  document.addEventListener('visibilitychange', checkForUpdate);
+  window.addEventListener('focus', checkForUpdate);
   const isAtlas = () => location.hash.split('?')[0] === '#/atlas/map-preview';
   if (isAtlas()) {
     const atlasEngine = document.createElement('link');

@@ -14,7 +14,7 @@ class TopicCollections extends StatelessWidget {
 
   final String? collection;
 
-  static const _groups = <TopicLink>[
+  static const groups = <TopicLink>[
     (
       'presenters',
       Icons.mic_outlined,
@@ -1402,7 +1402,7 @@ class TopicCollections extends StatelessWidget {
       return const CultureCatalogPage(classical: true);
     }
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final group = _groups.where((item) => item.$1 == collection).firstOrNull;
+    final group = groups.where((item) => item.$1 == collection).firstOrNull;
     final photoCollection = switch (collection) {
       'pasta' || 'dumplings' || 'bread' => ('food_varieties', collection!),
       'salad-varieties' => ('food_varieties', 'salads'),
@@ -1459,7 +1459,7 @@ class TopicCollections extends StatelessWidget {
         ),
         mediaAssets: _collectionCovers,
         items: [
-          for (final (id, icon, ru, en, detailRu, detailEn) in _groups)
+          for (final (id, icon, ru, en, detailRu, detailEn) in groups)
             ('/topics/$id', icon, ru, en, detailRu, detailEn),
         ],
       );

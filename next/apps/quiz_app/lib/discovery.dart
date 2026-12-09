@@ -192,6 +192,13 @@ class CatalogPack {
   int questionsFor(DifficultyBand? band) =>
       band == null ? questions : count(band) ?? questions;
 
+  String get displayTitle => switch (id) {
+    'gastronomy-animal-products' => 'Сыры, мясо и рыба',
+    'philias-lifestyle-part-1' ||
+    'philias-lifestyle-part-2' => _quizPreparations[id]!.title,
+    _ => title,
+  };
+
   String get searchableText =>
       '$title $description $category ${contextSearchTerms.join(' ')}';
 
@@ -314,7 +321,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircularProgressIndicator(),
+              const _LibraryLoadingPlaceholder(),
               const SizedBox(height: 16),
               Text(l10n.loading),
             ],
@@ -336,7 +343,11 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           final query = widget.query.trim().toLowerCase();
           final folders = <String, (int, int)>{};
           void addFolder(String folder, int questions) {
-            final name = folder.split('/').first;
+            // Keep food sub-collections visible at the root instead of
+            // collapsing dishes, drinks and cocktails into one bucket.
+            final name = folder.startsWith('Гастрономия/')
+                ? folder
+                : folder.split('/').first;
             final (topics, count) = folders[name] ?? (0, 0);
             folders[name] = (topics + 1, count + questions);
           }
@@ -453,7 +464,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                           query.isEmpty) ...[
                         _SourceCover(
                           imageKey: const Key('category-hub-cover'),
-                          asset: categoryCoverAsset(widget.folder),
+                          asset: _discoveryCoverAsset(widget.folder),
                           title: segments.last,
                         ),
                         const SizedBox(height: 12),
@@ -586,25 +597,24 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                 for (final folder in sortedFolders)
                                   SizedBox(
                                     width: width,
+                                    height: compact ? 88 : 116,
                                     child: SourceFolderCard(
-                                      title: folder,
+                                      title: folder.split('/').last,
                                       summary: _folderSummary(
                                         context,
                                         folders[folder]!,
                                       ),
                                       coverHeight: compact ? 64 : 92,
-                                      category: [
-                                        if (widget.folder.isNotEmpty)
-                                          widget.folder,
+                                      category: _childFolderPath(
+                                        widget.folder,
                                         folder,
-                                      ].join('/'),
+                                      ),
                                       onTap: () => context.push(
                                         _location(
-                                          [
-                                            if (widget.folder.isNotEmpty)
-                                              widget.folder,
+                                          _childFolderPath(
+                                            widget.folder,
                                             folder,
-                                          ].join('/'),
+                                          ),
                                           '',
                                           widget.difficulty,
                                         ),
@@ -643,7 +653,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                       for (final pack in visible)
                         _libraryCard(
                           key: Key('pack-${pack.id}'),
-                          title: pack.title,
+                          title: pack.displayTitle,
                           category: pack.category,
                           details: Text(
                             l10n.questionsCount(
@@ -708,18 +718,98 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Image.asset(
-          cover ?? categoryCoverAsset(category),
+          cover ?? _discoveryCoverAsset(category),
           width: 64,
           height: 64,
           fit: BoxFit.cover,
           cacheWidth: 160,
           excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => ColoredBox(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            child: const Icon(Icons.auto_stories_outlined),
+          ),
         ),
       ),
       title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: details,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
+    ),
+  );
+}
+
+String _discoveryCoverAsset(String category) {
+  final normalized = category.toLowerCase();
+  const photos = <String, String>{
+    'блюда мира': 'media-thumb-countries-swiss-cheese-fondue.jpg',
+    'напитки': 'drink-moroccan-tea-thumb.webp',
+    'коктейли': 'drink-alexander-thumb.webp',
+    'виды салатов': 'quiz-salads-10563741.webp',
+    'паста': 'quiz-pasta-12638661.webp',
+    'пельмени': 'quiz-dumplings-1134713.webp',
+    'хлеб': 'quiz-bread-1080035.webp',
+    'известные спортсмены': 'sport-athlete-abdulrashid-sadulaev-thumb.webp',
+    'команды и клубы': 'sport-team-ajax-thumb.webp',
+    'живопись': 'picture-art-nga-1119.webp',
+  };
+  final file = photos[normalized.split('/').last];
+  if (file != null) return 'assets/quizipedia/$file';
+  if (normalized.contains('спорт')) {
+    return 'assets/categories/cat-atlas/sport.webp';
+  }
+  if (normalized.startsWith('гастрономия') ||
+      normalized.contains('блюд') ||
+      normalized.contains('напит') ||
+      normalized.contains('коктейл')) {
+    return 'assets/categories/cat-atlas/food.webp';
+  }
+  if (normalized.startsWith('искусство') ||
+      normalized.contains('картин') ||
+      normalized.contains('живопис')) {
+    return 'assets/categories/cat-atlas/art.webp';
+  }
+  if (normalized.startsWith('музыка')) {
+    return 'assets/categories/cat-atlas/music.webp';
+  }
+  return categoryCoverAsset(category);
+}
+
+String _childFolderPath(String parent, String child) => child.contains('/')
+    ? child
+    : [if (parent.isNotEmpty) parent, child].join('/');
+
+class _LibraryLoadingPlaceholder extends StatefulWidget {
+  const _LibraryLoadingPlaceholder();
+
+  @override
+  State<_LibraryLoadingPlaceholder> createState() =>
+      _LibraryLoadingPlaceholderState();
+}
+
+class _LibraryLoadingPlaceholderState extends State<_LibraryLoadingPlaceholder>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: Tween<double>(begin: .45, end: 1).animate(_controller),
+    child: Container(
+      width: 180,
+      height: 72,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Center(child: Icon(Icons.auto_stories_outlined)),
     ),
   );
 }

@@ -85,8 +85,8 @@ Widget? _directGame(BuildContext context, String id, {bool read = false}) {
 }
 
 class _PlayHome extends ConsumerStatefulWidget {
-  const _PlayHome({super.key, this.topic, this.mode});
-  final String? topic;
+  const _PlayHome({super.key, this.topic, this.mode, this.section});
+  final String? topic, section;
   final String? mode;
   @override
   ConsumerState<_PlayHome> createState() => _PlayHomeState();
@@ -95,7 +95,7 @@ class _PlayHome extends ConsumerStatefulWidget {
 class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _search = TextEditingController();
   String _query = '';
-  late bool _theory = widget.mode == 'theory';
+  bool get _theory => widget.mode == 'theory';
   @override
   void dispose() {
     _search.dispose();
@@ -151,7 +151,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       for (final pack in packs.value ?? const <CatalogPack>[])
         if (pack.questions >= 20)
           (
-            title: pack.title,
+            title: pack.displayTitle,
             topic: pack.category.split('/').first,
             path: _quizLocation(
               playableQuizId(pack.id),
@@ -182,7 +182,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       final topic = _studyLibraryFolder(module.category).split('/').first;
       readOnly.update(topic, (n) => n + 1, ifAbsent: () => 1);
     }
-    final categories = groups.keys.toList()
+    final categories = {...groups.keys, ...readOnly.keys}.toList()
       ..sort((a, b) {
         const order = [
           'География',
@@ -230,7 +230,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               topic;
     final current = widget.topic;
     final overview = current == null && _query.trim().isEmpty;
-    final theory = current == null ? false : _theory;
+    final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
       for (final game in games)
         if (game.topic == current &&
@@ -271,7 +271,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           )
           .map(
             (pack) => (
-              title: pack.title,
+              title: pack.displayTitle,
               topic: current ?? pack.category.split('/').first,
               path:
                   '/quiz/${Uri.encodeComponent(playableQuizId(pack.id))}/prepare?read=1',
@@ -280,26 +280,126 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ),
     ]..sort((a, b) => a.title.compareTo(b.title));
-    final words = _query.toLowerCase().trim().split(RegExp(r'\s+'));
+    final references = <_GameLink>[
+      for (final item in TopicCollections.groups)
+        (
+          title: ru ? item.$3 : item.$4,
+          topic: t('Подборки', 'Collections'),
+          path: '/topics/${item.$1}',
+          keywords: '${item.$3} ${item.$4} ${item.$5} ${item.$6}',
+          questionCount: 0,
+        ),
+      for (final entry in [
+        (
+          '/atlas/map-preview',
+          'Карта мира',
+          'World map',
+          'география страны столицы атлас',
+        ),
+        (
+          '/atlas/history-map',
+          'Историческая карта',
+          'Historical map',
+          'история границы события атлас',
+        ),
+        (
+          '/play/organs?read=1',
+          'Атлас человека',
+          'Human anatomy atlas',
+          'анатомия органы кости скелет 3d',
+        ),
+        (
+          '/play/elements?read=1',
+          'Таблица Менделеева',
+          'Periodic table',
+          'элементы химия наука',
+        ),
+        ('/atlases', 'Все атласы', 'All atlases', 'интерактивные атласы'),
+      ])
+        (
+          title: t(entry.$2, entry.$3),
+          topic: t('Атласы', 'Atlases'),
+          path: entry.$1,
+          keywords: entry.$4,
+          questionCount: 0,
+        ),
+    ];
+    String normalize(String value) => value.toLowerCase().replaceAll('ё', 'е');
+    final sectionByPath = <String, String>{};
+    for (final m in modules.value ?? const <StudyModule>[]) {
+      final path = '/study/${Uri.encodeComponent(m.id)}';
+      sectionByPath[path] = sectionByPath['$path/practice'] = m.category;
+    }
+    for (final p in packs.value ?? const <CatalogPack>[]) {
+      final id = playableQuizId(p.id);
+      final section = p.category.split('/').last;
+      sectionByPath[_quizLocation(id, null, null, play: true)] = section;
+      sectionByPath['/quiz/${Uri.encodeComponent(id)}/prepare?read=1'] =
+          section;
+    }
+    final sections =
+        (theory ? theoryResults : groups[current] ?? const <_GameLink>[])
+            .map((g) => sectionByPath[g.path])
+            .whereType<String>()
+            .toSet()
+            .toList()
+          ..sort();
+    final selectedSection = sections.contains(widget.section)
+        ? widget.section
+        : null;
+    void setSection(String? value) => context.push(
+      Uri(
+        path: '/quizipedia',
+        queryParameters: {
+          if (current != null) 'topic': current,
+          if (theory) 'mode': 'theory',
+          if (value != null) 'section': value,
+        },
+      ).toString(),
+    );
+    final words = normalize(_query).trim().split(RegExp(r'\s+'));
     final results = overview
         ? const <_GameLink>[]
         : (theory
                   ? theoryResults
                   : (current == null
-                        ? games
+                        ? [
+                            ...games,
+                            ...references,
+                            ...theoryResults.where((g) => g.questionCount == 0),
+                          ]
                         : groups[current] ?? const <_GameLink>[]))
               .where((g) {
-                final text =
-                    '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}'
-                        .toLowerCase();
+                if (current != null &&
+                    selectedSection != null &&
+                    sectionByPath[g.path] != selectedSection)
+                  return false;
+                final text = normalize(
+                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}',
+                );
                 return words.every(text.contains);
               })
               .toList();
+    if (words.first.isNotEmpty) {
+      final query = normalize(_query.trim());
+      int rank(_GameLink link) {
+        final title = normalize(link.title);
+        if (title == query) return 0;
+        if (title.startsWith(query)) return 1;
+        if (words.every(title.contains)) return 2;
+        return 3;
+      }
+
+      results.sort((a, b) {
+        final order = rank(a).compareTo(rank(b));
+        return order != 0 ? order : a.title.compareTo(b.title);
+      });
+    }
     final header = Text(
       overview
           ? t('Что исследуем?', 'What will you explore?')
           : current == null
-          ? t('Найти квиз', 'Find a quiz')
+          ? t('Результаты поиска', 'Search results')
           : label(current),
       style: theme.textTheme.headlineMedium?.copyWith(
         fontWeight: FontWeight.w800,
@@ -329,7 +429,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search_rounded),
             hintText: current == null
-                ? t('Найти квиз или тему', 'Search games and topics')
+                ? t(
+                    'Найти тему, атлас или квиз',
+                    'Search topics, atlases and games',
+                  )
                 : t('Поиск в теме', 'Search this topic'),
             suffixIcon: _query.isEmpty
                 ? null
@@ -380,8 +483,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ),
                         ],
                         selected: {theory},
-                        onSelectionChanged: (selection) =>
-                            setState(() => _theory = selection.first),
+                        onSelectionChanged: (selection) => context.replace(
+                          Uri(
+                            path: '/quizipedia',
+                            queryParameters: {
+                              'topic': current,
+                              if (selection.first) 'mode': 'theory',
+                            },
+                          ).toString(),
+                        ),
                       ),
                     if (short)
                       Row(
@@ -396,6 +506,36 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       const SizedBox(height: 12),
                       searchBox,
                     ],
+                    if (current != null && sections.length > 1)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: DropdownButtonFormField<String>(
+                          key: ValueKey((current, theory, selectedSection)),
+                          initialValue: selectedSection ?? '',
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: t('Подтема', 'Subtopic'),
+                            isDense: true,
+                          ),
+                          items: [
+                            DropdownMenuItem(
+                              value: '',
+                              child: Text(t('Все подтемы', 'All subtopics')),
+                            ),
+                            for (final section in sections)
+                              DropdownMenuItem(
+                                value: section,
+                                child: Text(
+                                  section,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                          ],
+                          onChanged: (value) =>
+                              setSection(value == '' ? null : value),
+                        ),
+                      ),
                     if (overview) ...[
                       if (!short) ...[
                         const SizedBox(height: 12),
@@ -433,6 +573,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
+                          ),
+                          IconButton(
+                            tooltip: t('Все атласы', 'All atlases'),
+                            icon: const Icon(
+                              Icons.collections_bookmark_outlined,
+                            ),
+                            onPressed: () => open('/atlases'),
                           ),
                           PopupMenuButton<String>(
                             tooltip: t('Ещё', 'More'),
@@ -476,21 +623,26 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 compact: short,
                                 title: label(topic),
                                 topic: topic,
-                                examples: groups[topic]!
+                                examples: (groups[topic] ?? const <_GameLink>[])
                                     .take(2)
                                     .map((game) => game.title)
                                     .join(' · '),
                                 quizCount:
-                                    groups[topic]!.length +
+                                    (groups[topic]?.length ?? 0) +
                                     (readOnly[topic] ?? 0),
-                                questionCount: groups[topic]!.fold(
-                                  0,
-                                  (sum, game) => sum + game.questionCount,
-                                ),
+                                questionCount:
+                                    (groups[topic] ?? const <_GameLink>[]).fold(
+                                      0,
+                                      (sum, game) => sum + game.questionCount,
+                                    ),
                                 onTap: () => open(
                                   Uri(
                                     path: '/quizipedia',
-                                    queryParameters: {'topic': topic},
+                                    queryParameters: {
+                                      'topic': topic,
+                                      if (!groups.containsKey(topic))
+                                        'mode': 'theory',
+                                    },
                                   ).toString(),
                                 ),
                               ),
@@ -565,7 +717,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             : label(game.topic),
                       ),
                       trailing: Icon(
-                        theory
+                        theory || game.questionCount == 0
                             ? Icons.menu_book_rounded
                             : Icons.play_circle_fill_rounded,
                         color: colors.primary,

@@ -341,11 +341,11 @@ const _quizPreparations = {
     cover: 'holiday.jpg',
   ),
   'philias-lifestyle-part-1': (
-    title: 'Филии: Образ жизни (ч. 1)',
+    title: 'Филии: вкус, цвет и ритм',
     cover: 'philology.jpg',
   ),
   'philias-lifestyle-part-2': (
-    title: 'Филии: Образ жизни (ч. 2)',
+    title: 'Филии: привычки и увлечения',
     cover: 'philology.jpg',
   ),
   'philias-nature': (title: 'Филии: природа и стихии', cover: 'philology.jpg'),
@@ -397,7 +397,7 @@ class _QuizPreparationPage extends ConsumerStatefulWidget {
 }
 
 class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
-  late bool _reading = widget.location.queryParameters['read'] == '1';
+  late bool _reading = widget.location.queryParameters['read'] != '0';
   bool _started = false;
   String get quizId => widget.quizId;
 

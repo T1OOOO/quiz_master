@@ -6,6 +6,42 @@ import 'package:quiz_app/main.dart';
 import 'package:quiz_app/cat_theme_art.dart';
 
 void main() {
+  testWidgets(
+    'global search finds a reading-only article and opens its stable route',
+    (tester) async {
+      final article = StudyModule(
+        id: 'reader-one',
+        title: 'Пчёлы в городе',
+        description: 'Опылители',
+        category: 'Городская экология',
+        readingMinutesEstimate: 2,
+        articleMarkdown: 'Текст',
+        objectives: [],
+        sourceQuizIds: [],
+        sources: [],
+        questions: [],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => []),
+            studyModulesProvider.overrideWith((_) async => [article]),
+          ],
+          child: const QuizApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'пчелы');
+      await tester.pumpAndSettle();
+      final entry = find.byKey(const ValueKey('/study/reader-one'));
+      await tester.ensureVisible(entry);
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byType(StudyArticlePage), findsOneWidget);
+      expect(find.text('Пчёлы в городе'), findsWidgets);
+    },
+  );
+
   testWidgets('landscape shows topic names before scrolling', (tester) async {
     tester.view.physicalSize = const Size(844, 390);
     tester.view.devicePixelRatio = 1;

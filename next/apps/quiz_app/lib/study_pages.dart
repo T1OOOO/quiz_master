@@ -359,6 +359,9 @@ String _studyLibraryFolder(String category) => switch (category) {
   'Языковые термины' ||
   'Поговорки и крылатые фразы' ||
   'Популярные стихи' => 'Филология/$category',
+  'Видеоигры' => 'Игры/$category',
+  'Мультфильмы' ||
+  'Аниме' ||
   'Культовые фильмы' ||
   'Культовые сериалы' ||
   'Телепередачи' => 'Кино/$category',
@@ -518,11 +521,11 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                       : 1,
                                   crossAxisSpacing: 12,
                                   mainAxisSpacing: 12,
-                                  mainAxisExtent:
-                                      154 +
-                                      4 *
-                                          MediaQuery.textScalerOf(context)
-                                              .scale(16),
+                                  // Keep every tile in a row the same height.
+                                  // Text is clamped by SourceFolderCard, so a
+                                  // larger text scale must not change the grid
+                                  // geometry from one card to the next.
+                                  mainAxisExtent: 220,
                                 ),
                             itemCount: folders
                                 ? categories.length
@@ -607,6 +610,9 @@ class StudyArticlePage extends ConsumerWidget {
             final count = l10n.questionsCount(
               fullRound ? 20 : questions.length,
             );
+            final neighbors = _studyNeighbors(modules, module);
+            final previous = neighbors.$1;
+            final next = neighbors.$2;
             return LearningTopicTabs(
               startInPractice: startInPractice,
               theory: (context) => Center(
@@ -636,6 +642,14 @@ class StudyArticlePage extends ConsumerWidget {
                                       module.readingMinutesEstimate,
                                     ),
                               ),
+                              if (questions.length > 20)
+                                Text(
+                                  _atlasQuizLabel(
+                                    context,
+                                    'In this topic: ${questions.length} questions',
+                                    'Всего в подтеме: ${l10n.questionsCount(questions.length)}',
+                                  ),
+                                ),
                               if (module.questions.isNotEmpty) ...[
                                 const SizedBox(height: 16),
                                 FilledButton.icon(
@@ -763,6 +777,12 @@ class StudyArticlePage extends ConsumerWidget {
                         ),
                       for (final quizId in module.sourceQuizIds)
                         _StudyQuizLink(quizId: quizId),
+                      const SizedBox(height: 8),
+                      _StudyArticleNavigation(
+                        category: module.category,
+                        previous: previous,
+                        next: next,
+                      ),
                     ],
                   ),
                 ),
@@ -775,6 +795,94 @@ class StudyArticlePage extends ConsumerWidget {
             );
           },
         ),
+  );
+}
+
+/// Returns adjacent articles in a stable, reader-friendly order.
+/// Athlete articles include `country · sport` in their description; sorting
+/// by that prefix keeps sports together instead of mixing the catalogue's
+/// insertion order.
+(StudyModule?, StudyModule?) _studyNeighbors(
+  List<StudyModule> modules,
+  StudyModule current,
+) {
+  final siblings =
+      modules.where((module) => module.category == current.category).toList()
+        ..sort((a, b) {
+          if (current.category == 'Известные спортсмены') {
+            final sportA = a.description.split('·').last.trim();
+            final sportB = b.description.split('·').last.trim();
+            final bySport = sportA.compareTo(sportB);
+            if (bySport != 0) return bySport;
+          }
+          return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+        });
+  final index = siblings.indexWhere((module) => module.id == current.id);
+  if (index < 0) return (null, null);
+  return (
+    index == 0 ? null : siblings[index - 1],
+    index + 1 >= siblings.length ? null : siblings[index + 1],
+  );
+}
+
+class _StudyArticleNavigation extends StatelessWidget {
+  const _StudyArticleNavigation({
+    required this.category,
+    required this.previous,
+    required this.next,
+  });
+  final String category;
+  final StudyModule? previous, next;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: OutlinedButton.icon(
+          key: const Key('study-back-to-library'),
+          onPressed: () => context.canPop()
+              ? context.pop()
+              : context.go(
+                  Uri(
+                    path: '/quizipedia',
+                    queryParameters: {
+                      'topic': _studyLibraryFolder(category).split('/').first,
+                      'mode': 'theory',
+                      'section': category,
+                    },
+                  ).toString(),
+                ),
+          icon: const Icon(Icons.arrow_back_rounded),
+          label: Text(_atlasQuizLabel(context, 'Back', 'Назад')),
+        ),
+      ),
+      if (previous != null)
+        IconButton(
+          tooltip: _atlasQuizLabel(
+            context,
+            'Previous article',
+            'Предыдущая статья',
+          ),
+          onPressed: () =>
+              context.replace('/study/${Uri.encodeComponent(previous!.id)}'),
+          icon: const Icon(Icons.chevron_left),
+        ),
+      if (next != null) ...[
+        const SizedBox(width: 8),
+        Expanded(
+          child: FilledButton.icon(
+            key: const Key('study-next-article'),
+            onPressed: next == null
+                ? null
+                : () => context.replace(
+                    '/study/${Uri.encodeComponent(next!.id)}',
+                  ),
+            icon: const Icon(Icons.arrow_forward_rounded),
+            label: Text(_atlasQuizLabel(context, 'Next', 'Далее')),
+          ),
+        ),
+      ],
+    ],
   );
 }
 

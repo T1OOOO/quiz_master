@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'animal_atlas.dart';
 import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
+import 'playable_counts.dart';
 
 enum _PictureTopic {
   cats('Породы кошек', 'Cat breeds'),
@@ -817,8 +818,8 @@ class PictureQuizPage extends StatelessWidget {
                 subtitle: textTests
                     ? Text(
                         ru
-                            ? '6 вопросов · Без рейтинга'
-                            : '6 questions · Unranked',
+                            ? 'Вопросов: ${playableQuestionCount(topic.name)}'
+                            : '${playableQuestionCount(topic.name)} questions',
                       )
                     : null,
                 trailing: const Icon(Icons.chevron_right),
@@ -943,11 +944,10 @@ class _PictureTheoryState extends State<_PictureTheory> {
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
       final entries = snapshot.data!;
-      final practiceCount = buildPictureRound(
-        entries,
-        Random(0),
-        maxQuestions: widget.fullRound ? 20 : _roundQuestionLimit(widget.topic),
-      ).length;
+      final practiceCount = entries
+          .map((e) => e.prompt ?? e.name)
+          .toSet()
+          .length;
       final introduction = widget.topic == _PictureTopic.operaTest
           ? (widget.ru
                 ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'

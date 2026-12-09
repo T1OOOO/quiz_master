@@ -1,10 +1,12 @@
-# Филии: Образ жизни (ч. 1)
+# Филии: вкус, цвет и ритм
 
 ![Иллюстрация к разделу филологии Quiz Master](../../categories/philology.jpg)
 
 ## Как устроены слова
 
 В слове «хроматический» слышится *chrōma*, цвет, а в «ксантине» — *xanthos*, жёлтый оттенок. Греческое *phileō* связано с любовью или приязнью, *erythros* означает красный. [LSJ: phileō](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n110979/) · [LSJ: chrōma](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n115055/)
+
+Корень **phile-** обозначает дружескую привязанность или интерес. В слове **энофил** он соединяется с *oinos* и означает ценителя вина, а в **англофил** — с названием английской культуры. Корень подсказывает направление значения, но окончательное толкование проверяется словарём.
 
 ## Перед стартом
 
