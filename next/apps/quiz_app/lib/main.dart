@@ -540,16 +540,27 @@ GoRouter createRouter({String initialLocation = '/'}) {
               }
               return state.uri.replace(path: '/quiz/$id/prepare').toString();
             },
-            builder: (_, state) => CatalogPage(
-              key: ValueKey(state.uri.toString()),
-              quizId: state.pathParameters['quizId']!,
-              round: state.uri.queryParameters.containsKey('round')
-                  ? int.tryParse(state.uri.queryParameters['round']!) ?? -1
-                  : null,
-              difficulty: difficultyBandFromWire(
-                state.uri.queryParameters['difficulty'],
-              ),
-            ),
+            builder: (_, state) {
+              final rawId = state.pathParameters['quizId']!;
+              final id = playableQuizId(rawId);
+              if (_quizPreparations.containsKey(id)) {
+                return _QuizPreparationPage(
+                  key: ValueKey(state.uri.toString()),
+                  quizId: id,
+                  location: state.uri,
+                );
+              }
+              return CatalogPage(
+                key: ValueKey(state.uri.toString()),
+                quizId: rawId,
+                round: state.uri.queryParameters.containsKey('round')
+                    ? int.tryParse(state.uri.queryParameters['round']!) ?? -1
+                    : null,
+                difficulty: difficultyBandFromWire(
+                  state.uri.queryParameters['difficulty'],
+                ),
+              );
+            },
           ),
           GoRoute(path: '/gallery', builder: (_, _) => const GalleryPage()),
           GoRoute(path: '/history', builder: (_, _) => const HistoryPage()),

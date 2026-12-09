@@ -531,6 +531,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         : [
                             ...?groups[current],
                             if (current == 'Спорт') ...sportGames,
+                            ...theoryResults.where((g) => g.questionCount == 0),
                           ]))
               .where((g) {
                 if (current != null &&
@@ -586,132 +587,135 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     Widget itemCard(_GameLink game) {
       final coverFile = _gameCovers[game.path.split('?').first];
       final isRead = theory || game.questionCount == 0;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Material(
-          key: ValueKey(game.path),
-          color: palette.tile,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: palette.tileBorder),
-          ),
-          child: InkWell(
-            onTap: () => open(game.path),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
+      return Material(
+        key: ValueKey(game.path),
+        color: palette.tile,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: palette.tileBorder),
+        ),
+        child: InkWell(
+          onTap: () => open(game.path),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: 100,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
                       groupPhotos[game.path.replaceFirst('&read=1', '')] ??
                           articleArt[game.path] ??
                           (coverFile == null
                               ? catThemeArtAsset(game.topic)
                               : 'assets/quizipedia/$coverFile'),
-                      width: 48,
-                      height: 48,
                       fit: BoxFit.cover,
                       alignment: current == 'Спорт'
                           ? Alignment.topCenter
                           : Alignment.center,
-                      cacheWidth: 144,
+                      cacheWidth: 420,
                       errorBuilder: (context, error, stackTrace) => ColoredBox(
                         color: palette.core,
-                        child: SizedBox(
-                          width: 48,
-                          height: 48,
-                          child: Icon(
-                            Icons.collections_bookmark_outlined,
-                            color: palette.muted,
-                          ),
+                        child: Icon(
+                          Icons.collections_bookmark_outlined,
+                          color: palette.muted,
+                          size: 32,
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          game.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: palette.text,
-                            fontWeight: FontWeight.w700,
-                            height: 1.2,
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Colors.transparent, Color(0x9E081220)],
+                          stops: [0.35, 1.0],
+                        ),
+                      ),
+                    ),
+                    PositionedDirectional(
+                      top: 8,
+                      end: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isRead
+                              ? palette.core.withValues(alpha: 0.9)
+                              : palette.action.withValues(alpha: 0.94),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isRead
+                                ? palette.tileBorder
+                                : Colors.white.withValues(alpha: 0.28),
                           ),
                         ),
-                        const SizedBox(height: 5),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          crossAxisAlignment: WrapCrossAlignment.center,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              label(game.topic),
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: palette.muted,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            if (game.questionCount > 0)
-                              QmBadge(
-                                icon: Icons.quiz_outlined,
-                                text:
-                                    '${ru ? "Вопросов" : "Questions"}: ${game.questionCount}',
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: MediaQuery.sizeOf(context).width >= 520
-                          ? 12
-                          : 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isRead ? palette.softAccent : palette.action,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          isRead
-                              ? Icons.menu_book_rounded
-                              : Icons.play_arrow_rounded,
-                          size: 18,
-                          color: isRead ? palette.accent : palette.onAction,
-                        ),
-                        if (MediaQuery.sizeOf(context).width >= 520) ...[
-                          const SizedBox(width: 5),
-                          Text(
-                            isRead
-                                ? t('Читать', 'Read')
-                                : t('Играть', 'Play'),
-                            style: TextStyle(
+                            Icon(
+                              isRead
+                                  ? Icons.menu_book_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 14,
                               color: isRead
                                   ? palette.accent
                                   : palette.onAction,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 13,
                             ),
-                          ),
-                        ],
-                      ],
+                            const SizedBox(width: 4),
+                            Text(
+                              isRead
+                                  ? t('Читать', 'Read')
+                                  : t('Играть', 'Play'),
+                              style: TextStyle(
+                                color: isRead
+                                    ? palette.accent
+                                    : palette.onAction,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        game.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: palette.text,
+                          fontWeight: FontWeight.w800,
+                          height: 1.2,
+                        ),
+                      ),
+                      const Spacer(),
+                      QmBadge(
+                        icon: game.questionCount > 0
+                            ? Icons.quiz_outlined
+                            : Icons.menu_book_rounded,
+                        text: game.questionCount > 0
+                            ? '${ru ? "Вопросов" : "Questions"}: ${game.questionCount}'
+                            : t('Статья', 'Article'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       );
@@ -729,6 +733,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           1,
           4,
         );
+        final cardCols = width >= 860 * scale
+            ? 4
+            : width >= 560 * scale
+            ? 3
+            : width >= 280 * scale
+            ? 2
+            : 1;
+        final cardExtent = (196 * scale).clamp(192.0, 236.0);
         final tileWidth = (innerWidth - (cols - 1) * 10) / cols;
         final searchBox = TextField(
           controller: _search,
@@ -1044,27 +1056,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      QmModeSwitcher(
-                        key: const Key('topic-mode-toggle'),
-                        theorySelected: theory,
-                        theoryLabel: t('Теория', 'Theory'),
-                        practiceLabel: t('Практика', 'Practice'),
-                        theoryImage:
-                            'assets/categories/cat-atlas/literature.webp',
-                        practiceImage: 'assets/quizipedia/home-quizzes.webp',
-                        onChanged: (isTheory) => context.replace(
-                          Uri(
-                            path: '/quizipedia',
-                            queryParameters: {
-                              'topic': current,
-                              if (isTheory) 'mode': 'theory',
-                              if (selectedSection != null)
-                                'section': selectedSection,
-                            },
-                          ).toString(),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
                       searchBox,
                     ] else if (short)
                       Row(
@@ -1281,90 +1272,82 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               ),
             ),
             if (!overview && shouldGroupSubtopics)
-              SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: margin),
-                sliver: SliverList.builder(
-                  itemCount: groupedEntries.fold<int>(
-                    0,
-                    (sum, g) => sum + 1 + g.value.length,
+              for (var gIdx = 0; gIdx < groupedEntries.length; gIdx++) ...[
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    margin,
+                    gIdx == 0 ? 2 : 12,
+                    margin,
+                    8,
                   ),
-                  itemBuilder: (context, idx) {
-                    var cursor = idx;
-                    for (var gIdx = 0; gIdx < groupedEntries.length; gIdx++) {
-                      final group = groupedEntries[gIdx];
-                      if (cursor == 0) {
-                        final tint = gIdx.isEven
+                  sliver: SliverToBoxAdapter(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: gIdx.isEven
                             ? palette.headerPeach
-                            : palette.headerAmber;
-                        return Padding(
-                          padding: EdgeInsets.only(
-                            top: gIdx == 0 ? 2 : 10,
-                            bottom: 6,
+                            : palette.headerAmber,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: palette.coreBorder),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        children: [
+                          QmMiniArt(
+                            catThemeArtAsset(current),
+                            size: 24,
+                            radius: 7,
+                            fallbackIcon: Icons.folder_open_rounded,
                           ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: tint,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: palette.coreBorder),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 24,
-                                  decoration: BoxDecoration(
-                                    color: palette.core.withValues(alpha: 0.9),
-                                    borderRadius: BorderRadius.circular(7),
-                                    border: Border.all(
-                                      color: palette.tileBorder,
-                                    ),
-                                  ),
-                                  child: Icon(
-                                    Icons.folder_open_rounded,
-                                    size: 15,
-                                    color: palette.accent,
-                                  ),
-                                ),
-                                const SizedBox(width: 9),
-                                Expanded(
-                                  child: Text(
-                                    ru
-                                        ? group.key
-                                        : sports?.english[group.key] ??
-                                              group.key,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.titleSmall?.copyWith(
-                                      color: palette.text,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                QmBadge(text: '${group.value.length}'),
-                              ],
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: Text(
+                              ru
+                                  ? groupedEntries[gIdx].key
+                                  : sports?.english[groupedEntries[gIdx].key] ??
+                                        groupedEntries[gIdx].key,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: palette.text,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
-                        );
-                      }
-                      cursor--;
-                      if (cursor < group.value.length) {
-                        return itemCard(group.value[cursor]);
-                      }
-                      cursor -= group.value.length;
-                    }
-                    return const SizedBox.shrink();
-                  },
+                          const SizedBox(width: 8),
+                          QmBadge(text: '${groupedEntries[gIdx].value.length}'),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              )
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: margin),
+                  sliver: SliverGrid.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: cardCols,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      mainAxisExtent: cardExtent,
+                    ),
+                    itemCount: groupedEntries[gIdx].value.length,
+                    itemBuilder: (context, i) =>
+                        itemCard(groupedEntries[gIdx].value[i]),
+                  ),
+                ),
+              ]
             else if (!overview)
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: margin),
-                sliver: SliverList.builder(
+                sliver: SliverGrid.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: cardCols,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    mainAxisExtent: cardExtent,
+                  ),
                   itemCount: results.length,
                   itemBuilder: (context, i) => itemCard(results[i]),
                 ),

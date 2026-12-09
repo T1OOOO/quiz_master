@@ -398,7 +398,7 @@ class _QuizPreparationPage extends ConsumerStatefulWidget {
 
 class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
   late bool _reading = widget.location.queryParameters['read'] != '0';
-  bool _started = false;
+  late bool _started = widget.location.queryParameters['play'] == '1';
   String get quizId => widget.quizId;
 
   @override
@@ -436,6 +436,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
         },
       ).toString(),
       body: LearningTopicTabs(
+        startInPractice: options['play'] == '1',
         theory: (_) => _reading
             ? Center(
                 child: ConstrainedBox(

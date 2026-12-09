@@ -178,7 +178,7 @@ void main() {
     });
   }
 
-  testWidgets('selected topic switches between theory and practice', (
+  testWidgets('selected topic has no outer toggle and shows tabs inside quiz', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -201,18 +201,19 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('topic-mode-toggle')), findsOneWidget);
-    expect(find.text('Практика'), findsOneWidget);
-    await tester.tap(find.text('Теория'));
-    await tester.pump();
-    expect(find.text('Теория'), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('/quiz/prep-capitals-world/prepare?read=1')),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Практика'));
-    await tester.pump();
+    expect(find.byKey(const Key('topic-mode-toggle')), findsNothing);
     expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Столицы');
+    await tester.pump();
+    final capitalsCard = find.byKey(
+      const ValueKey('/quiz/prep-capitals-world?play=1'),
+    );
+    expect(capitalsCard, findsOneWidget);
+    await tester.tap(capitalsCard);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Теория'), findsOneWidget);
+    expect(find.text('Практика'), findsOneWidget);
   });
   testWidgets(
     'every shipped theme has unique art and at least fifty available questions',
