@@ -318,10 +318,12 @@ Future<List<PictureEntry>> _entries(
 
   if (topic == _PictureTopic.plants || topic == _PictureTopic.rarePlants) {
     final rare = topic == _PictureTopic.rarePlants;
+    final rows = [
+      ...(await read(rare ? 'picture_rare_plants' : 'picture_plants') as List),
+      if (!rare) ...await read('picture_rare_plants') as List,
+    ];
     return [
-      for (final row in await read(
-        rare ? 'picture_rare_plants' : 'picture_plants',
-      ) as List)
+      for (final row in rows)
         PictureEntry(
           name: local(row, 'name'),
           asset: value(row, 'asset'),
@@ -467,16 +469,30 @@ Future<List<PictureEntry>> _entries(
     final credits = {
       for (final row in catalog['credits'] as List) row['id']: row,
     };
+    final landmarkRows = (catalog['landmarks'] as List).cast<Map>();
+    final known = landmarkRows.map((row) => row['id']).toSet();
+    final media = (await read('atlas_media') as List).where(
+      (row) => row['scope'] == 'landmarks' && !known.contains(row['id']),
+    );
     return [
-      for (final row in catalog['landmarks'] as List)
-        if (credits[row['credit_id']] case final Map credit)
+      for (final row in landmarkRows)
+        if (credits[row['credit_id']] is Map)
           PictureEntry(
             name: local(row, 'name'),
             asset: value(row, 'image_asset'),
             fact: local(row, 'explanation'),
-            source: value(credit, 'source_url'),
+            source: value(credits[row['credit_id']], 'source_url'),
             credit:
-                '${value(credit, 'attribution')} · ${value(credit, 'license')}',
+                '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
+          ),
+      for (final row in media)
+        if (row['source_url'] case final String source)
+          PictureEntry(
+            name: value(row, 'id'),
+            asset: value(row, 'asset'),
+            fact: value(row, 'attribution'),
+            source: source,
+            credit: '${value(row, 'attribution')} · ${value(row, 'license')}',
           ),
     ];
   }
