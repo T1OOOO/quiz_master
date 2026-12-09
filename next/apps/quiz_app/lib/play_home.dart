@@ -818,12 +818,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             title: t('Мир и природа', 'World & Nature'),
             icon: Icons.public_rounded,
+            image: 'assets/categories/cat-atlas/geography.webp',
             color: palette.headerMint,
             topics: const ['География', 'Природа', 'Биология', 'Наука'],
           ),
           (
             title: t('Культура и искусство', 'Culture & Art'),
             icon: Icons.palette_rounded,
+            image: 'assets/categories/cat-atlas/art.webp',
             color: palette.headerPeach,
             topics: const [
               'Кино',
@@ -836,6 +838,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             title: t('История и общество', 'History & Society'),
             icon: Icons.auto_stories_rounded,
+            image: 'assets/categories/cat-atlas/history.webp',
             color: palette.headerAmber,
             topics: const ['История', 'Люди', 'Гастрономия', 'Спорт'],
           ),
@@ -852,6 +855,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             (
               title: m.title,
               icon: m.icon,
+              image: m.image,
               color: m.color,
               topics: [
                 for (final tName in m.topics)
@@ -862,6 +866,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             (
               title: t('Язык, логика и досуг', 'Language, Logic & Leisure'),
               icon: Icons.extension_rounded,
+              image: 'assets/categories/cat-atlas/games.webp',
               color: palette.sectionHeaderWarm,
               topics: remainingTopics,
             ),
@@ -886,6 +891,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final quickCols = innerWidth >= 520 ? 4 : (innerWidth >= 280 ? 2 : 1);
         final quickTileWidth =
             (innerWidth - (quickCols - 1) * 8 - 1) / quickCols;
+        final tallDesktop =
+            box.maxWidth >= 720 && MediaQuery.sizeOf(context).height >= 680;
         final quickItems = [
           (
             key: const Key('world-atlas-preview'),
@@ -897,7 +904,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             key: const Key('home-all-atlases-quick'),
             title: t('Все атласы', 'All atlases'),
-            subtitle: t('Анатомия, химия, мир', 'Anatomy, chemistry, world'),
+            subtitle: t('24 интерактивных атласа', '24 interactive atlases'),
             image: 'assets/quizipedia/home-anatomy.webp',
             path: '/atlases',
           ),
@@ -915,7 +922,98 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             image: 'assets/quizipedia/preview-music.webp',
             path: '/play/songTitles',
           ),
+          (
+            key: const Key('home-quick-paintings'),
+            title: t('Известные картины', 'Famous paintings'),
+            subtitle: t('Шедевры живописи', 'Art masterpieces'),
+            image: 'assets/quizipedia/picture-art-436535.webp',
+            path: '/play/paintings',
+          ),
+          (
+            key: const Key('home-quick-landmarks'),
+            title: t('Достопримечательности', 'Landmarks'),
+            subtitle: t('Памятники мира', 'World monuments'),
+            image: 'assets/quizipedia/quiz-landmarks-1659910.webp',
+            path: '/play/landmarks',
+          ),
+          (
+            key: const Key('home-quick-elements'),
+            title: t('Таблица Менделеева', 'Periodic table'),
+            subtitle: t('Все 118 элементов', 'All 118 elements'),
+            image: 'assets/quizipedia/home-chemistry.webp',
+            path: '/play/elements?read=1',
+          ),
+          (
+            key: const Key('home-quick-anatomy'),
+            title: t('Атлас человека', 'Human atlas'),
+            subtitle: t('Органы и 3D-анатомия', 'Organs & 3D anatomy'),
+            image: 'assets/quizipedia/preview-anatomy-orientation.webp',
+            path: '/play/organs?read=1',
+          ),
         ];
+
+        Widget quickTile(
+          ({Key key, String title, String subtitle, String image, String path})
+          item,
+          double tileW,
+        ) => SizedBox(
+          width: tileW,
+          child: Material(
+            key: item.key,
+            color: palette.tile,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: palette.tileBorder),
+            ),
+            child: InkWell(
+              onTap: () => open(item.path),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        item.image,
+                        width: 36,
+                        height: 36,
+                        fit: BoxFit.cover,
+                        cacheWidth: 108,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            item.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: palette.text,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(
+                            item.subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: palette.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
 
         return CustomScrollView(
           key: PageStorageKey('play-home-${current ?? "all"}'),
@@ -1063,85 +1161,30 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             'Quick start & atlases',
                           ),
                           icon: Icons.explore_rounded,
+                          imageAsset: 'assets/quizipedia/home-earth.webp',
                           headerColor: palette.headerAmber,
+                          trailing: QmBadge(text: '${quickItems.length}'),
                           compact: true,
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              for (final item in quickItems)
-                                SizedBox(
-                                  width: quickTileWidth,
-                                  child: Material(
-                                    key: item.key,
-                                    color: palette.tile,
-                                    clipBehavior: Clip.antiAlias,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      side: BorderSide(
-                                        color: palette.tileBorder,
-                                      ),
-                                    ),
-                                    child: InkWell(
-                                      onTap: () => open(item.path),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(6),
-                                        child: Row(
-                                          children: [
-                                            ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              child: Image.asset(
-                                                item.image,
-                                                width: 36,
-                                                height: 36,
-                                                fit: BoxFit.cover,
-                                                cacheWidth: 108,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    item.title,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: theme
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                          color: palette.text,
-                                                          fontWeight:
-                                                              FontWeight.w800,
-                                                        ),
-                                                  ),
-                                                  Text(
-                                                    item.subtitle,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: theme
-                                                        .textTheme
-                                                        .labelSmall
-                                                        ?.copyWith(
-                                                          color: palette.muted,
-                                                        ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
+                          child: tallDesktop
+                              ? Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final item in quickItems)
+                                      quickTile(item, quickTileWidth),
+                                  ],
+                                )
+                              : SizedBox(
+                                  height: 56,
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: quickItems.length,
+                                    separatorBuilder: (_, _) =>
+                                        const SizedBox(width: 8),
+                                    itemBuilder: (_, i) =>
+                                        quickTile(quickItems[i], 210),
                                   ),
                                 ),
-                            ],
-                          ),
                         ),
                       ],
                       SizedBox(height: short ? 8 : 16),
@@ -1152,6 +1195,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           QmSectionFrame(
                             title: macro.title,
                             icon: macro.icon,
+                            imageAsset: macro.image,
                             headerColor: macro.color,
                             trailing: QmBadge(text: '${macro.topics.length}'),
                             child: topicGrid(macro.topics),

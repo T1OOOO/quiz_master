@@ -35,6 +35,11 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
+import 'organ_atlas.dart';
+import 'vascular_atlas.dart';
+import 'culture_catalog.dart';
+import 'screen_catalog.dart';
+import 'literature_catalog.dart';
 import 'knowledge_map/android_install.dart';
 import 'ui_theme.dart';
 
@@ -679,6 +684,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'География и история',
               ),
               icon: Icons.public_rounded,
+              imageAsset: 'assets/quizipedia/home-earth.webp',
               headerColor: palette.headerMint,
               compact: !wide,
               trailing: const QmBadge(text: '4'),
@@ -753,13 +759,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             QmSectionFrame(
               title: _t(
                 context,
-                'Science, Body & Space',
-                'Наука, человек и космос',
+                'Human, Anatomy & Science',
+                'Человек, анатомия и наука',
               ),
               icon: Icons.science_rounded,
+              imageAsset: 'assets/quizipedia/home-anatomy.webp',
               headerColor: palette.headerAmber,
               compact: !wide,
-              trailing: const QmBadge(text: '4'),
+              trailing: const QmBadge(text: '8'),
               child: Wrap(
                 spacing: gap,
                 runSpacing: gap,
@@ -769,11 +776,70 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     title: _t(context, 'Human atlas', 'Атлас человека'),
                     subtitle: _t(
                       context,
-                      'Organs, skeleton & 3D',
-                      'Органы, скелет и 3D',
+                      'Interactive layers',
+                      'Интерактивные слои',
                     ),
                     image: 'home-anatomy.webp',
                     onTap: _openAnatomy,
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-organs-3d'),
+                    title: _t(context, '3D Organs', '3D-модель органов'),
+                    subtitle: _t(
+                      context,
+                      '3D interactive anatomy',
+                      'Объёмная анатомия',
+                    ),
+                    image: 'preview-anatomy-orientation.webp',
+                    onTap: () => open(
+                      OrganAtlasPage(
+                        bundle: widget.bundle,
+                        startIn3D: true,
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-skeleton'),
+                    title: _t(context, 'Skeleton & bones', 'Скелет и кости'),
+                    subtitle: _t(
+                      context,
+                      'Bones & joints',
+                      'Кости и суставы',
+                    ),
+                    image: 'preview-skeleton-display.png',
+                    onTap: () => open(
+                      OrganAtlasPage(
+                        bundle: widget.bundle,
+                        initialScope: OrganAtlasScope.bones,
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-brain'),
+                    title: _t(context, 'Brain & nerves', 'Мозг и нервная система'),
+                    subtitle: _t(
+                      context,
+                      'Cortex & regions',
+                      'Отделы мозга',
+                    ),
+                    image: 'preview-brain-display.png',
+                    onTap: () => open(
+                      OrganAtlasPage(
+                        bundle: widget.bundle,
+                        initialScope: OrganAtlasScope.brain,
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-vascular'),
+                    title: _t(context, 'Vessels & heart', 'Сосуды и сердце'),
+                    subtitle: _t(
+                      context,
+                      'Arteries, veins & circulation',
+                      'Артерии и кровообращение',
+                    ),
+                    image: 'preview-endocrine.webp',
+                    onTap: () => open(VascularAtlasPage(bundle: widget.bundle)),
                   ),
                   atlasTile(
                     key: const Key('home-periodic-table'),
@@ -815,13 +881,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
             QmSectionFrame(
               title: _t(
                 context,
-                'Culture & Reference',
-                'Культура и справочники',
+                'Culture, Cinema & Art',
+                'Культура, кино и искусство',
               ),
-              icon: Icons.auto_stories_rounded,
+              icon: Icons.palette_rounded,
+              imageAsset: 'assets/categories/cat-atlas/art.webp',
               headerColor: palette.headerPeach,
               compact: !wide,
-              trailing: const QmBadge(text: '4'),
+              trailing: const QmBadge(text: '8'),
               child: Wrap(
                 spacing: gap,
                 runSpacing: gap,
@@ -842,6 +909,112 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                       ),
                     ),
                   ),
+                  atlasTile(
+                    key: const Key('atlas-art-catalog'),
+                    title: _t(context, 'Art & paintings', 'Живопись и искусство'),
+                    subtitle: _t(
+                      context,
+                      'Paintings & artists',
+                      'Картины и художники',
+                    ),
+                    image: 'assets/categories/cat-atlas/art.webp',
+                    onTap: () => open(const CultureCatalogPage(art: true)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-classical-catalog'),
+                    title: _t(context, 'Classical music', 'Классическая музыка'),
+                    subtitle: _t(
+                      context,
+                      'Composers & works',
+                      'Композиторы и произведения',
+                    ),
+                    image: 'assets/categories/cat-atlas/music.webp',
+                    onTap: () => open(const CultureCatalogPage(classical: true)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-cinema-films'),
+                    title: _t(context, 'Films & directors', 'Кино и режиссёры'),
+                    subtitle: _t(
+                      context,
+                      'Posters, years & facts',
+                      'Афиши, годы и факты',
+                    ),
+                    image: 'preview-cinema.webp',
+                    onTap: () => open(const ScreenCatalogPage(actors: false)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-cinema-actors'),
+                    title: _t(context, 'Actors & roles', 'Актёры и роли'),
+                    subtitle: _t(
+                      context,
+                      'Portraits & filmography',
+                      'Портреты и фильмография',
+                    ),
+                    image: 'assets/categories/cat-atlas/cinema.webp',
+                    onTap: () => open(const ScreenCatalogPage(actors: true)),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-literature'),
+                    title: _t(context, 'Literature & authors', 'Литература и авторы'),
+                    subtitle: _t(
+                      context,
+                      'Classics & modern works',
+                      'Книги, эпохи и авторы',
+                    ),
+                    image: 'assets/categories/cat-atlas/literature.webp',
+                    onTap: () => open(const LiteratureCatalogPage()),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-people'),
+                    title: _t(context, 'People & discoveries', 'Люди и открытия'),
+                    subtitle: _t(
+                      context,
+                      'Biographies & works',
+                      'Учёные, авторы и деятели',
+                    ),
+                    image: 'assets/categories/cat-atlas/people.webp',
+                    onTap: () => open(
+                      KnowledgeAtlasPage(
+                        section: 'people',
+                        bundle: widget.bundle,
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-culture'),
+                    title: _t(context, 'World culture', 'Мировая культура'),
+                    subtitle: _t(
+                      context,
+                      'Cinema, books & opera',
+                      'Кино, книги и опера',
+                    ),
+                    image: 'assets/categories/cat-atlas/philology.webp',
+                    onTap: () => open(
+                      KnowledgeAtlasPage(
+                        section: 'culture',
+                        bundle: widget.bundle,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            QmSectionFrame(
+              title: _t(
+                context,
+                'World, Traditions & Brands',
+                'Мир, традиции и бренды',
+              ),
+              icon: Icons.auto_stories_rounded,
+              imageAsset: 'assets/quizipedia/preview-food.webp',
+              headerColor: palette.sectionHeaderWarm,
+              compact: !wide,
+              trailing: const QmBadge(text: '4'),
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
                   atlasTile(
                     key: const Key('atlas-food'),
                     title: _t(context, 'World cuisine', 'Блюда и кухни'),
@@ -868,19 +1041,39 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     key: const Key('atlas-beliefs'),
                     title: _t(
                       context,
-                      'Mythology & beliefs',
-                      'Мифология и религии',
+                      'Greek mythology',
+                      'Греческая мифология',
                     ),
                     subtitle: _t(
                       context,
-                      'Greek gods & traditions',
-                      'Боги, мифы и традиции',
+                      'Gods, heroes & myths',
+                      'Боги, герои и мифы',
                     ),
                     image: 'preview-mythology-greece-cover.webp',
                     onTap: () => open(
                       BeliefAtlasPage(
                         bundle: widget.bundle,
                         initialSection: 'greek',
+                      ),
+                    ),
+                  ),
+                  atlasTile(
+                    key: const Key('atlas-religions'),
+                    title: _t(
+                      context,
+                      'World religions',
+                      'Религии мира',
+                    ),
+                    subtitle: _t(
+                      context,
+                      'Traditions & geography',
+                      'Традиции и география',
+                    ),
+                    image: 'assets/categories/cat-atlas/mythology.webp',
+                    onTap: () => open(
+                      BeliefAtlasPage(
+                        bundle: widget.bundle,
+                        initialSection: 'religions',
                       ),
                     ),
                   ),

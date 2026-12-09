@@ -167,6 +167,7 @@ class QmSectionFrame extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.child,
+    this.imageAsset,
     this.headerColor,
     this.trailing,
     this.compact = false,
@@ -176,6 +177,7 @@ class QmSectionFrame extends StatelessWidget {
   final String title;
   final IconData icon;
   final Widget child;
+  final String? imageAsset;
   final Color? headerColor;
   final Widget? trailing;
   final bool compact;
@@ -222,20 +224,28 @@ class QmSectionFrame extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Container(
-                    width: compact ? 22 : 26,
-                    height: compact ? 22 : 26,
-                    decoration: BoxDecoration(
-                      color: palette.core.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: palette.tileBorder),
+                  if (imageAsset != null)
+                    QmMiniArt(
+                      imageAsset!,
+                      size: compact ? 22 : 26,
+                      radius: 7,
+                      fallbackIcon: icon,
+                    )
+                  else
+                    Container(
+                      width: compact ? 22 : 26,
+                      height: compact ? 22 : 26,
+                      decoration: BoxDecoration(
+                        color: palette.core.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: palette.tileBorder),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: compact ? 14 : 16,
+                        color: palette.accent,
+                      ),
                     ),
-                    child: Icon(
-                      icon,
-                      size: compact ? 14 : 16,
-                      color: palette.accent,
-                    ),
-                  ),
                   SizedBox(width: compact ? 8 : 10),
                   Expanded(
                     child: Text(

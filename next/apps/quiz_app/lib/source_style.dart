@@ -34,7 +34,12 @@ class SourceScaffold extends ConsumerWidget {
                       ),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.home),
+                      leading: const QmMiniArt(
+                        'assets/quizipedia/home-quizzes.webp',
+                        size: 28,
+                        radius: 7,
+                        fallbackIcon: Icons.home,
+                      ),
                       title: Text(l10n.browseQuizzes),
                       onTap: () {
                         Navigator.pop(context);
@@ -42,7 +47,12 @@ class SourceScaffold extends ConsumerWidget {
                       },
                     ),
                     ListTile(
-                      leading: const Icon(Icons.menu_book_outlined),
+                      leading: const QmMiniArt(
+                        'assets/categories/cat-atlas/literature.webp',
+                        size: 28,
+                        radius: 7,
+                        fallbackIcon: Icons.menu_book_outlined,
+                      ),
                       title: Text(l10n.studyLibrary),
                       onTap: () {
                         Navigator.pop(context);
@@ -50,7 +60,12 @@ class SourceScaffold extends ConsumerWidget {
                       },
                     ),
                     ListTile(
-                      leading: const Icon(Icons.public),
+                      leading: const QmMiniArt(
+                        'assets/quizipedia/home-earth.webp',
+                        size: 28,
+                        radius: 7,
+                        fallbackIcon: Icons.public,
+                      ),
                       title: Text(
                         Localizations.localeOf(context).languageCode == 'ru'
                             ? 'Квизипедия'
@@ -62,7 +77,12 @@ class SourceScaffold extends ConsumerWidget {
                       },
                     ),
                     ListTile(
-                      leading: const Icon(Icons.history),
+                      leading: const QmMiniArt(
+                        'assets/categories/cat-atlas/history.webp',
+                        size: 28,
+                        radius: 7,
+                        fallbackIcon: Icons.history,
+                      ),
                       title: Text(l10n.history),
                       onTap: () {
                         Navigator.pop(context);
@@ -70,7 +90,12 @@ class SourceScaffold extends ConsumerWidget {
                       },
                     ),
                     ListTile(
-                      leading: const Icon(Icons.tune_rounded),
+                      leading: const QmMiniArt(
+                        'assets/categories/cat-atlas/preparation.webp',
+                        size: 28,
+                        radius: 7,
+                        fallbackIcon: Icons.tune_rounded,
+                      ),
                       title: Text(
                         _atlasQuizLabel(
                           context,

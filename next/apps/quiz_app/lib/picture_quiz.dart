@@ -1336,22 +1336,34 @@ class _PictureRoundState extends State<_PictureRound> {
           }
           if (_index == round.length) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '$_score / ${round.length}',
-                    style: Theme.of(context).textTheme.headlineMedium,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: QmPanel(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 28,
+                    vertical: 22,
                   ),
-                  FilledButton(
-                    onPressed: () => setState(() {
-                      _round = null;
-                      _index = _score = 0;
-                      _selected = null;
-                    }),
-                    child: Text(ru ? 'Ещё раунд' : 'Play again'),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$_score / ${round.length}',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                      const SizedBox(height: 14),
+                      QmButton.primary(
+                        imageAsset: 'assets/quizipedia/home-quizzes.webp',
+                        icon: Icons.replay_rounded,
+                        label: ru ? 'Ещё раунд' : 'Play again',
+                        onPressed: () => setState(() {
+                          _round = null;
+                          _index = _score = 0;
+                          _selected = null;
+                        }),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             );
           }
@@ -1538,12 +1550,14 @@ class _PictureRoundState extends State<_PictureRound> {
                                         answer.imageUrl != null))
                                   Align(
                                     alignment: AlignmentDirectional.centerStart,
-                                    child: TextButton(
+                                    child: QmButton.tonal(
+                                      compact: true,
+                                      imageAsset:
+                                          'assets/categories/cat-atlas/literature.webp',
+                                      icon: Icons.visibility_outlined,
+                                      label: ru ? 'Не знаю' : 'Reveal answer',
                                       onPressed: () =>
                                           setState(() => _selected = ''),
-                                      child: Text(
-                                        ru ? 'Не знаю' : 'Reveal answer',
-                                      ),
                                     ),
                                   ),
                                 if (answered &&
@@ -1609,23 +1623,41 @@ class _PictureRoundState extends State<_PictureRound> {
                                             ),
                                       ),
                                     ),
-                                    const SizedBox(width: 10),
-                                    FilledButton(
-                                      style: FilledButton.styleFrom(
-                                        minimumSize: const Size(88, 40),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                          vertical: 8,
-                                        ),
+                                    if (box.maxWidth >= 460) ...[
+                                      const SizedBox(width: 10),
+                                      QmButton.primary(
+                                        compact: true,
+                                        imageAsset:
+                                            'assets/quizipedia/home-quizzes.webp',
+                                        icon: Icons.arrow_forward_rounded,
+                                        label: ru ? 'Далее' : 'Next',
+                                        onPressed: () => setState(() {
+                                          _index++;
+                                          _selected = null;
+                                        }),
                                       ),
+                                    ],
+                                  ],
+                                ),
+                                if (box.maxWidth < 460) ...[
+                                  const SizedBox(height: 8),
+                                  Padding(
+                                    padding: const EdgeInsetsDirectional.only(
+                                      end: 44,
+                                    ),
+                                    child: QmButton.primary(
+                                      compact: true,
+                                      imageAsset:
+                                          'assets/quizipedia/home-quizzes.webp',
+                                      icon: Icons.arrow_forward_rounded,
+                                      label: ru ? 'Далее' : 'Next',
                                       onPressed: () => setState(() {
                                         _index++;
                                         _selected = null;
                                       }),
-                                      child: Text(ru ? 'Далее' : 'Next'),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                                 if (hasBottomDetails) ...[
                                   const SizedBox(height: 6),
                                   ConstrainedBox(
