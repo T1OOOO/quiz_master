@@ -5,7 +5,8 @@ import { decks, matches } from './practice.js';
 const { inventory } = JSON.parse(readFileSync(new URL('../../web/assets/anatomy/catalog.json', import.meta.url)));
 for (const layers of Object.values(inventory)) {
   for (const [layer, deck] of Object.entries(decks)) {
-    assert.ok(deck.length >= 6);
+    assert.ok(new Set(deck.map(([, ru]) => ru)).size >= 50);
+    assert.equal(new Set(deck.map(([, , en]) => en)).size, deck.length);
     for (const [name] of deck) {
       assert.ok(layers[layer].some(mesh => matches(name, mesh)), name);
     }

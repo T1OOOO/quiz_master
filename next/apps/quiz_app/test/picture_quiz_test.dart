@@ -29,12 +29,7 @@ void main() {
         ]),
       );
       for (final MapEntry(key: pack, value: rows) in packs.entries) {
-        final expectedCount = switch (pack) {
-          'deviceTest' => 8,
-          'operaTest' => 20,
-          _ => 6,
-        };
-        expect(rows, hasLength(expectedCount));
+        expect(rows, hasLength(greaterThanOrEqualTo(50)));
         final entries = (rows as List).map((row) {
           final options = (row[1] as List).cast<String>();
           expect(options.toSet(), hasLength(4));
@@ -50,7 +45,7 @@ void main() {
           Random(42),
           maxQuestions: pack == 'operaTest' ? 20 : 8,
         );
-        expect(round, hasLength(rows.length));
+        expect(round, hasLength(pack == 'operaTest' ? 20 : 8));
         for (final item in round) {
           expect(item.answer.choices, unorderedEquals(item.options));
         }
@@ -74,14 +69,14 @@ void main() {
 
   test('licensed media has working asset paths and source metadata', () async {
     for (final (pack, count) in [
-      ('paintings', 16),
+      ('paintings', 50),
       ('plants', 6),
-      ('classical', 14),
+      ('classical', 50),
     ]) {
       final rows = jsonDecode(
         await rootBundle.loadString('assets/quizipedia/picture_$pack.json'),
       ) as List;
-      expect(rows, hasLength(count));
+      expect(rows, hasLength(greaterThanOrEqualTo(count)));
       for (final row in rows) {
         expect(Uri.parse(row['source'] as String).scheme, 'https');
         expect(row['license'], isNotEmpty);

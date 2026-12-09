@@ -17,7 +17,7 @@ enum _PictureTopic {
   animals('Животные', 'Animals'),
   flags('Страны по флагам', 'Countries by flag'),
   landmarks('Достопримечательности', 'Landmarks'),
-  cars('Марки машин по эмблемам', 'Car marques by emblem'),
+  cars('Марки автомобилей', 'Car makes'),
   plants('Растения', 'Plants'),
   athletes('Известные спортсмены', 'Famous athletes'),
   sportsTeams('Команды и клубы', 'Teams and clubs'),
@@ -59,8 +59,9 @@ enum _PictureTopic {
   String? get questionRu => switch (this) {
     childhoodPhotos => 'Кто на детской фотографии?',
     athletes || presenters || notablePeople => 'Кто на фотографии?',
+    cars => 'Какая это марка автомобиля?',
     pasta => 'Как называется эта форма пасты?',
-    dumplings => 'Угадайте блюдо по описанию',
+    dumplings => 'Как называется это блюдо?',
     salads => 'Как называется этот салат?',
     bread => 'Как называется этот хлеб?',
     cocktails => 'Какой коктейль готовят из этих ингредиентов?',
@@ -73,8 +74,9 @@ enum _PictureTopic {
   String? get questionEn => switch (this) {
     childhoodPhotos => 'Who is in this childhood photo?',
     athletes || presenters || notablePeople => 'Who is in the photo?',
+    cars => 'Which car make is this?',
     pasta => 'What is this pasta shape called?',
-    dumplings => 'Name the dish from the description',
+    dumplings => 'What is this dish called?',
     salads => 'Which salad is described?',
     bread => 'Which bread is shown?',
     cocktails => 'Which cocktail uses these ingredients?',
@@ -197,6 +199,20 @@ Future<List<PictureEntry>> _entries(
   String value(dynamic row, String field) => row[field]?.toString() ?? '';
   String local(dynamic row, String field) =>
       value(row, '${field}_${ru ? 'ru' : 'en'}');
+
+  Future<List<PictureEntry>> extraPhotos() async => [
+    for (final row in await read('picture_places_and_cars') as List)
+      if (row['kind'] == topic.name)
+        PictureEntry(
+          name: local(row, 'name'),
+          asset: value(row, 'asset'),
+          fact: local(row, 'fact'),
+          factSource: value(row, 'source'),
+          source: value(row, 'photo_source'),
+          licenseUrl: value(row, 'license_url'),
+          credit: '${value(row, 'credit')} · ${value(row, 'license')}',
+        ),
+  ];
 
   if (topic == _PictureTopic.childhoodPhotos) {
     return [
@@ -388,21 +404,26 @@ Future<List<PictureEntry>> _entries(
         if (value(row, 'kind') == kind &&
             (topic != _PictureTopic.cocktails ||
                 local(row, 'prompt').isNotEmpty))
-          PictureEntry(
-            name: local(row, 'name'),
-            asset: value(row, 'asset'),
-            prompt: local(row, 'prompt').isEmpty ? null : local(row, 'prompt'),
-            fact: local(row, 'fact'),
-            comparisonGroup: value(row, 'comparison_group'),
-            source: topic == _PictureTopic.cocktails
-                ? value(row, 'source')
-                : value(row, 'photo_source'),
-            factSource: topic == _PictureTopic.cocktails
-                ? value(row, 'practice_source')
-                : value(row, 'source'),
-            credit: value(row, 'credit'),
-            licenseUrl: value(row, 'license_url'),
-          ),
+          for (final clue in [
+            local(row, 'prompt'),
+            if (local(row, 'extra_prompt').isNotEmpty)
+              local(row, 'extra_prompt'),
+          ])
+            PictureEntry(
+              name: local(row, 'name'),
+              asset: value(row, 'asset'),
+              prompt: clue.isEmpty ? null : clue,
+              fact: local(row, 'fact'),
+              comparisonGroup: value(row, 'comparison_group'),
+              source: topic == _PictureTopic.cocktails
+                  ? value(row, 'source')
+                  : value(row, 'photo_source'),
+              factSource: topic == _PictureTopic.cocktails
+                  ? value(row, 'practice_source')
+                  : value(row, 'source'),
+              credit: value(row, 'credit'),
+              licenseUrl: value(row, 'license_url'),
+            ),
     ];
   }
 
@@ -470,35 +491,6 @@ Future<List<PictureEntry>> _entries(
       for (final row in catalog['credits'] as List) row['id']: row,
     };
     final landmarkRows = (catalog['landmarks'] as List).cast<Map>();
-    final known = landmarkRows.map((row) => row['id']).toSet();
-    final mediaByLandmark = <String, Map>{};
-    for (final row in await read('atlas_media') as List) {
-      if (row['scope'] != 'landmarks') continue;
-      final base = value(row, 'id').split(':').first;
-      if (!known.contains(base)) mediaByLandmark.putIfAbsent(base, () => row);
-    }
-    const extraNames = <String, (String, String, String)>{
-      'abu-simbel': (
-        'Храмы Абу-Симбела',
-        'Temples of Abu Simbel',
-        'Скальные храмы Абу-Симбела перенесли выше уровня воды при строительстве Асуанской плотины.',
-      ),
-      'acropolis': (
-        'Афинский Акрополь',
-        'Acropolis of Athens',
-        'Акрополь возвышается над Афинами и включает Парфенон, посвящённый богине Афине.',
-      ),
-      'ahu-tongariki': (
-        'Аху-Тонгарики',
-        'Ahu Tongariki',
-        'Аху-Тонгарики — крупнейшая церемониальная платформа острова Пасхи с пятнадцатью моаи.',
-      ),
-      'angkor-wat': (
-        'Ангкор-Ват',
-        'Angkor Wat',
-        'Ангкор-Ват начинался как индуистский храм Вишну и позднее стал буддийским святилищем.',
-      ),
-    };
     return [
       for (final row in landmarkRows)
         if (credits[row['credit_id']] is Map)
@@ -510,15 +502,7 @@ Future<List<PictureEntry>> _entries(
             credit:
                 '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
           ),
-      for (final entry in extraNames.entries)
-        if (mediaByLandmark[entry.key] case final Map row)
-          PictureEntry(
-            name: ru ? entry.value.$1 : entry.value.$2,
-            asset: value(row, 'asset'),
-            fact: entry.value.$3,
-            source: value(row, 'source_url'),
-            credit: '${value(row, 'attribution')} · ${value(row, 'license')}',
-          ),
+      ...await extraPhotos(),
     ];
   }
 
@@ -549,10 +533,15 @@ Future<List<PictureEntry>> _entries(
     // Standalone emblems without the full brand name in the picture.
     const ids = {
       'audi',
+      'bmw',
+      'ferrari',
       'toyota',
       'honda',
       'mercedes_benz',
       'lexus',
+      'mini',
+      'porsche',
+      'tesla',
       'volkswagen',
     };
     return [
@@ -560,6 +549,7 @@ Future<List<PictureEntry>> _entries(
         if (ids.contains(row['id']))
           if (media[row['id']] case final Map photo)
             fromMedia(photo, value(row, 'name'), local(row, 'country')),
+      ...await extraPhotos(),
     ];
   }
   final group = switch (topic) {
@@ -1001,7 +991,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
           const SizedBox(height: 12),
           for (final entry in entries)
             Card(
-              key: Key('picture-theory-${entry.name}'),
+              key: Key('picture-theory-${entry.prompt ?? entry.name}'),
               clipBehavior: Clip.antiAlias,
               child: Padding(
                 padding: const EdgeInsets.all(16),

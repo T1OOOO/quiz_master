@@ -82,5 +82,6 @@ void main() {
     });
     expect(counts, isNotNull);
     expect(counts, playableQuestionCounts);
+    expect(counts!.values, everyElement(greaterThanOrEqualTo(50)));
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

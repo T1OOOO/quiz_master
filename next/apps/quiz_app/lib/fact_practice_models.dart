@@ -134,7 +134,8 @@ Future<List<StudyFact>> loadStudyFacts(
       'country_presidents.json',
     },
     'landmarks' => {'catalog.json', 'country_facts.json'},
-    'sky' || 'endocrine' => {'catalog.json'},
+    'sky' => {'catalog.json'},
+    'endocrine' => {'catalog.json', 'organ_atlas.json'},
     'music' => {'music_learning.json'},
     'animals' => {'animals.json'},
     'vascular' => {'vascular_atlas.json'},
@@ -206,6 +207,12 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
   for (final row in _rows(vascular['organs'])) {
     final references = _refs(vascularSources, _strings(row['source_ids']));
     for (final (path, label, ru, en) in [
+      (
+        'name_la',
+        'Латинское название',
+        _text(row, 'name_la'),
+        _text(row, 'name_la'),
+      ),
       (
         'position',
         'Расположение',
@@ -776,7 +783,16 @@ void _organFacts(List<StudyFact> out, Map<String, dynamic> data) {
       Object? c,
       Object? d, [
       List<FactSource>? own,
-    ]) => _add(out, 'organs', id, ru, en, path, a, b, c, d, own ?? refs);
+    ]) {
+      _add(out, 'organs', id, ru, en, path, a, b, c, d, own ?? refs);
+      if (_strings(row['system_ids']).contains('endocrine') &&
+          (const {'position', 'name_la', 'function'}.contains(path) ||
+              path.startsWith('secretions.') ||
+              path.startsWith('facts.'))) {
+        _add(out, 'endocrine', id, ru, en, path, a, b, c, d, own ?? refs);
+      }
+    }
+
     add(
       'kind',
       'Тип',

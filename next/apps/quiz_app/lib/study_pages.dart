@@ -376,70 +376,6 @@ String _studyLibraryFolder(String category) => switch (category) {
   _ => category,
 };
 
-String _studyPracticeGroup(String category) => switch (category) {
-  'Языковые термины' || 'Поговорки и крылатые фразы' => 'Язык',
-  'Арии' || 'Номера в операх' => 'Опера',
-  'Культовые фильмы' || 'Культовые сериалы' || 'Телепередачи' => 'Кино и ТВ',
-  'Космические миссии' || 'Космонавты и астронавты' => 'Космос',
-  _ => category,
-};
-
-List<StudyQuestion> _studyTopicQuestions(
-  StudyModule module,
-  List<StudyModule> modules,
-) {
-  if (module.questions.isEmpty || module.questions.length >= 20) {
-    return module.questions;
-  }
-  final group = _studyPracticeGroup(module.category);
-  final questions = <String, StudyQuestion>{};
-  void addQuestions(StudyModule chapter) {
-    for (final question in chapter.questions) {
-      final stem = question.text.trim().toLowerCase();
-      final answer = question.options[question.correctAnswer]
-          .trim()
-          .toLowerCase();
-      final titleShowsAnswer = chapter.title.toLowerCase().contains(answer);
-      if (titleShowsAnswer &&
-          RegExp(
-            r'\bthis\b|\bthese\b|(?:^|\s)эт(от|а|ой|ом|у|ого|и)(?:\s|[?!,.]|$)',
-          ).hasMatch(stem)) {
-        continue;
-      }
-      questions.putIfAbsent(
-        '$stem\n$answer',
-        () => StudyQuestion(
-          id: question.id,
-          text: titleShowsAnswer
-              ? question.text
-              : '${chapter.title}\n${question.text}',
-          options: question.options,
-          correctAnswer: question.correctAnswer,
-          explanation: question.explanation,
-          illustrationAsset: _studyIllustration(chapter),
-          sourceRefs: question.sourceRefs,
-          citedSources: chapter.sources
-              .where((source) => question.sourceRefs.contains(source.id))
-              .toList(),
-        ),
-      );
-    }
-  }
-
-  addQuestions(module);
-  for (final related in modules) {
-    if (related.id == module.id ||
-        _studyPracticeGroup(related.category) != group) {
-      continue;
-    }
-    addQuestions(related);
-    if (questions.length >= 20) {
-      return questions.values.take(20).toList(growable: false);
-    }
-  }
-  return module.questions;
-}
-
 String? _studyIllustration(StudyModule module) => RegExp(
   r'!\[[^\]]*\]\(resource:(assets/(?:study|quizipedia)/[\w./-]+\.(?:webp|png|jpe?g))\)',
 ).firstMatch(module.articleMarkdown)?.group(1);
@@ -665,7 +601,7 @@ class StudyArticlePage extends ConsumerWidget {
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
-            final questions = _studyTopicQuestions(module, modules);
+            final questions = module.questions;
             final fullRound = questions.length >= 20;
             final l10n = AppLocalizations.of(context)!;
             final count = l10n.questionsCount(
