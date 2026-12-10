@@ -670,15 +670,31 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (current != null)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TextButton.icon(
-                          icon: const Icon(Icons.arrow_back_rounded),
-                          label: Text(t('Все темы', 'All topics')),
-                          onPressed: () => context.canPop()
-                              ? context.pop()
-                              : context.go('/quizipedia'),
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TextButton.icon(
+                            icon: const Icon(Icons.arrow_back_rounded),
+                            label: Text(t('Все темы', 'All topics')),
+                            onPressed: () => context.canPop()
+                                ? context.pop()
+                                : context.go('/quizipedia'),
+                          ),
+                          if (switch (current) {
+                                'Спорт' => 'athletes',
+                                'Кино' => 'films',
+                                'Люди' => 'notablePeople',
+                                'Еда' || 'Гастрономия' => 'worldDishes',
+                                _ => null,
+                              }
+                              case final collection?)
+                            TextButton.icon(
+                              icon: const Icon(Icons.tune_rounded),
+                              label: Text(t('Теги', 'Tags')),
+                              onPressed: () =>
+                                  open(catalogTagsRoute(collection)),
+                            ),
+                        ],
                       ),
                     if (current != null)
                       SegmentedButton<bool>(
@@ -829,31 +845,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ],
                         ),
                       ],
-                      if (overview)
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: FilledButton.tonalIcon(
-                            icon: const Icon(Icons.tune_rounded),
-                            label: Text(t('Квиз по тегам', 'Quiz by tags')),
-                            onPressed: () => open('/quizipedia/tags'),
-                          ),
-                        ),
-                      if (switch (current) {
-                            'Спорт' => 'athletes',
-                            'Кино' || 'Кино и сериалы' => 'films',
-                            'Люди' => 'notablePeople',
-                            'Еда' || 'Гастрономия' => 'worldDishes',
-                            _ => null,
-                          }
-                          case final collection?)
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: TextButton.icon(
-                            icon: const Icon(Icons.tune_rounded),
-                            label: Text(t('Квиз по тегам', 'Quiz by tags')),
-                            onPressed: () => open(catalogTagsRoute(collection)),
-                          ),
-                        ),
                       SizedBox(height: short ? 4 : 16),
                       Row(
                         children: [
@@ -866,17 +857,19 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             ),
                           ),
                           IconButton(
-                            tooltip: t('Все атласы', 'All atlases'),
-                            icon: const Icon(
-                              Icons.collections_bookmark_outlined,
-                            ),
-                            onPressed: () => open('/atlases'),
+                            tooltip: t('Квиз по тегам', 'Quiz by tags'),
+                            icon: const Icon(Icons.tune_rounded),
+                            onPressed: () => open('/quizipedia/tags'),
                           ),
                           PopupMenuButton<String>(
                             tooltip: t('Ещё', 'More'),
                             icon: const Icon(Icons.more_horiz_rounded),
                             onSelected: open,
                             itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: '/quizipedia/tags',
+                                child: Text(t('Квиз по тегам', 'Quiz by tags')),
+                              ),
                               PopupMenuItem(
                                 value: '/library?browse=1',
                                 child: Text(
