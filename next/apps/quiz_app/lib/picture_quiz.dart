@@ -1290,6 +1290,30 @@ class _PictureRoundState extends State<_PictureRound> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _loadDeck();
+  }
+
+  @override
+  void didUpdateWidget(covariant _PictureRound oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.topic == oldWidget.topic &&
+        widget.group == oldWidget.group &&
+        widget.region == oldWidget.region &&
+        widget.ru == oldWidget.ru &&
+        widget.entries == oldWidget.entries &&
+        widget.optionEntries == oldWidget.optionEntries &&
+        widget.fullRound == oldWidget.fullRound) {
+      return;
+    }
+    _round = null;
+    _visualOptions = null;
+    _choosePicture = false;
+    _index = _score = 0;
+    _selected = null;
+    _loadDeck();
+  }
+
+  void _loadDeck() {
     final entries = widget.entries;
     _deck = entries != null
         ? Future.value(entries)
