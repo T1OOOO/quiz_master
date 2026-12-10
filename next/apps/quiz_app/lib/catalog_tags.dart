@@ -375,8 +375,9 @@ class _CardTags extends StatelessWidget {
           ? null
           : Text(
               entry.visibleTags
-                  .take(3)
                   .map((tag) => index.label(tag.value, ru))
+                  .toSet()
+                  .take(3)
                   .join(' · '),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -589,8 +590,9 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                       itemBuilder: (context, i) {
                         final entry = matches[i];
                         final tags = entry.visibleTags
-                            .take(3)
                             .map((t) => index.label(t.value, ru))
+                            .toSet()
+                            .take(3)
                             .join(' · ');
                         return Card(
                           child: ExpansionTile(
