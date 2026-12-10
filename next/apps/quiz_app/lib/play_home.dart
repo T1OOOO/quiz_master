@@ -829,6 +829,31 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ],
                         ),
                       ],
+                      if (overview)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: FilledButton.tonalIcon(
+                            icon: const Icon(Icons.tune_rounded),
+                            label: Text(t('Квиз по тегам', 'Quiz by tags')),
+                            onPressed: () => open('/quizipedia/tags'),
+                          ),
+                        ),
+                      if (switch (current) {
+                            'Спорт' => 'athletes',
+                            'Кино' || 'Кино и сериалы' => 'films',
+                            'Люди' => 'notablePeople',
+                            'Еда' || 'Гастрономия' => 'worldDishes',
+                            _ => null,
+                          }
+                          case final collection?)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            icon: const Icon(Icons.tune_rounded),
+                            label: Text(t('Квиз по тегам', 'Quiz by tags')),
+                            onPressed: () => open(catalogTagsRoute(collection)),
+                          ),
+                        ),
                       SizedBox(height: short ? 4 : 16),
                       Row(
                         children: [

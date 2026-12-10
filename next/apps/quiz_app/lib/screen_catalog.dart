@@ -1,3 +1,7 @@
+import 'package:go_router/go_router.dart';
+
+import 'catalog_tags.dart';
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -61,6 +65,7 @@ Future<List<_ScreenEntry>> _entries(
       if (!ru) ...english,
       ...attribution,
       'search_alias': ru ? english['title'] : row['title'],
+      'tag_collection': actors ? 'actors' : 'films',
     });
   }).toList();
 }
@@ -115,6 +120,14 @@ class _CatalogState extends State<_Catalog> {
             .toList();
         return Column(
           children: [
+            TextButton.icon(
+              icon: const Icon(Icons.tune_rounded),
+              label: Text(ru ? 'Квиз по тегам' : 'Quiz by tags'),
+              onPressed: () => context.push(
+                catalogTagsRoute(widget.actors ? 'actors' : 'films'),
+              ),
+            ),
+
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
               child: TextField(
@@ -270,6 +283,10 @@ class _EntryDetails extends StatelessWidget {
                   Text(
                     entry.imageCaption,
                     style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  CatalogCardTags(
+                    id: entry.tagId,
+                    collection: entry.tagCollection,
                   ),
                   if (entry.imageSource != null)
                     Wrap(
@@ -553,6 +570,8 @@ class _ScreenEntry {
     required this.role,
     required this.awards,
     required this.searchAlias,
+    required this.tagId,
+    required this.tagCollection,
   });
   factory _ScreenEntry.fromJson(Map<String, dynamic> json) => _ScreenEntry(
     title: json['title'] as String,
@@ -570,6 +589,8 @@ class _ScreenEntry {
     role: json['role'] as String,
     awards: (json['awards'] ?? '') as String,
     searchAlias: json['search_alias'] as String,
+    tagId: (json['id'] ?? json['image']) as String,
+    tagCollection: json['tag_collection'] as String,
   );
   final String title,
       years,
@@ -582,7 +603,7 @@ class _ScreenEntry {
       awards;
   final String? imageSource, imageCredit, imageLicense, imageLicenseUrl;
   final bool imageChanged;
-  final String searchAlias;
+  final String searchAlias, tagId, tagCollection;
   int get decade => (int.tryParse(years) ?? 0) ~/ 10 * 10;
   String get searchable => '$title $searchAlias $years $credit $summary $role'
       .toLowerCase()

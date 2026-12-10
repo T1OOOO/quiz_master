@@ -635,6 +635,7 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                               const SizedBox(height: 8),
                               Text(module.description),
+                              CatalogCardTags(id: module.id),
                               const SizedBox(height: 12),
                               Text(
                                 AppLocalizations.of(context)!

@@ -1,3 +1,7 @@
+import 'package:go_router/go_router.dart';
+
+import 'catalog_tags.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -98,6 +102,7 @@ class PictureEntry {
     this.audio,
     this.prompt,
     this.questionId,
+    this.tagId,
     this.choices,
     this.illustration,
     this.reveal,
@@ -123,7 +128,7 @@ class PictureEntry {
   /// A visual accompaniment for an audio entry. It is deliberately separate
   /// from [audio], so a recording can keep its own asset path.
   final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
-  final String? questionId;
+  final String? questionId, tagId;
   String get questionKey => questionId ?? prompt ?? name;
   final List<String>? choices;
   final WidgetBuilder? reveal;
@@ -161,7 +166,8 @@ List<PictureQuestion> buildPictureRound(
   };
   final optionPool =
       pictures?.keys.toSet() ?? {...details.keys, ...extraOptions};
-  if (distinct.length < 4 && optionPool.length < 4) return [];
+  if (optionPool.length < 4 && distinct.every((entry) => entry.choices == null))
+    return [];
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
       ? {
@@ -199,12 +205,13 @@ List<PictureQuestion> buildPictureRound(
 
   return [
     for (final answer in chosen)
-      (
-        answer: answer,
-        options: [
-          ...(answer.choices ?? [answer.name, ...distractors(answer)]),
-        ]..shuffle(random),
-      ),
+      if (optionPool.length >= 4 || answer.choices != null)
+        (
+          answer: answer,
+          options: [
+            ...(answer.choices ?? [answer.name, ...distractors(answer)]),
+          ]..shuffle(random),
+        ),
   ];
 }
 
@@ -238,6 +245,9 @@ Future<List<PictureEntry>> _entries(
       for (final row in await read('childhood_photos') as List)
         PictureEntry(
           name: local(row, 'name'),
+          tagId:
+              (row['article_id'] ?? row['id'] ?? row['asset'] ?? row['name_en'])
+                  as String?,
           asset: value(row['child'], 'asset'),
           source: value(row['child'], 'source'),
           credit: value(row['child'], 'credit'),
@@ -361,6 +371,9 @@ Future<List<PictureEntry>> _entries(
       for (final row in rows)
         PictureEntry(
           name: local(row, 'name'),
+          tagId:
+              (row['article_id'] ?? row['id'] ?? row['asset'] ?? row['name_en'])
+                  as String?,
           asset: value(row, 'asset'),
           fact: rare
               ? "${value(row, 'latin')} · ${local(row, 'fact')}"
@@ -396,6 +409,12 @@ Future<List<PictureEntry>> _entries(
         if ((groupCounts[value(row, 'comparison_group')] ?? 0) >= 4)
           PictureEntry(
             name: local(row, 'name'),
+            tagId:
+                (row['article_id'] ??
+                        row['id'] ??
+                        row['asset'] ??
+                        row['name_en'])
+                    as String?,
             asset: value(row, 'asset'),
             fact: ru ? local(row, 'fact') : local(row, 'caption'),
             comparisonGroup: value(row, 'comparison_group'),
@@ -430,6 +449,12 @@ Future<List<PictureEntry>> _entries(
           ])
             PictureEntry(
               name: local(row, 'name'),
+              tagId:
+                  (row['article_id'] ??
+                          row['id'] ??
+                          row['asset'] ??
+                          row['name_en'])
+                      as String?,
               asset: value(row, 'asset'),
               prompt: clue.isEmpty ? null : clue,
               fact: local(row, 'fact'),
@@ -451,6 +476,9 @@ Future<List<PictureEntry>> _entries(
       for (final row in await read('world_dishes') as List)
         PictureEntry(
           name: local(row, 'name'),
+          tagId:
+              (row['article_id'] ?? row['id'] ?? row['asset'] ?? row['name_en'])
+                  as String?,
           asset: value(row, 'asset'),
           fact: local(row, 'caption'),
           comparisonGroup: value(row, 'comparison_group'),
@@ -516,6 +544,12 @@ Future<List<PictureEntry>> _entries(
         if (credits[row['credit_id']] is Map)
           PictureEntry(
             name: local(row, 'name'),
+            tagId:
+                (row['article_id'] ??
+                        row['id'] ??
+                        row['asset'] ??
+                        row['name_en'])
+                    as String?,
             asset: value(row, 'image_asset'),
             fact: local(row, 'explanation'),
             source: value(credits[row['credit_id']], 'source_url'),
@@ -652,6 +686,34 @@ class PictureQuizPage extends StatelessWidget {
             group: group,
             ru: Localizations.localeOf(context).languageCode == 'ru',
           );
+  }
+
+  static Widget tagRound(
+    BuildContext context,
+    List<CatalogQuestion> questions,
+  ) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return _PictureRound(
+      topic: _PictureTopic.artTest,
+      title: ru ? 'Квиз по тегам' : 'Quiz by tags',
+      ru: ru,
+      fullRound: true,
+      entries: [
+        for (final q in questions)
+          PictureEntry(
+            name: q.answer,
+            asset: q.photo?.asset,
+            credit: q.photo?.credit ?? '',
+            licenseUrl: q.photo?.license ?? '',
+            factSource: q.photo == null ? '' : q.source?.toString() ?? '',
+            fact: q.fact ?? '',
+            questionId: q.id,
+            prompt: q.prompt,
+            choices: q.choices,
+            source: q.photo?.source ?? q.source?.toString() ?? '',
+          ),
+      ],
+    );
   }
 
   static Widget childhoodRound(BuildContext context) => _PictureRound(
@@ -1044,6 +1106,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                         entry.name,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
+                    if (entry.tagId case final id?) CatalogCardTags(id: id),
                     if (entry.audio != null && _hasVisual(entry)) ...[
                       const SizedBox(height: 12),
                       LayoutBuilder(
@@ -1247,6 +1310,7 @@ class _PictureRound extends StatefulWidget {
     this.entries,
     this.optionEntries = const [],
     this.embedded = false,
+    this.title,
     this.fullRound = false,
   });
   final _PictureTopic topic;
@@ -1255,6 +1319,7 @@ class _PictureRound extends StatefulWidget {
   final List<PictureEntry>? entries;
   final List<PictureEntry> optionEntries;
   final bool embedded;
+  final String? title;
   final bool fullRound;
 
   @override
@@ -1339,7 +1404,35 @@ class _PictureRoundState extends State<_PictureRound> {
     return Scaffold(
       appBar: widget.embedded
           ? null
-          : AppBar(title: Text(ru ? widget.topic.ru : widget.topic.en)),
+          : AppBar(
+              title: Text(
+                widget.title ?? (ru ? widget.topic.ru : widget.topic.en),
+              ),
+              actions: [
+                if (switch (widget.topic) {
+                      _PictureTopic.athletes => 'athletes',
+                      _PictureTopic.sportsTeams => 'clubs',
+                      _PictureTopic.childhoodPhotos => 'childhoodPhotos',
+                      _PictureTopic.presenters ||
+                      _PictureTopic.notablePeople => 'notablePeople',
+                      _PictureTopic.worldDishes => 'worldDishes',
+                      _PictureTopic.pasta ||
+                      _PictureTopic.salads ||
+                      _PictureTopic.dumplings ||
+                      _PictureTopic.bread => 'foodVarieties',
+                      _PictureTopic.cocktails => 'drinks',
+                      _PictureTopic.rarePlants => 'rarePlants',
+                      _PictureTopic.landmarks => 'landmarks',
+                      _ => null,
+                    }
+                    case final collection?)
+                  IconButton(
+                    icon: const Icon(Icons.tune_rounded),
+                    tooltip: ru ? 'Квиз по тегам' : 'Quiz by tags',
+                    onPressed: () => context.push(catalogTagsRoute(collection)),
+                  ),
+              ],
+            ),
       body: FutureBuilder(
         key: ObjectKey(_deck),
         future: _deck,
@@ -1585,6 +1678,11 @@ class _PictureRoundState extends State<_PictureRound> {
                             height: MediaQuery.sizeOf(context).height * .35,
                             child: media,
                           ),
+                        if (widget.title != null && answer.asset != null)
+                          SizedBox(
+                            height: MediaQuery.sizeOf(context).height * .30,
+                            child: _entryVisual(answer, ru),
+                          ),
                         const SizedBox(height: 12),
                         for (final option in question.options)
                           Padding(
@@ -1679,6 +1777,8 @@ class _PictureRoundState extends State<_PictureRound> {
                           KeyedSubtree(key: _revealKey, child: reveal(context)),
                         ],
                         if (answer.fact.isNotEmpty) Text(answer.fact),
+                        if (answer.tagId case final id?)
+                          CatalogCardTags(id: id),
                         if (answer.lyrics case final String lyrics
                             when lyrics.isNotEmpty) ...[
                           const SizedBox(height: 8),
@@ -1708,7 +1808,7 @@ class _PictureRoundState extends State<_PictureRound> {
                               mode: LaunchMode.externalApplication,
                             ),
                             child: Text(
-                              widget.topic.isTest
+                              widget.topic.isTest && answer.asset == null
                                   ? (ru ? 'Источник' : 'Source')
                                   : (ru
                                         ? 'Источник и лицензия'

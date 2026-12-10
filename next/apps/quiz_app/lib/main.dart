@@ -1,5 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures, deprecated_member_use
 
+import 'catalog_tags.dart';
+
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'dart:convert';
@@ -339,6 +341,25 @@ GoRouter createRouter({String initialLocation = '/'}) {
               ),
               onOpenMap: () => context.push('/atlas/map-preview'),
             ),
+          ),
+          GoRoute(
+            path: '/quizipedia/tags',
+            builder: (context, state) {
+              final query = state.uri.queryParameters;
+              return CatalogTagsPage(
+                key: ValueKey(state.uri),
+                collection: query['collection'],
+                initialTag: switch ((query['facet'], query['value'])) {
+                  (final String facet, final String value) => (
+                    facet: facet,
+                    value: value,
+                  ),
+                  _ => null,
+                },
+                quiz: (questions) =>
+                    PictureQuizPage.tagRound(context, questions),
+              );
+            },
           ),
           GoRoute(
             path: '/play/:id',
