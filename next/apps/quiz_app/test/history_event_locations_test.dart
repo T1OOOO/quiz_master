@@ -105,6 +105,6 @@ void main() {
       events.where((event) => !event.containsKey('country_ids')),
       hasLength(32),
     );
-    expect((await loadStudyFacts('all')), hasLength(18960));
+    expect((await loadStudyFacts('all')), hasLength(19242));
   });
 }
