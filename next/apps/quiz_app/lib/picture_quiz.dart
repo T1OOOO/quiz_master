@@ -131,21 +131,36 @@ class PictureEntry {
 
 typedef PictureQuestion = ({PictureEntry answer, List<String> options});
 
+Map<String, PictureEntry> _pictureOptions(List<PictureEntry> entries) {
+  final used = <String>{};
+  return {
+    for (final entry in entries)
+      if (entry.audio == null && entry.prompt == null && entry.choices == null)
+        if ((entry.flag ?? entry.imageUrl ?? entry.illustration ?? entry.asset)
+            case final String visual when visual.isNotEmpty && used.add(visual))
+          entry.name: entry,
+  };
+}
+
 List<PictureQuestion> buildPictureRound(
   List<PictureEntry> entries,
   Random random, {
   List<String> extraOptions = const [],
   List<PictureEntry> optionEntries = const [],
   int maxQuestions = 8,
+  bool pictureOptionsOnly = false,
 }) {
-  final shuffled = entries.toList()..shuffle(random);
+  final pictures = pictureOptionsOnly ? _pictureOptions(entries) : null;
+  if (pictures != null && pictures.length < 4) return [];
+  final shuffled = (pictures?.values ?? entries).toList()..shuffle(random);
   final distinct = {for (final entry in shuffled) entry.questionKey: entry}
       .values
       .toList();
   final details = {
     for (final entry in [...optionEntries, ...distinct]) entry.name: entry,
   };
-  final optionPool = {...details.keys, ...extraOptions};
+  final optionPool =
+      pictures?.keys.toSet() ?? {...details.keys, ...extraOptions};
   if (distinct.length < 4 && optionPool.length < 4) return [];
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
@@ -1251,6 +1266,8 @@ class _PictureRoundState extends State<_PictureRound> {
   final _random = Random();
   late Future<List<PictureEntry>> _deck;
   List<PictureQuestion>? _round;
+  Map<String, PictureEntry>? _visualOptions;
+  bool _choosePicture = false;
   int _index = 0, _score = 0;
   String? _selected;
 
@@ -1314,10 +1331,15 @@ class _PictureRoundState extends State<_PictureRound> {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
+          final visualOptions = _visualOptions ??= _pictureOptions(
+            snapshot.data!,
+          );
+          final canChoosePicture = visualOptions.length >= 4;
           final round = _round ??= buildPictureRound(
             snapshot.data!,
             _random,
             optionEntries: widget.optionEntries,
+            pictureOptionsOnly: _choosePicture,
             maxQuestions: widget.fullRound
                 ? 20
                 : _roundQuestionLimit(widget.topic),
@@ -1381,6 +1403,32 @@ class _PictureRoundState extends State<_PictureRound> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (canChoosePicture) ...[
+                        SegmentedButton<bool>(
+                          segments: [
+                            ButtonSegment(
+                              value: false,
+                              icon: const Icon(Icons.text_fields_rounded),
+                              label: Text(ru ? 'Назвать' : 'Name it'),
+                            ),
+                            ButtonSegment(
+                              value: true,
+                              icon: const Icon(Icons.grid_view_rounded),
+                              label: Text(
+                                ru ? 'Выбрать фото' : 'Pick an image',
+                              ),
+                            ),
+                          ],
+                          selected: {_choosePicture},
+                          onSelectionChanged: (mode) => setState(() {
+                            _choosePicture = mode.single;
+                            _round = null;
+                            _index = _score = 0;
+                            _selected = null;
+                          }),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       LinearProgressIndicator(
                         value: (_index + 1) / round.length,
                         minHeight: 4,
@@ -1392,88 +1440,202 @@ class _PictureRoundState extends State<_PictureRound> {
                         style: Theme.of(context).textTheme.labelLarge,
                       ),
                       const SizedBox(height: 8),
-                      if (prompt != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            prompt,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ),
-                      if (widget.topic.isAudio ||
-                          widget.topic.isTest ||
-                          answer.prompt != null)
-                        media
-                      else
-                        SizedBox(
-                          height: MediaQuery.sizeOf(context).height * .35,
-                          child: media,
-                        ),
-                      const SizedBox(height: 12),
-                      for (final option in question.options)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              alignment: AlignmentDirectional.centerStart,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 12,
-                              ),
-                              minimumSize: const Size.fromHeight(48),
-                              backgroundColor: answered && option == answer.name
-                                  ? colors.primaryContainer
-                                  : answered && option == _selected
-                                  ? colors.errorContainer
-                                  : colors.surfaceContainerLow,
-                              foregroundColor: answered && option == answer.name
-                                  ? colors.onPrimaryContainer
-                                  : answered && option == _selected
-                                  ? colors.onErrorContainer
-                                  : colors.onSurface,
-                              disabledForegroundColor: colors.onSurface,
-                              side: BorderSide(
-                                color: answered && option == answer.name
-                                    ? colors.primary
-                                    : answered && option == _selected
-                                    ? colors.error
-                                    : colors.outlineVariant,
-                                width: answered ? 1.5 : 1,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            onPressed: answered
-                                ? null
-                                : () => _selectAnswer(answer, option),
-                            child: Row(
+                      if (_choosePicture) ...[
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final wide =
+                                constraints.maxWidth >= 500 &&
+                                MediaQuery.sizeOf(context).height < 520;
+                            return GridView.count(
+                              crossAxisCount: wide ? 4 : 2,
+                              crossAxisSpacing: 8,
+                              mainAxisSpacing: 8,
+                              childAspectRatio: 1.22,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
                               children: [
-                                Expanded(child: Text(option)),
-                                if (answered && option == answer.name)
-                                  Icon(
-                                    Icons.check_circle_rounded,
-                                    color: colors.primary,
-                                    semanticLabel: ru ? 'Правильно' : 'Correct',
-                                  )
-                                else if (answered && option == _selected)
-                                  Icon(
-                                    Icons.cancel_rounded,
-                                    color: colors.error,
-                                    semanticLabel: ru ? 'Ошибка' : 'Incorrect',
+                                for (final (i, option)
+                                    in question.options.indexed)
+                                  OutlinedButton(
+                                    style: OutlinedButton.styleFrom(
+                                      padding: const EdgeInsets.all(5),
+                                      backgroundColor:
+                                          colors.surfaceContainerLow,
+                                      side: BorderSide(
+                                        width:
+                                            answered &&
+                                                (option == answer.name ||
+                                                    option == _selected)
+                                            ? 2
+                                            : 1,
+                                        color: answered && option == answer.name
+                                            ? colors.primary
+                                            : answered && option == _selected
+                                            ? colors.error
+                                            : colors.outlineVariant,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                    ),
+                                    onPressed: answered
+                                        ? null
+                                        : () => _selectAnswer(answer, option),
+                                    child: Semantics(
+                                      label: answered
+                                          ? option
+                                          : (ru
+                                                ? 'Изображение ${i + 1}'
+                                                : 'Image ${i + 1}'),
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              11,
+                                            ),
+                                            child: _entryVisual(
+                                              visualOptions[option]!,
+                                              ru,
+                                            )!,
+                                          ),
+                                          if (answered &&
+                                              (option == answer.name ||
+                                                  option == _selected))
+                                            Align(
+                                              alignment:
+                                                  AlignmentDirectional.topEnd,
+                                              child: CircleAvatar(
+                                                radius: 15,
+                                                backgroundColor:
+                                                    option == answer.name
+                                                    ? colors.primaryContainer
+                                                    : colors.errorContainer,
+                                                child: Icon(
+                                                  option == answer.name
+                                                      ? Icons.check_rounded
+                                                      : Icons.close_rounded,
+                                                  size: 19,
+                                                  color: option == answer.name
+                                                      ? colors
+                                                            .onPrimaryContainer
+                                                      : colors.onErrorContainer,
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                               ],
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          ru
+                              ? 'Какое изображение подходит?'
+                              : 'Which image matches?',
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                        Text(
+                          answer.name,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ] else ...[
+                        if (prompt != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(
+                              prompt,
+                              style: Theme.of(context).textTheme.titleLarge,
                             ),
                           ),
-                        ),
+                        if (widget.topic.isAudio ||
+                            widget.topic.isTest ||
+                            answer.prompt != null)
+                          media
+                        else
+                          SizedBox(
+                            height: MediaQuery.sizeOf(context).height * .35,
+                            child: media,
+                          ),
+                        const SizedBox(height: 12),
+                        for (final option in question.options)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                alignment: AlignmentDirectional.centerStart,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 12,
+                                ),
+                                minimumSize: const Size.fromHeight(48),
+                                backgroundColor:
+                                    answered && option == answer.name
+                                    ? colors.primaryContainer
+                                    : answered && option == _selected
+                                    ? colors.errorContainer
+                                    : colors.surfaceContainerLow,
+                                foregroundColor:
+                                    answered && option == answer.name
+                                    ? colors.onPrimaryContainer
+                                    : answered && option == _selected
+                                    ? colors.onErrorContainer
+                                    : colors.onSurface,
+                                disabledForegroundColor: colors.onSurface,
+                                side: BorderSide(
+                                  color: answered && option == answer.name
+                                      ? colors.primary
+                                      : answered && option == _selected
+                                      ? colors.error
+                                      : colors.outlineVariant,
+                                  width: answered ? 1.5 : 1,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                              onPressed: answered
+                                  ? null
+                                  : () => _selectAnswer(answer, option),
+                              child: Row(
+                                children: [
+                                  Expanded(child: Text(option)),
+                                  if (answered && option == answer.name)
+                                    Icon(
+                                      Icons.check_circle_rounded,
+                                      color: colors.primary,
+                                      semanticLabel: ru
+                                          ? 'Правильно'
+                                          : 'Correct',
+                                    )
+                                  else if (answered && option == _selected)
+                                    Icon(
+                                      Icons.cancel_rounded,
+                                      color: colors.error,
+                                      semanticLabel: ru
+                                          ? 'Ошибка'
+                                          : 'Incorrect',
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
                       if (!answered &&
-                          (widget.topic.isAudio || answer.imageUrl != null))
+                          (_choosePicture ||
+                              widget.topic.isAudio ||
+                              answer.imageUrl != null))
                         TextButton(
                           onPressed: () => setState(() => _selected = ''),
                           child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                         ),
                       if (answered) ...[
-                        if (reveal == null && _hasVisual(answer)) ...[
+                        if (!_choosePicture &&
+                            reveal == null &&
+                            _hasVisual(answer)) ...[
                           const SizedBox(height: 12),
                           SizedBox(
                             height: 180,
@@ -1538,6 +1700,34 @@ class _PictureRoundState extends State<_PictureRound> {
                             child: Text(
                               ru ? 'Условия лицензии' : 'Licence terms',
                             ),
+                          ),
+                        if (_choosePicture &&
+                            question.options.any(
+                              (name) =>
+                                  name != answer.name &&
+                                  visualOptions[name]!.source.isNotEmpty,
+                            ))
+                          ExpansionTile(
+                            title: Text(
+                              ru
+                                  ? 'Источники остальных фото'
+                                  : 'Other image credits',
+                            ),
+                            children: [
+                              for (final name in question.options)
+                                if (Uri.tryParse(visualOptions[name]!.source)
+                                    case final Uri uri
+                                    when name != answer.name &&
+                                        uri.scheme == 'https')
+                                  ListTile(
+                                    title: Text(name),
+                                    subtitle: Text(visualOptions[name]!.credit),
+                                    onTap: () => launchUrl(
+                                      uri,
+                                      mode: LaunchMode.externalApplication,
+                                    ),
+                                  ),
+                            ],
                           ),
                         FilledButton(
                           onPressed: () => setState(() {

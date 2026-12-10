@@ -10,6 +10,34 @@ import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test('image-choice rounds exclude entries without distinct visuals', () {
+    final entries = [
+      for (var i = 0; i < 4; i++)
+        PictureEntry(name: 'Animal $i', asset: 'animal-$i.webp'),
+      const PictureEntry(name: 'Text only'),
+      const PictureEntry(name: 'Audio', asset: 'track.mp3', audio: 'track.mp3'),
+      const PictureEntry(name: 'Repeated photo', asset: 'animal-0.webp'),
+    ];
+    final round = buildPictureRound(
+      entries,
+      Random(9),
+      pictureOptionsOnly: true,
+    );
+    expect(round, hasLength(4));
+    for (final question in round) {
+      expect(question.options, hasLength(4));
+      expect(question.options, contains(question.answer.name));
+      expect(question.options, isNot(contains('Text only')));
+      expect(question.options, isNot(contains('Audio')));
+      expect(
+        question.options.where(
+          (name) => name == 'Animal 0' || name == 'Repeated photo',
+        ),
+        hasLength(1),
+      );
+    }
+  });
+
   test('different paintings by the same artist are distinct prompts', () {
     final entries = [
       for (final pair in [
