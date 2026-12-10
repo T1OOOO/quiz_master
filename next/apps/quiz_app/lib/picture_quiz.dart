@@ -1341,6 +1341,7 @@ class _PictureRoundState extends State<_PictureRound> {
           ? null
           : AppBar(title: Text(ru ? widget.topic.ru : widget.topic.en)),
       body: FutureBuilder(
+        key: ObjectKey(_deck),
         future: _deck,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
