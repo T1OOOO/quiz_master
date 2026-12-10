@@ -15,7 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   testWidgets(
-    'global feedback has a reserved footer outside learning content',
+    'global feedback button floats inside the screen above the navigation bar',
     (tester) async {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1;
@@ -33,12 +33,14 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 250));
       });
       await tester.pumpAndSettle();
-      final content = find.byType(QuizipediaPage);
-      final feedback = find.byTooltip('Отправить отзыв');
-      expect(
-        tester.getRect(content).bottom,
-        lessThanOrEqualTo(tester.getRect(feedback).top),
-      );
+      // Since the compact-sheets change the button floats over the content
+      // instead of taking a footer row; it must still clear the navigation
+      // bar and stay inside the phone screen.
+      final feedback = tester.getRect(find.byTooltip('Отправить отзыв'));
+      final navigation = tester.getRect(find.byType(NavigationBar));
+      expect(feedback.bottom, lessThanOrEqualTo(navigation.top));
+      expect(feedback.right, lessThanOrEqualTo(360));
+      expect(feedback.top, greaterThan(0));
     },
   );
   final pages = <String, Widget Function()>{

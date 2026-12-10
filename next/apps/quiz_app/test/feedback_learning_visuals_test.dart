@@ -58,6 +58,7 @@ void main() {
       // what makes the optional notation font relevant to this test.
       await tester.tap(find.byKey(const Key('music-topic-notes')));
       await tester.pump();
+      await _settleNotationFont(tester);
 
       final note = find.byKey(const Key('music-entry-note-0'));
       expect(note, findsOneWidget);
@@ -98,4 +99,14 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+/// The notation font loads through real asset I/O; let it finish and pump
+/// the relayout frame it schedules, so no frame is left after the tree is
+/// disposed (Flutter 3.50 reports that as a leaked animation).
+Future<void> _settleNotationFont(WidgetTester tester) async {
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 300)),
+  );
+  await tester.pumpAndSettle();
 }

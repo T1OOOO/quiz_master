@@ -271,6 +271,12 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('music-entry-sharp')));
       await tester.tap(find.byKey(const Key('music-entry-sharp')));
       await tester.pumpAndSettle();
+      // Let the Bravura font finish loading inside the test so its relayout
+      // frame is pumped here rather than after the tree is disposed.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await tester.pumpAndSettle();
       expect(
         find.descendant(
           of: find.byKey(const Key('music-detail')),
