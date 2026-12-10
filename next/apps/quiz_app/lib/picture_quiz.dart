@@ -1450,7 +1450,7 @@ class _PictureRoundState extends State<_PictureRound> {
                               crossAxisCount: wide ? 4 : 2,
                               crossAxisSpacing: 8,
                               mainAxisSpacing: 8,
-                              childAspectRatio: 1.22,
+                              childAspectRatio: wide ? 1.9 : 1.22,
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               children: [
