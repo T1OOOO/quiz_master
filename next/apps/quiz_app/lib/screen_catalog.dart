@@ -430,6 +430,7 @@ class _ScreenPractice extends StatefulWidget {
 }
 
 class _ScreenPracticeState extends State<_ScreenPractice> {
+  Map<String, CatalogTagEntry> _people = const {};
   final int _roundSeed = Random().nextInt(1 << 31);
   int _index = 0;
   String? _answer;
@@ -439,19 +440,31 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _entriesFuture =
-        _entries(
-          DefaultAssetBundle.of(context),
-          widget.actors,
-          Localizations.localeOf(context).languageCode == 'ru',
-        ).then((entries) {
-          final roundPool = widget.actors
-              ? entries
-              : entries
-                    .where((entry) => !entry.credit.contains(' / '))
-                    .toList();
-          return roundPool..shuffle(Random(_roundSeed));
-        });
+    final bundle = DefaultAssetBundle.of(context);
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    _entriesFuture = () async {
+      final entries = await _entries(bundle, widget.actors, ru);
+      if (widget.actors) {
+        _people = (await CatalogTagIndex.load(bundle)).collections['actors']!;
+      }
+      final pool = entries
+          .where(
+            (e) => widget.actors
+                ? _people[e.tagId]?.genderKey != null
+                : !e.credit.contains(' / '),
+          )
+          .toList();
+      if (widget.actors) {
+        final roles = <String, Set<String>>{};
+        for (final entry in pool) {
+          roles
+              .putIfAbsent(_people[entry.tagId]!.genderKey!, () => {})
+              .add(entry.role);
+        }
+        pool.removeWhere((e) => roles[_people[e.tagId]!.genderKey]!.length < 4);
+      }
+      return pool..shuffle(Random(_roundSeed));
+    }();
   }
 
   @override
@@ -484,13 +497,21 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
         final answerKey = widget.actors ? entry.role : entry.credit;
         final answers = [
           answerKey,
-          ...entries
-              .map((item) => widget.actors ? item.role : item.credit)
-              .where((answer) => answer != answerKey)
-              .toSet()
-              .skip(_index % 5)
-              .take(3),
-        ]..sort();
+          ...(entries
+                  .where(
+                    (item) =>
+                        !widget.actors ||
+                        _people[entry.tagId]!.canCompareWith(
+                          _people[item.tagId]!,
+                        ),
+                  )
+                  .map((item) => widget.actors ? item.role : item.credit)
+                  .where((answer) => answer != answerKey)
+                  .toSet()
+                  .toList()
+                ..shuffle(Random(_roundSeed ^ (_index + 31))))
+              .take(5),
+        ]..shuffle(Random(_roundSeed + _index));
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [

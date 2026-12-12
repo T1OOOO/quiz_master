@@ -216,6 +216,7 @@ class CatalogTagIndex {
                 .where(
                   (other) =>
                       other.name != entry.name &&
+                      entry.canCompareWith(other) &&
                       photos.containsKey(other.id) &&
                       photos[other.id]?.asset != photo.asset,
                 )
@@ -224,13 +225,24 @@ class CatalogTagIndex {
                 .toList()
               ..shuffle(random);
         if (names.length < 3) continue;
+        final related = {
+          for (final other in pool)
+            if (other.matches(selected)) other.name,
+        };
+        names.sort(
+          (a, b) => (related.contains(b) ? 1 : 0).compareTo(
+            related.contains(a) ? 1 : 0,
+          ),
+        );
         questions.add((
           id: entry.id,
-          prompt: ru
+          prompt: entry.tags['type']?.contains('person') == true
+              ? (ru ? 'Кто на фотографии?' : 'Who is in the photo?')
+              : ru
               ? 'Что изображено на фото?'
               : 'What is shown in the photo?',
           answer: entry.name,
-          choices: [entry.name, ...names.take(3)]..shuffle(random),
+          choices: [entry.name, ...names.take(5)]..shuffle(random),
           source: Uri.tryParse(entry.factSource ?? entry.source ?? ''),
           photo: photo,
           fact: ru ? entry.fact : null,
@@ -267,7 +279,7 @@ class CatalogTagIndex {
         id: entry.id,
         prompt: '$facet — «${entry.name}»',
         answer: answer,
-        choices: [answer, ...alternatives.take(3)]..shuffle(random),
+        choices: [answer, ...alternatives.take(5)]..shuffle(random),
         source: source == null ? null : Uri.tryParse(source),
         photo: null,
         fact: ru ? entry.fact : null,
@@ -297,6 +309,21 @@ class CatalogTagEntry {
   final Map<String, Set<String>> tags;
   final String? fact, source, factSource, wikidata;
   final Map<String, String> fieldSources;
+
+  // The catalogue stores Wikidata IDs, independent of the display language.
+  // An unknown tag must never match another unknown by accident.
+  String? get genderKey {
+    final values = tags['gender'];
+    if (values == null || values.isEmpty) return null;
+    return (values.toList()..sort()).join(',');
+  }
+
+  int? get birthYear => int.tryParse(tags['birth_year']?.firstOrNull ?? '');
+  bool canCompareWith(CatalogTagEntry other) {
+    if (tags['type']?.contains('person') != true && !tags.containsKey('gender'))
+      return true;
+    return genderKey != null && genderKey == other.genderKey;
+  }
 
   Iterable<CatalogTag> get visibleTags sync* {
     for (final facet in _facets.keys) {

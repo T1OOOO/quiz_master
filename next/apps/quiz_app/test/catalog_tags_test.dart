@@ -55,7 +55,7 @@ void main() {
     expect(question.id, 'athlete-3');
     expect(question.answer, '1983');
     expect(question.prompt, startsWith('Год рождения'));
-    expect(question.choices.toSet(), hasLength(4));
+    expect(question.choices.toSet(), hasLength(5));
     expect(question.choices, contains(question.answer));
     final round = buildPictureRound([
       PictureEntry(

@@ -118,6 +118,7 @@ class PictureEntry {
     this.licenseUrl = '',
     this.region = '',
     this.comparisonGroup = '',
+    this.genderKey,
     this.year,
   });
 
@@ -128,7 +129,7 @@ class PictureEntry {
   /// A visual accompaniment for an audio entry. It is deliberately separate
   /// from [audio], so a recording can keep its own asset path.
   final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
-  final String? questionId, tagId;
+  final String? questionId, tagId, genderKey;
   String get questionKey => questionId ?? prompt ?? name;
   final List<String>? choices;
   final WidgetBuilder? reveal;
@@ -147,6 +148,41 @@ Map<String, PictureEntry> _pictureOptions(List<PictureEntry> entries) {
   };
 }
 
+String? _sportFamily(String sport) => switch (sport) {
+  'Плавание' ||
+  'Параплавание' ||
+  'Прыжки в воду' ||
+  'Синхронное плавание' ||
+  'Водное поло' => 'pool',
+  'Хоккей' ||
+  'Фигурное катание' ||
+  'Шорт-трек' ||
+  'Конькобежный спорт' ||
+  'Кёрлинг' => 'ice',
+  'Бобслей' || 'Санный спорт' || 'Скелетон' => 'sled',
+  'Лыжные гонки' ||
+  'Биатлон' ||
+  'Горнолыжный спорт' ||
+  'Фристайл' ||
+  'Сноуборд' ||
+  'Лыжное двоеборье' ||
+  'Прыжки с трамплина' => 'snow',
+  'Теннис' ||
+  'Сквош' ||
+  'Бадминтон' ||
+  'Настольный теннис' ||
+  'Теннис на колясках' => 'racket',
+  'Бокс' || 'Борьба' || 'Дзюдо' || 'Тхэквондо' || 'Карате' => 'combat',
+  'Баскетбол' ||
+  'Волейбол' ||
+  'Футбол' ||
+  'Регби' ||
+  'Гандбол' ||
+  'Крикет' => 'team',
+  'Гребля' || 'Гребной слалом' || 'Гребля на байдарках и каноэ' => 'rowing',
+  _ => null,
+};
+
 List<PictureQuestion> buildPictureRound(
   List<PictureEntry> entries,
   Random random, {
@@ -154,6 +190,7 @@ List<PictureQuestion> buildPictureRound(
   List<PictureEntry> optionEntries = const [],
   int maxQuestions = 8,
   bool pictureOptionsOnly = false,
+  String? questionGroup,
 }) {
   final pictures = pictureOptionsOnly ? _pictureOptions(entries) : null;
   if (pictures != null && pictures.length < 4) return [];
@@ -168,6 +205,21 @@ List<PictureQuestion> buildPictureRound(
       pictures?.keys.toSet() ?? {...details.keys, ...extraOptions};
   if (optionPool.length < 4 && distinct.every((entry) => entry.choices == null))
     return [];
+  // Filter prompts only. A small discipline may need alternatives from
+  // neighbouring sports, even when every question belongs to that discipline.
+  if (questionGroup != null)
+    distinct.removeWhere((e) => e.comparisonGroup != questionGroup);
+  final genderCounts = <String, int>{};
+  for (final name in optionPool) {
+    final key = details[name]?.genderKey;
+    if (key != null) genderCounts.update(key, (n) => n + 1, ifAbsent: () => 1);
+  }
+  distinct.removeWhere(
+    (e) =>
+        e.choices == null &&
+        e.genderKey != null &&
+        (e.genderKey!.isEmpty || (genderCounts[e.genderKey] ?? 0) < 4),
+  );
   final songs = distinct.any((entry) => entry.region.isNotEmpty);
   final chosen = songs
       ? {
@@ -184,23 +236,50 @@ List<PictureQuestion> buildPictureRound(
     final sameGroup =
         answer.comparisonGroup.isNotEmpty &&
         answer.comparisonGroup == other.comparisonGroup;
+    final related =
+        answer.genderKey != null &&
+        _sportFamily(answer.comparisonGroup) != null &&
+        _sportFamily(answer.comparisonGroup) ==
+            _sportFamily(other.comparisonGroup);
     final year = answer.year;
     final otherYear = other.year;
     final distance = year == null || otherYear == null
         ? 100
         : (year - otherYear).abs();
-    return (sameGroup ? 150 : 0) + (100 - distance.clamp(0, 100));
+    return (sameGroup
+            ? 300
+            : related
+            ? 150
+            : 0) +
+        (100 - distance.clamp(0, 100));
   }
 
   List<String> distractors(PictureEntry answer) {
-    final available = optionPool.where((name) => name != answer.name).toList()
-      ..shuffle(random);
+    final available =
+        optionPool
+            .where(
+              (name) =>
+                  name != answer.name &&
+                  (answer.genderKey == null ||
+                      details[name]?.genderKey == answer.genderKey),
+            )
+            .toList()
+          ..shuffle(random);
     if (answer.comparisonGroup.isNotEmpty || answer.year != null) {
       available.sort(
         (a, b) => relevance(answer, b).compareTo(relevance(answer, a)),
       );
     }
-    return available.take(3).toList();
+    // Keep a focused set when the only extra answers are unrelated.
+    if (answer.genderKey == null &&
+        available.length >= 4 &&
+        relevance(answer, available[2]) > 0) {
+      return available
+          .take(5)
+          .takeWhile((name) => relevance(answer, name) > 0)
+          .toList();
+    }
+    return available.take(5).toList();
   }
 
   return [
@@ -240,6 +319,15 @@ Future<List<PictureEntry>> _entries(
         ),
   ];
 
+  final peopleCollection = switch (topic) {
+    _PictureTopic.athletes => 'athletes',
+    _PictureTopic.childhoodPhotos => 'childhoodPhotos',
+    _PictureTopic.presenters || _PictureTopic.notablePeople => 'notablePeople',
+    _ => null,
+  };
+  final people = peopleCollection == null
+      ? null
+      : (await CatalogTagIndex.load(bundle)).collections[peopleCollection];
   if (topic == _PictureTopic.childhoodPhotos) {
     return [
       for (final row in await read('childhood_photos') as List)
@@ -248,6 +336,7 @@ Future<List<PictureEntry>> _entries(
           tagId:
               (row['article_id'] ?? row['id'] ?? row['asset'] ?? row['name_en'])
                   as String?,
+          genderKey: people?[row['id']]?.genderKey ?? '',
           asset: value(row['child'], 'asset'),
           source: value(row['child'], 'source'),
           credit: value(row['child'], 'credit'),
@@ -415,6 +504,10 @@ Future<List<PictureEntry>> _entries(
                         row['asset'] ??
                         row['name_en'])
                     as String?,
+            genderKey: peopleCollection == null
+                ? null
+                : people?[row['article_id']]?.genderKey ?? '',
+            year: people?[row['article_id']]?.birthYear,
             asset: value(row, 'asset'),
             fact: ru ? local(row, 'fact') : local(row, 'caption'),
             comparisonGroup: value(row, 'comparison_group'),
@@ -455,6 +548,10 @@ Future<List<PictureEntry>> _entries(
                           row['asset'] ??
                           row['name_en'])
                       as String?,
+              genderKey: peopleCollection == null
+                  ? null
+                  : people?[row['asset']]?.genderKey ?? '',
+              year: people?[row['asset']]?.birthYear,
               asset: value(row, 'asset'),
               prompt: clue.isEmpty ? null : clue,
               fact: local(row, 'fact'),
@@ -1391,7 +1488,8 @@ class _PictureRoundState extends State<_PictureRound> {
                 .where(
                   (item) =>
                       (widget.region == null || item.region == widget.region) &&
-                      (widget.group == null ||
+                      (widget.topic == _PictureTopic.athletes ||
+                          widget.group == null ||
                           item.comparisonGroup == widget.group),
                 )
                 .toList(),
@@ -1458,6 +1556,9 @@ class _PictureRoundState extends State<_PictureRound> {
             _random,
             optionEntries: widget.optionEntries,
             pictureOptionsOnly: _choosePicture,
+            questionGroup: widget.topic == _PictureTopic.athletes
+                ? widget.group
+                : null,
             maxQuestions: widget.fullRound
                 ? 20
                 : _roundQuestionLimit(widget.topic),
@@ -1613,7 +1714,13 @@ class _PictureRoundState extends State<_PictureRound> {
                                       constraints.maxWidth >= 500 &&
                                       MediaQuery.sizeOf(context).height < 520;
                                   return GridView.count(
-                                    crossAxisCount: wide ? 4 : 2,
+                                    crossAxisCount:
+                                        question.options.length > 4 &&
+                                            constraints.maxWidth >= 460
+                                        ? 3
+                                        : wide
+                                        ? 4
+                                        : 2,
                                     crossAxisSpacing: 8,
                                     mainAxisSpacing: 8,
                                     childAspectRatio: wide ? 1.9 : 1.22,
@@ -1749,76 +1856,116 @@ class _PictureRoundState extends State<_PictureRound> {
                                   child: _entryVisual(answer, ru),
                                 ),
                               const SizedBox(height: 12),
-                              for (final option in question.options)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 6),
-                                  child: OutlinedButton(
-                                    style: OutlinedButton.styleFrom(
-                                      alignment:
-                                          AlignmentDirectional.centerStart,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 18,
-                                        vertical: 12,
-                                      ),
-                                      minimumSize: const Size.fromHeight(48),
-                                      backgroundColor:
-                                          answered && option == answer.name
-                                          ? successBg
-                                          : answered && option == _selected
-                                          ? colors.errorContainer
-                                          : colors.surfaceContainerLow,
-                                      foregroundColor:
-                                          answered && option == answer.name
-                                          ? success
-                                          : answered && option == _selected
-                                          ? colors.onErrorContainer
-                                          : colors.onSurface,
-                                      disabledBackgroundColor:
-                                          option == answer.name
-                                          ? successBg
-                                          : option == _selected
-                                          ? colors.errorContainer
-                                          : colors.surfaceContainerLow,
-                                      disabledForegroundColor: colors.onSurface,
-                                      side: BorderSide(
-                                        color: answered && option == answer.name
-                                            ? success
-                                            : answered && option == _selected
-                                            ? colors.error
-                                            : colors.outlineVariant,
-                                        width: answered ? 1.5 : 1,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(14),
-                                      ),
-                                    ),
-                                    onPressed: answered
-                                        ? null
-                                        : () => _selectAnswer(answer, option),
-                                    child: Row(
-                                      children: [
-                                        Expanded(child: Text(option)),
-                                        if (answered && option == answer.name)
-                                          Icon(
-                                            Icons.check_circle_rounded,
-                                            color: success,
-                                            semanticLabel: ru
-                                                ? 'Правильно'
-                                                : 'Correct',
-                                          )
-                                        else if (answered &&
-                                            option == _selected)
-                                          Icon(
-                                            Icons.cancel_rounded,
-                                            color: colors.error,
-                                            semanticLabel: ru
-                                                ? 'Ошибка'
-                                                : 'Incorrect',
+                              LayoutBuilder(
+                                builder: (context, box) {
+                                  final paired =
+                                      question.options.length >= 5 &&
+                                      box.maxWidth >=
+                                          320 *
+                                              MediaQuery.textScalerOf(context)
+                                                  .scale(15) /
+                                              15;
+                                  return Wrap(
+                                    spacing: 8,
+                                    children: [
+                                      for (final option in question.options)
+                                        SizedBox(
+                                          width: paired
+                                              ? (box.maxWidth - 8) / 2
+                                              : box.maxWidth,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 6,
+                                            ),
+                                            child: OutlinedButton(
+                                              style: OutlinedButton.styleFrom(
+                                                alignment: AlignmentDirectional
+                                                    .centerStart,
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: paired ? 10 : 18,
+                                                  vertical: 12,
+                                                ),
+                                                minimumSize:
+                                                    const Size.fromHeight(48),
+                                                backgroundColor:
+                                                    answered &&
+                                                        option == answer.name
+                                                    ? successBg
+                                                    : answered &&
+                                                          option == _selected
+                                                    ? colors.errorContainer
+                                                    : colors
+                                                          .surfaceContainerLow,
+                                                foregroundColor:
+                                                    answered &&
+                                                        option == answer.name
+                                                    ? success
+                                                    : answered &&
+                                                          option == _selected
+                                                    ? colors.onErrorContainer
+                                                    : colors.onSurface,
+                                                disabledBackgroundColor:
+                                                    option == answer.name
+                                                    ? successBg
+                                                    : option == _selected
+                                                    ? colors.errorContainer
+                                                    : colors
+                                                          .surfaceContainerLow,
+                                                disabledForegroundColor:
+                                                    colors.onSurface,
+                                                side: BorderSide(
+                                                  color:
+                                                      answered &&
+                                                          option == answer.name
+                                                      ? success
+                                                      : answered &&
+                                                            option == _selected
+                                                      ? colors.error
+                                                      : colors.outlineVariant,
+                                                  width: answered ? 1.5 : 1,
+                                                ),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                ),
+                                              ),
+                                              onPressed: answered
+                                                  ? null
+                                                  : () => _selectAnswer(
+                                                      answer,
+                                                      option,
+                                                    ),
+                                              child: Row(
+                                                children: [
+                                                  Expanded(child: Text(option)),
+                                                  if (answered &&
+                                                      option == answer.name)
+                                                    Icon(
+                                                      Icons
+                                                          .check_circle_rounded,
+                                                      color: success,
+                                                      semanticLabel: ru
+                                                          ? 'Правильно'
+                                                          : 'Correct',
+                                                    )
+                                                  else if (answered &&
+                                                      option == _selected)
+                                                    Icon(
+                                                      Icons.cancel_rounded,
+                                                      color: colors.error,
+                                                      semanticLabel: ru
+                                                          ? 'Ошибка'
+                                                          : 'Incorrect',
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
                                           ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
+                                        ),
+                                    ],
+                                  );
+                                },
+                              ),
                             ],
                             if (!answered &&
                                 (_choosePicture ||

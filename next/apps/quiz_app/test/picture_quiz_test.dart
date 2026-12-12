@@ -5,11 +5,101 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:quiz_app/culture_catalog.dart';
+import 'package:quiz_app/catalog_tags.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test(
+    'catalogue portraits use six matching alternatives in both directions',
+    () {
+      final index = CatalogTagIndex(
+        jsonDecode(
+          File('assets/quizipedia/catalog_tags.json').readAsStringSync(),
+        ),
+      );
+      for (final id in ['athletes', 'notablePeople', 'childhoodPhotos']) {
+        final people = index.collections[id]!.values;
+        final entries = [
+          for (final p in people)
+            PictureEntry(
+              name: p.name,
+              asset: p.id,
+              genderKey: p.genderKey,
+              year: p.birthYear,
+              comparisonGroup: p.tags['sport']?.firstOrNull ?? '',
+            ),
+        ];
+        final genders = {for (final e in entries) e.name: e.genderKey};
+        for (final reverse in [false, true]) {
+          final questions = buildPictureRound(
+            entries,
+            Random(3),
+            maxQuestions: entries.length,
+            pictureOptionsOnly: reverse,
+          );
+          expect(questions.length, greaterThan(200));
+          for (final q in questions) {
+            expect(q.options.toSet(), hasLength(6));
+            expect(q.options, contains(q.answer.name));
+            expect(q.answer.genderKey, isNotNull);
+            expect(q.options.map((name) => genders[name]).toSet(), {
+              q.answer.genderKey,
+            });
+          }
+        }
+      }
+    },
+  );
+  test(
+    'small filtered sports groups keep the prompt and use matching peers',
+    () {
+      final entries = [
+        for (var i = 0; i < 14; i++)
+          PictureEntry(
+            name: 'player $i',
+            asset: 'photo $i',
+            genderKey: i < 7 ? 'a' : 'b',
+            comparisonGroup: i % 7 < 2 ? 'Биатлон' : 'Лыжные гонки',
+          ),
+      ];
+      for (final reverse in [true, false]) {
+        final questions = buildPictureRound(
+          entries,
+          Random(9),
+          questionGroup: 'Биатлон',
+          pictureOptionsOnly: reverse,
+        );
+        expect(questions, hasLength(4));
+        for (final q in questions) {
+          expect(q.answer.comparisonGroup, 'Биатлон');
+          expect(q.options.toSet(), hasLength(6));
+          expect(
+            q.options,
+            containsAll(
+              entries
+                  .where(
+                    (e) =>
+                        e.genderKey == q.answer.genderKey &&
+                        e.comparisonGroup == 'Биатлон',
+                  )
+                  .map((e) => e.name),
+            ),
+          );
+          expect(
+            q.options.every(
+              (n) =>
+                  entries.firstWhere((e) => e.name == n).genderKey ==
+                  q.answer.genderKey,
+            ),
+            isTrue,
+          );
+        }
+      }
+    },
+  );
+
   test('image-choice rounds exclude entries without distinct visuals', () {
     final entries = [
       for (var i = 0; i < 4; i++)
@@ -298,7 +388,8 @@ void main() {
         final round = buildPictureRound(entries, Random(seed));
         expect(round, hasLength(8));
         for (final question in round) {
-          expect(question.options.toSet(), hasLength(4));
+          final size = min(6, counts[question.answer.comparisonGroup]!);
+          expect(question.options.toSet(), hasLength(size));
           for (final name in question.options) {
             expect(groups[name], question.answer.comparisonGroup);
           }
@@ -431,7 +522,7 @@ void main() {
     }
   });
 
-  test('a round uses unique answers and offers four choices per question', () {
+  test('a round uses unique answers and offers six choices per question', () {
     final entries = [
       for (var index = 0; index < 12; index++)
         PictureEntry(name: 'Entry $index', asset: 'image-$index.webp'),
@@ -440,7 +531,7 @@ void main() {
     expect(round, hasLength(8));
     expect(round.map((question) => question.answer.name).toSet(), hasLength(8));
     for (final question in round) {
-      expect(question.options.toSet(), hasLength(4));
+      expect(question.options.toSet(), hasLength(6));
       expect(question.options, contains(question.answer.name));
     }
   });
