@@ -180,7 +180,14 @@ Widget? _directGame(
 }
 
 class _PlayHome extends ConsumerStatefulWidget {
-  const _PlayHome({super.key, this.topic, this.mode, this.section});
+  const _PlayHome({
+    super.key,
+    required this.atlasCards,
+    this.topic,
+    this.mode,
+    this.section,
+  });
+  final List<Widget> atlasCards;
   final String? topic, section;
   final String? mode;
   @override
@@ -361,7 +368,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
       for (final game in [...games, ...sportGames])
-        if (game.topic == current &&
+        if ((current == null || game.topic == current) &&
             game.path.startsWith('/play/') &&
             !game.path.startsWith('/play/fact-') &&
             !{'/play/bones', '/play/name-element'}.contains(game.path))
@@ -410,6 +417,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ),
     ]..sort((a, b) => a.title.compareTo(b.title));
+    // A quiz and its reading share a row, even when the quiz opens a series.
+    final readingByGame = <String, String>{
+      for (final item in theoryResults)
+        if (item.path.endsWith('read=1') && item.path.startsWith('/play/'))
+          item.path.substring(0, item.path.length - 7): item.path
+        else if (item.path.startsWith('/study/') && item.questionCount > 0)
+          '${item.path}/practice': item.path
+        else if (item.path.startsWith('/quiz/'))
+          item.path.replaceFirst('/prepare?read=1', '?play=1'): item.path,
+    };
     final references = <_GameLink>[
       for (final item in _libraryTopics(context))
         if (_libraryTopicPath(item.id).startsWith('/library/topic/'))
@@ -573,7 +590,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       style: theme.textTheme.headlineMedium?.copyWith(
         fontWeight: FontWeight.w800,
         letterSpacing: -.45,
-        fontSize: 26,
+        fontSize: overview ? 18 : 24,
       ),
     );
     void open(String path) {
@@ -588,11 +605,53 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
             MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
-        final cols = (width / ((short ? 185 : 142) * scale)).floor().clamp(
-          1,
-          4,
-        );
+        final cols = short
+            ? (width / (190 * scale)).floor().clamp(2, 5)
+            : width < 276 * scale
+            ? 1
+            : width < 525 * scale
+            ? 2
+            : (width / (168 * scale)).round().clamp(3, 6);
         final tileWidth = (width - (cols - 1) * 10) / cols;
+        final shelves = [
+          (
+            t('Мир вокруг нас', 'Our world'),
+            Icons.public_rounded,
+            const [
+              'География',
+              'Природа',
+              'История',
+              'Наука',
+              'Биология',
+              'Техника',
+            ],
+          ),
+          (
+            t('Культура', 'Culture'),
+            Icons.palette_outlined,
+            const [
+              'Кино',
+              'Музыка',
+              'Искусство',
+              'Литература',
+              'Мифология',
+              'Филология',
+            ],
+          ),
+        ];
+        final other = categories
+            .where((topic) => !shelves.any((entry) => entry.$3.contains(topic)))
+            .toList();
+        shelves.add((
+          t('Люди и увлечения', 'People and interests'),
+          Icons.interests_outlined,
+          other,
+        ));
+        if (short) {
+          shelves
+            ..clear()
+            ..add(('', Icons.public_rounded, categories));
+        }
         final searchBox = TextField(
           controller: _search,
           onChanged: (value) => setState(() => _query = value),
@@ -696,7 +755,23 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             ),
                         ],
                       ),
-                    if (current != null)
+                    if (current != null) ...[
+                      header,
+                      const SizedBox(height: 10),
+                    ],
+                    if (current != null &&
+                        widget.atlasCards.isNotEmpty &&
+                        _query.trim().isEmpty &&
+                        selectedSection == null)
+                      _TopicAtlases(
+                        cards: widget.atlasCards,
+
+                        width: width,
+                        scale: scale,
+                      ),
+                    if (current != null &&
+                        groups.containsKey(current) &&
+                        theoryResults.isNotEmpty)
                       SegmentedButton<bool>(
                         key: const Key('topic-mode-toggle'),
                         segments: [
@@ -724,7 +799,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ).toString(),
                         ),
                       ),
-                    if (!overview) ...[header, const SizedBox(height: 8)],
+                    if (!overview && current == null) ...[
+                      header,
+                      const SizedBox(height: 8),
+                    ],
+                    if (current != null) const SizedBox(height: 10),
                     searchBox,
                     if (current != null && sections.length > 1)
                       Padding(
@@ -807,16 +886,26 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                     if (overview) ...[
                       if (!short) ...[
-                        const SizedBox(height: 16),
-                        header,
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Expanded(child: header),
+                            TextButton.icon(
+                              key: const Key('world-atlas-preview'),
+                              onPressed: () => open('/atlas/map-preview'),
+                              icon: const Icon(Icons.public, size: 18),
+                              label: Text(strings.uiMap),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            for (final (id, topic, caption) in [
-                              ('flags', 'География', strings.uiFlags),
-                              ('songTitles', 'Музыка', strings.uiSongs),
-                              ('childhoodPhotos', 'Люди', strings.uiChildhood),
+                            for (final (id, caption) in [
+                              ('flags', strings.uiFlags),
+                              ('songTitles', strings.uiSongs),
+                              ('childhoodPhotos', strings.uiChildhood),
                             ]) ...[
                               if (id != 'flags') const SizedBox(width: 8),
                               Expanded(
@@ -825,7 +914,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                       .firstWhere((g) => g.path == '/play/$id')
                                       .title,
                                   caption: caption,
-                                  topic: topic,
+
                                   narrow: width < 640 * scale,
                                   onTap: () => open('/play/$id'),
                                 ),
@@ -834,14 +923,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ],
                         ),
                       ],
-                      SizedBox(height: short ? 4 : 16),
+                      SizedBox(height: short ? 4 : 8),
                       Row(
                         children: [
                           Expanded(
                             child: Text(
                               strings.uiChooseATopic,
                               style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ),
@@ -886,48 +975,69 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               ),
                             ],
                           ),
-                          TextButton.icon(
-                            key: const Key('world-atlas-preview'),
-                            onPressed: () => open('/atlas/map-preview'),
-                            icon: const Icon(Icons.public, size: 18),
-                            label: Text(strings.uiMap),
-                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          for (final topic in categories)
-                            SizedBox(
-                              width: tileWidth,
-                              child: _TopicCover(
-                                compact: short,
-                                title: label(topic),
-                                topic: topic,
-                                quizCount:
-                                    (groups[topic]?.length ?? 0) +
-                                    (readOnly[topic] ?? 0),
-                                questionCount:
-                                    (groups[topic] ?? const <_GameLink>[]).fold(
-                                      0,
-                                      (sum, game) => sum + game.questionCount,
+                      for (final (name, icon, items) in shelves)
+                        if (items.any(categories.contains)) ...[
+                          if (!short)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                top: 4,
+                                bottom: 10,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(icon, color: colors.primary, size: 19),
+                                  const SizedBox(width: 7),
+                                  Expanded(
+                                    child: Text(
+                                      name,
+                                      style: theme.textTheme.titleMedium,
                                     ),
-                                onTap: () => open(
-                                  Uri(
-                                    path: '/quizipedia',
-                                    queryParameters: {
-                                      'topic': topic,
-                                      if (!groups.containsKey(topic))
-                                        'mode': 'theory',
-                                    },
-                                  ).toString(),
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              for (final topic in items.where(
+                                categories.contains,
+                              ))
+                                SizedBox(
+                                  width: tileWidth,
+                                  child: _TopicCover(
+                                    compact: short,
+                                    title: label(topic),
+                                    topic: topic,
+                                    quizCount:
+                                        (groups[topic]?.length ?? 0) +
+                                        (readOnly[topic] ?? 0),
+                                    questionCount:
+                                        (groups[topic] ?? const <_GameLink>[])
+                                            .fold(
+                                              0,
+                                              (sum, game) =>
+                                                  sum + game.questionCount,
+                                            ),
+                                    onTap: () => open(
+                                      Uri(
+                                        path: '/quizipedia',
+                                        queryParameters: {
+                                          'topic': topic,
+                                          if (!groups.containsKey(topic))
+                                            'mode': 'theory',
+                                        },
+                                      ).toString(),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ],
-                      ),
+                      const SizedBox(height: 18),
                     ],
                     if (packs.isLoading || modules.isLoading)
                       Padding(
@@ -972,6 +1082,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ? uri.pathSegments[1]
                         : '';
                     final series = theory ? null : _seriesLink(game);
+                    final reading = readingByGame[game.path];
                     final isQuiz =
                         !theory &&
                         game.questionCount > 0 &&
@@ -1017,14 +1128,40 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     : chapterCount(game.questionCount),
                               )
                             : Text(label(game.topic)),
-                        trailing: Icon(
-                          theory || game.questionCount == 0
-                              ? Icons.menu_book_rounded
-                              : series != null
-                              ? Icons.view_list_rounded
-                              : Icons.play_circle_fill_rounded,
-                          color: colors.primary,
-                        ),
+                        trailing: isQuiz && reading != null
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton.filledTonal(
+                                    key: ValueKey('read:${game.path}'),
+                                    tooltip: t(
+                                      'Изучить · ${game.title}',
+                                      'Study · ${game.title}',
+                                    ),
+                                    onPressed: () => open(reading),
+                                    icon: const Icon(
+                                      Icons.menu_book_rounded,
+                                      size: 20,
+                                    ),
+                                  ),
+                                  IconButton.filled(
+                                    tooltip: t(
+                                      'Играть · ${game.title}',
+                                      'Play · ${game.title}',
+                                    ),
+                                    onPressed: () => open(series ?? game.path),
+                                    icon: const Icon(Icons.play_arrow_rounded),
+                                  ),
+                                ],
+                              )
+                            : Icon(
+                                theory || game.questionCount == 0
+                                    ? Icons.menu_book_rounded
+                                    : series != null
+                                    ? Icons.view_list_rounded
+                                    : Icons.play_circle_fill_rounded,
+                                color: colors.primary,
+                              ),
                         onTap: () => open(series ?? game.path),
                       ),
                     );
@@ -1035,6 +1172,35 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ],
         );
       },
+    );
+  }
+}
+
+class _TopicAtlases extends StatelessWidget {
+  const _TopicAtlases({
+    required this.cards,
+    required this.width,
+    required this.scale,
+  });
+  final List<Widget> cards;
+  final double width, scale;
+  @override
+  Widget build(BuildContext context) {
+    final columns = min(
+      cards.length,
+      (width / (94 * scale)).floor().clamp(1, 3),
+    );
+    final cardWidth = (width - 10 * (columns - 1)) / columns;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        key: const Key('topic-atlases'),
+        spacing: 10,
+        runSpacing: 8,
+        children: [
+          for (final card in cards) SizedBox(width: cardWidth, child: card),
+        ],
+      ),
     );
   }
 }
@@ -1152,7 +1318,7 @@ class _TopicCover extends StatelessWidget {
           color: colors.surfaceContainerLow,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(22),
             side: BorderSide(color: colors.outlineVariant),
           ),
           child: InkWell(
@@ -1186,13 +1352,17 @@ class _TopicCover extends StatelessWidget {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AspectRatio(aspectRatio: 2.05, child: art),
+                      AspectRatio(aspectRatio: 1.82, child: art),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 9, 12, 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(title, style: titleStyle),
+                            Text(
+                              title,
+                              style: titleStyle,
+                              textAlign: TextAlign.center,
+                            ),
                             const SizedBox(height: 3),
                             Text(topics, style: meta),
                           ],
@@ -1211,88 +1381,57 @@ class _QuickQuiz extends StatelessWidget {
   const _QuickQuiz({
     required this.label,
     required this.caption,
-    required this.topic,
+
     required this.narrow,
     required this.onTap,
   });
-  final String label, caption, topic;
+  final String label, caption;
   final bool narrow;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final art = ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: Image.asset(
-        catThemeArtAsset(topic),
-        width: narrow ? 42 : 58,
-        height: narrow ? 42 : 58,
-        cacheWidth: 152,
-        fit: BoxFit.cover,
-      ),
-    );
-    final play = Icon(
-      Icons.play_circle_fill_rounded,
-      size: 24,
-      color: colors.primary,
-    );
     return Semantics(
       button: true,
       label: label,
       onTap: onTap,
       excludeSemantics: true,
       child: Material(
-        color: colors.surfaceContainerLow,
+        color: colors.secondaryContainer,
+        borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
         child: InkWell(
           onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.all(narrow ? 6 : 10),
-            child: narrow
-                ? Column(
-                    children: [
-                      Stack(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: art,
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            child: CircleAvatar(
-                              radius: 12,
-                              backgroundColor: colors.surfaceContainerLow,
-                              child: play,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        caption,
-                        style: theme.textTheme.labelMedium!.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  )
-                : Row(
-                    children: [
-                      art,
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(label, style: theme.textTheme.labelLarge),
-                      ),
-                      play,
-                    ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: narrow ? 4 : 12,
+                vertical: 6,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.play_arrow_rounded,
+                    size: narrow ? 18 : 23,
+                    color: colors.primary,
                   ),
+                  const SizedBox(width: 2),
+                  Flexible(
+                    child: Text(
+                      narrow ? caption : label,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontSize: narrow ? 13 : 15,
+                        color: colors.onSecondaryContainer,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

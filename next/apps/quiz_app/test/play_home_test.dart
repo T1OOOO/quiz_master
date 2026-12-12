@@ -199,6 +199,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('topic-atlases')), findsOneWidget);
+    expect(find.text('Карта мира'), findsOneWidget);
+    expect(find.text('Страны'), findsOneWidget);
+    expect(find.byKey(const ValueKey('read:/play/flags')), findsOneWidget);
     expect(find.byKey(const Key('topic-mode-toggle')), findsOneWidget);
     expect(find.text('Практика'), findsOneWidget);
     await tester.tap(find.text('Теория'));

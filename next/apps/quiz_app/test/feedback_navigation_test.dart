@@ -27,7 +27,7 @@ void main() {
     final rail = find.byType(NavigationRail);
     expect(rail, findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
-    for (final (label, index) in [('Atlases', 1), ('Topics', 0)]) {
+    for (final (label, index) in [('History', 2), ('Topics', 0)]) {
       await tester.tap(find.descendant(of: rail, matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(tester.widget<NavigationRail>(rail).selectedIndex, index);
@@ -55,14 +55,14 @@ void main() {
     await tester.pumpAndSettle();
     final menu = find.byType(NavigationBar);
     expect(menu, findsOneWidget);
-    for (final label in ['Темы', 'Атласы', 'Учебник', 'Журнал']) {
+    for (final label in ['Темы', 'Учебник', 'Журнал']) {
       expect(
         find.descendant(of: menu, matching: find.text(label)).hitTestable(),
         findsOneWidget,
       );
     }
-    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(4));
-    await tester.tap(find.descendant(of: menu, matching: find.text('Атласы')));
+    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(3));
+    await tester.tap(find.descendant(of: menu, matching: find.text('Учебник')));
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationBar>(menu).selectedIndex, 1);
     expect(tester.takeException(), isNull);

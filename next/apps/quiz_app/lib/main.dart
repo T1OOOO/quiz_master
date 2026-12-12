@@ -28,6 +28,7 @@ import 'runtime_feedback_stub.dart'
     if (dart.library.js_interop) 'runtime_feedback_web.dart'
     as runtime;
 import 'quizipedia.dart';
+import 'web_update.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
 import 'quiz_chapters.dart';
@@ -145,7 +146,7 @@ class _QuizAppState extends ConsumerState<QuizApp> {
           }
           return false;
         },
-        child: child!,
+        child: WebUpdateGate(child: child!),
       ),
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {
@@ -193,7 +194,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
               initialView: state.extra is AtlasView
                   ? state.extra as AtlasView
                   : null,
-              onHome: () => context.go('/quizipedia'),
+              onHome: () =>
+                  context.canPop() ? context.pop() : context.go('/quizipedia'),
             ),
           ),
           GoRoute(
@@ -206,7 +208,9 @@ GoRouter createRouter({String initialLocation = '/'}) {
               initialCountry: state.uri.queryParameters['country']
                   ?.toUpperCase(),
               initialGlobe: state.uri.queryParameters['view'] == 'globe',
-              onExit: () => context.go('/atlas/map-preview'),
+              onExit: () => context.canPop()
+                  ? context.pop()
+                  : context.go('/atlas/map-preview'),
               onHome: () => context.go('/quizipedia'),
               onWorld: (view) => context.go('/atlas/map-preview', extra: view),
               onWorldSection: (section, view) => context.go(
@@ -234,7 +238,9 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quizipedia',
             builder: (context, state) => QuizipediaPage(
               simpleHome: true,
-              homeContent: _PlayHome(
+              homeTopic: state.uri.queryParameters['topic'],
+              homeBuilder: (cards) => _PlayHome(
+                atlasCards: cards,
                 key: ValueKey(state.uri.queryParameters['topic']),
                 topic: state.uri.queryParameters['topic'],
                 mode: state.uri.queryParameters['mode'],
@@ -436,11 +442,9 @@ class _MainNavigation extends StatelessWidget {
     }
 
     final selected = switch (path) {
-      '/atlases' => 1,
-      '/study' => 2,
-      '/history' => 3,
-      _ when path.startsWith('/atlas/') => 1,
-      _ when path.startsWith('/study/') => 2,
+      '/study' => 1,
+      '/history' => 2,
+      _ when path.startsWith('/study/') => 1,
       _ => 0,
     };
     final sections = [
@@ -449,12 +453,6 @@ class _MainNavigation extends StatelessWidget {
         Icons.dashboard_outlined,
         Icons.dashboard_rounded,
         strings.uiTopics,
-      ),
-      (
-        '/atlases',
-        Icons.explore_outlined,
-        Icons.explore_rounded,
-        strings.uiAtlases,
       ),
       (
         '/study',
