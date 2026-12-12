@@ -6467,6 +6467,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     facts: readingLists[selected.id]!,
                                     rotation: factRotation,
                                     russian: ru,
+                                    expandInPanel: countryPanelOnSide,
                                     compact: viewport.width < 700,
                                   ),
                             children: [

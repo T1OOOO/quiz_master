@@ -211,12 +211,14 @@ class CountryFactReader extends StatefulWidget {
     required this.rotation,
     required this.russian,
     this.compact = false,
+    this.expandInPanel = false,
   });
   final String countryId;
   final List<MapInterestingFact> facts;
   final CountryFactRotation rotation;
   final bool russian;
   final bool compact;
+  final bool expandInPanel;
 
   @override
   State<CountryFactReader> createState() => _CountryFactReaderState();
@@ -297,7 +299,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
     );
     return Container(
       width: double.infinity,
-      height: widget.compact ? 176 : null,
+      height: widget.expandInPanel ? null : widget.compact ? 176 : 280,
       padding: widget.compact
           ? const EdgeInsets.fromLTRB(12, 8, 8, 2)
           : const EdgeInsets.fromLTRB(16, 12, 12, 6),
@@ -324,7 +326,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6),
-          if (widget.compact)
+          if (!widget.expandInPanel)
             Expanded(child: SingleChildScrollView(child: body))
           else
             body,

@@ -251,7 +251,14 @@ class _HistoryMapState extends State<HistoryMap> {
       return;
     setState(() {
       updatePolityFilter(polity, events);
-      readerOpen = polity != null;
+      if (MediaQuery.sizeOf(context).width >= 900) {
+        readerOpen = polity != null;
+      } else if (polity == null) {
+        readerOpen = false;
+      }
+      if (kIsWeb && hovered != null) {
+        unawaited(BrowserContextMenu.enableContextMenu());
+      }
       hovered = null;
       country = null;
       resetReader();
@@ -1206,7 +1213,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                     excludeFromSemantics: true,
                                   ),
                             label: Text(
-                              '${polityName(highlighted.name)} · $year',
+                              polityName(highlighted.name),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -1275,7 +1282,7 @@ class _HistoryMapState extends State<HistoryMap> {
                           (box.maxWidth >= 560 && box.maxHeight <= 440);
                       final sideWidth = math.min(
                         _readerWidth ?? 420.0,
-                        box.maxWidth * .49,
+                        box.maxWidth * (box.maxWidth < 1000 ? .39 : .49),
                       );
                       final sheetHeight = keyboardOpen
                           ? box.maxHeight * .9
