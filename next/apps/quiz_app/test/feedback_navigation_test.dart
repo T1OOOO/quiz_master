@@ -49,7 +49,7 @@ void main() {
           discoveryCatalogProvider.overrideWith((ref) async => []),
           studyModulesProvider.overrideWith((ref) async => []),
         ],
-        child: const QuizApp(initialLocation: '/library?browse=1'),
+        child: const QuizApp(initialLocation: '/quizipedia'),
       ),
     );
     await tester.pumpAndSettle();
