@@ -68,4 +68,49 @@ void main() {
     expect(round, hasLength(1));
     expect(round.single.options.toSet(), question.choices.toSet());
   });
+
+  test(
+    'tag photo fallback never mixes genders or fills gaps with unknowns',
+    () {
+      final portraits = CatalogTagIndex({
+        'labels': <String, dynamic>{},
+        'collections': {
+          'athletes': {
+            'entries': {
+              for (var i = 0; i < 14; i++)
+                'id-$i': {
+                  'name': 'Player $i',
+                  'tags': {
+                    'type': ['person'],
+                    if (i < 12) 'gender': [i.isEven ? 'a' : 'b'],
+                  },
+                },
+            },
+          },
+        },
+      });
+      final round = portraits.round(
+        'athletes',
+        {},
+        false,
+        Random(42),
+        photos: {
+          for (var i = 0; i < 14; i++)
+            'id-$i': (asset: 'photo-$i', credit: '', source: '', license: ''),
+        },
+      );
+      expect(round, hasLength(12));
+      for (final q in round) {
+        final even = int.parse(q.id.split('-').last).isEven;
+        expect(
+          q.choices,
+          unorderedEquals([
+            for (var i = 0; i < 12; i++)
+              if (i.isEven == even) 'Player $i',
+          ]),
+        );
+        expect(q.choices, contains(q.answer));
+      }
+    },
+  );
 }
