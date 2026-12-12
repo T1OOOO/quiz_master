@@ -2294,27 +2294,152 @@ Future<List<QuizChapter>> pictureChapters(
           (e.genderKey!.isNotEmpty && (people[e.genderKey] ?? 0) >= 4))
         e.questionKey: e,
   }.values.toList();
-  final regions = <String, String>{};
-  if (id == 'flags') {
+  final sections = <String, (String, String, int)>{};
+  if (id == 'athletes') {
+    for (final (title, english, level, sports) in const [
+      (
+        'Футбол и регби',
+        'Football and rugby',
+        1,
+        'Футбол|Регби|Американский футбол',
+      ),
+      (
+        'Баскетбол, волейбол, гандбол и крикет',
+        'Basketball, volleyball, handball and cricket',
+        1,
+        'Баскетбол|Волейбол|Гандбол|Крикет',
+      ),
+      (
+        'Хоккей и кёрлинг',
+        'Hockey and curling',
+        2,
+        'Хоккей|Хоккей на траве|Кёрлинг',
+      ),
+      (
+        'Игры с ракеткой',
+        'Racket sports',
+        2,
+        'Теннис|Настольный теннис|Теннис на колясках|Сквош|Бадминтон',
+      ),
+      (
+        'Автогонки и велоспорт',
+        'Motor racing and cycling',
+        2,
+        'Автоспорт|Ралли|Велоспорт',
+      ),
+      (
+        'Лёгкая атлетика и триатлон',
+        'Athletics and triathlon',
+        2,
+        'Лёгкая атлетика|Триатлон',
+      ),
+      (
+        'Гимнастика, тяжёлая атлетика и скалолазание',
+        'Gymnastics, weightlifting and climbing',
+        3,
+        'Спортивная гимнастика|Тяжёлая атлетика|Спортивное скалолазание',
+      ),
+      (
+        'Бокс, борьба и другие единоборства',
+        'Boxing, wrestling and other combat sports',
+        2,
+        'Бокс|Дзюдо|Борьба|Единоборства',
+      ),
+      (
+        'Шахматы, стрельба из лука и фехтование',
+        'Chess, archery and fencing',
+        3,
+        'Шахматы|Стрельба из лука|Фехтование',
+      ),
+      (
+        'Плавание в бассейне и на открытой воде',
+        'Swimming in pools and open water',
+        2,
+        'Плавание|Параплавание|Плавание на открытой воде',
+      ),
+      (
+        'Прыжки в воду, артистическое плавание, гребля и сёрфинг',
+        'Diving, artistic swimming, rowing and surfing',
+        3,
+        'Прыжки в воду|Артистическое плавание|Гребля|Сёрфинг',
+      ),
+      (
+        'Лыжные дисциплины и биатлон',
+        'Nordic skiing and biathlon',
+        2,
+        'Лыжные гонки|Лыжное двоеборье|Прыжки с трамплина|Биатлон',
+      ),
+      (
+        'Горные лыжи, сноуборд и санные трассы',
+        'Alpine skiing, snowboarding and sliding sports',
+        3,
+        'Горнолыжный спорт|Сноуборд|Санный спорт|Бобслей|Скелетон',
+      ),
+      (
+        'Фигурное катание, конькобежный спорт и шорт-трек',
+        'Figure skating, speed skating and short track',
+        2,
+        'Фигурное катание|Конькобежный спорт|Шорт-трек',
+      ),
+    ]) {
+      for (final sport in sports.split('|')) {
+        sections[sport] = (title, english, level);
+      }
+    }
+  } else if (id == 'flags') {
     final facts = jsonDecode(
       await bundle.loadString('assets/quizipedia/country_facts.json'),
     );
-    const labels = {
-      'Asia': 'Азия',
-      'Europe': 'Европа',
-      'Americas': 'Америка',
-      'Oceania': 'Океания',
-      'Africa': 'Африка',
-      'Antarctic': 'Антарктика',
-    };
-    for (final row in facts['countries']) {
-      final name = row[ru ? 'name_ru' : 'name_en'];
-      final region = row['region'] as String? ?? '';
-      regions[name] = ru ? (labels[region] ?? region) : region;
+    final byCode = {for (final row in facts['countries']) row['id']: row};
+    final catalog = jsonDecode(
+      await bundle.loadString('assets/quizipedia/catalog.json'),
+    );
+    for (final country in catalog['countries']) {
+      final row = byCode[country['id']];
+      if (row == null) continue;
+      final name = country[ru ? 'name_ru' : 'name_en'] as String;
+      sections[name] = switch ((row['region'], row['subregion'])) {
+        ('Europe', 'Northern Europe' || 'Western Europe' || 'Eastern Europe') =>
+          (
+            'Север, запад и восток Европы',
+            'Northern, Western and Eastern Europe',
+            1,
+          ),
+        ('Europe', _) ||
+        ('Asia', _) when row['id'] == 'TR' || row['region'] == 'Europe' => (
+          'Центральная и Южная Европа, Балканы и Турция',
+          'Central and Southern Europe, the Balkans and Türkiye',
+          1,
+        ),
+        ('Asia', 'Western Asia' || 'Central Asia') => (
+          'Западная и Центральная Азия',
+          'Western and Central Asia',
+          2,
+        ),
+        ('Asia', _) || ('Oceania', _) => (
+          'Юг и восток Азии, Океания',
+          'Southern and Eastern Asia, Oceania',
+          2,
+        ),
+        ('Africa', 'Northern Africa' || 'Western Africa') => (
+          'Северная и Западная Африка',
+          'Northern and Western Africa',
+          2,
+        ),
+        ('Africa', _) => (
+          'Центр, восток и юг Африки',
+          'Central, Eastern and Southern Africa',
+          3,
+        ),
+        ('Americas', _) => ('Северная и Южная Америка', 'The Americas', 1),
+        _ => ('Другие регионы', 'Other regions', 2),
+      };
     }
   }
+  (String, String, int)? section(PictureEntry e) =>
+      sections[id == 'flags' ? e.name : e.comparisonGroup];
   String subject(PictureEntry e) {
-    if (id == 'flags') return regions[e.name] ?? '';
+    if (section(e) case final group?) return ru ? group.$1 : group.$2;
     if (e.region.isNotEmpty)
       return e.region == 'ru'
           ? (ru ? 'Россия' : 'Russia')
@@ -2361,12 +2486,25 @@ Future<List<QuizChapter>> pictureChapters(
     return chapterRange(rows.first.name, rows.last.name);
   }
 
+  final themed = <String, List<PictureEntry>>{};
+  for (final e in entries) {
+    if (section(e) != null) themed.putIfAbsent(subject(e), () => []).add(e);
+  }
+  final curated = themed.isNotEmpty && entries.every((e) => section(e) != null);
+  final groups = curated
+      ? [
+          for (final rows in themed.values)
+            ...chapterGroups(rows, (e) => e.comparisonGroup),
+        ]
+      : chapterGroups(entries, subject);
   return [
-    for (final rows in chapterGroups(entries, subject))
+    for (final rows in groups)
       QuizChapter(
-        label(rows),
+        curated && themed[subject(rows.first)]!.length == rows.length
+            ? subject(rows.first)
+            : label(rows),
         rows.length,
-        topicLevel(id),
+        section(rows.first)?.$3 ?? topicLevel(id),
         (context) => _PictureRound(
           topic: topic,
           ru: ru,

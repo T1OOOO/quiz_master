@@ -76,6 +76,15 @@ void main() {
           everyElement(inInclusiveRange(20, 30)),
           reason: id,
         );
+        if (id == 'flags' || id == 'athletes') {
+          expect(parts.map((p) => p.level).toSet(), containsAll([1, 2, 3]));
+          expect(
+            parts.map((p) => p.name),
+            contains(
+              id == 'flags' ? 'Северная и Западная Африка' : 'Футбол и регби',
+            ),
+          );
+        }
         for (final p in parts) {
           expect(p.name.trim(), isNotEmpty, reason: id);
           expect(p.level, inInclusiveRange(1, 4));
