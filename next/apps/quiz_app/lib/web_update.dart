@@ -154,8 +154,10 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
                                 : Text(ru ? 'Обновить' : 'Update'),
                           ),
                           IconButton(
-                            tooltip: ru ? 'Позже' : 'Later',
-                            icon: const Icon(Icons.close),
+                            icon: Icon(
+                              Icons.close,
+                              semanticLabel: ru ? 'Позже' : 'Later',
+                            ),
                             onPressed: () => setState(() {
                               _dismissed = _pending;
                               _pending = null;

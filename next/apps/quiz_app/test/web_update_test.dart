@@ -23,14 +23,15 @@ void main() {
     Future<void> show(String id) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: WebUpdateGate(
+          home: const Scaffold(body: Text('Round 7')),
+          builder: (_, child) => WebUpdateGate(
             key: ValueKey(id),
             buildId: 'old',
             fetchBuildId: () async => id,
             reload: () async {
               taps++;
             },
-            child: const Text('Round 7'),
+            child: child!,
           ),
         ),
       );
@@ -39,7 +40,7 @@ void main() {
 
     await show('new');
     expect(find.text('Round 7'), findsOneWidget);
-    await tester.tap(find.byTooltip('Later'));
+    await tester.tap(find.byIcon(Icons.close));
     await tester.pump(const Duration(minutes: 2));
     expect(find.text('Update'), findsNothing);
     expect(taps, 0);

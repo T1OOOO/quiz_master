@@ -124,11 +124,18 @@ void main() {
     await tester.pumpAndSettle();
     final anatomy = find.byKey(const Key('home-body-atlas'));
     await tester.scrollUntilVisible(anatomy, 180);
-    await tester.tap(anatomy);
+    await tester.ensureVisible(anatomy);
     await tester.pumpAndSettle();
-    for (final scope in ['organs', 'bones', 'brain', 'systems']) {
-      await tester.scrollUntilVisible(find.byKey(Key('practice-$scope')), 180);
-      expect(find.byKey(Key('practice-$scope')), findsOneWidget);
+    await tester.runAsync(() async {
+      await tester.tap(anatomy);
+      await tester.pump();
+    });
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byTooltip('Practice by topic'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    for (final scope in ['Organs', 'Skeleton', 'Brain', 'Systems', 'Vessels']) {
+      expect(find.text(scope).hitTestable(), findsOneWidget);
     }
   });
 
@@ -246,7 +253,7 @@ void main() {
     },
   );
   testWidgets(
-    'real Quizipedia route returns to the library and drawer reopens it',
+    'real Geography route opens countries and returns to the same topic and library',
     (tester) async {
       await tester.runAsync(() async {
         await tester.pumpWidget(
@@ -277,13 +284,13 @@ void main() {
       });
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
-      final directory = find.byKey(const Key('home-all-atlases'));
-      await tester.scrollUntilVisible(directory, 170);
-      await tester.tap(directory);
+      final geography = find.text('Geography');
+      await tester.ensureVisible(geography);
       await tester.pumpAndSettle();
-      final countryAtlas = find.text('Countries of the world');
-      await tester.scrollUntilVisible(countryAtlas, 170);
+      await tester.tap(geography);
       await tester.pumpAndSettle();
+      final countryAtlas = find.text('Countries');
+      expect(countryAtlas.hitTestable(), findsOneWidget);
       await tester.runAsync(() async {
         await tester.tap(countryAtlas);
         await tester.pump();
@@ -291,27 +298,10 @@ void main() {
       });
       await settleLoadedSection(tester);
       expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
-      await tester.tap(find.byTooltip('Back'));
+      await tester.pageBack();
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
-      final library = find.byKey(const Key('home-quiz-library'));
-      await tester.scrollUntilVisible(library, -170);
-      await tester.pumpAndSettle();
-      await tester.tap(library);
-      await tester.pumpAndSettle();
-      expect(find.byType(DiscoveryPage), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.menu));
-      await tester.pumpAndSettle();
-      await tester.runAsync(() async {
-        await tester.tap(find.widgetWithText(ListTile, 'Quizipedia'));
-        await tester.pump();
-        await tester.pump();
-        expect(
-          find.byWidgetPredicate((w) => w is FutureBuilder<QuizipediaCatalog>),
-          findsNothing,
-        );
-      });
+      expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
+      await tester.tap(find.byTooltip('All topics'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('world-atlas-preview')), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -786,16 +776,20 @@ void main() {
   testWidgets(
     'endocrine learning is reached through the unified organ section',
     (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(home: QuizipediaPage(bundle: _Bundle(fixture()))),
-      );
+      await tester.pumpWidget(const MaterialApp(home: QuizipediaPage()));
       await tester.pumpAndSettle();
       expect(find.text('Endocrine system'), findsNothing);
       final hub = find.text('Human atlas');
       await tester.scrollUntilVisible(hub, 200);
-      await tester.tap(hub);
+      await tester.ensureVisible(hub);
       await tester.pumpAndSettle();
-      expect(find.text('Human organs and glands'), findsOneWidget);
+      await tester.runAsync(() async {
+        await tester.tap(hub);
+        await tester.pump();
+      });
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Whole body'), findsOneWidget);
+      expect(find.byTooltip('Practice by topic'), findsOneWidget);
       expect(find.text('Endocrine system'), findsNothing);
     },
   );

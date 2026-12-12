@@ -732,13 +732,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          TextButton.icon(
+                          IconButton(
+                            tooltip: strings.uiAllTopics,
                             icon: const Icon(Icons.arrow_back_rounded),
-                            label: Text(strings.uiAllTopics),
                             onPressed: () => context.canPop()
                                 ? context.pop()
                                 : context.go('/quizipedia'),
                           ),
+                          Expanded(child: header),
                           if (switch (current) {
                                 'Спорт' => 'athletes',
                                 'Кино' => 'films',
@@ -755,10 +756,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             ),
                         ],
                       ),
-                    if (current != null) ...[
-                      header,
-                      const SizedBox(height: 10),
-                    ],
+                    if (current != null) const SizedBox(height: 6),
                     if (current != null &&
                         widget.atlasCards.isNotEmpty &&
                         _query.trim().isEmpty &&
@@ -934,6 +932,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               ),
                             ),
                           ),
+                          if (short)
+                            TextButton.icon(
+                              key: const Key('world-atlas-preview'),
+                              onPressed: () => open('/atlas/map-preview'),
+                              icon: const Icon(Icons.public, size: 18),
+                              label: Text(strings.uiMap),
+                            ),
                           if (width >= 540 * scale)
                             TextButton.icon(
                               onPressed: () => open('/quizipedia/tags'),
@@ -1091,79 +1096,141 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             uri.path.startsWith('/quiz/'));
                     final level = packLevels[id] ?? topicLevel(id);
                     final coverFile = _gameCovers[game.path.split('?').first];
+                    final compactPair =
+                        isQuiz && reading != null && width < 510 * scale;
+                    final tile = ListTile(
+                      key: ValueKey(game.path),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
+
+                      leading: _TopicThumb(
+                        topic: game.topic,
+                        id: id,
+                        practice: isQuiz,
+                        image:
+                            groupPhotos[game.path.replaceFirst(
+                              '&read=1',
+                              '',
+                            )] ??
+                            articleArt[game.path] ??
+                            (coverFile == null
+                                ? null
+                                : 'assets/quizipedia/$coverFile'),
+                      ),
+                      title: Text(
+                        game.title,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      subtitle: isQuiz
+                          ? _QuizMeta(
+                              count: game.questionCount,
+                              level: level,
+                              ru: ru,
+                              series: series == null
+                                  ? 0
+                                  : uri.path.startsWith('/quiz/')
+                                  ? questionRoundCount(game.questionCount)
+                                  : chapterCount(game.questionCount),
+                            )
+                          : Text(label(game.topic)),
+                      trailing: compactPair
+                          ? null
+                          : isQuiz && reading != null
+                          ? Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton.filledTonal(
+                                  key: ValueKey('read:${game.path}'),
+                                  tooltip: t(
+                                    'Изучить · ${game.title}',
+                                    'Study · ${game.title}',
+                                  ),
+                                  onPressed: () => open(reading),
+                                  icon: const Icon(
+                                    Icons.menu_book_rounded,
+                                    size: 20,
+                                  ),
+                                ),
+                                IconButton.filled(
+                                  color: colors.onPrimary,
+                                  tooltip: t(
+                                    'Играть · ${game.title}',
+                                    'Play · ${game.title}',
+                                  ),
+                                  onPressed: () => open(series ?? game.path),
+                                  icon: const Icon(Icons.play_arrow_rounded),
+                                ),
+                              ],
+                            )
+                          : Icon(
+                              theory || game.questionCount == 0
+                                  ? Icons.menu_book_rounded
+                                  : series != null
+                                  ? Icons.view_list_rounded
+                                  : Icons.play_circle_fill_rounded,
+                              color: colors.primary,
+                            ),
+                      onTap: () => open(series ?? game.path),
+                    );
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
                       clipBehavior: Clip.antiAlias,
-                      child: ListTile(
-                        key: ValueKey(game.path),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 5,
-                        ),
-
-                        leading: _TopicThumb(
-                          topic: game.topic,
-                          id: id,
-                          practice: isQuiz,
-                          image:
-                              groupPhotos[game.path.replaceFirst(
-                                '&read=1',
-                                '',
-                              )] ??
-                              articleArt[game.path] ??
-                              (coverFile == null
-                                  ? null
-                                  : 'assets/quizipedia/$coverFile'),
-                        ),
-                        title: Text(game.title),
-                        subtitle: isQuiz
-                            ? _QuizMeta(
-                                count: game.questionCount,
-                                level: level,
-                                ru: ru,
-                                series: series == null
-                                    ? 0
-                                    : uri.path.startsWith('/quiz/')
-                                    ? questionRoundCount(game.questionCount)
-                                    : chapterCount(game.questionCount),
-                              )
-                            : Text(label(game.topic)),
-                        trailing: isQuiz && reading != null
-                            ? Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton.filledTonal(
-                                    key: ValueKey('read:${game.path}'),
-                                    tooltip: t(
-                                      'Изучить · ${game.title}',
-                                      'Study · ${game.title}',
-                                    ),
-                                    onPressed: () => open(reading),
-                                    icon: const Icon(
-                                      Icons.menu_book_rounded,
-                                      size: 20,
-                                    ),
+                      child: !compactPair
+                          ? tile
+                          : Column(
+                              children: [
+                                tile,
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    0,
+                                    12,
+                                    12,
                                   ),
-                                  IconButton.filled(
-                                    tooltip: t(
-                                      'Играть · ${game.title}',
-                                      'Play · ${game.title}',
-                                    ),
-                                    onPressed: () => open(series ?? game.path),
-                                    icon: const Icon(Icons.play_arrow_rounded),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: FilledButton.tonalIcon(
+                                          key: ValueKey('read:${game.path}'),
+                                          style: FilledButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 4,
+                                            ),
+                                          ),
+                                          onPressed: () => open(reading),
+                                          icon: const Icon(
+                                            Icons.menu_book_rounded,
+                                            size: 18,
+                                          ),
+                                          label: Text(t('Изучить', 'Study')),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: FilledButton.icon(
+                                          style: FilledButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 4,
+                                            ),
+                                          ),
+                                          onPressed: () =>
+                                              open(series ?? game.path),
+                                          icon: const Icon(
+                                            Icons.play_arrow_rounded,
+                                            size: 20,
+                                          ),
+                                          label: Text(t('Играть', 'Play')),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              )
-                            : Icon(
-                                theory || game.questionCount == 0
-                                    ? Icons.menu_book_rounded
-                                    : series != null
-                                    ? Icons.view_list_rounded
-                                    : Icons.play_circle_fill_rounded,
-                                color: colors.primary,
-                              ),
-                        onTap: () => open(series ?? game.path),
-                      ),
+                                ),
+                              ],
+                            ),
                     );
                   },
                 ),
