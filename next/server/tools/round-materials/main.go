@@ -46,7 +46,7 @@ func fail(err error) {
 // player sees the question options.
 func publicExplanation(value string) string {
 	value = strings.TrimSpace(value)
-	for _, marker := range []string{"Другие варианты:", "Other options:"} {
+	for _, marker := range []string{"Другие варианты:", "Other options:", " — это термин, обозначающий иррациональный", " — это правильный ответ"} {
 		if i := strings.Index(value, marker); i >= 0 {
 			value = strings.TrimSpace(value[:i])
 		}
@@ -164,7 +164,11 @@ func appendRounds(generated *output, bundle content.Bundle, manifest content.Man
 				materials = nil
 				break
 			}
-			materials = append(materials, material{Explanation: strings.ReplaceAll(question.Stem+"\n"+explanation, "**", "")})
+			text := strings.ReplaceAll(question.Stem+"\n"+explanation, "**", "")
+			if strings.HasPrefix(bundle.Quiz.QuizID, "phobias-") && strings.HasSuffix(question.Stem, ":") && len([]rune(explanation)) < 55 {
+				text = strings.ReplaceAll(strings.TrimSuffix(question.Stem, ":")+" "+strings.TrimSuffix(explanation, ".")+".", "**", "")
+			}
+			materials = append(materials, material{Explanation: text})
 		}
 		// A partial card would imply coverage where none exists, so publish only
 		// complete exact rounds.

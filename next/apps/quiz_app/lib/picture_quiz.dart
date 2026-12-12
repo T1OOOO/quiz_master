@@ -1150,8 +1150,8 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'
                 : 'Every practice question is collected below, with separate question, answer, and explanation sections.')
           : (widget.ru
-                ? 'Прослушайте фрагменты и сверяйте детали перед тренировкой.'
-                : 'Play the excerpts and review the details before practice.');
+                ? 'Обратите внимание на детали, по которым узнаете ответ в игре.'
+                : 'Look for details that will help you recognise the answer during practice.');
       return ListView(
         padding: EdgeInsets.symmetric(
           horizontal: max(16, (MediaQuery.sizeOf(context).width - 900) / 2),
