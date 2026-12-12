@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Квизипедия</string>
+    <string name="launch_loading">Загружаем приложение…</string>
+    <string name="update_title">Доступна новая версия</string>
+    <string name="update_action">Обновить</string>
+    <string name="web_ready">Обновите Квизипедию, чтобы продолжить. Страница перезагрузится.</string>
+    <string name="apk_ready">Обновите приложение, чтобы продолжить. Подтвердите установку в окне Android.</string>
+    <string name="apk_downloading">Загружаем и проверяем обновление…</string>
+    <string name="apk_failed">Не удалось обновить. Проверьте подключение и повторите попытку.</string>
+    <string name="seed_failed">Не удалось открыть встроенную версию Квизипедии.</string>
+    <string name="browser_unavailable">Браузер недоступен</string>
+</resources>

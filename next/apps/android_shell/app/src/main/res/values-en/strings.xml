@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Quizipedia</string>
+    <string name="launch_loading">Loading the app…</string>
+    <string name="update_title">A new version is ready</string>
+    <string name="update_action">Update</string>
+    <string name="web_ready">Update Quizipedia to continue. The page will reload.</string>
+    <string name="apk_ready">Update the app to continue. Confirm installation in Android.</string>
+    <string name="apk_downloading">Downloading and verifying the update…</string>
+    <string name="apk_failed">Update failed. Check your connection and try again.</string>
+    <string name="seed_failed">Could not open the built-in version of Quizipedia.</string>
+    <string name="browser_unavailable">No browser is available.</string>
+</resources>
