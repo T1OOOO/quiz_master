@@ -6,18 +6,6 @@
     "status": "needs_review"
   },
   {
-    "quiz_id": "tf-movies-modern",
-    "question_id": "a9468502-d6ad-460b-94ea-98ba416d7945",
-    "stem": "Как звали десептикона-трехрежимника (Triple Changer), который преследовал Бамблби в 1987 году?",
-    "status": "needs_review"
-  },
-  {
-    "quiz_id": "cats-biology-anatomy",
-    "question_id": "q_nature_cats_anatomy_cat_346",
-    "stem": "Сколько мышц кошка использует, чтобы управлять своими усами (вибриссами)?",
-    "status": "needs_review"
-  },
-  {
     "quiz_id": "cats-breeds",
     "question_id": "q_nature_cats_breeds_cat_304",
     "stem": "Какая порода кошек всегда имеет только рыжий (ginger) окрас и кудрявую шерсть?",
@@ -60,12 +48,6 @@
     "status": "needs_review"
   },
   {
-    "quiz_id": "dogs-breeds",
-    "question_id": "q_dog_records_92",
-    "stem": "Какая собака породы бордер-колли по кличке Свит Пи (Sweet Pea) удерживает рекорд по спуску по 10 ступеням с бокалом воды на голове?",
-    "status": "needs_review"
-  },
-  {
     "quiz_id": "dogs-history-culture",
     "question_id": "q_dog_history_350",
     "stem": "На какой срок автономного полета (по запасу кислорода) был рассчитан корабль Лайки «Спутник-2» в 1957 году?",
@@ -87,12 +69,6 @@
     "quiz_id": "gastronomy-animal-products",
     "question_id": "q_gastronomy_мясо_и_рыба_6_food_186",
     "stem": "Как называется самая дорогая говядина в мире, производимая в Японии?",
-    "status": "needs_review"
-  },
-  {
-    "quiz_id": "home-alone-2",
-    "question_id": "q_ha2_p1_10",
-    "stem": "Чем Кевин приманил голубей к бандитам в парке?",
     "status": "needs_review"
   },
   {
@@ -210,18 +186,6 @@
     "status": "needs_review"
   },
   {
-    "quiz_id": "nature-raccoons-culture",
-    "question_id": "q_nature_raccoons_culture_023",
-    "stem": "Какое прозвище носил известный американский первопроходец Дэниел Бун из-за своего головного убора?",
-    "status": "needs_review"
-  },
-  {
-    "quiz_id": "nature-raccoons-culture",
-    "question_id": "q_nature_raccoons_culture_036",
-    "stem": "Какого цвета енот в логотипе популярного браузерного расширения для криптокошельков MetaMask?",
-    "status": "needs_review"
-  },
-  {
     "quiz_id": "nature-raccoons-habitat",
     "question_id": "q_nature_raccoons_habitat_022",
     "stem": "Встречаются ли еноты на территории России в дикой природе?",
@@ -252,12 +216,6 @@
     "status": "needs_review"
   },
   {
-    "quiz_id": "new-year-food-drinks",
-    "question_id": "q_new_year_food_drinks_44_new_year_food_drinks_45",
-    "stem": "Что за необычный предмет шотландцы называют «Первой ногой» (First Footing) в новогоднюю ночь?",
-    "status": "needs_review"
-  },
-  {
     "quiz_id": "new-year-history-science-1",
     "question_id": "q_new_year_history_science_1_25_new_year_history_science_1_26",
     "stem": "В какой стране подарки на Новый год приносит 'Рождественский Козел'?",
@@ -270,21 +228,9 @@
     "status": "needs_review"
   },
   {
-    "quiz_id": "new-year-history-science-1",
-    "question_id": "q_new_year_history_science_1_112_new_year_history_science_1_113",
-    "stem": "Как называется явление в современной экономике, когда продажи после праздников (распродажи) превышают предпраздничные?",
-    "status": "needs_review"
-  },
-  {
     "quiz_id": "new-year-history-science-2",
     "question_id": "q_new_year_history_science_2_27_new_year_history_science_2_28",
     "stem": "Какой американский президент официально запретил ставить рождественские елки в Белом доме из экологических соображений?",
-    "status": "needs_review"
-  },
-  {
-    "quiz_id": "new-year-history-science-2",
-    "question_id": "q_new_year_history_science_2_80_new_year_history_science_2_81",
-    "stem": "Which animal is traditionally 'watched' in Pennsylvania on New Year's for a different holiday, but often starts the year's trivia?",
     "status": "needs_review"
   },
   {
@@ -423,12 +369,6 @@
     "quiz_id": "phobias-medical",
     "question_id": "q_phobias_part_8_7",
     "stem": "**Сомнифобия** — это страх:",
-    "status": "needs_review"
-  },
-  {
-    "quiz_id": "phobias-medical",
-    "question_id": "q_phobias_part_8_17",
-    "stem": "**Некрофобия** — это страх, связанный с:",
     "status": "needs_review"
   }
 ]
