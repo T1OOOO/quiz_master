@@ -170,7 +170,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
         builder: (context, _, child) => _FeedbackOverlay(
           router: GoRouter.of(context),
           atlas: true,
-          child: child,
+          // The overlays use navy surfaces over the map in either app theme.
+          child: Theme(data: quizTheme(Brightness.dark), child: child),
         ),
         routes: [
           GoRoute(

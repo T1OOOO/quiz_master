@@ -384,9 +384,7 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
   @override
   Widget build(BuildContext context) => PointerInterceptor(
     child: Material(
-      color: Theme.of(context).brightness == Brightness.dark
-          ? Theme.of(context).colorScheme.surface
-          : const Color(0xff182840),
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       elevation: 6,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
