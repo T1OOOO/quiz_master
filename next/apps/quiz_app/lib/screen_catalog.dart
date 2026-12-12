@@ -1,3 +1,5 @@
+import 'quiz_chapters.dart';
+
 import 'package:go_router/go_router.dart';
 
 import 'catalog_tags.dart';
@@ -423,7 +425,8 @@ class _ScreenImage extends StatelessWidget {
 }
 
 class _ScreenPractice extends StatefulWidget {
-  const _ScreenPractice({required this.actors});
+  const _ScreenPractice({required this.actors, this.chapter});
+  final List<_ScreenEntry>? chapter;
   final bool actors;
   @override
   State<_ScreenPractice> createState() => _ScreenPracticeState();
@@ -485,7 +488,12 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
           );
         }
         final entries = snapshot.data!;
-        final count = entries.length.clamp(0, 20);
+        final prompts = widget.chapter == null
+            ? entries
+            : (widget.chapter!.toList()..shuffle(Random(_roundSeed)));
+        final count = widget.chapter == null
+            ? entries.length.clamp(0, 20)
+            : prompts.length;
         if (_index >= count) {
           return Center(
             child: Text(
@@ -493,7 +501,7 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
             ),
           );
         }
-        final entry = entries[_index];
+        final entry = prompts[_index];
         final answerKey = widget.actors ? entry.role : entry.credit;
         final answers = [
           answerKey,
@@ -534,22 +542,6 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                   : (ru ? 'Кто снял этот фильм?' : 'Who directed this film?'),
             ),
             const SizedBox(height: 10),
-            for (final answer in answers)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton(
-                  onPressed: _answer == null
-                      ? () => setState(() {
-                          _answer = answer;
-                          if (answer == answerKey) _score++;
-                        })
-                      : null,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(answer),
-                  ),
-                ),
-              ),
             if (_answer != null) ...[
               Text(
                 _answer == answerKey
@@ -567,6 +559,22 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                 child: Text(ru ? 'Дальше' : 'Next'),
               ),
             ],
+            for (final answer in answers)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton(
+                  onPressed: _answer == null
+                      ? () => setState(() {
+                          _answer = answer;
+                          if (answer == answerKey) _score++;
+                        })
+                      : null,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(answer),
+                  ),
+                ),
+              ),
           ],
         );
       },
@@ -629,4 +637,48 @@ class _ScreenEntry {
   String get searchable => '$title $searchAlias $years $credit $summary $role'
       .toLowerCase()
       .replaceAll('ё', 'е');
+}
+
+Future<List<QuizChapter>> screenChapters(
+  AssetBundle bundle,
+  bool actors,
+  bool ru,
+) async {
+  final entries = await _entries(bundle, actors, ru);
+  if (actors) {
+    final people = (await CatalogTagIndex.load(bundle)).collections['actors']!;
+    final roles = <String?, Set<String>>{};
+    for (final e in entries) {
+      roles.putIfAbsent(people[e.tagId]?.genderKey, () => {}).add(e.role);
+    }
+    entries.removeWhere(
+      (e) =>
+          people[e.tagId]?.genderKey == null ||
+          roles[people[e.tagId]?.genderKey]!.length < 4,
+    );
+  } else {
+    entries.removeWhere((e) => e.credit.contains(' / '));
+  }
+  int year(_ScreenEntry e) =>
+      int.tryParse(RegExp(r'\d{4}').firstMatch(e.years)?.group(0) ?? '') ?? 0;
+  entries.sort((a, b) {
+    final diff = year(a).compareTo(year(b));
+    return diff != 0 ? diff : a.title.compareTo(b.title);
+  });
+  final title = actors
+      ? (ru ? 'Актёры по году рождения' : 'Actors by birth year')
+      : (ru ? 'Фильмы по году выхода' : 'Films by release year');
+  return [
+    for (final rows in chapterGroups(entries, (e) => '${year(e) ~/ 10}'))
+      QuizChapter(
+        '$title · ${chapterRange('${year(rows.first)}', '${year(rows.last)}')}',
+        rows.length,
+        year(rows.last) < (actors ? 1940 : 1970) ? 3 : 2,
+        (context) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: _ScreenPractice(actors: actors, chapter: rows),
+        ),
+        art: rows.first.image,
+      ),
+  ];
 }

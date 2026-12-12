@@ -70,6 +70,7 @@ class FactPracticePage extends StatefulWidget {
     required this.scope,
     this.bundle,
     this.facts,
+    this.chapter,
     this.entityIds,
     this.embedded = false,
     this.startImmediately = false,
@@ -77,6 +78,7 @@ class FactPracticePage extends StatefulWidget {
   final String scope;
   final AssetBundle? bundle;
   final List<StudyFact>? facts;
+  final List<FactQuestion>? chapter;
   final Set<String>? entityIds;
   final bool embedded, startImmediately;
   @override
@@ -104,10 +106,12 @@ class _FactPracticePageState extends State<FactPracticePage> {
   }
 
   Future<List<FactQuestion>> _load() async {
-    final facts =
-        widget.facts ??
-        await loadStudyFacts(widget.scope, bundle: widget.bundle);
-    final questions = buildFactQuestions(facts);
+    final questions =
+        widget.chapter ??
+        buildFactQuestions(
+          widget.facts ??
+              await loadStudyFacts(widget.scope, bundle: widget.bundle),
+        );
     final entityIds = widget.entityIds;
     final eligible = entityIds == null
         ? questions
@@ -165,7 +169,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 ? 1
                 : retry
                 ? pool.length
-                : 10,
+                : widget.chapter?.length ?? 10,
           )
           .toList();
       _missed.clear();

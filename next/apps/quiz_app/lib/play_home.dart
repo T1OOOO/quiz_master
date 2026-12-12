@@ -296,6 +296,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             questionCount: module.questions.length,
           ),
     ];
+    final packLevels = {
+      for (final pack in packs.value ?? const <CatalogPack>[])
+        playableQuizId(pack.id): _packLevel(pack),
+    };
     final groups = <String, List<_GameLink>>{};
     for (final game in games) {
       groups.putIfAbsent(game.topic, () => []).add(game);
@@ -984,6 +988,18 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   itemCount: results.length,
                   itemBuilder: (context, i) {
                     final game = results[i];
+                    final uri = Uri.parse(game.path);
+                    final id = uri.pathSegments.length > 1
+                        ? uri.pathSegments[1]
+                        : '';
+                    final series = theory ? null : _seriesLink(game);
+                    final isQuiz =
+                        !theory &&
+                        game.questionCount > 0 &&
+                        (uri.path.startsWith('/play/') ||
+                            uri.path.endsWith('/practice') ||
+                            uri.path.startsWith('/quiz/'));
+                    final level = packLevels[id] ?? topicLevel(id);
                     final coverFile = _gameCovers[game.path.split('?').first];
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
@@ -995,50 +1011,42 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           vertical: 5,
                         ),
 
-                        leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.asset(
-                            groupPhotos[game.path.replaceFirst(
-                                  '&read=1',
-                                  '',
-                                )] ??
-                                articleArt[game.path] ??
-                                (coverFile == null
-                                    ? catThemeArtAsset(game.topic)
-                                    : 'assets/quizipedia/$coverFile'),
-                            width: 56,
-                            height: 56,
-                            fit: BoxFit.cover,
-                            alignment: current == 'Спорт'
-                                ? Alignment.topCenter
-                                : Alignment.center,
-                            cacheWidth: 168,
-                            errorBuilder: (context, error, stackTrace) =>
-                                ColoredBox(
-                                  color: colors.surfaceContainerHighest,
-                                  child: const SizedBox(
-                                    width: 56,
-                                    height: 56,
-                                    child: Icon(
-                                      Icons.collections_bookmark_outlined,
-                                    ),
-                                  ),
-                                ),
-                          ),
+                        leading: _TopicThumb(
+                          topic: game.topic,
+                          id: id,
+                          practice: isQuiz,
+                          image:
+                              groupPhotos[game.path.replaceFirst(
+                                '&read=1',
+                                '',
+                              )] ??
+                              articleArt[game.path] ??
+                              (coverFile == null
+                                  ? null
+                                  : 'assets/quizipedia/$coverFile'),
                         ),
                         title: Text(game.title),
-                        subtitle: Text(
-                          game.questionCount > 0
-                              ? '${label(game.topic)} · ${ru ? "Вопросов" : "Questions"}: ${game.questionCount}'
-                              : label(game.topic),
-                        ),
+                        subtitle: isQuiz
+                            ? _QuizMeta(
+                                count: game.questionCount,
+                                level: level,
+                                ru: ru,
+                                series: series == null
+                                    ? 0
+                                    : uri.path.startsWith('/quiz/')
+                                    ? questionRoundCount(game.questionCount)
+                                    : chapterCount(game.questionCount),
+                              )
+                            : Text(label(game.topic)),
                         trailing: Icon(
                           theory || game.questionCount == 0
                               ? Icons.menu_book_rounded
+                              : series != null
+                              ? Icons.view_list_rounded
                               : Icons.play_circle_fill_rounded,
                           color: colors.primary,
                         ),
-                        onTap: () => open(game.path),
+                        onTap: () => open(series ?? game.path),
                       ),
                     );
                   },
@@ -1190,7 +1198,6 @@ class _TopicCover extends StatelessWidget {
                                 style: titleStyle,
                               ),
                               Text(topics, style: meta),
-                              Text(questions, style: meta),
                             ],
                           ),
                         ),
@@ -1208,7 +1215,7 @@ class _TopicCover extends StatelessWidget {
                           children: [
                             Text(title, style: titleStyle),
                             const SizedBox(height: 3),
-                            Text(questions, style: meta),
+                            Text(topics, style: meta),
                           ],
                         ),
                       ),
@@ -1309,6 +1316,95 @@ class _QuickQuiz extends StatelessWidget {
                   ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TopicThumb extends StatelessWidget {
+  const _TopicThumb({
+    required this.topic,
+    required this.id,
+    required this.practice,
+    this.image,
+  });
+  final String topic, id;
+  final bool practice;
+  final String? image;
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final badge = switch (id) {
+      'flags' => Icons.flag_rounded,
+      'films' => Icons.movie_creation_rounded,
+      'actors' => Icons.theater_comedy_rounded,
+      'athletes' => Icons.emoji_events_rounded,
+      'sportsTeams' => Icons.stadium_rounded,
+      'hits' || 'songTitles' => Icons.headphones_rounded,
+      'presenters' => Icons.live_tv_rounded,
+      'childhoodPhotos' => Icons.child_care_rounded,
+      'notablePeople' => Icons.groups_rounded,
+      'painters' || 'paintings' => Icons.palette_rounded,
+      'elements' || 'name-element' => Icons.science_rounded,
+      'fact-sky' => Icons.bedtime_rounded,
+      'fact-countries' => Icons.public_rounded,
+      'fact-landmarks' => Icons.account_balance_rounded,
+      'bones' || 'organs' => Icons.accessibility_new_rounded,
+      _ when id.contains('capital') => Icons.location_city_rounded,
+      _ when id.contains('flag') => Icons.flag_rounded,
+      _ when id.contains('music') => Icons.music_note_rounded,
+      _ when id.contains('film') => Icons.movie_rounded,
+      _ when id.startsWith('fact-') => Icons.lightbulb_rounded,
+      _ => Icons.quiz_rounded,
+    };
+    final fallback = catThemeArtAsset(topic);
+    return SizedBox.square(
+      dimension: 56,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(13),
+            child: Image.asset(
+              practice ? fallback : image ?? fallback,
+              cacheWidth: 168,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              alignment: topic == 'Спорт'
+                  ? Alignment.topCenter
+                  : Alignment.center,
+              errorBuilder: (_, _, _) => Icon(badge),
+            ),
+          ),
+          if (practice)
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: colors.surfaceContainerLow,
+                    width: 1.5,
+                  ),
+                ),
+                child: image == null
+                    ? Icon(badge, size: 16, color: colors.onPrimaryContainer)
+                    : ClipOval(
+                        child: Image.asset(
+                          image!,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          cacheWidth: 78,
+                          excludeFromSemantics: true,
+                          errorBuilder: (_, _, _) => Icon(badge, size: 16),
+                        ),
+                      ),
+              ),
+            ),
+        ],
       ),
     );
   }

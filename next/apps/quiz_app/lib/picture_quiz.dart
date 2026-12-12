@@ -1,3 +1,5 @@
+import 'quiz_chapters.dart';
+
 import 'package:go_router/go_router.dart';
 
 import 'catalog_tags.dart';
@@ -191,6 +193,7 @@ List<PictureQuestion> buildPictureRound(
   int maxQuestions = 8,
   bool pictureOptionsOnly = false,
   String? questionGroup,
+  Set<String>? promptKeys,
 }) {
   final pictures = pictureOptionsOnly ? _pictureOptions(entries) : null;
   if (pictures != null && pictures.length < 4) return [];
@@ -207,6 +210,8 @@ List<PictureQuestion> buildPictureRound(
     return [];
   // Filter prompts only. A small discipline may need alternatives from
   // neighbouring sports, even when every question belongs to that discipline.
+  if (promptKeys != null)
+    distinct.removeWhere((e) => !promptKeys.contains(e.questionKey));
   if (questionGroup != null)
     distinct.removeWhere((e) => e.comparisonGroup != questionGroup);
   final genderCounts = <String, int>{};
@@ -1409,7 +1414,9 @@ class _PictureRound extends StatefulWidget {
     this.embedded = false,
     this.title,
     this.fullRound = false,
+    this.promptKeys,
   });
+  final Set<String>? promptKeys;
   final _PictureTopic topic;
   final bool ru;
   final String? region, group;
@@ -1559,9 +1566,10 @@ class _PictureRoundState extends State<_PictureRound> {
             questionGroup: widget.topic == _PictureTopic.athletes
                 ? widget.group
                 : null,
-            maxQuestions: widget.fullRound
-                ? 20
-                : _roundQuestionLimit(widget.topic),
+            promptKeys: widget.promptKeys,
+            maxQuestions:
+                widget.promptKeys?.length ??
+                (widget.fullRound ? 20 : _roundQuestionLimit(widget.topic)),
           );
           if (round.isEmpty) {
             return Center(
@@ -2266,4 +2274,114 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
       );
     },
   );
+}
+
+Future<List<QuizChapter>> pictureChapters(
+  AssetBundle bundle,
+  String id,
+  bool ru,
+) async {
+  final topic = _PictureTopic.values.byName(id);
+  final all = await _entries(bundle, topic, ru);
+  final people = <String, int>{};
+  for (final entry in all) {
+    if (entry.genderKey case final key?)
+      people.update(key, (v) => v + 1, ifAbsent: () => 1);
+  }
+  final entries = {
+    for (final e in all)
+      if (e.genderKey == null ||
+          (e.genderKey!.isNotEmpty && (people[e.genderKey] ?? 0) >= 4))
+        e.questionKey: e,
+  }.values.toList();
+  final regions = <String, String>{};
+  if (id == 'flags') {
+    final facts = jsonDecode(
+      await bundle.loadString('assets/quizipedia/country_facts.json'),
+    );
+    const labels = {
+      'Asia': 'Азия',
+      'Europe': 'Европа',
+      'Americas': 'Америка',
+      'Oceania': 'Океания',
+      'Africa': 'Африка',
+      'Antarctic': 'Антарктика',
+    };
+    for (final row in facts['countries']) {
+      final name = row[ru ? 'name_ru' : 'name_en'];
+      final region = row['region'] as String? ?? '';
+      regions[name] = ru ? (labels[region] ?? region) : region;
+    }
+  }
+  String subject(PictureEntry e) {
+    if (id == 'flags') return regions[e.name] ?? '';
+    if (e.region.isNotEmpty)
+      return e.region == 'ru'
+          ? (ru ? 'Россия' : 'Russia')
+          : (ru ? 'Мировая музыка' : 'World music');
+    if (id == 'painters' || id == 'paintings') return '';
+    return switch (e.comparisonGroup) {
+      'aria' => ru ? 'Арии' : 'Arias',
+      'work' => ru ? 'Произведения' : 'Works',
+      'gin' => ru ? 'Джин' : 'Gin',
+      'rum' => ru ? 'Ром' : 'Rum',
+      'vodka' => ru ? 'Водка' : 'Vodka',
+      'whiskey' => ru ? 'Виски' : 'Whiskey',
+      'cocktail' => ru ? 'Коктейли' : 'Cocktails',
+      'flower' => ru ? 'Цветы' : 'Flowers',
+      'culture' => ru ? 'Культура' : 'Culture',
+      'science' => ru ? 'Наука' : 'Science',
+      'public' => ru ? 'Общество' : 'Society',
+      'tv' => ru ? 'Телевидение' : 'TV',
+      final g => g,
+    };
+  }
+
+  String key(PictureEntry e) =>
+      '${_sportFamily(e.comparisonGroup) ?? ''}/${subject(e)}/${(e.year ?? 0).toString().padLeft(5, '0')}/${e.name}';
+  entries.sort((a, b) => key(a).compareTo(key(b)));
+  String label(List<PictureEntry> rows) {
+    final years = rows.map((e) => e.year).whereType<int>().toList()..sort();
+    final groups = rows.map(subject).where((e) => e.isNotEmpty).toSet();
+    final span = years.isEmpty
+        ? ''
+        : chapterRange('${years.first}', '${years.last}');
+    if (groups.length == 1 && span.isEmpty) {
+      final first = rows.first.name.characters.first.toUpperCase();
+      final last = rows.last.name.characters.first.toUpperCase();
+      return '${groups.first} · ${chapterRange(first, last)}';
+    }
+    if (groups.length > 1) return chapterSubjects(groups, '');
+    if (span.isNotEmpty)
+      return [if (groups.isNotEmpty) groups.first, span].join(' · ');
+    if (topic.isTest)
+      return ru
+          ? 'Понятия и примеры · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}'
+          : 'Concepts · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}';
+    return chapterRange(rows.first.name, rows.last.name);
+  }
+
+  return [
+    for (final rows in chapterGroups(entries, subject))
+      QuizChapter(
+        label(rows),
+        rows.length,
+        topicLevel(id),
+        (context) => _PictureRound(
+          topic: topic,
+          ru: ru,
+          entries: all,
+          promptKeys: rows.map((e) => e.questionKey).toSet(),
+        ),
+        art: rows
+            .map((e) => e.illustration ?? e.asset)
+            .whereType<String>()
+            .where(
+              (s) =>
+                  s.startsWith('assets/') &&
+                  RegExp(r'\.(webp|png|jpg|jpeg)$').hasMatch(s),
+            )
+            .firstOrNull,
+      ),
+  ];
 }

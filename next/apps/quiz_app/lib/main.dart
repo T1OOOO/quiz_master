@@ -27,6 +27,8 @@ import 'runtime_feedback_stub.dart'
     as runtime;
 import 'quizipedia.dart';
 import 'fact_practice.dart';
+import 'fact_practice_models.dart';
+import 'quiz_chapters.dart';
 import 'periodic_table.dart';
 import 'science_page.dart';
 import 'screen_catalog.dart';
@@ -55,6 +57,7 @@ part 'journey.dart';
 part 'journey_pages.dart';
 part 'discovery.dart';
 part 'play_home.dart';
+part 'series_page.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
 part 'popular_music.dart';
@@ -391,6 +394,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
                     PictureQuizPage.tagRound(context, questions),
               );
             },
+          ),
+          GoRoute(
+            path: '/series/:kind/:id',
+            builder: (_, state) => _ChapterPage(
+              key: ValueKey(state.uri),
+              kind: state.pathParameters['kind']!,
+              id: state.pathParameters['id']!,
+              part: int.tryParse(state.uri.queryParameters['part'] ?? ''),
+            ),
           ),
           GoRoute(
             path: '/play/:id',

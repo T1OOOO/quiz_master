@@ -1166,11 +1166,13 @@ class StudyPracticePage extends ConsumerStatefulWidget {
     this.embedded = false,
     this.topicQuestions,
     this.localModule,
+    this.wholeChapter = false,
   });
   final String moduleId;
   final bool embedded;
   final List<StudyQuestion>? topicQuestions;
   final StudyModule? localModule;
+  final bool wholeChapter;
   @override
   ConsumerState<StudyPracticePage> createState() => _StudyPracticePageState();
 }
@@ -1231,10 +1233,14 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
 
   void _start(List<StudyQuestion> questions) {
     if (_order.isEmpty) {
-      _order = (List<int>.generate(
-        questions.length,
-        (i) => i,
-      )..shuffle(Random())).take(_studyPracticeRoundLimit).toList();
+      _order =
+          (List<int>.generate(questions.length, (i) => i)..shuffle(Random()))
+              .take(
+                widget.wholeChapter
+                    ? questions.length
+                    : _studyPracticeRoundLimit,
+              )
+              .toList();
     }
   }
 

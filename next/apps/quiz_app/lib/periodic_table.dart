@@ -1917,12 +1917,14 @@ class ElementTrainingPage extends StatefulWidget {
   const ElementTrainingPage({
     super.key,
     this.initialNumber,
+    this.chapter,
     this.initialMode = ElementTrainingMode.find,
     this.seed,
   });
 
   /// First question is about this element, if given.
   final int? initialNumber;
+  final List<PeriodicElement>? chapter;
   final ElementTrainingMode initialMode;
   final int? seed;
 
@@ -1933,6 +1935,8 @@ class ElementTrainingPage extends StatefulWidget {
 class _ElementTrainingPageState extends State<ElementTrainingPage> {
   late final Random _random = Random(widget.seed);
   late ElementTrainingMode _mode = widget.initialMode;
+  late final _chapter = widget.chapter?.toList()?..shuffle(_random);
+  bool _finished = false;
   final _zoom = TransformationController();
   final _recent = <int>[];
   late PeriodicElement _target;
@@ -1955,12 +1959,20 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
     super.dispose();
   }
 
-  void _nextQuestion() => setState(_pickQuestion);
+  void _nextQuestion() => setState(() {
+    if (_chapter != null && _total >= _chapter.length) {
+      _finished = true;
+      return;
+    }
+    _pickQuestion();
+  });
 
   void _pickQuestion({int? first}) {
     PeriodicElement target;
     if (first != null) {
       target = elementByNumber(first);
+    } else if (_chapter != null) {
+      target = _chapter[_total];
     } else {
       do {
         target = periodicElements[_random.nextInt(periodicElements.length)];
@@ -2002,6 +2014,10 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
   void _switchMode(ElementTrainingMode mode) {
     if (mode == _mode) return;
     _mode = mode;
+    if (_chapter != null && _answer == null) {
+      setState(() {});
+      return;
+    }
     _nextQuestion();
   }
 
@@ -2190,6 +2206,16 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_finished)
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: Text(
+            '${_t(context, "Score", "Счёт")}: $_correct / $_total',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+        ),
+      );
     final wide = MediaQuery.sizeOf(context).width >= periodicWideBreakpoint;
     final naming = _mode == ElementTrainingMode.name;
     return Scaffold(

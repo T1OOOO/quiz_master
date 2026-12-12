@@ -95,7 +95,7 @@ void main() {
     await tester.ensureVisible(tile);
     expect(
       find.descendant(of: tile, matching: find.byType(Image)),
-      findsOneWidget,
+      findsNWidgets(2),
     );
     expect(find.text('Хоккей · Спортсмены'), findsNothing);
     await tester.tap(tile);
@@ -170,7 +170,7 @@ void main() {
             .value
             .uri
             .path,
-        '/play/flags',
+        '/series/play/flags',
       );
       expect(find.text('Практика'), findsNothing);
     });
