@@ -66,6 +66,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-wght.ttf
     - family: Playfair Display
       fonts:
         - asset: assets/fonts/PlayfairDisplay.ttf

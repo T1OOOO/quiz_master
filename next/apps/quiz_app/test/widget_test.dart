@@ -42,7 +42,9 @@ void main() {
             ),
           ),
         );
-        await tester.pumpAndSettle();
+        // Let the bundled preview load outside the fake animation clock.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
 
         final backdrop = find.byKey(const Key('quiz-prep-backdrop'));
         expect(backdrop, findsOneWidget);
@@ -593,7 +595,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Играть'),
+        matching: find.text('Темы'),
       ),
     );
     await tester.pump();
@@ -1524,7 +1526,7 @@ void main() {
   testWidgets('shows the localized play home', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: QuizApp()));
 
-    expect(find.text('Что исследуем?'), findsOneWidget);
+    expect(find.text('Быстрый старт'), findsOneWidget);
   });
 
   testWidgets('switches catalog labels between English and Russian', (
@@ -1677,7 +1679,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Что исследуем?'), findsOneWidget);
+    expect(find.text('Быстрый старт'), findsOneWidget);
   });
   testWidgets(
     'answer explanation keeps Markdown formatting and supports selection',

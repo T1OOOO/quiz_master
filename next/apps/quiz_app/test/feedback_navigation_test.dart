@@ -55,13 +55,13 @@ void main() {
     await tester.pumpAndSettle();
     final menu = find.byType(NavigationBar);
     expect(menu, findsOneWidget);
-    for (final label in ['Темы', 'Атласы']) {
+    for (final label in ['Темы', 'Атласы', 'Учебник', 'Журнал']) {
       expect(
         find.descendant(of: menu, matching: find.text(label)).hitTestable(),
         findsOneWidget,
       );
     }
-    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(2));
+    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(4));
     await tester.tap(find.descendant(of: menu, matching: find.text('Атласы')));
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationBar>(menu).selectedIndex, 1);

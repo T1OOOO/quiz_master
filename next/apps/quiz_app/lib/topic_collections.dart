@@ -1384,7 +1384,6 @@ class TopicCollections extends StatelessWidget {
           'Угадай по детскому фото',
           'Guess from a childhood photo',
         ),
-        primaryPractice: true,
         detailBuilder: (row) => ChildhoodPhotoPairPage(entry: row),
       );
     }

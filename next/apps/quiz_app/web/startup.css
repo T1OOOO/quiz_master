@@ -1,4 +1,4 @@
-html, body { margin: 0; background: #13251d; }
+html, body { margin: 0; background: #f6f2ec; }
 
 #app-startup {
   position: fixed;
@@ -11,8 +11,8 @@ html, body { margin: 0; background: #13251d; }
   overflow: auto;
   box-sizing: border-box;
   padding: clamp(12px, 4vw, 28px);
-  color: #fff6e5;
-  background: radial-gradient(ellipse at 50% 12%, #284133, #101e17 72%);
+  color: #36271f;
+  background: radial-gradient(ellipse at 50% 12%, #fff7ee, #f6f2ec 72%);
   font: 16px/1.45 system-ui, sans-serif;
 }
 
@@ -21,8 +21,8 @@ html, body { margin: 0; background: #13251d; }
   overflow: hidden;
   border: 1px solid #b5a07545;
   border-radius: 24px;
-  background: #192b21;
-  box-shadow: 0 24px 64px #050e0a66;
+  background: #fffdfa;
+  box-shadow: 0 24px 64px #56290018;
   flex-shrink: 0;
 }
 
@@ -45,14 +45,14 @@ html, body { margin: 0; background: #13251d; }
 
 #app-startup h1 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(24px, 6vw, 34px);
   font-weight: 600;
 }
 
 #app-startup p {
   margin: 12px 0;
-  color: #dedac7;
+  color: #705a49;
   font-size: 14px;
 }
 
@@ -69,7 +69,7 @@ html, body { margin: 0; background: #13251d; }
   width: 34%;
   height: 100%;
   border-radius: inherit;
-  background: #e4cb88;
+  background: #a85008;
   animation: startup-progress 1.6s ease-in-out infinite;
 }
 
@@ -84,24 +84,24 @@ html, body { margin: 0; background: #13251d; }
   gap: 8px;
   min-height: 44px;
   margin-top: 7px;
-  color: #f4db9e;
+  color: #a85008;
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
 
 #startup-home-atlas:focus-visible, #startup-retry:focus-visible {
-  outline: 2px solid #e4cb88;
+  outline: 2px solid #a85008;
   outline-offset: 4px;
 }
 
 #startup-retry {
   min-height: 44px;
   padding: 8px 20px;
-  border: 1px solid #e4cb88;
+  border: 1px solid #a85008;
   border-radius: 12px;
-  color: #f8e8bb;
-  background: #193024;
+  color: #ffffff;
+  background: #a85008;
   font: inherit;
 }
 
@@ -117,6 +117,15 @@ html, body { margin: 0; background: #13251d; }
 
 @media (prefers-reduced-motion: reduce) {
   .startup-progress::before { animation: none; }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  html, body, #app-startup { background: #171310; color: #fff5e9; }
+  .startup-panel { background: #251f1a; }
+  #app-startup p { color: #d4c1ae; }
+  #startup-home-atlas:not([hidden]) { color: #ffb879; }
+  .startup-progress::before { background: #f0842a; }
 }
 
 #atlas-start-map {

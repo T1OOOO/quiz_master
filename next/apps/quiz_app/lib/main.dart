@@ -160,38 +160,69 @@ class _QuizAppState extends ConsumerState<QuizApp> {
 
 ThemeData _theme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
-  final seeded = ColorScheme.fromSeed(
-    // A warm terracotta/amber seed keeps the atlas and quiz surfaces
-    // welcoming without sacrificing Material's contrast calculations.
-    seedColor: const Color(0xffb85c38),
-    brightness: brightness,
-    surface: dark ? const Color(0xff211814) : const Color(0xfffff8f1),
-  );
-  final colors = dark
-      ? seeded.copyWith(
-          primaryContainer: const Color(0xff5a2f22),
-          onPrimaryContainer: const Color(0xffffd9c9),
-          secondaryContainer: const Color(0xff4d3a20),
-          onSecondaryContainer: const Color(0xffffdfaa),
-          errorContainer: const Color(0xff4a2420),
-          onErrorContainer: const Color(0xffffdad4),
-        )
-      : seeded;
-  return ThemeData(
+  Color tone(int light, int night) => Color(dark ? night : light);
+  final primary = tone(0xffa85008, 0xfff0842a);
+  final colors =
+      ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
+        primary: primary,
+        onPrimary: tone(0xffffffff, 0xff291407),
+        primaryContainer: tone(0xffffe0c4, 0xff593319),
+        onPrimaryContainer: tone(0xff753607, 0xffffdfbd),
+        secondaryContainer: tone(0xffffe5ca, 0xff58361e),
+        onSecondaryContainer: tone(0xff7d3904, 0xffffd9ac),
+        surface: tone(0xfff6f2ec, 0xff171310),
+        surfaceContainerLow: tone(0xfffffdfa, 0xff251f1a),
+        surfaceContainer: tone(0xfffff7ee, 0xff302720),
+        surfaceContainerHigh: tone(0xfff3e8d9, 0xff382e25),
+        surfaceContainerHighest: tone(0xffede2d4, 0xff45382c),
+        onSurface: tone(0xff36271f, 0xfffff5e9),
+        onSurfaceVariant: tone(0xff705a49, 0xffd4c1ae),
+        outlineVariant: tone(0xffe8ded1, 0xff504033),
+      );
+  final base = ThemeData(
     useMaterial3: true,
-    brightness: brightness,
     colorScheme: colors,
+    fontFamily: 'Nunito',
+  );
+  final text = base.textTheme;
+  return base.copyWith(
+    textTheme: text.copyWith(
+      headlineMedium: text.headlineMedium!.copyWith(
+        fontWeight: FontWeight.w800,
+      ),
+      titleLarge: text.titleLarge!.copyWith(
+        fontSize: 22,
+        fontWeight: FontWeight.w800,
+      ),
+      titleMedium: text.titleMedium!.copyWith(
+        fontSize: 17,
+        fontWeight: FontWeight.w800,
+      ),
+      labelLarge: text.labelLarge!.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w800,
+      ),
+      bodyMedium: text.bodyMedium!.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
     scaffoldBackgroundColor: colors.surface,
     appBarTheme: AppBarTheme(
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
+      titleTextStyle: text.titleLarge!.copyWith(
+        fontWeight: FontWeight.w800,
+        fontSize: 21,
+      ),
+      iconTheme: IconThemeData(color: primary),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: colors.surfaceContainerLow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.outlineVariant.withValues(alpha: .5)),
+        side: BorderSide(color: colors.outlineVariant),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -229,7 +260,7 @@ ThemeData _theme(Brightness brightness) {
       elevation: 3,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceContainerLow,
       indicatorColor: colors.secondaryContainer,
       height: 72,
       labelTextStyle: WidgetStatePropertyAll(
@@ -237,7 +268,7 @@ ThemeData _theme(Brightness brightness) {
       ),
     ),
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceContainerLow,
       indicatorColor: colors.secondaryContainer,
       labelType: NavigationRailLabelType.all,
     ),
@@ -525,7 +556,14 @@ class _MainNavigation extends StatelessWidget {
       return Scaffold(body: body);
     }
 
-    final selected = path == '/atlases' || path.startsWith('/atlas/') ? 1 : 0;
+    final selected = switch (path) {
+      '/atlases' => 1,
+      '/study' => 2,
+      '/history' => 3,
+      _ when path.startsWith('/atlas/') => 1,
+      _ when path.startsWith('/study/') => 2,
+      _ => 0,
+    };
     final sections = [
       (
         '/quizipedia',
@@ -538,6 +576,18 @@ class _MainNavigation extends StatelessWidget {
         Icons.explore_outlined,
         Icons.explore_rounded,
         ru ? 'Атласы' : 'Atlases',
+      ),
+      (
+        '/study',
+        Icons.auto_stories_outlined,
+        Icons.auto_stories,
+        ru ? 'Учебник' : 'Study',
+      ),
+      (
+        '/history',
+        Icons.history_outlined,
+        Icons.history_rounded,
+        ru ? 'Журнал' : 'History',
       ),
     ];
     void select(int index) {

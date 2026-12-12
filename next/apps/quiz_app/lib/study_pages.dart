@@ -525,7 +525,13 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   // Text is clamped by SourceFolderCard, so a
                                   // larger text scale must not change the grid
                                   // geometry from one card to the next.
-                                  mainAxisExtent: 220,
+                                  mainAxisExtent:
+                                      24 +
+                                      88 *
+                                          (MediaQuery.textScalerOf(context)
+                                                      .scale(16) /
+                                                  16)
+                                              .clamp(1.0, double.infinity),
                                 ),
                             itemCount: folders
                                 ? categories.length

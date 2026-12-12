@@ -11,7 +11,6 @@ class PhotoStudyDirectory extends StatefulWidget {
     this.kind,
     this.practice,
     this.practiceLabel = ('Угадай по фото', 'Identify by photo'),
-    this.primaryPractice = false,
     this.detailBuilder,
   });
 
@@ -20,7 +19,6 @@ class PhotoStudyDirectory extends StatefulWidget {
   final String? kind;
   final WidgetBuilder? practice;
   final (String, String) practiceLabel;
-  final bool primaryPractice;
   final Widget Function(Map<String, dynamic>)? detailBuilder;
 
   @override
@@ -29,6 +27,13 @@ class PhotoStudyDirectory extends StatefulWidget {
 
 class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
   late Future<List<Map<String, dynamic>>> _rows;
+  final _controller = TextEditingController();
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   String _search = '';
   bool? _alcoholic;
 
@@ -56,31 +61,21 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
     void openPractice(WidgetBuilder builder) =>
         Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
     return Scaffold(
-      appBar: AppBar(
-        title: Text(ru ? widget.title.$1 : widget.title.$2),
-        actions: [
-          if (practice != null && !widget.primaryPractice)
-            IconButton(
-              icon: const Icon(Icons.quiz_outlined),
-              tooltip: ru ? widget.practiceLabel.$1 : widget.practiceLabel.$2,
-              onPressed: () => openPractice(practice),
-            ),
-        ],
-      ),
+      appBar: AppBar(title: Text(ru ? widget.title.$1 : widget.title.$2)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 800),
             child: Column(
               children: [
-                if (practice != null && widget.primaryPractice)
+                if (practice != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                     child: SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: () => openPractice(practice),
-                        icon: const Icon(Icons.quiz_outlined),
+                        icon: const Icon(Icons.play_arrow_rounded),
                         label: Text(
                           ru
                               ? widget.practiceLabel.$1
@@ -92,13 +87,23 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                   child: TextField(
+                    controller: _controller,
                     onChanged: (value) =>
                         setState(() => _search = _normalize(value.trim())),
                     decoration: InputDecoration(
                       isDense: true,
                       prefixIcon: const Icon(Icons.search),
                       hintText: ru ? 'Поиск по подборке' : 'Search collection',
-                      border: const OutlineInputBorder(),
+                      suffixIcon: _controller.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: ru ? 'Очистить' : 'Clear',
+                              icon: const Icon(Icons.close),
+                              onPressed: () {
+                                _controller.clear();
+                                setState(() => _search = '');
+                              },
+                            ),
                     ),
                   ),
                 ),
@@ -184,6 +189,9 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                                   width: 68,
                                   height: 56,
                                   fit: BoxFit.cover,
+                                  alignment: widget.asset == 'sports_athletes'
+                                      ? Alignment.topCenter
+                                      : Alignment.center,
                                   excludeFromSemantics: true,
                                 ),
                               ),

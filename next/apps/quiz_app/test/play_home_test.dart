@@ -147,7 +147,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Что исследуем?'), findsOneWidget);
+      expect(find.text('Быстрый старт'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'столицы');
       await tester.pumpAndSettle();
       final game = find.byKey(

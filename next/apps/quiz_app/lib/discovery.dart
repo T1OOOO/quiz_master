@@ -594,7 +594,11 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                         const SizedBox(height: 12),
                         LayoutBuilder(
                           builder: (context, constraints) {
-                            final columns = constraints.maxWidth < 600
+                            final scale =
+                                MediaQuery.textScalerOf(context).scale(14) / 14;
+                            final columns = constraints.maxWidth < 300 * scale
+                                ? 1
+                                : constraints.maxWidth < 600 * scale
                                 ? 2
                                 : viewport.height < 620 &&
                                       constraints.maxWidth >= 880
@@ -610,7 +614,9 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                 for (final folder in sortedFolders)
                                   SizedBox(
                                     width: width,
-                                    height: compact ? 88 : 116,
+                                    height:
+                                        (compact ? 88.0 : 116.0) *
+                                        scale.clamp(1.0, double.infinity),
                                     child: SourceFolderCard(
                                       title: folder.split('/').last,
                                       summary: _folderSummary(
