@@ -123,7 +123,7 @@ try {
     # Android's Java/Gradle toolchain is installed on the Windows side of the
     # gaming/desktop hosts. The main Flutter builds remain in their WSL.
     & scp.exe -q -o BatchMode=yes $stage "${target}:$windowsStageName"
-    if ($LASTEXITCODE) { throw 'Light Android source transfer failed.' }
+    if ($LASTEXITCODE) { throw 'Android source transfer failed.' }
     $windowsBuild = if ($Action -eq 'LightAndroid') { @"
 `$source = Join-Path `$env:USERPROFILE '$windowsStageName'
 if ((Get-FileHash `$source -Algorithm SHA256).Hash.ToLower() -ne '$localHash') { throw 'Source hash mismatch' }
@@ -146,6 +146,11 @@ New-Item -ItemType Directory -Force `$work | Out-Null
 tar.exe -xzf `$source -C `$work
 if (`$LASTEXITCODE) { throw 'Source extraction failed' }
 `$app = Join-Path `$work 'next/apps/quiz_app'
+# MapLibre compiles with Java 21. Limit this override to this build.
+`$jdk = Join-Path `$env:LOCALAPPDATA 'QuizMaster/jdk-21'
+if (Test-Path -LiteralPath (Join-Path `$jdk 'bin/javac.exe')) {
+  `$env:GRADLE_OPTS = (`$env:GRADLE_OPTS + ' "-Dorg.gradle.java.home=' + `$jdk + '"').Trim()
+}
 Push-Location `$app
 try {
   & flutter.bat pub get

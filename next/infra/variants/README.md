@@ -30,7 +30,10 @@ pwsh next/infra/variants/build-remote.ps1 -Action Probe -BuildHost Desktop
 
 Builds send a clean archive of a specified committed revision to a temporary
 remote directory. Web builds run in the hosts' WSL. Android builds run on their
-Windows side, where the Flutter JDK and Android SDK are installed. They do not
+Windows side with Flutter and the Android SDK. Native Android needs Java 21
+for MapLibre. On Gaming, the build uses the private JDK at
+`%LOCALAPPDATA%\QuizMaster\jdk-21`. On other hosts provide that directory
+or configure Gradle to use JDK 21. They do not
 deploy, mutate a database, or use the production cluster. The script verifies
 the toolchain and SHA-256 before copying an artifact back to
 `next/apps/quiz_app/build/remote/<build-id>/`.
