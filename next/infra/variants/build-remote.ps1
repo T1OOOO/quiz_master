@@ -89,7 +89,7 @@ $variant = switch ($Action) {
   'LightAndroid' { 'light-android' }
 }
 $buildId = if ($Action -eq 'Web') { "quiz-$short" } else { "quiz-$variant-$short" }
-$workspaceId = "$buildId-$([Guid]::NewGuid().ToString('N'))"
+$workspaceId = "qm-$([Guid]::NewGuid().ToString('N').Substring(0,16))"
 $remote = "$RemoteRoot/$workspaceId"
 $windowsStageName = "$workspaceId-source.tar.gz"
 $windowsArtifactName = "$workspaceId.apk"

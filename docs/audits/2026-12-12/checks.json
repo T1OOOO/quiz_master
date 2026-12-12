@@ -1,0 +1,91 @@
+{
+  "packs": 105,
+  "questions": 4529,
+  "choices": {
+    "6": 2353,
+    "4": 1639,
+    "5": 537
+  },
+  "review": {
+    "option_in_stem": [
+      "tf-toys/f806fb79-e61e-4550-9403-4adfbfc3560f",
+      "cats-biology-anatomy/q_nature_cats_history_culture_cat_107",
+      "dogs-breeds/q_dog_history_80",
+      "dogs-breeds/q_dog_records_66",
+      "dogs-breeds/q_dog_records_92",
+      "gastronomy-animal-products/q_gastronomy_сыры_и_молочные_продукты_9_food_193",
+      "dogs-trivia-records-and-sports-part-1/q_dog_biology_243",
+      "new-year-history-science-2/q_new_year_history_science_2_1_new_year_history_science_2_2",
+      "new-year-history-science-2/q_new_year_history_science_2_76_new_year_history_science_2_77",
+      "new-year-history-science-2/q_new_year_history_science_2_98_new_year_history_science_2_99",
+      "new-year-traditions-1/q_new_year_traditions_1_9_new_year_traditions_1_10",
+      "new-year-traditions-1/q_new_year_traditions_1_23_new_year_traditions_1_24",
+      "new-year-traditions-1/q_new_year_traditions_1_48_new_year_traditions_1_49",
+      "new-year-traditions-2/q_new_year_traditions_2_44_new_year_traditions_2_45",
+      "prep-capitals-africa/capitals-africa-capw-54d606052f2a",
+      "prep-capitals-africa/capitals-africa-capw-87874d2bcc27",
+      "prep-capitals-asia-oceania/capitals-asia-oceania-capw-461d5059814d",
+      "prep-capitals-europe/capitals-europe-capw-436a0486686e",
+      "prep-capitals-europe/capitals-europe-capw-4ee0f66b5a94",
+      "prep-capitals-europe/capitals-europe-capw-830d92678ebe",
+      "prep-capitals-world/capw-54d606052f2a",
+      "prep-capitals-world/capw-436a0486686e",
+      "prep-capitals-world/capw-4ee0f66b5a94",
+      "prep-capitals-world/capw-461d5059814d",
+      "prep-capitals-world/capw-830d92678ebe",
+      "prep-capitals-world/capw-87874d2bcc27",
+      "prep-compositions/compositions006",
+      "prep-compositions/compositions018",
+      "prep-compositions/compositions019",
+      "pub-connections-20261014/pub-connections-015",
+      "pub-connections-20261014/pub-connections-020",
+      "phobias-medical/q_phobias_part_6_2"
+    ],
+    "mixed_alphabets": [
+      "cats-trivia-records/q_nature_cats_history_culture_cat_166",
+      "cats-biology-senses-part-3/q_nature_cats_behavior_cat_175",
+      "phobias-celebrities/q_phobias_part_10_9",
+      "phobias-general/q_phobias_part_6_23"
+    ],
+    "ratio_as_number": [
+      "gastronomy-cooking-techniques/q_gastronomy_техника_приготовления_21_food_204"
+    ],
+    "check_language": [
+      "new-year-arts-literature/q_new_year_arts_literature_26_new_year_arts_literature_27",
+      "new-year-food-drinks/q_new_year_food_drinks_17_new_year_food_drinks_18",
+      "new-year-history-science-2/q_new_year_history_science_2_69_new_year_history_science_2_70",
+      "new-year-history-science-2/q_new_year_history_science_2_70_new_year_history_science_2_71",
+      "new-year-history-science-2/q_new_year_history_science_2_71_new_year_history_science_2_72",
+      "new-year-history-science-2/q_new_year_history_science_2_72_new_year_history_science_2_73",
+      "new-year-history-science-2/q_new_year_history_science_2_73_new_year_history_science_2_74",
+      "new-year-history-science-2/q_new_year_history_science_2_74_new_year_history_science_2_75",
+      "new-year-history-science-2/q_new_year_history_science_2_75_new_year_history_science_2_76",
+      "new-year-history-science-2/q_new_year_history_science_2_76_new_year_history_science_2_77",
+      "new-year-history-science-2/q_new_year_history_science_2_77_new_year_history_science_2_78",
+      "new-year-history-science-2/q_new_year_history_science_2_78_new_year_history_science_2_79",
+      "new-year-history-science-2/q_new_year_history_science_2_79_new_year_history_science_2_80",
+      "new-year-history-science-2/q_new_year_history_science_2_80_new_year_history_science_2_81",
+      "new-year-mythology/q_new_year_mythology_29_new_year_mythology_30",
+      "new-year-mythology/q_new_year_mythology_30_new_year_mythology_31",
+      "new-year-mythology/q_new_year_mythology_31_new_year_mythology_32",
+      "new-year-traditions-2/q_new_year_traditions_2_57_new_year_traditions_2_58",
+      "new-year-traditions-2/q_new_year_traditions_2_58_new_year_traditions_2_59",
+      "new-year-traditions-2/q_new_year_traditions_2_59_new_year_traditions_2_60",
+      "new-year-traditions-2/q_new_year_traditions_2_60_new_year_traditions_2_61",
+      "new-year-traditions-2/q_new_year_traditions_2_61_new_year_traditions_2_62",
+      "new-year-traditions-2/q_new_year_traditions_2_62_new_year_traditions_2_63",
+      "new-year-traditions-2/q_new_year_traditions_2_63_new_year_traditions_2_64",
+      "new-year-traditions-2/q_new_year_traditions_2_64_new_year_traditions_2_65",
+      "new-year-traditions-2/q_new_year_traditions_2_65_new_year_traditions_2_66",
+      "new-year-traditions-2/q_new_year_traditions_2_66_new_year_traditions_2_67",
+      "new-year-traditions-2/q_new_year_traditions_2_67_new_year_traditions_2_68",
+      "new-year-traditions-2/q_new_year_traditions_2_68_new_year_traditions_2_69",
+      "new-year-traditions-2/q_new_year_traditions_2_69_new_year_traditions_2_70",
+      "new-year-traditions-2/q_new_year_traditions_2_70_new_year_traditions_2_71",
+      "new-year-traditions-2/q_new_year_traditions_2_71_new_year_traditions_2_72"
+    ],
+    "editorial_note_in_option": [
+      "new-year-history-science-1/q_new_year_history_science_1_60_new_year_history_science_1_61"
+    ]
+  }
+}
