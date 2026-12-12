@@ -15,7 +15,15 @@ bool isAndroidInstallBrowser(String userAgent) {
 }
 
 class AndroidInstallRelease {
-  const AndroidInstallRelease._(this.versionCode, this.url, this.preview);
+  const AndroidInstallRelease._(
+    this.versionCode,
+    this.url,
+    this.preview,
+    this.versionName,
+    this.sizeBytes,
+  );
+  final String versionName;
+  final int sizeBytes;
 
   final int versionCode;
   final Uri url;
@@ -54,6 +62,8 @@ class AndroidInstallRelease {
       version,
       origin.resolve('$_releasePath$file'),
       _localPreview(origin),
+      name.trim(),
+      size,
     );
   }
 
@@ -64,6 +74,12 @@ class AndroidInstallRelease {
         !agent.contains('quizipediaandroidshell');
   }
 
+  static Future<AndroidInstallRelease?> published() => _fetch(
+    Uri.base.scheme == 'https' || _localPreview(Uri.base)
+        ? Uri.base
+        : Uri.parse('https://quiz.kotopedia.org/'),
+  );
+
   static Future<AndroidInstallRelease?> check({bool anyBrowser = false}) async {
     final origin = Uri.base;
     if (!(anyBrowser
@@ -72,6 +88,10 @@ class AndroidInstallRelease {
         !_canLoad(origin)) {
       return null;
     }
+    return _fetch(origin);
+  }
+
+  static Future<AndroidInstallRelease?> _fetch(Uri origin) async {
     final client = Dio(
       BaseOptions(
         connectTimeout: const Duration(seconds: 4),
@@ -80,7 +100,13 @@ class AndroidInstallRelease {
     );
     try {
       final response = await client.getUri<Object>(
-        origin.resolve('${_releasePath}latest.json'),
+        origin
+            .resolve('${_releasePath}latest.json')
+            .replace(
+              queryParameters: {
+                't': DateTime.now().millisecondsSinceEpoch.toString(),
+              },
+            ),
       );
       final data = response.data;
       return parse(origin, data is String ? jsonDecode(data) : data);

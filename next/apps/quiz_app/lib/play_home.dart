@@ -535,10 +535,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       if (g.topic == 'Природа')
         sectionByPath.putIfAbsent(g.path, () => 'Дикие животные');
     }
+    final topicGames = [
+      ...?groups[current],
+      if (current == 'Спорт') ...sportGames,
+    ];
+    final paired = {for (final game in topicGames) readingByGame[game.path]};
+    final topicItems = [
+      ...topicGames,
+      ...theoryResults.where(
+        (item) =>
+            !paired.contains(item.path) &&
+            !topicGames.any((g) => g.path == item.path),
+      ),
+    ];
     final sections =
-        (theory
-                ? theoryResults
-                : [...?groups[current], if (current == 'Спорт') ...sportGames])
+        (theory ? theoryResults : topicItems)
             .map((g) => sectionByPath[g.path])
             .whereType<String>()
             .toSet()
@@ -579,10 +590,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             ...references,
                             ...theoryResults.where((g) => g.questionCount == 0),
                           ]
-                        : [
-                            ...?groups[current],
-                            if (current == 'Спорт') ...sportGames,
-                          ]))
+                        : topicItems))
               .where((g) {
                 if (current != null &&
                     selectedSection != null &&
@@ -802,36 +810,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         width: width,
                         scale: scale,
                       ),
-                    if (current != null &&
-                        groups.containsKey(current) &&
-                        theoryResults.isNotEmpty)
-                      SegmentedButton<bool>(
-                        key: const Key('topic-mode-toggle'),
-                        segments: [
-                          ButtonSegment(
-                            value: false,
-                            label: Text(strings.uiPractice),
-                            icon: const Icon(Icons.play_arrow_rounded),
-                          ),
-                          ButtonSegment(
-                            value: true,
-                            label: Text(strings.uiTheory),
-                            icon: const Icon(Icons.menu_book_outlined),
-                          ),
-                        ],
-                        selected: {theory},
-                        onSelectionChanged: (selection) => context.replace(
-                          Uri(
-                            path: '/quizipedia',
-                            queryParameters: {
-                              'topic': current,
-                              if (selection.first) 'mode': 'theory',
-                              if (selectedSection != null)
-                                'section': selectedSection,
-                            },
-                          ).toString(),
-                        ),
-                      ),
                     if (!overview && current == null) ...[
                       header,
                       const SizedBox(height: 8),
@@ -999,6 +977,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             },
                             itemBuilder: (_) => [
                               PopupMenuItem(
+                                value: '/downloads',
+                                child: Text(
+                                  t('Скачать приложение', 'Download app'),
+                                ),
+                              ),
+                              PopupMenuItem(
                                 value: 'updates',
                                 child: Text(
                                   t(
@@ -1155,8 +1139,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     final coverFile =
                         _gameCovers[game.path.split('?').first] ??
                         _subjectPhotos[id];
-                    final compactPair =
-                        isQuiz && reading != null && width < 510 * scale;
+                    final compactPair = isQuiz && reading != null;
                     final tile = ListTile(
                       key: ValueKey(game.path),
                       contentPadding: const EdgeInsets.symmetric(
@@ -1198,33 +1181,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           : Text(label(game.topic)),
                       trailing: compactPair
                           ? null
-                          : isQuiz && reading != null
-                          ? Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton.filledTonal(
-                                  key: ValueKey('read:${game.path}'),
-                                  tooltip: t(
-                                    'Изучить · ${game.title}',
-                                    'Study · ${game.title}',
-                                  ),
-                                  onPressed: () => open(reading),
-                                  icon: const Icon(
-                                    Icons.menu_book_rounded,
-                                    size: 20,
-                                  ),
-                                ),
-                                IconButton.filled(
-                                  color: colors.onPrimary,
-                                  tooltip: t(
-                                    'Играть · ${game.title}',
-                                    'Play · ${game.title}',
-                                  ),
-                                  onPressed: () => open(series ?? game.path),
-                                  icon: const Icon(Icons.play_arrow_rounded),
-                                ),
-                              ],
-                            )
                           : Icon(
                               theory || game.questionCount == 0
                                   ? Icons.menu_book_rounded
@@ -1233,8 +1189,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   : Icons.play_circle_fill_rounded,
                               color: colors.primary,
                             ),
-                      onTap: () =>
-                          open(studySeries[game.path] ?? series ?? game.path),
+                      onTap: () => open(
+                        studySeries[game.path] ??
+                            (compactPair ? reading : null) ??
+                            series ??
+                            game.path,
+                      ),
                     );
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
@@ -1266,7 +1226,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                             Icons.menu_book_rounded,
                                             size: 18,
                                           ),
-                                          label: Text(t('Изучить', 'Study')),
+                                          label: Text(t('Теория', 'Theory')),
                                         ),
                                       ),
                                       const SizedBox(width: 8),
@@ -1283,7 +1243,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                             Icons.play_arrow_rounded,
                                             size: 20,
                                           ),
-                                          label: Text(t('Играть', 'Play')),
+                                          label: Text(
+                                            t('Вопросы', 'Questions'),
+                                          ),
                                         ),
                                       ),
                                     ],

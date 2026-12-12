@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 ThemeData quizTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   Color tone(int light, int night) => Color(dark ? night : light);
-  final primary = tone(0xffa85008, 0xfff0842a);
+  final primary = tone(0xff105e98, 0xff87caff);
   final colors =
       ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
         primary: primary,
@@ -11,19 +11,19 @@ ThemeData quizTheme(Brightness brightness) {
         onTertiary: tone(0xffffffff, 0xff0a3315),
         tertiaryContainer: tone(0xffdcf3df, 0xff183e27),
         onTertiaryContainer: tone(0xff143c23, 0xffc4f4cb),
-        onPrimary: tone(0xffffffff, 0xff291407),
-        primaryContainer: tone(0xffffe0c4, 0xff593319),
-        onPrimaryContainer: tone(0xff753607, 0xffffdfbd),
-        secondaryContainer: tone(0xffffe5ca, 0xff58361e),
-        onSecondaryContainer: tone(0xff7d3904, 0xffffd9ac),
-        surface: tone(0xfff6f2ec, 0xff171310),
-        surfaceContainerLow: tone(0xfffffdfa, 0xff251f1a),
-        surfaceContainer: tone(0xfffff7ee, 0xff302720),
-        surfaceContainerHigh: tone(0xfff3e8d9, 0xff382e25),
-        surfaceContainerHighest: tone(0xffede2d4, 0xff45382c),
-        onSurface: tone(0xff36271f, 0xfffff5e9),
-        onSurfaceVariant: tone(0xff705a49, 0xffd4c1ae),
-        outlineVariant: tone(0xffe8ded1, 0xff504033),
+        onPrimary: tone(0xffffffff, 0xff062b49),
+        primaryContainer: tone(0xffd4eaff, 0xff164b76),
+        onPrimaryContainer: tone(0xff103c64, 0xffd7edff),
+        secondaryContainer: tone(0xffd9ecff, 0xff25476b),
+        onSecondaryContainer: tone(0xff133e65, 0xffe0f0ff),
+        surface: tone(0xfff1f6fc, 0xff102038),
+        surfaceContainerLow: tone(0xffffffff, 0xff182840),
+        surfaceContainer: tone(0xffe9f2ff, 0xff203551),
+        surfaceContainerHigh: tone(0xffdbeaf9, 0xff294566),
+        surfaceContainerHighest: tone(0xffcdddf0, 0xff365474),
+        onSurface: tone(0xff102038, 0xfff3f8ff),
+        onSurfaceVariant: tone(0xff415c79, 0xffbed1e9),
+        outlineVariant: tone(0xffcddcec, 0xff395574),
       );
   final base = ThemeData(
     useMaterial3: true,

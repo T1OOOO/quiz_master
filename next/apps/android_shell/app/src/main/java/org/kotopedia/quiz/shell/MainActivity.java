@@ -53,7 +53,7 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         content = new FrameLayout(this);
-        content.setBackgroundColor(0xff171310);
+        content.setBackgroundColor(0xff102038);
         content.setOnApplyWindowInsetsListener((view, insets) -> {
             if (android.os.Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets area = insets.getInsets(
@@ -88,10 +88,17 @@ public final class MainActivity extends Activity {
     private void openWeb(Bundle state) {
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(0xff171310);
+        page.setBackgroundColor(0xff102038);
         page.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         web = new WebView(this);
-        web.setBackgroundColor(0xff171310);
+        web.setDownloadListener((url, agent, disposition, type, length) -> {
+            Uri uri = Uri.parse(url);
+            if (WebBundles.onOrigin(uri) && uri.getPath() != null
+                    && uri.getPath().matches("/app-bundle/android/quizipedia-[0-9]+[.]apk")) {
+                openExternal(uri);
+            }
+        });
+        web.setBackgroundColor(0xff102038);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setUserAgentString(
                 web.getSettings().getUserAgentString() + " QuizipediaAndroidShell/1");

@@ -1,4 +1,4 @@
-html, body { margin: 0; background: #171310; }
+html, body { margin: 0; background: #102038; }
 
 #app-startup {
   position: fixed;
@@ -11,18 +11,18 @@ html, body { margin: 0; background: #171310; }
   overflow: auto;
   box-sizing: border-box;
   padding: clamp(12px, 4vw, 28px);
-  color: #fff5e9;
-  background: radial-gradient(ellipse at 50% 12%, #302720, #171310 72%);
+  color: #f3f8ff;
+  background: radial-gradient(ellipse at 50% 12%, #203551, #102038 72%);
   font: 16px/1.45 system-ui, sans-serif;
 }
 
 .startup-panel {
   width: min(100%, 534px);
   overflow: hidden;
-  border: 1px solid #b5a07545;
+  border: 1px solid #739dc945;
   border-radius: 24px;
-  background: #251f1a;
-  box-shadow: 0 24px 64px #56290018;
+  background: #182840;
+  box-shadow: 0 24px 64px #04112818;
   flex-shrink: 0;
 }
 
@@ -52,7 +52,7 @@ html, body { margin: 0; background: #171310; }
 
 #app-startup p {
   margin: 12px 0;
-  color: #d4c1ae;
+  color: #bed1e9;
   font-size: 14px;
 }
 
@@ -60,7 +60,7 @@ html, body { margin: 0; background: #171310; }
   height: 3px;
   overflow: hidden;
   border-radius: 6px;
-  background: #dbc78f37;
+  background: #b7dfff37;
 }
 
 .startup-progress::before {
@@ -69,7 +69,7 @@ html, body { margin: 0; background: #171310; }
   width: 34%;
   height: 100%;
   border-radius: inherit;
-  background: #f0842a;
+  background: #87caff;
   animation: startup-progress 1.6s ease-in-out infinite;
 }
 
@@ -84,24 +84,24 @@ html, body { margin: 0; background: #171310; }
   gap: 8px;
   min-height: 44px;
   margin-top: 7px;
-  color: #f0842a;
+  color: #87caff;
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
 }
 
 #startup-home-atlas:focus-visible, #startup-retry:focus-visible {
-  outline: 2px solid #f0842a;
+  outline: 2px solid #87caff;
   outline-offset: 4px;
 }
 
 #startup-retry {
   min-height: 44px;
   padding: 8px 20px;
-  border: 1px solid #f0842a;
+  border: 1px solid #87caff;
   border-radius: 12px;
-  color: #291407;
-  background: #f0842a;
+  color: #062b49;
+  background: #87caff;
   font: inherit;
 }
 
@@ -137,7 +137,7 @@ html, body { margin: 0; background: #171310; }
   align-items: center;
   gap: 10px;
   padding: 10px 14px 10px 10px;
-  border: 1px solid #b5a07545;
+  border: 1px solid #739dc945;
   border-radius: 15px;
   color: #fff6e5;
   background: #192b21;

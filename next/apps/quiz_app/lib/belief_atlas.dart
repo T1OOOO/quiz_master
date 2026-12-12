@@ -36,7 +36,8 @@ class BeliefGraphGeometry {
 
   Rect nodeRect(int index) {
     final column = index % columns;
-    final left = 16 + column * (nodeWidth + 16);
+    final left =
+        (sceneWidth - 3 * nodeWidth - 32) / 2 + column * (nodeWidth + 16);
     return Rect.fromLTWH(
       left,
       topInset + (index ~/ columns) * rowStep,
@@ -379,6 +380,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                 style: Theme.of(c).textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
+              _Detail(node: _node, atlas: a, ru: _ru, onTap: _choose),
               Text(
                 _t('Accessible list', 'Доступный список'),
                 style: Theme.of(c).textTheme.titleMedium,
@@ -396,7 +398,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                 onTap: _choose,
               ),
               const SizedBox(height: 12),
-              _Detail(node: _node, atlas: a, ru: _ru, onTap: _choose),
+
               const SizedBox(height: 12),
               if (a.round(_section).isEmpty)
                 Text(
@@ -506,9 +508,16 @@ class _Graph extends StatelessWidget {
     if (!shown.any((n) => n.id == selected)) {
       shown.add(nodes.firstWhere((n) => n.id == selected));
     }
+    // Put the focal node in the middle, with its neighbours around it.
+    if (!full && shown.length >= 4) {
+      final focus = shown.firstWhere((n) => n.id == selected);
+      shown.remove(focus);
+      shown.insert(min(4, shown.length), focus);
+    }
     final edgeRows = edges
         .where(
           (e) =>
+              (full || e.from == selected || e.to == selected) &&
               shown.any((n) => n.id == e.from) &&
               shown.any((n) => n.id == e.to),
         )
@@ -589,15 +598,45 @@ class _Graph extends StatelessWidget {
                                           horizontal: 4,
                                           vertical: 6,
                                         ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
+                                        foregroundColor: shown[i].id == selected
+                                            ? Theme.of(c).colorScheme.onPrimary
+                                            : Theme.of(c)
+                                                  .colorScheme
+                                                  .onSecondaryContainer,
                                         backgroundColor: shown[i].id == selected
                                             ? Theme.of(c).colorScheme.primary
-                                            : Theme.of(c).colorScheme.secondary,
+                                            : Theme.of(c)
+                                                  .colorScheme
+                                                  .secondaryContainer,
                                       ),
-                                      child: Text(
-                                        name(shown[i]),
-                                        style: const TextStyle(fontSize: 12),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          AtlasMedia(
+                                            scope: shown[i].section,
+                                            entityId: shown[i].id,
+                                            compact: true,
+                                            thumbnailSize: 26,
+                                          ),
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                name(shown[i]),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -703,6 +742,7 @@ class _EdgePainter extends CustomPainter {
         maxLines: geometry.narrow ? 3 : 1,
         ellipsis: '…',
       )..layout(maxWidth: geometry.narrow ? geometry.nodeWidth : 90);
+      if (t.didExceedMaxLines) continue;
       final caption = geometry.edgeCaptionRect(
         nodes.indexWhere((n) => n.id == e.from),
         nodes.indexWhere((n) => n.id == e.to),
@@ -740,10 +780,78 @@ class _Detail extends StatelessWidget {
   String v(String en, String r) => ru ? russianLearningText(r) : en;
   @override
   Widget build(BuildContext c) {
-    final links = atlas.edges
-        .where((e) => e.from == node.id || e.to == node.id)
-        .map((e) => e.from == node.id ? e.to : e.from)
-        .toSet();
+    final byId = {for (final n in atlas.nodes) n.id: n};
+    String name(String id) => v(byId[id]!.en, byId[id]!.ru);
+    Widget relation(BeliefEdge edge) {
+      final other = edge.from == node.id ? edge.to : edge.from;
+      final label = v(edge.en, edge.ru);
+      const genitive = {
+        'apollo': 'Аполлона',
+        'cronus': 'Кроноса',
+        'artemis': 'Артемиды',
+        'hera': 'Геры',
+        'persephone': 'Персефоны',
+        'demeter': 'Деметры',
+        'hestia': 'Гестии',
+        'oceanus': 'Океана',
+        'poseidon': 'Посейдона',
+        'rhea': 'Реи',
+        'zeus': 'Зевса',
+        'uranus': 'Урана',
+        'hades': 'Аида',
+        'pan': 'Пана',
+        'asclepius': 'Асклепия',
+      };
+      final target = genitive[edge.to];
+      final description = ru && edge.from == 'zeus' && edge.to == 'hecate'
+          ? 'Зевс почитает Гекату'
+          : ru &&
+                target != null &&
+                const {
+                  'Мать',
+                  'Отец',
+                  'Супруга',
+                  'Супруг',
+                  'Брат',
+                  'Сестра',
+                }.contains(label)
+          ? '${name(edge.from)} — ${label.toLowerCase()} $target'
+          : null;
+      return ListTile(
+        key: ValueKey('relation-${edge.from}-${edge.to}'),
+        contentPadding: EdgeInsets.zero,
+        leading: AtlasMedia(
+          scope: byId[other]!.section,
+          entityId: other,
+          compact: true,
+          thumbnailSize: 44,
+        ),
+        title: Text(
+          description ?? '${name(edge.from)} → ${name(edge.to)}',
+          style: Theme.of(c).textTheme.titleSmall,
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (description == null)
+              Text(
+                label,
+                style: TextStyle(
+                  color: Theme.of(c).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            Text(
+              v(edge.scopeEn, edge.scopeRu),
+              style: Theme.of(c).textTheme.bodySmall,
+            ),
+          ],
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => onTap(other),
+      );
+    }
+
     final relations = atlas.edges
         .where((e) => e.from == node.id || e.to == node.id)
         .toList();
@@ -782,28 +890,11 @@ class _Detail extends StatelessWidget {
             if (relations.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                v('Linked relations', 'Связанные отношения'),
+                v('Connections', 'Связи'),
                 style: Theme.of(c).textTheme.titleSmall,
               ),
-              for (final edge in relations)
-                Text(
-                  '${edge.from == node.id ? '→' : '←'} ${v(edge.en, edge.ru)} · ${v(edge.scopeEn, edge.scopeRu)}',
-                ),
+              for (final edge in relations) relation(edge),
             ],
-            Wrap(
-              children: [
-                for (final id in links)
-                  TextButton(
-                    onPressed: () => onTap(id),
-                    child: Text(
-                      v(
-                        atlas.nodes.firstWhere((n) => n.id == id).en,
-                        atlas.nodes.firstWhere((n) => n.id == id).ru,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
             for (final id in node.sourceIds)
               TextButton.icon(
                 onPressed: () => launchUrl(

@@ -35,7 +35,6 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
-import 'knowledge_map/android_install.dart';
 
 export 'world_map.dart';
 
@@ -1498,26 +1497,6 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     ),
   };
 
-  Future<void> _downloadLight() async {
-    final release = await AndroidInstallRelease.check(anyBrowser: true);
-    if (!mounted) return;
-    if (release != null) {
-      release.download();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _t(
-              context,
-              'Light download is temporarily unavailable',
-              'Скачивание Light временно недоступно',
-            ),
-          ),
-        ),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final topics = widget.simpleHome && widget.onOpenMap != null
@@ -1550,20 +1529,20 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 ),
               ),
             ),
-          if (widget.simpleHome && AndroidInstallRelease.canDownloadFromBrowser)
+          if (widget.simpleHome)
             if (MediaQuery.sizeOf(context).width < 500)
               IconButton(
                 key: const Key('home-light-download'),
                 icon: const Icon(Icons.download_rounded),
-                tooltip: _t(context, 'Get Light', 'Скачать Light'),
-                onPressed: _downloadLight,
+                tooltip: _t(context, 'Download app', 'Скачать приложение'),
+                onPressed: () => context.push('/downloads'),
               )
             else
               TextButton.icon(
                 key: const Key('home-light-download'),
                 icon: const Icon(Icons.download_rounded, size: 20),
-                label: Text(_t(context, 'Get Light', 'Скачать Light')),
-                onPressed: _downloadLight,
+                label: Text(_t(context, 'Download app', 'Скачать приложение')),
+                onPressed: () => context.push('/downloads'),
               ),
           if (!widget.simpleHome)
             IconButton(

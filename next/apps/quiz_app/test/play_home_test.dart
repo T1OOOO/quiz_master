@@ -204,25 +204,9 @@ void main() {
     expect(find.text('Карта мира'), findsOneWidget);
     expect(find.text('Страны'), findsOneWidget);
     expect(find.byKey(const ValueKey('read:/play/flags')), findsOneWidget);
-    expect(find.byKey(const Key('topic-mode-toggle')), findsOneWidget);
-    expect(find.text('Практика'), findsOneWidget);
-    await tester.tap(find.text('Теория'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('/quiz/prep-capitals-world/prepare?read=1')),
-      120,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Теория'), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('/quiz/prep-capitals-world/prepare?read=1')),
-      findsOneWidget,
-    );
-    await tester.ensureVisible(find.text('Практика'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Практика'));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('topic-mode-toggle')), findsNothing);
+    expect(find.text('Теория'), findsWidgets);
+    expect(find.text('Вопросы'), findsWidgets);
     expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
   });
   testWidgets(

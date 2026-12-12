@@ -1,6 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures, deprecated_member_use
 
 import 'catalog_tags.dart';
+import 'downloads.dart';
 import 'quiz_theme.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -235,6 +236,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
           child: child,
         ),
         routes: [
+          GoRoute(
+            path: '/downloads',
+            builder: (_, __) => const DownloadsPage(),
+          ),
           GoRoute(
             path: '/quizipedia',
             builder: (context, state) => QuizipediaPage(

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,6 +32,26 @@ class _MediaBundle extends CachingAssetBundle {
 }
 
 void main() {
+  test('every belief entry and field uses a credited standalone image', () {
+    final rows = jsonDecode(
+      File('assets/quizipedia/atlas_media.json').readAsStringSync(),
+    ) as List;
+    final subjects = <String>{};
+    for (final row in rows.where(
+      (r) => r['scope'] == 'greek' || r['scope'] == 'religions',
+    )) {
+      expect(row['cell'], isNull);
+      expect(row['attribution'], isNotEmpty);
+      expect(row['license_url'], startsWith('https://'));
+      expect(
+        row['source_url'],
+        startsWith('https://commons.wikimedia.org/wiki/File:'),
+      );
+      expect(File(row['asset']).existsSync(), isTrue);
+      subjects.add(row['asset']);
+    }
+    expect(subjects, hasLength(36));
+  });
   testWidgets('the wildlife atlas requests the photo and the thumbnail', (
     tester,
   ) async {
@@ -94,10 +115,11 @@ void main() {
       hasLength(1),
     );
     expect(find.byIcon(Icons.image_outlined), findsWidgets);
-    expect(find.text('Визуальный атлас'), findsOneWidget);
-    await tester.tap(find.text('Визуальный атлас'));
-    await tester.pumpAndSettle();
-    expect(find.text('Столицы мира — лист 1'), findsOneWidget);
+    expect(find.text('Визуальный атлас'), findsNothing);
+    expect(
+      bundle.requested.where((key) => key.contains('media-atlas-capitals')),
+      isEmpty,
+    );
     expect(tester.takeException(), isNull);
   });
 }

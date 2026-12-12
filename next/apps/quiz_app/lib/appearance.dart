@@ -49,8 +49,8 @@ Future<void> showAppearanceSheet(
   context: context,
   showDragHandle: true,
   useSafeArea: true,
-  builder: (context) => Consumer(
-    builder: (context, ref, _) {
+  builder: (sheet) => Consumer(
+    builder: (inner, ref, _) {
       final strings = AppLocalizations.of(context)!;
       final language = Localizations.localeOf(context);
       final selectedTheme = ref.watch(themeModeProvider);
@@ -63,6 +63,19 @@ Future<void> showAppearanceSheet(
                 strings.uiLanguageAndTheme,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.download_rounded),
+              title: Text(
+                language.languageCode == 'ru'
+                    ? 'Скачать приложение'
+                    : 'Download app',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(sheet).pop();
+                context.push('/downloads');
+              },
             ),
             for (final locale in AppLocalizations.supportedLocales)
               ListTile(

@@ -5,6 +5,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'russian_learning_text.dart';
 
+bool _textSheet(Object? path) =>
+    path is String &&
+    path.startsWith('assets/quizipedia/media-atlas-') &&
+    !path.startsWith('assets/quizipedia/media-atlas-coatsofarms-');
+
 final _mediaByBundle = Expando<Future<Map<String, Map<String, dynamic>>>>();
 
 Future<Map<String, Map<String, dynamic>>> _load(AssetBundle bundle) =>
@@ -15,9 +20,15 @@ Future<Map<String, Map<String, dynamic>>> _load(AssetBundle bundle) =>
         ) as List;
         return {
           for (final row in rows)
-            '${row['scope']}:${row['id']}': Map<String, dynamic>.from(
-              row as Map,
-            ),
+            // Text sheets repeat the answer and are unreadable as thumbnails.
+            // Skip them so field-level lookups can use the subject photo.
+            if (!_textSheet(row['asset']) &&
+                !(row['attribution'] ?? '').toString().startsWith(
+                  'Иллюстративная карточка',
+                ))
+              '${row['scope']}:${row['id']}': Map<String, dynamic>.from(
+                row as Map,
+              ),
         };
       } catch (_) {
         return const <String, Map<String, dynamic>>{};
@@ -69,6 +80,29 @@ class AtlasMedia extends StatelessWidget {
     Object? rawCell,
     Widget Function() fallback,
   ) {
+    // Only the left panel of the legacy 500 × 400 coat template is artwork.
+    if (asset.startsWith('assets/quizipedia/media-countries-coat_of_arms_')) {
+      return SizedBox(
+        width: compact ? thumbnailSize : double.infinity,
+        height: compact ? thumbnailSize : 240,
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: ClipRect(
+            child: Align(
+              widthFactor: 208 / 500,
+              heightFactor: 320 / 400,
+              alignment: const Alignment(-.875, .5),
+              child: Image.asset(
+                asset,
+                width: 500,
+                height: 400,
+                errorBuilder: (_, _, _) => fallback(),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     if (rawCell is List && rawCell.length == 4) {
       final col = (rawCell[0] as num).toInt();
       final rowIdx = (rawCell[1] as num).toInt();
@@ -133,7 +167,8 @@ class AtlasMedia extends StatelessWidget {
             )
           : const SizedBox.shrink();
       if (row == null) return fallback();
-      final useThumbnail = compact && !preferFullAsset;
+      final useThumbnail =
+          compact && !preferFullAsset && !entityId.startsWith('coat_of_arms_');
       final asset =
           row[useThumbnail ? 'thumbnail_asset' : 'asset'] ??
           row[useThumbnail ? 'asset' : 'thumbnail_asset'];
@@ -158,7 +193,8 @@ class AtlasMedia extends StatelessWidget {
           child: displayImage,
         );
       }
-      final atlasAsset = _validAssetPath(row['atlas_asset'])
+      final atlasAsset =
+          !_textSheet(row['atlas_asset']) && _validAssetPath(row['atlas_asset'])
           ? row['atlas_asset'] as String
           : (row['cell'] != null && _validAssetPath(row['asset'])
                 ? row['asset'] as String
