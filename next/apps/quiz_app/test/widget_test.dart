@@ -37,7 +37,8 @@ void main() {
           ProviderScope(
             overrides: [quizApiProvider.overrideWithValue(client)],
             child: const QuizApp(
-              initialLocation: '/quiz/gastronomy-traditions-and-etiquette',
+              initialLocation:
+                  '/quiz/gastronomy-traditions-and-etiquette?read=0',
               defaultLocale: Locale('ru'),
             ),
           ),
