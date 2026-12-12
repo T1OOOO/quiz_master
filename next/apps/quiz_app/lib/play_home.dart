@@ -761,8 +761,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final margin = max(16.0, (box.maxWidth - 1000) / 2);
-        final width = box.maxWidth - 2 * margin;
+        final hasContents =
+            current != null && sections.length > 1 && !natureDirectory;
+        final side = hasContents && box.maxWidth >= 900;
+        final available = box.maxWidth - (side ? 258 : 0);
+        final margin = max(16.0, (available - (overview ? 1220 : 1580)) / 2);
+        final width = available - 2 * margin;
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
             MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
@@ -847,39 +851,44 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ),
         );
-        final disciplineMenu = DropdownButtonFormField<String>(
-          key: ValueKey((current, theory, selectedSection)),
-          initialValue: selectedSection ?? '',
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: strings.uiSportDiscipline,
-            isDense: true,
-            filled: true,
-            fillColor: colors.surfaceContainerLow,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide.none,
+        final heading = t('Оглавление', 'Contents');
+        final all = current == 'Спорт'
+            ? strings.uiAllDisciplines
+            : strings.uiAllSubtopics;
+        Widget contents({bool sheet = false}) => ListView(
+          padding: const EdgeInsets.fromLTRB(10, 14, 10, 80),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
+              child: Text(heading, style: theme.textTheme.titleLarge),
             ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide.none,
-            ),
-          ),
-          items: [
-            DropdownMenuItem(value: '', child: Text(strings.uiAllDisciplines)),
-            for (final section in sections)
-              DropdownMenuItem(
-                value: section,
-                child: Text(
-                  sectionName(section),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+            for (final section in <String?>[null, ...sections])
+              ListTile(
+                selected: selectedSection == section,
+                selectedTileColor: colors.primaryContainer,
+                selectedColor: colors.onPrimaryContainer,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
                 ),
+                dense: true,
+                title: Text(
+                  section == null ? all : sectionName(section),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                trailing: section == null
+                    ? null
+                    : Text('${itemsIn(section).length}'),
+                onTap: () {
+                  if (sheet) Navigator.pop(context);
+                  if (selectedSection != section) setSection(section);
+                },
               ),
           ],
-          onChanged: (value) => setSection(value == '' ? null : value),
         );
-        return CustomScrollView(
+        final grid = CustomScrollView(
           key: PageStorageKey('play-home-${current ?? "all"}'),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
@@ -934,84 +943,32 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     searchBox,
-                    if (current != null &&
-                        sections.length > 1 &&
-                        !natureDirectory)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: current == 'Спорт'
-                            ? width >= 560
-                                  ? Row(
-                                      children: [
-                                        SizedBox(
-                                          width: min(270, width * .42),
-                                          child: disciplineMenu,
-                                        ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: _query.trim().isEmpty
-                                              ? _SportQuickFilters(
-                                                  sections: sections,
-                                                  selectedSection:
-                                                      selectedSection,
-                                                  english:
-                                                      sports?.english ??
-                                                      const {},
-                                                  ru: ru,
-                                                  onSelect: setSection,
-                                                )
-                                              : const SizedBox.shrink(),
-                                        ),
-                                      ],
-                                    )
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        disciplineMenu,
-                                        const SizedBox(height: 6),
-                                        if (_query.trim().isEmpty)
-                                          _SportQuickFilters(
-                                            sections: sections,
-                                            selectedSection: selectedSection,
-                                            english:
-                                                sports?.english ?? const {},
-                                            ru: ru,
-                                            onSelect: setSection,
-                                          ),
-                                      ],
-                                    )
-                            : DropdownButtonFormField<String>(
-                                key: ValueKey((
-                                  current,
-                                  theory,
-                                  selectedSection,
-                                )),
-                                initialValue: selectedSection ?? '',
-                                isExpanded: true,
-                                decoration: InputDecoration(
-                                  labelText: strings.uiSubtopic,
-                                  isDense: true,
-                                ),
-                                items: [
-                                  DropdownMenuItem(
-                                    value: '',
-                                    child: Text(strings.uiAllSubtopics),
-                                  ),
-                                  for (final section in sections)
-                                    DropdownMenuItem(
-                                      value: section,
-                                      child: Text(
-                                        sectionName(section),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                ],
-                                onChanged: (value) =>
-                                    setSection(value == '' ? null : value),
-                              ),
+                    if (hasContents && !side) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.format_list_bulleted_rounded),
+                        label: Text(
+                          selectedSection == null
+                              ? heading
+                              : sectionName(selectedSection),
+                        ),
+                        onPressed: () => showModalBottomSheet<void>(
+                          context: context,
+                          showDragHandle: true,
+                          useSafeArea: true,
+                          builder: (_) => contents(sheet: true),
+                        ),
                       ),
+                      if (current == 'Спорт' && _query.trim().isEmpty)
+                        _SportQuickFilters(
+                          sections: sections,
+                          selectedSection: selectedSection,
+                          english: sports?.english ?? const {},
+                          ru: ru,
+                          onSelect: setSection,
+                        ),
+                    ],
+                    if (!overview) const SizedBox(height: 12),
                     if (overview) ...[
                       if (!short) ...[
                         const SizedBox(height: 4),
@@ -1277,6 +1234,50 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             uri.path.endsWith('/practice') ||
                             uri.path.startsWith('/quiz/'));
                     final level = packLevels[id] ?? topicLevel(id);
+                    final cat = switch (game.path.split('?').first) {
+                      '/play/worldDishes' => 'food',
+                      '/play/fact-food' => 'ramen',
+                      _ when id == 'gastronomy-animal-products' => 'cheese',
+                      _ when id == 'gastronomy-cooking-techniques' => 'pan',
+                      _ when id == 'gastronomy-drinks-and-alcohol' => 'punch',
+                      _ when id == 'gastronomy-fruits-and-vegetables' =>
+                        'garden',
+                      _ when id == 'gastronomy-1' => 'dining',
+                      _ when id == 'gastronomy-spices-and-ingredients' =>
+                        'spice',
+                      _ when id == 'gastronomy-sweets-and-desserts' =>
+                        'dessert',
+                      _ when id == 'gastronomy-traditions-and-etiquette' =>
+                        'etiquette',
+                      '/play/pasta' => 'pasta',
+                      '/play/dumplings' => 'dumplings',
+                      '/play/bread' => 'bread',
+                      '/play/cocktails' => 'cocktails',
+                      '/play/salads' => 'salads',
+                      '/play/flags' => 'flags',
+                      '/play/landmarks' => 'cities',
+                      '/play/fact-countries' => 'globe',
+                      '/atlas/map-preview' => 'map',
+                      '/play/athletes'
+                          when !uri.queryParameters.containsKey('group') =>
+                        'sport',
+                      '/play/sportsTeams'
+                          when !uri.queryParameters.containsKey('group') =>
+                        'football',
+                      '/study' => switch (referenceCategories[game.path]) {
+                        'Напитки' => 'drinks',
+                        'Редкие фрукты' => 'fruit',
+                        'Известные спортсмены' => 'people',
+                        'Команды и клубы' => 'sport',
+                        'Блюда мира' => 'food',
+                        'Виды салатов' => 'salads',
+                        'Коктейли' => 'cocktails',
+                        _ => 'book',
+                      },
+                      _ when id.startsWith('prep-capitals-') => 'cities',
+                      _ when id.startsWith('prep-flags-') => 'flags',
+                      _ => null,
+                    };
                     final coverFile =
                         _gameCovers[game.path.split('?').first] ??
                         _subjectPhotos[id];
@@ -1287,15 +1288,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         topic: game.topic,
                         id: id,
 
-                        image:
-                            groupPhotos[game.path.replaceFirst(
-                              '&read=1',
-                              '',
-                            )] ??
-                            articleArt[game.path] ??
-                            (coverFile == null
-                                ? catThemeCovers[game.topic]
-                                : 'assets/quizipedia/$coverFile'),
+                        image: cat != null
+                            ? 'assets/quizipedia/lesson-cat-$cat.webp'
+                            : groupPhotos[game.path.replaceFirst(
+                                    '&read=1',
+                                    '',
+                                  )] ??
+                                  articleArt[game.path] ??
+                                  (coverFile == null
+                                      ? catThemeCovers[game.topic]
+                                      : 'assets/quizipedia/$coverFile'),
                       ),
 
                       details: isQuiz && game.questionCount > 1
@@ -1318,6 +1320,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],
         );
+        if (!side) return grid;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: grid),
+            const VerticalDivider(width: 1),
+            SizedBox(width: 257, child: contents()),
+          ],
+        );
       },
     );
   }
@@ -1329,13 +1340,13 @@ SliverGridDelegate _topicGrid(
   bool practice = false,
 }) {
   final scale = max(1.0, MediaQuery.textScalerOf(context).scale(16) / 16);
-  final columns = ((width + 12) / (260 * scale)).floor().clamp(1, 4);
-  final narrow = (width - (columns - 1) * 12) / columns < 248 * scale;
+  final columns = ((width + 12) / (330 * scale)).floor().clamp(1, 5);
+  final narrow = (width - (columns - 1) * 12) / columns < 310 * scale;
   return SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 28 + scale * (narrow ? 144 : 94) + (practice ? 50 : 0),
+    mainAxisExtent: 18 + scale * (narrow ? 145 : 112) + (practice ? 46 : 0),
   );
 }
 
@@ -1361,33 +1372,39 @@ class _TopicTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    art,
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        title,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          height: 1.2,
-                          fontWeight: FontWeight.w800,
+          padding: const EdgeInsets.all(9),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = min(box.maxHeight, min(126.0, box.maxWidth * .36));
+              return Row(
+                children: [
+                  SizedBox.square(dimension: size, child: art),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            title,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              height: 1.14,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 5),
+                        details,
+                        if (actions != null) actions!,
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              details,
-              if (actions != null) actions!,
-            ],
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -1722,7 +1739,7 @@ class _TopicThumb extends StatelessWidget {
             ? symbol()
             : Image.asset(
                 image!,
-                cacheWidth: 168,
+                cacheWidth: 288,
                 fit: BoxFit.cover,
                 excludeFromSemantics: true,
                 alignment: topic == 'Спорт'

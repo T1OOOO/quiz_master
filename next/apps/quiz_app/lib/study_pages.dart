@@ -1072,8 +1072,31 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
   int _headingLevel(String section) =>
       RegExp(r'^#+').firstMatch(section)?.group(0)?.length ?? 0;
 
+  String _illustratedHeading(String markdown) {
+    if (!markdown.startsWith('## ')) return markdown;
+    final heading = _heading(markdown).toLowerCase();
+    final symbol = switch (heading) {
+      _ when heading.contains('ингредиент') => '🧺',
+      _ when heading.contains('приготовлен') => '🥣',
+      _ when heading.contains('подача') => '🍽️',
+      _ when heading.startsWith('эволюция') => '🧬',
+      _ when heading.startsWith('экосистема') => '🌳',
+      _ when heading.startsWith('круговорот воды') => '💧',
+      _ when heading.startsWith('риф') => '🐠',
+      _ when heading.startsWith('земля движется') => '🌋',
+      _ when heading.startsWith('когда вид') => '🐚',
+      _ when heading.contains('путаниц') => '💡',
+      _ when heading.contains('простыми словами') => '📖',
+      _ when heading.contains('проверьте') => '✅',
+      _ => null,
+    };
+    return symbol == null
+        ? markdown
+        : markdown.replaceFirst('## ', '## $symbol ');
+  }
+
   Widget _markdownBody(BuildContext context, String markdown) => MarkdownBody(
-    data: markdown,
+    data: _illustratedHeading(markdown),
     styleSheet: _studyMarkdownStyle(context),
     onTapLink: (_, href, _) => _openStudyUrl(href),
     imageBuilder: (uri, title, alt) =>

@@ -42,7 +42,7 @@ const _quizPreparations = {
     cover: 'geography-capitals-cover.webp',
   ),
   'prep-capitals-americas': (
-    title: 'Столицы Америк',
+    title: 'Столицы Северной и Южной Америки',
     cover: 'geography-capitals-cover.webp',
   ),
   'prep-capitals-asia-oceania': (
@@ -66,7 +66,7 @@ const _quizPreparations = {
     cover: 'geography-flags-cover.webp',
   ),
   'prep-flags-americas': (
-    title: 'Флаги Америк',
+    title: 'Флаги Северной и Южной Америки',
     cover: 'geography-flags-cover.webp',
   ),
   'prep-flags-asia-oceania': (

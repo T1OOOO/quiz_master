@@ -206,6 +206,8 @@ class CatalogPack {
       band == null ? questions : count(band) ?? questions;
 
   String get displayTitle => switch (id) {
+    'prep-flags-americas' => 'Флаги Северной и Южной Америки',
+    'prep-capitals-americas' => 'Столицы Северной и Южной Америки',
     'gastronomy-animal-products' => 'Сыры, мясо и рыба',
     'new-year-cinema-intl' => 'Зарубежное новогоднее кино',
     'philias-lifestyle-part-1' ||
