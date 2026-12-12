@@ -17,10 +17,16 @@ int _packLevel(CatalogPack pack) {
 String? _seriesLink(_GameLink game) {
   if (game.questionCount <= 30) return null;
   final uri = Uri.parse(game.path);
-  if (uri.queryParameters.isNotEmpty) return null;
   final path = uri.pathSegments;
   if (path.length < 2) return null;
   final id = path[1];
+  // Topic cards use `?play=1` to bypass a preparation landing page.  It is
+  // still the same multi-part quiz and therefore needs its chapter chooser.
+  if (uri.queryParameters.isNotEmpty &&
+      !(path.first == 'quiz' &&
+          uri.queryParameters.keys.every((key) => key == 'play'))) {
+    return null;
+  }
   if (path.first == 'play' &&
           !{'bones', 'organs'}.contains(id) &&
           _validGameId(id) ||
@@ -37,9 +43,11 @@ class _ChapterPage extends ConsumerStatefulWidget {
     required this.kind,
     required this.id,
     required this.part,
+    this.readMode = false,
   });
   final String kind, id;
   final int? part;
+  final bool readMode;
   @override
   ConsumerState<_ChapterPage> createState() => _ChapterPageState();
 }
@@ -77,30 +85,49 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
           .firstWhere((e) => playableQuizId(e.id) == id);
       final api = ref.read(quizApiProvider);
       final rounds = await loadQuizRounds(api, pack);
+      // Reader-only material is additive. A stale browser cache or a focused
+      // widget-test bundle must not prevent a quiz from opening.
+      _QuizRoundMaterials materials;
+      try {
+        materials = await loadQuizRoundMaterials(bundle);
+      } catch (_) {
+        materials = const _QuizRoundMaterials([]);
+      }
       return (
         title: pack.displayTitle,
         topic: pack.category.split('/').first,
         original: _quizLocation(id, null, null, play: true),
-        parts: [
-          for (final round in rounds)
-            QuizChapter(
-              _packChapterName(
-                id,
-                round.index,
-                ru,
-                rounds
-                    .take(round.index)
-                    .fold<int>(
-                      1,
-                      (start, previous) => start + previous.questionCount,
-                    ),
-              ),
-              round.questionCount,
-              round.level,
-              null,
-              location: _quizLocation(id, round.index, null, play: true),
+        parts: rounds.map((round) {
+          final material = materials.forRound(id, round.index);
+          return QuizChapter(
+            _packChapterName(
+              id,
+              round.index,
+              ru,
+              rounds
+                  .take(round.index)
+                  .fold<int>(
+                    1,
+                    (start, previous) => start + previous.questionCount,
+                  ),
             ),
-        ],
+            round.questionCount,
+            round.level,
+            null,
+            location: _quizLocation(id, round.index, null, play: true),
+            read: material == null
+                ? null
+                : (_) => QuizRoundMaterialsPage(material: material),
+            // Preparation is deliberately kept whole: article headings are
+            // not a reliable mapping to questions in a playable round.
+            readLocation: material == null && _quizPreparations.containsKey(id)
+                ? Uri(
+                    path: '/quiz/$id/prepare',
+                    queryParameters: {'read': '1'},
+                  ).toString()
+                : null,
+          );
+        }).toList(),
       );
     }
     if (widget.kind == 'study') {
@@ -130,6 +157,8 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                 topicQuestions: rows,
                 wholeChapter: true,
               ),
+              read: (_) =>
+                  StudyArticlePage(moduleId: m.id, chapterQuestions: rows),
               art: rows
                   .map((q) => q.illustrationAsset)
                   .whereType<String>()
@@ -243,7 +272,8 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
           ),
         );
       final part = widget.part;
-      if (part != null &&
+      if (!widget.readMode &&
+          part != null &&
           part >= 0 &&
           part < plan.parts.length &&
           plan.parts[part].play != null) {
@@ -256,6 +286,13 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
           );
         }
         return practice!;
+      }
+      if (widget.readMode &&
+          part != null &&
+          part >= 0 &&
+          part < plan.parts.length &&
+          plan.parts[part].read != null) {
+        return plan.parts[part].read!(context);
       }
       final matches = plan.parts.indexed
           .where(
@@ -350,14 +387,34 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                         level: chapter.level,
                         ru: ru,
                       ),
-                      trailing: Icon(
-                        Icons.play_circle_fill_rounded,
-                        color: Theme.of(context).colorScheme.primary,
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!widget.readMode &&
+                              (chapter.readLocation != null ||
+                                  chapter.read != null))
+                            IconButton.filledTonal(
+                              key: Key('chapter-read-$i'),
+                              tooltip: ru
+                                  ? 'Материалы к части ${i + 1}'
+                                  : 'Study part ${i + 1}',
+                              onPressed: () => _openReader(context, chapter, i),
+                              icon: const Icon(Icons.menu_book_rounded),
+                            ),
+                          IconButton(
+                            key: Key('chapter-play-$i'),
+                            tooltip: ru ? 'Играть' : 'Play',
+                            onPressed: () => _openPlay(context, chapter, i),
+                            icon: Icon(
+                              Icons.play_circle_fill_rounded,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                        ],
                       ),
-                      onTap: () => context.push(
-                        chapter.location ??
-                            '/series/${widget.kind}/${Uri.encodeComponent(widget.id)}?part=$i',
-                      ),
+                      onTap: () => widget.readMode
+                          ? _openReader(context, chapter, i)
+                          : _openPlay(context, chapter, i),
                     ),
                   );
                 },
@@ -367,6 +424,30 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         ),
       );
     },
+  );
+
+  void _openReader(BuildContext context, QuizChapter chapter, int index) {
+    if (chapter.read != null) {
+      context.push(
+        '/series/${widget.kind}/${Uri.encodeComponent(widget.id)}'
+        '?part=$index&read=1',
+      );
+      return;
+    }
+    if (chapter.readLocation case final route?) {
+      context.push(route);
+      return;
+    }
+    _openPlay(context, chapter, index);
+  }
+
+  void _openPlay(
+    BuildContext context,
+    QuizChapter chapter,
+    int index,
+  ) => context.push(
+    chapter.location ??
+        '/series/${widget.kind}/${Uri.encodeComponent(widget.id)}?part=$index',
   );
 }
 

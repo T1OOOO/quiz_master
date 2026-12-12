@@ -207,6 +207,7 @@ class CatalogPack {
 
   String get displayTitle => switch (id) {
     'gastronomy-animal-products' => 'Сыры, мясо и рыба',
+    'new-year-cinema-intl' => 'Зарубежное новогоднее кино',
     'philias-lifestyle-part-1' ||
     'philias-lifestyle-part-2' => _quizPreparations[id]!.title,
     _ => title,

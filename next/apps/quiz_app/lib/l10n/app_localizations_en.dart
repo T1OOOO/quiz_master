@@ -429,10 +429,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiTheory => 'Theory';
 
   @override
-  String get uiSubtopic => 'Subtopic';
+  String get uiSubtopic => 'Topic';
 
   @override
-  String get uiAllSubtopics => 'All subtopics';
+  String get uiAllSubtopics => 'All topics';
 
   @override
   String get uiFlags => 'Flags';

@@ -658,6 +658,32 @@ void main() {
       },
     );
   }
+
+  test('painter dossiers contain only source-linked complete excerpts', () {
+    final profiles = jsonDecode(
+      File('assets/quizipedia/painter_profiles.json').readAsStringSync(),
+    ) as List;
+    expect(profiles, isNotEmpty);
+    for (final value in profiles) {
+      final profile = Map<String, dynamic>.from(value as Map);
+      expect(profile['artist_en'], isNotEmpty);
+      expect(profile['bio_en'], isNotEmpty);
+
+      expect(profile['source'], startsWith('https://'));
+      if (profile['source_label'] == 'National Gallery of Art') {
+        expect(profile['source'], startsWith('https://www.nga.gov/artists/'));
+        expect(profile['bio_en'], matches(RegExp(r'\d{4}')));
+      } else {
+        expect(profile['source_label'], 'Wikipedia (CC BY-SA 4.0)');
+        expect(profile['bio_en'], endsWith('.'));
+      }
+      final works = profile['works'] as List;
+      expect(works, isNotEmpty);
+      for (final work in works) {
+        expect((work as Map)['source'], startsWith('https://'));
+      }
+    }
+  });
 }
 
 class _CatalogueBundle extends CachingAssetBundle {

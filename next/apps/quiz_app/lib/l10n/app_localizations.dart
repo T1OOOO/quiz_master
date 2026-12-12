@@ -869,13 +869,13 @@ abstract class AppLocalizations {
   /// No description provided for @uiSubtopic.
   ///
   /// In en, this message translates to:
-  /// **'Subtopic'**
+  /// **'Topic'**
   String get uiSubtopic;
 
   /// No description provided for @uiAllSubtopics.
   ///
   /// In en, this message translates to:
-  /// **'All subtopics'**
+  /// **'All topics'**
   String get uiAllSubtopics;
 
   /// No description provided for @uiFlags.

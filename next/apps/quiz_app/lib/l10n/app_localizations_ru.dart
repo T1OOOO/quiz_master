@@ -431,10 +431,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get uiTheory => 'Теория';
 
   @override
-  String get uiSubtopic => 'Подтема';
+  String get uiSubtopic => 'Тема';
 
   @override
-  String get uiAllSubtopics => 'Все подтемы';
+  String get uiAllSubtopics => 'Все темы';
 
   @override
   String get uiFlags => 'Флаги';

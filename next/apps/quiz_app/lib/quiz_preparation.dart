@@ -381,6 +381,180 @@ final _quizPreparationMarkdown = FutureProvider.autoDispose
       (_, id) => rootBundle.loadString('$_quizPreparationDirectory$id.md'),
     );
 
+const _roundMaterialsAsset = 'assets/study/round-materials.json';
+
+class _QuizRoundMaterial {
+  const _QuizRoundMaterial({
+    required this.quizId,
+    required this.round,
+    required this.title,
+    required this.description,
+    required this.explanations,
+  });
+
+  final String quizId, title, description;
+  final int round;
+  final List<String> explanations;
+}
+
+class _QuizRoundMaterials {
+  const _QuizRoundMaterials(this.rounds);
+  final List<_QuizRoundMaterial> rounds;
+
+  factory _QuizRoundMaterials.decode(String source) {
+    final decoded = jsonDecode(source);
+    if (decoded is! Map ||
+        decoded['schema_version'] != 'qm-round-materials/v1' ||
+        decoded['rounds'] is! List) {
+      throw const FormatException('round materials catalog');
+    }
+    final rounds = <_QuizRoundMaterial>[];
+    for (final item in decoded['rounds'] as List) {
+      if (item is! Map) throw const FormatException('round material');
+      final row = Map<String, dynamic>.from(item);
+      final quizId = row['quiz_id'];
+      final round = row['round'];
+      final title = row['title_ru'];
+      final description = row['description_ru'];
+      final materials = row['materials'];
+      if (quizId is! String ||
+          quizId.isEmpty ||
+          round is! int ||
+          title is! String ||
+          materials is! List) {
+        throw const FormatException('round material fields');
+      }
+      final explanations = <String>[];
+      for (final value in materials) {
+        if (value is! Map || value['explanation'] is! String) {
+          throw const FormatException('round explanation');
+        }
+        final explanation = value['explanation'] as String;
+        if (explanation.trim().isEmpty ||
+            explanation.contains('Другие варианты:') ||
+            explanation.contains('Other options:')) {
+          throw const FormatException('unsafe round explanation');
+        }
+        explanations.add(explanation);
+      }
+      if (explanations.isEmpty) throw const FormatException('empty round');
+      rounds.add(
+        _QuizRoundMaterial(
+          quizId: quizId,
+          round: round,
+          title: title,
+          description: description is String ? description : '',
+          explanations: explanations,
+        ),
+      );
+    }
+    return _QuizRoundMaterials(rounds);
+  }
+
+  _QuizRoundMaterial? forRound(String quizId, int round) {
+    for (final material in rounds) {
+      if (material.quizId == quizId && material.round == round) {
+        return material;
+      }
+    }
+    return null;
+  }
+}
+
+final _roundMaterialsLoads = Expando<Future<_QuizRoundMaterials>>();
+Future<_QuizRoundMaterials> loadQuizRoundMaterials(AssetBundle bundle) =>
+    _roundMaterialsLoads[bundle] ??= bundle
+        .loadString(_roundMaterialsAsset)
+        .then(_QuizRoundMaterials.decode);
+
+class QuizRoundMaterialsPage extends StatelessWidget {
+  const QuizRoundMaterialsPage({super.key, required this.material});
+  final _QuizRoundMaterial material;
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final preparation = _quizPreparations[material.quizId];
+    return SourceScaffold(
+      backLocation:
+          '/series/quiz/${Uri.encodeComponent(material.quizId)}?read=1',
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 920),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            children: [
+              _StudyArticleCard(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        ru
+                            ? 'Материалы к части ${material.round + 1}'
+                            : 'Study material for part ${material.round + 1}',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(material.title),
+                      if (material.description.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(material.description),
+                      ],
+                      const SizedBox(height: 12),
+                      Text(
+                        ru
+                            ? 'Разберите вопросы этой части перед игрой.'
+                            : 'Review this part before playing.',
+                      ),
+                      FilledButton.icon(
+                        onPressed: () => context.push(
+                          _quizLocation(
+                            material.quizId,
+                            material.round,
+                            null,
+                            play: true,
+                          ),
+                        ),
+                        icon: const Icon(Icons.play_arrow_rounded),
+                        label: Text(ru ? 'Играть' : 'Play'),
+                      ),
+                      if (preparation != null) ...[
+                        const SizedBox(height: 14),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push(
+                            '/quiz/${Uri.encodeComponent(material.quizId)}/prepare?read=1',
+                          ),
+                          icon: const Icon(Icons.article_outlined),
+                          label: Text(
+                            ru ? 'Открыть полную статью' : 'Open full article',
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              for (final (index, explanation) in material.explanations.indexed)
+                _StudyArticleCard(
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Text(
+                      '${index + 1}. $explanation',
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(height: 1.45),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _QuizPreparationPage extends ConsumerStatefulWidget {
   const _QuizPreparationPage({
     super.key,

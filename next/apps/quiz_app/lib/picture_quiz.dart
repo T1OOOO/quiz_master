@@ -10,6 +10,7 @@ import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'animal_atlas.dart';
@@ -112,6 +113,9 @@ class PictureEntry {
     this.lyricsSource = '',
     this.portraitSource = '',
     this.portraitCredit = '',
+    this.artist = '',
+    this.artistSource = '',
+    this.collection = '',
     this.durationSeconds,
     this.fact = '',
     this.source = '',
@@ -126,6 +130,7 @@ class PictureEntry {
 
   final String name, fact, source, credit, licenseUrl, region, comparisonGroup;
   final String lyricsSource, portraitSource, portraitCredit, factSource;
+  final String artist, artistSource, collection;
   final int? year, durationSeconds;
 
   /// A visual accompaniment for an audio entry. It is deliberately separate
@@ -612,6 +617,11 @@ Future<List<PictureEntry>> _entries(
             value(row, 'date'),
             local(row, 'fact'),
           ].where((part) => part.isNotEmpty).join(' · '),
+          artist: value(row, ru ? 'artist' : 'artist_en'),
+          artistSource: value(row, 'source'),
+          collection: value(row, 'institution').isEmpty
+              ? 'The Metropolitan Museum of Art'
+              : value(row, 'institution'),
           source: value(row, 'source'),
           licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
           credit: [
@@ -875,6 +885,9 @@ class PictureQuizPage extends StatelessWidget {
           '!720,720',
         ),
         fact: "${work['by']} · ${work['title']} · $description",
+        artist: (ru ? work['by'] : work['artist_en']) as String,
+        artistSource: work['url'] as String,
+        collection: 'National Gallery of Art, Washington',
         source: work['url'] as String,
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
         credit: 'National Gallery of Art, Washington · CC0 1.0',
@@ -1259,6 +1272,29 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       const SizedBox(height: 4),
                       Text(entry.fact),
                     ],
+                    if (entry.artist.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        key: Key('artist-dossier-${entry.questionKey}'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => _ArtistDossier(
+                              artist: entry.artist,
+                              artistSource: entry.artistSource,
+                              collection: entry.collection,
+                              fallbackArtwork: entry,
+                              russian: widget.ru,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.account_circle_outlined),
+                        label: Text(
+                          widget.ru
+                              ? 'Об авторе и его работах'
+                              : 'About the artist and their works',
+                        ),
+                      ),
+                    ],
                     if (entry.lyrics case final String lyrics
                         when lyrics.isNotEmpty) ...[
                       const SizedBox(height: 12),
@@ -1325,6 +1361,182 @@ class _PictureTheoryState extends State<_PictureTheory> {
       );
     },
   );
+}
+
+class _ArtistDossier extends StatelessWidget {
+  const _ArtistDossier({
+    required this.artist,
+    required this.artistSource,
+    required this.collection,
+    required this.fallbackArtwork,
+    required this.russian,
+  });
+
+  final String artist, artistSource, collection;
+  final PictureEntry fallbackArtwork;
+  final bool russian;
+
+  Future<Map<String, dynamic>?> _profile() async {
+    final raw = await rootBundle.loadString(
+      'assets/quizipedia/painter_profiles.json',
+    );
+    final rows = jsonDecode(raw) as List;
+    for (final value in rows) {
+      final row = Map<String, dynamic>.from(value as Map);
+      if (row['artist_ru'] == artist || row['artist_en'] == artist) return row;
+    }
+    return null;
+  }
+
+  static Future<void> _open(String value) async {
+    final uri = Uri.tryParse(value);
+    if (uri?.scheme == 'https') {
+      await launchUrl(uri!, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(artist)),
+    body: FutureBuilder<Map<String, dynamic>?>(
+      future: _profile(),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Center(
+            child: Text(
+              russian
+                  ? 'Не удалось открыть сведения об авторе'
+                  : 'Artist details could not be opened',
+            ),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final profile = snapshot.data;
+        final name = profile == null
+            ? artist
+            : (profile[russian ? 'name_ru' : 'name_en'] as String? ?? artist);
+        final bio = profile == null
+            ? ''
+            : (profile[russian ? 'bio_ru' : 'bio_en'] as String? ?? '');
+        final source = profile == null
+            ? artistSource
+            : (profile['source'] as String? ?? artistSource);
+        final sourceLabel =
+            profile?['source_label'] as String? ??
+            (russian ? 'Страница картины' : 'Artwork record');
+        final portrait = profile?['portrait_url'] as String? ?? '';
+        final works = (profile?['works'] as List? ?? const <Object>[])
+            .cast<Map>()
+            .map((value) => Map<String, dynamic>.from(value))
+            .toList();
+        if (works.isEmpty) {
+          works.add({
+            'title_ru': fallbackArtwork.name,
+            'title_en': fallbackArtwork.name,
+            'date': '',
+            'source': fallbackArtwork.source,
+            'asset': fallbackArtwork.asset,
+          });
+        }
+        final theme = Theme.of(context);
+        return ListView(
+          padding: EdgeInsets.symmetric(
+            horizontal: max(16, (MediaQuery.sizeOf(context).width - 760) / 2),
+            vertical: 16,
+          ),
+          children: [
+            if (portrait.isNotEmpty)
+              Semantics(
+                button: source.isNotEmpty,
+                label: russian
+                    ? 'Изображение автора $name'
+                    : 'Artist image: $name',
+                child: InkWell(
+                  onTap: source.isEmpty ? null : () => _open(source),
+                  child: SizedBox(
+                    height: 240,
+                    child: Image.network(
+                      portrait,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => _fallbackArt(),
+                    ),
+                  ),
+                ),
+              )
+            else
+              SizedBox(height: 180, child: _fallbackArt()),
+            const SizedBox(height: 12),
+            Text(name, style: theme.textTheme.headlineSmall),
+            if (bio.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(bio),
+            ] else ...[
+              const SizedBox(height: 8),
+              Text(
+                russian
+                    ? 'Проверенный биографический профиль пока не добавлен. Ниже — работы из учебной подборки.'
+                    : 'A verified biographical profile is not available yet. The learning collection works are listed below.',
+              ),
+            ],
+            if (collection.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                russian ? 'Коллекция: $collection' : 'Collection: $collection',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+            if (source.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => _open(source),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(
+                  sourceLabel.isNotEmpty
+                      ? sourceLabel
+                      : (russian ? 'Источник биографии' : 'Biography source'),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Text(
+              russian ? 'Работы в подборке' : 'Works in this collection',
+              style: theme.textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            for (final work in works)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: _workThumbnail(work),
+                  title: Text(
+                    work[russian ? 'title_ru' : 'title_en'] as String? ?? '',
+                  ),
+                  subtitle: Text(work['date'] as String? ?? ''),
+                  trailing: const Icon(Icons.open_in_new_rounded),
+                  onTap: () => _open(work['source'] as String? ?? ''),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+
+  Widget _fallbackArt() =>
+      _entryVisual(fallbackArtwork, russian) ??
+      const Icon(Icons.palette_outlined, size: 72);
+
+  Widget _workThumbnail(Map<String, dynamic> work) {
+    final asset = work['asset'] as String? ?? '';
+    if (asset.isEmpty) return const Icon(Icons.image_outlined);
+    return Image.asset(
+      asset,
+      width: 64,
+      height: 64,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => const Icon(Icons.image_not_supported_outlined),
+    );
+  }
 }
 
 bool _hasVisual(PictureEntry entry) =>
@@ -2510,6 +2722,13 @@ Future<List<QuizChapter>> pictureChapters(
           ru: ru,
           entries: all,
           promptKeys: rows.map((e) => e.questionKey).toSet(),
+        ),
+        read: (_) => _PictureTopicPage(
+          topic: topic,
+          ru: ru,
+          entries: rows,
+          optionEntries: all,
+          fullRound: true,
         ),
         art: rows
             .map((e) => e.illustration ?? e.asset)

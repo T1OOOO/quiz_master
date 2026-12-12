@@ -61,6 +61,7 @@ part 'journey.dart';
 part 'journey_pages.dart';
 part 'discovery.dart';
 part 'play_home.dart';
+part 'topic_art.dart';
 part 'series_page.dart';
 part 'source_style.dart';
 part 'study_pages.dart';
@@ -273,6 +274,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
             builder: (_, state) => _ChapterPage(
               key: ValueKey(state.uri),
               kind: state.pathParameters['kind']!,
+              readMode: state.uri.queryParameters['read'] == '1',
               id: state.pathParameters['id']!,
               part: int.tryParse(state.uri.queryParameters['part'] ?? ''),
             ),

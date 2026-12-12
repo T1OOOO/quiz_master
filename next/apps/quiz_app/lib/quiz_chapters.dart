@@ -7,13 +7,17 @@ class QuizChapter {
     this.count,
     this.level,
     this.play, {
+    this.read,
     this.location,
+    this.readLocation,
     this.art,
   });
   final String name;
   final int count, level;
   final WidgetBuilder? play;
-  final String? location, art;
+  final WidgetBuilder? read;
+
+  final String? location, readLocation, art;
 }
 
 int chapterCount(int n) => n <= 30

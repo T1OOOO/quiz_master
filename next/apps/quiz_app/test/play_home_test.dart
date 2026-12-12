@@ -95,7 +95,7 @@ void main() {
     await tester.ensureVisible(tile);
     expect(
       find.descendant(of: tile, matching: find.byType(Image)),
-      findsNWidgets(2),
+      findsOneWidget,
     );
     expect(find.text('Хоккей · Спортсмены'), findsNothing);
     await tester.tap(tile);
@@ -273,7 +273,7 @@ void main() {
         find.byType(Semantics),
       )) {
         final label = semantics.properties.label ?? '';
-        final match = RegExp(r'^([^,]+), [\d ]+ подтем[^,]*, ([\d ]+) вопрос')
+        final match = RegExp(r'^([^,]+), [\d ]+ тем[^,]*, ([\d ]+) вопрос')
             .firstMatch(label);
         if (match == null) continue;
         expect(

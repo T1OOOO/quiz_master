@@ -332,6 +332,7 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
       'catalog',
       'chess-practice',
       'logic-practice',
+      'guinea-pigs',
     ].map((name) => rootBundle.loadString('assets/study/$name.json')),
   );
   final catalog = jsonDecode(files.first) as Map<String, dynamic>;
@@ -586,9 +587,11 @@ class StudyArticlePage extends ConsumerWidget {
     super.key,
     required this.moduleId,
     this.startInPractice = false,
+    this.chapterQuestions,
   });
   final String moduleId;
   final bool startInPractice;
+  final List<StudyQuestion>? chapterQuestions;
   @override
   Widget build(BuildContext context, WidgetRef ref) => SourceScaffold(
     backLocation: '/study',
@@ -610,7 +613,7 @@ class StudyArticlePage extends ConsumerWidget {
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
-            final questions = module.questions;
+            final questions = chapterQuestions ?? module.questions;
             final fullRound = questions.length >= 20;
             final l10n = AppLocalizations.of(context)!;
             final count = l10n.questionsCount(
@@ -653,11 +656,11 @@ class StudyArticlePage extends ConsumerWidget {
                                 Text(
                                   _atlasQuizLabel(
                                     context,
-                                    'In this topic: ${questions.length} questions',
-                                    'Всего в подтеме: ${l10n.questionsCount(questions.length)}',
+                                    'Questions in this topic: ${questions.length}',
+                                    'Вопросов в теме: ${l10n.questionsCount(questions.length)}',
                                   ),
                                 ),
-                              if (module.questions.isNotEmpty) ...[
+                              if (questions.isNotEmpty) ...[
                                 const SizedBox(height: 16),
                                 FilledButton.icon(
                                   key: const Key('study-topic-practice'),
@@ -676,7 +679,49 @@ class StudyArticlePage extends ConsumerWidget {
                           ),
                         ),
                       ),
-                      _StudyArticleContent(module: module),
+                      if (chapterQuestions case final chapter?) ...[
+                        _StudyArticleCard(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _atlasQuizLabel(
+                                    context,
+                                    'Material for these questions',
+                                    'Материалы к этим вопросам',
+                                  ),
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                for (final question in chapter)
+                                  _StudyAnswer(
+                                    question: question,
+                                    module: module,
+                                  ),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          StudyArticlePage(moduleId: module.id),
+                                    ),
+                                  ),
+                                  icon: const Icon(Icons.article_outlined),
+                                  label: Text(
+                                    _atlasQuizLabel(
+                                      context,
+                                      'Open full article',
+                                      'Открыть полную статью',
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ] else
+                        _StudyArticleContent(module: module),
                       if (questions.isNotEmpty)
                         _StudyArticleCard(
                           child: Padding(

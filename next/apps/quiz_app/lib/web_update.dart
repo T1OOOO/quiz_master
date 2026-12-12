@@ -21,6 +21,90 @@ class WebUpdateGate extends StatefulWidget {
     super.key,
   });
 
+  static Future<void> showVersion(BuildContext context) async {
+    final state = context.findAncestorStateOfType<_WebUpdateGateState>();
+    if (state == null) return;
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    String t(String r, String en) => ru ? r : en;
+    final id = state.widget.buildId.trim();
+    final shell = platform.androidShell;
+    final version = shell || !kIsWeb
+        ? Future<String?>.value(null)
+        : state._publishedBuildId();
+    await showDialog<void>(
+      context: context,
+      builder: (dialog) => FutureBuilder<String?>(
+        future: version,
+        builder: (_, snapshot) {
+          final latest = snapshot.data;
+          final ready = snapshot.connectionState == ConnectionState.done;
+          final different = latest != null && latest.isNotEmpty && latest != id;
+          return AlertDialog(
+            title: Text(t('Версия и обновления', 'Version and updates')),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(id.isEmpty ? t('Локальная сборка', 'Local build') : id),
+                  const SizedBox(height: 14),
+                  if (!ready)
+                    const LinearProgressIndicator()
+                  else if (shell)
+                    Text(
+                      t(
+                        'Нажмите «Обновления» в верхней панели приложения, затем «Проверить обновления». Когда пакет загрузится, выберите «Применить веб-обновление сейчас».',
+                        'Use Updates in the app header, then Check for updates. Apply the web update once it has downloaded.',
+                      ),
+                    )
+                  else if (!kIsWeb)
+                    Text(
+                      t(
+                        'Для этой версии нужен новый установочный пакет.',
+                        'This version requires a new installer.',
+                      ),
+                    )
+                  else if (different)
+                    Text(
+                      t(
+                        'Доступна версия $latest. При обновлении страница перезагрузится. Сначала закончите текущий раунд.',
+                        'Version $latest is available. Updating reloads the page. Finish your round first.',
+                      ),
+                    )
+                  else if (latest == id && id.isNotEmpty)
+                    Text(t('У вас последняя версия.', 'You are up to date.'))
+                  else
+                    Text(
+                      t(
+                        'Не удалось проверить обновления. Проверьте подключение.',
+                        'Could not check for updates. Check your connection.',
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog),
+                child: Text(
+                  different ? t('Позже', 'Later') : t('Закрыть', 'Close'),
+                ),
+              ),
+              if (different)
+                FilledButton(
+                  onPressed: () {
+                    Navigator.pop(dialog);
+                    state._refresh();
+                  },
+                  child: Text(t('Обновить', 'Update')),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   final Widget child;
   final String buildId;
   final Future<String?> Function()? fetchBuildId;
@@ -43,7 +127,8 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: _check);
-    if ((kIsWeb || widget.fetchBuildId != null) &&
+    if (!platform.androidShell &&
+        (kIsWeb || widget.fetchBuildId != null) &&
         widget.buildId.trim().isNotEmpty) {
       _check();
       _timer = Timer.periodic(_checkInterval, (_) => _check());
@@ -60,14 +145,20 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
   Future<String?> _publishedBuildId() async {
     if (widget.fetchBuildId case final fetch?) return fetch();
     try {
-      final response = await Dio().get<Object?>(
-        Uri.base.resolve('version.json').toString(),
-        queryParameters: {'t': DateTime.now().millisecondsSinceEpoch},
-        options: Options(
-          headers: const {'Cache-Control': 'no-cache'},
-          responseType: ResponseType.json,
-        ),
-      );
+      final response =
+          await Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 8),
+              receiveTimeout: const Duration(seconds: 8),
+            ),
+          ).get<Object?>(
+            Uri.base.resolve('version.json').toString(),
+            queryParameters: {'t': DateTime.now().millisecondsSinceEpoch},
+            options: Options(
+              headers: const {'Cache-Control': 'no-cache'},
+              responseType: ResponseType.json,
+            ),
+          );
       final data = response.data;
       if (data is Map) return data['build_id']?.toString().trim();
     } on DioException {
@@ -77,7 +168,8 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
   }
 
   Future<void> _check() async {
-    if (_checking ||
+    if (platform.androidShell ||
+        _checking ||
         !mounted ||
         widget.buildId.trim().isEmpty ||
         (!kIsWeb && widget.fetchBuildId == null))

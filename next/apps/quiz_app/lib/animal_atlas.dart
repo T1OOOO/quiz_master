@@ -231,6 +231,12 @@ class _AnimalsPageState extends State<AnimalsPage> {
           final groupNames = groups.keys.toList()..sort();
           final group = groups[_group];
           final query = _search.text.trim().toLowerCase();
+          final showGroups =
+              widget.breeds == null &&
+              group == null &&
+              query.isEmpty &&
+              animals.length > 30 &&
+              groupNames.length > 1;
           final visible = <String, List<AnimalRecord>>{};
           for (final animal in group ?? animals) {
             if (query.isEmpty ||
@@ -271,37 +277,41 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   if (widget.breeds == null) ...[
-                                    DropdownButtonFormField<String>(
-                                      key: const Key('animal-topic'),
-                                      initialValue: _group ?? '',
-                                      isExpanded: true,
-                                      decoration: const InputDecoration(
-                                        labelText: 'Тема',
-                                        prefixIcon: Icon(
-                                          Icons.category_outlined,
-                                        ),
-                                      ),
-                                      items: [
-                                        DropdownMenuItem(
-                                          key: const Key('animal-group-all'),
-                                          value: '',
-                                          child: Text(
-                                            'Все (${animals.length})',
+                                    KeyedSubtree(
+                                      key: ValueKey(_group),
+                                      child: DropdownButtonFormField<String>(
+                                        key: const Key('animal-topic'),
+                                        initialValue: _group ?? '',
+                                        isExpanded: true,
+                                        decoration: const InputDecoration(
+                                          labelText: 'Тема',
+                                          prefixIcon: Icon(
+                                            Icons.category_outlined,
                                           ),
                                         ),
-                                        for (final name in groupNames)
+                                        items: [
                                           DropdownMenuItem(
-                                            key: Key('animal-group-$name'),
-                                            value: name,
+                                            key: const Key('animal-group-all'),
+                                            value: '',
                                             child: Text(
-                                              '$name (${groups[name]!.length})',
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
+                                              'Все (${animals.length})',
                                             ),
                                           ),
-                                      ],
-                                      onChanged: (name) => setState(
-                                        () => _group = name == '' ? null : name,
+                                          for (final name in groupNames)
+                                            DropdownMenuItem(
+                                              key: Key('animal-group-$name'),
+                                              value: name,
+                                              child: Text(
+                                                '$name (${groups[name]!.length})',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                        ],
+                                        onChanged: (name) => setState(
+                                          () =>
+                                              _group = name == '' ? null : name,
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(height: 12),
@@ -353,12 +363,54 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-                                  Text(
-                                    'Найдено: $visibleCount',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall,
-                                  ),
+                                  if (showGroups)
+                                    Wrap(
+                                      spacing: 10,
+                                      runSpacing: 10,
+                                      children: [
+                                        for (final name in groupNames)
+                                          SizedBox(
+                                            width:
+                                                (width - 10 * (columns - 1)) /
+                                                columns,
+                                            child: Card(
+                                              margin: EdgeInsets.zero,
+                                              clipBehavior: Clip.antiAlias,
+                                              child: ListTile(
+                                                key: ValueKey(
+                                                  'animal-family-$name',
+                                                ),
+                                                leading: AtlasMedia(
+                                                  scope: 'animals',
+                                                  entityId:
+                                                      groups[name]!.first.id,
+                                                  compact: true,
+                                                  thumbnailSize: 52,
+                                                ),
+                                                title: Text(name),
+                                                subtitle: Text(
+                                                  'В подборке: ' +
+                                                      groups[name]!.length
+                                                          .toString(),
+                                                ),
+                                                trailing: const Icon(
+                                                  Icons.chevron_right_rounded,
+                                                ),
+                                                onTap: () => setState(
+                                                  () => _group = name,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  if (!showGroups)
+                                    Text(
+                                      'Найдено: $visibleCount',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall,
+                                    ),
                                   const SizedBox(height: 8),
                                   if (visible.isEmpty)
                                     const Padding(
@@ -373,50 +425,51 @@ class _AnimalsPageState extends State<AnimalsPage> {
                               ),
                             ),
                           ),
-                          for (final section in visible.entries) ...[
-                            if (widget.breeds == null && group == null)
-                              SliverToBoxAdapter(
-                                child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    4,
-                                    12,
-                                    4,
-                                    4,
-                                  ),
-                                  child: Semantics(
-                                    key: Key('animal-heading-${section.key}'),
-                                    header: true,
-                                    child: Text(
-                                      section.key,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
+                          if (!showGroups)
+                            for (final section in visible.entries) ...[
+                              if (widget.breeds == null && group == null)
+                                SliverToBoxAdapter(
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      4,
+                                      12,
+                                      4,
+                                      4,
+                                    ),
+                                    child: Semantics(
+                                      key: Key('animal-heading-${section.key}'),
+                                      header: true,
+                                      child: Text(
+                                        section.key,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            if (columns > 1)
-                              SliverGrid.builder(
-                                itemCount: section.value.length,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: columns,
-                                      crossAxisSpacing: 12,
-                                      mainAxisSpacing: 12,
-                                      mainAxisExtent: cardHeight,
-                                    ),
-                                itemBuilder: (_, index) => _animalCard(
-                                  section.value[index],
-                                  wide: true,
+                              if (columns > 1)
+                                SliverGrid.builder(
+                                  itemCount: section.value.length,
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: columns,
+                                        crossAxisSpacing: 12,
+                                        mainAxisSpacing: 12,
+                                        mainAxisExtent: cardHeight,
+                                      ),
+                                  itemBuilder: (_, index) => _animalCard(
+                                    section.value[index],
+                                    wide: true,
+                                  ),
+                                )
+                              else
+                                SliverList.builder(
+                                  itemCount: section.value.length,
+                                  itemBuilder: (_, index) =>
+                                      _animalCard(section.value[index]),
                                 ),
-                              )
-                            else
-                              SliverList.builder(
-                                itemCount: section.value.length,
-                                itemBuilder: (_, index) =>
-                                    _animalCard(section.value[index]),
-                              ),
-                          ],
+                            ],
                           const SliverToBoxAdapter(child: SizedBox(height: 24)),
                         ],
                       );

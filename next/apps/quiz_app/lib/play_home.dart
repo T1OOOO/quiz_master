@@ -69,8 +69,10 @@ const _gameCovers = {
   '/play/ariaWorks': 'opera-magic-flute-schinkel.webp',
 };
 const _pictureSections = {
-  'Домашние животные': ['cats', 'dogs'],
-  'Дикая природа': ['birds', 'animals', 'rareAnimals'],
+  'Кошки': ['cats'],
+  'Собаки': ['dogs'],
+  'Птицы': ['birds'],
+  'Дикие животные': ['animals', 'rareAnimals', 'fact-animals'],
   'Растения': ['plants', 'rarePlants'],
   'Блюда и продукты': [
     'worldDishes',
@@ -427,6 +429,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         else if (item.path.startsWith('/quiz/'))
           item.path.replaceFirst('/prepare?read=1', '?play=1'): item.path,
     };
+    final studySeries = <String, String>{};
+    for (final game in games) {
+      final reading = readingByGame[game.path];
+      final path = _seriesLink(game);
+      if (reading == null || path == null) continue;
+      if (path.startsWith('/series/play/') &&
+          _specialGames.any((e) => e.$1 == path.split('/').last))
+        continue;
+      studySeries[reading] = '$path?read=1';
+    }
     final references = <_GameLink>[
       for (final item in _libraryTopics(context))
         if (_libraryTopicPath(item.id).startsWith('/library/topic/'))
@@ -494,8 +506,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
     for (final m in modules.value ?? const <StudyModule>[]) {
       final path = '/study/${Uri.encodeComponent(m.id)}';
-      sectionByPath[path] = sectionByPath['$path/practice'] =
-          sports?.sections[m.id] ?? m.category;
+      sectionByPath[path] = sectionByPath['$path/practice'] = switch (m.id) {
+        'guinea-pigs' => 'Морские свинки',
+        'nature' || 'nature-evolution' => 'Эволюция и природа',
+        _ => sports?.sections[m.id] ?? m.category,
+      };
       final photo =
           sports?.photos[m.id] ??
           (overview ? null : _articleCover.firstMatch(m.articleMarkdown))
@@ -505,10 +520,20 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
       final id = playableQuizId(p.id);
-      final section = p.category.split('/').last;
+      final section = id.startsWith('cats-')
+          ? 'Кошки'
+          : id.startsWith('dogs-')
+          ? 'Собаки'
+          : id.startsWith('nature-raccoons-')
+          ? 'Еноты'
+          : p.category.split('/').last;
       sectionByPath[_quizLocation(id, null, null, play: true)] = section;
       sectionByPath['/quiz/${Uri.encodeComponent(id)}/prepare?read=1'] =
           section;
+    }
+    for (final g in [...games, ...theoryResults]) {
+      if (g.topic == 'Природа')
+        sectionByPath.putIfAbsent(g.path, () => 'Дикие животные');
     }
     final sections =
         (theory
@@ -522,16 +547,26 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final selectedSection = sections.contains(widget.section)
         ? widget.section
         : null;
-    void setSection(String? value) => context.push(
-      Uri(
-        path: '/quizipedia',
-        queryParameters: {
-          if (current != null) 'topic': current,
-          if (theory) 'mode': 'theory',
-          if (value != null) 'section': value,
-        },
-      ).toString(),
-    );
+    final natureDirectory =
+        current == 'Природа' &&
+        selectedSection == null &&
+        _query.trim().isEmpty &&
+        sections.isNotEmpty;
+    String sectionName(String key) =>
+        ru ? key : _natureEnglish[key] ?? sports?.english[key] ?? key;
+    void setSection(String? value) {
+      context.push(
+        Uri(
+          path: '/quizipedia',
+          queryParameters: {
+            if (current != null) 'topic': current,
+            if (theory) 'mode': 'theory',
+            if (value != null) 'section': value,
+          },
+        ).toString(),
+      );
+    }
+
     final words = normalize(_query).trim().split(RegExp(r'\s+'));
     final results = overview
         ? const <_GameLink>[]
@@ -710,7 +745,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               DropdownMenuItem(
                 value: section,
                 child: Text(
-                  ru ? section : sports?.english[section] ?? section,
+                  sectionName(section),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -803,7 +838,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     searchBox,
-                    if (current != null && sections.length > 1)
+                    if (current != null &&
+                        sections.length > 1 &&
+                        !natureDirectory)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: current == 'Спорт'
@@ -869,10 +906,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     DropdownMenuItem(
                                       value: section,
                                       child: Text(
-                                        ru
-                                            ? section
-                                            : sports?.english[section] ??
-                                                  section,
+                                        sectionName(section),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -955,13 +989,24 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             tooltip: strings.uiMore,
                             icon: const Icon(Icons.more_horiz_rounded),
                             onSelected: (path) {
-                              if (path == 'appearance') {
+                              if (path == 'updates') {
+                                WebUpdateGate.showVersion(context);
+                              } else if (path == 'appearance') {
                                 showAppearanceSheet(context);
                               } else {
                                 open(path);
                               }
                             },
                             itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: 'updates',
+                                child: Text(
+                                  t(
+                                    'Версия и обновления',
+                                    'Version and updates',
+                                  ),
+                                ),
+                              ),
                               PopupMenuItem(
                                 value: 'appearance',
                                 child: Text(strings.uiLanguageAndTheme),
@@ -1017,9 +1062,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     compact: short,
                                     title: label(topic),
                                     topic: topic,
-                                    quizCount:
-                                        (groups[topic]?.length ?? 0) +
-                                        (readOnly[topic] ?? 0),
+                                    quizCount: topic == 'Природа'
+                                        ? (groups[topic] ?? const <_GameLink>[])
+                                              .map((g) => sectionByPath[g.path])
+                                              .whereType<String>()
+                                              .toSet()
+                                              .length
+                                        : (groups[topic]?.length ?? 0) +
+                                              (readOnly[topic] ?? 0),
                                     questionCount:
                                         (groups[topic] ?? const <_GameLink>[])
                                             .fold(
@@ -1044,6 +1094,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       const SizedBox(height: 18),
                     ],
+                    if (natureDirectory)
+                      _NatureDirectory(
+                        sections: sections,
+                        label: sectionName,
+                        onSelect: setSection,
+                      ),
                     if (packs.isLoading || modules.isLoading)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -1075,7 +1131,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 ),
               ),
             ),
-            if (!overview)
+            if (!overview && !natureDirectory)
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: margin),
                 sliver: SliverList.builder(
@@ -1087,7 +1143,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ? uri.pathSegments[1]
                         : '';
                     final series = theory ? null : _seriesLink(game);
-                    final reading = readingByGame[game.path];
+                    final fullReading = readingByGame[game.path];
+                    final reading = studySeries[fullReading] ?? fullReading;
                     final isQuiz =
                         !theory &&
                         game.questionCount > 0 &&
@@ -1095,7 +1152,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             uri.path.endsWith('/practice') ||
                             uri.path.startsWith('/quiz/'));
                     final level = packLevels[id] ?? topicLevel(id);
-                    final coverFile = _gameCovers[game.path.split('?').first];
+                    final coverFile =
+                        _gameCovers[game.path.split('?').first] ??
+                        _subjectPhotos[id];
                     final compactPair =
                         isQuiz && reading != null && width < 510 * scale;
                     final tile = ListTile(
@@ -1108,7 +1167,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       leading: _TopicThumb(
                         topic: game.topic,
                         id: id,
-                        practice: isQuiz,
+
                         image:
                             groupPhotos[game.path.replaceFirst(
                               '&read=1',
@@ -1174,7 +1233,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   : Icons.play_circle_fill_rounded,
                               color: colors.primary,
                             ),
-                      onTap: () => open(series ?? game.path),
+                      onTap: () =>
+                          open(studySeries[game.path] ?? series ?? game.path),
                     );
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
@@ -1351,9 +1411,9 @@ class _TopicCover extends StatelessWidget {
 
     final topics = quantity(
       quizCount,
-      ['подтема', 'подтемы', 'подтем'],
-      'subtopic',
-      'subtopics',
+      ['тема', 'темы', 'тем'],
+      'topic',
+      'topics',
     );
     final questions = quantity(
       questionCount,
@@ -1507,18 +1567,11 @@ class _QuickQuiz extends StatelessWidget {
 }
 
 class _TopicThumb extends StatelessWidget {
-  const _TopicThumb({
-    required this.topic,
-    required this.id,
-    required this.practice,
-    this.image,
-  });
+  const _TopicThumb({required this.topic, required this.id, this.image});
   final String topic, id;
-  final bool practice;
   final String? image;
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final badge = switch (id) {
       'flags' => Icons.flag_rounded,
       'films' => Icons.movie_creation_rounded,
@@ -1542,54 +1595,49 @@ class _TopicThumb extends StatelessWidget {
       _ when id.startsWith('fact-') => Icons.lightbulb_rounded,
       _ => Icons.quiz_rounded,
     };
-    final fallback = catThemeArtAsset(topic);
+    final icon = _subjectIcons[id] ?? badge;
+    final seed = id.codeUnits.fold(0, (v, c) => (v * 31 + c) % 360);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    Widget symbol() => DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            for (final hue in [seed, (seed + 34) % 360])
+              HSLColor.fromAHSL(
+                1,
+                hue.toDouble(),
+                .54,
+                dark ? .26 : .88,
+              ).toColor(),
+          ],
+        ),
+      ),
+      child: Center(
+        child: Icon(
+          icon,
+          size: 31,
+          color: dark ? Colors.white : const Color(0xff302827),
+        ),
+      ),
+    );
     return SizedBox.square(
       dimension: 56,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(13),
-            child: Image.asset(
-              practice ? fallback : image ?? fallback,
-              cacheWidth: 168,
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-              alignment: topic == 'Спорт'
-                  ? Alignment.topCenter
-                  : Alignment.center,
-              errorBuilder: (_, _, _) => Icon(badge),
-            ),
-          ),
-          if (practice)
-            Align(
-              alignment: Alignment.bottomRight,
-              child: Container(
-                width: 26,
-                height: 26,
-                decoration: BoxDecoration(
-                  color: colors.primaryContainer,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: colors.surfaceContainerLow,
-                    width: 1.5,
-                  ),
-                ),
-                child: image == null
-                    ? Icon(badge, size: 16, color: colors.onPrimaryContainer)
-                    : ClipOval(
-                        child: Image.asset(
-                          image!,
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          cacheWidth: 78,
-                          excludeFromSemantics: true,
-                          errorBuilder: (_, _, _) => Icon(badge, size: 16),
-                        ),
-                      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(13),
+        child: image == null
+            ? symbol()
+            : Image.asset(
+                image!,
+                cacheWidth: 168,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                alignment: topic == 'Спорт'
+                    ? Alignment.topCenter
+                    : Alignment.center,
+                errorBuilder: (_, _, _) => symbol(),
               ),
-            ),
-        ],
       ),
     );
   }
