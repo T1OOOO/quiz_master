@@ -222,9 +222,7 @@ void main() {
       expect(find.byKey(const Key('study-contents')), findsOneWidget);
       await tester.tap(find.byKey(const Key('nav-back')));
       await tester.pumpAndSettle();
-      expect(find.byType(StudyLibraryPage), findsOneWidget);
-      await tester.tap(find.byKey(const Key('nav-home')));
-      await tester.pumpAndSettle();
+      expect(find.byType(StudyLibraryPage), findsNothing);
       expect(find.byKey(const PageStorageKey('play-home-all')), findsOneWidget);
     },
   );

@@ -42,14 +42,6 @@ class SourceScaffold extends ConsumerWidget {
                       },
                     ),
                     ListTile(
-                      leading: const Icon(Icons.menu_book_outlined),
-                      title: Text(l10n.studyLibrary),
-                      onTap: () {
-                        Navigator.pop(context);
-                        context.go('/study');
-                      },
-                    ),
-                    ListTile(
                       leading: const Icon(Icons.public),
                       title: Text(
                         Localizations.localeOf(context).languageCode == 'ru'

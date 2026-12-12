@@ -423,6 +423,14 @@ String _studyCover(StudyModule module) {
       };
 }
 
+String _referenceKind(String category, bool ru) => switch (category) {
+  'Известные спортсмены' ||
+  'Политические деятели прошлого' ||
+  'Космонавты и астронавты' => ru ? 'Биография' : 'Biography',
+  'Команды и клубы' => ru ? 'Профиль команды' : 'Team profile',
+  _ => ru ? 'Статья' : 'Article',
+};
+
 class StudyLibraryPage extends ConsumerStatefulWidget {
   const StudyLibraryPage({super.key, this.category});
   final String? category;
@@ -441,7 +449,14 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     final category = widget.category;
     return SourceScaffold(
       title: category ?? l10n.studyLibrary,
-      backLocation: category == null ? '/library' : '/study',
+      backLocation: category == null
+          ? '/quizipedia'
+          : Uri(
+              path: '/quizipedia',
+              queryParameters: {
+                'topic': _studyLibraryFolder(category).split('/').first,
+              },
+            ).toString(),
       body: ref
           .watch(studyModulesProvider)
           .when(
@@ -556,9 +571,11 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               return SourceFolderCard(
                                 title: name ?? module.title,
                                 summary: name == null
-                                    ? l10n.questionsCount(
-                                        module.questions.length,
-                                      )
+                                    ? module.questions.length < 20
+                                          ? _referenceKind(module.category, ru)
+                                          : l10n.questionsCount(
+                                              module.questions.length,
+                                            )
                                     : _folderSummary(context, (
                                         groups[name]!.length,
                                         groups[name]!.fold(

@@ -383,7 +383,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get uiStudy => 'Учебник';
 
   @override
-  String get uiHistory => 'Журнал';
+  String get uiHistory => 'Результаты';
 
   @override
   String get uiAthletes => 'Спортсмены';
@@ -479,7 +479,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get uiNoMatches => 'Ничего не найдено';
 
   @override
-  String get uiFindAChapter => 'Найти часть по названию';
+  String get uiFindAChapter => 'Найти тему';
 
   @override
   String get uiFullQuiz => 'Весь квиз';

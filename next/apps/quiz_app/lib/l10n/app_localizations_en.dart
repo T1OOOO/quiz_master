@@ -380,7 +380,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiStudy => 'Study';
 
   @override
-  String get uiHistory => 'History';
+  String get uiHistory => 'Results';
 
   @override
   String get uiAthletes => 'Athletes';
@@ -477,7 +477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiNoMatches => 'No matches';
 
   @override
-  String get uiFindAChapter => 'Find a chapter';
+  String get uiFindAChapter => 'Find a topic';
 
   @override
   String get uiFullQuiz => 'Full quiz';

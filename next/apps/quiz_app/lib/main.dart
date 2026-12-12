@@ -328,6 +328,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(path: '/science', builder: (_, _) => const SciencePage()),
           GoRoute(
             path: '/study',
+            redirect: (_, state) =>
+                state.uri.queryParameters.containsKey('category')
+                ? null
+                : '/quizipedia',
             builder: (_, state) => StudyLibraryPage(
               key: ValueKey(state.uri),
               category: state.uri.queryParameters['category'],
@@ -446,28 +450,17 @@ class _MainNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
-    if (!{'/quizipedia', '/study', '/history'}.contains(path)) {
+    if (!{'/quizipedia', '/history'}.contains(path)) {
       return Scaffold(body: body);
     }
 
-    final selected = switch (path) {
-      '/study' => 1,
-      '/history' => 2,
-      _ when path.startsWith('/study/') => 1,
-      _ => 0,
-    };
+    final selected = path == '/history' ? 1 : 0;
     final sections = [
       (
         '/quizipedia',
         Icons.dashboard_outlined,
         Icons.dashboard_rounded,
         strings.uiTopics,
-      ),
-      (
-        '/study',
-        Icons.auto_stories_outlined,
-        Icons.auto_stories,
-        strings.uiStudy,
       ),
       (
         '/history',

@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiHistory.
   ///
   /// In en, this message translates to:
-  /// **'History'**
+  /// **'Results'**
   String get uiHistory;
 
   /// No description provided for @uiAthletes.
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiFindAChapter.
   ///
   /// In en, this message translates to:
-  /// **'Find a chapter'**
+  /// **'Find a topic'**
   String get uiFindAChapter;
 
   /// No description provided for @uiFullQuiz.

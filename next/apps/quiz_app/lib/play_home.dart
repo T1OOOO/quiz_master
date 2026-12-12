@@ -304,7 +304,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             questionCount: pack.questions,
           ),
       for (final module in modules.value ?? const <StudyModule>[])
-        if (module.questions.isNotEmpty)
+        if (module.questions.length >= 20)
           (
             title: module.title,
             topic: _studyLibraryFolder(module.category).split('/').first,
@@ -321,11 +321,47 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     for (final game in games) {
       groups.putIfAbsent(game.topic, () => []).add(game);
     }
+    // Short self-checks belong to the article, not to the quiz catalogue.
     final readOnly = <String, int>{};
+    final referencesByCategory = <String, List<StudyModule>>{};
+    final articleLabels = <String, String>{};
+    final referenceCategories = <String, String>{};
     for (final module in modules.value ?? const <StudyModule>[]) {
-      if (module.questions.isNotEmpty) continue;
-      final topic = _studyLibraryFolder(module.category).split('/').first;
+      if (module.questions.length >= 20) continue;
+      (referencesByCategory[module.category] ??= []).add(module);
+      articleLabels['/study/${Uri.encodeComponent(module.id)}'] =
+          _referenceKind(module.category, ru);
+    }
+    final directories = <_GameLink>[];
+    for (final entry in referencesByCategory.entries) {
+      final category = entry.key;
+      final entries = entry.value;
+      final topic = _studyLibraryFolder(category).split('/').first;
       readOnly.update(topic, (n) => n + 1, ifAbsent: () => 1);
+      if (entries.length == 1) continue;
+      final path = Uri(
+        path: '/study',
+        queryParameters: {'category': category},
+      ).toString();
+      referenceCategories[path] = category;
+      articleLabels[path] = t(
+        'Статей: ${entries.length}',
+        'Articles: ${entries.length}',
+      );
+      directories.add((
+        title: switch (category) {
+          'Известные спортсмены' => t(
+            'Биографии спортсменов',
+            'Athlete biographies',
+          ),
+          'Команды и клубы' => t('Справочник команд', 'Team directory'),
+          _ => t('Справочник «$category»', '$category · Reference'),
+        },
+        topic: topic,
+        path: path,
+        keywords: category,
+        questionCount: 0,
+      ));
     }
     final categories = {...groups.keys, ...readOnly.keys}.toList()
       ..sort((a, b) {
@@ -390,12 +426,17 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 : '${game.path}?read=1',
             questionCount: game.questionCount,
           ),
+      if (_query.trim().isEmpty)
+        ...directories.where((g) => g.topic == current),
       ...(modules.value ?? const <StudyModule>[])
           .where(
             (module) =>
-                current == null ||
-                _studyLibraryFolder(module.category).split('/').first ==
-                    current,
+                (current == null ||
+                    _studyLibraryFolder(module.category).split('/').first ==
+                        current) &&
+                (module.questions.length >= 20 ||
+                    _query.trim().isNotEmpty ||
+                    referencesByCategory[module.category]!.length == 1),
           )
           .map(
             (module) => (
@@ -405,7 +446,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   _studyLibraryFolder(module.category).split('/').first,
               path: '/study/${Uri.encodeComponent(module.id)}',
               keywords: '${module.category} ${module.description}',
-              questionCount: module.questions.length,
+              questionCount: module.questions.length < 20
+                  ? 0
+                  : module.questions.length,
             ),
           ),
       ...(packs.value ?? const <CatalogPack>[])
@@ -524,6 +567,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               ?.group(1);
       if (photo != null)
         articleArt[path] = articleArt['$path/practice'] = photo;
+    }
+    for (final entry in referenceCategories.entries) {
+      final module = referencesByCategory[entry.value]!.first;
+      sectionByPath[entry.key] = entry.value;
+      final cover = articleArt['/study/${Uri.encodeComponent(module.id)}'];
+      if (cover != null) articleArt[entry.key] = cover;
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
       final id = playableQuizId(p.id);
@@ -1161,6 +1210,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 'Topics: ${rows.length}',
                               ),
                             if (n > 0) strings.uiQuestionsCount(n),
+                            if (rows.length == 1 &&
+                                articleLabels.containsKey(rows.first.path))
+                              articleLabels[rows.first.path]!,
                           ].join(' · ');
                         },
                         onSelect: (s) {
@@ -1206,7 +1258,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             if (!overview && !natureDirectory)
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: margin),
-                sliver: SliverList.builder(
+                sliver: SliverGrid.builder(
+                  gridDelegate: _topicGrid(context, width),
                   itemCount: results.length,
                   itemBuilder: (context, i) {
                     final game = results[i];
@@ -1214,7 +1267,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     final id = uri.pathSegments.length > 1
                         ? uri.pathSegments[1]
                         : '';
-                    final series = theory ? null : _seriesLink(game);
                     final isQuiz =
                         !theory &&
                         game.questionCount > 0 &&
@@ -1225,14 +1277,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     final coverFile =
                         _gameCovers[game.path.split('?').first] ??
                         _subjectPhotos[id];
-                    final tile = ListTile(
+                    return _TopicTile(
                       key: ValueKey(game.path),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 5,
-                      ),
-
-                      leading: _TopicThumb(
+                      title: game.title,
+                      art: _TopicThumb(
                         topic: game.topic,
                         id: id,
 
@@ -1246,34 +1294,20 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 ? null
                                 : 'assets/quizipedia/$coverFile'),
                       ),
-                      title: Text(
-                        game.title,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      subtitle: isQuiz
+
+                      details: isQuiz && game.questionCount > 1
                           ? _QuizMeta(
                               count: game.questionCount,
                               level: level,
                               ru: ru,
-                              series: series == null
-                                  ? 0
-                                  : uri.path.startsWith('/quiz/')
-                                  ? questionRoundCount(game.questionCount)
-                                  : chapterCount(game.questionCount),
                             )
-                          : Text(label(game.topic)),
-                      trailing: Icon(
-                        Icons.chevron_right_rounded,
-                        color: colors.primary,
-                      ),
+                          : Text(
+                              articleLabels[game.path] ?? label(game.topic),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall,
+                            ),
                       onTap: () => enterTopic(game),
-                    );
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      clipBehavior: Clip.antiAlias,
-                      child: tile,
                     );
                   },
                 ),
@@ -1282,6 +1316,78 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ],
         );
       },
+    );
+  }
+}
+
+SliverGridDelegate _topicGrid(
+  BuildContext context,
+  double width, {
+  bool practice = false,
+}) {
+  final scale = max(1.0, MediaQuery.textScalerOf(context).scale(16) / 16);
+  final columns = ((width + 12) / (260 * scale)).floor().clamp(1, 4);
+  final narrow = (width - (columns - 1) * 12) / columns < 248 * scale;
+  return SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: columns,
+    crossAxisSpacing: 12,
+    mainAxisSpacing: 12,
+    mainAxisExtent: 32 + scale * (narrow ? 144 : 108) + (practice ? 50 : 0),
+  );
+}
+
+class _TopicTile extends StatelessWidget {
+  const _TopicTile({
+    super.key,
+    required this.title,
+    required this.art,
+    required this.details,
+    required this.onTap,
+    this.actions,
+  });
+  final String title;
+  final Widget art, details;
+  final VoidCallback onTap;
+  final Widget? actions;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    art,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              details,
+              if (actions != null) actions!,
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -108,6 +108,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         original: _quizLocation(id, null, null, play: true),
         parts: rounds.map((round) {
           final material = materials.forRound(id, round.index);
+          final flag = _geographyExamples[id]?.elementAtOrNull(round.index)?.$3;
           return QuizChapter(
             _packChapterName(
               id,
@@ -123,6 +124,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
             round.questionCount,
             round.level,
             null,
+            art: flag == null ? null : 'assets/quizipedia/flag-$flag.png',
             location: _quizLocation(id, round.index, null, play: true),
             read: material == null
                 ? null
@@ -331,7 +333,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                 children: [
                   for (final m in reading) ...[
                     Text(
-                      '${ru ? "Раунд" : "Round"} ${m.round + 1} · ${m.title}',
+                      plan.parts[m.round].name,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     for (final text in m.explanations)
@@ -363,134 +365,147 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 820),
-              child: ListView.builder(
-                padding: const EdgeInsets.fromLTRB(14, 8, 14, 98),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                itemCount: matches.length + 1,
-                itemBuilder: (context, index) {
-                  if (index == 0)
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (fullArticle != null || reading.isNotEmpty)
-                          FilledButton.tonalIcon(
-                            key: const Key('topic-full-theory'),
-                            icon: const Icon(Icons.auto_stories_outlined),
-                            label: Text(
-                              ru
-                                  ? 'Теория по всей теме'
-                                  : 'Read the full topic',
-                            ),
-                            onPressed: () {
-                              if (fullArticle != null) {
-                                context.push(fullArticle!);
-                              } else {
-                                setState(() => showReading = true);
-                              }
-                            },
-                          ),
-                        Row(
+              constraints: const BoxConstraints(maxWidth: 1032),
+              child: LayoutBuilder(
+                builder: (context, box) => CustomScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Expanded(
-                              child: Text(
-                                ru ? 'Вопросы по раундам' : 'Question rounds',
-                                style: Theme.of(context).textTheme.titleLarge,
+                            if (fullArticle != null || reading.isNotEmpty)
+                              FilledButton.tonalIcon(
+                                key: const Key('topic-full-theory'),
+                                icon: const Icon(Icons.auto_stories_outlined),
+                                label: Text(
+                                  ru
+                                      ? 'Теория по всей теме'
+                                      : 'Read the full topic',
+                                ),
+                                onPressed: () {
+                                  if (fullArticle != null) {
+                                    context.push(fullArticle!);
+                                  } else {
+                                    setState(() => showReading = true);
+                                  }
+                                },
                               ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    ru ? 'Выберите тему' : 'Choose a topic',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge,
+                                  ),
+                                ),
+                                TextButton.icon(
+                                  onPressed: () => context.push(plan.original),
+                                  icon: const Icon(Icons.shuffle_rounded),
+                                  label: Text(
+                                    widget.kind == 'quiz'
+                                        ? strings.uiFullQuiz
+                                        : strings.uiShuffle,
+                                  ),
+                                ),
+                              ],
                             ),
-                            TextButton.icon(
-                              onPressed: () => context.push(plan.original),
-                              icon: const Icon(Icons.shuffle_rounded),
-                              label: Text(
-                                widget.kind == 'quiz'
-                                    ? strings.uiFullQuiz
-                                    : strings.uiShuffle,
+                            if (plan.parts.length > 8) ...[
+                              const SizedBox(height: 8),
+                              TextField(
+                                onChanged: (v) => setState(() => query = v),
+                                decoration: InputDecoration(
+                                  hintText: strings.uiFindAChapter,
+                                  prefixIcon: const Icon(Icons.search),
+                                ),
                               ),
-                            ),
+                            ],
+                            if (levels.length > 1)
+                              Wrap(
+                                spacing: 6,
+                                children: [
+                                  for (final value in levels)
+                                    FilterChip(
+                                      label: Text(_levelLabel(strings, value)),
+                                      selected: level == value,
+                                      onSelected: (v) => setState(
+                                        () => level = v ? value : null,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            if (matches.isEmpty) Text(strings.uiNoMatches),
+                            const SizedBox(height: 8),
                           ],
                         ),
-                        if (plan.parts.length > 8) ...[
-                          const SizedBox(height: 8),
-                          TextField(
-                            onChanged: (v) => setState(() => query = v),
-                            decoration: InputDecoration(
-                              hintText: strings.uiFindAChapter,
-                              prefixIcon: const Icon(Icons.search),
-                            ),
-                          ),
-                        ],
-                        if (levels.length > 1)
-                          Wrap(
-                            spacing: 6,
-                            children: [
-                              for (final value in levels)
-                                FilterChip(
-                                  label: Text(_levelLabel(strings, value)),
-                                  selected: level == value,
-                                  onSelected: (v) =>
-                                      setState(() => level = v ? value : null),
-                                ),
-                            ],
-                          ),
-                        if (matches.isEmpty) Text(strings.uiNoMatches),
-                        const SizedBox(height: 8),
-                      ],
-                    );
-                  final (i, chapter) = matches[index - 1];
-                  return Card(
-                    clipBehavior: Clip.antiAlias,
-                    margin: const EdgeInsets.only(bottom: 9),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 7,
                       ),
-                      leading: _ChapterArt(
-                        topic: plan.topic,
-                        number: i + 1,
-                        preview: chapter.art,
-                      ),
-                      title: Text(
-                        chapter.name,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      subtitle: _QuizMeta(
-                        count: chapter.count,
-                        level: chapter.level,
-                        ru: ru,
-                      ),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (!widget.readMode &&
-                              (chapter.readLocation != null ||
-                                  chapter.read != null))
-                            IconButton.filledTonal(
-                              key: Key('chapter-read-$i'),
-                              tooltip: ru
-                                  ? 'Материалы к раунду ${i + 1}'
-                                  : 'Study round ${i + 1}',
-                              onPressed: () => _openReader(context, chapter, i),
-                              icon: const Icon(Icons.menu_book_rounded),
-                            ),
-                          IconButton(
-                            key: Key('chapter-play-$i'),
-                            tooltip: ru ? 'Играть' : 'Play',
-                            onPressed: () => _openPlay(context, chapter, i),
-                            icon: Icon(
-                              Icons.play_circle_fill_rounded,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      onTap: () => widget.readMode
-                          ? _openReader(context, chapter, i)
-                          : _openPlay(context, chapter, i),
                     ),
-                  );
-                },
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 98),
+                      sliver: SliverGrid.builder(
+                        gridDelegate: _topicGrid(
+                          context,
+                          box.maxWidth - 32,
+                          practice: true,
+                        ),
+                        itemCount: matches.length,
+                        itemBuilder: (context, index) {
+                          final (i, chapter) = matches[index];
+                          return _TopicTile(
+                            art: _ChapterArt(
+                              topic: plan.topic,
+                              number: i + 1,
+                              preview: chapter.art,
+                            ),
+                            title: chapter.name,
+                            details: _QuizMeta(
+                              count: chapter.count,
+                              level: chapter.level,
+                              ru: ru,
+                            ),
+                            actions: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                if (!widget.readMode &&
+                                    (chapter.readLocation != null ||
+                                        chapter.read != null))
+                                  IconButton.filledTonal(
+                                    key: Key('chapter-read-$i'),
+                                    tooltip: ru
+                                        ? 'Читать: ${chapter.name}'
+                                        : 'Read: ${chapter.name}',
+                                    onPressed: () =>
+                                        _openReader(context, chapter, i),
+                                    icon: const Icon(Icons.menu_book_rounded),
+                                  ),
+                                IconButton(
+                                  key: Key('chapter-play-$i'),
+                                  tooltip: ru ? 'Играть' : 'Play',
+                                  onPressed: () =>
+                                      _openPlay(context, chapter, i),
+                                  icon: Icon(
+                                    Icons.play_circle_fill_rounded,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            onTap: () => widget.readMode
+                                ? _openReader(context, chapter, i)
+                                : _openPlay(context, chapter, i),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -541,7 +556,9 @@ class _ChapterArt extends StatelessWidget {
             preview ?? catThemeArtAsset(topic),
             errorBuilder: (_, _, _) =>
                 Image.asset(catThemeArtAsset(topic), fit: BoxFit.cover),
-            fit: BoxFit.cover,
+            fit: preview?.startsWith('assets/quizipedia/flag-') == true
+                ? BoxFit.contain
+                : BoxFit.cover,
             cacheWidth: 164,
             alignment: preview == null ? Alignment.center : Alignment.topCenter,
             excludeFromSemantics: true,
@@ -573,13 +590,8 @@ class _ChapterArt extends StatelessWidget {
 }
 
 class _QuizMeta extends StatelessWidget {
-  const _QuizMeta({
-    required this.count,
-    required this.level,
-    required this.ru,
-    this.series = 0,
-  });
-  final int count, level, series;
+  const _QuizMeta({required this.count, required this.level, required this.ru});
+  final int count, level;
   final bool ru;
   @override
   Widget build(BuildContext context) {
@@ -594,9 +606,7 @@ class _QuizMeta extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
-            series > 0
-                ? '${ru ? "Раундов" : "Rounds"}: $series · ${strings.uiQuestionsCount(count)}'
-                : strings.uiQuestionsCount(count),
+            strings.uiQuestionsCount(count),
             style: theme.textTheme.bodySmall,
           ),
           Row(
@@ -703,6 +713,74 @@ String _studyChapterName(String id, int i, bool ru) {
       ? names[i]
       : '${ru ? "Часть" : "Part"} ${i + 1}';
 }
+
+// Each title names three examples in the server's fixed question slice.
+const _geographyExamples = <String, List<(String, String, String)>>{
+  'prep-flags-asia-oceania': [
+    ('Япония, Китай и Индия', 'Japan, China and India', 'jp'),
+    ('Иордания, Шри-Ланка и Малайзия', 'Jordan, Sri Lanka and Malaysia', 'jo'),
+    ('Филиппины, Таиланд и Самоа', 'The Philippines, Thailand and Samoa', 'ph'),
+  ],
+  'prep-capitals-asia-oceania': [
+    ('ОАЭ, Бангладеш и Индия', 'UAE, Bangladesh and India', 'ae'),
+    ('Кыргызстан, Кувейт и Непал', 'Kyrgyzstan, Kuwait and Nepal', 'kg'),
+    (
+      'Филиппины, Таджикистан и Тувалу',
+      'The Philippines, Tajikistan and Tuvalu',
+      'ph',
+    ),
+  ],
+  'prep-flags-europe': [
+    ('Швеция, Швейцария и Эстония', 'Sweden, Switzerland and Estonia', 'se'),
+    ('Болгария, Испания и Португалия', 'Bulgaria, Spain and Portugal', 'bg'),
+  ],
+  'prep-capitals-europe': [
+    ('Андорра, Германия и Франция', 'Andorra, Germany and France', 'ad'),
+    (
+      'Ирландия, Люксембург и Португалия',
+      'Ireland, Luxembourg and Portugal',
+      'ie',
+    ),
+  ],
+  'prep-flags-africa': [
+    ('Ангола, Кабо-Верде и Эфиопия', 'Angola, Cabo Verde and Ethiopia', 'ao'),
+    ('Лесото, Мавритания и Нигер', 'Lesotho, Mauritania and Niger', 'ls'),
+  ],
+  'prep-capitals-africa': [
+    ('Ангола, Кабо-Верде и Эфиопия', 'Angola, Cabo Verde and Ethiopia', 'ao'),
+    ('Лесото, Мавритания и Нигер', 'Lesotho, Mauritania and Niger', 'ls'),
+  ],
+  'prep-flags-world': [
+    ('Япония, Исландия и Греция', 'Japan, Iceland and Greece', 'jp'),
+    ('Андорра, Армения и Азербайджан', 'Andorra, Armenia and Azerbaijan', 'ad'),
+    ('Бруней, Беларусь и Коста-Рика', 'Brunei, Belarus and Costa Rica', 'bn'),
+    ('Джибути, Египет и Гана', 'Djibouti, Egypt and Ghana', 'dj'),
+    ('Венгрия, Иран и Камбоджа', 'Hungary, Iran and Cambodia', 'hu'),
+    (
+      'Южная Корея, Люксембург и Черногория',
+      'South Korea, Luxembourg and Montenegro',
+      'kr',
+    ),
+    ('Мьянма, Намибия и Непал', 'Myanmar, Namibia and Nepal', 'mm'),
+    ('Перу, Португалия и Сербия', 'Peru, Portugal and Serbia', 'pe'),
+    (
+      'Сьерра-Леоне, Чад и Туркменистан',
+      'Sierra Leone, Chad and Turkmenistan',
+      'sl',
+    ),
+  ],
+  'prep-capitals-world': [
+    ('Андорра, Армения и Азербайджан', 'Andorra, Armenia and Azerbaijan', 'ad'),
+    ('Бруней, Ботсвана и Камерун', 'Brunei, Botswana and Cameroon', 'bn'),
+    ('Дания, Эстония и Финляндия', 'Denmark, Estonia and Finland', 'dk'),
+    ('Великобритания, Гвинея и Гайана', 'UK, Guinea and Guyana', 'gb'),
+    ('Иран, Япония и Казахстан', 'Iran, Japan and Kazakhstan', 'ir'),
+    ('Латвия, Черногория и Мьянма', 'Latvia, Montenegro and Myanmar', 'lv'),
+    ('Намибия, Норвегия и Панама', 'Namibia, Norway and Panama', 'na'),
+    ('Польша, Катар и Сингапур', 'Poland, Qatar and Singapore', 'pl'),
+    ('Сенегал, Таиланд и Тонга', 'Senegal, Thailand and Tonga', 'sn'),
+  ],
+};
 
 String _packChapterName(String id, int i, bool ru, int start) {
   const names = {
@@ -816,9 +894,11 @@ String _packChapterName(String id, int i, bool ru, int start) {
     'phobias-animals': ['Животные', 'Внешность', 'Порядок', 'Цвета'],
     'phobias-general': ['Повседневные страхи', 'Эмоции', 'Предметы и образы'],
   };
+  final example = _geographyExamples[id]?.elementAtOrNull(i);
+  if (example != null) return ru ? example.$1 : example.$2;
   final values = names[id];
   if (ru && values != null && i < values.length) return values[i];
-  return '${ru ? "Раунд" : "Round"} ${i + 1}';
+  return '${ru ? "Вопросы с №" : "Questions from #"}$start';
 }
 
 String _levelLabel(AppLocalizations strings, int level) => switch (level) {
