@@ -56,9 +56,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
   @override
   Widget build(BuildContext context) {
     final entry = widget.detail;
-    const paper = Color(0xfffcf6e9);
-    const ink = Color(0xff203b35);
-    const rule = Color(0xffdfd1bd);
+    const paper = Color(0xff182840);
+    const ink = Color(0xfff3f8ff);
+    const rule = Color(0xff395574);
     final title = widget.nearby
         ? t('События рядом', 'Nearby events')
         : t('События', 'Events');
@@ -121,7 +121,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                       position,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xff526358),
+                        color: Color(0xffbed1e9),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -290,9 +290,9 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
     return Theme(
       data: ThemeData(
         useMaterial3: true,
-        colorScheme: const ColorScheme.light(
-          primary: Color(0xff345d50),
-          secondaryContainer: Color(0xffdce9df),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xff87caff),
+          secondaryContainer: Color(0xff29547e),
           onSecondaryContainer: ink,
           surface: paper,
           onSurface: ink,

@@ -290,10 +290,10 @@ class _CountryFactReaderState extends State<CountryFactReader> {
           ? const EdgeInsets.fromLTRB(12, 8, 8, 2)
           : const EdgeInsets.fromLTRB(16, 12, 12, 6),
       decoration: BoxDecoration(
-        color: const Color(0xffecf3ed),
+        color: const Color(0xff203551),
         borderRadius: BorderRadius.circular(14),
         border: const Border(
-          left: BorderSide(color: Color(0xff317562), width: 3),
+          left: BorderSide(color: Color(0xff87caff), width: 3),
         ),
       ),
       child: Column(
@@ -306,7 +306,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 13,
-              color: Color(0xff345d50),
+              color: Color(0xff87caff),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -322,7 +322,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
                   style: TextStyle(
                     fontSize: widget.compact ? 15 : 18,
                     height: widget.compact ? 1.36 : 1.48,
-                    color: const Color(0xff172e2a),
+                    color: const Color(0xfff3f8ff),
                   ),
                 ),
               ),

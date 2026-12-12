@@ -49,9 +49,14 @@ final _sportsDirectory = FutureProvider((ref) async {
 
 final _articleCover = RegExp(r'^!\[[^\]]*\]\(resource:(assets/[^)]+)\)');
 const _gameCovers = {
+  '/play/organs': 'preview-anatomy-orientation.webp',
+  '/play/bones': 'preview-skeleton-display.png',
+  '/play/fact-organs': 'preview-brain-display.png',
+  '/play/fact-vascular': 'preview-anatomy-orientation.webp',
+  '/play/fact-endocrine': 'preview-endocrine.webp',
   '/play/athletes': 'sport-athlete-pele-thumb.webp',
   '/play/sportsTeams': 'sport-team-ajax-thumb.webp',
-  '/play/pasta': 'quiz-pasta-12638661.webp',
+  '/play/pasta': 'pasta-art-0.webp',
   '/play/dumplings': 'quiz-dumplings-1134713.webp',
   '/play/salads': 'quiz-salads-10563741.webp',
   '/play/bread': 'quiz-bread-1080035.webp',
@@ -261,7 +266,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           topic: category,
           path: '/play/$id',
           keywords: '',
-          questionCount: playableQuestionCount(id),
+          questionCount: {'organs', 'bones'}.contains(id)
+              ? 6
+              : playableQuestionCount(id),
         ),
       for (final entry in factPracticeSections.entries)
         (
@@ -373,7 +380,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         if ((current == null || game.topic == current) &&
             game.path.startsWith('/play/') &&
             !game.path.startsWith('/play/fact-') &&
-            !{'/play/bones', '/play/name-element'}.contains(game.path))
+            game.path != '/play/name-element')
           (
             title: game.title,
             topic: game.topic,
@@ -575,6 +582,65 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             if (value != null) 'section': value,
           },
         ).toString(),
+      );
+    }
+
+    List<_GameLink> itemsIn(String section) =>
+        (theory ? theoryResults : topicItems)
+            .where((item) => sectionByPath[item.path] == section)
+            .toList();
+    void enterTopic(_GameLink game) {
+      final series = _seriesLink(game);
+      final reading = readingByGame[game.path];
+      if (series != null || reading == null || theory) {
+        context.push(studySeries[game.path] ?? series ?? game.path);
+        return;
+      }
+      if (reading.startsWith('/study/')) {
+        context.push(reading);
+        return;
+      }
+      showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        useSafeArea: true,
+        builder: (sheet) => SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    game.title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.tonalIcon(
+                    key: ValueKey('read:${game.path}'),
+                    onPressed: () {
+                      Navigator.pop(sheet);
+                      context.push(reading);
+                    },
+                    icon: const Icon(Icons.menu_book_rounded),
+                    label: Text(t('Теория', 'Theory')),
+                  ),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.pop(sheet);
+                      context.push(game.path);
+                    },
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: Text(
+                      '${t("Вопросы", "Questions")} · ${game.questionCount}',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       );
     }
 
@@ -900,11 +966,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         Row(
                           children: [
                             Expanded(child: header),
-                            TextButton.icon(
+                            FilledButton.tonalIcon(
                               key: const Key('world-atlas-preview'),
                               onPressed: () => open('/atlas/map-preview'),
                               icon: const Icon(Icons.public, size: 18),
-                              label: Text(strings.uiMap),
+                              label: Text(t('Карта мира', 'World map')),
                             ),
                           ],
                         ),
@@ -964,8 +1030,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               onPressed: () => open('/quizipedia/tags'),
                             ),
                           PopupMenuButton<String>(
-                            tooltip: strings.uiMore,
-                            icon: const Icon(Icons.more_horiz_rounded),
+                            tooltip: t('Меню', 'Menu'),
+                            icon: const Icon(Icons.menu_rounded),
                             onSelected: (path) {
                               if (path == 'updates') {
                                 WebUpdateGate.showVersion(context);
@@ -1082,7 +1148,29 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       _NatureDirectory(
                         sections: sections,
                         label: sectionName,
-                        onSelect: setSection,
+                        summary: (s) {
+                          final rows = itemsIn(s);
+                          final n = rows.fold<int>(
+                            0,
+                            (sum, item) => sum + item.questionCount,
+                          );
+                          return [
+                            if (rows.length > 1)
+                              t(
+                                'Тем: ${rows.length}',
+                                'Topics: ${rows.length}',
+                              ),
+                            if (n > 0) strings.uiQuestionsCount(n),
+                          ].join(' · ');
+                        },
+                        onSelect: (s) {
+                          final items = itemsIn(s);
+                          if (items.length == 1) {
+                            enterTopic(items.single);
+                          } else {
+                            setSection(s);
+                          }
+                        },
                       ),
                     if (packs.isLoading || modules.isLoading)
                       Padding(
@@ -1127,8 +1215,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ? uri.pathSegments[1]
                         : '';
                     final series = theory ? null : _seriesLink(game);
-                    final fullReading = readingByGame[game.path];
-                    final reading = studySeries[fullReading] ?? fullReading;
                     final isQuiz =
                         !theory &&
                         game.questionCount > 0 &&
@@ -1139,7 +1225,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     final coverFile =
                         _gameCovers[game.path.split('?').first] ??
                         _subjectPhotos[id];
-                    final compactPair = isQuiz && reading != null;
                     final tile = ListTile(
                       key: ValueKey(game.path),
                       contentPadding: const EdgeInsets.symmetric(
@@ -1179,80 +1264,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   : chapterCount(game.questionCount),
                             )
                           : Text(label(game.topic)),
-                      trailing: compactPair
-                          ? null
-                          : Icon(
-                              theory || game.questionCount == 0
-                                  ? Icons.menu_book_rounded
-                                  : series != null
-                                  ? Icons.view_list_rounded
-                                  : Icons.play_circle_fill_rounded,
-                              color: colors.primary,
-                            ),
-                      onTap: () => open(
-                        studySeries[game.path] ??
-                            (compactPair ? reading : null) ??
-                            series ??
-                            game.path,
+                      trailing: Icon(
+                        Icons.chevron_right_rounded,
+                        color: colors.primary,
                       ),
+                      onTap: () => enterTopic(game),
                     );
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
                       clipBehavior: Clip.antiAlias,
-                      child: !compactPair
-                          ? tile
-                          : Column(
-                              children: [
-                                tile,
-                                Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    12,
-                                    0,
-                                    12,
-                                    12,
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: FilledButton.tonalIcon(
-                                          key: ValueKey('read:${game.path}'),
-                                          style: FilledButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 4,
-                                            ),
-                                          ),
-                                          onPressed: () => open(reading),
-                                          icon: const Icon(
-                                            Icons.menu_book_rounded,
-                                            size: 18,
-                                          ),
-                                          label: Text(t('Теория', 'Theory')),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: FilledButton.icon(
-                                          style: FilledButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 4,
-                                            ),
-                                          ),
-                                          onPressed: () =>
-                                              open(series ?? game.path),
-                                          icon: const Icon(
-                                            Icons.play_arrow_rounded,
-                                            size: 20,
-                                          ),
-                                          label: Text(
-                                            t('Вопросы', 'Questions'),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                      child: tile,
                     );
                   },
                 ),

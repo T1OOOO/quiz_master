@@ -476,11 +476,13 @@ class QuizipediaPage extends StatefulWidget {
     this.simpleHome = false,
     this.homeContent,
     this.homeTopic,
+    this.onSettings,
     this.homeBuilder,
   });
   final bool simpleHome;
   final Widget? homeContent;
   final String? homeTopic;
+  final VoidCallback? onSettings;
   final Widget Function(List<Widget>)? homeBuilder;
   final VoidCallback? onExit;
   final VoidCallback? onOpenMap;
@@ -1528,6 +1530,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   builder: (_) => AtlasSearchPage(bundle: widget.bundle),
                 ),
               ),
+            ),
+          if (widget.onSettings != null)
+            IconButton(
+              tooltip: _t(context, 'Settings · Language', 'Настройки · Язык'),
+              onPressed: widget.onSettings,
+              icon: const Icon(Icons.settings_outlined),
             ),
           if (widget.simpleHome)
             if (MediaQuery.sizeOf(context).width < 500)

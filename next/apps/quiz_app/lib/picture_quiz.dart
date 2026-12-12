@@ -2069,7 +2069,19 @@ class _PictureRoundState extends State<_PictureRound> {
                                       MediaQuery.sizeOf(context).height * .35,
                                   child: media,
                                 ),
-                              if (widget.title != null && answer.asset != null)
+                              if (answer.prompt != null &&
+                                  answer.asset != null &&
+                                  const {
+                                    _PictureTopic.pasta,
+                                    _PictureTopic.dumplings,
+                                  }.contains(widget.topic))
+                                SizedBox(
+                                  height:
+                                      MediaQuery.sizeOf(context).height * .25,
+                                  child: _entryVisual(answer, ru),
+                                )
+                              else if (widget.title != null &&
+                                  answer.asset != null)
                                 SizedBox(
                                   height:
                                       MediaQuery.sizeOf(context).height * .30,
@@ -2085,6 +2097,33 @@ class _PictureRoundState extends State<_PictureRound> {
                                               MediaQuery.textScalerOf(context)
                                                   .scale(15) /
                                               15;
+                                  final answerStyle = Theme.of(context)
+                                      .textTheme
+                                      .labelLarge!;
+                                  double height = 48;
+                                  if (paired) {
+                                    for (final option in question.options) {
+                                      final painter =
+                                          TextPainter(
+                                            text: TextSpan(
+                                              text: option,
+                                              style: answerStyle,
+                                            ),
+                                            textDirection: Directionality.of(
+                                              context,
+                                            ),
+                                            textScaler: MediaQuery.textScalerOf(
+                                              context,
+                                            ),
+                                          )..layout(
+                                            maxWidth:
+                                                (box.maxWidth - 8) / 2 - 48,
+                                          );
+                                      if (painter.height + 28 > height)
+                                        height = painter.height + 28;
+                                      painter.dispose();
+                                    }
+                                  }
                                   return Wrap(
                                     spacing: 8,
                                     children: [
@@ -2105,8 +2144,9 @@ class _PictureRoundState extends State<_PictureRound> {
                                                   horizontal: paired ? 10 : 18,
                                                   vertical: 12,
                                                 ),
-                                                minimumSize:
-                                                    const Size.fromHeight(48),
+                                                minimumSize: Size.fromHeight(
+                                                  height,
+                                                ),
                                                 backgroundColor:
                                                     answered &&
                                                         option == answer.name
@@ -2507,6 +2547,33 @@ Future<List<QuizChapter>> pictureChapters(
         e.questionKey: e,
   }.values.toList();
   final sections = <String, (String, String, int)>{};
+  if (id == 'pasta' || id == 'dumplings') {
+    final dishes = jsonDecode(
+      await bundle.loadString('assets/quizipedia/food_varieties.json'),
+    ) as List;
+    for (final dish in dishes.where((row) => row['kind'] == id)) {
+      final group = switch (dish['round_group']) {
+        'long_filled' => (
+          'Длинная паста и паста с начинкой',
+          'Long and filled pasta',
+          2,
+        ),
+        'short' => (
+          'Короткая паста и фигурные формы',
+          'Short pasta and special shapes',
+          1,
+        ),
+        'asia' => ('Азия и Кавказ', 'Asia and the Caucasus', 2),
+        'europe' => (
+          'Европа и Ближний Восток',
+          'Europe and the Middle East',
+          2,
+        ),
+        _ => null,
+      };
+      if (group != null) sections[dish['asset'] as String] = group;
+    }
+  }
   if (id == 'athletes') {
     for (final (title, english, level, sports) in const [
       (
@@ -2649,7 +2716,11 @@ Future<List<QuizChapter>> pictureChapters(
     }
   }
   (String, String, int)? section(PictureEntry e) =>
-      sections[id == 'flags' ? e.name : e.comparisonGroup];
+      sections[id == 'pasta' || id == 'dumplings'
+          ? e.asset
+          : id == 'flags'
+          ? e.name
+          : e.comparisonGroup];
   String subject(PictureEntry e) {
     if (section(e) case final group?) return ru ? group.$1 : group.$2;
     if (e.region.isNotEmpty)
@@ -2695,6 +2766,11 @@ Future<List<QuizChapter>> pictureChapters(
       return ru
           ? 'Понятия и примеры · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}'
           : 'Concepts · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}';
+    if (id == 'birds') {
+      final first = rows.first.name.characters.first.toUpperCase();
+      final last = rows.last.name.characters.first.toUpperCase();
+      return '${ru ? "Птицы" : "Birds"} · $first–$last';
+    }
     return chapterRange(rows.first.name, rows.last.name);
   }
 

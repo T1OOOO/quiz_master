@@ -264,13 +264,14 @@ class StudyQuestion {
     required this.explanation,
     required this.sourceRefs,
     this.illustrationAsset,
+    this.secondIllustrationAsset,
     this.citedSources,
   });
   final String id, text, explanation;
   final List<String> options;
   final int correctAnswer;
   final List<String> sourceRefs;
-  final String? illustrationAsset;
+  final String? illustrationAsset, secondIllustrationAsset;
   final List<StudySource>? citedSources;
 }
 
@@ -320,6 +321,8 @@ class StudyModule {
             correctAnswer: v['correct_answer'] as int,
             explanation: v['explanation'] as String,
             sourceRefs: List<String>.from(v['source_refs'] as List),
+            illustrationAsset: v['illustration_asset'] as String?,
+            secondIllustrationAsset: v['second_illustration_asset'] as String?,
           ),
         )
         .toList(growable: false),
@@ -398,8 +401,9 @@ String _studyCover(StudyModule module) {
   return _studyIllustration(module) ??
       switch (module.category) {
         'Химия' => 'assets/quizipedia/home-chemistry.webp',
-        'Астрономия' || 'Космические миссии' || 'Космонавты и астронавты' =>
-          'assets/quizipedia/media-thumb-atlas-astronomy-01.jpg',
+        'Астрономия' ||
+        'Космические миссии' ||
+        'Космонавты и астронавты' => 'assets/categories/cat-atlas/science.webp',
         'Языковые термины' ||
         'Поговорки и крылатые фразы' ||
         'Популярные стихи' => categoryCoverAsset('Филология'),
@@ -538,10 +542,17 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                 ? categories.length
                                 : results.length,
                             itemBuilder: (context, index) {
-                              final name = folders ? categories[index] : null;
-                              final module = name == null
+                              final categoryName = folders
+                                  ? categories[index]
+                                  : null;
+                              final name =
+                                  categoryName != null &&
+                                      groups[categoryName]!.length > 1
+                                  ? categoryName
+                                  : null;
+                              final module = categoryName == null
                                   ? results[index]
-                                  : groups[name]!.first;
+                                  : groups[categoryName]!.first;
                               return SourceFolderCard(
                                 title: name ?? module.title,
                                 summary: name == null
@@ -950,7 +961,9 @@ class _StudyAnswer extends StatelessWidget {
     final ownQuestion = module.questions.any((item) => item.id == question.id);
     final photo =
         question.illustrationAsset ??
-        (ownQuestion ? _studyIllustration(module) : null);
+        (ownQuestion && module.id != 'guinea-pigs'
+            ? _studyIllustration(module)
+            : null);
     final sources =
         question.citedSources ??
         (ownQuestion
@@ -1455,6 +1468,31 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                                 value: (_index + 1) / _order.length,
                               ),
                               const SizedBox(height: 20),
+                              if (module.id == 'guinea-pigs' &&
+                                  question.illustrationAsset != null)
+                                Row(
+                                  children: [
+                                    for (final path in [
+                                      question.illustrationAsset,
+                                      question.secondIllustrationAsset,
+                                    ].whereType<String>())
+                                      Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(3),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                            child: Image.asset(
+                                              path,
+                                              height: 140,
+                                              fit: BoxFit.contain,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               QuestionCard(
                                 key: ValueKey(question.id),
                                 question: publicQuestion,

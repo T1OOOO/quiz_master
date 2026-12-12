@@ -50,7 +50,7 @@ class HistoryTimeline extends StatelessWidget {
         : '$firstCentury–$lastCentury ${t("вв.", "centuries")}';
     final count = '${t("События", "Events")} · $eventCount';
     return Material(
-      color: const Color(0xfffcf7ed),
+      color: const Color(0xff182840),
       elevation: 4,
       child: LayoutBuilder(
         builder: (context, box) {
@@ -98,7 +98,7 @@ class HistoryTimeline extends StatelessWidget {
             ],
             child: _TimelineOption(stepText(step)),
           );
-          const ink = Color(0xff503a27);
+          const ink = Color(0xfff3f8ff);
           final actionStyle = TextButton.styleFrom(
             foregroundColor: ink,
             padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -120,7 +120,7 @@ class HistoryTimeline extends StatelessWidget {
               );
           final navigation = DecoratedBox(
             decoration: BoxDecoration(
-              color: const Color(0xfff1e4d0),
+              color: const Color(0xff203551),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -169,7 +169,7 @@ class HistoryTimeline extends StatelessWidget {
             style: emphasized
                 ? actionStyle.copyWith(
                     backgroundColor: const WidgetStatePropertyAll(
-                      Color(0xffefd7b5),
+                      Color(0xff29547e),
                     ),
                   )
                 : actionStyle,
@@ -290,10 +290,10 @@ class _TimelineOption extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.labelLarge
-                ?.copyWith(color: const Color(0xff503a27)),
+                ?.copyWith(color: const Color(0xfff3f8ff)),
           ),
         ),
-        const Icon(Icons.arrow_drop_down, size: 18, color: Color(0xff503a27)),
+        const Icon(Icons.arrow_drop_down, size: 18, color: Color(0xfff3f8ff)),
       ],
     ),
   );

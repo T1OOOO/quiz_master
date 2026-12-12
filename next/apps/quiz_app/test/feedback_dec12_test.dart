@@ -3,10 +3,44 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/knowledge_map/country_label_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test('a large clipped country moves to the center of its visible land', () {
+    final country = {
+      'properties': {'country_id': 'A'},
+      'geometry': {
+        'type': 'Polygon',
+        'coordinates': [
+          [
+            [-25, 0],
+            [12, 0],
+            [12, 10],
+            [-25, 10],
+            [-25, 0],
+          ],
+        ],
+      },
+    };
+    final label = {
+      'properties': {'country_id': 'A'},
+      'geometry': {
+        'type': 'Point',
+        'coordinates': [1, 5],
+      },
+    };
+    final pos = visibleCountryLabelAnchors(
+      [label],
+      [country],
+      const GeoViewport(west: 0, east: 10, south: 0, north: 10),
+      previous: const {'A': (1.0, 5.0)},
+      centerClipped: true,
+    );
+    expect(pos['A']!.$1, closeTo(5, .1));
+    expect(pos['A']!.$2, closeTo(5, .1));
+  });
   test('guinea pig practice has 20 explained questions, each with six distinct choices and known sources', () {
     final m = StudyModule.fromJson(
       jsonDecode(File('assets/study/guinea-pigs.json').readAsStringSync()),

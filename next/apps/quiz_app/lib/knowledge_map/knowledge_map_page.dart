@@ -506,7 +506,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   double _initialCountryPanelHeight(Size viewport) =>
-      math.min(320, viewport.height * .38);
+      math.min(400, viewport.height * .48);
   double? countryPanelHeight;
   bool practice = false;
   bool practiceBusy = false;
@@ -1104,7 +1104,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'waterways',
         'marine-highlight',
         const FillLayerProperties(
-          fillColor: '#356f60',
+          fillColor: '#286da8',
           fillAntialias: false,
           fillOpacity: 0.72,
         ),
@@ -1119,7 +1119,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await c.addFillLayer(
         'waterways',
         'lakes',
-        const FillLayerProperties(fillColor: '#b7ccc3'),
+        const FillLayerProperties(fillColor: '#bdd7e8'),
         filter: [
           '==',
           ['get', 'kind'],
@@ -1136,7 +1136,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'waterways',
         'lake-highlight',
         const FillLayerProperties(
-          fillColor: '#356f60',
+          fillColor: '#286da8',
           fillAntialias: false,
           fillOpacity: 0.72,
         ),
@@ -1149,7 +1149,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await c.addLineLayer(
         'waterways',
         'rivers',
-        const LineLayerProperties(lineColor: '#719d90', lineWidth: 1.2),
+        const LineLayerProperties(lineColor: '#5d8bb0', lineWidth: 1.2),
         filter: [
           '==',
           ['get', 'kind'],
@@ -1159,7 +1159,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await c.addLineLayer(
         'waterways',
         'river-highlight',
-        const LineLayerProperties(lineColor: '#2d7563', lineWidth: 4),
+        const LineLayerProperties(lineColor: '#1964aa', lineWidth: 4),
         filter: [
           'all',
           [
@@ -1184,7 +1184,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         'marine-focus',
         const CircleLayerProperties(
           circleRadius: 10,
-          circleColor: '#356f60',
+          circleColor: '#286da8',
           circleOpacity: 0.65,
           circleStrokeColor: '#f1fcff',
           circleStrokeWidth: 2,
@@ -1928,14 +1928,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.addLineLayer(
             id,
             id,
-            const LineLayerProperties(lineColor: '#719d90', lineWidth: 1.2),
+            const LineLayerProperties(lineColor: '#5d8bb0', lineWidth: 1.2),
             minzoom: 4,
             belowLayerId: 'capital-dots',
           );
           await c.addLineLayer(
             id,
             'rivers-detail-highlight',
-            const LineLayerProperties(lineColor: '#2d7563', lineWidth: 4),
+            const LineLayerProperties(lineColor: '#1964aa', lineWidth: 4),
             minzoom: 4,
             belowLayerId: 'capital-dots',
             filter: [
@@ -1953,7 +1953,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.addFillLayer(
             id,
             id,
-            const FillLayerProperties(fillColor: '#b7ccc3'),
+            const FillLayerProperties(fillColor: '#bdd7e8'),
             minzoom: 4,
             belowLayerId: 'capital-dots',
           );
@@ -1961,7 +1961,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             id,
             'lakes-detail-highlight',
             const FillLayerProperties(
-              fillColor: '#356f60',
+              fillColor: '#286da8',
               fillAntialias: false,
               fillOpacity: 0.72,
             ),
@@ -1989,7 +1989,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.setLayerProperties(
             'rivers',
             const LineLayerProperties(
-              lineColor: '#719d90',
+              lineColor: '#5d8bb0',
               lineWidth: 1.2,
               lineOpacity: [
                 'step',
@@ -2007,7 +2007,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.setLayerProperties(
             'lake-highlight',
             const FillLayerProperties(
-              fillColor: '#356f60',
+              fillColor: '#286da8',
               fillAntialias: false,
               fillOpacity: [
                 'step',
@@ -2021,7 +2021,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.setLayerProperties(
             'lakes',
             const FillLayerProperties(
-              fillColor: '#b7ccc3',
+              fillColor: '#bdd7e8',
               fillOpacity: [
                 'step',
                 ['zoom'],
@@ -3543,6 +3543,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               fullOutlines: (c.cameraPosition?.zoom ?? 0) < 4
                   ? _overviewOutlines
                   : countries!['features'] as List,
+              centerClipped: true,
               previous: {..._countryCenters, ...labelOverrides},
               preferred: _regionalLabelAnchors,
               selectedId: selectedId,
@@ -3704,7 +3705,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           await c.setLayerProperties(
             'river-highlight',
             LineLayerProperties(
-              lineColor: '#2d7563',
+              lineColor: '#1964aa',
               lineWidth: 4,
               lineOpacity: hasDetailedRiver
                   ? const [
@@ -4499,11 +4500,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                 label: Text(label),
                 selected: enabled,
                 showCheckmark: false,
-                selectedColor: const Color(0xffe3eee3),
+                selectedColor: const Color(0xff29547e),
                 side: BorderSide(
                   color: enabled
-                      ? const Color(0xff668371)
-                      : const Color(0xffd9c8b4),
+                      ? const Color(0xff87caff)
+                      : const Color(0xff395574),
                 ),
                 onSelected: change,
                 labelPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -4535,7 +4536,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     label: Text(tr(en, ruLabel)),
                     selected: visiblePlaceCategories.contains(id),
                     showCheckmark: false,
-                    selectedColor: const Color(0xffe3eee3),
+                    selectedColor: const Color(0xff29547e),
                     onSelected: (value) => togglePlaceCategory(id, value),
                   ),
               ],
@@ -4716,10 +4717,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Widget _androidOffer(AndroidInstallRelease release) {
     return PointerInterceptor(
       child: Material(
-        color: const Color(0xfff8fbf6),
+        color: const Color(0xff182840),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: Color(0xffdfd1bd)),
+          side: const BorderSide(color: Color(0xff395574)),
         ),
         elevation: 2,
         child: Row(
@@ -4728,7 +4729,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               child: TextButton(
                 onPressed: release.download,
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xff285a49),
+                  foregroundColor: const Color(0xff87caff),
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                 ),
@@ -4849,10 +4850,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-bottom-tools'),
-        color: const Color(0xfff8fbf6),
+        color: const Color(0xff182840),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: Color(0xffdfd1bd)),
+          side: const BorderSide(color: Color(0xff395574)),
         ),
         elevation: 2,
         child: SizedBox(
@@ -4931,11 +4932,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       onPressed: action,
                       style: TextButton.styleFrom(
                         backgroundColor: active
-                            ? const Color(0xffe9decb)
+                            ? const Color(0xff29547e)
                             : null,
                         foregroundColor: icon == Icons.school_outlined
-                            ? const Color(0xff285a49)
-                            : const Color(0xff634a34),
+                            ? const Color(0xff87caff)
+                            : const Color(0xfff3f8ff),
                         minimumSize: const Size(0, _atlasToolbarHeight),
                         padding: const EdgeInsets.symmetric(horizontal: 2),
                         shape: RoundedRectangleBorder(
@@ -4992,7 +4993,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return PointerInterceptor(
       child: Material(
         key: const ValueKey('atlas-country-preview'),
-        color: const Color(0xfff8fbf6),
+        color: const Color(0xff182840),
         elevation: 2,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
@@ -5039,7 +5040,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color(0xff705946),
+                              color: Color(0xffbed1e9),
                               fontSize: 13,
                             ),
                           ),
@@ -5094,7 +5095,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         child: Material(
           elevation: 4,
-          color: const Color(0xfffcf6e9),
+          color: const Color(0xff182840),
           borderRadius: countryPanel
               ? (countryPanelOnSide
                     ? const BorderRadius.horizontal(left: Radius.circular(20))
@@ -5107,6 +5108,21 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               if (countryPanel && !countryPanelOnSide)
                 GestureDetector(
                   key: const ValueKey('country-panel-resize'),
+                  onTap: () => setState(() {
+                    countryPanelHeight =
+                        (countryPanelHeight ??
+                                _initialCountryPanelHeight(viewport)) <
+                            viewport.height * .6
+                        ? viewport.height * .78
+                        : viewport.height * .36;
+                  }),
+                  onVerticalDragEnd: (details) {
+                    if ((details.primaryVelocity ?? 0) > 550)
+                      setState(() {
+                        countryDetailsOpen = false;
+                        countryPanelHeight = null;
+                      });
+                  },
                   behavior: HitTestBehavior.opaque,
                   onVerticalDragUpdate: (details) => setState(() {
                     countryPanelHeight =
@@ -5119,14 +5135,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             );
                   }),
                   child: SizedBox(
-                    height: 18,
+                    height: 28,
                     width: double.infinity,
                     child: Center(
                       child: Container(
                         width: 44,
                         height: 5,
                         decoration: BoxDecoration(
-                          color: const Color(0xffb6a38d),
+                          color: const Color(0xffbed1e9),
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -5176,7 +5192,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xff47362a),
+                                      color: Color(0xfff3f8ff),
                                     ),
                                   ),
                                   if (subtitle != null)
@@ -5275,22 +5291,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         defaultTargetPlatform != TargetPlatform.android &&
         defaultTargetPlatform != TargetPlatform.iOS;
     return Theme(
-      data: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff795334))
-            .copyWith(
-              primary: const Color(0xff62482e),
-              surface: const Color(0xfffffef9),
-            ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: const Color(0xfff2eadc),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
-        ),
-      ),
+      data: Theme.of(context),
       child: Scaffold(
         body: SafeArea(
           child: LayoutBuilder(
@@ -5406,7 +5407,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             child: MapLibreMap(
                               key: ValueKey(generation),
                               trackCameraPosition: true,
-                              styleString: '{"version":8,"sources":{},"layers":[{"id":"sea","type":"background","paint":{"background-color":"#b6cac0"}}]}',
+                              styleString: '{"version":8,"sources":{},"layers":[{"id":"sea","type":"background","paint":{"background-color":"#9ec6df"}}]}',
                               initialCameraPosition:
                                   switch (widget.initialView?.camera) {
                                     final camera? => CameraPosition(
@@ -5468,7 +5469,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           duration: const Duration(milliseconds: 130),
                           curve: Curves.easeOut,
                           opacity: projectionVeil ? .4 : 0,
-                          child: const ColoredBox(color: Color(0xffeee9dc)),
+                          child: const ColoredBox(color: Color(0xff203551)),
                         ),
                       ),
                     ),
@@ -5476,7 +5477,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                     Positioned.fill(
                       child: IgnorePointer(
                         child: ColoredBox(
-                          color: const Color(0xffb6cac0),
+                          color: const Color(0xff9ec6df),
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
@@ -5489,7 +5490,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 start: 12,
                                 bottom: 12,
                                 child: Material(
-                                  color: const Color(0xff192b21),
+                                  color: const Color(0xff182840),
                                   borderRadius: BorderRadius.circular(15),
                                   elevation: 3,
                                   child: Padding(
@@ -5499,7 +5500,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                       children: [
                                         const Icon(
                                           Icons.public_rounded,
-                                          color: Color(0xffe4cb88),
+                                          color: Color(0xff87caff),
                                           size: 22,
                                         ),
                                         const SizedBox(width: 8),
@@ -5516,13 +5517,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                                   'Загружаем карту…',
                                                 ),
                                                 style: const TextStyle(
-                                                  color: Color(0xfffff6e5),
+                                                  color: Color(0xfff3f8ff),
                                                   fontSize: 13,
                                                 ),
                                               ),
                                               const SizedBox(height: 5),
                                               LinearProgressIndicator(
-                                                color: const Color(0xffe4cb88),
+                                                color: const Color(0xff87caff),
                                                 backgroundColor: const Color(
                                                   0xff516050,
                                                 ),
@@ -5650,67 +5651,72 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         ],
                       ),
                     ),
-                  Positioned(
-                    top: 10,
-                    left: 12,
-                    child: PointerInterceptor(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: math.max(0, currentMapViewport.width - 24),
-                        ),
-                        child: AtlasHeader(
-                          russian: ru,
-                          title: practice
-                              ? ''
-                              : tr('World atlas', 'Атлас мира'),
-                          onBack: practice
-                              ? _closePractice
-                              : widget.onExit ??
-                                    () => Navigator.maybePop(context),
-                          onHome: practice ? null : widget.onHome,
-                          feedbackDetails: _feedbackDetails,
-                          feedbackCapture: kIsWeb && ready
-                              ? _captureMapFeedback
-                              : null,
-                          globe: globeMode,
-                          onBoundaryLegend: !practice && _controlLines != null
-                              ? () => showWorldBoundaryLegend(context, ru)
-                              : null,
-                          showAtlasSwitch: !practice,
-                          onAtlasSwitch: !practice && ready
-                              ? _switchAtlas
-                              : null,
-                          showProjection: !practice,
-                          onProjection:
-                              projectionBusy ||
-                                  (globeProjectionSupported &&
-                                      !ready &&
-                                      !failed)
-                              ? null
-                              : _toggleProjection,
+                  if (!panelOpen || countryPanelOnSide || practice)
+                    Positioned(
+                      top: 10,
+                      left: 12,
+                      child: PointerInterceptor(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: math.max(
+                              0,
+                              currentMapViewport.width - 24,
+                            ),
+                          ),
+                          child: AtlasHeader(
+                            russian: ru,
+                            title: practice
+                                ? ''
+                                : tr('World atlas', 'Атлас мира'),
+                            onBack: practice
+                                ? _closePractice
+                                : widget.onExit ??
+                                      () => Navigator.maybePop(context),
+                            onHome: practice ? null : widget.onHome,
+                            feedbackDetails: _feedbackDetails,
+                            feedbackCapture: kIsWeb && ready
+                                ? _captureMapFeedback
+                                : null,
+                            globe: globeMode,
+                            onBoundaryLegend: !practice && _controlLines != null
+                                ? () => showWorldBoundaryLegend(context, ru)
+                                : null,
+                            showAtlasSwitch: !practice,
+                            onAtlasSwitch: !practice && ready
+                                ? _switchAtlas
+                                : null,
+                            showProjection: !practice,
+                            onProjection:
+                                projectionBusy ||
+                                    (globeProjectionSupported &&
+                                        !ready &&
+                                        !failed)
+                                ? null
+                                : _toggleProjection,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                   if (!practice &&
                       state != null &&
                       ready &&
                       !failed &&
                       !unsupported)
-                    Positioned(
-                      bottom: panelHeight + 12,
-                      left: 12,
-                      child: _bottomTools(
-                        selectedLandmark == null &&
-                            feature == null &&
-                            !panelOpen &&
-                            !browserOpen &&
-                            !placesOpen &&
-                            !visibleOpen,
-                        toolbarWidth,
-                        compact: compactTools,
+                    if (!panelOpen || countryPanelOnSide)
+                      Positioned(
+                        bottom: panelHeight + 12,
+                        left: 12,
+                        child: _bottomTools(
+                          selectedLandmark == null &&
+                              feature == null &&
+                              !panelOpen &&
+                              !browserOpen &&
+                              !placesOpen &&
+                              !visibleOpen,
+                          toolbarWidth,
+                          compact: compactTools,
+                        ),
                       ),
-                    ),
                   if (androidRelease case final release?
                       when !androidOfferDismissed &&
                           ready &&
@@ -5845,7 +5851,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       height: practiceOnSide ? null : practiceHeight,
                       child: PointerInterceptor(
                         child: Material(
-                          color: const Color(0xfff8fbf6),
+                          color: const Color(0xff182840),
                           elevation: 3,
                           borderRadius: BorderRadius.circular(16),
                           clipBehavior: Clip.antiAlias,
@@ -6292,7 +6298,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                       Icon(
                                         icon,
                                         size: 17,
-                                        color: const Color(0xff537568),
+                                        color: const Color(0xffbed1e9),
                                       ),
                                       const SizedBox(width: 10),
                                       Expanded(

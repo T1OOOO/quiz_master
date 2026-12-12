@@ -99,6 +99,8 @@ void main() {
     );
     expect(find.text('Хоккей · Спортсмены'), findsNothing);
     await tester.tap(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Вопросы ·').first);
     await tester.pump();
     expect(router.state.uri.queryParameters['group'], 'Футбол');
     expect(tester.takeException(), isNull);
@@ -163,14 +165,11 @@ void main() {
       final item = find.byKey(const ValueKey('/play/flags'));
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
+      final router = GoRouter.of(tester.element(item));
       await tester.tap(item);
       await tester.pump();
       expect(
-        GoRouter.of(tester.element(find.byType(NavigationBar)))
-            .routeInformationProvider
-            .value
-            .uri
-            .path,
+        router.routeInformationProvider.value.uri.path,
         '/series/play/flags',
       );
       expect(find.text('Практика'), findsNothing);
@@ -203,10 +202,10 @@ void main() {
     expect(find.byKey(const Key('topic-atlases')), findsOneWidget);
     expect(find.text('Карта мира'), findsOneWidget);
     expect(find.text('Страны'), findsOneWidget);
-    expect(find.byKey(const ValueKey('read:/play/flags')), findsOneWidget);
+    expect(find.byKey(const ValueKey('read:/play/flags')), findsNothing);
     expect(find.byKey(const Key('topic-mode-toggle')), findsNothing);
-    expect(find.text('Теория'), findsWidgets);
-    expect(find.text('Вопросы'), findsWidgets);
+    expect(find.text('Теория'), findsNothing);
+    expect(find.text('Вопросы'), findsNothing);
     expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
   });
   testWidgets(

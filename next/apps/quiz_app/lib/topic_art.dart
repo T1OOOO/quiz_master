@@ -2,6 +2,7 @@ part of 'main.dart';
 
 // Share each cover between the reading and the corresponding round.
 const _subjectPhotos = {
+  'guinea-pigs': 'cavy-cover.webp',
   'animals': 'media-thumb-animals-tiger.jpg',
   'cats': 'media-thumb-animals-maine_coon.jpg',
   'cats-behavior-and-psychology': 'media-thumb-animals-burmese_cat.jpg',
@@ -169,11 +170,13 @@ const _natureEnglish = {
 
 class _NatureDirectory extends StatelessWidget {
   const _NatureDirectory({
+    required this.summary,
     required this.sections,
     required this.label,
     required this.onSelect,
   });
   final List<String> sections;
+  final String Function(String) summary;
   final String Function(String) label;
   final ValueChanged<String> onSelect;
   @override
@@ -211,13 +214,6 @@ class _NatureDirectory extends StatelessWidget {
                       final id = order[section] ?? section;
                       final cover =
                           _gameCovers['/play/$id'] ?? _subjectPhotos[id];
-                      final isBreed = const {
-                        'cats',
-                        'dogs',
-                        'guinea-pigs',
-                      }.contains(id);
-                      final ru =
-                          Localizations.localeOf(context).languageCode == 'ru';
                       return Card(
                         margin: EdgeInsets.zero,
                         clipBehavior: Clip.antiAlias,
@@ -239,17 +235,7 @@ class _NatureDirectory extends StatelessWidget {
                             label(section),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          subtitle: !isBreed
-                              ? null
-                              : Text(
-                                  id == 'guinea-pigs'
-                                      ? (ru
-                                            ? 'Угадай породу по описанию'
-                                            : 'Identify the breed by description')
-                                      : (ru
-                                            ? 'Угадай породу по фото'
-                                            : 'Identify the breed by photo'),
-                                ),
+                          subtitle: Text(summary(section)),
                           trailing: const Icon(Icons.chevron_right_rounded),
                         ),
                       );

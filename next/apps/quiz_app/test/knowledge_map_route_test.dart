@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quiz_app/knowledge_map/knowledge_map_page.dart';
 import 'package:quiz_app/quizipedia.dart';
 import 'package:quiz_app/main.dart' as app;
@@ -7,14 +9,16 @@ import 'package:go_router/go_router.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
-  testWidgets('Android launches the map and its home button opens Quizipedia', (
+  testWidgets('Android opens the map from Quizipedia and returns home', (
     tester,
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    app.main();
+    await tester.pumpWidget(const ProviderScope(child: app.QuizApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('world-atlas-preview')));
     await tester.pump();
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(KnowledgeMapPage), findsOneWidget);
     await tester.tap(find.byTooltip('На главную'));
     await tester.pumpAndSettle();

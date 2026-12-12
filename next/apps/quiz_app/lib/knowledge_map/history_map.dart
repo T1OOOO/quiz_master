@@ -656,11 +656,11 @@ class _HistoryMapState extends State<HistoryMap> {
             bottom: 12,
             child: Material(
               key: const ValueKey('history-bottom-tools'),
-              color: const Color(0xfff8fbf6),
+              color: const Color(0xff182840),
               elevation: 2,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: Color(0xffdfd1bd)),
+                side: const BorderSide(color: Color(0xff395574)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -668,10 +668,10 @@ class _HistoryMapState extends State<HistoryMap> {
                   if (onSearch != null)
                     PopupMenuButton<String>(
                       tooltip: t('Меню карты', 'Map menu'),
-                      color: const Color(0xfffcf7ed),
+                      color: const Color(0xff182840),
                       icon: const Icon(
                         Icons.grid_view_rounded,
-                        color: Color(0xff634a34),
+                        color: Color(0xfff3f8ff),
                         size: 20,
                       ),
                       onSelected: (id) {
@@ -702,7 +702,7 @@ class _HistoryMapState extends State<HistoryMap> {
                               children: [
                                 Icon(
                                   icon,
-                                  color: const Color(0xff634a34),
+                                  color: const Color(0xfff3f8ff),
                                   size: 18,
                                 ),
                                 const SizedBox(width: 10),
@@ -710,7 +710,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                   child: Text(
                                     title,
                                     style: const TextStyle(
-                                      color: Color(0xff26352d),
+                                      color: Color(0xfff3f8ff),
                                     ),
                                   ),
                                 ),
@@ -722,14 +722,14 @@ class _HistoryMapState extends State<HistoryMap> {
                   IconButton(
                     tooltip: t('Об источнике', 'About the data'),
                     onPressed: about,
-                    color: const Color(0xff634a34),
+                    color: const Color(0xfff3f8ff),
                     icon: const Icon(Icons.info_outline, size: 21),
                   ),
                   if (box.maxWidth >= 216 && box.maxHeight >= 148)
                     IconButton(
                       tooltip: t('Слои карты', 'Map layers'),
                       onPressed: () => setState(() => layersOpen = !layersOpen),
-                      color: const Color(0xff634a34),
+                      color: const Color(0xfff3f8ff),
                       icon: Icon(
                         layersOpen ? Icons.layers : Icons.layers_outlined,
                       ),
@@ -783,12 +783,7 @@ class _HistoryMapState extends State<HistoryMap> {
 
   @override
   Widget build(BuildContext context) => Theme(
-    data: Theme.of(context).copyWith(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xff795334),
-        brightness: Theme.of(context).brightness,
-      ),
-    ),
+    data: Theme.of(context),
     child: _historyScaffold(MediaQuery.viewInsetsOf(context).bottom > 0),
   );
 

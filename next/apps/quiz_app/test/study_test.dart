@@ -105,8 +105,9 @@ void main() {
             module.id.startsWith('sport-team-');
         if (!usesPhotoPractice) expect(module.questions, isNotEmpty);
         for (final question in module.questions) {
-          expect(question.options.toSet(), hasLength(4));
-          expect(question.correctAnswer, inInclusiveRange(0, 3));
+          final size = module.id == 'guinea-pigs' ? 6 : 4;
+          expect(question.options.toSet(), hasLength(size));
+          expect(question.correctAnswer, inInclusiveRange(0, size - 1));
           expect(question.sourceRefs, isNotEmpty);
           expect(question.sourceRefs.every(sourceIds.contains), isTrue);
         }

@@ -106,12 +106,12 @@ class AtlasHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xfffcf7ed),
+    color: const Color(0xff182840),
     elevation: 2,
     shadowColor: const Color(0x55473425),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
-      side: const BorderSide(color: Color(0xffdfd1bd)),
+      side: const BorderSide(color: Color(0xff395574)),
     ),
     child: LayoutBuilder(
       builder: (context, box) {
@@ -142,8 +142,8 @@ class AtlasHeader extends StatelessWidget {
         final globeName = russian ? '3D-глобус' : '3D globe';
         final world = russian ? 'Атлас мира' : 'World atlas';
         final chronology = russian ? 'Исторический атлас' : 'Historical atlas';
-        const ink = Color(0xff48392c);
-        const accent = Color(0xff754524);
+        const ink = Color(0xfff3f8ff);
+        const accent = Color(0xff87caff);
         Widget action(String tooltip, IconData icon, VoidCallback? callback) =>
             SizedBox(
               width: compact ? 37 : 48,
@@ -195,7 +195,7 @@ class AtlasHeader extends StatelessWidget {
             width: width * scale,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xfffffcf6),
+              color: const Color(0xff29547e),
               borderRadius: BorderRadius.circular(9),
               boxShadow: const [
                 BoxShadow(
@@ -210,7 +210,7 @@ class AtlasHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 1.5),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: const Color(0xffefe7da),
+                color: const Color(0xff203551),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Padding(
@@ -386,7 +386,7 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
     child: Material(
       color: Theme.of(context).brightness == Brightness.dark
           ? Theme.of(context).colorScheme.surface
-          : const Color(0xfffffcf3),
+          : const Color(0xff182840),
       elevation: 6,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
@@ -450,8 +450,8 @@ Widget atlasLayerSwitch(
 );
 
 ButtonStyle atlasToolButtonStyle() => IconButton.styleFrom(
-  backgroundColor: const Color(0xfffff9e9),
-  foregroundColor: const Color(0xff725134),
+  backgroundColor: const Color(0xff182840),
+  foregroundColor: const Color(0xff87caff),
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 );
 
@@ -520,7 +520,7 @@ class AtlasCameraControls extends StatelessWidget {
       ),
     );
     return Material(
-      color: const Color(0xfffff9e9),
+      color: const Color(0xff182840),
       elevation: 2,
       borderRadius: BorderRadius.circular(14),
       shadowColor: const Color(0x5562482e),

@@ -67,6 +67,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
   bool initialized = false;
   QuizChapter? active;
   Widget? practice;
+  List<_QuizRoundMaterial> reading = [];
+  String? fullArticle;
+  bool showReading = false;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -93,6 +96,12 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
       } catch (_) {
         materials = const _QuizRoundMaterials([]);
       }
+      reading = [
+        for (final round in rounds)
+          if (materials.forRound(id, round.index) case final m?) m,
+      ];
+      if (_quizPreparations.containsKey(id))
+        fullArticle = '/quiz/${Uri.encodeComponent(id)}/prepare?read=1';
       return (
         title: pack.displayTitle,
         topic: pack.category.split('/').first,
@@ -133,6 +142,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
     if (widget.kind == 'study') {
       final m = (await ref.read(studyModulesProvider.future))
           .firstWhere((m) => m.id == id);
+      fullArticle = '/study/${Uri.encodeComponent(id)}';
       final groups = chapterGroups(
         m.questions,
         (q) => q.sourceRefs.firstOrNull ?? '',
@@ -170,6 +180,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
     if (widget.kind != 'play' || !_validGameId(id))
       throw const FormatException('Unknown topic');
     final original = '/play/$id';
+    if (!id.startsWith('fact-')) fullArticle = '$original?read=1';
     if (id.startsWith('fact-')) {
       final scope = id.substring(5);
       final section = factPracticeSections[scope]!;
@@ -294,6 +305,51 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
           plan.parts[part].read != null) {
         return plan.parts[part].read!(context);
       }
+      if (showReading && reading.isNotEmpty) {
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(plan.title),
+            leading: BackButton(
+              onPressed: () => setState(() => showReading = false),
+            ),
+          ),
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: FilledButton.icon(
+                onPressed: () => setState(() => showReading = false),
+                icon: const Icon(Icons.quiz_outlined),
+                label: Text(ru ? 'К вопросам' : 'Go to questions'),
+              ),
+            ),
+          ),
+          body: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 820),
+              child: ListView(
+                padding: const EdgeInsets.all(18),
+                children: [
+                  for (final m in reading) ...[
+                    Text(
+                      '${ru ? "Раунд" : "Round"} ${m.round + 1} · ${m.title}',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    for (final text in m.explanations)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          text,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                      ),
+                    const Divider(height: 36),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      }
       final matches = plan.parts.indexed
           .where(
             (item) =>
@@ -318,11 +374,28 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (fullArticle != null || reading.isNotEmpty)
+                          FilledButton.tonalIcon(
+                            key: const Key('topic-full-theory'),
+                            icon: const Icon(Icons.auto_stories_outlined),
+                            label: Text(
+                              ru
+                                  ? 'Теория по всей теме'
+                                  : 'Read the full topic',
+                            ),
+                            onPressed: () {
+                              if (fullArticle != null) {
+                                context.push(fullArticle!);
+                              } else {
+                                setState(() => showReading = true);
+                              }
+                            },
+                          ),
                         Row(
                           children: [
                             Expanded(
                               child: Text(
-                                strings.uiChooseAChapter,
+                                ru ? 'Вопросы по раундам' : 'Question rounds',
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                             ),
@@ -522,7 +595,7 @@ class _QuizMeta extends StatelessWidget {
         children: [
           Text(
             series > 0
-                ? strings.uiChaptersCount(series)
+                ? '${ru ? "Раундов" : "Rounds"}: $series · ${strings.uiQuestionsCount(count)}'
                 : strings.uiQuestionsCount(count),
             style: theme.textTheme.bodySmall,
           ),
@@ -745,7 +818,7 @@ String _packChapterName(String id, int i, bool ru, int start) {
   };
   final values = names[id];
   if (ru && values != null && i < values.length) return values[i];
-  return '${ru ? "Часть" : "Part"} ${i + 1} · ${ru ? "с вопроса" : "from question"} $start';
+  return '${ru ? "Раунд" : "Round"} ${i + 1}';
 }
 
 String _levelLabel(AppLocalizations strings, int level) => switch (level) {

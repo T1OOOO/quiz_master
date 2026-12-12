@@ -15,6 +15,25 @@ class _Files extends CachingAssetBundle {
 
 void main() {
   test(
+    'food rounds have matching illustrated topics in both languages',
+    () async {
+      for (final ru in [true, false]) {
+        for (final id in ['pasta', 'dumplings']) {
+          final rounds = await pictureChapters(_Files(), id, ru);
+          expect(
+            rounds.map((r) => r.count).toList()..sort(),
+            id == 'pasta' ? [25, 28] : [26, 26],
+          );
+          expect(rounds.map((r) => r.name).toSet(), hasLength(2));
+          for (final r in rounds) {
+            expect(r.art, isNotNull);
+            expect(File(r.art!).existsSync(), isTrue);
+          }
+        }
+      }
+    },
+  );
+  test(
     'balanced chapters cover the source exactly, preferring topic boundaries',
     () {
       for (final n in [

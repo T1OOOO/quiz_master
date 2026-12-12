@@ -8,7 +8,7 @@
     "Различать восемь пород по шерсти и расположению розеток"
   ],
   "source_quiz_ids": [],
-  "article_markdown": "Начните с длины шерсти. Затем посмотрите, вьётся ли она и где расположены розетки. Розеткой называют участок, на котором волоски расходятся из одной точки. Круп — задняя часть спины.\n\n## Абиссинская\n\nУ абиссинской свинки жёсткие короткие волоски расходятся от центров розеток. Там, где встречаются две розетки, шерсть поднимается гребнем.\n\n## Рекс\n\nУ рекса короткая плотная шерсть. Волоски слегка изогнуты и стоят торчком по всему телу.\n\n## Шелти\n\nУ шелти гладкая длинная шерсть уходит назад от мордочки. Лоб остаётся открытым, хохолка нет.\n\n## Коронет\n\nУ коронета длинная гладкая шерсть, как у шелти. Отличительный признак — круглый хохолок на лбу.\n\n## Тексель\n\nТексель напоминает шелти, только вместо гладкой шубки у него упругие волны и локоны. Лоб без хохолка.\n\n## Мерино\n\nУ мерино сочетаются две приметы — длинные завитки текселя и хохолок коронета.\n\n## Перуанская\n\nУ перуанской свинки две розетки на крупе. Длинная прямая шерсть растёт вперёд и нависает над мордочкой.\n\n## Альпака\n\nУ альпаки, как у перуанской свинки, на крупе две розетки. Длинные пряди у альпаки вьются.",
+  "article_markdown": "Начните с длины шерсти. Затем посмотрите, вьётся ли она и где расположены розетки. Розеткой называют участок, на котором волоски расходятся из одной точки. Круп — задняя часть спины.\n\n## Абиссинская\n\n![Абиссинская](resource:assets/quizipedia/cavy-aby.jpg)\n\n[Фото: Ilyusha isakov](https://commons.wikimedia.org/wiki/File:Abyssinian_guinea_pig.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nУ абиссинской свинки жёсткие короткие волоски расходятся от центров розеток. Там, где встречаются две розетки, шерсть поднимается гребнем.\n\n## Рекс\n\n![Рекс](resource:assets/quizipedia/cavy-rex.webp)\n\n*Иллюстрация Квизипедии, созданная с помощью ИИ.*\n\nУ рекса короткая плотная шерсть. Волоски слегка изогнуты и стоят торчком по всему телу.\n\n## Шелти\n\n![Шелти](resource:assets/quizipedia/cavy-silkie.webp)\n\n*Иллюстрация Квизипедии, созданная с помощью ИИ.*\n\n\nУ шелти гладкая длинная шерсть уходит назад от мордочки. Лоб остаётся открытым, хохолка нет.\n\n## Коронет\n\n![Коронет](resource:assets/quizipedia/cavy-coronet.jpg)\n\n[Фото: Abrahami](https://commons.wikimedia.org/wiki/File:Coronet_cavia.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nУ коронета длинная гладкая шерсть, как у шелти. Отличительный признак — круглый хохолок на лбу.\n\n## Тексель\n\n![Тексель](resource:assets/quizipedia/cavy-texel.jpg)\n\n[Фото: Just chaos](https://commons.wikimedia.org/wiki/File:Texel_guinea_pig.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)\n\nТексель напоминает шелти, только вместо гладкой шубки у него упругие волны и локоны. Лоб без хохолка.\n\n## Мерино\n\n![Мерино](resource:assets/quizipedia/cavy-merino.webp)\n\n*Иллюстрация Квизипедии, созданная с помощью ИИ.*\n\n\nУ мерино сочетаются две приметы — длинные завитки текселя и хохолок коронета.\n\n## Перуанская\n\n![Перуанская](resource:assets/quizipedia/cavy-peru.jpg)\n\n[Фото: Jenica](https://commons.wikimedia.org/wiki/File:Rene_the_long-haired_Satin_Peruvian_Guinea_pig.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)\n\nУ перуанской свинки две розетки на крупе. Длинная прямая шерсть растёт вперёд и нависает над мордочкой.\n\n## Альпака\n\n![Альпака](resource:assets/quizipedia/cavy-alpaca.jpg)\n\n[Фото: Dnawrot](https://commons.wikimedia.org/wiki/File:Alpaka_Cavia.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nУ альпаки, как у перуанской свинки, на крупе две розетки. Длинные пряди у альпаки вьются.",
   "sources": [
     {
       "id": "cavy-1",
@@ -68,7 +68,8 @@
       "explanation": "У абиссинской свинки жёсткие короткие волоски расходятся от центров розеток. Там, где встречаются две розетки, шерсть поднимается гребнем.",
       "source_refs": [
         "cavy-1"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-aby.jpg"
     },
     {
       "id": "study-guinea-pigs-002",
@@ -86,7 +87,8 @@
       "explanation": "У рекса короткая плотная шерсть. Волоски слегка изогнуты и стоят торчком по всему телу.",
       "source_refs": [
         "cavy-2"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-rex.webp"
     },
     {
       "id": "study-guinea-pigs-003",
@@ -104,7 +106,8 @@
       "explanation": "У шелти гладкая длинная шерсть уходит назад от мордочки. Лоб остаётся открытым, хохолка нет.",
       "source_refs": [
         "cavy-3"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-silkie.webp"
     },
     {
       "id": "study-guinea-pigs-004",
@@ -122,7 +125,8 @@
       "explanation": "У коронета длинная гладкая шерсть, как у шелти. Отличительный признак — круглый хохолок на лбу.",
       "source_refs": [
         "cavy-4"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-coronet.jpg"
     },
     {
       "id": "study-guinea-pigs-005",
@@ -140,7 +144,8 @@
       "explanation": "Тексель напоминает шелти, только вместо гладкой шубки у него упругие волны и локоны. Лоб без хохолка.",
       "source_refs": [
         "cavy-5"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-texel.jpg"
     },
     {
       "id": "study-guinea-pigs-006",
@@ -158,7 +163,8 @@
       "explanation": "У мерино сочетаются две приметы — длинные завитки текселя и хохолок коронета.",
       "source_refs": [
         "cavy-6"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-merino.webp"
     },
     {
       "id": "study-guinea-pigs-007",
@@ -176,7 +182,8 @@
       "explanation": "У перуанской свинки две розетки на крупе. Длинная прямая шерсть растёт вперёд и нависает над мордочкой.",
       "source_refs": [
         "cavy-7"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-peru.jpg"
     },
     {
       "id": "study-guinea-pigs-008",
@@ -194,7 +201,8 @@
       "explanation": "У альпаки, как у перуанской свинки, на крупе две розетки. Длинные пряди у альпаки вьются.",
       "source_refs": [
         "cavy-8"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-alpaca.jpg"
     },
     {
       "id": "study-guinea-pigs-009",
@@ -212,7 +220,8 @@
       "explanation": "У коронета длинная гладкая шерсть, как у шелти. Отличительный признак — круглый хохолок на лбу.",
       "source_refs": [
         "cavy-4"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-coronet.jpg"
     },
     {
       "id": "study-guinea-pigs-010",
@@ -230,7 +239,8 @@
       "explanation": "У шелти гладкая длинная шерсть уходит назад от мордочки. Лоб остаётся открытым, хохолка нет.",
       "source_refs": [
         "cavy-3"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-silkie.webp"
     },
     {
       "id": "study-guinea-pigs-011",
@@ -248,7 +258,8 @@
       "explanation": "У альпаки, как у перуанской свинки, на крупе две розетки. Длинные пряди у альпаки вьются.",
       "source_refs": [
         "cavy-8"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-alpaca.jpg"
     },
     {
       "id": "study-guinea-pigs-012",
@@ -266,7 +277,8 @@
       "explanation": "У рекса короткая плотная шерсть. Волоски слегка изогнуты и стоят торчком по всему телу.",
       "source_refs": [
         "cavy-2"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-rex.webp"
     },
     {
       "id": "study-guinea-pigs-013",
@@ -285,7 +297,9 @@
       "source_refs": [
         "cavy-4",
         "cavy-6"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-coronet.jpg",
+      "second_illustration_asset": "assets/quizipedia/cavy-merino.webp"
     },
     {
       "id": "study-guinea-pigs-014",
@@ -304,7 +318,9 @@
       "source_refs": [
         "cavy-7",
         "cavy-8"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-peru.jpg",
+      "second_illustration_asset": "assets/quizipedia/cavy-alpaca.jpg"
     },
     {
       "id": "study-guinea-pigs-015",
@@ -323,7 +339,9 @@
       "source_refs": [
         "cavy-1",
         "cavy-2"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-aby.jpg",
+      "second_illustration_asset": "assets/quizipedia/cavy-rex.webp"
     },
     {
       "id": "study-guinea-pigs-016",
@@ -342,7 +360,9 @@
       "source_refs": [
         "cavy-3",
         "cavy-4"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-silkie.webp",
+      "second_illustration_asset": "assets/quizipedia/cavy-coronet.jpg"
     },
     {
       "id": "study-guinea-pigs-017",
@@ -361,7 +381,9 @@
       "source_refs": [
         "cavy-5",
         "cavy-6"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-texel.jpg",
+      "second_illustration_asset": "assets/quizipedia/cavy-merino.webp"
     },
     {
       "id": "study-guinea-pigs-018",
@@ -380,7 +402,9 @@
       "source_refs": [
         "cavy-2",
         "cavy-6"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-rex.webp",
+      "second_illustration_asset": "assets/quizipedia/cavy-merino.webp"
     },
     {
       "id": "study-guinea-pigs-019",
@@ -399,7 +423,9 @@
       "source_refs": [
         "cavy-7",
         "cavy-4"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-peru.jpg",
+      "second_illustration_asset": "assets/quizipedia/cavy-coronet.jpg"
     },
     {
       "id": "study-guinea-pigs-020",
@@ -418,7 +444,9 @@
       "source_refs": [
         "cavy-6",
         "cavy-8"
-      ]
+      ],
+      "illustration_asset": "assets/quizipedia/cavy-merino.webp",
+      "second_illustration_asset": "assets/quizipedia/cavy-alpaca.jpg"
     }
   ]
 }

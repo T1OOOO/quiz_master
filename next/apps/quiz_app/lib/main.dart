@@ -244,6 +244,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
             path: '/quizipedia',
             builder: (context, state) => QuizipediaPage(
               simpleHome: true,
+              onSettings: () => showAppearanceSheet(context),
               homeTopic: state.uri.queryParameters['topic'],
               homeBuilder: (cards) => _PlayHome(
                 atlasCards: cards,
@@ -444,7 +445,7 @@ class _MainNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
-    if (path == '/feedback' || path.startsWith('/join/')) {
+    if (!{'/quizipedia', '/study', '/history'}.contains(path)) {
       return Scaffold(body: body);
     }
 
@@ -514,7 +515,7 @@ class _MainNavigation extends StatelessWidget {
     return Scaffold(
       body: body,
       bottomNavigationBar: NavigationBar(
-        height: 64,
+        height: 54,
         selectedIndex: selected,
         onDestinationSelected: select,
         destinations: [

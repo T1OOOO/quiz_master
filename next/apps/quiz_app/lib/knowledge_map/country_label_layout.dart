@@ -230,6 +230,7 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
   Map<String, (double, double)> previous = const {},
   Map<String, (double, double)> preferred = const {},
   String? selectedId,
+  bool centerClipped = false,
 }) {
   final outlines = <String, Map>{};
   for (final item in visible) {
@@ -265,6 +266,40 @@ Map<String, (double, double)> visibleCountryLabelAnchors(
     }
     // Use a larger retention area so labels don't jump back on a short pan.
     final anchor = previous[id];
+    // Recenter a clipped country after a substantial pan, without jitter on small moves.
+    if (centerClipped && anchor != null) {
+      final outline = outlines[id]!;
+      final geometry = outline['geometry'];
+      if (geometry is Map) {
+        bool clipped(Object? coords) {
+          if (coords is! List || coords.isEmpty) return false;
+          if (coords.first is List) return coords.any(clipped);
+          return coords.length >= 2 &&
+              coords[0] is num &&
+              coords[1] is num &&
+              !viewport.contains(
+                (coords[0] as num).toDouble(),
+                (coords[1] as num).toDouble(),
+              );
+        }
+
+        if (clipped(geometry['coordinates'])) {
+          final point =
+              countryLabelAnchor(outline, placementBounds) ??
+              countryLabelAnchor(outline, viewport);
+          if (point != null) {
+            final dx = (point.longitude - anchor.$1).abs();
+            final dy = (point.latitude - anchor.$2).abs();
+            if (!placementBounds.contains(anchor.$1, anchor.$2) ||
+                dx > viewport._width * .055 ||
+                dy > (viewport.north - viewport.south) * .055) {
+              result[id] = (point.longitude, point.latitude);
+              continue;
+            }
+          }
+        }
+      }
+    }
     if (anchor != null && retentionBounds.contains(anchor.$1, anchor.$2)) {
       result[id] = anchor;
       continue;
