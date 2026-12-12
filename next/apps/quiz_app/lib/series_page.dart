@@ -469,8 +469,8 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                             IconButton.filledTonal(
                               key: Key('chapter-read-$i'),
                               tooltip: ru
-                                  ? 'Материалы к части ${i + 1}'
-                                  : 'Study part ${i + 1}',
+                                  ? 'Материалы к раунду ${i + 1}'
+                                  : 'Study round ${i + 1}',
                               onPressed: () => _openReader(context, chapter, i),
                               icon: const Icon(Icons.menu_book_rounded),
                             ),

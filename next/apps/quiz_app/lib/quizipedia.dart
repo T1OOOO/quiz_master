@@ -1552,6 +1552,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 label: Text(_t(context, 'Download app', 'Скачать приложение')),
                 onPressed: () => context.push('/downloads'),
               ),
+          // The global feedback action occupies the last app bar slot.
+          if (widget.simpleHome) const SizedBox(width: 52),
           if (!widget.simpleHome)
             IconButton(
               tooltip: _t(context, 'Credits', 'Источники'),

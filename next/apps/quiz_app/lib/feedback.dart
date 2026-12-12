@@ -193,36 +193,31 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
           onPressed: _opening ? null : _open,
           child: const Icon(Icons.support_agent),
         );
-        if (route != '/quizipedia') {
-          return Stack(
-            children: [
-              RepaintBoundary(key: _boundary, child: widget.child),
-              if (show)
-                PositionedDirectional(
-                  end: 12,
-                  bottom: 88 + MediaQuery.viewInsetsOf(context).bottom,
-                  child: SafeArea(child: PointerInterceptor(child: button)),
-                ),
-            ],
-          );
-        }
-        return Column(
+        final home = route == '/quizipedia';
+        final game = route.startsWith('/series/') || route.startsWith('/play/');
+        return Stack(
           children: [
-            Expanded(
-              child: RepaintBoundary(key: _boundary, child: widget.child),
-            ),
-            if (show && MediaQuery.viewInsetsOf(context).bottom == 0)
-              ColoredBox(
-                color: Theme.of(context).scaffoldBackgroundColor,
+            RepaintBoundary(key: _boundary, child: widget.child),
+            if (show)
+              PositionedDirectional(
+                end: home ? 4 : 12,
+                top: home ? 4 : null,
+                bottom: home
+                    ? null
+                    : (game ? 8 : 88) + MediaQuery.viewInsetsOf(context).bottom,
                 child: SafeArea(
-                  top: false,
-                  child: Padding(
-                    key: const Key('feedback-footer'),
-                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: button,
-                    ),
+                  child: PointerInterceptor(
+                    child: home
+                        ? IconButton(
+                            tooltip: AppLocalizations.of(context)!
+                                .feedbackSendFeedback,
+                            onPressed: _opening ? null : _open,
+                            icon: Icon(
+                              Icons.support_agent,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          )
+                        : button,
                   ),
                 ),
               ),
