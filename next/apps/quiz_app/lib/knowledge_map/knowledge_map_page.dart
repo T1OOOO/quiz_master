@@ -508,6 +508,69 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   double _initialCountryPanelHeight(Size viewport) =>
       math.min(400, viewport.height * .48);
   double? countryPanelHeight;
+  double? _sideWidth;
+  double _sideInset = 0;
+  final _hint = ValueNotifier<(MapCountry, Offset)?>(null);
+  final _spaceVisible = ValueNotifier<bool>(false);
+
+  Future<void> _countryMenu(Offset local, Offset global) async {
+    final c = controller;
+    if (practice || !ready || c == null) return;
+    final point = math.Point<double>(local.dx, local.dy);
+    String? id;
+    try {
+      final markers = await queryCountryMarkers(c, point);
+      final hits = markers.isEmpty
+          ? await c.queryRenderedFeatures(point, ['land'], null)
+          : markers;
+      id = hits.firstOrNull?['properties']?['country_id'] as String?;
+    } catch (_) {
+      return;
+    }
+    if (!mounted || c != controller || id == null || practice) return;
+    final country = state?.countryById(id);
+    if (country == null) return;
+    clearHover();
+    final bounds = Overlay.of(context).context.findRenderObject() as RenderBox;
+    final result = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromRect(
+        bounds.globalToLocal(global) & const Size(1, 1),
+        Offset.zero & bounds.size,
+      ),
+      items: [
+        PopupMenuItem<int>(
+          enabled: false,
+          child: Text(ru ? country.nameRu : country.nameEn),
+        ),
+        PopupMenuItem(value: 0, child: Text(tr('Country details', 'О стране'))),
+        PopupMenuItem(
+          value: 1,
+          child: Text(tr('Centre on country', 'Показать в центре')),
+        ),
+        PopupMenuItem(
+          value: 2,
+          child: Text(tr('Neighbours and waters', 'Соседи и водоёмы')),
+        ),
+      ],
+    );
+    if (!mounted || result == null || practice) return;
+    if (result == 2) {
+      final choice = await showCountryConnections(
+        context,
+        country: country,
+        countries: state!.countries,
+        borders: borders,
+        waters: waters,
+        russian: ru,
+      );
+      if (mounted && choice != null) await select(choice, move: true);
+    } else {
+      await select(id, move: result == 1);
+      if (mounted && result == 0) setState(() => countryDetailsOpen = true);
+    }
+  }
+
   bool practice = false;
   bool practiceBusy = false;
   int practiceMode = 0;
@@ -2041,6 +2104,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   @override
   void dispose() {
     notifyAtlasLandReady();
+    _hint.dispose();
+    _spaceVisible.dispose();
+    if (kIsWeb) unawaited(BrowserContextMenu.enableContextMenu());
     startupTimer?.cancel();
     hoverTimer?.cancel();
     hover.clear();
@@ -3593,6 +3659,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   void queueHoverFilter() {
+    if (mounted) {
+      final country = state?.countryById(hover.countryId);
+      final pos = hover.point;
+      _hint.value =
+          country != null && pos != null && pos != Offset.zero && !practice
+          ? (country, pos)
+          : null;
+    }
     if (!mounted || !ready || controller == null) return;
     final c = controller;
     final attempt = generation;
@@ -3779,6 +3853,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     cameraMoving = false;
     if (!mounted || !ready || c == null) return;
     final zoom = c.cameraPosition?.zoom ?? 0;
+    _spaceVisible.value = globeMode && zoom <= 2.4;
     if (zoom >= 4.5 && showLandmarks && !heritageFailed) {
       unawaited(loadHeritagePlaces());
     }
@@ -5105,6 +5180,29 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           child: Column(
             mainAxisSize: countryPanel ? MainAxisSize.max : MainAxisSize.min,
             children: [
+              if (countryPanel && countryPanelOnSide)
+                MouseRegion(
+                  cursor: SystemMouseCursors.grab,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onHorizontalDragUpdate: (event) => setState(
+                      () => _sideInset = (_sideInset - event.delta.dx).clamp(
+                        0.0,
+                        viewport.width -
+                            (_sideWidth ??
+                                    (viewport.width >= 1200 ? 420.0 : 340.0))
+                                .clamp(0.0, viewport.width * .52),
+                      ),
+                    ),
+                    onDoubleTap: () => setState(() => _sideInset = 0),
+                    child: const SizedBox(
+                      height: 24,
+                      child: Center(
+                        child: Icon(Icons.drag_handle_rounded, size: 22),
+                      ),
+                    ),
+                  ),
+                ),
               if (countryPanel && !countryPanelOnSide)
                 GestureDetector(
                   key: const ValueKey('country-panel-resize'),
@@ -5251,7 +5349,23 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                       story,
                                       const SizedBox(height: 18),
                                     ],
-                                    reference,
+                                    if (countryPanel)
+                                      DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .surfaceContainerLow,
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(14),
+                                          child: reference,
+                                        ),
+                                      )
+                                    else
+                                      reference,
                                   ],
                                 ),
                         ),
@@ -5319,8 +5433,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               final panelWidth = practiceOnSide
                   ? math.min(330.0, viewport.width * .42) + 12
                   : panelOpen && countryPanelOnSide
-                  ? math.min(340.0, viewport.width * .4)
+                  ? (_sideWidth ?? (viewport.width >= 1200 ? 420.0 : 340.0))
+                        .clamp(
+                          math.min(290.0, viewport.width * .4),
+                          viewport.width * .52,
+                        )
+                        .toDouble()
                   : 0.0;
+              final mapInset = panelOpen && selected != null && _sideInset > 0
+                  ? 0.0
+                  : panelWidth;
               final compactDirectory = viewport.width <= 520 && !keyboardOpen;
               final menuBottom = math.min(
                 panelHeight + _aboveAtlasToolbar,
@@ -5335,7 +5457,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   ? practiceHeight + 12
                   : panelHeight;
               final currentMapViewport = Size(
-                viewport.width - panelWidth,
+                viewport.width - mapInset,
                 viewport.height - mapBottom,
               );
               final cameraBounds = AtlasCameraControls.bounds(
@@ -5379,7 +5501,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       !unsupported)
                     Positioned(
                       left: 0,
-                      right: panelWidth,
+                      right: mapInset,
                       top: 0,
                       bottom: mapBottom,
                       child:
@@ -5399,59 +5521,155 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             clearHover,
                           ) ??
                           widget.mapBuilder?.call(context, select) ??
-                          MouseRegion(
-                            onExit: (_) {
-                              pointerOnMap = null;
-                              if (!cameraMoving) clearHover();
+                          Listener(
+                            onPointerDown: (event) {
+                              if (event.buttons == 2)
+                                unawaited(
+                                  _countryMenu(
+                                    event.localPosition,
+                                    event.position,
+                                  ),
+                                );
                             },
-                            child: MapLibreMap(
-                              key: ValueKey(generation),
-                              trackCameraPosition: true,
-                              styleString: '{"version":8,"sources":{},"layers":[{"id":"sea","type":"background","paint":{"background-color":"#9ec6df"}}]}',
-                              initialCameraPosition:
-                                  switch (widget.initialView?.camera) {
-                                    final camera? => CameraPosition(
-                                      target: LatLng(
-                                        camera.latitude,
-                                        camera.longitude,
+                            child: MouseRegion(
+                              onEnter: (_) {
+                                if (kIsWeb)
+                                  unawaited(
+                                    BrowserContextMenu.disableContextMenu(),
+                                  );
+                              },
+                              onExit: (_) {
+                                if (kIsWeb)
+                                  unawaited(
+                                    BrowserContextMenu.enableContextMenu(),
+                                  );
+                                pointerOnMap = null;
+                                if (!cameraMoving) clearHover();
+                              },
+                              child: MapLibreMap(
+                                key: ValueKey(generation),
+                                trackCameraPosition: true,
+                                styleString: '{"version":8,"sources":{},"layers":[{"id":"sea","type":"background","paint":{"background-color":"#9ec6df"}}]}',
+                                initialCameraPosition:
+                                    switch (widget.initialView?.camera) {
+                                      final camera? => CameraPosition(
+                                        target: LatLng(
+                                          camera.latitude,
+                                          camera.longitude,
+                                        ),
+                                        zoom: camera.zoom,
                                       ),
-                                      zoom: camera.zoom,
-                                    ),
-                                    null => const CameraPosition(
-                                      target: LatLng(20, 10),
-                                      zoom: 1.6,
-                                    ),
-                                  },
-                              onMapCreated: (c) {
-                                controller = c;
-                                c.onMapMouseMove.add(onMouseMove);
-                              },
-                              onStyleLoadedCallback: setup,
-                              onCameraMove: (_) {
-                                visibleRequest++;
-                                if (!cameraMoving) {
-                                  cameraMoving = true;
-                                  hoverTimer?.cancel();
-                                  hover.begin();
-                                  if (visibleOpen) {
-                                    setState(() => visibleOpen = false);
+                                      null => const CameraPosition(
+                                        target: LatLng(20, 10),
+                                        zoom: 1.6,
+                                      ),
+                                    },
+                                onMapCreated: (c) {
+                                  controller = c;
+                                  c.onMapMouseMove.add(onMouseMove);
+                                },
+                                onStyleLoadedCallback: setup,
+                                onCameraMove: (_) {
+                                  visibleRequest++;
+                                  if (!cameraMoving) {
+                                    cameraMoving = true;
+                                    _hint.value = null;
+                                    _spaceVisible.value = false;
+                                    hoverTimer?.cancel();
+                                    hover.begin();
+                                    if (visibleOpen) {
+                                      setState(() => visibleOpen = false);
+                                    }
                                   }
-                                }
-                              },
-                              onCameraIdle: onCameraSettled,
-                              onMapIdle: _onMapIdle,
-                              onMapClick: tap,
-                              featureTapsTriggersMapClick: true,
-                              compassEnabled: false,
-                              attributionButtonPosition:
-                                  AttributionButtonPosition.bottomRight,
+                                },
+                                onCameraIdle: onCameraSettled,
+                                onMapIdle: _onMapIdle,
+                                onMapClick: tap,
+                                featureTapsTriggersMapClick: true,
+                                compassEnabled: false,
+                                attributionButtonPosition:
+                                    AttributionButtonPosition.bottomRight,
+                              ),
                             ),
                           ),
                     ),
+                  if (globeMode)
+                    Positioned(
+                      left: 0,
+                      right: mapInset,
+                      top: 0,
+                      bottom: mapBottom,
+                      child: IgnorePointer(
+                        child: ValueListenableBuilder<bool>(
+                          valueListenable: _spaceVisible,
+                          builder: (_, show, _) => show
+                              ? const CustomPaint(painter: _OrbitBackdrop())
+                              : const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
+                  if (!practice)
+                    Positioned(
+                      left: 0,
+                      right: mapInset,
+                      top: 0,
+                      bottom: mapBottom,
+                      child: IgnorePointer(
+                        child: ValueListenableBuilder<(MapCountry, Offset)?>(
+                          valueListenable: _hint,
+                          builder: (_, entry, _) {
+                            if (entry == null || cameraMoving)
+                              return const SizedBox.shrink();
+                            final (country, pt) = entry;
+                            final origin = clampHoverTooltip(
+                              pt + const Offset(16, 18),
+                              currentMapViewport,
+                              const Size(238, 94),
+                            );
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  left: origin.dx,
+                                  top: origin.dy,
+                                  child: Material(
+                                    color: const Color(0xf0122842),
+                                    borderRadius: BorderRadius.circular(12),
+                                    elevation: 4,
+                                    child: Container(
+                                      constraints: const BoxConstraints(
+                                        maxWidth: 230,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 10,
+                                      ),
+                                      child: Text(
+                                        [
+                                          ru ? country.nameRu : country.nameEn,
+                                          ?capitalThematicLabel(
+                                            country,
+                                            russian: ru,
+                                          ),
+                                        ].join(' · '),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+
                   if (_feedbackMapFrame case final frame?)
                     Positioned(
                       left: 0,
-                      right: panelWidth,
+                      right: mapInset,
                       top: 0,
                       bottom: mapBottom,
                       child: IgnorePointer(
@@ -5461,7 +5679,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   if (ready && !failed && globeProjectionSupported)
                     Positioned(
                       left: 0,
-                      right: panelWidth,
+                      right: mapInset,
                       top: 0,
                       bottom: mapBottom,
                       child: IgnorePointer(
@@ -6145,10 +6363,48 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           ],
                         ),
                       ),
+                    if (panelOpen && countryPanelOnSide && selected != null)
+                      Positioned(
+                        right:
+                            panelWidth +
+                            _sideInset.clamp(0.0, viewport.width - panelWidth),
+                        top: 0,
+                        bottom: 0,
+                        width: 12,
+                        child: PointerInterceptor(
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.resizeColumn,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onHorizontalDragUpdate: (event) => setState(
+                                () => _sideWidth = (panelWidth - event.delta.dx)
+                                    .clamp(
+                                      math.min(290.0, viewport.width * .4),
+                                      viewport.width * .52,
+                                    ),
+                              ),
+                              onDoubleTap: () =>
+                                  setState(() => _sideWidth = null),
+                              child: Center(
+                                child: Container(
+                                  width: 5,
+                                  height: 80,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xff85bcec),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     if (panelOpen && selected != null)
                       Positioned(
                         left: countryPanelOnSide ? null : 0,
-                        right: 0,
+                        right: countryPanelOnSide
+                            ? _sideInset.clamp(0.0, viewport.width - panelWidth)
+                            : 0,
                         top: countryPanelOnSide ? 0 : null,
                         bottom: 0,
                         child: SizedBox(
@@ -6511,4 +6767,72 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       ),
     );
   }
+}
+
+class _OrbitBackdrop extends CustomPainter {
+  const _OrbitBackdrop();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final margin = (size.width - size.height) / 2;
+    if (margin < 100) return;
+    final random = math.Random(712);
+    for (int i = 0; i < 85; i++) {
+      final x = random.nextDouble() * margin * .85;
+      canvas.drawCircle(
+        Offset(
+          i.isEven ? x : size.width - x,
+          random.nextDouble() * size.height,
+        ),
+        random.nextDouble() * 1.25,
+        Paint()..color = const Color(0x80b8d8ff),
+      );
+    }
+    void planet(Offset point, double radius, Color light, Color dark) {
+      canvas.drawCircle(
+        point,
+        radius,
+        Paint()
+          ..shader = ui.Gradient.radial(
+            point - Offset(radius * .4, radius * .4),
+            radius * 1.5,
+            [light, dark],
+          ),
+      );
+    }
+
+    final r = math.min(48.0, margin * .19);
+    final sun = Offset(margin * .42, size.height * .28);
+    canvas.drawCircle(
+      sun,
+      r * 1.8,
+      Paint()
+        ..shader = ui.Gradient.radial(sun, r * 1.8, [
+          const Color(0xaaffb341),
+          const Color(0x00ff9820),
+        ]),
+    );
+    planet(sun, r, const Color(0xfffff3af), const Color(0xffed7d20));
+    planet(
+      Offset(margin * .56, size.height * .71),
+      r * .36,
+      const Color(0xffedaf86),
+      const Color(0xff62373d),
+    );
+    final saturn = Offset(size.width - margin * .48, size.height * .34);
+    planet(saturn, r * .58, const Color(0xfff5dfad), const Color(0xff85695b));
+    canvas.save();
+    canvas.translate(saturn.dx, saturn.dy);
+    canvas.rotate(-.3);
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset.zero, width: r * 2.1, height: r * .46),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = const Color(0xb8f5d7a9),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_OrbitBackdrop oldDelegate) => false;
 }

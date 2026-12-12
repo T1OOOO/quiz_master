@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -209,10 +209,49 @@ class _HistoryMapState extends State<HistoryMap> {
           .where(polity.contains)
           .firstOrNull;
 
+  double? _readerWidth;
+  Future<void> _polityMenu(
+    _Polity? polity,
+    List<Map> events,
+    Offset position,
+  ) async {
+    if (polity == null) return;
+    final box = Overlay.of(context).context.findRenderObject() as RenderBox;
+    final result = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromRect(
+        box.globalToLocal(position) & const Size(1, 1),
+        Offset.zero & box.size,
+      ),
+      items: [
+        PopupMenuItem<int>(
+          enabled: false,
+          child: Text(polityName(polity.name)),
+        ),
+        PopupMenuItem(
+          value: 0,
+          child: Text(
+            widget.russian
+                ? 'События на этой территории'
+                : 'Events in this territory',
+          ),
+        ),
+        PopupMenuItem(
+          value: 1,
+          child: Text(widget.russian ? 'Снять выделение' : 'Clear selection'),
+        ),
+      ],
+    );
+    if (!mounted || result == null) return;
+    selectPolity(result == 0 ? polity : null, events);
+  }
+
   void selectPolity(_Polity? polity, List<Map> events) {
-    if (selected == polity && country == null) return;
+    if (selected == polity && country == null && (polity == null || readerOpen))
+      return;
     setState(() {
       updatePolityFilter(polity, events);
+      readerOpen = polity != null;
       hovered = null;
       country = null;
       resetReader();
@@ -263,6 +302,7 @@ class _HistoryMapState extends State<HistoryMap> {
 
   @override
   void dispose() {
+    if (kIsWeb) unawaited(BrowserContextMenu.enableContextMenu());
     relief?.dispose();
     transform.dispose();
     super.dispose();
@@ -549,7 +589,14 @@ class _HistoryMapState extends State<HistoryMap> {
   });
 
   void hoverPolity(_Polity? polity) {
-    if (mounted && showPolityNames && hovered != polity) {
+    if (kIsWeb && (hovered == null) != (polity == null)) {
+      if (polity == null) {
+        unawaited(BrowserContextMenu.enableContextMenu());
+      } else {
+        unawaited(BrowserContextMenu.disableContextMenu());
+      }
+    }
+    if (mounted && hovered != polity) {
       setState(() => hovered = polity);
     }
   }
@@ -906,11 +953,9 @@ class _HistoryMapState extends State<HistoryMap> {
                 final active = visible.reversed
                     .where((p) => p.name == selected?.name)
                     .firstOrNull;
-                final highlighted =
-                    active ??
-                    (showPolityNames && visible.contains(hovered)
-                        ? hovered
-                        : null);
+                final highlighted = visible.contains(hovered)
+                    ? hovered
+                    : active;
                 final flag =
                     highlighted == null ||
                         (!showPolityFlags && highlighted != active)
@@ -943,6 +988,13 @@ class _HistoryMapState extends State<HistoryMap> {
                             visible.reversed
                                 .where((polity) => polity.name == id)
                                 .firstOrNull,
+                          ),
+                          onContext: (name, position) => _polityMenu(
+                            visible.reversed
+                                .where((p) => p.name == name)
+                                .firstOrNull,
+                            events,
+                            position,
                           ),
                           onSelect: (name) => selectPolity(
                             visible.reversed
@@ -1028,6 +1080,11 @@ class _HistoryMapState extends State<HistoryMap> {
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
                                       excludeFromSemantics: true,
+                                      onSecondaryTapUp: (tap) => _polityMenu(
+                                        polityAt(tap.localPosition),
+                                        events,
+                                        tap.globalPosition,
+                                      ),
                                       onTapUp: (tap) => selectPolity(
                                         polityAt(tap.localPosition),
                                         events,
@@ -1149,7 +1206,7 @@ class _HistoryMapState extends State<HistoryMap> {
                                     excludeFromSemantics: true,
                                   ),
                             label: Text(
-                              polityName(highlighted.name),
+                              '${polityName(highlighted.name)} · $year',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -1216,7 +1273,10 @@ class _HistoryMapState extends State<HistoryMap> {
                       final wide =
                           box.maxWidth >= 760 ||
                           (box.maxWidth >= 560 && box.maxHeight <= 440);
-                      final sideWidth = math.min(360.0, box.maxWidth * .39);
+                      final sideWidth = math.min(
+                        _readerWidth ?? 420.0,
+                        box.maxWidth * .49,
+                      );
                       final sheetHeight = keyboardOpen
                           ? box.maxHeight * .9
                           : math.min(
@@ -1244,6 +1304,33 @@ class _HistoryMapState extends State<HistoryMap> {
                               onSearch: () => chooseCountry(categoryEvents),
                             ),
                           ),
+                          if (readerOpen && wide)
+                            Positioned(
+                              right: sideWidth,
+                              top: 0,
+                              bottom: 0,
+                              width: 14,
+                              child: MouseRegion(
+                                cursor: SystemMouseCursors.resizeColumn,
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onHorizontalDragUpdate: (event) => setState(
+                                    () => _readerWidth =
+                                        (sideWidth - event.delta.dx).clamp(
+                                          math.min(280.0, box.maxWidth * .45),
+                                          box.maxWidth * .49,
+                                        ),
+                                  ),
+                                  child: Center(
+                                    child: Container(
+                                      width: 5,
+                                      height: 80,
+                                      color: const Color(0xff85bcec),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           if (readerOpen || reading != null)
                             Positioned(
                               top: wide ? 0 : null,

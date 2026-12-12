@@ -763,9 +763,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       builder: (context, box) {
         final hasContents =
             current != null && sections.length > 1 && !natureDirectory;
-        final side = hasContents && box.maxWidth >= 900;
+        final side = (hasContents || overview) && box.maxWidth >= 900;
         final available = box.maxWidth - (side ? 258 : 0);
-        final margin = max(16.0, (available - (overview ? 1220 : 1580)) / 2);
+        final margin = max(16.0, (available - (overview ? 1480 : 1580)) / 2);
         final width = available - 2 * margin;
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
@@ -776,7 +776,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ? 1
             : width < 525 * scale
             ? 2
-            : (width / (168 * scale)).round().clamp(3, 6);
+            : (width / (230 * scale)).round().clamp(3, 6);
         final tileWidth = (width - (cols - 1) * 10) / cols;
         final shelves = [
           (
@@ -862,30 +862,65 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
               child: Text(heading, style: theme.textTheme.titleLarge),
             ),
-            for (final section in <String?>[null, ...sections])
-              ListTile(
-                selected: selectedSection == section,
-                selectedTileColor: colors.primaryContainer,
-                selectedColor: colors.onPrimaryContainer,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                dense: true,
-                title: Text(
-                  section == null ? all : sectionName(section),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
+            if (overview)
+              for (final (name, _, items) in shelves) ...[
+                if (name.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 0, 4),
+                    child: Text(
+                      name,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: colors.primary,
+                      ),
+                    ),
                   ),
+                for (final topic in items.where(categories.contains))
+                  ListTile(
+                    dense: true,
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        catThemeArtAsset(topic),
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.cover,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                    title: Text(label(topic)),
+                    onTap: () => open(
+                      Uri(
+                        path: '/quizipedia',
+                        queryParameters: {'topic': topic},
+                      ).toString(),
+                    ),
+                  ),
+              ],
+            if (!overview)
+              for (final section in <String?>[null, ...sections])
+                ListTile(
+                  selected: selectedSection == section,
+                  selectedTileColor: colors.primaryContainer,
+                  selectedColor: colors.onPrimaryContainer,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  dense: true,
+                  title: Text(
+                    section == null ? all : sectionName(section),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  trailing: section == null
+                      ? null
+                      : Text('${itemsIn(section).length}'),
+                  onTap: () {
+                    if (sheet) Navigator.pop(context);
+                    if (selectedSection != section) setSection(section);
+                  },
                 ),
-                trailing: section == null
-                    ? null
-                    : Text('${itemsIn(section).length}'),
-                onTap: () {
-                  if (sheet) Navigator.pop(context);
-                  if (selectedSection != section) setSection(section);
-                },
-              ),
           ],
         );
         final grid = CustomScrollView(
@@ -970,44 +1005,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (!overview) const SizedBox(height: 12),
                     if (overview) ...[
-                      if (!short) ...[
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Expanded(child: header),
-                            FilledButton.tonalIcon(
-                              key: const Key('world-atlas-preview'),
-                              onPressed: () => open('/atlas/map-preview'),
-                              icon: const Icon(Icons.public, size: 18),
-                              label: Text(t('Карта мира', 'World map')),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (final (id, caption) in [
-                              ('flags', strings.uiFlags),
-                              ('songTitles', strings.uiSongs),
-                              ('childhoodPhotos', strings.uiChildhood),
-                            ]) ...[
-                              if (id != 'flags') const SizedBox(width: 8),
-                              Expanded(
-                                child: _QuickQuiz(
-                                  label: games
-                                      .firstWhere((g) => g.path == '/play/$id')
-                                      .title,
-                                  caption: caption,
-
-                                  narrow: width < 640 * scale,
-                                  onTap: () => open('/play/$id'),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
                       SizedBox(height: short ? 4 : 8),
                       Row(
                         children: [
@@ -1019,13 +1016,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               ),
                             ),
                           ),
-                          if (short)
-                            TextButton.icon(
-                              key: const Key('world-atlas-preview'),
-                              onPressed: () => open('/atlas/map-preview'),
-                              icon: const Icon(Icons.public, size: 18),
-                              label: Text(strings.uiMap),
+                          TextButton.icon(
+                            key: const Key('world-atlas-preview'),
+                            onPressed: () => open('/atlas/map-preview'),
+                            icon: const Icon(Icons.public, size: 18),
+                            label: Text(
+                              short || width < 310 * scale
+                                  ? strings.uiMap
+                                  : t('Карта мира', 'World map'),
                             ),
+                          ),
                           if (width >= 540 * scale)
                             TextButton.icon(
                               onPressed: () => open('/quizipedia/tags'),
@@ -1606,68 +1606,6 @@ class _TopicCover extends StatelessWidget {
                       ),
                     ],
                   ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickQuiz extends StatelessWidget {
-  const _QuickQuiz({
-    required this.label,
-    required this.caption,
-
-    required this.narrow,
-    required this.onTap,
-  });
-  final String label, caption;
-  final bool narrow;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Semantics(
-      button: true,
-      label: label,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Material(
-        color: colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: narrow ? 4 : 12,
-                vertical: 6,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.play_arrow_rounded,
-                    size: narrow ? 18 : 23,
-                    color: colors.primary,
-                  ),
-                  const SizedBox(width: 2),
-                  Flexible(
-                    child: Text(
-                      narrow ? caption : label,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontSize: narrow ? 13 : 15,
-                        color: colors.onSecondaryContainer,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
         ),
       ),

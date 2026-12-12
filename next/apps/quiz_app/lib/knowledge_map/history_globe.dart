@@ -45,6 +45,7 @@ class HistoryGlobe extends StatefulWidget {
     required this.polities,
     required this.year,
     required this.onSelect,
+    this.onContext,
     this.selectedName,
     this.focus,
     this.focusRequest = 0,
@@ -80,6 +81,7 @@ class HistoryGlobe extends StatefulWidget {
   worldOverlays;
   final int year;
   final ValueChanged<String?> onSelect;
+  final void Function(String?, Offset)? onContext;
   final String? selectedName;
   final HistoryEventPin? focus;
   final int focusRequest;
@@ -568,6 +570,10 @@ class _HistoryGlobeState extends State<HistoryGlobe>
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     excludeFromSemantics: true,
+                    onSecondaryTapUp: (event) => widget.onContext?.call(
+                      polityAt(event.localPosition),
+                      event.globalPosition,
+                    ),
                     onTapUp: (details) {
                       final selection = polityAt(details.localPosition);
                       setState(() => _selected = selection);

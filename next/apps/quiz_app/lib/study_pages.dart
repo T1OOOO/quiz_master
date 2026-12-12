@@ -525,6 +525,31 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               ),
                             ),
                           ),
+                        if (!folders && results.length > 1)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: FilledButton.tonalIcon(
+                                  icon: const Icon(Icons.auto_stories_outlined),
+                                  label: Text(
+                                    ru
+                                        ? 'Читать подряд · ${results.length}'
+                                        : 'Read together · ${results.length}',
+                                  ),
+                                  onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => _ReadingList(
+                                        title: category ?? l10n.studyLibrary,
+                                        articles: results,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
                         if (!folders && results.isEmpty)
                           SliverToBoxAdapter(
                             child: Center(child: Text(l10n.noSearchResults)),
@@ -608,6 +633,52 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
           ),
     );
   }
+}
+
+class _ReadingList extends StatelessWidget {
+  const _ReadingList({required this.title, required this.articles});
+  final String title;
+  final List<StudyModule> articles;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(title)),
+    body: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 920),
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+          itemCount: articles.length,
+          itemBuilder: (context, index) {
+            final article = articles[index];
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  child: Text(
+                    '${index + 1} / ${articles.length}   ${article.title}',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                _StudyArticleContent(module: article),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: () => context.push(
+                      '/study/${Uri.encodeComponent(article.id)}',
+                    ),
+                    icon: const Icon(Icons.open_in_new),
+                    label: Text(article.title),
+                  ),
+                ),
+                const Divider(),
+              ],
+            );
+          },
+        ),
+      ),
+    ),
+  );
 }
 
 class StudyArticlePage extends ConsumerWidget {
