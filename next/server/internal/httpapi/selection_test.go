@@ -15,9 +15,30 @@ func (selectedRouteService) CatalogFor(id string) (attempts.Catalog, error) {
 	if id != "q-selected" {
 		return attempts.Catalog{}, attempts.ErrValidation
 	}
-	c := attempts.Catalog{}
-	c.Quiz.QuizID = id
-	return c, nil
+	quiz := content.PublicQuiz{QuizID: id, Questions: make([]content.PublicQuestion, 41)}
+	for i := range quiz.Questions {
+		quiz.Questions[i] = content.PublicQuestion{QuestionID: "q-selected", Difficulty: "medium"}
+	}
+	return attempts.Catalog{Quiz: quiz, Rounds: attempts.RoundMetadataFor(quiz)}, nil
+}
+
+func TestRoundsEndpointUsesAuthoritativeSelectionWithoutGrading(t *testing.T) {
+	h := AttemptRoutes(selectedRouteService{}, func(context.Context, string) (Principal, error) { return Principal{ID: "p_owner", Kind: "guest"}, nil })
+	for _, tt := range []struct {
+		path string
+		want int
+	}{{"/v1/rounds?quiz_id=q-selected", 200}, {"/v1/rounds", 400}, {"/v1/rounds?quiz_id=q-selected&difficulty=hard", 400}, {"/v1/rounds?quiz_id=missing", 400}} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest("GET", tt.path, nil))
+		if w.Code != tt.want {
+			t.Fatalf("%s status=%d body=%s", tt.path, w.Code, w.Body.String())
+		}
+		if tt.want == 200 {
+			if !strings.Contains(w.Body.String(), `"quiz_id":"q-selected"`) || !strings.Contains(w.Body.String(), `"question_count":20`) || !strings.Contains(w.Body.String(), `"question_count":21`) || strings.Contains(w.Body.String(), "correct_answer") || strings.Contains(w.Body.String(), "private_grading") {
+				t.Fatalf("unsafe round metadata: %s", w.Body.String())
+			}
+		}
+	}
 }
 func (selectedRouteService) StartQuiz(_ context.Context, _ string, id string) (attempts.Attempt, error) {
 	if id == "legacy-archive" {

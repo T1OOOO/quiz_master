@@ -3939,6 +3939,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           id: country.id,
           name: ru ? country.nameRu : country.nameEn,
           detail: tr('Country', 'Страна'),
+          searchTerms: [ru ? country.nameEn : country.nameRu],
         ),
       for (final feature in capitals?['features'] as List? ?? const [])
         AtlasSearchEntry(
@@ -3946,6 +3947,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           id: feature['properties']['id'] as String,
           name: feature['properties'][ru ? 'name_ru' : 'name_en'] as String,
           detail: tr('Capital', 'Столица'),
+          searchTerms: [
+            feature['properties'][ru ? 'name_en' : 'name_ru'] as String,
+          ],
         ),
       for (final feature in places)
         AtlasSearchEntry(
@@ -3953,6 +3957,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           id: feature['properties']['id'] as String,
           name: feature['properties'][ru ? 'name_ru' : 'name_en'] as String,
           detail: tr('Place', 'Место'),
+          searchTerms: [
+            feature['properties'][ru ? 'name_en' : 'name_ru'] as String,
+          ],
         ),
       for (final entry in rivers.entries)
         AtlasSearchEntry(
@@ -3960,6 +3967,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           id: entry.key,
           name: entry.value['properties'][ru ? 'name_ru' : 'name_en'] as String,
           detail: tr('River', 'Река'),
+          searchTerms: [
+            entry.value['properties'][ru ? 'name_en' : 'name_ru'] as String,
+          ],
         ),
     ];
     entries.sort((a, b) => a.name.compareTo(b.name));

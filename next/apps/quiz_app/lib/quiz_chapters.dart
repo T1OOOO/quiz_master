@@ -91,7 +91,3 @@ int topicLevel(String id) => switch (id) {
   'childhoodPhotos' => 3,
   _ => 2,
 };
-
-String levelText(int level, bool ru) => (ru
-    ? const ['Без оценки', 'Легко', 'Средне', 'Сложно', 'Эксперт']
-    : const ['Unrated', 'Easy', 'Medium', 'Hard', 'Expert'])[level];

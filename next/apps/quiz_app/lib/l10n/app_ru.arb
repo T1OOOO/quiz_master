@@ -118,5 +118,62 @@
   "feedbackScreenshotUnavailableYouCanSendAComment": "Снимок недоступен. Можно отправить комментарий.",
   "feedbackCouldNotSendYourTextIsSavedPleaseRetry": "Не удалось отправить. Текст сохранён — попробуйте ещё раз.",
   "feedbackSending": "Отправка…",
-  "feedbackSend": "Отправить"
+  "feedbackSend": "Отправить",
+  "uiTopics": "Темы",
+  "uiAtlases": "Атласы",
+  "uiStudy": "Учебник",
+  "uiHistory": "Журнал",
+  "uiAthletes": "Спортсмены",
+  "uiNationalTeams": "Сборные",
+  "uiClubsAndVenues": "Клубы и арены",
+  "uiCollections": "Подборки",
+  "uiQuickPlay": "Быстрый старт",
+  "uiSearchResults": "Результаты поиска",
+  "uiSearchTopicsAtlasesAndGames": "Найти тему, атлас или квиз",
+  "uiSearchThisTopic": "Поиск в теме",
+  "uiClear": "Очистить",
+  "uiSportDiscipline": "Вид спорта",
+  "uiAllDisciplines": "Все дисциплины",
+  "uiAllTopics": "Все темы",
+  "uiTags": "Теги",
+  "uiPractice": "Практика",
+  "uiTheory": "Теория",
+  "uiSubtopic": "Подтема",
+  "uiAllSubtopics": "Все подтемы",
+  "uiFlags": "Флаги",
+  "uiSongs": "Песни",
+  "uiChildhood": "Детство",
+  "uiChooseATopic": "Выбрать тему",
+  "uiQuizByTags": "Квиз по тегам",
+  "uiMore": "Ещё",
+  "uiCatalogFilters": "Фильтры каталога",
+  "uiSessionAndSettings": "Сеанс и настройки",
+  "uiMap": "Карта",
+  "uiLoadingMoreTopics": "Загружаем остальные темы…",
+  "uiRetryLoadingMoreQuizzes": "Загрузить остальные квизы",
+  "uiNoGamesMatchYourSearch": "По вашему запросу игр не найдено",
+  "uiChooseAChapter": "Выбери часть",
+  "uiNoMatches": "Ничего не найдено",
+  "uiFindAChapter": "Найти часть по названию",
+  "uiFullQuiz": "Весь квиз",
+  "uiShuffle": "Вперемешку",
+  "uiExpert": "Эксперт",
+  "uiUnrated": "Без оценки",
+  "uiChaptersCount": "Частей: {count}",
+  "uiQuestionsCount": "Вопросов: {count}",
+  "@uiChaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@uiQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiLanguageAndTheme": "Язык и оформление"
 }

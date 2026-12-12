@@ -141,6 +141,15 @@ class QuizApiClient {
     }
   }
 
+  Future<List<QuizRoundInfo>> rounds(String quizId) async {
+    final response = await _dio.get<Object>(
+      '/v1/rounds',
+      queryParameters: {'quiz_id': quizId},
+      options: Options(receiveTimeout: const Duration(seconds: 5)),
+    );
+    return QuizRoundInfo.parse(response.data, quizId);
+  }
+
   Future<Catalog> catalog({String? quizId, DifficultyBand? difficulty}) async {
     try {
       final response = await _dio.get<Object>(

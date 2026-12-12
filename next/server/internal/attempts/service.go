@@ -106,6 +106,18 @@ type Catalog struct {
 	BundleSHA256     string             `json:"bundle_sha256"`
 	Quiz             content.PublicQuiz `json:"quiz"`
 	DifficultyCounts map[string]int     `json:"difficulty_counts,omitempty"`
+	// Rounds is emitted only by the dedicated public rounds endpoint. It remains
+	// available to server callers without changing the established catalog wire
+	// contract for older clients.
+	Rounds []RoundMetadata `json:"-"`
+}
+
+// RoundMetadata describes a server-selected round without exposing grading.
+// Index is the zero-based value accepted by POST /v1/attempts.
+type RoundMetadata struct {
+	Index         int `json:"index"`
+	QuestionCount int `json:"question_count"`
+	Level         int `json:"level"`
 }
 
 func (s *Service) Catalog() Catalog {
@@ -113,7 +125,7 @@ func (s *Service) Catalog() Catalog {
 	raw, _ := json.Marshal(s.bundle.Quiz)
 	var q content.PublicQuiz
 	_ = json.Unmarshal(raw, &q)
-	return Catalog{BundleVersion: s.bundle.BundleVersion, BundleSHA256: s.bundle.BundleSHA256, Quiz: q, DifficultyCounts: DifficultyCounts(q)}
+	return Catalog{BundleVersion: s.bundle.BundleVersion, BundleSHA256: s.bundle.BundleSHA256, Quiz: q, DifficultyCounts: DifficultyCounts(q), Rounds: RoundMetadataFor(q)}
 }
 
 func (s *Service) selected(id string) (*Service, error) {
@@ -207,6 +219,44 @@ func DifficultyCounts(quiz content.PublicQuiz) map[string]int {
 		counts[question.Difficulty]++
 	}
 	return counts
+}
+
+// RoundMetadataFor mirrors QuestionRound exactly so the metadata is
+// authoritative for the round index accepted by StartRound.
+func RoundMetadataFor(quiz content.PublicQuiz) []RoundMetadata {
+	rounds := make([]RoundMetadata, 0, QuestionRoundCount(len(quiz.Questions)))
+	for index := 0; index < QuestionRoundCount(len(quiz.Questions)); index++ {
+		questions, err := QuestionRound(quiz.Questions, index)
+		if err != nil {
+			return nil
+		}
+		sum := 0
+		for _, question := range questions {
+			sum += difficultyWeight(question.Difficulty)
+		}
+		rounds = append(rounds, RoundMetadata{
+			Index:         index,
+			QuestionCount: len(questions),
+			Level:         (sum + len(questions)/2) / len(questions),
+		})
+	}
+	return rounds
+}
+
+func difficultyWeight(difficulty string) int {
+	switch difficulty {
+	case "easy":
+		return 1
+	case "medium":
+		return 2
+	case "hard":
+		return 3
+	case "nightmare":
+		return 4
+	default:
+		// Preserve a usable catalog level for historical public questions.
+		return 2
+	}
 }
 func (s *Service) now() time.Time { return s.opts.Now().UTC().Truncate(time.Microsecond) }
 func (s *Service) Start(ctx context.Context, owner string) (Attempt, error) {

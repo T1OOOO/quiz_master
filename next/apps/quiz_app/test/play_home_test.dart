@@ -248,8 +248,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            discoveryCatalogProvider.overrideWith((_) async => packs!),
-            studyModulesProvider.overrideWith((_) async => modules!),
+            discoveryCatalogProvider.overrideWith((_) async => packs),
+            studyModulesProvider.overrideWith((_) async => modules),
           ],
           child: const QuizApp(initialLocation: '/quizipedia'),
         ),

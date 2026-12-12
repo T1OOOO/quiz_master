@@ -1,6 +1,9 @@
 // ignore_for_file: curly_braces_in_flow_control_structures, deprecated_member_use
 
 import 'catalog_tags.dart';
+import 'quiz_theme.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dart:async';
 import 'dart:ui' as ui;
@@ -12,8 +15,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/foundation.dart'
-    show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +54,7 @@ import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
 
 part 'api_models.dart';
+part 'appearance.dart';
 part 'api_repository.dart';
 part 'journey.dart';
 part 'journey_pages.dart';
@@ -67,38 +70,23 @@ part 'quiz_preparation.dart';
 part 'feedback.dart';
 part 'feedback_admin.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runtime.reportBuild(const String.fromEnvironment('QM_BUILD_ID'));
+  SharedPreferences? prefs;
+  try {
+    prefs = await SharedPreferences.getInstance().timeout(
+      const Duration(seconds: 2),
+    );
+  } catch (_) {
+    // A private browser may not provide persistent storage.
+  }
   runApp(
     ProviderScope(
-      child: QuizApp(
-        initialLocation:
-            !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-            ? '/atlas/map-preview'
-            : '/quizipedia',
-        defaultLocale: const Locale('ru'),
-      ),
+      overrides: [_preferences.overrideWithValue(prefs)],
+      child: const QuizApp(defaultLocale: null),
     ),
   );
-}
-
-final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(
-  ThemeModeController.new,
-);
-final localeProvider = NotifierProvider<LocaleController, Locale?>(
-  LocaleController.new,
-);
-
-class ThemeModeController extends Notifier<ThemeMode> {
-  @override
-  ThemeMode build() => ThemeMode.system;
-  void select(ThemeMode value) => state = value;
-}
-
-class LocaleController extends Notifier<Locale?> {
-  @override
-  Locale? build() => null;
-  void select(Locale? value) => state = value;
 }
 
 class QuizApp extends ConsumerStatefulWidget {
@@ -130,11 +118,19 @@ class _QuizAppState extends ConsumerState<QuizApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.catalogTitle,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: quizTheme(Brightness.light),
+      darkTheme: quizTheme(Brightness.dark),
       themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider) ?? widget.defaultLocale,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (requested, supported) {
+        for (final preferred in requested ?? const <Locale>[]) {
+          for (final choice in supported) {
+            if (preferred.languageCode == choice.languageCode) return choice;
+          }
+        }
+        return const Locale('ru');
+      },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
       builder: (_, child) => NotificationListener<OverscrollNotification>(
@@ -159,135 +155,6 @@ class _QuizAppState extends ConsumerState<QuizApp> {
       ),
     );
   }
-}
-
-ThemeData _theme(Brightness brightness) {
-  final dark = brightness == Brightness.dark;
-  Color tone(int light, int night) => Color(dark ? night : light);
-  final primary = tone(0xffa85008, 0xfff0842a);
-  final colors =
-      ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
-        primary: primary,
-        onPrimary: tone(0xffffffff, 0xff291407),
-        primaryContainer: tone(0xffffe0c4, 0xff593319),
-        onPrimaryContainer: tone(0xff753607, 0xffffdfbd),
-        secondaryContainer: tone(0xffffe5ca, 0xff58361e),
-        onSecondaryContainer: tone(0xff7d3904, 0xffffd9ac),
-        surface: tone(0xfff6f2ec, 0xff171310),
-        surfaceContainerLow: tone(0xfffffdfa, 0xff251f1a),
-        surfaceContainer: tone(0xfffff7ee, 0xff302720),
-        surfaceContainerHigh: tone(0xfff3e8d9, 0xff382e25),
-        surfaceContainerHighest: tone(0xffede2d4, 0xff45382c),
-        onSurface: tone(0xff36271f, 0xfffff5e9),
-        onSurfaceVariant: tone(0xff705a49, 0xffd4c1ae),
-        outlineVariant: tone(0xffe8ded1, 0xff504033),
-      );
-  final base = ThemeData(
-    useMaterial3: true,
-    colorScheme: colors,
-    fontFamily: 'Nunito',
-  );
-  final text = base.textTheme;
-  return base.copyWith(
-    textTheme: text.copyWith(
-      headlineMedium: text.headlineMedium!.copyWith(
-        fontWeight: FontWeight.w800,
-      ),
-      titleLarge: text.titleLarge!.copyWith(
-        fontSize: 22,
-        fontWeight: FontWeight.w800,
-      ),
-      titleMedium: text.titleMedium!.copyWith(
-        fontSize: 17,
-        fontWeight: FontWeight.w800,
-      ),
-      labelLarge: text.labelLarge!.copyWith(
-        fontSize: 15,
-        fontWeight: FontWeight.w800,
-      ),
-      bodyMedium: text.bodyMedium!.copyWith(
-        fontSize: 15,
-        fontWeight: FontWeight.w500,
-      ),
-    ),
-    scaffoldBackgroundColor: colors.surface,
-    appBarTheme: AppBarTheme(
-      backgroundColor: colors.surface,
-      surfaceTintColor: Colors.transparent,
-      titleTextStyle: text.titleLarge!.copyWith(
-        fontWeight: FontWeight.w800,
-        fontSize: 21,
-      ),
-      iconTheme: IconThemeData(color: primary),
-    ),
-    cardTheme: CardThemeData(
-      elevation: 0,
-      color: colors.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.outlineVariant),
-      ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: colors.surfaceContainerLow,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: colors.outlineVariant),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: colors.primary, width: 2),
-      ),
-    ),
-    chipTheme: ChipThemeData(
-      backgroundColor: colors.surfaceContainerLow,
-      selectedColor: colors.secondaryContainer,
-      checkmarkColor: colors.onSecondaryContainer,
-      side: BorderSide(color: colors.outlineVariant),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-    ),
-    segmentedButtonTheme: SegmentedButtonThemeData(
-      style: ButtonStyle(
-        minimumSize: const WidgetStatePropertyAll(Size(48, 44)),
-        shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      ),
-    ),
-    popupMenuTheme: PopupMenuThemeData(
-      color: colors.surfaceContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      elevation: 3,
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: colors.surfaceContainerLow,
-      indicatorColor: colors.secondaryContainer,
-      height: 72,
-      labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(fontWeight: FontWeight.w700, color: colors.onSurface),
-      ),
-    ),
-    navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: colors.surfaceContainerLow,
-      indicatorColor: colors.secondaryContainer,
-      labelType: NavigationRailLabelType.all,
-    ),
-    dividerTheme: DividerThemeData(color: colors.outlineVariant),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    ),
-  );
 }
 
 GoRouter createRouter({String initialLocation = '/'}) {
@@ -562,7 +429,7 @@ class _MainNavigation extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) {
-    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final strings = AppLocalizations.of(context)!;
     final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
     if (path == '/feedback' || path.startsWith('/join/')) {
       return Scaffold(body: body);
@@ -581,25 +448,25 @@ class _MainNavigation extends StatelessWidget {
         '/quizipedia',
         Icons.dashboard_outlined,
         Icons.dashboard_rounded,
-        ru ? 'Темы' : 'Topics',
+        strings.uiTopics,
       ),
       (
         '/atlases',
         Icons.explore_outlined,
         Icons.explore_rounded,
-        ru ? 'Атласы' : 'Atlases',
+        strings.uiAtlases,
       ),
       (
         '/study',
         Icons.auto_stories_outlined,
         Icons.auto_stories,
-        ru ? 'Учебник' : 'Study',
+        strings.uiStudy,
       ),
       (
         '/history',
         Icons.history_outlined,
         Icons.history_rounded,
-        ru ? 'Журнал' : 'History',
+        strings.uiHistory,
       ),
     ];
     void select(int index) {
@@ -1109,9 +976,9 @@ class _ChoiceControlState extends State<_ChoiceControl> {
               : Theme.of(context).colorScheme.surfaceContainerLow,
           border: Border.all(
             color: widget.correct == true
-                ? const Color(0xff81c784)
+                ? Theme.of(context).colorScheme.tertiary
                 : widget.correct == false && widget.selected
-                ? const Color(0xffcf7770)
+                ? Theme.of(context).colorScheme.error
                 : _focused || widget.selected
                 ? Theme.of(context).colorScheme.primary
                 : Theme.of(context).colorScheme.outlineVariant,
@@ -1154,17 +1021,22 @@ class ExplanationPanel extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.only(left: 12),
-        decoration: const BoxDecoration(
-          border: Border(left: BorderSide(color: Color(0xff81c784), width: 4)),
+        decoration: BoxDecoration(
+          border: Border(
+            left: BorderSide(
+              color: Theme.of(context).colorScheme.tertiary,
+              width: 4,
+            ),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.check_circle,
-                  color: Color(0xff81c784),
+                  color: Theme.of(context).colorScheme.tertiary,
                   size: 18,
                 ),
                 const SizedBox(width: 6),

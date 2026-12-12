@@ -6,8 +6,13 @@ class AtlasSearchEntry {
     required this.id,
     required this.name,
     required this.detail,
+    this.searchTerms = const [],
   });
   final String kind, id, name, detail;
+
+  /// Localized labels stay in [name].  Alternate labels make a place findable
+  /// when a person types its name from the other supported interface language.
+  final List<String> searchTerms;
 }
 
 Future<AtlasSearchEntry?> showAtlasSearch(
@@ -31,6 +36,7 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
   String query = '';
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     String normalize(String value) =>
         value.trim().toLowerCase().replaceAll('ё', 'е');
     final needle = normalize(query);
@@ -38,6 +44,10 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
       final name = normalize(entry.name);
       if (name == needle) return 0;
       if (name.startsWith(needle)) return 1;
+      if (entry.searchTerms.any((term) => normalize(term) == needle)) return 1;
+      if (entry.searchTerms.any((term) => normalize(term).startsWith(needle))) {
+        return 2;
+      }
       if (name.contains(needle)) return 2;
       return 3;
     }
@@ -48,7 +58,10 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
               .where(
                 (entry) =>
                     normalize(entry.name).contains(needle) ||
-                    normalize(entry.detail).contains(needle),
+                    normalize(entry.detail).contains(needle) ||
+                    entry.searchTerms.any(
+                      (term) => normalize(term).contains(needle),
+                    ),
               )
               .toList()
             ..sort((a, b) {
@@ -114,12 +127,9 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                       itemBuilder: (context, index) {
                         final entry = results[index];
                         final (icon, color) = switch (entry.kind) {
-                          'country' => (Icons.public, const Color(0xff165b64)),
-                          'capital' => (
-                            Icons.location_city,
-                            const Color(0xff265d80),
-                          ),
-                          _ => (Icons.place_outlined, const Color(0xffa56b25)),
+                          'country' => (Icons.public, colors.primary),
+                          'capital' => (Icons.location_city, colors.tertiary),
+                          _ => (Icons.place_outlined, colors.secondary),
                         };
                         return ListTile(
                           leading: Icon(icon, color: color),

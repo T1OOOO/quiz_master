@@ -369,4 +369,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackSend => 'Send';
+
+  @override
+  String get uiTopics => 'Topics';
+
+  @override
+  String get uiAtlases => 'Atlases';
+
+  @override
+  String get uiStudy => 'Study';
+
+  @override
+  String get uiHistory => 'History';
+
+  @override
+  String get uiAthletes => 'Athletes';
+
+  @override
+  String get uiNationalTeams => 'National teams';
+
+  @override
+  String get uiClubsAndVenues => 'Clubs and venues';
+
+  @override
+  String get uiCollections => 'Collections';
+
+  @override
+  String get uiQuickPlay => 'Quick play';
+
+  @override
+  String get uiSearchResults => 'Search results';
+
+  @override
+  String get uiSearchTopicsAtlasesAndGames =>
+      'Search topics, atlases and games';
+
+  @override
+  String get uiSearchThisTopic => 'Search this topic';
+
+  @override
+  String get uiClear => 'Clear';
+
+  @override
+  String get uiSportDiscipline => 'Sport discipline';
+
+  @override
+  String get uiAllDisciplines => 'All disciplines';
+
+  @override
+  String get uiAllTopics => 'All topics';
+
+  @override
+  String get uiTags => 'Tags';
+
+  @override
+  String get uiPractice => 'Practice';
+
+  @override
+  String get uiTheory => 'Theory';
+
+  @override
+  String get uiSubtopic => 'Subtopic';
+
+  @override
+  String get uiAllSubtopics => 'All subtopics';
+
+  @override
+  String get uiFlags => 'Flags';
+
+  @override
+  String get uiSongs => 'Songs';
+
+  @override
+  String get uiChildhood => 'Childhood';
+
+  @override
+  String get uiChooseATopic => 'Choose a topic';
+
+  @override
+  String get uiQuizByTags => 'Quiz by tags';
+
+  @override
+  String get uiMore => 'More';
+
+  @override
+  String get uiCatalogFilters => 'Catalog filters';
+
+  @override
+  String get uiSessionAndSettings => 'Session and settings';
+
+  @override
+  String get uiMap => 'Map';
+
+  @override
+  String get uiLoadingMoreTopics => 'Loading more topics…';
+
+  @override
+  String get uiRetryLoadingMoreQuizzes => 'Retry loading more quizzes';
+
+  @override
+  String get uiNoGamesMatchYourSearch => 'No games match your search';
+
+  @override
+  String get uiChooseAChapter => 'Choose a chapter';
+
+  @override
+  String get uiNoMatches => 'No matches';
+
+  @override
+  String get uiFindAChapter => 'Find a chapter';
+
+  @override
+  String get uiFullQuiz => 'Full quiz';
+
+  @override
+  String get uiShuffle => 'Shuffle';
+
+  @override
+  String get uiExpert => 'Expert';
+
+  @override
+  String get uiUnrated => 'Unrated';
+
+  @override
+  String uiChaptersCount(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String uiQuestionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get uiLanguageAndTheme => 'Language and theme';
 }

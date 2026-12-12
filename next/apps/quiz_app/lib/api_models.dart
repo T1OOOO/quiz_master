@@ -832,3 +832,34 @@ void validateFinishReceipts(Finish finish, List<Receipt> receipts) {
     throw const FormatException('finish receipt mismatch');
   }
 }
+
+/// Public server plan. It contains no solutions or scoring data.
+class QuizRoundInfo {
+  const QuizRoundInfo(this.index, this.questionCount, this.level);
+  final int index, questionCount, level;
+
+  static List<QuizRoundInfo> parse(Object? value, String quizId) {
+    final payload = _map(value);
+    _closed(payload, {'quiz_id', 'rounds'});
+    if (payload['quiz_id'] != quizId || payload['rounds'] is! List) {
+      throw const FormatException('round plan');
+    }
+    final result = <QuizRoundInfo>[];
+    for (final raw in payload['rounds'] as List) {
+      final row = _map(raw);
+      _closed(row, {'index', 'question_count', 'level'});
+      final n = row['question_count'], level = row['level'];
+      if (row['index'] is! int ||
+          row['index'] != result.length ||
+          n is! int ||
+          n < 1 ||
+          level is! int ||
+          level < 1 ||
+          level > 4) {
+        throw const FormatException('round metadata');
+      }
+      result.add(QuizRoundInfo(result.length, n, level));
+    }
+    return List.unmodifiable(result);
+  }
+}

@@ -109,7 +109,7 @@ func NewAttemptsWithTaxonomy(db *sql.DB, path, manifestPath, schemas string, dur
 	return &Attempts{db: db, bundle: *d.Bundle, duration: duration, explanations: explanations}, nil
 }
 func (s *Attempts) Catalog() attempts.Catalog {
-	return attempts.Catalog{BundleVersion: s.bundle.BundleVersion, BundleSHA256: s.bundle.BundleSHA256, Quiz: s.bundle.Quiz, DifficultyCounts: attempts.DifficultyCounts(s.bundle.Quiz)}
+	return attempts.Catalog{BundleVersion: s.bundle.BundleVersion, BundleSHA256: s.bundle.BundleSHA256, Quiz: s.bundle.Quiz, DifficultyCounts: attempts.DifficultyCounts(s.bundle.Quiz), Rounds: attempts.RoundMetadataFor(s.bundle.Quiz)}
 }
 func (s *Attempts) Start(ctx context.Context, owner string) (attempts.Attempt, error) {
 	return s.start(ctx, owner, false)

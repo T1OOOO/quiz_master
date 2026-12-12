@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -219,6 +220,25 @@ func TestQuestionRoundBoundaries(t *testing.T) {
 	copy[0].QuestionID = "changed"
 	if questions[0].QuestionID != "original" {
 		t.Fatal("round copy mutated source questions")
+	}
+}
+
+func TestRoundMetadataUsesAttemptBoundariesAndPublicDifficulty(t *testing.T) {
+	questions := make([]content.PublicQuestion, 41)
+	for i := range questions {
+		difficulty := "easy"
+		if i >= 20 && i < 40 {
+			difficulty = "hard"
+		}
+		if i == 40 {
+			difficulty = "nightmare"
+		}
+		questions[i] = content.PublicQuestion{QuestionID: fmt.Sprintf("q-%02d", i), Difficulty: difficulty}
+	}
+	rounds := RoundMetadataFor(content.PublicQuiz{QuizID: "round-metadata", Questions: questions})
+	want := []RoundMetadata{{Index: 0, QuestionCount: 20, Level: 1}, {Index: 1, QuestionCount: 21, Level: 3}}
+	if !reflect.DeepEqual(rounds, want) {
+		t.Fatalf("round metadata = %#v, want %#v", rounds, want)
 	}
 }
 

@@ -372,4 +372,137 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get feedbackSend => 'Отправить';
+
+  @override
+  String get uiTopics => 'Темы';
+
+  @override
+  String get uiAtlases => 'Атласы';
+
+  @override
+  String get uiStudy => 'Учебник';
+
+  @override
+  String get uiHistory => 'Журнал';
+
+  @override
+  String get uiAthletes => 'Спортсмены';
+
+  @override
+  String get uiNationalTeams => 'Сборные';
+
+  @override
+  String get uiClubsAndVenues => 'Клубы и арены';
+
+  @override
+  String get uiCollections => 'Подборки';
+
+  @override
+  String get uiQuickPlay => 'Быстрый старт';
+
+  @override
+  String get uiSearchResults => 'Результаты поиска';
+
+  @override
+  String get uiSearchTopicsAtlasesAndGames => 'Найти тему, атлас или квиз';
+
+  @override
+  String get uiSearchThisTopic => 'Поиск в теме';
+
+  @override
+  String get uiClear => 'Очистить';
+
+  @override
+  String get uiSportDiscipline => 'Вид спорта';
+
+  @override
+  String get uiAllDisciplines => 'Все дисциплины';
+
+  @override
+  String get uiAllTopics => 'Все темы';
+
+  @override
+  String get uiTags => 'Теги';
+
+  @override
+  String get uiPractice => 'Практика';
+
+  @override
+  String get uiTheory => 'Теория';
+
+  @override
+  String get uiSubtopic => 'Подтема';
+
+  @override
+  String get uiAllSubtopics => 'Все подтемы';
+
+  @override
+  String get uiFlags => 'Флаги';
+
+  @override
+  String get uiSongs => 'Песни';
+
+  @override
+  String get uiChildhood => 'Детство';
+
+  @override
+  String get uiChooseATopic => 'Выбрать тему';
+
+  @override
+  String get uiQuizByTags => 'Квиз по тегам';
+
+  @override
+  String get uiMore => 'Ещё';
+
+  @override
+  String get uiCatalogFilters => 'Фильтры каталога';
+
+  @override
+  String get uiSessionAndSettings => 'Сеанс и настройки';
+
+  @override
+  String get uiMap => 'Карта';
+
+  @override
+  String get uiLoadingMoreTopics => 'Загружаем остальные темы…';
+
+  @override
+  String get uiRetryLoadingMoreQuizzes => 'Загрузить остальные квизы';
+
+  @override
+  String get uiNoGamesMatchYourSearch => 'По вашему запросу игр не найдено';
+
+  @override
+  String get uiChooseAChapter => 'Выбери часть';
+
+  @override
+  String get uiNoMatches => 'Ничего не найдено';
+
+  @override
+  String get uiFindAChapter => 'Найти часть по названию';
+
+  @override
+  String get uiFullQuiz => 'Весь квиз';
+
+  @override
+  String get uiShuffle => 'Вперемешку';
+
+  @override
+  String get uiExpert => 'Эксперт';
+
+  @override
+  String get uiUnrated => 'Без оценки';
+
+  @override
+  String uiChaptersCount(int count) {
+    return 'Частей: $count';
+  }
+
+  @override
+  String uiQuestionsCount(int count) {
+    return 'Вопросов: $count';
+  }
+
+  @override
+  String get uiLanguageAndTheme => 'Язык и оформление';
 }

@@ -44,6 +44,39 @@ void main() {
     expect(controller.value, Matrix4.identity());
   });
 
+  testWidgets('map selection uses the app color scheme', (tester) async {
+    const scheme = ColorScheme.light(
+      primaryContainer: Color(0xff123456),
+      onPrimaryContainer: Color(0xfffedcba),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(colorScheme: scheme),
+        home: Scaffold(
+          body: QuizipediaWorldMap(
+            features: const [country],
+            controller: TransformationController(),
+            selected: 'test',
+            onSelect: (_) {},
+          ),
+        ),
+      ),
+    );
+    final label = tester.widget<Text>(
+      find.byKey(const Key('map-selection-label')),
+    );
+    expect(label.style?.color, scheme.onPrimaryContainer);
+    final material = tester.widget<Material>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('map-selection-label')),
+            matching: find.byType(Material),
+          )
+          .first,
+    );
+    expect(material.color, scheme.primaryContainer);
+  });
+
   testWidgets(
     'selected capital label stays anchored to its capital, not flag',
     (tester) async {
@@ -206,6 +239,78 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
     expect((controller.toScene(at) - before).distance, lessThan(1));
+  });
+
+  testWidgets('a mobile tap selects the country under the finger', (
+    tester,
+  ) async {
+    final controller = TransformationController();
+    addTearDown(controller.dispose);
+    String? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 360,
+            height: 240,
+            child: QuizipediaWorldMap(
+              features: const [country],
+              controller: controller,
+              onSelect: (id) => selected = id,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(
+      tester.getCenter(find.byKey(const Key('quizipedia-map'))),
+    );
+    await tester.pump();
+    expect(selected, 'test');
+  });
+
+  testWidgets('focus requests center a selected map object again', (
+    tester,
+  ) async {
+    final controller = TransformationController();
+    addTearDown(controller.dispose);
+    const small = QuizipediaFeature(
+      id: 'small',
+      nameRu: 'Малый',
+      nameEn: 'Small',
+      polygons: [
+        [
+          [
+            QuizipediaPoint(.2, .2),
+            QuizipediaPoint(.22, .2),
+            QuizipediaPoint(.22, .22),
+            QuizipediaPoint(.2, .22),
+          ],
+        ],
+      ],
+    );
+    Widget map(int request) => MaterialApp(
+      home: Scaffold(
+        body: SizedBox(
+          width: 360,
+          height: 240,
+          child: QuizipediaWorldMap(
+            features: const [small],
+            controller: controller,
+            focusTarget: 'small',
+            focusRequest: request,
+            onSelect: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(map(0));
+    await tester.pumpAndSettle();
+    expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
+    controller.value = Matrix4.identity();
+    await tester.pumpWidget(map(1));
+    await tester.pumpAndSettle();
+    expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
   });
 
   testWidgets('zoom reaches small countries and reset returns world', (

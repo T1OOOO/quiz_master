@@ -105,6 +105,22 @@ func registerAttemptRoutes(mux *http.ServeMux, s AttemptService, auth TokenAuthe
 		}
 		writeAttemptJSON(w, http.StatusOK, catalog)
 	})
+	mux.HandleFunc("GET /v1/rounds", func(w http.ResponseWriter, r *http.Request) {
+		id, difficulty, valid := catalogSelection(r)
+		if !valid || id == "" || difficulty != "" || !supportsSelection {
+			writeAttemptError(w, attempts.ErrValidation)
+			return
+		}
+		catalog, err := selected.CatalogFor(id)
+		if err != nil {
+			writeAttemptError(w, err)
+			return
+		}
+		writeAttemptJSON(w, http.StatusOK, struct {
+			QuizID string                   `json:"quiz_id"`
+			Rounds []attempts.RoundMetadata `json:"rounds"`
+		}{catalog.Quiz.QuizID, catalog.Rounds})
+	})
 	mux.HandleFunc("GET /v1/source-catalog", func(w http.ResponseWriter, r *http.Request) {
 		id, valid := sourceCatalogSelection(r)
 		if !valid || !supportsSourceCatalog {

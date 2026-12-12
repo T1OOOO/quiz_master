@@ -751,6 +751,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get feedbackSend;
+
+  /// No description provided for @uiTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get uiTopics;
+
+  /// No description provided for @uiAtlases.
+  ///
+  /// In en, this message translates to:
+  /// **'Atlases'**
+  String get uiAtlases;
+
+  /// No description provided for @uiStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get uiStudy;
+
+  /// No description provided for @uiHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get uiHistory;
+
+  /// No description provided for @uiAthletes.
+  ///
+  /// In en, this message translates to:
+  /// **'Athletes'**
+  String get uiAthletes;
+
+  /// No description provided for @uiNationalTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'National teams'**
+  String get uiNationalTeams;
+
+  /// No description provided for @uiClubsAndVenues.
+  ///
+  /// In en, this message translates to:
+  /// **'Clubs and venues'**
+  String get uiClubsAndVenues;
+
+  /// No description provided for @uiCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get uiCollections;
+
+  /// No description provided for @uiQuickPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick play'**
+  String get uiQuickPlay;
+
+  /// No description provided for @uiSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get uiSearchResults;
+
+  /// No description provided for @uiSearchTopicsAtlasesAndGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Search topics, atlases and games'**
+  String get uiSearchTopicsAtlasesAndGames;
+
+  /// No description provided for @uiSearchThisTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this topic'**
+  String get uiSearchThisTopic;
+
+  /// No description provided for @uiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get uiClear;
+
+  /// No description provided for @uiSportDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport discipline'**
+  String get uiSportDiscipline;
+
+  /// No description provided for @uiAllDisciplines.
+  ///
+  /// In en, this message translates to:
+  /// **'All disciplines'**
+  String get uiAllDisciplines;
+
+  /// No description provided for @uiAllTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get uiAllTopics;
+
+  /// No description provided for @uiTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get uiTags;
+
+  /// No description provided for @uiPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get uiPractice;
+
+  /// No description provided for @uiTheory.
+  ///
+  /// In en, this message translates to:
+  /// **'Theory'**
+  String get uiTheory;
+
+  /// No description provided for @uiSubtopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtopic'**
+  String get uiSubtopic;
+
+  /// No description provided for @uiAllSubtopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All subtopics'**
+  String get uiAllSubtopics;
+
+  /// No description provided for @uiFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags'**
+  String get uiFlags;
+
+  /// No description provided for @uiSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get uiSongs;
+
+  /// No description provided for @uiChildhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Childhood'**
+  String get uiChildhood;
+
+  /// No description provided for @uiChooseATopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic'**
+  String get uiChooseATopic;
+
+  /// No description provided for @uiQuizByTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz by tags'**
+  String get uiQuizByTags;
+
+  /// No description provided for @uiMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get uiMore;
+
+  /// No description provided for @uiCatalogFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog filters'**
+  String get uiCatalogFilters;
+
+  /// No description provided for @uiSessionAndSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Session and settings'**
+  String get uiSessionAndSettings;
+
+  /// No description provided for @uiMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get uiMap;
+
+  /// No description provided for @uiLoadingMoreTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more topics…'**
+  String get uiLoadingMoreTopics;
+
+  /// No description provided for @uiRetryLoadingMoreQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry loading more quizzes'**
+  String get uiRetryLoadingMoreQuizzes;
+
+  /// No description provided for @uiNoGamesMatchYourSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No games match your search'**
+  String get uiNoGamesMatchYourSearch;
+
+  /// No description provided for @uiChooseAChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a chapter'**
+  String get uiChooseAChapter;
+
+  /// No description provided for @uiNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get uiNoMatches;
+
+  /// No description provided for @uiFindAChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a chapter'**
+  String get uiFindAChapter;
+
+  /// No description provided for @uiFullQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Full quiz'**
+  String get uiFullQuiz;
+
+  /// No description provided for @uiShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get uiShuffle;
+
+  /// No description provided for @uiExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get uiExpert;
+
+  /// No description provided for @uiUnrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrated'**
+  String get uiUnrated;
+
+  /// No description provided for @uiChaptersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String uiChaptersCount(int count);
+
+  /// No description provided for @uiQuestionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String uiQuestionsCount(int count);
+
+  /// No description provided for @uiLanguageAndTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and theme'**
+  String get uiLanguageAndTheme;
 }
 
 class _AppLocalizationsDelegate

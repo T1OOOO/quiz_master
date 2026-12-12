@@ -119,5 +119,62 @@
   "feedbackScreenshotUnavailableYouCanSendAComment": "Screenshot unavailable. You can send a comment.",
   "feedbackCouldNotSendYourTextIsSavedPleaseRetry": "Could not send. Your text is saved — please retry.",
   "feedbackSending": "Sending…",
-  "feedbackSend": "Send"
+  "feedbackSend": "Send",
+  "uiTopics": "Topics",
+  "uiAtlases": "Atlases",
+  "uiStudy": "Study",
+  "uiHistory": "History",
+  "uiAthletes": "Athletes",
+  "uiNationalTeams": "National teams",
+  "uiClubsAndVenues": "Clubs and venues",
+  "uiCollections": "Collections",
+  "uiQuickPlay": "Quick play",
+  "uiSearchResults": "Search results",
+  "uiSearchTopicsAtlasesAndGames": "Search topics, atlases and games",
+  "uiSearchThisTopic": "Search this topic",
+  "uiClear": "Clear",
+  "uiSportDiscipline": "Sport discipline",
+  "uiAllDisciplines": "All disciplines",
+  "uiAllTopics": "All topics",
+  "uiTags": "Tags",
+  "uiPractice": "Practice",
+  "uiTheory": "Theory",
+  "uiSubtopic": "Subtopic",
+  "uiAllSubtopics": "All subtopics",
+  "uiFlags": "Flags",
+  "uiSongs": "Songs",
+  "uiChildhood": "Childhood",
+  "uiChooseATopic": "Choose a topic",
+  "uiQuizByTags": "Quiz by tags",
+  "uiMore": "More",
+  "uiCatalogFilters": "Catalog filters",
+  "uiSessionAndSettings": "Session and settings",
+  "uiMap": "Map",
+  "uiLoadingMoreTopics": "Loading more topics…",
+  "uiRetryLoadingMoreQuizzes": "Retry loading more quizzes",
+  "uiNoGamesMatchYourSearch": "No games match your search",
+  "uiChooseAChapter": "Choose a chapter",
+  "uiNoMatches": "No matches",
+  "uiFindAChapter": "Find a chapter",
+  "uiFullQuiz": "Full quiz",
+  "uiShuffle": "Shuffle",
+  "uiExpert": "Expert",
+  "uiUnrated": "Unrated",
+  "uiChaptersCount": "{count} chapters",
+  "uiQuestionsCount": "{count} questions",
+  "@uiChaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@uiQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiLanguageAndTheme": "Language and theme"
 }

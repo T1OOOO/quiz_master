@@ -279,7 +279,29 @@ class CatalogPack {
   }
 }
 
-// Temporary public metadata only. Stage 2 replaces this loader with the API.
+/// Keep the bundled catalog usable on older servers and when offline.
+Future<List<QuizRoundInfo>> loadQuizRounds(
+  QuizApiClient api,
+  CatalogPack pack,
+) async {
+  try {
+    final rounds = await api.rounds(playableQuizId(pack.id));
+    if (rounds.isNotEmpty) return rounds;
+  } on DioException {
+    // The previous server version has no round endpoint.
+  } on FormatException {
+    // An offline cache can contain an HTML shell instead of metadata.
+  }
+  return [
+    for (var i = 0; i < questionRoundCount(pack.questions); i++)
+      QuizRoundInfo(
+        i,
+        questionCountInRound(pack.questions, i),
+        _packLevel(pack),
+      ),
+  ];
+}
+
 final discoveryCatalogProvider = FutureProvider<List<CatalogPack>>((ref) async {
   final value = jsonDecode(await rootBundle.loadString('assets/catalog.json'));
   if (value is! List) throw const FormatException('catalog collection');

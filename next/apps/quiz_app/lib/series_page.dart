@@ -75,19 +75,30 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
     if (widget.kind == 'quiz') {
       final pack = (await ref.read(discoveryCatalogProvider.future))
           .firstWhere((e) => playableQuizId(e.id) == id);
-      final n = questionRoundCount(pack.questions);
+      final api = ref.read(quizApiProvider);
+      final rounds = await loadQuizRounds(api, pack);
       return (
         title: pack.displayTitle,
         topic: pack.category.split('/').first,
         original: _quizLocation(id, null, null, play: true),
         parts: [
-          for (var i = 0; i < n; i++)
+          for (final round in rounds)
             QuizChapter(
-              _packChapterName(id, i, ru),
-              questionCountInRound(pack.questions, i),
-              _roundLevel(pack, i),
+              _packChapterName(
+                id,
+                round.index,
+                ru,
+                rounds
+                    .take(round.index)
+                    .fold<int>(
+                      1,
+                      (start, previous) => start + previous.questionCount,
+                    ),
+              ),
+              round.questionCount,
+              round.level,
               null,
-              location: _quizLocation(id, i, null, play: true),
+              location: _quizLocation(id, round.index, null, play: true),
             ),
         ],
       );
@@ -216,6 +227,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
   Widget build(BuildContext context) => FutureBuilder<_Plan>(
     future: future,
     builder: (context, snapshot) {
+      final strings = AppLocalizations.of(context)!;
       final plan = snapshot.data;
       if (plan == null)
         return Scaffold(
@@ -225,7 +237,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                 ? TextButton.icon(
                     onPressed: () => setState(() => future = _load()),
                     icon: const Icon(Icons.refresh),
-                    label: Text(ru ? 'Попробовать снова' : 'Retry'),
+                    label: Text(strings.retry),
                   )
                 : const CircularProgressIndicator(),
           ),
@@ -273,7 +285,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                           children: [
                             Expanded(
                               child: Text(
-                                ru ? 'Выбери часть' : 'Choose a chapter',
+                                strings.uiChooseAChapter,
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                             ),
@@ -281,13 +293,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                               onPressed: () => context.push(plan.original),
                               icon: const Icon(Icons.shuffle_rounded),
                               label: Text(
-                                ru
-                                    ? (widget.kind == 'quiz'
-                                          ? 'Весь квиз'
-                                          : 'Вперемешку')
-                                    : (widget.kind == 'quiz'
-                                          ? 'Full quiz'
-                                          : 'Shuffle'),
+                                widget.kind == 'quiz'
+                                    ? strings.uiFullQuiz
+                                    : strings.uiShuffle,
                               ),
                             ),
                           ],
@@ -297,9 +305,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                           TextField(
                             onChanged: (v) => setState(() => query = v),
                             decoration: InputDecoration(
-                              hintText: ru
-                                  ? 'Найти часть по названию'
-                                  : 'Find a chapter',
+                              hintText: strings.uiFindAChapter,
                               prefixIcon: const Icon(Icons.search),
                             ),
                           ),
@@ -310,15 +316,14 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                             children: [
                               for (final value in levels)
                                 FilterChip(
-                                  label: Text(levelText(value, ru)),
+                                  label: Text(_levelLabel(strings, value)),
                                   selected: level == value,
                                   onSelected: (v) =>
                                       setState(() => level = v ? value : null),
                                 ),
                             ],
                           ),
-                        if (matches.isEmpty)
-                          Text(ru ? 'Ничего не найдено' : 'No matches'),
+                        if (matches.isEmpty) Text(strings.uiNoMatches),
                         const SizedBox(height: 8),
                       ],
                     );
@@ -425,6 +430,7 @@ class _QuizMeta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final strings = AppLocalizations.of(context)!;
     final ink = theme.colorScheme.primary;
     return Padding(
       padding: const EdgeInsets.only(top: 4),
@@ -435,8 +441,8 @@ class _QuizMeta extends StatelessWidget {
         children: [
           Text(
             series > 0
-                ? (ru ? 'Частей: $series' : '$series chapters')
-                : (ru ? 'Вопросов: $count' : '$count questions'),
+                ? strings.uiChaptersCount(series)
+                : strings.uiQuestionsCount(count),
             style: theme.textTheme.bodySmall,
           ),
           Row(
@@ -462,7 +468,7 @@ class _QuizMeta extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                levelText(level, ru),
+                _levelLabel(strings, level),
                 style: theme.textTheme.labelMedium!.copyWith(
                   color: ink,
                   fontWeight: FontWeight.w800,
@@ -544,7 +550,7 @@ String _studyChapterName(String id, int i, bool ru) {
       : '${ru ? "Часть" : "Part"} ${i + 1}';
 }
 
-String _packChapterName(String id, int i, bool ru) {
+String _packChapterName(String id, int i, bool ru, int start) {
   const names = {
     'cinema-people-20261011': [
       'Кинопремии и съёмочная группа',
@@ -658,47 +664,13 @@ String _packChapterName(String id, int i, bool ru) {
   };
   final values = names[id];
   if (ru && values != null && i < values.length) return values[i];
-  final start = 20 * i + 1;
   return '${ru ? "Часть" : "Part"} ${i + 1} · ${ru ? "с вопроса" : "from question"} $start';
 }
 
-// Mean of the public difficulty bands in each existing server round.
-// Zero means fewer than half the questions had a published band.
-int _roundLevel(CatalogPack pack, int i) {
-  const bands = <String, List<int>>{
-    'cinema-people-20261011': [2, 2],
-    'cats-breeds': [2, 2],
-    'cats-history-culture': [2, 2, 2],
-    'cats-trivia-records': [2, 2, 2, 2],
-    'dogs-breeds': [2, 2, 2],
-    'dogs-history-culture': [2, 2, 2],
-    'home-alone-2': [2, 2, 2],
-    'gastronomy-cooking-techniques': [2, 2],
-    'gastronomy-1': [2, 2, 2],
-    'music-people-20261011': [2, 2],
-    'new-year-arts-literature': [2, 2],
-    'new-year-cinema-intl': [2, 3],
-    'new-year-cinema-ru': [2, 2, 2, 3, 3],
-    'new-year-food-drinks': [1, 2],
-    'new-year-history-science-1': [2, 2, 3, 3, 3],
-    'new-year-history-science-2': [2, 2, 3, 3, 3],
-    'new-year-mythology': [2, 2, 2, 3, 3],
-    'new-year-traditions-1': [2, 2, 2, 2],
-    'new-year-traditions-2': [2, 2, 2],
-    'prep-capitals-africa': [2, 2],
-    'prep-capitals-asia-oceania': [2, 2, 2],
-    'prep-capitals-europe': [2, 2],
-    'prep-flags-africa': [2, 2],
-    'prep-flags-asia-oceania': [2, 2, 2],
-    'prep-flags-europe': [1, 2],
-    'preparation-books-modern': [1, 2],
-    'prep-capitals-world': [2, 2, 2, 2, 2, 2, 2, 2, 2],
-    'prep-film-directors-1': [2, 2],
-    'prep-flags-world': [1, 2, 2, 2, 2, 2, 2, 2, 2],
-    'phobias-animals': [2, 2, 2, 2],
-    'phobias-general': [2, 2, 2],
-  };
-  final values = bands[pack.id];
-  if (values != null && i < values.length && values[i] != 0) return values[i];
-  return _packLevel(pack);
-}
+String _levelLabel(AppLocalizations strings, int level) => switch (level) {
+  1 => strings.difficultyEasy,
+  2 => strings.difficultyMedium,
+  3 => strings.difficultyHard,
+  4 => strings.uiExpert,
+  _ => strings.uiUnrated,
+};

@@ -200,6 +200,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final strings = AppLocalizations.of(context)!;
     String t(String russian, String english) => ru ? russian : english;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -220,10 +221,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       final discipline = r.group.split(' · ').first as String;
       final sport = ru ? discipline : sports!.english[discipline] ?? discipline;
       final kind = r.id == 'athletes'
-          ? t('Спортсмены', 'Athletes')
+          ? strings.uiAthletes
           : r.group.endsWith('Сборная')
-          ? t('Сборные', 'National teams')
-          : t('Клубы и арены', 'Clubs and venues');
+          ? strings.uiNationalTeams
+          : strings.uiClubsAndVenues;
       groupPhotos[path] = r.photo;
       groupSections[path] = discipline;
       sportGames.add((
@@ -423,7 +424,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       for (final item in TopicCollections.groups)
         (
           title: ru ? item.$3 : item.$4,
-          topic: t('Подборки', 'Collections'),
+          topic: strings.uiCollections,
           path: '/topics/${item.$1}',
           keywords: '${item.$3} ${item.$4} ${item.$5} ${item.$6}',
           questionCount: 0,
@@ -457,7 +458,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       ])
         (
           title: t(entry.$2, entry.$3),
-          topic: t('Атласы', 'Atlases'),
+          topic: strings.uiAtlases,
           path: entry.$1,
           keywords: entry.$4,
           questionCount: 0,
@@ -565,9 +566,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     }
     final header = Text(
       overview
-          ? t('Быстрый старт', 'Quick play')
+          ? strings.uiQuickPlay
           : current == null
-          ? t('Результаты поиска', 'Search results')
+          ? strings.uiSearchResults
           : label(current),
       style: theme.textTheme.headlineMedium?.copyWith(
         fontWeight: FontWeight.w800,
@@ -598,15 +599,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search_rounded),
             hintText: current == null
-                ? t(
-                    'Найти тему, атлас или квиз',
-                    'Search topics, atlases and games',
-                  )
-                : t('Поиск в теме', 'Search this topic'),
+                ? strings.uiSearchTopicsAtlasesAndGames
+                : strings.uiSearchThisTopic,
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: t('Очистить', 'Clear'),
+                    tooltip: strings.uiClear,
                     icon: const Icon(Icons.close),
                     onPressed: () {
                       _search.clear();
@@ -634,7 +632,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           initialValue: selectedSection ?? '',
           isExpanded: true,
           decoration: InputDecoration(
-            labelText: t('Вид спорта', 'Sport discipline'),
+            labelText: strings.uiSportDiscipline,
             isDense: true,
             filled: true,
             fillColor: colors.surfaceContainerLow,
@@ -648,10 +646,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ),
           items: [
-            DropdownMenuItem(
-              value: '',
-              child: Text(t('Все дисциплины', 'All disciplines')),
-            ),
+            DropdownMenuItem(value: '', child: Text(strings.uiAllDisciplines)),
             for (final section in sections)
               DropdownMenuItem(
                 value: section,
@@ -680,7 +675,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           TextButton.icon(
                             icon: const Icon(Icons.arrow_back_rounded),
-                            label: Text(t('Все темы', 'All topics')),
+                            label: Text(strings.uiAllTopics),
                             onPressed: () => context.canPop()
                                 ? context.pop()
                                 : context.go('/quizipedia'),
@@ -695,7 +690,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               case final collection?)
                             TextButton.icon(
                               icon: const Icon(Icons.tune_rounded),
-                              label: Text(t('Теги', 'Tags')),
+                              label: Text(strings.uiTags),
                               onPressed: () =>
                                   open(catalogTagsRoute(collection)),
                             ),
@@ -707,12 +702,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         segments: [
                           ButtonSegment(
                             value: false,
-                            label: Text(t('Практика', 'Practice')),
+                            label: Text(strings.uiPractice),
                             icon: const Icon(Icons.play_arrow_rounded),
                           ),
                           ButtonSegment(
                             value: true,
-                            label: Text(t('Теория', 'Theory')),
+                            label: Text(strings.uiTheory),
                             icon: const Icon(Icons.menu_book_outlined),
                           ),
                         ],
@@ -785,15 +780,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 initialValue: selectedSection ?? '',
                                 isExpanded: true,
                                 decoration: InputDecoration(
-                                  labelText: t('Подтема', 'Subtopic'),
+                                  labelText: strings.uiSubtopic,
                                   isDense: true,
                                 ),
                                 items: [
                                   DropdownMenuItem(
                                     value: '',
-                                    child: Text(
-                                      t('Все подтемы', 'All subtopics'),
-                                    ),
+                                    child: Text(strings.uiAllSubtopics),
                                   ),
                                   for (final section in sections)
                                     DropdownMenuItem(
@@ -821,13 +814,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             for (final (id, topic, caption) in [
-                              ('flags', 'География', t('Флаги', 'Flags')),
-                              ('songTitles', 'Музыка', t('Песни', 'Songs')),
-                              (
-                                'childhoodPhotos',
-                                'Люди',
-                                t('Детство', 'Childhood'),
-                              ),
+                              ('flags', 'География', strings.uiFlags),
+                              ('songTitles', 'Музыка', strings.uiSongs),
+                              ('childhoodPhotos', 'Люди', strings.uiChildhood),
                             ]) ...[
                               if (id != 'flags') const SizedBox(width: 8),
                               Expanded(
@@ -850,7 +839,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           Expanded(
                             child: Text(
-                              t('Выбрать тему', 'Choose a topic'),
+                              strings.uiChooseATopic,
                               style: theme.textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -860,37 +849,40 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             TextButton.icon(
                               onPressed: () => open('/quizipedia/tags'),
                               icon: const Icon(Icons.tune_rounded),
-                              label: Text(t('Квиз по тегам', 'Quiz by tags')),
+                              label: Text(strings.uiQuizByTags),
                             )
                           else
                             IconButton(
-                              tooltip: t('Квиз по тегам', 'Quiz by tags'),
+                              tooltip: strings.uiQuizByTags,
                               icon: const Icon(Icons.tune_rounded),
                               onPressed: () => open('/quizipedia/tags'),
                             ),
                           PopupMenuButton<String>(
-                            tooltip: t('Ещё', 'More'),
+                            tooltip: strings.uiMore,
                             icon: const Icon(Icons.more_horiz_rounded),
-                            onSelected: open,
+                            onSelected: (path) {
+                              if (path == 'appearance') {
+                                showAppearanceSheet(context);
+                              } else {
+                                open(path);
+                              }
+                            },
                             itemBuilder: (_) => [
                               PopupMenuItem(
+                                value: 'appearance',
+                                child: Text(strings.uiLanguageAndTheme),
+                              ),
+                              PopupMenuItem(
                                 value: '/quizipedia/tags',
-                                child: Text(t('Квиз по тегам', 'Quiz by tags')),
+                                child: Text(strings.uiQuizByTags),
                               ),
                               PopupMenuItem(
                                 value: '/library?browse=1',
-                                child: Text(
-                                  t('Фильтры каталога', 'Catalog filters'),
-                                ),
+                                child: Text(strings.uiCatalogFilters),
                               ),
                               PopupMenuItem(
                                 value: '/session',
-                                child: Text(
-                                  t(
-                                    'Сеанс и настройки',
-                                    'Session and settings',
-                                  ),
-                                ),
+                                child: Text(strings.uiSessionAndSettings),
                               ),
                             ],
                           ),
@@ -898,7 +890,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             key: const Key('world-atlas-preview'),
                             onPressed: () => open('/atlas/map-preview'),
                             icon: const Icon(Icons.public, size: 18),
-                            label: Text(t('Карта', 'Map')),
+                            label: Text(strings.uiMap),
                           ),
                         ],
                       ),
@@ -941,22 +933,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         child: Text(
-                          t(
-                            'Загружаем остальные темы…',
-                            'Loading more topics…',
-                          ),
+                          strings.uiLoadingMoreTopics,
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
                     if (packs.hasError || modules.hasError)
                       TextButton.icon(
                         icon: const Icon(Icons.refresh),
-                        label: Text(
-                          t(
-                            'Загрузить остальные квизы',
-                            'Retry loading more quizzes',
-                          ),
-                        ),
+                        label: Text(strings.uiRetryLoadingMoreQuizzes),
                         onPressed: () {
                           if (packs.hasError)
                             ref.invalidate(discoveryCatalogProvider);
@@ -970,12 +954,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         !modules.isLoading)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Text(
-                          t(
-                            'По вашему запросу игр не найдено',
-                            'No games match your search',
-                          ),
-                        ),
+                        child: Text(strings.uiNoGamesMatchYourSearch),
                       ),
                   ],
                 ),

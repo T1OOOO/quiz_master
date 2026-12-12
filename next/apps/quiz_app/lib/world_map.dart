@@ -1082,15 +1082,15 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
         child: Semantics(
           liveRegion: true,
           child: Material(
-            color: const Color(0xff173f57),
+            color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
                 name,
                 key: const Key('map-selection-label'),
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1150,9 +1150,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
         includeSemantics: false,
         child: MapInteraction(
           child: ColoredBox(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? const Color(0xff101f2d)
-                : const Color(0xffd9edfc),
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
             child: Stack(
               children: [
                 Positioned.fill(
