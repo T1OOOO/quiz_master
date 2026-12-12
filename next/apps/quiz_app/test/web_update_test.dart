@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/web_update.dart';
 
@@ -16,7 +17,7 @@ void main() {
     expect(find.text('Обновить'), findsNothing);
     expect(find.text('Update'), findsNothing);
   });
-  testWidgets('new version waits for explicit refresh and allows postponing', (
+  testWidgets('update blocks interaction until explicit refresh', (
     tester,
   ) async {
     var taps = 0;
@@ -40,9 +41,11 @@ void main() {
 
     await show('new');
     expect(find.text('Round 7'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close));
+    expect(find.byIcon(Icons.close), findsNothing);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump(const Duration(minutes: 2));
-    expect(find.text('Update'), findsNothing);
+    expect(find.text('Update'), findsOneWidget);
     expect(taps, 0);
     await show('newer');
     await tester.tap(find.text('Update'));

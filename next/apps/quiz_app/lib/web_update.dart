@@ -8,10 +8,7 @@ import 'web_update_platform_stub.dart'
     if (dart.library.js_interop) 'web_update_platform_web.dart'
     as platform;
 
-/// Looks for a published web bundle without disrupting an active quiz.
-///
-/// The check is deliberately passive. It runs when the application resumes and
-/// at a modest interval, then lets the learner choose when to refresh.
+/// The native Light shell owns its two channels. Browsers poll the web release.
 class WebUpdateGate extends StatefulWidget {
   const WebUpdateGate({
     required this.child,
@@ -27,80 +24,26 @@ class WebUpdateGate extends StatefulWidget {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     String t(String r, String en) => ru ? r : en;
     final id = state.widget.buildId.trim();
-    final shell = platform.androidShell;
-    final version = shell || !kIsWeb
-        ? Future<String?>.value(null)
-        : state._publishedBuildId();
     await showDialog<void>(
       context: context,
-      builder: (dialog) => FutureBuilder<String?>(
-        future: version,
-        builder: (_, snapshot) {
-          final latest = snapshot.data;
-          final ready = snapshot.connectionState == ConnectionState.done;
-          final different = latest != null && latest.isNotEmpty && latest != id;
-          return AlertDialog(
-            title: Text(t('Версия и обновления', 'Version and updates')),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(id.isEmpty ? t('Локальная сборка', 'Local build') : id),
-                  const SizedBox(height: 14),
-                  if (!ready)
-                    const LinearProgressIndicator()
-                  else if (shell)
-                    Text(
-                      t(
-                        'Нажмите «Обновления» в верхней панели приложения, затем «Проверить обновления». Когда пакет загрузится, выберите «Применить веб-обновление сейчас».',
-                        'Use Updates in the app header, then Check for updates. Apply the web update once it has downloaded.',
-                      ),
-                    )
-                  else if (!kIsWeb)
-                    Text(
-                      t(
-                        'Для этой версии нужен новый установочный пакет.',
-                        'This version requires a new installer.',
-                      ),
-                    )
-                  else if (different)
-                    Text(
-                      t(
-                        'Доступна версия $latest. При обновлении страница перезагрузится. Сначала закончите текущий раунд.',
-                        'Version $latest is available. Updating reloads the page. Finish your round first.',
-                      ),
-                    )
-                  else if (latest == id && id.isNotEmpty)
-                    Text(t('У вас последняя версия.', 'You are up to date.'))
-                  else
-                    Text(
-                      t(
-                        'Не удалось проверить обновления. Проверьте подключение.',
-                        'Could not check for updates. Check your connection.',
-                      ),
-                    ),
-                ],
+      builder: (dialog) => AlertDialog(
+        title: Text(t('Версия и обновления', 'Version and updates')),
+        content: Text(
+          [
+            id.isEmpty ? t('Локальная сборка', 'Local build') : id,
+            if (kIsWeb)
+              t(
+                'Обновления проверяются автоматически.',
+                'Updates are checked automatically.',
               ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialog),
-                child: Text(
-                  different ? t('Позже', 'Later') : t('Закрыть', 'Close'),
-                ),
-              ),
-              if (different)
-                FilledButton(
-                  onPressed: () {
-                    Navigator.pop(dialog);
-                    state._refresh();
-                  },
-                  child: Text(t('Обновить', 'Update')),
-                ),
-            ],
-          );
-        },
+          ].join('\n\n'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }
@@ -119,7 +62,7 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
   Timer? _timer;
   late final AppLifecycleListener _lifecycle;
   String? _pending;
-  String? _dismissed;
+  bool _failed = false;
   bool _checking = false;
   bool _refreshing = false;
 
@@ -178,10 +121,7 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
     try {
       final published = await _publishedBuildId();
       if (mounted && published != null && published.isNotEmpty) {
-        final next =
-            published != widget.buildId.trim() && published != _dismissed
-            ? published
-            : null;
+        final next = published != widget.buildId.trim() ? published : null;
         if (next != _pending) setState(() => _pending = next);
       }
     } finally {
@@ -191,78 +131,69 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
 
   Future<void> _refresh() async {
     if (_refreshing) return;
-    setState(() => _refreshing = true);
-    await (widget.reload ?? platform.reloadPublishedApp)();
-    if (mounted) setState(() => _refreshing = false);
+    setState(() {
+      _refreshing = true;
+      _failed = false;
+    });
+    try {
+      await (widget.reload ?? platform.reloadPublishedApp)();
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _refreshing = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final colors = Theme.of(context).colorScheme;
+    final blocked = _pending != null;
     return Stack(
       children: [
-        widget.child,
-        if (_pending != null)
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Material(
-                  color: colors.primaryContainer,
-                  borderRadius: BorderRadius.circular(24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 560),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.auto_awesome_rounded,
-                            color: colors.primary,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              ru
-                                  ? 'Доступна новая версия'
-                                  : 'A new version is ready',
-                              style: TextStyle(
-                                color: colors.onPrimaryContainer,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          FilledButton(
-                            onPressed: _refreshing ? null : _refresh,
-                            child: _refreshing
-                                ? const SizedBox.square(
-                                    dimension: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(ru ? 'Обновить' : 'Update'),
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              Icons.close,
-                              semanticLabel: ru ? 'Позже' : 'Later',
-                            ),
-                            onPressed: () => setState(() {
-                              _dismissed = _pending;
-                              _pending = null;
-                            }),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+        ExcludeFocus(
+          excluding: blocked,
+          child: ExcludeSemantics(
+            excluding: blocked,
+            child: IgnorePointer(ignoring: blocked, child: widget.child),
+          ),
+        ),
+        if (blocked) ...[
+          const Positioned.fill(
+            child: ModalBarrier(dismissible: false, color: Color(0xb3000000)),
+          ),
+          Positioned.fill(
+            child: SafeArea(
+              child: AlertDialog(
+                scrollable: true,
+                icon: const Icon(Icons.system_update_alt_rounded),
+                title: Text(
+                  ru ? 'Доступна новая версия' : 'A new version is ready',
                 ),
+                content: Text(
+                  _failed
+                      ? (ru
+                            ? 'Не удалось обновить. Проверьте подключение и повторите попытку.'
+                            : 'Update failed. Check your connection and try again.')
+                      : (ru
+                            ? 'Чтобы продолжить, обновите Квизипедию. Страница перезагрузится.'
+                            : 'Update Quizipedia to continue. The page will reload.'),
+                ),
+                actions: [
+                  FilledButton(
+                    autofocus: true,
+                    onPressed: _refreshing ? null : _refresh,
+                    child: _refreshing
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(ru ? 'Обновить' : 'Update'),
+                  ),
+                ],
               ),
             ),
           ),
+        ],
       ],
     );
   }

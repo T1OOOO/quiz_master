@@ -14,7 +14,7 @@ class ThemeModeController extends Notifier<ThemeMode> {
   ThemeMode build() {
     final saved = ref.read(_preferences)?.getString('quiz.theme');
     return ThemeMode.values.where((e) => e.name == saved).firstOrNull ??
-        ThemeMode.system;
+        ThemeMode.dark;
   }
 
   void select(ThemeMode value) {
