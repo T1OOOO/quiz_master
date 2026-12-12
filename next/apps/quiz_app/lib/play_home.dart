@@ -49,6 +49,7 @@ final _sportsDirectory = FutureProvider((ref) async {
 
 final _articleCover = RegExp(r'^!\[[^\]]*\]\(resource:(assets/[^)]+)\)');
 const _gameCovers = {
+  '/play/fact-food': 'cover-food.webp',
   '/play/organs': 'preview-anatomy-orientation.webp',
   '/play/bones': 'preview-skeleton-display.png',
   '/play/fact-organs': 'preview-brain-display.png',
@@ -56,12 +57,12 @@ const _gameCovers = {
   '/play/fact-endocrine': 'preview-endocrine.webp',
   '/play/athletes': 'sport-athlete-pele-thumb.webp',
   '/play/sportsTeams': 'sport-team-ajax-thumb.webp',
-  '/play/pasta': 'pasta-art-0.webp',
-  '/play/dumplings': 'quiz-dumplings-1134713.webp',
-  '/play/salads': 'quiz-salads-10563741.webp',
-  '/play/bread': 'quiz-bread-1080035.webp',
-  '/play/worldDishes': 'world-dish-lamington-thumb.webp',
-  '/play/cocktails': 'drink-mojito-thumb.webp',
+  '/play/pasta': 'cover-pasta.webp',
+  '/play/dumplings': 'cover-dumplings.webp',
+  '/play/salads': 'cover-salads.webp',
+  '/play/bread': 'cover-bread.webp',
+  '/play/worldDishes': 'cover-worldDishes.webp',
+  '/play/cocktails': 'cover-cocktails.webp',
   '/play/paintings': 'picture-art-436535.webp',
   '/play/painters': 'picture-art-nga-42441.webp',
   '/play/cars': 'quiz-cars-417851.webp',
@@ -571,7 +572,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     for (final entry in referenceCategories.entries) {
       final module = referencesByCategory[entry.value]!.first;
       sectionByPath[entry.key] = entry.value;
-      final cover = articleArt['/study/${Uri.encodeComponent(module.id)}'];
+      final cover = entry.value == 'Редкие фрукты'
+          ? 'assets/quizipedia/cover-tropical.webp'
+          : articleArt['/study/${Uri.encodeComponent(module.id)}'];
       if (cover != null) articleArt[entry.key] = cover;
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
@@ -1291,7 +1294,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             )] ??
                             articleArt[game.path] ??
                             (coverFile == null
-                                ? null
+                                ? catThemeCovers[game.topic]
                                 : 'assets/quizipedia/$coverFile'),
                       ),
 
@@ -1332,7 +1335,7 @@ SliverGridDelegate _topicGrid(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 32 + scale * (narrow ? 144 : 108) + (practice ? 50 : 0),
+    mainAxisExtent: 28 + scale * (narrow ? 144 : 94) + (practice ? 50 : 0),
   );
 }
 

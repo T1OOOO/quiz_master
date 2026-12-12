@@ -2,6 +2,15 @@ part of 'main.dart';
 
 // Share each cover between the reading and the corresponding round.
 const _subjectPhotos = {
+  'gastronomy-animal-products': 'cover-animal-products.webp',
+  'gastronomy-cooking-techniques': 'cover-cooking-techniques.webp',
+  'gastronomy-drinks-and-alcohol': 'cover-drinks-and-alcohol.webp',
+  'gastronomy-fruits-and-vegetables': 'cover-fruits-and-vegetables.webp',
+  'gastronomy-1': 'cover-world.webp',
+  'gastronomy-spices-and-ingredients': 'cover-spices-and-ingredients.webp',
+  'gastronomy-sweets-and-desserts': 'cover-sweets-and-desserts.webp',
+  'gastronomy-traditions-and-etiquette': 'cover-traditions-and-etiquette.webp',
+
   'guinea-pigs': 'cavy-cover.webp',
   'animals': 'media-thumb-animals-tiger.jpg',
   'cats': 'media-thumb-animals-maine_coon.jpg',

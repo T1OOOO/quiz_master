@@ -124,7 +124,11 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
             round.questionCount,
             round.level,
             null,
-            art: flag == null ? null : 'assets/quizipedia/flag-$flag.png',
+            art: flag != null
+                ? 'assets/quizipedia/flag-$flag.png'
+                : _subjectPhotos[id] == null
+                ? null
+                : 'assets/quizipedia/${_subjectPhotos[id]}',
             location: _quizLocation(id, round.index, null, play: true),
             read: material == null
                 ? null
