@@ -511,7 +511,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   double? _sideWidth;
   double _sideInset = 0;
   final _hint = ValueNotifier<(MapCountry, Offset)?>(null);
-  final _spaceVisible = ValueNotifier<bool>(false);
 
   Future<void> _countryMenu(Offset local, Offset global) async {
     final c = controller;
@@ -2105,7 +2104,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   void dispose() {
     notifyAtlasLandReady();
     _hint.dispose();
-    _spaceVisible.dispose();
     if (kIsWeb) unawaited(BrowserContextMenu.enableContextMenu());
     startupTimer?.cancel();
     hoverTimer?.cancel();
@@ -3853,7 +3851,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     cameraMoving = false;
     if (!mounted || !ready || c == null) return;
     final zoom = c.cameraPosition?.zoom ?? 0;
-    _spaceVisible.value = globeMode && zoom <= 2.4;
     if (zoom >= 4.5 && showLandmarks && !heritageFailed) {
       unawaited(loadHeritagePlaces());
     }
@@ -5494,6 +5491,32 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               return Stack(
                 fit: StackFit.expand,
                 children: [
+                  // MapLibre clears pixels outside the globe. Keep this sibling
+                  // mounted so projection changes never replace the platform view.
+                  Positioned(
+                    left: 0,
+                    right: mapInset,
+                    top: 0,
+                    bottom: mapBottom,
+                    child: globeMode
+                        ? const RepaintBoundary(
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Color(0xff030c19),
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      'assets/quizipedia/globe-night.webp',
+                                    ),
+                                    fit: BoxFit.cover,
+                                    alignment: Alignment(-.48, 0),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                   if ((widget.mapBuilder == null
                           ? countries != null
                           : state != null) &&
@@ -5574,7 +5597,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   if (!cameraMoving) {
                                     cameraMoving = true;
                                     _hint.value = null;
-                                    _spaceVisible.value = false;
                                     hoverTimer?.cancel();
                                     hover.begin();
                                     if (visibleOpen) {
@@ -5592,21 +5614,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               ),
                             ),
                           ),
-                    ),
-                  if (globeMode)
-                    Positioned(
-                      left: 0,
-                      right: mapInset,
-                      top: 0,
-                      bottom: mapBottom,
-                      child: IgnorePointer(
-                        child: ValueListenableBuilder<bool>(
-                          valueListenable: _spaceVisible,
-                          builder: (_, show, _) => show
-                              ? const CustomPaint(painter: _OrbitBackdrop())
-                              : const SizedBox.shrink(),
-                        ),
-                      ),
                     ),
                   if (!practice)
                     Positioned(
@@ -6768,72 +6775,4 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       ),
     );
   }
-}
-
-class _OrbitBackdrop extends CustomPainter {
-  const _OrbitBackdrop();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final margin = (size.width - size.height) / 2;
-    if (margin < 100) return;
-    final random = math.Random(712);
-    for (int i = 0; i < 85; i++) {
-      final x = random.nextDouble() * margin * .85;
-      canvas.drawCircle(
-        Offset(
-          i.isEven ? x : size.width - x,
-          random.nextDouble() * size.height,
-        ),
-        random.nextDouble() * 1.25,
-        Paint()..color = const Color(0x80b8d8ff),
-      );
-    }
-    void planet(Offset point, double radius, Color light, Color dark) {
-      canvas.drawCircle(
-        point,
-        radius,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            point - Offset(radius * .4, radius * .4),
-            radius * 1.5,
-            [light, dark],
-          ),
-      );
-    }
-
-    final r = math.min(48.0, margin * .19);
-    final sun = Offset(margin * .42, size.height * .28);
-    canvas.drawCircle(
-      sun,
-      r * 1.8,
-      Paint()
-        ..shader = ui.Gradient.radial(sun, r * 1.8, [
-          const Color(0xaaffb341),
-          const Color(0x00ff9820),
-        ]),
-    );
-    planet(sun, r, const Color(0xfffff3af), const Color(0xffed7d20));
-    planet(
-      Offset(margin * .56, size.height * .71),
-      r * .36,
-      const Color(0xffedaf86),
-      const Color(0xff62373d),
-    );
-    final saturn = Offset(size.width - margin * .48, size.height * .34);
-    planet(saturn, r * .58, const Color(0xfff5dfad), const Color(0xff85695b));
-    canvas.save();
-    canvas.translate(saturn.dx, saturn.dy);
-    canvas.rotate(-.3);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: r * 2.1, height: r * .46),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = const Color(0xb8f5d7a9),
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_OrbitBackdrop oldDelegate) => false;
 }
