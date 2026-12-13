@@ -30,12 +30,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   background: radial-gradient(ellipse at 50% 43%, #f9f8ed 0%, #e0e7dd 62%, #becfc1 100%);
 }
 .stage, .stage canvas { width: 100%; height: 100%; }
-.stage { position: absolute; inset: 0; }
+.stage { grid-row: 2; min-height: 0; min-width: 0; }
 canvas { display: block; cursor: grab; touch-action: none; }
 canvas:active { cursor: grabbing; }
 .tools {
-  position: absolute;
-  inset: 9px 9px auto;
+  grid-row: 1;
+  margin: 9px 9px 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -111,15 +111,15 @@ input { accent-color: #285146; }
   padding: 0; overflow: hidden; clip-path: inset(50%);
 }
 @media (max-width: 430px), (max-height: 370px) {
-  .tools { top: 5px; left: 5px; right: 5px; gap: 4px; }
+  .tools { margin: 5px 5px 0; gap: 4px; }
   .tools button, .tools select { font-size: 13px; padding: .4rem; }
   .structure-select { flex: 1; max-width: 100%; }
   .structure-select select { width: 100%; }
   .tools { max-width: calc(100% - 10px); }
   .tools > * { flex: 0 1 auto; }
-  .tools .structure-select { flex-basis: 100%; }
+  .tools .structure-select { flex: 1 1 135px; }
   .tools .structure-select select { min-height: 38px; }
-  .camera { right: 6px; bottom: 18px; }
+  .camera { right: 64px; bottom: 18px; }
   .camera button { height: 31px; width: 33px; }
   .selection { left: 6px; bottom: 18px; max-width: calc(100% - 48px); font-size: 13px; }
   .credits { left: 6px; bottom: 2px; font-size: 10px; }
@@ -131,7 +131,7 @@ input { accent-color: #285146; }
   .opacity { min-height: 42px; }
 }
 body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.atlas { height: auto; min-height: 0; }
+.atlas { height: auto; min-height: 0; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
 .practice {
   display: flex;
   justify-content: space-between;
