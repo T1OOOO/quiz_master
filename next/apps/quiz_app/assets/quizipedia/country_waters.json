@@ -1069,6 +1069,111 @@
       "id": "factbook-pk-pk",
       "title": "CIA World Factbook geographic snapshot: PK",
       "url": "https://github.com/factbook/factbook.json/blob/master/south-asia/pk.json"
+    },
+    {
+      "id": "factbook-af-af",
+      "title": "CIA World Factbook geographic snapshot: AF",
+      "url": "https://github.com/factbook/factbook.json/blob/master/south-asia/af.json"
+    },
+    {
+      "id": "factbook-bf-uv",
+      "title": "CIA World Factbook geographic snapshot: BF",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/uv.json"
+    },
+    {
+      "id": "factbook-bj-bn",
+      "title": "CIA World Factbook geographic snapshot: BJ",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/bn.json"
+    },
+    {
+      "id": "factbook-bo-bl",
+      "title": "CIA World Factbook geographic snapshot: BO",
+      "url": "https://github.com/factbook/factbook.json/blob/master/south-america/bl.json"
+    },
+    {
+      "id": "factbook-bw-bc",
+      "title": "CIA World Factbook geographic snapshot: BW",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/bc.json"
+    },
+    {
+      "id": "factbook-cf-ct",
+      "title": "CIA World Factbook geographic snapshot: CF",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/ct.json"
+    },
+    {
+      "id": "factbook-gq-ek",
+      "title": "CIA World Factbook geographic snapshot: GQ",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/ek.json"
+    },
+    {
+      "id": "factbook-kg-kg",
+      "title": "CIA World Factbook geographic snapshot: KG",
+      "url": "https://github.com/factbook/factbook.json/blob/master/central-asia/kg.json"
+    },
+    {
+      "id": "factbook-lu-lu",
+      "title": "CIA World Factbook geographic snapshot: LU",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/lu.json"
+    },
+    {
+      "id": "factbook-li-ls",
+      "title": "CIA World Factbook geographic snapshot: LI",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/ls.json"
+    },
+    {
+      "id": "factbook-mk-mk",
+      "title": "CIA World Factbook geographic snapshot: MK",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/mk.json"
+    },
+    {
+      "id": "factbook-py-pa",
+      "title": "CIA World Factbook geographic snapshot: PY",
+      "url": "https://github.com/factbook/factbook.json/blob/master/south-america/pa.json"
+    },
+    {
+      "id": "factbook-sg-sn",
+      "title": "CIA World Factbook geographic snapshot: SG",
+      "url": "https://github.com/factbook/factbook.json/blob/master/east-n-southeast-asia/sn.json"
+    },
+    {
+      "id": "factbook-si-si",
+      "title": "CIA World Factbook geographic snapshot: SI",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/si.json"
+    },
+    {
+      "id": "factbook-sz-wz",
+      "title": "CIA World Factbook geographic snapshot: SZ",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/wz.json"
+    },
+    {
+      "id": "factbook-tg-to",
+      "title": "CIA World Factbook geographic snapshot: TG",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/to.json"
+    },
+    {
+      "id": "factbook-tj-ti",
+      "title": "CIA World Factbook geographic snapshot: TJ",
+      "url": "https://github.com/factbook/factbook.json/blob/master/central-asia/ti.json"
+    },
+    {
+      "id": "factbook-tl-tt",
+      "title": "CIA World Factbook geographic snapshot: TL",
+      "url": "https://github.com/factbook/factbook.json/blob/master/east-n-southeast-asia/tt.json"
+    },
+    {
+      "id": "factbook-zw-zi",
+      "title": "CIA World Factbook geographic snapshot: ZW",
+      "url": "https://github.com/factbook/factbook.json/blob/master/africa/zi.json"
+    },
+    {
+      "id": "factbook-im-im",
+      "title": "CIA World Factbook geographic snapshot: IM",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/im.json"
+    },
+    {
+      "id": "factbook-xk-kv",
+      "title": "CIA World Factbook geographic snapshot: XK",
+      "url": "https://github.com/factbook/factbook.json/blob/master/europe/kv.json"
     }
   ],
   "countries": {
@@ -4233,6 +4338,272 @@
         "name_ru": "Инд",
         "relation": "flows",
         "source_id": "factbook-pk-pk"
+      }
+    ],
+    "AF": [
+      {
+        "id": "amu-darya",
+        "name_en": "Amu Darya",
+        "name_ru": "Амударья",
+        "relation": "border",
+        "source_id": "factbook-af-af"
+      },
+      {
+        "id": "helmand",
+        "name_en": "Helmand",
+        "name_ru": "Гильменд",
+        "relation": "flows",
+        "source_id": "factbook-af-af"
+      }
+    ],
+    "BF": [
+      {
+        "id": "volta",
+        "name_en": "Volta",
+        "name_ru": "Вольта",
+        "relation": "flows",
+        "source_id": "factbook-bf-uv"
+      }
+    ],
+    "BJ": [
+      {
+        "id": "bight-of-benin",
+        "name_en": "Bight of Benin",
+        "name_ru": "Бенинский залив",
+        "relation": "coast",
+        "source_id": "factbook-bj-bn"
+      }
+    ],
+    "BO": [
+      {
+        "id": "lake-titicaca",
+        "name_en": "Lake Titicaca",
+        "name_ru": "Титикака",
+        "relation": "border",
+        "source_id": "factbook-bo-bl"
+      },
+      {
+        "id": "paraguay",
+        "name_en": "Paraguay River",
+        "name_ru": "Парагвай (река)",
+        "relation": "border",
+        "source_id": "factbook-bo-bl"
+      }
+    ],
+    "BW": [
+      {
+        "id": "okavango",
+        "name_en": "Okavango",
+        "name_ru": "Окаванго",
+        "relation": "flows",
+        "source_id": "factbook-bw-bc"
+      },
+      {
+        "id": "limpopo",
+        "name_en": "Limpopo",
+        "name_ru": "Лимпопо",
+        "relation": "border",
+        "source_id": "factbook-bw-bc"
+      },
+      {
+        "id": "zambezi",
+        "name_en": "Zambezi",
+        "name_ru": "Замбези",
+        "relation": "border",
+        "source_id": "factbook-bw-bc"
+      }
+    ],
+    "CF": [
+      {
+        "id": "ubangi",
+        "name_en": "Ubangi",
+        "name_ru": "Убанги",
+        "relation": "border",
+        "source_id": "factbook-cf-ct"
+      }
+    ],
+    "GQ": [
+      {
+        "id": "bight-of-biafra",
+        "name_en": "Bight of Biafra",
+        "name_ru": "Залив Биафра",
+        "relation": "coast",
+        "source_id": "factbook-gq-ek"
+      },
+      {
+        "id": "gulf-of-guinea",
+        "name_en": "Gulf of Guinea",
+        "name_ru": "Гвинейский залив",
+        "relation": "coast",
+        "source_id": "factbook-gq-ek"
+      }
+    ],
+    "KG": [
+      {
+        "id": "issyk-kul",
+        "name_en": "Issyk-Kul",
+        "name_ru": "Иссык-Куль",
+        "relation": "internal",
+        "source_id": "factbook-kg-kg"
+      },
+      {
+        "id": "syr-darya",
+        "name_en": "Syr Darya",
+        "name_ru": "Сырдарья",
+        "relation": "flows",
+        "source_id": "factbook-kg-kg"
+      }
+    ],
+    "LU": [
+      {
+        "id": "moselle",
+        "name_en": "Moselle",
+        "name_ru": "Мозель",
+        "relation": "border",
+        "source_id": "factbook-lu-lu"
+      }
+    ],
+    "LI": [
+      {
+        "id": "rhine",
+        "name_en": "Rhine",
+        "name_ru": "Рейн",
+        "relation": "border",
+        "source_id": "factbook-li-ls"
+      }
+    ],
+    "MK": [
+      {
+        "id": "vardar",
+        "name_en": "Vardar",
+        "name_ru": "Вардар",
+        "relation": "flows",
+        "source_id": "factbook-mk-mk"
+      }
+    ],
+    "PY": [
+      {
+        "id": "paraguay",
+        "name_en": "Paraguay River",
+        "name_ru": "Парагвай (река)",
+        "relation": "flows",
+        "source_id": "factbook-py-pa"
+      },
+      {
+        "id": "parana",
+        "name_en": "Paraná",
+        "name_ru": "Парана",
+        "relation": "border",
+        "source_id": "factbook-py-pa"
+      }
+    ],
+    "SG": [
+      {
+        "id": "singapore-strait",
+        "name_en": "Singapore Strait",
+        "name_ru": "Сингапурский пролив",
+        "relation": "coast",
+        "source_id": "factbook-sg-sn"
+      }
+    ],
+    "SI": [
+      {
+        "id": "adriatic-sea",
+        "name_en": "Adriatic Sea",
+        "name_ru": "Адриатическое море",
+        "relation": "coast",
+        "source_id": "factbook-si-si"
+      }
+    ],
+    "SZ": [
+      {
+        "id": "great-usutu",
+        "name_en": "Great Usutu",
+        "name_ru": "Большая Усуту",
+        "relation": "flows",
+        "source_id": "factbook-sz-wz"
+      }
+    ],
+    "TG": [
+      {
+        "id": "bight-of-benin",
+        "name_en": "Bight of Benin",
+        "name_ru": "Бенинский залив",
+        "relation": "coast",
+        "source_id": "factbook-tg-to"
+      }
+    ],
+    "TJ": [
+      {
+        "id": "amu-darya",
+        "name_en": "Amu Darya",
+        "name_ru": "Амударья",
+        "relation": "border",
+        "source_id": "factbook-tj-ti"
+      },
+      {
+        "id": "syr-darya",
+        "name_en": "Syr Darya",
+        "name_ru": "Сырдарья",
+        "relation": "flows",
+        "source_id": "factbook-tj-ti"
+      }
+    ],
+    "TL": [
+      {
+        "id": "timor-sea",
+        "name_en": "Timor Sea",
+        "name_ru": "Тиморское море",
+        "relation": "coast",
+        "source_id": "factbook-tl-tt"
+      },
+      {
+        "id": "banda-sea",
+        "name_en": "Banda Sea",
+        "name_ru": "Море Банда",
+        "relation": "coast",
+        "source_id": "factbook-tl-tt"
+      }
+    ],
+    "ZW": [
+      {
+        "id": "zambezi",
+        "name_en": "Zambezi",
+        "name_ru": "Замбези",
+        "relation": "border",
+        "source_id": "factbook-zw-zi"
+      },
+      {
+        "id": "limpopo",
+        "name_en": "Limpopo",
+        "name_ru": "Лимпопо",
+        "relation": "border",
+        "source_id": "factbook-zw-zi"
+      },
+      {
+        "id": "lake-kariba",
+        "name_en": "Lake Kariba",
+        "name_ru": "Кариба",
+        "relation": "border",
+        "source_id": "factbook-zw-zi"
+      }
+    ],
+    "IM": [
+      {
+        "id": "irish-sea",
+        "name_en": "Irish Sea",
+        "name_ru": "Ирландское море",
+        "relation": "coast",
+        "source_id": "factbook-im-im"
+      }
+    ],
+    "XK": [
+      {
+        "id": "white-drin",
+        "name_en": "White Drin",
+        "name_ru": "Белый Дрин",
+        "relation": "flows",
+        "source_id": "factbook-xk-kv"
       }
     ]
   }

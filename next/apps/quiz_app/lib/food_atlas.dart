@@ -339,15 +339,15 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
     child: Text(value, style: Theme.of(context).textTheme.titleMedium),
   );
 
+  AppBar _practiceBar() => AppBar(
+    title: Text(_t('Unranked practice', 'Тренировка без рейтинга')),
+    leading: BackButton(onPressed: () => setState(() => _training = false)),
+  );
+
   Widget _practice(FoodAtlas atlas) {
     if (_finished) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(_t('Unranked practice', 'Тренировка без рейтинга')),
-          leading: BackButton(
-            onPressed: () => setState(() => _training = false),
-          ),
-        ),
+        appBar: _practiceBar(),
         body: _Message(
           title: _reviewing
               ? _t('Mistakes review complete.', 'Повтор ошибок завершён.')
@@ -373,10 +373,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
     }
     final question = _questions[_index];
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_t('Unranked practice', 'Тренировка без рейтинга')),
-        leading: BackButton(onPressed: () => setState(() => _training = false)),
-      ),
+      appBar: _practiceBar(),
       body: SafeArea(
         child: ListView(
           controller: _practiceScroll,

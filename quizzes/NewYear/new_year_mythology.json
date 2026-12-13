@@ -16,7 +16,7 @@
         "Ледяная колдунья",
         "Ночная метелица"
       ],
-      "correct_answer": 4,
+      "correct_answer": 3,
       "explanation": "Грила — жуткая великанша из Исландии, мать Йольских парней и хозяйка Йольского кота.",
       "correct_multi": null,
       "difficulty": 5
@@ -33,7 +33,7 @@
         "Даритель подарков",
         "Рождественский козел"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Название происходит от древней традиции ряжения в козлиные шкуры на Йоль.",
       "correct_multi": null,
       "difficulty": 5
@@ -67,7 +67,7 @@
         "Драуг",
         "Крамер"
       ],
-      "correct_answer": 0,
+      "correct_answer": 2,
       "explanation": "Ниссе — это скандинавский аналог домового, тесно связанный с Рождеством (Юле-ниссе).",
       "correct_multi": null,
       "difficulty": 5
@@ -118,7 +118,7 @@
         "Ледяной гигант Имир",
         "Тролль Туссе"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "В скандинавских мифах волк Сколль преследует колесницу солнца (Соль), пытаясь его проглотить.",
       "correct_multi": null,
       "difficulty": 5
@@ -135,7 +135,7 @@
         "Хрюм",
         "Сурт"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Безымянный великан обещал построить стену за одну зиму в обмен на богиню Фрейю, солнце и луну.",
       "correct_multi": null,
       "difficulty": 5
@@ -152,7 +152,7 @@
         "Белый Буйвол",
         "Иктоми"
       ],
-      "correct_answer": 5,
+      "correct_answer": 2,
       "explanation": "Вази-Я живет на севере и выдувает метели из своего рта.",
       "correct_multi": null,
       "difficulty": 5
@@ -186,7 +186,7 @@
         "Вальхалла",
         "Мьёльнир"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Биврёст — это пылающий трехцветный мост-радуга, по которому боги спускаются в Мидгард.",
       "correct_multi": null,
       "difficulty": 5
@@ -203,7 +203,7 @@
         "Солнечное затмение",
         "Полярное сияние"
       ],
-      "correct_answer": 2,
+      "correct_answer": 5,
       "explanation": "Aurora Borealis (северное сияние) породило множество красивых легенд о танцующих душах или хвостах волшебных лисиц.",
       "correct_multi": null,
       "difficulty": 5
@@ -220,7 +220,7 @@
         "Кельты",
         "Майя"
       ],
-      "correct_answer": 5,
+      "correct_answer": 1,
       "explanation": "Японский журавль (танчо) — символ долголетия и надежды на возвращение тепла.",
       "correct_multi": null,
       "difficulty": 5
@@ -237,7 +237,7 @@
         "Один (Вотан)",
         "Тюр"
       ],
-      "correct_answer": 5,
+      "correct_answer": 4,
       "explanation": "Считалось, что Дикая охота проносится по небу в период между Рождеством и Богоявлением.",
       "correct_multi": null,
       "difficulty": 5
@@ -254,7 +254,7 @@
         "Лемминкяйнен",
         "Ахти"
       ],
-      "correct_answer": 4,
+      "correct_answer": 3,
       "explanation": "Тапио охраняет лесную дичь и помогает удачливым лыжникам на охоте.",
       "correct_multi": null,
       "difficulty": 5
@@ -271,7 +271,7 @@
         "Кроксы",
         "Шторы"
       ],
-      "correct_answer": 5,
+      "correct_answer": 0,
       "explanation": "Легенда о Йольском коте стимулировала людей усердно трудиться, чтобы обновить гардероб к празднику.",
       "correct_multi": null,
       "difficulty": 5
@@ -288,7 +288,7 @@
         "Дварфы",
         "Альвы"
       ],
-      "correct_answer": 5,
+      "correct_answer": 1,
       "explanation": "Ётуны — древнейшие существа, воплощающие силы хаоса и дикой природы, включая холод.",
       "correct_multi": null,
       "difficulty": 5
@@ -305,7 +305,7 @@
         "Радуга",
         "Мираж"
       ],
-      "correct_answer": 0,
+      "correct_answer": 1,
       "explanation": "Паргелий создает эффект трех солнц на небе, что часто считалось предзнаменованием в древности.",
       "correct_multi": null,
       "difficulty": 5
@@ -322,7 +322,7 @@
         "Чтобы в доме было чисто",
         "Чтобы не мели удачу из дома"
       ],
-      "correct_answer": 1,
+      "correct_answer": 3,
       "explanation": "В Норвегии верят, что в эту ночь просыпаются духи и ведьмы.",
       "correct_multi": null,
       "difficulty": 5
@@ -339,7 +339,7 @@
         "Фрейр",
         "Локи"
       ],
-      "correct_answer": 5,
+      "correct_answer": 0,
       "explanation": "Улль (Ullr) часто изображается на лыжах с луком в руках.",
       "correct_multi": null,
       "difficulty": 5
@@ -356,8 +356,8 @@
         "Юки-онна",
         "Дзасики-вараси"
       ],
-      "correct_answer": 5,
-      "explanation": "Юки-онна («Снежная женщина») появляется в снежные ночи.",
+      "correct_answer": 4,
+      "explanation": "Юки-онна — «снежная женщина» японского фольклора: прекрасная бледная дева в белом, которая является путникам в метель и может заморозить их своим дыханием. Сюжет о ней пересказал Лафкадио Херн в сборнике «Кайдан».",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -373,7 +373,7 @@
         "Плод граната",
         "Старую тарелку"
       ],
-      "correct_answer": 5,
+      "correct_answer": 4,
       "explanation": "Считается, что если зерна разлетятся по двору, год будет богатым.",
       "correct_multi": null,
       "difficulty": 5
@@ -390,7 +390,7 @@
         "Паргелий",
         "Северное сияние"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Aurora Borealis породила множество мифов о танцующих душах у северных народов.",
       "correct_multi": null,
       "difficulty": 5
@@ -407,7 +407,7 @@
         "Йольские парни",
         "Снежные разбойники"
       ],
-      "correct_answer": 3,
+      "correct_answer": 4,
       "explanation": "Йоласвейнары (Йольские парни) — 13 озорных братьев из исландского фольклора.",
       "correct_multi": null,
       "difficulty": 5
@@ -424,7 +424,7 @@
         "Кусок угля",
         "Картофелину"
       ],
-      "correct_answer": 2,
+      "correct_answer": 4,
       "explanation": "Согласно легенде, вместо подарков проказники получают уголь.",
       "correct_multi": null,
       "difficulty": 5
@@ -441,7 +441,7 @@
         "Традиция запрещает уборку в праздники",
         "Чтобы не 'вымести' удачу"
       ],
-      "correct_answer": 0,
+      "correct_answer": 2,
       "explanation": "В Норвегии верят, что в эту ночь просыпаются злые духи и ведьмы, ищущие метлы.",
       "correct_multi": null,
       "difficulty": 5
@@ -458,7 +458,7 @@
         "Венгрия",
         "Чехия"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "Традиция основана на легенде о пауке, который помог бедной вдове украсить ель.",
       "correct_multi": null,
       "difficulty": 5
@@ -475,7 +475,7 @@
         "Зимний цикл",
         "Двенадцать дней Рождества"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Этот период в 12 дней традиционно празднуется во многих западных культурах.",
       "correct_multi": null,
       "difficulty": 5
@@ -492,7 +492,7 @@
         "Яблоки",
         "Серебряные ложки"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Так зародилась традиция вешать чулки для подарков.",
       "correct_multi": null,
       "difficulty": 6
@@ -509,7 +509,7 @@
         "Spider web",
         "Star"
       ],
-      "correct_answer": 3,
+      "correct_answer": 4,
       "explanation": "The Legend of the Christmas Spider tells how a poor family's tree was decorated with silver webs.",
       "correct_multi": null,
       "difficulty": 6
@@ -526,7 +526,7 @@
         "Belsnickel",
         "Peltznickel"
       ],
-      "correct_answer": 2,
+      "correct_answer": 1,
       "explanation": "Krampus is the 'half-goat, half-demon' companion of Saint Nicholas.",
       "correct_multi": null,
       "difficulty": 6
@@ -543,7 +543,7 @@
         "He gets sick",
         "He retires"
       ],
-      "correct_answer": 5,
+      "correct_answer": 3,
       "explanation": "Scott Calvin (Tim Allen) inadvertently causes Santa to fall and then takes his place.",
       "correct_multi": null,
       "difficulty": 6
@@ -560,7 +560,7 @@
         "Пер Фуэттар",
         "Крампус"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Крампус — антипод Святого Николая, который приходит к детям 5 декабря.",
       "correct_multi": null,
       "difficulty": 6
@@ -577,7 +577,7 @@
         "Мурзик",
         "Кот Грилы"
       ],
-      "correct_answer": 5,
+      "correct_answer": 0,
       "explanation": "Йольский кот (Jólakötturinn) живет в горах и проверяет, все ли получили подарки в виде одежды.",
       "correct_multi": null,
       "difficulty": 6
@@ -594,7 +594,7 @@
         "Ниань",
         "Лун"
       ],
-      "correct_answer": 3,
+      "correct_answer": 4,
       "explanation": "Страх Нианя перед красным цветом и шумом лег в основу традиции фейерверков и красного декора.",
       "correct_multi": null,
       "difficulty": 6
@@ -611,7 +611,7 @@
         "Бефана",
         "Снегурочка"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Бефана летает на метле и кладет конфеты в носки хорошим детям и уголь — плохим.",
       "correct_multi": null,
       "difficulty": 6
@@ -628,7 +628,7 @@
         "Стригои",
         "Калликанцары"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Калликанцары пытаются перепилить мировое дерево, пока не наступает праздник Крещения.",
       "correct_multi": null,
       "difficulty": 6
@@ -645,7 +645,7 @@
         "Зеркала",
         "Свечи"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "Считалось, что ведьмы и злые духи ищут транспорт для полетов в праздничную ночь.",
       "correct_multi": null,
       "difficulty": 6
@@ -662,7 +662,7 @@
         "13",
         "3"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Каждый из 13 братьев обладает своей привычкой, например, 'Хлопальщик дверями' или 'Облизыватель ложек'.",
       "correct_multi": null,
       "difficulty": 6
@@ -679,7 +679,7 @@
         "Сжигать в камине",
         "Дарить соседям"
       ],
-      "correct_answer": 0,
+      "correct_answer": 1,
       "explanation": "Этот ритуал 'выбивания' хлебом считается способом изгнания злых духов из жилища.",
       "correct_multi": null,
       "difficulty": 6
@@ -696,7 +696,7 @@
         "Альбатросы",
         "Чистики"
       ],
-      "correct_answer": 2,
+      "correct_answer": 5,
       "explanation": "Сотни чистиков помещают в шкуру тюленя, выдавливают воздух и зарывают в землю на несколько месяцев.",
       "correct_multi": null,
       "difficulty": 6
@@ -713,7 +713,7 @@
         "Вино",
         "Виски"
       ],
-      "correct_answer": 4,
+      "correct_answer": 3,
       "explanation": "В Ирландии Санте часто оставляют стакан знаменитого стаута.",
       "correct_multi": null,
       "difficulty": 6
@@ -747,7 +747,7 @@
         "Просто вкусное сочетание",
         "Мир во всем мире"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "Аббревиатура Ш.У.Б.А. якобы расшифровывалась как лозунг объединения пролетариата и крестьянства через ингредиенты.",
       "correct_multi": null,
       "difficulty": 6
@@ -764,7 +764,7 @@
         "Новую одежду",
         "Бумажных змеев"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Деньги в красных конвертах символизируют пожелание процветания и защиты от злых духов.",
       "correct_multi": null,
       "difficulty": 6
@@ -781,7 +781,7 @@
         "Польша",
         "Чехия"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "В старину на Руси каша была обязательным атрибутом богатого (щедрого) стола.",
       "correct_multi": null,
       "difficulty": 6
@@ -798,7 +798,7 @@
         "Имя бога холода",
         "Название дерева"
       ],
-      "correct_answer": 4,
+      "correct_answer": 1,
       "explanation": "Йоль стал основой для многих современных рождественских традиций.",
       "correct_multi": null,
       "difficulty": 6
@@ -815,7 +815,7 @@
         "Бефана",
         "Морра"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "Грила — жуткая великанша, которая, по легенде, крадет непослушных детей.",
       "correct_multi": null,
       "difficulty": 6
@@ -849,7 +849,7 @@
         "Эффект Лейденфроста",
         "Эффект Доплера"
       ],
-      "correct_answer": 4,
+      "correct_answer": 1,
       "explanation": "Этот феномен часто демонстрируют на морозе, выплескивая кипяток, который мгновенно превращается в снег.",
       "correct_multi": null,
       "difficulty": 6
@@ -883,7 +883,7 @@
         "Шотландия",
         "Остров Мэн"
       ],
-      "correct_answer": 1,
+      "correct_answer": 3,
       "explanation": "Зрелище жутковатое, но веселое: участники поют песни и соревнуются в остроумии.",
       "correct_multi": null,
       "difficulty": 6
@@ -900,7 +900,7 @@
         "Наталья Кустинская",
         "Наталья Селезнева"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Евгения Филонова создала неземной, хрупкий образ героини сказки Островского.",
       "correct_multi": null,
       "difficulty": 6
@@ -917,7 +917,7 @@
         "18 выпуск",
         "10 выпуск"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "8-й выпуск целиком посвящен новогоднему карнавалу.",
       "correct_multi": null,
       "difficulty": 6
@@ -934,7 +934,7 @@
         "Лорелея",
         "Фрау Холле (Госпожа Метелица)"
       ],
-      "correct_answer": 2,
+      "correct_answer": 5,
       "explanation": "Госпожа Метелица взбивает перину, отчего на земле идет снег (согласно сказке братьев Гримм).",
       "correct_multi": null,
       "difficulty": 6
@@ -951,7 +951,7 @@
         "Мышь",
         "Кошка"
       ],
-      "correct_answer": 5,
+      "correct_answer": 0,
       "explanation": "Первым клонированным существом был головастик лягушки.",
       "correct_multi": null,
       "difficulty": 7
@@ -968,7 +968,7 @@
         "Дэшер",
         "Рудольф"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Рудольф (Rudolph the Red-Nosed Reindeer) — самый известный олень Санта-Клауса.",
       "correct_multi": null,
       "difficulty": 7
@@ -985,7 +985,7 @@
         "1910",
         "1931"
       ],
-      "correct_answer": 1,
+      "correct_answer": 5,
       "explanation": "Эта кампания окончательно закрепила современный облик Санты: добродушного толстяка в красном костюме.",
       "correct_multi": null,
       "difficulty": 7
@@ -1036,7 +1036,7 @@
         "Имя главного оленя",
         "Пилот корабля"
       ],
-      "correct_answer": 1,
+      "correct_answer": 2,
       "explanation": "Стив — амбициозный и технологичный сын Санты, который относится к Рождеству как к военной операции.",
       "correct_multi": null,
       "difficulty": 7
@@ -1053,7 +1053,7 @@
         "Оттава (Канада)",
         "Сидней"
       ],
-      "correct_answer": 0,
+      "correct_answer": 1,
       "explanation": "Традиция NORAD Tracks Santa началась в 1955 году из-за опечатки в номере телефона в газете.",
       "correct_multi": null,
       "difficulty": 7
@@ -1087,7 +1087,7 @@
         "2004",
         "2015"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Сервис Google стал конкурентом классическому трекеру NORAD, добавив множество игр и обучающих материалов.",
       "correct_multi": null,
       "difficulty": 7
@@ -1104,7 +1104,7 @@
         "Рекорд НАСА",
         "Олимпийский рекорд"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Жан-Ги Лакерр попал в Книгу рекордов Гиннесса со своей невероятной коллекцией.",
       "correct_multi": null,
       "difficulty": 7
@@ -1138,7 +1138,7 @@
         "Третий закон Ньютона",
         "Закон гравитации"
       ],
-      "correct_answer": 5,
+      "correct_answer": 1,
       "explanation": "Углы растут быстрее, так как они в первую очередь 'собирают' молекулы воды из окружающего воздуха.",
       "correct_multi": null,
       "difficulty": 7
@@ -1155,7 +1155,7 @@
         "Рекорд по громкости смеха",
         "Рекорд по поеданию мандаринов"
       ],
-      "correct_answer": 0,
+      "correct_answer": 1,
       "explanation": "Жители города Порту ежегодно устраивают массовое шествие в праздничных костюмах.",
       "correct_multi": null,
       "difficulty": 7
@@ -1172,7 +1172,7 @@
         "Камень",
         "Уголь"
       ],
-      "correct_answer": 1,
+      "correct_answer": 0,
       "explanation": "В отличие от современных снеговиков, у Фрости нос был именно пуговицей.",
       "correct_multi": null,
       "difficulty": 7
@@ -1189,7 +1189,7 @@
         "Томте",
         "Йоулупукки"
       ],
-      "correct_answer": 2,
+      "correct_answer": 5,
       "explanation": "Йоулупукки дословно переводится как 'Рождественский козел' — отголосок древних традиций.",
       "correct_multi": null,
       "difficulty": 7
@@ -1206,7 +1206,7 @@
         "Италия",
         "Франция"
       ],
-      "correct_answer": 4,
+      "correct_answer": 1,
       "explanation": "Праздник 'Día de los Reyes Magos' — главный день для получения подарков в Испании.",
       "correct_multi": null,
       "difficulty": 7
@@ -1224,7 +1224,7 @@
         "Франция"
       ],
       "correct_answer": 4,
-      "explanation": "Баббо Натале — итальянский аналог Санта-Клауса.",
+      "explanation": "Баббо Натале (Babbo Natale, «Рождественский папа») — итальянский аналог Санта-Клауса, приносящий подарки на Рождество. А в ночь на 6 января итальянских детей навещает ещё и добрая ведьма Бефана.",
       "correct_multi": null,
       "difficulty": 7
     },
@@ -1257,7 +1257,7 @@
         "Он выиграл конкурс",
         "Он просто купил костюм"
       ],
-      "correct_answer": 4,
+      "correct_answer": 1,
       "explanation": "Согласно 'Пункту Санты' (The Santa Clause), тот, кто наденет костюм после несчастного случая с предшественником, становится Сантой.",
       "correct_multi": null,
       "difficulty": 7
@@ -1291,7 +1291,7 @@
         "Джим Керри",
         "Тим Аллен"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Тим Аллен сыграл и настоящего Скотта Кэлвина, и его деспотичного игрушечного двойника.",
       "correct_multi": null,
       "difficulty": 7
@@ -1308,7 +1308,7 @@
         "Там используют хай-тек корабль 'S-1'",
         "Пингвина"
       ],
-      "correct_answer": 0,
+      "correct_answer": 4,
       "explanation": "В современной версии Санта-Клаус — это огромная корпорация с суперсовременным оборудованием.",
       "correct_multi": null,
       "difficulty": 7
@@ -1325,7 +1325,7 @@
         "Зубная Фея",
         "Джек Фрост"
       ],
-      "correct_answer": 4,
+      "correct_answer": 5,
       "explanation": "Мартин Шорт сыграл коварного Джека Фроста, который хочет превратить Северный полюс в тематический парк.",
       "correct_multi": null,
       "difficulty": 7
@@ -1342,7 +1342,7 @@
         "Сэм",
         "Чарли"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Именно вера Чарли помогла Скотту принять на себя роль нового Санты.",
       "correct_multi": null,
       "difficulty": 7
@@ -1359,7 +1359,7 @@
         "Северный олень",
         "Хаски"
       ],
-      "correct_answer": 2,
+      "correct_answer": 4,
       "explanation": "Традиция о восьми (позже девяти с Рудольфом) оленях закрепилась после стихотворения 1823 года.",
       "correct_multi": null,
       "difficulty": 7
@@ -1393,7 +1393,7 @@
         "Виксен",
         "Рудольф"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Vixen переводится с английского как 'лисица'.",
       "correct_multi": null,
       "difficulty": 7
@@ -1410,7 +1410,7 @@
         "Синтерклаас",
         "Пер Ноэль"
       ],
-      "correct_answer": 0,
+      "correct_answer": 4,
       "explanation": "Синтерклаас (Sinterklaas) — голландское имя Святого Николая.",
       "correct_multi": null,
       "difficulty": 7
@@ -1427,7 +1427,7 @@
         "Греция",
         "Италия"
       ],
-      "correct_answer": 5,
+      "correct_answer": 3,
       "explanation": "Николай Мирликийский родился в городе Патара (современная Турция).",
       "correct_multi": null,
       "difficulty": 8
@@ -1444,7 +1444,7 @@
         "Синтерклаас",
         "Пер Ноэль"
       ],
-      "correct_answer": 1,
+      "correct_answer": 0,
       "explanation": "Название происходит от древней традиции ряжения в козлиные шкуры.",
       "correct_multi": null,
       "difficulty": 8
@@ -1461,7 +1461,7 @@
         "General Electric",
         "Disney"
       ],
-      "correct_answer": 3,
+      "correct_answer": 0,
       "explanation": "Художник Хэддон Сандблом создал знаменитый образ добродушного Санты в красном кафтане именно для Coca-Cola.",
       "correct_multi": null,
       "difficulty": 8
@@ -1478,7 +1478,7 @@
         "123 456",
         "SAN TA1"
       ],
-      "correct_answer": 1,
+      "correct_answer": 2,
       "explanation": "Этот код имитирует смех Санты 'Хо-хо-хо'.",
       "correct_multi": null,
       "difficulty": 8
@@ -1495,7 +1495,7 @@
         "Чтобы в доме было чисто",
         "Чтобы не мели удачу из дома"
       ],
-      "correct_answer": 1,
+      "correct_answer": 3,
       "explanation": "Норвежцы верят, что в эту ночь просыпаются злые духи и ведьмы, которые ищут метлы для своих полетов.",
       "correct_multi": null,
       "difficulty": 8
@@ -1512,7 +1512,7 @@
         "Кокосовый орех",
         "Арбуз"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Если зерна граната разлетятся по всему двору, год будет счастливым и богатым.",
       "correct_multi": null,
       "difficulty": 8
@@ -1529,7 +1529,7 @@
         "Гавайи",
         "Филиппины"
       ],
-      "correct_answer": 3,
+      "correct_answer": 0,
       "explanation": "Жители некоторых островов Микронезии верят, что новое имя защитит их от нечисти.",
       "correct_multi": null,
       "difficulty": 8
@@ -1546,7 +1546,7 @@
         "Исландия",
         "Россия"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "В Эстонии поход в сауну в канун праздника — обязательная традиция.",
       "correct_multi": null,
       "difficulty": 8
@@ -1563,7 +1563,7 @@
         "Польша",
         "Болгария"
       ],
-      "correct_answer": 5,
+      "correct_answer": 3,
       "explanation": "По легенде, бедной вдове, у которой не было украшений для елки, помог паук, сплетя золотую паутину.",
       "correct_multi": null,
       "difficulty": 8
@@ -1614,7 +1614,7 @@
         "Швейцария",
         "Словакия"
       ],
-      "correct_answer": 1,
+      "correct_answer": 2,
       "explanation": "Крампус — рогатый антипод Святого Николая, который наказывает непослушных детей.",
       "correct_multi": null,
       "difficulty": 8
@@ -1631,7 +1631,7 @@
         "Китай",
         "Вьетнам"
       ],
-      "correct_answer": 5,
+      "correct_answer": 4,
       "explanation": "Легенда гласит, что Нянь боится красного цвета и громких звуков.",
       "correct_multi": null,
       "difficulty": 8
@@ -1648,7 +1648,7 @@
         "Пыльца цветов",
         "Замороженный дождь"
       ],
-      "correct_answer": 5,
+      "correct_answer": 1,
       "explanation": "Концовка фильма объясняет, что снег — это ледяная стружка от творчества Эдварда.",
       "correct_multi": null,
       "difficulty": 8
@@ -1665,8 +1665,8 @@
         "Крампус",
         "Ледяной ужас"
       ],
-      "correct_answer": 3,
-      "explanation": "Крампус — рогатый демон из альпийского фольклора.",
+      "correct_answer": 4,
+      "explanation": "Фильм ужасов «Крампус» (2015) основан на альпийском фольклоре: Крампус — рогатый спутник святого Николая, который наказывает непослушных детей. В Австрии и Баварии в начале декабря до сих пор проходят шествия ряженых Крампусов.",
       "correct_multi": null,
       "difficulty": 8
     },
@@ -1682,7 +1682,7 @@
         "Джеймс Гандольфини",
         "Джейсон Бейтман"
       ],
-      "correct_answer": 4,
+      "correct_answer": 1,
       "explanation": "Богатый и одинокий Дрю Лэтам нанимает семью, живущую в его старом доме, чтобы они притворились его родными на праздники.",
       "correct_multi": null,
       "difficulty": 8
@@ -1699,7 +1699,7 @@
         "Футурама",
         "Гриффины"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "Хэмилл — легендарный актер озвучки, и его Джокер часто устраивает праздничный хаос.",
       "correct_multi": null,
       "difficulty": 8
@@ -1716,7 +1716,7 @@
         "Фрейр",
         "Улль"
       ],
-      "correct_answer": 4,
+      "correct_answer": 5,
       "explanation": "Улль (Ullr) часто изображается на лыжах с луком в руках.",
       "correct_multi": null,
       "difficulty": 8
@@ -1733,7 +1733,7 @@
         "Юки-онна",
         "Каппа"
       ],
-      "correct_answer": 3,
+      "correct_answer": 4,
       "explanation": "Юки-онна ('Снежная женщина') — персонаж японского фольклора, появляющийся в снежные ночи.",
       "correct_multi": null,
       "difficulty": 8
@@ -1750,7 +1750,7 @@
         "Жива",
         "Леля"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Морана — богиня зимы, чье чучело традиционно сжигают на Масленицу, провожая холод.",
       "correct_multi": null,
       "difficulty": 8
@@ -1767,7 +1767,7 @@
         "Монголы",
         "Ненцы"
       ],
-      "correct_answer": 1,
+      "correct_answer": 0,
       "explanation": "Чысхаан — якутский хранитель холода с рогами быка, живущий в Оймяконе.",
       "correct_multi": null,
       "difficulty": 8
@@ -1801,7 +1801,7 @@
         "Снежный лев",
         "Минотавр"
       ],
-      "correct_answer": 3,
+      "correct_answer": 0,
       "explanation": "Считается, что с наступлением весны у Быка Холода отваливаются рога.",
       "correct_multi": null,
       "difficulty": 8
@@ -1835,7 +1835,7 @@
         "Ясень (Иггдрасиль)",
         "Дуб"
       ],
-      "correct_answer": 2,
+      "correct_answer": 4,
       "explanation": "Хотя Иггдрасиль — ясень, традиция украшать дома хвоей идет от почитания вечнозеленых растений.",
       "correct_multi": null,
       "difficulty": 8
@@ -1852,7 +1852,7 @@
         "Койот",
         "Большая ступня"
       ],
-      "correct_answer": 0,
+      "correct_answer": 2,
       "explanation": "Вендиго — жуткий символ зимней бесконечной стужи и безумия в лесах Северной Америки.",
       "correct_multi": null,
       "difficulty": 8
@@ -1869,7 +1869,7 @@
         "Ледяные великаны",
         "Тролли подмостовья"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "Каждый из них имеет свое имя (например, Ложколиз или Свечной воришка) и приходит в определенный день.",
       "correct_multi": null,
       "difficulty": 8

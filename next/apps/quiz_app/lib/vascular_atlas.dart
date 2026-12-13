@@ -340,7 +340,7 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
                   ),
                   title: Text(record.nameRu),
                   subtitle: Text(
-                    '${_classLabel(record.vascularClass)} · ${record.circuits.map(_circuitLabel).join(', ')}',
+                    _summary(record),
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => setState(() => _selected = record),
@@ -360,7 +360,10 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
   );
 }
 
-String _classLabel(String value) => value == 'artery' ? 'Артерия' : 'Вена';
+/// «Артерия · большой круг» line shared by the list tile and the detail card.
+String _summary(VascularRecord record) =>
+    '${record.vascularClass == 'artery' ? 'Артерия' : 'Вена'} · '
+    '${record.circuits.map(_circuitLabel).join(', ')}';
 String _circuitLabel(String value) => switch (value) {
   'systemic' => 'Большой круг',
   'pulmonary' => 'Малый круг',
@@ -509,7 +512,7 @@ class _VesselDetails extends StatelessWidget {
               ],
             ),
             Text(
-              '${_classLabel(record.vascularClass)} · ${record.circuits.map(_circuitLabel).join(', ')}',
+              _summary(record),
             ),
             const SizedBox(height: 12),
             AtlasMedia(

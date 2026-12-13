@@ -27,12 +27,16 @@ const factPracticeSections = <String, (String, String)>{
   'music': ('Музыка', 'Music'),
   'organs': ('Органы и железы', 'Organs and glands'),
   'greek': ('Древнегреческие боги', 'Greek gods'),
+  'roman': ('Римские боги', 'Roman gods'),
+  'norse': ('Скандинавские боги', 'Norse gods'),
+  'egyptian': ('Египетские боги', 'Egyptian gods'),
   'religions': ('Религии и традиции', 'Religions and traditions'),
+  'folklore': ('Фольклор', 'Folklore'),
   'food': ('Блюда', 'Food'),
   'brands': ('Бренды', 'Brands'),
   'history': ('История', 'History'),
-  'works': ('Фильмы, книги и опера', 'Films, books and opera'),
-  'people': ('Люди культуры', 'People of culture'),
+  'works': ('Культура и наука', 'Culture and science'),
+  'people': ('Люди культуры и науки', 'People of culture and science'),
 };
 
 class FactPracticeAction extends StatelessWidget {

@@ -9,8 +9,7 @@ import 'waterways_models.dart';
 
 String _t(BuildContext c, String en, String ru) =>
     Localizations.localeOf(c).languageCode == 'ru' ? ru : en;
-String _name(BuildContext c, WaterShape w) =>
-    Localizations.localeOf(c).languageCode == 'ru' ? w.nameRu : w.nameEn;
+String _name(BuildContext c, WaterShape w) => _t(c, w.nameEn, w.nameRu);
 
 Future<String?> pickWater(BuildContext context, WaterAtlas atlas) =>
     showModalBottomSheet<String>(

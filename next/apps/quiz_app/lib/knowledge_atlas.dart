@@ -120,6 +120,13 @@ class AtlasWork {
     required this.factRu,
     required this.factEn,
     required this.sourceUrl,
+    this.plotRu = '',
+    this.plotEn = '',
+    this.charactersRu = const [],
+    this.charactersEn = const [],
+    this.awardsRu = '',
+    this.awardsEn = '',
+    this.detailSourceUrl,
   });
   final String id,
       type,
@@ -130,6 +137,12 @@ class AtlasWork {
       factRu,
       factEn,
       sourceUrl;
+
+  /// Optional retelling, main characters and prizes. They cite
+  /// [detailSourceUrl] when it differs from the record's own source.
+  final String plotRu, plotEn, awardsRu, awardsEn;
+  final List<String> charactersRu, charactersEn;
+  final String? detailSourceUrl;
   final int year;
   final bool approximate;
   final int? endYear;
@@ -183,8 +196,38 @@ class AtlasWork {
       factRu: _required(row, 'fact_ru'),
       factEn: _required(row, 'fact_en'),
       sourceUrl: source,
+      plotRu: _optional(row, 'plot_ru'),
+      plotEn: _optional(row, 'plot_en'),
+      charactersRu: _optionalList(row, 'characters_ru'),
+      charactersEn: _optionalList(row, 'characters_en'),
+      awardsRu: _optional(row, 'awards_ru'),
+      awardsEn: _optional(row, 'awards_en'),
+      detailSourceUrl: _optionalSource(row, 'detail_source_url'),
     );
   }
+}
+
+String _optional(Map<String, dynamic> row, String key) {
+  final value = row[key];
+  if (value == null) return '';
+  if (value is! String) throw FormatException('$key string');
+  return value.trim();
+}
+
+List<String> _optionalList(Map<String, dynamic> row, String key) {
+  final value = row[key];
+  if (value == null) return const [];
+  if (value is! List || value.any((v) => v is! String || v.trim().isEmpty)) {
+    throw FormatException('$key strings');
+  }
+  return List.unmodifiable(value.cast<String>());
+}
+
+String? _optionalSource(Map<String, dynamic> row, String key) {
+  final value = _optional(row, key);
+  if (value.isEmpty) return null;
+  if (!value.startsWith('https://')) throw FormatException('$key https');
+  return value;
 }
 
 class AtlasCredit {
@@ -207,8 +250,13 @@ class AtlasPerson {
     required this.bioEn,
     required this.sourceUrl,
     required this.creditWorkIds,
+    this.awardsRu = '',
+    this.awardsEn = '',
+    this.detailSourceUrl,
   });
   final String id, nameRu, nameEn, born, bioRu, bioEn, sourceUrl;
+  final String awardsRu, awardsEn;
+  final String? detailSourceUrl;
   final List<String> roles, creditWorkIds;
   factory AtlasPerson.fromJson(Map<String, dynamic> row) {
     final roles = row['roles'];
@@ -235,6 +283,9 @@ class AtlasPerson {
       bioEn: _required(row, 'bio_en'),
       sourceUrl: source,
       creditWorkIds: List.unmodifiable(credits.cast<String>()),
+      awardsRu: _optional(row, 'awards_ru'),
+      awardsEn: _optional(row, 'awards_en'),
+      detailSourceUrl: _optionalSource(row, 'detail_source_url'),
     );
   }
 }
@@ -612,7 +663,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   String get _title => switch (widget.section) {
     'history' => _text('Human history', 'История человечества'),
-    'people' => _text('People of culture', 'Люди культуры'),
+    'people' => _text('People of culture and science', 'Люди культуры и науки'),
     _ => _text('Culture atlas', 'Атлас культуры'),
   };
 
@@ -849,11 +900,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     final types = [
       'film',
       'book',
-      'opera',
-      'oratorio',
-      'ballet',
       'play',
+      'art',
       'music',
+      'opera',
+      'ballet',
+      'oratorio',
+      'discovery',
     ];
     final works = atlas.works
         .where((work) => _type == null || work.type == _type)
@@ -1143,6 +1196,21 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
               _text('Fact', 'Факт'),
               _ru ? russianLearningText(work.factRu) : work.factEn,
             ),
+            if (work.plotRu.isNotEmpty)
+              _labelled(
+                _text('Plot', 'Сюжет'),
+                _ru ? russianLearningText(work.plotRu) : work.plotEn,
+              ),
+            if (work.charactersRu.isNotEmpty)
+              _labelled(
+                _text('Main characters', 'Главные герои'),
+                (_ru ? work.charactersRu : work.charactersEn).join(', '),
+              ),
+            if (work.awardsRu.isNotEmpty)
+              _labelled(
+                _text('Awards', 'Награды'),
+                _ru ? russianLearningText(work.awardsRu) : work.awardsEn,
+              ),
             Text(
               _text('Creator', 'Создатель'),
               style: Theme.of(context).textTheme.titleSmall,
@@ -1169,6 +1237,9 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
               ),
             ],
             _sourceButton(work.sourceUrl),
+            if (work.detailSourceUrl case final detail?
+                when detail != work.sourceUrl)
+              _sourceButton(detail),
           ],
         ),
       ),
@@ -1192,6 +1263,11 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             Text('${person.born} · ${person.roles.map(_roleLabel).join(', ')}'),
             const SizedBox(height: 8),
             Text(_ru ? russianLearningText(person.bioRu) : person.bioEn),
+            if (person.awardsRu.isNotEmpty)
+              _labelled(
+                _text('Awards', 'Награды'),
+                _ru ? russianLearningText(person.awardsRu) : person.awardsEn,
+              ),
             const SizedBox(height: 8),
             Text(
               _text('Works and participation', 'Произведения и участие'),
@@ -1209,6 +1285,9 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                   .toList(),
             ),
             _sourceButton(person.sourceUrl),
+            if (person.detailSourceUrl case final detail?
+                when detail != person.sourceUrl)
+              _sourceButton(detail),
           ],
         ),
       ),
@@ -1561,12 +1640,16 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'oratorio' => _text('Oratorio', 'Оратория'),
     'ballet' => _text('Ballet', 'Балет'),
     'play' => _text('Plays', 'Пьесы'),
+    'art' => _text('Art', 'Искусство'),
+    'discovery' => _text('Discoveries', 'Открытия'),
     _ => _text('Music', 'Музыка'),
   };
   String _roleLabel(String role) => switch (role) {
     'actor' => _text('actor', 'актёр'),
     'director' => _text('director', 'режиссёр'),
     'composer' => _text('composer', 'композитор'),
+    'artist' => _text('artist', 'художник'),
+    'scientist' => _text('scientist', 'учёный'),
     _ => _text('author', 'автор'),
   };
 

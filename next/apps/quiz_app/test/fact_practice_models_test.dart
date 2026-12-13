@@ -48,7 +48,7 @@ void main() {
             .where((fact) => fact.scope == 'music')
             .map((fact) => fact.entityId)
             .toSet(),
-        hasLength(96),
+        hasLength(205),
       );
       expect(
         facts
@@ -107,6 +107,21 @@ void main() {
         ),
         isNotEmpty,
       );
+      for (final skyField in [
+        'zodiac_dates',
+        'sun_passage_dates',
+        'zodiac_profile',
+        'astrology_fact',
+        'astronomy_fact',
+      ]) {
+        expect(
+          facts.where(
+            (fact) => fact.scope == 'sky' && fact.fieldPath == skyField,
+          ),
+          isNotEmpty,
+          reason: skyField,
+        );
+      }
       expect(
         facts.where(
           (fact) =>

@@ -1,0 +1,358 @@
+{
+  "id": "music-modern-9020-20261213",
+  "title": "Музыка: от гранжа до стриминга",
+  "description": "Гранж, брит-поп, хип-хоп, электроника и поп-музыка 1990–2020-х.",
+  "category": "Музыка",
+  "questions": [
+    {
+      "id": "music-modern-9020-001",
+      "text": "В каком году вышел альбом Nirvana «Nevermind»?",
+      "options": [
+        "1991",
+        "1989",
+        "1993",
+        "1994"
+      ],
+      "correct_answer": 0,
+      "explanation": "Nevermind вышел в сентябре 1991 года; 1989 — год дебюта Bleach, 1993 — In Utero.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-002",
+      "text": "Кто был вокалистом Soundgarden?",
+      "options": [
+        "Лейн Стэйли",
+        "Крис Корнелл",
+        "Эдди Веддер",
+        "Скотт Уайланд"
+      ],
+      "correct_answer": 1,
+      "explanation": "Soundgarden возглавлял Крис Корнелл. Веддер поёт в Pearl Jam, Стэйли пел в Alice in Chains, Уайланд — в Stone Temple Pilots.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-003",
+      "text": "Какая группа выпустила в 1995 году альбом (What's the Story) Morning Glory?",
+      "options": [
+        "Pulp",
+        "Blur",
+        "Suede",
+        "Oasis"
+      ],
+      "correct_answer": 3,
+      "explanation": "(What's the Story) Morning Glory? — второй альбом Oasis (1995) с песнями Wonderwall и Don't Look Back in Anger.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-004",
+      "text": "Какой альбом Blur вышел в 1994 году и стал одним из символов брит-попа?",
+      "options": [
+        "Parklife",
+        "Urban Hymns",
+        "Different Class",
+        "Definitely Maybe"
+      ],
+      "correct_answer": 0,
+      "explanation": "Parklife — третий альбом Blur (1994). Definitely Maybe записали Oasis, Different Class — Pulp, Urban Hymns — The Verve.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-005",
+      "text": "В каком году Radiohead выпустили альбом OK Computer?",
+      "options": [
+        "2003",
+        "1997",
+        "2000",
+        "1995"
+      ],
+      "correct_answer": 1,
+      "explanation": "OK Computer вышел в 1997 году; 1995 — год The Bends, 2000 — Kid A, 2003 — Hail to the Thief.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-006",
+      "text": "В какой группе играли братья Лиам и Ноэл Галлахеры?",
+      "options": [
+        "The Stone Roses",
+        "Kasabian",
+        "The Verve",
+        "Oasis"
+      ],
+      "correct_answer": 3,
+      "explanation": "Манчестерскую группу Oasis возглавляли братья Галлахеры: Лиам пел, а Ноэл писал большинство песен и играл на гитаре.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-007",
+      "text": "Как называется дебютный сольный альбом Dr. Dre (1992)?",
+      "options": [
+        "Straight Outta Compton",
+        "Doggystyle",
+        "The Chronic",
+        "2001"
+      ],
+      "correct_answer": 2,
+      "explanation": "The Chronic вышел в 1992 году и сделал популярным стиль джи-фанк. «2001» — второй альбом Dr. Dre, Doggystyle — дебют Снуп Догга, Straight Outta Compton — альбом N.W.A.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-modern-9020-008",
+      "text": "В каком году вышел альбом Эминема The Marshall Mathers LP?",
+      "options": [
+        "1998",
+        "2004",
+        "2000",
+        "2002"
+      ],
+      "correct_answer": 2,
+      "explanation": "The Marshall Mathers LP вышел в мае 2000 года; за год до него появился The Slim Shady LP, а в 2002-м — The Eminem Show.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-modern-9020-009",
+      "text": "За какой альбом Кендрик Ламар получил Пулитцеровскую премию в области музыки?",
+      "options": [
+        "Mr. Morale & the Big Steppers",
+        "To Pimp a Butterfly",
+        "good kid, m.A.A.d city",
+        "DAMN."
+      ],
+      "correct_answer": 3,
+      "explanation": "В 2018 году альбом DAMN. стал первой работой вне классики и джаза, получившей Пулитцеровскую премию в области музыки.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-modern-9020-010",
+      "text": "Из какого района Нью-Йорка происходит Wu-Tang Clan?",
+      "options": [
+        "Бронкс",
+        "Статен-Айленд",
+        "Бруклин",
+        "Куинс"
+      ],
+      "correct_answer": 1,
+      "explanation": "Wu-Tang Clan образовался на Статен-Айленде в 1992 году; участники прозвали свой район «Шаолинь».",
+      "type": "choice",
+      "difficulty": 6
+    },
+    {
+      "id": "music-modern-9020-011",
+      "text": "Какой дуэт выпустил в 2013 году альбом Random Access Memories?",
+      "options": [
+        "Air",
+        "Justice",
+        "The Chemical Brothers",
+        "Daft Punk"
+      ],
+      "correct_answer": 3,
+      "explanation": "Random Access Memories — четвёртый альбом французского дуэта Daft Punk (2013) с синглом Get Lucky.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-012",
+      "text": "Какая группа выпустила в 1997 году альбом The Fat of the Land?",
+      "options": [
+        "Fatboy Slim",
+        "The Chemical Brothers",
+        "Underworld",
+        "The Prodigy"
+      ],
+      "correct_answer": 3,
+      "explanation": "The Fat of the Land — третий альбом The Prodigy (1997) с синглами Firestarter и Breathe.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-013",
+      "text": "Из какого английского города родом Massive Attack, пионеры трип-хопа?",
+      "options": [
+        "Шеффилд",
+        "Бристоль",
+        "Ливерпуль",
+        "Манчестер"
+      ],
+      "correct_answer": 1,
+      "explanation": "Massive Attack образовались в Бристоле в 1988 году; «бристольским звуком» называют и музыку их земляков Portishead и Tricky.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-modern-9020-014",
+      "text": "Как называется дебютный альбом Бритни Спирс (1999)?",
+      "options": [
+        "In the Zone",
+        "...Baby One More Time",
+        "Britney",
+        "Oops!... I Did It Again"
+      ],
+      "correct_answer": 1,
+      "explanation": "...Baby One More Time вышел в январе 1999 года; три остальных альбома последовали в 2000, 2001 и 2003 годах.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-015",
+      "text": "Какой сингл стал дебютным для Spice Girls в 1996 году?",
+      "options": [
+        "2 Become 1",
+        "Wannabe",
+        "Say You'll Be There",
+        "Spice Up Your Life"
+      ],
+      "correct_answer": 1,
+      "explanation": "Wannabe вышел в 1996 году и возглавил чарты десятков стран; остальные песни были выпущены синглами позже.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-016",
+      "text": "Какой альбом Адель вышел в 2011 году?",
+      "options": [
+        "21",
+        "19",
+        "25",
+        "30"
+      ],
+      "correct_answer": 0,
+      "explanation": "Альбомы Адель названы по её возрасту во время работы над ними: «19» вышел в 2008 году, «21» — в 2011-м, «25» — в 2015-м, «30» — в 2021-м.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-017",
+      "text": "В каком году вышел дебютный альбом Билли Айлиш When We All Fall Asleep, Where Do We Go?",
+      "options": [
+        "2023",
+        "2016",
+        "2021",
+        "2019"
+      ],
+      "correct_answer": 3,
+      "explanation": "Альбом вышел в марте 2019 года; его записали Билли и её брат Финнеас в домашней студии.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-018",
+      "text": "Как называется дебютный альбом Linkin Park (2000)?",
+      "options": [
+        "Meteora",
+        "Hybrid Theory",
+        "Minutes to Midnight",
+        "Reanimation"
+      ],
+      "correct_answer": 1,
+      "explanation": "Hybrid Theory вышел в 2000 году с песнями In the End и Crawling; Meteora (2003) и Minutes to Midnight (2007) — следующие студийные альбомы, Reanimation — сборник ремиксов.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-019",
+      "text": "В каком году Red Hot Chili Peppers выпустили альбом Californication?",
+      "options": [
+        "2002",
+        "1991",
+        "1999",
+        "2006"
+      ],
+      "correct_answer": 2,
+      "explanation": "Californication вышел в 1999 году и ознаменовал возвращение гитариста Джона Фрушанте. 1991 — год Blood Sugar Sex Magik, 2002 — By the Way, 2006 — Stadium Arcadium.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-020",
+      "text": "Какая группа выпустила в 1994 году альбом Dookie?",
+      "options": [
+        "The Offspring",
+        "Blink-182",
+        "Green Day",
+        "Rancid"
+      ],
+      "correct_answer": 2,
+      "explanation": "Dookie — третий альбом Green Day и их первый релиз на мейджор-лейбле (1994), с песнями Basket Case и When I Come Around.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-021",
+      "text": "Как называется дебютный альбом Coldplay (2000)?",
+      "options": [
+        "A Rush of Blood to the Head",
+        "Parachutes",
+        "Viva la Vida or Death and All His Friends",
+        "X&Y"
+      ],
+      "correct_answer": 1,
+      "explanation": "Parachutes вышел в 2000 году с синглом Yellow; остальные альбомы появились в 2002, 2005 и 2008 годах.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-022",
+      "text": "Кто вместе с художником Джейми Хьюлеттом создал виртуальную группу Gorillaz?",
+      "options": [
+        "Том Йорк",
+        "Джарвис Кокер",
+        "Ноэл Галлахер",
+        "Деймон Албарн"
+      ],
+      "correct_answer": 3,
+      "explanation": "Gorillaz в 1998 году придумали лидер Blur Деймон Албарн и художник Джейми Хьюлетт, соавтор комикса Tank Girl.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-023",
+      "text": "В какой стране в 2013 году дебютировала группа BTS?",
+      "options": [
+        "Республика Корея",
+        "Китай",
+        "Таиланд",
+        "Япония"
+      ],
+      "correct_answer": 0,
+      "explanation": "BTS дебютировали в Сеуле в 2013 году под крылом агентства Big Hit Entertainment.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-modern-9020-024",
+      "text": "Какой альбом Эми Уайнхаус вышел в 2006 году?",
+      "options": [
+        "Frank",
+        "19",
+        "Back to Black",
+        "Lioness: Hidden Treasures"
+      ],
+      "correct_answer": 2,
+      "explanation": "Back to Black — второй и последний прижизненный студийный альбом Эми Уайнхаус (2006). Frank — её дебют 2003 года, Lioness вышел посмертно, а «19» — альбом Адель.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-modern-9020-025",
+      "text": "Как называется дебютный альбом The Strokes (2001)?",
+      "options": [
+        "Whatever People Say I Am, That's What I'm Not",
+        "Up the Bracket",
+        "Room on Fire",
+        "Is This It"
+      ],
+      "correct_answer": 3,
+      "explanation": "Is This It вышел в 2001 году и задал моду на гаражный рок 2000-х. Room on Fire — второй альбом The Strokes, Up the Bracket записали The Libertines, а последний вариант — дебют Arctic Monkeys.",
+      "type": "choice",
+      "difficulty": 5
+    }
+  ]
+}

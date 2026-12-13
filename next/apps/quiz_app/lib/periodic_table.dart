@@ -1022,28 +1022,28 @@ class _TablePainter extends CustomPainter {
     }
 
     // Group numbers above the columns, period numbers left of the rows.
+    void axisLabel(int index, bool active, Offset center) => _paintText(
+      canvas,
+      '${index + 1}',
+      labelSize,
+      active ? colors.primary : labelColor,
+      center,
+      weight: active ? FontWeight.bold : FontWeight.normal,
+    );
     for (var col = 0; col < 18; col++) {
       final rect = g.cellRect(0, col);
-      final active = hoveredElement?.gridColumn == col;
-      _paintText(
-        canvas,
-        '${col + 1}',
-        labelSize,
-        active ? colors.primary : labelColor,
+      axisLabel(
+        col,
+        hoveredElement?.gridColumn == col,
         Offset(rect.center.dx, rect.top - g.headerHeight / 2),
-        weight: active ? FontWeight.bold : FontWeight.normal,
       );
     }
     for (var row = 0; row < 7; row++) {
       final rect = g.cellRect(row, 0);
-      final active = hoveredElement?.gridRow == row;
-      _paintText(
-        canvas,
-        '${row + 1}',
-        labelSize,
-        active ? colors.primary : labelColor,
+      axisLabel(
+        row,
+        hoveredElement?.gridRow == row,
         Offset(rect.left - g.labelWidth / 2, rect.center.dy),
-        weight: active ? FontWeight.bold : FontWeight.normal,
       );
     }
     // Placeholders in period 6/7, group 3 pointing to the detached rows.

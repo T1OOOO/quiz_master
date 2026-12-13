@@ -2,6 +2,9 @@ import 'dart:math';
 
 const beliefAtlasAsset = 'assets/quizipedia/belief_atlas.json';
 
+/// Atlas sections in display order: four mythologies, then living religions.
+const beliefSections = ['greek', 'roman', 'norse', 'egyptian', 'religions', 'folklore'];
+
 String _string(Map<String, dynamic> row, String key, {bool empty = false}) {
   final value = row[key];
   if (value is! String || (!empty && value.trim().isEmpty)) {
@@ -230,10 +233,8 @@ class BeliefAtlas {
         sourceIds.length != sources.length ||
         edgeIds.length != edges.length ||
         questionIds.length != questions.length ||
-        nodes.any((n) => n.section != 'greek' && n.section != 'religions') ||
-        questions.any(
-          (q) => q.section != 'greek' && q.section != 'religions',
-        )) {
+        nodes.any((n) => !beliefSections.contains(n.section)) ||
+        questions.any((q) => !beliefSections.contains(q.section))) {
       throw FormatException('unique ids/section');
     }
     bool refs(List<String> v) => v.every(sourceIds.contains);

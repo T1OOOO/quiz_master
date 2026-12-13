@@ -13,9 +13,9 @@ void main() {
         jsonDecode(await rootBundle.loadString(beliefAtlasAsset))
             as Map<String, dynamic>,
       );
-      expect(atlas.nodes.length, 36);
-      expect(atlas.edges.length, 35);
-      expect(atlas.nodes.where((n) => n.section == 'greek').length, 24);
+      expect(atlas.nodes.length, 213);
+      expect(atlas.edges.length, 197);
+      expect(atlas.nodes.where((n) => n.section == 'greek').length, 99);
       expect(atlas.nodes.where((n) => n.section == 'religions').length, 12);
       final greek = atlas.round('greek', seed: 19),
           religions = atlas.round('religions', seed: 19);

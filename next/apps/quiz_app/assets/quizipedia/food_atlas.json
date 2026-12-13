@@ -1,7 +1,7 @@
 {
   "schema_version": "qm-food-atlas/v1",
-  "coverage_note_ru": "Учебная подборка: 11 знаменитых блюд из 8 стран. Для каждого указана конкретная классическая региональная или авторская версия с источником. Семейные и местные традиции могут различаться.",
-  "coverage_note_en": "Learning collection: 11 well-known dishes from 8 countries. Each follows a named classic regional or author reference recipe with sources. Local and family traditions may differ.",
+  "coverage_note_ru": "Учебная подборка: 19 знаменитых блюд из 8 стран. Для каждого указана конкретная классическая региональная или авторская версия с источником. Семейные и местные традиции могут различаться.",
+  "coverage_note_en": "Learning collection: 19 well-known dishes from 8 countries. Each follows a named classic regional or author reference recipe with sources. Local and family traditions may differ.",
   "sources": [
     {
       "id": "pizza-stg-pdf",
@@ -74,6 +74,54 @@
       "title": "Eli K. Giannopoulos: Traditional Greek Moussaka",
       "url": "https://www.mygreekdish.com/recipe/mousakas/",
       "checked_on": "2026-10-19"
+    },
+    {
+      "id": "amatriciana-lci",
+      "title": "La Cucina Italiana: Bucatini all'amatriciana",
+      "url": "https://www.lacucinaitaliana.it/ricetta/primi/bucatini-allamatriciana/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "risotto-milanese-lci",
+      "title": "La Cucina Italiana: Risotto alla milanese",
+      "url": "https://www.lacucinaitaliana.it/ricetta/primi/risotto-alla-milanese/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "bulgogi-koreanbapsang",
+      "title": "Korean Bapsang: Bulgogi (Korean BBQ Beef)",
+      "url": "https://www.koreanbapsang.com/bulgogi-korean-bbq-beef/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "kimchi-jjigae-koreanbapsang",
+      "title": "Korean Bapsang: Kimchi Jjigae (Kimchi Stew)",
+      "url": "https://www.koreanbapsang.com/kimchi-jjigae-kimchi-stew/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "tteokbokki-koreanbapsang",
+      "title": "Korean Bapsang: Tteokbokki (Spicy Stir-fried Rice Cakes)",
+      "url": "https://www.koreanbapsang.com/tteokbokki-spicy-stir-fried-rice-cakes/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "khinkali-author",
+      "title": "Georgian Recipes: Khinkali",
+      "url": "https://georgianrecipes.com/recipes/Khinkali/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "satsivi-author",
+      "title": "Georgian Recipes: Satsivi",
+      "url": "https://georgianrecipes.com/recipes/Satsivi/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "chikhirtma-author",
+      "title": "Georgian Recipes: Chikhirtma",
+      "url": "https://georgianrecipes.com/recipes/Chikhirtma/",
+      "checked_on": "2026-12-13"
     }
   ],
   "dishes": [
@@ -999,6 +1047,664 @@
       ],
       "source_ids": [
         "bibimbap-koreanbapsang"
+      ]
+    },
+    {
+      "id": "amatriciana",
+      "name_ru": "Букатини аматричана",
+      "name_en": "Bucatini all'amatriciana",
+      "category_ru": "паста",
+      "category_en": "pasta",
+      "country_ru": "Италия",
+      "country_en": "Italy",
+      "region_ru": "Аматриче и Рим",
+      "region_en": "Amatrice and Rome",
+      "summary_ru": "Букатини в томатном соусе с гуанчале, острым перцем и пекорино.",
+      "summary_en": "Bucatini in tomato sauce with guanciale, chilli and Pecorino.",
+      "classic_note_ru": "Справочная версия: рецепт редакции La Cucina Italiana.",
+      "classic_note_en": "Reference version: the La Cucina Italiana editorial recipe.",
+      "origin_ru": "По описанию источника, паста родилась в Аматриче «белой», а томаты добавились уже в Риме.",
+      "origin_en": "The source says the pasta was born in Amatrice without tomato; tomatoes were added when it reached Rome.",
+      "servings_ru": "4 порции",
+      "servings_en": "4 servings",
+      "ingredients": [
+        {
+          "name_ru": "томаты Сан-Марцано",
+          "name_en": "San Marzano tomatoes",
+          "amount_ru": "400 г",
+          "amount_en": "400 g"
+        },
+        {
+          "name_ru": "букатини",
+          "name_en": "bucatini",
+          "amount_ru": "350 г",
+          "amount_en": "350 g"
+        },
+        {
+          "name_ru": "гуанчале",
+          "name_en": "guanciale",
+          "amount_ru": "100 г",
+          "amount_en": "100 g"
+        },
+        {
+          "name_ru": "пекорино из Аматриче",
+          "name_en": "Pecorino di Amatrice",
+          "amount_ru": "80 г (или 50 г пекорино романо)",
+          "amount_en": "80 g (or 50 g Pecorino Romano)"
+        },
+        {
+          "name_ru": "свежий красный острый перец, оливковое масло и соль",
+          "name_en": "fresh red chilli, extra-virgin olive oil and salt",
+          "amount_ru": "1 перец; масло и соль по вкусу",
+          "amount_en": "1 chilli; oil and salt to taste"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Нарежьте гуанчале брусочками, обжарьте в кастрюле с небольшим количеством масла, выньте и отложите.",
+          "text_en": "Cut the guanciale into batons, fry in a pan with a little oil, remove and set aside."
+        },
+        {
+          "text_ru": "Надрежьте томаты крестом, ошпарьте 1 минуту в кипящей подсоленной воде, охладите в воде со льдом, очистите, удалите семена и нарежьте.",
+          "text_en": "Score the tomatoes, blanch 1 minute in boiling salted water, chill in iced water, peel, seed and chop."
+        },
+        {
+          "text_ru": "Очистите перец от семян, нарежьте и тушите с томатами в той же кастрюле 30–40 минут; в конце верните гуанчале.",
+          "text_en": "Seed and slice the chilli, cook it with the tomatoes in the same pan for 30–40 minutes; add the guanciale at the end."
+        },
+        {
+          "text_ru": "Отварите букатини в подсоленной воде до состояния аль денте, слейте воду, заправьте соусом и тёртым пекорино.",
+          "text_en": "Boil the bucatini in salted water until al dente, drain, and dress with the sauce and grated Pecorino."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "В этой версии соус варится 30–40 минут, а общее время приготовления указано как 1 час.",
+          "text_en": "In this version the sauce cooks for 30–40 minutes and the total time is given as 1 hour.",
+          "source_ids": [
+            "amatriciana-lci"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "amatriciana-lci"
+      ]
+    },
+    {
+      "id": "risotto_milanese",
+      "name_ru": "Ризотто по-милански",
+      "name_en": "Risotto alla milanese",
+      "category_ru": "рисовое блюдо",
+      "category_en": "rice dish",
+      "country_ru": "Италия",
+      "country_en": "Italy",
+      "region_ru": "Милан, Ломбардия",
+      "region_en": "Milan, Lombardy",
+      "summary_ru": "Золотистое ризотто с шафраном, сливочным маслом и тёртым сыром.",
+      "summary_en": "Golden risotto with saffron, butter and grated cheese.",
+      "classic_note_ru": "Справочная версия: традиционный рецепт редакции La Cucina Italiana.",
+      "classic_note_en": "Reference version: the La Cucina Italiana traditional recipe.",
+      "origin_ru": "По легенде из источника, идею подал фламандский художник, работавший в середине XVI века над витражами Миланского собора.",
+      "origin_en": "A legend cited by the source credits a Flemish painter working on the Milan Duomo stained glass in the mid-16th century.",
+      "servings_ru": "4 порции",
+      "servings_en": "4 servings",
+      "ingredients": [
+        {
+          "name_ru": "рис карнароли",
+          "name_en": "Carnaroli rice",
+          "amount_ru": "320 г",
+          "amount_en": "320 g"
+        },
+        {
+          "name_ru": "мясной бульон",
+          "name_en": "meat stock",
+          "amount_ru": "1 л",
+          "amount_en": "1 L"
+        },
+        {
+          "name_ru": "молотый шафран и рыльца шафрана",
+          "name_en": "powdered saffron and saffron threads",
+          "amount_ru": "2 пакетика и несколько рылец",
+          "amount_en": "2 sachets and a few threads"
+        },
+        {
+          "name_ru": "репчатый лук и сухое белое вино",
+          "name_en": "onion and dry white wine",
+          "amount_ru": "30 г и полстакана",
+          "amount_en": "30 g and half a glass"
+        },
+        {
+          "name_ru": "сливочное масло и тёртый сыр",
+          "name_en": "butter and grated cheese",
+          "amount_ru": "80 г и 50 г, плюс кусочек масла для лука",
+          "amount_en": "80 g and 50 g, plus a knob of butter for the onion"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Измельчите 30 г лука и припустите в кастрюле с кусочком масла, не давая зарумяниться. Добавьте рис, прогрейте 2 минуты и влейте полстакана белого вина.",
+          "text_en": "Chop 30 g of onion and soften it in a pan with a knob of butter without colouring. Add the rice, toast for 2 minutes and deglaze with half a glass of white wine."
+        },
+        {
+          "text_ru": "Влейте 2 половника кипящего бульона и варите рис около 15–17 минут, подливая остальной бульон по мере впитывания.",
+          "text_en": "Add 2 ladles of boiling stock and cook the rice for about 15–17 minutes, adding the remaining stock as it is absorbed."
+        },
+        {
+          "text_ru": "В середине варки растворите молотый шафран в половнике бульона и добавьте к рису.",
+          "text_en": "Halfway through, dissolve the powdered saffron in a ladle of stock and add it to the rice."
+        },
+        {
+          "text_ru": "Вмешайте 50 г сыра и 80 г масла, дайте постоять 2 минуты и добавьте рыльца шафрана перед подачей.",
+          "text_en": "Stir in 50 g of cheese and 80 g of butter, rest for 2 minutes and finish with saffron threads before serving."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Источник указывает общее время приготовления 30 минут и использует шафран в двух видах: порошок и рыльца.",
+          "text_en": "The source gives a total time of 30 minutes and uses saffron in two forms: powder and threads.",
+          "source_ids": [
+            "risotto-milanese-lci"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "risotto-milanese-lci"
+      ]
+    },
+    {
+      "id": "bulgogi",
+      "name_ru": "Пулькоги",
+      "name_en": "Bulgogi",
+      "category_ru": "мясное блюдо",
+      "category_en": "meat dish",
+      "country_ru": "Республика Корея",
+      "country_en": "Republic of Korea",
+      "region_ru": "Сеул",
+      "region_en": "Seoul",
+      "summary_ru": "Тонко нарезанная маринованная говядина, обжаренная на гриле или сковороде.",
+      "summary_en": "Thinly sliced marinated beef, grilled or pan-fried.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Korean Bapsang с вариантом по-сеульски.",
+      "classic_note_en": "Reference version: the Korean Bapsang author recipe, which includes a Seoul-style option.",
+      "origin_ru": "Автор описывает пулькоги как маринованную тонко нарезанную говядину, которую обычно готовят на открытом огне, и приводит сеульский вариант своего детства.",
+      "origin_en": "The author describes bulgogi as marinated thinly sliced beef typically cooked over an open flame and gives the Seoul style of her childhood.",
+      "servings_ru": "4 порции",
+      "servings_en": "4 servings",
+      "ingredients": [
+        {
+          "name_ru": "тонко нарезанная говядина (рибай или верхняя часть оковалка)",
+          "name_en": "thinly sliced beef (rib eye or top sirloin)",
+          "amount_ru": "2 фунта (около 900 г)",
+          "amount_en": "2 pounds"
+        },
+        {
+          "name_ru": "зелёный лук, репчатый лук и морковь",
+          "name_en": "scallions, onion and carrot",
+          "amount_ru": "3 пера, 1 небольшая луковица, 1 небольшая морковь (по желанию)",
+          "amount_en": "3 scallions, 1 small onion, 1 small carrot (optional)"
+        },
+        {
+          "name_ru": "соевый соус, вода, сахар и рисовое вино — маринад",
+          "name_en": "soy sauce, water, sugar and rice wine — marinade",
+          "amount_ru": "6, 3, 4 и 2 ст. л.",
+          "amount_en": "6, 3, 4 and 2 tablespoons"
+        },
+        {
+          "name_ru": "чеснок, кунжутное масло, семена кунжута и чёрный перец",
+          "name_en": "minced garlic, sesame oil, sesame seeds and pepper",
+          "amount_ru": "2 ст. л., 2 ст. л., 2 ч. л. и ⅛ ч. л.",
+          "amount_en": "2 tbsp, 2 tbsp, 2 tsp and ⅛ tsp"
+        },
+        {
+          "name_ru": "тёртая азиатская груша",
+          "name_en": "grated Korean pear",
+          "amount_ru": "половина груши",
+          "amount_en": "half a pear"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Разделите ломтики мяса и промокните лишнюю кровь бумажным полотенцем. Смешайте все ингредиенты маринада.",
+          "text_en": "Separate the meat slices and blot excess blood with paper towels. Mix all the marinade ingredients."
+        },
+        {
+          "text_ru": "Соедините мясо и овощи с маринадом и маринуйте от 30 минут до часа; можно оставить на ночь.",
+          "text_en": "Toss the meat and vegetables with the marinade and marinate for 30 minutes to an hour, or up to overnight."
+        },
+        {
+          "text_ru": "Жарьте на гриле или на сильно разогретой сковороде до лёгкой карамелизации, не перегружая сковороду.",
+          "text_en": "Grill, or pan-fry in a very hot skillet, until slightly caramelised; do not crowd the skillet."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "«Пуль» по-корейски означает «огонь», а «коги» — общее слово для мяса.",
+          "text_en": "“Bul” means fire in Korean and “gogi” is a general term for meat.",
+          "source_ids": [
+            "bulgogi-koreanbapsang"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "name_ru": "Пулькоги по-сеульски",
+          "name_en": "Seoul-style bulgogi",
+          "region_ru": "Сеул",
+          "region_en": "Seoul",
+          "difference_ru": "Мясо готовят в сковороде с бульоном, крахмальной лапшой, зелёным луком и грибами эноки.",
+          "difference_en": "The meat is cooked in a pan with broth, starch noodles, scallions and enoki mushrooms.",
+          "source_ids": [
+            "bulgogi-koreanbapsang"
+          ]
+        }
+      ],
+      "source_ids": [
+        "bulgogi-koreanbapsang"
+      ]
+    },
+    {
+      "id": "kimchi_jjigae",
+      "name_ru": "Кимчи-ччигэ",
+      "name_en": "Kimchi jjigae",
+      "category_ru": "суп",
+      "category_en": "soup",
+      "country_ru": "Республика Корея",
+      "country_en": "Republic of Korea",
+      "region_ru": "корейская кухня",
+      "region_en": "Korean cuisine",
+      "summary_ru": "Густой острый суп из выдержанного кимчи со свининой и тофу.",
+      "summary_en": "A hearty spicy stew of aged kimchi with pork and tofu.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Korean Bapsang со свиной грудинкой.",
+      "classic_note_en": "Reference version: the Korean Bapsang author recipe with pork belly.",
+      "origin_ru": "Автор называет кимчи-ччигэ самым распространённым блюдом из выдержанного кимчи и привычным супом корейского дома.",
+      "origin_en": "The author calls kimchi jjigae the most common dish made with aged kimchi and a go-to stew in Korean homes.",
+      "servings_ru": "2 порции",
+      "servings_en": "2 servings",
+      "ingredients": [
+        {
+          "name_ru": "полностью ферментированное кимчи и его сок",
+          "name_en": "fully fermented kimchi and kimchi juice",
+          "amount_ru": "2 чашки и ½ чашки",
+          "amount_en": "2 cups and ½ cup"
+        },
+        {
+          "name_ru": "свежая свиная грудинка",
+          "name_en": "fresh pork belly",
+          "amount_ru": "4 унции (около 115 г)",
+          "amount_en": "4 ounces"
+        },
+        {
+          "name_ru": "тофу и зелёный лук",
+          "name_en": "tofu and scallions",
+          "amount_ru": "6 унций (около 170 г) и 2 пера",
+          "amount_en": "6 ounces and 2 scallions"
+        },
+        {
+          "name_ru": "кочхукару, чеснок и растительное масло",
+          "name_en": "gochugaru, minced garlic and cooking oil",
+          "amount_ru": "1–3 ч. л., 1 ч. л. и 1 ст. л.",
+          "amount_en": "1–3 tsp, 1 tsp and 1 tbsp"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Нарежьте кимчи и мясо небольшими кусочками, тофу — ломтиками около 1,3 см, зелёный лук порубите.",
+          "text_en": "Cut the kimchi and meat into bite-size pieces, slice the tofu about ½ inch thick and chop the scallions."
+        },
+        {
+          "text_ru": "Разогрейте масло в кастрюле и готовьте кимчи, свинину, хлопья перца и чеснок на среднесильном огне 5–7 минут.",
+          "text_en": "Heat the oil in a pot and cook the kimchi, pork, chilli flakes and garlic over medium-high heat for 5–7 minutes."
+        },
+        {
+          "text_ru": "Влейте сок кимчи и 2–2,5 чашки воды, доведите до кипения и варите 5 минут, затем около 15 минут под крышкой на среднем огне.",
+          "text_en": "Add the kimchi juice and 2–2.5 cups of water, bring to a boil and cook 5 minutes, then about 15 minutes covered over medium heat."
+        },
+        {
+          "text_ru": "Добавьте тофу и зелёный лук, приправьте по вкусу и варите ещё около 5 минут. Подавайте кипящим.",
+          "text_en": "Add the tofu and scallions, season to taste and boil about 5 more minutes. Serve bubbling hot."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Автор советует брать только кислое, полностью ферментированное кимчи: чем старше, тем лучше.",
+          "text_en": "The author advises using only sour, fully fermented kimchi: the older the better.",
+          "source_ids": [
+            "kimchi-jjigae-koreanbapsang"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "name_ru": "Кимчи-ччигэ с тунцом",
+          "name_en": "Tuna kimchi jjigae",
+          "region_ru": "корейская кухня",
+          "region_en": "Korean cuisine",
+          "difference_ru": "Свинину не кладут, а вместе с соком кимчи и водой добавляют банку консервированного тунца.",
+          "difference_en": "The pork is left out and a can of tuna is added with the kimchi juice and water.",
+          "source_ids": [
+            "kimchi-jjigae-koreanbapsang"
+          ]
+        }
+      ],
+      "source_ids": [
+        "kimchi-jjigae-koreanbapsang"
+      ]
+    },
+    {
+      "id": "tteokbokki",
+      "name_ru": "Ттокпокки",
+      "name_en": "Tteokbokki",
+      "category_ru": "уличная еда",
+      "category_en": "street food",
+      "country_ru": "Республика Корея",
+      "country_en": "Republic of Korea",
+      "region_ru": "Синдандон, Сеул",
+      "region_en": "Sindang-dong, Seoul",
+      "summary_ru": "Рисовые клёцки в остро-сладком соусе на основе кочхуджана.",
+      "summary_en": "Rice cakes in a spicy, slightly sweet gochujang sauce.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Korean Bapsang на бульоне из анчоусов.",
+      "classic_note_en": "Reference version: the Korean Bapsang author recipe with anchovy broth.",
+      "origin_ru": "По источнику, острый красный ттокпокки придумала в 1953 году Ма Бок Рим в сеульском районе Синдандон.",
+      "origin_en": "The source says the red spicy tteokbokki was developed in 1953 by Ma Bok-rim in the Sindang-dong neighbourhood of Seoul.",
+      "servings_ru": "3 порции",
+      "servings_en": "3 servings",
+      "ingredients": [
+        {
+          "name_ru": "рисовые клёцки для ттокпокки",
+          "name_en": "tteokbokki rice cakes",
+          "amount_ru": "1 фунт (около 450 г)",
+          "amount_en": "1 pound"
+        },
+        {
+          "name_ru": "рыбные лепёшки омук, капуста и зелёный лук",
+          "name_en": "fish cake sheets, green cabbage and scallions",
+          "amount_ru": "1–2 листа, 4 унции (около 115 г) и 1–2 пера",
+          "amount_en": "1–2 sheets, 4 ounces and 1–2 scallions"
+        },
+        {
+          "name_ru": "сушёные анчоусы, ламинария и лук — бульон",
+          "name_en": "dried anchovies, dried kelp and onion — broth",
+          "amount_ru": "8–10 штук, кусок около 7,5 см и ¼ луковицы",
+          "amount_en": "8–10 anchovies, a 3-inch square and ¼ onion"
+        },
+        {
+          "name_ru": "кочхуджан, кочхукару, соевый соус, сахар и сироп",
+          "name_en": "gochujang, gochugaru, soy sauce, sugar and corn syrup",
+          "amount_ru": "3 ст. л., 1–3 ч. л., 1 ст. л., 2 ст. л. и 1 ст. л.",
+          "amount_en": "3 tbsp, 1–3 tsp, 1 tbsp, 2 tbsp and 1 tbsp"
+        },
+        {
+          "name_ru": "чеснок и варёные яйца",
+          "name_en": "minced garlic and boiled eggs",
+          "amount_ru": "1 ст. л. и 2 яйца",
+          "amount_en": "1 tbsp and 2 eggs"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Замочите рисовые клёцки примерно на 20 минут. Нарежьте рыбные лепёшки, капусту и зелёный лук кусочками около 5 см.",
+          "text_en": "Soak the rice cakes for about 20 minutes. Cut the fish cake, cabbage and scallions into roughly 2-inch pieces."
+        },
+        {
+          "text_ru": "Варите анчоусы, ламинарию и лук в 5 чашках воды 10 минут, затем выньте их из бульона.",
+          "text_en": "Boil the anchovies, kelp and onion in 5 cups of water for 10 minutes, then remove them from the broth."
+        },
+        {
+          "text_ru": "Размешайте в бульоне ингредиенты соуса, добавьте клёцки и варите 8–10 минут, часто помешивая, пока они не станут мягкими, а соус не загустеет.",
+          "text_en": "Stir the sauce ingredients into the broth, add the rice cakes and boil 8–10 minutes, stirring often, until they are soft and the sauce thickens."
+        },
+        {
+          "text_ru": "Добавьте овощи, чеснок и рыбные лепёшки и варите ещё 4–6 минут; за 2–3 минуты до конца положите зелёный лук и варёные яйца.",
+          "text_en": "Add the vegetables, garlic and fish cakes and boil 4–6 more minutes; add the scallions and boiled eggs with 2–3 minutes remaining."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Название буквально переводится как «жареные рисовые клёцки».",
+          "text_en": "The name literally translates as “stir-fried rice cake”.",
+          "source_ids": [
+            "tteokbokki-koreanbapsang"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "tteokbokki-koreanbapsang"
+      ]
+    },
+    {
+      "id": "khinkali",
+      "name_ru": "Хинкали",
+      "name_en": "Khinkali",
+      "category_ru": "пельмени",
+      "category_en": "dumplings",
+      "country_ru": "Грузия",
+      "country_en": "Georgia",
+      "region_ru": "Горы Восточной Грузии",
+      "region_en": "Mountains of Eastern Georgia",
+      "summary_ru": "Варёные мешочки из теста с сочной начинкой из говядины и свинины.",
+      "summary_en": "Boiled dough pouches with a juicy beef and pork filling.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Ирмы Иантбелидзе с мясной начинкой.",
+      "classic_note_en": "Reference version: the Irma Iantbelidze author recipe with meat filling.",
+      "origin_ru": "По словам автора, хинкали происходят из горных районов Восточной Грузии.",
+      "origin_en": "The author says khinkali come from the mountainous regions of Eastern Georgia.",
+      "servings_ru": "из 600 г муки; число порций в источнике не указано",
+      "servings_en": "from 600 g flour; the source gives no serving count",
+      "ingredients": [
+        {
+          "name_ru": "пшеничная мука, вода и соль — тесто",
+          "name_en": "wheat flour, water and salt — dough",
+          "amount_ru": "600 г, 250 мл и 1 ч. л.",
+          "amount_en": "600 g, 250 ml and 1 tsp"
+        },
+        {
+          "name_ru": "говяжий и свиной фарш",
+          "name_en": "ground beef and ground pork",
+          "amount_ru": "по 300 г",
+          "amount_en": "300 g each"
+        },
+        {
+          "name_ru": "репчатый лук, соль и хлопья острого перца",
+          "name_en": "onion, salt and red chilli flakes",
+          "amount_ru": "1 луковица; соль и перец по вкусу",
+          "amount_en": "1 onion; salt and chilli to taste"
+        },
+        {
+          "name_ru": "тёплая вода для начинки и чёрный перец к подаче",
+          "name_en": "warm water for the filling and black pepper to serve",
+          "amount_ru": "250 мл; перец по вкусу",
+          "amount_en": "250 ml; pepper to taste"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Замесите тесто из просеянной муки, соли и воды и дайте ему отдохнуть около 30 минут.",
+          "text_en": "Knead a dough from the sifted flour, salt and water and let it rest for about 30 minutes."
+        },
+        {
+          "text_ru": "Смешайте фарш, рубленый лук, соль и перец, понемногу вливая тёплую воду и хорошо вымешивая.",
+          "text_en": "Mix the meat, chopped onion, salt and chilli flakes, adding the warm water little by little and mixing well."
+        },
+        {
+          "text_ru": "Раскатайте тесто толщиной 5–6 мм, вырежьте кружки и раскатайте каждый до 2 мм. Положите по столовой ложке начинки, соберите края в мешочек и плотно защипните.",
+          "text_en": "Roll the dough 5–6 mm thick, cut out circles and roll each to 2 mm. Put a tablespoon of filling in the centre, gather the edges like a pouch and seal well."
+        },
+        {
+          "text_ru": "Вскипятите большую кастрюлю воды с 2–3 столовыми ложками соли, опустите хинкали по одному и осторожно помешайте; через 8–10 минут они всплывут — значит, готовы. Посыпьте чёрным перцем и подавайте горячими.",
+          "text_en": "Boil a large pot of water with 2–3 tablespoons of salt, add the khinkali one by one and stir gently; after 8–10 minutes they float, which means they are ready. Sprinkle with black pepper and serve hot."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Кроме мясных, автор называет хинкали с картофелем, сыром, творогом и грибами.",
+          "text_en": "Besides meat, the author lists khinkali stuffed with potatoes, cheese, cottage cheese and mushrooms.",
+          "source_ids": [
+            "khinkali-author"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "khinkali-author"
+      ]
+    },
+    {
+      "id": "satsivi",
+      "name_ru": "Сациви",
+      "name_en": "Satsivi",
+      "category_ru": "блюдо из птицы",
+      "category_en": "poultry dish",
+      "country_ru": "Грузия",
+      "country_en": "Georgia",
+      "region_ru": "Грузия",
+      "region_en": "Georgia",
+      "summary_ru": "Отварная индейка в холодном густом соусе из грецких орехов и пряностей.",
+      "summary_en": "Boiled turkey in a cold, thick walnut and spice sauce.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Ирмы Иантбелидзе с индейкой.",
+      "classic_note_en": "Reference version: the Irma Iantbelidze author recipe with turkey.",
+      "origin_ru": "Автор называет сациви традиционным блюдом новогоднего стола в Грузии.",
+      "origin_en": "The author calls satsivi a traditional dish for the New Year’s Eve dinner in Georgia.",
+      "servings_ru": "1 индейка среднего размера; число порций в источнике не указано",
+      "servings_en": "1 medium turkey; the source gives no serving count",
+      "ingredients": [
+        {
+          "name_ru": "индейка",
+          "name_en": "turkey",
+          "amount_ru": "1 среднего размера",
+          "amount_en": "1 medium-sized"
+        },
+        {
+          "name_ru": "грецкие орехи",
+          "name_en": "walnuts",
+          "amount_ru": "1 кг",
+          "amount_en": "1 kg"
+        },
+        {
+          "name_ru": "репчатый лук, чеснок и пшеничная мука",
+          "name_en": "onions, garlic and wheat flour",
+          "amount_ru": "250 г, 2 зубчика и 2 ст. л.",
+          "amount_en": "250 g, 2 cloves and 2 tbsp"
+        },
+        {
+          "name_ru": "голубой пажитник, бархатцы, кориандр, гвоздика и корица",
+          "name_en": "blue fenugreek, marigold, coriander, clove and cinnamon",
+          "amount_ru": "1 ч. л., 1 ч. л., 1 ст. л., 0,2 ч. л. и 0,5 ч. л.",
+          "amount_en": "1 tsp, 1 tsp, 1 tbsp, 0.2 tsp and 0.5 tsp"
+        },
+        {
+          "name_ru": "соль и молотый острый перец",
+          "name_en": "salt and hot chilli powder",
+          "amount_ru": "по вкусу",
+          "amount_en": "to taste"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Измельчите орехи и смешайте их с толчёным чесноком, всеми пряностями, солью и острым перцем.",
+          "text_en": "Chop or mince the walnuts and mix them with the mashed garlic, all the spices, salt and chilli powder."
+        },
+        {
+          "text_ru": "Залейте индейку водой и сварите до готовности, снимая пену. Нарежьте мясо кусками и посолите.",
+          "text_en": "Cover the turkey with water and cook it well, removing the foam. Cut the cooked turkey into pieces and salt it."
+        },
+        {
+          "text_ru": "Обжарьте лук на жире, снятом с бульона, добавьте муку и готовьте до золотистого цвета, понемногу вливая бульон и разминая лук.",
+          "text_en": "Sauté the onions in fat taken from the stock, add the flour and cook until golden, adding stock little by little and mashing the onions."
+        },
+        {
+          "text_ru": "Добавьте орехи с пряностями и оставшийся бульон и варите около 10 минут, постоянно помешивая. Положите куски индейки, остудите и подавайте холодным.",
+          "text_en": "Add the walnuts and spices and the remaining stock and cook about 10 minutes, stirring constantly. Add the turkey pieces, let cool and serve cold."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Сациви хранят в холодильнике и подают холодным.",
+          "text_en": "Satsivi is kept in the refrigerator and served cold.",
+          "source_ids": [
+            "satsivi-author"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "satsivi-author"
+      ]
+    },
+    {
+      "id": "chikhirtma",
+      "name_ru": "Чихиртма",
+      "name_en": "Chikhirtma",
+      "category_ru": "суп",
+      "category_en": "soup",
+      "country_ru": "Грузия",
+      "country_en": "Georgia",
+      "region_ru": "Грузия",
+      "region_en": "Georgia",
+      "summary_ru": "Куриный суп, загущённый яйцами с мукой и уксусом, с зеленью и чесноком.",
+      "summary_en": "Chicken soup thickened with eggs, flour and vinegar, finished with herbs and garlic.",
+      "classic_note_ru": "Справочная версия: авторский рецепт Ирмы Иантбелидзе.",
+      "classic_note_en": "Reference version: the Irma Iantbelidze author recipe.",
+      "origin_ru": "Автор описывает чихиртму как традиционный грузинский куриный суп кремовой консистенции.",
+      "origin_en": "The author describes chikhirtma as a traditional Georgian chicken soup with a creamy consistency.",
+      "servings_ru": "1 курица; число порций в источнике не указано",
+      "servings_en": "1 chicken; the source gives no serving count",
+      "ingredients": [
+        {
+          "name_ru": "курица",
+          "name_en": "chicken",
+          "amount_ru": "1 штука",
+          "amount_en": "1 whole"
+        },
+        {
+          "name_ru": "яйца, пшеничная мука и уксус",
+          "name_en": "eggs, wheat flour and vinegar",
+          "amount_ru": "4 штуки, 2 ст. л. и 1 ст. л.",
+          "amount_en": "4 eggs, 2 tbsp and 1 tbsp"
+        },
+        {
+          "name_ru": "репчатый лук и сливочное или топлёное масло",
+          "name_en": "onion and butter or ghee",
+          "amount_ru": "1 луковица и 2 ст. л.",
+          "amount_en": "1 onion and 2 tbsp"
+        },
+        {
+          "name_ru": "чеснок, кинза, укроп и соль",
+          "name_en": "garlic, coriander, dill and salt",
+          "amount_ru": "4 зубчика, по пучку зелени; соль по вкусу",
+          "amount_en": "4 cloves, a bunch of each herb; salt to taste"
+        }
+      ],
+      "steps": [
+        {
+          "text_ru": "Залейте курицу водой в глубокой кастрюле, доведите до кипения, снимите пену и варите до мягкости. Разделите на куски и посолите.",
+          "text_en": "Cover the chicken with water in a deep pot, bring to a boil, skim the foam and cook until very tender. Cut into pieces and salt."
+        },
+        {
+          "text_ru": "Взбейте яйца с мукой и уксусом и понемногу влейте часть тёплого бульона, постоянно помешивая, чтобы яйца не свернулись.",
+          "text_en": "Beat the eggs with the flour and vinegar and add some warm broth little by little, stirring constantly so the eggs do not clump."
+        },
+        {
+          "text_ru": "Влейте яичную смесь в кастрюлю с бульоном и варите 10–12 минут, время от времени помешивая.",
+          "text_en": "Add the egg mixture to the pot of broth and boil for 10–12 minutes, stirring occasionally."
+        },
+        {
+          "text_ru": "Обжарьте мелко нарезанный лук в масле до золотистого цвета и добавьте в суп. Положите курицу, соль, толчёный чеснок и рубленую зелень.",
+          "text_en": "Cook the finely chopped onion in butter until golden and add to the soup. Add the chicken pieces, salt, crushed garlic and chopped herbs."
+        }
+      ],
+      "facts": [
+        {
+          "text_ru": "Уксус добавляют в яичную смесь вместе с мукой, а тёплый бульон вливают понемногу, чтобы яйца не свернулись.",
+          "text_en": "Vinegar goes into the egg mixture with the flour, and warm broth is added gradually so the eggs do not clump.",
+          "source_ids": [
+            "chikhirtma-author"
+          ]
+        }
+      ],
+      "variants": [],
+      "source_ids": [
+        "chikhirtma-author"
       ]
     }
   ]

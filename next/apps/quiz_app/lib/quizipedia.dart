@@ -898,22 +898,29 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       'religions' => 'assets/quizipedia/preview-mythology-greece-cover.webp',
       _ => null,
     },
-    subtitle: section == 'history'
-        ? _t(
-            context,
-            'Timeline and map of events',
-            'Лента времени и карта событий',
-          )
-        : null,
-    title: switch (section) {
-      'history' => _t(context, 'World history', 'История человечества'),
+    subtitle: switch (section) {
+      'history' => _t(
+        context,
+        'Timeline and map of events',
+        'Лента времени и карта событий',
+      ),
       'culture' => _t(
         context,
-        'Films, books and opera',
-        'Фильмы, книги и опера',
+        'Films, books, art, music, discoveries',
+        'Фильмы, книги, картины, музыка, открытия',
       ),
+      'greek' => _t(
+        context,
+        'Greece, Rome, Scandinavia, Egypt',
+        'Греция, Рим, Скандинавия, Египет',
+      ),
+      _ => null,
+    },
+    title: switch (section) {
+      'history' => _t(context, 'World history', 'История человечества'),
+      'culture' => _t(context, 'Culture and science', 'Культура и наука'),
       'brands' => _t(context, 'Brands and companies', 'Бренды и компании'),
-      'greek' => _t(context, 'Greek gods', 'Древнегреческие боги'),
+      'greek' => _t(context, 'Myths and gods', 'Мифы и боги'),
       'religions' => _t(
         context,
         'Religions and traditions',

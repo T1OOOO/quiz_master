@@ -135,14 +135,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
               children: [
                 if (widget.quizId != null)
                   Text(
-                    ref
-                            .watch(discoveryCatalogProvider)
-                            .asData
-                            ?.value
-                            .where((p) => p.id == activeQuizId)
-                            .firstOrNull
-                            ?.title ??
-                        '',
+                    title,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 26,

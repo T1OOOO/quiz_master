@@ -257,19 +257,9 @@ class JourneyController extends Notifier<JourneyState> {
       state = state.copyWith(session: session, catalog: catalog);
       await start();
     } on ApiClientException catch (e) {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: e.code,
-        errorRetryable: e.retryable,
-      );
+      _failLoad(generation, e.code, e.retryable);
     } on FormatException {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: 'invalid_response',
-        errorRetryable: false,
-      );
+      _failLoad(generation, 'invalid_response', false);
     }
   }
 
@@ -293,19 +283,9 @@ class JourneyController extends Notifier<JourneyState> {
         catalog: catalog,
       );
     } on ApiClientException catch (e) {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: e.code,
-        errorRetryable: e.retryable,
-      );
+      _failLoad(generation, e.code, e.retryable);
     } on FormatException {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: 'invalid_response',
-        errorRetryable: false,
-      );
+      _failLoad(generation, 'invalid_response', false);
     }
   }
 
@@ -320,19 +300,9 @@ class JourneyController extends Notifier<JourneyState> {
       if (generation != _generation) return;
       state = state.copyWith(loading: false, catalog: catalog);
     } on ApiClientException catch (e) {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: e.code,
-        errorRetryable: e.retryable,
-      );
+      _failLoad(generation, e.code, e.retryable);
     } on FormatException {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: 'invalid_response',
-        errorRetryable: false,
-      );
+      _failLoad(generation, 'invalid_response', false);
     }
   }
 
@@ -367,19 +337,9 @@ class JourneyController extends Notifier<JourneyState> {
         reveals: const [],
       );
     } on ApiClientException catch (e) {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: e.code,
-        errorRetryable: e.retryable,
-      );
+      _failLoad(generation, e.code, e.retryable);
     } on FormatException {
-      if (generation != _generation) return;
-      state = state.copyWith(
-        loading: false,
-        error: 'invalid_response',
-        errorRetryable: false,
-      );
+      _failLoad(generation, 'invalid_response', false);
     }
   }
 
@@ -576,34 +536,40 @@ class JourneyController extends Notifier<JourneyState> {
         postFinishRetryable: false,
       );
     } on ApiClientException catch (e) {
-      if (generation != _generation || state.attempt != attempt) return;
-      state = state.finish == null
-          ? state.copyWith(
-              submitting: false,
-              error: e.code,
-              errorRetryable: e.retryable,
-            )
-          : state.copyWith(
-              submitting: false,
-              error: null,
-              postFinishError: e.code,
-              postFinishRetryable: e.retryable,
-            );
+      _failComplete(generation, attempt, e.code, e.retryable);
     } on FormatException {
-      if (generation != _generation || state.attempt != attempt) return;
-      state = state.finish == null
-          ? state.copyWith(
-              submitting: false,
-              error: 'invalid_response',
-              errorRetryable: false,
-            )
-          : state.copyWith(
-              submitting: false,
-              error: null,
-              postFinishError: 'invalid_response',
-              postFinishRetryable: false,
-            );
+      _failComplete(generation, attempt, 'invalid_response', false);
     }
+  }
+
+  void _failLoad(int generation, String code, bool retryable) {
+    if (generation != _generation) return;
+    state = state.copyWith(
+      loading: false,
+      error: code,
+      errorRetryable: retryable,
+    );
+  }
+
+  void _failComplete(
+    int generation,
+    Attempt attempt,
+    String code,
+    bool retryable,
+  ) {
+    if (generation != _generation || state.attempt != attempt) return;
+    state = state.finish == null
+        ? state.copyWith(
+            submitting: false,
+            error: code,
+            errorRetryable: retryable,
+          )
+        : state.copyWith(
+            submitting: false,
+            error: null,
+            postFinishError: code,
+            postFinishRetryable: retryable,
+          );
   }
 
   Future<void> retry() async {

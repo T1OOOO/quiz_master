@@ -278,9 +278,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
             icon: const Icon(Icons.remove),
           ),
           Tooltip(
-            message: _markersVisible
-                ? widget.hideMarkersLabel
-                : widget.showMarkersLabel,
+            message: _toggleLabel,
             child: TextButton.icon(
               key: const Key('anatomy-scene-marker-toggle'),
               onPressed: () =>
@@ -290,11 +288,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
                     ? Icons.visibility_off_outlined
                     : Icons.pin_drop,
               ),
-              label: Text(
-                _markersVisible
-                    ? widget.hideMarkersLabel
-                    : widget.showMarkersLabel,
-              ),
+              label: Text(_toggleLabel),
             ),
           ),
           TextButton.icon(
@@ -305,53 +299,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
           ),
           TextButton.icon(
             key: const Key('anatomy-scene-credit'),
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: Text(widget.creditLabel),
-                content: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${widget.credit.author}\n${russianLearningText(widget.credit.license)}',
-                      ),
-                      TextButton(
-                        onPressed: () => launchUrl(
-                          Uri.parse(widget.credit.source),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                        child: Text(
-                          _isRussian(context)
-                              ? 'Источник изображения'
-                              : 'Image source',
-                        ),
-                      ),
-                      if (widget.credit.license.contains('2.5'))
-                        TextButton(
-                          onPressed: () => launchUrl(
-                            Uri.parse(
-                              'https://creativecommons.org/licenses/by/2.5/',
-                            ),
-                            mode: LaunchMode.externalApplication,
-                          ),
-                          child: Text(
-                            _isRussian(context)
-                                ? 'Условия использования'
-                                : 'License terms',
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(_isRussian(context) ? 'Закрыть' : 'Close'),
-                  ),
-                ],
-              ),
-            ),
+            onPressed: _showCredit,
             icon: const Icon(Icons.info_outline),
             label: Text(widget.creditLabel),
           ),
@@ -359,6 +307,49 @@ class _AnatomySceneState extends State<AnatomyScene> {
       ),
     ],
   );
+
+  String get _toggleLabel =>
+      _markersVisible ? widget.hideMarkersLabel : widget.showMarkersLabel;
+
+  void _showCredit() {
+    final ru = _isRussian(context);
+    Widget link(String url, String label) => TextButton(
+      onPressed: () =>
+          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      child: Text(label),
+    );
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(widget.creditLabel),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${widget.credit.author}\n${russianLearningText(widget.credit.license)}',
+              ),
+              link(
+                widget.credit.source,
+                ru ? 'Источник изображения' : 'Image source',
+              ),
+              if (widget.credit.license.contains('2.5'))
+                link(
+                  'https://creativecommons.org/licenses/by/2.5/',
+                  ru ? 'Условия использования' : 'License terms',
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(ru ? 'Закрыть' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
 
   bool _isRussian(BuildContext context) =>
       Localizations.localeOf(context).languageCode.toLowerCase() == 'ru';

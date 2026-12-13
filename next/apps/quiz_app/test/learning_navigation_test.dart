@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/quizipedia.dart';
 
 void main() {
-  for (final section in ['Greek gods', 'Religions and traditions']) {
+  for (final section in ['Myths and gods', 'Religions and traditions']) {
     testWidgets('$section menu loads the shipped relationship atlas', (
       tester,
     ) async {
@@ -121,11 +121,11 @@ void main() {
       await tester.pumpAndSettle();
       for (final name in [
         'World history',
-        'Films, books and opera',
+        'Culture and science',
         'People and their works',
         'Brands and companies',
         'Food and regional cuisines',
-        'Greek gods',
+        'Myths and gods',
         'Religions and traditions',
       ]) {
         await tester.scrollUntilVisible(find.text(name), 200);

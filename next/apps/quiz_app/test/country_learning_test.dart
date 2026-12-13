@@ -38,6 +38,8 @@ void main() {
       'scientist',
       'food',
       'sports_team',
+      'fact',
+      'filming_location',
     ]) {
       expect(pool.where((q) => q.kind == kind), isNotEmpty, reason: kind);
     }

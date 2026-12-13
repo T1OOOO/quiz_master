@@ -340,7 +340,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
         ListTile(
           key: Key('organ-list-${item.id}'),
           title: Text(_name(item)),
-          subtitle: Text(_filterLabel(context, item.kind)),
+          subtitle: Text(organFilterLabel(context, item.kind)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => _select(item),
         ),
@@ -570,14 +570,14 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       for (final system in systems)
         ExpansionTile(
           key: Key('organ-system-$system'),
-          title: Text(_filterLabel(context, system)),
+          title: Text(organFilterLabel(context, system)),
           trailing: Text('${bySystem[system]!.length}'),
           children: [
             for (final item in bySystem[system]!)
               ListTile(
                 key: Key('organ-list-${item.id}'),
                 title: Text(_name(item)),
-                subtitle: Text(_filterLabel(context, item.kind)),
+                subtitle: Text(organFilterLabel(context, item.kind)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _select(item),
               ),
@@ -604,7 +604,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
         style: Theme.of(context).textTheme.bodySmall,
       ),
       const SizedBox(height: 8),
-      AnatomyScene(
+      _scene(
         asset: 'assets/quizipedia/endocrine-ru-display.png',
         aspectRatio: 317 / 421,
         markerDiameter: 28,
@@ -613,18 +613,12 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           license: 'Общественное достояние (PD-USGov)',
           source: 'https://commons.wikimedia.org/wiki/File:Illu_endocrine_system_-ru.png',
         ),
-        zoomInLabel: _t('Zoom in', 'Увеличить'),
-        zoomOutLabel: _t('Zoom out', 'Уменьшить'),
-        resetLabel: _t('Fit image', 'Вся схема'),
-        creditLabel: _t('Image credit', 'Источник изображения'),
-        hideMarkersLabel: _t('Hide pins', 'Скрыть метки'),
-        showMarkersLabel: _t('Show pins', 'Показать метки'),
         caption: _t(
           'Front view; small dots mark the source locations, while side pins open the learning cards.',
           'Вид спереди; малые точки отмечают место на исходной схеме, а боковые метки открывают карточки.',
         ),
         markers: [
-          _calloutMarker(
+          _marker(
             'pituitary',
             'Pituitary',
             'Гипофиз',
@@ -634,7 +628,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .10,
             1,
           ),
-          _calloutMarker(
+          _marker(
             'pineal',
             'Pineal gland',
             'Эпифиз',
@@ -644,7 +638,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .10,
             2,
           ),
-          _calloutMarker(
+          _marker(
             'thyroid',
             'Thyroid gland',
             'Щитовидная железа',
@@ -654,7 +648,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .27,
             3,
           ),
-          _calloutMarker(
+          _marker(
             'thymus',
             'Thymus',
             'Тимус',
@@ -664,7 +658,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .27,
             4,
           ),
-          _calloutMarker(
+          _marker(
             'adrenals',
             'Adrenal glands',
             'Надпочечники',
@@ -674,7 +668,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .44,
             5,
           ),
-          _calloutMarker(
+          _marker(
             'pancreas',
             'Pancreas',
             'Поджелудочная железа',
@@ -684,7 +678,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .44,
             6,
           ),
-          _calloutMarker(
+          _marker(
             'ovaries',
             'Ovaries',
             'Яичники',
@@ -694,7 +688,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
             .61,
             7,
           ),
-          _calloutMarker(
+          _marker(
             'testes',
             'Testes',
             'Яички',
@@ -710,7 +704,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
     ],
   );
 
-  Widget _boneScene() => AnatomyScene(
+  Widget _boneScene() => _scene(
     asset: 'assets/quizipedia/skeleton-display.png',
     aspectRatio: 500 / 967,
     markerDiameter: 32,
@@ -719,12 +713,6 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       license: 'Public domain',
       source: 'https://commons.wikimedia.org/wiki/File:Human_skeleton_front_-_no_labels.svg',
     ),
-    zoomInLabel: _t('Zoom in', 'Увеличить'),
-    zoomOutLabel: _t('Zoom out', 'Уменьшить'),
-    resetLabel: _t('Fit image', 'Вся схема'),
-    creditLabel: _t('Image credit', 'Источник изображения'),
-    hideMarkersLabel: _t('Hide pins', 'Скрыть метки'),
-    showMarkersLabel: _t('Show pins', 'Показать метки'),
     caption: _t(
       'Front view; use the pins or the labelled controls below to choose a body region.',
       'Вид спереди; выберите область меткой или подписанной кнопкой ниже.',
@@ -752,7 +740,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
     }),
   );
 
-  Widget _brainScene() => AnatomyScene(
+  Widget _brainScene() => _scene(
     asset: 'assets/quizipedia/brain-display.png',
     aspectRatio: 500 / 699,
     markerDiameter: 32,
@@ -761,12 +749,6 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       license: 'CC BY 2.5',
       source: 'https://commons.wikimedia.org/wiki/File:Skull_and_brain_normal_human.svg',
     ),
-    zoomInLabel: _t('Zoom in', 'Увеличить'),
-    zoomOutLabel: _t('Zoom out', 'Уменьшить'),
-    resetLabel: _t('Fit image', 'Вся схема'),
-    creditLabel: _t('Image credit', 'Источник изображения'),
-    hideMarkersLabel: _t('Hide pins', 'Скрыть метки'),
-    showMarkersLabel: _t('Show pins', 'Показать метки'),
     caption: _t(
       'Sectional side view; pins choose learning topics and do not add diagnostic detail.',
       'Схематичный боковой срез; метки выбирают учебные темы и не добавляют диагностических деталей.',
@@ -787,24 +769,41 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
     }),
   );
 
+  /// [AnatomyScene] with the control labels shared by every illustration.
+  Widget _scene({
+    required String asset,
+    required double aspectRatio,
+    required double markerDiameter,
+    required AnatomySceneCredit credit,
+    required String caption,
+    required List<AnatomySceneMarker> markers,
+    required ValueChanged<AnatomySceneMarker> onMarkerTap,
+  }) => AnatomyScene(
+    asset: asset,
+    aspectRatio: aspectRatio,
+    markerDiameter: markerDiameter,
+    credit: credit,
+    zoomInLabel: _t('Zoom in', 'Увеличить'),
+    zoomOutLabel: _t('Zoom out', 'Уменьшить'),
+    resetLabel: _t('Fit image', 'Вся схема'),
+    creditLabel: _t('Image credit', 'Источник изображения'),
+    hideMarkersLabel: _t('Hide pins', 'Скрыть метки'),
+    showMarkersLabel: _t('Show pins', 'Показать метки'),
+    caption: caption,
+    markers: markers,
+    onMarkerTap: onMarkerTap,
+  );
+
   AnatomySceneMarker _marker(
     String id,
     String english,
     String russian,
     double x,
-    double y,
-  ) => AnatomySceneMarker(id: id, label: _t(english, russian), x: x, y: y);
-
-  AnatomySceneMarker _calloutMarker(
-    String id,
-    String english,
-    String russian,
-    double x,
-    double y,
-    double calloutX,
-    double calloutY,
-    int calloutNumber,
-  ) => AnatomySceneMarker(
+    double y, [
+    double? calloutX,
+    double? calloutY,
+    int? calloutNumber,
+  ]) => AnatomySceneMarker(
     id: id,
     label: _t(english, russian),
     x: x,
@@ -1038,7 +1037,7 @@ class _Filters extends StatelessWidget {
         ),
         for (final value in values)
           ChoiceChip(
-            label: Text(_filterLabel(context, value)),
+            label: Text(organFilterLabel(context, value)),
             selected: selected == value,
             onSelected: (_) => onChanged(value),
           ),
@@ -1048,10 +1047,7 @@ class _Filters extends StatelessWidget {
 }
 
 /// Localised label for an organ kind, body region or system id.
-String organFilterLabel(BuildContext context, String value) =>
-    _filterLabel(context, value);
-
-String _filterLabel(BuildContext context, String value) {
+String organFilterLabel(BuildContext context, String value) {
   final ru = Localizations.localeOf(context).languageCode == 'ru';
   const en = {
     'head': 'Head',

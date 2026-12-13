@@ -90,7 +90,9 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   @override
   void initState() {
     super.initState();
-    _section = widget.initialSection == 'religions' ? 'religions' : 'greek';
+    _section = beliefSections.contains(widget.initialSection)
+        ? widget.initialSection
+        : 'greek';
     _search.addListener(() => setState(() {}));
     _load();
   }
@@ -136,6 +138,14 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
   String _t(String en, String ru) => _ru ? ru : en;
   String _name(BeliefNode n) => _ru ? n.ru : n.en;
+  String _sectionLabel(String section) => switch (section) {
+    'greek' => _t('Greek gods', 'Греческие боги'),
+    'roman' => _t('Roman gods', 'Римские боги'),
+    'norse' => _t('Norse gods', 'Скандинавские боги'),
+    'egyptian' => _t('Egyptian gods', 'Египетские боги'),
+    'folklore' => _t('Folklore', 'Фольклор и бабайки'),
+    _ => _t('Religions', 'Религии'),
+  };
   String _v(String en, String ru) => _ru ? russianLearningText(ru) : en;
   List<BeliefNode> get _nodes =>
       _atlas!.nodes.where((n) => n.section == _section).toList();
@@ -246,7 +256,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                   'В этом разделе пока нет записей.',
                 ),
               ),
-              for (final section in ['greek', 'religions'])
+              for (final section in beliefSections)
                 if (section != _section &&
                     a.nodes.any((n) => n.section == section))
                   TextButton(
@@ -260,11 +270,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                       });
                       _scheduleInitialFit();
                     },
-                    child: Text(
-                      section == 'greek'
-                          ? _t('Greek gods', 'Греческие боги')
-                          : _t('Religions', 'Религии'),
-                    ),
+                    child: Text(_sectionLabel(section)),
                   ),
             ],
           ),
@@ -288,31 +294,38 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                 style: Theme.of(c).textTheme.labelLarge,
               ),
               const SizedBox(height: 8),
-              SegmentedButton<String>(
-                segments: [
-                  ButtonSegment(
-                    value: 'greek',
-                    label: Text(_t('Greek gods', 'Греческие боги')),
-                  ),
-                  ButtonSegment(
-                    value: 'religions',
-                    label: Text(_t('Religions', 'Религии')),
-                  ),
-                ],
-                selected: {_section},
-                onSelectionChanged: (v) {
-                  setState(() {
-                    _section = v.first;
-                    final first = a.nodes.where((n) => n.section == _section);
-                    _selected =
-                        _section == 'greek' &&
-                            first.any((node) => node.id == 'zeus')
-                        ? 'zeus'
-                        : (first.isEmpty ? '' : first.first.id);
-                    _full = false;
-                  });
-                  _scheduleInitialFit();
-                },
+              // Five sections do not fit a segmented button on a phone.
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final section in beliefSections)
+                      if (a.nodes.any((n) => n.section == section))
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: ChoiceChip(
+                            key: Key('belief-section-$section'),
+                            label: Text(_sectionLabel(section)),
+                            selected: _section == section,
+                            onSelected: (_) {
+                              setState(() {
+                                _section = section;
+                                final first = a.nodes.where(
+                                  (n) => n.section == _section,
+                                );
+                                _selected =
+                                    _section == 'greek' &&
+                                        first.any((node) => node.id == 'zeus')
+                                    ? 'zeus'
+                                    : (first.isEmpty ? '' : first.first.id);
+                                _full = false;
+                              });
+                              _scheduleInitialFit();
+                            },
+                          ),
+                        ),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               TextField(

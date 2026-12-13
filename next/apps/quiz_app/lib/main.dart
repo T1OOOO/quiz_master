@@ -279,49 +279,35 @@ class AppScaffold extends ConsumerWidget {
   final String title;
   final Widget body;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(
-      title: Text(title),
-      actions: [
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.feedbackReports,
-          onPressed: () => context.go('/feedback'),
-          icon: const Icon(Icons.feedback_outlined),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.english,
-          onPressed: () =>
-              ref.read(localeProvider.notifier).select(const Locale('en')),
-          icon: const Icon(Icons.language),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.russian,
-          onPressed: () =>
-              ref.read(localeProvider.notifier).select(const Locale('ru')),
-          icon: const Icon(Icons.translate),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.lightTheme,
-          onPressed: () =>
-              ref.read(themeModeProvider.notifier).select(ThemeMode.light),
-          icon: const Icon(Icons.light_mode),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.darkTheme,
-          onPressed: () =>
-              ref.read(themeModeProvider.notifier).select(ThemeMode.dark),
-          icon: const Icon(Icons.dark_mode),
-        ),
-        IconButton(
-          tooltip: AppLocalizations.of(context)!.systemTheme,
-          onPressed: () =>
-              ref.read(themeModeProvider.notifier).select(ThemeMode.system),
-          icon: const Icon(Icons.brightness_auto),
-        ),
-      ],
-    ),
-    body: SafeArea(child: body),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    void locale(String code) =>
+        ref.read(localeProvider.notifier).select(Locale(code));
+    void theme(ThemeMode mode) =>
+        ref.read(themeModeProvider.notifier).select(mode);
+    final actions = <(String, IconData, VoidCallback)>[
+      (
+        l10n.feedbackReports,
+        Icons.feedback_outlined,
+        () => context.go('/feedback'),
+      ),
+      (l10n.english, Icons.language, () => locale('en')),
+      (l10n.russian, Icons.translate, () => locale('ru')),
+      (l10n.lightTheme, Icons.light_mode, () => theme(ThemeMode.light)),
+      (l10n.darkTheme, Icons.dark_mode, () => theme(ThemeMode.dark)),
+      (l10n.systemTheme, Icons.brightness_auto, () => theme(ThemeMode.system)),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          for (final (tooltip, icon, onPressed) in actions)
+            IconButton(tooltip: tooltip, onPressed: onPressed, icon: Icon(icon)),
+        ],
+      ),
+      body: SafeArea(child: body),
+    );
+  }
 }
 
 class JoinPage extends StatelessWidget {
@@ -464,60 +450,53 @@ class _QuestionCardState extends State<QuestionCard> {
     final disabled = _disabled;
     final compact = MediaQuery.sizeOf(context).width < 600;
     final questionImage = _imageMedia(widget.question.media);
-    final choices = widget.question.options
-        .map(
-          (option) => switch (widget.question.kind) {
-            AnswerKind.singleChoice => _ChoiceControl(
-              label: option.text,
-              stableId: option.id,
-              selected: single == option.id,
-              disabled: disabled,
-              correct: widget.reveal?.correctOptionIds.contains(option.id),
-              onActivate: () => _selectSingle(option.id),
-              child: RadioListTile<String>(
+    final multi = widget.question.kind == AnswerKind.multipleChoice;
+    final density = compact ? const VisualDensity(vertical: -1) : null;
+    final tilePadding = compact
+        ? const EdgeInsets.symmetric(horizontal: 8)
+        : null;
+    Widget choice(PublicOption option) {
+      final selected = multi
+          ? multiple.contains(option.id)
+          : single == option.id;
+      void activate() =>
+          multi ? _toggleMultiple(option.id) : _selectSingle(option.id);
+      final onChanged = disabled ? null : (Object? _) => activate();
+      final title = Text(
+        option.text,
+        style: TextStyle(
+          fontSize: compact ? 16 : null,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      );
+      return _ChoiceControl(
+        label: option.text,
+        stableId: option.id,
+        selected: selected,
+        disabled: disabled,
+        correct: widget.reveal?.correctOptionIds.contains(option.id),
+        onActivate: activate,
+        child: multi
+            ? CheckboxListTile(
                 dense: compact,
-                visualDensity: compact
-                    ? const VisualDensity(vertical: -1)
-                    : null,
-                contentPadding: compact
-                    ? const EdgeInsets.symmetric(horizontal: 8)
-                    : null,
+                visualDensity: density,
+                contentPadding: tilePadding,
+                value: selected,
+                onChanged: onChanged,
+                title: title,
+              )
+            : RadioListTile<String>(
+                dense: compact,
+                visualDensity: density,
+                contentPadding: tilePadding,
                 value: option.id,
                 groupValue: single,
-                onChanged: disabled ? null : (id) => _selectSingle(id!),
-                title: Text(
-                  option.text,
-                  style: TextStyle(fontSize: compact ? 16 : null, color: Theme.of(context).colorScheme.onSurface),
-                ),
+                onChanged: onChanged,
+                title: title,
               ),
-            ),
-            AnswerKind.multipleChoice => _ChoiceControl(
-              label: option.text,
-              stableId: option.id,
-              selected: multiple.contains(option.id),
-              disabled: disabled,
-              correct: widget.reveal?.correctOptionIds.contains(option.id),
-              onActivate: () => _toggleMultiple(option.id),
-              child: CheckboxListTile(
-                dense: compact,
-                visualDensity: compact
-                    ? const VisualDensity(vertical: -1)
-                    : null,
-                contentPadding: compact
-                    ? const EdgeInsets.symmetric(horizontal: 8)
-                    : null,
-                value: multiple.contains(option.id),
-                onChanged: disabled ? null : (_) => _toggleMultiple(option.id),
-                title: Text(
-                  option.text,
-                  style: TextStyle(fontSize: compact ? 16 : null, color: Theme.of(context).colorScheme.onSurface),
-                ),
-              ),
-            ),
-            AnswerKind.normalizedText => const SizedBox.shrink(),
-          },
-        )
-        .toList();
+      );
+    }
+
     return Card(
       child: Padding(
         padding: EdgeInsets.all(compact ? 8 : 16),
@@ -563,10 +542,10 @@ class _QuestionCardState extends State<QuestionCard> {
                 ],
               )
             else
-              for (final choice in choices)
+              for (final option in widget.question.options)
                 Padding(
                   padding: EdgeInsets.only(top: compact ? 1 : 8),
-                  child: choice,
+                  child: choice(option),
                 ),
             if (widget.reveal != null && widget.showExplanation)
               ExplanationPanel(reveal: widget.reveal!),

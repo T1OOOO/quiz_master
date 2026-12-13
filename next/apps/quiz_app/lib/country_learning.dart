@@ -331,21 +331,30 @@ class CountryAssociation {
       );
 }
 
+/// Decodes a `{sources: [{id, url}], countries: {...}}` asset into its country
+/// rows and a source id → URL lookup.
+Future<(Map<String, dynamic>, Map<String, String>)> _loadSourcedCountries(
+  String asset,
+  AssetBundle? bundle,
+) async {
+  final raw = jsonDecode(
+    await (bundle ?? rootBundle).loadString(asset),
+  ) as Map<String, dynamic>;
+  return (
+    Map<String, dynamic>.from(raw['countries'] as Map? ?? const {}),
+    {
+      for (final source in raw['sources'] as List)
+        source['id'] as String: source['url'] as String,
+    },
+  );
+}
+
 Future<Map<String, List<CountryAssociation>>> loadCountryAssociations(
   String asset, {
   String defaultKind = 'water',
   AssetBundle? bundle,
 }) async {
-  final raw = jsonDecode(
-    await (bundle ?? rootBundle).loadString(asset),
-  ) as Map<String, dynamic>;
-  final sources = {
-    for (final source in raw['sources'] as List)
-      source['id'] as String: source['url'] as String,
-  };
-  final countries = Map<String, dynamic>.from(
-    raw['countries'] as Map? ?? const {},
-  );
+  final (countries, sources) = await _loadSourcedCountries(asset, bundle);
   return countries.map(
     (id, rows) => MapEntry(
       id,
@@ -362,18 +371,10 @@ Future<Map<String, List<CountryAssociation>>> loadCountryAssociations(
 Future<Map<String, List<CountryAssociation>>> loadCountryPresidents([
   AssetBundle? bundle,
 ]) async {
-  final raw = jsonDecode(
-    await (bundle ?? rootBundle).loadString(
-      'assets/quizipedia/country_presidents.json',
-    ),
-  ) as Map<String, dynamic>;
-  final countries = Map<String, dynamic>.from(
-    raw['countries'] as Map? ?? const {},
+  final (countries, sources) = await _loadSourcedCountries(
+    'assets/quizipedia/country_presidents.json',
+    bundle,
   );
-  final sources = {
-    for (final source in raw['sources'] as List)
-      source['id'] as String: source['url'] as String,
-  };
   return countries.map((id, value) {
     final row = Map<String, dynamic>.from(value as Map);
     return MapEntry(id, [
@@ -951,18 +952,11 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
         .then((loaded) {
           final facts = loaded[0] as List<CountryFact>;
           final associations = <String, List<CountryAssociation>>{};
-          for (final value
-              in loaded
-                  .skip(1)
-                  .take(3)
-                  .cast<Map<String, List<CountryAssociation>>>()) {
-            value.forEach(
+          for (final index in const [1, 2, 3, 5]) {
+            (loaded[index] as Map<String, List<CountryAssociation>>).forEach(
               (id, rows) => associations.putIfAbsent(id, () => []).addAll(rows),
             );
           }
-          (loaded[5] as Map<String, List<CountryAssociation>>).forEach(
-            (id, rows) => associations.putIfAbsent(id, () => []).addAll(rows),
-          );
           final religions = loaded[4] as CountryReligions;
           for (final row in religions.countries.values) {
             if (row.largestGroups.length != 1) continue;
@@ -1243,11 +1237,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                           ),
                           onTap: () {
                             Navigator.pop(context);
-                            setState(() {
-                              _selectedWater = null;
-                              _selected = fact.id;
-                              _focus = fact.id;
-                            });
+                            _selectCountry(fact.id);
                           },
                         );
                       },
@@ -1260,6 +1250,64 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
         },
       ),
     );
+  }
+
+  /// The country map with the active layers; shared by the inline and the
+  /// full-screen view.
+  Widget _worldMap({
+    required String selected,
+    required String focus,
+    bool showSelectionLabel = true,
+    void Function(String id)? onSelected,
+  }) {
+    final layers = _activeLayers;
+    final neighbors = _fact?.neighbors.toSet() ?? const <String>{};
+    return QuizipediaWorldMap(
+      features: _visible,
+      controller: _controller,
+      selected: selected.isEmpty ? null : selected,
+      highlighted: focus.isEmpty ? null : focus,
+      showSelectionLabel: showSelectionLabel,
+      showLabels: false,
+      alwaysShowCountryNames: _alwaysShowCountryNames,
+      labelPriorityIds: neighbors,
+      neighborIds: neighbors,
+      waters: layers.contains('water')
+          ? (_waters?.features ?? const [])
+          : const [],
+      selectedWater: layers.contains('water') ? _selectedWater : null,
+      onWaterSelect: _selectWater,
+      overlayLabels: {
+        for (final fact in _facts)
+          if (_mapLabel(fact, includeCountry: !_alwaysShowCountryNames)
+              case final label when label.isNotEmpty)
+            fact.id: label,
+      },
+      capitalPoints: layers.contains('capital') ? _capitalPoints : const {},
+      capitalLabels: layers.contains('capital')
+          ? {
+              for (final fact in _facts)
+                if (fact.capital.isNotEmpty) fact.id: _display(fact.capital),
+            }
+          : const {},
+      flagPoints: layers.contains('flag') ? _capitalPoints : const {},
+      pointCountryNames: {
+        for (final fact in _facts) fact.id: (en: fact.nameEn, ru: fact.nameRu),
+      },
+      showFlags: layers.contains('flag'),
+      onSelect: (id) {
+        FocusManager.instance.primaryFocus?.unfocus();
+        _selectCountry(id ?? '');
+        onSelected?.call(id ?? '');
+      },
+    );
+  }
+
+  void _selectCountry(String id) {
+    setState(() {
+      _selectedWater = null;
+      _selected = _focus = id;
+    });
   }
 
   void _showExpandedMap() {
@@ -1281,61 +1329,10 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                 ),
               ),
               body: SafeArea(
-                child: QuizipediaWorldMap(
-                  features: _visible,
-                  controller: _controller,
-                  selected: selected.isEmpty ? null : selected,
-                  highlighted: focus.isEmpty ? null : focus,
-                  showLabels: false,
-                  alwaysShowCountryNames: _alwaysShowCountryNames,
-                  labelPriorityIds: _fact?.neighbors.toSet() ?? const {},
-                  neighborIds: _fact?.neighbors.toSet() ?? const {},
-                  waters: _activeLayers.contains('water')
-                      ? (_waters?.features ?? const [])
-                      : const [],
-                  selectedWater: _activeLayers.contains('water')
-                      ? _selectedWater
-                      : null,
-                  onWaterSelect: _selectWater,
-                  overlayLabels: {
-                    for (final fact in _facts)
-                      if (_mapLabel(
-                        fact,
-                        includeCountry: !_alwaysShowCountryNames,
-                      ).isNotEmpty)
-                        fact.id: _mapLabel(
-                          fact,
-                          includeCountry: !_alwaysShowCountryNames,
-                        ),
-                  },
-                  capitalPoints: _activeLayers.contains('capital')
-                      ? _capitalPoints
-                      : const {},
-                  capitalLabels: _activeLayers.contains('capital')
-                      ? {
-                          for (final fact in _facts)
-                            if (fact.capital.isNotEmpty)
-                              fact.id: _display(fact.capital),
-                        }
-                      : const {},
-                  flagPoints: _activeLayers.contains('flag')
-                      ? _capitalPoints
-                      : const {},
-                  pointCountryNames: {
-                    for (final fact in _facts)
-                      fact.id: (en: fact.nameEn, ru: fact.nameRu),
-                  },
-                  showFlags: _activeLayers.contains('flag'),
-                  onSelect: (id) {
-                    FocusManager.instance.primaryFocus?.unfocus();
-                    setState(() {
-                      _selectedWater = null;
-                      _selected = _focus = id ?? '';
-                    });
-                    refresh(() {
-                      selected = focus = id ?? '';
-                    });
-                  },
+                child: _worldMap(
+                  selected: selected,
+                  focus: focus,
+                  onSelected: (id) => refresh(() => selected = focus = id),
                 ),
               ),
             ),
@@ -1405,11 +1402,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                       : Text(_display(fact.capital)),
                                   onTap: () {
                                     Navigator.pop(context);
-                                    setState(() {
-                                      _selectedWater = null;
-                                      _selected = fact.id;
-                                      _focus = fact.id;
-                                    });
+                                    _selectCountry(fact.id);
                                   },
                                 );
                               },
@@ -1962,60 +1955,10 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                       // Keyed so overlays appearing above (search chips, pill)
                       // do not remount the map and drop its keyboard focus.
                       key: const ValueKey('country-map-frame'),
-                      child: QuizipediaWorldMap(
-                        features: _visible,
-                        controller: _controller,
-                        selected: _selected.isEmpty ? null : _selected,
-                        highlighted: _focus.isEmpty ? null : _focus,
+                      child: _worldMap(
+                        selected: _selected,
+                        focus: _focus,
                         showSelectionLabel: false,
-                        showLabels: false,
-                        alwaysShowCountryNames: _alwaysShowCountryNames,
-                        labelPriorityIds: _fact?.neighbors.toSet() ?? const {},
-                        neighborIds: _fact?.neighbors.toSet() ?? const {},
-                        waters: _activeLayers.contains('water')
-                            ? (_waters?.features ?? const [])
-                            : const [],
-                        selectedWater: _activeLayers.contains('water')
-                            ? _selectedWater
-                            : null,
-                        onWaterSelect: _selectWater,
-                        overlayLabels: {
-                          for (final fact in _facts)
-                            if (_mapLabel(
-                              fact,
-                              includeCountry: !_alwaysShowCountryNames,
-                            ).isNotEmpty)
-                              fact.id: _mapLabel(
-                                fact,
-                                includeCountry: !_alwaysShowCountryNames,
-                              ),
-                        },
-                        capitalPoints: _activeLayers.contains('capital')
-                            ? _capitalPoints
-                            : const {},
-                        capitalLabels: _activeLayers.contains('capital')
-                            ? {
-                                for (final fact in _facts)
-                                  if (fact.capital.isNotEmpty)
-                                    fact.id: _display(fact.capital),
-                              }
-                            : const {},
-                        flagPoints: _activeLayers.contains('flag')
-                            ? _capitalPoints
-                            : const {},
-                        pointCountryNames: {
-                          for (final fact in _facts)
-                            fact.id: (en: fact.nameEn, ru: fact.nameRu),
-                        },
-                        showFlags: _activeLayers.contains('flag'),
-                        onSelect: (id) {
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          setState(() {
-                            _selectedWater = null;
-                            _selected = id ?? '';
-                            _focus = id ?? '';
-                          });
-                        },
                       ),
                     ),
                     if (_query.isNotEmpty ||

@@ -1877,7 +1877,9 @@
         "English"
       ],
       "official_languages": null,
-      "currencies": [],
+      "currencies": [
+        "USD"
+      ],
       "population": 113160,
       "population_year": 2024,
       "region": "Oceania",
@@ -4954,7 +4956,7 @@
     {
       "id": "SZ",
       "name_en": "Eswatini",
-      "name_ru": "Свазиленд",
+      "name_ru": "Эсватини",
       "capital": "Lobamba",
       "languages": [
         "English",

@@ -204,7 +204,7 @@
         "8"
       ],
       "correct_answer": 1,
-      "explanation": "Биология осьминогов уникальна: у них ровно три сердца.",
+      "explanation": "У осьминога три сердца: два жаберных прокачивают кровь через жабры, а третье, системное, разносит её по телу. Кровь у осьминогов голубая, потому что кислород в ней переносит содержащий медь гемоцианин.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -238,7 +238,7 @@
         "Норвегия"
       ],
       "correct_answer": 1,
-      "explanation": "Первые зимние Игры прошли в городе Шамони, Франция.",
+      "explanation": "Первые зимние Олимпийские игры прошли в 1924 году во французском Шамони, у подножия Монблана. Сначала соревнования назывались «Международной неделей зимнего спорта», а статус первых зимних Игр МОК присвоил им задним числом.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -255,7 +255,7 @@
         "1967"
       ],
       "correct_answer": 5,
-      "explanation": "Первый банкомат появился в районе Энфилд в 1967 году.",
+      "explanation": "Первый банкомат заработал в июне 1967 года в отделении банка «Барклейс» в Энфилде на севере Лондона. Разработку связывают с именем Джона Шеперда-Бэррона; деньги аппарат выдавал по специальным бумажным чекам.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -306,7 +306,7 @@
         "Голда Меир"
       ],
       "correct_answer": 1,
-      "explanation": "Сиримаво Бандаранаике возглавила правительство в 1960 году.",
+      "explanation": "Сиримаво Бандаранаике возглавила правительство Цейлона (ныне Шри-Ланка) в 1960 году и стала первой в мире женщиной — премьер-министром. Она пришла в политику после убийства мужа, премьера Соломона Бандаранаике, и занимала пост трижды.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -340,7 +340,7 @@
         "Великобритания"
       ],
       "correct_answer": 3,
-      "explanation": "Традиция появилась в Германии в XVI веке.",
+      "explanation": "Обычай наряжать рождественскую ель сложился в немецких землях в XVI веке. В XIX столетии он разошёлся по Европе: в Британии его популяризировали королева Виктория и её супруг, принц Альберт, родом из Германии.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -578,7 +578,7 @@
         "Металлическая проволока"
       ],
       "correct_answer": 0,
-      "explanation": "Перья красили в зеленый цвет и крепили к веткам в XIX веке.",
+      "explanation": "Первые искусственные ёлки появились в Германии в XIX веке: их делали из гусиных перьев, выкрашенных в зелёный цвет и прикрученных к проволочным «веткам». Так пытались сократить вырубку молодых елей к празднику.",
       "correct_multi": null,
       "difficulty": 6
     },
@@ -595,7 +595,7 @@
         "34"
       ],
       "correct_answer": 0,
-      "explanation": "Стандартный набор включает 32 зуба, включая зубы мудрости.",
+      "explanation": "Полный набор постоянных зубов взрослого человека — 32: по 8 резцов и премоляров, 4 клыка и 12 моляров, включая четыре «зуба мудрости». У детей молочных зубов меньше — 20.",
       "correct_multi": null,
       "difficulty": 6
     },
@@ -1121,7 +1121,7 @@
         "Монтана (США)",
         "Альпы (Швейцария)"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Очевидцы в штате Монтана описывали её как 'больше, чем блюдце для молока'.",
       "correct_multi": null,
       "difficulty": 7
@@ -1155,7 +1155,7 @@
         "250",
         "32"
       ],
-      "correct_answer": 3,
+      "correct_answer": 0,
       "explanation": "212 градусов по Фаренгейту соответствуют 100 градусам по Цельсию.",
       "correct_multi": null,
       "difficulty": 7
@@ -1172,7 +1172,7 @@
         "Самое массовое поедание оливье",
         "Массовое переодевание в эльфов"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "В битве снежками участвовало 7681 человек, что попало в Рекорды Гиннесса.",
       "correct_multi": null,
       "difficulty": 7
@@ -1189,7 +1189,7 @@
         "15 mph",
         "1 mph"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "Snowflakes fall relatively slowly, averaging around 3 miles per hour.",
       "correct_multi": null,
       "difficulty": 7
@@ -1206,7 +1206,7 @@
         "Southern Cross",
         "Aurora Borealis"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Visible in the Northern Hemisphere, it's caused by solar particles interacting with Earth's atmosphere.",
       "correct_multi": null,
       "difficulty": 7
@@ -1223,7 +1223,7 @@
         "Six",
         "Four"
       ],
-      "correct_answer": 0,
+      "correct_answer": 4,
       "explanation": "Due to the molecular structure of water, ice crystals always grow in a hexagonal pattern.",
       "correct_multi": null,
       "difficulty": 7
@@ -1240,7 +1240,7 @@
         "10 degrees",
         "100 degrees"
       ],
-      "correct_answer": 1,
+      "correct_answer": 0,
       "explanation": "32°F is the freezing point of water at standard atmospheric pressure.",
       "correct_multi": null,
       "difficulty": 7
@@ -1257,7 +1257,7 @@
         "-45.0 °C",
         "-120.0 °C"
       ],
-      "correct_answer": 2,
+      "correct_answer": 0,
       "explanation": "Recorded in Antarctica in 1983, it remains the lowest natural ground temperature on Earth.",
       "correct_multi": null,
       "difficulty": 7
@@ -1291,7 +1291,7 @@
         "1 mph",
         "3 mph"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Snowflakes are very light and fall gently at about 3 miles per hour.",
       "correct_multi": null,
       "difficulty": 7
@@ -1308,7 +1308,7 @@
         "Saturn",
         "Mars"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Venus has a thick atmosphere that traps heat via a runaway greenhouse effect.",
       "correct_multi": null,
       "difficulty": 7
@@ -1325,7 +1325,7 @@
         "Milky Way",
         "Sombrero"
       ],
-      "correct_answer": 5,
+      "correct_answer": 4,
       "explanation": "We are located in one of the spiral arms of the Milky Way.",
       "correct_multi": null,
       "difficulty": 7
@@ -1342,7 +1342,7 @@
         "Spike",
         "Furby"
       ],
-      "correct_answer": 4,
+      "correct_answer": 3,
       "explanation": "Gizmo is the sweet-natured Mogwai who must never be fed after midnight.",
       "correct_multi": null,
       "difficulty": 7
@@ -1359,7 +1359,7 @@
         "Cat",
         "Dog"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "A squirrel hidden in the tree leads to a chaotic chase through the house.",
       "correct_multi": null,
       "difficulty": 7
@@ -1393,7 +1393,7 @@
         "Франклин Пирс",
         "Бенджамин Гаррисон"
       ],
-      "correct_answer": 3,
+      "correct_answer": 5,
       "explanation": "Традицию ставить елку в помещениях Белого дома ввел Бенджамин Гаррисон.",
       "correct_multi": null,
       "difficulty": 8
@@ -1410,7 +1410,7 @@
         "Картон и бумага",
         "Крашеные гусиные перья"
       ],
-      "correct_answer": 4,
+      "correct_answer": 5,
       "explanation": "Перья красили в зеленый цвет, чтобы предотвратить массовую вырубку лесов.",
       "correct_multi": null,
       "difficulty": 8
@@ -1427,7 +1427,7 @@
         "Сёрфинг",
         "Фристайл"
       ],
-      "correct_answer": 4,
+      "correct_answer": 2,
       "explanation": "Сноубординг вошел в олимпийскую программу в 1998 году в Нагано.",
       "correct_multi": null,
       "difficulty": 8
@@ -1444,7 +1444,7 @@
         "1924",
         "1907"
       ],
-      "correct_answer": 4,
+      "correct_answer": 5,
       "explanation": "Шар весил 700 фунтов и был сделан из железа и дерева, в отличие от современной версии.",
       "correct_multi": null,
       "difficulty": 8
@@ -1478,7 +1478,7 @@
         "Кирибати (острова Лайн)",
         "Фиджи"
       ],
-      "correct_answer": 2,
+      "correct_answer": 4,
       "explanation": "Остров Рождества (Кирибати) находится в самом восточном часовом поясе (UTC+14).",
       "correct_multi": null,
       "difficulty": 8
@@ -1495,7 +1495,7 @@
         "У них нет хлорофилла",
         "Это генетическая мутация"
       ],
-      "correct_answer": 0,
+      "correct_answer": 3,
       "explanation": "Плотная кожа и воск защищают хвою от высыхания и мороза.",
       "correct_multi": null,
       "difficulty": 8
@@ -1512,7 +1512,7 @@
         "Дания",
         "Швеция"
       ],
-      "correct_answer": 2,
+      "correct_answer": 4,
       "explanation": "В Дании гора черепков у двери считается признаком того, что у хозяев много верных друзей.",
       "correct_multi": null,
       "difficulty": 8
@@ -1529,7 +1529,7 @@
         "Скромный беженец",
         "Старый лис"
       ],
-      "correct_answer": 3,
+      "correct_answer": 2,
       "explanation": "Агата Кристи сама иронично называла своего героя 'detestable, bombastic, tiresome, egocentric little creep'.",
       "correct_multi": null,
       "difficulty": 8
@@ -1546,7 +1546,7 @@
         "Египет",
         "Ливан"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "В Турции гранат — символ плодородия и изобилия.",
       "correct_multi": null,
       "difficulty": 8
@@ -1563,7 +1563,7 @@
         "Миличино",
         "Тулумба"
       ],
-      "correct_answer": 2,
+      "correct_answer": 0,
       "explanation": "В баницу кладут веточки кизила или бумажки с предсказаниями.",
       "correct_multi": null,
       "difficulty": 8
@@ -1580,7 +1580,7 @@
         "Они 'разгребают' удачу назад и могут 'улететь' с вашим счастьем",
         "Их мясо считается 'грязным'"
       ],
-      "correct_answer": 1,
+      "correct_answer": 4,
       "explanation": "Суеверие гласит, что птица гребет землю назад, что ведет к регрессу в делах.",
       "correct_multi": null,
       "difficulty": 8
@@ -1597,7 +1597,7 @@
         "Кальмар",
         "Устрица"
       ],
-      "correct_answer": 3,
+      "correct_answer": 0,
       "explanation": "Считается, что это может привести к застою или движению назад в карьере и жизни.",
       "correct_multi": null,
       "difficulty": 8
@@ -1614,7 +1614,7 @@
         "Фото семьи",
         "Рыбью чешую"
       ],
-      "correct_answer": 2,
+      "correct_answer": 0,
       "explanation": "Сено напоминает о яслях, где родился Иисус, и символизирует скромность и благодать.",
       "correct_multi": null,
       "difficulty": 8
@@ -1632,7 +1632,7 @@
         "3"
       ],
       "correct_answer": 1,
-      "explanation": "12 блюд символизируют 12 апостолов и 12 месяцев года.",
+      "explanation": "На польском ужине в Сочельник (Вигилии) традиционно подают двенадцать постных блюд — по числу апостолов. Среди них борщ с ушками, карп, вареники, кутья; попробовать полагается каждое блюдо.",
       "correct_multi": null,
       "difficulty": 8
     },
@@ -1648,7 +1648,7 @@
         "Гусь или курица",
         "Рыба"
       ],
-      "correct_answer": 0,
+      "correct_answer": 4,
       "explanation": "Как и во многих странах, австрийцы считают, что птица может унести счастье на крыльях.",
       "correct_multi": null,
       "difficulty": 8
@@ -1665,7 +1665,7 @@
         "Соль",
         "Кусок угля"
       ],
-      "correct_answer": 1,
+      "correct_answer": 5,
       "explanation": "Традиция First Footing предписывает приносить уголь, виски и еду для благополучия хозяев.",
       "correct_multi": null,
       "difficulty": 8
@@ -1682,7 +1682,7 @@
         "Теремок",
         "Кошкин дом"
       ],
-      "correct_answer": 4,
+      "correct_answer": 3,
       "explanation": "Пьеса была написана в 1943 году и стала любимой новогодней историей.",
       "correct_multi": null,
       "difficulty": 8
@@ -1699,7 +1699,7 @@
         "Выучить язык",
         "Начать ходить в спортзал (худеть)"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Сайты фитнес-клубов переживают пик посещаемости именно в первых числах января.",
       "correct_multi": null,
       "difficulty": 8
@@ -1733,7 +1733,7 @@
         "Германия",
         "Швеция"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Обычно елки для Рокфеллер-центра американские, но Норвегия ежегодно дарит елку Лондону (на Трафальгарскую площадь) в знак благодарности за помощь в войне.",
       "correct_multi": null,
       "difficulty": 8
@@ -1750,7 +1750,7 @@
         "Это было условие получения наследства",
         "Их рейс на Фиджи отменили из-за тумана"
       ],
-      "correct_answer": 0,
+      "correct_answer": 5,
       "explanation": "Брэд и Кейт всегда сбегали на праздники, но из-за погоды им пришлось столкнуться с родственниками.",
       "correct_multi": null,
       "difficulty": 8
@@ -1767,7 +1767,7 @@
         "10",
         "24"
       ],
-      "correct_answer": 4,
+      "correct_answer": 0,
       "explanation": "Из-за высокой орбитальной скорости станция пересекает линию перемены дат каждые 90 минут.",
       "correct_multi": null,
       "difficulty": 8
@@ -1801,7 +1801,7 @@
         "Из Исландии",
         "Из России"
       ],
-      "correct_answer": 5,
+      "correct_answer": 3,
       "explanation": "Все рождественские деревья импортируются из Дании за полгода до праздника.",
       "correct_multi": null,
       "difficulty": 8
@@ -1818,7 +1818,7 @@
         "Франция",
         "Нидерланды"
       ],
-      "correct_answer": 5,
+      "correct_answer": 3,
       "explanation": "Их изобрел британский кондитер Том Смит в конце 1840-х годов как развитие идеи конфет-бонбоньерок.",
       "correct_multi": null,
       "difficulty": 8
@@ -1835,7 +1835,7 @@
         "Из тонкой проволоки",
         "Из цветной бумаги"
       ],
-      "correct_answer": 5,
+      "correct_answer": 1,
       "explanation": "Их изготавливали из гусиных перьев, окрашенных в зеленый цвет, чтобы предотвратить вырубку лесов.",
       "correct_multi": null,
       "difficulty": 8
@@ -1852,7 +1852,7 @@
         "Более 67 метров (221 фут)",
         "Около 30 метров"
       ],
-      "correct_answer": 3,
+      "correct_answer": 4,
       "explanation": "Рекорд составил более 221 фута, что почти сопоставимо с высотой Статуи Свободы.",
       "correct_multi": null,
       "difficulty": 8
@@ -1869,7 +1869,7 @@
         "Синие",
         "Черные"
       ],
-      "correct_answer": 3,
+      "correct_answer": 1,
       "explanation": "Классическая рождественская омела отличается именно белыми ягодами.",
       "correct_multi": null,
       "difficulty": 8
@@ -1903,7 +1903,7 @@
         "1995",
         "1992"
       ],
-      "correct_answer": 4,
+      "correct_answer": 5,
       "explanation": "Нил Папуорт отправил первое текстовое сообщение 3 декабря 1992 года.",
       "correct_multi": null,
       "difficulty": 8
@@ -1920,7 +1920,7 @@
         "Пихта",
         "Падуб"
       ],
-      "correct_answer": 2,
+      "correct_answer": 3,
       "explanation": "Пуансеттия — популярное праздничное растение родом из Мексики.",
       "correct_multi": null,
       "difficulty": 8

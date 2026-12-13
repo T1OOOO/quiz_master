@@ -57,6 +57,26 @@ class QuizipediaFeature {
   );
 }
 
+/// Bounds of points in the unit square; an empty list gives an inverted rect.
+Rect _unitBounds(Iterable<QuizipediaPoint> points) {
+  var left = 1.0, top = 1.0, right = 0.0, bottom = 0.0;
+  for (final p in points) {
+    if (p.x < left) left = p.x;
+    if (p.x > right) right = p.x;
+    if (p.y < top) top = p.y;
+    if (p.y > bottom) bottom = p.y;
+  }
+  return Rect.fromLTRB(left, top, right, bottom);
+}
+
+/// Bounds of non-empty coordinate lists.
+Rect _exactBounds(Iterable<double> xs, Iterable<double> ys) => Rect.fromLTRB(
+  xs.reduce(math.min),
+  ys.reduce(math.min),
+  xs.reduce(math.max),
+  ys.reduce(math.max),
+);
+
 bool _inRing(QuizipediaPoint point, List<QuizipediaPoint> ring) {
   var inside = false;
   for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -165,9 +185,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
       }
     });
     if (widget.focusTarget != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _focus(widget.focusTarget);
-      });
+      _focusAfterFrame();
     }
   }
 
@@ -190,11 +208,13 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     if (widget.focusTarget != null &&
         (widget.focusTarget != oldWidget.focusTarget ||
             widget.focusRequest != oldWidget.focusRequest)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _focus(widget.focusTarget);
-      });
+      _focusAfterFrame();
     }
   }
+
+  void _focusAfterFrame() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) _focus(widget.focusTarget);
+  });
 
   @override
   void dispose() {
@@ -252,10 +272,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     return _metrics;
   }
 
-  Size get _scene => Size(
-    math.min(_view.width, _view.height * 2),
-    math.min(_view.width, _view.height * 2) / 2,
-  );
+  Size get _scene => _sceneFor(_view);
   QuizipediaFeature? get _selected => widget.features
       .where((feature) => feature.id == widget.selected)
       .firstOrNull;
@@ -282,16 +299,23 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
       (next.width - nextScene.width) / 2 + world.dx * nextScene.width,
       (next.height - nextScene.height) / 2 + world.dy * nextScene.height,
     );
-    final scale = widget.controller.value.getMaxScaleOnAxis();
-    return Matrix4.identity()
-      ..translateByDouble(
-        next.width / 2 - nextFocal.dx * scale,
-        next.height / 2 - nextFocal.dy * scale,
-        0,
-        1,
-      )
-      ..scaleByDouble(scale, scale, scale, 1);
+    return _cameraAt(
+      Offset(next.width / 2, next.height / 2),
+      nextFocal,
+      widget.controller.value.getMaxScaleOnAxis(),
+    );
   }
+
+  /// A camera at [scale] that shows scene point [scene] at viewport [view].
+  static Matrix4 _cameraAt(Offset view, Offset scene, double scale) =>
+      Matrix4.identity()
+        ..translateByDouble(
+          view.dx - scene.dx * scale,
+          view.dy - scene.dy * scale,
+          0,
+          1,
+        )
+        ..scaleByDouble(scale, scale, scale, 1);
 
   void _syncCameraViewport() {
     final revision = ++_viewportRevision;
@@ -319,17 +343,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
       return;
     }
     final center = focalPoint ?? Offset(_view.width / 2, _view.height / 2);
-    final scene = widget.controller.toScene(center);
-    _moveCamera(
-      Matrix4.identity()
-        ..translateByDouble(
-          center.dx - scene.dx * next,
-          center.dy - scene.dy * next,
-          0,
-          1,
-        )
-        ..scaleByDouble(next, next, next, 1),
-    );
+    _moveCamera(_cameraAt(center, widget.controller.toScene(center), next));
   }
 
   void _focus([String? id]) {
@@ -351,13 +365,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     Rect? bounds;
     for (final polygon in feature.polygons) {
       final ring = polygon.first;
-      final xs = ring.map((p) => p.x), ys = ring.map((p) => p.y);
-      final rect = Rect.fromLTRB(
-        xs.reduce(math.min),
-        ys.reduce(math.min),
-        xs.reduce(math.max),
-        ys.reduce(math.max),
-      );
+      final rect = _exactBounds(ring.map((p) => p.x), ring.map((p) => p.y));
       if (bounds == null ||
           rect.width * rect.height > bounds.width * bounds.height) {
         bounds = rect;
@@ -456,19 +464,9 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     return best;
   }
 
-  static Rect _featureRect(QuizipediaFeature feature) {
-    var left = 1.0, top = 1.0, right = 0.0, bottom = 0.0;
-    for (final polygon in feature.polygons) {
-      if (polygon.isEmpty) continue;
-      for (final p in polygon.first) {
-        if (p.x < left) left = p.x;
-        if (p.x > right) right = p.x;
-        if (p.y < top) top = p.y;
-        if (p.y > bottom) bottom = p.y;
-      }
-    }
-    return Rect.fromLTRB(left, top, right, bottom);
-  }
+  static Rect _featureRect(QuizipediaFeature feature) => _unitBounds(
+    feature.polygons.where((p) => p.isNotEmpty).expand((p) => p.first),
+  );
 
   void _focusBounds(Rect bounds) {
     final worldWidth = _scene.width;
@@ -485,14 +483,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
       bounds.center.dy * worldHeight + (_view.height - worldHeight) / 2,
     );
     _moveCamera(
-      Matrix4.identity()
-        ..translateByDouble(
-          _view.width / 2 - center.dx * scale,
-          _view.height / 2 - center.dy * scale,
-          0,
-          1,
-        )
-        ..scaleByDouble(scale, scale, scale, 1),
+      _cameraAt(Offset(_view.width / 2, _view.height / 2), center, scale),
     );
   }
 
@@ -506,12 +497,8 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     final anchor = Offset(water.anchor.x, water.anchor.y);
     final bounds = parts
         .map(
-          (points) => Rect.fromLTRB(
-            points.map((p) => p.x).reduce(math.min),
-            points.map((p) => p.y).reduce(math.min),
-            points.map((p) => p.x).reduce(math.max),
-            points.map((p) => p.y).reduce(math.max),
-          ),
+          (points) =>
+              _exactBounds(points.map((p) => p.x), points.map((p) => p.y)),
         )
         .toList();
     final matching = bounds.where((b) => b.contains(anchor)).toList()
@@ -527,6 +514,71 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
     }
     _focusBounds(target);
   }
+
+  /// Viewport position of a normalised world point under [transform].
+  Offset _toView(Matrix4 transform, Size scene, Offset world) =>
+      MatrixUtils.transformPoint(
+        transform,
+        Offset(
+          world.dx * scene.width + (_view.width - scene.width) / 2,
+          world.dy * scene.height + (_view.height - scene.height) / 2,
+        ),
+      );
+
+  /// A bordered flag with an optional one-line caption below it.
+  Widget _flagMarker(
+    BuildContext context, {
+    required String id,
+    required String nameEn,
+    required String nameRu,
+    required bool selected,
+    required Size size,
+    required String? caption,
+    required TextStyle captionStyle,
+  }) => Semantics(
+    image: true,
+    label: _t(context, 'Flag of $nameEn', 'Флаг: $nameRu'),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: .88),
+            borderRadius: BorderRadius.circular(2),
+            border: Border.all(
+              color: selected
+                  ? Theme.of(context).colorScheme.primary
+                  : Colors.black26,
+              width: selected ? 1.2 : .5,
+            ),
+          ),
+          child: SizedBox(
+            width: size.width,
+            height: size.height,
+            child: Image.asset(
+              'assets/quizipedia/flag-${id.toLowerCase()}.png',
+              key: Key('map-country-flag-${id.toLowerCase()}'),
+              fit: BoxFit.contain,
+              cacheWidth: 96,
+              errorBuilder: (_, _, _) =>
+                  const Icon(Icons.flag_outlined, size: 12),
+            ),
+          ),
+        ),
+        if (caption != null)
+          Text(
+            caption,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: captionStyle,
+          ),
+      ],
+    ),
+  );
+
+  bool _offView(Offset at) =>
+      at.dx < 0 || at.dx > _view.width || at.dy < 0 || at.dy > _view.height;
 
   Widget _factLabels(Size scene) => IgnorePointer(
     child: ValueListenableBuilder<Matrix4>(
@@ -549,13 +601,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               );
         for (final id in capitalIds.reversed) {
           final point = widget.capitalPoints[id]!;
-          final at = MatrixUtils.transformPoint(
-            transform,
-            Offset(
-              point.dx * scene.width + (_view.width - scene.width) / 2,
-              point.dy * scene.height + (_view.height - scene.height) / 2,
-            ),
-          );
+          final at = _toView(transform, scene, point);
           final marker = Rect.fromCenter(center: at, width: 18, height: 18);
           final visible =
               id == widget.selected ||
@@ -613,18 +659,8 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           final center = metric.anchor;
           if (center == null) continue;
           final landBounds = metric.landBounds;
-          final at = MatrixUtils.transformPoint(
-            transform,
-            Offset(
-              center.dx * scene.width + (_view.width - scene.width) / 2,
-              center.dy * scene.height + (_view.height - scene.height) / 2,
-            ),
-          );
-          if (widget.alwaysShowCountryNames &&
-              at.dx >= 0 &&
-              at.dx <= _view.width &&
-              at.dy >= 0 &&
-              at.dy <= _view.height) {
+          final at = _toView(transform, scene, center);
+          if (widget.alwaysShowCountryNames && !_offView(at)) {
             const nameWidth = 112.0;
             countryNames.add(
               Positioned(
@@ -646,9 +682,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                           .withValues(alpha: .88),
                     ),
                     child: Text(
-                      Localizations.localeOf(context).languageCode == 'ru'
-                          ? feature.nameRu
-                          : feature.nameEn,
+                      _t(context, feature.nameEn, feature.nameRu),
                       key: Key('map-country-name-${feature.id.toLowerCase()}'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
@@ -707,10 +741,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           // extend over a coastline, but never repaints a country polygon.
           if (labelWidth > _view.width - 2 * edgePad ||
               labelHeight > _view.height - 2 * edgePad ||
-              at.dx < 0 ||
-              at.dx > _view.width ||
-              at.dy < 0 ||
-              at.dy > _view.height) {
+              _offView(at)) {
             continue;
           }
           final rect = Rect.fromCenter(
@@ -741,52 +772,15 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               rect: rect,
               child: Center(
                 child: hasFlag
-                    ? Semantics(
-                        image: true,
-                        label: _t(
-                          context,
-                          'Flag of ${feature.nameEn}',
-                          'Флаг: ${feature.nameRu}',
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: .88),
-                                borderRadius: BorderRadius.circular(2),
-                                border: Border.all(
-                                  color: isSelected
-                                      ? Theme.of(context).colorScheme.primary
-                                      : Colors.black26,
-                                  width: isSelected ? 1.2 : .5,
-                                ),
-                              ),
-                              child: SizedBox(
-                                width: flagW,
-                                height: flagH,
-                                child: Image.asset(
-                                  'assets/quizipedia/flag-${feature.id.toLowerCase()}.png',
-                                  key: Key(
-                                    'map-country-flag-${feature.id.toLowerCase()}',
-                                  ),
-                                  fit: BoxFit.contain,
-                                  cacheWidth: 96,
-                                  errorBuilder: (_, _, _) =>
-                                      const Icon(Icons.flag_outlined, size: 12),
-                                ),
-                              ),
-                            ),
-                            if (showFlagCaption)
-                              Text(
-                                text,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: labelStyle.copyWith(fontSize: 9),
-                              ),
-                          ],
-                        ),
+                    ? _flagMarker(
+                        context,
+                        id: feature.id,
+                        nameEn: feature.nameEn,
+                        nameRu: feature.nameRu,
+                        selected: isSelected,
+                        size: Size(flagW, flagH),
+                        caption: showFlagCaption ? text : null,
+                        captionStyle: labelStyle.copyWith(fontSize: 9),
                       )
                     : Text(
                         text,
@@ -813,13 +807,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                 );
           for (final id in pointIds) {
             final center = widget.flagPoints[id]!;
-            final at = MatrixUtils.transformPoint(
-              transform,
-              Offset(
-                center.dx * scene.width + (_view.width - scene.width) / 2,
-                center.dy * scene.height + (_view.height - scene.height) / 2,
-              ),
-            );
+            final at = _toView(transform, scene, center);
             final isSelected = id == widget.selected;
             final showFlagCaption = isSelected || scale >= 2.2;
             final flagW = showFlagCaption
@@ -834,10 +822,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
             final collidePad = showFlagCaption ? 3.0 : 1.0;
             if (labelWidth > _view.width - 2 * edgePad ||
                 labelHeight > _view.height - 2 * edgePad ||
-                at.dx < 0 ||
-                at.dx > _view.width ||
-                at.dy < 0 ||
-                at.dy > _view.height) {
+                _offView(at)) {
               continue;
             }
             final rect = Rect.fromCenter(
@@ -868,9 +853,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
             final nameRu = names?.ru ?? widget.overlayLabels[id] ?? id;
             final text =
                 widget.overlayLabels[id] ??
-                (Localizations.localeOf(context).languageCode == 'ru'
-                    ? nameRu
-                    : nameEn);
+                _t(context, nameEn, nameRu);
             final labelStyle = DefaultTextStyle.of(context).style.copyWith(
               fontSize: 9,
               fontWeight: FontWeight.w700,
@@ -882,46 +865,15 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               Positioned.fromRect(
                 rect: rect,
                 child: Center(
-                  child: Semantics(
-                    image: true,
-                    label: _t(context, 'Flag of $nameEn', 'Флаг: $nameRu'),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: .88),
-                            borderRadius: BorderRadius.circular(2),
-                            border: Border.all(
-                              color: isSelected
-                                  ? Theme.of(context).colorScheme.primary
-                                  : Colors.black26,
-                              width: isSelected ? 1.2 : .5,
-                            ),
-                          ),
-                          child: SizedBox(
-                            width: flagW,
-                            height: flagH,
-                            child: Image.asset(
-                              'assets/quizipedia/flag-${id.toLowerCase()}.png',
-                              key: Key('map-country-flag-${id.toLowerCase()}'),
-                              fit: BoxFit.contain,
-                              cacheWidth: 96,
-                              errorBuilder: (_, _, _) =>
-                                  const Icon(Icons.flag_outlined, size: 12),
-                            ),
-                          ),
-                        ),
-                        if (showFlagCaption)
-                          Text(
-                            text,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: labelStyle,
-                          ),
-                      ],
-                    ),
+                  child: _flagMarker(
+                    context,
+                    id: id,
+                    nameEn: nameEn,
+                    nameRu: nameRu,
+                    selected: isSelected,
+                    size: Size(flagW, flagH),
+                    caption: showFlagCaption ? text : null,
+                    captionStyle: labelStyle,
                   ),
                 ),
               ),
@@ -938,15 +890,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
         if (widget.showFlags &&
             selectedCapital != null &&
             selectedCapitalLabel != null) {
-          final at = MatrixUtils.transformPoint(
-            transform,
-            Offset(
-              selectedCapital.dx * scene.width +
-                  (_view.width - scene.width) / 2,
-              selectedCapital.dy * scene.height +
-                  (_view.height - scene.height) / 2,
-            ),
-          );
+          final at = _toView(transform, scene, selectedCapital);
           final textPainter = TextPainter(
             text: TextSpan(
               text: selectedCapitalLabel,
@@ -1004,10 +948,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               break;
             }
           }
-          if (at.dx < 0 ||
-              at.dx > _view.width ||
-              at.dy < 0 ||
-              at.dy > _view.height) {
+          if (_offView(at)) {
             return Stack(children: [...labels, ...countryNames]);
           }
           labels.add(
@@ -1066,9 +1007,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           ? (widget.selectionEnabled
                 ? _t(context, 'Tap a country', 'Нажмите на страну')
                 : _t(context, 'Choose an answer below', 'Выберите ответ ниже'))
-          : (Localizations.localeOf(context).languageCode == 'ru'
-                ? selected.nameRu
-                : selected.nameEn);
+          : _t(context, selected.nameEn, selected.nameRu);
       // The map can be compact even on a tall phone page.  Its own bounds,
       // not the outer MediaQuery, decide whether a four-button vertical rail
       // would be clipped.
@@ -1098,6 +1037,13 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           ),
         ),
       );
+      Widget control(String tooltip, IconData icon, VoidCallback? onPressed) =>
+          IconButton(
+            tooltip: tooltip,
+            icon: Icon(icon),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            onPressed: onPressed,
+          );
       Widget zoomControls() => Material(
         color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(12),
@@ -1105,26 +1051,23 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           direction: compactControls ? Axis.horizontal : Axis.vertical,
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconButton(
-              tooltip: _t(context, 'Zoom in', 'Увеличить'),
-              icon: const Icon(Icons.add),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: () => _zoom(1.5),
+            control(
+              _t(context, 'Zoom in', 'Увеличить'),
+              Icons.add,
+              () => _zoom(1.5),
             ),
-            IconButton(
-              tooltip: _t(context, 'Zoom out', 'Уменьшить'),
-              icon: const Icon(Icons.remove),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: () => _zoom(1 / 1.5),
+            control(
+              _t(context, 'Zoom out', 'Уменьшить'),
+              Icons.remove,
+              () => _zoom(1 / 1.5),
             ),
-            IconButton(
-              tooltip: _t(context, 'Reset view', 'Весь мир'),
-              icon: const Icon(Icons.public),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: () => _moveCamera(Matrix4.identity()),
+            control(
+              _t(context, 'Reset view', 'Весь мир'),
+              Icons.public,
+              () => _moveCamera(Matrix4.identity()),
             ),
-            IconButton(
-              tooltip: _t(
+            control(
+              _t(
                 context,
                 widget.selectedWater == null
                     ? 'Show selected country'
@@ -1133,9 +1076,8 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                     ? 'Показать выбранную страну'
                     : 'Показать выбранный водоём',
               ),
-              icon: const Icon(Icons.center_focus_strong),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: widget.selectedWater != null
+              Icons.center_focus_strong,
+              widget.selectedWater != null
                   ? _focusWater
                   : !canFocusSelected
                   ? null
@@ -1364,11 +1306,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                                     vertical: 4,
                                   ),
                                   child: Text(
-                                    Localizations.localeOf(context)
-                                                .languageCode ==
-                                            'ru'
-                                        ? feature.nameRu
-                                        : feature.nameEn,
+                                    _t(context, feature.nameEn, feature.nameRu),
                                     style: TextStyle(
                                       color: colors.onInverseSurface,
                                       fontSize: 12,
@@ -1447,23 +1385,12 @@ class _FeatureMetrics {
   /// Label anchor on land, or null when no safe inland point exists.
   final Offset? anchor;
 
-  static Rect _bounds(List<QuizipediaPoint> ring) {
-    var left = 1.0, top = 1.0, right = 0.0, bottom = 0.0;
-    for (final p in ring) {
-      if (p.x < left) left = p.x;
-      if (p.x > right) right = p.x;
-      if (p.y < top) top = p.y;
-      if (p.y > bottom) bottom = p.y;
-    }
-    return Rect.fromLTRB(left, top, right, bottom);
-  }
-
   factory _FeatureMetrics.of(QuizipediaFeature feature) {
     Rect? land;
     var area = 0.0;
     for (final polygon in feature.polygons) {
       if (polygon.isEmpty || polygon.first.isEmpty) continue;
-      final rect = _bounds(polygon.first);
+      final rect = _unitBounds(polygon.first);
       final size = rect.width * rect.height;
       if (land == null || size > area) {
         land = rect;

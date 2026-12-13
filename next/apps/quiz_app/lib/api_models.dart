@@ -83,8 +83,7 @@ class Revision {
     _closed(json, {'number', 'sha256'});
     if (json['number'] is! int ||
         (json['number'] as int) < 1 ||
-        json['sha256'] is! String ||
-        !RegExp(r'^[0-9a-f]{64}$').hasMatch(json['sha256'] as String)) {
+        !_validSha256(json['sha256'])) {
       throw const FormatException('revision');
     }
     return Revision(json['number'] as int, json['sha256'] as String);
@@ -97,10 +96,8 @@ class PublicOption {
   final String text;
   factory PublicOption.fromJson(Map<String, dynamic> json) {
     _closed(json, {'option_id', 'text', 'media'});
-    if (json['option_id'] is! String ||
-        !_validId(json['option_id'] as String) ||
-        json['text'] is! String ||
-        (json['text'] as String).isEmpty) {
+    if (!_isId(json['option_id']) ||
+        !_nonEmpty(json['text'])) {
       throw const FormatException('option');
     }
     if (json['media'] != null) Media.fromJson(_map(json['media']));
@@ -115,8 +112,7 @@ class Source {
   const Source();
   factory Source.fromJson(Map<String, dynamic> json) {
     _closed(json, {'uri', 'title'});
-    if (json['uri'] is! String ||
-        (json['uri'] as String).isEmpty ||
+    if (!_nonEmpty(json['uri']) ||
         (json['title'] != null && json['title'] is! String)) {
       throw const FormatException('source');
     }
@@ -131,8 +127,7 @@ class Media {
   final String? alt;
   factory Media.fromJson(Map<String, dynamic> json) {
     _closed(json, {'uri', 'kind', 'alt'});
-    if (json['uri'] is! String ||
-        (json['uri'] as String).isEmpty ||
+    if (!_nonEmpty(json['uri']) ||
         (json['kind'] != null && json['kind'] is! String) ||
         (json['alt'] != null && json['alt'] is! String)) {
       throw const FormatException('media');
@@ -197,12 +192,9 @@ class PublicQuestion {
         : null;
     final difficultyLevel = json['difficulty_level'];
     final contextTagIds = json['context_tag_ids'];
-    if (json['quiz_id'] is! String ||
-        !_validId(json['quiz_id'] as String) ||
-        json['question_id'] is! String ||
-        !_validId(json['question_id'] as String) ||
-        json['stem'] is! String ||
-        (json['stem'] as String).isEmpty ||
+    if (!_isId(json['quiz_id']) ||
+        !_isId(json['question_id']) ||
+        !_nonEmpty(json['stem']) ||
         (difficultyWire != 'unknown' && difficulty == null) ||
         (json.containsKey('difficulty_level') &&
             (difficultyLevel is! int ||
@@ -277,34 +269,29 @@ class Reveal {
       'correct_answer',
       'explanation',
     });
-    if (json['quiz_id'] is! String ||
-        !_validId(json['quiz_id'] as String) ||
-        json['question_id'] is! String ||
-        !_validId(json['question_id'] as String) ||
-        json['explanation'] is! String ||
-        (json['explanation'] as String).isEmpty) {
+    if (!_isId(json['quiz_id']) ||
+        !_isId(json['question_id']) ||
+        !_nonEmpty(json['explanation'])) {
       throw const FormatException('reveal');
     }
-    Revision.fromJson(_map(json['question_revision']));
+    final revision = Revision.fromJson(_map(json['question_revision']));
     final answer = _map(json['correct_answer']);
     _closed(answer, {'option_id', 'option_ids', 'text'});
     final keys = answer.keys.toSet();
     final single =
         keys.length == 2 &&
         keys.containsAll({'option_id', 'text'}) &&
-        answer['option_id'] is String &&
-        _validId(answer['option_id'] as String);
+        _isId(answer['option_id']);
     final optionIds = answer['option_ids'];
     final multiple =
         keys.length == 2 &&
         keys.containsAll({'option_ids', 'text'}) &&
         optionIds is List &&
         optionIds.isNotEmpty &&
-        optionIds.every((id) => id is String && _validId(id)) &&
+        optionIds.every(_isId) &&
         optionIds.toSet().length == optionIds.length;
     final text = keys.length == 1 && keys.contains('text');
-    if (answer['text'] is! String ||
-        (answer['text'] as String).isEmpty ||
+    if (!_nonEmpty(answer['text']) ||
         (!single && !multiple && !text)) {
       throw const FormatException('reveal');
     }
@@ -318,7 +305,7 @@ class Reveal {
       explanation: json['explanation'] as String,
       quizId: json['quiz_id'] as String,
       questionId: json['question_id'] as String,
-      revision: Revision.fromJson(_map(json['question_revision'])),
+      revision: revision,
     );
   }
 }
@@ -394,6 +381,16 @@ Map<String, dynamic> _map(Object? value) {
 bool _validId(String value) =>
     RegExp(r'^[a-z][a-z0-9-]{2,63}$').hasMatch(value);
 
+bool _isId(Object? value) => value is String && _validId(value);
+
+bool _nonEmpty(Object? value) => value is String && value.isNotEmpty;
+
+bool _validSha256(Object? value) =>
+    value is String && RegExp(r'^[0-9a-f]{64}$').hasMatch(value);
+
+bool _validParticipantId(Object? value) =>
+    value is String && RegExp(r'^p-[0-9a-f]{32}$').hasMatch(value);
+
 bool _validTagId(String value) =>
     RegExp(r'^[a-z][a-z0-9-]{1,31}:[a-z][a-z0-9-]{1,63}$').hasMatch(value);
 
@@ -457,14 +454,11 @@ class GuestSession {
     } on FormatException {
       expiresAt = null;
     }
-    if (json['participant_id'] is! String ||
-        !RegExp(r'^p-[0-9a-f]{32}$')
-            .hasMatch(json['participant_id'] as String) ||
+    if (!_validParticipantId(json['participant_id']) ||
         json['kind'] != 'guest' ||
         json['display_name'] is! String ||
         (json['display_name'] as String).trim().isEmpty ||
-        json['token'] is! String ||
-        (json['token'] as String).isEmpty ||
+        !_nonEmpty(json['token']) ||
         expiresAt == null) {
       throw const FormatException('guest session');
     }
@@ -484,10 +478,8 @@ class PublicQuiz {
 
   factory PublicQuiz.fromJson(Map<String, dynamic> json) {
     _closed(json, {'quiz_id', 'revision', 'locale', 'questions'});
-    if (json['quiz_id'] is! String ||
-        !_validId(json['quiz_id'] as String) ||
-        json['locale'] is! String ||
-        (json['locale'] as String).isEmpty ||
+    if (!_isId(json['quiz_id']) ||
+        !_nonEmpty(json['locale']) ||
         json['questions'] is! List) {
       throw const FormatException('public quiz');
     }
@@ -523,10 +515,8 @@ class Catalog {
       'quiz',
       'difficulty_counts',
     });
-    if (json['bundle_version'] is! String ||
-        (json['bundle_version'] as String).isEmpty ||
-        json['bundle_sha256'] is! String ||
-        !RegExp(r'^[0-9a-f]{64}$').hasMatch(json['bundle_sha256'] as String)) {
+    if (!_nonEmpty(json['bundle_version']) ||
+        !_validSha256(json['bundle_sha256'])) {
       throw const FormatException('catalog');
     }
     final quiz = PublicQuiz.fromJson(_map(json['quiz']));
@@ -582,8 +572,7 @@ class AttemptSnapshot {
       'option_order',
       'position_to_option_id',
     });
-    if (json['question_id'] is! String ||
-        !_validId(json['question_id'] as String) ||
+    if (!_isId(json['question_id']) ||
         json['option_order'] is! List) {
       throw const FormatException('snapshot');
     }
@@ -602,7 +591,7 @@ class AttemptSnapshot {
         !Iterable.generate(order.length)
             .every((index) => positions['$index'] == order[index]) ||
         positions.entries.any(
-          (entry) => entry.value is! String || !_validId(entry.value as String),
+          (entry) => !_isId(entry.value),
         )) {
       throw const FormatException('snapshot');
     }
@@ -637,15 +626,10 @@ class Attempt {
       'question_snapshots',
       'status',
     });
-    if (json['attempt_id'] is! String ||
-        !_validId(json['attempt_id'] as String) ||
-        json['participant_id'] is! String ||
-        !RegExp(r'^p-[0-9a-f]{32}$')
-            .hasMatch(json['participant_id'] as String) ||
-        json['bundle_version'] is! String ||
-        (json['bundle_version'] as String).isEmpty ||
-        json['bundle_sha256'] is! String ||
-        !RegExp(r'^[0-9a-f]{64}$').hasMatch(json['bundle_sha256'] as String) ||
+    if (!_isId(json['attempt_id']) ||
+        !_validParticipantId(json['participant_id']) ||
+        !_nonEmpty(json['bundle_version']) ||
+        !_validSha256(json['bundle_sha256']) ||
         json['scoring_policy_version'] != 'scoring/v1' ||
         json['status'] != 'started' ||
         json['question_snapshots'] is! List) {
@@ -715,15 +699,10 @@ class Receipt {
       'question_revision',
       'accepted_at',
     });
-    if (json['receipt_id'] is! String ||
-        !_validId(json['receipt_id'] as String) ||
-        json['attempt_id'] is! String ||
-        !_validId(json['attempt_id'] as String) ||
-        json['participant_id'] is! String ||
-        !RegExp(r'^p-[0-9a-f]{32}$')
-            .hasMatch(json['participant_id'] as String) ||
-        json['question_id'] is! String ||
-        !_validId(json['question_id'] as String) ||
+    if (!_isId(json['receipt_id']) ||
+        !_isId(json['attempt_id']) ||
+        !_validParticipantId(json['participant_id']) ||
+        !_isId(json['question_id']) ||
         json['accepted_at'] is! String) {
       throw const FormatException('receipt');
     }
@@ -749,10 +728,8 @@ class HistoryEntry {
   final String receiptId;
   factory HistoryEntry.fromJson(Map<String, dynamic> json) {
     _closed(json, {'question_id', 'question_revision', 'receipt_id'});
-    if (json['question_id'] is! String ||
-        !_validId(json['question_id'] as String) ||
-        json['receipt_id'] is! String ||
-        !_validId(json['receipt_id'] as String)) {
+    if (!_isId(json['question_id']) ||
+        !_isId(json['receipt_id'])) {
       throw const FormatException('history entry');
     }
     return HistoryEntry(
@@ -783,11 +760,8 @@ class Finish {
       'server_score',
       'history',
     });
-    if (json['attempt_id'] is! String ||
-        !_validId(json['attempt_id'] as String) ||
-        json['participant_id'] is! String ||
-        !RegExp(r'^p-[0-9a-f]{32}$')
-            .hasMatch(json['participant_id'] as String) ||
+    if (!_isId(json['attempt_id']) ||
+        !_validParticipantId(json['participant_id']) ||
         json['status'] != 'finished' ||
         json['finished_at'] is! String ||
         json['server_score'] is! int ||

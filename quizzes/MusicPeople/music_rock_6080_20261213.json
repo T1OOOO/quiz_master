@@ -1,0 +1,330 @@
+{
+  "id": "music-rock-6080-20261213",
+  "title": "Музыка: рок 1960–1980-х",
+  "description": "Классический рок, прог, панк и метал: группы, составы и альбомы трёх десятилетий.",
+  "category": "Музыка",
+  "questions": [
+    {
+      "id": "music-rock-6080-001",
+      "text": "Какой альбом Pink Floyd вышел в 1973 году и стал одним из самых продаваемых в истории?",
+      "options": [
+        "The Dark Side of the Moon",
+        "Meddle",
+        "Wish You Were Here",
+        "Animals"
+      ],
+      "correct_answer": 0,
+      "explanation": "The Dark Side of the Moon вышел в марте 1973 года; Meddle появился раньше (1971), а Wish You Were Here и Animals — позже (1975 и 1977).",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-rock-6080-002",
+      "text": "Кто был барабанщиком Led Zeppelin?",
+      "options": [
+        "Джон Бонэм",
+        "Кит Мун",
+        "Джинджер Бейкер",
+        "Иэн Пейс"
+      ],
+      "correct_answer": 0,
+      "explanation": "За ударными в Led Zeppelin сидел Джон Бонэм; после его смерти в 1980 году группа распалась. Мун играл в The Who, Бейкер — в Cream, Пейс — в Deep Purple.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-rock-6080-003",
+      "text": "В каком году The Beatles выпустили альбом Sgt. Pepper's Lonely Hearts Club Band?",
+      "options": [
+        "1969",
+        "1965",
+        "1970",
+        "1967"
+      ],
+      "correct_answer": 3,
+      "explanation": "Sgt. Pepper's вышел в 1967 году, между Revolver (1966) и «Белым альбомом» (1968).",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-rock-6080-004",
+      "text": "Какая группа выпустила в 1970 году альбом Paranoid?",
+      "options": [
+        "Led Zeppelin",
+        "Black Sabbath",
+        "Uriah Heep",
+        "Deep Purple"
+      ],
+      "correct_answer": 1,
+      "explanation": "Paranoid — второй альбом Black Sabbath (1970) с песнями Iron Man и War Pigs, один из краеугольных камней хеви-метала.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-rock-6080-005",
+      "text": "Кто пел в Deep Purple на альбоме Machine Head с песней Smoke on the Water?",
+      "options": [
+        "Дэвид Ковердейл",
+        "Род Эванс",
+        "Гленн Хьюз",
+        "Иэн Гиллан"
+      ],
+      "correct_answer": 3,
+      "explanation": "Machine Head (1972) записан «классическим» составом Mark II с вокалистом Иэном Гилланом; Ковердейл и Хьюз пришли в группу позже, Эванс пел до Гиллана.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-006",
+      "text": "Какой альбом The Who 1969 года принято называть рок-оперой о слепоглухонемом мальчике?",
+      "options": [
+        "Quadrophenia",
+        "My Generation",
+        "Who's Next",
+        "Tommy"
+      ],
+      "correct_answer": 3,
+      "explanation": "Tommy (1969) — рок-опера Пита Таунсенда о мальчике, ставшем чемпионом по пинболу; Quadrophenia — вторая рок-опера группы, уже 1973 года.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-007",
+      "text": "Как называется единственный студийный альбом Sex Pistols?",
+      "options": [
+        "London Calling",
+        "Never Mind the Bollocks, Here's the Sex Pistols",
+        "Rocket to Russia",
+        "Damned Damned Damned"
+      ],
+      "correct_answer": 1,
+      "explanation": "Never Mind the Bollocks (1977) остался единственным студийным альбомом Sex Pistols. London Calling записали The Clash, Damned Damned Damned — The Damned, Rocket to Russia — Ramones.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-008",
+      "text": "Какая группа выпустила в 1979 году двойной альбом London Calling?",
+      "options": [
+        "Sex Pistols",
+        "The Clash",
+        "Buzzcocks",
+        "The Jam"
+      ],
+      "correct_answer": 1,
+      "explanation": "London Calling — третий альбом The Clash, вышедший в Великобритании в декабре 1979 года; в нём панк смешан с регги, ска и рокабилли.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-009",
+      "text": "В каком городе образовалась группа Ramones?",
+      "options": [
+        "Лос-Анджелес",
+        "Детройт",
+        "Нью-Йорк",
+        "Лондон"
+      ],
+      "correct_answer": 2,
+      "explanation": "Ramones собрались в 1974 году в районе Форест-Хилс нью-йоркского Куинса и стали завсегдатаями клуба CBGB.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-010",
+      "text": "Кто стал вокалистом Iron Maiden начиная с альбома The Number of the Beast?",
+      "options": [
+        "Блейз Бэйли",
+        "Роб Хэлфорд",
+        "Пол Ди'Анно",
+        "Брюс Дикинсон"
+      ],
+      "correct_answer": 3,
+      "explanation": "The Number of the Beast (1982) — первый альбом Iron Maiden с Брюсом Дикинсоном, сменившим Пола Ди'Анно. Бэйли пел в группе в 1990-х, Хэлфорд — голос Judas Priest.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-011",
+      "text": "Какой альбом AC/DC стал первым с вокалистом Брайаном Джонсоном?",
+      "options": [
+        "Let There Be Rock",
+        "Powerage",
+        "Back in Black",
+        "Highway to Hell"
+      ],
+      "correct_answer": 2,
+      "explanation": "Back in Black (1980) записан после смерти Бона Скотта и стал дебютом Брайана Джонсона; три остальных альбома записаны ещё со Скоттом.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-012",
+      "text": "Кто играл на клавишных в The Doors?",
+      "options": [
+        "Джон Денсмор",
+        "Рэй Манзарек",
+        "Рик Уэйкман",
+        "Робби Кригер"
+      ],
+      "correct_answer": 1,
+      "explanation": "Клавишником The Doors был Рэй Манзарек, который заодно исполнял басовые партии на клавишном басе. Кригер — гитарист группы, Денсмор — барабанщик, Уэйкман играл в Yes.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-013",
+      "text": "Как назывался дебютный альбом The Jimi Hendrix Experience (1967)?",
+      "options": [
+        "Electric Ladyland",
+        "Band of Gypsys",
+        "Axis: Bold as Love",
+        "Are You Experienced"
+      ],
+      "correct_answer": 3,
+      "explanation": "Are You Experienced вышел в 1967 году и стал дебютом трио; Axis: Bold as Love и Electric Ladyland — второй и третий альбомы.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-014",
+      "text": "Какой основатель The Rolling Stones умер в 1969 году, вскоре после ухода из группы?",
+      "options": [
+        "Чарли Уоттс",
+        "Билл Уаймен",
+        "Иэн Стюарт",
+        "Брайан Джонс"
+      ],
+      "correct_answer": 3,
+      "explanation": "Брайан Джонс, собравший первый состав The Rolling Stones, покинул группу в июне 1969 года и утонул в бассейне менее чем через месяц.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-015",
+      "text": "Кто стал вокалистом Genesis после ухода Питера Гэбриела в 1975 году?",
+      "options": [
+        "Тони Бэнкс",
+        "Фил Коллинз",
+        "Майк Резерфорд",
+        "Стив Хэкетт"
+      ],
+      "correct_answer": 1,
+      "explanation": "После ухода Гэбриела к микрофону встал барабанщик группы Фил Коллинз; Резерфорд, Хэкетт и Бэнкс оставались инструменталистами.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-016",
+      "text": "Какая прог-рок-группа выпустила в 1972 году альбом Close to the Edge?",
+      "options": [
+        "Genesis",
+        "Emerson, Lake & Palmer",
+        "Jethro Tull",
+        "Yes"
+      ],
+      "correct_answer": 3,
+      "explanation": "Close to the Edge — пятый альбом Yes (1972), заглавная композиция которого занимает целую сторону пластинки.",
+      "type": "choice",
+      "difficulty": 6
+    },
+    {
+      "id": "music-rock-6080-017",
+      "text": "Дебютом какой группы стал альбом In the Court of the Crimson King (1969)?",
+      "options": [
+        "The Moody Blues",
+        "Pink Floyd",
+        "King Crimson",
+        "Van der Graaf Generator"
+      ],
+      "correct_answer": 2,
+      "explanation": "In the Court of the Crimson King — дебютный альбом King Crimson 1969 года, который часто называют одной из отправных точек прогрессивного рока.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-018",
+      "text": "Кто написал большинство песен альбома Pink Floyd «The Wall» (1979)?",
+      "options": [
+        "Ричард Райт",
+        "Сид Барретт",
+        "Дэвид Гилмор",
+        "Роджер Уотерс"
+      ],
+      "correct_answer": 3,
+      "explanation": "Концепцию и почти весь материал The Wall сочинил басист Роджер Уотерс; Гилмор — соавтор лишь нескольких песен, а Барретт покинул группу ещё в 1968 году.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-019",
+      "text": "Какая группа выпустила в 1987 году альбом The Joshua Tree?",
+      "options": [
+        "R.E.M.",
+        "Simple Minds",
+        "U2",
+        "The Police"
+      ],
+      "correct_answer": 2,
+      "explanation": "The Joshua Tree — пятый альбом ирландцев U2 (1987) с песнями With or Without You и Where the Streets Have No Name.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-020",
+      "text": "Как называется дебютный альбом Guns N' Roses (1987)?",
+      "options": [
+        "G N' R Lies",
+        "Use Your Illusion I",
+        "Appetite for Destruction",
+        "The Spaghetti Incident?"
+      ],
+      "correct_answer": 2,
+      "explanation": "Appetite for Destruction вышел в 1987 году и стал дебютом группы с хитами Welcome to the Jungle и Sweet Child o' Mine; остальные релизы появились позже.",
+      "type": "choice",
+      "difficulty": 4
+    },
+    {
+      "id": "music-rock-6080-021",
+      "text": "Какой альбом Dire Straits 1985 года стал одним из первых хитов эпохи компакт-дисков?",
+      "options": [
+        "Love over Gold",
+        "Brothers in Arms",
+        "Making Movies",
+        "Communiqué"
+      ],
+      "correct_answer": 1,
+      "explanation": "Brothers in Arms вышел в 1985 году с песнями Money for Nothing и Walk of Life и стал одним из первых альбомов, массово продававшихся на CD.",
+      "type": "choice",
+      "difficulty": 5
+    },
+    {
+      "id": "music-rock-6080-022",
+      "text": "Кто был вокалистом и басистом The Police?",
+      "options": [
+        "Стинг",
+        "Стюарт Коупленд",
+        "Энди Саммерс",
+        "Боно"
+      ],
+      "correct_answer": 0,
+      "explanation": "В трио The Police пел и играл на басу Стинг; Коупленд — барабанщик, Саммерс — гитарист, а Боно — вокалист U2.",
+      "type": "choice",
+      "difficulty": 3
+    },
+    {
+      "id": "music-rock-6080-023",
+      "text": "На каком инструменте играл лидер Motörhead Лемми Килмистер?",
+      "options": [
+        "Бас-гитара",
+        "Ударные",
+        "Саксофон",
+        "Клавишные"
+      ],
+      "correct_answer": 0,
+      "explanation": "Лемми пел и играл на бас-гитаре, причём в манере ритм-гитариста — аккордами и с перегрузом.",
+      "type": "choice",
+      "difficulty": 4
+    }
+  ]
+}

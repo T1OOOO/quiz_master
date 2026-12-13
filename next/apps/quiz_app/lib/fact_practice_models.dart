@@ -128,7 +128,12 @@ Future<List<StudyFact>> loadStudyFacts(
     'animals' => {'animals.json'},
     'vascular' => {'vascular_atlas.json'},
     'organs' => {'organ_atlas.json'},
-    'greek' || 'religions' => {'belief_atlas.json'},
+    'greek' ||
+    'roman' ||
+    'norse' ||
+    'egyptian' ||
+    'religions' ||
+    'folklore' => {'belief_atlas.json'},
     'food' => {'food_atlas.json'},
     'brands' => {'brands.json'},
     'history' || 'works' || 'people' => {'knowledge_atlas.json'},
@@ -1230,6 +1235,41 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
     valueEn,
     _urlSource(_textOr(row, 'source_url'), 'Источник', 'Source'),
   );
+  // Retellings, characters and prizes cite their own page when the record's
+  // main source does not cover them.
+  void detailAdd(
+    String scope,
+    Map<String, dynamic> row,
+    String id,
+    String nameRu,
+    String nameEn,
+    String path,
+    String fieldRu,
+    String fieldEn,
+    Object? valueRu,
+    Object? valueEn,
+  ) {
+    if (valueRu == null || '$valueRu'.trim().isEmpty) return;
+    final detail = _textOr(row, 'detail_source_url');
+    _add(
+      out,
+      scope,
+      id,
+      nameRu,
+      nameEn,
+      path,
+      fieldRu,
+      fieldEn,
+      valueRu,
+      valueEn,
+      _urlSource(
+        detail.isEmpty ? _textOr(row, 'source_url') : detail,
+        'Источник',
+        'Source',
+      ),
+    );
+  }
+
   for (final row in _rows(data['events'])) {
     final id = _text(row, 'id');
     final nameRu = _text(row, 'title_ru'), nameEn = _text(row, 'title_en');
@@ -1320,6 +1360,42 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
         item.$1 == 'type' ? '${row[item.$1]}' : _textOr(row, '${item.$1}_en'),
       );
     }
+    detailAdd(
+      'works',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'plot',
+      'Сюжет',
+      'Plot',
+      row['plot_ru'],
+      row['plot_en'],
+    );
+    detailAdd(
+      'works',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'characters',
+      'Главные герои',
+      'Main characters',
+      _strings(row['characters_ru']).join(', '),
+      _strings(row['characters_en']).join(', '),
+    );
+    detailAdd(
+      'works',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'awards',
+      'Награды',
+      'Awards',
+      row['awards_ru'],
+      row['awards_en'],
+    );
     for (final creator in _strings(row['creator_ids']).indexed) {
       final person = peopleById[creator.$2];
       if (person == null) continue;
@@ -1379,6 +1455,18 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
       'Biography',
       _textOr(row, 'bio_ru'),
       _textOr(row, 'bio_en'),
+    );
+    detailAdd(
+      'people',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'awards',
+      'Награды',
+      'Awards',
+      row['awards_ru'],
+      row['awards_en'],
     );
     for (final role in _strings(row['roles']).indexed) {
       sourceAdd(
@@ -1802,6 +1890,8 @@ String _workTypeRu(String value) =>
       'opera': 'Опера',
       'ballet': 'Балет',
       'film': 'Фильм',
+      'art': 'Изобразительное искусство',
+      'discovery': 'Научное открытие',
     }[value] ??
     value;
 String _roleRu(String value) =>
@@ -1810,6 +1900,8 @@ String _roleRu(String value) =>
       'composer': 'Композитор',
       'director': 'Режиссёр',
       'actor': 'Актёр',
+      'artist': 'Художник',
+      'scientist': 'Учёный',
     }[value] ??
     value;
 String _relationLabelRu(String asset, Map<String, dynamic> item) =>

@@ -206,6 +206,42 @@
       "title": "FIPAT Terminologia Anatomica 2, официальный просмотрщик",
       "url": "https://ta2viewer.openanatomy.org/",
       "checked_on": "2026-10-19"
+    },
+    {
+      "id": "openstax-heart-anatomy",
+      "title": "OpenStax Anatomy and Physiology 2e, heart anatomy",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "openstax-intestines-2e",
+      "title": "OpenStax Anatomy and Physiology 2e, small and large intestines",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "openstax-skin-layers",
+      "title": "OpenStax Anatomy and Physiology 2e, layers of the skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "openstax-sensory-2e",
+      "title": "OpenStax Anatomy and Physiology 2e, sensory perception",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "openstax-bone-functions",
+      "title": "OpenStax Anatomy and Physiology 2e, functions of the skeletal system",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-1-the-functions-of-the-skeletal-system",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "openstax-kidney-anatomy",
+      "title": "OpenStax Anatomy and Physiology 2e, gross anatomy of the kidney",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+      "checked_on": "2026-12-10"
     }
   ],
   "organs": [
@@ -297,6 +333,13 @@
           "source_ids": [
             "openstax-skeleton"
           ]
+        },
+        {
+          "text_ru": "Клетки крови — эритроциты, лейкоциты и тромбоциты — образуются в красном костном мозге.",
+          "text_en": "Blood cells — red cells, white cells and platelets — are all produced in the red bone marrow.",
+          "source_ids": [
+            "openstax-bone-functions"
+          ]
         }
       ],
       "note_ru": "",
@@ -324,6 +367,13 @@
         {
           "text_ru": "Каждая скелетная мышца — орган из мышечных волокон, нервов, сосудов и соединительной ткани.",
           "text_en": "Each skeletal muscle is an organ of muscle fibers, nerves, vessels, and connective tissue.",
+          "source_ids": [
+            "openstax-muscle"
+          ]
+        },
+        {
+          "text_ru": "Мышцы работают и как обогреватель: при сильном холоде дрожь — это мелкие сокращения скелетных мышц, вырабатывающие тепло.",
+          "text_en": "Muscles also work as a heater: in extreme cold, shivering is random skeletal muscle contraction that generates heat.",
           "source_ids": [
             "openstax-muscle"
           ]
@@ -356,6 +406,13 @@
           "text_en": "Lacrimal glands help keep the eye surface moist.",
           "source_ids": [
             "openstax-sensory"
+          ]
+        },
+        {
+          "text_ru": "В месте, где зрительный нерв выходит из глаза, нет фоторецепторов — поэтому у каждого глаза есть «слепое пятно».",
+          "text_en": "Where the optic nerve leaves the eye there are no photoreceptors, so each eye has a \"blind spot\".",
+          "source_ids": [
+            "openstax-sensory-2e"
           ]
         }
       ],
@@ -448,6 +505,13 @@
           "source_ids": [
             "openstax-respiratory"
           ]
+        },
+        {
+          "text_ru": "«Адамово яблоко» — это выступ щитовидного хряща гортани; у мужчин он обычно заметнее.",
+          "text_en": "The \"Adam's apple\" is the laryngeal prominence of the thyroid cartilage; it tends to be more prominent in males.",
+          "source_ids": [
+            "openstax-respiratory"
+          ]
         }
       ],
       "note_ru": "",
@@ -477,6 +541,13 @@
         {
           "text_ru": "Трахея — часть проводящей зоны, а не место газообмена.",
           "text_en": "The trachea is conducting zone, not a gas-exchange site.",
+          "source_ids": [
+            "openstax-respiratory"
+          ]
+        },
+        {
+          "text_ru": "Трахею удерживают открытой 16–20 хрящевых полуколец в форме буквы C.",
+          "text_en": "The trachea is held open by 16 to 20 stacked C-shaped pieces of cartilage.",
           "source_ids": [
             "openstax-respiratory"
           ]
@@ -544,6 +615,20 @@
           "source_ids": [
             "nhlbi-heart"
           ]
+        },
+        {
+          "text_ru": "При 75 ударах в минуту сердце сокращается около 108 000 раз в сутки и почти 3 миллиарда раз за 75 лет жизни.",
+          "text_en": "At 75 beats per minute the heart contracts about 108,000 times a day and nearly 3 billion times in a 75-year lifespan.",
+          "source_ids": [
+            "openstax-heart-anatomy"
+          ]
+        },
+        {
+          "text_ru": "Сердце размером примерно с кулак и весит около 250–350 граммов.",
+          "text_en": "The heart is roughly the size of a fist and weighs about 250–350 grams.",
+          "source_ids": [
+            "openstax-heart-anatomy"
+          ]
         }
       ],
       "note_ru": "",
@@ -573,6 +658,13 @@
         {
           "text_ru": "Артерии, вены и капилляры выполняют разные роли в кровотоке.",
           "text_en": "Arteries, veins, and capillaries have different roles in blood flow.",
+          "source_ids": [
+            "openstax-vessels"
+          ]
+        },
+        {
+          "text_ru": "Просвет капилляра — всего 5–10 микрометров: в самые узкие эритроцит едва протискивается.",
+          "text_en": "A capillary's lumen is only 5–10 micrometers wide: a red blood cell can barely squeeze through the narrowest ones.",
           "source_ids": [
             "openstax-vessels"
           ]
@@ -636,6 +728,13 @@
           "source_ids": [
             "openstax-lymphatic"
           ]
+        },
+        {
+          "text_ru": "Селезёнку называют «фильтром крови»: она удаляет из крови микробы и отжившие эритроциты.",
+          "text_en": "The spleen is called the \"filter of the blood\": it removes microbes and dying red blood cells from the blood.",
+          "source_ids": [
+            "openstax-lymphatic"
+          ]
         }
       ],
       "note_ru": "",
@@ -668,6 +767,13 @@
           "source_ids": [
             "openstax-lymphatic"
           ]
+        },
+        {
+          "text_ru": "После полового созревания тимус начинает уменьшаться — примерно на три процента ткани в год.",
+          "text_en": "After puberty the thymus begins to shrink, losing about three percent of its tissue each year.",
+          "source_ids": [
+            "openstax-lymphatic"
+          ]
         }
       ],
       "note_ru": "",
@@ -695,6 +801,13 @@
         {
           "text_ru": "Пищевод входит в непрерывный пищеварительный канал.",
           "text_en": "The esophagus is part of the continuous alimentary canal.",
+          "source_ids": [
+            "openstax-salivary"
+          ]
+        },
+        {
+          "text_ru": "Пищевод длиной около 25 сантиметров; когда человек не глотает, он остаётся в спавшемся состоянии.",
+          "text_en": "The esophagus is about 25 cm long and stays collapsed when a person is not swallowing.",
           "source_ids": [
             "openstax-salivary"
           ]
@@ -732,6 +845,20 @@
           "source_ids": [
             "openstax-stomach"
           ]
+        },
+        {
+          "text_ru": "Пустой желудок размером с кулак, но может растянуться и вместить до 4 литров — более чем в 75 раз больше своего пустого объёма.",
+          "text_en": "An empty stomach is about the size of a fist but can stretch to hold as much as 4 liters, more than 75 times its empty volume.",
+          "source_ids": [
+            "openstax-stomach"
+          ]
+        },
+        {
+          "text_ru": "Соляная кислота делает содержимое желудка очень кислым: pH от 1,5 до 3,5.",
+          "text_en": "Hydrochloric acid makes the stomach contents highly acidic, with a pH of 1.5 to 3.5.",
+          "source_ids": [
+            "openstax-stomach"
+          ]
         }
       ],
       "note_ru": "",
@@ -765,6 +892,13 @@
         {
           "text_ru": "Печень — крупнейшая железа организма и добавочный орган пищеварения.",
           "text_en": "The liver is the body’s largest gland and an accessory digestive organ.",
+          "source_ids": [
+            "openstax-digestive"
+          ]
+        },
+        {
+          "text_ru": "Печень взрослого весит около трёх фунтов (примерно 1,4 кг) и каждый день вырабатывает около литра желчи.",
+          "text_en": "An adult liver weighs about three pounds (roughly 1.4 kg) and produces about one liter of bile every day.",
           "source_ids": [
             "openstax-digestive"
           ]
@@ -840,6 +974,13 @@
             "openstax-digestive",
             "openstax-endocrine"
           ]
+        },
+        {
+          "text_ru": "Поджелудочная железа вырабатывает больше литра панкреатического сока в сутки.",
+          "text_en": "The pancreas produces over a liter of pancreatic juice each day.",
+          "source_ids": [
+            "openstax-digestive"
+          ]
         }
       ],
       "note_ru": "",
@@ -874,6 +1015,20 @@
             "openstax-digestive",
             "openstax-intestines"
           ]
+        },
+        {
+          "text_ru": "Благодаря складкам и ворсинкам площадь поверхности тонкой кишки достигает примерно 200 м² — более чем в 100 раз больше площади кожи.",
+          "text_en": "Thanks to its folds and projections the small intestine has a surface area of about 200 m², more than 100 times that of the skin.",
+          "source_ids": [
+            "openstax-intestines-2e"
+          ]
+        },
+        {
+          "text_ru": "У живого человека тонкая кишка длиной около 3 метров, а после смерти — примерно вдвое длиннее, потому что мышцы теряют тонус.",
+          "text_en": "In a living person the small intestine is about 3 meters long, but about twice as long in a cadaver because the muscles lose their tone.",
+          "source_ids": [
+            "openstax-intestines-2e"
+          ]
         }
       ],
       "note_ru": "",
@@ -906,6 +1061,13 @@
           "text_en": "Major regions include cecum, colon, and rectum.",
           "source_ids": [
             "openstax-intestines"
+          ]
+        },
+        {
+          "text_ru": "В толстой кишке живут триллионы бактерий; некоторые из них синтезируют витамины, в том числе витамин K и биотин.",
+          "text_en": "Trillions of bacteria live in the large intestine; some of them synthesize vitamins, including vitamin K and biotin.",
+          "source_ids": [
+            "openstax-intestines-2e"
           ]
         }
       ],
@@ -940,6 +1102,13 @@
           "source_ids": [
             "niddk-kidneys"
           ]
+        },
+        {
+          "text_ru": "В каждой почке около 1,3 миллиона нефронов, а в покое почки получают примерно четверть крови, которую выбрасывает сердце.",
+          "text_en": "Each kidney has about 1.3 million nephrons, and at rest the kidneys receive about a quarter of the blood pumped by the heart.",
+          "source_ids": [
+            "openstax-kidney-anatomy"
+          ]
         }
       ],
       "note_ru": "",
@@ -971,6 +1140,13 @@
           "source_ids": [
             "openstax-urinary"
           ]
+        },
+        {
+          "text_ru": "Моча не просто стекает в пузырь под действием силы тяжести: её проталкивают волны сокращений стенок мочеточников длиной около 30 см.",
+          "text_en": "Urine does not simply drain into the bladder by gravity: it is pushed along by waves of contraction in the ureters, which are about 30 cm long.",
+          "source_ids": [
+            "openstax-urinary"
+          ]
         }
       ],
       "note_ru": "",
@@ -998,6 +1174,13 @@
         {
           "text_ru": "Моча покидает пузырь через мочеиспускательный канал.",
           "text_en": "Urine leaves the bladder through the urethra.",
+          "source_ids": [
+            "openstax-urinary"
+          ]
+        },
+        {
+          "text_ru": "Мочевой пузырь взрослого вмещает до 500–600 мл, а первый позыв возникает уже при объёме около 150 мл.",
+          "text_en": "An adult bladder can hold up to 500–600 mL, while the first urge is felt at a volume of about 150 mL.",
           "source_ids": [
             "openstax-urinary"
           ]
@@ -1069,6 +1252,20 @@
           "text_en": "Skin contains eccrine, apocrine, and sebaceous glands.",
           "source_ids": [
             "openstax-skin"
+          ]
+        },
+        {
+          "text_ru": "Верхний, роговой слой кожи полностью обновляется примерно за 4 недели.",
+          "text_en": "The outermost, horny layer of the skin is entirely replaced in about 4 weeks.",
+          "source_ids": [
+            "openstax-skin-layers"
+          ]
+        },
+        {
+          "text_ru": "Отпечатки пальцев формируются ещё у плода; они уникальны у каждого человека и не меняются в течение жизни.",
+          "text_en": "Fingerprints form in the growing fetus; they are unique to each person and do not change over a lifetime.",
+          "source_ids": [
+            "openstax-skin-layers"
           ]
         }
       ],
@@ -1146,6 +1343,13 @@
         {
           "text_ru": "Передняя и задняя доли гипофиза имеют разное происхождение и функции.",
           "text_en": "Anterior and posterior pituitary lobes have different origins and functions.",
+          "source_ids": [
+            "openstax-endocrine"
+          ]
+        },
+        {
+          "text_ru": "Гипофиз размером всего с фасолину и подвешен к гипоталамусу на тонкой ножке — воронке.",
+          "text_en": "The pituitary is only the size of a bean and hangs from the hypothalamus on a thin stalk, the infundibulum.",
           "source_ids": [
             "openstax-endocrine"
           ]
@@ -1554,6 +1758,13 @@
         {
           "text_ru": "Подъязычные железы относятся к большим слюнным железам.",
           "text_en": "Sublingual glands are major salivary glands.",
+          "source_ids": [
+            "openstax-salivary"
+          ]
+        },
+        {
+          "text_ru": "За сутки у человека выделяется в среднем 1–1,5 литра слюны.",
+          "text_en": "On average a person secretes 1 to 1.5 liters of saliva each day.",
           "source_ids": [
             "openstax-salivary"
           ]
@@ -1979,6 +2190,13 @@
           "source_ids": [
             "openstax-skull"
           ]
+        },
+        {
+          "text_ru": "В черепе взрослого 22 кости, и подвижна только одна из них — нижняя челюсть.",
+          "text_en": "The adult skull has 22 bones, and only one of them, the lower jaw, can move.",
+          "source_ids": [
+            "openstax-skull"
+          ]
         }
       ],
       "note_ru": "Группа даёт состав и основные ориентиры, а не отдельную карту всех швов и отверстий.",
@@ -2021,6 +2239,13 @@
           "text_en": "Six auditory ossicles plus the hyoid make seven bones in this group.",
           "source_ids": [
             "openstax-skeleton"
+          ]
+        },
+        {
+          "text_ru": "Три слуховые косточки называются молоточек, наковальня и стремя — так переводятся их латинские названия.",
+          "text_en": "The three ossicles are called the hammer, anvil and stirrup, which is what their Latin names roughly mean.",
+          "source_ids": [
+            "openstax-sensory-2e"
           ]
         }
       ],
@@ -2258,6 +2483,20 @@
             "openstax-lower",
             "ta2-viewer"
           ]
+        },
+        {
+          "text_ru": "Бедренная кость — самая длинная и прочная кость тела; на неё приходится примерно четверть роста человека.",
+          "text_en": "The femur is the longest and strongest bone of the body and accounts for about one-quarter of a person's height.",
+          "source_ids": [
+            "openstax-lower"
+          ]
+        },
+        {
+          "text_ru": "Надколенник — сесамовидная кость: он находится внутри сухожилия четырёхглавой мышцы бедра.",
+          "text_en": "The patella is a sesamoid bone: it lies within the tendon of the quadriceps femoris muscle.",
+          "source_ids": [
+            "openstax-lower"
+          ]
         }
       ],
       "note_ru": "Счёт 60 относится к свободным нижним конечностям обеих сторон; тазовый пояс учитывается отдельно. Надколенник — самостоятельная кость, поэтому он включён в счёт каждой нижней конечности.",
@@ -2291,6 +2530,13 @@
           "source_ids": [
             "openstax-brain",
             "ta2-viewer"
+          ]
+        },
+        {
+          "text_ru": "Если расправить серое вещество коры больших полушарий, его площадь составит примерно один квадратный метр.",
+          "text_en": "If the gray matter of the cerebral cortex were laid out flat, its surface area would be roughly one square meter.",
+          "source_ids": [
+            "openstax-nervous"
           ]
         }
       ],
@@ -2568,6 +2814,13 @@
           "source_ids": [
             "openstax-cerebellar-peduncles",
             "ta2-viewer"
+          ]
+        },
+        {
+          "text_ru": "На мозжечок приходится около 10 процентов массы головного мозга.",
+          "text_en": "The cerebellum accounts for approximately 10 percent of the mass of the brain.",
+          "source_ids": [
+            "openstax-nervous"
           ]
         }
       ],
@@ -10611,6 +10864,506 @@
       ],
       "stem_en": "Which structure corresponds to the Latin term corpus amygdaloideum?",
       "explanation_en": "In TA2, corpus amygdaloideum is the primary term for the amygdaloid body; amygdala is a synonym."
+    },
+    {
+      "id": "anatomy-coverage-01",
+      "topic": "location",
+      "stem_ru": "Какой орган центральной нервной системы лежит в позвоночном канале?",
+      "stem_en": "Which organ of the central nervous system lies in the vertebral canal?",
+      "option_ids": [
+        "brain",
+        "spinal_cord",
+        "brain-cerebellum",
+        "trachea",
+        "esophagus",
+        "thymus"
+      ],
+      "correct_id": "spinal_cord",
+      "explanation_ru": "Спинной мозг находится в позвоночном канале и относится к центральной нервной системе.",
+      "explanation_en": "The spinal cord lies in the vertebral canal and belongs to the central nervous system.",
+      "source_ids": [
+        "openstax-nervous"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-02",
+      "topic": "function",
+      "stem_ru": "Какие органы сокращаются для движения, поддержания позы и выработки тепла?",
+      "stem_en": "Which organs contract for movement, posture, and heat production?",
+      "option_ids": [
+        "bones",
+        "skin",
+        "skeletal_muscles",
+        "blood_vessels",
+        "lymph_nodes",
+        "heart"
+      ],
+      "correct_id": "skeletal_muscles",
+      "explanation_ru": "Скелетные мышцы обеспечивают движение и позу; дрожь на холоде — их мелкие сокращения, дающие тепло.",
+      "explanation_en": "Skeletal muscles provide movement and posture; shivering is their small heat-producing contractions.",
+      "source_ids": [
+        "openstax-muscle"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-03",
+      "topic": "fact",
+      "stem_ru": "В каком органе есть «слепое пятно» — место без фоторецепторов, где выходит зрительный нерв?",
+      "stem_en": "Which organ has a blind spot, a place without photoreceptors where the optic nerve exits?",
+      "option_ids": [
+        "ears",
+        "brain",
+        "nasal_cavity",
+        "eyes",
+        "skin",
+        "lacrimal"
+      ],
+      "correct_id": "eyes",
+      "explanation_ru": "Там, где зрительный нерв выходит из глаза, фоторецепторов нет.",
+      "explanation_en": "There are no photoreceptors where the optic nerve leaves the eye.",
+      "source_ids": [
+        "openstax-sensory-2e"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-04",
+      "topic": "function",
+      "stem_ru": "Какой орган чувств участвует и в слухе, и в равновесии?",
+      "stem_en": "Which sense organ takes part in both hearing and balance?",
+      "option_ids": [
+        "eyes",
+        "nasal_cavity",
+        "skin",
+        "brain-cerebellum",
+        "ears",
+        "larynx"
+      ],
+      "correct_id": "ears",
+      "explanation_ru": "Ухо участвует в слухе и равновесии.",
+      "explanation_en": "The ear participates in hearing and balance.",
+      "source_ids": [
+        "openstax-sensory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-05",
+      "topic": "function",
+      "stem_ru": "Какая структура согревает и увлажняет вдыхаемый воздух и участвует в обонянии?",
+      "stem_en": "Which structure warms and humidifies inspired air and takes part in smell?",
+      "option_ids": [
+        "larynx",
+        "trachea",
+        "lungs",
+        "esophagus",
+        "ears",
+        "nasal_cavity"
+      ],
+      "correct_id": "nasal_cavity",
+      "explanation_ru": "Носовая полость проводит, согревает и увлажняет воздух и участвует в обонянии.",
+      "explanation_en": "The nasal cavity conducts, warms, and humidifies air and participates in smell.",
+      "source_ids": [
+        "openstax-respiratory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-06",
+      "topic": "fact",
+      "stem_ru": "К какому органу относится щитовидный хрящ, образующий «адамово яблоко»?",
+      "stem_en": "Which organ contains the thyroid cartilage that forms the Adam's apple?",
+      "option_ids": [
+        "larynx",
+        "trachea",
+        "thyroid",
+        "esophagus",
+        "nasal_cavity",
+        "parathyroids"
+      ],
+      "correct_id": "larynx",
+      "explanation_ru": "«Адамово яблоко» — выступ щитовидного хряща гортани.",
+      "explanation_en": "The Adam's apple is the prominence of the thyroid cartilage of the larynx.",
+      "source_ids": [
+        "openstax-respiratory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-07",
+      "topic": "fact",
+      "stem_ru": "Какой орган удерживают открытым 16–20 хрящевых полуколец в форме буквы C?",
+      "stem_en": "Which organ is kept open by 16–20 C-shaped cartilage rings?",
+      "option_ids": [
+        "larynx",
+        "trachea",
+        "esophagus",
+        "lungs",
+        "nasal_cavity",
+        "urethra"
+      ],
+      "correct_id": "trachea",
+      "explanation_ru": "Трахею удерживают открытой 16–20 C-образных хрящей.",
+      "explanation_en": "The trachea is held open by 16–20 C-shaped cartilages.",
+      "source_ids": [
+        "openstax-respiratory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-08",
+      "topic": "function",
+      "stem_ru": "В каком органе происходит газообмен между воздухом и кровью?",
+      "stem_en": "In which organ does gas exchange between air and blood take place?",
+      "option_ids": [
+        "trachea",
+        "larynx",
+        "lungs",
+        "nasal_cavity",
+        "heart",
+        "spleen"
+      ],
+      "correct_id": "lungs",
+      "explanation_ru": "Газообмен идёт в лёгких; трахея и гортань относятся к проводящей зоне.",
+      "explanation_en": "Gas exchange occurs in the lungs; the trachea and larynx belong to the conducting zone.",
+      "source_ids": [
+        "openstax-respiratory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-09",
+      "topic": "fact",
+      "stem_ru": "У какого парного органа справа три доли, а слева две?",
+      "stem_en": "Which paired organ has three lobes on the right and two on the left?",
+      "option_ids": [
+        "kidneys",
+        "adrenals",
+        "ovaries",
+        "lungs",
+        "testes",
+        "eyes"
+      ],
+      "correct_id": "lungs",
+      "explanation_ru": "Правое лёгкое имеет три доли, левое — две.",
+      "explanation_en": "The right lung has three lobes and the left has two.",
+      "source_ids": [
+        "openstax-respiratory"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-10",
+      "topic": "function",
+      "stem_ru": "Какие структуры фильтруют лимфу и служат местом иммунных взаимодействий?",
+      "stem_en": "Which structures filter lymph and provide sites for immune interactions?",
+      "option_ids": [
+        "spleen",
+        "thymus",
+        "kidneys",
+        "blood_vessels",
+        "lymph_nodes",
+        "liver"
+      ],
+      "correct_id": "lymph_nodes",
+      "explanation_ru": "Лимфатические узлы расположены вдоль лимфатических сосудов и фильтруют лимфу.",
+      "explanation_en": "Lymph nodes lie along lymphatic vessels and filter lymph.",
+      "source_ids": [
+        "openstax-lymphatic"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-11",
+      "topic": "fact",
+      "stem_ru": "Какой лимфатический орган называют «фильтром крови»?",
+      "stem_en": "Which lymphatic organ is called the \"filter of the blood\"?",
+      "option_ids": [
+        "lymph_nodes",
+        "thymus",
+        "heart",
+        "stomach",
+        "pancreas",
+        "spleen"
+      ],
+      "correct_id": "spleen",
+      "explanation_ru": "Селезёнка удаляет из крови микробы и отжившие эритроциты.",
+      "explanation_en": "The spleen removes microbes and worn-out red blood cells from the blood.",
+      "source_ids": [
+        "openstax-lymphatic"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-12",
+      "topic": "function",
+      "stem_ru": "В каком органе созревают T-лимфоциты?",
+      "stem_en": "In which organ do T lymphocytes mature?",
+      "option_ids": [
+        "thymus",
+        "spleen",
+        "lymph_nodes",
+        "thyroid",
+        "liver",
+        "kidneys"
+      ],
+      "correct_id": "thymus",
+      "explanation_ru": "Тимус — первичный лимфоидный орган, где созревают T-лимфоциты.",
+      "explanation_en": "The thymus is a primary lymphoid organ where T lymphocytes mature.",
+      "source_ids": [
+        "openstax-lymphatic"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-13",
+      "topic": "location",
+      "stem_ru": "Какой орган проходит от глотки через грудную клетку к желудку?",
+      "stem_en": "Which organ runs from the pharynx through the thorax to the stomach?",
+      "option_ids": [
+        "trachea",
+        "esophagus",
+        "larynx",
+        "small_intestine",
+        "stomach",
+        "large_intestine"
+      ],
+      "correct_id": "esophagus",
+      "explanation_ru": "Пищевод продвигает пищу от глотки к желудку.",
+      "explanation_en": "The esophagus propels food from the pharynx to the stomach.",
+      "source_ids": [
+        "openstax-salivary"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-14",
+      "topic": "function",
+      "stem_ru": "В каком органе начинается химическое переваривание белков?",
+      "stem_en": "In which organ does chemical digestion of proteins begin?",
+      "option_ids": [
+        "esophagus",
+        "small_intestine",
+        "stomach",
+        "large_intestine",
+        "liver",
+        "gallbladder"
+      ],
+      "correct_id": "stomach",
+      "explanation_ru": "Желудок перемешивает пищу и начинает химическое переваривание белков.",
+      "explanation_en": "The stomach mixes food and begins chemical protein digestion.",
+      "source_ids": [
+        "openstax-stomach"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-15",
+      "topic": "function",
+      "stem_ru": "Какой орган хранит и концентрирует желчь, но не образует её?",
+      "stem_en": "Which organ stores and concentrates bile but does not produce it?",
+      "option_ids": [
+        "liver",
+        "pancreas",
+        "stomach",
+        "gallbladder",
+        "small_intestine",
+        "spleen"
+      ],
+      "correct_id": "gallbladder",
+      "explanation_ru": "Желчь образует печень; жёлчный пузырь её хранит и концентрирует.",
+      "explanation_en": "The liver produces bile; the gallbladder stores and concentrates it.",
+      "source_ids": [
+        "openstax-digestive"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-16",
+      "topic": "function",
+      "stem_ru": "Какой орган всасывает большинство питательных веществ?",
+      "stem_en": "Which organ absorbs most nutrients?",
+      "option_ids": [
+        "large_intestine",
+        "stomach",
+        "esophagus",
+        "liver",
+        "small_intestine",
+        "gallbladder"
+      ],
+      "correct_id": "small_intestine",
+      "explanation_ru": "Тонкая кишка переваривает пищу и всасывает большинство питательных веществ.",
+      "explanation_en": "The small intestine digests food and absorbs most nutrients.",
+      "source_ids": [
+        "openstax-intestines"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-17",
+      "topic": "function",
+      "stem_ru": "Какой орган пищеварительной системы всасывает воду и формирует каловые массы?",
+      "stem_en": "Which digestive organ absorbs water and forms feces?",
+      "option_ids": [
+        "small_intestine",
+        "stomach",
+        "esophagus",
+        "liver",
+        "gallbladder",
+        "large_intestine"
+      ],
+      "correct_id": "large_intestine",
+      "explanation_ru": "Толстая кишка всасывает воду и формирует каловые массы.",
+      "explanation_en": "The large intestine absorbs water and forms feces.",
+      "source_ids": [
+        "openstax-intestines"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-18",
+      "topic": "fact",
+      "stem_ru": "Верхний, роговой слой какого органа полностью обновляется примерно за 4 недели?",
+      "stem_en": "The outer, cornified layer of which organ is fully renewed in about 4 weeks?",
+      "option_ids": [
+        "skin",
+        "bones",
+        "stomach",
+        "eyes",
+        "liver",
+        "skeletal_muscles"
+      ],
+      "correct_id": "skin",
+      "explanation_ru": "Роговой слой кожи обновляется примерно за 4 недели.",
+      "explanation_en": "The cornified layer of the skin is renewed in about 4 weeks.",
+      "source_ids": [
+        "openstax-skin-layers"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-19",
+      "topic": "location",
+      "stem_ru": "Какая структура лежит в основании мозга ниже таламуса и управляет гипофизом?",
+      "stem_en": "Which structure lies at the base of the brain below the thalamus and controls the pituitary?",
+      "option_ids": [
+        "pituitary",
+        "hypothalamus",
+        "pineal",
+        "brain-thalamus",
+        "brain-pons",
+        "brain-cerebellum"
+      ],
+      "correct_id": "hypothalamus",
+      "explanation_ru": "Гипоталамус связывает нервную и эндокринную регуляцию и управляет гипофизом.",
+      "explanation_en": "The hypothalamus links neural and endocrine regulation and controls the pituitary.",
+      "source_ids": [
+        "openstax-endocrine"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-20",
+      "topic": "location",
+      "stem_ru": "Какая железа расположена под мочевым пузырём и окружает часть уретры?",
+      "stem_en": "Which gland lies below the bladder and surrounds part of the urethra?",
+      "option_ids": [
+        "seminal_vesicles",
+        "bulbourethral",
+        "prostate",
+        "testes",
+        "adrenals",
+        "greater_vestibular"
+      ],
+      "correct_id": "prostate",
+      "explanation_ru": "Простата окружает простатическую часть уретры.",
+      "explanation_en": "The prostate surrounds the prostatic urethra.",
+      "source_ids": [
+        "openstax-reproductive"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-21",
+      "topic": "secretion",
+      "stem_ru": "Какие железы при лактации образуют и выделяют молоко?",
+      "stem_en": "Which glands produce and release milk during lactation?",
+      "option_ids": [
+        "pituitary",
+        "sebaceous",
+        "eccrine_sweat",
+        "mammary",
+        "apocrine_sweat",
+        "ovaries"
+      ],
+      "correct_id": "mammary",
+      "explanation_ru": "Пролактин стимулирует образование молока в молочных железах, а окситоцин участвует в его выделении.",
+      "explanation_en": "Prolactin stimulates milk production in the mammary glands, and oxytocin takes part in its release.",
+      "source_ids": [
+        "openstax-endocrine"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-22",
+      "topic": "location",
+      "stem_ru": "Какие слюнные железы лежат под нижней челюстью?",
+      "stem_en": "Which salivary glands lie beneath the lower jaw?",
+      "option_ids": [
+        "parotid",
+        "sublingual",
+        "lacrimal",
+        "thyroid",
+        "submandibular",
+        "parathyroids"
+      ],
+      "correct_id": "submandibular",
+      "explanation_ru": "Поднижнечелюстные железы — парные слюнные железы под нижней челюстью.",
+      "explanation_en": "The submandibular glands are paired salivary glands beneath the mandible.",
+      "source_ids": [
+        "openstax-salivary"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-23",
+      "topic": "secretion",
+      "stem_ru": "Какие потовые железы выделяют более вязкий секрет в волосяные фолликулы?",
+      "stem_en": "Which sweat glands release a more viscous secretion into hair follicles?",
+      "option_ids": [
+        "eccrine_sweat",
+        "sebaceous",
+        "mammary",
+        "lacrimal",
+        "parotid",
+        "apocrine_sweat"
+      ],
+      "correct_id": "apocrine_sweat",
+      "explanation_ru": "Апокриновые железы открываются в волосяные фолликулы; эккриновые — на поверхность кожи.",
+      "explanation_en": "Apocrine glands open into hair follicles; eccrine glands open onto the skin surface.",
+      "source_ids": [
+        "openstax-skin"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-24",
+      "topic": "fact",
+      "stem_ru": "В каких органах находится красный костный мозг, где образуются клетки крови?",
+      "stem_en": "Which organs contain the red bone marrow where blood cells are formed?",
+      "option_ids": [
+        "bones",
+        "spleen",
+        "liver",
+        "skeletal_muscles",
+        "lymph_nodes",
+        "kidneys"
+      ],
+      "correct_id": "bones",
+      "explanation_ru": "Эритроциты, лейкоциты и тромбоциты образуются в красном костном мозге.",
+      "explanation_en": "Red cells, white cells, and platelets are formed in red bone marrow.",
+      "source_ids": [
+        "openstax-bone-functions"
+      ]
+    },
+    {
+      "id": "anatomy-coverage-25",
+      "topic": "function",
+      "stem_ru": "Какой орган направляет ооцит к матке?",
+      "stem_en": "Which organ guides an oocyte toward the uterus?",
+      "option_ids": [
+        "vagina",
+        "fallopian_tubes",
+        "ovaries",
+        "ureters",
+        "urethra",
+        "bladder"
+      ],
+      "correct_id": "fallopian_tubes",
+      "explanation_ru": "Маточные трубы направляют ооцит к матке.",
+      "explanation_en": "The uterine tubes guide the oocyte toward the uterus.",
+      "source_ids": [
+        "nci-ovaries"
+      ]
     }
   ]
 }

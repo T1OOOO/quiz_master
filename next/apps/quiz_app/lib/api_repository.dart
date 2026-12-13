@@ -11,14 +11,16 @@ String answerPayloadDigest({
     'attempt_id': attemptId,
     'participant_id': participantId,
     'question_id': questionId,
-    'question_revision': <String, Object>{
-      'number': revision.number,
-      'sha256': revision.sha256,
-    },
+    'question_revision': _revisionJson(revision),
     'answer': answer,
   });
   return sha256.convert(utf8.encode(canonical)).toString();
 }
+
+Map<String, Object> _revisionJson(Revision revision) => <String, Object>{
+  'number': revision.number,
+  'sha256': revision.sha256,
+};
 
 String _canonicalJson(Object value) {
   if (value is Map) {
@@ -105,8 +107,7 @@ class QuizApiClient {
       }
       _utcInstant(receipt['created_at']);
     } on DioException catch (error) {
-      if (error.response?.data != null) throw _failure(error.response!.data);
-      throw const ApiClientException('network', retryable: true);
+      throw _dioFailure(error);
     }
   }
 
@@ -136,8 +137,7 @@ class QuizApiClient {
       if (response.statusCode != 201) throw _failure(response.data);
       return _session = GuestSession.fromJson(_map(response.data));
     } on DioException catch (error) {
-      if (error.response?.data != null) throw _failure(error.response!.data);
-      throw const ApiClientException('network', retryable: true);
+      throw _dioFailure(error);
     }
   }
 
@@ -153,8 +153,7 @@ class QuizApiClient {
       if (response.statusCode != 200) throw _failure(response.data);
       return Catalog.fromJson(_map(response.data));
     } on DioException catch (error) {
-      if (error.response?.data != null) throw _failure(error.response!.data);
-      throw const ApiClientException('network', retryable: true);
+      throw _dioFailure(error);
     }
   }
 
@@ -214,10 +213,7 @@ class QuizApiClient {
     final answer = stagedAnswer.toJson();
     final payload = <String, Object>{
       'question_id': snapshot.questionId,
-      'question_revision': <String, Object>{
-        'number': snapshot.revision.number,
-        'sha256': snapshot.revision.sha256,
-      },
+      'question_revision': _revisionJson(snapshot.revision),
       'answer': answer,
       'idempotency_key': idempotencyKey,
       'payload_digest': answerPayloadDigest(
@@ -300,13 +296,7 @@ class QuizApiClient {
       return await _dio.post<Object>(
         path,
         data: data,
-        options: Options(
-          contentType: Headers.jsonContentType,
-          headers: <String, Object>{
-            'Authorization': 'Bearer ${_requireSession().token}',
-          },
-          validateStatus: (_) => true,
-        ),
+        options: _authOptions(contentType: Headers.jsonContentType),
       );
     } on DioException {
       throw const ApiClientException('network', retryable: true);
@@ -317,16 +307,26 @@ class QuizApiClient {
     try {
       return await _dio.get<Object>(
         path,
-        options: Options(
-          headers: <String, Object>{
-            'Authorization': 'Bearer ${_requireSession().token}',
-          },
-          validateStatus: (_) => true,
-        ),
+        options: _authOptions(),
       );
     } on DioException {
       throw const ApiClientException('network', retryable: true);
     }
+  }
+
+  Options _authOptions({String? contentType}) => Options(
+    contentType: contentType,
+    headers: <String, Object>{
+      'Authorization': 'Bearer ${_requireSession().token}',
+    },
+    validateStatus: (_) => true,
+  );
+
+  ApiClientException _dioFailure(DioException error) {
+    final data = error.response?.data;
+    return data != null
+        ? _failure(data)
+        : const ApiClientException('network', retryable: true);
   }
 
   ApiClientException _failure(Object? data) {

@@ -585,20 +585,26 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
     super.dispose();
   }
 
+  void _scrollTo(
+    ScrollController controller,
+    double Function() offset,
+    int milliseconds,
+  ) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (controller.hasClients) {
+      controller.animateTo(
+        offset(),
+        duration: Duration(milliseconds: milliseconds),
+        curve: Curves.easeOut,
+      );
+    }
+  });
+
   void _showBrand(String id) {
     setState(() {
       _selectedBrand = id;
       _selectedOwner = null;
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(
-          0,
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+    _scrollTo(_scroll, () => 0, 180);
   }
 
   void _showOwner(String id) {
@@ -606,80 +612,71 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
       _selectedOwner = id;
       _selectedBrand = null;
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(
-          0,
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+    _scrollTo(_scroll, () => 0, 180);
   }
 
-  void _practiceTop() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (_practiceScroll.hasClients) {
-      _practiceScroll.animateTo(
-        0,
-        duration: const Duration(milliseconds: 150),
-        curve: Curves.easeOut,
-      );
-    }
-  });
+  void _practiceTop() => _scrollTo(_practiceScroll, () => 0, 150);
 
-  void _practiceBottom() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (_practiceScroll.hasClients) {
-      _practiceScroll.animateTo(
-        _practiceScroll.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 150),
-        curve: Curves.easeOut,
-      );
-    }
-  });
+  void _practiceBottom() => _scrollTo(
+    _practiceScroll,
+    () => _practiceScroll.position.maxScrollExtent,
+    150,
+  );
 
   @override
   Widget build(BuildContext context) => FutureBuilder<BrandAtlas>(
     future: _future,
     builder: (context, snapshot) {
-      if (snapshot.hasError) {
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(_t('Brand atlas', 'Атлас брендов')),
-            actions: [
-              FactPracticeAction(scope: 'brands', bundle: widget.bundle),
-            ],
-          ),
-          body: Center(
-            child: FilledButton.icon(
-              key: const Key('brand-retry'),
-              onPressed: () =>
-                  setState(() => _future = loadBrandAtlas(widget.bundle)),
-              icon: const Icon(Icons.refresh),
-              label: Text(_t('Retry', 'Повторить')),
-            ),
-          ),
-        );
-      }
-      if (!snapshot.hasData) {
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(_t('Brand atlas', 'Атлас брендов')),
-            actions: [
-              FactPracticeAction(scope: 'brands', bundle: widget.bundle),
-            ],
-          ),
-          body: const Center(child: CircularProgressIndicator()),
-        );
-      }
-      final atlas = snapshot.data!;
+      final atlas = snapshot.data;
       return Scaffold(
         appBar: AppBar(
           title: Text(_t('Brand atlas', 'Атлас брендов')),
           actions: [FactPracticeAction(scope: 'brands', bundle: widget.bundle)],
         ),
-        body: _practice ? _practiceView(atlas) : _explorer(atlas),
+        body: snapshot.hasError
+            ? Center(
+                child: FilledButton.icon(
+                  key: const Key('brand-retry'),
+                  onPressed: () =>
+                      setState(() => _future = loadBrandAtlas(widget.bundle)),
+                  icon: const Icon(Icons.refresh),
+                  label: Text(_t('Retry', 'Повторить')),
+                ),
+              )
+            : atlas == null
+            ? const Center(child: CircularProgressIndicator())
+            : _practice
+            ? _practiceView(atlas)
+            : _explorer(atlas),
       );
     },
+  );
+
+  Widget _menuLabel(String text) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(text)),
+        const Icon(Icons.arrow_drop_down),
+      ],
+    ),
+  );
+
+  Widget _cardHeader(String name, VoidCallback onClose) => Row(
+    children: [
+      Expanded(
+        child: Text(
+          _displayName(name),
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+      IconButton(
+        tooltip: _t('Close', 'Закрыть'),
+        onPressed: onClose,
+        icon: const Icon(Icons.close),
+      ),
+    ],
   );
 
   Widget _explorer(BrandAtlas atlas) {
@@ -777,24 +774,10 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                   ),
                 ],
                 onSelected: (value) => setState(() => _sort = value),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          _sort == 'name'
-                              ? _t('Name', 'Название')
-                              : _t('Founded', 'Год основания'),
-                        ),
-                      ),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
-                  ),
+                child: _menuLabel(
+                  _sort == 'name'
+                      ? _t('Name', 'Название')
+                      : _t('Founded', 'Год основания'),
                 ),
               ),
               OutlinedButton.icon(
@@ -821,19 +804,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                       ? null
                       : BrandQuestionKind.values.byName(value),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(child: Text(_topicName(_topic))),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
-                  ),
-                ),
+                child: _menuLabel(_topicName(_topic)),
               ),
               FilledButton.icon(
                 key: const Key('brand-train'),
@@ -920,20 +891,9 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AtlasMedia(scope: 'brands', entityId: brand.id),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _displayName(brand.name),
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ),
-                IconButton(
-                  tooltip: _t('Close', 'Закрыть'),
-                  onPressed: () => setState(() => _selectedBrand = null),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
+            _cardHeader(
+              brand.name,
+              () => setState(() => _selectedBrand = null),
             ),
             Text('${_sectorName(brand)} · ${_country(brand)}'),
             const SizedBox(height: 8),
@@ -1045,20 +1005,9 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _displayName(owner.name),
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ),
-                IconButton(
-                  tooltip: _t('Close', 'Закрыть'),
-                  onPressed: () => setState(() => _selectedOwner = null),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
+            _cardHeader(
+              owner.name,
+              () => setState(() => _selectedOwner = null),
             ),
             Text(_claim(owner.descriptionRu, owner.descriptionEn)),
             const SizedBox(height: 8),

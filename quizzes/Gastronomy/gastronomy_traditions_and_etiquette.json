@@ -126,7 +126,7 @@
     {
       "id": "q_gastronomy_традиции_и_этикет_8_food_95",
       "type": "choice",
-      "text": "Какая сеть ресторанов является крупнейшей в мире по количеству точек?",
+      "text": "Какая из этих сетей ресторанов является крупнейшей в мире по количеству точек?",
       "difficulty": 4,
       "options": [
         "McDonald’s",
@@ -136,8 +136,8 @@
         "Pizza Hut",
         "Starbucks"
       ],
-      "correct_answer": 2,
-      "explanation": "У Subway больше всего локаций по всему миру.",
+      "correct_answer": 0,
+      "explanation": "На конец 2025 года у McDonald’s более 45 тысяч ресторанов; Subway (около 37 тысяч) лидировал до начала 2020-х.",
       "correct_multi": null
     },
     {

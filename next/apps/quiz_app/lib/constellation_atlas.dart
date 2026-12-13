@@ -195,22 +195,18 @@ class _ConstellationAtlasPageState extends State<ConstellationAtlasPage> {
     );
   }
 
-  void _select(Map<String, dynamic> row) {
-    setState(() {
-      _selectedIndex = _constellations.indexOf(row);
-      _star = null;
-      _controller.value = Matrix4.identity();
-    });
-  }
+  void _selectIndex(int index) => setState(() {
+    _selectedIndex = index;
+    _star = null;
+    _controller.value = Matrix4.identity();
+  });
 
-  void _move(int direction) {
-    setState(() {
-      _selectedIndex = (_selectedIndex + direction) % _constellations.length;
-      if (_selectedIndex < 0) _selectedIndex += _constellations.length;
-      _star = null;
-      _controller.value = Matrix4.identity();
-    });
-  }
+  void _select(Map<String, dynamic> row) =>
+      _selectIndex(_constellations.indexOf(row));
+
+  // Dart's % is never negative for a positive divisor, so this wraps both ways.
+  void _move(int direction) =>
+      _selectIndex((_selectedIndex + direction) % _constellations.length);
 
   Future<void> _showStar(Map<String, dynamic> star) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -264,10 +260,7 @@ class _ConstellationAtlasPageState extends State<ConstellationAtlasPage> {
     final current = _controller.value.getMaxScaleOnAxis();
     final target = (current * factor).clamp(1.0, 8.0).toDouble();
     if (target == current) return;
-    if (target == 1) {
-      setState(() => _controller.value = Matrix4.identity());
-      return;
-    }
+    if (target == 1) return _reset();
     final step = target / current;
     setState(
       () => _controller.value = Matrix4.copy(_controller.value)
