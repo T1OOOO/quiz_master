@@ -1,0 +1,153 @@
+{
+  "schema": "quizipedia.classic-revision-proposals.v1",
+  "created_at": "2026-12-14",
+  "scope": "Drafts under next/content/*/draft.json that supply server /quiz/ packs. These are proposals only; no live pack was changed.",
+  "matching_note": "Each proposal identifies the canonical draft question_id and its source production pack. Apply only after a fact/editorial review; no source pack is changed by this file.",
+  "source_check_date": "2026-12-14",
+  "revisions": [
+    {
+      "slug": "prep-history-events",
+      "question_id": "history-001",
+      "production_pack": "quizzes/Preparation/prep_history_events.json",
+      "current_stem": "Когда Континентальный конгресс принял текст Декларации независимости США?",
+      "issue": "Формат чистого запоминания даты не объясняет распространённую путаницу между принятием и подписанием документа.",
+      "replacement": {
+        "id": "prep-history-us-declaration-adoption-v1",
+        "stem": "Какое событие произошло 4 июля 1776 года, а не 2 августа того же года?",
+        "options": ["Континентальный конгресс принял Декларацию независимости", "Все делегаты подписали окончательный пергамент", "Вступила в силу Конституция США", "Началась Конституционная конвенция"],
+        "correct_option_index": 0,
+        "explanation": "4 июля Конгресс принял текст Декларации; подписывать пергамент делегаты начали 2 августа. Вопрос проверяет различие событий, а не одну изолированную дату.",
+        "difficulty": "medium",
+        "distractor_rationale": ["Правильное историческое действие", "Правдоподобная, но неверная подмена даты", "Конституция была принята позднее", "Конвенция состоялась в 1787 году"],
+        "source_url": "https://www.archives.gov/historical-docs/declaration",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-history-events",
+      "question_id": "history-002",
+      "production_pack": "quizzes/Preparation/prep_history_events.json",
+      "current_stem": "В какой день вступил в силу Устав ООН?",
+      "issue": "Две значимые даты (подписание и вступление в силу) даны без контекста; после ответа нет теории.",
+      "replacement": {
+        "id": "prep-history-un-charter-force-v1",
+        "stem": "Устав ООН подписали в Сан‑Франциско 26 июня 1945 года. Когда он вступил в силу и ООН официально начала существование?",
+        "options": ["24 октября 1945 года", "26 июня 1945 года", "10 декабря 1948 года", "1 января 1946 года"],
+        "correct_option_index": 0,
+        "explanation": "Подписание и вступление в силу — разные даты: Устав был подписан 26 июня, а вступил в силу 24 октября 1945 года.",
+        "difficulty": "easy",
+        "distractor_rationale": ["Верная дата вступления в силу", "Дата подписания, а не вступления в силу", "Дата Всеобщей декларации прав человека", "Правдоподобная, но неверная дата"],
+        "source_url": "https://www.un.org/en/about-us/un-charter",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-history-events",
+      "question_id": "history-003",
+      "production_pack": "quizzes/Preparation/prep_history_events.json",
+      "current_stem": "Какая миссия первой доставила людей на поверхность Луны?",
+      "issue": "Хороший факт, но без объяснения различия между облётом Луны, посадкой и аварийной миссией.",
+      "replacement": {
+        "id": "prep-history-apollo-landing-v1",
+        "stem": "Какая миссия впервые доставила людей на лунную поверхность, тогда как «Аполлон‑8» только облетел Луну?",
+        "options": ["Аполлон‑11", "Аполлон‑8", "Аполлон‑13", "Аполлон‑17"],
+        "correct_option_index": 0,
+        "explanation": "«Аполлон‑11» совершил первую пилотируемую посадку; «Аполлон‑8» выполнил облёт Луны, «Аполлон‑13» не сел из‑за аварии, а «Аполлон‑17» был последней лунной посадкой программы.",
+        "difficulty": "medium",
+        "distractor_rationale": ["Первая пилотируемая посадка", "Первый пилотируемый облёт", "Известная аварийная миссия", "Поздняя, но не первая посадка"],
+        "source_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-history-events",
+      "question_id": "history-004",
+      "production_pack": "quizzes/Preparation/prep_history_events.json",
+      "current_stem": "На каком корабле Юрий Гагарин совершил первый полёт человека в космос?",
+      "issue": "Шаблон «один факт — одно название» не создаёт связи с историческим контекстом и позволяет угадывать по похожим названиям.",
+      "replacement": {
+        "id": "prep-history-gagarin-vostok-v1",
+        "stem": "Юрий Гагарин стал первым человеком в космосе во время одного витка вокруг Земли. Как назывался его корабль?",
+        "options": ["Восток‑1", "Восход‑1", "Союз‑1", "Восток‑2"],
+        "correct_option_index": 0,
+        "explanation": "Первый полёт человека в космос 12 апреля 1961 года состоялся на «Востоке‑1». Названия «Восход» и «Союз» относятся к другим советским программам.",
+        "difficulty": "easy",
+        "distractor_rationale": ["Верный корабль", "Другая программа с экипажем", "Другая программа и миссия", "Следующий корабль серии «Восток»"],
+        "source_url": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-history-events",
+      "question_id": "history-005",
+      "production_pack": "quizzes/Preparation/prep_history_events.json",
+      "current_stem": "В каком году СССР запустил первый искусственный спутник Земли, «Спутник-1»?",
+      "issue": "Годы в вариантах равномерно отстоят друг от друга, поэтому вопрос слишком легко берётся приблизительным знанием эпохи.",
+      "replacement": {
+        "id": "prep-history-sputnik-context-v1",
+        "stem": "Какое событие произошло раньше остальных?",
+        "options": ["Запуск «Спутника‑1»", "Первый полёт человека в космос", "Высадка «Аполлона‑11» на Луну", "Первый полёт «Спейс шаттла»"],
+        "correct_option_index": 0,
+        "explanation": "«Спутник‑1» был запущен в 1957 году; далее следуют полёт Гагарина (1961), посадка «Аполлона‑11» (1969) и первый полёт Space Shuttle (1981).",
+        "difficulty": "medium",
+        "distractor_rationale": ["Самое раннее событие", "1961 год", "1969 год", "1981 год"],
+        "source_url": "https://www.nasa.gov/history/sputnik/",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-capitals-world",
+      "question_id": "capw-801d54986078",
+      "production_pack": "quizzes/Preparation/prep_capitals_world.json",
+      "current_stem": "Какой город является столицей государства «Андорра»?",
+      "issue": "В пакетах столиц используются повторяющиеся далёкие варианты; они проверяют узнавание, а не различение близких географических понятий.",
+      "replacement": {
+        "id": "prep-capitals-andorra-la-vella-v1",
+        "stem": "Какой из этих городов является столицей Андорры?",
+        "options": ["Андорра-ла-Велья", "Сан-Марино", "Вадуц", "Люксембург"],
+        "correct_option_index": 0,
+        "explanation": "Андорра-ла-Велья — столица Андорры; остальные варианты — столицы других малых европейских государств или Люксембурга.",
+        "difficulty": "medium",
+        "distractor_rationale": ["Верная столица", "Столица Сан-Марино", "Столица Лихтенштейна", "Столица Люксембурга"],
+        "source_url": "https://www.britannica.com/place/Andorra-la-Vella",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "prep-flags-world",
+      "question_id": "flag-9a42e01",
+      "production_pack": "quizzes/Preparation/prep_flags_world.json",
+      "current_stem": "Какой стране принадлежит этот флаг?",
+      "issue": "195 подряд идущих вопросов имеют одинаковый stem; при отключённом/неподгруженном изображении задание становится неразрешимым и не объясняет отличительный признак.",
+      "replacement": {
+        "id": "prep-flags-nordic-cross-v1",
+        "stem": "На флаге страны изображён синий скандинавский крест с белой каймой на красном поле. Что это за страна?",
+        "options": ["Норвегия", "Исландия", "Дания", "Финляндия"],
+        "correct_option_index": 0,
+        "explanation": "У Норвегии красное поле, белая кайма и синий крест. У Исландии цвета фона и креста поменяны; у Дании крест белый; у Финляндии белое поле.",
+        "difficulty": "medium",
+        "distractor_rationale": ["Точное совпадение признаков", "Похожая инверсия цветов", "Скандинавский крест, но без синего", "Синий крест, но белый фон"],
+        "source_url": "https://www.regjeringen.no/en/topics/the-royal-house-and-the-royal-family/the-norwegian-flag/id448272/",
+        "source_accessed": "2026-12-14"
+      }
+    },
+    {
+      "slug": "film-craft-20261013",
+      "question_id": "film-craft-pilot-001",
+      "production_pack": "/app/quizzes/Preparation/film_craft_20261013.json",
+      "current_stem": "Как называется работа, когда для экрана заново исполняют шаги, шорох одежды и звуки реквизита, синхронизируя их с кадром?",
+      "issue": "Качественный предметный вопрос, но пакет содержит лишь четыре задания и не должен продаваться как самостоятельный квиз.",
+      "replacement": {
+        "id": "film-craft-foley-v1",
+        "stem": "В сцене шаги по гравию и шорох куртки записывают заново, синхронизируя их с картинкой. Как называется эта работа?",
+        "options": ["Фоли", "ADR", "Закадровый текст", "Полевой звук"],
+        "correct_option_index": 0,
+        "explanation": "Фоли — студийное исполнение бытовых звуков под изображение. ADR — повторная запись диалога, а не шагов и реквизита.",
+        "difficulty": "medium",
+        "distractor_rationale": ["Верный термин", "Похожая постпроизводственная практика, но для реплик", "Речь поверх изображения", "Звук, записанный на площадке"],
+        "source_url": "https://www.britannica.com/art/Foley-sound-effects",
+        "source_accessed": "2026-12-14"
+      }
+    }
+  ]
+}

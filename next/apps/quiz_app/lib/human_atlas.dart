@@ -21,6 +21,8 @@ class _HumanAtlasPageState extends State<HumanAtlasPage> {
   late bool _startInPractice = widget.startInPractice;
   late _AtlasLevel _level = _startInPractice
       ? _AtlasLevel.structures
+      : supportsAnatomy3D
+      ? _AtlasLevel.model
       : _AtlasLevel.body;
   final _bodyKey = GlobalKey();
   final _detailSelection = ValueNotifier<String?>(null);

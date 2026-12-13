@@ -204,9 +204,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         title: ru ? section.$1 : section.$2,
         topic: _factTopic(scope),
         parts: [
-          for (final rows in chapterGroups(questions, subject))
+          for (final (index, rows) in chapterGroups(questions, subject).indexed)
             QuizChapter(
-              '${chapterSubjects(rows.map(subject), ru ? section.$1 : section.$2)} · ${chapterRange(name(rows.first), name(rows.last))}',
+              '${rows.map(subject).where((s) => s.isNotEmpty).toSet().take(2).join(ru ? ' и ' : ' and ')} · ${ru ? 'раунд' : 'round'} ${index + 1}',
               rows.length,
               const {
                     'capital',
@@ -594,7 +594,15 @@ class _ChapterArt extends StatelessWidget {
 }
 
 class _QuizMeta extends StatelessWidget {
-  const _QuizMeta({required this.count, required this.level, required this.ru});
+  const _QuizMeta({
+    required this.count,
+    required this.level,
+    required this.ru,
+    this.topicCount,
+    this.overview = false,
+  });
+  final int? topicCount;
+  final bool overview;
   final int count, level;
   final bool ru;
   @override
@@ -610,7 +618,11 @@ class _QuizMeta extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
-            strings.uiQuestionsCount(count),
+            overview
+                ? (topicCount == null
+                      ? (ru ? 'Квиз' : 'Quiz')
+                      : (ru ? 'Тем: $topicCount' : 'Topics: $topicCount'))
+                : strings.uiQuestionsCount(count),
             style: theme.textTheme.bodySmall,
           ),
           Row(

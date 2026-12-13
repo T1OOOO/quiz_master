@@ -1,6 +1,6 @@
 /// Full prompt pools, checked against the game loaders in playable_counts_test.
 const playableQuestionCounts = <String, int>{
-  'actors': 349,
+  'actors': 347,
   'animals': 98,
   'ariaWorks': 53,
   'artTest': 60,
@@ -11,7 +11,7 @@ const playableQuestionCounts = <String, int>{
   'bread': 51,
   'cars': 53,
   'cats': 50,
-  'childhoodPhotos': 300,
+  'childhoodPhotos': 298,
   'classicalTest': 54,
   'cocktails': 52,
   'composers': 71,

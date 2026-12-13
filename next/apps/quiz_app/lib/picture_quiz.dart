@@ -984,7 +984,7 @@ class PictureQuizPage extends StatelessWidget {
         ? entries.where((entry) => entry.region == 'ru').toList()
         : entries;
     if (fullPool) {
-      final prompts = {for (final entry in selected) entry.questionKey};
+      final prompts = _eligiblePrompts(selected);
       return prompts.length >= 4 ? prompts.length : 0;
     }
     return buildPictureRound(selected, Random(0), maxQuestions: 20).length;
@@ -1157,13 +1157,67 @@ class _PictureTheoryState extends State<_PictureTheory> {
         return const Center(child: CircularProgressIndicator());
       final entries = snapshot.data!;
       final practiceCount = entries.map((e) => e.questionKey).toSet().length;
-      final introduction = widget.topic == _PictureTopic.operaTest
-          ? (widget.ru
-                ? 'Ария выражает переживание героя, речитатив продвигает действие, а ансамбль соединяет несколько персонажей. Все вопросы тренировки собраны ниже с разбором.'
-                : 'Every practice question is collected below, with separate question, answer, and explanation sections.')
-          : (widget.ru
-                ? 'Обратите внимание на детали, по которым узнаете ответ в игре.'
-                : 'Look for details that will help you recognise the answer during practice.');
+      if (widget.topic == _PictureTopic.flags) {
+        return LayoutBuilder(
+          builder: (context, box) {
+            final columns = (box.maxWidth / 265).floor().clamp(1, 5);
+            return GridView.builder(
+              padding: const EdgeInsets.all(12),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                mainAxisExtent:
+                    124 + MediaQuery.textScalerOf(context).scale(48),
+              ),
+              itemCount: entries.length,
+              itemBuilder: (context, i) {
+                final e = entries[i];
+                return Card(
+                  key: Key('picture-theory-${e.questionKey}'),
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      children: [
+                        Expanded(child: _flagVisual(e.flag!)),
+                        Text(
+                          e.name,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        TextButton(
+                          onPressed: () => launchUrl(Uri.parse(e.source)),
+                          child: Text(e.credit),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        );
+      }
+      final introduction = widget.ru
+          ? switch (widget.topic) {
+              _PictureTopic.landmarks => 'Сначала посмотрите на силуэт. Форма арки, число башен и материал фасада помогут отличить похожие памятники. Под снимком указано, где искать это место.',
+              _PictureTopic.cats || _PictureTopic.dogs => 'Сравнивайте форму ушей, длину морды, хвост и пропорции тела. Окрас у животных одной породы может различаться.',
+              _PictureTopic.birds => 'Сравните клювы, длину ног и рисунок оперения. Обратите внимание на то, где птица ищет пищу.',
+              _PictureTopic.artTest ||
+              _PictureTopic.paintings ||
+              _PictureTopic.painters => 'Присмотритесь к источнику света, цветам и расположению фигур. Сравните, как разные художники изображают похожие сюжеты.',
+              _PictureTopic.operaTest => 'Ария раскрывает чувства героя, речитатив часто продвигает действие, а в ансамбле слышны голоса нескольких персонажей.',
+              _PictureTopic.balletTest => 'Вспомните героев спектакля и его музыку. Для терминов важны исходная поза, направление движения и то, как танцовщик переносит вес.',
+              _PictureTopic.classicalTest => 'Мелодия складывается из звуков разной высоты, ритм задаёт их длительности. Тембр помогает различать инструменты на слух.',
+              _PictureTopic.deviceTest => 'Что подают на вход прибора и что получают на выходе? Найдите деталь, которая превращает движение, свет или давление в результат.',
+              _PictureTopic.cocktails => 'Ищите основу напитка, затем сравните кислые, сладкие и горькие компоненты. У похожих рецептов решающей бывает одна добавка.',
+              _ when widget.topic.isAudio => 'Прослушайте начало, затем сравните тембр голоса, инструменты и ритм. Попробуйте узнать запись до того, как прочитаете подпись.',
+              _ => '',
+            }
+          : '';
       return ListView(
         padding: EdgeInsets.symmetric(
           horizontal: max(16, (MediaQuery.sizeOf(context).width - 900) / 2),
@@ -1180,9 +1234,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                   Text(
                     widget.topic == _PictureTopic.operaTest
                         ? (widget.ru ? 'Разбор оперы' : 'Opera review')
-                        : (widget.ru
-                              ? 'Материал к практике'
-                              : 'Practice guide'),
+                        : (widget.ru ? widget.topic.ru : widget.topic.en),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 6),
@@ -1192,7 +1244,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(height: 6),
-                  Text(introduction),
+                  if (introduction.isNotEmpty) Text(introduction),
                 ],
               ),
             ),
@@ -1269,7 +1321,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                     ] else if (_hasVisual(entry)) ...[
                       const SizedBox(height: 12),
                       SizedBox(
-                        height: 220,
+                        height: 190,
                         child: Center(child: _entryVisual(entry, widget.ru)!),
                       ),
                     ],
@@ -2614,6 +2666,22 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
   );
 }
 
+// Use the same eligibility rule for counts and for chapter membership.
+/// A portrait needs enough matching alternatives to be playable.
+List<PictureEntry> _eligiblePrompts(List<PictureEntry> all) {
+  final people = <String, int>{};
+  for (final entry in all) {
+    if (entry.genderKey case final key?)
+      people.update(key, (v) => v + 1, ifAbsent: () => 1);
+  }
+  return {
+    for (final e in all)
+      if (e.genderKey == null ||
+          (e.genderKey!.isNotEmpty && (people[e.genderKey] ?? 0) >= 4))
+        e.questionKey: e,
+  }.values.toList();
+}
+
 Future<List<QuizChapter>> pictureChapters(
   AssetBundle bundle,
   String id,
@@ -2621,18 +2689,39 @@ Future<List<QuizChapter>> pictureChapters(
 ) async {
   final topic = _PictureTopic.values.byName(id);
   final all = await _entries(bundle, topic, ru);
-  final people = <String, int>{};
-  for (final entry in all) {
-    if (entry.genderKey case final key?)
-      people.update(key, (v) => v + 1, ifAbsent: () => 1);
-  }
-  final entries = {
-    for (final e in all)
-      if (e.genderKey == null ||
-          (e.genderKey!.isNotEmpty && (people[e.genderKey] ?? 0) >= 4))
-        e.questionKey: e,
-  }.values.toList();
+  final entries = _eligiblePrompts(all);
   final sections = <String, (String, String, int)>{};
+  const collections = {
+    'landmarks',
+    'cars',
+    'cats',
+    'dogs',
+    'birds',
+    'animals',
+    'bread',
+    'salads',
+    'plants',
+    'rarePlants',
+    'rareAnimals',
+    'worldDishes',
+    'sportsTeams',
+    'cocktails',
+  };
+  String entryId(PictureEntry e) => (e.tagId ?? e.asset ?? '').split('/').last;
+  if (collections.contains(id)) {
+    final data = jsonDecode(
+      await bundle.loadString('assets/quizipedia/quiz_themes.json'),
+    ) as Map;
+    for (final group in data[id] as List) {
+      for (final key in group[2] as List) {
+        sections[key as String] = (
+          group[0] as String,
+          group[1] as String,
+          topicLevel(id),
+        );
+      }
+    }
+  }
   if (id == 'pasta' || id == 'dumplings') {
     final dishes = jsonDecode(
       await bundle.loadString('assets/quizipedia/food_varieties.json'),
@@ -2802,7 +2891,9 @@ Future<List<QuizChapter>> pictureChapters(
     }
   }
   (String, String, int)? section(PictureEntry e) =>
-      sections[id == 'pasta' || id == 'dumplings'
+      sections[collections.contains(id)
+          ? entryId(e)
+          : id == 'pasta' || id == 'dumplings'
           ? e.asset
           : id == 'flags'
           ? e.name
@@ -2833,31 +2924,79 @@ Future<List<QuizChapter>> pictureChapters(
 
   String key(PictureEntry e) =>
       '${_sportFamily(e.comparisonGroup) ?? ''}/${subject(e)}/${(e.year ?? 0).toString().padLeft(5, '0')}/${e.name}';
-  entries.sort((a, b) => key(a).compareTo(key(b)));
-  String label(List<PictureEntry> rows) {
+  // Authored question sets have a deliberate order. Sorting by answer
+  // destroys that order and leaks answers in the chapter chooser.
+  if (!topic.isTest && !topic.isAudio)
+    entries.sort((a, b) => key(a).compareTo(key(b)));
+  String label(List<PictureEntry> rows, int index) {
     final years = rows.map((e) => e.year).whereType<int>().toList()..sort();
     final groups = rows.map(subject).where((e) => e.isNotEmpty).toSet();
     final span = years.isEmpty
         ? ''
         : chapterRange('${years.first}', '${years.last}');
-    if (groups.length == 1 && span.isEmpty) {
-      final first = rows.first.name.characters.first.toUpperCase();
-      final last = rows.last.name.characters.first.toUpperCase();
-      return '${groups.first} · ${chapterRange(first, last)}';
+    String t(String a, String b) => ru ? a : b;
+    final round = t('Раунд ${index + 1}', 'Round ${index + 1}');
+    if (span.isNotEmpty) {
+      final prefix = switch (id) {
+        'paintings' => t('Картины', 'Paintings'),
+        'painters' => t('Авторы картин', 'Artists'),
+        'presenters' => t(
+          'Ведущие по году рождения',
+          'Presenters by birth year',
+        ),
+        _ => groups.take(3).join(' · '),
+      };
+      return [if (prefix.isNotEmpty) prefix, span].join(' · ');
     }
-    if (groups.length > 1) return chapterSubjects(groups, '');
-    if (span.isNotEmpty)
-      return [if (groups.isNotEmpty) groups.first, span].join(' · ');
-    if (topic.isTest)
-      return ru
-          ? 'Понятия и примеры · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}'
-          : 'Concepts · ${chapterRange(rows.first.name.characters.first, rows.last.name.characters.first)}';
-    if (id == 'birds') {
-      final first = rows.first.name.characters.first.toUpperCase();
-      final last = rows.last.name.characters.first.toUpperCase();
-      return '${ru ? "Птицы" : "Birds"} · $first–$last';
-    }
-    return chapterRange(rows.first.name, rows.last.name);
+    final pair = switch (id) {
+      'classicalTest' => [
+        t('Инструменты и язык музыки', 'Instruments and notation'),
+        t('Узнай композитора по произведению', 'Composers and their works'),
+      ],
+      'operaTest' => [
+        t('Герои, арии и сюжеты опер', 'Opera characters, arias and plots'),
+        t(
+          '«Кармен» от хабанеры до финала',
+          'Carmen from the Habanera to the finale',
+        ),
+      ],
+      'balletTest' => [
+        t('Балеты и их композиторы', 'Ballets and composers'),
+        t('Движения и язык балета', 'Ballet steps and terminology'),
+      ],
+      'artTest' => [
+        t('Картины и художники', 'Paintings and artists'),
+        t('Мастера и приёмы живописи', 'Artists and techniques'),
+      ],
+      'deviceTest' => [
+        t('Для чего служили эти приборы?', 'What were these devices for?'),
+        t(
+          'Как работали изобретения прошлого?',
+          'How did these inventions work?',
+        ),
+      ],
+      'ariaWorks' => [
+        t('Узнай арию по голосу', 'Recognise an aria by voice'),
+        t('Арии в исторических записях', 'Arias in historic recordings'),
+      ],
+      _ => const <String>[],
+    };
+    if (index < pair.length) return pair[index];
+    final name = switch (id) {
+      'works' => t('Узнай произведение на слух', 'Name the work by ear'),
+      'composers' => t('Кто написал эту музыку?', 'Who composed this music?'),
+      'performers' => t(
+        'Чей голос или оркестр звучит?',
+        'Name the voice or orchestra',
+      ),
+      'songTitles' => t('Узнай песню по фрагменту', 'Name the song'),
+      'songPerformers' => t('Кто исполняет песню?', 'Name the performer'),
+      _ =>
+        groups.isEmpty
+            ? (ru ? topic.ru : topic.en)
+            : groups.take(2).join(' · '),
+    };
+    return '$name · $round';
   }
 
   const sportsArt = {
@@ -2886,13 +3025,15 @@ Future<List<QuizChapter>> pictureChapters(
           for (final rows in themed.values)
             ...chapterGroups(rows, (e) => e.comparisonGroup),
         ]
+      : id == 'balletTest' && entries.length == 54
+      ? [entries.take(25).toList(), entries.skip(25).toList()]
       : chapterGroups(entries, subject);
   return [
-    for (final rows in groups)
+    for (final (index, rows) in groups.indexed)
       QuizChapter(
         curated && themed[subject(rows.first)]!.length == rows.length
             ? subject(rows.first)
-            : label(rows),
+            : label(rows, index),
         rows.length,
         section(rows.first)?.$3 ?? topicLevel(id),
         (context) => _PictureRound(

@@ -590,7 +590,15 @@ class _MainNavigation extends StatelessWidget {
                                   child: navigationArt(art, 32),
                                 ),
                                 const SizedBox(height: 3),
-                                Text(label),
+                                Text(
+                                  label,
+                                  style: Theme.of(context).textTheme.labelMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
+                                      ),
+                                ),
                               ],
                             ),
                           ),

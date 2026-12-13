@@ -10,6 +10,7 @@ import 'package:quiz_app/fact_practice.dart';
 import 'package:quiz_app/fact_practice_models.dart';
 import 'package:quiz_app/periodic_elements.dart';
 import 'package:quiz_app/playable_counts.dart';
+import 'package:quiz_app/screen_catalog.dart';
 
 class _CatalogFiles extends CachingAssetBundle {
   @override
@@ -55,7 +56,11 @@ void main() {
       counts['films'] = (screens['films'] as List)
           .where((e) => !(e['credit'] as String).contains(' / '))
           .length;
-      counts['actors'] = (screens['actors'] as List).length;
+      counts['actors'] = (await screenChapters(
+        files,
+        true,
+        true,
+      )).fold<int>(0, (sum, chapter) => sum + chapter.count);
       counts['hits'] =
           ((await read('music_popular.json'))['entries'] as List).length;
       final countries =

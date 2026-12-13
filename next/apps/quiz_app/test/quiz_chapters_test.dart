@@ -104,6 +104,23 @@ void main() {
             ),
           );
         }
+        expect(
+          parts.fold<int>(0, (n, p) => n + p.count),
+          playableQuestionCount(id),
+          reason: id,
+        );
+        if (id == 'landmarks') {
+          expect(
+            parts.map((c) => c.name),
+            containsAll([
+              'Мосты, башни и дворцы',
+              'Древние цивилизации и святыни',
+            ]),
+          );
+          expect(parts.every((c) => c.read != null), isTrue);
+        }
+        if (id == 'rareAnimals')
+          expect(parts.map((c) => c.name).toSet(), hasLength(8));
         for (final p in parts) {
           expect(p.name.trim(), isNotEmpty, reason: id);
           expect(p.level, inInclusiveRange(1, 4));

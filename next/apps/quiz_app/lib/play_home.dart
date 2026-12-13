@@ -1442,6 +1442,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       details: isQuiz && game.questionCount > 1
                           ? _QuizMeta(
                               count: game.questionCount,
+                              topicCount:
+                                  _seriesLink(game) != null &&
+                                      uri.path.startsWith('/play/') &&
+                                      !id.startsWith('fact-')
+                                  ? chapterCount(game.questionCount)
+                                  : null,
+                              overview: true,
                               level: level,
                               ru: ru,
                             )
@@ -1589,7 +1596,7 @@ class _TopicAtlases extends StatelessWidget {
       cards.length,
       (width / (94 * scale)).floor().clamp(1, 3),
     );
-    final cardWidth = (width - 10 * (columns - 1)) / columns;
+    final cardWidth = min(280.0, (width - 10 * (columns - 1)) / columns);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Wrap(
