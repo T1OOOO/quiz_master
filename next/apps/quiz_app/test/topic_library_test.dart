@@ -67,7 +67,16 @@ void main() {
     expect(find.byKey(const Key('study-back-to-library')), findsOneWidget);
     expect(find.byKey(const Key('study-next-article')), findsOneWidget);
     final heading = find.byKey(const Key('study-answer-heading'));
-    await tester.scrollUntilVisible(heading, 100);
+    await tester.scrollUntilVisible(
+      heading,
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(StudyArticlePage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(heading, findsOneWidget);
     expect(find.widgetWithText(TextButton, 'Источник 0'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));

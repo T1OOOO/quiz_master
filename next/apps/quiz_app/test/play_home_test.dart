@@ -294,7 +294,13 @@ void main() {
     await tester.scrollUntilVisible(
       item,
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .first,
     );
     final router = GoRouter.of(tester.element(item));
     await tester.tap(item);
