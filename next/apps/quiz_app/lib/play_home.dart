@@ -719,21 +719,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       builder: (context, box) {
         final hasContents =
             current != null && sections.length > 1 && !natureDirectory;
-        final side = (hasContents || overview) && box.maxWidth >= 900;
+        final side = hasContents && box.maxWidth >= 900;
         final available = box.maxWidth - (side ? 258 : 0);
-        final margin = max(16.0, (available - (overview ? 1480 : 1580)) / 2);
+        final margin = max(16.0, (available - (overview ? 1240 : 1580)) / 2);
         final width = available - 2 * margin;
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
             MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
+        final inset = short ? 0.0 : 12.0;
+        final inner = width - 2 * inset;
         final cols = short
             ? (width / (190 * scale)).floor().clamp(2, 5)
-            : width < 276 * scale
-            ? 1
-            : width < 525 * scale
+            : inner >= 930 * scale
+            ? 6
+            : inner >= 475 * scale
+            ? 3
+            : inner >= 264 * scale
             ? 2
-            : (width / (230 * scale)).round().clamp(3, 6);
-        final tileWidth = (width - (cols - 1) * 10) / cols;
+            : 1;
+        final tileWidth = (inner - (cols - 1) * 10) / cols;
         final shelves = [
           (
             t('Мир вокруг нас', 'Our world'),
@@ -768,6 +772,20 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           Icons.interests_outlined,
           other,
         ));
+        String scene(IconData icon) =>
+            'assets/quizipedia/scene-${icon == Icons.palette_outlined
+                ? 'culture'
+                : icon == Icons.interests_outlined
+                ? 'studio'
+                : 'world'}.webp';
+        final backdrop = scene(
+          shelves
+              .firstWhere(
+                (s) => s.$3.contains(current),
+                orElse: () => shelves.last,
+              )
+              .$2,
+        );
         if (short) {
           shelves
             ..clear()
@@ -862,66 +880,31 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
               child: Text(heading, style: theme.textTheme.titleLarge),
             ),
-            if (overview)
-              for (final (name, _, items) in shelves) ...[
-                if (name.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 12, 0, 4),
-                    child: Text(
-                      name,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colors.primary,
-                      ),
-                    ),
-                  ),
-                for (final topic in items.where(categories.contains))
-                  ListTile(
-                    dense: true,
-                    leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
-                        catThemeArtAsset(topic),
-                        width: 32,
-                        height: 32,
-                        fit: BoxFit.cover,
-                        excludeFromSemantics: true,
-                      ),
-                    ),
-                    title: Text(label(topic)),
-                    onTap: () => open(
-                      Uri(
-                        path: '/quizipedia',
-                        queryParameters: {'topic': topic},
-                      ).toString(),
-                    ),
-                  ),
-              ],
-            if (!overview)
-              for (final section in <String?>[null, ...sections])
-                ListTile(
-                  selected: selectedSection == section,
-                  selectedTileColor: colors.primaryContainer,
-                  selectedColor: colors.onPrimaryContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  dense: true,
-                  leading: sectionArt(section, 32),
-                  title: Text(
-                    section == null ? all : sectionName(section),
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  trailing: section == null
-                      ? null
-                      : Text('${itemsIn(section).length}'),
-                  onTap: () {
-                    if (sheet) Navigator.pop(context);
-                    if (selectedSection != section) setSection(section);
-                  },
+            for (final section in <String?>[null, ...sections])
+              ListTile(
+                selected: selectedSection == section,
+                selectedTileColor: colors.primaryContainer,
+                selectedColor: colors.onPrimaryContainer,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
                 ),
+                dense: true,
+                leading: sectionArt(section, 32),
+                title: Text(
+                  section == null ? all : sectionName(section),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                trailing: section == null
+                    ? null
+                    : Text('${itemsIn(section).length}'),
+                onTap: () {
+                  if (sheet) Navigator.pop(context);
+                  if (selectedSection != section) setSection(section);
+                },
+              ),
           ],
         );
         final grid = CustomScrollView(
@@ -1163,59 +1146,128 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       const SizedBox(height: 8),
                       for (final (name, icon, items) in shelves)
                         if (items.any(categories.contains)) ...[
-                          if (!short)
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                top: 4,
-                                bottom: 10,
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(icon, color: colors.primary, size: 19),
-                                  const SizedBox(width: 7),
-                                  Expanded(
-                                    child: Text(
-                                      name,
-                                      style: theme.textTheme.titleMedium,
+                          Padding(
+                            padding: EdgeInsets.only(bottom: short ? 0 : 16),
+                            child: DecoratedBox(
+                              decoration: short
+                                  ? const BoxDecoration()
+                                  : BoxDecoration(
+                                      borderRadius: BorderRadius.circular(24),
+                                      color: const Color(0xff172b42),
+                                      image: DecorationImage(
+                                        image: AssetImage(scene(icon)),
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                              child: Container(
+                                padding: EdgeInsets.all(inset),
+                                decoration: short
+                                    ? null
+                                    : BoxDecoration(
+                                        borderRadius: BorderRadius.circular(24),
+                                        border: Border.all(
+                                          color: colors.primary.withValues(
+                                            alpha: .36,
+                                          ),
+                                          strokeAlign:
+                                              BorderSide.strokeAlignOutside,
+                                        ),
+                                        gradient: const LinearGradient(
+                                          colors: [
+                                            Color(0x8c07172e),
+                                            Color(0x1007172e),
+                                          ],
+                                        ),
+                                      ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (!short)
+                                      Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          4,
+                                          4,
+                                          0,
+                                          16,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              icon,
+                                              color: const Color(0xffffd598),
+                                              size: 22,
+                                            ),
+                                            const SizedBox(width: 9),
+                                            Expanded(
+                                              child: Text(
+                                                name,
+                                                style: theme
+                                                    .textTheme
+                                                    .titleLarge
+                                                    ?.copyWith(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                      shadows: const [
+                                                        Shadow(
+                                                          blurRadius: 6,
+                                                          color: Colors.black,
+                                                        ),
+                                                      ],
+                                                    ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    Wrap(
+                                      spacing: 10,
+                                      runSpacing: 10,
+                                      children: [
+                                        for (final topic in items.where(
+                                          categories.contains,
+                                        ))
+                                          SizedBox(
+                                            width: tileWidth,
+                                            child: _TopicCover(
+                                              compact: short,
+                                              title: label(topic),
+                                              topic: topic,
+                                              quizCount: topic == 'Природа'
+                                                  ? (groups[topic] ??
+                                                            const <_GameLink>[])
+                                                        .map(
+                                                          (g) =>
+                                                              sectionByPath[g
+                                                                  .path],
+                                                        )
+                                                        .whereType<String>()
+                                                        .toSet()
+                                                        .length
+                                                  : (groups[topic]?.length ??
+                                                            0) +
+                                                        (readOnly[topic] ?? 0),
+                                              onTap: () => open(
+                                                Uri(
+                                                  path: '/quizipedia',
+                                                  queryParameters: {
+                                                    'topic': topic,
+                                                    if (!groups.containsKey(
+                                                      topic,
+                                                    ))
+                                                      'mode': 'theory',
+                                                  },
+                                                ).toString(),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          Wrap(
-                            spacing: 10,
-                            runSpacing: 10,
-                            children: [
-                              for (final topic in items.where(
-                                categories.contains,
-                              ))
-                                SizedBox(
-                                  width: tileWidth,
-                                  child: _TopicCover(
-                                    compact: short,
-                                    title: label(topic),
-                                    topic: topic,
-                                    quizCount: topic == 'Природа'
-                                        ? (groups[topic] ?? const <_GameLink>[])
-                                              .map((g) => sectionByPath[g.path])
-                                              .whereType<String>()
-                                              .toSet()
-                                              .length
-                                        : (groups[topic]?.length ?? 0) +
-                                              (readOnly[topic] ?? 0),
-                                    onTap: () => open(
-                                      Uri(
-                                        path: '/quizipedia',
-                                        queryParameters: {
-                                          'topic': topic,
-                                          if (!groups.containsKey(topic))
-                                            'mode': 'theory',
-                                        },
-                                      ).toString(),
-                                    ),
-                                  ),
-                                ),
-                            ],
                           ),
                         ],
                       const SizedBox(height: 18),
@@ -1407,14 +1459,36 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],
         );
-        if (!side) return grid;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: grid),
-            const VerticalDivider(width: 1),
-            SizedBox(width: 257, child: contents()),
-          ],
+        final content = !side
+            ? grid
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: grid),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 12, 10, 12),
+                    child: Material(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: BorderSide(color: colors.outlineVariant),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      color: colors.surfaceContainerLow,
+                      child: SizedBox(width: 248, child: contents()),
+                    ),
+                  ),
+                ],
+              );
+        if (current == null) return content;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(backdrop),
+              fit: BoxFit.cover,
+              opacity: theme.brightness == Brightness.dark ? .26 : .16,
+            ),
+          ),
+          child: content,
         );
       },
     );
@@ -1634,7 +1708,7 @@ class _TopicCover extends StatelessWidget {
           color: colors.surfaceContainerLow,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(15),
             side: BorderSide(color: colors.outlineVariant),
           ),
           child: InkWell(
@@ -1668,21 +1742,41 @@ class _TopicCover extends StatelessWidget {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AspectRatio(aspectRatio: 1.82, child: art),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 9, 12, 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              title,
-                              style: titleStyle,
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 3),
-                            Text(topics, style: meta),
-                          ],
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 8,
                         ),
+                        child: Text(
+                          title,
+                          style: titleStyle,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      Stack(
+                        children: [
+                          AspectRatio(aspectRatio: 1.42, child: art),
+                          Positioned(
+                            right: 6,
+                            bottom: 6,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: const Color(0xd9112035),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                child: Text(
+                                  topics,
+                                  style: meta.copyWith(color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

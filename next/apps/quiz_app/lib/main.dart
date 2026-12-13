@@ -478,16 +478,19 @@ class _MainNavigation extends StatelessWidget {
       _ => 0,
     };
     final sections = [
-      ('/quizipedia', 'nav-games.webp', strings.uiTopics),
-      ('/study', 'nav-catalog.webp', ru ? 'Библиотека' : 'Library'),
-      ('/history', 'nav-campaign.webp', strings.uiHistory),
+      ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
+      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
+      ('/history', 'lesson-cat-sport.webp', strings.uiHistory),
     ];
-    Widget navigationArt(String file, double size) => Image.asset(
-      'assets/quizipedia/$file',
-      width: size,
-      height: size,
-      fit: BoxFit.contain,
-      excludeFromSemantics: true,
+    Widget navigationArt(String file, double size) => ClipRRect(
+      borderRadius: BorderRadius.circular(size * .32),
+      child: Image.asset(
+        'assets/quizipedia/$file',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+      ),
     );
     void select(int index) {
       resetPages();
@@ -504,58 +507,72 @@ class _MainNavigation extends StatelessWidget {
               : TextDirection.ltr,
           children: [
             Expanded(child: body),
-            const VerticalDivider(width: 1),
             SafeArea(
               right: false,
-              child: NavigationRail(
-                labelType: NavigationRailLabelType.all,
-                groupAlignment: -1,
-                minWidth: 88,
-                scrollable: true,
-                selectedIndex: selected,
-                onDestinationSelected: select,
-                trailing: Column(
-                  children: [
-                    const SizedBox(width: 44, child: Divider()),
-                    for (final (url, art, label) in [
-                      (
-                        '/atlas/map-preview',
-                        'lesson-cat-map.webp',
-                        strings.uiMap,
-                      ),
-                      (
-                        '/atlases/anatomy',
-                        'home-anatomy.webp',
-                        ru ? 'Анатомия' : 'Anatomy',
-                      ),
-                      (
-                        '/atlases/elements',
-                        'home-chemistry.webp',
-                        ru ? 'Элементы' : 'Elements',
-                      ),
-                    ])
-                      TextButton(
-                        onPressed: () => context.push(url),
-                        child: Column(
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
-                              child: navigationArt(art, 32),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(label),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-                destinations: [
-                  for (final (_, art, label) in sections)
-                    NavigationRailDestination(
-                      icon: navigationArt(art, 30),
-                      label: Text(label),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                child: Material(
+                  clipBehavior: Clip.antiAlias,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    side: BorderSide(
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
-                ],
+                  ),
+                  child: NavigationRail(
+                    indicatorShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    labelType: NavigationRailLabelType.all,
+                    groupAlignment: -1,
+                    minWidth: 88,
+                    scrollable: true,
+                    selectedIndex: selected,
+                    onDestinationSelected: select,
+                    trailing: Column(
+                      children: [
+                        const SizedBox(width: 44, child: Divider()),
+                        for (final (url, art, label) in [
+                          (
+                            '/atlas/map-preview',
+                            'lesson-cat-map.webp',
+                            strings.uiMap,
+                          ),
+                          (
+                            '/atlases/anatomy',
+                            'home-anatomy.webp',
+                            ru ? 'Анатомия' : 'Anatomy',
+                          ),
+                          (
+                            '/atlases/elements',
+                            'home-chemistry.webp',
+                            ru ? 'Элементы' : 'Elements',
+                          ),
+                        ])
+                          TextButton(
+                            onPressed: () => context.push(url),
+                            child: Column(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: navigationArt(art, 32),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(label),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                    destinations: [
+                      for (final (_, art, label) in sections)
+                        NavigationRailDestination(
+                          icon: navigationArt(art, 36),
+                          label: Text(label),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ],
@@ -565,12 +582,15 @@ class _MainNavigation extends StatelessWidget {
     return Scaffold(
       body: body,
       bottomNavigationBar: NavigationBar(
-        height: 54,
+        height: 63,
+        indicatorShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(13),
+        ),
         selectedIndex: selected ?? 0,
         onDestinationSelected: select,
         destinations: [
           for (final (_, art, label) in sections)
-            NavigationDestination(icon: navigationArt(art, 26), label: label),
+            NavigationDestination(icon: navigationArt(art, 30), label: label),
         ],
       ),
     );
