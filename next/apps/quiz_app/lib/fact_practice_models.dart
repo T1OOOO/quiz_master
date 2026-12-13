@@ -1898,6 +1898,7 @@ String _roleRu(String value) =>
     const {
       'author': 'Автор',
       'composer': 'Композитор',
+      'musician': 'Музыкант',
       'director': 'Режиссёр',
       'actor': 'Актёр',
       'artist': 'Художник',

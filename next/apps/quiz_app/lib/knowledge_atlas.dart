@@ -1648,6 +1648,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'actor' => _text('actor', 'актёр'),
     'director' => _text('director', 'режиссёр'),
     'composer' => _text('composer', 'композитор'),
+    'musician' => _text('musician', 'музыкант'),
     'artist' => _text('artist', 'художник'),
     'scientist' => _text('scientist', 'учёный'),
     _ => _text('author', 'автор'),
