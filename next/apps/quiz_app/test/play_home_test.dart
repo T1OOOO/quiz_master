@@ -303,6 +303,9 @@ void main() {
           .first,
     );
     final router = GoRouter.of(tester.element(item));
+    await Scrollable.ensureVisible(tester.element(item), alignment: 0.5);
+    await tester.pumpAndSettle();
+    expect(item.hitTestable(), findsOneWidget);
     await tester.tap(item);
     await tester.pump();
     expect(

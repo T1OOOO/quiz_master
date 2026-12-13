@@ -980,11 +980,17 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     if (current != null) const SizedBox(height: 10),
                     searchBox,
                     if (hasContents &&
+                        !side &&
                         _query.trim().isEmpty &&
                         current != 'Спорт') ...[
                       const SizedBox(height: 12),
+                      Text(
+                        t('Подкатегории', 'Subtopics'),
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 6),
                       SizedBox(
-                        height: 100,
+                        height: 66 + 34 * scale,
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: sections.length + 1,
@@ -1000,7 +1006,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               button: true,
                               selected: selectedSection == section,
                               label: title,
-                              onTap: () => setSection(section),
+                              onTap: selectedSection == section
+                                  ? null
+                                  : () => setSection(section),
                               excludeSemantics: true,
                               child: SizedBox(
                                 width: 112 * scale,
