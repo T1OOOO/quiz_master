@@ -891,7 +891,7 @@ void main() {
     (
       'gastronomy-spices-and-ingredients',
       'Ру, уваривание и эмульсия',
-      'Иллюстрация к разделу гастрономии Quiz Master',
+      'Кот-повар и пряности',
     ),
     (
       'gastronomy-sweets-and-desserts',
@@ -1076,7 +1076,7 @@ void main() {
     (
       'gastronomy-drinks-and-alcohol',
       'Напиток, сырьё и география',
-      'Иллюстрация к разделу гастрономии Quiz Master',
+      'Иллюстрация к теме о напитках',
     ),
     (
       'gastronomy-fruits-and-vegetables',

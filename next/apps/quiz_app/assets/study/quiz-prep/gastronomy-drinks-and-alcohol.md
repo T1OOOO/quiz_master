@@ -1,8 +1,6 @@
 # Мир напитков
 
-![Иллюстрация к теме о напитках](resource:assets/quizipedia/lesson-cat-drinks-reader.webp)
-
-![Иллюстрация к разделу гастрономии Quiz Master](../../categories/food.jpg)
+![Иллюстрация к теме о напитках](../../quizipedia/lesson-cat-drinks-reader.webp)
 
 ## Напиток, сырьё и география
 
