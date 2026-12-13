@@ -194,6 +194,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
           child: const Icon(Icons.support_agent),
         );
         final home = route == '/quizipedia';
+        final anatomy = route == '/play/bones' || route == '/play/organs';
         final game = route.startsWith('/series/') || route.startsWith('/play/');
         return Stack(
           children: [
@@ -204,7 +205,8 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
                 top: home ? 4 : null,
                 bottom: home
                     ? null
-                    : (game ? 8 : 88) + MediaQuery.viewInsetsOf(context).bottom,
+                    : (anatomy ? 92 : (game ? 8 : 88)) +
+                          MediaQuery.viewInsetsOf(context).bottom,
                 child: SafeArea(
                   child: PointerInterceptor(
                     child: home

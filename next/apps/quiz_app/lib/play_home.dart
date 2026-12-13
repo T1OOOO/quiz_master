@@ -1085,13 +1085,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                               .length
                                         : (groups[topic]?.length ?? 0) +
                                               (readOnly[topic] ?? 0),
-                                    questionCount:
-                                        (groups[topic] ?? const <_GameLink>[])
-                                            .fold(
-                                              0,
-                                              (sum, game) =>
-                                                  sum + game.questionCount,
-                                            ),
                                     onTap: () => open(
                                       Uri(
                                         path: '/quizipedia',
@@ -1210,7 +1203,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       '/play/bread' => 'bread',
                       '/play/cocktails' => 'cocktails',
                       '/play/salads' => 'salads',
-                      '/play/flags' => 'flags',
+                      '/play/flags' => 'flags-world',
+                      '/study/geography-countries' => 'coordinates',
+                      '/study/geography-maps' => 'navigation',
                       '/play/landmarks' => 'cities',
                       '/play/fact-countries' => 'globe',
                       '/atlas/map-preview' => 'map',
@@ -1235,6 +1230,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       'prep-capitals-asia-oceania' => 'capitals-asia-oceania',
                       'prep-capitals-europe' => 'capitals-europe',
                       _ when id.startsWith('prep-capitals-') => 'cities',
+                      'prep-flags-world' => 'flags-world',
                       _ when id.startsWith('prep-flags-') => 'flags',
                       _ => null,
                     };
@@ -1306,7 +1302,7 @@ SliverGridDelegate _topicGrid(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 18 + scale * (narrow ? 145 : 112) + (practice ? 46 : 0),
+    mainAxisExtent: 18 + scale * (narrow ? 145 : 112) + (practice ? 32 : 0),
   );
 }
 
@@ -1443,13 +1439,12 @@ class _TopicCover extends StatelessWidget {
     required this.title,
     required this.topic,
     required this.quizCount,
-    required this.questionCount,
     required this.onTap,
   });
 
   final bool compact;
   final String title, topic;
-  final int quizCount, questionCount;
+  final int quizCount;
   final VoidCallback onTap;
 
   @override
@@ -1484,12 +1479,6 @@ class _TopicCover extends StatelessWidget {
       'topic',
       'topics',
     );
-    final questions = quantity(
-      questionCount,
-      ['вопрос', 'вопроса', 'вопросов'],
-      'question',
-      'questions',
-    );
     final art = Image.asset(
       catThemeArtAsset(topic),
       cacheWidth: compact ? 160 : 490,
@@ -1507,7 +1496,7 @@ class _TopicCover extends StatelessWidget {
     );
     return Semantics(
       button: true,
-      label: '$title, $topics, $questions',
+      label: '$title, $topics',
       onTap: onTap,
       child: ExcludeSemantics(
         child: Material(

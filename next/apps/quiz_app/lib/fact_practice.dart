@@ -216,7 +216,13 @@ class _FactPracticePageState extends State<FactPracticePage> {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (_round != null) return _quiz(snapshot.data!);
+          if (_round != null) {
+            return ScrollConfiguration(
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: false),
+              child: _quiz(snapshot.data!),
+            );
+          }
           return _browse(snapshot.data!);
         },
       ),
@@ -226,12 +232,18 @@ class _FactPracticePageState extends State<FactPracticePage> {
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              child: FilledButton(
-                onPressed: _nextQuestion,
-                child: Text(
-                  _index + 1 == _round!.length
-                      ? _t('Завершить', 'Finish')
-                      : _t('Дальше', 'Next'),
+              child: Center(
+                heightFactor: 1,
+                child: SizedBox(
+                  width: 720,
+                  child: FilledButton(
+                    onPressed: _nextQuestion,
+                    child: Text(
+                      _index + 1 == _round!.length
+                          ? _t('Завершить', 'Finish')
+                          : _t('Дальше', 'Next'),
+                    ),
+                  ),
                 ),
               ),
             ),

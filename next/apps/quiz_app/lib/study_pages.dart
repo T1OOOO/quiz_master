@@ -388,9 +388,13 @@ String? _studyIllustration(StudyModule module) => RegExp(
 ).firstMatch(module.articleMarkdown)?.group(1);
 
 String _studyCover(StudyModule module) {
+  if (module.id == 'geography-countries') {
+    return 'assets/quizipedia/lesson-cat-coordinates.webp';
+  }
+  if (module.id == 'geography-maps') {
+    return 'assets/quizipedia/lesson-cat-navigation.webp';
+  }
   if (const {
-    'geography-countries',
-    'geography-maps',
     'greek-mythology',
     'history',
     'nature',
@@ -449,14 +453,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     final category = widget.category;
     return SourceScaffold(
       title: category ?? l10n.studyLibrary,
-      backLocation: category == null
-          ? '/quizipedia'
-          : Uri(
-              path: '/quizipedia',
-              queryParameters: {
-                'topic': _studyLibraryFolder(category).split('/').first,
-              },
-            ).toString(),
+      backLocation: category == null ? '/quizipedia' : '/study',
       body: ref
           .watch(studyModulesProvider)
           .when(
@@ -514,13 +511,29 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                               child: Align(
                                 alignment: AlignmentDirectional.centerStart,
-                                child: TextButton.icon(
-                                  onPressed: () =>
-                                      context.push('/quizipedia/collections'),
-                                  icon: const Icon(Icons.auto_stories_outlined),
-                                  label: Text(
-                                    ru ? 'Все атласы' : 'All atlases',
-                                  ),
+                                child: Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    FilledButton.tonalIcon(
+                                      onPressed: () => context.push('/atlases'),
+                                      icon: const Icon(
+                                        Icons.auto_stories_outlined,
+                                      ),
+                                      label: Text(
+                                        ru ? 'Все атласы' : 'All atlases',
+                                      ),
+                                    ),
+                                    FilledButton.tonalIcon(
+                                      onPressed: () =>
+                                          context.push('/play/flags?read=1'),
+                                      icon: const Icon(Icons.flag_outlined),
+                                      label: Text(
+                                        ru
+                                            ? 'Страны и флаги'
+                                            : 'Countries and flags',
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -1047,11 +1060,7 @@ class _StudyAnswer extends StatelessWidget {
     final theme = Theme.of(context);
     final answer = question.options[question.correctAnswer];
     final ownQuestion = module.questions.any((item) => item.id == question.id);
-    final photo =
-        question.illustrationAsset ??
-        (ownQuestion && module.id != 'guinea-pigs'
-            ? _studyIllustration(module)
-            : null);
+    final photo = question.illustrationAsset;
     final sources =
         question.citedSources ??
         (ownQuestion

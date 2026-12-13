@@ -44,6 +44,7 @@ import 'playable_counts.dart';
 import 'music_video_stub.dart'
     if (dart.library.js_interop) 'music_video_web.dart';
 import 'anatomy_practice.dart';
+import 'human_atlas.dart';
 import 'body_atlas.dart' show BodyAtlasPage, BodyLayer;
 import 'body_quiz.dart';
 import 'organ_atlas.dart';
@@ -299,6 +300,14 @@ GoRouter createRouter({String initialLocation = '/'}) {
             )!,
           ),
           GoRoute(
+            path: '/atlases/anatomy',
+            builder: (_, _) => const HumanAtlasPage(),
+          ),
+          GoRoute(
+            path: '/atlases/elements',
+            builder: (_, _) => const PeriodicTablePage(),
+          ),
+          GoRoute(
             path: '/atlases',
             builder: (context, _) => QuizipediaPage(
               simpleHome: true,
@@ -328,10 +337,6 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(path: '/science', builder: (_, _) => const SciencePage()),
           GoRoute(
             path: '/study',
-            redirect: (_, state) =>
-                state.uri.queryParameters.containsKey('category')
-                ? null
-                : '/quizipedia',
             builder: (_, state) => StudyLibraryPage(
               key: ValueKey(state.uri),
               category: state.uri.queryParameters['category'],
@@ -456,18 +461,34 @@ class _MainNavigation extends StatelessWidget {
       '/study/',
       '/series/',
     ].any(path.startsWith);
+    final inLibrary = path == '/study' || path.startsWith('/study/');
+    final inAtlases = path == '/atlases' || path.startsWith('/atlases/');
     if (!inQuiz &&
+        !inLibrary &&
+        !inAtlases &&
         !{'/quizipedia', '/history', '/quizipedia/tags'}.contains(path)) {
       return Scaffold(body: body);
     }
 
-    final selected = path == '/history' ? 1 : 0;
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final selected = switch (path) {
+      '/history' => 2,
+      _ when inLibrary => 1,
+      _ when inAtlases => null,
+      _ => 0,
+    };
     final sections = [
       (
         '/quizipedia',
         Icons.dashboard_outlined,
         Icons.dashboard_rounded,
         strings.uiTopics,
+      ),
+      (
+        '/study',
+        Icons.auto_stories_outlined,
+        Icons.auto_stories_rounded,
+        ru ? 'Библиотека' : 'Library',
       ),
       (
         '/history',
@@ -497,8 +518,38 @@ class _MainNavigation extends StatelessWidget {
               child: NavigationRail(
                 labelType: NavigationRailLabelType.all,
                 groupAlignment: -1,
+                minWidth: 88,
+                scrollable: true,
                 selectedIndex: selected,
                 onDestinationSelected: select,
+                trailing: Column(
+                  children: [
+                    const SizedBox(width: 44, child: Divider()),
+                    for (final (url, icon, label) in [
+                      ('/atlas/map-preview', Icons.public, strings.uiMap),
+                      (
+                        '/atlases/anatomy',
+                        Icons.accessibility_new_rounded,
+                        ru ? 'Анатомия' : 'Anatomy',
+                      ),
+                      (
+                        '/atlases/elements',
+                        Icons.science_outlined,
+                        ru ? 'Элементы' : 'Elements',
+                      ),
+                    ])
+                      TextButton(
+                        onPressed: () => context.push(url),
+                        child: Column(
+                          children: [
+                            Icon(icon, size: 22),
+                            const SizedBox(height: 3),
+                            Text(label),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
                 destinations: [
                   for (final (_, icon, activeIcon, label) in sections)
                     NavigationRailDestination(
@@ -517,7 +568,7 @@ class _MainNavigation extends StatelessWidget {
       body: body,
       bottomNavigationBar: NavigationBar(
         height: 54,
-        selectedIndex: selected,
+        selectedIndex: selected ?? 0,
         onDestinationSelected: select,
         destinations: [
           for (final (_, icon, activeIcon, label) in sections)

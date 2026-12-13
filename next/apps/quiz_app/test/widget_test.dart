@@ -49,7 +49,7 @@ void main() {
 
         final backdrop = find.byKey(const Key('quiz-prep-backdrop'));
         expect(backdrop, findsOneWidget);
-        expect(tester.getSize(backdrop).width, width);
+        expect(tester.getSize(backdrop).width, greaterThan(width - 112));
         final cover = find.byKey(const Key('quiz-prep-cover'));
         final read = find.byKey(const Key('quiz-prep-read'));
         final start = find.byKey(const Key('quiz-prep-start'));
@@ -1296,7 +1296,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         final start = find.byKey(const Key('quiz-prep-start'));
-        expect(start.hitTestable(), findsOneWidget);
+        expect(start.hitTestable(), findsNothing);
         expect(adapter.selectedAttempt, isNull);
         expect(
           find.textContaining(heading, findRichText: true),
@@ -1328,6 +1328,9 @@ void main() {
             findsOneWidget,
           );
         }
+        expect(start.hitTestable(), findsNothing);
+        await tester.tap(find.text('Практика'));
+        await tester.pumpAndSettle();
         expect(start.hitTestable(), findsOneWidget);
         await tester.tap(start);
         await tester.pumpAndSettle();

@@ -614,16 +614,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
             ? Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 760),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Builder(
-                          builder: (context) => _reader(context, ref),
-                        ),
-                      ),
-                      Padding(padding: const EdgeInsets.all(12), child: start),
-                    ],
-                  ),
+                  child: Builder(builder: (context) => _reader(context, ref)),
                 ),
               )
             : Stack(

@@ -1557,6 +1557,16 @@ List<StudyFact> _takeCandidates(
     }
   }
 
+  if (fact.scope == 'countries' && _family(fact.fieldPath) == 'currencies') {
+    String currencyUnit(StudyFact item) => item.valueEn
+        .toLowerCase()
+        .split(RegExp(r'[^a-z]+'))
+        .lastWhere((part) => part.isNotEmpty, orElse: () => '');
+    final unit = currencyUnit(fact);
+    if (unit.isNotEmpty) {
+      take(rotate(compatible).where((item) => currencyUnit(item) == unit));
+    }
+  }
   take(rotate(compatible));
   if (selected.length < 5) take(rotate(compatibleKind));
   return selected;

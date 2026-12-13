@@ -246,6 +246,8 @@ List<PictureQuestion> buildPictureRound(
     final sameGroup =
         answer.comparisonGroup.isNotEmpty &&
         answer.comparisonGroup == other.comparisonGroup;
+    final sameRegion =
+        answer.region.isNotEmpty && answer.region == other.region;
     final related =
         answer.genderKey != null &&
         _sportFamily(answer.comparisonGroup) != null &&
@@ -258,7 +260,7 @@ List<PictureQuestion> buildPictureRound(
         : (year - otherYear).abs();
     return (sameGroup
             ? 300
-            : related
+            : related || sameRegion
             ? 150
             : 0) +
         (100 - distance.clamp(0, 100));
@@ -275,7 +277,9 @@ List<PictureQuestion> buildPictureRound(
             )
             .toList()
           ..shuffle(random);
-    if (answer.comparisonGroup.isNotEmpty || answer.year != null) {
+    if (answer.comparisonGroup.isNotEmpty ||
+        answer.region.isNotEmpty ||
+        answer.year != null) {
       available.sort(
         (a, b) => relevance(answer, b).compareTo(relevance(answer, a)),
       );
@@ -636,12 +640,20 @@ Future<List<PictureEntry>> _entries(
     final catalog = await read('catalog') as Map;
     if (topic == _PictureTopic.flags) {
       final flags = (await read('country_flag_images') as Map)['flags'] as Map;
+      final countries =
+          (await read('country_facts') as Map)['countries'] as List;
+      final factsById = {
+        for (final row in countries.cast<Map>()) row['id']: row,
+      };
       return [
         for (final row in catalog['countries'] as List)
           if (flags[row['id']] case final String flag)
             PictureEntry(
               name: local(row, 'name'),
               flag: flag,
+              region: factsById[row['id']]?['region'] as String? ?? '',
+              comparisonGroup:
+                  factsById[row['id']]?['subregion'] as String? ?? '',
               source: 'https://flagcdn.com/',
               credit: 'Flagpedia / FlagCDN',
             ),
@@ -1551,10 +1563,16 @@ Widget? _entryVisual(PictureEntry entry, bool ru) => switch ((
   entry.illustration,
   entry.audio == null ? entry.asset : null,
 )) {
-  (final String encoded, _, _, _) => Image.memory(
-    base64Decode(encoded),
-    fit: BoxFit.contain,
-    excludeFromSemantics: true,
+  (final String encoded, _, _, _) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 220, maxHeight: 112),
+      child: Image.memory(
+        base64Decode(encoded),
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+        excludeFromSemantics: true,
+      ),
+    ),
   ),
   (_, final String imageUrl, _, _) when imageUrl.isNotEmpty => Image.network(
     imageUrl,
@@ -2841,6 +2859,22 @@ Future<List<QuizChapter>> pictureChapters(
     return chapterRange(rows.first.name, rows.last.name);
   }
 
+  const sportsArt = {
+    'Автогонки и велоспорт': 'motors',
+    'Бокс, борьба и другие единоборства': 'combat',
+    'Гимнастика, тяжёлая атлетика и скалолазание': 'gymnastics',
+    'Лёгкая атлетика и триатлон': 'athletics',
+    'Плавание в бассейне и на открытой воде': 'swimming',
+    'Прыжки в воду, артистическое плавание, гребля и сёрфинг': 'aquatic',
+    'Футбол и регби': 'football',
+    'Хоккей и кёрлинг': 'hockey',
+    'Шахматы, стрельба из лука и фехтование': 'chess',
+    'Фигурное катание, конькобежный спорт и шорт-трек': 'skating',
+    'Игры с ракеткой': 'rackets',
+    'Горные лыжи, сноуборд и санные трассы': 'alpine',
+    'Баскетбол, волейбол, гандбол и крикет': 'basketball',
+    'Лыжные дисциплины и биатлон': 'nordic',
+  };
   final themed = <String, List<PictureEntry>>{};
   for (final e in entries) {
     if (section(e) != null) themed.putIfAbsent(subject(e), () => []).add(e);
@@ -2873,15 +2907,17 @@ Future<List<QuizChapter>> pictureChapters(
           optionEntries: all,
           fullRound: true,
         ),
-        art: rows
-            .map((e) => e.illustration ?? e.asset)
-            .whereType<String>()
-            .where(
-              (s) =>
-                  s.startsWith('assets/') &&
-                  RegExp(r'\.(webp|png|jpg|jpeg)$').hasMatch(s),
-            )
-            .firstOrNull,
+        art: id == 'athletes' && sportsArt[section(rows.first)?.$1] != null
+            ? 'assets/quizipedia/lesson-cat-sport-${sportsArt[section(rows.first)?.$1]}.webp'
+            : rows
+                  .map((e) => e.illustration ?? e.asset)
+                  .whereType<String>()
+                  .where(
+                    (s) =>
+                        s.startsWith('assets/') &&
+                        RegExp(r'\.(webp|png|jpg|jpeg)$').hasMatch(s),
+                  )
+                  .firstOrNull,
       ),
   ];
 }
