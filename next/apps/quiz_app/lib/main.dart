@@ -168,10 +168,9 @@ GoRouter createRouter({String initialLocation = '/'}) {
     initialLocation: initialLocation,
     routes: [
       ShellRoute(
-        builder: (context, _, child) => _FeedbackOverlay(
-          router: GoRouter.of(context),
-          atlas: true,
-          // The overlays use navy surfaces over the map in either app theme.
+        builder: (context, state, child) => _MainNavigation(
+          path: state.uri.path,
+          resetPages: () {},
           child: Theme(data: quizTheme(Brightness.dark), child: child),
         ),
         routes: [
@@ -454,7 +453,13 @@ class _MainNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
+    final map = path.startsWith('/atlas/');
+    final body = _FeedbackOverlay(
+      router: GoRouter.of(context),
+      atlas: map,
+      child: child,
+    );
+    if (map && MediaQuery.sizeOf(context).width < 1120) return body;
     final inQuiz = [
       '/play/',
       '/quiz/',
@@ -463,7 +468,8 @@ class _MainNavigation extends StatelessWidget {
     ].any(path.startsWith);
     final inLibrary = path == '/study' || path.startsWith('/study/');
     final inAtlases = path == '/atlases' || path.startsWith('/atlases/');
-    if (!inQuiz &&
+    if (!map &&
+        !inQuiz &&
         !inLibrary &&
         !inAtlases &&
         !{'/quizipedia', '/history', '/quizipedia/tags'}.contains(path)) {
@@ -474,7 +480,7 @@ class _MainNavigation extends StatelessWidget {
     final selected = switch (path) {
       '/history' => 2,
       _ when inLibrary => 1,
-      _ when inAtlases => null,
+      _ when inAtlases || map => null,
       _ => 0,
     };
     final sections = [
@@ -506,7 +512,17 @@ class _MainNavigation extends StatelessWidget {
               ? TextDirection.rtl
               : TextDirection.ltr,
           children: [
-            Expanded(child: body),
+            Expanded(
+              child: map
+                  ? LayoutBuilder(
+                      builder: (context, constraints) => MediaQuery(
+                        data: MediaQuery.of(context)
+                            .copyWith(size: constraints.biggest),
+                        child: body,
+                      ),
+                    )
+                  : body,
+            ),
             SafeArea(
               right: false,
               child: Padding(
@@ -550,7 +566,23 @@ class _MainNavigation extends StatelessWidget {
                           ),
                         ])
                           TextButton(
-                            onPressed: () => context.push(url),
+                            style: map && url == '/atlas/map-preview'
+                                ? TextButton.styleFrom(
+                                    backgroundColor: Theme.of(context)
+                                        .colorScheme
+                                        .primaryContainer,
+                                    foregroundColor: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
+                                  )
+                                : null,
+                            onPressed: () {
+                              if (map && url == '/atlas/map-preview') {
+                                context.go(url);
+                              } else {
+                                context.push(url);
+                              }
+                            },
                             child: Column(
                               children: [
                                 ClipRRect(

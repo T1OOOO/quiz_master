@@ -536,6 +536,22 @@ class _HistoryGlobeState extends State<HistoryGlobe>
         return Stack(
           fit: StackFit.expand,
           children: [
+            // Keep the sky out of the moving sphere's clip and shader pass.
+            const RepaintBoundary(
+              key: ValueKey('globe-sky'),
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(0xff030c19),
+                    image: DecorationImage(
+                      image: AssetImage('assets/quizipedia/globe-night.webp'),
+                      fit: BoxFit.cover,
+                      alignment: Alignment(-.48, 0),
+                    ),
+                  ),
+                ),
+              ),
+            ),
             Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (_) => flight.stop(),
@@ -707,6 +723,18 @@ class _GlobePainter extends CustomPainter {
   final double longitude, latitude;
   @override
   void paint(Canvas canvas, Size size) {
+    final halo = scene.radius + 38;
+    canvas.drawCircle(
+      scene.center,
+      halo,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          scene.center,
+          halo,
+          const [Color(0x00085492), Color(0x8858bef2), Color(0x00085492)],
+          [0.0, scene.radius / halo, 1.0],
+        ),
+    );
     final globe = Path()
       ..addOval(Rect.fromCircle(center: scene.center, radius: scene.radius));
     canvas.save();
@@ -784,7 +812,7 @@ class _GlobePainter extends CustomPainter {
       scene.center,
       scene.radius,
       Paint()
-        ..color = const Color(0xff67765e)
+        ..color = const Color(0xff9ed3dd)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
