@@ -1558,12 +1558,13 @@ List<StudyFact> _takeCandidates(
   }
 
   if (fact.scope == 'countries' && _family(fact.fieldPath) == 'currencies') {
-    String currencyUnit(StudyFact item) => item.valueEn
-        .toLowerCase()
-        .split(RegExp(r'[^a-z]+'))
-        .lastWhere((part) => part.isNotEmpty, orElse: () => '');
+    final unitWords = RegExp(
+      r'(?:^|[^а-яё])(фунт|доллар|франк|крона|песо|динар|рупия|риал|дирхам)(?:$|[^а-яё])',
+    );
+    String? currencyUnit(StudyFact item) =>
+        unitWords.firstMatch(item.valueRu.toLowerCase())?.group(1);
     final unit = currencyUnit(fact);
-    if (unit.isNotEmpty) {
+    if (unit != null) {
       take(rotate(compatible).where((item) => currencyUnit(item) == unit));
     }
   }

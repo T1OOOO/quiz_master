@@ -12,6 +12,21 @@ void main() {
     expect(facts.every((v) => v.scope == 'music'), isTrue);
     expect(bundle.loaded, ['assets/quizipedia/music_learning.json']);
   });
+  test('Jersey currency choices include competing pounds', () async {
+    final facts = await loadStudyFacts('countries');
+    final question = buildFactQuestions(
+      facts.where((item) => item.fieldPath.startsWith('currencies.')),
+      seed: 17,
+    ).firstWhere((item) => item.fact.valueEn == 'JEP');
+    final distractors = question.options.where(
+      (item) => item.id != question.correctId,
+    );
+    expect(
+      distractors.where((item) => item.textRu.contains('фунт')).length,
+      greaterThanOrEqualTo(3),
+    );
+  });
+
   test('production landmark facts offer six unique answer choices', () async {
     final questions = buildFactQuestions(
       await loadStudyFacts('landmarks'),
