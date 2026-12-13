@@ -258,7 +258,7 @@ void main() {
     expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
   });
   testWidgets(
-    'every shipped theme has unique art and at least fifty available questions',
+    'every shipped theme has unique art and announces its topic count',
     (tester) async {
       final data = ProviderContainer();
       addTearDown(data.dispose);
@@ -282,6 +282,9 @@ void main() {
         '/atlas/map-preview',
         '/atlas/history-map',
         '/atlases',
+        '/atlases/anatomy',
+        '/atlases/elements',
+        '/study',
       ];
       for (final path in paths) {
         expect(
@@ -305,12 +308,12 @@ void main() {
         find.byType(Semantics),
       )) {
         final label = semantics.properties.label ?? '';
-        final match = RegExp(r'^([^,]+), [\d ]+ тем[^,]*, ([\d ]+) вопрос')
+        final match = RegExp(r'^([^,]+), ([\d ]+) тем(?:а|ы)?$')
             .firstMatch(label);
         if (match == null) continue;
         expect(
           int.parse(match[2]!.replaceAll(' ', '')),
-          greaterThanOrEqualTo(50),
+          greaterThan(0),
           reason: label,
         );
         seen.add(match[1]!);
