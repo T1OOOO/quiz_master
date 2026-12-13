@@ -1563,17 +1563,7 @@ Widget? _entryVisual(PictureEntry entry, bool ru) => switch ((
   entry.illustration,
   entry.audio == null ? entry.asset : null,
 )) {
-  (final String encoded, _, _, _) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 220, maxHeight: 112),
-      child: Image.memory(
-        base64Decode(encoded),
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.high,
-        excludeFromSemantics: true,
-      ),
-    ),
-  ),
+  (final String encoded, _, _, _) => _flagVisual(encoded),
   (_, final String imageUrl, _, _) when imageUrl.isNotEmpty => Image.network(
     imageUrl,
     fit: BoxFit.contain,
@@ -1596,6 +1586,21 @@ Widget? _entryVisual(PictureEntry entry, bool ru) => switch ((
   _ => null,
 };
 
+Widget _flagVisual(String encoded, {bool large = false}) => Center(
+  child: ConstrainedBox(
+    constraints: BoxConstraints(
+      maxWidth: large ? 280 : 220,
+      maxHeight: large ? 156 : 112,
+    ),
+    child: Image.memory(
+      base64Decode(encoded),
+      fit: BoxFit.scaleDown,
+      filterQuality: FilterQuality.high,
+      excludeFromSemantics: true,
+    ),
+  ),
+);
+
 Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
   entry.audio,
   entry.flag,
@@ -1612,11 +1617,7 @@ Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
           )
         : const SizedBox.shrink(),
   ),
-  (_, final String encoded, _) => Image.memory(
-    base64Decode(encoded),
-    fit: BoxFit.contain,
-    excludeFromSemantics: true,
-  ),
+  (_, final String encoded, _) => _flagVisual(encoded, large: true),
   (_, _, final String imageUrl) => Image.network(
     imageUrl,
     fit: BoxFit.contain,

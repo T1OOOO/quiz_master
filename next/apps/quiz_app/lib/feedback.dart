@@ -201,7 +201,8 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
             RepaintBoundary(key: _boundary, child: widget.child),
             if (show)
               PositionedDirectional(
-                end: home ? 4 : 12,
+                start: anatomy ? 12 : null,
+                end: anatomy ? null : (home ? 4 : 12),
                 top: home ? 4 : null,
                 bottom: home
                     ? null

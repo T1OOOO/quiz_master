@@ -791,48 +791,7 @@ class StudyArticlePage extends ConsumerWidget {
                           ),
                         ),
                       ),
-                      if (chapterQuestions case final chapter?) ...[
-                        _StudyArticleCard(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  _atlasQuizLabel(
-                                    context,
-                                    'Material for these questions',
-                                    'Материалы к этим вопросам',
-                                  ),
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                                for (final question in chapter)
-                                  _StudyAnswer(
-                                    question: question,
-                                    module: module,
-                                  ),
-                                const SizedBox(height: 8),
-                                OutlinedButton.icon(
-                                  onPressed: () => Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) =>
-                                          StudyArticlePage(moduleId: module.id),
-                                    ),
-                                  ),
-                                  icon: const Icon(Icons.article_outlined),
-                                  label: Text(
-                                    _atlasQuizLabel(
-                                      context,
-                                      'Open full article',
-                                      'Открыть полную статью',
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ] else
+                      if (module.articleMarkdown.trim().isNotEmpty)
                         _StudyArticleContent(module: module),
                       if (questions.isNotEmpty)
                         _StudyArticleCard(
@@ -850,22 +809,32 @@ class StudyArticlePage extends ConsumerWidget {
                                   key: const Key('study-answer-heading'),
                                   style: Theme.of(context).textTheme.titleLarge,
                                 ),
-                                _StudyAnswer(
-                                  question: questions.first,
-                                  module: module,
-                                ),
-                                if (questions.length > 1)
+                                if (chapterQuestions == null)
+                                  _StudyAnswer(
+                                    question: questions.first,
+                                    module: module,
+                                  ),
+                                if (chapterQuestions != null ||
+                                    questions.length > 1)
                                   ExpansionTile(
                                     key: const Key('study-answer-guide'),
                                     title: Text(
-                                      _atlasQuizLabel(
-                                        context,
-                                        'More answers (${questions.length - 1})',
-                                        'Ещё ответы (${questions.length - 1})',
-                                      ),
+                                      chapterQuestions != null
+                                          ? _atlasQuizLabel(
+                                              context,
+                                              'Review ${questions.length} answers',
+                                              'Разобрать ответы · ${questions.length}',
+                                            )
+                                          : _atlasQuizLabel(
+                                              context,
+                                              'More answers (${questions.length - 1})',
+                                              'Ещё ответы (${questions.length - 1})',
+                                            ),
                                     ),
                                     children: [
-                                      for (final question in questions.skip(1))
+                                      for (final question
+                                          in chapterQuestions ??
+                                              questions.skip(1))
                                         _StudyAnswer(
                                           question: question,
                                           module: module,

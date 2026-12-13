@@ -811,6 +811,50 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final all = current == 'Спорт'
             ? strings.uiAllDisciplines
             : strings.uiAllSubtopics;
+        Widget sectionArt(String? section, double size) {
+          final file = switch (section) {
+            'География' => 'navigation',
+            'География и страны' => 'coordinates',
+            'Достопримечательности' => 'geo-landmarks',
+            'Столицы' => 'geo-capitals-world',
+            'Страны' => 'globe',
+            'Флаги' => 'flags-world',
+            _ => null,
+          };
+          final animalArt = switch (section) {
+            'Кошки' => 'assets/quizipedia/media-animals-maine_coon.jpg',
+            'Собаки' => 'assets/quizipedia/media-animals-border_collie.jpg',
+            'Птицы' => 'assets/quizipedia/media-thumb-animals-macaw.jpg',
+            _ => null,
+          };
+          final asset =
+              animalArt ??
+              (file == null
+                  ? (section == null
+                        ? catThemeArtAsset(current ?? 'География')
+                        : (itemsIn(section)
+                                  .map((item) => articleArt[item.path])
+                                  .whereType<String>()
+                                  .firstOrNull ??
+                              catThemeArtAsset(current ?? 'География')))
+                  : 'assets/quizipedia/lesson-cat-$file.webp');
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              asset,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              cacheWidth: 112,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => SizedBox.square(
+                dimension: size,
+                child: const Icon(Icons.collections_bookmark_outlined),
+              ),
+            ),
+          );
+        }
+
         Widget contents({bool sheet = false}) => ListView(
           padding: const EdgeInsets.fromLTRB(10, 14, 10, 80),
           children: [
@@ -862,6 +906,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   dense: true,
+                  leading: sectionArt(section, 32),
                   title: Text(
                     section == null ? all : sectionName(section),
                     style: const TextStyle(
@@ -934,6 +979,71 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     searchBox,
+                    if (hasContents &&
+                        _query.trim().isEmpty &&
+                        current != 'Спорт') ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 100,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: sections.length + 1,
+                          separatorBuilder: (_, _) => const SizedBox(width: 8),
+                          itemBuilder: (context, index) {
+                            final section = index == 0
+                                ? null
+                                : sections[index - 1];
+                            final title = section == null
+                                ? all
+                                : sectionName(section);
+                            return Semantics(
+                              button: true,
+                              selected: selectedSection == section,
+                              label: title,
+                              onTap: () => setSection(section),
+                              excludeSemantics: true,
+                              child: SizedBox(
+                                width: 112 * scale,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  color: selectedSection == section
+                                      ? colors.primaryContainer
+                                      : colors.surfaceContainerLow,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      if (selectedSection != section)
+                                        setSection(section);
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(6),
+                                      child: Column(
+                                        children: [
+                                          sectionArt(section, 44),
+                                          const SizedBox(height: 4),
+                                          Expanded(
+                                            child: Center(
+                                              child: Text(
+                                                title,
+                                                textAlign: TextAlign.center,
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style:
+                                                    theme.textTheme.labelMedium,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                     if (hasContents && !side) ...[
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
@@ -1206,8 +1316,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       '/play/flags' => 'flags-world',
                       '/study/geography-countries' => 'coordinates',
                       '/study/geography-maps' => 'navigation',
-                      '/play/landmarks' => 'cities',
+                      '/play/landmarks' => 'geo-landmarks',
+                      '/play/fact-landmarks' => 'cities',
                       '/play/fact-countries' => 'globe',
+                      '/atlas/map-preview'
+                          when uri.queryParameters['practice'] == 'outline' =>
+                        'geo-outline',
                       '/atlas/map-preview' => 'map',
                       '/play/athletes'
                           when !uri.queryParameters.containsKey('group') =>
@@ -1225,12 +1339,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         'Коктейли' => 'cocktails',
                         _ => 'book',
                       },
-                      'prep-capitals-africa' => 'capitals-africa',
-                      'prep-capitals-americas' => 'capitals-americas',
-                      'prep-capitals-asia-oceania' => 'capitals-asia-oceania',
-                      'prep-capitals-europe' => 'capitals-europe',
-                      _ when id.startsWith('prep-capitals-') => 'cities',
-                      'prep-flags-world' => 'flags-world',
+                      _ when id == 'prep-capitals-1' => 'geo-capitals-compare',
+                      _ when id == 'prep-capitals-world' =>
+                        'geo-capitals-world',
+                      _ when id.startsWith('prep-capitals-') => id.substring(
+                        'prep-'.length,
+                      ),
+                      _ when id == 'prep-flags-world' => 'flags',
+                      _
+                          when const {
+                            'prep-flags-africa',
+                            'prep-flags-americas',
+                            'prep-flags-asia-oceania',
+                            'prep-flags-europe',
+                          }.contains(id) =>
+                        'geo-${id.substring('prep-'.length)}',
                       _ when id.startsWith('prep-flags-') => 'flags',
                       _ => null,
                     };

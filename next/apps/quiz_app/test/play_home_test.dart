@@ -9,6 +9,94 @@ import 'package:quiz_app/topic_collections.dart';
 
 void main() {
   testWidgets(
+    'geography shows illustrated subtopics and distinct regional covers',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1440, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      const packs = [
+        CatalogPack(
+          'prep-capitals-africa',
+          'Столицы Африки',
+          '',
+          'География/Столицы',
+          54,
+        ),
+        CatalogPack(
+          'prep-capitals-europe',
+          'Столицы Европы',
+          '',
+          'География/Столицы',
+          45,
+        ),
+        CatalogPack(
+          'prep-flags-africa',
+          'Флаги Африки',
+          '',
+          'География/Флаги',
+          54,
+        ),
+        CatalogPack(
+          'prep-flags-europe',
+          'Флаги Европы',
+          '',
+          'География/Флаги',
+          45,
+        ),
+      ];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => packs),
+            studyModulesProvider.overrideWith((_) async => []),
+          ],
+          child: QuizApp(
+            initialLocation: Uri(
+              path: '/quizipedia',
+              queryParameters: {'topic': 'География'},
+            ).toString(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      String coverFor(String title) {
+        final tile = find
+            .ancestor(of: find.text(title), matching: find.byType(Card))
+            .first;
+        final image = tester.widget<Image>(
+          find.descendant(of: tile, matching: find.byType(Image)).first,
+        );
+        return (image.image as ResizeImage).imageProvider is AssetImage
+            ? ((image.image as ResizeImage).imageProvider as AssetImage)
+                  .assetName
+            : '';
+      }
+
+      expect(
+        coverFor('Столицы Африки'),
+        endsWith('lesson-cat-capitals-africa.webp'),
+      );
+      expect(
+        coverFor('Столицы Европы'),
+        endsWith('lesson-cat-capitals-europe.webp'),
+      );
+      expect(
+        coverFor('Флаги Африки'),
+        endsWith('lesson-cat-geo-flags-africa.webp'),
+      );
+      expect(
+        coverFor('Флаги Европы'),
+        endsWith('lesson-cat-geo-flags-europe.webp'),
+      );
+      final flags = find.widgetWithText(ListTile, 'Флаги');
+      expect(tester.widget<ListTile>(flags).leading, isA<ClipRRect>());
+      await tester.tap(flags);
+      await tester.pumpAndSettle();
+      expect(find.text('Столицы Африки'), findsNothing);
+      expect(find.text('Флаги Африки'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'global search finds a reading-only article and opens its stable route',
     (tester) async {
       final article = StudyModule(

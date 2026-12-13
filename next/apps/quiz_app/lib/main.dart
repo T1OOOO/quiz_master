@@ -478,25 +478,17 @@ class _MainNavigation extends StatelessWidget {
       _ => 0,
     };
     final sections = [
-      (
-        '/quizipedia',
-        Icons.dashboard_outlined,
-        Icons.dashboard_rounded,
-        strings.uiTopics,
-      ),
-      (
-        '/study',
-        Icons.auto_stories_outlined,
-        Icons.auto_stories_rounded,
-        ru ? 'Библиотека' : 'Library',
-      ),
-      (
-        '/history',
-        Icons.history_outlined,
-        Icons.history_rounded,
-        strings.uiHistory,
-      ),
+      ('/quizipedia', 'nav-games.webp', strings.uiTopics),
+      ('/study', 'nav-catalog.webp', ru ? 'Библиотека' : 'Library'),
+      ('/history', 'nav-campaign.webp', strings.uiHistory),
     ];
+    Widget navigationArt(String file, double size) => Image.asset(
+      'assets/quizipedia/$file',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+    );
     void select(int index) {
       resetPages();
       context.go(sections[index].$1);
@@ -525,16 +517,20 @@ class _MainNavigation extends StatelessWidget {
                 trailing: Column(
                   children: [
                     const SizedBox(width: 44, child: Divider()),
-                    for (final (url, icon, label) in [
-                      ('/atlas/map-preview', Icons.public, strings.uiMap),
+                    for (final (url, art, label) in [
+                      (
+                        '/atlas/map-preview',
+                        'lesson-cat-map.webp',
+                        strings.uiMap,
+                      ),
                       (
                         '/atlases/anatomy',
-                        Icons.accessibility_new_rounded,
+                        'home-anatomy.webp',
                         ru ? 'Анатомия' : 'Anatomy',
                       ),
                       (
                         '/atlases/elements',
-                        Icons.science_outlined,
+                        'home-chemistry.webp',
                         ru ? 'Элементы' : 'Elements',
                       ),
                     ])
@@ -542,7 +538,10 @@ class _MainNavigation extends StatelessWidget {
                         onPressed: () => context.push(url),
                         child: Column(
                           children: [
-                            Icon(icon, size: 22),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: navigationArt(art, 32),
+                            ),
                             const SizedBox(height: 3),
                             Text(label),
                           ],
@@ -551,10 +550,9 @@ class _MainNavigation extends StatelessWidget {
                   ],
                 ),
                 destinations: [
-                  for (final (_, icon, activeIcon, label) in sections)
+                  for (final (_, art, label) in sections)
                     NavigationRailDestination(
-                      icon: Icon(icon),
-                      selectedIcon: Icon(activeIcon),
+                      icon: navigationArt(art, 30),
                       label: Text(label),
                     ),
                 ],
@@ -571,12 +569,8 @@ class _MainNavigation extends StatelessWidget {
         selectedIndex: selected ?? 0,
         onDestinationSelected: select,
         destinations: [
-          for (final (_, icon, activeIcon, label) in sections)
-            NavigationDestination(
-              icon: Icon(icon),
-              selectedIcon: Icon(activeIcon),
-              label: label,
-            ),
+          for (final (_, art, label) in sections)
+            NavigationDestination(icon: navigationArt(art, 26), label: label),
         ],
       ),
     );
