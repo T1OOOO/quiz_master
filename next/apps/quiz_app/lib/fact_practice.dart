@@ -430,9 +430,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
     final q = _round![_index];
     final f = q.fact;
     final animal = f.scope == 'animals';
-    final horizontalPadding = animal
-        ? max(16.0, (MediaQuery.sizeOf(context).width - 688) / 2)
-        : 16.0;
+    final horizontalPadding = max(
+      16.0,
+      (MediaQuery.sizeOf(context).width - 760) / 2,
+    );
     final answer = q.options.firstWhere((choice) => choice.id == q.correctId);
     return ListView(
       controller: _scroll,
@@ -450,10 +451,6 @@ class _FactPracticePageState extends State<FactPracticePage> {
           ),
         ),
         const SizedBox(height: 16),
-        Text(
-          factQuestionPrompt(f, russian: _ru),
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
         if (animal && !_checked) ...[
           const SizedBox(height: 12),
           AtlasMedia(
@@ -465,6 +462,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
           ),
         ],
         const SizedBox(height: 16),
+        Text(
+          factQuestionPrompt(f, russian: _ru),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
         if (_checked) ...[
           Card(
             child: Padding(

@@ -6,21 +6,24 @@
   <title>Атлас человека · Квизипедия</title>
   <link rel="stylesheet" href="viewer.css">
   <script src="viewer.bundle.js" type="module"></script>
+  <script src="practice-toolbar.js" type="module"></script>
 </head>
 <body>
   <main class="atlas">
     <div id="stage" class="stage" aria-label="Анатомическая модель"></div>
     <header class="tools">
       <button id="layers-button" class="layers-button" type="button" aria-haspopup="dialog">Слои</button>
-      <label class="body-select">
+      <label hidden>
         <span class="sr-only" id="model-label">Модель тела</span>
         <select id="body-model" aria-labelledby="model-label">
           <option value="male">Мужская</option><option value="female">Женская</option>
         </select>
       </label>
-      <select id="practice-mode" aria-label="Режим 3D-атласа" disabled>
+      <div id="model-actions" class="mode-actions" role="group"></div>
+      <select hidden id="practice-mode" aria-label="Режим 3D-атласа" disabled>
         <option value="">Атлас</option><option value="organs">Найди орган</option><option value="skeleton">Найди кость</option>
       </select>
+      <div id="practice-modes" class="mode-actions" role="group"></div>
       <label class="structure-select">
         <span class="sr-only" id="structure-label">Структура</span>
         <select id="structures" aria-labelledby="structure-label" disabled></select>

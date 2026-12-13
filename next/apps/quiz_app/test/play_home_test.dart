@@ -99,9 +99,9 @@ void main() {
     );
     expect(find.text('Хоккей · Спортсмены'), findsNothing);
     await tester.tap(tile);
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Вопросы ·').first);
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byType(BottomSheet), findsNothing);
     expect(router.state.uri.queryParameters['group'], 'Футбол');
     expect(tester.takeException(), isNull);
   });
@@ -177,6 +177,48 @@ void main() {
     });
   }
 
+  testWidgets('catalogue opens quiz theory without a choice sheet', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith(
+            (_) async => [
+              const CatalogPack(
+                'gastronomy-spices-and-ingredients',
+                'Специи и соусы',
+                'Ингредиенты',
+                'Гастрономия',
+                22,
+              ),
+            ],
+          ),
+          studyModulesProvider.overrideWith((_) async => []),
+        ],
+        child: const QuizApp(initialLocation: '/quizipedia?topic=Гастрономия'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final item = find.byKey(
+      const ValueKey('/quiz/gastronomy-spices-and-ingredients?play=1'),
+    );
+    await tester.scrollUntilVisible(
+      item,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    final router = GoRouter.of(tester.element(item));
+    await tester.tap(item);
+    await tester.pump();
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/quiz/gastronomy-spices-and-ingredients/prepare',
+    );
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
   testWidgets('selected topic switches between theory and practice', (
     tester,
   ) async {
@@ -202,7 +244,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('topic-atlases')), findsOneWidget);
     expect(find.text('Карта мира'), findsOneWidget);
-    expect(find.text('Страны'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('topic-atlases')),
+        matching: find.text('Страны'),
+      ),
+      findsNothing,
+    );
     expect(find.byKey(const ValueKey('read:/play/flags')), findsNothing);
     expect(find.byKey(const Key('topic-mode-toggle')), findsNothing);
     expect(find.text('Теория'), findsNothing);

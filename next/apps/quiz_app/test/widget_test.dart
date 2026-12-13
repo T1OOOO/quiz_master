@@ -261,7 +261,7 @@ void main() {
       await tester.tap(find.text('Тандури'));
       await tester.pumpAndSettle();
       expect((api.answerBodies.single['answer'] as Map)['option_id'], 'opt-6');
-      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -432,17 +432,16 @@ void main() {
     final before = tester.getRect(find.byType(QuestionCard));
     await tester.tap(find.text('Option 4'));
     await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
     expect(find.text('Because question 1.'), findsOneWidget);
-    expect(tester.getRect(find.byType(QuestionCard)), before);
+    expect(tester.getRect(find.byType(QuestionCard)).top, before.top);
     expect(
       find.descendant(
         of: find.byType(QuestionCard),
         matching: find.text('Correct'),
       ),
-      findsNothing,
+      findsOneWidget,
     );
-    // Dialog entrance has already elapsed during pumpAndSettle.
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Question 1'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 1900));
@@ -530,7 +529,7 @@ void main() {
       expect(find.byKey(const Key('feedback-next')), findsOneWidget);
       expect(find.byKey(const Key('auto-pause')), findsNothing);
       await tester.pump(const Duration(seconds: 5));
-      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
       expect(find.text('Question 1'), findsOneWidget);
       await tester.tap(find.byKey(const Key('feedback-next')));
       await tester.pumpAndSettle();
@@ -639,7 +638,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Because question 1.'), findsOneWidget);
-    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
     expect(find.byKey(const Key('feedback-next')), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
     expect(find.byKey(const Key('auto-pause')), findsNothing);
@@ -678,9 +677,12 @@ void main() {
     final before = tester.getRect(find.byType(QuestionCard));
     await tester.tap(find.text('Option 1'));
     await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsOneWidget);
-    expect(tester.getRect(find.byType(QuestionCard)), before);
-    expect(tester.getRect(find.byType(Dialog)).bottom, lessThanOrEqualTo(640));
+    expect(find.byType(Dialog), findsNothing);
+    expect(tester.getRect(find.byType(QuestionCard)).top, before.top);
+    expect(
+      tester.getRect(find.byKey(const Key('feedback-next'))).bottom,
+      lessThanOrEqualTo(640),
+    );
     expect(tester.takeException(), isNull);
   });
 

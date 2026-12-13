@@ -1280,8 +1280,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     'geography': (
       _t(context, 'Geography', 'География'),
       [
-        if (subject == null || subject == 'География')
-          _homeModuleCard(context, _Module.map),
+        if (subject == null) _homeModuleCard(context, _Module.map),
         if (subject == null || subject == 'География')
           _homeModuleCard(context, _Module.landmarks),
       ],

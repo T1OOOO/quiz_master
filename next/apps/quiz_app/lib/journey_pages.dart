@@ -53,17 +53,6 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
     final activeQuizId =
         catalog?.quiz.id ??
         (widget.quizId == null ? null : playableQuizId(widget.quizId!));
-    ref.listen(journeyProvider.select((s) => s.feedback), (previous, feedback) {
-      if (feedback != null && feedback != previous) {
-        _showFeedback(
-          context,
-          feedback,
-          controller.nextQuestion,
-          controller.dismissFeedback,
-          _submittedAnswerText(journey),
-        );
-      }
-    });
     final pack = ref
         .watch(discoveryCatalogProvider)
         .asData
@@ -362,6 +351,16 @@ class _QuestionStep extends ConsumerWidget {
     final reveal =
         journey.feedback?.reveal ??
         (reviewing ? journey.reviewRevealAt(journey.index) : null);
+    final controller = ref.read(journeyProvider.notifier);
+    final response = journey.feedback;
+    final answerFeedback = response == null
+        ? null
+        : _InlineFeedback(
+            correct: response.correct,
+            next: controller.nextQuestion,
+            dismiss: controller.dismissFeedback,
+            answer: _submittedAnswerText(journey),
+          );
     final canNavigate = !journey.submitting && journey.feedback == null;
     final russian = Localizations.localeOf(context).languageCode == 'ru';
 
@@ -475,7 +474,8 @@ class _QuestionStep extends ConsumerWidget {
                     journey.sentByIndex.containsKey(journey.index),
                 initialAnswer: journey.stagedByIndex[journey.index],
                 reveal: reveal,
-                showExplanation: reviewing,
+                showExplanation: reveal != null,
+                answerFeedback: answerFeedback,
                 onAnswer: (value) => ref
                     .read(journeyProvider.notifier)
                     .stage(current.kind, value),
@@ -492,7 +492,8 @@ class _QuestionStep extends ConsumerWidget {
                 journey.sentByIndex.containsKey(journey.index),
             initialAnswer: journey.stagedByIndex[journey.index],
             reveal: reveal,
-            showExplanation: reviewing,
+            showExplanation: reveal != null,
+            answerFeedback: answerFeedback,
             onAnswer: (value) =>
                 ref.read(journeyProvider.notifier).stage(current.kind, value),
           ),
@@ -715,131 +716,73 @@ String? _submittedAnswerText(JourneyState journey) {
       .join(', ');
 }
 
-void _showFeedback(
-  BuildContext context,
-  PracticeFeedback feedback,
-  VoidCallback next,
-  VoidCallback dismiss,
-  String? answer,
-) {
-  showDialog<void>(
-    context: context,
-    barrierDismissible: true,
-    builder: (_) =>
-        _FeedbackDialog(feedback: feedback, next: next, answer: answer),
-  ).whenComplete(dismiss);
-}
-
-class _FeedbackDialog extends StatelessWidget {
-  const _FeedbackDialog({
-    required this.feedback,
+class _InlineFeedback extends StatelessWidget {
+  const _InlineFeedback({
+    required this.correct,
     required this.next,
+    required this.dismiss,
     this.answer,
   });
-  final PracticeFeedback feedback;
-  final VoidCallback next;
+
+  final bool correct;
+  final VoidCallback next, dismiss;
   final String? answer;
+
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final colors = Theme.of(context).colorScheme;
-    void advance() {
-      Navigator.pop(context);
-      next();
-    }
-
-    void close() => Navigator.pop(context);
-
-    return PopScope(
-      canPop: true,
-      child: Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 600,
-            maxHeight: MediaQuery.sizeOf(context).height * .8,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      feedback.correct ? Icons.check_circle : Icons.cancel,
-                      color: feedback.correct
-                          ? const Color(0xff2d966a)
-                          : colors.error,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        _feedbackLabel(context, feedback.correct),
-                        style: Theme.of(context).textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                    if (!feedback.correct)
-                      IconButton(
-                        tooltip: MaterialLocalizations.of(context)
-                            .closeButtonTooltip,
-                        onPressed: close,
-                        icon: const Icon(Icons.close),
-                      ),
-                  ],
-                ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (!feedback.correct &&
-                            answer != null &&
-                            answer!.isNotEmpty)
-                          Container(
-                            key: const Key('feedback-your-answer'),
-                            margin: const EdgeInsets.only(top: 12),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: colors.errorContainer,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  ru ? 'Ваш ответ' : 'Your answer',
-                                  style: TextStyle(
-                                    color: colors.onErrorContainer,
-                                  ),
-                                ),
-                                Text(
-                                  answer!,
-                                  style: TextStyle(
-                                    color: colors.onErrorContainer,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ExplanationPanel(reveal: feedback.reveal),
-                      ],
-                    ),
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: correct ? colors.primaryContainer : colors.errorContainer,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _feedbackLabel(context, correct),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: correct
+                    ? colors.onPrimaryContainer
+                    : colors.onErrorContainer,
+              ),
+            ),
+            if (answer case final text? when !correct && text.isNotEmpty)
+              Wrap(
+                key: const Key('feedback-your-answer'),
+                spacing: 4,
+                children: [
+                  Text(
+                    ru ? 'Ваш ответ:' : 'Your answer:',
+                    style: TextStyle(color: colors.onErrorContainer),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  Text(text, style: TextStyle(color: colors.onErrorContainer)),
+                ],
+              ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              children: [
                 FilledButton(
                   key: const Key('feedback-next'),
-                  onPressed: advance,
-                  child: Text(l10n.continueLabel),
+                  onPressed: next,
+                  child: Text(AppLocalizations.of(context)!.continueLabel),
                 ),
+                if (!correct)
+                  TextButton(
+                    onPressed: dismiss,
+                    child: Text(ru ? 'К вопросу' : 'Review question'),
+                  ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );

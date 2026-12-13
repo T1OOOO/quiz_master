@@ -450,7 +450,14 @@ class _MainNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final body = _FeedbackOverlay(router: GoRouter.of(context), child: child);
-    if (!{'/quizipedia', '/history'}.contains(path)) {
+    final inQuiz = [
+      '/play/',
+      '/quiz/',
+      '/study/',
+      '/series/',
+    ].any(path.startsWith);
+    if (!inQuiz &&
+        !{'/quizipedia', '/history', '/quizipedia/tags'}.contains(path)) {
       return Scaffold(body: body);
     }
 
@@ -652,6 +659,7 @@ class QuestionCard extends StatefulWidget {
     this.reveal,
     this.showExplanation = true,
     this.initialAnswer,
+    this.answerFeedback,
   });
   final PublicQuestion question;
   final ValueChanged<Object> onAnswer;
@@ -659,6 +667,7 @@ class QuestionCard extends StatefulWidget {
   final Reveal? reveal;
   final bool showExplanation;
   final StagedAnswer? initialAnswer;
+  final Widget? answerFeedback;
   @override
   State<QuestionCard> createState() => _QuestionCardState();
 }
@@ -801,6 +810,7 @@ class _QuestionCardState extends State<QuestionCard> {
               const SizedBox(height: 12),
               _QuestionMedia(media: questionImage),
             ],
+            ?widget.answerFeedback,
             if (widget.question.kind == AnswerKind.normalizedText)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

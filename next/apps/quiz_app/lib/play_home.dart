@@ -644,56 +644,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     void enterTopic(_GameLink game) {
       final series = _seriesLink(game);
       final reading = readingByGame[game.path];
-      if (series != null || reading == null || theory) {
-        context.push(studySeries[game.path] ?? series ?? game.path);
-        return;
-      }
-      if (reading.startsWith('/study/')) {
-        context.push(reading);
-        return;
-      }
-      showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        useSafeArea: true,
-        builder: (sheet) => SafeArea(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    game.title,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.tonalIcon(
-                    key: ValueKey('read:${game.path}'),
-                    onPressed: () {
-                      Navigator.pop(sheet);
-                      context.push(reading);
-                    },
-                    icon: const Icon(Icons.menu_book_rounded),
-                    label: Text(t('Теория', 'Theory')),
-                  ),
-                  const SizedBox(height: 8),
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.pop(sheet);
-                      context.push(game.path);
-                    },
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(
-                      '${t("Вопросы", "Questions")} · ${game.questionCount}',
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
+      final target = theory
+          ? studySeries[game.path] ?? series ?? game.path
+          : (reading == null
+                ? series ?? game.path
+                : studySeries[reading] ?? reading);
+      context.push(target);
     }
 
     final words = normalize(_query).trim().split(RegExp(r'\s+'));
@@ -1274,6 +1230,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         'Коктейли' => 'cocktails',
                         _ => 'book',
                       },
+                      'prep-capitals-africa' => 'capitals-africa',
+                      'prep-capitals-americas' => 'capitals-americas',
+                      'prep-capitals-asia-oceania' => 'capitals-asia-oceania',
+                      'prep-capitals-europe' => 'capitals-europe',
                       _ when id.startsWith('prep-capitals-') => 'cities',
                       _ when id.startsWith('prep-flags-') => 'flags',
                       _ => null,
