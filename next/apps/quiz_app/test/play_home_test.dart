@@ -9,6 +9,47 @@ import 'package:quiz_app/topic_collections.dart';
 
 void main() {
   testWidgets(
+    'illustrated shelves keep one topic entry across sizes and text scales',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      tester.view.physicalSize = const Size(1440, 900);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => []),
+            studyModulesProvider.overrideWith((_) async => []),
+          ],
+          child: const QuizApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final (width, scale) in [
+        (1440.0, 1.0),
+        (1024.0, 1.0),
+        (980.0, 1.0),
+        (768.0, 1.0),
+        (390.0, 1.3),
+        (320.0, 1.6),
+      ]) {
+        tester.view.physicalSize = Size(width, 844);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        await tester.pumpAndSettle();
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: 'width $width scale $scale',
+        );
+        expect(find.text('География'), findsOneWidget);
+        expect(find.text('Оглавление'), findsNothing);
+        expect(find.text('Культура'), findsOneWidget);
+      }
+    },
+  );
+
+  testWidgets(
     'geography shows illustrated subtopics and distinct regional covers',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(1440, 1000));

@@ -729,7 +729,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final inset = short ? 0.0 : 12.0;
         final inner = width - 2 * inset;
         final cols = short
-            ? (width / (190 * scale)).floor().clamp(2, 5)
+            ? (width / (232 * scale)).floor().clamp(2, 5)
             : inner >= 930 * scale
             ? 6
             : inner >= 475 * scale
@@ -1078,7 +1078,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             onPressed: () => open('/atlas/map-preview'),
                             icon: const Icon(Icons.public, size: 18),
                             label: Text(
-                              short || width < 310 * scale
+                              short || width < 400 * scale
                                   ? strings.uiMap
                                   : t('Карта мира', 'World map'),
                             ),
@@ -1479,11 +1479,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   ),
                 ],
               );
-        if (current == null) return content;
+        if (current == null && !short) return content;
         return DecoratedBox(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage(backdrop),
+              image: AssetImage(
+                current == null ? scene(Icons.public_rounded) : backdrop,
+              ),
               fit: BoxFit.cover,
               opacity: theme.brightness == Brightness.dark ? .26 : .16,
             ),
@@ -1716,11 +1718,11 @@ class _TopicCover extends StatelessWidget {
             child: compact
                 ? Row(
                     children: [
-                      SizedBox(width: 76, height: 92, child: art),
+                      SizedBox(width: 68, height: 72, child: art),
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
+                            horizontal: 8,
                             vertical: 8,
                           ),
                           child: Column(
@@ -1728,9 +1730,12 @@ class _TopicCover extends StatelessWidget {
                             children: [
                               Text(
                                 title,
-                                maxLines: 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: titleStyle,
+                                style: titleStyle.copyWith(
+                                  fontSize: 15,
+                                  height: 1.12,
+                                ),
                               ),
                               Text(topics, style: meta),
                             ],
@@ -1755,7 +1760,10 @@ class _TopicCover extends StatelessWidget {
                       ),
                       Stack(
                         children: [
-                          AspectRatio(aspectRatio: 1.42, child: art),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 150),
+                            child: AspectRatio(aspectRatio: 1.42, child: art),
+                          ),
                           Positioned(
                             right: 6,
                             bottom: 6,
