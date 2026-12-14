@@ -1,3 +1,4 @@
+import 'picture_readings.dart';
 import 'quiz_chapters.dart';
 
 import 'package:go_router/go_router.dart';
@@ -123,12 +124,14 @@ class PictureEntry {
     this.factSource = '',
     this.credit = '',
     this.licenseUrl = '',
+    this.locationLabel = '',
     this.region = '',
     this.comparisonGroup = '',
     this.genderKey,
     this.year,
   });
 
+  final String locationLabel;
   final String name, fact, source, credit, licenseUrl, region, comparisonGroup;
   final String lyricsSource, portraitSource, portraitCredit, factSource;
   final String artist, artistSource, collection;
@@ -728,7 +731,18 @@ Future<List<PictureEntry>> _originalEntries(
                         row['name_en'])
                     as String?,
             asset: value(row, 'image_asset'),
-            fact: local(row, 'explanation'),
+            fact: ru && row['id'] == 'angkor-wat'
+                ? 'Издалека Ангкор-Ват похож на гору. Так и задумано. Башни храма изображают вершины священной горы Меру, а широкий ров вокруг стен напоминает об окружающем её океане. Чтобы попасть к центру, посетитель пересекает воду и поднимается с одной террасы на следующую.\n\nВ галереях меняется сам способ смотреть на храм. Вблизи вместо силуэта видны длинные каменные рельефы. На одном из них боги и асуры тянут в разные стороны гигантского змея, обвитого вокруг горы. Так мастера изобразили миф о пахтании Молочного океана и поиске напитка бессмертия.'
+                : local(row, 'explanation'),
+            factSource: row['id'] == 'angkor-wat'
+                ? 'https://smarthistory.org/angkor-wat/'
+                : value(row, 'source_url'),
+            locationLabel: [
+              for (final country in catalog['countries'] as List)
+                if (country['id'] == row['country_iso2'])
+                  local(country, 'name'),
+              local(row, 'city'),
+            ].where((e) => e.isNotEmpty).toSet().join(' · '),
             source: value(credits[row['credit_id']], 'source_url'),
             credit:
                 '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
@@ -1208,115 +1222,119 @@ class _PictureTheoryState extends State<_PictureTheory> {
       }
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
-      final entries = snapshot.data!;
-      final practiceCount = entries.map((e) => e.questionKey).toSet().length;
+      final entries = snapshot.data!.where((e) => e.parentKey == null).toList();
+      final details = <String, List<PictureEntry>>{};
+      for (final e in snapshot.data!) {
+        if (e.parentKey case final key?)
+          details.putIfAbsent(key, () => []).add(e);
+      }
+      final article = widget.ru ? pictureReadings[widget.topic.name] : null;
+      final introduction = article == null
+          ? const SizedBox.shrink()
+          : Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      article.first,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    for (final paragraph in article.skip(1))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          paragraph,
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(height: 1.48),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+
       if (widget.topic == _PictureTopic.flags) {
         final flags = entries.where((e) => e.flag != null).toList();
         final notes = {
-          for (final e in entries)
+          for (final e in snapshot.data!)
             if (e.parentKey != null) e.parentKey: e.fact,
         };
         return LayoutBuilder(
           builder: (context, box) {
             final columns = (box.maxWidth / 265).floor().clamp(1, 5);
-            return GridView.builder(
-              padding: const EdgeInsets.all(12),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                mainAxisExtent:
-                    124 +
-                    MediaQuery.textScalerOf(context)
-                        .scale(notes.isEmpty ? 48 : 102),
-              ),
-              itemCount: flags.length,
-              itemBuilder: (context, i) {
-                final e = flags[i];
-                return Card(
-                  key: Key('picture-theory-${e.questionKey}'),
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      children: [
-                        Expanded(child: _flagVisual(e.flag!)),
-                        Text(
-                          e.name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        if (notes[e.questionKey] case final fact?)
-                          Text(
-                            fact,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        TextButton(
-                          onPressed: () => launchUrl(Uri.parse(e.source)),
-                          child: Text(e.credit),
-                        ),
-                      ],
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 900),
+                      child: introduction,
                     ),
                   ),
-                );
-              },
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.all(12),
+                  sliver: SliverGrid.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: 8,
+                      mainAxisSpacing: 8,
+                      mainAxisExtent:
+                          124 +
+                          MediaQuery.textScalerOf(context)
+                              .scale(notes.isEmpty ? 48 : 102),
+                    ),
+                    itemCount: flags.length,
+                    itemBuilder: (context, i) {
+                      final e = flags[i];
+                      return Card(
+                        key: Key('picture-theory-${e.questionKey}'),
+                        margin: EdgeInsets.zero,
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            children: [
+                              Expanded(child: _flagVisual(e.flag!)),
+                              Text(
+                                e.name,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              if (notes[e.questionKey] case final fact?)
+                                Text(
+                                  fact,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              TextButton(
+                                onPressed: () => launchUrl(Uri.parse(e.source)),
+                                child: Text(e.credit),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             );
           },
         );
       }
-      final introduction = widget.ru
-          ? switch (widget.topic) {
-              _PictureTopic.landmarks => 'Сначала посмотрите на силуэт. Форма арки, число башен и материал фасада помогут отличить похожие памятники. Под снимком указано, где искать это место.',
-              _PictureTopic.cats || _PictureTopic.dogs => 'Сравнивайте форму ушей, длину морды, хвост и пропорции тела. Окрас у животных одной породы может различаться.',
-              _PictureTopic.birds => 'Сравните клювы, длину ног и рисунок оперения. Обратите внимание на то, где птица ищет пищу.',
-              _PictureTopic.artTest ||
-              _PictureTopic.paintings ||
-              _PictureTopic.painters => 'Присмотритесь к источнику света, цветам и расположению фигур. Сравните, как разные художники изображают похожие сюжеты.',
-              _PictureTopic.operaTest => 'Ария раскрывает чувства героя, речитатив часто продвигает действие, а в ансамбле слышны голоса нескольких персонажей.',
-              _PictureTopic.balletTest => 'Вспомните героев спектакля и его музыку. Для терминов важны исходная поза, направление движения и то, как танцовщик переносит вес.',
-              _PictureTopic.classicalTest => 'Мелодия складывается из звуков разной высоты, ритм задаёт их длительности. Тембр помогает различать инструменты на слух.',
-              _PictureTopic.deviceTest => 'Что подают на вход прибора и что получают на выходе? Найдите деталь, которая превращает движение, свет или давление в результат.',
-              _PictureTopic.cocktails => 'Ищите основу напитка, затем сравните кислые, сладкие и горькие компоненты. У похожих рецептов решающей бывает одна добавка.',
-              _ when widget.topic.isAudio => 'Прослушайте начало, затем сравните тембр голоса, инструменты и ритм. Попробуйте узнать запись до того, как прочитаете подпись.',
-              _ => '',
-            }
-          : '';
       return ListView(
         padding: EdgeInsets.symmetric(
           horizontal: max(16, (MediaQuery.sizeOf(context).width - 900) / 2),
           vertical: 16,
         ),
         children: [
-          Card(
-            color: Theme.of(context).colorScheme.secondaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.topic == _PictureTopic.operaTest
-                        ? (widget.ru ? 'Разбор оперы' : 'Opera review')
-                        : (widget.ru ? widget.topic.ru : widget.topic.en),
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    practiceCount.toString() +
-                        (widget.ru ? ' вопросов' : ' prompts'),
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  if (introduction.isNotEmpty) Text(introduction),
-                ],
-              ),
-            ),
-          ),
+          introduction,
           const SizedBox(height: 12),
           for (final entry in entries)
             Card(
@@ -1327,31 +1345,16 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (entry.prompt != null) ...[
+                    Text(
+                      entry.name,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    if (entry.locationLabel.isNotEmpty)
                       Text(
-                        widget.ru ? 'ВОПРОС' : 'QUESTION',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        entry.locationLabel,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.primary,
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        entry.prompt!,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.ru ? 'ОТВЕТ' : 'ANSWER',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text('${widget.ru ? 'Ответ' : 'Answer'}: ${entry.name}'),
-                    ] else
-                      Text(
-                        entry.name,
-                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                     if (entry.tagId case final id?) CatalogCardTags(id: id),
                     if (entry.audio != null && _hasVisual(entry)) ...[
@@ -1393,17 +1396,24 @@ class _PictureTheoryState extends State<_PictureTheory> {
                         child: Center(child: _entryVisual(entry, widget.ru)!),
                       ),
                     ],
-                    if (entry.fact.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        widget.ru ? 'ПОЯСНЕНИЕ' : 'EXPLANATION',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
+                    for (final text in {
+                      entry.fact.trim(),
+                      for (final extra
+                          in details[entry.questionKey] ??
+                              const <PictureEntry>[])
+                        extra.fact.trim(),
+                    })
+                      if (text.isNotEmpty &&
+                          text != entry.name &&
+                          text != '${entry.name}.')
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            text,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(height: 1.45),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(entry.fact),
-                    ],
                     if (entry.artist.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       OutlinedButton.icon(
@@ -1466,6 +1476,15 @@ class _PictureTheoryState extends State<_PictureTheory> {
                             entry.lyricsSource,
                             widget.ru ? 'Источник текста' : 'Lyrics source',
                           ),
+                          for (final url in {
+                            entry.factSource,
+                            for (final extra
+                                in details[entry.questionKey] ??
+                                    const <PictureEntry>[])
+                              extra.factSource,
+                          })
+                            if (url.isNotEmpty && url != entry.source)
+                              (url, widget.ru ? 'Подробнее' : 'Read more'),
                           if (entry.portraitCredit.isNotEmpty)
                             (
                               entry.portraitSource,

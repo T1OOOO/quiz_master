@@ -841,43 +841,6 @@ class StudyArticlePage extends ConsumerWidget {
                       ),
                       if (module.articleMarkdown.trim().isNotEmpty)
                         _StudyArticleContent(module: module),
-                      if (questions.isNotEmpty)
-                        _StudyArticleCard(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  _atlasQuizLabel(
-                                    context,
-                                    'Answers and explanations',
-                                    'Ответы и объяснения',
-                                  ),
-                                  key: const Key('study-answer-heading'),
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                                ExpansionTile(
-                                  key: const Key('study-answer-guide'),
-                                  title: Text(
-                                    _atlasQuizLabel(
-                                      context,
-                                      'Review ${questions.length} answers',
-                                      'Разобрать ответы · ${questions.length}',
-                                    ),
-                                  ),
-                                  children: [
-                                    for (final question in questions)
-                                      _StudyAnswer(
-                                        question: question,
-                                        module: module,
-                                      ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
                       if (module.objectives.isNotEmpty)
                         _StudyArticleCard(
                           child: Padding(
@@ -1054,67 +1017,6 @@ class _StudyArticleNavigation extends StatelessWidget {
   );
 }
 
-class _StudyAnswer extends StatelessWidget {
-  const _StudyAnswer({required this.question, required this.module});
-  final StudyQuestion question;
-  final StudyModule module;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final answer = question.options[question.correctAnswer];
-    final ownQuestion =
-        module.questions.contains(question) || module.review.contains(question);
-    final photo = question.illustrationAsset;
-    final sources =
-        question.citedSources ??
-        (ownQuestion
-            ? module.sources.where(
-                (source) => question.sourceRefs.contains(source.id),
-              )
-            : const <StudySource>[]);
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Divider(),
-          Text(question.text, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Text(
-            "${_atlasQuizLabel(context, 'Answer', 'Ответ')}: $answer",
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(question.explanation, style: theme.textTheme.bodyMedium),
-          if (photo != null) ...[
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                photo,
-                width: 144,
-                height: 90,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            ),
-          ],
-          for (final source in sources)
-            TextButton.icon(
-              onPressed: () => _openStudyUrl(source.url),
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: Text(source.title),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 class _StudyArticleContent extends StatefulWidget {
   const _StudyArticleContent({required this.module});
   final StudyModule module;
@@ -1213,15 +1115,20 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                       _contentsHeading(sections[i]).isNotEmpty)
                     Padding(
                       padding: EdgeInsetsDirectional.only(
+                        top: 8,
                         start: _headingLevel(sections[i]) > 2 ? 16 : 0,
                       ),
-                      child: TextButton.icon(
+                      child: FilledButton.tonalIcon(
                         key: Key('study-contents-item-$i'),
-                        style: TextButton.styleFrom(
-                          alignment: Alignment.centerLeft,
+                        style: FilledButton.styleFrom(
+                          alignment: AlignmentDirectional.centerStart,
+                          minimumSize: const Size(double.infinity, 48),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
+                            horizontal: 14,
+                            vertical: 12,
                           ),
                         ),
                         onPressed: () {
@@ -1234,7 +1141,10 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                             );
                           }
                         },
-                        icon: const Icon(Icons.arrow_downward, size: 18),
+                        icon: const Icon(
+                          Icons.subdirectory_arrow_right_rounded,
+                          size: 19,
+                        ),
                         label: Text(_contentsHeading(sections[i])),
                       ),
                     ),

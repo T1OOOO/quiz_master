@@ -203,7 +203,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studyRead => 'Читать материал';
 
   @override
-  String get studyContents => 'Содержание';
+  String get studyContents => 'Оглавление';
 
   @override
   String studyPractice(int count) {

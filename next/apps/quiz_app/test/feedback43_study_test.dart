@@ -19,6 +19,15 @@ void main() {
     );
 
     final contents = find.byKey(const Key('study-contents'));
+    expect(find.text('Оглавление'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: contents,
+        matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+      ),
+      findsNWidgets(2),
+    );
+
     expect(
       find.descendant(of: contents, matching: find.text('Главный факт')),
       findsOneWidget,

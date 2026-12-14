@@ -5,36 +5,31 @@ import 'package:quiz_app/main.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets(
-    'chapter theory shows the article before the optional answer guide',
-    (tester) async {
-      final module = _module(0);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            studyModulesProvider.overrideWith((_) async => [module]),
-          ],
-          child: MaterialApp(
-            locale: const Locale('ru'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: StudyArticlePage(
-              moduleId: module.id,
-              chapterQuestions: module.questions,
-            ),
+  testWidgets('chapter theory keeps review questions in practice', (
+    tester,
+  ) async {
+    final module = _module(0);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyModulesProvider.overrideWith((_) async => [module]),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: StudyArticlePage(
+            moduleId: module.id,
+            chapterQuestions: module.questions,
           ),
         ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Текст статьи', findRichText: true), findsOneWidget);
-      expect(find.text('Отдельный вопрос 0?'), findsNothing);
-      final guide = find.byKey(const Key('study-answer-guide'));
-      await tester.scrollUntilVisible(guide, 100);
-      await tester.tap(guide);
-      await tester.pumpAndSettle();
-      expect(find.text('Отдельный вопрос 0?'), findsOneWidget);
-    },
-  );
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Текст статьи', findRichText: true), findsOneWidget);
+    expect(find.text('Отдельный вопрос 0?'), findsNothing);
+    expect(find.byKey(const Key('study-answer-guide')), findsNothing);
+  });
 
   testWidgets('a library chapter opens its article and its own questions', (
     tester,
@@ -66,23 +61,8 @@ void main() {
     expect(find.text('Материал 0'), findsOneWidget);
     expect(find.byKey(const Key('study-back-to-library')), findsOneWidget);
     expect(find.byKey(const Key('study-next-article')), findsOneWidget);
-    final heading = find.byKey(const Key('study-answer-heading'));
-    await tester.scrollUntilVisible(
-      heading,
-      100,
-      scrollable: find
-          .descendant(
-            of: find.byType(StudyArticlePage),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(heading, findsOneWidget);
-    final guide = find.byKey(const Key('study-answer-guide'));
-    await tester.ensureVisible(guide);
-    await tester.tap(guide);
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(TextButton, 'Источник 0'), findsOneWidget);
+    expect(find.text('Отдельный вопрос 0?'), findsNothing);
+    expect(find.byKey(const Key('study-answer-guide')), findsNothing);
     await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));
     await tester.tap(find.byKey(const Key('study-topic-practice')));
     await tester.pumpAndSettle();
