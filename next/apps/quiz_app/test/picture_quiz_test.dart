@@ -327,8 +327,9 @@ void main() {
         expect(article, isNotNull);
         expect(article!.articleMarkdown, contains(row['asset']));
         expect(article.sources.length, greaterThanOrEqualTo(2));
-        expect(article.questions, isNotEmpty);
-        for (final question in article.questions) {
+        expect(article.review, isNotEmpty, reason: article.id);
+        expect(article.practiceId, isNotEmpty, reason: article.id);
+        for (final question in article.review) {
           expect(question.options.toSet(), hasLength(4));
         }
         if (pack == 'study_drinks') {
@@ -468,8 +469,9 @@ void main() {
       expect(collection.length, greaterThanOrEqualTo(4), reason: prefix);
       for (final article in collection) {
         expect(article.sources, isNotEmpty);
-        expect(article.questions, isNotEmpty);
-        for (final question in article.questions) {
+        expect(article.review, isNotEmpty, reason: article.id);
+        expect(article.practiceId, isNotEmpty, reason: article.id);
+        for (final question in article.review) {
           expect(question.options.toSet(), hasLength(4));
           expect(question.correctAnswer, inInclusiveRange(0, 3));
           expect(

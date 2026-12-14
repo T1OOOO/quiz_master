@@ -369,30 +369,20 @@ void main() {
     },
   );
 
-  testWidgets(
-    'theory shows every correct answer and explanation for its round',
-    (tester) async {
-      final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
-      await _pumpStudyArticle(tester, module);
-      final guide = find.text('Review 2 answers');
-      await tester.scrollUntilVisible(
-        guide,
-        110,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(guide);
-      await tester.pumpAndSettle();
-      expect(find.text(module.questions.first.text), findsOneWidget);
-      expect(find.text(module.questions.last.text), findsOneWidget);
-      expect(find.text('Answer: Choice C'), findsNWidgets(2));
-      expect(find.text('Reason from the source.'), findsNWidgets(2));
-      await tester.tap(find.text('Practice'));
-      await tester.pumpAndSettle();
-      expect(find.byType(QuestionCard), findsOneWidget);
-      expect(find.text('1 / 2'), findsOneWidget);
-    },
-  );
+  testWidgets('theory keeps the round and its answers behind practice', (
+    tester,
+  ) async {
+    final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
+    await _pumpStudyArticle(tester, module);
+    expect(find.text(module.questions.first.text), findsNothing);
+    expect(find.text(module.questions.last.text), findsNothing);
+    expect(find.text('Answer: Choice C'), findsNothing);
+    expect(find.text('Reason from the source.'), findsNothing);
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.byType(QuestionCard), findsOneWidget);
+    expect(find.text('1 / 2'), findsOneWidget);
+  });
 
   testWidgets('article loads an illustrated catalog photo', (tester) async {
     const asset = 'assets/quizipedia/drink-mojito.webp';
