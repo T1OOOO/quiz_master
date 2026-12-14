@@ -296,28 +296,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
             redirect: (_, state) => _validGameId(state.pathParameters['id']!)
                 ? null
                 : '/quizipedia',
-            builder: (context, state) => _directGame(
-              context,
-              state.pathParameters['id']!,
-              read: state.uri.queryParameters['read'] == '1',
-              group: state.uri.queryParameters['group'],
-            )!,
-          ),
-          GoRoute(
-            path: '/atlases/anatomy',
-            builder: (_, _) => const HumanAtlasPage(),
-          ),
-          GoRoute(
-            path: '/atlases/elements',
-            builder: (_, _) => const PeriodicTablePage(),
-          ),
-          GoRoute(
-            path: '/atlases',
-            builder: (context, _) => QuizipediaPage(
-              simpleHome: true,
-              onExit: () =>
-                  context.canPop() ? context.pop() : context.go('/quizipedia'),
-              onOpenMap: () => context.push('/atlas/map-preview'),
+            builder: (context, state) => KeyedSubtree(
+              key: ValueKey(state.uri),
+              child: _directGame(
+                context,
+                state.pathParameters['id']!,
+                read: state.uri.queryParameters['read'] == '1',
+                group: state.uri.queryParameters['group'],
+              )!,
+            ),
             ),
           ),
           GoRoute(
