@@ -1568,6 +1568,47 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                     },
                   )
                 : null;
+            final size = MediaQuery.sizeOf(context);
+            final compact = size.height < 500;
+            final showPhoto =
+                const {
+                  'guinea-pigs',
+                  'library-film',
+                  'library-teams',
+                }.contains(module.id) &&
+                question.illustrationAsset != null;
+            final illustration = showPhoto
+                ? Row(
+                    children: [
+                      for (final path in [
+                        question.illustrationAsset,
+                        question.secondIllustrationAsset,
+                      ].whereType<String>())
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(3),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.asset(
+                                path,
+                                height: compact ? 108 : 154,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  )
+                : null;
+            final card = QuestionCard(
+              key: ValueKey(question.id),
+              question: publicQuestion,
+              submitting: _wasCorrect != null,
+              reveal: null,
+              showExplanation: false,
+              onAnswer: (value) =>
+                  _answer(question, value as String, optionIndexes),
+            );
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 820),
@@ -1581,65 +1622,44 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                         child: AbsorbPointer(
                           absorbing: _wasCorrect != null,
                           child: ListView(
-                            padding: const EdgeInsets.all(20),
+                            padding: EdgeInsets.all(compact ? 8 : 20),
                             children: [
                               Row(
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      AppLocalizations.of(context)!
-                                          .studyUnranked,
-                                      key: const Key('study-unranked-label'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
+                                  if (compact)
+                                    const Spacer()
+                                  else
+                                    Expanded(
+                                      child: Text(
+                                        AppLocalizations.of(context)!
+                                            .studyUnranked,
+                                        key: const Key('study-unranked-label'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium,
+                                      ),
                                     ),
-                                  ),
                                   Text('${_index + 1} / ${_order.length}'),
                                 ],
                               ),
-                              const SizedBox(height: 12),
+                              SizedBox(height: compact ? 4 : 12),
                               LinearProgressIndicator(
                                 value: (_index + 1) / _order.length,
                               ),
-                              const SizedBox(height: 20),
-                              if (module.id == 'guinea-pigs' &&
-                                  question.illustrationAsset != null)
+                              SizedBox(height: compact ? 6 : 20),
+                              if (illustration != null && size.width >= 680)
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    for (final path in [
-                                      question.illustrationAsset,
-                                      question.secondIllustrationAsset,
-                                    ].whereType<String>())
-                                      Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(3),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              12,
-                                            ),
-                                            child: Image.asset(
-                                              path,
-                                              height: 140,
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+                                    Expanded(flex: 2, child: illustration),
+                                    const SizedBox(width: 12),
+                                    Expanded(flex: 5, child: card),
                                   ],
-                                ),
-                              QuestionCard(
-                                key: ValueKey(question.id),
-                                question: publicQuestion,
-                                submitting: _wasCorrect != null,
-                                reveal: null,
-                                showExplanation: false,
-                                onAnswer: (value) => _answer(
-                                  question,
-                                  value as String,
-                                  optionIndexes,
-                                ),
-                              ),
+                                )
+                              else ...[
+                                ?illustration,
+                                card,
+                              ],
                             ],
                           ),
                         ),
