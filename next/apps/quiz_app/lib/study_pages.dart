@@ -808,7 +808,7 @@ class StudyArticlePage extends ConsumerWidget {
                                   _atlasQuizLabel(
                                     context,
                                     'Questions in this topic: ${questions.length}',
-                                    'Вопросов в теме: ${l10n.questionsCount(questions.length)}',
+                                    'Вопросов в теме: ${questions.length}',
                                   ),
                                 ),
                               if (practice.isNotEmpty) ...[

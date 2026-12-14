@@ -169,13 +169,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
     initialLocation: initialLocation,
     routes: [
       ShellRoute(
-        builder: (context, state, child) => _TrackQuizVisit(
-          uri: state.uri,
-          child: _MainNavigation(
-            path: state.uri.path,
-            resetPages: () {},
-            child: Theme(data: quizTheme(Brightness.dark), child: child),
-          ),
+        builder: (context, state, child) => _MainNavigation(
+          path: state.uri.path,
+          resetPages: () {},
+          child: Theme(data: quizTheme(Brightness.dark), child: child),
         ),
         routes: [
           GoRoute(
@@ -234,11 +231,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
       // Keep global controls below the navigator's already-owned overlay.
       ShellRoute(
         navigatorKey: contentNavigator,
-        builder: (context, state, child) => _MainNavigation(
-          path: state.uri.path,
-          resetPages: () =>
-              contentNavigator.currentState?.popUntil((route) => route.isFirst),
-          child: child,
+        builder: (context, state, child) => _TrackQuizVisit(
+          uri: state.uri,
+          child: _MainNavigation(
+            path: state.uri.path,
+            resetPages: () => contentNavigator.currentState?.popUntil(
+              (route) => route.isFirst,
+            ),
+            child: child,
+          ),
         ),
         routes: [
           GoRoute(
