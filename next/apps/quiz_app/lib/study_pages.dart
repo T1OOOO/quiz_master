@@ -1075,6 +1075,9 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
         .where((section) => section.trim().isNotEmpty)
         .toList();
     sectionKeys = List.generate(sections.length, (_) => GlobalKey());
+    active = sections.indexWhere(
+      (s) => _headingLevel(s) >= 2 && _contentsHeading(s).isNotEmpty,
+    );
   }
 
   String _heading(String section) =>
@@ -1130,14 +1133,18 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
       pending = false;
       if (!mounted) return;
       int? next;
+      final atEnd = event.metrics.extentAfter < 1 && event.metrics.pixels > 0;
       for (var i = 0; i < sectionKeys.length; i++) {
         final ctx = sectionKeys[i].currentContext;
         if (ctx == null || _headingLevel(sections[i]) < 2) continue;
         final render = ctx.findRenderObject() as RenderBox?;
         final scroll = Scrollable.of(ctx).context.findRenderObject();
         if (render == null || scroll == null || !render.attached) continue;
-        if (render.localToGlobal(Offset.zero, ancestor: scroll).dy <= 60)
+        next ??= i;
+        if (atEnd ||
+            render.localToGlobal(Offset.zero, ancestor: scroll).dy <= 60) {
           next = i;
+        }
       }
       if (next != active) setState(() => active = next);
     });
@@ -1146,37 +1153,39 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
 
   @override
   Widget build(BuildContext context) {
-    final article = _StudyArticleCard(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < sections.length; i++)
-              Container(
-                key: sectionKeys[i],
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final block
-                        in MediaQuery.sizeOf(context).width < 600
-                            ? _studyMobileBlocks(sections[i])
-                            : <_StudyArticleBlock>[
-                                _StudyMarkdownBlock(sections[i]),
-                              ])
-                      switch (block) {
-                        _StudyMarkdownBlock(:final markdown) => _markdownBody(
-                          context,
-                          markdown,
-                        ),
-                        _StudyTableBlock(:final headers, :final rows) =>
-                          _StudyMobileTable(headers: headers, rows: rows),
-                      },
-                  ],
+    final article = LayoutBuilder(
+      builder: (context, box) => _StudyArticleCard(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < sections.length; i++)
+                Container(
+                  key: sectionKeys[i],
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final block
+                          in box.maxWidth < 600
+                              ? _studyMobileBlocks(sections[i])
+                              : <_StudyArticleBlock>[
+                                  _StudyMarkdownBlock(sections[i]),
+                                ])
+                        switch (block) {
+                          _StudyMarkdownBlock(:final markdown) => _markdownBody(
+                            context,
+                            markdown,
+                          ),
+                          _StudyTableBlock(:final headers, :final rows) =>
+                            _StudyMobileTable(headers: headers, rows: rows),
+                        },
+                    ],
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1225,6 +1234,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                 ),
                 onPressed: () {
                   close();
+                  setState(() => active = i);
                   final target = sectionKeys[i].currentContext;
                   if (target != null)
                     Scrollable.ensureVisible(

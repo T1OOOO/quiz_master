@@ -472,10 +472,20 @@ void main() {
     },
   );
 
-  testWidgets('article keeps its Markdown table on desktop widths', (
+  testWidgets('article adapts tables to the space beside its contents', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 682));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await _pump(tester, const StudyArticlePage(moduleId: 'history'));
+    expect(find.byKey(const Key('contents-side')), findsOneWidget);
+    expect(find.byKey(const Key('study-mobile-table')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('article keeps its Markdown table on desktop widths', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1100, 682));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await _pump(tester, const StudyArticlePage(moduleId: 'history'));
 
