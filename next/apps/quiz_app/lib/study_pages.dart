@@ -1325,6 +1325,8 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
     setState(() {
       _wasCorrect = correct;
       if (correct) _score++;
+      if (_index + 1 == _order.length)
+        QuizOutcomeScope.report(context, _score, _order.length);
     });
     if (correct) {
       _continueTimer?.cancel();

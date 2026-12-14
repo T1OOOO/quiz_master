@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'team_profile.dart';
 // ignore_for_file: curly_braces_in_flow_control_structures, deprecated_member_use
 
@@ -64,6 +66,8 @@ part 'journey.dart';
 part 'journey_pages.dart';
 part 'discovery.dart';
 part 'play_home.dart';
+part 'home_index.dart';
+part 'home_cards.g.dart';
 part 'quiz_visits.dart';
 part 'topic_art.dart';
 part 'series_page.dart';
@@ -304,6 +308,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 state.pathParameters['id']!,
                 read: state.uri.queryParameters['read'] == '1',
                 group: state.uri.queryParameters['group'],
+                fields: state.uri.queryParameters['fields'],
               )!,
             ),
           ),

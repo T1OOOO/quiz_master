@@ -393,6 +393,9 @@ function initialize() {
     if (index === round.length) { startPractice(practiceLayer); return; }
     select(null);
     index++;
+    if (embedded && index === round.length) {
+      window.parent.postMessage(`quiz-score:${practiceLayer}:${score}:${round.length}`, location.origin);
+    }
     result = '';
     updatePractice();
   });

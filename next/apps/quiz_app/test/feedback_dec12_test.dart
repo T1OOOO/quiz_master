@@ -55,45 +55,45 @@ void main() {
       expect(q.explanation, isNotEmpty);
     }
   });
-  testWidgets(
-    'Nature opens illustrated animal groups before individual quizzes',
-    (tester) async {
-      tester.view.physicalSize = const Size(361, 682);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final pigs = StudyModule.fromJson(
-        jsonDecode(File('assets/study/guinea-pigs.json').readAsStringSync()),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            discoveryCatalogProvider.overrideWith(
-              (_) async => [
-                const CatalogPack(
-                  'cats-breeds',
-                  'Породы',
-                  'Кошки',
-                  'Природа',
-                  25,
-                ),
-              ],
-            ),
-            studyModulesProvider.overrideWith((_) async => [pigs]),
-          ],
-          child: const QuizApp(initialLocation: '/quizipedia?topic=Природа'),
-        ),
-      );
-      await tester.pumpAndSettle();
-      for (final id in ['cats', 'dogs', 'guinea-pigs', 'birds']) {
-        expect(find.byKey(ValueKey('nature:$id')), findsOneWidget);
-      }
-      expect(find.byKey(const ValueKey('/play/cats')), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('nature:cats')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('/play/cats')), findsOneWidget);
-      expect(find.byKey(const ValueKey('/play/dogs')), findsNothing);
-      expect(tester.takeException(), isNull);
-    },
-  );
+  testWidgets('Nature exposes playable cards without a nested choice', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(361, 682);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final pigs = StudyModule.fromJson(
+      jsonDecode(File('assets/study/guinea-pigs.json').readAsStringSync()),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith(
+            (_) async => [
+              const CatalogPack(
+                'cats-breeds',
+                'Породы',
+                'Кошки',
+                'Природа',
+                25,
+              ),
+            ],
+          ),
+          studyModulesProvider.overrideWith((_) async => [pigs]),
+        ],
+        child: const QuizApp(initialLocation: '/quizipedia?topic=Природа'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('nature:cats')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('/series/play/cats?part=0')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('/series/play/dogs?part=0')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

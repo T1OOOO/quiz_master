@@ -1,3 +1,5 @@
+import 'quiz_outcome.dart';
+
 import 'dart:js_interop';
 
 import 'package:flutter/widgets.dart';
@@ -45,6 +47,16 @@ class _AnatomyModelViewState extends State<AnatomyModelView> {
     final data = message.data;
     if (!data.isA<JSString>()) return;
     final value = (data as JSString).toDart;
+    final score = RegExp(r'^quiz-score:(organs|skeleton):(\d+):(\d+)$')
+        .firstMatch(value);
+    if (score != null && score[1] == widget.practice?.name) {
+      QuizOutcomeScope.report(
+        context,
+        int.parse(score[2]!),
+        int.parse(score[3]!),
+      );
+      return;
+    }
     if (value.startsWith(_messagePrefix)) {
       widget.onStructure(value.substring(_messagePrefix.length));
     }

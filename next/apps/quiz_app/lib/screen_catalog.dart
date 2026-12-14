@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'quiz_chapters.dart';
 
 import 'package:go_router/go_router.dart';
@@ -567,6 +569,8 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                       ? () => setState(() {
                           _answer = answer;
                           if (answer == answerKey) _score++;
+                          if (_index + 1 == count)
+                            QuizOutcomeScope.report(context, _score, count);
                         })
                       : null,
                   child: Align(

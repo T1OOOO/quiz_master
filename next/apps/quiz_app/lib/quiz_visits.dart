@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-typedef _Visit = ({int count, DateTime time});
+typedef _Visit = ({int count, DateTime time, String? result});
 
 final _quizVisits = NotifierProvider<_QuizVisits, Map<String, _Visit>>(
   _QuizVisits.new,
@@ -14,9 +14,11 @@ class _QuizVisits extends Notifier<Map<String, _Visit>> {
     for (final raw
         in ref.read(_preferences)?.getStringList(storage) ?? const <String>[]) {
       try {
-        final [String path, int count, int stamp] = jsonDecode(raw) as List;
+        final data = jsonDecode(raw) as List;
+        final [String path, int count, int stamp] = data.take(3).toList();
         result[path] = (
           count: count,
+          result: data.length > 3 ? data[3] as String? : null,
           time: DateTime.fromMillisecondsSinceEpoch(stamp),
         );
       } catch (_) {
@@ -26,12 +28,16 @@ class _QuizVisits extends Notifier<Map<String, _Visit>> {
     return result;
   }
 
-  void open(Set<String> keys) {
+  void open(Set<String> keys, {String? result}) {
     final now = DateTime.now();
     final next = {...state};
     for (final key in keys) {
       final previous = next.remove(key);
-      next[key] = (count: (previous?.count ?? 0) + 1, time: now);
+      next[key] = (
+        count: (previous?.count ?? 0) + (result == null ? 1 : 0),
+        time: now,
+        result: result ?? previous?.result,
+      );
     }
     while (next.length > 1500) {
       next.remove(next.keys.first);
@@ -45,6 +51,7 @@ class _QuizVisits extends Notifier<Map<String, _Visit>> {
               entry.key,
               entry.value.count,
               entry.value.time.millisecondsSinceEpoch,
+              if (entry.value.result != null) entry.value.result,
             ]),
         ])
         .catchError((Object _) => false);
@@ -55,6 +62,8 @@ Set<String> _visitKeys(Uri uri) {
   final segments = uri.pathSegments;
   final query = uri.queryParameters;
   if (segments.length < 2) return {};
+  if (segments.first == 'atlas' && query['practice'] != null)
+    return {'/atlas/${query['practice']}'};
   final series = segments.first == 'series';
   if (series && segments.length < 3) return {};
   final kind = segments[series ? 1 : 0];
@@ -62,7 +71,8 @@ Set<String> _visitKeys(Uri uri) {
   if (!{'study', 'quiz', 'play'}.contains(kind)) return {};
 
   final path = '/$kind/$id';
-  final index = query['part'] ?? query['round'];
+  final index =
+      query['part'] ?? query['round'] ?? query['fields'] ?? query['group'];
   return {path, if (index != null) '$path/$index'};
 }
 
@@ -96,7 +106,21 @@ class _TrackQuizVisitState extends ConsumerState<_TrackQuizVisit> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) {
+    final keys = _visitKeys(widget.uri);
+    return QuizOutcomeScope(
+      save: (correct, total) {
+        if (!mounted || keys.isEmpty) return;
+        ref
+            .read(_quizVisits.notifier)
+            .open(
+              keys,
+              result: '$correct/$total · ${(100 * correct / total).round()}%',
+            );
+      },
+      child: widget.child,
+    );
+  }
 }
 
 class _VisitedArt extends ConsumerWidget {
@@ -120,8 +144,35 @@ class _VisitedArt extends ConsumerWidget {
       fit: StackFit.expand,
       children: [
         art,
+        if (visit.result case final String result)
+          Positioned(
+            bottom: 3,
+            left: 3,
+            right: 3,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xef102038),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    result,
+                    style: const TextStyle(
+                      color: Color(0xff99dfd0),
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         Positioned(
           top: 4,
+          left: 4,
           right: 4,
           child: Tooltip(
             message: label,
@@ -133,24 +184,27 @@ class _VisitedArt extends ConsumerWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.history_rounded,
-                      color: Color(0xff99dfd0),
-                      size: 14,
-                    ),
-                    const SizedBox(width: 3),
-                    Text(
-                      sameDay ? time : date,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.history_rounded,
+                        color: Color(0xff99dfd0),
+                        size: 14,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 3),
+                      Text(
+                        sameDay ? time : '$date $time',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

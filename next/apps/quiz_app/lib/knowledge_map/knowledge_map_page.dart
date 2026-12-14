@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -2354,6 +2356,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         recordPractice(country, solved: false);
       }
       if (practiceRound >= practiceLength) {
+        QuizOutcomeScope.report(context, practiceCorrect, practiceLength);
         setState(() => practiceFinished = true);
         final map = controller;
         if (map != null && ready) {

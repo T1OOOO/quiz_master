@@ -145,6 +145,7 @@ Widget? _directGame(
   String id, {
   bool read = false,
   String? group,
+  String? fields,
 }) {
   if (read) {
     if (PictureQuizPage.games(false).any((game) => game.id == id)) {
@@ -166,7 +167,11 @@ Widget? _directGame(
     _
         when id.startsWith('fact-') &&
             factPracticeSections.containsKey(id.substring(5)) =>
-      FactPracticePage(scope: id.substring(5), startImmediately: true),
+      FactPracticePage(
+        scope: id.substring(5),
+        fields: fields?.split(",").toSet(),
+        startImmediately: true,
+      ),
     'films' || 'actors' => ScreenCatalogPage(
       actors: id == 'actors',
       startInPractice: true,
@@ -223,7 +228,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final packs = ref.watch(discoveryCatalogProvider);
-    final modules = ref.watch(studyModulesProvider);
+
+    final compact = widget.topic == null && _query.trim().isEmpty && !_theory;
+    final modules = compact
+        ? const AsyncData<List<StudyModule>>([])
+        : ref.watch(studyModulesProvider);
     final current = widget.topic;
     final sports = current == 'Спорт' || _query.trim().isNotEmpty
         ? ref.watch(_sportsDirectory).value
@@ -307,6 +316,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             keywords: pack.searchableText,
             questionCount: pack.questions,
           ),
+      if (compact)
+        for (final row in _studySummaries)
+          (
+            title: row[1] as String,
+            topic: _studyLibraryFolder(row[2] as String).split('/').first,
+            path: '/study/${row[0]}/practice',
+            keywords: row[2] as String,
+            questionCount: row[3] as int,
+          ),
       for (final module in modules.value ?? const <StudyModule>[])
         if (module.questions.length >= 20)
           (
@@ -322,6 +340,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         playableQuizId(pack.id): _packLevel(pack),
     };
     final groups = <String, List<_GameLink>>{};
+    final leaves = <String, List<_Leaf>>{
+      for (final game in games) game.path: _leaves(game, homeChapterIndex, ru),
+    };
     for (final game in games) {
       groups.putIfAbsent(game.topic, () => []).add(game);
     }
@@ -622,6 +643,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ? widget.section
         : null;
     final natureDirectory =
+        theory &&
         current == 'Природа' &&
         selectedSection == null &&
         _query.trim().isEmpty &&
@@ -682,7 +704,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ))
                   return false;
                 final text = normalize(
-                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords}',
+                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords} ${leaves[g.path]?.map((e) => e.title).join(" ") ?? ""}',
                 );
                 return words.every(text.contains);
               })
@@ -778,7 +800,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               .$2,
         );
         Widget shortcut(String topic) {
-          final n = groups[topic]?.length ?? readOnly[topic]!;
+          final n =
+              groups[topic]?.fold<int>(
+                0,
+                (n, g) => n + (leaves[g.path]?.length ?? 1),
+              ) ??
+              readOnly[topic]!;
           final plural = n % 100 >= 11 && n % 100 <= 14
               ? 'тем'
               : switch (n % 10) {
@@ -991,6 +1018,140 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               for (final list in lists)
                 if (i < list.length) list[i],
           ];
+        }
+
+        Widget flatTiles(List<_GameLink> rows) {
+          final byTopic = <String, List<_Leaf>>{};
+          for (final game in rows) {
+            final list = leaves[game.path] ?? const <_Leaf>[];
+            for (final leaf in list) {
+              if (_query.isNotEmpty &&
+                  !words.every(
+                    normalize(
+                      '${leaf.title} ${leaf.topic} ${label(leaf.topic)} ${leaf.subject} ${game.keywords}',
+                    ).contains,
+                  ))
+                continue;
+              (byTopic[game.topic] ??= []).add(leaf);
+            }
+          }
+          final batches = [
+            for (final list in byTopic.values) ..._shelvesOfTen(list),
+          ];
+          return SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: margin),
+            sliver: SliverList.builder(
+              itemCount: batches.length,
+              itemBuilder: (context, i) {
+                final cards = batches[i];
+                final layout = _topicGrid(
+                  context,
+                  width,
+                ) as SliverGridDelegateWithFixedCrossAxisCount;
+                final columns = layout.crossAxisCount;
+                final w = (width - 12 * (columns - 1)) / columns;
+                final subjects = cards.map((e) => e.subject).toSet();
+                final heading = subjects.length == 1
+                    ? subjects.first
+                    : '${label(cards.first.topic)} · ${subjects.take(2).join(" / ")}';
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Text(
+                          heading,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          for (final card in cards)
+                            SizedBox(
+                              width: w,
+                              height: layout.mainAxisExtent! + 24,
+                              child: _TopicTile(
+                                key: ValueKey(card.path),
+                                title: card.title,
+                                visitKey: _visitKeys(Uri.parse(card.path))
+                                    .lastOrNull,
+                                art: ClipRRect(
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: Image.asset(
+                                    card.art,
+                                    fit: BoxFit.cover,
+                                    excludeFromSemantics: true,
+                                  ),
+                                ),
+                                details: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (subjects.length > 1 &&
+                                        card.title != card.subject)
+                                      Text(
+                                        card.subject,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(color: colors.primary),
+                                      ),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            strings.uiQuestionsCount(
+                                              card.count,
+                                            ),
+                                            style: theme.textTheme.bodySmall,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        if (card.reading
+                                            case final String reading)
+                                          IconButton(
+                                            tooltip: t(
+                                              'Читать материал',
+                                              'Read',
+                                            ),
+                                            key: ValueKey('read:${card.path}'),
+                                            constraints:
+                                                const BoxConstraints.tightFor(
+                                                  width: 40,
+                                                  height: 38,
+                                                ),
+                                            padding: EdgeInsets.zero,
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                            onPressed: () => open(reading),
+                                            icon: Icon(
+                                              Icons.menu_book_outlined,
+                                              size: 19,
+                                              color: colors.primary,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                onTap: () => open(card.path),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          );
         }
 
         Widget tiles(List<_GameLink> rows) => SliverPadding(
@@ -1484,7 +1645,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               ),
             ),
 
-            if (!overview && !natureDirectory) tiles(results),
+            if (!overview && !natureDirectory) ...[
+              if (!theory) flatTiles(results),
+              tiles(
+                results
+                    .where(
+                      (g) => theory || (leaves[g.path]?.isNotEmpty != true),
+                    )
+                    .toList(),
+              ),
+            ],
             if (overview)
               for (final (name, icon, items) in shelves)
                 if ((_filter == null || _filter == icon) &&
@@ -1506,7 +1676,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 child: ListTile(
                                   key: ValueKey('shelf-$name'),
                                   title: Text(
-                                    '$name · ${rowsFor(items).length}',
+                                    '$name · ${rowsFor(items).fold<int>(0, (n, g) => n + (leaves[g.path]?.length ?? 1))}',
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(
                                           color: Colors.white,
@@ -1531,7 +1701,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                     ),
                   ),
-                  if (!_folded.contains(icon)) tiles(rowsFor(items)),
+                  if (!_folded.contains(icon)) ...[
+                    flatTiles(rowsFor(items)),
+
+                    tiles(
+                      rowsFor(items)
+                          .where((g) => leaves[g.path]?.isNotEmpty != true)
+                          .toList(),
+                    ),
+                  ],
                 ],
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],

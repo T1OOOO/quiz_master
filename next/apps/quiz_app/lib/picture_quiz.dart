@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'team_profile.dart';
 import 'picture_readings.dart';
 import 'quiz_chapters.dart';
@@ -1858,6 +1860,8 @@ class _PictureRoundState extends State<_PictureRound> {
     setState(() {
       _selected = option;
       if (option == answer.name) _score++;
+      if (_index + 1 == _round?.length)
+        QuizOutcomeScope.report(context, _score, _index + 1);
     });
     if (option == answer.name &&
         answer.parentKey == null &&

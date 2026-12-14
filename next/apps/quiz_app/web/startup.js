@@ -22,12 +22,27 @@
       : 'Загружаем квизы и учебные материалы…';
   };
   syncHomeAtlas();
+  // Count completed transfers, excluding HTTP cache hits and decoded size.
+  let bytes = 0;
+  let transfers;
+  const showBytes = () => {
+    const text = (bytes / 1000000).toFixed(2).replace('.', ',') + ' МБ';
+    document.querySelectorAll('[data-download]').forEach(el => { el.textContent = text; });
+  };
+  if (window.PerformanceObserver?.supportedEntryTypes?.includes('resource')) {
+    transfers = new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (entry.transferSize > 0) bytes += entry.encodedBodySize;
+      }
+      showBytes();
+    });
+    transfers.observe({ type: 'resource', buffered: true });
+  }
   let stage = 0;
   const advance = (step) => {
     stage = Math.max(stage, step);
     document.querySelectorAll('progress.startup-progress').forEach(bar => { bar.value = stage; });
-    const count = document.getElementById('startup-count');
-    if (count) count.textContent = stage + ' / 4';
+    showBytes();
     if (retry.hidden && !isAtlas() && stage < 4) {
       message.textContent = ['Загружаем приложение…', 'Загружаем модули…',
         'Готовим интерфейс…', 'Открываем страницу…'][stage];
@@ -88,6 +103,7 @@
     window.clearTimeout(delayed);
     window.removeEventListener('hashchange', syncHomeAtlas);
     advance(4);
+    transfers?.disconnect();
     startup.remove();
   }, { once: true });
   // Capture failures of the app bootstrap without hiding the retry action.

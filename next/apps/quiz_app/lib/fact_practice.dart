@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -71,6 +73,7 @@ class FactPracticePage extends StatefulWidget {
     this.bundle,
     this.facts,
     this.chapter,
+    this.fields,
     this.entityIds,
     this.embedded = false,
     this.startImmediately = false,
@@ -79,6 +82,7 @@ class FactPracticePage extends StatefulWidget {
   final AssetBundle? bundle;
   final List<StudyFact>? facts;
   final List<FactQuestion>? chapter;
+  final Set<String>? fields;
   final Set<String>? entityIds;
   final bool embedded, startImmediately;
   @override
@@ -113,9 +117,17 @@ class _FactPracticePageState extends State<FactPracticePage> {
               await loadStudyFacts(widget.scope, bundle: widget.bundle),
         );
     final entityIds = widget.entityIds;
-    final eligible = entityIds == null
+    final filtered = widget.fields == null
         ? questions
-        : questions.where((q) => entityIds.contains(q.fact.entityId)).toList();
+        : questions
+              .where(
+                (q) =>
+                    widget.fields!.contains(q.fact.fieldPath.split(".").first),
+              )
+              .toList();
+    final eligible = entityIds == null
+        ? filtered
+        : filtered.where((q) => entityIds.contains(q.fact.entityId)).toList();
     if (widget.startImmediately && eligible.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _round == null) _start(eligible);
@@ -137,6 +149,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
   void _nextQuestion() {
     setState(() {
       if (_index + 1 == _round!.length) {
+        if (_round!.length >= 10)
+          QuizOutcomeScope.report(context, _score, _round!.length);
         _finished = true;
       } else {
         _index++;
@@ -160,7 +174,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
         ? List.of(questions)
         : (candidates.isEmpty ? List.of(questions) : candidates);
     if (pool.isEmpty) return;
-    if (!retry && !single) pool.shuffle(Random(_seed++));
+    if (!retry && !single)
+      pool.shuffle(widget.fields == null ? Random(_seed++) : Random());
     setState(() {
       if (!retry) _pool = List.of(continueWith ?? questions);
       _round = pool

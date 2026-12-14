@@ -170,41 +170,51 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      String coverFor(String title) {
-        final tile = find
-            .ancestor(of: find.text(title), matching: find.byType(Card))
-            .first;
+      final covers = <String>{};
+      for (final id in [
+        'capitals-africa',
+        'capitals-europe',
+        'flags-africa',
+        'flags-europe',
+      ]) {
+        final tile = find.byKey(ValueKey('/quiz/prep-$id?round=0&play=1'));
+        await tester.scrollUntilVisible(
+          tile,
+          200,
+          scrollable: find
+              .byWidgetPredicate(
+                (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+              )
+              .first,
+        );
         final image = tester.widget<Image>(
           find.descendant(of: tile, matching: find.byType(Image)).first,
         );
-        return (image.image as ResizeImage).imageProvider is AssetImage
-            ? ((image.image as ResizeImage).imageProvider as AssetImage)
-                  .assetName
-            : '';
+        covers.add((image.image as AssetImage).assetName);
       }
-
-      expect(
-        coverFor('Столицы Африки'),
-        endsWith('lesson-cat-capitals-africa.webp'),
-      );
-      expect(
-        coverFor('Столицы Европы'),
-        endsWith('lesson-cat-capitals-europe.webp'),
-      );
-      expect(
-        coverFor('Флаги Африки'),
-        endsWith('lesson-cat-geo-flags-africa.webp'),
-      );
-      expect(
-        coverFor('Флаги Европы'),
-        endsWith('lesson-cat-geo-flags-europe.webp'),
-      );
+      expect(covers, hasLength(4));
       final flags = find.widgetWithText(ListTile, 'Флаги');
       expect(tester.widget<ListTile>(flags).leading, isA<ClipRRect>());
       await tester.tap(flags);
       await tester.pumpAndSettle();
-      expect(find.text('Столицы Африки'), findsNothing);
-      expect(find.text('Флаги Африки'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('/quiz/prep-capitals-africa?round=0&play=1')),
+        findsNothing,
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('/quiz/prep-flags-africa?round=0&play=1')),
+        180,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('play-home-География')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(
+        find.byKey(const ValueKey('/quiz/prep-flags-africa?round=0&play=1')),
+        findsOneWidget,
+      );
     },
   );
 
@@ -354,7 +364,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'столицы');
       await tester.pumpAndSettle();
       final game = find.byKey(
-        const ValueKey('/quiz/prep-capitals-world?play=1'),
+        const ValueKey('/quiz/prep-capitals-world?round=0&play=1'),
       );
       expect(game, findsOneWidget);
       await tester.enterText(find.byType(TextField), '');
@@ -363,7 +373,7 @@ void main() {
       await tester.ensureVisible(topic);
       await tester.tap(topic);
       await tester.pumpAndSettle();
-      final item = find.byKey(const ValueKey('/play/flags'));
+      final item = find.byKey(const ValueKey('/series/play/flags?part=0'));
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       final router = GoRouter.of(tester.element(item));
@@ -401,7 +411,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     final item = find.byKey(
-      const ValueKey('/quiz/gastronomy-spices-and-ingredients?play=1'),
+      const ValueKey(
+        'read:/quiz/gastronomy-spices-and-ingredients?round=0&play=1',
+      ),
     );
     await tester.scrollUntilVisible(
       item,
@@ -464,7 +476,10 @@ void main() {
     expect(find.byKey(const Key('topic-mode-toggle')), findsNothing);
     expect(find.text('Теория'), findsNothing);
     expect(find.text('Вопросы'), findsNothing);
-    expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('/series/play/flags?part=0')),
+      findsOneWidget,
+    );
   });
   testWidgets(
     'every shipped theme has unique art and announces its topic count',

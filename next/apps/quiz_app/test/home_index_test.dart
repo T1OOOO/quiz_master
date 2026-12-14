@@ -1,0 +1,77 @@
+import 'dart:io';
+
+import 'package:quiz_app/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/picture_quiz.dart';
+import 'package:quiz_app/fact_practice.dart';
+import 'package:quiz_app/fact_practice_models.dart';
+import 'package:quiz_app/screen_catalog.dart';
+import 'package:quiz_app/quiz_chapters.dart';
+
+class _Files extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(await File(key).readAsBytes());
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'Every flat chapter points at a playable bank and unique cover',
+    () async {
+      final b = _Files();
+      final cards = homeChapterIndex;
+      final assets = <String>{};
+      for (final rows in cards.values) {
+        for (final row in rows) {
+          expect(assets.add(row[5] as String), isTrue);
+          expect(
+            File('assets/quizipedia/tile-${row[5]}.webp').lengthSync(),
+            greaterThan(100),
+          );
+        }
+      }
+      final provider = ProviderContainer();
+      addTearDown(provider.dispose);
+      for (final m in await provider.read(studyModulesProvider.future)) {
+        if (m.questions.length < 20) continue;
+        expect(
+          cards['study/' + m.id]!.length,
+          shortQuizGroups(m.questions).length,
+          reason: m.id,
+        );
+      }
+      for (final pack in await provider.read(discoveryCatalogProvider.future)) {
+        if (pack.questions < 20) continue;
+        expect(
+          cards['quiz/' + playableQuizId(pack.id)]!.length,
+          questionRoundCount(pack.questions),
+          reason: pack.id,
+        );
+      }
+      for (final id in [
+        ...PictureQuizPage.games(true).map((g) => g.id),
+        'actors',
+        'films',
+      ]) {
+        final parts = await ({'actors', 'films'}.contains(id)
+            ? screenChapters(b, id == 'actors', true)
+            : pictureChapters(b, id, true));
+        expect(cards['play/' + id]!.length, parts.length, reason: id);
+      }
+      for (final scope in factPracticeSections.keys) {
+        final fields = buildFactQuestions(
+          await loadStudyFacts(scope, bundle: b),
+        ).map((q) => q.fact.fieldPath.split('.').first).toSet();
+        final parts = cards['play/fact-' + scope] as List;
+        if (parts.length > 1)
+          expect({
+            for (final row in parts) ...(row[4] as String).split(','),
+          }, fields);
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+}

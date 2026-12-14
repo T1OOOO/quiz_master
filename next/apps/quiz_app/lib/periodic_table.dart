@@ -4,6 +4,8 @@
 /// two training modes. Element values come from `periodic_data.dart`.
 library;
 
+import 'package:quiz_app/quiz_outcome.dart';
+
 import 'dart:async';
 import 'dart:math';
 
@@ -2008,6 +2010,8 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
       _answer = e.number;
       _total++;
       if (e.number == _target.number) _correct++;
+      if (_total == _chapter?.length)
+        QuizOutcomeScope.report(context, _correct, _total);
     });
   }
 

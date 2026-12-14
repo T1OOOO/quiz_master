@@ -563,6 +563,20 @@ class JourneyController extends Notifier<JourneyState> {
       validateFinishReceipts(finish, state.receipts);
       // Persist the server result before a reveal request so retry never posts
       // finish a second time.
+      if (state.finish == null &&
+          _quizId != null &&
+          state.feedbackByIndex.length == attempt.snapshots.length) {
+        final correct = state.feedbackByIndex.values
+            .where((f) => f.correct)
+            .length;
+        final n = attempt.snapshots.length;
+        ref
+            .read(_quizVisits.notifier)
+            .open(
+              _visitKeys(Uri.parse(_quizLocation(_quizId!, _round, null))),
+              result: '$correct/$n · ${(100 * correct / n).round()}%',
+            );
+      }
       state = state.copyWith(submitting: true, finish: finish);
       final reveals = await ref
           .read(quizApiProvider)

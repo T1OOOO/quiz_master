@@ -1,3 +1,4 @@
+import 'package:quiz_app/quiz_outcome.dart';
 import 'package:flutter/material.dart';
 
 import 'body_atlas.dart';
@@ -55,6 +56,8 @@ class _BodyQuizPageState extends State<BodyQuizPage> {
     setState(() {
       _answer = id;
       if (id == _round[_index]) _score++;
+      if (_index + 1 == _round.length)
+        QuizOutcomeScope.report(context, _score, _round.length);
     });
   }
 
