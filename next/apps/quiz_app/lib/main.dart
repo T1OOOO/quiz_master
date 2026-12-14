@@ -305,6 +305,22 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 group: state.uri.queryParameters['group'],
               )!,
             ),
+          ),
+          GoRoute(
+            path: '/atlases/anatomy',
+            builder: (_, _) => const HumanAtlasPage(),
+          ),
+          GoRoute(
+            path: '/atlases/elements',
+            builder: (_, _) => const PeriodicTablePage(),
+          ),
+          GoRoute(
+            path: '/atlases',
+            builder: (context, _) => QuizipediaPage(
+              simpleHome: true,
+              onExit: () =>
+                  context.canPop() ? context.pop() : context.go('/quizipedia'),
+              onOpenMap: () => context.push('/atlas/map-preview'),
             ),
           ),
           GoRoute(
