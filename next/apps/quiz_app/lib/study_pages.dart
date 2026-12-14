@@ -706,7 +706,7 @@ class StudyArticlePage extends ConsumerWidget {
   final List<StudyQuestion>? chapterQuestions;
   @override
   Widget build(BuildContext context, WidgetRef ref) => SourceScaffold(
-    backLocation: '/study',
+    backLocation: startInPractice ? '/quizipedia' : '/study',
     body: ref
         .watch(studyModulesProvider)
         .when(

@@ -105,6 +105,7 @@ class PictureEntry {
     this.audio,
     this.prompt,
     this.questionId,
+    this.parentKey,
     this.tagId,
     this.choices,
     this.illustration,
@@ -136,7 +137,7 @@ class PictureEntry {
   /// A visual accompaniment for an audio entry. It is deliberately separate
   /// from [audio], so a recording can keep its own asset path.
   final String? asset, flag, audio, prompt, imageUrl, illustration, lyrics;
-  final String? questionId, tagId, genderKey;
+  final String? parentKey, questionId, tagId, genderKey;
   String get questionKey => questionId ?? prompt ?? name;
   final List<String>? choices;
   final WidgetBuilder? reveal;
@@ -207,7 +208,8 @@ List<PictureQuestion> buildPictureRound(
       .values
       .toList();
   final details = {
-    for (final entry in [...optionEntries, ...distinct]) entry.name: entry,
+    for (final entry in [...optionEntries, ...distinct])
+      if (entry.parentKey == null) entry.name: entry,
   };
   final optionPool =
       pictures?.keys.toSet() ?? {...details.keys, ...extraOptions};
@@ -308,7 +310,58 @@ List<PictureQuestion> buildPictureRound(
   ];
 }
 
+// Companion questions refer to a stable prompt key, never to a row number.
+// The additional readings are currently available in Russian.
 Future<List<PictureEntry>> _entries(
+  AssetBundle bundle,
+  _PictureTopic topic,
+  bool ru,
+) async {
+  final originals = await _originalEntries(bundle, topic, ru);
+  if (!ru ||
+      !const {
+        'worldDishes',
+        'sportsTeams',
+        'cats',
+        'bread',
+        'flags',
+        'dumplings',
+        'cocktails',
+        'dogs',
+        'plants',
+        'animals',
+        'pasta',
+        'rareAnimals',
+        'landmarks',
+        'athletes',
+        'birds',
+        'rarePlants',
+        'salads',
+        'cars',
+      }.contains(topic.name))
+    return originals;
+  final data = jsonDecode(
+    await bundle.loadString('assets/quizipedia/topic_challenges.json'),
+  ) as Map;
+  final byKey = {for (final e in originals) e.questionKey: e};
+  return [
+    ...originals,
+    for (final item in data[topic.name] as List)
+      if (byKey[item[0]] case final base?)
+        PictureEntry(
+          parentKey: base.questionKey,
+          questionId: 'detail:${item[1]}',
+          prompt: item[1] as String,
+          name: item[2][0] as String,
+          choices: (item[2] as List).cast<String>(),
+          fact: item[3] as String,
+          factSource: item[4] as String,
+          comparisonGroup: base.comparisonGroup,
+        ),
+  ];
+}
+
+Future<List<PictureEntry>> _originalEntries(
   AssetBundle bundle,
   _PictureTopic topic,
   bool ru,
@@ -1158,6 +1211,11 @@ class _PictureTheoryState extends State<_PictureTheory> {
       final entries = snapshot.data!;
       final practiceCount = entries.map((e) => e.questionKey).toSet().length;
       if (widget.topic == _PictureTopic.flags) {
+        final flags = entries.where((e) => e.flag != null).toList();
+        final notes = {
+          for (final e in entries)
+            if (e.parentKey != null) e.parentKey: e.fact,
+        };
         return LayoutBuilder(
           builder: (context, box) {
             final columns = (box.maxWidth / 265).floor().clamp(1, 5);
@@ -1168,11 +1226,13 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 crossAxisSpacing: 8,
                 mainAxisSpacing: 8,
                 mainAxisExtent:
-                    124 + MediaQuery.textScalerOf(context).scale(48),
+                    124 +
+                    MediaQuery.textScalerOf(context)
+                        .scale(notes.isEmpty ? 48 : 102),
               ),
-              itemCount: entries.length,
+              itemCount: flags.length,
               itemBuilder: (context, i) {
-                final e = entries[i];
+                final e = flags[i];
                 return Card(
                   key: Key('picture-theory-${e.questionKey}'),
                   margin: EdgeInsets.zero,
@@ -1188,6 +1248,14 @@ class _PictureTheoryState extends State<_PictureTheory> {
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
+                        if (notes[e.questionKey] case final fact?)
+                          Text(
+                            fact,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         TextButton(
                           onPressed: () => launchUrl(Uri.parse(e.source)),
                           child: Text(e.credit),
@@ -1761,7 +1829,9 @@ class _PictureRoundState extends State<_PictureRound> {
       _selected = option;
       if (option == answer.name) _score++;
     });
-    if (option == answer.name) {
+    if (option == answer.name &&
+        answer.parentKey == null &&
+        !widget.topic.isTest) {
       final activeRound = _round;
       final activeIndex = _index;
       _advance?.cancel();
@@ -1902,7 +1972,9 @@ class _PictureRoundState extends State<_PictureRound> {
             promptKeys: widget.promptKeys,
             maxQuestions:
                 widget.promptKeys?.length ??
-                (widget.fullRound ? 20 : _roundQuestionLimit(widget.topic)),
+                (widget.fullRound
+                    ? snapshot.data!.length
+                    : _roundQuestionLimit(widget.topic)),
           );
           if (round.isEmpty) {
             return Center(
@@ -1965,7 +2037,11 @@ class _PictureRoundState extends State<_PictureRound> {
           final successBg = dark
               ? const Color(0xff1d3e29)
               : const Color(0xffe2f3df);
-          final prompt = ru ? widget.topic.questionRu : widget.topic.questionEn;
+          final prompt = answer.parentKey != null
+              ? null
+              : ru
+              ? widget.topic.questionRu
+              : widget.topic.questionEn;
           final media = switch ((
             answer.prompt,
             answer.audio,
@@ -2384,7 +2460,10 @@ class _PictureRoundState extends State<_PictureRound> {
                                 onPressed: () => setState(() => _selected = ''),
                                 child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                               ),
-                            if (answered && !correct) ...[
+                            if (answered &&
+                                (!correct ||
+                                    answer.parentKey != null ||
+                                    widget.topic.isTest)) ...[
                               Text(
                                 correct
                                     ? (ru ? 'Верно!' : 'Correct!')
@@ -2490,7 +2569,8 @@ class _PictureRoundState extends State<_PictureRound> {
                   ],
                 ),
               ),
-              if (answered && !correct)
+              if (answered &&
+                  (!correct || answer.parentKey != null || widget.topic.isTest))
                 SafeArea(
                   top: false,
                   child: Padding(
@@ -2689,7 +2769,15 @@ Future<List<QuizChapter>> pictureChapters(
 ) async {
   final topic = _PictureTopic.values.byName(id);
   final all = await _entries(bundle, topic, ru);
-  final entries = _eligiblePrompts(all);
+  final eligible = _eligiblePrompts(all);
+  final entries = eligible.where((e) => e.parentKey == null).toList();
+  final details = <String, List<PictureEntry>>{};
+  for (final e in eligible) {
+    if (e.parentKey case final key?) details.putIfAbsent(key, () => []).add(e);
+  }
+  List<PictureEntry> withDetails(List<PictureEntry> rows) => [
+    for (final e in rows) ...[e, ...?details[e.questionKey]],
+  ];
   final sections = <String, (String, String, int)>{};
   const collections = {
     'landmarks',
@@ -2954,22 +3042,19 @@ Future<List<QuizChapter>> pictureChapters(
         t('Узнай композитора по произведению', 'Composers and their works'),
       ],
       'operaTest' => [
-        t('Герои, арии и сюжеты опер', 'Opera characters, arias and plots'),
-        t(
-          '«Кармен» от хабанеры до финала',
-          'Carmen from the Habanera to the finale',
-        ),
+        t('«Кармен» и знаменитые арии', 'Carmen and famous arias'),
+        t('Оперные герои и сюжеты', 'Opera characters and plots'),
       ],
       'balletTest' => [
         t('Балеты и их композиторы', 'Ballets and composers'),
         t('Движения и язык балета', 'Ballet steps and terminology'),
       ],
       'artTest' => [
-        t('Картины и художники', 'Paintings and artists'),
+        t('Сюжеты картин и их авторы', 'Subjects and artists'),
         t('Мастера и приёмы живописи', 'Artists and techniques'),
       ],
       'deviceTest' => [
-        t('Для чего служили эти приборы?', 'What were these devices for?'),
+        t('Узнай прибор по описанию', 'Name the device'),
         t(
           'Как работали изобретения прошлого?',
           'How did these inventions work?',
@@ -3021,45 +3106,39 @@ Future<List<QuizChapter>> pictureChapters(
   }
   final curated = themed.isNotEmpty && entries.every((e) => section(e) != null);
   final groups = curated
-      ? [
-          for (final rows in themed.values)
-            ...chapterGroups(rows, (e) => e.comparisonGroup),
-        ]
-      : id == 'balletTest' && entries.length == 54
-      ? [entries.take(25).toList(), entries.skip(25).toList()]
+      ? themed.values.toList()
       : chapterGroups(entries, subject);
   return [
-    for (final (index, rows) in groups.indexed)
-      QuizChapter(
-        curated && themed[subject(rows.first)]!.length == rows.length
-            ? subject(rows.first)
-            : label(rows, index),
-        rows.length,
-        section(rows.first)?.$3 ?? topicLevel(id),
-        (context) => _PictureRound(
-          topic: topic,
-          ru: ru,
-          entries: all,
-          promptKeys: rows.map((e) => e.questionKey).toSet(),
+    for (final (index, originals) in groups.indexed)
+      for (final rows in [withDetails(originals)])
+        QuizChapter(
+          curated ? subject(originals.first) : label(originals, index),
+          rows.length,
+          section(rows.first)?.$3 ?? topicLevel(id),
+          (context) => _PictureRound(
+            topic: topic,
+            ru: ru,
+            entries: all,
+            promptKeys: rows.map((e) => e.questionKey).toSet(),
+          ),
+          read: (_) => _PictureTopicPage(
+            topic: topic,
+            ru: ru,
+            entries: rows,
+            optionEntries: all,
+            fullRound: true,
+          ),
+          art: id == 'athletes' && sportsArt[section(rows.first)?.$1] != null
+              ? 'assets/quizipedia/lesson-cat-sport-${sportsArt[section(rows.first)?.$1]}.webp'
+              : rows
+                    .map((e) => e.illustration ?? e.asset)
+                    .whereType<String>()
+                    .where(
+                      (s) =>
+                          s.startsWith('assets/') &&
+                          RegExp(r'\.(webp|png|jpg|jpeg)$').hasMatch(s),
+                    )
+                    .firstOrNull,
         ),
-        read: (_) => _PictureTopicPage(
-          topic: topic,
-          ru: ru,
-          entries: rows,
-          optionEntries: all,
-          fullRound: true,
-        ),
-        art: id == 'athletes' && sportsArt[section(rows.first)?.$1] != null
-            ? 'assets/quizipedia/lesson-cat-sport-${sportsArt[section(rows.first)?.$1]}.webp'
-            : rows
-                  .map((e) => e.illustration ?? e.asset)
-                  .whereType<String>()
-                  .where(
-                    (s) =>
-                        s.startsWith('assets/') &&
-                        RegExp(r'\.(webp|png|jpg|jpeg)$').hasMatch(s),
-                  )
-                  .firstOrNull,
-      ),
   ];
 }

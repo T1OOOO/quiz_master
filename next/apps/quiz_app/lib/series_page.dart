@@ -31,7 +31,7 @@ String? _seriesLink(_GameLink game) {
           !{'bones', 'organs'}.contains(id) &&
           _validGameId(id) ||
       path.first == 'study' && path.last == 'practice' ||
-      path.first == 'quiz' && game.questionCount >= 40) {
+      path.first == 'quiz' && game.questionCount >= 100) {
     return '/series/${path.first}/${Uri.encodeComponent(id)}';
   }
   return null;
@@ -160,7 +160,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         parts: [
           for (final (i, rows) in groups.indexed)
             QuizChapter(
-              m.objectives.length == groups.length
+              groups.length == 1
+                  ? m.title
+                  : m.objectives.length == groups.length
                   ? m.objectives[i]
                   : _studyChapterName(m.id, i, ru),
               rows.length,

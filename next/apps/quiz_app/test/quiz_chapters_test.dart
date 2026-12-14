@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -14,6 +15,32 @@ class _Files extends CachingAssetBundle {
 }
 
 void main() {
+  test('supplementary questions are distinct within a subject and have four usable choices', () {
+    final data = jsonDecode(
+      File('assets/quizipedia/topic_challenges.json').readAsStringSync(),
+    ) as Map;
+    for (final topic in data.entries) {
+      final prompts = <String>{};
+      for (final row in topic.value as List) {
+        expect(row, hasLength(5));
+        expect((row[0] as String).trim(), isNotEmpty);
+        expect(
+          prompts.add((row[1] as String).trim().toLowerCase()),
+          isTrue,
+          reason: row[1] as String,
+        );
+        final choices = (row[2] as List).cast<String>();
+        expect(choices, hasLength(4));
+        expect(
+          choices.map((s) => s.trim().toLowerCase()).toSet(),
+          hasLength(4),
+        );
+        expect(choices.every((s) => s.trim().isNotEmpty), isTrue);
+        expect((row[3] as String).trim(), isNotEmpty);
+      }
+    }
+  });
+
   test(
     'food rounds have matching illustrated topics in both languages',
     () async {
@@ -22,7 +49,9 @@ void main() {
           final rounds = await pictureChapters(_Files(), id, ru);
           expect(
             rounds.map((r) => r.count).toList()..sort(),
-            id == 'pasta' ? [25, 28] : [26, 26],
+            ru
+                ? (id == 'pasta' ? [50, 56] : [54, 57])
+                : (id == 'pasta' ? [25, 28] : [26, 26]),
           );
           expect(rounds.map((r) => r.name).toSet(), hasLength(2));
           for (final r in rounds) {
@@ -58,18 +87,18 @@ void main() {
         final parts = chapterGroups(all, (v) => '${v ~/ 23}');
         expect(parts.expand((e) => e), orderedEquals(all));
         expect(parts.length, chapterCount(n));
-        if (n >= 40)
+        if (n >= 50)
           expect(
             parts.map((e) => e.length),
-            everyElement(inInclusiveRange(20, 30)),
+            everyElement(greaterThanOrEqualTo(50)),
           );
       }
       expect(
         chapterGroups(
-          List.generate(50, (i) => i),
-          (i) => i < 22 ? 'A' : 'B',
+          List.generate(110, (i) => i),
+          (i) => i < 52 ? 'A' : 'B',
         ).first.length,
-        22,
+        52,
       );
     },
   );
@@ -87,12 +116,12 @@ void main() {
             : await pictureChapters(bundle, id, true);
         expect(
           parts.length,
-          chapterCount(playableQuestionCount(id)),
+          topicChapterCount(id, playableQuestionCount(id)),
           reason: id,
         );
         expect(
           parts.map((p) => p.count),
-          everyElement(inInclusiveRange(20, 30)),
+          everyElement(greaterThanOrEqualTo(50)),
           reason: id,
         );
         if (id == 'flags' || id == 'athletes') {

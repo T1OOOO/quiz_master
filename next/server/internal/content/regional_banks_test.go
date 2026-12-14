@@ -32,6 +32,17 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 		{"quizzes/Preparation/prep_flags_world.json", "52de3206a1a73786b978ceab485e96555b4d57dcb4ae72099d7c005890ca51f9", "flags", "География/Флаги"},
 	}
 	regions := []string{"europe", "africa", "americas", "asia-oceania"}
+	// Some banks deliberately add a second learning direction once the direct
+	// regional partition would otherwise be too short.  Keep that small,
+	// reviewed enrichment explicit: the source-bank questions must still be an
+	// exact non-overlapping partition, and an unexpected extra remains a test
+	// failure.
+	extraCounts := map[string]int{
+		"capitals-americas": 15,
+		"capitals-europe":   5,
+		"flags-americas":    15,
+		"flags-europe":      5,
+	}
 
 	for _, source := range sources {
 		sourcePath := filepath.Join(root, source.path)
@@ -74,6 +85,7 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 			if len(derived.Questions) < 20 {
 				t.Fatalf("%s has only %d questions", path, len(derived.Questions))
 			}
+			extra := 0
 			for _, question := range derived.Questions {
 				prefix := source.kind + "-" + region + "-"
 				if len(question.ID) <= len(prefix) || question.ID[:len(prefix)] != prefix {
@@ -81,8 +93,13 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 				}
 				sourceID := question.ID[len(prefix):]
 				originalQuestion, ok := byID[sourceID]
-				if !ok || seen[sourceID] {
-					t.Fatalf("%s has missing or repeated source question %q", path, sourceID)
+				if !ok {
+					extra++
+					validateRegionalEnrichment(t, source.kind, region, question.Raw)
+					continue
+				}
+				if seen[sourceID] {
+					t.Fatalf("%s repeats source question %q", path, sourceID)
 				}
 				seen[sourceID] = true
 				want := cloneQuestion(t, originalQuestion)
@@ -99,11 +116,61 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 					t.Fatalf("%s question %q has invalid correct_answer", path, question.ID)
 				}
 			}
+			if want := extraCounts[source.kind+"-"+region]; extra != want {
+				t.Fatalf("%s has %d reviewed enrichment questions, want %d", path, extra, want)
+			}
 		}
 		if len(seen) != len(original.Questions) {
 			t.Fatalf("%s partition has %d questions, want %d", source.path, len(seen), len(original.Questions))
 		}
 	}
+}
+
+// validateRegionalEnrichment checks the deliberately added question modes.
+// It prevents a regional pack from smuggling an arbitrary extra question past
+// the partition invariant above while allowing the inverse-capital and
+// flag-feature learning modes used to reach a useful 50-question session.
+func validateRegionalEnrichment(t *testing.T, kind, region string, raw map[string]any) {
+	t.Helper()
+	id, _ := raw["id"].(string)
+	text, _ := raw["text"].(string)
+	options, optionsOK := raw["options"].([]any)
+	answer, answerOK := number(raw["correct_answer"])
+	if !optionsOK || len(options) != 4 || !answerOK || answer < 0 || answer >= len(options) || text == "" {
+		t.Fatalf("regional enrichment %q has invalid choice shape", id)
+	}
+	prefix := kind + "-" + region + "-"
+	switch kind {
+	case "capitals":
+		if len(id) <= len(prefix+"reverse-") || id[:len(prefix+"reverse-")] != prefix+"reverse-" || text[:min(len(text), len("Столицей какого государства является"))] != "Столицей какого государства является" {
+			t.Fatalf("capital enrichment %q is not a reverse-capital question", id)
+		}
+	case "flags":
+		if len(id) <= len(prefix+"feature-") || id[:len(prefix+"feature-")] != prefix+"feature-" {
+			t.Fatalf("flag enrichment %q is not a flag-feature question", id)
+		}
+		media, mediaOK := raw["media"].([]any)
+		if !mediaOK || len(media) == 0 {
+			t.Fatalf("flag enrichment %q has no image", id)
+		}
+		first, firstOK := media[0].(map[string]any)
+		if !firstOK || first["kind"] != "image" {
+			t.Fatalf("flag enrichment %q has no image media item", id)
+		}
+		uri, uriOK := first["uri"].(string)
+		if !uriOK || uri == "" {
+			t.Fatalf("flag enrichment %q has image without URI", id)
+		}
+	default:
+		t.Fatalf("unexpected enrichment kind %q", kind)
+	}
+}
+
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
 }
 
 func TestRegionalWorldSourceHashNormalizesCRLFButRejectsContentMutation(t *testing.T) {

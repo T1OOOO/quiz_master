@@ -20,18 +20,21 @@ class QuizChapter {
   final String? location, readLocation, art;
 }
 
-int chapterCount(int n) => n <= 30
-    ? 1
-    : (n / 25).round().clamp((n / 30).ceil(), (n ~/ 20).clamp(2, n));
+/// Auto-generated rounds never split a bank that cannot fill two rounds.
+/// Named subjects are kept intact by pictureChapters.
+int chapterCount(int n) => n < 100 ? 1 : n ~/ 50;
 
-/// Prefer a boundary between subjects over an exact 25/25 split. For 31–39
-/// items two equal chapters are preferable to a one-question remainder.
+int topicChapterCount(String id, int n) => switch (id) {
+  'flags' => 7,
+  'rarePlants' => 4,
+  _ => chapterCount(n),
+};
+
 List<List<T>> chapterGroups<T>(List<T> items, String Function(T) subject) {
   if (items.isEmpty) return [];
-  final parts = chapterCount(items.length);
   final groups = <List<T>>[];
   var start = 0;
-  for (var left = parts; left > 1; left--) {
+  for (var left = chapterCount(items.length); left > 1; left--) {
     final n = items.length - start;
     final ideal = (n / left).round();
     var size = ideal;
@@ -39,10 +42,8 @@ List<List<T>> chapterGroups<T>(List<T> items, String Function(T) subject) {
       final cut = [ideal - gap, ideal + gap]
           .where(
             (k) =>
-                k >= 20 &&
-                k <= 30 &&
-                n - k >= 20 * (left - 1) &&
-                n - k <= 30 * (left - 1) &&
+                k >= 50 &&
+                n - k >= 50 * (left - 1) &&
                 subject(items[start + k - 1]) != subject(items[start + k]),
           )
           .firstOrNull;

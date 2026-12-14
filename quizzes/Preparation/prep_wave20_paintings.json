@@ -1,7 +1,7 @@
 {
   "id": "prep-wave20-paintings",
   "title": "Картины: детали и контекст",
-  "description": "Двадцать вопросов о знаменитых полотнах, их датах, техниках и зрительских подсказках.",
+  "description": "Пятьдесят вопросов о знаменитых полотнах, деталях композиции, техниках и музейном контексте.",
   "category": "История/Искусство/Картины",
   "questions": [
     {
@@ -263,6 +263,426 @@
       ],
       "correct_answer": 1,
       "explanation": "Мондриан строит композицию из прямоугольных цветовых полей и чёрных линий. Такая сетка отличается от иллюзорного пейзажа и не изображает предметы природы."
+    },
+    {
+      "id": "paintings-arttest-01",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "На какой картине Жака-Луи Давида философ протягивает руку к чаше с ядом?",
+      "options": [
+        "Вмешательство сабинянок",
+        "Смерть Сократа",
+        "Клятва Горациев",
+        "Смерть Марата"
+      ],
+      "correct_answer": 1,
+      "explanation": "Давид показал последние минуты Сократа. На картине философ продолжает говорить с учениками и тянется к чаше. Источник музея: https://www.metmuseum.org/art/collection/search/436105"
+    },
+    {
+      "id": "paintings-arttest-02",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Какой предмет, помимо кувшина и таза, Вермеер изобразил на стене в картине «Молодая женщина с кувшином воды»?",
+      "options": [
+        "Часы",
+        "Гобелен",
+        "Географическую карту",
+        "Зеркало"
+      ],
+      "correct_answer": 2,
+      "explanation": "За фигурой женщины висит географическая карта. Она занимает заметную часть стены справа от окна. Источник музея: https://www.metmuseum.org/art/collection/search/437881"
+    },
+    {
+      "id": "paintings-arttest-03",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Что занимает центр композиции картины Дега «Женщина рядом с вазой цветов»?",
+      "options": [
+        "Лицо женщины",
+        "Окно",
+        "Зеркало",
+        "Букет"
+      ],
+      "correct_answer": 3,
+      "explanation": "Букет вынесен в центр, а фигура женщины сдвинута к правому краю. Такое построение объединяет приёмы портрета и натюрморта. Источник музея: https://www.metmuseum.org/art/collection/search/436121"
+    },
+    {
+      "id": "paintings-arttest-04",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "В какой серии работ Ван Гога особенно важны деревья, которые художник сравнивал с египетскими обелисками?",
+      "options": [
+        "В серии с кипарисами",
+        "В серии с подсолнухами",
+        "В серии с ирисами",
+        "В серии с оливами"
+      ],
+      "correct_answer": 0,
+      "explanation": "Тёмные вертикали кипарисов заметны и в пейзаже «Пшеничное поле с кипарисами», написанном в 1889 году. Источник музея: https://www.metmuseum.org/art/collection/search/436535"
+    },
+    {
+      "id": "paintings-arttest-05",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Какую реку пересекают герои картины Эмануэля Лойце о Джордже Вашингтоне?",
+      "options": [
+        "Потомак",
+        "Делавэр",
+        "Гудзон",
+        "Миссисипи"
+      ],
+      "correct_answer": 1,
+      "explanation": "Полотно «Вашингтон переправляется через Делавэр» изображает эпизод Войны за независимость США. Источник музея: https://www.metmuseum.org/art/collection/search/11417"
+    },
+    {
+      "id": "paintings-arttest-06",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто перенёс христианский сюжет в таитянскую обстановку на картине «Аве Мария» (Ia Orana Maria)?",
+      "options": [
+        "Эдгар Дега",
+        "Клод Моне",
+        "Поль Гоген",
+        "Поль Сезанн"
+      ],
+      "correct_answer": 2,
+      "explanation": "Гоген написал картину на Таити в 1891 году. «Ia Orana Maria» — таитянское название, которое музей приводит вместе с переводом Hail Mary. Источник музея: https://www.metmuseum.org/art/collection/search/438821"
+    },
+    {
+      "id": "paintings-arttest-07",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Пшеничное поле с кипарисами» (1889)?",
+      "options": [
+        "Уильям Тёрнер",
+        "A. Haddock",
+        "Альбрехт Дюрер",
+        "Винсент ван Гог"
+      ],
+      "correct_answer": 3,
+      "explanation": "Винсент ван Гог, «Пшеничное поле с кипарисами». The Metropolitan Museum of Art. Источник музея: https://www.metmuseum.org/art/collection/search/436535"
+    },
+    {
+      "id": "paintings-arttest-08",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Вашингтон переправляется через Делавэр» (1851)?",
+      "options": [
+        "Эмануэль Лойце",
+        "Adriaen Brouwer",
+        "A.A. Lamb",
+        "Jan Brueghel the Elder"
+      ],
+      "correct_answer": 0,
+      "explanation": "Эмануэль Лойце, «Вашингтон переправляется через Делавэр». The Metropolitan Museum of Art. Источник музея: https://www.metmuseum.org/art/collection/search/11417"
+    },
+    {
+      "id": "paintings-arttest-09",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Молодая женщина с кувшином воды» (ca. 1662)?",
+      "options": [
+        "Abram Ross Stanley",
+        "Ян Вермеер",
+        "Adriaen Brouwer",
+        "Adriaen Coorte"
+      ],
+      "correct_answer": 1,
+      "explanation": "Ян Вермеер, «Молодая женщина с кувшином воды». The Metropolitan Museum of Art. Источник музея: https://www.metmuseum.org/art/collection/search/437881"
+    },
+    {
+      "id": "paintings-arttest-10",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Смерть Сократа» (1787)?",
+      "options": [
+        "Томас Коул",
+        "Эмануэль Лойце",
+        "Жак-Луи Давид",
+        "Aert van der Neer"
+      ],
+      "correct_answer": 2,
+      "explanation": "Жак-Луи Давид написал «Смерть Сократа» в 1787 году. Музейная карточка Метрополитен-музея связывает работу с его неоклассическим периодом. Источник музея: https://www.metmuseum.org/art/collection/search/436105"
+    },
+    {
+      "id": "paintings-arttest-11",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Аве Мария» (1891)?",
+      "options": [
+        "Achille-Etna Michallon",
+        "Adriaen Hanneman",
+        "Уинслоу Хомер",
+        "Поль Гоген"
+      ],
+      "correct_answer": 3,
+      "explanation": "«Аве Мария» написал Поль Гоген в 1891 году, во время первого таитянского периода. Атрибуция и датировка приведены в карточке Метрополитен-музея. Источник музея: https://www.metmuseum.org/art/collection/search/438821"
+    },
+    {
+      "id": "paintings-arttest-12",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Автопортрет в соломенной шляпе» (1887)?",
+      "options": [
+        "Винсент ван Гог",
+        "Гилберт Стюарт",
+        "Лукас Кранах Старший",
+        "Берта Моризо"
+      ],
+      "correct_answer": 0,
+      "explanation": "Винсент ван Гог, «Автопортрет в соломенной шляпе». The Metropolitan Museum of Art. Источник музея: https://www.metmuseum.org/art/collection/search/436532"
+    },
+    {
+      "id": "paintings-arttest-13",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Колыбельная» (1889)?",
+      "options": [
+        "Abraham de Verwer",
+        "Винсент ван Гог",
+        "Уинслоу Хомер",
+        "Джованни Беллини"
+      ],
+      "correct_answer": 1,
+      "explanation": "Винсент ван Гог написал «Колыбельную» в Арле в 1889 году. На картине изображена Августина Рулен, жена почтальона Жозефа Рулена. Источник музея: https://www.metmuseum.org/art/collection/search/437984"
+    },
+    {
+      "id": "paintings-arttest-14",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Женщина рядом с вазой цветов» (1865)?",
+      "options": [
+        "Тициан",
+        "Эмануэль Лойце",
+        "Эдгар Дега",
+        "A. Hashagen"
+      ],
+      "correct_answer": 2,
+      "explanation": "Эдгар Дега, «Женщина рядом с вазой цветов». The Metropolitan Museum of Art. Источник музея: https://www.metmuseum.org/art/collection/search/436121"
+    },
+    {
+      "id": "paintings-arttest-15",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Японский мостик» (1899)?",
+      "options": [
+        "Ян ван Эйк",
+        "Джорджоне",
+        "Adriaen Brouwer",
+        "Клод Моне"
+      ],
+      "correct_answer": 3,
+      "explanation": "Клод Моне многократно писал мостик в своём саду в Живерни. Версия 1899 года относится к серии его работ о водяном саде. Источник музея: https://www.nga.gov/artworks/74796-japanese-footbridge"
+    },
+    {
+      "id": "paintings-arttest-16",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Благовещение» (c. 1434/1436)?",
+      "options": [
+        "Ян ван Эйк",
+        "A. Haddock",
+        "Adriaen van Ostade",
+        "Adriaen Isenbrant"
+      ],
+      "correct_answer": 0,
+      "explanation": "«Благовещение» начала XV века атрибутируется Яну ван Эйку. Картина построена как сцена в готическом церковном интерьере. Источник музея: https://www.nga.gov/artworks/46-annunciation"
+    },
+    {
+      "id": "paintings-arttest-17",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Конькобежец» (1782)?",
+      "options": [
+        "Джон Сингер Сарджент",
+        "Гилберт Стюарт",
+        "Adriaen Brouwer",
+        "Adrianus Eversen"
+      ],
+      "correct_answer": 1,
+      "explanation": "Гилберт Стюарт написал «Конькобежца» в 1782 году. Необычный для эпохи портрет показывает Уильяма Гранта в движении на льду. Источник музея: https://www.nga.gov/artworks/39729-skater-portrait-william-grant"
+    },
+    {
+      "id": "paintings-arttest-18",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Путешествие жизни: детство» (1842)?",
+      "options": [
+        "Giovanni Girolamo Savoldo",
+        "Поль Гоген",
+        "Томас Коул",
+        "Диего Веласкес"
+      ],
+      "correct_answer": 2,
+      "explanation": "Томас Коул, «Путешествие жизни: детство». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/52450-voyage-life-childhood"
+    },
+    {
+      "id": "paintings-arttest-19",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Старый музыкант» (1862)?",
+      "options": [
+        "Adriaen Coorte",
+        "Abraham Bloemaert",
+        "Adelheid Dietrich",
+        "Эдуар Мане"
+      ],
+      "correct_answer": 3,
+      "explanation": "«Старый музыкант» Эдуара Мане датируется 1862 годом. Художник собрал вокруг центральной фигуры персонажей, напоминающих типажи парижских окраин. Источник музея: https://www.nga.gov/artworks/46637-old-musician"
+    },
+    {
+      "id": "paintings-arttest-20",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Джиневра де Бенчи» (c. 1474/1478)?",
+      "options": [
+        "Леонардо да Винчи",
+        "Abram Ross Stanley",
+        "Джон Констебл",
+        "Anton Raphael Mengs"
+      ],
+      "correct_answer": 0,
+      "explanation": "Леонардо да Винчи, «Джиневра де Бенчи». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse"
+    },
+    {
+      "id": "paintings-arttest-21",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Девушка в красной шляпе» (c. 1669)?",
+      "options": [
+        "Adriaen Brouwer",
+        "Ян Вермеер",
+        "Adam Pynacker",
+        "Jan Brueghel the Elder"
+      ],
+      "correct_answer": 1,
+      "explanation": "Ян Вермеер, «Девушка в красной шляпе». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/60-girl-red-hat"
+    },
+    {
+      "id": "paintings-arttest-22",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Мадонна Альба» (c. 1510)?",
+      "options": [
+        "Adelheid Dietrich",
+        "Adolphe Monticelli",
+        "Рафаэль",
+        "Лукас Кранах Старший"
+      ],
+      "correct_answer": 2,
+      "explanation": "Рафаэль создал «Мадонну Альба» около 1510 года. Композиция строится вокруг трёх фигур, образующих тесную пирамидальную группу. Источник музея: https://www.nga.gov/artworks/26-alba-madonna"
+    },
+    {
+      "id": "paintings-arttest-23",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Портрет священнослужителя» (1516)?",
+      "options": [
+        "Камиль Писсарро",
+        "Jan Brueghel the Elder",
+        "Agnolo Bronzino",
+        "Альбрехт Дюрер"
+      ],
+      "correct_answer": 3,
+      "explanation": "Портрет священнослужителя 1516 года написан Альбрехтом Дюрером. В музейной атрибуции отмечены характерная точность лица и деталей одежды. Источник музея: https://www.nga.gov/artworks/41600"
+    },
+    {
+      "id": "paintings-arttest-24",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Западня» (1880)?",
+      "options": [
+        "Анри де Тулуз-Лотрек",
+        "Adam Pynacker",
+        "Джон Констебл",
+        "Камиль Писсарро"
+      ],
+      "correct_answer": 0,
+      "explanation": "Анри де Тулуз-Лотрек написал «Западню» в 1880 году. Это ранняя работа художника, созданная до его знаменитых парижских афиш и сцен кабаре. Источник музея: https://www.nga.gov/artworks/89686"
+    },
+    {
+      "id": "paintings-arttest-25",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Молодая женщина в соломенной шляпе» (1884)?",
+      "options": [
+        "Adriaen Brouwer",
+        "Берта Моризо",
+        "Томас Коул",
+        "Aert van der Neer"
+      ],
+      "correct_answer": 1,
+      "explanation": "Берта Моризо, «Молодая женщина в соломенной шляпе». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/52193"
+    },
+    {
+      "id": "paintings-arttest-26",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Оливковая роща» (1889)?",
+      "options": [
+        "A. Haddock",
+        "Мэри Кассат",
+        "Винсент ван Гог",
+        "Giovanni Girolamo Savoldo"
+      ],
+      "correct_answer": 2,
+      "explanation": "Винсент ван Гог, «Оливковая роща». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/46627"
+    },
+    {
+      "id": "paintings-arttest-27",
+      "type": "choice",
+      "difficulty": 6,
+      "text": "Кто написал картину «Уильям Торнтон» (1804)?",
+      "options": [
+        "Agnolo Bronzino",
+        "Adolphe Monticelli",
+        "Aelbert Cuyp",
+        "Гилберт Стюарт"
+      ],
+      "correct_answer": 3,
+      "explanation": "Гилберт Стюарт написал портрет Уильяма Торнтона в 1804 году. Торнтон известен как первый архитектор Капитолия США. Источник музея: https://www.nga.gov/artworks/1119"
+    },
+    {
+      "id": "paintings-arttest-28",
+      "type": "choice",
+      "difficulty": 3,
+      "text": "Кто написал картину «Младенец Вакх» (probably 1505/1510)?",
+      "options": [
+        "Джованни Беллини",
+        "Abraham Mignon",
+        "Джорджоне",
+        "Adriaen Brouwer"
+      ],
+      "correct_answer": 0,
+      "explanation": "«Младенец Вакх» относят к Джованни Беллини и датируют началом XVI века. В работе языческий сюжет обработан мягко и почти как религиозный образ. Источник музея: https://www.nga.gov/artworks/46104"
+    },
+    {
+      "id": "paintings-arttest-29",
+      "type": "choice",
+      "difficulty": 4,
+      "text": "Кто написал картину «Пристань в Ярмуте» (1822)?",
+      "options": [
+        "Камиль Коро",
+        "Джон Констебл",
+        "Диего Веласкес",
+        "Франс Халс"
+      ],
+      "correct_answer": 1,
+      "explanation": "Джон Констебл, «Пристань в Ярмуте». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/93667"
+    },
+    {
+      "id": "paintings-arttest-30",
+      "type": "choice",
+      "difficulty": 5,
+      "text": "Кто написал картину «Корни дикой оливы, Вальдемоса, Майорка» (1908)?",
+      "options": [
+        "Жак-Луи Давид",
+        "Поль Гоген",
+        "Джон Сингер Сарджент",
+        "A.M. Randall"
+      ],
+      "correct_answer": 2,
+      "explanation": "Джон Сингер Сарджент, «Корни дикой оливы, Вальдемоса, Майорка». National Gallery of Art, Washington. Источник музея: https://www.nga.gov/artworks/73835"
     }
   ]
 }

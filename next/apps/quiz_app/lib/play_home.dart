@@ -1446,7 +1446,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   _seriesLink(game) != null &&
                                       uri.path.startsWith('/play/') &&
                                       !id.startsWith('fact-')
-                                  ? chapterCount(game.questionCount)
+                                  ? topicChapterCount(id, game.questionCount)
                                   : null,
                               overview: true,
                               level: level,
