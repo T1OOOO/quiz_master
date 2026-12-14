@@ -1,3 +1,4 @@
+import 'team_profile.dart';
 import 'picture_readings.dart';
 import 'quiz_chapters.dart';
 
@@ -1402,6 +1403,8 @@ class _PictureTheoryState extends State<_PictureTheory> {
                           child: Center(child: _entryVisual(entry, widget.ru)!),
                         ),
                     ],
+                    if (entry.tagId?.startsWith('sport-team-') == true)
+                      TeamProfile(entry.tagId!),
                     for (final text in {
                       entry.fact.trim(),
                       for (final extra
@@ -2504,6 +2507,9 @@ class _PictureRoundState extends State<_PictureRound> {
                                 ),
                               ],
                               if (answer.fact.isNotEmpty) Text(answer.fact),
+                              if (answer.tagId?.startsWith('sport-team-') ==
+                                  true)
+                                TeamProfile(answer.tagId!),
                               if (answer.tagId case final id?)
                                 CatalogCardTags(id: id),
                               if (answer.lyrics case final String lyrics

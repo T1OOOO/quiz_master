@@ -796,7 +796,13 @@ class StudyArticlePage extends ConsumerWidget {
                                     .headlineMedium,
                               ),
                               const SizedBox(height: 8),
-                              Text(module.description),
+                              if (module.id.startsWith('sport-team-') &&
+                                  Localizations.localeOf(context)
+                                          .languageCode ==
+                                      'ru')
+                                TeamProfile(module.id)
+                              else
+                                Text(module.description),
                               CatalogCardTags(id: module.id),
                               const SizedBox(height: 12),
                               Text(

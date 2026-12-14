@@ -203,6 +203,8 @@ class _PlayHome extends ConsumerStatefulWidget {
 }
 
 class _PlayHomeState extends ConsumerState<_PlayHome> {
+  IconData? _filter;
+  final _folded = <IconData>{};
   final _search = TextEditingController();
   String _query = '';
   bool get _theory => widget.mode == 'theory';
@@ -727,31 +729,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final short =
             MediaQuery.sizeOf(context).height < 480 && width >= 520 * scale;
-        final inset = short ? 0.0 : 12.0;
-        final inner = width - 2 * inset;
-        final cols = short
-            ? (width / (232 * scale)).floor().clamp(2, 5)
-            : inner >= 930 * scale
-            ? 6
-            : inner >= 475 * scale
-            ? 3
-            : inner >= 264 * scale
-            ? 2
-            : 1;
-        final tileWidth = (inner - (cols - 1) * 10) / cols;
         final shelves = [
           (
             t('Мир вокруг нас', 'Our world'),
             Icons.public_rounded,
-            const [
-              'Миксы',
-              'География',
-              'Природа',
-              'История',
-              'Наука',
-              'Биология',
-              'Техника',
-            ],
+            const ['Миксы', 'География', 'Природа', 'История'],
+          ),
+          (
+            t('Наука и техника', 'Science and technology'),
+            Icons.science_outlined,
+            const ['Наука', 'Биология', 'Техника', 'Психология'],
           ),
           (
             t('Культура', 'Culture'),
@@ -763,6 +750,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               'Литература',
               'Мифология',
               'Филология',
+              'Игры',
             ],
           ),
         ];
@@ -788,11 +776,54 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               )
               .$2,
         );
-        if (short) {
-          shelves
-            ..clear()
-            ..add(('', Icons.public_rounded, categories));
+        Widget shortcut(String topic) {
+          final n = groups[topic]?.length ?? readOnly[topic]!;
+          final plural = n % 100 >= 11 && n % 100 <= 14
+              ? 'тем'
+              : switch (n % 10) {
+                  1 => 'тема',
+                  2 || 3 || 4 => 'темы',
+                  _ => 'тем',
+                };
+          void navigate() => open(
+            Uri(
+              path: '/quizipedia',
+              queryParameters: {
+                'topic': topic,
+                if (!groups.containsKey(topic)) 'mode': 'theory',
+              },
+            ).toString(),
+          );
+          return Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: Semantics(
+              label:
+                  '${label(topic)}, $n ${ru
+                      ? plural
+                      : n == 1
+                      ? "topic"
+                      : "topics"}',
+              button: true,
+              onTap: navigate,
+              child: ExcludeSemantics(
+                child: ActionChip(
+                  label: Text(label(topic)),
+                  avatar: ClipOval(
+                    child: Image.asset(
+                      catThemeArtAsset(topic),
+                      width: 24,
+                      height: 24,
+                      fit: BoxFit.cover,
+                      cacheWidth: 64,
+                    ),
+                  ),
+                  onPressed: navigate,
+                ),
+              ),
+            ),
+          );
         }
+
         final searchBox = TextField(
           controller: _search,
           onChanged: (value) => setState(() => _query = value),
@@ -947,6 +978,131 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ],
         );
+        List<_GameLink> rowsFor(List<String> items) => [
+          for (final topic in items) ...?groups[topic],
+        ];
+        Widget tiles(List<_GameLink> rows) => SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: margin),
+          sliver: SliverGrid.builder(
+            gridDelegate: _topicGrid(context, width),
+            itemCount: rows.length,
+            itemBuilder: (context, i) {
+              final game = rows[i];
+              final uri = Uri.parse(game.path);
+              final id = uri.pathSegments.length > 1 ? uri.pathSegments[1] : '';
+              final isQuiz =
+                  !theory &&
+                  game.questionCount > 0 &&
+                  (uri.path.startsWith('/play/') ||
+                      uri.path.endsWith('/practice') ||
+                      uri.path.startsWith('/quiz/'));
+              final level = packLevels[id] ?? topicLevel(id);
+              final cat = switch (game.path.split('?').first) {
+                '/play/worldDishes' => 'food',
+                '/play/fact-food' => 'ramen',
+                _ when id == 'gastronomy-animal-products' => 'cheese',
+                _ when id == 'gastronomy-cooking-techniques' => 'pan',
+                _ when id == 'gastronomy-drinks-and-alcohol' => 'punch',
+                _ when id == 'gastronomy-fruits-and-vegetables' => 'garden',
+                _ when id == 'gastronomy-1' => 'dining',
+                _ when id == 'gastronomy-spices-and-ingredients' => 'spice',
+                _ when id == 'gastronomy-sweets-and-desserts' => 'dessert',
+                _ when id == 'gastronomy-traditions-and-etiquette' =>
+                  'etiquette',
+                '/play/pasta' => 'pasta',
+                '/play/dumplings' => 'dumplings',
+                '/play/bread' => 'bread',
+                '/play/cocktails' => 'cocktails',
+                '/play/salads' => 'salads',
+                '/play/flags' => 'flags-world',
+                '/study/geography-countries' => 'coordinates',
+                '/study/geography-maps' => 'navigation',
+                '/play/landmarks' => 'geo-landmarks',
+                '/play/fact-landmarks' => 'cities',
+                '/play/fact-countries' => 'globe',
+                '/atlas/map-preview'
+                    when uri.queryParameters['practice'] == 'outline' =>
+                  'geo-outline',
+                '/atlas/map-preview' => 'map',
+                '/play/athletes'
+                    when !uri.queryParameters.containsKey('group') =>
+                  'sport',
+                '/play/sportsTeams'
+                    when !uri.queryParameters.containsKey('group') =>
+                  'football',
+                '/study' => switch (referenceCategories[game.path]) {
+                  'Напитки' => 'drinks',
+                  'Редкие фрукты' => 'fruit',
+                  'Известные спортсмены' => 'people',
+                  'Команды и клубы' => 'sport',
+                  'Блюда мира' => 'food',
+                  'Виды салатов' => 'salads',
+                  'Коктейли' => 'cocktails',
+                  _ => 'book',
+                },
+                _ when id == 'prep-capitals-1' => 'geo-capitals-compare',
+                _ when id == 'prep-capitals-world' => 'geo-capitals-world',
+                _ when id.startsWith('prep-capitals-') => id.substring(
+                  'prep-'.length,
+                ),
+                _ when id == 'prep-flags-world' => 'flags',
+                _
+                    when const {
+                      'prep-flags-africa',
+                      'prep-flags-americas',
+                      'prep-flags-asia-oceania',
+                      'prep-flags-europe',
+                    }.contains(id) =>
+                  'geo-${id.substring('prep-'.length)}',
+                _ when id.startsWith('prep-flags-') => 'flags',
+                _ => null,
+              };
+              final coverFile =
+                  _gameCovers[game.path.split('?').first] ?? _subjectPhotos[id];
+              return _TopicTile(
+                key: ValueKey(game.path),
+                title: game.title,
+                visitKey: isQuiz ? '/${uri.pathSegments.first}/$id' : null,
+                art: _TopicThumb(
+                  topic: game.topic,
+                  id: id,
+
+                  image: cat != null
+                      ? 'assets/quizipedia/lesson-cat-$cat.webp'
+                      : groupPhotos[game.path.replaceFirst('&read=1', '')] ??
+                            articleArt[game.path] ??
+                            (coverFile == null
+                                ? catThemeCovers[game.topic]
+                                : 'assets/quizipedia/$coverFile'),
+                ),
+
+                details: isQuiz && game.questionCount > 1
+                    ? _QuizMeta(
+                        count: game.questionCount,
+                        topicCount:
+                            _seriesLink(game) != null &&
+                                uri.path.startsWith('/play/') &&
+                                !id.startsWith('fact-')
+                            ? topicChapterCount(id, game.questionCount)
+                            : null,
+                        overview: true,
+                        level: level,
+                        ru: ru,
+                      )
+                    : Text(
+                        articleLabels[game.path] ??
+                            (uri.path.startsWith('/atlas/')
+                                ? t('На карте', 'On the map')
+                                : label(game.topic)),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                onTap: () => enterTopic(game),
+              );
+            },
+          ),
+        );
         final grid = CustomScrollView(
           key: PageStorageKey('play-home-${current ?? "all"}'),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -1023,6 +1179,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     searchBox,
+                    if (overview)
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (final topic in categories)
+                              if (_filter == null ||
+                                  shelves.any(
+                                    (e) =>
+                                        e.$2 == _filter && e.$3.contains(topic),
+                                  ))
+                                shortcut(topic),
+                          ],
+                        ),
+                      ),
                     if (hasContents &&
                         !side &&
                         _query.trim().isEmpty &&
@@ -1205,133 +1376,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      for (final (name, icon, items) in shelves)
-                        if (items.any(categories.contains)) ...[
-                          Padding(
-                            padding: EdgeInsets.only(bottom: short ? 0 : 16),
-                            child: DecoratedBox(
-                              decoration: short
-                                  ? const BoxDecoration()
-                                  : BoxDecoration(
-                                      borderRadius: BorderRadius.circular(24),
-                                      color: const Color(0xff172b42),
-                                      image: DecorationImage(
-                                        image: AssetImage(scene(icon)),
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                              child: Container(
-                                padding: EdgeInsets.all(inset),
-                                decoration: short
-                                    ? null
-                                    : BoxDecoration(
-                                        borderRadius: BorderRadius.circular(24),
-                                        border: Border.all(
-                                          color: colors.primary.withValues(
-                                            alpha: .36,
-                                          ),
-                                          strokeAlign:
-                                              BorderSide.strokeAlignOutside,
-                                        ),
-                                        gradient: const LinearGradient(
-                                          colors: [
-                                            Color(0x8c07172e),
-                                            Color(0x1007172e),
-                                          ],
-                                        ),
-                                      ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    if (!short)
-                                      Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                          4,
-                                          4,
-                                          0,
-                                          16,
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              icon,
-                                              color: const Color(0xffffd598),
-                                              size: 22,
-                                            ),
-                                            const SizedBox(width: 9),
-                                            Expanded(
-                                              child: Text(
-                                                name,
-                                                style: theme
-                                                    .textTheme
-                                                    .titleLarge
-                                                    ?.copyWith(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.w800,
-                                                      shadows: const [
-                                                        Shadow(
-                                                          blurRadius: 6,
-                                                          color: Colors.black,
-                                                        ),
-                                                      ],
-                                                    ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    Wrap(
-                                      spacing: 10,
-                                      runSpacing: 10,
-                                      children: [
-                                        for (final topic in items.where(
-                                          categories.contains,
-                                        ))
-                                          SizedBox(
-                                            width: tileWidth,
-                                            child: _TopicCover(
-                                              compact: short,
-                                              title: label(topic),
-                                              topic: topic,
-                                              quizCount: topic == 'Природа'
-                                                  ? (groups[topic] ??
-                                                            const <_GameLink>[])
-                                                        .map(
-                                                          (g) =>
-                                                              sectionByPath[g
-                                                                  .path],
-                                                        )
-                                                        .whereType<String>()
-                                                        .toSet()
-                                                        .length
-                                                  : (groups[topic]?.length ??
-                                                            0) +
-                                                        (readOnly[topic] ?? 0),
-                                              onTap: () => open(
-                                                Uri(
-                                                  path: '/quizipedia',
-                                                  queryParameters: {
-                                                    'topic': topic,
-                                                    if (!groups.containsKey(
-                                                      topic,
-                                                    ))
-                                                      'mode': 'theory',
-                                                  },
-                                                ).toString(),
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
+
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          for (final (name, icon, items) in shelves)
+                            if (items.any(categories.contains))
+                              FilterChip(
+                                showCheckmark: false,
+                                avatar: Icon(icon, size: 18),
+                                label: Text(name),
+                                selected: _filter == icon,
+                                onSelected: (on) => setState(() {
+                                  _filter = on ? icon : null;
+                                  _folded.remove(icon);
+                                }),
                               ),
-                            ),
-                          ),
                         ],
-                      const SizedBox(height: 18),
+                      ),
                     ],
                     if (natureDirectory)
                       _NatureDirectory(
@@ -1388,138 +1451,56 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 ),
               ),
             ),
-            if (!overview && !natureDirectory)
-              SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: margin),
-                sliver: SliverGrid.builder(
-                  gridDelegate: _topicGrid(context, width),
-                  itemCount: results.length,
-                  itemBuilder: (context, i) {
-                    final game = results[i];
-                    final uri = Uri.parse(game.path);
-                    final id = uri.pathSegments.length > 1
-                        ? uri.pathSegments[1]
-                        : '';
-                    final isQuiz =
-                        !theory &&
-                        game.questionCount > 0 &&
-                        (uri.path.startsWith('/play/') ||
-                            uri.path.endsWith('/practice') ||
-                            uri.path.startsWith('/quiz/'));
-                    final level = packLevels[id] ?? topicLevel(id);
-                    final cat = switch (game.path.split('?').first) {
-                      '/play/worldDishes' => 'food',
-                      '/play/fact-food' => 'ramen',
-                      _ when id == 'gastronomy-animal-products' => 'cheese',
-                      _ when id == 'gastronomy-cooking-techniques' => 'pan',
-                      _ when id == 'gastronomy-drinks-and-alcohol' => 'punch',
-                      _ when id == 'gastronomy-fruits-and-vegetables' =>
-                        'garden',
-                      _ when id == 'gastronomy-1' => 'dining',
-                      _ when id == 'gastronomy-spices-and-ingredients' =>
-                        'spice',
-                      _ when id == 'gastronomy-sweets-and-desserts' =>
-                        'dessert',
-                      _ when id == 'gastronomy-traditions-and-etiquette' =>
-                        'etiquette',
-                      '/play/pasta' => 'pasta',
-                      '/play/dumplings' => 'dumplings',
-                      '/play/bread' => 'bread',
-                      '/play/cocktails' => 'cocktails',
-                      '/play/salads' => 'salads',
-                      '/play/flags' => 'flags-world',
-                      '/study/geography-countries' => 'coordinates',
-                      '/study/geography-maps' => 'navigation',
-                      '/play/landmarks' => 'geo-landmarks',
-                      '/play/fact-landmarks' => 'cities',
-                      '/play/fact-countries' => 'globe',
-                      '/atlas/map-preview'
-                          when uri.queryParameters['practice'] == 'outline' =>
-                        'geo-outline',
-                      '/atlas/map-preview' => 'map',
-                      '/play/athletes'
-                          when !uri.queryParameters.containsKey('group') =>
-                        'sport',
-                      '/play/sportsTeams'
-                          when !uri.queryParameters.containsKey('group') =>
-                        'football',
-                      '/study' => switch (referenceCategories[game.path]) {
-                        'Напитки' => 'drinks',
-                        'Редкие фрукты' => 'fruit',
-                        'Известные спортсмены' => 'people',
-                        'Команды и клубы' => 'sport',
-                        'Блюда мира' => 'food',
-                        'Виды салатов' => 'salads',
-                        'Коктейли' => 'cocktails',
-                        _ => 'book',
-                      },
-                      _ when id == 'prep-capitals-1' => 'geo-capitals-compare',
-                      _ when id == 'prep-capitals-world' =>
-                        'geo-capitals-world',
-                      _ when id.startsWith('prep-capitals-') => id.substring(
-                        'prep-'.length,
-                      ),
-                      _ when id == 'prep-flags-world' => 'flags',
-                      _
-                          when const {
-                            'prep-flags-africa',
-                            'prep-flags-americas',
-                            'prep-flags-asia-oceania',
-                            'prep-flags-europe',
-                          }.contains(id) =>
-                        'geo-${id.substring('prep-'.length)}',
-                      _ when id.startsWith('prep-flags-') => 'flags',
-                      _ => null,
-                    };
-                    final coverFile =
-                        _gameCovers[game.path.split('?').first] ??
-                        _subjectPhotos[id];
-                    return _TopicTile(
-                      key: ValueKey(game.path),
-                      title: game.title,
-                      visitKey: isQuiz
-                          ? '/${uri.pathSegments.first}/$id'
-                          : null,
-                      art: _TopicThumb(
-                        topic: game.topic,
-                        id: id,
 
-                        image: cat != null
-                            ? 'assets/quizipedia/lesson-cat-$cat.webp'
-                            : groupPhotos[game.path.replaceFirst(
-                                    '&read=1',
-                                    '',
-                                  )] ??
-                                  articleArt[game.path] ??
-                                  (coverFile == null
-                                      ? catThemeCovers[game.topic]
-                                      : 'assets/quizipedia/$coverFile'),
-                      ),
-
-                      details: isQuiz && game.questionCount > 1
-                          ? _QuizMeta(
-                              count: game.questionCount,
-                              topicCount:
-                                  _seriesLink(game) != null &&
-                                      uri.path.startsWith('/play/') &&
-                                      !id.startsWith('fact-')
-                                  ? topicChapterCount(id, game.questionCount)
-                                  : null,
-                              overview: true,
-                              level: level,
-                              ru: ru,
-                            )
-                          : Text(
-                              articleLabels[game.path] ?? label(game.topic),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall,
+            if (!overview && !natureDirectory) tiles(results),
+            if (overview)
+              for (final (name, icon, items) in shelves)
+                if ((_filter == null || _filter == icon) &&
+                    items.any(categories.contains)) ...[
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(margin, 12, margin, 12),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Material(
+                            borderRadius: BorderRadius.circular(18),
+                            clipBehavior: Clip.antiAlias,
+                            child: Ink.image(
+                              image: AssetImage(scene(icon)),
+                              fit: BoxFit.cover,
+                              child: Ink(
+                                color: const Color(0x99081830),
+                                child: ListTile(
+                                  key: ValueKey('shelf-$name'),
+                                  title: Text(
+                                    '$name · ${rowsFor(items).length}',
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                  ),
+                                  trailing: Icon(
+                                    _folded.contains(icon)
+                                        ? Icons.expand_more
+                                        : Icons.expand_less,
+                                    color: Colors.white,
+                                  ),
+                                  onTap: () => setState(() {
+                                    if (!_folded.remove(icon))
+                                      _folded.add(icon);
+                                  }),
+                                ),
+                              ),
                             ),
-                      onTap: () => enterTopic(game),
-                    );
-                  },
-                ),
-              ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (!_folded.contains(icon)) tiles(rowsFor(items)),
+                ],
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],
         );
@@ -1705,161 +1686,6 @@ class _SportQuickFilters extends StatelessWidget {
               onSelected: (on) => onSelect(on ? sport : null),
             ),
       ],
-    );
-  }
-}
-
-class _TopicCover extends StatelessWidget {
-  const _TopicCover({
-    required this.compact,
-    required this.title,
-    required this.topic,
-    required this.quizCount,
-    required this.onTap,
-  });
-
-  final bool compact;
-  final String title, topic;
-  final int quizCount;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    String quantity(int n, List<String> forms, String singular, String plural) {
-      final last = n % 10;
-      final index = n % 100 >= 11 && n % 100 <= 14
-          ? 2
-          : last == 1
-          ? 0
-          : last >= 2 && last <= 4
-          ? 1
-          : 2;
-      final word = ru
-          ? forms[index]
-          : n == 1
-          ? singular
-          : plural;
-      final formatted = n.toString().replaceAllMapped(
-        RegExp(r'\B(?=(\d{3})+(?!\d))'),
-        (_) => ru ? ' ' : ',',
-      );
-      return '$formatted $word';
-    }
-
-    final topics = quantity(
-      quizCount,
-      ['тема', 'темы', 'тем'],
-      'topic',
-      'topics',
-    );
-    final art = Image.asset(
-      catThemeArtAsset(topic),
-      cacheWidth: compact ? 160 : 490,
-      fit: BoxFit.cover,
-      alignment: const Alignment(0, -.32),
-      excludeFromSemantics: true,
-    );
-    final titleStyle = theme.textTheme.titleMedium!.copyWith(
-      fontWeight: FontWeight.w800,
-      letterSpacing: -.3,
-    );
-    final meta = theme.textTheme.labelMedium!.copyWith(
-      color: colors.onSurfaceVariant,
-      fontWeight: FontWeight.w600,
-    );
-    return Semantics(
-      button: true,
-      label: '$title, $topics',
-      onTap: onTap,
-      child: ExcludeSemantics(
-        child: Material(
-          color: colors.surfaceContainerLow,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-            side: BorderSide(color: colors.outlineVariant),
-          ),
-          child: InkWell(
-            onTap: onTap,
-            child: compact
-                ? Row(
-                    children: [
-                      SizedBox(width: 68, height: 72, child: art),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 8,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: titleStyle.copyWith(
-                                  fontSize: 15,
-                                  height: 1.12,
-                                ),
-                              ),
-                              Text(topics, style: meta),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 8,
-                        ),
-                        child: Text(
-                          title,
-                          style: titleStyle,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      Stack(
-                        children: [
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxHeight: 150),
-                            child: AspectRatio(aspectRatio: 1.42, child: art),
-                          ),
-                          Positioned(
-                            right: 6,
-                            bottom: 6,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: const Color(0xd9112035),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
-                                child: Text(
-                                  topics,
-                                  style: meta.copyWith(color: Colors.white),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-          ),
-        ),
-      ),
     );
   }
 }

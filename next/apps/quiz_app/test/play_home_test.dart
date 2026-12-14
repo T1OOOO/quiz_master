@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,75 @@ import 'package:quiz_app/cat_theme_art.dart';
 import 'package:quiz_app/topic_collections.dart';
 
 void main() {
+  test(
+    'Every club and national side has a flag, identity and match story',
+    () async {
+      final rows = jsonDecode(
+        await rootBundle.loadString('assets/quizipedia/sports_teams.json'),
+      ) as List;
+      final profiles = jsonDecode(
+        await rootBundle.loadString('assets/quizipedia/team_profiles.json'),
+      ) as Map;
+      expect(
+        profiles.keys.toSet(),
+        rows.map((row) => row['article_id']).toSet(),
+      );
+      for (final row in profiles.values) {
+        final code = row['flag'];
+        final file = code == 'eng' || code == 'sct'
+            ? 'team-$code'
+            : 'flag-$code';
+        expect(
+          (await rootBundle.load('assets/quizipedia/$file.png')).lengthInBytes,
+          greaterThan(20),
+        );
+        expect(row['symbol'], isNotEmpty);
+        expect(row['highlight'], isNotEmpty);
+        expect(Uri.parse(row['source']).scheme, 'https');
+      }
+    },
+  );
+  testWidgets('Filter, rotate and fold the shared catalogue', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith((_) async => []),
+          studyModulesProvider.overrideWith((_) async => []),
+        ],
+        child: const QuizApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Культура'));
+    await tester.pumpAndSettle();
+    expect(find.text('География'), findsNothing);
+    expect(find.text('Музыка'), findsOneWidget);
+    tester.view.physicalSize = const Size(844, 390);
+    await tester.pumpAndSettle();
+    final header = find.byKey(const ValueKey('shelf-Культура'));
+    await tester.scrollUntilVisible(
+      header,
+      80,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('play-home-all')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(header);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.expand_more), findsWidgets);
+    await tester.tap(header);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.expand_less), findsWidgets);
+  });
+
   testWidgets(
     'illustrated shelves keep one topic entry across sizes and text scales',
     (tester) async {
