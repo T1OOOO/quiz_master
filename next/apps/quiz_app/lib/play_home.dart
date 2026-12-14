@@ -209,6 +209,15 @@ class _PlayHome extends ConsumerStatefulWidget {
 
 class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _searchKey = GlobalKey();
+  String? _branch;
+  final _tocSearch = TextEditingController();
+  void _showBranch(String? key) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _tocSearch.clear();
+      _branch = key;
+    });
+  }
 
   final _folded = <IconData>{};
   final _search = TextEditingController();
@@ -216,6 +225,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   bool get _theory => widget.mode == 'theory';
   @override
   void dispose() {
+    _tocSearch.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -743,7 +753,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final hasContents = current == null || sections.length > 1;
+        final hasContents =
+            current == null || sections.isNotEmpty || topicItems.isNotEmpty;
         final side = hasContents && box.maxWidth >= 660;
         final available = box.maxWidth - (side ? 258 : 0);
         final margin = max(16.0, (available - (overview ? 1240 : 1580)) / 2);
@@ -798,7 +809,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               )
               .$2,
         );
-        Widget shortcut(String topic, VoidCallback close) {
+        Widget shortcut(String topic) {
           final n =
               groups[topic]?.fold<int>(
                 0,
@@ -812,20 +823,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   2 || 3 || 4 => 'темы',
                   _ => 'тем',
                 };
-          void navigate() => open(
-            Uri(
-              path: '/quizipedia',
-              queryParameters: {
-                'topic': topic,
-                if (!groups.containsKey(topic)) 'mode': 'theory',
-              },
-            ).toString(),
-          );
-          void choose() {
-            close();
-            navigate();
-          }
-
+          void choose() => _showBranch(topic);
           return Semantics(
             label:
                 '${label(topic)}, $n ${ru
@@ -856,7 +854,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              trailing: Text('$n'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('$n'),
+                  const Icon(Icons.chevron_right_rounded, size: 18),
+                ],
+              ),
               onTap: choose,
             ),
           );
@@ -945,54 +949,255 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           );
         }
 
-        Widget contents(VoidCallback close) => ListView(
-          key: const Key('catalogue-contents'),
-          primary: false,
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
-          children: [
-            if (current == null)
-              for (final (name, _, items) in shelves)
-                if (items.any(categories.contains)) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 12, 6, 4),
-                    child: Text(
-                      name,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colors.primary,
-                      ),
-                    ),
-                  ),
-                  for (final topic in items)
-                    if (categories.contains(topic)) shortcut(topic, close),
-                ],
-            if (current != null)
-              for (final section in <String?>[null, ...sections])
+        Widget contents(VoidCallback close) => StatefulBuilder(
+          builder: (context, update) {
+            final isRoot = current == null;
+            final branch = _branch;
+            final query = normalize(_tocSearch.text).trim();
+            final searchTerms = query.split(RegExp(r'\s+'));
+            final showList =
+                branch != null ||
+                query.isNotEmpty ||
+                (!isRoot && sections.isEmpty);
+            final sectionOnly = !isRoot && branch != null;
+            final gamesHere = !showList
+                ? const <_GameLink>[]
+                : isRoot
+                ? (branch == null
+                      ? games
+                      : groups[branch] ??
+                            theoryResults
+                                .where((g) => g.topic == branch)
+                                .toList())
+                : sectionOnly
+                ? itemsIn(branch)
+                : theory
+                ? theoryResults
+                : topicItems;
+            final links = <Widget>[];
+            final seen = <String>{};
+            void append(_GameLink game, _Leaf? card) {
+              final title = card?.title ?? game.title;
+              final subject = card?.subject ?? label(game.topic);
+              final path = card?.path ?? game.path;
+              if (query.isNotEmpty &&
+                  !searchTerms.every(
+                    normalize('$title $subject ${label(game.topic)}').contains,
+                  ))
+                return;
+              if (!seen.add(path)) return;
+              void choose() {
+                FocusManager.instance.primaryFocus?.unfocus();
+                close();
+                if (card != null) {
+                  open(card.path);
+                } else {
+                  enterTopic(game);
+                }
+              }
+
+              links.add(
                 ListTile(
-                  selected: selectedSection == section,
-                  selectedTileColor: colors.primaryContainer,
-                  selectedColor: colors.onPrimaryContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                  key: ValueKey('toc:$path'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
                   ),
                   dense: true,
-                  leading: sectionArt(section, 32),
                   title: Text(
-                    section == null ? all : sectionName(section),
-                    style: const TextStyle(
-                      fontSize: 15,
+                    title,
+                    style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  trailing: section == null
+                  subtitle: subject == title
                       ? null
-                      : Text('${itemsIn(section).length}'),
-                  onTap: () {
-                    close();
-                    if (selectedSection != section) setSection(section);
-                  },
+                      : Text(
+                          subject,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.primary,
+                          ),
+                        ),
+                  trailing: Icon(
+                    card == null && (theory || game.questionCount == 0)
+                        ? Icons.menu_book_rounded
+                        : Icons.play_circle_outline_rounded,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+                  onTap: choose,
                 ),
-          ],
+              );
+            }
+
+            for (final game in gamesHere) {
+              final parts = leaves[game.path];
+              if (parts != null && parts.isNotEmpty && !theory) {
+                for (final part in parts) {
+                  append(game, part);
+                }
+              } else {
+                append(game, null);
+              }
+            }
+            void browse() {
+              close();
+              if (isRoot) {
+                open(
+                  Uri(
+                    path: '/quizipedia',
+                    queryParameters: {
+                      'topic': branch!,
+                      if (!groups.containsKey(branch)) 'mode': 'theory',
+                    },
+                  ).toString(),
+                );
+              } else if (selectedSection != branch) {
+                setSection(branch);
+              }
+            }
+
+            return Column(
+              children: [
+                if (branch != null)
+                  Row(
+                    children: [
+                      IconButton(
+                        key: const Key('toc-up'),
+                        tooltip: heading,
+                        onPressed: () => _showBranch(null),
+                        icon: const Icon(Icons.arrow_back_rounded),
+                      ),
+                      Expanded(
+                        child: Text(
+                          isRoot ? label(branch) : sectionName(branch),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                      ),
+                      IconButton(
+                        key: const Key('toc-browse'),
+                        tooltip: strings.uiAllTopics,
+                        onPressed: browse,
+                        icon: const Icon(Icons.grid_view_rounded),
+                      ),
+                    ],
+                  ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
+                  child: TextField(
+                    key: const Key('toc-search'),
+                    controller: _tocSearch,
+                    onChanged: (_) => update(() {}),
+                    style: theme.textTheme.bodyMedium,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: branch == null
+                          ? strings.uiFindAChapter
+                          : strings.uiSearchThisTopic,
+                      hintMaxLines: 1,
+                      prefixIcon: const Icon(Icons.search, size: 19),
+                      suffixIcon: _tocSearch.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: strings.uiClear,
+                              icon: const Icon(Icons.close, size: 18),
+                              onPressed: () => update(_tocSearch.clear),
+                            ),
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide.none,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: KeyedSubtree(
+                    key: ValueKey((branch, query)),
+                    child: ListView(
+                      key: const Key('catalogue-contents'),
+                      primary: false,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+                      children: [
+                        if (showList) ...[
+                          if (links.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Text(strings.uiNoGamesMatchYourSearch),
+                            ),
+                          ...links,
+                        ] else ...[
+                          if (current == null)
+                            for (final (name, _, items) in shelves)
+                              if (items.any(categories.contains)) ...[
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    8,
+                                    12,
+                                    6,
+                                    4,
+                                  ),
+                                  child: Text(
+                                    name,
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color: colors.primary,
+                                    ),
+                                  ),
+                                ),
+                                for (final topic in items)
+                                  if (categories.contains(topic))
+                                    shortcut(topic),
+                              ],
+                          if (current != null)
+                            for (final section in <String?>[null, ...sections])
+                              ListTile(
+                                selected: selectedSection == section,
+                                selectedTileColor: colors.primaryContainer,
+                                selectedColor: colors.onPrimaryContainer,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                dense: true,
+                                leading: sectionArt(section, 32),
+                                title: Text(
+                                  section == null ? all : sectionName(section),
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                trailing: section == null
+                                    ? null
+                                    : IconButton(
+                                        tooltip: sectionName(section),
+                                        icon: const Icon(
+                                          Icons.chevron_right_rounded,
+                                        ),
+                                        onPressed: () => _showBranch(section),
+                                      ),
+                                onTap: () {
+                                  if (section != null) {
+                                    _showBranch(section);
+                                    return;
+                                  }
+                                  close();
+                                  if (selectedSection != null) setSection(null);
+                                },
+                              ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         );
+
         // Rotate through subjects so the first screen samples the full shelf.
         List<_GameLink> rowsFor(List<String> items) {
           final lists = [
@@ -1738,7 +1943,8 @@ class _ContentsLayout extends StatelessWidget {
               ),
             ),
             Expanded(child: entries(close)),
-            if (!wide || GoRouter.maybeOf(context)?.canPop() == true)
+            if (box.maxHeight >= 340 &&
+                (!wide || GoRouter.maybeOf(context)?.canPop() == true))
               Align(
                 alignment: Alignment.bottomRight,
                 child: Padding(

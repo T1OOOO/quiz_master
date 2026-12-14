@@ -38,6 +38,52 @@ void main() {
       }
     },
   );
+  for (final phone in [true, false]) {
+    testWidgets('Contents opens an exact part directly, phone=$phone', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = phone
+          ? const Size(390, 844)
+          : const Size(1100, 760);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => []),
+            studyModulesProvider.overrideWith((_) async => []),
+          ],
+          child: const QuizApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      if (phone) {
+        await tester.tap(find.byKey(const Key('contents-open')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Миксы'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('toc-up')), findsOneWidget);
+      }
+      await tester.enterText(find.byKey(const Key('toc-search')), 'кино стихи');
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('toc:/series/study/mix-world?part=0')),
+        findsNothing,
+      );
+      final second = find.byKey(
+        const ValueKey('toc:/series/study/mix-world?part=1'),
+      );
+      expect(second, findsOneWidget);
+      final router = GoRouter.of(tester.element(second));
+      await tester.tap(second);
+      await tester.pump();
+      expect(
+        router.routeInformationProvider.value.uri.toString(),
+        '/series/study/mix-world?part=1',
+      );
+    });
+  }
   testWidgets('Filter, rotate and fold the shared catalogue', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -205,6 +251,8 @@ void main() {
       expect(tester.widget<ListTile>(flags).leading, isA<ClipRRect>());
       await tester.tap(flags);
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('toc-browse')));
+      await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('/quiz/prep-capitals-africa?round=0&play=1')),
         findsNothing,
@@ -296,6 +344,17 @@ void main() {
     }
     await tester.tap(open);
     await tester.pumpAndSettle();
+    for (
+      var i = 0;
+      i < 25 &&
+          find.widgetWithText(ListTile, 'Все дисциплины').evaluate().isEmpty;
+      i++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     final football = find.widgetWithText(ListTile, 'Футбол');
     await tester.scrollUntilVisible(
       football,
@@ -317,6 +376,8 @@ void main() {
     );
     await tester.ensureVisible(football);
     await tester.tap(football);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('toc-browse')));
     await tester.pumpAndSettle();
     final path = Uri(
       path: '/play/athletes',
@@ -382,13 +443,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Быстрый старт'), findsNothing);
       expect(find.text('Выбрать тему'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'столицы');
+      await tester.enterText(find.byType(TextField).first, 'столицы');
       await tester.pumpAndSettle();
       final game = find.byKey(
         const ValueKey('/quiz/prep-capitals-world?round=0&play=1'),
       );
       expect(game, findsOneWidget);
-      await tester.enterText(find.byType(TextField), '');
+      await tester.enterText(find.byType(TextField).first, '');
       await tester.pumpAndSettle();
       if (find.byKey(const Key('contents-open')).evaluate().isNotEmpty) {
         await tester.tap(find.byKey(const Key('contents-open')));
@@ -397,6 +458,8 @@ void main() {
       final topic = find.text('География');
       await tester.ensureVisible(topic);
       await tester.tap(topic);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();
       final item = find.byKey(const ValueKey('/series/play/flags?part=0'));
       await tester.ensureVisible(item);
