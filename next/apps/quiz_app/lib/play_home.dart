@@ -203,6 +203,7 @@ class _PlayHome extends ConsumerStatefulWidget {
 }
 
 class _PlayHomeState extends ConsumerState<_PlayHome> {
+  final _searchKey = GlobalKey();
   IconData? _filter;
   final _folded = <IconData>{};
   final _search = TextEditingController();
@@ -825,6 +826,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         }
 
         final searchBox = TextField(
+          key: _searchKey,
           controller: _search,
           onChanged: (value) => setState(() => _query = value),
           decoration: InputDecoration(
@@ -978,9 +980,19 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ),
           ],
         );
-        List<_GameLink> rowsFor(List<String> items) => [
-          for (final topic in items) ...?groups[topic],
-        ];
+        // Rotate through subjects so the first screen samples the full shelf.
+        List<_GameLink> rowsFor(List<String> items) {
+          final lists = [
+            for (final topic in items)
+              if (groups.containsKey(topic)) groups[topic]!,
+          ];
+          return [
+            for (int i = 0; lists.any((list) => i < list.length); i++)
+              for (final list in lists)
+                if (i < list.length) list[i],
+          ];
+        }
+
         Widget tiles(List<_GameLink> rows) => SliverPadding(
           padding: EdgeInsets.symmetric(horizontal: margin),
           sliver: SliverGrid.builder(
@@ -1072,7 +1084,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       : groupPhotos[game.path.replaceFirst('&read=1', '')] ??
                             articleArt[game.path] ??
                             (coverFile == null
-                                ? catThemeCovers[game.topic]
+                                ? catThemeCovers[const {
+                                        'mix-lab': 'Наука',
+                                        'mix-culture': 'Музыка',
+                                        'mix-travel': 'Гастрономия',
+                                        'mix-people': 'Люди',
+                                        'mix-words': 'Литература',
+                                      }[id] ??
+                                      game.topic]
                                 : 'assets/quizipedia/$coverFile'),
                 ),
 
@@ -1178,7 +1197,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       const SizedBox(height: 8),
                     ],
                     if (current != null) const SizedBox(height: 10),
-                    searchBox,
+                    if (!short || current != null) searchBox,
                     if (overview)
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
@@ -1293,17 +1312,19 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ),
                     ],
                     if (!overview) const SizedBox(height: 12),
-                    if (overview) ...[
+                    if (overview || (short && current == null)) ...[
                       SizedBox(height: short ? 4 : 8),
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              strings.uiChooseATopic,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
+                            child: short
+                                ? searchBox
+                                : Text(
+                                    strings.uiChooseATopic,
+                                    style: theme.textTheme.titleLarge?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
                           ),
                           TextButton.icon(
                             key: const Key('world-atlas-preview'),
@@ -1377,24 +1398,35 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                       const SizedBox(height: 8),
 
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          for (final (name, icon, items) in shelves)
-                            if (items.any(categories.contains))
-                              FilterChip(
-                                showCheckmark: false,
-                                avatar: Icon(icon, size: 18),
-                                label: Text(name),
-                                selected: _filter == icon,
-                                onSelected: (on) => setState(() {
-                                  _filter = on ? icon : null;
-                                  _folded.remove(icon);
-                                }),
-                              ),
-                        ],
-                      ),
+                      if (overview)
+                        Wrap(
+                          spacing: 6,
+                          children: [
+                            for (final (name, icon, items) in shelves)
+                              if (items.any(categories.contains))
+                                FilterChip(
+                                  showCheckmark: false,
+                                  avatar: Icon(icon, size: 18),
+                                  label: Text(switch (icon) {
+                                    Icons.public_rounded => t('Мир', 'World'),
+                                    Icons.science_outlined => t(
+                                      'Наука и техника',
+                                      'Science & tech',
+                                    ),
+                                    Icons.interests_outlined => t(
+                                      'Люди и досуг',
+                                      'People & leisure',
+                                    ),
+                                    _ => name,
+                                  }),
+                                  selected: _filter == icon,
+                                  onSelected: (on) => setState(() {
+                                    _filter = on ? icon : null;
+                                    _folded.remove(icon);
+                                  }),
+                                ),
+                          ],
+                        ),
                     ],
                     if (natureDirectory)
                       _NatureDirectory(
