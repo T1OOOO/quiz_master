@@ -18,6 +18,9 @@ void main() {
       ),
     );
 
+    expect(find.byKey(const Key('study-contents')), findsNothing);
+    await tester.tap(find.byKey(const Key('contents-open')));
+    await tester.pumpAndSettle();
     final contents = find.byKey(const Key('study-contents'));
     expect(find.text('Оглавление'), findsOneWidget);
     expect(

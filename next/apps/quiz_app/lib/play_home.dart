@@ -209,7 +209,7 @@ class _PlayHome extends ConsumerStatefulWidget {
 
 class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _searchKey = GlobalKey();
-  IconData? _filter;
+
   final _folded = <IconData>{};
   final _search = TextEditingController();
   String _query = '';
@@ -743,9 +743,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final hasContents =
-            current != null && sections.length > 1 && !natureDirectory;
-        final side = hasContents && box.maxWidth >= 900;
+        final hasContents = current == null || sections.length > 1;
+        final side = hasContents && box.maxWidth >= 660;
         final available = box.maxWidth - (side ? 258 : 0);
         final margin = max(16.0, (available - (overview ? 1240 : 1580)) / 2);
         final width = available - 2 * margin;
@@ -799,7 +798,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               )
               .$2,
         );
-        Widget shortcut(String topic) {
+        Widget shortcut(String topic, VoidCallback close) {
           final n =
               groups[topic]?.fold<int>(
                 0,
@@ -822,32 +821,43 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               },
             ).toString(),
           );
-          return Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Semantics(
-              label:
-                  '${label(topic)}, $n ${ru
-                      ? plural
-                      : n == 1
-                      ? "topic"
-                      : "topics"}',
-              button: true,
-              onTap: navigate,
-              child: ExcludeSemantics(
-                child: ActionChip(
-                  label: Text(label(topic)),
-                  avatar: ClipOval(
-                    child: Image.asset(
-                      catThemeArtAsset(topic),
-                      width: 24,
-                      height: 24,
-                      fit: BoxFit.cover,
-                      cacheWidth: 64,
-                    ),
-                  ),
-                  onPressed: navigate,
+          void choose() {
+            close();
+            navigate();
+          }
+
+          return Semantics(
+            label:
+                '${label(topic)}, $n ${ru
+                    ? plural
+                    : n == 1
+                    ? "topic"
+                    : "topics"}',
+            button: true,
+            onTap: choose,
+            excludeSemantics: true,
+            child: ListTile(
+              dense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(9),
+                child: Image.asset(
+                  catThemeArtAsset(topic),
+                  width: 32,
+                  height: 32,
+                  fit: BoxFit.cover,
+                  cacheWidth: 80,
                 ),
               ),
+              title: Text(
+                label(topic),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              trailing: Text('$n'),
+              onTap: choose,
             ),
           );
         }
@@ -935,76 +945,52 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           );
         }
 
-        Widget contents({bool sheet = false}) => Column(
+        Widget contents(VoidCallback close) => ListView(
+          key: const Key('catalogue-contents'),
+          primary: false,
+          padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
           children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(10, 14, 10, 8),
-                children: [
+            if (current == null)
+              for (final (name, _, items) in shelves)
+                if (items.any(categories.contains)) ...[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
-                    child: Text(heading, style: theme.textTheme.titleLarge),
-                  ),
-                  for (final section in <String?>[null, ...sections])
-                    ListTile(
-                      selected: selectedSection == section,
-                      selectedTileColor: colors.primaryContainer,
-                      selectedColor: colors.onPrimaryContainer,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                    padding: const EdgeInsets.fromLTRB(8, 12, 6, 4),
+                    child: Text(
+                      name,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: colors.primary,
                       ),
-                      dense: true,
-                      leading: sectionArt(section, 32),
-                      title: Text(
-                        section == null ? all : sectionName(section),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      trailing: section == null
-                          ? null
-                          : Text('${itemsIn(section).length}'),
-                      onTap: () {
-                        if (sheet) Navigator.pop(context);
-                        if (selectedSection != section) setSection(section);
-                      },
                     ),
-                ],
-              ),
-            ),
-            SafeArea(
-              top: false,
-              child: Align(
-                alignment: Alignment.bottomRight,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
-                  child: FilledButton.tonalIcon(
-                    key: const Key('contents-back'),
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    label: Text(t('Назад', 'Back')),
-                    onPressed: () {
-                      if (sheet) {
-                        Navigator.pop(context);
-                        return;
-                      }
-                      if (context.canPop()) {
-                        context.pop();
-                        return;
-                      }
-                      context.go(
-                        selectedSection == null
-                            ? '/quizipedia'
-                            : Uri(
-                                path: '/quizipedia',
-                                queryParameters: {'topic': current},
-                              ).toString(),
-                      );
-                    },
                   ),
+                  for (final topic in items)
+                    if (categories.contains(topic)) shortcut(topic, close),
+                ],
+            if (current != null)
+              for (final section in <String?>[null, ...sections])
+                ListTile(
+                  selected: selectedSection == section,
+                  selectedTileColor: colors.primaryContainer,
+                  selectedColor: colors.onPrimaryContainer,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  dense: true,
+                  leading: sectionArt(section, 32),
+                  title: Text(
+                    section == null ? all : sectionName(section),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  trailing: section == null
+                      ? null
+                      : Text('${itemsIn(section).length}'),
+                  onTap: () {
+                    close();
+                    if (selectedSection != section) setSection(section);
+                  },
                 ),
-              ),
-            ),
           ],
         );
         // Rotate through subjects so the first screen samples the full shelf.
@@ -1359,119 +1345,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     if (!short || current != null) searchBox,
-                    if (overview)
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            for (final topic in categories)
-                              if (_filter == null ||
-                                  shelves.any(
-                                    (e) =>
-                                        e.$2 == _filter && e.$3.contains(topic),
-                                  ))
-                                shortcut(topic),
-                          ],
-                        ),
-                      ),
-                    if (hasContents &&
-                        !side &&
-                        _query.trim().isEmpty &&
-                        current != 'Спорт') ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        t('Подкатегории', 'Subtopics'),
-                        style: theme.textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 6),
-                      SizedBox(
-                        height: 66 + 34 * scale,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: sections.length + 1,
-                          separatorBuilder: (_, _) => const SizedBox(width: 8),
-                          itemBuilder: (context, index) {
-                            final section = index == 0
-                                ? null
-                                : sections[index - 1];
-                            final title = section == null
-                                ? all
-                                : sectionName(section);
-                            return Semantics(
-                              button: true,
-                              selected: selectedSection == section,
-                              label: title,
-                              onTap: selectedSection == section
-                                  ? null
-                                  : () => setSection(section),
-                              excludeSemantics: true,
-                              child: SizedBox(
-                                width: 112 * scale,
-                                child: Card(
-                                  margin: EdgeInsets.zero,
-                                  color: selectedSection == section
-                                      ? colors.primaryContainer
-                                      : colors.surfaceContainerLow,
-                                  clipBehavior: Clip.antiAlias,
-                                  child: InkWell(
-                                    onTap: () {
-                                      if (selectedSection != section)
-                                        setSection(section);
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(6),
-                                      child: Column(
-                                        children: [
-                                          sectionArt(section, 44),
-                                          const SizedBox(height: 4),
-                                          Expanded(
-                                            child: Center(
-                                              child: Text(
-                                                title,
-                                                textAlign: TextAlign.center,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                style:
-                                                    theme.textTheme.labelMedium,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                    if (hasContents && !side) ...[
-                      const SizedBox(height: 8),
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.format_list_bulleted_rounded),
-                        label: Text(
-                          selectedSection == null
-                              ? heading
-                              : sectionName(selectedSection),
-                        ),
-                        onPressed: () => showModalBottomSheet<void>(
-                          context: context,
-                          showDragHandle: true,
-                          useSafeArea: true,
-                          builder: (_) => contents(sheet: true),
-                        ),
-                      ),
-                      if (current == 'Спорт' && _query.trim().isEmpty)
-                        _SportQuickFilters(
-                          sections: sections,
-                          selectedSection: selectedSection,
-                          english: sports?.english ?? const {},
-                          ru: ru,
-                          onSelect: setSection,
-                        ),
-                    ],
                     if (!overview) const SizedBox(height: 12),
                     if (overview || (short && current == null)) ...[
                       SizedBox(height: short ? 4 : 8),
@@ -1558,36 +1431,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         ],
                       ),
                       const SizedBox(height: 8),
-
-                      if (overview)
-                        Wrap(
-                          spacing: 6,
-                          children: [
-                            for (final (name, icon, items) in shelves)
-                              if (items.any(categories.contains))
-                                FilterChip(
-                                  showCheckmark: false,
-                                  avatar: Icon(icon, size: 18),
-                                  label: Text(switch (icon) {
-                                    Icons.public_rounded => t('Мир', 'World'),
-                                    Icons.science_outlined => t(
-                                      'Наука и техника',
-                                      'Science & tech',
-                                    ),
-                                    Icons.interests_outlined => t(
-                                      'Люди и досуг',
-                                      'People & leisure',
-                                    ),
-                                    _ => name,
-                                  }),
-                                  selected: _filter == icon,
-                                  onSelected: (on) => setState(() {
-                                    _filter = on ? icon : null;
-                                    _folded.remove(icon);
-                                  }),
-                                ),
-                          ],
-                        ),
                     ],
                     if (natureDirectory)
                       _NatureDirectory(
@@ -1657,8 +1500,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             ],
             if (overview)
               for (final (name, icon, items) in shelves)
-                if ((_filter == null || _filter == icon) &&
-                    items.any(categories.contains)) ...[
+                if (items.any(categories.contains)) ...[
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(margin, 12, margin, 12),
                     sliver: SliverToBoxAdapter(
@@ -1714,26 +1556,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],
         );
-        final content = !side
+        final content = !hasContents
             ? grid
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: grid),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 12, 10, 12),
-                    child: Material(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        side: BorderSide(color: colors.outlineVariant),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      color: colors.surfaceContainerLow,
-                      child: SizedBox(width: 248, child: contents()),
-                    ),
-                  ),
-                ],
-              );
+            : _ContentsLayout(title: heading, entries: contents, body: grid);
         if (current == null && !short) return content;
         return DecoratedBox(
           decoration: BoxDecoration(
@@ -1864,40 +1689,116 @@ class _TopicAtlases extends StatelessWidget {
   }
 }
 
-class _SportQuickFilters extends StatelessWidget {
-  const _SportQuickFilters({
-    required this.sections,
-    required this.selectedSection,
-    required this.english,
-    required this.ru,
-    required this.onSelect,
+class _ContentsLayout extends StatelessWidget {
+  const _ContentsLayout({
+    required this.title,
+    required this.entries,
+    required this.body,
   });
-
-  final List<String> sections;
-  final String? selectedSection;
-  final Map<String, String> english;
-  final bool ru;
-  final ValueChanged<String?> onSelect;
-
+  final String title;
+  final Widget Function(VoidCallback close) entries;
+  final Widget body;
   @override
-  Widget build(BuildContext context) {
-    final quick = const ['Футбол', 'Хоккей', 'Баскетбол', 'Теннис'];
-    return Wrap(
-      spacing: 6,
-      runSpacing: 4,
-      children: [
-        for (final sport in quick)
-          if (sections.contains(sport))
-            ChoiceChip(
-              label: Text(ru ? sport : english[sport] ?? sport),
-              selected: selectedSection == sport,
-              visualDensity: VisualDensity.compact,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              onSelected: (on) => onSelect(on ? sport : null),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final wide = box.maxWidth >= 660;
+      final colors = Theme.of(context).colorScheme;
+      Widget panel(VoidCallback close) => SafeArea(
+        child: Column(
+          children: [
+            Material(
+              color: colors.primaryContainer,
+              child: Row(
+                children: [
+                  const SizedBox(width: 12),
+                  Icon(
+                    Icons.format_list_bulleted_rounded,
+                    color: colors.onPrimaryContainer,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: colors.onPrimaryContainer,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  if (!wide)
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      onPressed: close,
+                      icon: const Icon(Icons.close),
+                    )
+                  else
+                    const SizedBox(height: 48, width: 8),
+                ],
+              ),
             ),
-      ],
-    );
-  }
+            Expanded(child: entries(close)),
+            if (!wide || GoRouter.maybeOf(context)?.canPop() == true)
+              Align(
+                alignment: Alignment.bottomRight,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: FilledButton.tonalIcon(
+                    key: const Key('contents-back'),
+                    onPressed: wide ? () => context.pop() : close,
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    label: Text(
+                      MaterialLocalizations.of(context).backButtonTooltip,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+      if (wide)
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: body),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+              child: Material(
+                key: const Key('contents-side'),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                  side: BorderSide(color: colors.outlineVariant),
+                ),
+                clipBehavior: Clip.antiAlias,
+                color: colors.surfaceContainerLow,
+                child: SizedBox(width: 248, child: panel(() {})),
+              ),
+            ),
+          ],
+        );
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        resizeToAvoidBottomInset: false,
+        endDrawer: Drawer(
+          width: min(box.maxWidth * .9, 330.0),
+          child: Builder(
+            builder: (inner) =>
+                panel(() => Scaffold.of(inner).closeEndDrawer()),
+          ),
+        ),
+        floatingActionButton: Builder(
+          builder: (inner) => FloatingActionButton.small(
+            heroTag: null,
+            key: const Key('contents-open'),
+            tooltip: title,
+            onPressed: () => Scaffold.of(inner).openEndDrawer(),
+            child: const Icon(Icons.format_list_bulleted_rounded),
+          ),
+        ),
+        body: body,
+      );
+    },
+  );
 }
 
 class _TopicThumb extends StatelessWidget {

@@ -42,7 +42,7 @@ MarkdownStyleSheet _studyMarkdownStyle(BuildContext context) {
 }
 
 class _StudyArticleCard extends StatelessWidget {
-  const _StudyArticleCard({super.key, required this.child});
+  const _StudyArticleCard({required this.child});
   final Widget child;
 
   @override
@@ -777,144 +777,168 @@ class StudyArticlePage extends ConsumerWidget {
             final next = neighbors.$2;
             return LearningTopicTabs(
               startInPractice: startInPractice,
-              theory: (context) => Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 920),
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                    children: [
-                      _StudyArticleCard(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                module.title,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium,
-                              ),
-                              const SizedBox(height: 8),
-                              if (module.id.startsWith('sport-team-') &&
-                                  Localizations.localeOf(context)
-                                          .languageCode ==
-                                      'ru')
-                                TeamProfile(module.id)
-                              else
-                                Text(module.description),
-                              CatalogCardTags(id: module.id),
-                              const SizedBox(height: 12),
-                              Text(
-                                AppLocalizations.of(context)!
-                                    .studyReadingMinutes(
-                                      module.readingMinutesEstimate,
+              theory: (context) => _StudyArticleContent(
+                module: module,
+                wrap: (article) => Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 920),
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 80),
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _StudyArticleCard(
+                              child: Padding(
+                                padding: const EdgeInsets.all(20),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      module.title,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium,
                                     ),
-                              ),
-                              if (practice.isNotEmpty) ...[
-                                const SizedBox(height: 16),
-                                if (linked) ...[
-                                  Text(
-                                    bank.title,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium,
-                                  ),
-                                  const SizedBox(height: 6),
-                                ],
-                                FilledButton.icon(
-                                  key: const Key('study-topic-practice'),
-                                  onPressed: () =>
-                                      DefaultTabController.of(context)
-                                          .animateTo(1),
-                                  icon: const Icon(Icons.quiz_outlined),
-                                  label: Text(
-                                    fullRound
-                                        ? '${_atlasQuizLabel(context, 'Topic quiz', 'Квиз по теме')} · $count'
-                                        : l10n.studyPractice(questions.length),
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                      if (module.articleMarkdown.trim().isNotEmpty)
-                        _StudyArticleContent(module: module),
-                      if (module.relatedIds.isNotEmpty)
-                        _RelatedReadings(modules: modules, article: module),
-                      if (module.objectives.isNotEmpty)
-                        _StudyArticleCard(
-                          child: Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  AppLocalizations.of(context)!.studyObjectives,
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                                for (final objective in module.objectives)
-                                  ListTile(
-                                    dense: true,
-                                    leading: const Icon(
-                                      Icons.check_circle_outline,
+                                    const SizedBox(height: 8),
+                                    if (module.id.startsWith('sport-team-') &&
+                                        Localizations.localeOf(context)
+                                                .languageCode ==
+                                            'ru')
+                                      TeamProfile(module.id)
+                                    else
+                                      Text(module.description),
+                                    CatalogCardTags(id: module.id),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .studyReadingMinutes(
+                                            module.readingMinutesEstimate,
+                                          ),
                                     ),
-                                    title: Text(objective),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      if (module.sources.isNotEmpty)
-                        _StudyArticleCard(
-                          child: Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  AppLocalizations.of(context)!.studySources,
-                                  style: Theme.of(context).textTheme.titleLarge,
+                                    if (practice.isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      if (linked) ...[
+                                        Text(
+                                          bank.title,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium,
+                                        ),
+                                        const SizedBox(height: 6),
+                                      ],
+                                      FilledButton.icon(
+                                        key: const Key('study-topic-practice'),
+                                        onPressed: () =>
+                                            DefaultTabController.of(context)
+                                                .animateTo(1),
+                                        icon: const Icon(Icons.quiz_outlined),
+                                        label: Text(
+                                          fullRound
+                                              ? '${_atlasQuizLabel(context, 'Topic quiz', 'Квиз по теме')} · $count'
+                                              : l10n.studyPractice(
+                                                  questions.length,
+                                                ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
                                 ),
-                                for (final source in module.sources)
-                                  ListTile(
-                                    textColor: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
-                                    iconColor: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
-                                    leading: const Icon(Icons.open_in_new),
-                                    title: Text(source.title),
-                                    onTap: () => _openStudyUrl(source.url),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      if (module.sourceQuizIds.isNotEmpty)
-                        const _StudyArticleCard(
-                          child: Padding(
-                            padding: EdgeInsets.all(20),
-                            child: Text(
-                              'Викторины по материалу',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                          ),
+                            if (module.articleMarkdown.trim().isNotEmpty)
+                              article,
+                            if (module.relatedIds.isNotEmpty)
+                              _RelatedReadings(
+                                modules: modules,
+                                article: module,
+                              ),
+                            if (module.objectives.isNotEmpty)
+                              _StudyArticleCard(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        AppLocalizations.of(context)!
+                                            .studyObjectives,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleLarge,
+                                      ),
+                                      for (final objective in module.objectives)
+                                        ListTile(
+                                          dense: true,
+                                          leading: const Icon(
+                                            Icons.check_circle_outline,
+                                          ),
+                                          title: Text(objective),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            if (module.sources.isNotEmpty)
+                              _StudyArticleCard(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        AppLocalizations.of(context)!
+                                            .studySources,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleLarge,
+                                      ),
+                                      for (final source in module.sources)
+                                        ListTile(
+                                          textColor: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                          iconColor: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                          leading: const Icon(
+                                            Icons.open_in_new,
+                                          ),
+                                          title: Text(source.title),
+                                          onTap: () =>
+                                              _openStudyUrl(source.url),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            if (module.sourceQuizIds.isNotEmpty)
+                              const _StudyArticleCard(
+                                child: Padding(
+                                  padding: EdgeInsets.all(20),
+                                  child: Text(
+                                    'Викторины по материалу',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            for (final quizId in module.sourceQuizIds)
+                              _StudyQuizLink(quizId: quizId),
+                            const SizedBox(height: 8),
+                            _StudyArticleNavigation(
+                              category: module.category,
+                              previous: previous,
+                              next: next,
+                            ),
+                          ],
                         ),
-                      for (final quizId in module.sourceQuizIds)
-                        _StudyQuizLink(quizId: quizId),
-                      const SizedBox(height: 8),
-                      _StudyArticleNavigation(
-                        category: module.category,
-                        previous: previous,
-                        next: next,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1020,7 +1044,8 @@ class _StudyArticleNavigation extends StatelessWidget {
 }
 
 class _StudyArticleContent extends StatefulWidget {
-  const _StudyArticleContent({required this.module});
+  const _StudyArticleContent({required this.module, this.wrap});
+  final Widget Function(Widget article)? wrap;
   final StudyModule module;
   @override
   State<_StudyArticleContent> createState() => _StudyArticleContentState();
@@ -1096,100 +1121,132 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
         : const SizedBox.shrink(),
   );
 
+  int? active;
+  bool pending = false;
+  bool track(ScrollNotification event) {
+    if (event.depth != 0 || pending) return false;
+    pending = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      pending = false;
+      if (!mounted) return;
+      int? next;
+      for (var i = 0; i < sectionKeys.length; i++) {
+        final ctx = sectionKeys[i].currentContext;
+        if (ctx == null || _headingLevel(sections[i]) < 2) continue;
+        final render = ctx.findRenderObject() as RenderBox?;
+        final scroll = Scrollable.of(ctx).context.findRenderObject();
+        if (render == null || scroll == null || !render.attached) continue;
+        if (render.localToGlobal(Offset.zero, ancestor: scroll).dy <= 60)
+          next = i;
+      }
+      if (next != active) setState(() => active = next);
+    });
+    return false;
+  }
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      if (sections.length > 1)
-        _StudyArticleCard(
-          key: const Key('study-contents'),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppLocalizations.of(context)!.studyContents,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                for (var i = 0; i < sections.length; i++)
-                  if (_headingLevel(sections[i]) >= 2 &&
-                      _contentsHeading(sections[i]).isNotEmpty)
-                    Padding(
-                      padding: EdgeInsetsDirectional.only(
-                        top: 8,
-                        start: _headingLevel(sections[i]) > 2 ? 16 : 0,
-                      ),
-                      child: FilledButton.tonalIcon(
-                        key: Key('study-contents-item-$i'),
-                        style: FilledButton.styleFrom(
-                          alignment: AlignmentDirectional.centerStart,
-                          minimumSize: const Size(double.infinity, 48),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 12,
-                          ),
+  Widget build(BuildContext context) {
+    final article = _StudyArticleCard(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < sections.length; i++)
+              Container(
+                key: sectionKeys[i],
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final block
+                        in MediaQuery.sizeOf(context).width < 600
+                            ? _studyMobileBlocks(sections[i])
+                            : <_StudyArticleBlock>[
+                                _StudyMarkdownBlock(sections[i]),
+                              ])
+                      switch (block) {
+                        _StudyMarkdownBlock(:final markdown) => _markdownBody(
+                          context,
+                          markdown,
                         ),
-                        onPressed: () {
-                          final target = sectionKeys[i].currentContext;
-                          if (target != null) {
-                            Scrollable.ensureVisible(
-                              target,
-                              duration: const Duration(milliseconds: 250),
-                              alignment: 0.04,
-                            );
-                          }
-                        },
-                        icon: const Icon(
-                          Icons.subdirectory_arrow_right_rounded,
-                          size: 19,
-                        ),
-                        label: Text(_contentsHeading(sections[i])),
-                      ),
-                    ),
-              ],
-            ),
-          ),
-        ),
-      _StudyArticleCard(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < sections.length; i++)
-                Container(
-                  key: sectionKeys[i],
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final block
-                          in MediaQuery.sizeOf(context).width < 600
-                              ? _studyMobileBlocks(sections[i])
-                              : <_StudyArticleBlock>[
-                                  _StudyMarkdownBlock(sections[i]),
-                                ])
-                        switch (block) {
-                          _StudyMarkdownBlock(:final markdown) => _markdownBody(
-                            context,
-                            markdown,
-                          ),
-                          _StudyTableBlock(:final headers, :final rows) =>
-                            _StudyMobileTable(headers: headers, rows: rows),
-                        },
-                    ],
-                  ),
+                        _StudyTableBlock(:final headers, :final rows) =>
+                          _StudyMobileTable(headers: headers, rows: rows),
+                      },
+                  ],
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
-    ],
-  );
+    );
+    final wrap = widget.wrap;
+    if (wrap == null) return article;
+    final body = wrap(article);
+    final indices = [
+      for (var i = 0; i < sections.length; i++)
+        if (_headingLevel(sections[i]) >= 2 &&
+            _contentsHeading(sections[i]).isNotEmpty)
+          i,
+    ];
+    if (indices.isEmpty) return body;
+    return _ContentsLayout(
+      title: AppLocalizations.of(context)!.studyContents,
+      body: NotificationListener<ScrollNotification>(
+        onNotification: track,
+        child: body,
+      ),
+      entries: (close) => ListView(
+        primary: false,
+        key: const Key('study-contents'),
+        padding: const EdgeInsets.all(10),
+        children: [
+          for (final i in indices)
+            Padding(
+              padding: EdgeInsets.only(
+                top: 6,
+                left: _headingLevel(sections[i]) > 2 ? 12 : 0,
+              ),
+              child: FilledButton.tonalIcon(
+                key: Key('study-contents-item-$i'),
+                style: FilledButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  minimumSize: const Size(double.infinity, 46),
+                  backgroundColor: active == i
+                      ? Theme.of(context).colorScheme.primaryContainer
+                      : null,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: () {
+                  close();
+                  final target = sectionKeys[i].currentContext;
+                  if (target != null)
+                    Scrollable.ensureVisible(
+                      target,
+                      duration: const Duration(milliseconds: 260),
+                      alignment: 0,
+                      curve: Curves.easeOut,
+                    );
+                },
+                icon: Icon(
+                  active == i
+                      ? Icons.arrow_right_alt_rounded
+                      : Icons.subdirectory_arrow_right_rounded,
+                  size: 17,
+                ),
+                label: Text(_contentsHeading(sections[i])),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _StudyQuizLink extends ConsumerWidget {

@@ -53,13 +53,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Культура'));
+    await tester.tap(find.byKey(const Key('contents-open')));
     await tester.pumpAndSettle();
-    expect(find.text('География'), findsNothing);
-    expect(find.text('Музыка'), findsOneWidget);
+    expect(find.text('География'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('contents-back')));
+    await tester.pumpAndSettle();
     tester.view.physicalSize = const Size(844, 390);
     await tester.pumpAndSettle();
-    final header = find.byKey(const ValueKey('shelf-Культура'));
+    final header = find.byKey(const ValueKey('shelf-Мир вокруг нас'));
     await tester.scrollUntilVisible(
       header,
       80,
@@ -113,9 +114,16 @@ void main() {
           isNull,
           reason: 'width $width scale $scale',
         );
-        expect(find.text('География'), findsOneWidget);
-        expect(find.text('Оглавление'), findsNothing);
-        expect(find.text('Культура'), findsOneWidget);
+        if (width >= 660) {
+          expect(find.text('География'), findsOneWidget);
+          expect(find.text('Оглавление'), findsOneWidget);
+          expect(
+            tester.getTopLeft(find.byKey(const Key('contents-side'))).dx,
+            greaterThan(width / 2),
+          );
+        } else {
+          expect(find.byKey(const Key('contents-open')), findsOneWidget);
+        }
       }
     },
   );
@@ -279,13 +287,26 @@ void main() {
       Uri(path: '/quizipedia', queryParameters: {'topic': 'Спорт'}).toString(),
     );
     await tester.pumpAndSettle();
-    final football = find.widgetWithText(ChoiceChip, 'Футбол');
-    for (var i = 0; football.evaluate().isEmpty && i < 20; i++) {
+    final open = find.byKey(const Key('contents-open'));
+    for (var i = 0; open.evaluate().isEmpty && i < 25; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
       await tester.pump(const Duration(milliseconds: 100));
     }
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    final football = find.widgetWithText(ListTile, 'Футбол');
+    await tester.scrollUntilVisible(
+      football,
+      140,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('catalogue-contents')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(
       football,
       findsOneWidget,
@@ -331,7 +352,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final name in ['География', 'Природа', 'Кино', 'Музыка']) {
+    for (final name in ['География', 'Миксы']) {
       expect(find.text(name).hitTestable(), findsOneWidget);
     }
   });
@@ -369,6 +390,10 @@ void main() {
       expect(game, findsOneWidget);
       await tester.enterText(find.byType(TextField), '');
       await tester.pumpAndSettle();
+      if (find.byKey(const Key('contents-open')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const Key('contents-open')));
+        await tester.pumpAndSettle();
+      }
       final topic = find.text('География');
       await tester.ensureVisible(topic);
       await tester.tap(topic);
@@ -528,19 +553,24 @@ void main() {
       );
       await tester.pumpAndSettle();
       final seen = <String>{};
-      for (final semantics in tester.widgetList<Semantics>(
-        find.byType(Semantics),
-      )) {
-        final label = semantics.properties.label ?? '';
-        final match = RegExp(r'^([^,]+), ([\d ]+) тем(?:а|ы)?$')
-            .firstMatch(label);
-        if (match == null) continue;
-        expect(
-          int.parse(match[2]!.replaceAll(' ', '')),
-          greaterThan(0),
-          reason: label,
-        );
-        seen.add(match[1]!);
+      final list = find.byKey(const Key('catalogue-contents'));
+      for (var i = 0; i < 8; i++) {
+        for (final semantics in tester.widgetList<Semantics>(
+          find.byType(Semantics),
+        )) {
+          final label = semantics.properties.label ?? '';
+          final match = RegExp(r'^([^,]+), ([\d ]+) тем(?:а|ы)?$')
+              .firstMatch(label);
+          if (match == null) continue;
+          expect(
+            int.parse(match[2]!.replaceAll(' ', '')),
+            greaterThan(0),
+            reason: label,
+          );
+          seen.add(match[1]!);
+        }
+        await tester.drag(list, const Offset(0, -270));
+        await tester.pumpAndSettle();
       }
       expect(seen, catThemeCovers.keys.toSet());
       expect(catThemeCovers.values.toSet(), hasLength(seen.length));
