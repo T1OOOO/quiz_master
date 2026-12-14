@@ -49,7 +49,11 @@ void main() {
     final image = tester.widget<Image>(find.byType(Image).last);
     expect(
       (image.image as ResizeImage).imageProvider,
-      const AssetImage('assets/study/history-hero.png'),
+      isA<AssetImage>().having(
+        (a) => a.assetName,
+        'illustrated tile',
+        startsWith('assets/quizipedia/tile-'),
+      ),
     );
   });
   testWidgets('feedback blocks background answers and focuses pause', (
@@ -62,7 +66,7 @@ void main() {
       tester.widget<QuestionCard>(find.byType(QuestionCard)).submitting,
       isTrue,
     );
-    expect(find.byKey(const Key('study-feedback-barrier')), findsOneWidget);
+    expect(find.byKey(const Key('study-feedback-barrier')), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pump();
     expect(find.text('Reason from the source.'), findsOneWidget);
@@ -240,7 +244,7 @@ void main() {
       await tester.tap(find.text('Try again'));
       await tester.pump();
       expect(find.text('1 / 20'), findsOneWidget);
-      expect(find.byKey(const Key('study-feedback-overlay')), findsNothing);
+      expect(find.byKey(const Key('study-feedback-inline')), findsNothing);
     },
   );
 
@@ -304,7 +308,7 @@ void main() {
       final firstQuestion = _currentQuestion(tester);
       await tester.tap(find.text('Choice C').first);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byKey(const Key('study-feedback-overlay')), findsOneWidget);
+      expect(find.byKey(const Key('study-feedback-inline')), findsOneWidget);
       expect(find.text('Reason from the source.'), findsNothing);
       await tester.pump(const Duration(seconds: 1));
       expect(_currentQuestion(tester), isNot(firstQuestion));
@@ -335,7 +339,7 @@ void main() {
       final firstQuestion = _currentQuestion(tester);
       await tester.tap(find.text('Choice A').first);
       await tester.pump(const Duration(seconds: 2));
-      expect(find.byKey(const Key('study-feedback-overlay')), findsOneWidget);
+      expect(find.byKey(const Key('study-feedback-inline')), findsOneWidget);
       expect(find.text('Reason from the source.'), findsOneWidget);
       expect(find.byKey(const Key('study-continue')), findsOneWidget);
       expect(_currentQuestion(tester), firstQuestion);
@@ -353,7 +357,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('Choice A').first, warnIfMissed: false);
     await tester.pump();
-    expect(find.byKey(const Key('study-feedback-overlay')), findsOneWidget);
+    expect(find.byKey(const Key('study-feedback-inline')), findsOneWidget);
   });
 
   testWidgets(

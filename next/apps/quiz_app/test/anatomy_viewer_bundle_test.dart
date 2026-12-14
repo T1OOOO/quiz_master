@@ -12,6 +12,14 @@ void main() {
 
     final anatomy = Directory('$root/web/assets/anatomy');
     expect(File('${anatomy.path}/index.html').existsSync(), isTrue);
+    final document = File('${anatomy.path}/index.html').readAsStringSync();
+    final viewer = File('${anatomy.path}/viewer.bundle.js').readAsStringSync();
+    expect(document, contains('id="contents"'));
+    expect(document, contains('id="contents-list"'));
+    // The side contents must select and frame a mesh, rather than only
+    // changing a label in the surrounding Flutter view.
+    expect(viewer, contains('contents-list'));
+    expect(viewer, contains('aria-current'));
     for (final sex in ['male', 'female']) {
       for (final layer in [
         'skin',

@@ -280,8 +280,8 @@ void main() {
       expect(find.text('Iron'), findsOneWidget);
       expect(find.text('Железо · № 26'), findsOneWidget);
       expect(find.text('[Ar] 3d6 4s2'), findsOneWidget);
-      expect(find.textContaining('Period 4'), findsOneWidget);
-      expect(find.textContaining('Group 8'), findsOneWidget);
+      expect(find.text('Period 4'), findsOneWidget);
+      expect(find.text('Group 8'), findsOneWidget);
     });
 
     testWidgets('search opens an element by symbol and shows its number', (
@@ -351,6 +351,45 @@ void main() {
       expect(find.byKey(const Key('element-tile-54')), findsOneWidget);
       expect(find.byKey(const Key('element-tile-1')), findsNothing);
     });
+
+    testWidgets('wide list uses multiple compact columns', (tester) async {
+      await pumpTable(tester);
+      await tester.tap(find.text('List'));
+      await tester.pumpAndSettle();
+      final grid = tester.widget<GridView>(
+        find.byKey(const Key('periodic-list-grid')),
+      );
+      final delegate =
+          grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+      expect(delegate.crossAxisCount, greaterThanOrEqualTo(2));
+      expect(find.byKey(const Key('element-tile-1')), findsOneWidget);
+      expect(find.byKey(const Key('element-tile-2')), findsOneWidget);
+    });
+
+    testWidgets(
+      'element details explain the difference between period and group',
+      (tester) async {
+        await pumpTable(tester);
+        await tapCell(tester, 26);
+        final explainer = find.byKey(const Key('periodic-axis-explainer'));
+        expect(explainer, findsOneWidget);
+        expect(
+          find.descendant(
+            of: explainer,
+            matching: find.textContaining('horizontal row'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: explainer,
+            matching: find.textContaining('vertical column'),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('periodic-panel-resize')), findsOneWidget);
+      },
+    );
 
     testWidgets('landscape opens a sourced fact about gallium', (tester) async {
       await pumpTable(tester, size: const Size(740, 340));

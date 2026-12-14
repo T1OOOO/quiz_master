@@ -61,9 +61,25 @@ void main() {
       if (phone) {
         await tester.tap(find.byKey(const Key('contents-open')));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Миксы'));
+        await tester.tap(find.text('Миксы').last);
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('toc-up')), findsOneWidget);
+        expect(find.byKey(const Key('toc-browse')), findsOneWidget);
+        final category = find.descendant(
+          of: find.byKey(const Key('catalogue-contents')),
+          matching: find.text('Миксы'),
+        );
+        await tester.tap(category);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('toc-browse')), findsNothing);
+        await tester.tap(category);
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('catalogue-contents')),
+            matching: find.text('Миксы').last,
+          ),
+          findsOneWidget,
+        );
       }
       await tester.enterText(find.byKey(const Key('toc-search')), 'кино стихи');
       await tester.pumpAndSettle();
@@ -101,7 +117,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('contents-open')));
     await tester.pumpAndSettle();
-    expect(find.text('География'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('catalogue-contents')),
+        matching: find.text('География'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('contents-back')));
     await tester.pumpAndSettle();
     tester.view.physicalSize = const Size(844, 390);
@@ -161,7 +183,13 @@ void main() {
           reason: 'width $width scale $scale',
         );
         if (width >= 660) {
-          expect(find.text('География'), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byKey(const Key('catalogue-contents')),
+              matching: find.text('География'),
+            ),
+            findsOneWidget,
+          );
           expect(find.text('Оглавление'), findsOneWidget);
           expect(
             tester.getTopLeft(find.byKey(const Key('contents-side'))).dx,
@@ -250,6 +278,8 @@ void main() {
       final flags = find.widgetWithText(ListTile, 'Флаги');
       expect(tester.widget<ListTile>(flags).leading, isA<ClipRRect>());
       await tester.tap(flags);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();
@@ -374,8 +404,11 @@ void main() {
           .map((w) => w.data)
           .join(' | '),
     );
-    await tester.ensureVisible(football);
+    await Scrollable.ensureVisible(tester.element(football), alignment: 0.35);
+    await tester.pumpAndSettle();
     await tester.tap(football);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('toc-browse')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('toc-browse')));
     await tester.pumpAndSettle();
@@ -414,7 +447,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     for (final name in ['География', 'Миксы']) {
-      expect(find.text(name).hitTestable(), findsOneWidget);
+      expect(
+        find
+            .descendant(
+              of: find.byKey(const Key('catalogue-contents')),
+              matching: find.text(name),
+            )
+            .hitTestable(),
+        findsOneWidget,
+      );
     }
   });
   for (final route in ['/', '/library', '/quizipedia']) {
@@ -455,9 +496,14 @@ void main() {
         await tester.tap(find.byKey(const Key('contents-open')));
         await tester.pumpAndSettle();
       }
-      final topic = find.text('География');
+      final topic = find.descendant(
+        of: find.byKey(const Key('catalogue-contents')),
+        matching: find.text('География'),
+      );
       await tester.ensureVisible(topic);
       await tester.tap(topic);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();

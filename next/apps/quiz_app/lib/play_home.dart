@@ -215,7 +215,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _tocSearch.clear();
-      _branch = key;
+      _branch = key == _branch ? null : key;
     });
   }
 
@@ -841,6 +841,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ? "topic"
                     : "topics"}',
             button: true,
+            expanded: _branch == topic,
             onTap: choose,
             excludeSemantics: true,
             child: ListTile(
@@ -867,7 +868,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('$n'),
-                  const Icon(Icons.chevron_right_rounded, size: 18),
+                  Icon(
+                    _branch == topic ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                  ),
                 ],
               ),
               onTap: choose,
@@ -1067,33 +1071,37 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               }
             }
 
+            final inline = <Widget>[
+              if (branch != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    key: const Key('toc-browse'),
+                    onPressed: browse,
+                    icon: const Icon(Icons.grid_view_rounded, size: 17),
+                    label: Text(strings.uiAllTopics),
+                  ),
+                ),
+              if (links.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(strings.uiNoGamesMatchYourSearch),
+                ),
+              for (final link in links)
+                Padding(
+                  padding: const EdgeInsets.only(left: 14, bottom: 4),
+                  child: Material(
+                    color: colors.surfaceContainerHighest.withValues(
+                      alpha: .46,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
+                    child: link,
+                  ),
+                ),
+            ];
             return Column(
               children: [
-                if (branch != null && box.maxHeight >= 192)
-                  Row(
-                    children: [
-                      IconButton(
-                        key: const Key('toc-up'),
-                        tooltip: heading,
-                        onPressed: () => _showBranch(null),
-                        icon: const Icon(Icons.arrow_back_rounded),
-                      ),
-                      Expanded(
-                        child: Text(
-                          isRoot ? label(branch) : sectionName(branch),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall,
-                        ),
-                      ),
-                      IconButton(
-                        key: const Key('toc-browse'),
-                        tooltip: strings.uiAllTopics,
-                        onPressed: browse,
-                        icon: const Icon(Icons.grid_view_rounded),
-                      ),
-                    ],
-                  ),
                 if (box.maxHeight >= 126)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
@@ -1126,7 +1134,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   ),
                 Expanded(
                   child: KeyedSubtree(
-                    key: ValueKey((branch, query)),
+                    key: ValueKey(query),
                     child: ListView(
                       key: const Key('catalogue-contents'),
                       primary: false,
@@ -1134,14 +1142,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
                       children: [
-                        if (showList) ...[
-                          if (links.isEmpty)
-                            Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Text(strings.uiNoGamesMatchYourSearch),
-                            ),
-                          ...links,
-                        ] else ...[
+                        if (showList && branch == null)
+                          ...inline
+                        else ...[
                           if (current == null)
                             for (final (name, _, items) in shelves)
                               if (items.any(categories.contains)) ...[
@@ -1160,11 +1163,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   ),
                                 ),
                                 for (final topic in items)
-                                  if (categories.contains(topic))
+                                  if (categories.contains(topic)) ...[
                                     shortcut(topic),
+                                    if (branch == topic) ...inline,
+                                  ],
                               ],
                           if (current != null)
-                            for (final section in <String?>[null, ...sections])
+                            for (final section in <String?>[
+                              null,
+                              ...sections,
+                            ]) ...[
                               ListTile(
                                 selected: selectedSection == section,
                                 selectedTileColor: colors.primaryContainer,
@@ -1183,12 +1191,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 ),
                                 trailing: section == null
                                     ? null
-                                    : IconButton(
-                                        tooltip: sectionName(section),
-                                        icon: const Icon(
-                                          Icons.chevron_right_rounded,
-                                        ),
-                                        onPressed: () => _showBranch(section),
+                                    : Icon(
+                                        branch == section
+                                            ? Icons.expand_less
+                                            : Icons.expand_more,
                                       ),
                                 onTap: () {
                                   if (section != null) {
@@ -1199,6 +1205,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                   if (selectedSection != null) setSection(null);
                                 },
                               ),
+                              if (section != null && branch == section)
+                                ...inline,
+                            ],
                         ],
                       ],
                     ),
@@ -1209,17 +1218,119 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           },
         );
 
-        // Rotate through subjects so the first screen samples the full shelf.
-        List<_GameLink> rowsFor(List<String> items) {
-          final lists = [
-            for (final topic in items)
-              if (groups.containsKey(topic)) groups[topic]!,
+        Widget topicBlocks(List<String> items, IconData icon) {
+          final topics = [
+            if (icon == Icons.public_rounded) '@map',
+            ...items.where(categories.contains),
           ];
-          return [
-            for (int i = 0; lists.any((list) => i < list.length); i++)
-              for (final list in lists)
-                if (i < list.length) list[i],
-          ];
+          final columns = (width / (176 * scale.clamp(1, 1.35))).floor().clamp(
+            width >= 285 && scale < 1.4 ? 2 : 1,
+            5,
+          );
+          return SliverPadding(
+            padding: EdgeInsets.fromLTRB(margin, 0, margin, 10),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: 108 + 58 * scale,
+              ),
+              itemCount: topics.length,
+              itemBuilder: (context, i) {
+                final topic = topics[i];
+                final map = topic == '@map';
+                final n =
+                    groups[topic]?.fold<int>(
+                      0,
+                      (n, g) => n + (leaves[g.path]?.length ?? 1),
+                    ) ??
+                    readOnly[topic] ??
+                    0;
+                final title = map ? t('Карта мира', 'World map') : label(topic);
+                final art = map
+                    ? 'assets/quizipedia/lesson-cat-map.webp'
+                    : catThemeArtAsset(topic);
+                return Material(
+                  key: map
+                      ? const Key('world-atlas-preview')
+                      : ValueKey('block:$topic'),
+                  color: colors.surfaceContainerHigh,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: BorderSide(
+                      color: colors.outlineVariant.withValues(alpha: .55),
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => open(
+                      map
+                          ? '/atlas/map-preview'
+                          : Uri(
+                              path: '/quizipedia',
+                              queryParameters: {
+                                'topic': topic,
+                                if (!groups.containsKey(topic))
+                                  'mode': 'theory',
+                              },
+                            ).toString(),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: Ink.image(
+                            image: ResizeImage.resizeIfNeeded(
+                              520,
+                              null,
+                              AssetImage(art),
+                            ),
+                            fit: BoxFit.cover,
+                            alignment: const Alignment(0, -.24),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 9,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 5),
+                              if (map)
+                                Icon(
+                                  Icons.public,
+                                  color: colors.primary,
+                                  size: 18,
+                                )
+                              else
+                                Text(
+                                  '$n',
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: colors.primary,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
         }
 
         Widget flatTiles(List<_GameLink> rows) {
@@ -1318,25 +1429,26 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                         ),
                                         if (card.reading
                                             case final String reading)
-                                          IconButton(
-                                            tooltip: t(
-                                              'Читать материал',
-                                              'Read',
-                                            ),
+                                          TextButton.icon(
                                             key: ValueKey('read:${card.path}'),
-                                            constraints:
-                                                const BoxConstraints.tightFor(
-                                                  width: 40,
-                                                  height: 38,
-                                                ),
-                                            padding: EdgeInsets.zero,
-                                            visualDensity:
-                                                VisualDensity.compact,
                                             onPressed: () => open(reading),
-                                            icon: Icon(
+                                            style: TextButton.styleFrom(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 6,
+                                                  ),
+                                              minimumSize: const Size(40, 38),
+                                              tapTargetSize:
+                                                  MaterialTapTargetSize
+                                                      .shrinkWrap,
+                                            ),
+                                            icon: const Icon(
                                               Icons.menu_book_outlined,
-                                              size: 19,
-                                              color: colors.primary,
+                                              size: 17,
+                                            ),
+                                            label: Text(
+                                              t('Читать', 'Read'),
+                                              maxLines: 1,
                                             ),
                                           ),
                                       ],
@@ -1576,28 +1688,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     ),
                                   ),
                           ),
-                          TextButton.icon(
-                            key: const Key('world-atlas-preview'),
-                            onPressed: () => open('/atlas/map-preview'),
-                            icon: const Icon(Icons.public, size: 18),
-                            label: Text(
-                              short || width < 400 * scale
-                                  ? strings.uiMap
-                                  : t('Карта мира', 'World map'),
-                            ),
-                          ),
-                          if (width >= 540 * scale)
-                            TextButton.icon(
-                              onPressed: () => open('/quizipedia/tags'),
-                              icon: const Icon(Icons.tune_rounded),
-                              label: Text(strings.uiQuizByTags),
-                            )
-                          else
-                            IconButton(
-                              tooltip: strings.uiQuizByTags,
-                              icon: const Icon(Icons.tune_rounded),
-                              onPressed: () => open('/quizipedia/tags'),
-                            ),
                           PopupMenuButton<String>(
                             tooltip: t('Меню', 'Menu'),
                             icon: const Icon(Icons.menu_rounded),
@@ -1734,7 +1824,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 child: ListTile(
                                   key: ValueKey('shelf-$name'),
                                   title: Text(
-                                    '$name · ${rowsFor(items).fold<int>(0, (n, g) => n + (leaves[g.path]?.length ?? 1))}',
+                                    name,
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(
                                           color: Colors.white,
@@ -1759,15 +1849,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                     ),
                   ),
-                  if (!_folded.contains(icon)) ...[
-                    flatTiles(rowsFor(items)),
-
-                    tiles(
-                      rowsFor(items)
-                          .where((g) => leaves[g.path]?.isNotEmpty != true)
-                          .toList(),
-                    ),
-                  ],
+                  if (!_folded.contains(icon)) topicBlocks(items, icon),
                 ],
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],

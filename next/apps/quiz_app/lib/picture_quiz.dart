@@ -700,6 +700,7 @@ Future<List<PictureEntry>> _originalEntries(
   if (topic == _PictureTopic.flags || topic == _PictureTopic.landmarks) {
     final catalog = await read('catalog') as Map;
     if (topic == _PictureTopic.flags) {
+      final stories = ru ? await read('flag_stories') as Map : const {};
       final flags = (await read('country_flag_images') as Map)['flags'] as Map;
       final countries =
           (await read('country_facts') as Map)['countries'] as List;
@@ -712,6 +713,11 @@ Future<List<PictureEntry>> _originalEntries(
             PictureEntry(
               name: local(row, 'name'),
               flag: flag,
+              fact: stories[row['id']] == null
+                  ? ''
+                  : "${stories[row['id']]['date']}\n${stories[row['id']]['meaning']}",
+              factSource:
+                  stories[row['id']]?['sources']?.first as String? ?? '',
               region: factsById[row['id']]?['region'] as String? ?? '',
               comparisonGroup:
                   factsById[row['id']]?['subregion'] as String? ?? '',
@@ -1188,6 +1194,7 @@ class _PictureTheory extends StatefulWidget {
 }
 
 class _PictureTheoryState extends State<_PictureTheory> {
+  String _flagQuery = '';
   late Future<List<PictureEntry>> _deck;
 
   @override
@@ -1261,63 +1268,117 @@ class _PictureTheoryState extends State<_PictureTheory> {
               ),
             );
       if (widget.topic == _PictureTopic.flags) {
-        final flags = entries.where((e) => e.flag != null).toList();
-        final notes = {
-          for (final e in snapshot.data!)
-            if (e.parentKey != null) e.parentKey: e.fact,
-        };
+        final flags = entries
+            .where(
+              (e) =>
+                  e.flag != null &&
+                  e.name
+                      .toLowerCase()
+                      .replaceAll('ё', 'е')
+                      .contains(_flagQuery),
+            )
+            .toList();
+        Widget flagCard(PictureEntry e) => Card(
+          key: Key('picture-theory-${e.questionKey}'),
+          margin: const EdgeInsets.all(5),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: 96, child: _flagVisual(e.flag!)),
+                const SizedBox(height: 12),
+                Text(
+                  e.name,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                if (e.fact.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    e.fact.split('\n').first,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    e.fact.split('\n').skip(1).join(' '),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(height: 1.45),
+                  ),
+                ],
+                Wrap(
+                  children: [
+                    if (e.factSource.isNotEmpty)
+                      TextButton(
+                        onPressed: () => launchUrl(Uri.parse(e.factSource)),
+                        child: Text(widget.ru ? 'Источник' : 'Source'),
+                      ),
+                    TextButton(
+                      onPressed: () => launchUrl(Uri.parse(e.source)),
+                      child: Text(e.credit),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
         return LayoutBuilder(
           builder: (context, box) {
-            final columns = (box.maxWidth / 265).floor().clamp(1, 5);
+            final columns = (box.maxWidth / 325).floor().clamp(1, 4);
             return CustomScrollView(
               slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.all(12),
-                  sliver: SliverGrid.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
-                      mainAxisExtent:
-                          124 +
-                          MediaQuery.textScalerOf(context)
-                              .scale(notes.isEmpty ? 48 : 102),
-                    ),
-                    itemCount: flags.length,
-                    itemBuilder: (context, i) {
-                      final e = flags[i];
-                      return Card(
-                        key: Key('picture-theory-${e.questionKey}'),
-                        margin: EdgeInsets.zero,
-                        child: Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Column(
-                            children: [
-                              Expanded(child: _flagVisual(e.flag!)),
-                              Text(
-                                e.name,
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                              if (notes[e.questionKey] case final fact?)
-                                Text(
-                                  fact,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              TextButton(
-                                onPressed: () => launchUrl(Uri.parse(e.source)),
-                                child: Text(e.credit),
-                              ),
-                            ],
-                          ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: TextField(
+                      onChanged: (q) => setState(
+                        () => _flagQuery = q.trim().toLowerCase().replaceAll(
+                          'ё',
+                          'е',
                         ),
-                      );
-                    },
+                      ),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: widget.ru ? 'Найти страну' : 'Find a country',
+                        filled: true,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (flags.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Center(
+                      child: Text(
+                        widget.ru ? 'Страна не найдена' : 'No countries found',
+                      ),
+                    ),
+                  ),
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  sliver: SliverList.builder(
+                    itemCount: (flags.length / columns).ceil(),
+                    itemBuilder: (context, index) => Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (
+                          int i = index * columns;
+                          i < (index + 1) * columns;
+                          i++
+                        )
+                          Expanded(
+                            child: i < flags.length
+                                ? flagCard(flags[i])
+                                : const SizedBox.shrink(),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -1865,6 +1926,7 @@ class _PictureRoundState extends State<_PictureRound> {
     });
     if (option == answer.name &&
         answer.parentKey == null &&
+        answer.flag == null &&
         !widget.topic.isTest) {
       final activeRound = _round;
       final activeIndex = _index;
@@ -1882,7 +1944,7 @@ class _PictureRoundState extends State<_PictureRound> {
       });
       return;
     }
-    if (answer.reveal == null) return;
+    if (answer.reveal == null && answer.flag == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_revealKey.currentContext case final target?) {
         Scrollable.ensureVisible(
@@ -2494,9 +2556,13 @@ class _PictureRoundState extends State<_PictureRound> {
                               ),
                             if (answered &&
                                 (!correct ||
+                                    answer.flag != null ||
                                     answer.parentKey != null ||
                                     widget.topic.isTest)) ...[
                               Text(
+                                key: answer.flag != null && reveal == null
+                                    ? _revealKey
+                                    : null,
                                 correct
                                     ? (ru ? 'Верно!' : 'Correct!')
                                     : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
@@ -2511,6 +2577,13 @@ class _PictureRoundState extends State<_PictureRound> {
                                 ),
                               ],
                               if (answer.fact.isNotEmpty) Text(answer.fact),
+                              if (answer.flag != null &&
+                                  answer.factSource.isNotEmpty)
+                                TextButton(
+                                  onPressed: () =>
+                                      launchUrl(Uri.parse(answer.factSource)),
+                                  child: Text(ru ? 'О флаге' : 'Flag history'),
+                                ),
                               if (answer.tagId?.startsWith('sport-team-') ==
                                   true)
                                 TeamProfile(answer.tagId!),
@@ -2605,7 +2678,10 @@ class _PictureRoundState extends State<_PictureRound> {
                 ),
               ),
               if (answered &&
-                  (!correct || answer.parentKey != null || widget.topic.isTest))
+                  (!correct ||
+                      answer.flag != null ||
+                      answer.parentKey != null ||
+                      widget.topic.isTest))
                 SafeArea(
                   top: false,
                   child: Padding(

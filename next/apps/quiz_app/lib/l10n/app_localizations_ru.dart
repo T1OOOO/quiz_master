@@ -225,7 +225,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studyObjectives => 'После изучения вы сможете';
 
   @override
-  String get studyUnranked => 'Учебная самопроверка · без рейтинга';
+  String get studyUnranked => 'Квиз по теме';
 
   @override
   String get studyCorrect => 'Верно';

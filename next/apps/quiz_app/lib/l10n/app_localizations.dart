@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyUnranked.
   ///
   /// In en, this message translates to:
-  /// **'Study self-check · unranked'**
+  /// **'Topic quiz'**
   String get studyUnranked;
 
   /// No description provided for @studyCorrect.

@@ -70,7 +70,7 @@ void main() {
             .where((fact) => fact.scope == 'organs')
             .map((fact) => fact.entityId)
             .toSet(),
-        hasLength(281),
+        hasLength(306),
       );
       expect(
         facts.where(

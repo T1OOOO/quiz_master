@@ -1125,28 +1125,30 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+              child: Text(
+                _t('Contents', 'Оглавление'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
               child: _searchField(autofocus: false),
             ),
             Expanded(
               child: _search.text.trim().isNotEmpty
                   ? _results(data)
-                  : selected == null
-                  ? Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(
-                        _t(
-                          'Tap a structure on the scene, or search by name. Use ← and → to step through the visible structures.',
-                          'Нажмите на структуру на схеме или найдите её по названию. Клавиши ← и → переключают видимые структуры.',
-                        ),
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    )
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      child: _panel(selected, data),
-                    ),
+                  : _contents(data),
             ),
+            if (selected != null) ...[
+              const Divider(height: 1),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: _panel(selected, data),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -1350,6 +1352,63 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
             ),
     ),
   );
+
+  /// A persistent, touch-sized table of contents on wide screens. Unlike the
+  /// old empty-state copy, every row is an action: it highlights the matching
+  /// part and frames it on the body diagram.
+  Widget _contents(_BodyAtlasData data) {
+    final entries =
+        data.entries
+            .where(
+              (entry) =>
+                  entry.onScene &&
+                  (bodyStructureById[entry.id]?.visibleIn(_layers) ?? false),
+            )
+            .toList()
+          ..sort((a, b) => a.name(_ru).compareTo(b.name(_ru)));
+    if (entries.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _t(
+            'Turn on a body layer to browse its structures.',
+            'Включите слой тела, чтобы увидеть его структуры.',
+          ),
+        ),
+      );
+    }
+    return ListView.builder(
+      key: const Key('body-contents'),
+      itemCount: entries.length,
+      itemBuilder: (context, index) {
+        final entry = entries[index];
+        final selected = entry.id == _selectedId || entry.id == _detailId;
+        return ListTile(
+          key: Key('body-contents-${entry.id}'),
+          dense: true,
+          selected: selected,
+          selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
+          leading: Icon(
+            Icons.center_focus_strong_outlined,
+            color: selected
+                ? Theme.of(context).colorScheme.onPrimaryContainer
+                : null,
+          ),
+          title: Text(
+            entry.name(_ru),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          subtitle: Text(
+            _kindLabel(entry),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          onTap: () => _select(entry.id, focus: true),
+        );
+      },
+    );
+  }
 
   Widget _results(_BodyAtlasData data) {
     final query = _search.text.trim().toLowerCase();

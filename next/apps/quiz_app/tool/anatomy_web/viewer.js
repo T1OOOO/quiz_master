@@ -37,6 +37,8 @@ if (!ru) {
     'structure-name': '', 'focus': 'Close-up', 'isolate': 'Isolate',
     'details': 'Details', 'credits': 'Sources and licenses',
     'layers-label': 'Body layers', 'done': 'Done', 'opacity-label': 'Skin opacity',
+    'contents-button': 'Contents', 'contents-label': 'Contents',
+    'contents-note': 'Choose a part to zoom to it',
   })) $(id).textContent = name;
   for (const [i, label] of ['Explore', 'Find an organ', 'Find a bone'].entries()) {
     $('practice-mode').options[i].text = label;
@@ -223,6 +225,67 @@ function initialize() {
     field.replaceChildren(new Option(t('Структура', 'Structure'), ''), ...options);
     field.disabled = options.length === 0;
     if (selected) field.value = key(selected);
+    updateContents();
+  }
+
+  // The old <select> is kept for keyboard compatibility, but browsing the
+  // anatomy now happens in a proper, always-visible contents panel. A row is
+  // deliberately a camera action as well as a selection action: it makes the
+  // entry and the highlighted mesh unmistakably belong together.
+  function updateContents() {
+    const list = $('contents-list');
+    if (practiceLayer) {
+      list.replaceChildren();
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    let count = 0;
+    for (const [layer, group] of groups) {
+      if (!group.visible) continue;
+      const meshes = [];
+      group.traverse((mesh) => { if (mesh.isMesh) meshes.push(mesh); });
+      if (!meshes.length) continue;
+      const heading = document.createElement('div');
+      heading.className = 'contents-group';
+      heading.textContent = layers[layer][0];
+      fragment.append(heading);
+      meshes.sort((a, b) => displayName(key(a)).localeCompare(displayName(key(b)), ru ? 'ru' : 'en'));
+      for (const mesh of meshes) {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'contents-item';
+        item.textContent = displayName(key(mesh));
+        item.dataset.structure = key(mesh);
+        item.setAttribute('aria-current', String(mesh === selected));
+        item.addEventListener('click', () => {
+          select(mesh);
+          focus();
+          if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
+            setContentsOpen(false);
+          }
+        });
+        fragment.append(item);
+        count++;
+      }
+    }
+    if (!count) {
+      const empty = document.createElement('p');
+      empty.className = 'contents-empty';
+      empty.textContent = t('Выберите слой тела, чтобы открыть оглавление.', 'Choose a body layer to browse its contents.');
+      fragment.append(empty);
+    }
+    list.replaceChildren(fragment);
+  }
+
+  function syncContentsSelection() {
+    for (const item of $('contents-list').querySelectorAll('.contents-item')) {
+      item.setAttribute('aria-current', String(item.dataset.structure === (selected ? key(selected) : '')));
+    }
+  }
+
+  function setContentsOpen(open) {
+    $('contents').dataset.open = String(open);
+    $('contents-button').setAttribute('aria-expanded', String(open));
   }
   function select(mesh) {
     const previous = selected;
@@ -238,6 +301,7 @@ function initialize() {
       $('details').hidden = !embedded || !cardIds[key(selected)];
     }
     $('structures').value = selected ? key(selected) : '';
+    syncContentsSelection();
     render();
   }
   // Meshes receive separate materials on load, so a transient hover colour
@@ -335,6 +399,8 @@ function initialize() {
     mode.value = practiceLayer;
     $('practice').hidden = !practiceLayer;
     $('structures').closest('label').hidden = Boolean(practiceLayer);
+    $('contents').hidden = Boolean(practiceLayer);
+    $('contents-button').hidden = Boolean(practiceLayer);
     if (practiceLayer) {
       round = drawRound(practiceLayer);
       index = score = 0;
@@ -424,6 +490,11 @@ function initialize() {
     });
   }
   $('layers-button').addEventListener('click', () => $('layers').showModal());
+  $('contents-button').addEventListener('click', () => {
+    setContentsOpen($('contents').dataset.open !== 'true');
+  });
+  $('contents-close').addEventListener('click', () => setContentsOpen(false));
+  setContentsOpen(!matchMedia('(max-width: 760px), (max-height: 460px)').matches);
   $('skin-opacity').addEventListener('input', skinOpacity);
   $('reset').addEventListener('click', reset);
   $('zoom-in').addEventListener('click', () => zoom(.8));

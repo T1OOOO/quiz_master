@@ -103,6 +103,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
   bool _radioactiveOnly = false;
   bool get _hasFilters => _filterKey != null || _radioactiveOnly;
   int? _selected, _cursor, _hovered;
+  double _panelWidth = 380;
   (int, int)? _zoomTarget;
   var _zoomRevision = 0;
 
@@ -223,48 +224,78 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
     );
   }
 
-  Widget _wideBody(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: _controls(context),
+  Widget _wideBody(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      // Keep enough room for the table/list even when the reader widens the
+      // detail pane. This range also works at the 840px wide breakpoint.
+      final maxPanelWidth = max(280.0, constraints.maxWidth * .46);
+      final panelWidth = _panelWidth.clamp(280.0, maxPanelWidth).toDouble();
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: _controls(context),
+                ),
+                Expanded(
+                  child: _view == PeriodicView.table
+                      ? Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                          child: _grid(context, zoomable: false),
+                        )
+                      : _elementList(context, scrollable: true),
+                ),
+              ],
             ),
-            Expanded(
-              child: _view == PeriodicView.table
-                  ? Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-                      child: _grid(context, zoomable: false),
-                    )
-                  : _elementList(context, scrollable: true),
+          ),
+          Semantics(
+            label: _t(
+              context,
+              'Resize element information panel',
+              'Изменить ширину панели элемента',
             ),
-          ],
-        ),
-      ),
-      const VerticalDivider(width: 1),
-      SizedBox(
-        width: 380,
-        child: _selected == null
-            ? _panelPlaceholder(context)
-            : SingleChildScrollView(
-                key: ValueKey('panel-$_selected'),
-                padding: const EdgeInsets.all(20),
-                child: _ElementDetails(
-                  element: elementByNumber(_selected!),
-                  mode: _mode,
-                  onPrevious: _selected! > 1 ? () => _step(-1) : null,
-                  onNext: _selected! < periodicElements.length
-                      ? () => _step(1)
-                      : null,
-                  onTrain: () => _openTraining(elementByNumber(_selected!)),
+            child: MouseRegion(
+              cursor: SystemMouseCursors.resizeLeftRight,
+              child: GestureDetector(
+                key: const Key('periodic-panel-resize'),
+                behavior: HitTestBehavior.opaque,
+                onHorizontalDragUpdate: (details) => setState(() {
+                  _panelWidth = (_panelWidth - details.delta.dx)
+                      .clamp(280.0, maxPanelWidth)
+                      .toDouble();
+                }),
+                child: const SizedBox(
+                  width: 10,
+                  child: Center(child: VerticalDivider(width: 1)),
                 ),
               ),
-      ),
-    ],
+            ),
+          ),
+          SizedBox(
+            width: panelWidth,
+            child: _selected == null
+                ? _panelPlaceholder(context)
+                : SingleChildScrollView(
+                    key: ValueKey('panel-$_selected'),
+                    padding: const EdgeInsets.all(20),
+                    child: _ElementDetails(
+                      element: elementByNumber(_selected!),
+                      mode: _mode,
+                      onPrevious: _selected! > 1 ? () => _step(-1) : null,
+                      onNext: _selected! < periodicElements.length
+                          ? () => _step(1)
+                          : null,
+                      onTrain: () => _openTraining(elementByNumber(_selected!)),
+                    ),
+                  ),
+          ),
+        ],
+      );
+    },
   );
 
   Widget _narrowBody(BuildContext context) => MapScrollView(
@@ -764,10 +795,84 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
       );
     }
     if (scrollable) {
-      return ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        itemCount: items.length,
-        itemBuilder: (context, i) => tile(items[i]),
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          // A grid makes scanning all 118 elements practical on desktop and
+          // removes the large empty area a single-column list left behind.
+          final columns = (constraints.maxWidth / 250)
+              .floor()
+              .clamp(2, 4)
+              .toInt();
+          return GridView.builder(
+            key: const Key('periodic-list-grid'),
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisExtent: 76,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, i) {
+              final e = items[i];
+              final selected = _selected == e.number;
+              return Material(
+                color: selected
+                    ? elementColor(e, _mode, brightness).withValues(alpha: .3)
+                    : Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(12),
+                child: InkWell(
+                  key: Key('element-tile-${e.number}'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => _select(e, open: true),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      children: [
+                        _SymbolTile(element: e, mode: _mode, size: 42),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                russian ? e.nameRu : e.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '№ ${e.number} · ${familySingular(e.family, russian: russian)}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          e.mass,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        },
       );
     }
     return Column(children: [for (final e in items) tile(e)]);
@@ -1133,13 +1238,13 @@ _PeriodicHint _axisHint(
 String _axisDescription(BuildContext context, {required bool period}) => period
     ? _t(
         context,
-        'Horizontal row. The elements are ordered by atomic number.',
-        'Горизонтальный ряд. Элементы идут по возрастанию атомного номера.',
+        'Horizontal row: its elements have the same number of occupied electron shells. Atomic number rises from left to right, so properties change across the row.',
+        'Горизонтальный ряд: у элементов одинаковое число занятых электронных оболочек. Слева направо растёт атомный номер, поэтому свойства меняются по ряду.',
       )
     : _t(
         context,
-        'Vertical column. Its elements often share chemical properties.',
-        'Вертикальный столбец. У его элементов часто схожие химические свойства.',
+        'Vertical column: main-group elements have a similar outer-electron arrangement, so they often react alike. This pattern is less direct for transition metals.',
+        'Вертикальный столбец: у элементов главных групп сходное строение внешнего электронного слоя, поэтому их реакции часто похожи. У переходных металлов эта связь менее прямолинейна.',
       );
 
 class _PeriodicEmoji extends StatelessWidget {
@@ -1769,6 +1874,46 @@ class _ElementDetails extends StatelessWidget {
             ),
             Chip(label: Text(blockLabel), visualDensity: VisualDensity.compact),
           ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          key: const Key('periodic-axis-explainer'),
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: theme.colorScheme.surfaceContainerHigh,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                t('How to read this position', 'Как читать это положение'),
+                style: theme.textTheme.titleSmall,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                t(
+                  'Period ${e.period}: a horizontal row with ${e.period} occupied electron shell${e.period == 1 ? '' : 's'}.',
+                  'Период ${e.period}: горизонтальный ряд с ${e.period} занятыми электронными оболочками.',
+                ),
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                e.group == null
+                    ? t(
+                        'This f-block element is shown below the main table; IUPAC does not assign it a group number.',
+                        'Элемент f-блока вынесен вниз; ИЮПАК не присваивает ему номер группы.',
+                      )
+                    : t(
+                        'Group ${e.group}: a vertical column. Similar outer-electron arrangements make main-group elements chemically alike; transition groups are more varied.',
+                        'Группа ${e.group}: вертикальный столбец. Сходное строение внешнего слоя делает элементы главных групп химически похожими; переходные группы разнообразнее.',
+                      ),
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
         ),
         const Divider(height: 24),
         if (story != null)

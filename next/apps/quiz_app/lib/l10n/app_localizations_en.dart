@@ -223,7 +223,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyObjectives => 'After studying, you will be able to';
 
   @override
-  String get studyUnranked => 'Study self-check · unranked';
+  String get studyUnranked => 'Topic quiz';
 
   @override
   String get studyCorrect => 'Correct';

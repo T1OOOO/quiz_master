@@ -884,27 +884,44 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: LayoutBuilder(
-                  builder: (context, constraints) => SelectionArea(
-                    child: constraints.maxWidth >= 540
-                        ? _markdownBody(context, markdown)
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (final block in _studyMobileBlocks(markdown))
-                                switch (block) {
-                                  _StudyMarkdownBlock(:final markdown) =>
-                                    _markdownBody(context, markdown),
-                                  _StudyTableBlock(
-                                    :final headers,
-                                    :final rows,
-                                  ) =>
-                                    _StudyMobileTable(
-                                      headers: headers,
-                                      rows: rows,
-                                    ),
-                                },
-                            ],
+                  builder: (context, constraints) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (quizId.startsWith('prep-flags-'))
+                        FilledButton.tonalIcon(
+                          icon: const Icon(Icons.flag_outlined),
+                          label: Text(
+                            Localizations.localeOf(context).languageCode == 'ru'
+                                ? 'Флаги стран · даты и символика'
+                                : 'Country flags',
                           ),
+                          onPressed: () => context.push('/play/flags?read=1'),
+                        ),
+                      SelectionArea(
+                        child: constraints.maxWidth >= 540
+                            ? _markdownBody(context, markdown)
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (final block in _studyMobileBlocks(
+                                    markdown,
+                                  ))
+                                    switch (block) {
+                                      _StudyMarkdownBlock(:final markdown) =>
+                                        _markdownBody(context, markdown),
+                                      _StudyTableBlock(
+                                        :final headers,
+                                        :final rows,
+                                      ) =>
+                                        _StudyMobileTable(
+                                          headers: headers,
+                                          rows: rows,
+                                        ),
+                                    },
+                                ],
+                              ),
+                      ),
+                    ],
                   ),
                 ),
               ),

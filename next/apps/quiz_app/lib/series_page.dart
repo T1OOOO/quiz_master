@@ -165,14 +165,13 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
               rows.where((q) => q.options.length >= 5).length > rows.length ~/ 2
                   ? 3
                   : 2,
-              (_) => StudyPracticePage(
-                moduleId: m.id,
-                localModule: m,
-                topicQuestions: rows,
-                wholeChapter: true,
+              (_) => StudyArticlePage(
+                moduleId: id,
+                startInPractice: true,
+                chapterQuestions: rows,
               ),
               read: (_) =>
-                  StudyArticlePage(moduleId: m.id, chapterQuestions: rows),
+                  StudyArticlePage(moduleId: id, chapterQuestions: rows),
               art: rows
                   .map((q) => q.illustrationAsset)
                   .whereType<String>()

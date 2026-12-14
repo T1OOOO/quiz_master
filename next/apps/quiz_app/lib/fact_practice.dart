@@ -1,6 +1,9 @@
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'dart:math';
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
 
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -109,6 +112,9 @@ class _FactPracticePageState extends State<FactPracticePage> {
     return value == null ? id : (_ru ? value.$1 : value.$2);
   }
 
+  final _photos = <String, Map>{};
+  final _credits = <String, Map>{};
+  bool get _landmarks => widget.scope == 'landmarks';
   Future<List<FactQuestion>> _load() async {
     final questions =
         widget.chapter ??
@@ -128,6 +134,21 @@ class _FactPracticePageState extends State<FactPracticePage> {
     final eligible = entityIds == null
         ? filtered
         : filtered.where((q) => entityIds.contains(q.fact.entityId)).toList();
+    if (eligible.any(
+      (q) => q.fact.scope == 'landmarks' && q.fact.fieldPath == 'explanation',
+    )) {
+      final data = jsonDecode(
+        await (widget.bundle ?? rootBundle).loadString(
+          'assets/quizipedia/catalog.json',
+        ),
+      ) as Map;
+      for (final row in (data['landmarks'] as List).cast<Map>()) {
+        _photos[row['id']] = row;
+      }
+      for (final row in (data['credits'] as List).cast<Map>()) {
+        _credits[row['id']] = row;
+      }
+    }
     if (widget.startImmediately && eligible.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _round == null) _start(eligible);
@@ -201,7 +222,13 @@ class _FactPracticePageState extends State<FactPracticePage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: widget.embedded
         ? null
-        : AppBar(title: Text(_t('Тренировка по фактам', 'Fact practice'))),
+        : AppBar(
+            title: Text(
+              _landmarks
+                  ? _section('landmarks')
+                  : _t('Тренировка по фактам', 'Fact practice'),
+            ),
+          ),
     body: SafeArea(
       child: FutureBuilder<List<FactQuestion>>(
         future: _future,
@@ -421,6 +448,223 @@ class _FactPracticePageState extends State<FactPracticePage> {
     );
   }
 
+  void _answer(FactQuestion q, String id) {
+    if (_checked) return;
+    setState(() {
+      _chosen = id;
+      _checked = true;
+      _seen.add(q.fact.id);
+      if (id == q.correctId) {
+        _score++;
+      } else {
+        _missed.add(q);
+      }
+    });
+    _top();
+  }
+
+  Widget _placeQuiz(FactQuestion q, Map photo) {
+    final f = q.fact;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final credit = _credits[photo['credit_id']];
+    final candidates = q.options
+        .where(
+          (e) =>
+              e.reference != null &&
+              e.id != q.correctId &&
+              e.reference!.scope == 'landmarks' &&
+              e.reference!.entityId != f.entityId,
+        )
+        .map((e) => e.reference!);
+    final options = [
+      f,
+      ...{for (final e in candidates) e.entityId: e}.values.take(3),
+    ]..shuffle(Random(f.id.hashCode ^ _seed));
+    final correct = _chosen == f.id;
+    final progress = Row(
+      children: [
+        Text(
+          '${_index + 1} / ${_round!.length}',
+          style: theme.textTheme.labelLarge,
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: LinearProgressIndicator(
+            value: (_index + 1) / _round!.length,
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Icon(Icons.check_circle_outline, size: 18, color: colors.primary),
+        Text('  $_score'),
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= 680;
+        final prompt = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _checked
+                  ? (_ru ? f.nameRu : f.nameEn)
+                  : _t('Что на фотографии?', 'Which landmark is this?'),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (!_checked)
+              for (final (i, option) in options.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Material(
+                    color: colors.surfaceContainerHigh,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: colors.outlineVariant),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      key: ValueKey('place-answer-$i'),
+                      onTap: () => _answer(q, option.id),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 16,
+                              backgroundColor: colors.primaryContainer,
+                              foregroundColor: colors.onPrimaryContainer,
+                              child: Text(
+                                (_ru ? 'АБВГ' : 'ABCD')[i],
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _ru ? option.nameRu : option.nameEn,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            if (_checked) ...[
+              Row(
+                children: [
+                  Icon(
+                    correct ? Icons.check_circle : Icons.info_outline,
+                    color: correct ? colors.primary : colors.error,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      correct
+                          ? _t('Верно!', 'Correct!')
+                          : _t(
+                              'Ваш ответ — ${options.firstWhere((e) => e.id == _chosen).nameRu}',
+                              'You chose ${options.firstWhere((e) => e.id == _chosen).nameEn}',
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                _ru ? f.valueRu : f.valueEn,
+                style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
+              ),
+              for (final source in f.sources)
+                TextButton.icon(
+                  onPressed: () => launchUrl(Uri.parse(source.url)),
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(_ru ? source.titleRu : source.titleEn),
+                ),
+            ],
+            if (credit != null)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(
+                  _t('Автор и лицензия фото', 'Photo credits'),
+                  style: theme.textTheme.bodySmall,
+                ),
+                children: [
+                  Text(credit['attribution'], style: theme.textTheme.bodySmall),
+                  TextButton(
+                    onPressed: () => launchUrl(Uri.parse(credit['source_url'])),
+                    child: Text(credit['license']),
+                  ),
+                  TextButton(
+                    onPressed: () =>
+                        launchUrl(Uri.parse(credit['license_url'])),
+                    child: Text(_t('Условия использования', 'License terms')),
+                  ),
+                ],
+              ),
+          ],
+        );
+        final image = ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: ColoredBox(
+            color: colors.surfaceContainerHighest,
+            child: Image.asset(
+              photo['image_asset'],
+              key: ValueKey(f.id),
+              excludeFromSemantics: true,
+              width: double.infinity,
+              height: (box.maxHeight * (wide ? 0.68 : 0.34)).clamp(
+                154.0,
+                420.0,
+              ),
+              fit: BoxFit.contain,
+            ),
+          ),
+        );
+        return SingleChildScrollView(
+          controller: _scroll,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1080),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  progress,
+                  const SizedBox(height: 14),
+                  if (wide)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: image),
+                        const SizedBox(width: 22),
+                        Expanded(child: prompt),
+                      ],
+                    )
+                  else ...[
+                    image,
+                    const SizedBox(height: 16),
+                    prompt,
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Widget _quiz(List<FactQuestion> bank) {
     if (_finished) {
       return ListView(
@@ -456,6 +700,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
     }
     final q = _round![_index];
     final f = q.fact;
+    if (f.scope == 'landmarks' &&
+        f.fieldPath == 'explanation' &&
+        _photos[f.entityId] != null)
+      return _placeQuiz(q, _photos[f.entityId]!);
     final animal = f.scope == 'animals';
     final horizontalPadding = max(
       16.0,
@@ -605,32 +853,21 @@ class _FactPracticePageState extends State<FactPracticePage> {
             padding: const EdgeInsets.only(bottom: 10),
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                minimumSize: const Size.fromHeight(54),
                 padding: const EdgeInsets.all(16),
                 backgroundColor: _checked && choice.id == q.correctId
                     ? Theme.of(context).colorScheme.primaryContainer
                     : _chosen == choice.id
                     ? Theme.of(context).colorScheme.errorContainer
-                    : null,
+                    : Theme.of(context).colorScheme.surfaceContainerHigh,
                 disabledForegroundColor: Theme.of(context)
                     .colorScheme
                     .onSurface,
               ),
-              onPressed: _checked
-                  ? null
-                  : () {
-                      setState(() {
-                        _chosen = choice.id;
-                        _checked = true;
-                        _seen.add(f.id);
-                        if (_chosen == q.correctId) {
-                          _score++;
-                        } else {
-                          _missed.add(q);
-                        }
-                      });
-                      _top();
-                    },
+              onPressed: _checked ? null : () => _answer(q, choice.id),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(_ru ? choice.textRu : choice.textEn),

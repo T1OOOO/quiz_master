@@ -2630,7 +2630,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
       "country,city",
       "places-39",
     ],
-    ["История места", "Stories", 10, 2, "explanation", "places-40"],
+    ["Узнай место по фото", "Name the landmark", 10, 2, "explanation", "places-40"],
   ],
   "play/fact-greek": [
     ["", "", 10, 2, "", "old-9"],

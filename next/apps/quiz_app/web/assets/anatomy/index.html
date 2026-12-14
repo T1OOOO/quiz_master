@@ -13,6 +13,7 @@
     <div id="stage" class="stage" aria-label="Анатомическая модель"></div>
     <header class="tools">
       <button id="layers-button" class="layers-button" type="button" aria-haspopup="dialog">Слои</button>
+      <button id="contents-button" class="contents-button" type="button" aria-expanded="true" aria-controls="contents">Оглавление</button>
       <label hidden>
         <span class="sr-only" id="model-label">Модель тела</span>
         <select id="body-model" aria-labelledby="model-label">
@@ -29,6 +30,13 @@
         <select id="structures" aria-labelledby="structure-label" disabled></select>
       </label>
     </header>
+    <aside id="contents" class="contents" aria-label="Оглавление анатомического атласа">
+      <div class="contents-heading">
+        <div><strong id="contents-label">Оглавление</strong><small id="contents-note">Выберите часть, чтобы приблизить её</small></div>
+        <button id="contents-close" class="contents-close" type="button" aria-label="Закрыть оглавление">×</button>
+      </div>
+      <div id="contents-list" class="contents-list" aria-live="polite"></div>
+    </aside>
     <aside class="camera">
       <button id="zoom-in" type="button" aria-label="Приблизить">+</button>
       <button id="zoom-out" type="button" aria-label="Отдалить">−</button>

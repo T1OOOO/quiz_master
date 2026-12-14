@@ -359,6 +359,41 @@ void main() {
     expect(find.text('Liver'), findsWidgets);
   });
 
+  testWidgets('wide contents focuses and visibly selects a chosen structure', (
+    tester,
+  ) async {
+    await _mount(
+      tester,
+      size: const Size(1100, 760),
+      locale: const Locale('ru'),
+    );
+    final row = find.byKey(const Key('body-contents-heart'));
+    await tester.scrollUntilVisible(
+      row,
+      220,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('body-contents')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(row, findsOneWidget);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('body-panel-title')), findsOneWidget);
+    expect(find.text('Сердце'), findsWidgets);
+    expect(
+      tester
+          .widget<InteractiveViewer>(find.byKey(const Key('body-scene')))
+          .transformationController!
+          .value
+          .getMaxScaleOnAxis(),
+      greaterThan(1),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a resized viewport keeps the focused structure in view', (
     tester,
   ) async {

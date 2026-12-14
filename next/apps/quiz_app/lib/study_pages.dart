@@ -476,6 +476,30 @@ class StudyLibraryPage extends ConsumerStatefulWidget {
 }
 
 class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
+  final _feed = ScrollController();
+  @override
+  void dispose() {
+    _feed.dispose();
+    super.dispose();
+  }
+
+  String _libraryArt(StudyModule m) {
+    final cover = homeChapterIndex['study/${m.id}']?.firstOrNull;
+    if (cover != null) return 'assets/quizipedia/tile-${cover[5]}.webp';
+    final folder = _studyLibraryFolder(m.category).split('/').first;
+    final themed = homeChapterIndex.entries
+        .where(
+          (row) =>
+              row.key.startsWith('study/') &&
+              row.value.isNotEmpty &&
+              row.key.endsWith('/${m.id.replaceFirst('-practice', '')}'),
+        )
+        .firstOrNull;
+    if (themed != null)
+      return 'assets/quizipedia/tile-${themed.value.first[5]}.webp';
+    return catThemeArtAsset(folder);
+  }
+
   String _query = '';
 
   @override
@@ -499,231 +523,218 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
             ),
             data: (modules) {
               final groups = <String, List<StudyModule>>{};
-              for (final module in modules) {
-                (groups[module.category] ??= []).add(module);
+              for (final m in modules) {
+                if (category != null && category != m.category) continue;
+                if (!'${m.title} ${m.category}'
+                    .toLowerCase()
+                    .replaceAll('ё', 'е')
+                    .contains(_query))
+                  continue;
+                (groups[m.category] ??= []).add(m);
               }
-              final categories = groups.keys.toList()..sort();
-              final folders =
-                  category == null && _query.isEmpty && categories.length > 1;
-              final results =
-                  (category == null
-                          ? modules
-                          : groups[category] ?? const <StudyModule>[])
-                      .where(
-                        (m) => '${m.title} ${m.category}'
-                            .toLowerCase()
-                            .contains(_query),
-                      )
-                      .toList();
-              return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1032),
-                  child: LayoutBuilder(
-                    builder: (context, box) => CustomScrollView(
-                      slivers: [
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                            child: TextField(
-                              onChanged: (value) => setState(
-                                () => _query = value.trim().toLowerCase(),
+              final names = groups.keys.toList()..sort();
+              for (final group in groups.values) {
+                group.sort((a, b) => a.title.compareTo(b.title));
+              }
+              final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+              return LayoutBuilder(
+                builder: (context, box) {
+                  final width =
+                      box.maxWidth - (box.maxWidth >= 660 ? 258 : 0) - 32;
+                  final cols = (width / (310 * scale.clamp(1, 1.6)))
+                      .floor()
+                      .clamp(1, 5);
+                  final height = 82 + 66 * scale;
+                  final header = 34 + 26 * scale;
+                  final offsets = <String, double>{};
+                  double offset = 0;
+                  for (final name in names) {
+                    offsets[name] = offset;
+                    offset +=
+                        header +
+                        (groups[name]!.length / cols).ceil() * (height + 10);
+                  }
+                  return _ContentsLayout(
+                    title: l10n.studyContents,
+                    entries: (close) => ListView(
+                      primary: false,
+                      padding: const EdgeInsets.all(6),
+                      children: [
+                        for (final name in names)
+                          ListTile(
+                            dense: true,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                            ),
+                            title: Text(
+                              name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
                               ),
-                              decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.search),
-                                labelText: ru
-                                    ? 'Найти статью'
-                                    : 'Find an article',
+                            ),
+                            trailing: Text('${groups[name]!.length}'),
+                            onTap: () {
+                              close();
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              if (_feed.hasClients)
+                                _feed.animateTo(
+                                  min(
+                                    _feed.position.maxScrollExtent,
+                                    offsets[name]!,
+                                  ),
+                                  duration: const Duration(milliseconds: 280),
+                                  curve: Curves.easeOut,
+                                );
+                            },
+                          ),
+                      ],
+                    ),
+                    body: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                          child: TextField(
+                            onChanged: (text) {
+                              if (_feed.hasClients) _feed.jumpTo(0);
+                              setState(
+                                () => _query = text
+                                    .toLowerCase()
+                                    .trim()
+                                    .replaceAll('ё', 'е'),
+                              );
+                            },
+                            decoration: InputDecoration(
+                              hintText: ru ? 'Найти статью' : 'Find an article',
+                              prefixIcon: const Icon(Icons.search),
+                              filled: true,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: BorderSide.none,
                               ),
                             ),
                           ),
                         ),
-                        if (category == null && _query.isEmpty)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: Wrap(
-                                  spacing: 8,
-                                  children: [
-                                    FilledButton.tonalIcon(
-                                      onPressed: () => context.push('/atlases'),
-                                      icon: const Icon(
-                                        Icons.auto_stories_outlined,
+                        Expanded(
+                          child: CustomScrollView(
+                            controller: _feed,
+                            slivers: [
+                              if (category == null && _query.isEmpty)
+                                SliverToBoxAdapter(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
                                       ),
-                                      label: Text(
-                                        ru ? 'Все атласы' : 'All atlases',
-                                      ),
-                                    ),
-                                    FilledButton.tonalIcon(
-                                      onPressed: () =>
-                                          context.push('/play/flags?read=1'),
-                                      icon: const Icon(Icons.flag_outlined),
-                                      label: Text(
-                                        ru
-                                            ? 'Страны и флаги'
-                                            : 'Countries and flags',
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        if (!folders && results.length > 1)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: FilledButton.tonalIcon(
-                                  icon: const Icon(Icons.auto_stories_outlined),
-                                  label: Text(
-                                    ru
-                                        ? 'Читать подряд · ${results.length}'
-                                        : 'Read together · ${results.length}',
-                                  ),
-                                  onPressed: () => Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) => _ReadingList(
-                                        title: category ?? l10n.studyLibrary,
-                                        articles: results,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        if (!folders && results.isEmpty)
-                          SliverToBoxAdapter(
-                            child: Center(child: Text(l10n.noSearchResults)),
-                          ),
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                          sliver: SliverGrid.builder(
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: box.maxWidth >= 960
-                                      ? 3
-                                      : box.maxWidth >= 650
-                                      ? 2
-                                      : 1,
-                                  crossAxisSpacing: 12,
-                                  mainAxisSpacing: 12,
-                                  // Keep every tile in a row the same height.
-                                  // Text is clamped by SourceFolderCard, so a
-                                  // larger text scale must not change the grid
-                                  // geometry from one card to the next.
-                                  mainAxisExtent:
-                                      54 +
-                                      88 *
-                                          (MediaQuery.textScalerOf(context)
-                                                      .scale(16) /
-                                                  16)
-                                              .clamp(1.0, double.infinity),
-                                ),
-                            itemCount: folders
-                                ? categories.length
-                                : results.length,
-                            itemBuilder: (context, index) {
-                              final categoryName = folders
-                                  ? categories[index]
-                                  : null;
-                              final name =
-                                  categoryName != null &&
-                                      groups[categoryName]!.length > 1
-                                  ? categoryName
-                                  : null;
-                              final module = categoryName == null
-                                  ? results[index]
-                                  : groups[categoryName]!.first;
-                              return SourceFolderCard(
-                                title: name ?? module.title,
-                                summary: name == null
-                                    ? module.questions.length < 20
-                                          ? _referenceKind(module.category, ru)
-                                          : l10n.questionsCount(
-                                              module.questions.length,
-                                            )
-                                    : _folderSummary(context, (
-                                        groups[name]!.length,
-                                        groups[name]!.fold(
-                                          0,
-                                          (count, article) =>
-                                              count + article.questions.length,
+                                      child: TextButton.icon(
+                                        onPressed: () =>
+                                            context.push('/play/flags?read=1'),
+                                        icon: const Icon(Icons.flag_outlined),
+                                        label: Text(
+                                          ru
+                                              ? 'Страны и флаги'
+                                              : 'Countries and flags',
                                         ),
-                                      )),
-                                category: module.category,
-                                coverAsset: _studyCover(module),
-                                coverHeight: 132,
-                                onTap: () => context.push(
-                                  name == null
-                                      ? '/study/${Uri.encodeComponent(module.id)}'
-                                      : Uri(
-                                          path: '/study',
-                                          queryParameters: {'category': name},
-                                        ).toString(),
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              );
-                            },
+                              if (names.isEmpty)
+                                SliverToBoxAdapter(
+                                  child: Center(
+                                    child: Text(l10n.uiNoGamesMatchYourSearch),
+                                  ),
+                                ),
+                              for (final name in names) ...[
+                                SliverToBoxAdapter(
+                                  child: SizedBox(
+                                    height: header,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                      child: Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          name,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SliverPadding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    0,
+                                    16,
+                                    10,
+                                  ),
+                                  sliver: SliverGrid.builder(
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: cols,
+                                          mainAxisExtent: height,
+                                          crossAxisSpacing: 10,
+                                          mainAxisSpacing: 10,
+                                        ),
+                                    itemCount: groups[name]!.length,
+                                    itemBuilder: (context, index) {
+                                      final m = groups[name]![index];
+                                      final route =
+                                          '/study/${Uri.encodeComponent(m.id)}';
+                                      return _TopicTile(
+                                        key: ValueKey(route),
+                                        title: m.title,
+                                        visitKey: route,
+                                        art: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                          child: Image.asset(
+                                            _libraryArt(m),
+                                            cacheWidth: 248,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        details: Text(
+                                          l10n.studyReadingMinutes(
+                                            m.readingMinutesEstimate,
+                                          ),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        onTap: () => context.push(route),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                              const SliverToBoxAdapter(
+                                child: SizedBox(height: 80),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                  ),
-                ),
+                  );
+                },
               );
             },
           ),
     );
   }
-}
-
-class _ReadingList extends StatelessWidget {
-  const _ReadingList({required this.title, required this.articles});
-  final String title;
-  final List<StudyModule> articles;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title)),
-    body: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 920),
-        child: ListView.builder(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-          itemCount: articles.length,
-          itemBuilder: (context, index) {
-            final article = articles[index];
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  child: Text(
-                    '${index + 1} / ${articles.length}   ${article.title}',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ),
-                _StudyArticleContent(module: article),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: () => context.push(
-                      '/study/${Uri.encodeComponent(article.id)}',
-                    ),
-                    icon: const Icon(Icons.open_in_new),
-                    label: Text(article.title),
-                  ),
-                ),
-                const Divider(),
-              ],
-            );
-          },
-        ),
-      ),
-    ),
-  );
 }
 
 class StudyArticlePage extends ConsumerWidget {
@@ -1576,93 +1587,57 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 820),
-                child: Stack(
-                  alignment: Alignment.center,
+                child: ListView(
+                  key: ValueKey((_index, _wasCorrect)),
+                  padding: EdgeInsets.all(compact ? 8 : 16),
                   children: [
-                    ExcludeFocus(
-                      excluding: _wasCorrect != null,
-                      child: ExcludeSemantics(
-                        excluding: _wasCorrect != null,
-                        child: AbsorbPointer(
-                          absorbing: _wasCorrect != null,
-                          child: ListView(
-                            padding: EdgeInsets.all(compact ? 8 : 20),
-                            children: [
-                              Row(
-                                children: [
-                                  if (compact)
-                                    const Spacer()
-                                  else
-                                    Expanded(
-                                      child: Text(
-                                        AppLocalizations.of(context)!
-                                            .studyUnranked,
-                                        key: const Key('study-unranked-label'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium,
-                                      ),
-                                    ),
-                                  Text('${_index + 1} / ${_order.length}'),
-                                ],
-                              ),
-                              SizedBox(height: compact ? 4 : 12),
-                              LinearProgressIndicator(
-                                value: (_index + 1) / _order.length,
-                              ),
-                              SizedBox(height: compact ? 6 : 20),
-                              if (illustration != null && size.width >= 680)
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(flex: 2, child: illustration),
-                                    const SizedBox(width: 12),
-                                    Expanded(flex: 5, child: card),
-                                  ],
-                                )
-                              else ...[
-                                ?illustration,
-                                card,
-                              ],
-                            ],
+                    Row(
+                      children: [
+                        if (compact)
+                          const Spacer()
+                        else
+                          Expanded(
+                            child: Text(
+                              AppLocalizations.of(context)!.studyUnranked,
+                              key: const Key('study-unranked-label'),
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
                           ),
-                        ),
-                      ),
+                        Text('${_index + 1} / ${_order.length}'),
+                      ],
                     ),
+                    SizedBox(height: compact ? 4 : 12),
+                    LinearProgressIndicator(
+                      value: (_index + 1) / _order.length,
+                    ),
+                    SizedBox(height: compact ? 6 : 20),
                     if (_wasCorrect != null)
-                      Positioned.fill(
-                        child: Stack(
-                          children: [
-                            const Positioned.fill(
-                              child: ModalBarrier(
-                                key: Key('study-feedback-barrier'),
-                                dismissible: false,
-                                color: Color(0xaa1b100b),
-                              ),
-                            ),
-                            Center(
-                              child: SingleChildScrollView(
-                                padding: const EdgeInsets.all(20),
-                                child: FocusScope(
-                                  node: _feedbackScope,
-                                  autofocus: true,
-                                  child: BlockSemantics(
-                                    child: _StudyFeedbackDialog(
-                                      question: question,
-                                      module: module,
-                                      reveal: reveal,
-                                      correct: _wasCorrect!,
-                                      paused: _paused,
-                                      onPause: _pause,
-                                      onContinue: _advance,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                      FocusScope(
+                        node: _feedbackScope,
+                        autofocus: true,
+                        child: _StudyFeedbackPanel(
+                          question: question,
+                          module: module,
+                          reveal: reveal,
+                          correct: _wasCorrect!,
+                          paused: _paused,
+                          onPause: _pause,
+                          onContinue: _advance,
                         ),
                       ),
+                    if (illustration != null && size.width >= 680)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 2, child: illustration),
+                          const SizedBox(width: 12),
+                          Expanded(flex: 5, child: card),
+                        ],
+                      )
+                    else ...[
+                      ?illustration,
+                      card,
+                    ],
                   ],
                 ),
               ),
@@ -1678,8 +1653,8 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
   }
 }
 
-class _StudyFeedbackDialog extends StatelessWidget {
-  const _StudyFeedbackDialog({
+class _StudyFeedbackPanel extends StatelessWidget {
+  const _StudyFeedbackPanel({
     required this.question,
     required this.module,
     required this.reveal,
@@ -1704,7 +1679,7 @@ class _StudyFeedbackDialog extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
         child: Card(
-          key: const Key('study-feedback-overlay'),
+          key: const Key('study-feedback-inline'),
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -1713,7 +1688,7 @@ class _StudyFeedbackDialog extends StatelessWidget {
                 Icon(
                   correct ? Icons.check_circle : Icons.info_outline,
                   color: Theme.of(context).colorScheme.primary,
-                  size: 48,
+                  size: 28,
                 ),
                 Text(
                   correct

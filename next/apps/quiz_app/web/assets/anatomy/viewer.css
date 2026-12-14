@@ -208,3 +208,52 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   .tools button, .tools select { min-height: 32px; padding-block: 4px; }
   .camera button { width: 36px; height: 36px; }
 }
+
+/* The structure picker used to be a cramped item in the top strip. The same
+   choices now live in a persistent contents panel on wide screens. */
+.structure-select { display: none; }
+.contents-button { background: transparent; }
+.contents {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: clamp(218px, 24vw, 306px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 10px;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+  z-index: 2;
+}
+.contents-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.contents-heading strong { display: block; font-size: 16px; }
+.contents-heading small { display: block; margin-top: 2px; color: #bed1e9; line-height: 1.25; }
+.contents-close { display: none; min-width: 38px; padding-inline: 0; }
+.contents-list { display: grid; gap: 7px; min-height: 0; overflow: auto; padding-right: 2px; }
+.contents-group { color: #bed1e9; font-size: 12px; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; margin: 8px 4px 0; }
+.contents-item { width: 100%; min-height: 42px; border-radius: 13px; text-align: left; white-space: normal; line-height: 1.2; }
+.contents-item[aria-current="true"] { background: var(--accent); color: #062b49; border-color: var(--accent); }
+.atlas { grid-template-columns: minmax(0, 1fr) auto; }
+.stage, .tools { grid-column: 1; }
+.selection { max-width: min(calc(100% - 290px), 650px); }
+
+@media (max-width: 760px), (max-height: 460px) {
+  .atlas { grid-template-columns: minmax(0, 1fr); }
+  .contents {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    width: min(300px, calc(100% - 12px));
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 14px 34px #0411288c;
+    transform: translateX(calc(100% + 18px));
+    transition: transform .2s ease;
+  }
+  .contents[data-open="true"] { transform: translateX(0); }
+  .contents-close { display: block; }
+  .selection { max-width: calc(100% - 70px); }
+}
