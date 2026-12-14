@@ -15,6 +15,17 @@ class _Files extends CachingAssetBundle {
 }
 
 void main() {
+  test('short practice keeps every question once with no small tail', () {
+    for (var n = 40; n <= 300; n++) {
+      final all = List.generate(n, (i) => i);
+      final groups = shortQuizGroups(all);
+      expect(groups.expand((e) => e), orderedEquals(all));
+      expect(
+        groups.map((e) => e.length),
+        everyElement(inInclusiveRange(20, 30)),
+      );
+    }
+  });
   test('supplementary questions are distinct within a subject and have four usable choices', () {
     final data = jsonDecode(
       File('assets/quizipedia/topic_challenges.json').readAsStringSync(),
@@ -121,7 +132,11 @@ void main() {
         );
         expect(
           parts.map((p) => p.count),
-          everyElement(greaterThanOrEqualTo(50)),
+          everyElement(
+            id == 'actors' || id == 'films'
+                ? inInclusiveRange(20, 30)
+                : greaterThanOrEqualTo(50),
+          ),
           reason: id,
         );
         if (id == 'flags' || id == 'athletes') {

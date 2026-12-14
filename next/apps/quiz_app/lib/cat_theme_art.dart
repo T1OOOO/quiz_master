@@ -2,6 +2,7 @@
 ///
 /// These images are atmosphere only: they are never used as factual quiz media.
 const catThemeCovers = <String, String>{
+  'Миксы': 'assets/quizipedia/lesson-cat-globe.webp',
   'Гастрономия': 'assets/categories/cat-atlas/food.webp',
   'Кино': 'assets/categories/cat-atlas/cinema.webp',
   'Новый Год': 'assets/categories/cat-atlas/holiday.webp',

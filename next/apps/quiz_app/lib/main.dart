@@ -63,6 +63,7 @@ part 'journey.dart';
 part 'journey_pages.dart';
 part 'discovery.dart';
 part 'play_home.dart';
+part 'quiz_visits.dart';
 part 'topic_art.dart';
 part 'series_page.dart';
 part 'source_style.dart';
@@ -168,10 +169,13 @@ GoRouter createRouter({String initialLocation = '/'}) {
     initialLocation: initialLocation,
     routes: [
       ShellRoute(
-        builder: (context, state, child) => _MainNavigation(
-          path: state.uri.path,
-          resetPages: () {},
-          child: Theme(data: quizTheme(Brightness.dark), child: child),
+        builder: (context, state, child) => _TrackQuizVisit(
+          uri: state.uri,
+          child: _MainNavigation(
+            path: state.uri.path,
+            resetPages: () {},
+            child: Theme(data: quizTheme(Brightness.dark), child: child),
+          ),
         ),
         routes: [
           GoRoute(
@@ -513,15 +517,13 @@ class _MainNavigation extends StatelessWidget {
               : TextDirection.ltr,
           children: [
             Expanded(
-              child: map
-                  ? LayoutBuilder(
-                      builder: (context, constraints) => MediaQuery(
-                        data: MediaQuery.of(context)
-                            .copyWith(size: constraints.biggest),
-                        child: body,
-                      ),
-                    )
-                  : body,
+              child: LayoutBuilder(
+                builder: (context, constraints) => MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(size: constraints.biggest),
+                  child: body,
+                ),
+              ),
             ),
             SafeArea(
               right: false,
@@ -566,7 +568,9 @@ class _MainNavigation extends StatelessWidget {
                           ),
                         ])
                           TextButton(
-                            style: map && url == '/atlas/map-preview'
+                            style:
+                                path == url ||
+                                    (map && url == '/atlas/map-preview')
                                 ? TextButton.styleFrom(
                                     backgroundColor: Theme.of(context)
                                         .colorScheme
@@ -577,8 +581,14 @@ class _MainNavigation extends StatelessWidget {
                                   )
                                 : null,
                             onPressed: () {
-                              if (map && url == '/atlas/map-preview') {
-                                context.go(url);
+                              if (path == url) return;
+                              // Only one interactive scene should own the canvas or iframe.
+                              if (map || inAtlases) {
+                                if (context.canPop()) {
+                                  context.pushReplacement(url);
+                                } else {
+                                  context.go(url);
+                                }
                               } else {
                                 context.push(url);
                               }

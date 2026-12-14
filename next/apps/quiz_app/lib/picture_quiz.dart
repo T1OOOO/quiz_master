@@ -1970,11 +1970,9 @@ class _PictureRoundState extends State<_PictureRound> {
                 ? widget.group
                 : null,
             promptKeys: widget.promptKeys,
-            maxQuestions:
-                widget.promptKeys?.length ??
-                (widget.fullRound
-                    ? snapshot.data!.length
-                    : _roundQuestionLimit(widget.topic)),
+            maxQuestions: widget.promptKeys != null || widget.fullRound
+                ? min(25, widget.promptKeys?.length ?? snapshot.data!.length)
+                : _roundQuestionLimit(widget.topic),
           );
           if (round.isEmpty) {
             return Center(

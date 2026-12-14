@@ -357,10 +357,18 @@ class SourceFolderCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 child: Image.asset(
                   coverAsset ?? categoryCoverAsset(category),
-                  height: compact ? 44 : 58,
-                  width: compact ? 40 : 54,
+                  height: coverHeight >= 132
+                      ? 124
+                      : compact
+                      ? 44
+                      : 58,
+                  width: coverHeight >= 132
+                      ? 112
+                      : compact
+                      ? 40
+                      : 54,
                   fit: BoxFit.cover,
-                  cacheWidth: 176,
+                  cacheWidth: coverHeight >= 132 ? 384 : 176,
                   excludeFromSemantics: true,
                   errorBuilder: (_, _, _) =>
                       const Icon(Icons.auto_stories_outlined),

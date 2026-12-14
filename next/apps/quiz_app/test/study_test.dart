@@ -13,36 +13,37 @@ double _contrast(Color first, Color second) {
 }
 
 void main() {
-  testWidgets('a reference deep link opens all 50 questions from its topic', (
-    tester,
-  ) async {
-    StudyModule fixture(String id, {String? practiceId}) => StudyModule(
-      id: id,
-      title: id,
-      description: 'Details',
-      category: 'History',
-      readingMinutesEstimate: 1,
-      articleMarkdown: 'Context',
-      objectives: const [],
-      sourceQuizIds: const [],
-      sources: moduleFixture.sources,
-      practiceId: practiceId,
-      review: practiceId == null ? const [] : [moduleFixture.questions.first],
-      questions: practiceId == null
-          ? List.generate(50, (i) => moduleFixture.questions[i % 20])
-          : const [],
-    );
-    await _pump(
-      tester,
-      const StudyArticlePage(moduleId: 'entry', startInPractice: true),
-      modules: [
-        fixture('entry', practiceId: 'chapter'),
-        fixture('chapter'),
-      ],
-    );
-    expect(find.text('1 / 50'), findsOneWidget);
-    expect(find.byType(QuestionCard), findsOneWidget);
-  });
+  testWidgets(
+    'a reference starts with 25 questions drawn from its full topic',
+    (tester) async {
+      StudyModule fixture(String id, {String? practiceId}) => StudyModule(
+        id: id,
+        title: id,
+        description: 'Details',
+        category: 'History',
+        readingMinutesEstimate: 1,
+        articleMarkdown: 'Context',
+        objectives: const [],
+        sourceQuizIds: const [],
+        sources: moduleFixture.sources,
+        practiceId: practiceId,
+        review: practiceId == null ? const [] : [moduleFixture.questions.first],
+        questions: practiceId == null
+            ? List.generate(50, (i) => moduleFixture.questions[i % 20])
+            : const [],
+      );
+      await _pump(
+        tester,
+        const StudyArticlePage(moduleId: 'entry', startInPractice: true),
+        modules: [
+          fixture('entry', practiceId: 'chapter'),
+          fixture('chapter'),
+        ],
+      );
+      expect(find.text('1 / 25'), findsOneWidget);
+      expect(find.byType(QuestionCard), findsOneWidget);
+    },
+  );
   testWidgets('study card uses its own illustrated cover', (tester) async {
     await _pump(tester, const StudyLibraryPage());
     final image = tester.widget<Image>(find.byType(Image).last);
@@ -373,7 +374,7 @@ void main() {
     (tester) async {
       final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
       await _pumpStudyArticle(tester, module);
-      final guide = find.text('More answers (1)');
+      final guide = find.text('Review 2 answers');
       await tester.scrollUntilVisible(
         guide,
         110,

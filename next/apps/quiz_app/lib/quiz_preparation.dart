@@ -475,6 +475,10 @@ class QuizRoundMaterialsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final preparation = _quizPreparations[material.quizId];
+    final cover = _subjectPhotos[material.quizId];
+    final title = _roundHeadings[material.quizId]?.elementAtOrNull(
+      material.round,
+    );
     return SourceScaffold(
       backLocation:
           '/series/quiz/${Uri.encodeComponent(material.quizId)}?read=1',
@@ -492,12 +496,12 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                     children: [
                       Text(
                         ru
-                            ? 'Материалы к части ${material.round + 1}'
+                            ? title ?? material.title
                             : 'Study material for part ${material.round + 1}',
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       const SizedBox(height: 8),
-                      Text(material.title),
+                      if (title != null || !ru) Text(material.title),
                       if (material.description.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Text(material.description),
@@ -536,14 +540,19 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                   ),
                 ),
               ),
-              for (final (index, explanation) in material.explanations.indexed)
+              if (cover != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: _ReadingImage(path: 'assets/quizipedia/$cover'),
+                ),
+              for (var i = 0; i < material.explanations.length; i += 4)
                 _StudyArticleCard(
                   child: Padding(
                     padding: const EdgeInsets.all(18),
-                    child: Text(
-                      '${index + 1}. $explanation',
+                    child: SelectableText(
+                      material.explanations.skip(i).take(4).join('\n\n'),
                       style: Theme.of(context).textTheme.bodyLarge
-                          ?.copyWith(height: 1.45),
+                          ?.copyWith(height: 1.55),
                     ),
                   ),
                 ),

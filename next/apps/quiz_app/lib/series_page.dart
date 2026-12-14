@@ -31,7 +31,7 @@ String? _seriesLink(_GameLink game) {
           !{'bones', 'organs'}.contains(id) &&
           _validGameId(id) ||
       path.first == 'study' && path.last == 'practice' ||
-      path.first == 'quiz' && game.questionCount >= 100) {
+      path.first == 'quiz' && game.questionCount > 30) {
     return '/series/${path.first}/${Uri.encodeComponent(id)}';
   }
   return null;
@@ -149,10 +149,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
       final modules = await ref.read(studyModulesProvider.future);
       final m = modules.firstWhere((m) => m.id == id).practiceIn(modules);
       fullArticle = '/study/${Uri.encodeComponent(id)}';
-      final groups = chapterGroups(
-        m.questions,
-        (q) => q.sourceRefs.firstOrNull ?? '',
-      );
+      final groups = shortQuizGroups(m.questions);
       return (
         title: m.title,
         topic: _studyLibraryFolder(m.category).split('/').first,
@@ -162,9 +159,8 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
             QuizChapter(
               groups.length == 1
                   ? m.title
-                  : m.objectives.length == groups.length
-                  ? m.objectives[i]
-                  : _studyChapterName(m.id, i, ru),
+                  : m.chapterTitles.elementAtOrNull(i) ??
+                        _studyChapterName(m.id, i, ru),
               rows.length,
               rows.where((q) => q.options.length >= 5).length > rows.length ~/ 2
                   ? 3
@@ -206,9 +202,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         title: ru ? section.$1 : section.$2,
         topic: _factTopic(scope),
         parts: [
-          for (final (index, rows) in chapterGroups(questions, subject).indexed)
+          for (final rows in shortQuizGroups(questions))
             QuizChapter(
-              '${rows.map(subject).where((s) => s.isNotEmpty).toSet().take(2).join(ru ? ' и ' : ' and ')} · ${ru ? 'раунд' : 'round'} ${index + 1}',
+              '${rows.map(subject).where((s) => s.isNotEmpty).toSet().take(2).join(ru ? ' и ' : ' and ')} · ${chapterRange(name(rows.first), name(rows.last))}',
               rows.length,
               const {
                     'capital',
@@ -233,10 +229,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         'actors' || 'films' => await screenChapters(bundle, id == 'actors', ru),
         'hits' => await _musicChapters(ru, title),
         'elements' || 'name-element' => [
-          for (final rows in chapterGroups(
-            periodicElements,
-            (e) => '${e.period}',
-          ))
+          for (final rows in shortQuizGroups(periodicElements))
             QuizChapter(
               '${ru ? "Элементы" : "Elements"} ${rows.first.number}–${rows.last.number} · ${rows.first.symbol}–${rows.last.symbol}',
               rows.length,
@@ -287,7 +280,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                     icon: const Icon(Icons.refresh),
                     label: Text(strings.retry),
                   )
-                : const CircularProgressIndicator(),
+                : const _QuizLoading(),
           ),
         );
       final part = widget.part;
@@ -368,6 +361,13 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
       final levels = plan.parts.map((e) => e.level).toSet().toList()..sort();
       return Scaffold(
         appBar: AppBar(title: Text(plan.title)),
+        floatingActionButton: FloatingActionButton.small(
+          heroTag: null,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/quizipedia'),
+          child: const Icon(Icons.arrow_back_rounded),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -463,6 +463,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                         itemBuilder: (context, index) {
                           final (i, chapter) = matches[index];
                           return _TopicTile(
+                            visitKey: '/${widget.kind}/${widget.id}/$i',
                             art: _ChapterArt(
                               topic: plan.topic,
                               number: i + 1,
@@ -470,7 +471,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                             ),
                             title: chapter.name,
                             details: _QuizMeta(
-                              count: chapter.count,
+                              count: widget.kind == 'play' && chapter.count > 30
+                                  ? 25
+                                  : chapter.count,
                               level: chapter.level,
                               ru: ru,
                             ),
@@ -667,7 +670,7 @@ class _QuizMeta extends StatelessWidget {
 Future<List<QuizChapter>> _musicChapters(bool ru, String title) async {
   final songs = await _loadPopularSongs();
   return [
-    for (final rows in chapterGroups(songs, (e) => '${e.year ~/ 10}'))
+    for (final rows in shortQuizGroups(songs))
       QuizChapter(
         '${ru ? "Хиты" : "Hits"} · ${chapterRange('${rows.first.year}', '${rows.last.year}')}',
         rows.length,
@@ -704,6 +707,9 @@ Future<List<QuizChapter>> _musicChapters(bool ru, String title) async {
 
 String _studyChapterName(String id, int i, bool ru) {
   const titles = {
+    'guinea-pigs': ['Шерсть, хохолки и розетки', 'Окрасы и отметины'],
+    'chess-practice': ['Фигуры и правила игры', 'Позиции и тактика'],
+    'logic-practice': ['Условия и выводы', 'Логические задачи'],
     'geography-countries': ['Широта и долгота', 'Города по координатам'],
     'geography-maps': ['Рельеф и условные знаки', 'Масштаб и расстояния'],
     'greek-mythology': ['Боги и герои', 'Сотворение мира и родословные'],
@@ -916,6 +922,10 @@ String _packChapterName(String id, int i, bool ru, int start) {
   if (example != null) return ru ? example.$1 : example.$2;
   final values = names[id];
   if (ru && values != null && i < values.length) return values[i];
+  if (ru) {
+    final name = _roundHeadings[id]?.elementAtOrNull(i);
+    if (name != null) return name;
+  }
   return '${ru ? "Вопросы с №" : "Questions from #"}$start';
 }
 
@@ -925,4 +935,442 @@ String _levelLabel(AppLocalizations strings, int level) => switch (level) {
   3 => strings.difficultyHard,
   4 => strings.uiExpert,
   _ => strings.uiUnrated,
+};
+
+const _roundHeadings = <String, List<String>>{
+  "home-alone-1-part-1": ["Семья перед вылетом", "Рейс и подвальные ловушки"],
+  "home-alone-1-part-2": ["Вещи в доме Маккалистеров", "Кухня и семейный ужин"],
+  "home-alone-1-part-3": ["Покупки и мелкие детали", "Создатели и съёмки"],
+  "home-alone-1-part-4": ["Марли и дом в пригороде", "Фуллер, ужин и бандиты"],
+  "home-alone-1-part-5": ["Кевин без родителей", "Большая семья и сборы"],
+  "cinema-people-20261011": ["Оскары и голоса", "Лица классического экрана"],
+  "theme-game-worlds": [
+    "Герои Nintendo и их приёмы",
+    "Марио, Zelda и создатели",
+  ],
+  "theme-harry-potter": [
+    "Карта, тайники и Хогвартс",
+    "Совы, проходы и школьные тайны",
+  ],
+  "theme-tv-series": ["Хокинс и Изнанка", "Напарники и расследования"],
+  "tf-animation-series": ["Зверороботы и Прайм", "Армада и кибертронские мифы"],
+  "tf-animation-unicron-tech": [
+    "Мини-коны и Юникрон",
+    "Искра, технологии и героини",
+  ],
+  "tf-general": ["Легенды экрана и Кибертрон", "Гештальты и земные следы"],
+  "tf-hardcore": [
+    "Редкие облики и ошибки анимации",
+    "Старейшины и необычные сериалы",
+  ],
+  "tf-lore": ["IDW: перемены и трибуналы", "Хедмастеры и оружие героев"],
+  "tf-movies-bayverse": [
+    "Машины, наставники и древние войны",
+    "Голоса и воздушные десептиконы",
+  ],
+  "tf-movies-modern": ["Новые люди и автоботы", "Дрифт, акценты и легенды"],
+  "tf-toys": ["Японское продолжение G1", "Звери, Праймы и артефакты"],
+  "animation-studios-pixar-dreamworks": [
+    "Игрушки, Базз и Вуди",
+    "Коллекционеры и большая сцена",
+  ],
+  "cats-biology-anatomy": [
+    "Хвосты, кости и гибкость",
+    "Уши, слух и равновесие",
+  ],
+  "cats-breeds": [
+    "Короткие лапы и редкие гены",
+    "Рекорды и необычная внешность",
+  ],
+  "cats-history-culture": [
+    "Египетские боги и траур",
+    "Коты на экране и в Белом доме",
+    "Фрейя и северные легенды",
+  ],
+  "cats-trivia-records": [
+    "Общение и взросление",
+    "Позвоночник, кожа и органы",
+    "Эрмитажные коты",
+    "Награды и знаменитые хвосты",
+  ],
+  "cinema-science-fiction-worlds": [
+    "Люк, Татуин и начало пути",
+    "Лея, «Сокол» и семейные тайны",
+  ],
+  "dogs-biology-anatomy": [
+    "Необычные лапы и собачьи феномены",
+    "Эмоции, запахи и здоровье",
+  ],
+  "dogs-breeds": [
+    "Породы, вдохновившие изобретения",
+    "Собаки-няньки и работа в воде",
+    "Имена пород и маленькие рекордсмены",
+  ],
+  "dogs-history-culture": [
+    "Гончие богов и призраков",
+    "Собаки древних городов",
+    "Британские легенды и служба",
+  ],
+  "gastronomy-animal-products": [
+    "Сыры, молоко и деликатесы",
+    "Рыба, суеверия и безопасность",
+  ],
+  "home-alone-2": [
+    "Плаза, песни и потерянный Кевин",
+    "Подарки мистера Дункана и кирпичи",
+    "Актёры, роли и Нью-Йорк",
+  ],
+  "lotr-trilogy": [
+    "Братство и Шир",
+    "Лориэн, дары и эльфы",
+    "Языки и народы Средиземья",
+    "Гондор, Рохан и герои войны",
+    "Берен, Лютиэн и истории любви",
+    "Клинки, кольчуги и реликвии",
+    "Валары и музыка мироздания",
+    "Первая эпоха и древние дома",
+    "Дорога Фродо к Ородруину",
+    "Арагорн, следопыты и наследие",
+    "Песни, актёры и экранизации",
+    "Короны, битвы и возвращение короля",
+  ],
+  "philias-abstract-other": [
+    "Любовь к идеям и искусству",
+    "Корни необычных понятий",
+  ],
+  "philias-animals": [
+    "Животные в греческих корнях",
+    "От насекомых до крупных зверей",
+  ],
+  "philias-people": [
+    "Слова о людях и заботе",
+    "Руки, лица и человеческие связи",
+  ],
+  "vocabulary-art-intellectual": [
+    "Сцена, музей и книжные знаки",
+    "Точные слова для мысли и спора",
+  ],
+  "vocabulary-historical": [
+    "Быт, одежда и старые ремёсла",
+    "Летопись, тело и забытая речь",
+  ],
+  "gastronomy-cooking-techniques": [
+    "Тепло, текстура и вкус",
+    "Инструменты уверенного повара",
+  ],
+  "gastronomy-drinks-and-alcohol": [
+    "Кофе, чай и барная карта",
+    "Терруар, брожение и названия",
+  ],
+  "gastronomy-fruits-and-vegetables": [
+    "Съедобные части растений",
+    "Огородные истории и блюда",
+  ],
+  "gastronomy-1": [
+    "Блюда, продукты и неожиданные факты",
+    "Кухни мира и привычки за столом",
+    "Истории вкуса и пищевые открытия",
+  ],
+  "gastronomy-spices-and-ingredients": [
+    "Кора, семена и ароматные корни",
+    "Соусы, смеси и кухонная география",
+  ],
+  "gastronomy-sweets-and-desserts": [
+    "Карамель, тесто и хруст",
+    "Десерты с биографией",
+  ],
+  "gastronomy-traditions-and-etiquette": [
+    "Ритуалы кофе и общего стола",
+    "Поэзия, поезд и национальные ужины",
+  ],
+  "music-people-20261011": [
+    "Голоса, премии и сцена",
+    "Студии, записи и альбомы",
+  ],
+  "cats-behavior-and-psychology": [
+    "Сигналы, привычки и выбор",
+    "Кошка в лаборатории",
+  ],
+  "cats-biology-senses-part-1": [
+    "Зрение и ночная охота",
+    "Слух, усы и ориентиры",
+  ],
+  "cats-biology-senses-part-2": [
+    "Нос, вкус и кошачьи сигналы",
+    "Равновесие и реакция на мир",
+  ],
+  "cats-biology-senses-part-3": [
+    "Тихие звуки и точный прыжок",
+    "Ощущения в движении",
+  ],
+  "cats-biology-senses-part-4": [
+    "Чувства большой кошки",
+    "Наблюдательность и адаптация",
+  ],
+  "dogs-biology-senses-part-1": [
+    "Нос, слух и цветовой мир",
+    "Собачье зрение и язык тела",
+  ],
+  "dogs-biology-senses-part-2": [
+    "Запахи как карта",
+    "Сигналы, память и внимание",
+  ],
+  "dogs-biology-senses-part-3": [
+    "Как собака читает ситуацию",
+    "Осторожность в интерпретации",
+  ],
+  "dogs-science-and-experiments": [
+    "Собаки как участники исследований",
+    "Как измерять выбор и обучение",
+  ],
+  "dogs-trivia-records-and-sports-part-1": [
+    "Барьер, слалом и команда",
+    "Рекорды на четырёх лапах",
+  ],
+  "dogs-trivia-records-and-sports-part-2": [
+    "Поиск запахов и эстафеты",
+    "Спорт, проводник и доверие",
+  ],
+  "dogs-trivia-records-and-sports-part-3": [
+    "Упряжки, каюры и Аляска",
+    "Знаменитые собаки и финиш",
+  ],
+  "nature-raccoons-anatomy": [
+    "Лапы, зубы и ловкие пальцы",
+    "Ночное зрение и чувства",
+  ],
+  "nature-raccoons-behavior": [
+    "Городские привычки енота",
+    "Лазание, вода и поиск еды",
+  ],
+  "nature-raccoons-culture": [
+    "Еноты в мультфильмах и играх",
+    "Поверья, маски и символы",
+  ],
+  "nature-raccoons-habitat": [
+    "Леса, берега и городской двор",
+    "Соседи, убежища и границы ареала",
+  ],
+  "nature-raccoons-science": [
+    "Родственники и научные имена",
+    "Строение и эволюционные подсказки",
+  ],
+  "nature-raccoons-trivia": [
+    "Задачи на сообразительность",
+    "Выживание и неожиданные умения",
+  ],
+  "new-year-arts-literature": [
+    "Зимняя музыка и балет",
+    "Книги, стихи и праздничные сюжеты",
+  ],
+  "new-year-cinema-intl": [
+    "Города и дома в праздничном кадре",
+    "Герои, актёры и экранные традиции",
+  ],
+  "new-year-cinema-ru": [
+    "Семьи, встречи и январские чудеса",
+    "Любимые герои советского экрана",
+    "Комедии, магия и профессии",
+    "Подарки, письма и желания",
+    "Снег, мультфильмы и сказки",
+  ],
+  "new-year-food-drinks": [
+    "Сладости, специи и зимние напитки",
+    "Рождественский стол разных стран",
+  ],
+  "new-year-history-science-1": [
+    "Ёлка, часы и праздничные символы",
+    "Как страны встречают новый год",
+    "Ночь, календарь и старые обычаи",
+    "Зима на большом экране",
+    "Лёд, снег и сезонный спорт",
+  ],
+  "new-year-history-science-2": [
+    "Даты, ритуалы и зимние торжества",
+    "Научные истории праздника",
+    "Фильмы, песни и телевизионный вечер",
+    "Мороз, свет и физика зимы",
+    "Животные, растения и обряды",
+  ],
+  "new-year-mythology": [
+    "Европейские зимние персонажи",
+    "Духи холода и ночные гости",
+    "Северные легенды и старые обряды",
+    "Санта-Клаус в кино",
+    "Рождественские образы и символы",
+  ],
+  "new-year-traditions-1": [
+    "Европейский праздничный маршрут",
+    "Зима в кино и на экране",
+    "Лыжи, коньки и зимние вещи",
+    "Игры, старты и снежные рекорды",
+  ],
+  "new-year-traditions-2": [
+    "Праздник на карте мира",
+    "Города, отели и киноистории",
+    "Сказки, мультфильмы и зимний свет",
+  ],
+  "philias-lifestyle-part-1": [
+    "Коллекции, мастерские и хобби",
+    "Звук, огонь и увлечённый взгляд",
+  ],
+  "philias-lifestyle-part-2": [
+    "Путешествия, тайники и дороги",
+    "Культурные симпатии и привычки",
+  ],
+  "philias-nature": [
+    "Вода, камень, ветер и огонь",
+    "Растения, снег и природные корни",
+  ],
+  "vocabulary-foreign": [
+    "Театр, редакция и заимствованные слова",
+    "Точные термины для современной речи",
+  ],
+  "vocabulary-society": [
+    "Собрания, голоса и решения",
+    "Переговоры, этикет и публичная речь",
+  ],
+  "prep-capitals-africa": [
+    "Север и запад Африки",
+    "Восток, центр и юг континента",
+  ],
+  "prep-capitals-americas": [
+    "Север, Карибы и Центральная Америка",
+    "Анды, Амазония и южные столицы",
+  ],
+  "prep-capitals-asia-oceania": [
+    "Западная и Южная Азия",
+    "Восточная Азия и островные страны",
+    "Океания, Малайский мир и Тихий океан",
+  ],
+  "prep-capitals-europe": [
+    "Альпы, Балканы и Средиземноморье",
+    "Север, запад и восток Европы",
+  ],
+  "prep-flags-africa": [
+    "Панафриканские цвета и гербы",
+    "Полосы, звёзды и знаки Африки",
+  ],
+  "prep-flags-americas": [
+    "Карибские звёзды и треугольники",
+    "Континентальные цвета и щиты",
+  ],
+  "prep-flags-asia-oceania": [
+    "Драконы, солнца и полумесяцы",
+    "Островные знаки Тихого океана",
+    "Азия: поля, символы и орнаменты",
+  ],
+  "prep-flags-europe": [
+    "Кресты, триколоры и короны",
+    "Гербы, звёзды и северные мотивы",
+  ],
+  "prep-ballet": [
+    "Партитуры великих балетов",
+    "Герои сцены и театральные премьеры",
+  ],
+  "preparation-books-classic": [
+    "Романы, герои и авторские голоса",
+    "Классика от Тома Сойера до Карениной",
+  ],
+  "preparation-books-modern": [
+    "Антиутопии и книги XX века",
+    "Современные романы и их авторы",
+  ],
+  "prep-capitals-1": [
+    "Знакомые города, неожиданные столицы",
+    "Столичные пары со всего света",
+  ],
+  "prep-capitals-world": [
+    "Города от Андорры до Брунея",
+    "Столицы Южной Америки и Азии",
+    "Островные страны и Средиземноморье",
+    "Карибский маршрут и Европа",
+    "Ближний Восток и северные города",
+    "Южная Азия и Африка",
+    "Тихоокеанские и восточноафриканские столицы",
+    "Европа, Палестина и сложные статусы",
+    "Западная Африка и страны Рога",
+  ],
+  "prep-compositions": [
+    "Концерты, циклы и музыкальные сезоны",
+    "Вариации, симфонии и авторский почерк",
+  ],
+  "prep-film-actors-1": [
+    "Звёзды мирового классического кино",
+    "Роли, песни и частные детективы",
+  ],
+  "prep-film-actors-2": [
+    "Дороти, Рик и герои золотой эпохи",
+    "Триллеры, нуар и знаменитые лица",
+  ],
+  "prep-film-directors-1": [
+    "Режиссёры советской и авторской классики",
+    "Голливудские мастера и большие саги",
+  ],
+  "prep-flags-world": [
+    "Флаги Европы и Ближнего Востока",
+    "Цвета Африки и Азии",
+    "Америка: звёзды, полосы и гербы",
+    "Океания и островные символы",
+    "Скандинавские кресты и европейские поля",
+    "Южная Азия и тихоокеанские знаки",
+    "Карибы, Анды и Центральная Америка",
+    "Африка: орнаменты и независимость",
+    "Смешанная мировая галерея",
+  ],
+  "prep-folklore": [
+    "Кощей, Баба-яга и трудные поручения",
+    "Василиса, волшебные помощники и свет",
+  ],
+  "prep-greek-mythology": [
+    "Олимпийцы, молнии и море",
+    "Тесей, лабиринт и нить возвращения",
+  ],
+  "prep-history-events": [
+    "Декларации, уставы и поворотные даты",
+    "Города, перенесённые столицы и память мест",
+  ],
+  "prep-musicals": [
+    "Бродвейские хиты и их авторы",
+    "Роджерс, Хаммерстайн и сцена",
+  ],
+  "prep-norse-mythology": [
+    "Один, Тор и вестники неба",
+    "Локи, Свадильфари и рождение Слейпнира",
+  ],
+  "prep-opera": [
+    "Кармен, Отелло и большая драма",
+    "Верди, Бойто и роковой сюжет",
+  ],
+  "prep-wave20-paintings": [
+    "Портреты, зеркала и музейные загадки",
+    "Философы, интерьеры и детали полотна",
+  ],
+  "pub-connections-20261014": [
+    "Логические мостики между искусствами",
+    "Книги, музыка и общая нить",
+  ],
+  "phobias-animals": [
+    "Пауки, змеи и страх животных",
+    "Внешность, болезни и высота",
+    "Порядок, пространство и телесные реакции",
+    "Цвета, предметы и необычные названия",
+  ],
+  "phobias-celebrities": [
+    "Сцена, тревога и биографии актёров",
+    "Страхи персонажей на экране",
+  ],
+  "phobias-general": [
+    "Повседневные страхи и их имена",
+    "Радость, темнота и тревожные образы",
+    "Зеркала, духи и оттенки страха",
+  ],
+  "phobias-medical": [
+    "Иглы, глаза и врачебная тревога",
+    "Смерть, родственники и сложные термины",
+  ],
+  "planet-paradoxes-20261010": [
+    "Венера, Меркурий и странные сутки",
+    "Орбиты, облака и соседние миры",
+  ],
 };

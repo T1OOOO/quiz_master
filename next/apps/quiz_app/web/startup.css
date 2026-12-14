@@ -56,28 +56,19 @@ html, body { margin: 0; background: #102038; }
   font-size: 14px;
 }
 
+.startup-meter { display: flex; align-items: center; gap: 14px; }
+#startup-count { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; color: #a2d6ff; }
 .startup-progress {
-  height: 3px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #b7dfff37;
+  display: block; appearance: none; border: none; width: 100%; min-width: 0;
+  height: 8px; border-radius: 12px; overflow: hidden; background: #344a63;
 }
-
-.startup-progress::before {
-  display: block;
-  content: '';
-  width: 34%;
-  height: 100%;
-  border-radius: inherit;
-  background: #87caff;
-  animation: startup-progress 1.6s ease-in-out infinite;
+.startup-progress::-webkit-progress-bar { background: #344a63; }
+.startup-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #72baff, #8be3d6);
+  border-radius: 12px; transition: width .25s ease-out;
 }
-
-@keyframes startup-progress {
-  from { transform: translateX(-105%); }
-  to { transform: translateX(300%); }
-}
-
+.startup-progress::-moz-progress-bar { background: #8be3d6; border-radius: 12px; }
+.atlas-start-status .startup-progress { width: 155px; }
 #startup-home-atlas:not([hidden]) {
   display: inline-flex;
   align-items: center;
@@ -116,7 +107,7 @@ html, body { margin: 0; background: #102038; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .startup-progress::before { animation: none; }
+  .startup-progress::-webkit-progress-value { transition: none; }
 }
 
 

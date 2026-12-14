@@ -45,7 +45,7 @@
           <h1>Квизипедия</h1>
         </div>
         <p id="startup-message">Загружаем квизы и учебные материалы…</p>
-        <div class="startup-progress" aria-hidden="true"></div>
+        <div class="startup-meter"><progress class="startup-progress" max="4" value="0" aria-label="Этапы загрузки"></progress><span id="startup-count">0 / 4</span></div>
         <a id="startup-home-atlas" href="#/atlas/map-preview" hidden>Открыть атлас мира <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -58,7 +58,7 @@
       <div>
         <strong>Квизипедия</strong>
         <span>Загружаем карту…</span>
-        <div class="startup-progress"></div>
+        <progress class="startup-progress" max="5" value="0" aria-label="Этапы загрузки карты"></progress>
       </div>
     </div>
   </template>

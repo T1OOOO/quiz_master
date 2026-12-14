@@ -92,6 +92,18 @@ class _HumanAtlasPageState extends State<HumanAtlasPage> {
                   if (level != _AtlasLevel.model || supportsAnatomy3D)
                     ChoiceChip(
                       key: Key('human-atlas-${level.name}'),
+                      shape: const StadiumBorder(),
+                      side: BorderSide.none,
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainer,
+                      selectedColor: Theme.of(context).colorScheme.primary,
+                      labelStyle: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: _level == level
+                            ? Theme.of(context).colorScheme.onPrimary
+                            : Theme.of(context).colorScheme.onSurface,
+                      ),
                       showCheckmark: false,
                       label: Text(_label(level)),
                       selected: _level == level,

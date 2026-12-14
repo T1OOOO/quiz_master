@@ -78,6 +78,10 @@ void main() {
           .first,
     );
     expect(heading, findsOneWidget);
+    final guide = find.byKey(const Key('study-answer-guide'));
+    await tester.ensureVisible(guide);
+    await tester.tap(guide);
+    await tester.pumpAndSettle();
     expect(find.widgetWithText(TextButton, 'Источник 0'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));
     await tester.tap(find.byKey(const Key('study-topic-practice')));

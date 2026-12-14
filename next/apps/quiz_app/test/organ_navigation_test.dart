@@ -18,6 +18,7 @@ void main() {
             for (final key in [
               'assets/quizipedia/catalog.json',
               'assets/quizipedia/organ_atlas.json',
+              'assets/quizipedia/vascular_atlas.json',
             ])
               key: await rootBundle.loadString(key),
           });
@@ -40,10 +41,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(hub);
         await tester.pumpAndSettle();
-        final entry = find.text('Human organs and glands');
-        await tester.ensureVisible(entry);
-        await tester.tap(entry);
-        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('human-atlas-structures')), findsOneWidget);
         expect(find.text('Retry'), findsNothing);
         if (training) {
           expect(find.text('Check'), findsOneWidget);
@@ -57,8 +55,16 @@ void main() {
   }
   testWidgets('Quizipedia exposes a unified organ atlas', (tester) async {
     await tester.runAsync(() async {
+      final bundle = _Bundle({
+        for (final key in [
+          'assets/quizipedia/catalog.json',
+          'assets/quizipedia/organ_atlas.json',
+          'assets/quizipedia/vascular_atlas.json',
+        ])
+          key: await rootBundle.loadString(key),
+      });
       await tester.pumpWidget(
-        const MaterialApp(home: QuizipediaPage(simpleHome: true)),
+        MaterialApp(home: QuizipediaPage(bundle: bundle, simpleHome: true)),
       );
       await tester.pump();
       expect(find.byType(FutureBuilder<QuizipediaCatalog>), findsNothing);
@@ -68,7 +74,7 @@ void main() {
     await tester.ensureVisible(hub);
     await tester.tap(hub);
     await tester.pumpAndSettle();
-    expect(find.text('Human organs and glands'), findsOneWidget);
+    expect(find.byKey(const Key('human-atlas-structures')), findsOneWidget);
     expect(find.text('Endocrine system'), findsNothing);
     expect(tester.takeException(), isNull);
   });

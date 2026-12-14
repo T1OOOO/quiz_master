@@ -233,10 +233,10 @@ class _StudyImageFallback extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              loading ? Icons.image_outlined : Icons.broken_image_outlined,
-              color: colors.onSurfaceVariant,
-            ),
+            if (loading)
+              const Icon(Icons.image_outlined)
+            else
+              Icon(Icons.broken_image_outlined, color: colors.onSurfaceVariant),
             const SizedBox(height: 8),
             Text(
               visibleLabel,
@@ -287,9 +287,11 @@ class StudyModule {
     required this.sourceQuizIds,
     required this.sources,
     required this.questions,
+    this.chapterTitles = const [],
     this.practiceId,
     this.review = const [],
   });
+  final List<String> chapterTitles;
   final String? practiceId;
   final List<StudyQuestion> review;
 
@@ -323,6 +325,9 @@ class StudyModule {
         )
         .toList(growable: false),
     questions: _questions(json['questions'] as List),
+    chapterTitles: List<String>.from(
+      json['chapter_titles'] as List? ?? const [],
+    ),
     practiceId: json['practice_id'] as String?,
     review: _questions(json['review_questions'] as List? ?? const []),
   );
@@ -481,7 +486,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
       body: ref
           .watch(studyModulesProvider)
           .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const _QuizLoading(),
             error: (_, _) => _StudyMessage(
               text: l10n.studyLoadError,
               action: FilledButton(
@@ -596,9 +601,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                           sliver: SliverGrid.builder(
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: box.maxWidth >= 760
+                                  crossAxisCount: box.maxWidth >= 960
                                       ? 3
-                                      : box.maxWidth >= 530
+                                      : box.maxWidth >= 650
                                       ? 2
                                       : 1,
                                   crossAxisSpacing: 12,
@@ -608,7 +613,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   // larger text scale must not change the grid
                                   // geometry from one card to the next.
                                   mainAxisExtent:
-                                      24 +
+                                      54 +
                                       88 *
                                           (MediaQuery.textScalerOf(context)
                                                       .scale(16) /
@@ -734,7 +739,7 @@ class StudyArticlePage extends ConsumerWidget {
     body: ref
         .watch(studyModulesProvider)
         .when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const _QuizLoading(),
           error: (_, _) => _StudyMessage(
             text: AppLocalizations.of(context)!.studyLoadError,
             action: FilledButton(
@@ -755,13 +760,13 @@ class StudyArticlePage extends ConsumerWidget {
                 chapterQuestions ?? (linked ? module.review : module.questions);
             final practice = chapterQuestions ?? bank.questions;
             final fullRound = practice.length >= _studyPracticeRoundLimit;
-            final wholeSet = linked || practice.length >= 50;
+            final wholeSet = chapterQuestions != null || practice.length <= 30;
             final l10n = AppLocalizations.of(context)!;
             final count = l10n.questionsCount(
               wholeSet
                   ? practice.length
                   : fullRound
-                  ? 20
+                  ? _studyPracticeRoundLimit
                   : practice.length,
             );
             final neighbors = _studyNeighbors(modules, module);
@@ -852,38 +857,23 @@ class StudyArticlePage extends ConsumerWidget {
                                   key: const Key('study-answer-heading'),
                                   style: Theme.of(context).textTheme.titleLarge,
                                 ),
-                                if (chapterQuestions == null)
-                                  _StudyAnswer(
-                                    question: questions.first,
-                                    module: module,
-                                  ),
-                                if (chapterQuestions != null ||
-                                    questions.length > 1)
-                                  ExpansionTile(
-                                    key: const Key('study-answer-guide'),
-                                    title: Text(
-                                      chapterQuestions != null
-                                          ? _atlasQuizLabel(
-                                              context,
-                                              'Review ${questions.length} answers',
-                                              'Разобрать ответы · ${questions.length}',
-                                            )
-                                          : _atlasQuizLabel(
-                                              context,
-                                              'More answers (${questions.length - 1})',
-                                              'Ещё ответы (${questions.length - 1})',
-                                            ),
+                                ExpansionTile(
+                                  key: const Key('study-answer-guide'),
+                                  title: Text(
+                                    _atlasQuizLabel(
+                                      context,
+                                      'Review ${questions.length} answers',
+                                      'Разобрать ответы · ${questions.length}',
                                     ),
-                                    children: [
-                                      for (final question
-                                          in chapterQuestions ??
-                                              questions.skip(1))
-                                        _StudyAnswer(
-                                          question: question,
-                                          module: module,
-                                        ),
-                                    ],
                                   ),
+                                  children: [
+                                    for (final question in questions)
+                                      _StudyAnswer(
+                                        question: question,
+                                        module: module,
+                                      ),
+                                  ],
+                                ),
                               ],
                             ),
                           ),
@@ -1198,31 +1188,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
         uri.scheme == 'resource' &&
             (uri.path.startsWith('assets/study/') ||
                 uri.path.startsWith('assets/quizipedia/'))
-        ? Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: (MediaQuery.sizeOf(context).height * .5).clamp(
-                  240.0,
-                  420.0,
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  uri.path,
-                  cacheWidth: _studyImageCacheWidth(context),
-                  semanticLabel: alt?.isEmpty ?? true ? null : alt,
-                  excludeFromSemantics: alt?.isEmpty ?? true,
-                  fit: BoxFit.contain,
-                  frameBuilder: (_, child, frame, wasSynchronouslyLoaded) =>
-                      wasSynchronouslyLoaded || frame != null
-                      ? child
-                      : _StudyImageFallback(label: alt, loading: true),
-                  errorBuilder: (_, _, _) => _StudyImageFallback(label: alt),
-                ),
-              ),
-            ),
-          )
+        ? _ReadingImage(path: uri.path, caption: alt)
         : const SizedBox.shrink(),
   );
 
@@ -1350,7 +1316,7 @@ class _StudyQuizLink extends ConsumerWidget {
   }
 }
 
-const _studyPracticeRoundLimit = 20;
+const _studyPracticeRoundLimit = 25;
 
 class StudyPracticePage extends ConsumerStatefulWidget {
   const StudyPracticePage({
@@ -1481,7 +1447,7 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
     }
     final content =
         (local == null ? ref.watch(studyModulesProvider) : AsyncData([local])).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const _QuizLoading(),
           error: (_, _) => _StudyMessage(
             text: AppLocalizations.of(context)!.studyLoadError,
             action: FilledButton(
@@ -1589,9 +1555,26 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                             padding: const EdgeInsets.all(3),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(
-                                path,
+                              child: Image(
+                                image: AssetImage(path),
                                 height: compact ? 108 : 154,
+                                loadingBuilder: (context, child, event) =>
+                                    event == null
+                                    ? child
+                                    : SizedBox(
+                                        height: compact ? 108 : 154,
+                                        child: Center(
+                                          child: LinearProgressIndicator(
+                                            value:
+                                                (event.expectedTotalBytes ??
+                                                        0) >
+                                                    0
+                                                ? event.cumulativeBytesLoaded /
+                                                      event.expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        ),
+                                      ),
                                 fit: BoxFit.contain,
                               ),
                             ),
@@ -1855,5 +1838,119 @@ Future<void> _openStudyUrl(String? value) async {
   final uri = value == null ? null : Uri.tryParse(value);
   if (uri != null && uri.scheme == 'https' && uri.host.isNotEmpty) {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+}
+
+class _ReadingImage extends StatelessWidget {
+  const _ReadingImage({required this.path, this.caption});
+  final String path;
+  final String? caption;
+
+  @override
+  Widget build(BuildContext context) {
+    final alt = caption?.trim();
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            button: true,
+            label: ru ? 'Увеличить изображение' : 'Enlarge image',
+            child: GestureDetector(
+              onTap: () => showDialog<void>(
+                context: context,
+                useSafeArea: false,
+                builder: (ctx) => Dialog.fullscreen(
+                  backgroundColor: const Color(0xff081425),
+                  child: SafeArea(
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        InteractiveViewer(
+                          maxScale: 6,
+                          child: Image.asset(
+                            path,
+                            fit: BoxFit.contain,
+                            semanticLabel: alt,
+                            errorBuilder: (_, _, _) =>
+                                _StudyImageFallback(label: alt),
+                          ),
+                        ),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: IconButton.filledTonal(
+                            tooltip: MaterialLocalizations.of(ctx)
+                                .closeButtonTooltip,
+                            icon: const Icon(Icons.close),
+                            onPressed: () => Navigator.pop(ctx),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: (MediaQuery.sizeOf(context).height * .52).clamp(
+                    210.0,
+                    460.0,
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      Image.asset(
+                        path,
+                        cacheWidth: _studyImageCacheWidth(context),
+                        semanticLabel: alt,
+                        excludeFromSemantics: alt == null || alt.isEmpty,
+                        fit: BoxFit.contain,
+                        frameBuilder: (_, child, frame, sync) =>
+                            sync || frame != null
+                            ? child
+                            : const _StudyImageFallback(
+                                label: null,
+                                loading: true,
+                              ),
+                        errorBuilder: (_, _, _) =>
+                            const _StudyImageFallback(label: null),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.all(8),
+                        child: CircleAvatar(
+                          backgroundColor: Color(0xc4102038),
+                          radius: 15,
+                          child: Icon(
+                            Icons.zoom_in_rounded,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (alt != null && alt.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
+              child: Text(
+                alt,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }

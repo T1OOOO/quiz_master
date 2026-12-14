@@ -367,6 +367,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final categories = {...groups.keys, ...readOnly.keys}.toList()
       ..sort((a, b) {
         const order = [
+          'Миксы',
           'География',
           'Природа',
           'Кино',
@@ -743,6 +744,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             t('Мир вокруг нас', 'Our world'),
             Icons.public_rounded,
             const [
+              'Миксы',
               'География',
               'Природа',
               'История',
@@ -873,38 +875,76 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           );
         }
 
-        Widget contents({bool sheet = false}) => ListView(
-          padding: const EdgeInsets.fromLTRB(10, 14, 10, 80),
+        Widget contents({bool sheet = false}) => Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
-              child: Text(heading, style: theme.textTheme.titleLarge),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(10, 14, 10, 8),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 0, 12),
+                    child: Text(heading, style: theme.textTheme.titleLarge),
+                  ),
+                  for (final section in <String?>[null, ...sections])
+                    ListTile(
+                      selected: selectedSection == section,
+                      selectedTileColor: colors.primaryContainer,
+                      selectedColor: colors.onPrimaryContainer,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      dense: true,
+                      leading: sectionArt(section, 32),
+                      title: Text(
+                        section == null ? all : sectionName(section),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      trailing: section == null
+                          ? null
+                          : Text('${itemsIn(section).length}'),
+                      onTap: () {
+                        if (sheet) Navigator.pop(context);
+                        if (selectedSection != section) setSection(section);
+                      },
+                    ),
+                ],
+              ),
             ),
-            for (final section in <String?>[null, ...sections])
-              ListTile(
-                selected: selectedSection == section,
-                selectedTileColor: colors.primaryContainer,
-                selectedColor: colors.onPrimaryContainer,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                dense: true,
-                leading: sectionArt(section, 32),
-                title: Text(
-                  section == null ? all : sectionName(section),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
+            SafeArea(
+              top: false,
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+                  child: FilledButton.tonalIcon(
+                    key: const Key('contents-back'),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    label: Text(t('Назад', 'Back')),
+                    onPressed: () {
+                      if (sheet) {
+                        Navigator.pop(context);
+                        return;
+                      }
+                      if (context.canPop()) {
+                        context.pop();
+                        return;
+                      }
+                      context.go(
+                        selectedSection == null
+                            ? '/quizipedia'
+                            : Uri(
+                                path: '/quizipedia',
+                                queryParameters: {'topic': current},
+                              ).toString(),
+                      );
+                    },
                   ),
                 ),
-                trailing: section == null
-                    ? null
-                    : Text('${itemsIn(section).length}'),
-                onTap: () {
-                  if (sheet) Navigator.pop(context);
-                  if (selectedSection != section) setSection(section);
-                },
               ),
+            ),
           ],
         );
         final grid = CustomScrollView(
@@ -917,6 +957,27 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (packs.isLoading || modules.isLoading)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              strings.uiLoadingMoreTopics,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 6),
+                            LinearProgressIndicator(
+                              minHeight: 6,
+                              borderRadius: BorderRadius.circular(12),
+                              value: packs.hasValue || modules.hasValue
+                                  ? .5
+                                  : null,
+                            ),
+                          ],
+                        ),
+                      ),
                     if (current != null)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1303,14 +1364,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           }
                         },
                       ),
-                    if (packs.isLoading || modules.isLoading)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Text(
-                          strings.uiLoadingMoreTopics,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ),
+
                     if (packs.hasError || modules.hasError)
                       TextButton.icon(
                         icon: const Icon(Icons.refresh),
@@ -1423,6 +1477,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     return _TopicTile(
                       key: ValueKey(game.path),
                       title: game.title,
+                      visitKey: isQuiz
+                          ? '/${uri.pathSegments.first}/$id'
+                          : null,
                       art: _TopicThumb(
                         topic: game.topic,
                         id: id,
@@ -1528,7 +1585,9 @@ class _TopicTile extends StatelessWidget {
     required this.details,
     required this.onTap,
     this.actions,
+    this.visitKey,
   });
+  final String? visitKey;
   final String title;
   final Widget art, details;
   final VoidCallback onTap;
@@ -1548,7 +1607,10 @@ class _TopicTile extends StatelessWidget {
               final size = min(box.maxHeight, min(126.0, box.maxWidth * .36));
               return Row(
                 children: [
-                  SizedBox.square(dimension: size, child: art),
+                  SizedBox.square(
+                    dimension: size,
+                    child: visitKey == null ? art : _VisitedArt(visitKey!, art),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

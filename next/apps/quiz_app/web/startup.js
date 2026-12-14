@@ -22,6 +22,19 @@
       : 'Загружаем квизы и учебные материалы…';
   };
   syncHomeAtlas();
+  let stage = 0;
+  const advance = (step) => {
+    stage = Math.max(stage, step);
+    document.querySelectorAll('progress.startup-progress').forEach(bar => { bar.value = stage; });
+    const count = document.getElementById('startup-count');
+    if (count) count.textContent = stage + ' / 4';
+    if (retry.hidden && !isAtlas() && stage < 4) {
+      message.textContent = ['Загружаем приложение…', 'Загружаем модули…',
+        'Готовим интерфейс…', 'Открываем страницу…'][stage];
+    }
+  };
+  window.addEventListener('quiz-startup-step', e => advance(e.detail));
+  advance(0);
   window.addEventListener('hashchange', syncHomeAtlas);
   if (isAtlas()) {
     const preview = document.createElement('div');
@@ -55,6 +68,7 @@
       startup.classList.add('atlas-startup');
       message.textContent = 'Загружаем карту…';
       document.body.prepend(preview);
+      advance(stage);
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (preview.isConnected) performance.mark('atlas-preview-painted');
       }));
@@ -73,9 +87,14 @@
   window.addEventListener('flutter-first-frame', () => {
     window.clearTimeout(delayed);
     window.removeEventListener('hashchange', syncHomeAtlas);
+    advance(4);
     startup.remove();
   }, { once: true });
   // Capture failures of the app bootstrap without hiding the retry action.
+  window.addEventListener('quiz-startup-failed', () => {
+    clearTimeout(delayed);
+    showRecovery('Не удалось открыть приложение. Проверьте подключение и повторите попытку.');
+  }, {once: true});
   window.addEventListener('error', (event) => {
     if (event.target?.id !== 'flutter-startup') return;
     window.clearTimeout(delayed);

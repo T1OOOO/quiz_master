@@ -669,7 +669,7 @@ Future<List<QuizChapter>> screenChapters(
       ? (ru ? 'Актёры по году рождения' : 'Actors by birth year')
       : (ru ? 'Фильмы по году выхода' : 'Films by release year');
   return [
-    for (final rows in chapterGroups(entries, (e) => '${year(e) ~/ 10}'))
+    for (final rows in shortQuizGroups(entries))
       QuizChapter(
         '$title · ${chapterRange('${year(rows.first)}', '${year(rows.last)}')}',
         rows.length,
