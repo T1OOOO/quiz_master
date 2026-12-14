@@ -222,6 +222,15 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _folded = <IconData>{};
   final _search = TextEditingController();
   String _query = '';
+  @override
+  void didUpdateWidget(_PlayHome oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.topic != widget.topic || oldWidget.mode != widget.mode) {
+      _branch = null;
+      _tocSearch.clear();
+    }
+  }
+
   bool get _theory => widget.mode == 'theory';
   @override
   void dispose() {
@@ -964,8 +973,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 ? const <_GameLink>[]
                 : isRoot
                 ? (branch == null
-                      ? games
-                      : groups[branch] ??
+                      ? (theory ? theoryResults : games)
+                      : (!theory ? groups[branch] : null) ??
                             theoryResults
                                 .where((g) => g.topic == branch)
                                 .toList())
@@ -1048,7 +1057,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     path: '/quizipedia',
                     queryParameters: {
                       'topic': branch!,
-                      if (!groups.containsKey(branch)) 'mode': 'theory',
+                      if (theory || !groups.containsKey(branch))
+                        'mode': 'theory',
                     },
                   ).toString(),
                 );
@@ -1059,7 +1069,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
 
             return Column(
               children: [
-                if (branch != null)
+                if (branch != null && box.maxHeight >= 192)
                   Row(
                     children: [
                       IconButton(
@@ -1084,35 +1094,36 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       ),
                     ],
                   ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
-                  child: TextField(
-                    key: const Key('toc-search'),
-                    controller: _tocSearch,
-                    onChanged: (_) => update(() {}),
-                    style: theme.textTheme.bodyMedium,
-                    decoration: InputDecoration(
-                      isDense: true,
-                      hintText: branch == null
-                          ? strings.uiFindAChapter
-                          : strings.uiSearchThisTopic,
-                      hintMaxLines: 1,
-                      prefixIcon: const Icon(Icons.search, size: 19),
-                      suffixIcon: _tocSearch.text.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: strings.uiClear,
-                              icon: const Icon(Icons.close, size: 18),
-                              onPressed: () => update(_tocSearch.clear),
-                            ),
-                      filled: true,
-                      border: OutlineInputBorder(
-                        borderSide: BorderSide.none,
-                        borderRadius: BorderRadius.circular(14),
+                if (box.maxHeight >= 126)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
+                    child: TextField(
+                      key: const Key('toc-search'),
+                      controller: _tocSearch,
+                      onChanged: (_) => update(() {}),
+                      style: theme.textTheme.bodyMedium,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        hintText: branch == null
+                            ? strings.uiFindAChapter
+                            : strings.uiSearchThisTopic,
+                        hintMaxLines: 1,
+                        prefixIcon: const Icon(Icons.search, size: 19),
+                        suffixIcon: _tocSearch.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: strings.uiClear,
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () => update(_tocSearch.clear),
+                              ),
+                        filled: true,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Expanded(
                   child: KeyedSubtree(
                     key: ValueKey((branch, query)),
@@ -1911,37 +1922,39 @@ class _ContentsLayout extends StatelessWidget {
       Widget panel(VoidCallback close) => SafeArea(
         child: Column(
           children: [
-            Material(
-              color: colors.primaryContainer,
-              child: Row(
-                children: [
-                  const SizedBox(width: 12),
-                  Icon(
-                    Icons.format_list_bulleted_rounded,
-                    color: colors.onPrimaryContainer,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: colors.onPrimaryContainer,
-                        fontWeight: FontWeight.w800,
+            if (box.maxHeight >= 64)
+              Material(
+                color: colors.primaryContainer,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 12),
+                    Icon(
+                      Icons.format_list_bulleted_rounded,
+                      color: colors.onPrimaryContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: colors.onPrimaryContainer,
+                              fontWeight: FontWeight.w800,
+                            ),
                       ),
                     ),
-                  ),
-                  if (!wide)
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(context)
-                          .closeButtonTooltip,
-                      onPressed: close,
-                      icon: const Icon(Icons.close),
-                    )
-                  else
-                    const SizedBox(height: 48, width: 8),
-                ],
+                    if (!wide)
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        onPressed: close,
+                        icon: const Icon(Icons.close),
+                      )
+                    else
+                      const SizedBox(height: 48, width: 8),
+                  ],
+                ),
               ),
-            ),
             Expanded(child: entries(close)),
             if (box.maxHeight >= 340 &&
                 (!wide || GoRouter.maybeOf(context)?.canPop() == true))
