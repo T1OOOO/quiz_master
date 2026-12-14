@@ -287,7 +287,17 @@ class StudyModule {
     required this.sourceQuizIds,
     required this.sources,
     required this.questions,
+    this.practiceId,
+    this.review = const [],
   });
+  final String? practiceId;
+  final List<StudyQuestion> review;
+
+  StudyModule practiceIn(List<StudyModule> modules) {
+    if (practiceId == null) return this;
+    return modules.firstWhere((item) => item.id == practiceId);
+  }
+
   final String id, title, description, category, articleMarkdown;
   final int readingMinutesEstimate;
   final List<String> objectives, sourceQuizIds;
@@ -312,21 +322,25 @@ class StudyModule {
           ),
         )
         .toList(growable: false),
-    questions: (json['questions'] as List)
-        .map(
-          (v) => StudyQuestion(
-            id: v['id'] as String,
-            text: v['text'] as String,
-            options: List<String>.from(v['options'] as List),
-            correctAnswer: v['correct_answer'] as int,
-            explanation: v['explanation'] as String,
-            sourceRefs: List<String>.from(v['source_refs'] as List),
-            illustrationAsset: v['illustration_asset'] as String?,
-            secondIllustrationAsset: v['second_illustration_asset'] as String?,
-          ),
-        )
-        .toList(growable: false),
+    questions: _questions(json['questions'] as List),
+    practiceId: json['practice_id'] as String?,
+    review: _questions(json['review_questions'] as List? ?? const []),
   );
+
+  static List<StudyQuestion> _questions(List rows) => rows
+      .map(
+        (v) => StudyQuestion(
+          id: v['id'] as String,
+          text: v['text'] as String,
+          options: List<String>.from(v['options'] as List),
+          correctAnswer: v['correct_answer'] as int,
+          explanation: v['explanation'] as String,
+          sourceRefs: List<String>.from(v['source_refs'] as List),
+          illustrationAsset: v['illustration_asset'] as String?,
+          secondIllustrationAsset: v['second_illustration_asset'] as String?,
+        ),
+      )
+      .toList(growable: false);
 }
 
 final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
@@ -347,6 +361,16 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
   ];
   if (modules.map((m) => m.id).toSet().length != modules.length) {
     throw const FormatException('duplicate study module id');
+  }
+  final byId = {for (final m in modules) m.id: m};
+  for (final article in modules.where((m) => m.practiceId != null)) {
+    final bank = byId[article.practiceId];
+    if (bank == null ||
+        bank.questions.length < 50 ||
+        bank.practiceId != null ||
+        bank.category != article.category) {
+      throw FormatException('Invalid practice link for ${article.id}');
+    }
   }
   return modules;
 });
@@ -725,11 +749,20 @@ class StudyArticlePage extends ConsumerWidget {
                 child: Text(AppLocalizations.of(context)!.studyMissing),
               );
             }
-            final questions = chapterQuestions ?? module.questions;
-            final fullRound = questions.length >= 20;
+            final bank = module.practiceIn(modules);
+            final linked = bank != module;
+            final questions =
+                chapterQuestions ?? (linked ? module.review : module.questions);
+            final practice = chapterQuestions ?? bank.questions;
+            final fullRound = practice.length >= _studyPracticeRoundLimit;
+            final wholeSet = linked || practice.length >= 50;
             final l10n = AppLocalizations.of(context)!;
             final count = l10n.questionsCount(
-              fullRound ? 20 : questions.length,
+              wholeSet
+                  ? practice.length
+                  : fullRound
+                  ? 20
+                  : practice.length,
             );
             final neighbors = _studyNeighbors(modules, module);
             final previous = neighbors.$1;
@@ -764,7 +797,8 @@ class StudyArticlePage extends ConsumerWidget {
                                       module.readingMinutesEstimate,
                                     ),
                               ),
-                              if (questions.length > 20)
+                              if (!wholeSet &&
+                                  questions.length > _studyPracticeRoundLimit)
                                 Text(
                                   _atlasQuizLabel(
                                     context,
@@ -772,8 +806,17 @@ class StudyArticlePage extends ConsumerWidget {
                                     'Вопросов в теме: ${l10n.questionsCount(questions.length)}',
                                   ),
                                 ),
-                              if (questions.isNotEmpty) ...[
+                              if (practice.isNotEmpty) ...[
                                 const SizedBox(height: 16),
+                                if (linked) ...[
+                                  Text(
+                                    bank.title,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                  const SizedBox(height: 6),
+                                ],
                                 FilledButton.icon(
                                   key: const Key('study-topic-practice'),
                                   onPressed: () =>
@@ -921,9 +964,11 @@ class StudyArticlePage extends ConsumerWidget {
                 ),
               ),
               practice: (_) => StudyPracticePage(
-                moduleId: module.id,
+                moduleId: bank.id,
+                localModule: linked ? bank : null,
                 embedded: true,
-                topicQuestions: questions,
+                wholeChapter: wholeSet,
+                topicQuestions: practice,
               ),
             );
           },
@@ -1028,7 +1073,8 @@ class _StudyAnswer extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final answer = question.options[question.correctAnswer];
-    final ownQuestion = module.questions.any((item) => item.id == question.id);
+    final ownQuestion =
+        module.questions.contains(question) || module.review.contains(question);
     final photo = question.illustrationAsset;
     final sources =
         question.citedSources ??

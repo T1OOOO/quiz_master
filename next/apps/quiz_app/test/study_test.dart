@@ -13,6 +13,36 @@ double _contrast(Color first, Color second) {
 }
 
 void main() {
+  testWidgets('a reference deep link opens all 50 questions from its topic', (
+    tester,
+  ) async {
+    StudyModule fixture(String id, {String? practiceId}) => StudyModule(
+      id: id,
+      title: id,
+      description: 'Details',
+      category: 'History',
+      readingMinutesEstimate: 1,
+      articleMarkdown: 'Context',
+      objectives: const [],
+      sourceQuizIds: const [],
+      sources: moduleFixture.sources,
+      practiceId: practiceId,
+      review: practiceId == null ? const [] : [moduleFixture.questions.first],
+      questions: practiceId == null
+          ? List.generate(50, (i) => moduleFixture.questions[i % 20])
+          : const [],
+    );
+    await _pump(
+      tester,
+      const StudyArticlePage(moduleId: 'entry', startInPractice: true),
+      modules: [
+        fixture('entry', practiceId: 'chapter'),
+        fixture('chapter'),
+      ],
+    );
+    expect(find.text('1 / 50'), findsOneWidget);
+    expect(find.byType(QuestionCard), findsOneWidget);
+  });
   testWidgets('study card uses its own illustrated cover', (tester) async {
     await _pump(tester, const StudyLibraryPage());
     final image = tester.widget<Image>(find.byType(Image).last);
@@ -103,8 +133,24 @@ void main() {
         final usesPhotoPractice =
             module.id.startsWith('sport-athlete-') ||
             module.id.startsWith('sport-team-');
-        if (!usesPhotoPractice) expect(module.questions, isNotEmpty);
-        for (final question in module.questions) {
+        if (module.practiceId != null) {
+          final bank = module.practiceIn(modules);
+          expect(bank.category, module.category);
+          expect(
+            bank.questions.length,
+            greaterThanOrEqualTo(50),
+            reason: module.id,
+          );
+          expect(module.questions, isEmpty);
+          if (!usesPhotoPractice) expect(module.review, isNotEmpty);
+        } else {
+          expect(
+            module.questions.length,
+            greaterThanOrEqualTo(50),
+            reason: module.id,
+          );
+        }
+        for (final question in [...module.questions, ...module.review]) {
           final size = module.id == 'guinea-pigs' ? 6 : 4;
           expect(question.options.toSet(), hasLength(size));
           expect(question.correctAnswer, inInclusiveRange(0, size - 1));
@@ -515,11 +561,17 @@ void main() {
   );
 }
 
-Future<void> _pump(WidgetTester tester, Widget page) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget page, {
+  List<StudyModule>? modules,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        studyModulesProvider.overrideWith((ref) async => [moduleFixture]),
+        studyModulesProvider.overrideWith(
+          (ref) async => modules ?? [moduleFixture],
+        ),
         _quizCatalogOverride,
       ],
       child: MaterialApp(

@@ -146,8 +146,8 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
       );
     }
     if (widget.kind == 'study') {
-      final m = (await ref.read(studyModulesProvider.future))
-          .firstWhere((m) => m.id == id);
+      final modules = await ref.read(studyModulesProvider.future);
+      final m = modules.firstWhere((m) => m.id == id).practiceIn(modules);
       fullArticle = '/study/${Uri.encodeComponent(id)}';
       final groups = chapterGroups(
         m.questions,

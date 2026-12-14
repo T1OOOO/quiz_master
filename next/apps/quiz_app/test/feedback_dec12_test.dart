@@ -41,11 +41,11 @@ void main() {
     expect(pos['A']!.$1, closeTo(5, .1));
     expect(pos['A']!.$2, closeTo(5, .1));
   });
-  test('guinea pig practice has 20 explained questions, each with six distinct choices and known sources', () {
+  test('guinea pig practice has 50 explained questions, each with six distinct choices and known sources', () {
     final m = StudyModule.fromJson(
       jsonDecode(File('assets/study/guinea-pigs.json').readAsStringSync()),
     );
-    expect(m.questions, hasLength(20));
+    expect(m.questions, hasLength(50));
     final sources = m.sources.map((x) => x.id).toSet();
     for (final q in m.questions) {
       expect(q.options.toSet(), hasLength(6));
