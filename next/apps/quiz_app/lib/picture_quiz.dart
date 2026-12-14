@@ -19,6 +19,8 @@ import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
 import 'playable_counts.dart';
 
+part 'landmark_reader.dart';
+
 enum _PictureTopic {
   cats('Породы кошек', 'Cat breeds'),
   dogs('Породы собак', 'Dog breeds'),
@@ -1228,33 +1230,33 @@ class _PictureTheoryState extends State<_PictureTheory> {
         if (e.parentKey case final key?)
           details.putIfAbsent(key, () => []).add(e);
       }
+      if (widget.ru &&
+          widget.topic == _PictureTopic.landmarks &&
+          entries.isNotEmpty) {
+        return _LandmarkReader(entries: entries);
+      }
       final article = widget.ru ? pictureReadings[widget.topic.name] : null;
       final introduction = article == null
           ? const SizedBox.shrink()
           : Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      article.first,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    for (final paragraph in article.skip(1))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Text(
-                          paragraph,
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(height: 1.48),
-                        ),
+              child: ExpansionTile(
+                leading: const Icon(Icons.menu_book_rounded),
+                title: Text(article.first),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                children: [
+                  for (final paragraph in article.skip(1))
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Text(
+                        paragraph,
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(height: 1.5),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
             );
-
       if (widget.topic == _PictureTopic.flags) {
         final flags = entries.where((e) => e.flag != null).toList();
         final notes = {
@@ -1266,14 +1268,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
             final columns = (box.maxWidth / 265).floor().clamp(1, 5);
             return CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 900),
-                      child: introduction,
-                    ),
-                  ),
-                ),
                 SliverPadding(
                   padding: const EdgeInsets.all(12),
                   sliver: SliverGrid.builder(
@@ -1323,6 +1317,14 @@ class _PictureTheoryState extends State<_PictureTheory> {
                     },
                   ),
                 ),
+                SliverToBoxAdapter(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 900),
+                      child: introduction,
+                    ),
+                  ),
+                ),
               ],
             );
           },
@@ -1334,9 +1336,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
-          introduction,
-          const SizedBox(height: 12),
-          for (final entry in entries)
+          for (final (position, entry) in entries.indexed) ...[
             Card(
               key: Key('picture-theory-${entry.questionKey}'),
               clipBehavior: Clip.antiAlias,
@@ -1391,10 +1391,16 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       _pictureMedia(entry, widget.ru),
                     ] else if (_hasVisual(entry)) ...[
                       const SizedBox(height: 12),
-                      SizedBox(
-                        height: 190,
-                        child: Center(child: _entryVisual(entry, widget.ru)!),
-                      ),
+                      if (entry.asset case final String path
+                          when entry.imageUrl == null &&
+                              entry.illustration == null &&
+                              entry.flag == null)
+                        _GuidePhoto(path: path, caption: entry.name)
+                      else
+                        SizedBox(
+                          height: 250,
+                          child: Center(child: _entryVisual(entry, widget.ru)!),
+                        ),
                     ],
                     for (final text in {
                       entry.fact.trim(),
@@ -1508,6 +1514,8 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 ),
               ),
             ),
+            if (position == 0 && article != null) introduction,
+          ],
         ],
       );
     },

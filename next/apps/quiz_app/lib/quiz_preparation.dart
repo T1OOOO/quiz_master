@@ -926,14 +926,9 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
               asset.startsWith('assets/study/'))) {
         return _StudyImageFallback(label: alt);
       }
-      return Image.asset(
-        asset,
-        semanticLabel: alt,
-        width: double.infinity,
-        height: 210,
-        fit: BoxFit.contain,
-        cacheWidth: _studyImageCacheWidth(context),
-        errorBuilder: (_, _, _) => _StudyImageFallback(label: alt),
+      return _ReadingImage(
+        path: asset,
+        caption: alt != null && !alt.contains('Quiz Master') ? alt : null,
       );
     },
   );

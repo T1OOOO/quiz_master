@@ -11,6 +11,59 @@ import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test('each landmark has a separate illustrated reading with provenance', () {
+    dynamic load(String file) =>
+        jsonDecode(File('assets/quizipedia/$file.json').readAsStringSync());
+    final expected = {
+      for (final row in load('catalog')['landmarks'])
+        row['image_asset'] as String,
+      for (final row in load('picture_places_and_cars'))
+        if (row['kind'] == 'landmarks') row['asset'] as String,
+    };
+    final stories = load('landmark_stories') as Map;
+    expect(stories.keys.toSet(), expected);
+    final paths = <String>{};
+    for (final item in stories.entries) {
+      final text = item.value['text'] as List;
+      expect(text, hasLength(2));
+      expect(
+        text.join(' ').split(' ').length,
+        greaterThan(50),
+        reason: item.key,
+      );
+      final image = item.value['image'] as Map;
+      final path = image['path'] as String;
+      expect(path, isNot(item.key));
+      expect(paths.add(path), isTrue);
+      expect(File(path).existsSync(), isTrue, reason: path);
+      expect(image['caption'], isNotEmpty);
+      expect(image['credit'], isNotEmpty);
+      expect(Uri.parse(image['source']).host, 'commons.wikimedia.org');
+      if (image['license'].startsWith('CC BY'))
+        expect(image['licenseUrl'], startsWith('https://creativecommons.org/'));
+    }
+  });
+  test('related reading links have a real, distinct illustration and share a topic', () {
+    final catalog = jsonDecode(
+      File('assets/study/catalog.json').readAsStringSync(),
+    );
+    final modules = {
+      for (final row in catalog['modules'])
+        row['id']: StudyModule.fromJson(row),
+    };
+    for (final entry in modules.values) {
+      expect(entry.relatedIds.toSet(), hasLength(entry.relatedIds.length));
+      for (final id in entry.relatedIds) {
+        expect(id, isNot(entry.id));
+        expect(modules[id]?.practiceId, entry.practiceId ?? entry.id);
+        final photo = RegExp(r'!\[[^\]]*\]\(resource:([^)]+)\)')
+            .firstMatch(modules[id]!.articleMarkdown)![1]!;
+        expect(File(photo).existsSync(), isTrue);
+        expect(entry.articleMarkdown, isNot(contains(photo)));
+      }
+    }
+  });
+
   test(
     'catalogue portraits use six matching alternatives in both directions',
     () {

@@ -289,10 +289,12 @@ class StudyModule {
     required this.questions,
     this.chapterTitles = const [],
     this.practiceId,
+    this.relatedIds = const [],
     this.review = const [],
   });
   final List<String> chapterTitles;
   final String? practiceId;
+  final List<String> relatedIds;
   final List<StudyQuestion> review;
 
   StudyModule practiceIn(List<StudyModule> modules) {
@@ -329,6 +331,7 @@ class StudyModule {
       json['chapter_titles'] as List? ?? const [],
     ),
     practiceId: json['practice_id'] as String?,
+    relatedIds: List<String>.from(json['related_ids'] as List? ?? const []),
     review: _questions(json['review_questions'] as List? ?? const []),
   );
 
@@ -802,15 +805,6 @@ class StudyArticlePage extends ConsumerWidget {
                                       module.readingMinutesEstimate,
                                     ),
                               ),
-                              if (!wholeSet &&
-                                  questions.length > _studyPracticeRoundLimit)
-                                Text(
-                                  _atlasQuizLabel(
-                                    context,
-                                    'Questions in this topic: ${questions.length}',
-                                    'Вопросов в теме: ${questions.length}',
-                                  ),
-                                ),
                               if (practice.isNotEmpty) ...[
                                 const SizedBox(height: 16),
                                 if (linked) ...[
@@ -841,6 +835,8 @@ class StudyArticlePage extends ConsumerWidget {
                       ),
                       if (module.articleMarkdown.trim().isNotEmpty)
                         _StudyArticleContent(module: module),
+                      if (module.relatedIds.isNotEmpty)
+                        _RelatedReadings(modules: modules, article: module),
                       if (module.objectives.isNotEmpty)
                         _StudyArticleCard(
                           child: Padding(
@@ -1860,6 +1856,110 @@ class _ReadingImage extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _RelatedReadings extends StatelessWidget {
+  const _RelatedReadings({required this.modules, required this.article});
+  final List<StudyModule> modules;
+  final StudyModule article;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      for (final id in article.relatedIds)
+        if (_studyFind(modules, id) case final StudyModule item) item,
+    ];
+    if (items.isEmpty) return const SizedBox.shrink();
+    return _StudyArticleCard(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _atlasQuizLabel(
+                context,
+                'Related reading',
+                article.practiceId == null ? 'В этой теме' : 'Читайте также',
+              ),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 12),
+            LayoutBuilder(
+              builder: (context, box) {
+                final columns = box.maxWidth < 270
+                    ? 1
+                    : box.maxWidth < 620
+                    ? 2
+                    : 4;
+                final width = (box.maxWidth - (columns - 1) * 12) / columns;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 16,
+                  children: [
+                    for (final item in items)
+                      SizedBox(
+                        width: width,
+                        child: Material(
+                          clipBehavior: Clip.antiAlias,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(14),
+                          child: InkWell(
+                            onTap: () => context.push(
+                              '/study/${Uri.encodeComponent(item.id)}',
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Image.asset(
+                                  _studyCover(item),
+                                  width: width,
+                                  height: width * .91,
+                                  fit: BoxFit.contain,
+                                  cacheWidth: 480,
+                                  errorBuilder: (_, _, _) =>
+                                      const SizedBox.shrink(),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.title,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall,
+                                      ),
+                                      if (item.description.isNotEmpty)
+                                        Text(
+                                          item.description,
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
