@@ -71,7 +71,7 @@ func TestCLIEndToEnd(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if len(doc.Draft.Questions) != 25 {
+	if len(doc.Draft.Questions) != 50 {
 		t.Fatal("lost questions")
 	}
 	doc.Draft.Questions[0].Stem += " (controlled mutation)"

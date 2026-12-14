@@ -643,6 +643,146 @@
       "correct_answer": 1,
       "explanation": "Естественного ареала енотов в Антарктиде нет и быть не может.",
       "correct_multi": null
+    },
+    {
+      "id": "nature_raccoons_science-expanded-001",
+      "type": "choice",
+      "text": "К какому отряду млекопитающих относится енот-полоскун?",
+      "options": [
+        "Хищные (Carnivora)",
+        "Зайцеобразные",
+        "Непарнокопытные",
+        "Приматы"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Енот-полоскун относится к отряду Carnivora, хотя питается всеядно. Источник: ITIS, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-002",
+      "type": "choice",
+      "text": "Как называется семейство, к которому относится енот-полоскун?",
+      "options": [
+        "Енотовые (Procyonidae)",
+        "Медвежьи (Ursidae)",
+        "Псовые (Canidae)",
+        "Кошачьи (Felidae)"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Род Procyon входит в семейство Procyonidae. Источник: ITIS, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-003",
+      "type": "choice",
+      "text": "Каково научное название енота-полоскуна?",
+      "options": [
+        "Canis lupus",
+        "Procyon lotor",
+        "Ursus arctos",
+        "Felis catus"
+      ],
+      "correct_answer": 1,
+      "difficulty": 5,
+      "explanation": "Латинское биноминальное название енота-полоскуна — Procyon lotor. Источник: ITIS, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-004",
+      "type": "choice",
+      "text": "Что означает биноминальное название вида в зоологии?",
+      "options": [
+        "Место обитания и возраст",
+        "Только имя автора",
+        "Род и видовой эпитет",
+        "Название самца и самки"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Научное имя вида состоит из названия рода и видового эпитета. Источник: International Code of Zoological Nomenclature."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-005",
+      "type": "choice",
+      "text": "Кто впервые описал Procyon lotor в современной научной номенклатуре?",
+      "options": [
+        "Альфред Уоллес",
+        "Чарльз Дарвин",
+        "Карл Линней",
+        "Грегор Мендель"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Вид был описан Линнеем; имя автора обычно приводят как (Linnaeus, 1758). Источник: ITIS, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-006",
+      "type": "choice",
+      "text": "Какой признак не определяет животное как «енота» в строгой таксономии?",
+      "options": [
+        "Научное описание вида",
+        "Родственная классификация",
+        "Принадлежность к Procyonidae",
+        "Маска на морде"
+      ],
+      "correct_answer": 3,
+      "difficulty": 5,
+      "explanation": "Внешнее сходство не равно родству: например, енотовидная собака не относится к семейству енотовых. Источник: ITIS; Animal Diversity Web."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-007",
+      "type": "choice",
+      "text": "К какому классу позвоночных относится енот?",
+      "options": [
+        "Млекопитающие",
+        "Пресмыкающиеся",
+        "Птицы",
+        "Земноводные"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Еноты — млекопитающие: самки кормят детёнышей молоком и имеют волосяной покров. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-008",
+      "type": "choice",
+      "text": "Какой видовой эпитет дополняет родовое название Procyon у енота-полоскуна и отсылает к тому, что он перебирает пищу в воде?",
+      "options": [
+        "lotor",
+        "cancrivorus",
+        "pygmaeus",
+        "vulgaris"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Латинское lotor переводят как «моющий»; оно отсылает к наблюдаемому поведению. Источник: ITIS, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-009",
+      "type": "choice",
+      "text": "Какая дисциплина изучает родственные связи организмов?",
+      "options": [
+        "Орфография",
+        "Астрономия",
+        "Систематика",
+        "Метеорология"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Систематика описывает и классифицирует разнообразие организмов и их родственные связи. Источник: Encyclopaedia Britannica, taxonomy."
+    },
+    {
+      "id": "nature_raccoons_science-expanded-010",
+      "type": "choice",
+      "text": "Какой уровень классификации находится выше семейства?",
+      "options": [
+        "Особь",
+        "Вид",
+        "Отряд",
+        "Подвид"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "В традиционной иерархии отряд расположен выше семейства, а род и вид — ниже. Источник: Encyclopaedia Britannica, taxonomy."
     }
   ]
 }

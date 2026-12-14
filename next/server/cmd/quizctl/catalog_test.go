@@ -47,9 +47,13 @@ func TestCatalogExportsWholeCorpusAsMetadataOnly(t *testing.T) {
 			t.Fatalf("invalid/duplicate ID: %v", id)
 		}
 		ids[id] = true
-		total += int(pack["questions_count"].(float64))
+		count := int(pack["questions_count"].(float64))
+		if count < 50 {
+			t.Fatalf("public quiz %s has only %d questions, want at least 50", id, count)
+		}
+		total += count
 	}
-	if total != 4659 || !ids["planet-paradoxes-20261010"] || !ids["prep-wave20-paintings"] || !ids["gastronomy-animal-products"] || !ids["prep-capitals-1"] || !ids["prep-film-actors-1"] || !ids["prep-capitals-world"] || !ids["prep-film-directors-1"] || !ids["prep-flags-world"] {
+	if total != 6270 || !ids["planet-paradoxes-20261010"] || !ids["prep-wave20-paintings"] || !ids["gastronomy-animal-products"] || !ids["prep-capitals-1"] || !ids["prep-film-actors-1"] || !ids["prep-capitals-world"] || !ids["prep-film-directors-1"] || !ids["prep-flags-world"] {
 		t.Fatalf("incomplete catalog: questions=%d", total)
 	}
 	for _, id := range []string{"preparation-books-classic", "preparation-books-modern", "prep-musicals", "prep-ballet", "prep-opera", "prep-compositions", "prep-history-events", "prep-greek-mythology", "prep-norse-mythology", "prep-folklore", "prep-film-actors-2"} {

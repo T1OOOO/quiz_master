@@ -26,7 +26,7 @@ func TestCheckedInRealPackCompleteAndReproducible(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if len(d.Questions) != 25 || len(m.Questions) != 25 || len(b.PrivateGrading) != 25 {
+	if len(d.Questions) != 50 || len(m.Questions) != 50 || len(b.PrivateGrading) != 50 {
 		t.Fatal("incomplete real pack")
 	}
 	data, _ := os.ReadFile(filepath.Join(root, source))

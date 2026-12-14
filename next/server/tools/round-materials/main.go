@@ -88,11 +88,8 @@ func main() {
 			wanted[pack.ID] = pack.Count
 		}
 	}
-	for _, entry := range entries {
-		if entry.IsDir() {
-			delete(wanted, entry.Name())
-		}
-	}
+	taxonomy, err := content.LoadTaxonomy(filepath.Join(repoRoot, "metadata", "tags.v1.json"))
+	fail(err)
 	fail(filepath.WalkDir(filepath.Join(repoRoot, "quizzes"), func(path string, entry os.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -100,7 +97,7 @@ func main() {
 		if entry.IsDir() || filepath.Ext(path) != ".json" {
 			return nil
 		}
-		draft, manifest, err := content.Import(path)
+		draft, manifest, err := content.ImportWithTaxonomy(path, taxonomy)
 		if err != nil || wanted[draft.QuizID] == 0 || wanted[draft.QuizID] != len(draft.Questions) {
 			return nil
 		}
@@ -109,6 +106,15 @@ func main() {
 		for _, q := range draft.Questions {
 			bundle.Quiz.Questions = append(bundle.Quiz.Questions, content.PublicQuestion{QuestionID: q.QuestionID, Stem: q.Stem})
 		}
+		// Production imports these files directly. A historical bundle can
+		// have the same ID but fewer questions or different ordering.
+		kept := generated.Rounds[:0]
+		for _, round := range generated.Rounds {
+			if round.QuizID != draft.QuizID {
+				kept = append(kept, round)
+			}
+		}
+		generated.Rounds = kept
 		appendRounds(&generated, bundle, manifest)
 		delete(wanted, draft.QuizID)
 		return nil

@@ -643,6 +643,146 @@
       "correct_answer": 1,
       "explanation": "Енотовая походка обусловлена их анатомией: выгнутая спина и специфический ритм шага.",
       "correct_multi": null
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-001",
+      "type": "choice",
+      "text": "Какой тип стопы у енота-полоскуна при обычной ходьбе?",
+      "options": [
+        "Стопоходящий",
+        "Копытный",
+        "Пальцеходящий",
+        "Ластоногий"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Енот ставит на опору всю подошву, поэтому его след и походка отличаются от следов многих псовых. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-002",
+      "type": "choice",
+      "text": "Какой орган чувств особенно важен еноту при ощупывании пищи передними лапами?",
+      "options": [
+        "Эхолокация",
+        "Инфракрасное зрение",
+        "Электрорецепция",
+        "Осязание"
+      ],
+      "correct_answer": 3,
+      "difficulty": 5,
+      "explanation": "На передних лапах енота много чувствительных рецепторов; он активно исследует предметы касанием. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-003",
+      "type": "choice",
+      "text": "Сколько пальцев обычно видно на следе передней лапы енота?",
+      "options": [
+        "Шесть",
+        "Три",
+        "Пять",
+        "Четыре"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "У енота пять пальцев на передней лапе; след часто напоминает маленькую ладонь. Источник: National Park Service, Raccoon."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-004",
+      "type": "choice",
+      "text": "Какой хвост характерен для енота-полоскуна?",
+      "options": [
+        "С поперечными тёмными кольцами",
+        "Полностью белый",
+        "Раздвоенный",
+        "Голый и цепкий"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Хвост енота обычно украшен чередующимися светлыми и тёмными кольцами. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-005",
+      "type": "choice",
+      "text": "Как называется отражающий слой глаза, помогающий многим ночным млекопитающим использовать слабый свет?",
+      "options": [
+        "Склера",
+        "Роговица",
+        "Радужка",
+        "Tapetum lucidum"
+      ],
+      "correct_answer": 3,
+      "difficulty": 5,
+      "explanation": "Светоотражающий слой за сетчаткой усиливает использование доступного света в сумерках. Источник: Merck Veterinary Manual, vision in animals."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-006",
+      "type": "choice",
+      "text": "Какая пищеварительная стратегия лучше всего описывает енота?",
+      "options": [
+        "Строгая хищность",
+        "Питание только насекомыми",
+        "Всеядность",
+        "Строгая растительноядность"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Еноты едят как растительную, так и животную пищу; состав рациона меняется по сезону. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-007",
+      "type": "choice",
+      "text": "Что вернее всего описывает когти енота?",
+      "options": [
+        "Они не втягиваются полностью",
+        "Они заменены копытами",
+        "Они втягиваются как у кошки",
+        "Их нет"
+      ],
+      "correct_answer": 0,
+      "difficulty": 5,
+      "explanation": "Когти енота приспособлены к лазанию и манипуляциям, но не являются полностью втяжными, как у кошек. Источник: National Wildlife Federation, Raccoon."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-008",
+      "type": "choice",
+      "text": "Какое положение глаз помогает еноту оценивать расстояние до предмета перед собой?",
+      "options": [
+        "На кончиках ушей",
+        "Только по бокам",
+        "Направленное вперёд",
+        "На макушке"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Переднее расположение глаз даёт перекрытие полей зрения и способствует бинокулярной оценке глубины. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-009",
+      "type": "choice",
+      "text": "Какое утверждение о зубах енота верно?",
+      "options": [
+        "Это беззубое животное",
+        "У него китовый ус",
+        "Они подходят к смешанному рациону",
+        "У него только резцы, как у бобра"
+      ],
+      "correct_answer": 2,
+      "difficulty": 5,
+      "explanation": "Зубы енота сочетают признаки, полезные для поедания разнообразной растительной и животной пищи. Источник: Animal Diversity Web, Procyon lotor."
+    },
+    {
+      "id": "nature_raccoons_anatomy-expanded-010",
+      "type": "choice",
+      "text": "Зачем еноту длинные вибриссы на морде?",
+      "options": [
+        "Слышать ультразвук",
+        "Ощупывать окружающее пространство",
+        "Охлаждать кровь",
+        "Вырабатывать яд"
+      ],
+      "correct_answer": 1,
+      "difficulty": 5,
+      "explanation": "Вибриссы работают как чувствительные осязательные волосы и особенно полезны в темноте. Источник: National Park Service, Raccoon."
     }
   ]
 }

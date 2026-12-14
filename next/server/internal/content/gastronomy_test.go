@@ -68,7 +68,7 @@ func TestGastronomyMigrationPreservesDistinctLegacyIdentityAndAnswers(t *testing
 			t.Fatal("mapped manifest cannot be reused:", err)
 		}
 	}
-	if count != 221 {
-		t.Fatalf("want 221 preserved questions, got %d", count)
+	if count != 332 {
+		t.Fatalf("want 332 preserved questions, got %d", count)
 	}
 }

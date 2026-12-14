@@ -40,7 +40,7 @@ func TestAuditReportsEveryFileWithoutPublishing(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
 		t.Fatal(err)
 	}
-	if report.Files != 3 || report.Questions != 50 || report.Ready != 0 || report.Blocked != 3 || len(report.Packs) != 3 {
+	if report.Files != 3 || report.Questions != 100 || report.Ready != 0 || report.Blocked != 3 || len(report.Packs) != 3 {
 		t.Fatalf("incomplete report: %+v", report)
 	}
 	for _, p := range report.Packs[:2] {
@@ -72,7 +72,7 @@ func TestAuditReportsEveryFileWithoutPublishing(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
 		t.Fatal(err)
 	}
-	if report.Files != 1 || report.Ready != 1 || report.Blocked != 0 || report.Questions != 25 {
+	if report.Files != 1 || report.Ready != 1 || report.Blocked != 0 || report.Questions != 50 {
 		t.Fatalf("wrong valid totals: %+v", report)
 	}
 }
