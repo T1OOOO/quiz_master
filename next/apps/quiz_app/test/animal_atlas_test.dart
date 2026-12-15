@@ -70,6 +70,44 @@ Widget _app({
 }
 
 void main() {
+  // Read the real bundle before widget tests enter a fake async zone.
+  test(
+    'every production animal record has licensed media and a thumbnail',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final animals = await loadAnimals(rootBundle);
+      expect(animals.length, greaterThanOrEqualTo(300));
+      expect(animals.every((a) => a.highlightsRu.isNotEmpty), isTrue);
+      for (final id in ['kakapo', 'addax', 'mountain_pygmy_possum']) {
+        expect(animals.singleWhere((animal) => animal.id == id).isRare, isTrue);
+      }
+
+      final mediaRows = jsonDecode(
+        await rootBundle.loadString('assets/quizipedia/atlas_media.json'),
+      ) as List;
+      final byScopeId = {
+        for (final r in mediaRows.whereType<Map>())
+          '${r['scope']}:${r['id']}': r,
+      };
+      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
+          .listAssets()
+          .toSet();
+      for (final animal in animals) {
+        final media = byScopeId['animals:${animal.id}'];
+        expect(
+          media,
+          isNotNull,
+          reason: 'Missing media for animal ${animal.id}',
+        );
+        for (final key in ['asset', 'thumbnail_asset']) {
+          final path = media![key] as String;
+          expect(bundled.contains(path), isTrue, reason: path);
+          expect(File(path).lengthSync(), greaterThan(0), reason: path);
+        }
+      }
+    },
+  );
+
   test('animal facts retain every source-backed record', () async {
     final facts = animalStudyFacts(await loadAnimals(_Bundle()));
     expect(facts, hasLength(10));
@@ -314,41 +352,4 @@ void main() {
     expect(find.text('Факт бигля'), findsOneWidget);
     expect(find.text('Источник факта'), findsOneWidget);
   });
-
-  test(
-    'every production animal record has licensed media and a thumbnail',
-    () async {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      final animals = await loadAnimals(rootBundle);
-      expect(animals.length, greaterThanOrEqualTo(300));
-      expect(animals.every((a) => a.highlightsRu.isNotEmpty), isTrue);
-      for (final id in ['kakapo', 'addax', 'mountain_pygmy_possum']) {
-        expect(animals.singleWhere((animal) => animal.id == id).isRare, isTrue);
-      }
-
-      final mediaRows = jsonDecode(
-        await rootBundle.loadString('assets/quizipedia/atlas_media.json'),
-      ) as List;
-      final byScopeId = {
-        for (final r in mediaRows.whereType<Map>())
-          '${r['scope']}:${r['id']}': r,
-      };
-      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
-          .listAssets()
-          .toSet();
-      for (final animal in animals) {
-        final media = byScopeId['animals:${animal.id}'];
-        expect(
-          media,
-          isNotNull,
-          reason: 'Missing media for animal ${animal.id}',
-        );
-        for (final key in ['asset', 'thumbnail_asset']) {
-          final path = media![key] as String;
-          expect(bundled.contains(path), isTrue, reason: path);
-          expect(File(path).lengthSync(), greaterThan(0), reason: path);
-        }
-      }
-    },
-  );
 }
