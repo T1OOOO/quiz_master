@@ -475,6 +475,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   String? regionalCountry;
   Map<String, dynamic> regionalRows = {};
   Set<String>? regionCountries;
+  Set<String> _generalRegions = {};
+  bool _regionalGeneral = false;
+  bool _upgradingRegions = false;
   bool _regionLabelsReady = false, _regionLabelsPending = false;
   Future<List>? _regionLabels;
   Future<List>? _regionProfiles;
@@ -689,6 +692,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     foodSources = [];
     waters = {};
     regionalCountry = null;
+    _regionalGeneral = false;
     regionalRows = {};
     admin1Installed = false;
     waterSources = [];
@@ -1460,17 +1464,28 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await addLabelLayer('capital-labels', capitals!, 4);
       await addLabelLayer('water-labels', waterLabels!, 0);
       await addLabelLayer('landmarks', landmarks!, 3.5);
+      var namesStarted = false;
+      final started = <String>{};
       loadZoomLabels = () async {
-        if (kIsWeb) {
+        if (!mounted || generation != attempt || controller != c || failed)
+          return;
+        if (kIsWeb && !namesStarted) {
+          namesStarted = true;
           unawaited(_installCountryNames(c, attempt, localizedRu));
         }
-        try {
-          if (!mounted || generation != attempt || controller != c) return;
-          await drawLabels('landmarks', landmarks!);
-          if (!mounted || generation != attempt || controller != c) return;
-          await drawLabels('capital-labels', capitals!);
-        } catch (error) {
-          debugPrint('Knowledge map: detail labels unavailable: $error');
+        for (final entry in <String, Map<String, dynamic>>{
+          if (showLandmarks && landmarks != null) 'landmarks': landmarks!,
+          if (showCapitals && capitals != null) 'capital-labels': capitals!,
+        }.entries) {
+          if (!started.add(entry.key)) continue;
+          try {
+            await drawLabels(entry.key, entry.value);
+          } catch (error) {
+            started.remove(entry.key);
+            if (mounted && generation == attempt && controller == c) {
+              debugPrint('Knowledge map: detail labels unavailable: $error');
+            }
+          }
         }
       };
       await c.addCircleLayer(
@@ -2395,31 +2410,57 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             await c.setGeoJsonSource('regional-centers', empty);
             await c.setGeoJsonSource('admin1', empty);
             if (!current() || id.isEmpty || practice) return;
-            regionCountries ??= (await _loadRegionPart('map_v2/regions/index'))
-                .cast<String>()
-                .toSet();
+            if (regionCountries == null) {
+              final index = jsonDecode(
+                await (widget.bundle ?? rootBundle).loadString(
+                  'assets/quizipedia/map_v2/regions/index.json',
+                ),
+              );
+              regionCountries = (index['countries'] as List)
+                  .cast<String>()
+                  .toSet();
+              _generalRegions = (index['general'] as List)
+                  .cast<String>()
+                  .toSet();
+            }
             if (!current() || !regionCountries!.contains(id)) return;
-            final shapes = jsonDecode(
-              await (widget.bundle ?? rootBundle).loadString(
-                'assets/quizipedia/map_v2/regions/outlines-$id.json',
-                cache: false,
-              ),
-            ) as Map<String, dynamic>;
-            if (!current() || practice) return;
-            await c.setGeoJsonSource('admin1', {
-              'type': 'FeatureCollection',
-              'features': [
-                for (final e in shapes.entries)
-                  {
-                    'type': 'Feature',
-                    'geometry': e.value,
-                    'properties': {'country_id': id, 'region_id': e.key},
-                  },
-              ],
-            });
-            if (!current() || practice) return;
-            regionalRows = shapes;
-            regionalCountry = id;
+          }
+          final upgrade =
+              regionalCountry == id &&
+              _regionalGeneral &&
+              (c.cameraPosition?.zoom ?? 0) >= 4;
+          if (regionalCountry != id || upgrade) {
+            final general =
+                _generalRegions.contains(id) &&
+                (c.cameraPosition?.zoom ?? 0) < 4;
+            final level = general ? 'general' : 'outlines';
+            _upgradingRegions = true;
+            try {
+              final shapes = jsonDecode(
+                await (widget.bundle ?? rootBundle).loadString(
+                  'assets/quizipedia/map_v2/regions/$level-$id.json',
+                  cache: false,
+                ),
+              ) as Map<String, dynamic>;
+              if (!current() || practice) return;
+              await c.setGeoJsonSource('admin1', {
+                'type': 'FeatureCollection',
+                'features': [
+                  for (final e in shapes.entries)
+                    {
+                      'type': 'Feature',
+                      'geometry': e.value,
+                      'properties': {'country_id': id, 'region_id': e.key},
+                    },
+                ],
+              });
+              if (!current() || practice) return;
+              regionalRows = shapes;
+              regionalCountry = id;
+              _regionalGeneral = general;
+            } finally {
+              _upgradingRegions = false;
+            }
           }
           if (_regionLabelsReady ||
               (c.cameraPosition?.zoom ?? 0) < 2.5 ||
@@ -3543,6 +3584,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final c = controller;
     final attempt = generation;
     setState(() => showCapitals = value);
+    if (value && (c?.cameraPosition?.zoom ?? 0) >= 3)
+      unawaited(loadZoomLabels?.call());
     capitalCommands = capitalCommands.catchError((Object _) {}).then((_) async {
       if (!mounted ||
           generation != attempt ||
@@ -3747,6 +3790,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         state?.selectLandmark(null);
       }
     });
+    if (value && (c?.cameraPosition?.zoom ?? 0) >= 3)
+      unawaited(loadZoomLabels?.call());
     if (!value) clearHover();
     try {
       await c?.setLayerVisibility('landmarks', value);
@@ -4319,14 +4364,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
     if (zoom >= 3) {
       final load = loadZoomLabels;
-      loadZoomLabels = null;
       if (load != null) unawaited(load());
     }
     _queueDetails(c);
     final regionId = regionalCountry;
     if (zoom >= 2.5 &&
         regionId != null &&
-        !_regionLabelsReady &&
+        (!_regionLabelsReady || (zoom >= 4 && _regionalGeneral)) &&
+        !_upgradingRegions &&
         !_regionLabelsPending &&
         !practice) {
       unawaited(

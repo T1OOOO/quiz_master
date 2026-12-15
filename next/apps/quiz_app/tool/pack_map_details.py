@@ -61,3 +61,15 @@ for path in sorted(base.parent.glob('admin1-??.json')):
     for r in rows:r.pop('flag',None)
     save(path,rows)
 save(region_dir/'index.json',codes)
+# Overview at zoom < 4. Only split countries whose fine layer exceeds 80 KB.
+levels=[]
+for path in sorted(region_dir.glob('outlines-??.json')):
+    if path.stat().st_size<80000:continue
+    code=path.stem.split('-')[1]
+    levels.append(code)
+    compact={}
+    for key,geometry in json.loads(path.read_bytes()).items():
+        g=shape(geometry).simplify(.016,preserve_topology=True)
+        compact[key]=dict(type=g.geom_type,coordinates=rounded(mapping(g)['coordinates']))
+    save(region_dir/f'general-{code}.json',compact)
+save(region_dir/'index.json',{'countries':codes,'general':levels})

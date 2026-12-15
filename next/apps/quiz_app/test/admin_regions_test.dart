@@ -19,6 +19,13 @@ void main() {
         File('assets/quizipedia/map_v2/regions/outlines-$code.json')
             .readAsStringSync(),
       ) as Map;
+      final general = File(
+        'assets/quizipedia/map_v2/regions/general-$code.json',
+      );
+      if (general.existsSync()) {
+        final low = jsonDecode(general.readAsStringSync()) as Map;
+        expect(low.keys.toSet(), geo.keys.toSet());
+      }
       final labels = jsonDecode(
         File('assets/quizipedia/map_v2/regions/labels-$code.json')
             .readAsStringSync(),
