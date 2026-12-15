@@ -61,25 +61,7 @@ void main() {
       if (phone) {
         await tester.tap(find.byKey(const Key('contents-open')));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Миксы').last);
-        await tester.pumpAndSettle();
-        expect(find.byKey(const Key('toc-browse')), findsOneWidget);
-        final category = find.descendant(
-          of: find.byKey(const Key('catalogue-contents')),
-          matching: find.text('Миксы'),
-        );
-        await tester.tap(category);
-        await tester.pumpAndSettle();
         expect(find.byKey(const Key('toc-browse')), findsNothing);
-        await tester.tap(category);
-        await tester.pumpAndSettle();
-        expect(
-          find.descendant(
-            of: find.byKey(const Key('catalogue-contents')),
-            matching: find.text('Миксы').last,
-          ),
-          findsOneWidget,
-        );
       }
       await tester.enterText(find.byKey(const Key('toc-search')), 'кино стихи');
       await tester.pumpAndSettle();
@@ -100,53 +82,44 @@ void main() {
       );
     });
   }
-  testWidgets('Filter, rotate and fold the shared catalogue', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 844);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.view.resetPhysicalSize);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          discoveryCatalogProvider.overrideWith((_) async => []),
-          studyModulesProvider.overrideWith((_) async => []),
-        ],
-        child: const QuizApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('contents-open')));
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('catalogue-contents')),
-        matching: find.text('География'),
-      ),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(const Key('contents-back')));
-    await tester.pumpAndSettle();
-    tester.view.physicalSize = const Size(844, 390);
-    await tester.pumpAndSettle();
-    final header = find.byKey(const ValueKey('shelf-Мир вокруг нас'));
-    await tester.scrollUntilVisible(
-      header,
-      80,
-      scrollable: find
-          .descendant(
-            of: find.byKey(const PageStorageKey('play-home-all')),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(header);
-    await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.expand_more), findsWidgets);
-    await tester.tap(header);
-    await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.expand_less), findsWidgets);
-  });
+  testWidgets(
+    'First quiz is immediately visible after rotating the catalogue',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith((_) async => []),
+            studyModulesProvider.overrideWith((_) async => []),
+          ],
+          child: const QuizApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('contents-open')));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('catalogue-contents')),
+          matching: find.text('География'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('contents-back')));
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(844, 390);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('shelf-Миксы')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('/series/study/mix-world?part=0')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('block:Миксы')), findsNothing);
+    },
+  );
 
   testWidgets(
     'illustrated shelves keep one topic entry across sizes and text scales',
@@ -503,10 +476,8 @@ void main() {
       await tester.ensureVisible(topic);
       await tester.tap(topic);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('toc-browse')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('toc-browse')));
-      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('shelf-География')), findsOneWidget);
+      expect(find.byKey(const Key('toc-browse')), findsNothing);
       final item = find.byKey(const ValueKey('/series/play/flags?part=0'));
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();

@@ -107,12 +107,12 @@ const _pictureSections = {
 };
 
 const _specialGames = [
-  ('elements', 'Наука', 'Найди элемент в таблице', 'Find the chemical element'),
+  ('elements', 'Наука', 'Химия вокруг нас', 'Everyday chemistry'),
   (
     'name-element',
     'Наука',
-    'Назови выделенный элемент',
-    'Name the highlighted element',
+    'Узнай элемент по свойствам',
+    'Identify elements by properties',
   ),
   ('films', 'Кино', 'Фильмы и афиши', 'Films and posters'),
   ('actors', 'Кино', 'Актёры и роли', 'Actors and roles'),
@@ -160,8 +160,12 @@ Widget? _directGame(
       return const OrganAtlasPage(startIn3D: true);
   }
   return switch (id) {
-    'elements' => const ElementTrainingPage(),
+    'elements' => const ElementTrainingPage(
+      clues: everydayElements,
+      initialMode: ElementTrainingMode.name,
+    ),
     'name-element' => const ElementTrainingPage(
+      clues: propertyElements,
       initialMode: ElementTrainingMode.name,
     ),
     _
@@ -219,7 +223,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     });
   }
 
-  final _folded = <IconData>{};
+  final _catalogScroll = ScrollController();
   final _search = TextEditingController();
   String _query = '';
   @override
@@ -234,6 +238,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   bool get _theory => widget.mode == 'theory';
   @override
   void dispose() {
+    _catalogScroll.dispose();
     _tocSearch.dispose();
     _search.dispose();
     super.dispose();
@@ -818,7 +823,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               )
               .$2,
         );
-        Widget shortcut(String topic) {
+        final offsets = <String, double>{};
+        double preceding = 0;
+        Widget shortcut(String topic, VoidCallback close) {
           final n =
               groups[topic]?.fold<int>(
                 0,
@@ -832,7 +839,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   2 || 3 || 4 => 'темы',
                   _ => 'тем',
                 };
-          void choose() => _showBranch(topic);
+          void choose() {
+            if (!overview || !offsets.containsKey(topic)) {
+              _showBranch(topic);
+              return;
+            }
+            close();
+            if (_catalogScroll.hasClients) {
+              final dest = (preceding + offsets[topic]!).clamp(
+                0.0,
+                _catalogScroll.position.maxScrollExtent,
+              );
+              _catalogScroll.jumpTo(dest);
+            }
+          }
+
           return Semantics(
             label:
                 '${label(topic)}, $n ${ru
@@ -841,7 +862,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ? "topic"
                     : "topics"}',
             button: true,
-            expanded: _branch == topic,
+            expanded: overview ? null : _branch == topic,
             onTap: choose,
             excludeSemantics: true,
             child: ListTile(
@@ -869,7 +890,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 children: [
                   Text('$n'),
                   Icon(
-                    _branch == topic ? Icons.expand_less : Icons.expand_more,
+                    overview
+                        ? Icons.arrow_downward_rounded
+                        : _branch == topic
+                        ? Icons.expand_less
+                        : Icons.expand_more,
                     size: 18,
                   ),
                 ],
@@ -1164,7 +1189,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                 ),
                                 for (final topic in items)
                                   if (categories.contains(topic)) ...[
-                                    shortcut(topic),
+                                    shortcut(topic, close),
                                     if (branch == topic) ...inline,
                                   ],
                               ],
@@ -1218,118 +1243,189 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           },
         );
 
-        Widget topicBlocks(List<String> items, IconData icon) {
-          final topics = [
-            if (icon == Icons.public_rounded) '@map',
-            ...items.where(categories.contains),
-          ];
-          final columns = (width / (176 * scale.clamp(1, 1.35))).floor().clamp(
-            width >= 285 && scale < 1.4 ? 2 : 1,
-            5,
-          );
-          return SliverPadding(
-            padding: EdgeInsets.fromLTRB(margin, 0, margin, 10),
-            sliver: SliverGrid.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                mainAxisExtent: 108 + 58 * scale,
+        Widget leafTile(
+          _Leaf card,
+          double w,
+          double height,
+          bool showSubject,
+        ) => SizedBox(
+          width: w,
+          height: height,
+          child: _TopicTile(
+            key: ValueKey(card.path),
+            title: card.title,
+            visitKey: _visitKeys(Uri.parse(card.path)).lastOrNull,
+            art: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.asset(
+                card.art,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
               ),
-              itemCount: topics.length,
-              itemBuilder: (context, i) {
-                final topic = topics[i];
-                final map = topic == '@map';
-                final n =
-                    groups[topic]?.fold<int>(
-                      0,
-                      (n, g) => n + (leaves[g.path]?.length ?? 1),
-                    ) ??
-                    readOnly[topic] ??
-                    0;
-                final title = map ? t('Карта мира', 'World map') : label(topic);
-                final art = map
-                    ? 'assets/quizipedia/lesson-cat-map.webp'
-                    : catThemeArtAsset(topic);
-                return Material(
-                  key: map
-                      ? const Key('world-atlas-preview')
-                      : ValueKey('block:$topic'),
-                  color: colors.surfaceContainerHigh,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    side: BorderSide(
-                      color: colors.outlineVariant.withValues(alpha: .55),
+            ),
+            details: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (showSubject && card.title != card.subject)
+                  Text(
+                    card.subject,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colors.primary,
                     ),
                   ),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () => open(
-                      map
-                          ? '/atlas/map-preview'
-                          : Uri(
-                              path: '/quizipedia',
-                              queryParameters: {
-                                'topic': topic,
-                                if (!groups.containsKey(topic))
-                                  'mode': 'theory',
-                              },
-                            ).toString(),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        strings.uiQuestionsCount(card.count),
+                        style: theme.textTheme.bodySmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: Ink.image(
-                            image: ResizeImage.resizeIfNeeded(
-                              520,
-                              null,
-                              AssetImage(art),
-                            ),
-                            fit: BoxFit.cover,
-                            alignment: const Alignment(0, -.24),
-                          ),
+                    if (card.reading case final String reading)
+                      IconButton(
+                        tooltip: t('Читать', 'Read'),
+                        key: ValueKey('read:${card.path}'),
+                        onPressed: () => open(reading),
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 40,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 9,
-                          ),
-                          child: Row(
+                        icon: const Icon(Icons.menu_book_outlined, size: 20),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+            onTap: () => open(card.path),
+          ),
+        );
+
+        Widget catalogue() {
+          final layout = _topicGrid(
+            context,
+            width,
+          ) as SliverGridDelegateWithFixedCrossAxisCount;
+          final columns = layout.crossAxisCount;
+          final w = (width - 12 * (columns - 1)) / columns;
+          final h = layout.mainAxisExtent! + 24;
+          final rows = <({String topic, List<_Leaf> cards})>[];
+          final seen = <String>{};
+          final headingHeight = 32.0 + 32 * max(scale, 1.0);
+          var offset = 0.0;
+          for (final topic in categories) {
+            final cards = <_Leaf>[];
+            for (final game in groups[topic] ?? const <_GameLink>[]) {
+              final parts = leaves[game.path] ?? const <_Leaf>[];
+              if (parts.isEmpty) {
+                if (seen.add(game.path))
+                  cards.add((
+                    path: game.path,
+                    title: game.title,
+                    subject: game.title,
+                    topic: topic,
+                    art: catThemeArtAsset(topic),
+                    count: game.questionCount,
+                    reading: readingByGame[game.path],
+                  ));
+              } else {
+                for (final card in parts) {
+                  if (seen.add(card.path)) cards.add(card);
+                }
+              }
+            }
+            if (cards.isEmpty) continue;
+            offsets[topic] = offset;
+            rows.add((topic: topic, cards: const <_Leaf>[]));
+            offset += headingHeight;
+            for (var i = 0; i < cards.length; i += columns) {
+              rows.add((
+                topic: topic,
+                cards: cards.sublist(i, min(i + columns, cards.length)),
+              ));
+              offset += h + 12;
+            }
+          }
+          return SliverLayoutBuilder(
+            builder: (context, constraints) {
+              preceding = constraints.precedingScrollExtent;
+              return SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: margin),
+                sliver: SliverVariedExtentList.builder(
+                  itemCount: rows.length,
+                  itemExtentBuilder: (i, _) => i >= rows.length
+                      ? null
+                      : rows[i].cards.isEmpty
+                      ? headingHeight
+                      : h + 12,
+                  itemBuilder: (context, i) {
+                    final row = rows[i];
+                    if (row.cards.isEmpty) {
+                      final icon = shelves
+                          .firstWhere(
+                            (s) => s.$3.contains(row.topic),
+                            orElse: () => shelves.last,
+                          )
+                          .$2;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Stack(
+                            fit: StackFit.expand,
                             children: [
-                              Expanded(
-                                child: Text(
-                                  title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    fontWeight: FontWeight.w800,
+                              Image.asset(
+                                scene(icon),
+                                fit: BoxFit.cover,
+                                excludeFromSemantics: true,
+                              ),
+                              ColoredBox(
+                                color: const Color(0x99081830),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                  ),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Semantics(
+                                      header: true,
+                                      child: Text(
+                                        label(row.topic),
+                                        key: ValueKey('shelf-${row.topic}'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.titleMedium
+                                            ?.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 5),
-                              if (map)
-                                Icon(
-                                  Icons.public,
-                                  color: colors.primary,
-                                  size: 18,
-                                )
-                              else
-                                Text(
-                                  '$n',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colors.primary,
-                                  ),
-                                ),
                             ],
                           ),
                         ),
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final (index, card) in row.cards.indexed) ...[
+                          if (index != 0) const SizedBox(width: 12),
+                          leafTile(card, w, h, true),
+                        ],
                       ],
-                    ),
-                  ),
-                );
-              },
-            ),
+                    );
+                  },
+                ),
+              );
+            },
           );
         }
 
@@ -1386,77 +1482,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         runSpacing: 12,
                         children: [
                           for (final card in cards)
-                            SizedBox(
-                              width: w,
-                              height: layout.mainAxisExtent! + 24,
-                              child: _TopicTile(
-                                key: ValueKey(card.path),
-                                title: card.title,
-                                visitKey: _visitKeys(Uri.parse(card.path))
-                                    .lastOrNull,
-                                art: ClipRRect(
-                                  borderRadius: BorderRadius.circular(14),
-                                  child: Image.asset(
-                                    card.art,
-                                    fit: BoxFit.cover,
-                                    excludeFromSemantics: true,
-                                  ),
-                                ),
-                                details: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    if (subjects.length > 1 &&
-                                        card.title != card.subject)
-                                      Text(
-                                        card.subject,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.labelSmall
-                                            ?.copyWith(color: colors.primary),
-                                      ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            strings.uiQuestionsCount(
-                                              card.count,
-                                            ),
-                                            style: theme.textTheme.bodySmall,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        if (card.reading
-                                            case final String reading)
-                                          TextButton.icon(
-                                            key: ValueKey('read:${card.path}'),
-                                            onPressed: () => open(reading),
-                                            style: TextButton.styleFrom(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 6,
-                                                  ),
-                                              minimumSize: const Size(40, 38),
-                                              tapTargetSize:
-                                                  MaterialTapTargetSize
-                                                      .shrinkWrap,
-                                            ),
-                                            icon: const Icon(
-                                              Icons.menu_book_outlined,
-                                              size: 17,
-                                            ),
-                                            label: Text(
-                                              t('Читать', 'Read'),
-                                              maxLines: 1,
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                onTap: () => open(card.path),
-                              ),
+                            leafTile(
+                              card,
+                              w,
+                              layout.mainAxisExtent! + 24,
+                              subjects.length > 1,
                             ),
                         ],
                       ),
@@ -1598,6 +1628,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ),
         );
         final grid = CustomScrollView(
+          controller: _catalogScroll,
           key: PageStorageKey('play-home-${current ?? "all"}'),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
@@ -1688,6 +1719,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     ),
                                   ),
                           ),
+                          if (overview)
+                            IconButton(
+                              key: const Key('world-atlas-preview'),
+                              tooltip: t('Карта мира', 'World map'),
+                              onPressed: () => open('/atlas/map-preview'),
+                              icon: const Icon(Icons.public_rounded),
+                            ),
                           PopupMenuButton<String>(
                             tooltip: t('Меню', 'Menu'),
                             icon: const Icon(Icons.menu_rounded),
@@ -1804,53 +1842,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     .toList(),
               ),
             ],
-            if (overview)
-              for (final (name, icon, items) in shelves)
-                if (items.any(categories.contains)) ...[
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(margin, 12, margin, 12),
-                    sliver: SliverToBoxAdapter(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Material(
-                            borderRadius: BorderRadius.circular(18),
-                            clipBehavior: Clip.antiAlias,
-                            child: Ink.image(
-                              image: AssetImage(scene(icon)),
-                              fit: BoxFit.cover,
-                              child: Ink(
-                                color: const Color(0x99081830),
-                                child: ListTile(
-                                  key: ValueKey('shelf-$name'),
-                                  title: Text(
-                                    name,
-                                    style: theme.textTheme.titleMedium
-                                        ?.copyWith(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                  ),
-                                  trailing: Icon(
-                                    _folded.contains(icon)
-                                        ? Icons.expand_more
-                                        : Icons.expand_less,
-                                    color: Colors.white,
-                                  ),
-                                  onTap: () => setState(() {
-                                    if (!_folded.remove(icon))
-                                      _folded.add(icon);
-                                  }),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (!_folded.contains(icon)) topicBlocks(items, icon),
-                ],
+            if (overview) catalogue(),
             const SliverToBoxAdapter(child: SizedBox(height: 72)),
           ],
         );

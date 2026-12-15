@@ -2058,12 +2058,179 @@ class _ElementSheetState extends State<_ElementSheet> {
 
 enum ElementTrainingMode { find, name }
 
+// Clues are keyed by atomic number, independent of the order of a round.
+const everydayElements = <int, (String, String)>{
+  2: (
+    'Каким лёгким негорючим газом наполняют праздничные шары?',
+    'Which light, nonflammable gas fills party balloons?',
+  ),
+  3: (
+    'Какой лёгкий металл дал название ионным аккумуляторам смартфонов?',
+    'Which light metal gives its name to the ion batteries in smartphones?',
+  ),
+  6: (
+    'И графит карандаша, и алмаз состоят из атомов одного элемента. Какого?',
+    'Which element forms both pencil graphite and diamond?',
+  ),
+  10: (
+    'Какой благородный газ даёт красно-оранжевое свечение в рекламных трубках?',
+    'Which noble gas glows red-orange in advertising tubes?',
+  ),
+  11: (
+    'Какой металл входит в состав поваренной соли вместе с хлором?',
+    'What metal combines with chlorine in table salt?',
+  ),
+  12: (
+    'Какой металл находится в центре молекулы хлорофилла?',
+    'Which metal sits at the centre of chlorophyll?',
+  ),
+  13: (
+    'Из какого лёгкого металла обычно делают кухонную фольгу?',
+    'Which lightweight metal is common in kitchen foil?',
+  ),
+  14: (
+    'Какой полупроводник получают из сырья, богатого кварцем, для изготовления микрочипов?',
+    'Which chip semiconductor comes from quartz-rich raw material?',
+  ),
+  15: (
+    'Название какого элемента скрыто в слове «фосфат» на упаковке удобрения?',
+    'Which element is named in the word phosphate on fertiliser labels?',
+  ),
+  20: (
+    'Какой металл входит в состав мела и яичной скорлупы в виде карбоната?',
+    'Which metal forms the carbonate in chalk and eggshells?',
+  ),
+  22: (
+    'Диоксид какого металла известен как белый пигмент E171?',
+    'Which metal gives the white pigment E171, its dioxide?',
+  ),
+  24: (
+    'Какой металл образует защитную оксидную плёнку на нержавеющей стали?',
+    'Which metal forms a protective oxide layer on stainless steel?',
+  ),
+  26: (
+    'Какой металл в составе гемоглобина связывает кислород?',
+    'Which metal binds oxygen in haemoglobin?',
+  ),
+  29: (
+    'Какой красноватый металл используют для жил электрических проводов?',
+    'Which reddish metal is used in electrical wires?',
+  ),
+  30: (
+    'Каким металлом покрывают сталь при горячем цинковании?',
+    'Which metal coats steel during hot-dip galvanising?',
+  ),
+  47: (
+    'Галогениды какого драгоценного металла чувствительны к свету в фотоплёнке?',
+    'Which precious metal forms light-sensitive halides in photographic film?',
+  ),
+  50: (
+    'Какой металл вместе с медью образует классическую бронзу?',
+    'Which metal combines with copper to make traditional bronze?',
+  ),
+  53: (
+    'Какой галоген добавляют в пищевую соль для профилактики его дефицита?',
+    'Which halogen is added to table salt to prevent deficiency?',
+  ),
+  74: (
+    'Из какого тугоплавкого металла делают нити ламп накаливания?',
+    'Which refractory metal is used for incandescent lamp filaments?',
+  ),
+  82: (
+    'Какой тяжёлый металл служит основой обычного автомобильного кислотного аккумулятора?',
+    'Which heavy metal is used in conventional car starter batteries?',
+  ),
+};
+const propertyElements = <int, (String, String)>{
+  1: (
+    'У атома какого элемента в ядре всего один протон?',
+    'Which element has just one proton in its nucleus?',
+  ),
+  5: (
+    'Какой элемент дал имя семейству полуметаллов и металлов в группе 13 и имеет символ B?',
+    'Which element heads group 13 and has the symbol B?',
+  ),
+  7: (
+    'Какой газ составляет около 78% объёма сухого воздуха?',
+    'Which gas makes up about 78% of dry air by volume?',
+  ),
+  8: (
+    'Озон состоит из трёх атомов одного элемента. Какого?',
+    'Which element makes up all three atoms of ozone?',
+  ),
+  9: (
+    'Какой элемент обладает самой высокой электроотрицательностью по шкале Полинга?',
+    'Which element has the highest Pauling electronegativity?',
+  ),
+  16: (
+    'Какой неметалл образует жёлтые кристаллы и входит в состав минерала пирита вместе с железом?',
+    'Which nonmetal forms yellow crystals and combines with iron in pyrite?',
+  ),
+  17: (
+    'Какой галоген при комнатной температуре представляет собой жёлто-зелёный газ?',
+    'Which halogen is a yellow-green gas at room temperature?',
+  ),
+  18: (
+    'Какого благородного газа больше всего в атмосфере Земли?',
+    'Which noble gas is most abundant in Earth’s atmosphere?',
+  ),
+  19: (
+    'Какой щелочной металл окрашивает пламя в лиловый цвет и обозначается буквой K?',
+    'Which alkali metal has a lilac flame and the symbol K?',
+  ),
+  27: (
+    'Какой металл дал имя насыщенному синему пигменту и находится в центре витамина B12?',
+    'Which metal gives a vivid blue pigment its name and is central to vitamin B12?',
+  ),
+  28: (
+    'Какой магнитный металл входит в состав метеоритного железа и обозначается Ni?',
+    'Which magnetic metal in meteoric iron has the symbol Ni?',
+  ),
+  31: (
+    'Какой металл с символом Ga плавится уже при температуре около 30 °C?',
+    'Which metal with symbol Ga melts at around 30 °C?',
+  ),
+  35: (
+    'Какой неметалл при 20 °C и обычном давлении является жидкостью?',
+    'Which nonmetal is liquid at 20 °C and normal pressure?',
+  ),
+  36: (
+    'Какой благородный газ следует за бромом и завершает четвёртый период?',
+    'Which noble gas follows bromine and ends period four?',
+  ),
+  54: (
+    'Какой тяжёлый благородный газ используется в ионных двигателях и обозначается Xe?',
+    'Which heavy noble gas used in ion thrusters has the symbol Xe?',
+  ),
+  55: (
+    'По переходу в атоме какого элемента с массовым числом 133 определяют секунду?',
+    'The second is defined by a transition in isotope 133 of which element?',
+  ),
+  78: (
+    'Какой драгоценный металл обозначается Pt и дал название целой группе металлов?',
+    'Which precious metal has symbol Pt and gives its name to a group of metals?',
+  ),
+  79: (
+    'Какой жёлтый металл настолько ковок, что из него делают сусальные листы?',
+    'Which yellow metal is famously malleable enough to be beaten into decorative leaf?',
+  ),
+  80: (
+    'Какой металл при 20 °C представляет собой серебристую жидкость?',
+    'Which metal is a silvery liquid at 20 °C?',
+  ),
+  86: (
+    'Какой радиоактивный благородный газ завершает шестой период?',
+    'Which radioactive noble gas ends period six?',
+  ),
+};
+
 /// Two quick drills on the table: find a named element, or name the
 /// highlighted one. Distractors are neighbours by period and group.
 class ElementTrainingPage extends StatefulWidget {
   const ElementTrainingPage({
     super.key,
     this.initialNumber,
+    this.clues,
     this.chapter,
     this.initialMode = ElementTrainingMode.find,
     this.seed,
@@ -2071,6 +2238,7 @@ class ElementTrainingPage extends StatefulWidget {
 
   /// First question is about this element, if given.
   final int? initialNumber;
+  final Map<int, (String, String)>? clues;
   final List<PeriodicElement>? chapter;
   final ElementTrainingMode initialMode;
   final int? seed;
@@ -2082,7 +2250,9 @@ class ElementTrainingPage extends StatefulWidget {
 class _ElementTrainingPageState extends State<ElementTrainingPage> {
   late final Random _random = Random(widget.seed);
   late ElementTrainingMode _mode = widget.initialMode;
-  late final _chapter = widget.chapter?.toList()?..shuffle(_random);
+  late final _chapter =
+      (widget.clues?.keys.map(elementByNumber) ?? widget.chapter)?.toList()
+        ?..shuffle(_random);
   bool _finished = false;
   final _zoom = TransformationController();
   final _recent = <int>[];
@@ -2136,7 +2306,7 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
       _order[d.number] = _random.nextDouble();
     }
     _answer = null;
-    _zoomTarget = _mode == ElementTrainingMode.name
+    _zoomTarget = widget.clues == null && _mode == ElementTrainingMode.name
         ? (target.number, ++_zoomRevision)
         : null;
     if (_mode == ElementTrainingMode.find) _zoom.value = Matrix4.identity();
@@ -2195,8 +2365,12 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
       key: const Key('training-grid'),
       russian: _isRussian(context),
       colorOf: (e) => elementColor(e, ElementColorMode.category, brightness),
-      isDimmed: (e) => naming && _answer == null && e.number != _target.number,
-      selected: naming ? _target.number : null,
+      isDimmed: (e) =>
+          widget.clues == null &&
+          naming &&
+          _answer == null &&
+          e.number != _target.number,
+      selected: naming && widget.clues == null ? _target.number : null,
       marks: _marks,
       onSelect: naming ? (_) {} : _answerWith,
       zoomable: zoomable,
@@ -2209,6 +2383,7 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
   Widget _prompt(BuildContext context) {
     final theme = Theme.of(context);
     final russian = _isRussian(context);
+    final clue = widget.clues?[_target.number];
     final name = russian ? _target.nameRu : _target.name;
     return Card(
       margin: EdgeInsets.zero,
@@ -2218,7 +2393,9 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _mode == ElementTrainingMode.find
+              clue != null
+                  ? _t(context, 'Which element?', 'Какой это элемент?')
+                  : _mode == ElementTrainingMode.find
                   ? _t(context, 'Find on the table:', 'Найдите в таблице:')
                   : _t(
                       context,
@@ -2229,7 +2406,9 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
             ),
             const SizedBox(height: 4),
             Text(
-              _mode == ElementTrainingMode.find
+              clue != null
+                  ? (russian ? clue.$1 : clue.$2)
+                  : _mode == ElementTrainingMode.find
                   ? name
                   : _t(
                       context,
@@ -2237,7 +2416,9 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
                       'Выберите название выделенной клетки',
                     ),
               key: const Key('training-prompt'),
-              style: _mode == ElementTrainingMode.find
+              style: clue != null
+                  ? theme.textTheme.titleMedium
+                  : _mode == ElementTrainingMode.find
                   ? theme.textTheme.headlineSmall
                   : theme.textTheme.bodyMedium,
             ),

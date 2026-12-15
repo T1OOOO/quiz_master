@@ -484,6 +484,8 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
   }
 
   String _libraryArt(StudyModule m) {
+    final illustration = _studyIllustration(m);
+    if (illustration != null && m.questions.isEmpty) return illustration;
     final cover = homeChapterIndex['study/${m.id}']?.firstOrNull;
     if (cover != null) return 'assets/quizipedia/tile-${cover[5]}.webp';
     final folder = _studyLibraryFolder(m.category).split('/').first;
@@ -1579,7 +1581,7 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
               key: ValueKey(question.id),
               question: publicQuestion,
               submitting: _wasCorrect != null,
-              reveal: null,
+              reveal: reveal,
               showExplanation: false,
               onAnswer: (value) =>
                   _answer(question, value as String, optionIndexes),
@@ -1587,57 +1589,92 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 820),
-                child: ListView(
-                  key: ValueKey((_index, _wasCorrect)),
-                  padding: EdgeInsets.all(compact ? 8 : 16),
+                child: Column(
                   children: [
-                    Row(
-                      children: [
-                        if (compact)
-                          const Spacer()
-                        else
-                          Expanded(
-                            child: Text(
-                              AppLocalizations.of(context)!.studyUnranked,
-                              key: const Key('study-unranked-label'),
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
+                    Expanded(
+                      child: ListView(
+                        key: ValueKey(_index),
+                        padding: EdgeInsets.all(compact ? 8 : 16),
+                        children: [
+                          Row(
+                            children: [
+                              if (compact)
+                                const Spacer()
+                              else
+                                Expanded(
+                                  child: Text(
+                                    AppLocalizations.of(context)!.studyUnranked,
+                                    key: const Key('study-unranked-label'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                ),
+                              Text('${_index + 1} / ${_order.length}'),
+                            ],
                           ),
-                        Text('${_index + 1} / ${_order.length}'),
-                      ],
+                          SizedBox(height: compact ? 4 : 12),
+                          LinearProgressIndicator(
+                            value: (_index + 1) / _order.length,
+                          ),
+                          SizedBox(height: compact ? 6 : 20),
+                          if (illustration != null && size.width >= 680)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(flex: 2, child: illustration),
+                                const SizedBox(width: 12),
+                                Expanded(flex: 5, child: card),
+                              ],
+                            )
+                          else ...[
+                            ?illustration,
+                            card,
+                          ],
+                          if (_wasCorrect != null)
+                            _StudyFeedbackPanel(
+                              question: question,
+                              module: module,
+                              reveal: reveal,
+                              correct: _wasCorrect!,
+                              paused: _paused,
+                              onPause: _pause,
+                            ),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: compact ? 4 : 12),
-                    LinearProgressIndicator(
-                      value: (_index + 1) / _order.length,
-                    ),
-                    SizedBox(height: compact ? 6 : 20),
                     if (_wasCorrect != null)
-                      FocusScope(
-                        node: _feedbackScope,
-                        autofocus: true,
-                        child: _StudyFeedbackPanel(
-                          question: question,
-                          module: module,
-                          reveal: reveal,
-                          correct: _wasCorrect!,
-                          paused: _paused,
-                          onPause: _pause,
-                          onContinue: _advance,
+                      SafeArea(
+                        top: false,
+                        child: FocusScope(
+                          node: _feedbackScope,
+                          autofocus: true,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              if (_wasCorrect == true && !_paused)
+                                TextButton(
+                                  autofocus: true,
+                                  key: const Key('study-pause'),
+                                  onPressed: _pause,
+                                  child: Text(
+                                    AppLocalizations.of(context)!.studyPause,
+                                  ),
+                                ),
+                              FilledButton(
+                                autofocus: _wasCorrect == false || _paused,
+                                key: const Key('study-continue'),
+                                onPressed: _advance,
+                                child: Text(
+                                  AppLocalizations.of(context)!.studyContinue,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    if (illustration != null && size.width >= 680)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 2, child: illustration),
-                          const SizedBox(width: 12),
-                          Expanded(flex: 5, child: card),
-                        ],
-                      )
-                    else ...[
-                      ?illustration,
-                      card,
-                    ],
                   ],
                 ),
               ),
@@ -1661,13 +1698,12 @@ class _StudyFeedbackPanel extends StatelessWidget {
     required this.correct,
     required this.paused,
     required this.onPause,
-    required this.onContinue,
   });
   final StudyQuestion question;
   final StudyModule module;
   final Reveal? reveal;
   final bool correct, paused;
-  final VoidCallback onPause, onContinue;
+  final VoidCallback onPause;
   @override
   Widget build(BuildContext context) {
     final referenced =
@@ -1735,26 +1771,6 @@ class _StudyFeedbackPanel extends StatelessWidget {
                 if (correct && !paused)
                   Text(AppLocalizations.of(context)!.studyNextSecond),
                 const SizedBox(height: 8),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (correct && !paused)
-                      TextButton(
-                        autofocus: true,
-                        key: const Key('study-pause'),
-                        onPressed: onPause,
-                        child: Text(AppLocalizations.of(context)!.studyPause),
-                      ),
-                    FilledButton(
-                      autofocus: !correct || paused,
-                      key: const Key('study-continue'),
-                      onPressed: onContinue,
-                      child: Text(AppLocalizations.of(context)!.studyContinue),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),

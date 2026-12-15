@@ -306,8 +306,10 @@ void main() {
       await _pump(tester, const StudyPracticePage(moduleId: 'history'));
       expect(find.text('1 / 20'), findsOneWidget);
       final firstQuestion = _currentQuestion(tester);
+      final before = tester.getTopLeft(find.text('Choice C').first);
       await tester.tap(find.text('Choice C').first);
       await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.getTopLeft(find.text('Choice C').first), before);
       expect(find.byKey(const Key('study-feedback-inline')), findsOneWidget);
       expect(find.text('Reason from the source.'), findsNothing);
       await tester.pump(const Duration(seconds: 1));

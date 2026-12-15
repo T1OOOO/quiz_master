@@ -1,3 +1,4 @@
+import { components } from './bone-parts.js';
 import {
   AmbientLight, Box3, Color, DirectionalLight, Group, HemisphereLight,
   MeshStandardMaterial, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3,
@@ -131,7 +132,7 @@ function initialize() {
   const key = (mesh) => mesh.name;
   const baseKey = (name) => name.replace(/_[lr]$/, '');
   function displayName(name) {
-    if (!ru) return catalog.get(name)?.label ?? name;
+    if (!ru) return catalog.get(name)?.label ?? (name.endsWith('_l')?'Left ':'Right ') + baseKey(name);
     const label = labels[name] ?? labels[baseKey(name)];
     if (!label) return catalog.get(name)?.label ?? name;
     if (labels[name] || name === baseKey(name)) return label;
@@ -165,11 +166,35 @@ function initialize() {
     });
     group.removeFromParent();
   }
+  function splitLimbs(group) {
+    const limbs = [];
+    group.traverse(m => { if (m.isMesh && /^(forearm|lower_leg)_[lr]$/.test(m.name)) limbs.push(m); });
+    for (const original of limbs) {
+      const geometry = original.geometry;
+      const positions = geometry.getAttribute('position');
+      const point = i => new Vector3().fromBufferAttribute(positions, i);
+      const parts = components(geometry.index.array, i => point(i).toArray());
+      if (!parts) continue;
+      // In both shipped GLBs the larger, medial component comes first.
+      const names = original.name.startsWith('forearm') ? ['ulna','radius'] : ['tibia','fibula'];
+      for (const [i, indices] of parts.entries()) {
+        const bone = original.clone(false);
+        bone.name = names[i] + original.name.slice(-2);
+        bone.userData.groupKey = original.name;
+        bone.geometry = geometry.clone().setIndex(indices);
+        bone.geometry.boundingBox = new Box3().setFromPoints(indices.map(point));
+        original.parent.add(bone);
+      }
+      original.removeFromParent();
+      geometry.dispose();
+    }
+  }
   function load(layer) {
     if (requests.has(layer)) return requests.get(layer);
     const token = generation;
     const request = loader.loadAsync(`./${sex}-${layer}.glb`).then(({ scene: group }) => {
       if (token !== generation) { dispose(group); return; }
+      if (layer === 'skeleton') splitLimbs(group);
       group.traverse((mesh) => {
         if (mesh.isMesh) separateMaterial(mesh, layer);
       });
@@ -234,6 +259,10 @@ function initialize() {
   // entry and the highlighted mesh unmistakably belong together.
   function updateContents() {
     const list = $('contents-list');
+    for (const button of document.querySelectorAll('[data-layer]')) {
+      button.setAttribute('aria-pressed',String(active.has(button.dataset.layer)));
+    }
+    const query = $('part-search').value.trim().toLowerCase().replaceAll('ё','е');
     if (practiceLayer) {
       list.replaceChildren();
       return;
@@ -243,7 +272,7 @@ function initialize() {
     for (const [layer, group] of groups) {
       if (!group.visible) continue;
       const meshes = [];
-      group.traverse((mesh) => { if (mesh.isMesh) meshes.push(mesh); });
+      group.traverse((mesh) => { if (mesh.isMesh && displayName(key(mesh)).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
       if (!meshes.length) continue;
       const heading = document.createElement('div');
       heading.className = 'contents-group';
@@ -271,7 +300,7 @@ function initialize() {
     if (!count) {
       const empty = document.createElement('p');
       empty.className = 'contents-empty';
-      empty.textContent = t('Выберите слой тела, чтобы открыть оглавление.', 'Choose a body layer to browse its contents.');
+      empty.textContent = query ? t('В этом слое совпадений нет', 'No matches in this layer') : t('Выберите слой тела, чтобы открыть оглавление.', 'Choose a body layer to browse its contents.');
       fragment.append(empty);
     }
     list.replaceChildren(fragment);
@@ -295,8 +324,7 @@ function initialize() {
     paintHighlight(selected);
     $('selection').hidden = !selected || Boolean(practiceLayer);
     if (selected) {
-      selected.material.emissive.set(new Color('#cba357'));
-      selected.material.emissiveIntensity = .28;
+      listSelection();
       $('structure-name').textContent = displayName(key(selected));
       $('details').hidden = !embedded || !cardIds[key(selected)];
     }
@@ -307,13 +335,28 @@ function initialize() {
   // Meshes receive separate materials on load, so a transient hover colour
   // cannot change a sibling structure or the source GLB. Keep the selected
   // answer stronger than hover feedback; click/drag state remains separate.
+  function listSelection() {
+    const row = Array.from($('contents-list').children).find(el=>el.dataset.structure===key(selected));
+    row?.scrollIntoView({block:'nearest'});
+  }
   function paintHighlight(mesh) {
     if (!mesh) return;
+    // Draw the chosen structure after its neighbours, keeping its own depth
+    // so a hidden organ remains legible even behind the ribs or lungs.
+    if (mesh.name !== 'skin') {
+      mesh.renderOrder = mesh === selected ? 1 : 0;
+      mesh.onBeforeRender = mesh === selected ? renderer => renderer.clearDepth() : () => {};
+    }
+    const material = mesh.material;
+    material.userData.originalColor ??= material.color.clone();
+    material.color.copy(material.userData.originalColor);
     if (mesh === selected) {
-      mesh.material.emissive.set(new Color('#cba357'));
-      mesh.material.emissiveIntensity = .28;
+      material.color.set('#009c99');
+      material.emissive.set('#00cec2');
+      material.emissiveIntensity = .42;
     } else if (mesh === hovered) {
-      mesh.material.emissive.set(new Color('#4f9f86'));
+      material.color.set('#f5a040');
+      mesh.material.emissive.set(new Color('#ff932e'));
       mesh.material.emissiveIntensity = .24;
     } else {
       mesh.material.emissive.setRGB(0, 0, 0);
@@ -429,7 +472,8 @@ function initialize() {
 
   function answerModel(name) {
     const group = groups.get(practiceLayer);
-    return [name, name + '_l', name + '_r']
+    const target = name.replace('forearm','radius').replace('lower_leg','tibia');
+    return [target, target + '_l', target + '_r']
       .map((id) => group?.getObjectByName(id)).find(Boolean) ?? null;
   }
 
@@ -441,7 +485,7 @@ function initialize() {
       $('practice-feedback').textContent = t('Нажми на орган или кость в нужном слое.', 'Tap an organ or bone in the question layer.');
       return;
     }
-    if (matches(question[0], key(mesh))) {
+    if (matches(question[0], mesh.userData.groupKey ?? key(mesh))) {
       score++;
       result = t('Верно!', 'Correct!');
       select(mesh);
@@ -489,12 +533,26 @@ function initialize() {
       refresh();
     });
   }
+  const search = $('part-search');
+  if (!ru) { search.placeholder = 'Search this layer'; search.ariaLabel = 'Search contents'; }
+  search.addEventListener('input', updateContents);
+  for (const button of document.querySelectorAll('[data-layer]')) {
+    if (!ru) button.textContent = layers[button.dataset.layer][0];
+    button.addEventListener('click', () => {
+      search.value = '';
+      select(null);
+      setLayers([button.dataset.layer]);
+      reset();
+    });
+  }
   $('layers-button').addEventListener('click', () => $('layers').showModal());
   $('contents-button').addEventListener('click', () => {
     setContentsOpen($('contents').dataset.open !== 'true');
   });
   $('contents-close').addEventListener('click', () => setContentsOpen(false));
-  setContentsOpen(!matchMedia('(max-width: 760px), (max-height: 460px)').matches);
+  const narrow = matchMedia('(max-width: 760px), (max-height: 460px)');
+  narrow.addEventListener('change', () => setContentsOpen(!narrow.matches));
+  setContentsOpen(!narrow.matches);
   $('skin-opacity').addEventListener('input', skinOpacity);
   $('reset').addEventListener('click', reset);
   $('zoom-in').addEventListener('click', () => zoom(.8));

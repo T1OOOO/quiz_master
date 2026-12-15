@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Атлас человека · Квизипедия</title>
-  <link rel="stylesheet" href="viewer.css">
-  <script src="viewer.bundle.js" type="module"></script>
-  <script src="practice-toolbar.js" type="module"></script>
+  <link rel="stylesheet" href="viewer.css?v=22">
+  <script src="viewer.bundle.js?v=22" type="module"></script>
+  <script src="practice-toolbar.js?v=22" type="module"></script>
 </head>
 <body>
   <main class="atlas">
@@ -35,6 +35,11 @@
         <div><strong id="contents-label">Оглавление</strong><small id="contents-note">Выберите часть, чтобы приблизить её</small></div>
         <button id="contents-close" class="contents-close" type="button" aria-label="Закрыть оглавление">×</button>
       </div>
+      <div class="quick-layers">
+        <button type="button" data-layer="skeleton">Кости</button>
+        <button type="button" data-layer="organs">Органы</button>
+      </div>
+      <input type="search" id="part-search" aria-label="Поиск по оглавлению" placeholder="Найти в слое">
       <div id="contents-list" class="contents-list" aria-live="polite"></div>
     </aside>
     <aside class="camera">

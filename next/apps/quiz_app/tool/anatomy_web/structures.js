@@ -1,4 +1,5 @@
 export const labels = {
+  radius:'Лучевая кость', ulna:'Локтевая кость', tibia:'Большеберцовая кость', fibula:'Малоберцовая кость',
   skin: 'Кожа', skull: 'Череп', mandible: 'Нижняя челюсть', teeth: 'Зубы',
   spine_cervical: 'Шейный отдел позвоночника', spine_thoracic: 'Грудной отдел позвоночника',
   spine_lumbar: 'Поясничный отдел позвоночника', clavicle: 'Ключица',
@@ -66,3 +67,10 @@ export const cardIds = {
     'shin_muscles', 'shoulder_muscles', 'trapezius', 'upper_arm_muscles',
   ].includes(id)).flatMap((id) => [id, id + '_l', id + '_r'].map((key) => [key, 'skeletal_muscles']))),
 };
+
+for (const bone of ['tibia','fibula','radius','ulna','femur','patella','humerus','clavicle','scapula']) {
+  cardIds[bone + '_l'] = 'bone-left-' + bone;
+  cardIds[bone + '_r'] = 'bone-right-' + bone;
+}
+for (const id of ['appendix','tongue','pharynx','bronchi','brainstem']) cardIds[id] = id;
+cardIds.sternum = 'bone-sternum';

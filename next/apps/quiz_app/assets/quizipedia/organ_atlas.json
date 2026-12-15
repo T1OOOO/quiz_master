@@ -1,7 +1,7 @@
 {
   "schema_version": "qm-organ-atlas/v1",
-  "coverage_note_ru": "306 учебных структур: крупные органы и железы, основные группы мышц, сухожилия и нервы, 8 групп скелета взрослого человека (206 костей, также представленных отдельными карточками) и 15 отделов мозга. Это обзор; мелкие железы, ядра и микроструктуры перечислены не исчерпывающе. Для парных групп число костей дано суммарно с обеих сторон.",
-  "coverage_note_en": "306 learning structures: major organs and glands, major muscle groups, tendons and nerves, 8 adult skeletal groups (206 bones, also represented by individual cards), and 15 brain regions. This overview is not an exhaustive list of small glands, nuclei or microscopic structures. Counts for paired groups include both sides.",
+  "coverage_note_ru": "311 учебных структур: крупные органы и железы, основные группы мышц, сухожилия и нервы, 8 групп скелета взрослого человека (206 костей, также представленных отдельными карточками) и 15 отделов мозга. Это обзор; мелкие железы, ядра и микроструктуры перечислены не исчерпывающе. Для парных групп число костей дано суммарно с обеих сторон.",
+  "coverage_note_en": "311 learning structures: major organs and glands, major muscle groups, tendons and nerves, 8 adult skeletal groups (206 bones, also represented by individual cards), and 15 brain regions. This overview is not an exhaustive list of small glands, nuclei or microscopic structures. Counts for paired groups include both sides.",
   "sources": [
     {
       "id": "openstax-endocrine",
@@ -9768,6 +9768,168 @@
     },
     {
       "id": "peripheral_nerves", "name_ru": "Периферические нервы", "name_en": "Peripheral nerves", "system_ids": ["nervous"], "kind": "organ", "region": "distributed", "position_ru": "За пределами головного и спинного мозга, по всему телу.", "position_en": "Outside the brain and spinal cord, throughout the body.", "function_ru": "Передают сенсорную информацию к центральной нервной системе и двигательные команды к органам и мышцам.", "function_en": "Carry sensory information to the central nervous system and motor commands to organs and muscles.", "secretions_ru": [], "secretions_en": [], "facts": [{"text_ru": "К периферической нервной системе относят черепные и спинномозговые нервы вместе с их ганглиями.", "text_en": "The peripheral nervous system includes cranial and spinal nerves together with their ganglia.", "source_ids": ["openstax-peripheral-nervous"]}], "note_ru": "Добавлено как карточка без искусственной метки: в 3D-модели отдельно размечены черепные нервы.", "note_en": "Added as a card without an artificial marker: the 3D model separately labels cranial nerves.", "source_ids": ["openstax-peripheral-nervous"]
+    },
+    {
+      "id": "tongue",
+      "name_ru": "Язык",
+      "name_en": "Tongue",
+      "system_ids": [
+        "digestive"
+      ],
+      "kind": "organ",
+      "region": "head",
+      "position_ru": "На дне ротовой полости.",
+      "position_en": "On the floor of the mouth.",
+      "function_ru": "Перемешивает пищу и помогает проглотить её.",
+      "function_en": "Moves food and helps initiate swallowing.",
+      "secretions_ru": [],
+      "secretions_en": [],
+      "facts": [
+        {
+          "text_ru": "Когда вы говорите, одни мышцы меняют форму языка, а другие перемещают его целиком.",
+          "text_en": "During speech some muscles change the shape of the tongue while others move it as a whole.",
+          "source_ids": [
+            "openstax-salivary"
+          ]
+        }
+      ],
+      "note_ru": "",
+      "note_en": "",
+      "source_ids": [
+        "openstax-salivary",
+        "fipat-ta2"
+      ],
+      "name_la": "lingua"
+    },
+    {
+      "id": "pharynx",
+      "name_ru": "Глотка",
+      "name_en": "Pharynx",
+      "system_ids": [
+        "digestive",
+        "respiratory"
+      ],
+      "kind": "organ",
+      "region": "neck",
+      "position_ru": "Позади полостей носа и рта.",
+      "position_en": "Behind the nasal and oral cavities.",
+      "function_ru": "Проводит воздух к гортани, а пищу к пищеводу.",
+      "function_en": "Passes air to the larynx and food toward the esophagus.",
+      "secretions_ru": [],
+      "secretions_en": [],
+      "facts": [
+        {
+          "text_ru": "Когда вы глотаете, мягкое нёбо поднимается и закрывает путь в носоглотку.",
+          "text_en": "When you swallow, the soft palate rises to close off the nasopharynx.",
+          "source_ids": [
+            "openstax-salivary"
+          ]
+        }
+      ],
+      "note_ru": "",
+      "note_en": "",
+      "source_ids": [
+        "openstax-salivary",
+        "fipat-ta2"
+      ],
+      "name_la": "pharynx"
+    },
+    {
+      "id": "bronchi",
+      "name_ru": "Бронхи",
+      "name_en": "Bronchi",
+      "system_ids": [
+        "respiratory"
+      ],
+      "kind": "organ",
+      "region": "thorax",
+      "position_ru": "Начинаются в месте разделения трахеи.",
+      "position_en": "Begin where the trachea divides.",
+      "function_ru": "Распределяют воздух по лёгким.",
+      "function_en": "Distribute air through the lungs.",
+      "secretions_ru": [],
+      "secretions_en": [],
+      "facts": [
+        {
+          "text_ru": "Бронхи ветвятся подобно дереву. У его самых тонких веточек, бронхиол, уже нет хрящевого каркаса.",
+          "text_en": "Bronchi branch like a tree. The smallest branches, the bronchioles, lack supporting cartilage.",
+          "source_ids": [
+            "openstax-respiratory"
+          ]
+        }
+      ],
+      "note_ru": "",
+      "note_en": "",
+      "source_ids": [
+        "openstax-respiratory",
+        "fipat-ta2"
+      ],
+      "name_la": "bronchi"
+    },
+    {
+      "id": "appendix",
+      "name_ru": "Червеобразный отросток",
+      "name_en": "Appendix",
+      "system_ids": [
+        "digestive",
+        "lymphatic"
+      ],
+      "kind": "organ",
+      "region": "abdomen",
+      "position_ru": "Отходит от слепой кишки, обычно справа внизу живота.",
+      "position_en": "Projects from the cecum, usually in the lower right abdomen.",
+      "function_ru": "Лимфоидная ткань в его стенке участвует в иммунной защите кишечника.",
+      "function_en": "Lymphoid tissue in its wall contributes to intestinal immune defense.",
+      "secretions_ru": [],
+      "secretions_en": [],
+      "facts": [
+        {
+          "text_ru": "У этого узкого отростка только один вход. Противоположный конец замкнут.",
+          "text_en": "This slender pouch has a single opening. The opposite end is closed.",
+          "source_ids": [
+            "openstax-intestines"
+          ]
+        }
+      ],
+      "note_ru": "",
+      "note_en": "",
+      "source_ids": [
+        "openstax-intestines",
+        "fipat-ta2"
+      ],
+      "name_la": "appendix vermiformis"
+    },
+    {
+      "id": "brainstem",
+      "name_ru": "Ствол мозга",
+      "name_en": "Brainstem",
+      "system_ids": [
+        "nervous"
+      ],
+      "kind": "organ",
+      "region": "head",
+      "position_ru": "Между промежуточным и спинным мозгом, перед мозжечком.",
+      "position_en": "Between the diencephalon and spinal cord, in front of the cerebellum.",
+      "function_ru": "Проводит нервные сигналы и участвует в регуляции дыхания.",
+      "function_en": "Relays nerve signals and helps regulate breathing.",
+      "secretions_ru": [],
+      "secretions_en": [],
+      "facts": [
+        {
+          "text_ru": "Ствол объединяет три отдела. Сверху вниз идут средний мозг, мост и продолговатый мозг.",
+          "text_en": "The three parts from top to bottom are the midbrain, pons and medulla oblongata.",
+          "source_ids": [
+            "openstax-brain"
+          ]
+        }
+      ],
+      "note_ru": "",
+      "note_en": "",
+      "source_ids": [
+        "openstax-brain",
+        "fipat-ta2"
+      ],
+      "name_la": "truncus encephali"
     }
   ],
   "questions": [

@@ -18,6 +18,20 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
   final key = kind == 'atlas'
       ? 'play/${uri.queryParameters['practice']}'
       : '$kind/$id';
+  if (kind == 'play' && (id == 'elements' || id == 'name-element')) {
+    final everyday = id == 'elements';
+    return [
+      (
+        path: game.path,
+        title: game.title,
+        subject: ru ? 'Химия' : 'Chemistry',
+        topic: game.topic,
+        art: 'assets/quizipedia/${everyday ? 'home' : 'lesson'}-chemistry.webp',
+        count: everyday ? everydayElements.length : propertyElements.length,
+        reading: '/play/elements?read=1',
+      ),
+    ];
+  }
   final parts = index[key] as List?;
   if (parts == null || uri.queryParameters.containsKey('group')) return [];
   return [

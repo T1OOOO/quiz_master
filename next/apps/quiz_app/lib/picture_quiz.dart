@@ -2889,8 +2889,9 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
                     when url.startsWith('https://'))
                   OutlinedButton.icon(
                     onPressed: () {
-                      if (_player.state == PlayerState.playing)
+                      if (_player.state == PlayerState.playing) {
                         unawaited(_player.pause());
+                      }
                       launchUrl(
                         Uri.parse(url),
                         mode: LaunchMode.externalApplication,

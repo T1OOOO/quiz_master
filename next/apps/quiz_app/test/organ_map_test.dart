@@ -52,7 +52,7 @@ void main() {
         ) as Map<String, dynamic>;
       });
       final ids = (raw['organs'] as List).cast<Map>();
-      expect(ids, hasLength(306));
+      expect(ids, hasLength(311));
       expect(find.byKey(const Key('organ-list-heart')), findsNothing);
       await tester.ensureVisible(find.byKey(const Key('organ-directory')));
       await tester.tap(find.byKey(const Key('organ-directory')));
@@ -63,7 +63,7 @@ void main() {
               widget is ListTile &&
               widget.key.toString().contains('organ-list-'),
         ),
-        findsNWidgets(306),
+        findsNWidgets(311),
       );
       await tester.ensureVisible(find.byKey(const Key('organ-search')));
       await tester.enterText(find.byKey(const Key('organ-search')), 'thyroid');

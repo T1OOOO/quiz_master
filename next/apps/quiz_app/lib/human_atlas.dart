@@ -82,40 +82,42 @@ class _HumanAtlasPageState extends State<HumanAtlasPage> {
       top: false,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              children: [
-                for (final level in _AtlasLevel.values)
-                  if (level != _AtlasLevel.model || supportsAnatomy3D)
-                    ChoiceChip(
-                      key: Key('human-atlas-${level.name}'),
-                      shape: const StadiumBorder(),
-                      side: BorderSide.none,
-                      backgroundColor: Theme.of(context)
-                          .colorScheme
-                          .surfaceContainer,
-                      selectedColor: Theme.of(context).colorScheme.primary,
-                      labelStyle: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: _level == level
-                            ? Theme.of(context).colorScheme.onPrimary
-                            : Theme.of(context).colorScheme.onSurface,
+          if (!supportsAnatomy3D || _level != _AtlasLevel.model) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  for (final level in _AtlasLevel.values)
+                    if (level != _AtlasLevel.model || supportsAnatomy3D)
+                      ChoiceChip(
+                        key: Key('human-atlas-${level.name}'),
+                        shape: const StadiumBorder(),
+                        side: BorderSide.none,
+                        backgroundColor: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainer,
+                        selectedColor: Theme.of(context).colorScheme.primary,
+                        labelStyle: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: _level == level
+                              ? Theme.of(context).colorScheme.onPrimary
+                              : Theme.of(context).colorScheme.onSurface,
+                        ),
+                        showCheckmark: false,
+                        label: Text(_label(level)),
+                        selected: _level == level,
+                        onSelected: (_) => setState(() {
+                          _level = level;
+                          _startInPractice = false;
+                        }),
                       ),
-                      showCheckmark: false,
-                      label: Text(_label(level)),
-                      selected: _level == level,
-                      onSelected: (_) => setState(() {
-                        _level = level;
-                        _startInPractice = false;
-                      }),
-                    ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Divider(height: 1),
+            const Divider(height: 1),
+          ],
           Expanded(child: LayoutBuilder(builder: _atlas)),
         ],
       ),

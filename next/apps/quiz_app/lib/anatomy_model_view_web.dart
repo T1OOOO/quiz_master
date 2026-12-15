@@ -83,6 +83,10 @@ class _AnatomyModelViewState extends State<AnatomyModelView> {
             .replace(
               queryParameters: {
                 'lang': widget.language,
+                'v': const String.fromEnvironment(
+                  'QM_BUILD_ID',
+                  defaultValue: 'anatomy-22',
+                ),
                 if (widget.practice != null) 'practice': widget.practice!.name,
               },
             )
