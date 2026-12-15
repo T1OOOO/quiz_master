@@ -12,7 +12,14 @@ void main() {
     final marine = (asset('map_v2/waterways.geojson')['features'] as List)
         .map((f) => f['properties'] as Map)
         .where((p) => p['kind'] == 'marine');
-    expect(marine, isNotEmpty);
+    final labels = (asset('map_v2/water_labels.geojson')['features'] as List)
+        .map((f) => f['properties']['id'])
+        .toSet();
+    expect(
+      marine.map((p) => p['name_ru']),
+      containsAll(['Босфор', 'Индийский океан', 'Чёрное море']),
+    );
+    expect(labels, containsAll(marine.map((p) => p['id'])));
     for (final feature in marine) {
       final rows = facts[waterFeatureId(feature)] as List;
       expect(

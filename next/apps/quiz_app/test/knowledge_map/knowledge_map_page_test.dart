@@ -604,7 +604,8 @@ void main() {
     final disabledInk = globeButton.style?.foregroundColor?.resolve({
       WidgetState.disabled,
     });
-    expect(disabledInk?.computeLuminance(), lessThan(.25));
+    // The switch uses a navy surface in both themes.
+    expect(disabledInk?.computeLuminance(), greaterThan(.7));
     final world = tester.getRect(find.text('Мир'));
     final size = tester.getSize(find.byKey(header));
     await tester.tap(find.text('История'));
@@ -1025,7 +1026,7 @@ void main() {
       'Historical atlas',
     ]) {
       final button = find.byTooltip(name).hitTestable();
-      expect(button, findsOneWidget);
+      expect(button, findsOneWidget, reason: name);
       expect(tester.getRect(button).right, lessThanOrEqualTo(narrowMap.right));
     }
     expect(tester.takeException(), isNull);
@@ -1468,18 +1469,18 @@ void main() {
     final seas = find.widgetWithText(FilterChip, 'Seas and oceans');
     expect(tester.widget<FilterChip>(rivers).selected, isFalse);
     expect(tester.widget<FilterChip>(rivers).showCheckmark, isFalse);
-    expect(tester.widget<FilterChip>(lakes).selected, isFalse);
-    expect(tester.widget<FilterChip>(seas).selected, isFalse);
+    expect(tester.widget<FilterChip>(lakes).selected, isTrue);
+    expect(tester.widget<FilterChip>(seas).selected, isTrue);
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
     expect(tester.widget<FilterChip>(rivers).selected, isTrue);
-    expect(tester.widget<FilterChip>(lakes).selected, isFalse);
-    expect(tester.widget<FilterChip>(seas).selected, isFalse);
+    expect(tester.widget<FilterChip>(lakes).selected, isTrue);
+    expect(tester.widget<FilterChip>(seas).selected, isTrue);
     await tester.ensureVisible(seas);
     await tester.tap(seas);
     await tester.pumpAndSettle();
-    expect(tester.widget<FilterChip>(seas).selected, isTrue);
+    expect(tester.widget<FilterChip>(seas).selected, isFalse);
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
@@ -1490,7 +1491,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text('Map layers')).dy, greaterThan(64));
-    expect(tester.widget<FilterChip>(seas).selected, isTrue);
+    expect(tester.widget<FilterChip>(seas).selected, isFalse);
   });
   testWidgets('hover never duplicates selected country context', (
     tester,
@@ -2068,7 +2069,7 @@ void main() {
           .ancestor(of: find.text('Paris'), matching: find.byType(Material))
           .first,
     );
-    expect(card.color!.computeLuminance(), greaterThan(0.8));
+    expect(card.color!.computeLuminance(), lessThan(0.18));
     expect(find.text('Capital · France'), findsOneWidget);
     expect(find.text('Paris fact'), findsOneWidget);
     expect(find.text('Source'), findsOneWidget);

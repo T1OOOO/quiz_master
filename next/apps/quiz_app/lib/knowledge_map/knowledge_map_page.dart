@@ -510,7 +510,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   double _initialCountryPanelHeight(Size viewport) =>
-      math.min(400, viewport.height * .48);
+      math.min(320, viewport.height * .38);
   double? countryPanelHeight;
   double? _sideWidth;
   double _sideInset = 0;
@@ -1462,14 +1462,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         p['map_category'] = placeCategory(p['categories'] as List? ?? const []);
       }
       await addLabelLayer('capital-labels', capitals!, 4);
-      await addLabelLayer('water-labels', waterLabels!, 1.4);
+      await addLabelLayer('water-labels', waterLabels!, 0);
       await addLabelLayer('landmarks', landmarks!, 3.5);
       loadZoomLabels = () async {
         if (kIsWeb) {
           unawaited(_installCountryNames(c, attempt, localizedRu));
         }
         try {
-          await drawLabels('water-labels', waterLabels!);
           if (!mounted || generation != attempt || controller != c) return;
           await drawLabels('landmarks', landmarks!);
           if (!mounted || generation != attempt || controller != c) return;
@@ -1604,6 +1603,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       await _openInitialMapSection();
       if (!mounted || generation != attempt || c != controller) return;
       unawaited(_installCountryMarkers(c, attempt, localizedRu));
+      // The first frame is ready. Water names need no camera gesture.
+      unawaited(
+        drawLabels('water-labels', waterLabels!).catchError((Object e) {
+          debugPrint('Knowledge map: water names unavailable: $e');
+        }),
+      );
       if (thematic != 'none') unawaited(setThematic(thematic));
       unawaited(relief.install(c, belowLayerId: 'thematic-countries'));
       onCameraSettled();
@@ -2969,7 +2974,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       for (final entry in <String, List<String>>{
         'capital': ['selected-capital', 'capital-labels', 'capital-dots'],
         'water': [
-          'water-labels',
+          if (showWaterLabels) 'water-labels',
           if (showLakes) 'lakes',
           if (showRivers) 'rivers',
           if (showLakes && detailLakesReady) 'lakes-detail',
@@ -3793,7 +3798,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final country = state?.countryById(hover.countryId);
       final pos = hover.point;
       _hint.value =
-          country != null && pos != null && pos != Offset.zero && !practice
+          country != null &&
+              !showCountryLabels &&
+              pos != null &&
+              pos != Offset.zero &&
+              !practice
           ? (country, pos)
           : null;
     }
@@ -5299,7 +5308,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         child: Material(
           elevation: 4,
-          color: const Color(0xff182840),
+          color: Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xff182840)
+              : Theme.of(context).colorScheme.surface,
           borderRadius: countryPanel
               ? (countryPanelOnSide
                     ? const BorderRadius.horizontal(left: Radius.circular(20))
@@ -5479,15 +5490,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                       const SizedBox(height: 18),
                                     ],
                                     if (countryPanel)
-                                      DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .surfaceContainerLow,
-                                          borderRadius: BorderRadius.circular(
-                                            14,
-                                          ),
-                                        ),
+                                      Material(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .surfaceContainerLow,
+                                        borderRadius: BorderRadius.circular(14),
                                         child: Padding(
                                           padding: const EdgeInsets.all(14),
                                           child: reference,
@@ -5513,7 +5520,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   @override
   Widget build(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
-    final selected = state?.selected;
+    final selected = selectedFeatureKind == 'region' ? null : state?.selected;
     final selectedLandmark = state?.selectedLandmark;
     final selectedCapital = capitalThematicLabel(selected, russian: ru);
     final visibleSorted = [...visible]
@@ -5562,7 +5569,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               final panelWidth = practiceOnSide
                   ? math.min(330.0, viewport.width * .42) + 12
                   : panelOpen && countryPanelOnSide
-                  ? (_sideWidth ?? (viewport.width >= 1200 ? 420.0 : 340.0))
+                  ? (_sideWidth ??
+                            math.min(
+                              viewport.width * .4,
+                              viewport.width >= 1200 ? 420.0 : 340.0,
+                            ))
                         .clamp(
                           math.min(290.0, viewport.width * .4),
                           viewport.width * .52,
@@ -6008,7 +6019,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         ],
                       ),
                     ),
-                  if (!panelOpen || countryPanelOnSide || practice)
+                  if (currentMapViewport.height >= 134 || practice)
                     Positioned(
                       top: 10,
                       left: 12,
@@ -6059,21 +6070,20 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       ready &&
                       !failed &&
                       !unsupported)
-                    if (!panelOpen || countryPanelOnSide)
-                      Positioned(
-                        bottom: panelHeight + 12,
-                        left: 12,
-                        child: _bottomTools(
-                          selectedLandmark == null &&
-                              feature == null &&
-                              !panelOpen &&
-                              !browserOpen &&
-                              !placesOpen &&
-                              !visibleOpen,
-                          toolbarWidth,
-                          compact: compactTools,
-                        ),
+                    Positioned(
+                      bottom: panelHeight + 12,
+                      left: 12,
+                      child: _bottomTools(
+                        selectedLandmark == null &&
+                            feature == null &&
+                            !panelOpen &&
+                            !browserOpen &&
+                            !placesOpen &&
+                            !visibleOpen,
+                        toolbarWidth,
+                        compact: compactTools,
                       ),
+                    ),
                   if (androidRelease case final release?
                       when !androidOfferDismissed &&
                           ready &&
@@ -6613,8 +6623,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 ? null
                                 : Image.memory(
                                     flagImageBytes(flags[selected.id]),
-                                    width: 36,
-                                    height: 24,
+                                    width: countryPanelOnSide ? 62 : 48,
+                                    height: countryPanelOnSide ? 42 : 32,
                                   ),
                             onClose: () =>
                                 setState(() => countryDetailsOpen = false),
