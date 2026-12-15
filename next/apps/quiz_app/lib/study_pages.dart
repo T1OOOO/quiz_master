@@ -485,7 +485,10 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
 
   String _libraryArt(StudyModule m) {
     final illustration = _studyIllustration(m);
-    if (illustration != null && m.questions.isEmpty) return illustration;
+    if (illustration != null &&
+        (m.questions.isEmpty || m.id.startsWith('sport-athlete-'))) {
+      return illustration;
+    }
     final cover = homeChapterIndex['study/${m.id}']?.firstOrNull;
     if (cover != null) return 'assets/quizipedia/tile-${cover[5]}.webp';
     final folder = _studyLibraryFolder(m.category).split('/').first;

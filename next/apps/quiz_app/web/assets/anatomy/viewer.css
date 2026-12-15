@@ -281,6 +281,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 }
 
 @media(max-width:760px),(max-height:460px){
- .camera{right:6px;bottom:17px;}
+ .camera{right:6px;bottom:clamp(130px,37dvh,45dvh);}
+ .camera button{height:38px;width:38px;}
+}
+@media(max-height:460px){
+ .camera{top:64px;bottom:auto;right:6px;gap:3px;}
+ .camera button{min-height:32px;height:32px;width:36px;}
+ .selection{bottom:6px;max-width:calc(100% - 72px);}
+}
+@media(max-width:760px),(max-height:460px){
  .selection{left:6px;max-width:calc(100% - 64px);padding:5px;}
 }
