@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
@@ -157,6 +158,10 @@ void main() {
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMessageHandler('flutter/assets', (bytes) async {
       final path = utf8.decode(Uint8List.sublistView(bytes!));
+      if (path == 'AssetManifest.bin')
+        return const StandardMessageCodec().encodeMessage(<String, Object>{});
+      if (path == 'assets/quizipedia/globe-night.webp')
+        return ByteData.sublistView(File(path).readAsBytesSync());
       final data = assets[path.split('/').last];
       return data == null
           ? null
@@ -275,6 +280,10 @@ void main() {
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMessageHandler('flutter/assets', (bytes) async {
         final path = utf8.decode(Uint8List.sublistView(bytes!));
+        if (path == 'AssetManifest.bin')
+          return const StandardMessageCodec().encodeMessage(<String, Object>{});
+        if (path == 'assets/quizipedia/globe-night.webp')
+          return ByteData.sublistView(File(path).readAsBytesSync());
         final data = assets[path.split('/').last];
         return data == null
             ? null

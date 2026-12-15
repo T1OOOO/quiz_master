@@ -82,7 +82,7 @@ void main() {
     final selected = await render(true);
     expect((selected.width, selected.height), (regular.width, regular.height));
     expect(
-      selected.any((p) => p.y < 40 && p.r == 97 && p.g == 113 && p.b == 100),
+      selected.any((p) => p.y < 40 && p.r == 35 && p.g == 98 && p.b == 150),
       isTrue,
     );
     expect(
