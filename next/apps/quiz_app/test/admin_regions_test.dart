@@ -8,8 +8,35 @@ void main() {
     final data = jsonDecode(
       File('assets/quizipedia/admin1.json').readAsStringSync(),
     ) as Map;
-    final rows = data['features'] as List;
-    expect(data['schema_version'], 'qm-admin1/v1');
+    final index = data['features'] as List;
+    final rows = <dynamic>[];
+    for (final code in index.map((r) => r['country']).toSet()..remove('-1')) {
+      final regions = jsonDecode(
+        File('assets/quizipedia/admin1-$code.json').readAsStringSync(),
+      ) as List;
+      expect(regions.every((r) => r['country'] == code), isTrue);
+      rows.addAll(regions);
+    }
+    expect(rows.where((r) => r['flag'] != null).length, greaterThan(2100));
+    expect(
+      rows.where((r) => r['facts'].isNotEmpty as bool).length,
+      greaterThan(950),
+    );
+    for (final r in rows) {
+      expect(r['area'], greaterThan(0));
+      expect(r['center'], hasLength(2));
+      for (final fact in r['facts']) {
+        expect(fact, hasLength(5));
+        expect(Uri.parse(fact[2]).hasAuthority, isTrue);
+      }
+    }
+    expect(rows.singleWhere((r) => r['iso'] == 'RU-MOW')['name_ru'], 'Москва');
+    expect(
+      rows.singleWhere((r) => r['iso'] == 'RU-MOS')['name_ru'],
+      'Московская область',
+    );
+    expect(rows.singleWhere((r) => r['iso'] == 'US-AL')['rivers'], isNotEmpty);
+    expect(data['schema_version'], 'qm-admin1/v2');
     expect(rows.length, greaterThan(4000));
     expect(rows.any((row) => row['country'] == 'US'), isTrue);
     expect(rows.any((row) => row['country'] == 'RU'), isTrue);
@@ -17,6 +44,7 @@ void main() {
       (r) => r['country'] == 'US' && r['name_en'] == 'California',
     );
     final geometry = california['geometry'];
+    expect(jsonEncode(geometry).length, greaterThan(5000));
     final point = geometry['type'] == 'Polygon'
         ? geometry['coordinates'][0][0]
         : geometry['coordinates'][0][0][0];

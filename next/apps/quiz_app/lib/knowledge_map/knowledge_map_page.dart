@@ -461,7 +461,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   CameraPosition? beforeGlobe;
   List<dynamic> dishes = [];
   Map<String, dynamic> waters = {};
-  Map<String, dynamic>? admin1;
+  String? regionalCountry;
+  Map<String, dynamic> regionalRows = {};
+  Set<String>? regionCountries;
   bool admin1Installed = false;
   Map<String, dynamic> borders = {};
   final relief = ReliefBasemap();
@@ -695,7 +697,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     dishes = [];
     foodSources = [];
     waters = {};
-    admin1 = null;
+    regionalCountry = null;
+    regionalRows = {};
     admin1Installed = false;
     waterSources = [];
     featureFacts = {};
@@ -2251,13 +2254,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     return _regionQueue = _regionQueue
         .then((_) async {
           if (!current()) return;
-          admin1 ??= jsonDecode(
-            await (widget.bundle ?? rootBundle).loadString(
-              'assets/quizipedia/admin1.json',
-              cache: false,
-            ),
-          ) as Map<String, dynamic>;
-          if (!current()) return;
           const empty = {'type': 'FeatureCollection', 'features': <dynamic>[]};
           if (!admin1Installed) {
             await c.addGeoJsonSource('admin1', empty);
@@ -2275,9 +2271,17 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               'admin1',
               'admin1-borders',
               const LineLayerProperties(
-                lineColor: '#5f747f',
+                lineColor: '#465863',
                 lineOpacity: .78,
-                lineWidth: .85,
+                lineWidth: [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  2,
+                  .6,
+                  7,
+                  1.25,
+                ],
                 lineJoin: 'round',
               ),
               belowLayerId: 'borders',
@@ -2296,6 +2300,20 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               enableInteraction: false,
             );
             if (generation != attempt || controller != c) return;
+            await c.addGeoJsonSource('regional-centers', empty);
+            await c.addSymbolLayer(
+              'regional-centers',
+              'regional-labels',
+              const SymbolLayerProperties(
+                iconImage: ['get', 'sprite'],
+                iconSize: .5,
+                iconPadding: 3,
+                symbolSortKey: ['get', 'rank'],
+              ),
+              minzoom: 2.5,
+              belowLayerId: _selectedLabelLayer,
+              enableInteraction: false,
+            );
             admin1Installed = true;
           }
           if (!current()) return;
@@ -2304,26 +2322,90 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             ['get', 'region_id'],
             '',
           ]);
+          if (id == regionalCountry && id.isNotEmpty && !practice) return;
+          regionalCountry = null;
+          regionalRows = {};
+          await c.setGeoJsonSource('regional-centers', empty);
+          await c.setGeoJsonSource('admin1', empty);
+          if (!current() || id.isEmpty || practice) return;
+          final bundle = widget.bundle ?? rootBundle;
+          regionCountries ??=
+              ((jsonDecode(
+                            await bundle.loadString(
+                              'assets/quizipedia/admin1.json',
+                            ),
+                          )['features']
+                          as List)
+                      .map((r) => r['country'] as String))
+                  .toSet();
+          if (!current() || !regionCountries!.contains(id)) return;
+          final rows = jsonDecode(
+            await bundle.loadString(
+              'assets/quizipedia/admin1-$id.json',
+              cache: false,
+            ),
+          ) as List;
+          if (!current() || practice) return;
+          regionalRows = {for (final r in rows) r['id'] as String: r};
           await c.setGeoJsonSource('admin1', {
             'type': 'FeatureCollection',
             'features': [
-              if (id.isNotEmpty && !practice)
-                for (final r in admin1!['features'] as List)
-                  if (r['country'] == id)
-                    {
-                      'type': 'Feature',
-                      'geometry': r['geometry'],
-                      'properties': {
-                        'country_id': id,
-                        'region_id': r['id'],
-                        'name_ru': r['name_ru'],
-                        'name_en': r['name_en'],
-                        'iso': r['iso'],
-                        'local': r['local'],
-                      },
-                    },
+              for (final r in rows)
+                {
+                  'type': 'Feature',
+                  'geometry': r['geometry'],
+                  'properties': {'country_id': id, 'region_id': r['id']},
+                },
             ],
           });
+          final points = <Map<String, dynamic>>[];
+          final russian = ru;
+          for (int start = 0; start < rows.length; start += 6) {
+            if (!current() || practice) return;
+            final batch = await Future.wait(
+              rows.skip(start).take(6).map((r) async {
+                final sprite = 'reg-${r['id']}-$russian';
+                if (!thematicSprites.contains(sprite)) {
+                  final bytes = await renderCountryMarker(
+                    name: r[russian ? 'name_ru' : 'name_en'] as String,
+                    flagBytes: r['flag'] == null
+                        ? null
+                        : base64Decode(r['flag'] as String),
+                    compact: true,
+                    denseCountryLabel: true,
+                    maxLines: 2,
+                    pixelScale: 2,
+                  );
+                  if (current() && !practice) {
+                    await c.addImage(sprite, bytes);
+                    if (controller == c && generation == attempt)
+                      thematicSprites.add(sprite);
+                  }
+                }
+                return <String, dynamic>{
+                  'type': 'Feature',
+                  'geometry': {'type': 'Point', 'coordinates': r['center']},
+                  'properties': {
+                    'sprite': sprite,
+                    'region_id': r['id'],
+                    'country_id': id,
+                    'rank': -r['area'],
+                  },
+                };
+              }),
+            );
+            if (!current() || practice) return;
+            points.addAll(batch);
+            if (start == 0 ||
+                points.length % 30 == 0 ||
+                points.length == rows.length) {
+              await c.setGeoJsonSource('regional-centers', {
+                'type': 'FeatureCollection',
+                'features': points.toList(),
+              });
+            }
+          }
+          if (current()) regionalCountry = id;
         })
         .catchError((Object error) {
           debugPrint('Regional boundaries: $error');
@@ -2793,6 +2875,92 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
+  List<Widget> _regionDetails(Map<String, dynamic> r) {
+    final lang = ru ? 0 : 1;
+    String names(String key) =>
+        (r[key] as List).map((pair) => pair[lang]).join(', ');
+    final nearby = names('near'), towns = names('towns');
+    final area = r['area'].toString().replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+$)'),
+      (m) => '${m[1]} ',
+    );
+    final facts = r['facts'] as List;
+    return [
+      Row(
+        children: [
+          if (r['flag'] != null) ...[
+            Image.memory(
+              base64Decode(r['flag'] as String),
+              width: 72,
+              height: 50,
+              fit: BoxFit.contain,
+              semanticLabel: tr('Regional flag', 'Флаг региона'),
+            ),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Text(
+              tr('≈ $area km²', '≈ $area км²'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        ],
+      ),
+      for (final fact in facts) ...[
+        const Divider(),
+        Text(
+          fact[lang + 3] as String,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        Text(fact[lang] as String),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => launchUrl(
+              Uri.parse(fact[2] as String),
+              mode: LaunchMode.externalApplication,
+            ),
+            child: Text(tr('Source', 'Источник')),
+          ),
+        ),
+      ],
+      if (towns.isNotEmpty)
+        Text(tr('On the map · $towns', 'Населённые пункты · $towns')),
+      if (r['span'] > 0)
+        Text(
+          tr(
+            'The region spans about ${r['span']} km from north to south.',
+            'С севера на юг регион простирается примерно на ${r['span']} км.',
+          ),
+        ),
+      if (names('rivers').isNotEmpty)
+        Text(tr("Rivers · ${names('rivers')}", "Реки · ${names('rivers')}")),
+      if (nearby.isNotEmpty)
+        Text(
+          tr('Neighbouring regions · $nearby', 'Соседние регионы · $nearby'),
+        ),
+      if (r['local'] != '' && r['local'] != r[ru ? 'name_ru' : 'name_en'])
+        Text("${tr('Local name', 'Местное название')} · ${r['local']}"),
+      if (r['iso'] != '' && !r['iso'].toString().contains('~'))
+        Text("ISO 3166-2 · ${r['iso']}"),
+      Text(
+        tr(
+          'Approximate measurements from Natural Earth outlines.',
+          'Измерения приблизительные, по контурам Natural Earth.',
+        ),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      if (r['flag'] != null)
+        TextButton(
+          onPressed: () => launchUrl(
+            Uri.parse('https://github.com/amckenna41/iso3166-flags'),
+            mode: LaunchMode.externalApplication,
+          ),
+          child: Text(tr('Flag · AJ McKenna', 'Флаг · AJ McKenna')),
+        ),
+    ];
+  }
+
   Future<void> selectFeature(
     String kind,
     Map<String, dynamic> properties, [
@@ -2853,6 +3021,27 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         generation == attempt &&
         controller == c &&
         tapRequests.isCurrent(request);
+    Future<bool> openRegion(Map props) async {
+      final region = regionalRows[props['region_id']];
+      if (region == null || props['country_id'] != state?.selected?.id)
+        return false;
+      await c.setFilter('admin1-selected', [
+        '==',
+        ['get', 'region_id'],
+        props['region_id'],
+      ]);
+      if (current() && state?.selected?.id == props['country_id']) {
+        setState(() {
+          selectedFeatureKind = 'region';
+          selectedFeature = {
+            ...region as Map<String, dynamic>,
+            'country_id': props['country_id'],
+          };
+        });
+      }
+      return true;
+    }
+
     try {
       if (practice) {
         if (practiceMode < 2) {
@@ -2862,6 +3051,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           }
         }
         return;
+      }
+      if (admin1Installed && regionalRows.isNotEmpty) {
+        final labels = await c.queryRenderedFeatures(point, [
+          'regional-labels',
+        ], null);
+        if (!current()) return;
+        if (labels.isNotEmpty &&
+            await openRegion(labels.first['properties'] as Map))
+          return;
+        if (!current()) return;
       }
       var features = await queryCountryMarkers(c, point);
       if (features.isEmpty && showCountryLabels) {
@@ -3055,22 +3254,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ], null);
         if (!current()) return;
         if (regions.isNotEmpty) {
-          final props = Map<String, dynamic>.from(
-            regions.first['properties'] as Map,
-          );
-          if (props['country_id'] == id) {
-            await c.setFilter('admin1-selected', [
-              '==',
-              ['get', 'region_id'],
-              props['region_id'],
-            ]);
-            if (!current()) return;
-            setState(() {
-              selectedFeatureKind = 'region';
-              selectedFeature = props;
-            });
+          if (await openRegion(regions.first['properties'] as Map) ||
+              !current())
             return;
-          }
         }
       }
       if (id == null && countryDetailsOpen) return;
@@ -6344,21 +6530,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 : null,
                           ),
                           children: [
-                            if (featureKind == 'region') ...[
-                              if (feature['local'] != '')
-                                Text(
-                                  "${tr('Local name', 'Местное название')} · ${feature['local']}",
-                                ),
-                              if (feature['iso'] != '')
-                                Text("ISO 3166-2 · ${feature['iso']}"),
-                              Text(
-                                tr(
-                                  'Source · Natural Earth',
-                                  'Источник · Natural Earth',
-                                ),
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
+                            if (featureKind == 'region')
+                              ..._regionDetails(feature),
                             for (final fact
                                 in ((featureFacts[featureKind == 'capital'
                                                     ? 'capitals'
