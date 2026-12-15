@@ -43,6 +43,7 @@ for r in rows:
     if r['country']=='RU' and r['name_ru'] in ('Москва','Московская область'):
         r['iso']='RU-MOW' if r['name_ru']=='Москва' else 'RU-MOS'
 by_id = {r['id']:r for r in rows}
+corrections=json.loads(Path('tool/region_flag_codes.json').read_bytes())
 counts = Counter(r['iso'] for r in rows)
 data = defaultdict(list)
 geod = Geod(ellps='WGS84')
@@ -64,7 +65,12 @@ for record in shapefile.Reader(regions).iterShapeRecords():
     north,south = geom.bounds[3],geom.bounds[1]
     entry = dict(item,area=max(1,round(area)),span=round(geod.inv(x,north,x,south)[2]/1000),
                  center=[round(x,5),round(y,5)],geometry=mapping(geom),towns=[],near=[],facts=[])
-    if item['iso'] in icons and counts[item['iso']]==1 and item['iso'].startswith(country+'-'):
+    if key in corrections:
+        code=corrections[key]
+        assert code.startswith(country+'-')
+        entry['flag']=flag(code)
+        entry['iso']=code
+    elif item['iso'] in icons and counts[item['iso']]==1 and item['iso'].startswith(country+'-'):
         try: entry['flag']=flag(item['iso'])
         except Exception as e: print(key,str(e)[:70])
     data[country].append((geom,entry))

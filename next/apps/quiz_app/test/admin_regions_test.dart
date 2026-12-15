@@ -17,12 +17,15 @@ void main() {
       expect(regions.every((r) => r['country'] == code), isTrue);
       rows.addAll(regions);
     }
-    expect(rows.where((r) => r['flag'] != null).length, greaterThan(2100));
+    expect(rows.where((r) => r['flag'] != null).length, greaterThan(2300));
     expect(
       rows.where((r) => r['facts'].isNotEmpty as bool).length,
-      greaterThan(950),
+      greaterThan(2040),
     );
     for (final r in rows) {
+      expect(r['nature'], hasLength(2));
+      expect(r['nature'][0], contains('солнцестояние'));
+      expect(r['nature'][1], contains('solstices'));
       expect(r['area'], greaterThan(0));
       expect(r['center'], hasLength(2));
       for (final fact in r['facts']) {

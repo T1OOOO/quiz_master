@@ -2924,6 +2924,37 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ),
         ),
       ],
+      if (r['nature'] case final List nature) ...[
+        const Divider(),
+        Text(
+          tr('Climate and daylight', 'Климат и световой день'),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        Text(nature[lang] as String),
+        Text(
+          tr(
+            'At the map label · 1991–2020 climate · approximate daylight',
+            'В точке подписи на карте · климат за 1991–2020 годы · длина дня приблизительная',
+          ),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        Wrap(
+          children: [
+            for (final link in const {
+              'Beck et al. · CC BY 4.0': 'https://www.gloh2o.org/koppen/',
+              'NOAA': 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+            }.entries)
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(link.value),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(link.key),
+              ),
+          ],
+        ),
+        const Divider(),
+      ],
       if (towns.isNotEmpty)
         Text(tr('On the map · $towns', 'Населённые пункты · $towns')),
       if (r['span'] > 0)
