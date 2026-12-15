@@ -5,6 +5,50 @@ import 'package:quiz_app/fact_practice.dart';
 import 'package:quiz_app/fact_practice_models.dart';
 
 void main() {
+  testWidgets('Theory groups related facts and supports 30 question practice', (
+    tester,
+  ) async {
+    final data = [
+      for (var i = 0; i < 32; i++)
+        for (var j = 0; j < 2; j++)
+          StudyFact(
+            id: '$i.$j',
+            scope: 'countries',
+            entityId: '$i',
+            nameRu: 'Страна $i',
+            nameEn: 'Country $i',
+            fieldPath: j == 0 ? 'capital' : 'languages',
+            fieldRu: 'Сведение $j',
+            fieldEn: 'Field $j',
+            valueRu: 'Пример $i.$j',
+            valueEn: 'Value $i.$j',
+            sources: const [],
+          ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactPracticePage(scope: 'countries', facts: data),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Country 0'), findsOneWidget);
+    expect(find.text('Country 1'), findsNothing);
+    expect(find.text('Value 0.1'), findsOneWidget);
+    await tester.tap(find.byTooltip('Next card'));
+    await tester.pumpAndSettle();
+    expect(find.text('Country 1'), findsOneWidget);
+    await tester.tap(find.text('Play · 20'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Per game · 30'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('fact-practice')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('question 1 of 30'), findsOneWidget);
+    await tester.tap(find.text('Theory'));
+    await tester.pumpAndSettle();
+    expect(find.text('Country 1'), findsOneWidget);
+  });
+
   testWidgets(
     'long six-choice fact answers keep verdict and continuation on the phone',
     (tester) async {
@@ -41,6 +85,14 @@ void main() {
       await tester.tap(open);
       await tester.pumpAndSettle();
       final choice = find.widgetWithText(OutlinedButton, facts.first.valueEn);
+      if (choice.evaluate().isEmpty)
+        await tester.scrollUntilVisible(
+          choice,
+          300,
+          scrollable: find.byType(Scrollable).first,
+          maxScrolls: 50,
+        );
+      await tester.pumpAndSettle();
       await tester.ensureVisible(choice);
       await tester.pumpAndSettle();
       final visible = tester

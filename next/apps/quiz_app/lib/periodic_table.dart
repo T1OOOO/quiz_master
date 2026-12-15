@@ -5,6 +5,7 @@
 library;
 
 import 'element_stories.dart';
+import 'element_photos.dart';
 import 'heavy_stories.dart';
 
 import 'package:quiz_app/quiz_outcome.dart';
@@ -1968,10 +1969,83 @@ class _ElementDetails extends StatelessWidget {
         const SizedBox(height: 12),
         if (russian) ...[
           Text('Что интересно', style: theme.textTheme.titleMedium),
-          for (final text
-              in elementStoriesRu[e.number] ??
-                  heavyStoriesRu[e.number] ??
-                  const <String>[])
+          if (elementPhotos[e.number] case final photo?)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Material(
+                  color: Colors.black,
+                  child: InkWell(
+                    onTap: () => showDialog<void>(
+                      context: context,
+                      builder: (dialog) => AlertDialog(
+                        scrollable: true,
+                        title: Text(e.nameRu),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'assets/quizipedia/element-photo-${e.number}.webp',
+                              fit: BoxFit.contain,
+                            ),
+                            const SizedBox(height: 8),
+                            SelectableText(
+                              '${photo.$1}\nМасштабировано в WebP. Лицензия оригинала сохранена.',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            TextButton(
+                              onPressed: () => launchUrl(Uri.parse(photo.$2)),
+                              child: const Text('Оригинал изображения'),
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialog),
+                            child: const Text('Закрыть'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    child: Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          height: 152,
+                          child: Image.asset(
+                            'assets/quizipedia/element-photo-${e.number}.webp',
+                            semanticLabel: e.nameRu,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        ColoredBox(
+                          color: Colors.black54,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5),
+                            child: Text(
+                              e.number >= 84 && e.number <= 87
+                                  ? 'Иллюстрация ⓘ'
+                                  : 'Источник ⓘ',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          for (final text in [
+            ...?elementStoriesRu[e.number],
+            ...?heavyStoriesRu[e.number],
+            extraElementFacts[e.number]!,
+          ])
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(

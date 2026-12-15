@@ -76,12 +76,14 @@ class FactPracticePage extends StatefulWidget {
     this.bundle,
     this.facts,
     this.chapter,
+    this.title,
     this.fields,
     this.entityIds,
     this.embedded = false,
     this.startImmediately = false,
   });
   final String scope;
+  final String? title;
   final AssetBundle? bundle;
   final List<StudyFact>? facts;
   final List<FactQuestion>? chapter;
@@ -97,13 +99,18 @@ class _FactPracticePageState extends State<FactPracticePage> {
   late String _scope = widget.scope;
   String _query = '';
   String? _field, _chosen;
+  int _page = 0, _length = 20;
+  final _random = Random();
+  int _seed = 0;
+  bool _filters = false;
+  final _search = TextEditingController();
   List<FactQuestion>? _round;
   List<FactQuestion> _pool = [];
   final List<FactQuestion> _missed = [];
   final Set<String> _seen = {};
-  int _index = 0, _score = 0, _seed = 0;
+  int _index = 0, _score = 0;
   bool _checked = false, _finished = false;
-  final _scroll = ScrollController();
+  final _scroll = ScrollController(keepScrollOffset: false);
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
   String _t(String ru, String en) => _ru ? ru : en;
@@ -114,13 +121,14 @@ class _FactPracticePageState extends State<FactPracticePage> {
 
   final _photos = <String, Map>{};
   final _credits = <String, Map>{};
-  bool get _landmarks => widget.scope == 'landmarks';
+
   Future<List<FactQuestion>> _load() async {
     final questions =
         widget.chapter ??
         buildFactQuestions(
           widget.facts ??
               await loadStudyFacts(widget.scope, bundle: widget.bundle),
+          seed: _random.nextInt(0x7fffffff),
         );
     final entityIds = widget.entityIds;
     final filtered = widget.fields == null
@@ -159,6 +167,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
 
   @override
   void dispose() {
+    _search.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -195,17 +204,37 @@ class _FactPracticePageState extends State<FactPracticePage> {
         ? List.of(questions)
         : (candidates.isEmpty ? List.of(questions) : candidates);
     if (pool.isEmpty) return;
-    if (!retry && !single)
-      pool.shuffle(widget.fields == null ? Random(_seed++) : Random());
+    if (!retry && !single) {
+      if (candidates.isEmpty) _seen.removeAll(questions.map((q) => q.fact.id));
+      pool.shuffle(_random);
+      // Show different subjects first, even when one country has dozens of facts.
+      final distinct = <String>{};
+      final more = <FactQuestion>[];
+      pool.removeWhere((q) {
+        if (distinct.add('${q.fact.scope}/${q.fact.entityId}')) return false;
+        more.add(q);
+        return true;
+      });
+      pool.addAll(more);
+    }
     setState(() {
       if (!retry) _pool = List.of(continueWith ?? questions);
+      _seed = _random.nextInt(0x7fffffff);
       _round = pool
           .take(
             single
                 ? 1
                 : retry
                 ? pool.length
-                : widget.chapter?.length ?? 10,
+                : widget.chapter?.length ?? _length,
+          )
+          .map(
+            (q) => FactQuestion(
+              fact: q.fact,
+              correctId: q.correctId,
+              contextFacts: q.contextFacts,
+              options: List.of(q.options)..shuffle(_random),
+            ),
           )
           .toList();
       _missed.clear();
@@ -223,10 +252,22 @@ class _FactPracticePageState extends State<FactPracticePage> {
     appBar: widget.embedded
         ? null
         : AppBar(
+            actions: [
+              if (_round != null)
+                TextButton.icon(
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: Text(_t('Теория', 'Theory')),
+                  onPressed: () {
+                    setState(() => _round = null);
+                    _top();
+                  },
+                ),
+            ],
             title: Text(
-              _landmarks
-                  ? _section('landmarks')
-                  : _t('Тренировка по фактам', 'Fact practice'),
+              widget.title ??
+                  (widget.scope == 'all'
+                      ? _t('Факты', 'Facts')
+                      : _section(widget.scope)),
             ),
           ),
     body: SafeArea(
@@ -310,145 +351,292 @@ class _FactPracticePageState extends State<FactPracticePage> {
                   .contains(query),
         )
         .toList();
-    return CustomScrollView(
-      controller: _scroll,
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.all(16),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    final groups = <String, List<FactQuestion>>{};
+    for (final q in visible) {
+      groups.putIfAbsent('${q.fact.scope}/${q.fact.entityId}', () => []).add(q);
+    }
+    final cards = groups.values.toList();
+    final theme = Theme.of(context);
+    final active = cards.isEmpty ? <FactQuestion>[] : cards[_page];
+    final f = active.firstOrNull?.fact;
+    void move(int delta) {
+      setState(() => _page = (_page + delta) % cards.length);
+      _top();
+    }
+
+    final filterActive =
+        _field != null || _query.isNotEmpty || _scope != widget.scope;
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 780),
+        child: ListView(
+          controller: _scroll,
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
+          children: [
+            Row(
               children: [
-                Text(
-                  _t(
-                    'Факты из карточек · вопросы с проверкой ответа',
-                    'Facts from the cards · checked answers',
-                  ),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _t(
-                    'Читайте факты или нажмите на карточку, чтобы проверить себя. В тренировке до 10 вопросов.',
-                    'Read the facts or tap a card to test yourself. Up to 10 questions per session.',
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (widget.scope == 'all') ...[
-                  DropdownButtonFormField<String>(
-                    initialValue: _scope,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: _t('Раздел', 'Section'),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: null,
+                    style: FilledButton.styleFrom(
+                      disabledForegroundColor:
+                          theme.colorScheme.onSecondaryContainer,
+                      disabledBackgroundColor:
+                          theme.colorScheme.secondaryContainer,
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
                     ),
-                    items: [
-                      DropdownMenuItem(
-                        value: 'all',
-                        child: Text(_t('Все разделы', 'All sections')),
-                      ),
-                      for (final id in factPracticeSections.keys)
-                        DropdownMenuItem(
-                          value: id,
-                          child: Text(
-                            _section(id),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                    icon: const Icon(Icons.menu_book_rounded, size: 19),
+                    label: Text(_t('Теория', 'Theory')),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.icon(
+                    key: const Key('fact-practice'),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                    ),
+                    onPressed: visible.isEmpty ? null : () => _start(visible),
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: Text(_t('Практика', 'Practice')),
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _t(
+                      'Доступно вопросов: ${visible.length}',
+                      '${visible.length} questions available',
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                if (visible.length > 10 && widget.chapter == null)
+                  PopupMenuButton<int>(
+                    tooltip: _t('Вопросов за игру', 'Round length'),
+                    initialValue: _length,
+                    onSelected: (n) => setState(() => _length = n),
+                    itemBuilder: (_) => [
+                      for (final n in {
+                        10,
+                        min(20, visible.length),
+                        min(30, visible.length),
+                      })
+                        PopupMenuItem(
+                          value: n,
+                          child: Text(_t('За игру · $n', 'Per game · $n')),
                         ),
                     ],
-                    onChanged: (v) => setState(() {
-                      _scope = v ?? 'all';
-                      _field = null;
-                    }),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        children: [
+                          Text(
+                            _t(
+                              'За игру · ${min(_length, visible.length)}',
+                              'Play · ${min(_length, visible.length)}',
+                            ),
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          const Icon(Icons.expand_more_rounded),
+                        ],
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                TextField(
-                  decoration: InputDecoration(
-                    labelText: _t('Название или тема', 'Name or topic'),
-                    prefixIcon: const Icon(Icons.search),
+              ],
+            ),
+            Row(
+              children: [
+                IconButton(
+                  tooltip: _t('Поиск и фильтры', 'Search and filters'),
+                  icon: Icon(
+                    filterActive ? Icons.filter_alt : Icons.search_rounded,
                   ),
-                  onChanged: (v) => setState(() => _query = v),
+                  onPressed: () => setState(() => _filters = !_filters),
                 ),
-                const SizedBox(height: 12),
+                if (filterActive)
+                  IconButton(
+                    tooltip: _t('Сбросить', 'Reset'),
+                    onPressed: () => setState(() {
+                      _field = null;
+                      _query = '';
+                      _search.clear();
+                      _scope = widget.scope;
+                      _page = 0;
+                      _filters = false;
+                    }),
+                    icon: const Icon(Icons.clear),
+                  ),
+                const Spacer(),
+                IconButton(
+                  tooltip: _t('Назад', 'Previous'),
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: cards.length < 2 ? null : () => move(-1),
+                ),
+                Text(
+                  '${cards.isEmpty ? 0 : _page + 1} / ${cards.length}',
+                  style: theme.textTheme.labelLarge,
+                ),
+                IconButton(
+                  tooltip: _t('Вперёд', 'Next card'),
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: cards.length < 2 ? null : () => move(1),
+                ),
+              ],
+            ),
+            if (_filters) ...[
+              if (widget.scope == 'all') ...[
                 DropdownButtonFormField<String>(
-                  key: ValueKey(_scope),
-                  initialValue: _field,
+                  initialValue: _scope,
                   isExpanded: true,
                   decoration: InputDecoration(
-                    labelText: _t('Тип факта', 'Fact topic'),
+                    labelText: _t('Раздел', 'Section'),
                   ),
                   items: [
                     DropdownMenuItem(
-                      value: null,
-                      child: Text(_t('Все факты', 'All facts')),
+                      value: 'all',
+                      child: Text(_t('Все разделы', 'All sections')),
                     ),
-                    for (final entry in fields.entries)
+                    for (final id in factPracticeSections.keys)
                       DropdownMenuItem(
-                        value: entry.key,
+                        value: id,
                         child: Text(
-                          _ru ? entry.key : entry.value,
+                          _section(id),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                   ],
-                  onChanged: (v) => setState(() => _field = v),
-                ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: visible.isEmpty ? null : () => _start(visible),
-                  icon: const Icon(Icons.quiz_outlined),
-                  label: Text(_t('Начать тренировку', 'Start practice')),
+                  onChanged: (v) => setState(() {
+                    _scope = v ?? 'all';
+                    _field = null;
+                    _page = 0;
+                  }),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  _t(
-                    'Доступно вопросов: ${visible.length}',
-                    '${visible.length} questions available',
-                  ),
-                ),
-                if (visible.isEmpty)
-                  Text(
-                    _t(
-                      'Измените поиск или тему.',
-                      'Change the search or topic.',
-                    ),
-                  ),
               ],
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
-          sliver: SliverList.builder(
-            itemCount: visible.length,
-            itemBuilder: (context, index) {
-              final q = visible[index];
-              return Card(
-                child: ListTile(
-                  key: Key('fact-open-${q.fact.id}'),
-                  leading: AtlasMedia(
-                    scope: q.fact.scope,
-                    entityId: _factMediaEntityId(q.fact),
-                    fieldPath: q.fact.fieldPath,
-                    compact: true,
-                    hideWhenMissing: true,
-                  ),
-                  title: Text(_ru ? q.fact.nameRu : q.fact.nameEn),
-                  subtitle: Text(
-                    _ru
-                        ? '${q.fact.fieldRu} · ${q.fact.valueRu}'
-                        : '${q.fact.fieldEn} · ${q.fact.valueEn}',
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _start([q], single: true, continueWith: visible),
+              TextField(
+                controller: _search,
+                decoration: InputDecoration(
+                  labelText: _t('Название или тема', 'Name or topic'),
+                  prefixIcon: const Icon(Icons.search),
                 ),
-              );
-            },
-          ),
+                onChanged: (v) => setState(() {
+                  _query = v;
+                  _page = 0;
+                }),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                key: ValueKey(_scope),
+                initialValue: _field,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: _t('Тип факта', 'Fact topic'),
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: null,
+                    child: Text(_t('Все факты', 'All facts')),
+                  ),
+                  for (final entry in fields.entries)
+                    DropdownMenuItem(
+                      value: entry.key,
+                      child: Text(
+                        _ru ? entry.key : entry.value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: (v) => setState(() {
+                  _field = v;
+                  _page = 0;
+                }),
+              ),
+            ],
+            if (f == null)
+              Text(
+                _t('Измените поиск или тему.', 'Change your search or topic.'),
+              )
+            else
+              GestureDetector(
+                onHorizontalDragEnd: (e) {
+                  if (cards.length > 1 && (e.primaryVelocity ?? 0).abs() > 160)
+                    move(e.primaryVelocity! < 0 ? 1 : -1);
+                },
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Row(
+                          children: [
+                            AtlasMedia(
+                              scope: f.scope,
+                              entityId: _factMediaEntityId(f),
+                              fieldPath: f.fieldPath,
+                              compact: true,
+                              thumbnailSize: 74,
+                              hideWhenMissing: true,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _ru ? f.nameRu : f.nameEn,
+                                style: theme.textTheme.headlineSmall,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      for (final q in active) ...[
+                        const Divider(height: 1),
+                        ListTile(
+                          titleAlignment: ListTileTitleAlignment.top,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 6,
+                          ),
+                          title: Text(
+                            _ru ? q.fact.fieldRu : q.fact.fieldEn,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          subtitle: Text(
+                            _ru ? q.fact.valueRu : q.fact.valueEn,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              height: 1.42,
+                            ),
+                          ),
+                          trailing: IconButton(
+                            key: Key('fact-open-${q.fact.id}'),
+                            tooltip: _t('Проверить себя', 'Test yourself'),
+                            onPressed: () => _start(
+                              [q],
+                              single: true,
+                              continueWith: visible,
+                            ),
+                            icon: const Icon(Icons.play_circle_outline_rounded),
+                          ),
+                          onTap: () =>
+                              _start([q], single: true, continueWith: visible),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -697,7 +885,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
               setState(() => _round = null);
               _top();
             },
-            child: Text(_t('К списку фактов', 'Back to facts')),
+            child: Text(_t('К теории', 'Back to theory')),
           ),
         ],
       );
@@ -715,6 +903,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
     );
     final answer = q.options.firstWhere((choice) => choice.id == q.correctId);
     return ListView(
+      key: ValueKey((q.fact.id, _checked)),
       controller: _scroll,
       padding: EdgeInsets.fromLTRB(
         horizontalPadding,
@@ -883,7 +1072,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
             setState(() => _round = null);
             _top();
           },
-          child: Text(_t('К списку фактов', 'Back to facts')),
+          child: Text(_t('К теории', 'Back to theory')),
         ),
       ],
     );

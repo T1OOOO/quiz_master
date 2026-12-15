@@ -147,53 +147,55 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final blocked = _pending != null;
-    return Stack(
+    // Keep the current route mounted and interactive while a round is in progress.
+    return Column(
       children: [
-        ExcludeFocus(
-          excluding: blocked,
-          child: ExcludeSemantics(
-            excluding: blocked,
-            child: IgnorePointer(ignoring: blocked, child: widget.child),
-          ),
-        ),
-        if (blocked) ...[
-          const Positioned.fill(
-            child: ModalBarrier(dismissible: false, color: Color(0xb3000000)),
-          ),
-          Positioned.fill(
+        if (_pending != null)
+          Material(
+            color: Theme.of(context).colorScheme.secondaryContainer,
             child: SafeArea(
-              child: AlertDialog(
-                scrollable: true,
-                icon: const Icon(Icons.system_update_alt_rounded),
-                title: Text(
-                  ru ? 'Доступна новая версия' : 'A new version is ready',
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
                 ),
-                content: Text(
-                  _failed
-                      ? (ru
-                            ? 'Не удалось обновить. Проверьте подключение и повторите попытку.'
-                            : 'Update failed. Check your connection and try again.')
-                      : (ru
-                            ? 'Чтобы продолжить, обновите Квизипедию. Страница перезагрузится.'
-                            : 'Update Quizipedia to continue. The page will reload.'),
+                child: Row(
+                  children: [
+                    const Icon(Icons.system_update_alt_rounded, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _failed
+                            ? (ru
+                                  ? 'Не удалось обновить. Повторите попытку.'
+                                  : 'Update failed. Try again.')
+                            : (ru
+                                  ? 'Доступна новая версия'
+                                  : 'A new version is ready'),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSecondaryContainer,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    FilledButton(
+                      onPressed: _refreshing ? null : _refresh,
+                      child: _refreshing
+                          ? const SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(ru ? 'Обновить' : 'Update'),
+                    ),
+                  ],
                 ),
-                actions: [
-                  FilledButton(
-                    autofocus: true,
-                    onPressed: _refreshing ? null : _refresh,
-                    child: _refreshing
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(ru ? 'Обновить' : 'Update'),
-                  ),
-                ],
               ),
             ),
           ),
-        ],
+        Expanded(key: const ValueKey('current-app'), child: widget.child),
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'package:quiz_app/element_photos.dart';
+
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
@@ -72,6 +74,20 @@ SemanticsNode? cellSemantics(WidgetTester tester, String label) {
 }
 
 void main() {
+  test(
+    'All elements have additional reading and photo licenses are documented',
+    () {
+      expect(extraElementFacts.keys.toSet(), {
+        for (int n = 1; n <= 118; n++) n,
+      });
+      expect(elementPhotos.length, 96);
+      for (final photo in elementPhotos.values) {
+        expect(photo.$1, isNotEmpty);
+        expect(Uri.parse(photo.$2).scheme, 'https');
+      }
+    },
+  );
+
   group('element data', () {
     test('table includes 118 distinct numbered elements', () {
       expect(periodicElements.length, 118);

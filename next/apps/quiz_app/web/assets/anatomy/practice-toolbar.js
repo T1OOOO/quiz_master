@@ -1,10 +1,11 @@
 const params = new URLSearchParams(location.search);
 const english = params.get('lang') === 'en';
+
 for (const [selectId, groupId, label, labels] of [
   ['body-model', 'model-actions', english ? 'Body model' : 'Модель тела',
     english ? ['Detailed', 'Male', 'Female'] : ['Детально', 'Мужская', 'Женская']],
   ['practice-mode', 'practice-modes', english ? 'Atlas mode' : 'Режим атласа',
-    english ? ['Atlas', 'Find an organ', 'Find a bone'] : ['Атлас', 'Найди орган', 'Найди кость']],
+    english ? ['Atlas', 'Find an organ', 'Find a bone'] : ['Атлас', 'Квиз · органы', 'Квиз · кости']],
 ]) {
   const select = document.getElementById(selectId);
   const group = document.getElementById(groupId);

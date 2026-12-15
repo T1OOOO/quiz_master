@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -143,7 +144,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('fact-open-animals.lykoi.fact')));
+    await tester.tap(find.byTooltip('Search and filters'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Ликой');
+    await tester.pumpAndSettle();
+    final target = find.byKey(const Key('fact-open-animals.lykoi.fact'));
+    await tester.ensureVisible(target);
+    await tester.tap(target);
     await tester.pumpAndSettle();
 
     expect(find.text('Which breed is in the photo?'), findsOneWidget);
@@ -326,6 +333,9 @@ void main() {
         for (final r in mediaRows.whereType<Map>())
           '${r['scope']}:${r['id']}': r,
       };
+      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
+          .listAssets()
+          .toSet();
       for (final animal in animals) {
         final media = byScopeId['animals:${animal.id}'];
         expect(
@@ -333,11 +343,11 @@ void main() {
           isNotNull,
           reason: 'Missing media for animal ${animal.id}',
         );
-        expect(await rootBundle.load(media!['asset'] as String), isNotNull);
-        expect(
-          await rootBundle.load(media['thumbnail_asset'] as String),
-          isNotNull,
-        );
+        for (final key in ['asset', 'thumbnail_asset']) {
+          final path = media![key] as String;
+          expect(bundled.contains(path), isTrue, reason: path);
+          expect(File(path).lengthSync(), greaterThan(0), reason: path);
+        }
       }
     },
   );

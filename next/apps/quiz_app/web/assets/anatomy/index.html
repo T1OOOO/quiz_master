@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Атлас человека · Квизипедия</title>
-  <link rel="stylesheet" href="viewer.css?v=26">
-  <script src="viewer.bundle.js?v=27" type="module"></script>
-  <script src="practice-toolbar.js?v=26" type="module"></script>
+  <link rel="stylesheet" href="viewer.css?v=29">
+  <script src="viewer.bundle.js?v=29" type="module"></script>
+  <script src="practice-toolbar.js?v=29" type="module"></script>
 </head>
 <body>
   <main class="atlas">
     <div id="stage" class="stage" aria-label="Анатомическая модель"></div>
+    <section id="loading-panel" class="loading-panel" role="status" aria-live="polite">
+      <strong>Загружаем 3D-атлас</strong>
+      <span id="loading-detail">Подготавливаем модель и слои…</span>
+      <progress id="loading-progress" max="100" value="0"></progress>
+      <small><span id="loading-percent">0</span>%</small>
+    </section>
     <header class="tools">
       <button id="contents-button" class="contents-button" type="button" aria-expanded="true" aria-controls="contents">Оглавление</button>
       <label hidden>
@@ -61,11 +67,17 @@
       <button id="zoom-in" type="button" aria-label="Приблизить">+</button>
       <button id="zoom-out" type="button" aria-label="Отдалить">−</button>
       <button id="reset" type="button" aria-label="Вернуть общий вид">◎</button>
+      <button data-view="front" type="button" aria-label="Вид спереди">◉</button>
+      <button data-view="side" type="button" aria-label="Вид сбоку">◐</button>
+      <button data-view="back" type="button" aria-label="Вид сзади">◒</button>
     </aside>
     <div class="status" id="status" role="status">Загружаем скелет…</div>
+    <div class="orbit-hint" aria-hidden="true">Перетаскивайте модель · двумя пальцами — масштаб</div>
     <div class="selection" id="selection" hidden>
       <strong id="structure-name"></strong>
-      <button id="focus" type="button">Крупный план</button>
+      <small id="structure-latin" class="structure-latin"></small>
+      <small id="structure-description" class="structure-description"></small>
+      <button id="whole" type="button" hidden>Орган целиком</button><button id="focus" type="button">Крупный план</button>
       <button id="isolate" type="button" aria-pressed="false">Изолировать</button>
       <button id="details" type="button" hidden>Карточка</button>
       <button id="clear" type="button" aria-label="Снять выделение">×</button>
@@ -74,6 +86,7 @@
   </main>
   <section id="practice" class="practice" aria-label="Тренировка" hidden>
     <div aria-live="polite">
+      <small id="practice-help">Поверните модель и нажмите на указанную часть тела.</small>
       <small id="practice-progress"></small>
       <strong id="practice-prompt"></strong>
       <small id="practice-feedback"></small>

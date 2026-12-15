@@ -17,7 +17,7 @@ void main() {
     expect(find.text('Обновить'), findsNothing);
     expect(find.text('Update'), findsNothing);
   });
-  testWidgets('update blocks interaction until explicit refresh', (
+  testWidgets('update appears above the current round until explicit refresh', (
     tester,
   ) async {
     var taps = 0;
@@ -41,6 +41,11 @@ void main() {
 
     await show('new');
     expect(find.text('Round 7'), findsOneWidget);
+    expect(
+      tester.getBottomLeft(find.text('Update')).dy,
+      lessThan(tester.getTopLeft(find.text('Round 7')).dy),
+    );
+    expect(find.byType(AlertDialog), findsNothing);
     expect(find.byIcon(Icons.close), findsNothing);
     await tester.tapAt(const Offset(5, 5));
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);

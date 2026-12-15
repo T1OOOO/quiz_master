@@ -66,10 +66,25 @@ void main() {
         expect(cards['play/' + id]!.length, parts.length, reason: id);
       }
       for (final scope in factPracticeSections.keys) {
-        final fields = buildFactQuestions(
-          await loadStudyFacts(scope, bundle: b),
-        ).map((q) => q.fact.fieldPath.split('.').first).toSet();
+        final bank = buildFactQuestions(await loadStudyFacts(scope, bundle: b));
+        final fields = bank
+            .map((q) => q.fact.fieldPath.split('.').first)
+            .toSet();
         final parts = cards['play/fact-' + scope] as List;
+        for (final row in parts) {
+          final allowed = (row[4] as String).split(',');
+          expect(
+            row[2],
+            bank
+                .where(
+                  (q) =>
+                      row[4] == '' ||
+                      allowed.contains(q.fact.fieldPath.split('.').first),
+                )
+                .length,
+            reason: row[0] as String,
+          );
+        }
         if (parts.length > 1)
           expect({
             for (final row in parts) ...(row[4] as String).split(','),

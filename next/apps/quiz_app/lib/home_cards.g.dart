@@ -5228,7 +5228,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Столицы и государственные языки",
       "Capitals and languages",
-      10,
+      685,
       2,
       "capital,languages,official_languages",
       "lesson-cat-cities.webp",
@@ -5237,7 +5237,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "С кем граничит страна?",
       "Borders",
-      10,
+      659,
       2,
       "neighbors",
       "lesson-cat-map.webp",
@@ -5246,7 +5246,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Водоёмы на карте страны",
       "Waters",
-      10,
+      782,
       2,
       "waters",
       "tile-pet-36.webp",
@@ -5255,7 +5255,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Сравни страны по площади и населению",
       "Area and population",
-      10,
+      465,
       2,
       "area_km2,population",
       "tile-pet-39.webp",
@@ -5264,7 +5264,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В какой части света находится страна?",
       "Regions",
-      10,
+      495,
       2,
       "region,subregion",
       "tile-book-15.webp",
@@ -5273,7 +5273,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем расплачиваются в этой стране?",
       "Currencies",
-      10,
+      275,
       2,
       "currencies",
       "tile-food-23.webp",
@@ -5282,7 +5282,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Какие традиции приняты в стране?",
       "Culture and religion",
-      10,
+      1434,
       2,
       "religion_shares,culture",
       "tile-places-4.webp",
@@ -5291,7 +5291,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "С какой страной связан этот человек?",
       "Connections",
-      10,
+      2236,
       2,
       "links,president",
       "tile-food-13.webp",
@@ -5302,7 +5302,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В каком созвездии эта звезда?",
       "Stars",
-      10,
+      2740,
       2,
       "stars",
       "tile-lab-4.webp",
@@ -5311,7 +5311,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как читают названия созвездий?",
       "Names and abbreviations",
-      10,
+      160,
       2,
       "iau_abbreviation,latin_name",
       "tile-lab-6.webp",
@@ -5320,7 +5320,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что можно увидеть на ночном небе?",
       "Stargazing",
-      10,
+      176,
       2,
       "astronomy_fact,explanation",
       "tile-pet-24.webp",
@@ -5329,7 +5329,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как узнать зодиакальное созвездие?",
       "Zodiac",
-      10,
+      52,
       2,
       "astrology_fact,sun_passage_dates,zodiac_dates,zodiac_profile",
       "tile-history-3.webp",
@@ -5340,7 +5340,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как устроены внутренние органы?",
       "Structure",
-      10,
+      370,
       2,
       "facts,note,bone_count",
       "preview-brain-display.png",
@@ -5349,7 +5349,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Какую работу выполняет орган?",
       "Functions",
-      10,
+      352,
       2,
       "function,secretions",
       "tile-lab-24.webp",
@@ -5358,7 +5358,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Где находится этот орган?",
       "Location",
-      10,
+      622,
       2,
       "region,position",
       "tile-lab-20.webp",
@@ -5367,7 +5367,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "К какой системе относится орган?",
       "Names and systems",
-      10,
+      676,
       2,
       "system_ids,kind,name_la",
       "tile-lab-18.webp",
@@ -5378,7 +5378,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай породу по фотографии",
       "Breeds",
-      10,
+      130,
       2,
       "breed",
       "media-thumb-animals-korat_cat.jpg",
@@ -5387,7 +5387,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем вид отличается от сородичей?",
       "Species",
-      10,
+      336,
       2,
       "animal",
       "media-thumb-animals-snowy_owl.jpg",
@@ -5398,7 +5398,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Откуда появился этот логотип?",
       "Logos and names",
-      10,
+      81,
       2,
       "former_names,logo_history,historical_project",
       "media-brands-adidas.png",
@@ -5407,7 +5407,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто основал компанию?",
       "Founders and owners",
-      10,
+      232,
       2,
       "founders,owner,ownership_note",
       "media-brands-apple.png",
@@ -5416,7 +5416,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что выпускает этот бренд?",
       "Countries and sectors",
-      10,
+      122,
       2,
       "country,sector",
       "media-brands-bmw.png",
@@ -5425,7 +5425,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В какой стране появился бренд?",
       "Brand history",
-      10,
+      184,
       2,
       "date_note,founded_year,facts",
       "media-brands-lego.png",
@@ -5436,7 +5436,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как различать музыкальные жанры?",
       "Music genres",
-      10,
+      96,
       2,
       "category",
       "tile-culture-24.webp",
@@ -5445,7 +5445,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай стиль музыки по описанию",
       "Examples",
-      10,
+      192,
       2,
       "description,example",
       "tile-food-3.webp",
@@ -5456,7 +5456,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда это произошло?",
       "Dates",
-      10,
+      105,
       2,
       "date",
       "tile-book-43.webp",
@@ -5465,7 +5465,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "К какой эпохе относится событие?",
       "Eras",
-      10,
+      105,
       2,
       "era",
       "tile-book-28.webp",
@@ -5476,7 +5476,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что входит в рецепт?",
       "Ingredients and recipes",
-      10,
+      155,
       2,
       "ingredients,steps,servings",
       "tile-food-24.webp",
@@ -5485,7 +5485,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Откуда пришло блюдо?",
       "Traditions",
-      10,
+      92,
       2,
       "category,classic_note,country,facts,origin,region,summary,variants",
       "tile-food-25.webp",
@@ -5496,7 +5496,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда жил этот человек?",
       "Biographies",
-      10,
+      192,
       2,
       "bio,born",
       "tile-life-31.webp",
@@ -5505,7 +5505,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем прославился этот человек?",
       "Works",
-      10,
+      214,
       2,
       "credit_work_ids,roles",
       "tile-life-32.webp",
@@ -5516,7 +5516,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто участвовал в создании произведения?",
       "Creators and cast",
-      10,
+      116,
       2,
       "creators,cast",
       "tile-movies-3.webp",
@@ -5525,7 +5525,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда появилось произведение?",
       "Types and dates",
-      10,
+      206,
       2,
       "date,type",
       "tile-culture-20.webp",
@@ -5536,7 +5536,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В какой стране находится памятник?",
       "Cities and countries",
-      10,
+      92,
       2,
       "country,city",
       "lesson-cat-geo-landmarks.webp",
@@ -5545,7 +5545,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай достопримечательность по фото",
       "Name the landmark",
-      10,
+      46,
       2,
       "explanation",
       "tile-places-27.webp",
@@ -5556,7 +5556,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто есть кто в греческих мифах?",
       "",
-      10,
+      211,
       2,
       "",
       "tile-history-1.webp",
@@ -5567,7 +5567,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как различить религиозные традиции?",
       "",
-      10,
+      93,
       2,
       "",
       "tile-old-2.webp",
@@ -5578,7 +5578,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как кровь движется по сосудам?",
       "",
-      10,
+      60,
       2,
       "",
       "topic-nature-16.webp",
@@ -5589,7 +5589,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Какие железы вырабатывают гормоны?",
       "",
-      10,
+      59,
       2,
       "",
       "preview-endocrine.webp",

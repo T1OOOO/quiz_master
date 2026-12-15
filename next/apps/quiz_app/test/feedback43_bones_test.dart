@@ -171,10 +171,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Вопросы об органах'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('Факты из карточек · вопросы с проверкой ответа'),
-        findsOneWidget,
-      );
+      expect(find.text('Теория'), findsOneWidget);
       expect(find.text('Доступно вопросов: 0'), findsNothing);
       expect(
         find.text('Нет подходящих вопросов для этих фильтров.'),

@@ -432,10 +432,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showCapitals = false,
       showLandmarks = false,
       showCountryLabels = true,
-      showWaterLabels = false,
+      showWaterLabels = true,
       showRivers = false,
-      showLakes = false,
-      showMarine = false;
+      showLakes = true,
+      showMarine = true;
   bool showMajorCities = false;
   bool majorCitiesInstalled = false;
   Future<void>? majorCitiesRequest;
@@ -461,6 +461,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   CameraPosition? beforeGlobe;
   List<dynamic> dishes = [];
   Map<String, dynamic> waters = {};
+  Map<String, dynamic>? admin1;
+  bool admin1Installed = false;
   Map<String, dynamic> borders = {};
   final relief = ReliefBasemap();
   List<dynamic> waterSources = [], foodSources = [];
@@ -693,6 +695,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     dishes = [];
     foodSources = [];
     waters = {};
+    admin1 = null;
+    admin1Installed = false;
     waterSources = [];
     featureFacts = {};
     selectedMajorCity = null;
@@ -710,10 +714,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showCapitals = false;
       showLandmarks = false;
       showCountryLabels = true;
-      showWaterLabels = false;
+      showWaterLabels = true;
       showRivers = false;
-      showLakes = false;
-      showMarine = false;
+      showLakes = true;
+      showMarine = true;
       showMajorCities = false;
       layersOpen = mapMenuOpen = false;
       countryDetailsOpen = false;
@@ -1458,7 +1462,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         p['map_category'] = placeCategory(p['categories'] as List? ?? const []);
       }
       await addLabelLayer('capital-labels', capitals!, 4);
-      await addLabelLayer('water-labels', waterLabels!, 3);
+      await addLabelLayer('water-labels', waterLabels!, 1.4);
       await addLabelLayer('landmarks', landmarks!, 3.5);
       loadZoomLabels = () async {
         if (kIsWeb) {
@@ -2144,6 +2148,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       _,
     ) async {
       if (!current()) return;
+      if (admin1Installed || (id.isNotEmpty && !practice)) {
+        unawaited(_updateRegions(c, practice ? '' : id, attempt, request));
+      }
       final filter = _selectedCountryFilter(id);
       await Future.wait([
         c.setFilter('selected', filter),
@@ -2222,6 +2229,100 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         );
       }
     });
+  }
+
+  Future<void> _regionQueue = Future.value();
+  Future<void> _updateRegions(
+    MapLibreMapController c,
+    String id,
+    int attempt,
+    int request,
+  ) {
+    bool current() =>
+        mounted &&
+        generation == attempt &&
+        controller == c &&
+        request == _selectionRequest;
+    return _regionQueue = _regionQueue
+        .then((_) async {
+          if (!current()) return;
+          admin1 ??= jsonDecode(
+            await (widget.bundle ?? rootBundle).loadString(
+              'assets/quizipedia/admin1.json',
+              cache: false,
+            ),
+          ) as Map<String, dynamic>;
+          if (!current()) return;
+          const empty = {'type': 'FeatureCollection', 'features': <dynamic>[]};
+          if (!admin1Installed) {
+            await c.addGeoJsonSource('admin1', empty);
+            await c.addFillLayer(
+              'admin1',
+              'admin1-hit',
+              const FillLayerProperties(
+                fillColor: '#FFFFFF',
+                fillOpacity: 0.001,
+              ),
+              belowLayerId: 'borders',
+              enableInteraction: false,
+            );
+            await c.addLineLayer(
+              'admin1',
+              'admin1-borders',
+              const LineLayerProperties(
+                lineColor: '#5f747f',
+                lineOpacity: .78,
+                lineWidth: .85,
+                lineJoin: 'round',
+              ),
+              belowLayerId: 'borders',
+              enableInteraction: false,
+            );
+            await c.addLineLayer(
+              'admin1',
+              'admin1-selected',
+              const LineLayerProperties(lineColor: '#d98a09', lineWidth: 2.1),
+              filter: [
+                '==',
+                ['get', 'region_id'],
+                '',
+              ],
+              belowLayerId: 'borders',
+              enableInteraction: false,
+            );
+            if (generation != attempt || controller != c) return;
+            admin1Installed = true;
+          }
+          if (!current()) return;
+          await c.setFilter('admin1-selected', [
+            '==',
+            ['get', 'region_id'],
+            '',
+          ]);
+          await c.setGeoJsonSource('admin1', {
+            'type': 'FeatureCollection',
+            'features': [
+              if (id.isNotEmpty && !practice)
+                for (final r in admin1!['features'] as List)
+                  if (r['country'] == id)
+                    {
+                      'type': 'Feature',
+                      'geometry': r['geometry'],
+                      'properties': {
+                        'country_id': id,
+                        'region_id': r['id'],
+                        'name_ru': r['name_ru'],
+                        'name_en': r['name_en'],
+                        'iso': r['iso'],
+                        'local': r['local'],
+                      },
+                    },
+            ],
+          });
+        })
+        .catchError((Object error) {
+          debugPrint('Regional boundaries: $error');
+        });
   }
 
   Future<void> practiceVisibility(bool show) async {
@@ -2939,6 +3040,34 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       final id = features.isEmpty
           ? null
           : features.first['properties']['country_id'] as String?;
+      if (!practice &&
+          !markerTapped &&
+          admin1Installed &&
+          id != null &&
+          state?.selected?.id == id) {
+        final regions = await c.queryRenderedFeatures(point, [
+          'admin1-hit',
+        ], null);
+        if (!current()) return;
+        if (regions.isNotEmpty) {
+          final props = Map<String, dynamic>.from(
+            regions.first['properties'] as Map,
+          );
+          if (props['country_id'] == id) {
+            await c.setFilter('admin1-selected', [
+              '==',
+              ['get', 'region_id'],
+              props['region_id'],
+            ]);
+            if (!current()) return;
+            setState(() {
+              selectedFeatureKind = 'region';
+              selectedFeature = props;
+            });
+            return;
+          }
+        }
+      }
       if (id == null && countryDetailsOpen) return;
       await select(id);
     } catch (error, stack) {
@@ -6190,6 +6319,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                   as String?) ??
                               tr('Unnamed feature', 'Без названия'),
                           subtitle: switch (featureKind) {
+                            'region' =>
+                              "${tr('Region', 'Регион')} · ${countryName(feature['country_id'] as String)}",
                             'capital' =>
                               '${tr('Capital', 'Столица')} · ${countryName(feature['country_id'] as String? ?? '')}',
                             'lake' => tr('Lake', 'Озеро'),
@@ -6197,8 +6328,27 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                             'river' => tr('River', 'Река'),
                             _ => tr('Water', 'Водоём'),
                           },
-                          onClose: () => select(null),
+                          onClose: () => select(
+                            featureKind == 'region'
+                                ? feature['country_id'] as String
+                                : null,
+                          ),
                           children: [
+                            if (featureKind == 'region') ...[
+                              if (feature['local'] != '')
+                                Text(
+                                  "${tr('Local name', 'Местное название')} · ${feature['local']}",
+                                ),
+                              if (feature['iso'] != '')
+                                Text("ISO 3166-2 · ${feature['iso']}"),
+                              Text(
+                                tr(
+                                  'Source · Natural Earth',
+                                  'Источник · Natural Earth',
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
                             for (final fact
                                 in ((featureFacts[featureKind == 'capital'
                                                     ? 'capitals'

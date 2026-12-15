@@ -173,6 +173,15 @@ Widget? _directGame(
             factPracticeSections.containsKey(id.substring(5)) =>
       FactPracticePage(
         scope: id.substring(5),
+        title:
+            homeChapterIndex['play/$id']
+                    ?.where((r) => r[4] == (fields ?? ''))
+                    .firstOrNull?[Localizations.localeOf(context)
+                            .languageCode ==
+                        'ru'
+                    ? 0
+                    : 1]
+                as String?,
         fields: fields?.split(",").toSet(),
         startImmediately: !read,
       ),
@@ -1284,7 +1293,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   children: [
                     Expanded(
                       child: Text(
-                        strings.uiQuestionsCount(card.count),
+                        card.path.startsWith('/play/fact-')
+                            ? t(
+                                'В базе · ${card.count}',
+                                'Bank · ${card.count}',
+                              )
+                            : strings.uiQuestionsCount(card.count),
                         style: theme.textTheme.bodySmall,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

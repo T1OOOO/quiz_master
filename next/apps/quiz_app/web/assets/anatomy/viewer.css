@@ -64,6 +64,21 @@ canvas:active { cursor: grabbing; }
   box-shadow: 0 4px 15px #23382d1b;
 }
 .status { top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 78%; }
+.loading-panel {
+  position: absolute;
+  z-index: 4;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: grid; gap: .42rem; width: min(360px, calc(100% - 28px));
+  padding: 1rem 1.1rem; border: 1px solid #78b9ab; border-radius: 16px;
+  background: #102038ee; color: #f5fbf8; box-shadow: 0 14px 34px #1020384d;
+}
+.loading-panel strong { font-size: 1.05rem; }
+.loading-panel span, .loading-panel small { color: #c5e4dc; }
+.loading-panel progress { width: 100%; height: 10px; accent-color: #76dfcd; }
+.orbit-hint {
+  position: absolute; right: 10px; bottom: 8px; pointer-events: none;
+  color: #315b52; font-size: 11px; opacity: .78;
+}
 .selection {
   display: flex;
   gap: 5px;
@@ -74,6 +89,8 @@ canvas:active { cursor: grabbing; }
   max-width: min(calc(100% - 70px), 650px);
 }
 .selection strong { padding: 0 .35rem; }
+.selection .structure-latin { color:#287263; font-style:italic; padding:0 .25rem; }
+.selection .structure-description { color:#31534c; max-width:34ch; padding:0 .25rem; }
 .selection button { padding: .35rem .52rem; }
 .credits { position: absolute; left: 10px; bottom: 5px; color: #314d43; font-size: 11px; }
 dialog {
@@ -145,6 +162,7 @@ body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   min-height: 70px;
 }
 .practice :is(strong, small) { display: block; }
+.practice #practice-help { color:#c5e4dc; max-width:46ch; margin-bottom:.2rem; }
 .practice small:empty { display: none; }
 .practice-actions { display: grid; gap: .2rem; }
 #practice-mode { max-width: 133px; }
@@ -292,6 +310,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 @media(max-width:760px),(max-height:460px){
  .selection{left:6px;max-width:calc(100% - 64px);padding:5px;}
 }
+@media(max-width:760px){ .orbit-hint{right:8px;bottom:5px;font-size:10px;} }
 
 .quick-layers {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;}
 .quick-layers button {font-size:13px; padding:4px; min-height:34px; border-radius:12px;}
@@ -335,3 +354,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 @media(max-width:360px){
  .layer-strip .quick-layers button{font-size:11px}
 }
+
+.selection .structure-latin,.selection .structure-description { color:inherit; }
+.selection .structure-description{font-size:12px}
+.selection small:empty{display:none}
+.selection{max-height:38dvh;overflow:auto}
+@media(max-width:760px),(max-height:460px){.orbit-hint{display:none}.camera{grid-template-columns:repeat(2,36px);gap:3px}.camera button{width:36px;height:36px;min-height:32px}}
+@media(max-height:460px){.camera{top:100px;grid-auto-flow:row;grid-template-columns:repeat(2,34px)}}

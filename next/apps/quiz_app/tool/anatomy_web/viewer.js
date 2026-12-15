@@ -140,6 +140,7 @@ function initialize() {
     detail = data;
     for (const [id,row] of Object.entries(data)) if(row.card)cardIds[id]=row.card;
   }).catch(error=>{ info=null;throw error; });
+  $('practice-help').textContent=t('Поверните модель и нажмите на указанную часть тела.','Rotate the model and tap the requested structure.');
   const mode = $('practice-mode');
   let practiceLayer = '';
   let round = [];
@@ -220,10 +221,32 @@ function initialize() {
       geometry.dispose();
     }
   }
+
+  const progress = new Map();
+  function showProgress() {
+    const pending=[...active].filter(k=>!groups.has(k));
+    $('loading-panel').hidden=!pending.length;
+    if (!pending.length) return;
+    const loaded=pending.reduce((v,k)=>v+(progress.get(k)?.loaded||0),0);
+    const total=pending.reduce((v,k)=>v+(progress.get(k)?.total||0),0);
+    const known=total>0&&pending.every(k=>progress.get(k)?.total);
+    const mb=n=>(n/1048576).toFixed(1);
+    const percent=known?Math.floor(100*Math.min(1,loaded/total)):0;
+    if(known)$('loading-progress').value=percent;
+    else $('loading-progress').removeAttribute('value');
+    $('loading-percent').parentElement.hidden=!known;
+    $('loading-percent').textContent=String(percent);
+    $('loading-detail').textContent=known?t(`${mb(loaded)} из ${mb(total)} МБ · осталось ${mb(Math.max(0,total-loaded))} МБ`,`${mb(loaded)} of ${mb(total)} MB`):t(`Получено ${mb(loaded)} МБ`,`${mb(loaded)} MB received`);
+  }
   function load(layer) {
     if (requests.has(layer)) return requests.get(layer);
     const token = generation;
-    const request = Promise.all([sex==='detail'?loadNames():null,loader.loadAsync(`./${sex}-${layer}.glb`)]).then(([, { scene: group }]) => {
+    const model = new Promise((resolve, reject) => loader.load(
+      `./${sex}-${layer}.glb`, resolve,
+      event=>{if(token===generation){progress.set(layer,event);showProgress();}},
+      reject,
+    ));
+    const request = Promise.all([sex==='detail'?loadNames():null,model]).then(([, { scene: group }]) => {
       if (token !== generation) { dispose(group); return; }
       if (sex!=='detail' && layer === 'skeleton') splitLimbs(group);
       group.traverse((mesh) => {
@@ -232,6 +255,7 @@ function initialize() {
       group.visible = false;
       body.add(group);
       groups.set(layer, group);
+      progress.delete(layer);showProgress();
       if (layer === 'skin') skinOpacity();
     }).catch((error) => {
       if (token === generation) requests.delete(layer);
@@ -247,6 +271,18 @@ function initialize() {
     controls.target.copy(target);
     camera.position.copy(target).add(offset);
     controls.update();
+  }
+  function setView(view) {
+    const target = controls.target.clone();
+    const distance = Math.max(controls.minDistance, camera.position.distanceTo(target));
+    const vectors = { front: [0, 0, 1], side: [1, 0, 0], back: [0, 0, -1] };
+    const [x, y, z] = vectors[view] ?? vectors.front;
+    camera.position.copy(target).add(new Vector3(x, y, z).multiplyScalar(distance));
+    controls.update();
+    render();
+  }
+  for (const button of document.querySelectorAll('[data-view]')) {
+    button.addEventListener('click', () => setView(button.dataset.view));
   }
   function reset() {
     const group = groups.get(practiceLayer || (active.size===1 ? [...active][0] : ''));
@@ -303,7 +339,7 @@ function initialize() {
     for (const [layer, group] of groups) {
       if (!group.visible || !active.has(layer)) continue;
       const meshes = [];
-      group.traverse((mesh) => { if (mesh.isMesh && displayName(key(mesh)).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
+      group.traverse((mesh) => { if (mesh.isMesh && (displayName(key(mesh))+' '+(organ(mesh)?.slice(1,3).join(' ')||'')).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
       if (!meshes.length) continue;
       const heading = document.createElement('div');
       heading.className = 'contents-group';
@@ -347,9 +383,52 @@ function initialize() {
     $('contents').dataset.open = String(open);
     $('contents-button').setAttribute('aria-expanded', String(open));
   }
+
+  // Group only structures in the corresponding model layer.
+  const organSets=[
+    [/ventricle|atrium|atrial|papillary muscle|valve|heart|chorda[e]? tendine/i,'Сердце','Cor','Перекачивает кровь через лёгкие и остальные органы.'],
+    [/hepatovenous|hepatic biliary|liver|hepatic duct/i,'Печень','Hepar','Перерабатывает питательные вещества и образует желчь.'],
+    [/pancrea/i,'Поджелудочная железа','Pancreas','Вырабатывает пищеварительные ферменты и гормоны.'],
+    [/lung|bronch/i,'Лёгкие и бронхи','Pulmones et bronchi','Бронхи проводят воздух к лёгким, где происходит газообмен.'],
+    [/kidney|renal/i,'Почки','Renes','Фильтруют кровь и регулируют баланс воды и солей.'],
+    [/stomach/i,'Желудок','Gaster','Перемешивает пищу и начинает переваривание белков.'],
+    [/ileum|jejunum|duodenum/i,'Тонкая кишка','Intestinum tenue','Здесь всасывается основная часть питательных веществ.'],
+    [/colon|caecum|rectum|appendix|taenia/i,'Толстая кишка','Intestinum crassum','Всасывает воду и участвует в формировании стула.'],
+    [/trachea/i,'Трахея','Trachea','Проводит воздух от гортани к бронхам.'],
+    [/spleen/i,'Селезёнка','Lien','Участвует в иммунном ответе и удалении старых эритроцитов.'],
+    [/esophagus/i,'Пищевод','Oesophagus','Волны мышечных сокращений продвигают пищу в желудок.'],
+    [/bladder(?!.*gall)/i,'Мочевой пузырь','Vesica urinaria','Накапливает мочу, поступающую из почек.'],
+  ];
+  const brainGroup=[null,'Головной мозг','Encephalon','Объединяет сенсорные сигналы и координирует движения.'];
+  function organ(mesh) {
+    const row=detail[key(mesh)];
+    if(row?.layer==='brain')return brainGroup;
+    if(row?.layer!=='organs'||/gallbladder/i.test(row.en))return null;
+    return organSets.find(g=>g[0].test(row.en));
+  }
+  const whole=new Set();
+  function clearWhole(){
+    const prior=[...whole];whole.clear();
+    for(const m of prior)paintHighlight(m);
+  }
+  $('whole').onclick=()=>{
+    if(!selected||practiceLayer)return;
+    if(whole.size){select(selected);return;}
+    const g=organ(selected);
+    if(!g)return;
+    if(isolated)isolate(false);
+    groups.get(detail[key(selected)].layer).traverse(m=>{
+      if(m.isMesh&&organ(m)===g){whole.add(m);paintHighlight(m);}
+    });
+    $('structure-name').textContent=ru?g[1]:g[2];
+    $('whole').textContent=t('К выбранной части','Selected part');
+    $('details').hidden=true;
+    focus();
+  };
   function select(mesh) {
+    clearWhole();
     const previous = selected;
-    if (mesh !== selected && isolated) isolate(false);
+    if (isolated) isolate(false);
     selected = mesh;
     paintHighlight(previous);
     paintHighlight(selected);
@@ -357,6 +436,11 @@ function initialize() {
     if (selected) {
       listSelection();
       $('structure-name').textContent = displayName(key(selected));
+      const g=organ(selected);
+      $('structure-latin').textContent=g?(ru?g[1]+' · ':'')+g[2]:'';
+      $('structure-description').textContent=g&&ru?g[3]:'';
+      $('whole').hidden=!g||!['brain','organs'].includes(detail[key(selected)]?.layer)||['Gaster','Trachea','Lien','Oesophagus','Vesica urinaria'].includes(g[2]);
+      $('whole').textContent=t('Целиком','Whole');
       $('details').hidden = !embedded || (!detail[key(selected)] && !cardIds[key(selected)]);
     }
     $('structures').value = selected ? key(selected) : '';
@@ -381,7 +465,7 @@ function initialize() {
     const material = mesh.material;
     material.userData.originalColor ??= material.color.clone();
     material.color.copy(material.userData.originalColor);
-    if (mesh === selected) {
+    if (mesh === selected || whole.has(mesh)) {
       material.color.set('#009c99');
       material.emissive.set('#00cec2');
       material.emissiveIntensity = .42;
@@ -418,6 +502,7 @@ function initialize() {
   function focus() {
     if (!selected) return;
     const box = new Box3().setFromObject(selected);
+    for(const part of whole)box.expandByObject(part);
     const dimensions = box.getSize(new Vector3());
     const radius = Math.max(dimensions.y, dimensions.x / Math.max(camera.aspect, .35), dimensions.z, .04);
     placeCamera(box.getCenter(new Vector3()), radius * 2.40);
@@ -426,7 +511,7 @@ function initialize() {
   function isolate(enabled) {
     isolated = enabled;
     for (const group of groups.values()) group.traverse((mesh) => {
-      if (mesh.isMesh) mesh.visible = !isolated || mesh === selected;
+      if (mesh.isMesh) mesh.visible = !isolated || mesh === selected || whole.has(mesh);
     });
     $('isolate').setAttribute('aria-pressed', String(isolated));
     $('isolate').textContent = isolated
@@ -439,12 +524,14 @@ function initialize() {
     if(headGuide())checked.push('skin');
     setHovered(null);
     const needsDownload = checked.some((layer) => !groups.has(layer));
+    showProgress();
     if (needsDownload) {
       $('status').textContent = t('Загружаем модели…', 'Loading models…');
       $('status').hidden = false;
     }
     const results = await Promise.allSettled(checked.map(load));
     if (revision !== layerRevision) return;
+    $('loading-panel').hidden=true;
     if (selected && [...groups].some(([layer, group]) =>
       !active.has(layer) && group.getObjectByName(key(selected)) === selected)) select(null);
     for (const [layer, group] of groups) group.visible = active.has(layer) || (layer==='skin' && headGuide());
@@ -573,7 +660,7 @@ function initialize() {
     select(null);
     requests.clear();
     for (const group of groups.values()) dispose(group);
-    groups.clear();
+    groups.clear();progress.clear();
     updateChoices();
     reset();
   }
