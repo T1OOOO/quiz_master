@@ -11,6 +11,28 @@ import 'package:quiz_app/picture_quiz.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test(
+    'all song and classical clips point to recording pages, not remix tools',
+    () {
+      for (final catalog in ['picture_songs', 'picture_classical']) {
+        final tracks = jsonDecode(
+          File('assets/quizipedia/$catalog.json').readAsStringSync(),
+        ) as List;
+        for (final track in tracks) {
+          final source = Uri.parse(track['source'] as String);
+          final page = recordingPage(source.toString());
+          if (source.host == 'commons.wikimedia.org') {
+            expect(page, source.toString());
+          } else {
+            expect(
+              page,
+              'https://www.loc.gov/item/${source.queryParameters['itemId']}/',
+            );
+          }
+        }
+      }
+    },
+  );
   test('each landmark has a separate illustrated reading with provenance', () {
     dynamic load(String file) =>
         jsonDecode(File('assets/quizipedia/$file.json').readAsStringSync());

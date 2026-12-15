@@ -358,6 +358,13 @@ Future<List<PictureEntry>> _entries(
       if (byKey[item[0]] case final base?)
         PictureEntry(
           parentKey: base.questionKey,
+          // Keep the original photo and attribution on follow-up questions.
+          asset: base.asset,
+          imageUrl: base.imageUrl,
+          illustration: base.illustration,
+          source: base.source,
+          licenseUrl: base.licenseUrl,
+          credit: base.credit,
           questionId: 'detail:${item[1]}',
           prompt: item[1] as String,
           name: item[2][0] as String,
@@ -1533,7 +1540,9 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       children: [
                         for (final (url, label) in [
                           (
-                            entry.source,
+                            entry.audio == null
+                                ? entry.source
+                                : recordingPage(entry.source),
                             entry.audio == null
                                 ? (widget.ru ? 'Источник' : 'Source')
                                 : (widget.ru
@@ -1814,15 +1823,30 @@ Widget _flagVisual(String encoded, {bool large = false}) => Center(
   ),
 );
 
-Widget _pictureMedia(PictureEntry entry, bool ru) => switch ((
-  entry.audio,
-  entry.flag,
-  entry.imageUrl,
-)) {
+String recordingPage(String source) {
+  final uri = Uri.tryParse(source);
+  if (uri?.host != 'citizen-dj.labs.loc.gov') return source;
+  final item = uri!.queryParameters['itemId'] ?? '';
+  return RegExp(r'^jukebox-[0-9]+$').hasMatch(item)
+      ? 'https://www.loc.gov/item/$item/'
+      : source;
+}
+
+Widget _pictureMedia(
+  PictureEntry entry,
+  bool ru, {
+  bool autoplay = false,
+  ValueChanged<bool>? onAutoplay,
+  String? recording,
+}) => switch ((entry.audio, entry.flag, entry.imageUrl)) {
   (final String audio, _, _) => Builder(
     builder: (context) => TickerMode.of(context)
         ? AudioExcerptPlayer(
+            key: ValueKey(audio),
             asset: audio,
+            autoplay: autoplay,
+            onAutoplay: onAutoplay,
+            recording: recording,
             ru: ru,
             knownDuration: entry.durationSeconds == null
                 ? null
@@ -1900,6 +1924,7 @@ class _QuestionColumns extends StatelessWidget {
 }
 
 class _PictureRoundState extends State<_PictureRound> {
+  bool _autoplay = true;
   final _revealKey = GlobalKey();
   final _random = Random();
   late Future<List<PictureEntry>> _deck;
@@ -1926,6 +1951,7 @@ class _PictureRoundState extends State<_PictureRound> {
     });
     if (option == answer.name &&
         answer.parentKey == null &&
+        answer.audio == null &&
         answer.flag == null &&
         !widget.topic.isTest) {
       final activeRound = _round;
@@ -2146,7 +2172,15 @@ class _PictureRoundState extends State<_PictureRound> {
               prompt,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            _ => _pictureMedia(answer, ru),
+            _ => _pictureMedia(
+              answer,
+              ru,
+              autoplay: _autoplay,
+              onAutoplay: (value) => setState(() => _autoplay = value),
+              recording: answered && answer.audio != null
+                  ? recordingPage(answer.source)
+                  : null,
+            ),
           };
           return Column(
             children: [
@@ -2374,24 +2408,22 @@ class _PictureRoundState extends State<_PictureRound> {
                                         child: media,
                                       ),
                                     if (answer.prompt != null &&
-                                        answer.asset != null &&
-                                        const {
-                                          _PictureTopic.pasta,
-                                          _PictureTopic.dumplings,
-                                        }.contains(widget.topic))
-                                      SizedBox(
-                                        height:
-                                            MediaQuery.sizeOf(context).height *
-                                            .25,
-                                        child: _entryVisual(answer, ru),
-                                      )
-                                    else if (widget.title != null &&
-                                        answer.asset != null)
-                                      SizedBox(
-                                        height:
-                                            MediaQuery.sizeOf(context).height *
-                                            .30,
-                                        child: _entryVisual(answer, ru),
+                                        _hasVisual(answer))
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 10),
+                                        child: SizedBox(
+                                          height:
+                                              (MediaQuery.sizeOf(context)
+                                                          .height *
+                                                      (MediaQuery.sizeOf(
+                                                                context,
+                                                              ).width >=
+                                                              900
+                                                          ? .42
+                                                          : .26))
+                                                  .clamp(128.0, 400.0),
+                                          child: _entryVisual(answer, ru),
+                                        ),
                                       ),
                                     const SizedBox(height: 12),
                                   ],
@@ -2551,11 +2583,12 @@ class _PictureRoundState extends State<_PictureRound> {
                                     widget.topic.isAudio ||
                                     answer.imageUrl != null))
                               TextButton(
-                                onPressed: () => setState(() => _selected = ''),
+                                onPressed: () => _selectAnswer(answer, ''),
                                 child: Text(ru ? 'Не знаю' : 'Reveal answer'),
                               ),
                             if (answered &&
                                 (!correct ||
+                                    answer.audio != null ||
                                     answer.flag != null ||
                                     answer.parentKey != null ||
                                     widget.topic.isTest)) ...[
@@ -2679,6 +2712,7 @@ class _PictureRoundState extends State<_PictureRound> {
               ),
               if (answered &&
                   (!correct ||
+                      answer.audio != null ||
                       answer.flag != null ||
                       answer.parentKey != null ||
                       widget.topic.isTest))
@@ -2715,11 +2749,17 @@ class AudioExcerptPlayer extends StatefulWidget {
     required this.asset,
     required this.ru,
     this.knownDuration,
+    this.autoplay = false,
+    this.onAutoplay,
+    this.recording,
   });
 
   final String asset;
   final bool ru;
   final Duration? knownDuration;
+  final bool autoplay;
+  final ValueChanged<bool>? onAutoplay;
+  final String? recording;
 
   @override
   State<AudioExcerptPlayer> createState() => _AudioExcerptPlayerState();
@@ -2734,6 +2774,16 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
   @override
   void initState() {
     super.initState();
+    if (widget.autoplay) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted &&
+            !_busy &&
+            widget.autoplay &&
+            _player.state == PlayerState.stopped) {
+          unawaited(_toggle(automatic: true));
+        }
+      });
+    }
     _player.onPositionChanged.listen((position) {
       if (mounted) setState(() => _position = position);
     });
@@ -2751,7 +2801,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
     super.dispose();
   }
 
-  Future<void> _toggle() async {
+  Future<void> _toggle({bool automatic = false}) async {
     setState(() => _busy = true);
     try {
       final state = _player.state;
@@ -2766,7 +2816,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
         );
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && !automatic) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -2813,16 +2863,43 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FilledButton.tonalIcon(
-              onPressed: _busy ? null : _toggle,
-              icon: Icon(
-                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-              ),
-              label: Text(
-                playing
-                    ? (widget.ru ? 'Пауза' : 'Pause')
-                    : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
-              ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                FilledButton.tonalIcon(
+                  onPressed: _busy ? null : () => _toggle(),
+                  icon: Icon(
+                    playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  ),
+                  label: Text(
+                    playing
+                        ? (widget.ru ? 'Пауза' : 'Pause')
+                        : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
+                  ),
+                ),
+                if (widget.onAutoplay != null)
+                  FilterChip(
+                    label: Text(widget.ru ? 'Автозапуск' : 'Autoplay'),
+                    selected: widget.autoplay,
+                    onSelected: widget.onAutoplay,
+                  ),
+                if (widget.recording case final String url
+                    when url.startsWith('https://'))
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      if (_player.state == PlayerState.playing)
+                        unawaited(_player.pause());
+                      launchUrl(
+                        Uri.parse(url),
+                        mode: LaunchMode.externalApplication,
+                      );
+                    },
+                    icon: const Icon(Icons.open_in_new_rounded),
+                    label: Text(widget.ru ? 'Полная запись' : 'Full recording'),
+                  ),
+              ],
             ),
             const SizedBox(height: 8),
             Row(
