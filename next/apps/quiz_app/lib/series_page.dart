@@ -350,11 +350,19 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
           ),
         );
       }
+      final editorial = homeChapterIndex['${widget.kind}/${widget.id}'];
+      List<Object>? metadata(int i) =>
+          editorial?.length == plan.parts.length ? editorial![i] : null;
+      String chapterTitle(int i, QuizChapter chapter) =>
+          ru && metadata(i) != null ? metadata(i)![0] as String : chapter.name;
       final matches = plan.parts.indexed
           .where(
             (item) =>
                 (level == null || item.$2.level == level) &&
-                item.$2.name.toLowerCase().contains(query.trim().toLowerCase()),
+                chapterTitle(
+                  item.$1,
+                  item.$2,
+                ).toLowerCase().contains(query.trim().toLowerCase()),
           )
           .toList();
       final levels = plan.parts.map((e) => e.level).toSet().toList()..sort();
@@ -466,9 +474,11 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                             art: _ChapterArt(
                               topic: plan.topic,
                               number: i + 1,
-                              preview: chapter.art,
+                              preview: metadata(i) == null
+                                  ? chapter.art
+                                  : 'assets/quizipedia/${metadata(i)![5]}',
                             ),
-                            title: chapter.name,
+                            title: chapterTitle(i, chapter),
                             details: _QuizMeta(
                               count: widget.kind == 'play' && chapter.count > 30
                                   ? 25
@@ -485,7 +495,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                                   IconButton.filledTonal(
                                     key: Key('chapter-read-$i'),
                                     tooltip: ru
-                                        ? 'Читать: ${chapter.name}'
+                                        ? 'Читать: ${chapterTitle(i, chapter)}'
                                         : 'Read: ${chapter.name}',
                                     onPressed: () =>
                                         _openReader(context, chapter, i),

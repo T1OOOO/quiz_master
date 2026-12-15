@@ -4,6 +4,9 @@
 /// two training modes. Element values come from `periodic_data.dart`.
 library;
 
+import 'element_stories.dart';
+import 'heavy_stories.dart';
+
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'dart:async';
@@ -1963,6 +1966,50 @@ class _ElementDetails extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
+        if (russian) ...[
+          Text('Что интересно', style: theme.textTheme.titleMedium),
+          for (final text
+              in elementStoriesRu[e.number] ??
+                  heavyStoriesRu[e.number] ??
+                  const <String>[])
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                text,
+                style: theme.textTheme.bodyLarge?.copyWith(height: 1.38),
+              ),
+            ),
+          const SizedBox(height: 16),
+        ],
+        Text(t('Properties', 'Свойства'), style: theme.textTheme.titleMedium),
+        const SizedBox(height: 10),
+        for (final (emoji, label, value, note) in facts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _PeriodicEmoji(emoji),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(value, style: theme.textTheme.bodyLarge),
+                      if (note != null)
+                        Text(note, style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         Container(
           key: const Key('periodic-axis-explainer'),
           width: double.infinity,
@@ -2057,33 +2104,6 @@ class _ElementDetails extends StatelessWidget {
                       'Royal Society of Chemistry',
                       'Королевское химическое общество',
                     ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        for (final (emoji, label, value, note) in facts)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _PeriodicEmoji(emoji),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      Text(value, style: theme.textTheme.bodyLarge),
-                      if (note != null)
-                        Text(note, style: theme.textTheme.bodySmall),
-                    ],
                   ),
                 ),
               ],

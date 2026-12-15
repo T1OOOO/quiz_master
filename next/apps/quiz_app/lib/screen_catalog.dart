@@ -66,7 +66,12 @@ Future<List<_ScreenEntry>> _entries(
     final english = (row['en'] as Map).cast<String, dynamic>();
     return _ScreenEntry.fromJson({
       ...row.cast<String, dynamic>(),
-      if (!ru) ...english,
+      if (!ru) ...{
+        'cast': const [],
+        'facts': const [],
+        'awards': '',
+        ...english,
+      },
       ...attribution,
       'search_alias': ru ? english['title'] : row['title'],
       'tag_collection': actors ? 'actors' : 'films',
@@ -331,6 +336,14 @@ class _EntryDetails extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(entry.summary),
                   ],
+                  if (entry.cast.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      ru ? 'В ролях' : 'Cast',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    for (final actor in entry.cast) Text(actor),
+                  ],
                   if (entry.role.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(
@@ -347,6 +360,32 @@ class _EntryDetails extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(entry.awards),
                   ],
+                  if (entry.facts.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      ru ? 'За кадром' : 'Behind the scenes',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    for (final fact in entry.facts)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(fact),
+                      ),
+                  ],
+                  if (entry.references.isNotEmpty)
+                    Wrap(
+                      children: [
+                        for (final url in entry.references)
+                          TextButton(
+                            onPressed: () => launchUrl(
+                              Uri.parse(url),
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            child: Text(Uri.parse(url).host),
+                          ),
+                      ],
+                    ),
+
                   if (source?.scheme == 'https') ...[
                     const SizedBox(height: 20),
                     FilledButton.tonalIcon(
@@ -602,6 +641,9 @@ class _ScreenEntry {
     required this.source,
     required this.role,
     required this.awards,
+    required this.cast,
+    required this.facts,
+    required this.references,
     required this.searchAlias,
     required this.tagId,
     required this.tagCollection,
@@ -620,7 +662,24 @@ class _ScreenEntry {
     imageChanged: json['image_changed'] == true,
     source: json['source'] as String,
     role: json['role'] as String,
-    awards: (json['awards'] ?? '') as String,
+    awards: json['awards'] is List
+        ? (json['awards'] as List).join('\n')
+        : (json['awards'] ?? '') as String,
+    cast: [
+      for (final member in json['cast'] as List? ?? const [])
+        if (member is Map && member['name'] is String)
+          [
+            member['name'],
+            if ((member['role'] ?? '').toString().isNotEmpty) member['role'],
+          ].join(' — ')
+        else if (member is String)
+          member,
+    ],
+    facts: (json['facts'] as List? ?? const []).whereType<String>().toList(),
+    references: (json['sources'] as List? ?? const [])
+        .whereType<String>()
+        .where((url) => Uri.tryParse(url)?.scheme == 'https')
+        .toList(),
     searchAlias: json['search_alias'] as String,
     tagId: (json['id'] ?? json['image']) as String,
     tagCollection: json['tag_collection'] as String,
@@ -634,6 +693,7 @@ class _ScreenEntry {
       source,
       role,
       awards;
+  final List<String> cast, facts, references;
   final String? imageSource, imageCredit, imageLicense, imageLicenseUrl;
   final bool imageChanged;
   final String searchAlias, tagId, tagCollection;

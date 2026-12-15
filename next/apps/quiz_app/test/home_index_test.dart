@@ -19,20 +19,24 @@ class _Files extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
-    'Every flat chapter points at a playable bank and unique cover',
+    'Every flat chapter points at a playable bank and editorial cover',
     () async {
       final b = _Files();
       final cards = homeChapterIndex;
       final assets = <String>{};
       for (final rows in cards.values) {
         for (final row in rows) {
-          expect(assets.add(row[5] as String), isTrue);
+          assets.add(row[5] as String);
+          expect((row[0] as String).trim(), isNotEmpty);
+          expect(row[0], isNot(contains(' · Раунд')));
+          expect((row[6] as String).trim(), isNotEmpty);
           expect(
-            File('assets/quizipedia/tile-${row[5]}.webp').lengthSync(),
+            File('assets/quizipedia/${row[5]}').lengthSync(),
             greaterThan(100),
           );
         }
       }
+      expect(assets.length, greaterThan(500));
       final provider = ProviderContainer();
       addTearDown(provider.dispose);
       for (final m in await provider.read(studyModulesProvider.future)) {

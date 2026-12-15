@@ -67,6 +67,8 @@ part 'journey_pages.dart';
 part 'discovery.dart';
 part 'play_home.dart';
 part 'home_index.dart';
+part 'variety_page.dart';
+part 'variety_practice.dart';
 part 'home_cards.g.dart';
 part 'quiz_visits.dart';
 part 'topic_art.dart';
@@ -312,6 +314,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               )!,
             ),
           ),
+          GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(
             path: '/atlases/anatomy',
             builder: (_, _) => const HumanAtlasPage(),
@@ -486,13 +489,19 @@ class _MainNavigation extends StatelessWidget {
         !inQuiz &&
         !inLibrary &&
         !inAtlases &&
-        !{'/quizipedia', '/history', '/quizipedia/tags'}.contains(path)) {
+        !{
+          '/quizipedia',
+          '/history',
+          '/quizipedia/tags',
+          '/varieties',
+        }.contains(path)) {
       return Scaffold(body: body);
     }
 
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final selected = switch (path) {
       '/history' => null,
+      '/varieties' => 2,
       _ when inLibrary => 1,
       _ when inAtlases || map => null,
       _ => 0,
@@ -500,6 +509,7 @@ class _MainNavigation extends StatelessWidget {
     final sections = [
       ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
       ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
+      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'),
     ];
     Widget navigationArt(String file, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .32),

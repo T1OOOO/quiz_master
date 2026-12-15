@@ -52,7 +52,9 @@ void main() {
       isA<AssetImage>().having(
         (a) => a.assetName,
         'illustrated tile',
-        startsWith('assets/quizipedia/tile-'),
+        equals(
+          'assets/quizipedia/${homeChapterIndex['study/history']!.first[5]}',
+        ),
       ),
     );
   });

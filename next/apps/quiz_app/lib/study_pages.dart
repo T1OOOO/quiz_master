@@ -490,7 +490,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
       return illustration;
     }
     final cover = homeChapterIndex['study/${m.id}']?.firstOrNull;
-    if (cover != null) return 'assets/quizipedia/tile-${cover[5]}.webp';
+    if (cover != null) return 'assets/quizipedia/${cover[5]}';
     final folder = _studyLibraryFolder(m.category).split('/').first;
     final themed = homeChapterIndex.entries
         .where(
@@ -500,8 +500,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               row.key.endsWith('/${m.id.replaceFirst('-practice', '')}'),
         )
         .firstOrNull;
-    if (themed != null)
-      return 'assets/quizipedia/tile-${themed.value.first[5]}.webp';
+    if (themed != null) return 'assets/quizipedia/${themed.value.first[5]}';
     return catThemeArtAsset(folder);
   }
 

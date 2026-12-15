@@ -728,7 +728,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ))
                   return false;
                 final text = normalize(
-                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords} ${leaves[g.path]?.map((e) => e.title).join(" ") ?? ""}',
+                  '${g.title} ${g.topic} ${label(g.topic)} ${g.keywords} ${leaves[g.path]?.map((e) => "${e.title} ${e.shelf}").join(" ") ?? ""}',
                 );
                 return words.every(text.contains);
               })
@@ -1259,7 +1259,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               borderRadius: BorderRadius.circular(14),
               child: Image.asset(
                 card.art,
-                fit: BoxFit.cover,
+                fit:
+                    card.art.contains('/flag-') ||
+                        card.art.contains('media-brands-')
+                    ? BoxFit.contain
+                    : BoxFit.cover,
                 excludeFromSemantics: true,
               ),
             ),
@@ -1333,7 +1337,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     title: game.title,
                     subject: game.title,
                     topic: topic,
-                    art: catThemeArtAsset(topic),
+                    shelf: label(topic),
+                    art:
+                        articleArt[game.path] ??
+                        (_gameCovers[game.path] == null
+                            ? catThemeArtAsset(topic)
+                            : 'assets/quizipedia/${_gameCovers[game.path]}'),
                     count: game.questionCount,
                     reading: readingByGame[game.path],
                   ));
@@ -1348,13 +1357,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             firstHeaders.add(rows.length);
             final shelvesOfCards = _shelvesOfTen(cards);
             for (final batch in shelvesOfCards) {
-              final subject = batch.map((c) => c.subject).toSet();
-              final name = subject.length == 1
-                  ? subject.first
-                  : '${batch.first.subject} — ${batch.last.subject}';
-              headings[rows.length] = shelvesOfCards.length == 1
-                  ? label(topic)
-                  : '${label(topic)} · $name';
+              headings[rows.length] =
+                  firstHeaders.contains(rows.length) &&
+                      label(topic) != batch.first.shelf
+                  ? '${label(topic)} · ${batch.first.shelf}'
+                  : batch.first.shelf;
               rows.add((topic: topic, cards: const <_Leaf>[]));
               offset += headingHeight;
               for (var i = 0; i < batch.length; i += columns) {
@@ -1457,7 +1464,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               if (_query.isNotEmpty &&
                   !words.every(
                     normalize(
-                      '${leaf.title} ${leaf.topic} ${label(leaf.topic)} ${leaf.subject} ${game.keywords}',
+                      '${leaf.shelf} ${leaf.title} ${leaf.topic} ${label(leaf.topic)} ${leaf.subject} ${game.keywords}',
                     ).contains,
                   ))
                 continue;
@@ -1479,10 +1486,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 ) as SliverGridDelegateWithFixedCrossAxisCount;
                 final columns = layout.crossAxisCount;
                 final w = (width - 12 * (columns - 1)) / columns;
-                final subjects = cards.map((e) => e.subject).toSet();
-                final heading = subjects.length == 1
-                    ? subjects.first
-                    : '${label(cards.first.topic)} · ${subjects.take(2).join(" / ")}';
+                final heading = cards.first.shelf;
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Column(
@@ -1506,7 +1510,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                               card,
                               w,
                               layout.mainAxisExtent! + 24,
-                              subjects.length > 1,
+                              true,
                             ),
                         ],
                       ),
@@ -1899,7 +1903,7 @@ SliverGridDelegate _topicGrid(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 18 + scale * (narrow ? 145 : 112) + (practice ? 32 : 0),
+    mainAxisExtent: 18 + scale * (narrow ? 151 : 125) + (practice ? 32 : 0),
   );
 }
 
@@ -1933,10 +1937,7 @@ class _TopicTile extends StatelessWidget {
               final size = min(box.maxHeight, min(126.0, box.maxWidth * .36));
               return Row(
                 children: [
-                  SizedBox.square(
-                    dimension: size,
-                    child: visitKey == null ? art : _VisitedArt(visitKey!, art),
-                  ),
+                  SizedBox.square(dimension: size, child: art),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -1956,6 +1957,7 @@ class _TopicTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 5),
                         details,
+                        if (visitKey != null) _VisitLine(visitKey!),
                         if (actions != null) actions!,
                       ],
                     ),

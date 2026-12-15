@@ -198,6 +198,19 @@ Widget _workTile(
           source: work.source,
           children: [
             Text('${work.date(ru)} · ${work.genre(ru)}'),
+            if ((ru ? work.data['summaryRu'] : null)
+                case final String synopsis) ...[
+              const SizedBox(height: 12),
+              Text(synopsis, style: Theme.of(context).textTheme.bodyLarge),
+            ],
+            if ((ru ? work.data['factRu'] : null) case final String fact) ...[
+              const SizedBox(height: 12),
+              Text(
+                'На что обратить внимание',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(fact),
+            ],
             if (ru && work.noteRu.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 12),

@@ -18,7 +18,7 @@ void main() {
       addTearDown(container.dispose);
       final packs = await container.read(discoveryCatalogProvider.future);
       expect(packs, hasLength(105));
-      expect(packs.fold<int>(0, (sum, p) => sum + p.questions), 4520);
+      expect(packs.fold<int>(0, (sum, p) => sum + p.questions), 6270);
       for (final row in raw.cast<Map<String, dynamic>>()) {
         final counts = row['difficulty_counts'] as Map<String, dynamic>;
         expect(counts.keys.toSet(), {

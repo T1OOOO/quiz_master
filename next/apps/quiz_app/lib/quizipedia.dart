@@ -1514,8 +1514,10 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.auto_stories_outlined, size: 23),
-            const SizedBox(width: 10),
+            if (MediaQuery.sizeOf(context).width >= 430) ...[
+              const Icon(Icons.auto_stories_outlined, size: 23),
+              const SizedBox(width: 10),
+            ],
             Flexible(child: Text(_t(context, 'Quizipedia', 'Квизипедия'))),
           ],
         ),

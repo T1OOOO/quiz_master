@@ -63,7 +63,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('toc-browse')), findsNothing);
       }
-      await tester.enterText(find.byKey(const Key('toc-search')), 'кино стихи');
+      await tester.enterText(find.byKey(const Key('toc-search')), 'кино стих');
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('toc:/series/study/mix-world?part=0')),

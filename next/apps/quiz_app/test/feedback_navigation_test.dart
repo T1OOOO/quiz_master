@@ -26,7 +26,7 @@ void main() {
     await tester.pumpAndSettle();
     final rail = find.byType(NavigationRail);
     expect(rail, findsOneWidget);
-    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(2));
+    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(3));
     expect(find.text('Study'), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
     for (final (label, index) in [('Library', 1), ('Topics', 0)]) {
@@ -63,7 +63,7 @@ void main() {
         findsOneWidget,
       );
     }
-    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(2));
+    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(3));
     expect(
       find.descendant(of: menu, matching: find.text('Результаты')),
       findsNothing,

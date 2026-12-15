@@ -123,14 +123,14 @@ class _TrackQuizVisitState extends ConsumerState<_TrackQuizVisit> {
   }
 }
 
-class _VisitedArt extends ConsumerWidget {
-  const _VisitedArt(this.path, this.art);
+class _VisitLine extends ConsumerWidget {
+  const _VisitLine(this.path);
   final String path;
-  final Widget art;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final visit = ref.watch(_quizVisits.select((items) => items[path]));
-    if (visit == null) return art;
+    if (visit == null) return const SizedBox.shrink();
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final now = DateTime.now(), d = visit.time;
     final sameDay = DateUtils.isSameDay(now, d);
@@ -140,33 +140,31 @@ class _VisitedArt extends ConsumerWidget {
     final label = ru
         ? 'Открывали $date в $time · Посещений: ${visit.count}'
         : 'Opened $date at $time · Visits: ${visit.count}';
-    return Column(
-      children: [
-        Expanded(child: SizedBox.expand(child: art)),
-        const SizedBox(height: 3),
-        Tooltip(
-          message: label,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              key: ValueKey('visited-$path'),
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.history_rounded, size: 13),
-                Text(
-                  ' ${sameDay ? time : date}',
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-                if (visit.result case final String result)
-                  Text(
-                    ' · $result',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-              ],
+    return Tooltip(
+      message: label,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          key: ValueKey('visited-$path'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.history_rounded, size: 14),
+            const SizedBox(width: 4),
+            Text(
+              sameDay
+                  ? (ru ? 'Сегодня в $time' : 'Today at $time')
+                  : '$date · $time',
+              style: Theme.of(context).textTheme.labelSmall,
             ),
-          ),
+            if (visit.result case final String result)
+              Text(
+                ' · $result',
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
