@@ -2329,6 +2329,18 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         generation == attempt &&
         controller == c &&
         request == _selectionRequest;
+    // Camera idle can fire while the overview or its label sprites are
+    // loading. Recheck the live camera before leaving the serial queue.
+    void upgradeIfNeeded() {
+      if (current() &&
+          !practice &&
+          regionalCountry == id &&
+          _regionalGeneral &&
+          (c.cameraPosition?.zoom ?? 0) >= 4) {
+        unawaited(_updateRegions(c, id, attempt, request, labelsOnly: true));
+      }
+    }
+
     return _regionQueue = _regionQueue
         .then((_) async {
           if (!current()) return;
@@ -2462,10 +2474,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               _upgradingRegions = false;
             }
           }
-          if (_regionLabelsReady ||
-              (c.cameraPosition?.zoom ?? 0) < 2.5 ||
-              practice ||
-              !current())
+          if (_regionLabelsReady) {
+            upgradeIfNeeded();
+            return;
+          }
+          if ((c.cameraPosition?.zoom ?? 0) < 2.5 || practice || !current())
             return;
           _regionLabelsPending = true;
           try {
@@ -2523,6 +2536,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             if (current()) _regionLabelsReady = true;
           } finally {
             _regionLabelsPending = false;
+            upgradeIfNeeded();
           }
         })
         .catchError((Object error) {
