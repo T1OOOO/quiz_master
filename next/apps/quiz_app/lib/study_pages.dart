@@ -52,6 +52,51 @@ class _StudyArticleCard extends StatelessWidget {
   );
 }
 
+const _studyCaseStudies = <String, String>{
+  'science-physics':
+      '''## Разбор на примере: почему тележки ускоряются по-разному
+
+Пусть на две тележки действует одна и та же равнодействующая сила — 6 Н вправо. Пустая тележка начнёт менять скорость заметнее, чем тележка с грузом: при одинаковой силе большая масса означает меньшее ускорение. Это не «сила кончилась», а следствие связи **F = ma**.
+
+Если санки толкают вперёд с силой 20 Н, а трение тянет назад с силой 20 Н, равнодействующая равна нулю. Санки не получают ускорения, хотя силы никуда не исчезли. Такой разбор отделяет причину изменения движения от просто наличия силы.''',
+  'science-astronomy': '''## Разбор на примере: почему первая четверть выглядит наполовину освещённой
+
+Возьмите лампу и мяч. Лампа всё время освещает половину мяча; меняется только положение наблюдателя. Когда мяч прошёл примерно четверть пути от положения новолуния, наблюдатель видит около половины освещённой стороны — отсюда название «первая четверть» относится к пути по циклу, а не к доле светлого диска.
+
+Земная тень нужна для лунного затмения, когда тела выстроились особенно точно. Обычная смена фаз происходит каждый месяц без попадания Луны в тень Земли.''',
+  'science-geology': '''## Разбор на примере: три камня — три истории
+
+Песчинки, которые река отложила слоями, могут уплотниться и скрепиться минералами: получится песчаник. Гранит рассказывает другую историю — расплав медленно остывал в глубине и кристаллы успели вырасти. Мрамор начинается как известняк, но меняется от давления и температуры без превращения в расплав.
+
+В разрезе тёмная магматическая жила, пересекающая слои, появилась после них: магма заполнила трещину в уже существующих породах. Так относительную последовательность событий можно установить и без даты в годах.''',
+  'science-ecology':
+      '''## Разбор на примере: что меняется, когда исчезает один участник сети
+
+В бухте фитопланктон кормит зоопланктон, а зоопланктон — мелкую рыбу; птица может питаться этой рыбой. Если мелкой рыбы стало меньше, птицам может не хватить добычи, а зоопланктона станет больше. Но это не автоматический приговор экосистеме: температура воды, сезон, промысел и другие хищники тоже меняют картину.
+
+Именно поэтому сеть полезнее одной стрелки. Один организм часто ест несколько видов и сам служит пищей нескольким потребителям.''',
+};
+
+class _StudySubjectCaseStudy extends StatelessWidget {
+  const _StudySubjectCaseStudy({required this.markdown});
+  final String markdown;
+
+  @override
+  Widget build(BuildContext context) => _StudyArticleCard(
+    child: Padding(
+      padding: const EdgeInsets.all(20),
+      child: MarkdownBody(
+        data: markdown,
+        styleSheet: _studyMarkdownStyle(context),
+        onTapLink: (_, href, _) => _openStudyUrl(href),
+      ),
+    ),
+  );
+}
+
+/// Gives short catalogue articles a repeatable learning move before readers
+/// meet a bank of names, dates, or terms.  The examples deliberately model a
+/// method rather than disclose a question from the practice round.
 sealed class _StudyArticleBlock {
   const _StudyArticleBlock();
 }
@@ -881,6 +926,9 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
+                            if (_studyCaseStudies[module.id]
+                                case final String caseStudy)
+                              _StudySubjectCaseStudy(markdown: caseStudy),
                             _RelatedReadings(modules: modules, article: module),
                             if (module.objectives.isNotEmpty)
                               _StudyArticleCard(

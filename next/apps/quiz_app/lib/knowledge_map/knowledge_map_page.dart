@@ -27,6 +27,7 @@ import 'landmarks_browser.dart';
 import 'country_number_format.dart';
 import 'countries_browser.dart';
 import 'map_state.dart';
+import 'map_detail_store.dart';
 import 'map_projection.dart';
 import 'atlas_controls.dart';
 import 'atlas_practice_panel.dart';
@@ -400,8 +401,18 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     iconIgnorePlacement: false,
   );
   Future<void> Function()? loadZoomLabels;
-  bool detailWaterRequested = false;
-  bool detailedCountriesRequested = false;
+  MapDetailStore? _mapPacks;
+  int _detailTicket = 0;
+  Future<void> _detailQueue = Future.value();
+  final _loadedAreas = <String, String>{};
+  Timer? _detailDelay;
+  List _overviewWater = const [];
+  Future<void>? _extraData;
+  void _requestExtras() {
+    if (state != null && mounted)
+      _extraData ??= loadSupplementaryData(generation);
+  }
+
   bool cameraMoving = false;
   math.Point<double>? pointerOnMap;
 
@@ -464,6 +475,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   String? regionalCountry;
   Map<String, dynamic> regionalRows = {};
   Set<String>? regionCountries;
+  bool _regionLabelsReady = false, _regionLabelsPending = false;
+  Future<List>? _regionLabels;
+  Future<List>? _regionProfiles;
+  Future<List> _loadRegionPart(String part) async => jsonDecode(
+    await (widget.bundle ?? rootBundle).loadString(
+      'assets/quizipedia/$part.json',
+      cache: false,
+    ),
+  ) as List;
+
   bool admin1Installed = false;
   Map<String, dynamic> borders = {};
   final relief = ReliefBasemap();
@@ -600,38 +621,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     load();
   }
 
-  Future<Map<String, dynamic>?> loadOptionalWater(
-    String asset,
-    Set<String> geometryTypes,
-  ) async {
-    try {
-      final text = await (widget.bundle ?? rootBundle).loadString(
-        asset,
-        cache: false,
-      );
-      final data = jsonDecode(text);
-      if (data is! Map<String, dynamic> ||
-          data['type'] != 'FeatureCollection' ||
-          data['features'] is! List ||
-          (data['features'] as List).isEmpty) {
-        throw const FormatException('Invalid or empty water FeatureCollection');
-      }
-      for (final feature in data['features'] as List) {
-        if (feature is! Map ||
-            feature['type'] != 'Feature' ||
-            feature['geometry'] is! Map ||
-            !geometryTypes.contains((feature['geometry'] as Map)['type']) ||
-            (feature['geometry'] as Map)['coordinates'] is! List) {
-          throw const FormatException('Invalid detailed water geometry');
-        }
-      }
-      return data;
-    } catch (error) {
-      debugPrint('Knowledge map: detailed water unavailable ($asset): $error');
-      return null;
-    }
-  }
-
   Future<void>? _mapDetailsReady;
   bool _baseLayersInstalled = false;
   bool _landPainted = false;
@@ -689,8 +678,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     heritageLoading = heritageFailed = false;
     controller = null;
     loadZoomLabels = null;
-    detailWaterRequested = false;
-    detailedCountriesRequested = false;
+    _detailDelay?.cancel();
+    _detailTicket++;
+    _loadedAreas.clear();
+    _extraData = null;
     cameraMoving = false;
     pointerOnMap = null;
     thematicSprites.clear();
@@ -755,7 +746,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           cache: false,
         ),
         bundle.loadString(
-          'assets/quizipedia/map_v2/waterways.geojson',
+          'assets/quizipedia/map_v2/waterways_overview.geojson',
           cache: false,
         ),
         bundle.loadString(
@@ -786,6 +777,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (!mounted || generation != attempt) return;
       capitals = jsonDecode(texts[0]) as Map<String, dynamic>;
       waterways = jsonDecode(texts[1]) as Map<String, dynamic>;
+      _overviewWater = waterways!['features'] as List;
       countryLabels = jsonDecode(texts[2]) as Map<String, dynamic>;
       _overviewOutlines = countries!['features'] as List;
       _countryCenters = {
@@ -923,7 +915,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ready = widget.mapBuilder != null;
         });
         if (ready) await _openInitialMapSection();
-        unawaited(loadSupplementaryData(attempt));
+        if (state?.selected != null) _requestExtras();
       }
     } catch (error, stack) {
       debugPrint('Knowledge map: asset load failed: $error\n$stack');
@@ -982,6 +974,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> setup() async {
     final c = controller;
     if (c == null) return;
+    _loadedAreas.clear();
     geographyLinesInstalled = false;
     majorCitiesInstalled = false;
     majorCitiesRequest = null;
@@ -1942,54 +1935,122 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     }
   }
 
-  Future<void> installDetailedCountries(
+  Future<void> _refreshDetails(
     MapLibreMapController c,
     int attempt,
+    int ticket,
   ) async {
-    bool current() => mounted && generation == attempt && controller == c;
+    bool current() =>
+        mounted &&
+        controller == c &&
+        generation == attempt &&
+        ticket == _detailTicket &&
+        !failed;
     try {
-      final text = await (widget.bundle ?? rootBundle).loadString(
-        'assets/quizipedia/map_v2/countries.geojson',
-        cache: false,
+      final bounds = await c.getVisibleRegion();
+      if (!current()) return;
+      final store = _mapPacks ??= MapDetailStore(widget.bundle ?? rootBundle);
+      final plan = await store.plan(
+        bounds.southwest.longitude,
+        bounds.southwest.latitude,
+        bounds.northeast.longitude,
+        bounds.northeast.latitude,
+        {
+          'countries',
+          if (showMarine) 'waterways',
+          if (showRivers) 'rivers_detail',
+          if (showLakes) 'lakes_detail',
+        },
       );
       if (!current()) return;
-      final detailed = jsonDecode(text) as Map<String, dynamic>;
-      final byId = {
-        for (final country in state!.countries) country.id: country,
-      };
-      for (final feature in detailed['features'] as List) {
-        final properties = feature['properties'] as Map;
-        final country = byId[properties['country_id']];
-        if (country?.area case final area?) properties['area'] = area;
-        if (country?.population case final population?) {
-          properties['population'] = population;
+      for (final entry in plan.entries) {
+        final kind = entry.key;
+        final signature = entry.value.join(',');
+        if (_loadedAreas[kind] == signature) continue;
+        final items = await store.fetch(entry.value, current);
+        if (!current() || items == null) return;
+        if (kind == 'countries' || kind == 'waterways') {
+          final land = kind == 'countries';
+          final base = land ? _overviewOutlines : _overviewWater;
+          final lookup = {for (final f in items) f['properties']['id']: f};
+          final data = <String, dynamic>{
+            'type': 'FeatureCollection',
+            'features': [
+              for (final f in base) lookup[f['properties']['id']] ?? f,
+            ],
+          };
+          if (land) {
+            final byId = {
+              for (final country in state!.countries) country.id: country,
+            };
+            for (final feature in items) {
+              final p = feature['properties'] as Map;
+              final country = byId[p['country_id']];
+              if (country?.area case final area?) p['area'] = area;
+              if (country?.population case final population?)
+                p['population'] = population;
+            }
+          }
+          await c.setGeoJsonSource(kind, data);
+          if (!current()) return;
+          if (land) {
+            countries = data;
+            unawaited(updateVisibleCountries());
+          } else {
+            waterways = data;
+          }
+        } else {
+          final river = kind == 'rivers_detail';
+          final data = <String, dynamic>{
+            'type': 'FeatureCollection',
+            'features': items,
+          };
+          if (river ? detailRiversReady : detailLakesReady) {
+            await c.setGeoJsonSource(
+              river ? 'rivers-detail' : 'lakes-detail',
+              data,
+            );
+            if (!current()) return;
+            if (river) riverDetails = data;
+          } else if (items.isNotEmpty) {
+            await installDetailedWater(
+              c,
+              attempt,
+              river ? [data, null] : [null, data],
+            );
+            if (!(river ? detailRiversReady : detailLakesReady)) continue;
+          }
         }
+        if (!current()) return;
+        _loadedAreas[kind] = signature;
       }
-      await c.setGeoJsonSource('countries', detailed);
-      if (!current()) return;
-      countries = detailed;
-      unawaited(updateVisibleCountries());
     } catch (error) {
-      debugPrint(
-        'Knowledge map: detailed country outlines unavailable: $error',
-      );
+      debugPrint('Knowledge map: viewport detail unavailable: $error');
     }
+  }
+
+  void _queueDetails(MapLibreMapController c) {
+    _detailDelay?.cancel();
+    final ticket = ++_detailTicket;
+    if ((c.cameraPosition?.zoom ?? 0) < 4) return;
+    final attempt = generation;
+    _detailDelay = Timer(const Duration(milliseconds: 180), () {
+      _detailQueue = _detailQueue.then((_) async {
+        if (ticket == _detailTicket &&
+            generation == attempt &&
+            mounted &&
+            controller == c) {
+          await _refreshDetails(c, attempt, ticket);
+        }
+      });
+    });
   }
 
   Future<void> installDetailedWater(
     MapLibreMapController c,
     int attempt,
+    List<Map<String, dynamic>?> details,
   ) async {
-    final details = await Future.wait([
-      loadOptionalWater(
-        'assets/quizipedia/map_v2/rivers_detail.geojson',
-        const {'LineString', 'MultiLineString'},
-      ),
-      loadOptionalWater('assets/quizipedia/map_v2/lakes_detail.geojson', const {
-        'Polygon',
-        'MultiPolygon',
-      }),
-    ]);
     if (!mounted || generation != attempt || controller != c || failed) return;
     for (var i = 0; i < details.length; i++) {
       final data = details[i];
@@ -2116,6 +2177,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   @override
   void dispose() {
+    _detailDelay?.cancel();
     notifyAtlasLandReady();
     _hint.dispose();
     if (kIsWeb) unawaited(BrowserContextMenu.enableContextMenu());
@@ -2244,8 +2306,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     MapLibreMapController c,
     String id,
     int attempt,
-    int request,
-  ) {
+    int request, {
+    bool labelsOnly = false,
+  }) {
     bool current() =>
         mounted &&
         generation == attempt &&
@@ -2317,95 +2380,109 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             admin1Installed = true;
           }
           if (!current()) return;
-          await c.setFilter('admin1-selected', [
-            '==',
-            ['get', 'region_id'],
-            '',
-          ]);
-          if (id == regionalCountry && id.isNotEmpty && !practice) return;
-          regionalCountry = null;
-          regionalRows = {};
-          await c.setGeoJsonSource('regional-centers', empty);
-          await c.setGeoJsonSource('admin1', empty);
-          if (!current() || id.isEmpty || practice) return;
-          final bundle = widget.bundle ?? rootBundle;
-          regionCountries ??=
-              ((jsonDecode(
-                            await bundle.loadString(
-                              'assets/quizipedia/admin1.json',
-                            ),
-                          )['features']
-                          as List)
-                      .map((r) => r['country'] as String))
-                  .toSet();
-          if (!current() || !regionCountries!.contains(id)) return;
-          final rows = jsonDecode(
-            await bundle.loadString(
-              'assets/quizipedia/admin1-$id.json',
-              cache: false,
-            ),
-          ) as List;
-          if (!current() || practice) return;
-          regionalRows = {for (final r in rows) r['id'] as String: r};
-          await c.setGeoJsonSource('admin1', {
-            'type': 'FeatureCollection',
-            'features': [
-              for (final r in rows)
-                {
-                  'type': 'Feature',
-                  'geometry': r['geometry'],
-                  'properties': {'country_id': id, 'region_id': r['id']},
-                },
-            ],
-          });
-          final points = <Map<String, dynamic>>[];
-          final russian = ru;
-          for (int start = 0; start < rows.length; start += 6) {
+          if (!labelsOnly)
+            await c.setFilter('admin1-selected', [
+              '==',
+              ['get', 'region_id'],
+              '',
+            ]);
+          if (id != regionalCountry || practice) {
+            regionalCountry = null;
+            regionalRows = {};
+            _regionLabelsReady = false;
+            _regionLabels = null;
+            _regionProfiles = null;
+            await c.setGeoJsonSource('regional-centers', empty);
+            await c.setGeoJsonSource('admin1', empty);
+            if (!current() || id.isEmpty || practice) return;
+            regionCountries ??= (await _loadRegionPart('map_v2/regions/index'))
+                .cast<String>()
+                .toSet();
+            if (!current() || !regionCountries!.contains(id)) return;
+            final shapes = jsonDecode(
+              await (widget.bundle ?? rootBundle).loadString(
+                'assets/quizipedia/map_v2/regions/outlines-$id.json',
+                cache: false,
+              ),
+            ) as Map<String, dynamic>;
             if (!current() || practice) return;
-            final batch = await Future.wait(
-              rows.skip(start).take(6).map((r) async {
-                final sprite = 'reg-${r['id']}-$russian';
-                if (!thematicSprites.contains(sprite)) {
-                  final bytes = await renderCountryMarker(
-                    name: r[russian ? 'name_ru' : 'name_en'] as String,
-                    flagBytes: r['flag'] == null
-                        ? null
-                        : base64Decode(r['flag'] as String),
-                    compact: true,
-                    denseCountryLabel: true,
-                    maxLines: 2,
-                    pixelScale: 2,
-                  );
-                  if (current() && !practice) {
-                    await c.addImage(sprite, bytes);
-                    if (controller == c && generation == attempt)
-                      thematicSprites.add(sprite);
-                  }
-                }
-                return <String, dynamic>{
-                  'type': 'Feature',
-                  'geometry': {'type': 'Point', 'coordinates': r['center']},
-                  'properties': {
-                    'sprite': sprite,
-                    'region_id': r['id'],
-                    'country_id': id,
-                    'rank': -r['area'],
+            await c.setGeoJsonSource('admin1', {
+              'type': 'FeatureCollection',
+              'features': [
+                for (final e in shapes.entries)
+                  {
+                    'type': 'Feature',
+                    'geometry': e.value,
+                    'properties': {'country_id': id, 'region_id': e.key},
                   },
-                };
-              }),
-            );
+              ],
+            });
             if (!current() || practice) return;
-            points.addAll(batch);
-            if (start == 0 ||
-                points.length % 30 == 0 ||
-                points.length == rows.length) {
-              await c.setGeoJsonSource('regional-centers', {
-                'type': 'FeatureCollection',
-                'features': points.toList(),
-              });
-            }
+            regionalRows = shapes;
+            regionalCountry = id;
           }
-          if (current()) regionalCountry = id;
+          if (_regionLabelsReady ||
+              (c.cameraPosition?.zoom ?? 0) < 2.5 ||
+              practice ||
+              !current())
+            return;
+          _regionLabelsPending = true;
+          try {
+            final rows = await (_regionLabels ??= _loadRegionPart(
+              'map_v2/regions/labels-$id',
+            ));
+            if (!current()) return;
+            final points = <Map<String, dynamic>>[];
+            final russian = ru;
+            for (int start = 0; start < rows.length; start += 6) {
+              if (!current() || practice) return;
+              final batch = await Future.wait(
+                rows.skip(start).take(6).map((r) async {
+                  final sprite = 'reg-${r['id']}-$russian';
+                  if (!thematicSprites.contains(sprite)) {
+                    final bytes = await renderCountryMarker(
+                      name: r[russian ? 'name_ru' : 'name_en'] as String,
+                      flagBytes: r['flag'] == null
+                          ? null
+                          : base64Decode(r['flag'] as String),
+                      compact: true,
+                      denseCountryLabel: true,
+                      maxLines: 2,
+                      pixelScale: 2,
+                    );
+                    if (current() && !practice) {
+                      await c.addImage(sprite, bytes);
+                      if (controller == c && generation == attempt)
+                        thematicSprites.add(sprite);
+                    }
+                  }
+                  return <String, dynamic>{
+                    'type': 'Feature',
+                    'geometry': {'type': 'Point', 'coordinates': r['center']},
+                    'properties': {
+                      'sprite': sprite,
+                      'region_id': r['id'],
+                      'country_id': id,
+                      'rank': -r['area'],
+                    },
+                  };
+                }),
+              );
+              if (!current() || practice) return;
+              points.addAll(batch);
+              if (start == 0 ||
+                  points.length % 30 == 0 ||
+                  points.length == rows.length) {
+                await c.setGeoJsonSource('regional-centers', {
+                  'type': 'FeatureCollection',
+                  'features': points.toList(),
+                });
+              }
+            }
+            if (current()) _regionLabelsReady = true;
+          } finally {
+            _regionLabelsPending = false;
+          }
         })
         .catchError((Object error) {
           debugPrint('Regional boundaries: $error');
@@ -2822,6 +2899,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final attempt = generation;
     setState(() {
       state?.select(id);
+      if (id != null) _requestExtras();
       placesOpen = false;
       if (id == null) countryDetailsOpen = false;
       if (id != null) {
@@ -3000,6 +3078,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (!mounted) return;
     tapRequests.invalidate();
     FocusScope.of(context).unfocus();
+    _requestExtras();
     final waterId = waterFeatureId(properties);
     if (waterId is String && waterways != null) {
       final match = (waterways!['features'] as List)
@@ -3061,14 +3140,35 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ['get', 'region_id'],
         props['region_id'],
       ]);
-      if (current() && state?.selected?.id == props['country_id']) {
-        setState(() {
-          selectedFeatureKind = 'region';
-          selectedFeature = {
-            ...region as Map<String, dynamic>,
-            'country_id': props['country_id'],
-          };
-        });
+      if (!current() || state?.selected?.id != props['country_id']) return true;
+      final code = props['country_id'];
+      try {
+        final parts = await Future.wait([
+          _regionProfiles ??= _loadRegionPart('admin1-$code'),
+          _regionLabels ??= _loadRegionPart('map_v2/regions/labels-$code'),
+        ]);
+        if (current() && state?.selected?.id == code) {
+          final profile = parts.first.firstWhere(
+            (r) => r['id'] == props['region_id'],
+          );
+          final label = parts.last.firstWhere(
+            (r) => r['id'] == props['region_id'],
+          );
+          setState(() {
+            selectedFeatureKind = 'region';
+            selectedFeature = {
+              ...profile as Map<String, dynamic>,
+              ...label as Map<String, dynamic>,
+              'country_id': code,
+            };
+          });
+        }
+      } catch (error) {
+        if (current() && regionalCountry == code) {
+          _regionProfiles = null;
+          _regionLabels = null;
+          debugPrint('Region profile unavailable: $error');
+        }
       }
       return true;
     }
@@ -3302,6 +3402,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   Future<void> setThematic(String value) async {
     if (!mounted || !ready) return;
+    if (const {'food', 'waters', 'neighbors', 'borders'}.contains(value))
+      _requestExtras();
     setState(() => thematic = value);
     final request = ++thematicSequence;
     final c = controller;
@@ -3722,6 +3824,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     });
     try {
       await waterCommands;
+      if (mounted && controller == c && generation == attempt) {
+        _queueDetails(c);
+      }
     } catch (error) {
       debugPrint('Knowledge map: water layer update failed: $error');
     }
@@ -4217,13 +4322,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       loadZoomLabels = null;
       if (load != null) unawaited(load());
     }
-    if (zoom >= 4 && !detailedCountriesRequested) {
-      detailedCountriesRequested = true;
-      unawaited(installDetailedCountries(c, generation));
-    }
-    if (zoom >= 4 && !detailWaterRequested) {
-      detailWaterRequested = true;
-      unawaited(installDetailedWater(c, generation));
+    _queueDetails(c);
+    final regionId = regionalCountry;
+    if (zoom >= 2.5 &&
+        regionId != null &&
+        !_regionLabelsReady &&
+        !_regionLabelsPending &&
+        !practice) {
+      unawaited(
+        _updateRegions(
+          c,
+          regionId,
+          generation,
+          _selectionRequest,
+          labelsOnly: true,
+        ),
+      );
     }
     unawaited(updateVisibleCountries());
     if (!didMove) return;

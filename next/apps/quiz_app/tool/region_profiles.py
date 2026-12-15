@@ -20,7 +20,10 @@ files = sorted(root.glob('admin1-??.json'))
 entries = {p:json.loads(p.read_bytes()) for p in files}
 rows = {r['id']:r for group in entries.values() for r in group}
 ids = list(rows)
-shapes = [shape(rows[i]['geometry']) for i in ids]
+outlines = {}
+for code in {r['country'] for r in rows.values() if 'geometry' not in r}:
+    outlines.update(json.loads((root/f'map_v2/regions/outlines-{code}.json').read_bytes()))
+shapes = [shape(rows[i].get('geometry') or outlines[i]) for i in ids]
 tree = STRtree(shapes)
 def locate(lon,lat):
     pt = Point(lon,lat)

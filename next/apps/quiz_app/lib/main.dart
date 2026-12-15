@@ -516,7 +516,7 @@ class _MainNavigation extends StatelessWidget {
     Widget navigationArt(String file, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .32),
       child: Image.asset(
-        'assets/quizipedia/$file',
+        'assets/quizipedia/small-$file',
         width: size,
         height: size,
         fit: BoxFit.cover,

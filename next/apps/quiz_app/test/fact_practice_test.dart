@@ -3,8 +3,20 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/fact_practice.dart';
 import 'package:quiz_app/fact_practice_models.dart';
+import 'package:quiz_app/fact_theory.dart';
 
 void main() {
+  test('every practice section has a bilingual concept-first lesson', () {
+    expect(factTheoryLessons.keys, containsAll(factPracticeSections.keys));
+    for (final lesson in factTheoryLessons.values) {
+      expect(lesson.ideaRu, isNotEmpty);
+      expect(lesson.ideaEn, isNotEmpty);
+      expect(lesson.exampleRu, isNotEmpty);
+      expect(lesson.exampleEn, isNotEmpty);
+      expect(Uri.tryParse(lesson.sourceUrl)?.hasScheme, isTrue);
+    }
+  });
+
   testWidgets('Theory groups related facts and supports 30 question practice', (
     tester,
   ) async {
@@ -30,6 +42,10 @@ void main() {
         home: FactPracticePage(scope: 'countries', facts: data),
       ),
     );
+    await tester.pumpAndSettle();
+    expect(find.text('Country 0'), findsNothing);
+    expect(find.text('Why Australia chose Canberra'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('fact-reference')));
     await tester.pumpAndSettle();
     expect(find.text('Country 0'), findsOneWidget);
     expect(find.text('Country 1'), findsNothing);
@@ -79,6 +95,8 @@ void main() {
           home: FactPracticePage(scope: 'music', facts: facts),
         ),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('fact-reference')));
       await tester.pumpAndSettle();
       final open = find.byKey(const Key('fact-open-long-0'));
       await tester.ensureVisible(open);
@@ -142,6 +160,8 @@ void main() {
           home: FactPracticePage(scope: 'music', facts: facts),
         ),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('fact-reference')));
       await tester.pumpAndSettle();
       final question = find.byKey(const Key('fact-open-fact-0'));
       await tester.ensureVisible(question);

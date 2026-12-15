@@ -69,10 +69,6 @@ flutter:
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-wght.ttf
-    - family: Playfair Display
-      fonts:
-        - asset: assets/fonts/PlayfairDisplay.ttf
-          weight: 700
   generate: true
 
   # The following line ensures that the Material Icons font is
@@ -94,6 +90,8 @@ flutter:
     - assets/quizipedia/
     - assets/quizipedia/cinema_posters/
     - assets/quizipedia/map_v2/
+    - assets/quizipedia/map_v2/detail/
+    - assets/quizipedia/map_v2/regions/
     - assets/quizipedia/relief/
     - assets/knowledge_map_relief.webp
 

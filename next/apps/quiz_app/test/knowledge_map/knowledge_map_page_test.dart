@@ -243,7 +243,7 @@ class MapFixtureBundle extends CachingAssetBundle {
           },
         ],
       };
-    } else if (key.endsWith('waterways.geojson')) {
+    } else if (key.endsWith('waterways_overview.geojson')) {
       data = {
         'type': 'FeatureCollection',
         'features': [
@@ -718,6 +718,19 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byTooltip('Map menu'), findsOneWidget);
+    expect(
+      bundle.requested,
+      isNot(contains('assets/quizipedia/food_atlas.json')),
+    );
+    expect(
+      bundle.requested.where(
+        (s) =>
+            s.contains('/detail/') ||
+            s.contains('/regions/') ||
+            s.contains('admin1-'),
+      ),
+      isEmpty,
+    );
     expect(gate.isCompleted, isFalse);
     gate.complete();
     await tester.pumpAndSettle();

@@ -15,7 +15,19 @@ void main() {
         File('assets/quizipedia/admin1-$code.json').readAsStringSync(),
       ) as List;
       expect(regions.every((r) => r['country'] == code), isTrue);
-      rows.addAll(regions);
+      final geo = jsonDecode(
+        File('assets/quizipedia/map_v2/regions/outlines-$code.json')
+            .readAsStringSync(),
+      ) as Map;
+      final labels = jsonDecode(
+        File('assets/quizipedia/map_v2/regions/labels-$code.json')
+            .readAsStringSync(),
+      ) as List;
+      for (final r in regions) {
+        expect(r.containsKey('geometry'), isFalse);
+        final label = labels.singleWhere((l) => l['id'] == r['id']);
+        rows.add({...r as Map, ...label as Map, 'geometry': geo[r['id']]});
+      }
     }
     expect(rows.where((r) => r['flag'] != null).length, greaterThan(2300));
     expect(
