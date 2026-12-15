@@ -329,8 +329,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 const SizedBox(height: 8),
                 Text(
                   _t(
-                    'Локальная тренировка без рейтинга. Выберите тему или отдельный факт. В каждом раунде — до 10 вопросов; ошибки можно повторить.',
-                    'Local unranked practice. Choose a topic or individual fact. Each round has up to 10 questions, with mistake review.',
+                    'Читайте факты или нажмите на карточку, чтобы проверить себя. В тренировке до 10 вопросов.',
+                    'Read the facts or tap a card to test yourself. Up to 10 questions per session.',
                   ),
                 ),
                 const SizedBox(height: 16),

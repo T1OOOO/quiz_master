@@ -109,7 +109,10 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   }
 
   void _select(OrganStructure value) {
-    setState(() => _selected = value);
+    setState(() {
+      _selected = value;
+      _preview = null;
+    });
     widget.onStructureSelected?.call(value.id);
     if (supportsAnatomy3D && _show3D) return;
     showModalBottomSheet<void>(
@@ -335,7 +338,19 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           atlas: atlas,
           onDetails: _select,
           onPreview: (payload) {
-            final data = jsonDecode(payload) as Map<String, dynamic>;
+            final Map<String, dynamic> data;
+            try {
+              final decoded = jsonDecode(payload);
+              if (decoded is! Map<String, dynamic> ||
+                  decoded['title'] is! String ||
+                  decoded['image'] is! String) {
+                return;
+              }
+              data = decoded;
+              data['image'] = base64Decode(decoded['image'] as String);
+            } on FormatException {
+              return;
+            }
             final linked = atlas.organs
                 .where((o) => o.id == data['card'])
                 .firstOrNull;
@@ -351,7 +366,9 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
         );
         return LayoutBuilder(
           builder: (context, box) {
-            final wide = box.maxWidth >= 850;
+            final wide =
+                box.maxWidth >= 850 ||
+                (box.maxWidth >= 600 && box.maxWidth > box.maxHeight);
             final item = _selected;
             final preview = _preview;
             final show = item != null || preview != null;
@@ -363,14 +380,6 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                       children: [
                         Row(
                           children: [
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                preview?['title'] as String? ?? _name(item!),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
                             IconButton(
                               tooltip: MaterialLocalizations.of(context)
                                   .closeButtonTooltip,
@@ -379,6 +388,14 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                                 _preview = null;
                               }),
                               icon: const Icon(Icons.close),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                preview?['title'] as String? ?? _name(item!),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ],
                         ),
@@ -389,11 +406,12 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                               children: [
                                 if (preview != null) ...[
                                   Image.memory(
-                                    base64Decode(preview['image'] as String),
+                                    preview['image'] as Uint8List,
                                     height: 168,
                                     semanticLabel: preview['title'] as String,
                                   ),
-                                  if (preview['en'] != '')
+                                  if (preview['en'] is String &&
+                                      preview['en'] != '')
                                     SelectableText(preview['en'] as String),
                                 ],
                                 if (item != null)
@@ -435,7 +453,9 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                 Expanded(child: viewer),
                 if (show)
                   SizedBox(
-                    width: wide ? 340 : null,
+                    width: wide
+                        ? (box.maxWidth * .36).clamp(244.0, 340.0)
+                        : null,
                     height: wide ? null : box.maxHeight * .36,
                     child: panel,
                   ),

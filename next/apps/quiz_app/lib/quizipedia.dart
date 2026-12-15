@@ -1531,11 +1531,28 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               ),
             ),
           if (widget.onSettings != null)
-            IconButton(
-              tooltip: _t(context, 'Settings · Language', 'Настройки · Язык'),
-              onPressed: widget.onSettings,
-              icon: const Icon(Icons.settings_outlined),
-            ),
+            if (widget.simpleHome &&
+                MediaQuery.textScalerOf(context).scale(14) <= 16 &&
+                (MediaQuery.sizeOf(context).width >= 600 ||
+                    (MediaQuery.sizeOf(context).width >= 380 &&
+                        MediaQuery.sizeOf(context).width < 500)))
+              Tooltip(
+                message: _t(context, 'Settings · Language', 'Настройки · Язык'),
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                  ),
+                  onPressed: widget.onSettings,
+                  icon: const Icon(Icons.settings_outlined, size: 19),
+                  label: Text(_t(context, 'Settings', 'Настройки')),
+                ),
+              )
+            else
+              IconButton(
+                tooltip: _t(context, 'Settings · Language', 'Настройки · Язык'),
+                onPressed: widget.onSettings,
+                icon: const Icon(Icons.settings_outlined),
+              ),
           if (widget.simpleHome)
             if (MediaQuery.sizeOf(context).width < 500)
               IconButton(

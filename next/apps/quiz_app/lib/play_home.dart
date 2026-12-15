@@ -1320,7 +1320,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           final firstHeaders = <int>{};
           final rows = <({String topic, List<_Leaf> cards})>[];
           final seen = <String>{};
-          final headingHeight = 32.0 + 32 * max(scale, 1.0);
+          final headingHeight = 32.0 + 46 * max(scale, 1.0);
           var offset = 0.0;
           for (final topic in categories) {
             final cards = <_Leaf>[];
@@ -1416,7 +1416,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                               ? 'shelf-${row.topic}'
                                               : 'shelf-${row.topic}-$i',
                                         ),
-                                        maxLines: 1,
+                                        maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.titleMedium
                                             ?.copyWith(
