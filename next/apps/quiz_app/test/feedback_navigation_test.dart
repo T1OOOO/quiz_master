@@ -26,10 +26,10 @@ void main() {
     await tester.pumpAndSettle();
     final rail = find.byType(NavigationRail);
     expect(rail, findsOneWidget);
-    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(3));
+    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(2));
     expect(find.text('Study'), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
-    for (final (label, index) in [('Results', 2), ('Topics', 0)]) {
+    for (final (label, index) in [('Library', 1), ('Topics', 0)]) {
       await tester.tap(find.descendant(of: rail, matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(tester.widget<NavigationRail>(rail).selectedIndex, index);
@@ -57,18 +57,22 @@ void main() {
     await tester.pumpAndSettle();
     final menu = find.byType(NavigationBar);
     expect(menu, findsOneWidget);
-    for (final label in ['Темы', 'Результаты']) {
+    for (final label in ['Темы', 'Библиотека']) {
       expect(
         find.descendant(of: menu, matching: find.text(label)).hitTestable(),
         findsOneWidget,
       );
     }
-    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(3));
-    await tester.tap(
+    expect(tester.widget<NavigationBar>(menu).destinations, hasLength(2));
+    expect(
       find.descendant(of: menu, matching: find.text('Результаты')),
+      findsNothing,
+    );
+    await tester.tap(
+      find.descendant(of: menu, matching: find.text('Библиотека')),
     );
     await tester.pumpAndSettle();
-    expect(tester.widget<NavigationBar>(menu).selectedIndex, 2);
+    expect(tester.widget<NavigationBar>(menu).selectedIndex, 1);
     expect(tester.takeException(), isNull);
   });
 }

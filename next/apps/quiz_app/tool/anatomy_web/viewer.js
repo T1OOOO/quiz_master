@@ -357,7 +357,7 @@ function initialize() {
     if (selected) {
       listSelection();
       $('structure-name').textContent = displayName(key(selected));
-      $('details').hidden = !embedded || !cardIds[key(selected)];
+      $('details').hidden = !embedded || (!detail[key(selected)] && !cardIds[key(selected)]);
     }
     $('structures').value = selected ? key(selected) : '';
     syncContentsSelection();
@@ -640,9 +640,49 @@ function initialize() {
     select(name ? body.getObjectByName(name) : null);
     if (selected) focus();
   });
+  function preview(mesh) {
+    // Draw one frame using the existing WebGL context, then restore the atlas.
+    const group=new Scene();
+    for (const light of scene.children) if(light.isLight) group.add(light.clone());
+    const part=mesh.clone();
+    mesh.updateWorldMatrix(true,false);
+    mesh.matrixWorld.decompose(part.position,part.quaternion,part.scale);
+    part.visible=true;
+    part.material=mesh.material.clone();
+    part.material.color.copy(mesh.material.userData.originalColor ?? mesh.material.color);
+    part.material.emissive.set(0);
+    part.material.opacity=1;
+    part.material.transparent=false;
+    part.material.depthTest=true;
+    group.add(part);
+    const box=new Box3().setFromObject(part);
+    const size=box.getSize(new Vector3());
+    const center=box.getCenter(new Vector3());
+    const lens=camera.clone();
+    const distance=Math.max(.004,size.length())*.6/Math.sin(lens.fov*Math.PI/360)/Math.min(1,lens.aspect);
+    lens.near=distance/100;
+    lens.far=distance*4;
+    lens.position.copy(camera.position).sub(controls.target).normalize().multiplyScalar(distance).add(center);
+    lens.lookAt(center);
+    lens.updateProjectionMatrix();
+    const pic=document.createElement('canvas');
+    pic.width=pic.height=384;
+    try{
+      renderer.render(group,lens);
+      const edge=Math.min(canvas.width,canvas.height);
+      pic.getContext('2d').drawImage(canvas,(canvas.width-edge)/2,(canvas.height-edge)/2,edge,edge,0,0,384,384);
+      return pic.toDataURL('image/png').split(',')[1];
+    } finally {
+      part.material.dispose();
+      renderer.render(scene,camera);
+    }
+  }
   $('details').addEventListener('click', () => {
-    const id = selected && cardIds[key(selected)];
-    if (id && embedded) window.parent.postMessage(`quiz-anatomy:${id}`, location.origin);
+    if (!selected || !embedded || practiceLayer) return;
+    const id=key(selected);
+    const info=detail[id];
+    const data={card:cardIds[id]??'',title:displayName(id),en:info?.en??'',layer:info?.layer??'',image:preview(selected)};
+    window.parent.postMessage('quiz-anatomy:'+JSON.stringify(data),location.origin);
   });
 
   const ray = new Raycaster();

@@ -11,6 +11,7 @@ class OrganAtlas3D extends StatelessWidget {
     super.key,
     required this.atlas,
     required this.onDetails,
+    this.onPreview,
     required this.onDiagrams,
     this.practice,
     this.embedded = false,
@@ -18,6 +19,7 @@ class OrganAtlas3D extends StatelessWidget {
 
   final OrganAtlas atlas;
   final ValueChanged<OrganStructure> onDetails;
+  final ValueChanged<String>? onPreview;
   final VoidCallback onDiagrams;
   final AnatomyPractice? practice;
   final bool embedded;
@@ -31,6 +33,10 @@ class OrganAtlas3D extends StatelessWidget {
       language: ru ? 'ru' : 'en',
       practice: practice,
       onStructure: (id) {
+        if (id.startsWith('{')) {
+          onPreview?.call(id);
+          return;
+        }
         for (final organ in atlas.organs) {
           if (organ.id == id) {
             onDetails(organ);

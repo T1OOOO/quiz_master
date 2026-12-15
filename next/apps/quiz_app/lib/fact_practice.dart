@@ -436,7 +436,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
                     hideWhenMissing: true,
                   ),
                   title: Text(_ru ? q.fact.nameRu : q.fact.nameEn),
-                  subtitle: Text(_ru ? q.fact.fieldRu : q.fact.fieldEn),
+                  subtitle: Text(
+                    _ru
+                        ? '${q.fact.fieldRu} · ${q.fact.valueRu}'
+                        : '${q.fact.fieldEn} · ${q.fact.valueEn}',
+                  ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => _start([q], single: true, continueWith: visible),
                 ),

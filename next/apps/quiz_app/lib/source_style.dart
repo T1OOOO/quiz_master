@@ -197,18 +197,32 @@ class SourceScaffold extends ConsumerWidget {
                               ),
                             ),
                             Builder(
-                              builder: (context) => IconButton(
-                                tooltip: MaterialLocalizations.of(context)
-                                    .openAppDrawerTooltip,
-                                onPressed: () =>
-                                    Scaffold.of(context).openDrawer(),
-                                icon: Icon(
-                                  Icons.menu,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurface,
-                                ),
-                              ),
+                              builder: (context) =>
+                                  MediaQuery.textScalerOf(context).scale(14) >
+                                          22 ||
+                                      MediaQuery.sizeOf(context).width < 350
+                                  ? IconButton(
+                                      tooltip: _atlasQuizLabel(
+                                        context,
+                                        'Settings',
+                                        'Настройки',
+                                      ),
+                                      onPressed: () =>
+                                          Scaffold.of(context).openDrawer(),
+                                      icon: const Icon(Icons.settings_outlined),
+                                    )
+                                  : TextButton.icon(
+                                      onPressed: () =>
+                                          Scaffold.of(context).openDrawer(),
+                                      icon: const Icon(Icons.tune_rounded),
+                                      label: Text(
+                                        _atlasQuizLabel(
+                                          context,
+                                          'Settings',
+                                          'Настройки',
+                                        ),
+                                      ),
+                                    ),
                             ),
                           ],
                         ),

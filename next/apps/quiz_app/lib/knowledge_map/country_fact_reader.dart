@@ -227,10 +227,12 @@ class CountryFactReader extends StatefulWidget {
 class _CountryFactReaderState extends State<CountryFactReader> {
   final pages = <MapInterestingFact>[];
   int page = 0;
+  bool showAll = false;
   MapInterestingFact get story => pages[page];
 
   void startReading() {
     page = 0;
+    showAll = false;
     pages
       ..clear()
       ..add(widget.rotation.next(widget.countryId, widget.facts));
@@ -261,9 +263,12 @@ class _CountryFactReaderState extends State<CountryFactReader> {
     }
   }
 
-  Future<void> openSource() async {
+  Future<void> openSource([MapInterestingFact? selected]) async {
     try {
-      if (await launchUrl(story.source, mode: LaunchMode.externalApplication)) {
+      if (await launchUrl(
+        (selected ?? story).source,
+        mode: LaunchMode.externalApplication,
+      )) {
         return;
       }
     } on PlatformException {
@@ -285,6 +290,52 @@ class _CountryFactReaderState extends State<CountryFactReader> {
   @override
   Widget build(BuildContext context) {
     final ru = widget.russian;
+    if (showAll) {
+      final ordered = [
+        ...pages,
+        ...widget.facts.where((fact) => !pages.contains(fact)),
+      ];
+      final list = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final fact in ordered) ...[
+            Text(
+              (ru ? fact.subjectRu : fact.subjectEn) ?? (ru ? 'Факт' : 'Fact'),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 6),
+            SelectableText(ru ? fact.textRu : fact.textEn),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => openSource(fact),
+                icon: const Icon(Icons.open_in_new, size: 15),
+                label: Text(ru ? 'Источник' : 'Source'),
+              ),
+            ),
+            const Divider(),
+          ],
+        ],
+      );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextButton.icon(
+            onPressed: () => setState(() => showAll = false),
+            icon: const Icon(Icons.unfold_less),
+            label: Text(ru ? 'Свернуть факты' : 'Collapse facts'),
+          ),
+          if (widget.expandInPanel)
+            list
+          else
+            SizedBox(
+              height: widget.compact ? 165 : 260,
+              child: SingleChildScrollView(child: list),
+            ),
+        ],
+      );
+    }
     final body = Semantics(
       liveRegion: true,
       child: Text(
@@ -299,7 +350,11 @@ class _CountryFactReaderState extends State<CountryFactReader> {
     );
     return Container(
       width: double.infinity,
-      height: widget.expandInPanel ? null : widget.compact ? 176 : 280,
+      height: widget.expandInPanel
+          ? null
+          : widget.compact
+          ? 176
+          : 280,
       padding: widget.compact
           ? const EdgeInsets.fromLTRB(12, 8, 8, 2)
           : const EdgeInsets.fromLTRB(16, 12, 12, 6),
@@ -355,7 +410,11 @@ class _CountryFactReaderState extends State<CountryFactReader> {
                     icon: const Icon(Icons.chevron_right),
                   ),
                 ],
-                const SizedBox(width: 24),
+                if (widget.facts.length > 1)
+                  TextButton(
+                    onPressed: () => setState(() => showAll = true),
+                    child: Text(ru ? 'Все факты' : 'All facts'),
+                  ),
                 TextButton.icon(
                   onPressed: openSource,
                   icon: const Icon(Icons.open_in_new, size: 15),

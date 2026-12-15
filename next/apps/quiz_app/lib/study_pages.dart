@@ -862,13 +862,27 @@ class StudyArticlePage extends ConsumerWidget {
                                 ),
                               ),
                             ),
+                            if (_ariaClips[module.id] case final String code)
+                              _StudyArticleCard(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: AudioExcerptPlayer(
+                                    key: ValueKey(module.id),
+                                    asset:
+                                        'assets/quizipedia/classical-clip-loc-$code.mp3',
+                                    ru:
+                                        Localizations.localeOf(context)
+                                            .languageCode ==
+                                        'ru',
+                                    recording: recordingPage(
+                                      'https://citizen-dj.labs.loc.gov/loc-jukebox-opera/remix/?itemId=jukebox-$code',
+                                    ),
+                                  ),
+                                ),
+                              ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
-                            if (module.relatedIds.isNotEmpty)
-                              _RelatedReadings(
-                                modules: modules,
-                                article: module,
-                              ),
+                            _RelatedReadings(modules: modules, article: module),
                             if (module.objectives.isNotEmpty)
                               _StudyArticleCard(
                                 child: Padding(
@@ -1930,6 +1944,15 @@ class _ReadingImage extends StatelessWidget {
   }
 }
 
+const _ariaClips = {
+  'aria-donna': '134213',
+  'aria-vissi': '134982',
+  'aria-habanera': '11761',
+  'aria-figaro': '131055',
+  'aria-factotum': '131055',
+  'aria-un-bel-di': '133074',
+};
+
 class _RelatedReadings extends StatelessWidget {
   const _RelatedReadings({required this.modules, required this.article});
   final List<StudyModule> modules;
@@ -1937,10 +1960,19 @@ class _RelatedReadings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = [
+    final seen = {article.title};
+    final items = <StudyModule>[
       for (final id in article.relatedIds)
-        if (_studyFind(modules, id) case final StudyModule item) item,
+        if (_studyFind(modules, id) case final StudyModule item)
+          if (seen.add(item.title)) item,
     ];
+    for (final m in modules) {
+      if (items.length >= 4) break;
+      if (m.category == article.category &&
+          m.articleMarkdown.isNotEmpty &&
+          seen.add(m.title))
+        items.add(m);
+    }
     if (items.isEmpty) return const SizedBox.shrink();
     return _StudyArticleCard(
       child: Padding(

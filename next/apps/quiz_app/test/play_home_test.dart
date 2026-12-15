@@ -78,7 +78,7 @@ void main() {
       await tester.pump();
       expect(
         router.routeInformationProvider.value.uri.toString(),
-        '/series/study/mix-world?part=1',
+        '/series/study/mix-world?part=1&read=1',
       );
     });
   }
@@ -516,9 +516,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final item = find.byKey(
-      const ValueKey(
-        'read:/quiz/gastronomy-spices-and-ingredients?round=0&play=1',
-      ),
+      const ValueKey('/quiz/gastronomy-spices-and-ingredients?round=0&play=1'),
     );
     await tester.scrollUntilVisible(
       item,

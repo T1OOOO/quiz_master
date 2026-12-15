@@ -140,73 +140,29 @@ class _VisitedArt extends ConsumerWidget {
     final label = ru
         ? 'Открывали $date в $time · Посещений: ${visit.count}'
         : 'Opened $date at $time · Visits: ${visit.count}';
-    return Stack(
-      fit: StackFit.expand,
+    return Column(
       children: [
-        art,
-        if (visit.result case final String result)
-          Positioned(
-            bottom: 3,
-            left: 3,
-            right: 3,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xef102038),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    result,
-                    style: const TextStyle(
-                      color: Color(0xff99dfd0),
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        Positioned(
-          top: 4,
-          left: 4,
-          right: 4,
-          child: Tooltip(
-            message: label,
-            child: DecoratedBox(
+        Expanded(child: SizedBox.expand(child: art)),
+        const SizedBox(height: 3),
+        Tooltip(
+          message: label,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
               key: ValueKey('visited-$path'),
-              decoration: BoxDecoration(
-                color: const Color(0xee102038),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.history_rounded,
-                        color: Color(0xff99dfd0),
-                        size: 14,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(
-                        sameDay ? time : '$date $time',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.history_rounded, size: 13),
+                Text(
+                  ' ${sameDay ? time : date}',
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
-              ),
+                if (visit.result case final String result)
+                  Text(
+                    ' · $result',
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+              ],
             ),
           ),
         ),

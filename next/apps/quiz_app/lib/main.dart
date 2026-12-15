@@ -492,7 +492,7 @@ class _MainNavigation extends StatelessWidget {
 
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final selected = switch (path) {
-      '/history' => 2,
+      '/history' => null,
       _ when inLibrary => 1,
       _ when inAtlases || map => null,
       _ => 0,
@@ -500,7 +500,6 @@ class _MainNavigation extends StatelessWidget {
     final sections = [
       ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
       ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
-      ('/history', 'lesson-cat-sport.webp', strings.uiHistory),
     ];
     Widget navigationArt(String file, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .32),
@@ -641,18 +640,23 @@ class _MainNavigation extends StatelessWidget {
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        height: 63,
-        indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(13),
-        ),
-        selectedIndex: selected ?? 0,
-        onDestinationSelected: select,
-        destinations: [
-          for (final (_, art, label) in sections)
-            NavigationDestination(icon: navigationArt(art, 30), label: label),
-        ],
-      ),
+      bottomNavigationBar: inAtlases || map
+          ? null
+          : NavigationBar(
+              height: 63,
+              indicatorShape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(13),
+              ),
+              selectedIndex: selected ?? 0,
+              onDestinationSelected: select,
+              destinations: [
+                for (final (_, art, label) in sections)
+                  NavigationDestination(
+                    icon: navigationArt(art, 30),
+                    label: label,
+                  ),
+              ],
+            ),
     );
   }
 }

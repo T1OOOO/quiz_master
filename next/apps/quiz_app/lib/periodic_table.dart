@@ -1698,6 +1698,92 @@ const _elementFacts = {
   ),
 };
 
+// Occupancies, not electron trajectories. Expand the noble-gas core from
+// the same PubChem configuration used in the properties table.
+List<int> _shells(PeriodicElement e) {
+  const cores = {
+    'He': [2],
+    'Ne': [2, 8],
+    'Ar': [2, 8, 8],
+    'Kr': [2, 8, 18, 8],
+    'Xe': [2, 8, 18, 18, 8],
+    'Rn': [2, 8, 18, 32, 18, 8],
+  };
+  final config = e.electronConfiguration;
+  final counts = List<int>.filled(e.period, 0);
+  final core = RegExp(r'\[([A-Za-z]+)\]').firstMatch(config);
+  if (core != null) {
+    final values = cores[core[1]];
+    if (values == null) return [];
+    counts.setAll(0, values);
+  }
+  for (final m in RegExp(r'([1-7])[spdf](\d+)').allMatches(config)) {
+    counts[int.parse(m[1]!) - 1] += int.parse(m[2]!);
+  }
+  return counts.fold<int>(0, (a, b) => a + b) == e.number ? counts : [];
+}
+
+class _AtomPicture extends CustomPainter {
+  const _AtomPicture(this.shells, this.color);
+  final List<int> shells;
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 4;
+    final ink = Paint()..color = color;
+    canvas.drawCircle(center, 6, ink);
+    for (final (i, count) in shells.indexed) {
+      if (count == 0) continue;
+      final radius = 9 + (r - 9) * (i + 1) / shells.length;
+      canvas.drawCircle(
+        center,
+        radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = color.withValues(alpha: .38),
+      );
+      for (int n = 0; n < count; n++) {
+        canvas.drawCircle(
+          center + Offset.fromDirection(2 * pi * n / count + i * .35, radius),
+          2.25,
+          ink,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_AtomPicture old) =>
+      old.shells != shells || old.color != color;
+}
+
+String _groupStory(PeriodicElement e) {
+  if (e.number == 1)
+    return 'У водорода один электрон. В отличие от щелочных металлов, он образует двухатомный газ и может как отдавать, так и принимать электрон.';
+  if (e.number == 2)
+    return 'Два электрона полностью заполняют первую оболочку. Поэтому гелий находится рядом с другими благородными газами.';
+  return switch (e.group) {
+    1 => 'Один внешний электрон сравнительно легко отдать. Для щелочных металлов характерны ионы с зарядом +1.',
+    2 => 'На внешней оболочке два электрона. Отдав их, атом становится ионом с зарядом +2.',
+    13 => 'Три электрона на внешней оболочке помогают понять, почему в этой группе часто встречается степень окисления +3.',
+    14 => 'Четыре внешних электрона позволяют образовать четыре связи. Углерод и кремний строят из таких связей целые пространственные сетки.',
+    15 => 'На внешней оболочке пять электронов. Азот и фосфор часто образуют три связи, оставляя одну неподелённую пару.',
+    16 => 'Шесть внешних электронов. До заполнения оболочки не хватает двух, поэтому у кислорода так часто встречаются две связи.',
+    17 => 'Семь внешних электронов. Получив ещё один, атом галогена заполняет оболочку и образует ион с зарядом −1.',
+    18 => 'Внешняя оболочка заполнена. У лёгких благородных газов это объясняет очень низкую химическую активность.',
+    null =>
+      e.isLanthanoid
+          ? 'Здесь заполняется внутренний подуровень 4f. Сходство внешних оболочек делает многие лантаноиды трудными для разделения.'
+          : 'В этом ряду заполняется подуровень 5f. У всех актиноидов нет стабильных изотопов.',
+    _ =>
+      'В этой части таблицы заполняется d-подуровень. В образовании связей могут участвовать электроны разных подуровней.' +
+          (e.oxidationStates.isEmpty
+              ? ''
+              : ' Для ${e.symbol} в справочнике указаны степени окисления ${e.oxidationStates}.'),
+  };
+}
+
 class _ElementDetails extends StatelessWidget {
   const _ElementDetails({
     required this.element,
@@ -1734,6 +1820,7 @@ class _ElementDetails extends StatelessWidget {
       MatterState.unknown => t('unknown', 'неизвестно'),
     };
     final story = _elementFacts[e.symbol];
+    final shells = _shells(e);
     final predicted = t(' (predicted)', ' (предсказание)');
     final facts = <(String, String, String, String?)>[
       (
@@ -1887,6 +1974,33 @@ class _ElementDetails extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (shells.isNotEmpty) ...[
+                Center(
+                  child: CustomPaint(
+                    size: const Size.square(148),
+                    painter: _AtomPicture(shells, theme.colorScheme.primary),
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    '${e.symbol} · ${shells.where((n) => n > 0).join(" · ")}',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    t('Electrons per shell', 'Электроны по оболочкам') +
+                        (e.configurationPredicted
+                            ? t(' (predicted)', ' (прогноз)')
+                            : ''),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (russian) ...[
+                Text(_groupStory(e)),
+                const SizedBox(height: 10),
+              ],
               Text(
                 t('How to read this position', 'Как читать это положение'),
                 style: theme.textTheme.titleSmall,
@@ -1895,7 +2009,7 @@ class _ElementDetails extends StatelessWidget {
               Text(
                 t(
                   'Period ${e.period}: a horizontal row with ${e.period} occupied electron shell${e.period == 1 ? '' : 's'}.',
-                  'Период ${e.period}: горизонтальный ряд с ${e.period} занятыми электронными оболочками.',
+                  'Период ${e.period} — горизонтальный ряд. Слева направо в ядре с каждым шагом на один протон больше. В пределах ряда радиус атома обычно уменьшается, а оторвать электрон становится труднее.',
                 ),
                 style: theme.textTheme.bodySmall,
               ),
@@ -1908,7 +2022,7 @@ class _ElementDetails extends StatelessWidget {
                       )
                     : t(
                         'Group ${e.group}: a vertical column. Similar outer-electron arrangements make main-group elements chemically alike; transition groups are more varied.',
-                        'Группа ${e.group}: вертикальный столбец. Сходное строение внешнего слоя делает элементы главных групп химически похожими; переходные группы разнообразнее.',
+                        'Группа ${e.group} — вертикальный столбец. При движении вниз добавляются оболочки, и атомы обычно становятся крупнее.',
                       ),
                 style: theme.textTheme.bodySmall,
               ),

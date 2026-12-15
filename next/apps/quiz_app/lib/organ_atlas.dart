@@ -74,6 +74,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   String _region = '', _system = '', _kind = '';
   Set<String>? _sceneIds;
   OrganStructure? _selected;
+  Map<String, dynamic>? _preview;
   bool _endocrineView = false;
   bool _showBrainDiagram = true;
   late bool _show3D = widget.startIn3D;
@@ -110,6 +111,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   void _select(OrganStructure value) {
     setState(() => _selected = value);
     widget.onStructureSelected?.call(value.id);
+    if (supportsAnatomy3D && _show3D) return;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -329,12 +331,117 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       }
       if (_training) return _quiz(atlas);
       if (supportsAnatomy3D && _show3D) {
-        return OrganAtlas3D(
+        final viewer = OrganAtlas3D(
           atlas: atlas,
           onDetails: _select,
+          onPreview: (payload) {
+            final data = jsonDecode(payload) as Map<String, dynamic>;
+            final linked = atlas.organs
+                .where((o) => o.id == data['card'])
+                .firstOrNull;
+            setState(() {
+              _preview = data;
+              _selected = linked;
+            });
+            if (linked != null) widget.onStructureSelected?.call(linked.id);
+          },
           onDiagrams: () => setState(() => _show3D = false),
           practice: widget.practice3D,
           embedded: widget.embedded,
+        );
+        return LayoutBuilder(
+          builder: (context, box) {
+            final wide = box.maxWidth >= 850;
+            final item = _selected;
+            final preview = _preview;
+            final show = item != null || preview != null;
+            final panel = !show
+                ? const SizedBox.shrink()
+                : Material(
+                    color: Theme.of(context).colorScheme.surfaceContainer,
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                preview?['title'] as String? ?? _name(item!),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: MaterialLocalizations.of(context)
+                                  .closeButtonTooltip,
+                              onPressed: () => setState(() {
+                                _selected = null;
+                                _preview = null;
+                              }),
+                              icon: const Icon(Icons.close),
+                            ),
+                          ],
+                        ),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            key: ValueKey(preview?['title'] ?? item?.id),
+                            child: Column(
+                              children: [
+                                if (preview != null) ...[
+                                  Image.memory(
+                                    base64Decode(preview['image'] as String),
+                                    height: 168,
+                                    semanticLabel: preview['title'] as String,
+                                  ),
+                                  if (preview['en'] != '')
+                                    SelectableText(preview['en'] as String),
+                                ],
+                                if (item != null)
+                                  _Detail(
+                                    item: item,
+                                    atlas: atlas,
+                                    russian: _ru,
+                                  )
+                                else if (preview != null)
+                                  Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Text(
+                                      _ru
+                                          ? switch (preview['layer']) {
+                                              'arteries' => 'Артерии отводят кровь от сердца. Упругие стенки крупных артерий растягиваются при сердечном сокращении и помогают поддерживать ток крови между ударами.',
+                                              'veins' => 'По венам кровь возвращается к сердцу. В венах конечностей обратному току мешают клапаны, а сокращение мышц помогает крови двигаться.',
+                                              'brain' => 'На рисунке отдел мозга показан отдельно. Чтобы найти его относительно других отделов, вращайте основную модель и сравните вид спереди и сбоку.',
+                                              'muscles' => 'На модели видны контуры мышц и сухожилий. При сокращении скелетной мышцы усилие передаётся через сухожилия. Выберите «Совмещать» и добавьте кости, чтобы увидеть точки прикрепления.',
+                                              'peripheral' => 'Учебная схема. Нервные волокна соединяют спинной мозг с конечностями. Толщина и ход ветвей на схеме условны.',
+                                              'nerves' => 'Нервы глазницы передают разные сигналы. Зрительный нерв несёт информацию от сетчатки, а глазодвигательный участвует в управлении движениями глаза.',
+                                              'face' => 'Структура лица показана отдельно. Включите слой костей, чтобы увидеть её положение относительно глазниц и челюстей.',
+                                              'skin' => 'Кожа образует защитный барьер. Испарение пота с её поверхности помогает охлаждать тело.',
+                                              'skeleton' => 'Часть скелета показана отдельно. Суставные хрящи уменьшают трение, а кости служат рычагами для мышц.',
+                                              _ => 'Фрагмент внутреннего органа. Включите слой костей, чтобы увидеть его положение относительно позвоночника и рёбер.',
+                                            }
+                                          : 'Isolated view. Combine layers to see this structure in context.',
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+            return Flex(
+              direction: wide ? Axis.horizontal : Axis.vertical,
+              children: [
+                Expanded(child: viewer),
+                if (show)
+                  SizedBox(
+                    width: wide ? 340 : null,
+                    height: wide ? null : box.maxHeight * .36,
+                    child: panel,
+                  ),
+              ],
+            );
+          },
         );
       }
       return _browse(atlas);

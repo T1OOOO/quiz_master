@@ -174,7 +174,7 @@ Widget? _directGame(
       FactPracticePage(
         scope: id.substring(5),
         fields: fields?.split(",").toSet(),
-        startImmediately: true,
+        startImmediately: !read,
       ),
     'films' || 'actors' => ScreenCatalogPage(
       actors: id == 'actors',
@@ -1028,7 +1028,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 FocusManager.instance.primaryFocus?.unfocus();
                 close();
                 if (card != null) {
-                  open(card.path);
+                  open(card.reading ?? card.path);
                 } else {
                   enterTopic(game);
                 }
@@ -1286,22 +1286,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    if (card.reading case final String reading)
+                    if (card.reading != null)
                       IconButton(
-                        tooltip: t('Читать', 'Read'),
-                        key: ValueKey('read:${card.path}'),
-                        onPressed: () => open(reading),
+                        tooltip: t('Сразу к практике', 'Start practice'),
+                        key: ValueKey('practice:${card.path}'),
+                        onPressed: () => open(card.path),
                         constraints: const BoxConstraints.tightFor(
                           width: 40,
                           height: 40,
                         ),
-                        icon: const Icon(Icons.menu_book_outlined, size: 20),
+                        icon: const Icon(
+                          Icons.play_circle_outline_rounded,
+                          size: 24,
+                        ),
                       ),
                   ],
                 ),
               ],
             ),
-            onTap: () => open(card.path),
+            onTap: () => open(card.reading ?? card.path),
           ),
         );
 
@@ -1313,6 +1316,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           final columns = layout.crossAxisCount;
           final w = (width - 12 * (columns - 1)) / columns;
           final h = layout.mainAxisExtent! + 24;
+          final headings = <int, String>{};
+          final firstHeaders = <int>{};
           final rows = <({String topic, List<_Leaf> cards})>[];
           final seen = <String>{};
           final headingHeight = 32.0 + 32 * max(scale, 1.0);
@@ -1340,14 +1345,25 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             }
             if (cards.isEmpty) continue;
             offsets[topic] = offset;
-            rows.add((topic: topic, cards: const <_Leaf>[]));
-            offset += headingHeight;
-            for (var i = 0; i < cards.length; i += columns) {
-              rows.add((
-                topic: topic,
-                cards: cards.sublist(i, min(i + columns, cards.length)),
-              ));
-              offset += h + 12;
+            firstHeaders.add(rows.length);
+            final shelvesOfCards = _shelvesOfTen(cards);
+            for (final batch in shelvesOfCards) {
+              final subject = batch.map((c) => c.subject).toSet();
+              final name = subject.length == 1
+                  ? subject.first
+                  : '${batch.first.subject} — ${batch.last.subject}';
+              headings[rows.length] = shelvesOfCards.length == 1
+                  ? label(topic)
+                  : '${label(topic)} · $name';
+              rows.add((topic: topic, cards: const <_Leaf>[]));
+              offset += headingHeight;
+              for (var i = 0; i < batch.length; i += columns) {
+                rows.add((
+                  topic: topic,
+                  cards: batch.sublist(i, min(i + columns, batch.length)),
+                ));
+                offset += h + 12;
+              }
             }
           }
           return SliverLayoutBuilder(
@@ -1394,8 +1410,12 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                                     child: Semantics(
                                       header: true,
                                       child: Text(
-                                        label(row.topic),
-                                        key: ValueKey('shelf-${row.topic}'),
+                                        headings[i]!,
+                                        key: ValueKey(
+                                          firstHeaders.contains(i)
+                                              ? 'shelf-${row.topic}'
+                                              : 'shelf-${row.topic}-$i',
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.titleMedium
