@@ -292,3 +292,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 @media(max-width:760px),(max-height:460px){
  .selection{left:6px;max-width:calc(100% - 64px);padding:5px;}
 }
+
+.quick-layers {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;}
+.quick-layers button {font-size:13px; padding:4px; min-height:34px; border-radius:12px;}
+.contents-item {font-size:14px;min-height:36px; padding:6px 10px;}
+.contents-list {gap:4px;scrollbar-width:thin;}
+#part-name {position:absolute;z-index:1;pointer-events:none;padding:6px 10px;max-width:min(250px,65vw);font-weight:700;border:1px solid #5ccdbd;background:#102038ee;border-radius:12px;font-size:14px;}
+@media(max-height:460px){.quick-layers{grid-template-columns:repeat(4,1fr);max-height:80px;overflow:auto}.quick-layers button{font-size:12px;min-height:30px}.contents-heading{align-items:center}.contents-close{min-height:28px}}

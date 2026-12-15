@@ -17,6 +17,8 @@ const embedded = window.parent !== window;
 const t = (russian, english) => ru ? russian : english;
 const layers = {
   skeleton: [t('Скелет', 'Skeleton'), '#ead7b0'],
+  brain: [t('Мозг','Brain'), '#d89794'],
+  face: [t('Лицо','Face'), '#c88778'],
   organs: [t('Органы', 'Organs'), '#c65d70'],
   muscles: [t('Мышцы', 'Muscles'), '#a94b43'],
   arteries: [t('Артерии', 'Arteries'), '#d3303b'],
@@ -47,8 +49,9 @@ if (!ru) {
   $('practice-mode').ariaLabel = '3D atlas mode';
   $('practice').ariaLabel = 'Practice';
   $('practice-show').textContent = 'Show layer';
-  $('body-model').options[0].text = 'Male';
-  $('body-model').options[1].text = 'Female';
+  $('body-model').options[0].text = 'Detailed';
+  $('body-model').options[1].text = 'Male';
+  $('body-model').options[2].text = 'Female';
   for (const [id, name] of Object.entries({
     'stage': 'Anatomical model', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out',
     'reset': 'Return to full body', 'clear': 'Clear selection',
@@ -93,16 +96,24 @@ function initialize() {
   controls.rotateSpeed = .7;
   controls.enableDamping = false;
 
+  const sorter = new Intl.Collator(ru?'ru':'en',{numeric:true});
   let scheduled = false;
   function render() {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; renderer.render(scene, camera); });
+    requestAnimationFrame(() => { scheduled = false; renderer.render(scene, camera); showLabel(); });
   }
   controls.addEventListener('change', render);
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = stage;
     if (!width || !height) return;
+    // Keep the subject in frame when the phone rotates without losing the viewing angle.
+    if (stage.dataset.sized) {
+      const fit = aspect => Math.max(1, .8 / Math.max(.22,aspect));
+      const ratio=fit(width/height)/fit(camera.aspect);
+      camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
+    }
+    stage.dataset.sized='true';
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -119,6 +130,15 @@ function initialize() {
   let hovered = null;
   let isolated = false;
   let catalog = new Map();
+  let detail = {};
+  let info;
+  const loadNames = () => info ??= fetch('./detail.json').then(r => {
+    if (!r.ok) throw Error('Structure names unavailable');
+    return r.json();
+  }).then(data => {
+    detail = data;
+    for (const [id,row] of Object.entries(data)) if(row.card)cardIds[id]=row.card;
+  }).catch(error=>{ info=null;throw error; });
   const mode = $('practice-mode');
   let practiceLayer = '';
   let round = [];
@@ -132,6 +152,7 @@ function initialize() {
   const key = (mesh) => mesh.name;
   const baseKey = (name) => name.replace(/_[lr]$/, '');
   function displayName(name) {
+    if(detail[name])return ru?detail[name].ru:detail[name].en;
     if (!ru) return catalog.get(name)?.label ?? (name.endsWith('_l')?'Left ':'Right ') + baseKey(name);
     const label = labels[name] ?? labels[baseKey(name)];
     if (!label) return catalog.get(name)?.label ?? name;
@@ -139,8 +160,11 @@ function initialize() {
     return label + (name.endsWith('_l') ? ' · слева' : ' · справа');
   }
 
+  function headGuide() {
+    return sex==='detail' && active.size===1 && (active.has('face') || active.has('nerves'));
+  }
   function skinOpacity() {
-    const opacity = Number($('skin-opacity').value) / 100;
+    const opacity = headGuide() ? .22 : Number($('skin-opacity').value) / 100;
     groups.get('skin')?.traverse((mesh) => {
       if (!mesh.isMesh) return;
       mesh.material.opacity = opacity;
@@ -153,8 +177,14 @@ function initialize() {
   }
   function separateMaterial(mesh, layer) {
     if (!mesh.geometry.getAttribute('normal')) mesh.geometry.computeVertexNormals();
+    const name=detail[key(mesh)]?.en.toLowerCase();
+    const organ=name && (['organs','brain'].includes(layer) ? Object.keys(organColors).find(k=>name.includes(k)) : null);
+    const accent = name && (/sclera|cornea/.test(name) ? '#dfded1' : /iris|lens/.test(name) ? '#488681' :
+      /hepatovenous/.test(name) ? '#8c4040' : /atrium|ventricle|mitral|tricuspid/.test(name) && layer==='organs' ? '#aa3942' : null);
+    const color = accent ?? organColors[organ] ?? organColors[key(mesh)] ?? organColors[baseKey(key(mesh))] ?? layers[layer][1];
     mesh.material = new MeshStandardMaterial({
-      color: organColors[key(mesh)] ?? organColors[baseKey(key(mesh))] ?? layers[layer][1],
+      color: name && ['brain','muscles','organs','face'].includes(layer)
+        ? new Color(color).offsetHSL((parseInt(mesh.name.slice(2))%7-3)*.009,0,(parseInt(mesh.name.slice(2))%5-2)*.025) : color,
       metalness: 0,
       roughness: layer === 'skeleton' ? .68 : layer === 'skin' ? .76 : .58,
       envMapIntensity: layer === 'skin' ? .72 : .9,
@@ -192,9 +222,9 @@ function initialize() {
   function load(layer) {
     if (requests.has(layer)) return requests.get(layer);
     const token = generation;
-    const request = loader.loadAsync(`./${sex}-${layer}.glb`).then(({ scene: group }) => {
+    const request = Promise.all([sex==='detail'?loadNames():null,loader.loadAsync(`./${sex}-${layer}.glb`)]).then(([, { scene: group }]) => {
       if (token !== generation) { dispose(group); return; }
-      if (layer === 'skeleton') splitLimbs(group);
+      if (sex!=='detail' && layer === 'skeleton') splitLimbs(group);
       group.traverse((mesh) => {
         if (mesh.isMesh) separateMaterial(mesh, layer);
       });
@@ -218,7 +248,7 @@ function initialize() {
     controls.update();
   }
   function reset() {
-    const group = groups.get(practiceLayer);
+    const group = groups.get(practiceLayer || (active.size===1 ? [...active][0] : ''));
     if (group) {
       const box = new Box3().setFromObject(group);
       const size = box.getSize(new Vector3());
@@ -227,7 +257,7 @@ function initialize() {
       placeCamera(box.getCenter(new Vector3()), distance);
     } else {
       const distance = 3.55 * Math.max(1, .54 / Math.max(camera.aspect, .22));
-      placeCamera(fullCenter, distance);
+      placeCamera(sex==='detail' ? new Vector3(0,.78,0) : fullCenter, distance);
     }
     render();
   }
@@ -238,12 +268,12 @@ function initialize() {
     const field = $('structures');
     const options = [];
     for (const [layer, group] of groups) {
-      if (!group.visible) continue;
+      if (!group.visible || !active.has(layer)) continue;
       const base = document.createElement('optgroup');
       base.label = layers[layer][0];
       const objects = [];
       group.traverse((mesh) => { if (mesh.isMesh) objects.push(mesh); });
-      objects.sort((a, b) => displayName(key(a)).localeCompare(displayName(key(b)), ru ? 'ru' : 'en'));
+      objects.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
       for (const mesh of objects) base.append(new Option(displayName(key(mesh)), key(mesh)));
       options.push(base);
     }
@@ -270,7 +300,7 @@ function initialize() {
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const [layer, group] of groups) {
-      if (!group.visible) continue;
+      if (!group.visible || !active.has(layer)) continue;
       const meshes = [];
       group.traverse((mesh) => { if (mesh.isMesh && displayName(key(mesh)).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
       if (!meshes.length) continue;
@@ -278,7 +308,7 @@ function initialize() {
       heading.className = 'contents-group';
       heading.textContent = layers[layer][0];
       fragment.append(heading);
-      meshes.sort((a, b) => displayName(key(a)).localeCompare(displayName(key(b)), ru ? 'ru' : 'en'));
+      meshes.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
       for (const mesh of meshes) {
         const item = document.createElement('button');
         item.type = 'button';
@@ -363,6 +393,17 @@ function initialize() {
       mesh.material.emissiveIntensity = 1;
     }
   }
+  function showLabel() {
+    const label=$('part-name');
+    const mesh=selected || hovered;
+    label.hidden=!mesh || Boolean(practiceLayer);
+    if(label.hidden)return;
+    const center=new Box3().setFromObject(mesh).getCenter(new Vector3()).project(camera);
+    if(Math.abs(center.x)>1||Math.abs(center.y)>1||Math.abs(center.z)>1){label.hidden=true;return;}
+    label.textContent=displayName(key(mesh));
+    label.style.left=Math.max(6,Math.min(stage.clientWidth-label.offsetWidth-6,(center.x+1)*stage.clientWidth/2+18))+'px';
+    label.style.top=Math.max(stage.offsetTop+6,Math.min(innerHeight-label.offsetHeight-10,stage.offsetTop+(1-center.y)*stage.clientHeight/2-40))+'px';
+  }
   function setHovered(mesh) {
     if (mesh === hovered) return;
     const previous = hovered;
@@ -393,6 +434,8 @@ function initialize() {
   async function refresh() {
     const revision = ++layerRevision;
     const checked = [...active];
+    if(headGuide())checked.push('skin');
+    setHovered(null);
     const needsDownload = checked.some((layer) => !groups.has(layer));
     if (needsDownload) {
       $('status').textContent = t('Загружаем модели…', 'Loading models…');
@@ -402,7 +445,8 @@ function initialize() {
     if (revision !== layerRevision) return;
     if (selected && [...groups].some(([layer, group]) =>
       !active.has(layer) && group.getObjectByName(key(selected)) === selected)) select(null);
-    for (const [layer, group] of groups) group.visible = active.has(layer);
+    for (const [layer, group] of groups) group.visible = active.has(layer) || (layer==='skin' && headGuide());
+    skinOpacity();
     if (!selected && result && round[index] && active.has(practiceLayer)) {
       select(answerModel(round[index][0]));
     }
@@ -438,6 +482,10 @@ function initialize() {
     const next = Object.hasOwn(decks, layer) ? layer : '';
     const modeChanged = next !== practiceLayer;
     practiceLayer = next;
+    if(modeChanged && $('body-model').value==='detail') {
+      switchSource(practiceLayer?'male':'detail');
+    }
+    $('model-actions').hidden=Boolean(practiceLayer);
     if (modeChanged) framePracticeLayer = Boolean(practiceLayer);
     mode.value = practiceLayer;
     $('practice').hidden = !practiceLayer;
@@ -510,15 +558,26 @@ function initialize() {
     updatePractice();
   });
 
-  $('body-model').addEventListener('change', () => {
-    sex = $('body-model').value;
+  function switchSource(next) {
+    sex = next;
+    setHovered(null);
+    for (const layer of ['brain','face']) {
+      document.querySelector('[data-layer="'+layer+'"]').hidden = sex!=='detail';
+      $('layer-list').querySelector('input[name="'+layer+'"]').parentElement.hidden = sex!=='detail';
+    }
+    search.value='';
     generation++;
     select(null);
     requests.clear();
     for (const group of groups.values()) dispose(group);
     groups.clear();
     updateChoices();
-    refresh();
+    reset();
+  }
+  $('body-model').addEventListener('change', () => {
+    switchSource($('body-model').value);
+    const keep=[...active].filter(l=>!['brain','face'].includes(l));
+    setLayers(keep.length?keep:['skeleton']);
   });
   for (const [layer, [label]] of Object.entries(layers)) {
     const input = document.createElement('input');
@@ -541,8 +600,15 @@ function initialize() {
     button.addEventListener('click', () => {
       search.value = '';
       select(null);
-      setLayers([button.dataset.layer]);
+      const layer=button.dataset.layer;
+      setLayers([layer]);
       reset();
+      if(sex==='detail') {
+        load(layer).then(()=>{
+          if(!active.has(layer)||!groups.has(layer))return;
+          reset();
+        }).catch(()=>{});
+      }
     });
   }
   $('layers-button').addEventListener('click', () => $('layers').showModal());
