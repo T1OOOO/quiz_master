@@ -505,9 +505,9 @@ const _visualSets = <String, List<(String, String, String)>>{
       "Вензель из двух букв повторяет инициалы основателя флорентийского модного дома.",
     ),
     (
-      "LEGO",
-      "LEGO",
-      "Датский производитель конструкторов. Название происходит от пожелания хорошо играть.",
+      "Adidas",
+      "Adidas",
+      "Спортивную марку с тремя полосками основал Адольф Дасслер.",
     ),
     (
       "McDonald’s",
@@ -1039,7 +1039,7 @@ const _visualImages = <String, List<String>>{
     "assets/quizipedia/media-brands-converse.png",
     "assets/quizipedia/media-brands-electronic-arts.png",
     "assets/quizipedia/media-brands-gucci.png",
-    "assets/quizipedia/media-brands-lego.png",
+    "assets/quizipedia/media-brands-adidas.png",
     "assets/quizipedia/media-brands-mcdonalds.png",
     "assets/quizipedia/media-brands-mercedes-benz.png",
     "assets/quizipedia/media-brands-nike.png",
@@ -1248,14 +1248,19 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
       borderRadius: BorderRadius.circular(20),
       child: ColoredBox(
         color: widget.kind == "branding" ? Colors.white : Colors.transparent,
-        child: Image.asset(
-          _visualImages[widget.kind]?[i] ??
-              'assets/quizipedia/variety-${widget.kind}-${(i + 1).toString().padLeft(2, '0')}.webp',
-          width: size,
-          height: size,
-          fit: widget.kind == "branding" ? BoxFit.contain : BoxFit.cover,
-          excludeFromSemantics: true,
-        ),
+        child: widget.kind == 'branding' && play && answer == null
+            ? SizedBox.square(
+                dimension: size,
+                child: QuizEmblem(_visualImages[widget.kind]![i]),
+              )
+            : Image.asset(
+                _visualImages[widget.kind]?[i] ??
+                    'assets/quizipedia/variety-${widget.kind}-${(i + 1).toString().padLeft(2, '0')}.webp',
+                width: size,
+                height: size,
+                fit: widget.kind == "branding" ? BoxFit.contain : BoxFit.cover,
+                excludeFromSemantics: true,
+              ),
       ),
     );
     final done = step == limit;

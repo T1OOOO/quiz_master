@@ -1,3 +1,5 @@
+import 'package:quiz_app/quiz_emblem.dart';
+
 import 'dart:io';
 import 'dart:convert';
 
@@ -9,6 +11,28 @@ import 'package:quiz_app/element_stories.dart';
 import 'package:quiz_app/heavy_stories.dart';
 
 void main() {
+  testWidgets('Only unlabelled marks before choosing a brand', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('varieties-search')), 'Бренды');
+    await tester.pumpAndSettle();
+    final open = find.byKey(const Key('variety-branding-read'));
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Играть').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(QuizEmblem), findsNWidgets(4));
+    final pick = find.byType(OutlinedButton).first;
+    await tester.ensureVisible(pick);
+    await tester.tap(pick);
+    await tester.pumpAndSettle();
+    expect(find.byType(QuizEmblem), findsNothing);
+    expect(find.text('Дальше'), findsOneWidget);
+  });
+
   test('Every element and book has reading material', () {
     final entries = {...elementStoriesRu, ...heavyStoriesRu};
     for (var n = 1; n <= 118; n++) {

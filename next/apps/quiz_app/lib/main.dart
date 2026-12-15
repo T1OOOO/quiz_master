@@ -1,3 +1,5 @@
+import 'quiz_emblem.dart';
+
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'team_profile.dart';

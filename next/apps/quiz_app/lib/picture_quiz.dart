@@ -1,3 +1,5 @@
+import 'quiz_emblem.dart';
+
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'team_profile.dart';
@@ -2172,6 +2174,10 @@ class _PictureRoundState extends State<_PictureRound> {
               prompt,
               style: Theme.of(context).textTheme.titleLarge,
             ),
+            _
+                when !answered &&
+                    (answer.asset?.startsWith(QuizEmblem.prefix) ?? false) =>
+              QuizEmblem(answer.asset!),
             _ => _pictureMedia(
               answer,
               ru,
@@ -2321,10 +2327,23 @@ class _PictureRoundState extends State<_PictureRound> {
                                                 ClipRRect(
                                                   borderRadius:
                                                       BorderRadius.circular(11),
-                                                  child: _entryVisual(
-                                                    visualOptions[option]!,
-                                                    ru,
-                                                  )!,
+                                                  child:
+                                                      !answered &&
+                                                          (visualOptions[option]!
+                                                                  .asset
+                                                                  ?.startsWith(
+                                                                    QuizEmblem
+                                                                        .prefix,
+                                                                  ) ??
+                                                              false)
+                                                      ? QuizEmblem(
+                                                          visualOptions[option]!
+                                                              .asset!,
+                                                        )
+                                                      : _entryVisual(
+                                                          visualOptions[option]!,
+                                                          ru,
+                                                        )!,
                                                 ),
                                                 if (answered &&
                                                     (option == answer.name ||

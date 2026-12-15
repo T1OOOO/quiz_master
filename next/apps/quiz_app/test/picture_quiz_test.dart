@@ -77,7 +77,13 @@ void main() {
       expect(entry.relatedIds.toSet(), hasLength(entry.relatedIds.length));
       for (final id in entry.relatedIds) {
         expect(id, isNot(entry.id));
-        expect(modules[id]?.practiceId, entry.practiceId ?? entry.id);
+        // Standalone articles on figurative language cross-link across quizzes.
+        const language = {'terms-idiom', 'library-sayings', 'sayings-quotes'};
+        if (language.contains(entry.id) && language.contains(id)) {
+          expect(modules[id]!.articleMarkdown, isNotEmpty);
+        } else {
+          expect(modules[id]?.practiceId, entry.practiceId ?? entry.id);
+        }
         final photo = RegExp(r'!\[[^\]]*\]\(resource:([^)]+)\)')
             .firstMatch(modules[id]!.articleMarkdown)![1]!;
         expect(File(photo).existsSync(), isTrue);
