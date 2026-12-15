@@ -66,6 +66,14 @@ locate=lru_cache(maxsize=100000)(locate)
 for key,ru,en in groups:
     with (Path(sys.argv[4])/(key+'-32.csv')).open(encoding='utf-8-sig') as src:
         for d in csv.DictReader(src):
+            # PBDB may return trace taxa (footprints) and modern birds for
+            # Dinosauria. Do not describe either as a non-avian dinosaur genus.
+            if d['flags']:continue
+            if key.startswith('Dinosauria') and (
+                not d['min_ma'] or float(d['min_ma'])<66 or
+                d['class'] not in ('Ornithischia','Saurischia') and
+                d['genus'] not in ('Appalachiosaurus','Tyrannosaurus','Triceratops','Stegosaurus','Iguanodon','Allosaurus')
+            ):continue
             if d['accepted_rank'] not in ('genus','species') or not re.fullmatch('[A-Z][a-z]+',d['genus']):continue
             if d['geogscale'] not in ('small collection','outcrop','hand sample','local area',''):continue
             if d['latlng_precision'] not in ('seconds','minutes','2','3','4','5','6'):continue
