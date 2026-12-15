@@ -299,3 +299,39 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .contents-list {gap:4px;scrollbar-width:thin;}
 #part-name {position:absolute;z-index:1;pointer-events:none;padding:6px 10px;max-width:min(250px,65vw);font-weight:700;border:1px solid #5ccdbd;background:#102038ee;border-radius:12px;font-size:14px;}
 @media(max-height:460px){.quick-layers{grid-template-columns:repeat(4,1fr);max-height:80px;overflow:auto}.quick-layers button{font-size:12px;min-height:30px}.contents-heading{align-items:center}.contents-close{min-height:28px}}
+/* The layer tray is available even when the contents drawer is closed. */
+.tools{min-width:0;max-width:100%;margin:0}
+.layer-strip{display:flex;align-items:center;flex:1 0 100%;gap:6px;min-width:0;max-width:100%;overflow:hidden}
+.layer-strip .quick-layers{display:flex;flex:1;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:thin;overscroll-behavior:contain;max-height:none;padding:2px}
+.layer-strip .quick-layers button,.combine{flex:none;white-space:nowrap;min-height:34px;padding:5px 10px;font-size:13px;border-radius:12px}
+.combine{display:flex;align-items:center;gap:5px;background:#213958;cursor:pointer;font-weight:600}
+.combine input{margin:0;accent-color:#69d9ce;width:16px;height:16px}
+.combine:has(:checked){background:#80e4d2;color:#09362f}
+#skin-control{flex:none;display:flex;align-items:center;gap:4px;font-size:12px;min-height:0}
+#skin-opacity{width:90px;accent-color:#72dece}
+.layer-strip button[aria-pressed=true]{background:#78dfcf;color:#082c37;border-color:transparent}
+@media(max-width:760px){
+ .layer-strip{gap:4px}
+ .layer-strip .quick-layers button,.combine{padding:4px 7px;min-height:33px;font-size:12px}
+ #skin-control span{display:none}
+ #skin-opacity{width:58px}
+}
+
+@media(max-height:460px){
+ .tools{gap:2px;padding:2px 4px}
+ .layer-strip .quick-layers button,.combine{padding:3px 7px;min-height:30px;font-size:12px}
+ .layer-strip .quick-layers{gap:3px}
+ .camera{top:82px;gap:3px}
+ .selection{max-width:calc(100% - 64px)}
+}
+@media(max-width:760px) and (min-height:461px){
+ .camera{bottom:clamp(110px,30dvh,36dvh)}
+ .layer-strip{display:contents}
+ .layer-strip .quick-layers{flex:1 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .layer-strip .quick-layers button{font-size:12px;white-space:normal;line-height:1.05;padding:3px 1px;min-height:34px}
+ .combine{padding:3px 5px;font-size:12px}
+ .tools .mode-actions button{padding:5px 7px}
+}
+@media(max-width:360px){
+ .layer-strip .quick-layers button{font-size:11px}
+}

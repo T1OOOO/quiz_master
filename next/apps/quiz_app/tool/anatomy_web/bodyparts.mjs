@@ -32,6 +32,42 @@ set('muscles','muscle organ','tendon','zone of muscle organ','head of muscle org
 set('skeleton','bone organ','cartilage organ','tooth');
 set('skin','skin');
 const files=(await readdir(source)).filter(f=>/^FJ\d+M?\.obj$/.test(f)).sort();
+// Sample the front surface of the nose at quarter-millimetre intervals.
+// The source cartilage pierces the skin near the tip. Taper only the
+// anterior part, keeping the posterior attachments and bony bridge intact.
+async function nasalSurface(){
+  const grid=new Map(), vertices=[];
+  const code=(x,z)=>x*10000+z;
+  for(const line of (await readFile(join(source,'FJ2810.obj'),'utf8')).split('\n')){
+    if(line.startsWith('v ')){
+      const [x,y,z]=line.trim().split(/\s+/).slice(1).map(Number);
+      vertices.push([x*4,z*4,-y]);
+    }
+    if(!line.startsWith('f '))continue;
+    const [a,b,c]=line.trim().split(/\s+/).slice(1).map(v=>vertices[parseInt(v,10)-1]);
+    if(!a||!b||!c||a[1]<5750||a[1]>6270||Math.abs(a[0])>160||a[2]<145)continue;
+    const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+    if(!det)continue;
+    for(let x=Math.ceil(Math.min(a[0],b[0],c[0]));x<=Math.max(a[0],b[0],c[0]);x++){
+      for(let z=Math.ceil(Math.min(a[1],b[1],c[1]));z<=Math.max(a[1],b[1],c[1]);z++){
+        const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(z-c[1]))/det;
+        const v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(z-c[1]))/det;
+        if(u<0||v<0||u+v>1)continue;
+        const k=code(x,z);
+        grid.set(k,Math.max(grid.get(k)||0,u*a[2]+v*b[2]+(1-u-v)*c[2]));
+      }
+    }
+  }
+  if(grid.size<1000)throw Error('Missing nasal surface');
+  return (x,z,depth)=>{
+    const front=grid.get(code(Math.round(x*4),Math.round(z*4)));
+    if(!front)return depth;
+    const limit=front-2;
+    const d=limit-depth;
+    return limit-(d+Math.hypot(d,4))/2;
+  };
+}
+const fitNose=await nasalSurface();
 const metadata={};
 const atlas=JSON.parse(await readFile('../../assets/quizipedia/organ_atlas.json','utf8'));
 const translations=Object.fromEntries(atlas.organs.map(x=>[x.name_en.toLowerCase(),x]));
@@ -58,7 +94,7 @@ for(const file of files){
   if(!layer && /artery|arteries|arterial|aorta|deep palmar arch/.test(n))layer='arteries';
   if(!layer && /vein|venous/.test(n))layer='veins';
   if(n.startsWith('hepatovenous segment'))layer='organs';
-  if(/eyebrow|^lip$|^external ear$|^tongue$|sublingual gland/.test(n))layer='face';
+  if(/nasal cartilage|alar cartilage|eyebrow|^lip$|^external ear$|^tongue$|sublingual gland/.test(n))layer='face';
   if(!layer && /hepatovenous|wall of ventricle|epiglottis|ligament|membrane|elasticus|raphe|duct|prostate|urethra|mesoappendix|epididymis|testis|seminal vesicle|corpus cavernosum|corpus spongiosum|glans penis/.test(n))layer='organs';
   if(!layer || /cavity of|lumen of|space of|airway of|wall of thorax|contents of/.test(n))continue;
   table[id]=[name,layer];
@@ -71,12 +107,13 @@ for(const layer of new Set(Object.values(table).map(r=>r[1]))){
   for(const [id,[name,system]] of Object.entries(table)){
     if(layer!==system)continue;
     const text=await readFile(join(source,id+'.obj'),'utf8');
+    const cartilage=/nasal cartilage|alar cartilage/i.test(name);
     const pos=[],norm=[],indices=[];
     for(const line of text.split('\n')){
       if(line.startsWith('v ')||line.startsWith('vn ')){
         const [x,y,z]=line.slice(line.indexOf(' ')+1).trim().split(/\s+/).map(Number);
         if(line[1]==='n')norm.push(x,z,-y);
-        else pos.push(x*.001,z*.001,(-y-100)*.001);
+        else pos.push(x*.001,z*.001,((cartilage?fitNose(x,z,-y):-y)-100)*.001);
       }else if(line.startsWith('f ')){
         const v=line.slice(2).trim().split(/\s+/).map(i=>parseInt(i,10)-1);
         for(let i=1;i<v.length-1;i++)indices.push(v[0],v[i],v[i+1]);
@@ -85,7 +122,7 @@ for(const layer of new Set(Object.values(table).map(r=>r[1]))){
     if(!indices.length||!pos.length)continue;
     const acc=(type,data)=>doc.createAccessor().setType(type).setArray(data).setBuffer(buffer);
     const primitive=doc.createPrimitive().setAttribute('POSITION',acc('VEC3',new Float32Array(pos))).setIndices(acc('SCALAR',new Uint32Array(indices)));
-    if(norm.length===pos.length)primitive.setAttribute('NORMAL',acc('VEC3',new Float32Array(norm)));
+    if(!cartilage && norm.length===pos.length)primitive.setAttribute('NORMAL',acc('VEC3',new Float32Array(norm)));
     const info=translate(name,translations);
     metadata[id]={en:name,...info,layer};
     const mesh=doc.createMesh(id).addPrimitive(primitive);

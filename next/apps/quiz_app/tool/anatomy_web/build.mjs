@@ -59,7 +59,7 @@ await writeFile(join(output, 'licenses.txt'), [
   `BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 https://creativecommons.org/licenses/by/4.0/
-Quizipedia modifications: selected IS-A 4.0 OBJ structures, converted coordinates, regrouped, compressed, translated labels and added colors. HRA lung surfaces fitted separately. Educational rendering, not for clinical use.`,
+Quizipedia modifications: selected IS-A 4.0 OBJ structures, converted coordinates, regrouped, compressed, translated labels and added colors and fitted nasal cartilage under the skin. HRA lung surfaces fitted separately. Educational rendering, not for clinical use.`,
   ...licenses,
   'Quizipedia modifications: split the original models into independently loaded layers. Geometry and source normals are retained.',
   lungCredit,

@@ -23,7 +23,8 @@ const layers = {
   muscles: [t('Мышцы', 'Muscles'), '#a94b43'],
   arteries: [t('Артерии', 'Arteries'), '#d3303b'],
   veins: [t('Вены', 'Veins'), '#3b78b3'],
-  nerves: [t('Нервы', 'Nerves'), '#d69b3b'],
+  peripheral: [t('Нервы · схема','Nerves · diagram'), '#e6a540'],
+  nerves: [t('Нервы глаз', 'Orbital nerves'), '#d69b3b'],
   skin: [t('Кожа', 'Skin'), '#c78d72'],
 };
 const organColors = {
@@ -36,10 +37,10 @@ const organColors = {
 if (!ru) {
   document.documentElement.lang = 'en';
   for (const [id, name] of Object.entries({
-    'layers-button': 'Layers', 'model-label': 'Body model', 'structure-label': 'Structure',
+    'model-label': 'Body model', 'structure-label': 'Structure',
     'structure-name': '', 'focus': 'Close-up', 'isolate': 'Isolate',
     'details': 'Details', 'credits': 'Sources and licenses',
-    'layers-label': 'Body layers', 'done': 'Done', 'opacity-label': 'Skin opacity',
+    'combine-label':'Combine', 'opacity-label': 'Skin opacity',
     'contents-button': 'Contents', 'contents-label': 'Contents',
     'contents-note': 'Choose a part to zoom to it',
   })) $(id).textContent = name;
@@ -164,7 +165,7 @@ function initialize() {
     return sex==='detail' && active.size===1 && (active.has('face') || active.has('nerves'));
   }
   function skinOpacity() {
-    const opacity = headGuide() ? .22 : Number($('skin-opacity').value) / 100;
+    const opacity = headGuide() ? .32 : Number($('skin-opacity').value) / 100;
     groups.get('skin')?.traverse((mesh) => {
       if (!mesh.isMesh) return;
       mesh.material.opacity = opacity;
@@ -179,7 +180,7 @@ function initialize() {
     if (!mesh.geometry.getAttribute('normal')) mesh.geometry.computeVertexNormals();
     const name=detail[key(mesh)]?.en.toLowerCase();
     const organ=name && (['organs','brain'].includes(layer) ? Object.keys(organColors).find(k=>name.includes(k)) : null);
-    const accent = name && (/sclera|cornea/.test(name) ? '#dfded1' : /iris|lens/.test(name) ? '#488681' :
+    const accent = name && (/alar cartilage|nasal cartilage/.test(name) ? '#c09d84' : /sclera|cornea/.test(name) ? '#dfded1' : /iris|lens/.test(name) ? '#488681' :
       /hepatovenous/.test(name) ? '#8c4040' : /atrium|ventricle|mitral|tricuspid/.test(name) && layer==='organs' ? '#aa3942' : null);
     const color = accent ?? organColors[organ] ?? organColors[key(mesh)] ?? organColors[baseKey(key(mesh))] ?? layers[layer][1];
     mesh.material = new MeshStandardMaterial({
@@ -405,6 +406,7 @@ function initialize() {
     label.style.top=Math.max(stage.offsetTop+6,Math.min(innerHeight-label.offsetHeight-10,stage.offsetTop+(1-center.y)*stage.clientHeight/2-40))+'px';
   }
   function setHovered(mesh) {
+    if (practiceLayer) mesh=null;
     if (mesh === hovered) return;
     const previous = hovered;
     hovered = mesh;
@@ -458,7 +460,7 @@ function initialize() {
         ? t('Слой не загрузился. Повторите выбор в меню слоёв.', 'A layer could not load. Select it again from Layers.')
         : t('Выберите слои тела', 'Select body layers');
     }
-    if (framePracticeLayer && active.has(practiceLayer) && groups.has(practiceLayer)) {
+    if (framePracticeLayer && (!practiceLayer || (active.has(practiceLayer) && groups.has(practiceLayer)))) {
       framePracticeLayer = false;
       reset();
     }
@@ -470,9 +472,10 @@ function initialize() {
   function setLayers(visible) {
     active.clear();
     for (const layer of visible) active.add(layer);
-    for (const input of $('layer-list').querySelectorAll('input')) {
-      input.checked = active.has(input.name);
+    for(const button of document.querySelectorAll('[data-layer]')){
+      button.setAttribute('aria-pressed',String(active.has(button.dataset.layer)));
     }
+    $('skin-control').hidden=!active.has('skin');
     refresh();
   }
 
@@ -482,18 +485,17 @@ function initialize() {
     const next = Object.hasOwn(decks, layer) ? layer : '';
     const modeChanged = next !== practiceLayer;
     practiceLayer = next;
-    if(modeChanged && $('body-model').value==='detail') {
-      switchSource(practiceLayer?'male':'detail');
-    }
+    setHovered(null);
     $('model-actions').hidden=Boolean(practiceLayer);
-    if (modeChanged) framePracticeLayer = Boolean(practiceLayer);
+    if (modeChanged) framePracticeLayer = true;
+    if(modeChanged && !practiceLayer)search.value='';
     mode.value = practiceLayer;
     $('practice').hidden = !practiceLayer;
     $('structures').closest('label').hidden = Boolean(practiceLayer);
     $('contents').hidden = Boolean(practiceLayer);
     $('contents-button').hidden = Boolean(practiceLayer);
     if (practiceLayer) {
-      round = drawRound(practiceLayer);
+      round = drawRound(practiceLayer,sex==='detail');
       index = score = 0;
       result = '';
     }
@@ -520,6 +522,7 @@ function initialize() {
 
   function answerModel(name) {
     const group = groups.get(practiceLayer);
+    if(sex==='detail')return group?.getObjectByName(name.split(' ')[0]) ?? null;
     const target = name.replace('forearm','radius').replace('lower_leg','tibia');
     return [target, target + '_l', target + '_r']
       .map((id) => group?.getObjectByName(id)).find(Boolean) ?? null;
@@ -533,7 +536,7 @@ function initialize() {
       $('practice-feedback').textContent = t('Нажми на орган или кость в нужном слое.', 'Tap an organ or bone in the question layer.');
       return;
     }
-    if (matches(question[0], mesh.userData.groupKey ?? key(mesh))) {
+    if (sex==='detail' ? question[0].split(' ').includes(key(mesh)) : matches(question[0], mesh.userData.groupKey ?? key(mesh))) {
       score++;
       result = t('Верно!', 'Correct!');
       select(mesh);
@@ -561,9 +564,9 @@ function initialize() {
   function switchSource(next) {
     sex = next;
     setHovered(null);
-    for (const layer of ['brain','face']) {
+    for (const layer of ['brain','face','peripheral']) {
       document.querySelector('[data-layer="'+layer+'"]').hidden = sex!=='detail';
-      $('layer-list').querySelector('input[name="'+layer+'"]').parentElement.hidden = sex!=='detail';
+      if(layer==='peripheral')document.querySelector('[data-layer="nerves"]').textContent=sex==='detail'?layers.nerves[0]:t('Нервы','Nerves');
     }
     search.value='';
     generation++;
@@ -576,42 +579,37 @@ function initialize() {
   }
   $('body-model').addEventListener('change', () => {
     switchSource($('body-model').value);
-    const keep=[...active].filter(l=>!['brain','face'].includes(l));
+    const keep=[...active].filter(l=>!['brain','face','peripheral'].includes(l));
     setLayers(keep.length?keep:['skeleton']);
   });
-  for (const [layer, [label]] of Object.entries(layers)) {
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.name = layer;
-    input.checked = active.has(layer);
-    const option = document.createElement('label');
-    option.append(input, label);
-    $('layer-list').append(option);
-    input.addEventListener('change', () => {
-      if (input.checked) active.add(layer); else active.delete(layer);
-      refresh();
-    });
-  }
   const search = $('part-search');
   if (!ru) { search.placeholder = 'Search this layer'; search.ariaLabel = 'Search contents'; }
   search.addEventListener('input', updateContents);
   for (const button of document.querySelectorAll('[data-layer]')) {
     if (!ru) button.textContent = layers[button.dataset.layer][0];
+    button.setAttribute('aria-pressed',String(active.has(button.dataset.layer)));
     button.addEventListener('click', () => {
       search.value = '';
       select(null);
       const layer=button.dataset.layer;
-      setLayers([layer]);
+      const combine=$('combine').checked;
+      const next=new Set(combine ? active : []);
+      if(next.has(layer)) next.delete(layer); else next.add(layer);
+      const frame=!combine || !active.size;
+      setLayers([...next]);
+      if(!frame)return;
       reset();
       if(sex==='detail') {
         load(layer).then(()=>{
-          if(!active.has(layer)||!groups.has(layer))return;
+          if(active.size!==1||!active.has(layer)||!groups.has(layer))return;
           reset();
         }).catch(()=>{});
       }
     });
   }
-  $('layers-button').addEventListener('click', () => $('layers').showModal());
+  $('combine').addEventListener('change',()=>{
+    if(!$('combine').checked && active.size>1)setLayers([Array.from(active).at(-1)]);
+  });
   $('contents-button').addEventListener('click', () => {
     setContentsOpen($('contents').dataset.open !== 'true');
   });

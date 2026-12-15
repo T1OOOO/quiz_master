@@ -20,4 +20,11 @@ become (x,z,-y-100) in metres. The build emits table.json in scratch, plus
 detail.json and nine lazy-loaded GLBs under web/assets/anatomy.
 The geometry is partial. Multiple meshes can represent a single structure.
 The nerve layer focuses on orbital branches. The head guide uses translucent
-skin and does not intercept picks. Practice uses the original teaching decks.
+skin and does not intercept picks. Run `node peripheral.mjs` after that command to build the tenth layer and
+append its metadata. This original educational schematic uses stylized
+paths for the spinal cord and selected major limb nerves. It does not show
+individual spinal roots or complete plexus anatomy. See OpenStax Anatomy
+and Physiology 2e, section 13.4 for the branching overview.
+The five nasal cartilage meshes are fitted under the anterior skin and
+belong to the face layer. Both practice decks use the selected model.
+Run `node bodyparts.test.mjs` and `node practice.test.mjs` to verify.

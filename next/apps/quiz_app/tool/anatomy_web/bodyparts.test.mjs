@@ -10,7 +10,7 @@ const read=name=>readFile(new URL(name,directory));
 const names=JSON.parse(await read('detail.json'));
 const cards=JSON.parse(await readFile(new URL('../../assets/quizipedia/organ_atlas.json',import.meta.url))).organs;
 const translations=Object.fromEntries(cards.map(row=>[row.name_en.toLowerCase(),row]));
-const layers=['skeleton','muscles','organs','face','brain','nerves','skin','arteries','veins'];
+const layers=['peripheral','skeleton','muscles','organs','face','brain','nerves','skin','arteries','veins'];
 const seen=new Set();
 await MeshoptDecoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
@@ -24,8 +24,8 @@ for(const layer of layers){
     seen.add(id);
     const row=names[id];
     assert.equal(row.layer,layer,id);
-    assert.equal(translate(row.en,translations).ru,row.ru,id);
-    if(!['arteries','veins'].includes(layer))assert.match(row.ru,/[а-яё]/iu);
+    if(layer!=='peripheral')assert.equal(translate(row.en,translations).ru,row.ru,id);
+    assert.match(row.ru,/[а-яё]/iu);
     for(const prim of node.getMesh().listPrimitives()){
       const position=prim.getAttribute('POSITION');
       assert.ok(position.getCount()>2);
@@ -44,3 +44,9 @@ for(const [name,layer] of Object.entries({'Left lung':'organs','Right lung':'org
   assert.ok(Object.values(names).some(r=>r.en===name && r.layer===layer),name);
 }
 console.log('Verified layers, meshes, labels and vertebrae',seen.size);
+import {detailedDecks,drawRound} from './practice.js';
+for(const [layer,questions] of Object.entries(detailedDecks)){
+  for(const [answer] of questions)for(const id of answer.split(' '))assert.equal(names[id].layer,layer);
+  assert.equal(new Set(drawRound(layer,true).map(q=>q[0])).size,6);
+}
+assert.equal(names.FJ2554.layer,'face');

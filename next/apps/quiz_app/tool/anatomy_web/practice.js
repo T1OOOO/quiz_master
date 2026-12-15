@@ -114,11 +114,51 @@ export const decks = {
 export const matches = (question, mesh) =>
   mesh === question || mesh === question + '_l' || mesh === question + '_r';
 
-export function drawRound(layer) {
-  const questions = [...decks[layer]];
+export function drawRound(layer, detailed = false) {
+  const questions = [...(detailed ? detailedDecks : decks)[layer]];
   for (let i = questions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [questions[i], questions[j]] = [questions[j], questions[i]];
   }
   return questions.slice(0, 6);
 }
+
+// Stable identifiers from the detailed atlas. A single answer can include
+// several meshes, including both sides when the prompt does not specify one.
+export const detailedDecks = {
+  skeleton: [
+    ['FJ3259 FJ3365','Бедренная кость','Femur'],
+    ['FJ3262 FJ3368','Плечевая кость','Humerus'],
+    ['FJ3277 FJ3349','Лучевая кость','Radius'],
+    ['FJ3286 FJ3391','Локтевая кость','Ulna'],
+    ['FJ3282 FJ3387','Большеберцовая кость','Tibia'],
+    ['FJ3260 FJ3366','Малоберцовая кость','Fibula'],
+    ['FJ3275 FJ3381','Надколенник','Patella'],
+    ['FJ3237 FJ3362','Ключица','Clavicle'],
+    ['FJ3279 FJ3384','Лопатка','Scapula'],
+    ['FJ3288 FJ3152','Тазовая кость','Hip bone'],
+    ['FJ3289','Нижняя челюсть','Mandible'],
+    ['FJ3393','Крестец','Sacrum'],
+    ['FJ3200','Лобная кость','Frontal bone'],
+    ['FJ3274 FJ3380','Теменная кость','Parietal bone'],
+    ['FJ3309','Затылочная кость','Occipital bone'],
+    ['FJ3256 FJ3360','Пяточная кость','Calcaneus'],
+    ['FJ3178','Тело грудины','Body of sternum'],
+  ],
+  organs: [
+    ['FJ90001','Левое лёгкое человека','Person’s left lung'],
+    ['FJ90002','Правое лёгкое человека','Person’s right lung'],
+    ['FJ3145 FJ3147','Любая почка','Either kidney'],
+    ['FJ2564','Желудок','Stomach'],
+    ['FJ2541','Трахея','Trachea'],
+    ['FJ2561','Селезёнка','Spleen'],
+    ['FJ3149','Мочевой пузырь','Urinary bladder'],
+    ['FJ2563','Пищевод','Esophagus'],
+    ['FJ2566','Восходящая ободочная кишка','Ascending colon'],
+    ['FJ2567','Нисходящая ободочная кишка','Descending colon'],
+    ['FJ2572','Поперечная ободочная кишка','Transverse colon'],
+    ['FJ2571','Прямая кишка','Rectum'],
+    ['FJ2821 FJ2822 FJ2823 FJ2824 FJ2816 FJ2818 FJ2819 FJ2820 FJ2409 FJ1858','Печень','Liver'],
+    ['FJ3150 FJ3151','Тимус','Thymus'],
+  ],
+};

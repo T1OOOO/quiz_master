@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Атлас человека · Квизипедия</title>
-  <link rel="stylesheet" href="viewer.css?v=25">
-  <script src="viewer.bundle.js?v=24" type="module"></script>
-  <script src="practice-toolbar.js?v=24" type="module"></script>
+  <link rel="stylesheet" href="viewer.css?v=26">
+  <script src="viewer.bundle.js?v=26" type="module"></script>
+  <script src="practice-toolbar.js?v=26" type="module"></script>
 </head>
 <body>
   <main class="atlas">
     <div id="stage" class="stage" aria-label="Анатомическая модель"></div>
     <header class="tools">
-      <button id="layers-button" class="layers-button" type="button" aria-haspopup="dialog">Слои</button>
       <button id="contents-button" class="contents-button" type="button" aria-expanded="true" aria-controls="contents">Оглавление</button>
       <label hidden>
         <span class="sr-only" id="model-label">Модель тела</span>
@@ -29,22 +28,30 @@
         <span class="sr-only" id="structure-label">Структура</span>
         <select id="structures" aria-labelledby="structure-label" disabled></select>
       </label>
-    </header>
-    <aside id="contents" class="contents" aria-label="Оглавление анатомического атласа">
-      <div class="contents-heading">
-        <div><strong id="contents-label">Оглавление</strong><small id="contents-note">Выберите часть, чтобы приблизить её</small></div>
-        <button id="contents-close" class="contents-close" type="button" aria-label="Закрыть оглавление">×</button>
-      </div>
+      <div class="layer-strip">
+        <label class="combine"><input id="combine" type="checkbox"><span id="combine-label">Совмещать</span></label>
+      <label class="opacity" id="skin-control" hidden for="skin-opacity">
+        <span id="opacity-label">Кожа</span>
+        <input id="skin-opacity" type="range" min="10" max="100" step="5" value="30" disabled>
+      </label>
       <div class="quick-layers">
         <button type="button" data-layer="skeleton">Кости</button>
         <button type="button" data-layer="organs">Органы</button>
         <button type="button" data-layer="muscles">Мышцы</button>
         <button type="button" data-layer="brain">Мозг</button>
         <button type="button" data-layer="face">Лицо</button>
-        <button type="button" data-layer="nerves">Нервы</button>
+        <button type="button" data-layer="nerves">Нервы глаз</button>
+        <button type="button" data-layer="peripheral">Нервы · схема</button>
         <button type="button" data-layer="skin">Кожа</button>
         <button type="button" data-layer="arteries">Артерии</button>
         <button type="button" data-layer="veins">Вены</button>
+      </div>
+      </div>
+    </header>
+    <aside id="contents" class="contents" aria-label="Оглавление анатомического атласа">
+      <div class="contents-heading">
+        <div><strong id="contents-label">Оглавление</strong><small id="contents-note">Выберите часть, чтобы приблизить её</small></div>
+        <button id="contents-close" class="contents-close" type="button" aria-label="Закрыть оглавление">×</button>
       </div>
       <input type="search" id="part-search" aria-label="Поиск по оглавлению" placeholder="Найти в слое">
       <div id="contents-list" class="contents-list" aria-live="polite"></div>
@@ -76,15 +83,5 @@
       <button id="practice-next" type="button" hidden>Далее</button>
     </div>
   </section>
-  <dialog id="layers">
-    <form method="dialog">
-      <div class="dialog-title"><strong id="layers-label">Слои тела</strong><button id="done" type="submit">Готово</button></div>
-      <div class="layer-list" id="layer-list"></div>
-      <label class="opacity" for="skin-opacity">
-        <span id="opacity-label">Плотность кожи</span>
-        <input id="skin-opacity" type="range" min="10" max="100" step="5" value="30" disabled>
-      </label>
-    </form>
-  </dialog>
 </body>
 </html>
