@@ -44,6 +44,7 @@ import 'screen_catalog.dart';
 import 'literature_catalog.dart';
 import 'topic_collections.dart';
 import 'learning_topic.dart';
+import 'topic_essay.dart';
 import 'picture_quiz.dart';
 import 'playable_counts.dart';
 import 'music_video_stub.dart'
@@ -315,6 +316,19 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 fields: state.uri.queryParameters['fields'],
               )!,
             ),
+          ),
+          GoRoute(
+            path: '/lesson/play/:id',
+            redirect: (context, state) =>
+                const {
+                      'find',
+                      'outline',
+                    }.contains(state.pathParameters['id']) &&
+                    Localizations.localeOf(context).languageCode == 'ru'
+                ? null
+                : '/quizipedia',
+            builder: (_, state) =>
+                _AtlasEssayPage(id: state.pathParameters['id']!),
           ),
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(

@@ -402,6 +402,36 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   );
   Future<void> Function()? loadZoomLabels;
   MapDetailStore? _mapPacks;
+  final _downloads = ValueNotifier<(int, int)>((0, 0));
+  Timer? _progressDelay;
+  int _startedFiles = 0, _finishedFiles = 0;
+  bool _closed = false;
+
+  Future<String> _readMapPart(String path, {bool cache = true}) async {
+    final bundle = widget.bundle ?? rootBundle;
+    if (_closed) return bundle.loadString(path, cache: cache);
+    if (_startedFiles++ == 0) {
+      _progressDelay = Timer(const Duration(milliseconds: 240), () {
+        _downloads.value = (_finishedFiles, _startedFiles);
+      });
+    } else if (_downloads.value.$2 > 0) {
+      _downloads.value = (_finishedFiles, _startedFiles);
+    }
+    try {
+      return await bundle.loadString(path, cache: cache);
+    } finally {
+      if (!_closed) {
+        if (++_finishedFiles == _startedFiles) {
+          _progressDelay?.cancel();
+          _startedFiles = _finishedFiles = 0;
+          _downloads.value = (0, 0);
+        } else if (_downloads.value.$2 > 0) {
+          _downloads.value = (_finishedFiles, _startedFiles);
+        }
+      }
+    }
+  }
+
   int _detailTicket = 0;
   Future<void> _detailQueue = Future.value();
   final _loadedAreas = <String, String>{};
@@ -482,10 +512,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<List>? _regionLabels;
   Future<List>? _regionProfiles;
   Future<List> _loadRegionPart(String part) async => jsonDecode(
-    await (widget.bundle ?? rootBundle).loadString(
-      'assets/quizipedia/$part.json',
-      cache: false,
-    ),
+    await _readMapPart('assets/quizipedia/$part.json', cache: false),
   ) as List;
 
   bool admin1Installed = false;
@@ -935,9 +962,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   Future<void> loadSupplementaryData(int attempt) async {
     Future<Map<String, dynamic>> read(String asset) async {
       try {
-        return jsonDecode(
-          await (widget.bundle ?? rootBundle).loadString(asset, cache: false),
-        ) as Map<String, dynamic>;
+        return jsonDecode(await _readMapPart(asset, cache: false))
+            as Map<String, dynamic>;
       } catch (_) {
         return {};
       }
@@ -1747,7 +1773,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   }
 
   Future<Map<String, dynamic>> _readMajorCities() async {
-    final text = await (widget.bundle ?? rootBundle).loadString(
+    final text = await _readMapPart(
       'assets/quizipedia/map_v2/major_cities.geojson',
     );
     return jsonDecode(text) as Map<String, dynamic>;
@@ -1964,7 +1990,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     try {
       final bounds = await c.getVisibleRegion();
       if (!current()) return;
-      final store = _mapPacks ??= MapDetailStore(widget.bundle ?? rootBundle);
+      final store = _mapPacks ??= MapDetailStore(
+        widget.bundle ?? rootBundle,
+        read: _readMapPart,
+      );
       final plan = await store.plan(
         bounds.southwest.longitude,
         bounds.southwest.latitude,
@@ -2192,6 +2221,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   @override
   void dispose() {
+    _closed = true;
+    _progressDelay?.cancel();
+    _downloads.dispose();
     _detailDelay?.cancel();
     notifyAtlasLandReady();
     _hint.dispose();
@@ -2424,7 +2456,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             if (!current() || id.isEmpty || practice) return;
             if (regionCountries == null) {
               final index = jsonDecode(
-                await (widget.bundle ?? rootBundle).loadString(
+                await _readMapPart(
                   'assets/quizipedia/map_v2/regions/index.json',
                 ),
               );
@@ -2449,7 +2481,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             _upgradingRegions = true;
             try {
               final shapes = jsonDecode(
-                await (widget.bundle ?? rootBundle).loadString(
+                await _readMapPart(
                   'assets/quizipedia/map_v2/regions/$level-$id.json',
                   cache: false,
                 ),
@@ -3705,7 +3737,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       heritageFailed = false;
     });
     try {
-      final text = await (widget.bundle ?? rootBundle).loadString(
+      final text = await _readMapPart(
         'assets/quizipedia/map_v2/landmarks_world_heritage.geojson',
         cache: false,
       );
@@ -6391,6 +6423,59 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                 ),
                               ],
                             ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (ready && !failed && !unsupported)
+                    Positioned(
+                      top: 54,
+                      left: 8,
+                      right: 8,
+                      child: IgnorePointer(
+                        child: Center(
+                          child: ValueListenableBuilder<(int, int)>(
+                            valueListenable: _downloads,
+                            builder: (context, counts, _) {
+                              final (finished, total) = counts;
+                              if (total == 0) return const SizedBox.shrink();
+                              return Material(
+                                elevation: 2,
+                                borderRadius: BorderRadius.circular(18),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SizedBox.square(
+                                        dimension: 14,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          value: finished == 0
+                                              ? null
+                                              : finished / total,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          tr('Loading map', 'Загрузка карты') +
+                                              (total > 1
+                                                  ? ' · $finished/$total'
+                                                  : ''),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),

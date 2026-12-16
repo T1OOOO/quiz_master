@@ -329,21 +329,24 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
               child: ListView(
                 padding: const EdgeInsets.all(18),
                 children: [
-                  for (final m in reading) ...[
-                    Text(
-                      plan.parts[m.round].name,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    for (final text in m.explanations)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Text(
-                          text,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
+                  if (ru && homeChapterIndex.containsKey('quiz/${widget.id}'))
+                    TopicEssay('quiz/${widget.id}')
+                  else
+                    for (final m in reading) ...[
+                      Text(
+                        plan.parts[m.round].name,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                    const Divider(height: 36),
-                  ],
+                      for (final text in m.explanations)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            text,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                        ),
+                      const Divider(height: 36),
+                    ],
                 ],
               ),
             ),

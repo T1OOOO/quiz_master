@@ -1159,6 +1159,7 @@ class _PictureTopicPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LearningTopicPage(
+    article: 'play/${topic.name}',
     title: ru ? topic.ru : topic.en,
     startInPractice: startInPractice,
     theory: (_) => _PictureTheory(
@@ -1415,179 +1416,217 @@ class _PictureTheoryState extends State<_PictureTheory> {
               clipBehavior: Clip.antiAlias,
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      entry.name,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    if (entry.locationLabel.isNotEmpty)
-                      Text(
-                        entry.locationLabel,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                    if (entry.tagId case final id?) CatalogCardTags(id: id),
-                    if (entry.audio != null && _hasVisual(entry)) ...[
-                      const SizedBox(height: 12),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final player = _pictureMedia(entry, widget.ru);
-                          final portrait = SizedBox(
-                            height: 176,
-                            child: Center(
-                              child: _entryVisual(entry, widget.ru)!,
-                            ),
-                          );
-                          if (constraints.maxWidth < 640) {
-                            return Column(
-                              children: [
-                                player,
-                                const SizedBox(height: 12),
-                                portrait,
-                              ],
-                            );
-                          }
-                          return Row(
-                            children: [
-                              Expanded(child: player),
-                              const SizedBox(width: 24),
-                              SizedBox(width: 210, child: portrait),
-                            ],
-                          );
-                        },
-                      ),
-                    ] else if (entry.audio != null) ...[
-                      const SizedBox(height: 12),
-                      _pictureMedia(entry, widget.ru),
-                    ] else if (_hasVisual(entry)) ...[
-                      const SizedBox(height: 12),
-                      if (entry.asset case final String path
-                          when entry.imageUrl == null &&
-                              entry.illustration == null &&
-                              entry.flag == null)
-                        _GuidePhoto(path: path, caption: entry.name)
-                      else
-                        SizedBox(
-                          height: 250,
-                          child: Center(child: _entryVisual(entry, widget.ru)!),
-                        ),
-                    ],
-                    if (entry.tagId?.startsWith('sport-team-') == true)
-                      TeamProfile(entry.tagId!),
-                    for (final text in {
-                      entry.fact.trim(),
-                      for (final extra
-                          in details[entry.questionKey] ??
-                              const <PictureEntry>[])
-                        extra.fact.trim(),
-                    })
-                      if (text.isNotEmpty &&
-                          text != entry.name &&
-                          text != '${entry.name}.')
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: Text(
-                            text,
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(height: 1.45),
-                          ),
-                        ),
-                    if (entry.artist.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      OutlinedButton.icon(
-                        key: Key('artist-dossier-${entry.questionKey}'),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => _ArtistDossier(
-                              artist: entry.artist,
-                              artistSource: entry.artistSource,
-                              collection: entry.collection,
-                              fallbackArtwork: entry,
-                              russian: widget.ru,
-                            ),
-                          ),
-                        ),
-                        icon: const Icon(Icons.account_circle_outlined),
-                        label: Text(
-                          widget.ru
-                              ? 'Об авторе и его работах'
-                              : 'About the artist and their works',
-                        ),
-                      ),
-                    ],
-                    if (entry.lyrics case final String lyrics
-                        when lyrics.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        widget.ru ? 'ТЕКСТ ФРАГМЕНТА' : 'EXCERPT LYRICS',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(lyrics),
-                    ],
-                    if (entry.credit.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        entry.credit,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                    Wrap(
-                      spacing: 8,
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final path = entry.asset;
+                    final paired =
+                        box.maxWidth >= 540 &&
+                        entry.audio == null &&
+                        path != null &&
+                        entry.imageUrl == null &&
+                        entry.illustration == null &&
+                        entry.flag == null;
+                    final content = Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (final (url, label) in [
-                          (
-                            entry.audio == null
-                                ? entry.source
-                                : recordingPage(entry.source),
-                            entry.audio == null
-                                ? (widget.ru ? 'Источник' : 'Source')
-                                : (widget.ru
-                                      ? 'Полная запись'
-                                      : 'Full recording'),
+                        Text(
+                          entry.name,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        if (entry.locationLabel.isNotEmpty)
+                          Text(
+                            entry.locationLabel,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
                           ),
-                          (
-                            entry.licenseUrl,
-                            widget.ru ? 'Лицензия' : 'License',
+                        if (entry.tagId case final id?
+                            when widget.topic != _PictureTopic.dumplings)
+                          CatalogCardTags(id: id),
+                        if (entry.audio != null && _hasVisual(entry)) ...[
+                          const SizedBox(height: 12),
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final player = _pictureMedia(entry, widget.ru);
+                              final portrait = SizedBox(
+                                height: 176,
+                                child: Center(
+                                  child: _entryVisual(entry, widget.ru)!,
+                                ),
+                              );
+                              if (constraints.maxWidth < 640) {
+                                return Column(
+                                  children: [
+                                    player,
+                                    const SizedBox(height: 12),
+                                    portrait,
+                                  ],
+                                );
+                              }
+                              return Row(
+                                children: [
+                                  Expanded(child: player),
+                                  const SizedBox(width: 24),
+                                  SizedBox(width: 210, child: portrait),
+                                ],
+                              );
+                            },
                           ),
-                          (
-                            entry.lyricsSource,
-                            widget.ru ? 'Источник текста' : 'Lyrics source',
-                          ),
-                          for (final url in {
-                            entry.factSource,
-                            for (final extra
-                                in details[entry.questionKey] ??
-                                    const <PictureEntry>[])
-                              extra.factSource,
-                          })
-                            if (url.isNotEmpty && url != entry.source)
-                              (url, widget.ru ? 'Подробнее' : 'Read more'),
-                          if (entry.portraitCredit.isNotEmpty)
-                            (
-                              entry.portraitSource,
-                              widget.ru
-                                  ? 'Портрет: ${entry.portraitCredit}'
-                                  : 'Portrait: ${entry.portraitCredit}',
-                            ),
-                        ])
-                          if (Uri.tryParse(url) case final Uri uri
-                              when uri.scheme == 'https')
-                            TextButton(
-                              onPressed: () => launchUrl(
-                                uri,
-                                mode: LaunchMode.externalApplication,
+                        ] else if (entry.audio != null) ...[
+                          const SizedBox(height: 12),
+                          _pictureMedia(entry, widget.ru),
+                        ] else if (!paired && _hasVisual(entry)) ...[
+                          const SizedBox(height: 12),
+                          if (entry.asset case final String path
+                              when entry.imageUrl == null &&
+                                  entry.illustration == null &&
+                                  entry.flag == null)
+                            _GuidePhoto(
+                              path: path,
+                              caption: entry.name,
+                              compact: widget.topic == _PictureTopic.dumplings,
+                            )
+                          else
+                            SizedBox(
+                              height: 250,
+                              child: Center(
+                                child: _entryVisual(entry, widget.ru)!,
                               ),
-                              child: Text(label),
                             ),
+                        ],
+                        if (entry.tagId?.startsWith('sport-team-') == true)
+                          TeamProfile(entry.tagId!),
+                        for (final text in {
+                          entry.fact.trim(),
+                          for (final extra
+                              in details[entry.questionKey] ??
+                                  const <PictureEntry>[])
+                            extra.fact.trim(),
+                        })
+                          if (text.isNotEmpty &&
+                              text != entry.name &&
+                              text != '${entry.name}.')
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: Text(
+                                text,
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(height: 1.45),
+                              ),
+                            ),
+                        if (entry.artist.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            key: Key('artist-dossier-${entry.questionKey}'),
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => _ArtistDossier(
+                                  artist: entry.artist,
+                                  artistSource: entry.artistSource,
+                                  collection: entry.collection,
+                                  fallbackArtwork: entry,
+                                  russian: widget.ru,
+                                ),
+                              ),
+                            ),
+                            icon: const Icon(Icons.account_circle_outlined),
+                            label: Text(
+                              widget.ru
+                                  ? 'Об авторе и его работах'
+                                  : 'About the artist and their works',
+                            ),
+                          ),
+                        ],
+                        if (entry.lyrics case final String lyrics
+                            when lyrics.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            widget.ru ? 'ТЕКСТ ФРАГМЕНТА' : 'EXCERPT LYRICS',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(lyrics),
+                        ],
+                        if (entry.credit.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            entry.credit,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            for (final (url, label) in [
+                              (
+                                entry.audio == null
+                                    ? entry.source
+                                    : recordingPage(entry.source),
+                                entry.audio == null
+                                    ? (widget.ru ? 'Источник' : 'Source')
+                                    : (widget.ru
+                                          ? 'Полная запись'
+                                          : 'Full recording'),
+                              ),
+                              (
+                                entry.licenseUrl,
+                                widget.ru ? 'Лицензия' : 'License',
+                              ),
+                              (
+                                entry.lyricsSource,
+                                widget.ru ? 'Источник текста' : 'Lyrics source',
+                              ),
+                              for (final url in {
+                                entry.factSource,
+                                for (final extra
+                                    in details[entry.questionKey] ??
+                                        const <PictureEntry>[])
+                                  extra.factSource,
+                              })
+                                if (url.isNotEmpty && url != entry.source)
+                                  (url, widget.ru ? 'Подробнее' : 'Read more'),
+                              if (entry.portraitCredit.isNotEmpty)
+                                (
+                                  entry.portraitSource,
+                                  widget.ru
+                                      ? 'Портрет: ${entry.portraitCredit}'
+                                      : 'Portrait: ${entry.portraitCredit}',
+                                ),
+                            ])
+                              if (Uri.tryParse(url) case final Uri uri
+                                  when uri.scheme == 'https')
+                                TextButton(
+                                  onPressed: () => launchUrl(
+                                    uri,
+                                    mode: LaunchMode.externalApplication,
+                                  ),
+                                  child: Text(label),
+                                ),
+                          ],
+                        ),
                       ],
-                    ),
-                  ],
+                    );
+                    if (!paired) return content;
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: box.maxWidth * .34,
+                          child: _GuidePhoto(
+                            path: path,
+                            caption: entry.name,
+                            compact: true,
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        Expanded(child: content),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),

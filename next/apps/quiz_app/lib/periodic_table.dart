@@ -544,8 +544,8 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                       _t(context, 'Periods and groups', 'Периоды и группы'),
                     ),
                     content: Text(
-                      '${_t(context, 'Period', 'Период')} — ${_axisDescription(context, period: true)}\n\n'
-                      '${_t(context, 'Group', 'Группа')} — ${_axisDescription(context, period: false)}',
+                      '${_t(context, 'Periods', 'Периоды')} —\n${_axisDescriptions(context, period: true)}\n\n'
+                      '${_t(context, 'Groups', 'Группы')} —\n${_axisDescriptions(context, period: false)}',
                     ),
                     actions: [
                       TextButton(
@@ -1232,24 +1232,146 @@ _PeriodicHint _axisHint(
 ) => axis.period
     ? (
         _t(context, 'Period ${axis.number}', 'Период ${axis.number}'),
-        [('↔️', _axisDescription(context, period: true))],
+        [
+          (
+            '↔️',
+            _t(context, 'Horizontal row · ', 'Горизонтальный ряд · ') +
+                _axisDescription(context, period: true, number: axis.number),
+          ),
+        ],
       )
     : (
         _t(context, 'Group ${axis.number}', 'Группа ${axis.number}'),
-        [('↕️', _axisDescription(context, period: false))],
+        [
+          (
+            '↕️',
+            _t(context, 'Vertical column · ', 'Вертикальный столбец · ') +
+                _axisDescription(context, period: false, number: axis.number),
+          ),
+        ],
       );
 
-String _axisDescription(BuildContext context, {required bool period}) => period
-    ? _t(
-        context,
-        'Horizontal row: its elements have the same number of occupied electron shells. Atomic number rises from left to right, so properties change across the row.',
-        'Горизонтальный ряд: у элементов одинаковое число занятых электронных оболочек. Слева направо растёт атомный номер, поэтому свойства меняются по ряду.',
-      )
-    : _t(
-        context,
-        'Vertical column: main-group elements have a similar outer-electron arrangement, so they often react alike. This pattern is less direct for transition metals.',
-        'Вертикальный столбец: у элементов главных групп сходное строение внешнего электронного слоя, поэтому их реакции часто похожи. У переходных металлов эта связь менее прямолинейна.',
-      );
+const _periodFeatures = <int, (String, String)>{
+  1: (
+    'Only the 1s shell is filled: H and He; ends with the first noble gas.',
+    'Заполняется только оболочка 1s: H и He; ряд завершается первым благородным газом.',
+  ),
+  2: (
+    'The 2s and 2p blocks fill: light elements from Li to Ne, ending in a noble gas.',
+    'Заполняются 2s и 2p: лёгкие элементы от Li до Ne, завершение — благородный газ.',
+  ),
+  3: (
+    'The 3s and 3p blocks fill: Na to Ar, with metals changing toward nonmetals.',
+    'Заполняются 3s и 3p: от Na до Ar, свойства меняются от металлов к неметаллам.',
+  ),
+  4: (
+    'The first long period: the 4s, 3d and 4p blocks include the transition metals.',
+    'Первый длинный период: блоки 4s, 3d и 4p включают переходные металлы.',
+  ),
+  5: (
+    'The 5s, 4d and 5p blocks fill; it contains the full second transition series.',
+    'Заполняются 5s, 4d и 5p; здесь находится полный второй переходный ряд.',
+  ),
+  6: (
+    'The 6s, 4f, 5d and 6p blocks fill; lanthanides belong to this period.',
+    'Заполняются 6s, 4f, 5d и 6p; к периоду относятся лантаноиды.',
+  ),
+  7: (
+    'The 7s, 5f, 6d and 7p blocks fill; actinides are here and all elements are radioactive.',
+    'Заполняются 7s, 5f, 6d и 7p; здесь актиноиды, все элементы радиоактивны.',
+  ),
+};
+const _groupFeatures = <int, (String, String)>{
+  1: (
+    'One valence electron (H is the exception); alkali metals readily form +1 ions.',
+    'Один валентный электрон (H — исключение); щелочные металлы легко дают ионы +1.',
+  ),
+  2: (
+    'Two valence electrons; alkaline earth metals commonly form +2 ions.',
+    'Два валентных электрона; щёлочноземельные металлы обычно дают ионы +2.',
+  ),
+  3: (
+    'Early transition metals; variable oxidation states and strong metallic bonding.',
+    'Ранние переходные металлы; переменная степень окисления и прочная металлическая связь.',
+  ),
+  4: (
+    'Transition-metal column; titanium is light and forms durable alloys.',
+    'Переходные металлы; титан лёгкий и образует прочные сплавы.',
+  ),
+  5: (
+    'Transition-metal column; vanadium and its neighbours show several oxidation states.',
+    'Переходные металлы; ванадий и соседи имеют несколько степеней окисления.',
+  ),
+  6: (
+    'Transition metals including chromium and tungsten; hard, high-temperature materials.',
+    'Переходные металлы, включая хром и вольфрам; твёрдые жаростойкие материалы.',
+  ),
+  7: (
+    'Transition metals including manganese; rich redox chemistry.',
+    'Переходные металлы, включая марганец; разнообразная окислительно-восстановительная химия.',
+  ),
+  8: (
+    'Iron-group transition metals; Fe, Ru and Os have related chemistry.',
+    'Переходные металлы железной группы; Fe, Ru и Os химически родственны.',
+  ),
+  9: (
+    'Cobalt-group transition metals; Co, Rh and Ir are catalytic metals.',
+    'Переходные металлы кобальтовой группы; Co, Rh и Ir — катализаторы.',
+  ),
+  10: (
+    'Nickel-group transition metals; Ni, Pd and Pt resist corrosion and catalyse reactions.',
+    'Переходные металлы никелевой группы; Ni, Pd и Pt устойчивы и катализируют реакции.',
+  ),
+  11: (
+    'Coinage metals: Cu, Ag and Au conduct electricity and are readily worked.',
+    'Монетные металлы: Cu, Ag и Au проводят ток и легко обрабатываются.',
+  ),
+  12: (
+    'Zn-group metals; filled d shell, with Zn, Cd and Hg chemistry.',
+    'Металлы цинковой группы; заполненный d-слой, химия Zn, Cd и Hg.',
+  ),
+  13: (
+    'Boron group; three valence electrons, from metalloid B to metallic Tl.',
+    'Борная группа; три валентных электрона, от полуметалла B до металла Tl.',
+  ),
+  14: (
+    'Carbon group; four valence electrons and the key semiconductor Si.',
+    'Углеродная группа; четыре валентных электрона и важный полупроводник Si.',
+  ),
+  15: (
+    'Pnictogens; five valence electrons, including N, P and Bi.',
+    'Пниктогены; пять валентных электронов, включая N, P и Bi.',
+  ),
+  16: (
+    'Chalcogens; six valence electrons and common −2 compounds.',
+    'Халькогены; шесть валентных электронов и распространённые соединения −2.',
+  ),
+  17: (
+    'Halogens; seven valence electrons, very reactive nonmetals that form −1 ions.',
+    'Галогены; семь валентных электронов, активные неметаллы, обычно дают −1.',
+  ),
+  18: (
+    'Noble gases; closed valence shells make them unusually unreactive.',
+    'Благородные газы; замкнутые внешние оболочки делают их малоактивными.',
+  ),
+};
+
+String _axisDescription(
+  BuildContext context, {
+  required bool period,
+  required int number,
+}) {
+  final item = (period ? _periodFeatures : _groupFeatures)[number]!;
+  return _t(context, item.$1, item.$2);
+}
+
+String _axisDescriptions(
+  BuildContext context, {
+  required bool period,
+}) => List.generate((period ? 7 : 18), (i) {
+  final n = i + 1;
+  return '${period ? _t(context, 'Period', 'Период') : _t(context, 'Group', 'Группа')} $n: ${_axisDescription(context, period: period, number: n)}';
+}).join('\n');
 
 class _PeriodicEmoji extends StatelessWidget {
   const _PeriodicEmoji(this.emoji);
@@ -2129,9 +2251,10 @@ class _ElementDetails extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 t(
-                  'Period ${e.period}: a horizontal row with ${e.period} occupied electron shell${e.period == 1 ? '' : 's'}.',
-                  'Период ${e.period} — горизонтальный ряд. Слева направо в ядре с каждым шагом на один протон больше. В пределах ряда радиус атома обычно уменьшается, а оторвать электрон становится труднее.',
-                ),
+                      'Period ${e.period} · horizontal row. ',
+                      'Период ${e.period} · горизонтальный ряд. ',
+                    ) +
+                    _axisDescription(context, period: true, number: e.period),
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 4),
@@ -2142,9 +2265,14 @@ class _ElementDetails extends StatelessWidget {
                         'Элемент f-блока вынесен вниз; ИЮПАК не присваивает ему номер группы.',
                       )
                     : t(
-                        'Group ${e.group}: a vertical column. Similar outer-electron arrangements make main-group elements chemically alike; transition groups are more varied.',
-                        'Группа ${e.group} — вертикальный столбец. При движении вниз добавляются оболочки, и атомы обычно становятся крупнее.',
-                      ),
+                            'Group ${e.group} · vertical column. ',
+                            'Группа ${e.group} · вертикальный столбец. ',
+                          ) +
+                          _axisDescription(
+                            context,
+                            period: false,
+                            number: e.group!,
+                          ),
                 style: theme.textTheme.bodySmall,
               ),
             ],

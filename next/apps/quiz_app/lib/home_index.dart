@@ -30,7 +30,7 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
         shelf: ru ? 'Периодическая таблица' : 'Periodic table',
         art: 'assets/quizipedia/${everyday ? 'home' : 'lesson'}-chemistry.webp',
         count: everyday ? everydayElements.length : propertyElements.length,
-        reading: '/play/elements?read=1',
+        reading: '/play/$id?read=1',
       ),
     ];
   }
@@ -58,6 +58,7 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
             ? min(25, row[2] as int)
             : row[2] as int,
         reading: switch (kind) {
+          'atlas' => ru ? '/lesson/$key' : null,
           'quiz' when _quizPreparations.containsKey(id) =>
             '/quiz/$id/prepare?read=1',
           'study' => '/series/study/$id?part=$i&read=1',

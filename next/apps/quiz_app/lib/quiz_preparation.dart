@@ -377,9 +377,21 @@ const _quizPreparations = {
 };
 
 final _quizPreparationMarkdown = FutureProvider.autoDispose
-    .family<String, String>(
-      (_, id) => rootBundle.loadString('$_quizPreparationDirectory$id.md'),
-    );
+    .family<String, String>((_, id) async {
+      final article = await rootBundle.loadString(
+        '$_quizPreparationDirectory$id.md',
+      );
+      // The quiz already has a separate practice pane. Preserve the
+      // reference tables and sources that follow an exercise.
+      return article
+          .split(RegExp(r'(?=^## )', multiLine: true))
+          .where(
+            (section) =>
+                !RegExp(r'^## (Перед стартом|Самопроверка|Упражнение на )')
+                    .hasMatch(section),
+          )
+          .join();
+    });
 
 const _roundMaterialsAsset = 'assets/study/round-materials.json';
 
@@ -502,16 +514,16 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       if (title != null || !ru) Text(material.title),
-                      if (material.description.isNotEmpty) ...[
+                      if ((!ru ||
+                              !homeChapterIndex.containsKey(
+                                'quiz/${material.quizId}',
+                              )) &&
+                          material.description.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Text(material.description),
                       ],
                       const SizedBox(height: 12),
-                      Text(
-                        ru
-                            ? 'Разберите вопросы этой части перед игрой.'
-                            : 'Review this part before playing.',
-                      ),
+
                       FilledButton.icon(
                         onPressed: () => context.push(
                           _quizLocation(
@@ -540,22 +552,26 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                   ),
                 ),
               ),
-              if (cover != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: _ReadingImage(path: 'assets/quizipedia/$cover'),
-                ),
-              for (var i = 0; i < material.explanations.length; i += 4)
-                _StudyArticleCard(
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: SelectableText(
-                      material.explanations.skip(i).take(4).join('\n\n'),
-                      style: Theme.of(context).textTheme.bodyLarge
-                          ?.copyWith(height: 1.55),
+              if (ru && homeChapterIndex.containsKey('quiz/${material.quizId}'))
+                TopicEssay('quiz/${material.quizId}')
+              else ...[
+                if (cover != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: _ReadingImage(path: 'assets/quizipedia/$cover'),
+                  ),
+                for (var i = 0; i < material.explanations.length; i += 4)
+                  _StudyArticleCard(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: SelectableText(
+                        material.explanations.skip(i).take(4).join('\n\n'),
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(height: 1.55),
+                      ),
                     ),
                   ),
-                ),
+              ],
             ],
           ),
         ),
@@ -887,6 +903,8 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                   builder: (context, constraints) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (homeChapterIndex.containsKey('quiz/$quizId'))
+                        TopicEssay('quiz/$quizId'),
                       if (quizId.startsWith('prep-flags-'))
                         FilledButton.tonalIcon(
                           icon: const Icon(Icons.flag_outlined),

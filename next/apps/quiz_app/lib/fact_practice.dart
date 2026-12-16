@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_media.dart';
 import 'fact_theory.dart';
+import 'topic_essay.dart';
 import 'fact_practice_models.dart';
 
 String _factMediaEntityId(StudyFact fact) {
@@ -426,6 +427,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
               ],
             ),
             if (!_reference) ...[
+              if (_ru && factTheoryLessons.containsKey(_scope))
+                TopicEssay('play/fact-$_scope'),
               const SizedBox(height: 12),
               Card(
                 color: theme.colorScheme.secondaryContainer,

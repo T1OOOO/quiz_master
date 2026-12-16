@@ -336,6 +336,31 @@ function initialize() {
     }
     const fragment = document.createDocumentFragment();
     let count = 0;
+    // Keep the layer as the top-level section, then cluster related meshes.
+    // This makes the long BodyParts3D inventory scannable without inventing
+    // names: labels are derived from the model's existing mesh identifiers.
+    function subgroup(layer, mesh) {
+      const raw = key(mesh).toLowerCase();
+      const known = organ(mesh);
+      if (known) return known[1];
+      if (layer === 'skeleton') {
+        if (/skull|cranium|mandible|face|orbit|nasal|hyoid/.test(raw)) return t('Череп и лицо', 'Skull and face');
+        if (/vertebra|sacrum|coccyx|spine|rib|sternum|clavicle|scapula/.test(raw)) return t('Туловище', 'Trunk');
+        if (/femur|tibia|fibula|patella|foot|ankle|tars|metatars|toe|humerus|radius|ulna|hand|carpal|metacarp|finger/.test(raw)) return t('Конечности', 'Limbs');
+        return t('Другие кости', 'Other bones');
+      }
+      if (layer === 'muscles') {
+        if (/head|face|neck|masseter|temporalis|eye|tongue/.test(raw)) return t('Голова и шея', 'Head and neck');
+        if (/arm|hand|forearm|wrist|finger|leg|thigh|calf|foot|glute/.test(raw)) return t('Конечности', 'Limbs');
+        return t('Туловище', 'Trunk');
+      }
+      if (layer === 'arteries' || layer === 'veins' || layer === 'nerves') {
+        if (/head|brain|carotid|jugular/.test(raw)) return t('Голова и шея', 'Head and neck');
+        if (/arm|hand|leg|foot|femoral|brachial/.test(raw)) return t('Конечности', 'Limbs');
+        return t('Туловище', 'Trunk');
+      }
+      return layers[layer][0];
+    }
     for (const [layer, group] of groups) {
       if (!group.visible || !active.has(layer)) continue;
       const meshes = [];
@@ -345,8 +370,19 @@ function initialize() {
       heading.className = 'contents-group';
       heading.textContent = layers[layer][0];
       fragment.append(heading);
-      meshes.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
+      const clusters = new Map();
       for (const mesh of meshes) {
+        const name = subgroup(layer, mesh);
+        if (!clusters.has(name)) clusters.set(name, []);
+        clusters.get(name).push(mesh);
+      }
+      for (const [cluster, entries] of clusters) {
+        const subheading = document.createElement('div');
+        subheading.className = 'contents-subgroup';
+        subheading.textContent = cluster;
+        fragment.append(subheading);
+        entries.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
+      for (const mesh of entries) {
         const item = document.createElement('button');
         item.type = 'button';
         item.className = 'contents-item';
@@ -362,6 +398,7 @@ function initialize() {
         });
         fragment.append(item);
         count++;
+      }
       }
     }
     if (!count) {

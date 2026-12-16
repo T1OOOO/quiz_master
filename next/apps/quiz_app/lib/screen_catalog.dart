@@ -39,6 +39,7 @@ class ScreenCatalogPage extends StatelessWidget {
         ? (ru ? 'Актёры и роли' : 'Actors and roles')
         : (ru ? 'Фильмы и афиши' : 'Films and posters');
     return LearningTopicPage(
+      article: actors ? 'play/actors' : 'play/films',
       title: title,
       startInPractice: startInPractice,
       theory: (_) => _Catalog(actors: actors),

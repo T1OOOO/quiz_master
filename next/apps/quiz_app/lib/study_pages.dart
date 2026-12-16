@@ -924,6 +924,10 @@ class StudyArticlePage extends ConsumerWidget {
                                   ),
                                 ),
                               ),
+                            if (homeChapterIndex.containsKey(
+                              'study/${module.id}',
+                            ))
+                              TopicEssay('study/${module.id}'),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
                             if (_studyCaseStudies[module.id]

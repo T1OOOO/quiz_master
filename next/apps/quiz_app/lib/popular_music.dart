@@ -93,6 +93,7 @@ class _PopularMusicPage extends StatelessWidget {
           questions: questions,
         );
         return LearningTopicPage(
+          article: 'play/hits',
           startInPractice: startInPractice,
           title: title,
           theory: (_) => _PopularMusicTheory(songs: songs),

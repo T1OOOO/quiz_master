@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
+import 'topic_essay.dart';
+
 class LearningTopicPage extends StatelessWidget {
   const LearningTopicPage({
     super.key,
     required this.title,
+    this.article,
     required this.theory,
     required this.practice,
     this.startInPractice = false,
   });
 
   final String title;
+  final String? article;
   final WidgetBuilder theory, practice;
   final bool startInPractice;
 
@@ -19,6 +23,7 @@ class LearningTopicPage extends StatelessWidget {
     body: SafeArea(
       top: false,
       child: LearningTopicTabs(
+        article: article,
         theory: theory,
         practice: practice,
         startInPractice: startInPractice,
@@ -29,6 +34,7 @@ class LearningTopicPage extends StatelessWidget {
 
 class LearningTopicTabs extends StatelessWidget {
   const LearningTopicTabs({
+    this.article,
     super.key,
     required this.theory,
     required this.practice,
@@ -38,12 +44,13 @@ class LearningTopicTabs extends StatelessWidget {
   final WidgetBuilder theory, practice;
   final bool startInPractice;
 
+  final String? article;
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return DefaultTabController(
-      length: 2,
-      initialIndex: startInPractice ? 1 : 0,
+      length: ru && article != null ? 3 : 2,
+      initialIndex: startInPractice ? (ru && article != null ? 2 : 1) : 0,
       child: Column(
         children: [
           Align(
@@ -63,6 +70,7 @@ class LearningTopicTabs extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: TabBar(
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 3),
                     indicatorSize: TabBarIndicatorSize.tab,
                     indicator: BoxDecoration(
                       color: Theme.of(context).colorScheme.primary,
@@ -72,6 +80,13 @@ class LearningTopicTabs extends StatelessWidget {
                     labelColor: Theme.of(context).colorScheme.onPrimary,
                     tabs: [
                       Tab(text: ru ? 'Теория' : 'Theory'),
+                      if (ru && article != null)
+                        const Tab(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Справочник'),
+                          ),
+                        ),
                       Tab(text: ru ? 'Практика' : 'Practice'),
                     ],
                   ),
@@ -80,7 +95,16 @@ class LearningTopicTabs extends StatelessWidget {
             ),
           ),
 
-          Expanded(child: _LearningPanes(builders: [theory, practice])),
+          Expanded(
+            child: _LearningPanes(
+              builders: [
+                if (ru && article != null)
+                  (_) => TopicEssay(article!, page: true),
+                theory,
+                practice,
+              ],
+            ),
+          ),
         ],
       ),
     );

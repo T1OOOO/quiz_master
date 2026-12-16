@@ -1,7 +1,12 @@
 part of 'picture_quiz.dart';
 
 class _GuidePhoto extends StatelessWidget {
-  const _GuidePhoto({required this.path, required this.caption});
+  const _GuidePhoto({
+    required this.path,
+    required this.caption,
+    this.compact = false,
+  });
+  final bool compact;
   final String path, caption;
   @override
   Widget build(BuildContext context) {
@@ -50,10 +55,12 @@ class _GuidePhoto extends StatelessWidget {
               Image.asset(
                 path,
                 width: double.infinity,
-                height: (MediaQuery.sizeOf(context).height * .37).clamp(
-                  200.0,
-                  370.0,
-                ),
+                height: compact
+                    ? 174
+                    : (MediaQuery.sizeOf(context).height * .37).clamp(
+                        200.0,
+                        370.0,
+                      ),
                 cacheWidth: 960,
                 fit: BoxFit.contain,
                 excludeFromSemantics: true,

@@ -5,7 +5,10 @@ import 'package:flutter/services.dart';
 /// Each pack owns whole features, not clipped geometry. This preserves islands,
 /// holes, hit tests and continuous borders when crossing a grid line.
 class MapDetailStore {
-  MapDetailStore(this.assets);
+  MapDetailStore(this.assets, {this.read});
+  final Future<String> Function(String path, {bool cache})? read;
+  Future<String> _read(String path) =>
+      (read ?? assets.loadString)(path, cache: false);
   final AssetBundle assets;
   static const prefix = 'assets/quizipedia/map_v2/detail/';
   Map<String, dynamic>? _index;
@@ -33,9 +36,8 @@ class MapDetailStore {
     double north,
     Set<String> kinds,
   ) async {
-    final index = _index ??= jsonDecode(
-      await assets.loadString('${prefix}index.json', cache: false),
-    ) as Map<String, dynamic>;
+    final index = _index ??=
+        jsonDecode(await _read('${prefix}index.json')) as Map<String, dynamic>;
     final result = {for (final k in kinds) k: <String>[]};
     for (final e in index.entries) {
       final group = result[e.value[0]];
@@ -54,9 +56,7 @@ class MapDetailStore {
     if (hit != null) return _cache[key] = hit;
     return _pending.putIfAbsent(key, () async {
       try {
-        final data = jsonDecode(
-          await assets.loadString('$prefix$key.json', cache: false),
-        ) as List;
+        final data = jsonDecode(await _read('$prefix$key.json')) as List;
         if (_cache.length >= 48) _cache.remove(_cache.keys.first);
         return _cache[key] = data;
       } finally {
