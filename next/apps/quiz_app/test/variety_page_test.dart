@@ -19,6 +19,31 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 void main() {
+  test('Each card in both reading languages has a full description', () async {
+    final assets = _DirectoryAssets();
+    for (final ru in [true, false]) {
+      final all = await collectionDescriptions(assets, ru);
+      expect(all.length, 33);
+      expect(all.values.expand((x) => x).length, 1767);
+      for (final group in all.entries) {
+        for (final (i, description) in group.value.indexed) {
+          expect(
+            description.length,
+            greaterThanOrEqualTo(350),
+            reason: '${group.key} #$i ru=$ru',
+          );
+          if (!ru) {
+            expect(
+              description,
+              isNot(matches(RegExp('[А-Яа-яЁё]{4,}'))),
+              reason: '${group.key} #$i',
+            );
+          }
+        }
+      }
+    }
+  });
+
   test('Feedback identifies a collection without sending the search or card number', () {
     expect(
       feedbackRoute(Uri.parse('/varieties/apples/card/2?q=private')),

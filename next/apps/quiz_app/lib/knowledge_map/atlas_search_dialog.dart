@@ -102,8 +102,8 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search),
                   hintText: widget.russian
-                      ? 'Страна, столица, место'
-                      : 'Country, capital, place',
+                      ? 'Страна, столица, место или водоём'
+                      : 'Country, capital, place or waterway',
                 ),
               ),
             ),
@@ -128,6 +128,7 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                         final entry = results[index];
                         final (icon, color) = switch (entry.kind) {
                           'country' => (Icons.public, colors.primary),
+                          'lake' || 'river' => (Icons.water, colors.primary),
                           'capital' => (Icons.location_city, colors.tertiary),
                           _ => (Icons.place_outlined, colors.secondary),
                         };

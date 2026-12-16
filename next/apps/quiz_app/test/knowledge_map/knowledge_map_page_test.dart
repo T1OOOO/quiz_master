@@ -47,6 +47,13 @@ class MapFixtureBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     requested.add(key);
+    if (key.endsWith('/geo-guide.json')) {
+      return ByteData.sublistView(
+        utf8.encode('{"regions":{},"water":{},"ids":{}}'),
+      );
+    }
+    if (key.endsWith('/geo-places.json'))
+      return ByteData.sublistView(utf8.encode('{}'));
     if (key.endsWith('food_atlas.json') && foodGate != null) {
       await foodGate!.future;
     }
@@ -513,11 +520,11 @@ void main() {
       final flags = find.widgetWithText(FilterChip, 'Country names and flags');
       final rivers = find.widgetWithText(FilterChip, 'Rivers');
       expect(tester.widget<FilterChip>(flags).selected, isTrue);
-      expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+      expect(tester.widget<FilterChip>(rivers).selected, isTrue);
       await tester.ensureVisible(rivers);
       await tester.tap(rivers);
       await tester.pumpAndSettle();
-      expect(tester.widget<FilterChip>(rivers).selected, isTrue);
+      expect(tester.widget<FilterChip>(rivers).selected, isFalse);
       await tester.tap(find.byTooltip('Hide all layers'));
       await tester.pumpAndSettle();
       expect(
@@ -1480,14 +1487,14 @@ void main() {
     final rivers = find.widgetWithText(FilterChip, 'Rivers');
     final lakes = find.widgetWithText(FilterChip, 'Lakes');
     final seas = find.widgetWithText(FilterChip, 'Seas and oceans');
-    expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+    expect(tester.widget<FilterChip>(rivers).selected, isTrue);
     expect(tester.widget<FilterChip>(rivers).showCheckmark, isFalse);
     expect(tester.widget<FilterChip>(lakes).selected, isTrue);
     expect(tester.widget<FilterChip>(seas).selected, isTrue);
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
-    expect(tester.widget<FilterChip>(rivers).selected, isTrue);
+    expect(tester.widget<FilterChip>(rivers).selected, isFalse);
     expect(tester.widget<FilterChip>(lakes).selected, isTrue);
     expect(tester.widget<FilterChip>(seas).selected, isTrue);
     await tester.ensureVisible(seas);
@@ -1497,7 +1504,7 @@ void main() {
     await tester.ensureVisible(rivers);
     await tester.tap(rivers);
     await tester.pumpAndSettle();
-    expect(tester.widget<FilterChip>(rivers).selected, isFalse);
+    expect(tester.widget<FilterChip>(rivers).selected, isTrue);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(844, 390);
     addTearDown(tester.view.resetPhysicalSize);
@@ -2127,7 +2134,7 @@ void main() {
     expect(find.text('Danube fact'), findsOneWidget);
     selectFeature('river', {'id': 'ne10-river-1', 'kind': 'river'});
     await tester.pumpAndSettle();
-    expect(find.text('Unnamed feature'), findsOneWidget);
+    expect(find.text('Unnamed river'), findsOneWidget);
     expect(find.text('River'), findsOneWidget);
     expect(find.text('Source'), findsNothing);
   });

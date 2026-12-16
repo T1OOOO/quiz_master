@@ -28,6 +28,7 @@ import 'country_number_format.dart';
 import 'countries_browser.dart';
 import 'map_state.dart';
 import 'map_detail_store.dart';
+import 'geo_guide.dart';
 import 'map_projection.dart';
 import 'atlas_controls.dart';
 import 'atlas_practice_panel.dart';
@@ -402,6 +403,45 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   );
   Future<void> Function()? loadZoomLabels;
   MapDetailStore? _mapPacks;
+  late final _guide = GeoGuide.load((path) => _readMapPart(path, cache: false));
+  late final _locations = _loadLocationDirectory();
+  Future<Map> _loadLocationDirectory() async {
+    try {
+      return jsonDecode(
+        await _readMapPart('assets/quizipedia/geo-places.json', cache: false),
+      ) as Map;
+    } catch (e) {
+      debugPrint('Local place list unavailable: $e');
+      return const {};
+    }
+  }
+
+  Widget _guidePanel(String id, {bool water = false, List facts = const []}) =>
+      FutureBuilder<GeoGuide>(
+        key: ValueKey('guide-$id'),
+        future: _guide,
+        builder: (_, snapshot) {
+          final g = snapshot.data;
+          if (g == null) return const SizedBox.shrink();
+          final entries = water
+              ? [if (g.waters[id] case final Map info) info]
+              : (g.regions[id] as List? ?? const []);
+          if (water) return GuidePanel(entries: entries, ru: ru, water: true);
+          return FutureBuilder<Map>(
+            future: _locations,
+            builder: (_, places) {
+              final merged = GeoGuide.combine(
+                entries,
+                places.data?[id] as List? ?? const [],
+              );
+              final cards = [
+                for (final row in merged) GeoGuide.withFacts(row, facts),
+              ];
+              return GuidePanel(entries: cards, ru: ru);
+            },
+          );
+        },
+      );
   final _downloads = ValueNotifier<(int, int)>((0, 0));
   Timer? _progressDelay;
   int _startedFiles = 0, _finishedFiles = 0;
@@ -474,7 +514,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showLandmarks = false,
       showCountryLabels = true,
       showWaterLabels = true,
-      showRivers = false,
+      showRivers = true,
       showLakes = true,
       showMarine = true;
   bool showMajorCities = false;
@@ -740,7 +780,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       showLandmarks = false;
       showCountryLabels = true;
       showWaterLabels = true;
-      showRivers = false;
+      showRivers = !practice;
       showLakes = true;
       showMarine = true;
       showMajorCities = false;
@@ -2045,6 +2085,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           }
         } else {
           final river = kind == 'rivers_detail';
+          final guide = await _guide;
+          if (!current()) return;
+          for (final feature in items) {
+            guide.identify(feature['properties'] as Map);
+          }
           final data = <String, dynamic>{
             'type': 'FeatureCollection',
             'features': items,
@@ -3044,7 +3089,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final lang = ru ? 0 : 1;
     String names(String key) =>
         (r[key] as List).map((pair) => pair[lang]).join(', ');
-    final nearby = names('near'), towns = names('towns');
+    final nearby = names('near');
     final area = r['area'].toString().replaceAllMapped(
       RegExp(r'(\d)(?=(\d{3})+$)'),
       (m) => '${m[1]} ',
@@ -3071,6 +3116,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           ),
         ],
       ),
+      _guidePanel(r['id'] as String, facts: facts),
+      if (facts.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Text(
+            tr('More about the region', 'Ещё о регионе'),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
       for (final fact in facts) ...[
         const Divider(),
         Text(
@@ -3120,8 +3174,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         ),
         const Divider(),
       ],
-      if (towns.isNotEmpty)
-        Text(tr('On the map · $towns', 'Населённые пункты · $towns')),
+
       if (r['span'] > 0)
         Text(
           tr(
@@ -3135,7 +3188,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         Text(
           tr('Neighbouring regions · $nearby', 'Соседние регионы · $nearby'),
         ),
-      if (r['local'] != '' && r['local'] != r[ru ? 'name_ru' : 'name_en'])
+      if (r['country_id'] != 'RU' &&
+          r['local'] != '' &&
+          r['local'] != r[ru ? 'name_ru' : 'name_en'])
         Text("${tr('Local name', 'Местное название')} · ${r['local']}"),
       if (r['iso'] != '' && !r['iso'].toString().contains('~'))
         Text("ISO 3166-2 · ${r['iso']}"),
@@ -3415,14 +3470,22 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           return;
         }
       }
-      if (features.isEmpty && !markerTapped && showRivers && mounted) {
+      if (features.isEmpty &&
+          !markerTapped &&
+          (showRivers || showLakes) &&
+          mounted) {
         if (!mounted) return;
         final scale = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
             ? MediaQuery.devicePixelRatioOf(context)
             : 1.0;
         final nearby = await c.queryRenderedFeaturesInRect(
           Rect.fromCircle(center: Offset(point.x, point.y), radius: 8 * scale),
-          ['rivers', if (detailRiversReady) 'rivers-detail'],
+          [
+            if (showRivers) 'rivers',
+            if (showRivers && detailRiversReady) 'rivers-detail',
+            if (showLakes) 'lakes',
+            if (showLakes && detailLakesReady) 'lakes-detail',
+          ],
           null,
         );
         if (!current()) return;
@@ -3434,7 +3497,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             orElse: () => nearby.first as Map,
           );
           await selectFeature(
-            'river',
+            feature['properties']['kind'] as String,
             Map<String, dynamic>.from(feature['properties'] as Map),
             position,
           );
@@ -4556,15 +4619,31 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     if (practice || state == null) return;
     await loadHeritagePlaces();
     if (!mounted || practice || state == null) return;
-    final rivers = <String, Map>{};
+    final waters = <String, Map>{};
+    final guide = await _guide;
+    if (!mounted || practice) return;
+    for (final e in guide.waters.entries) {
+      final info = e.value;
+      if ((info['name_ru'] as String).isEmpty ||
+          (info['name_en'] as String).isEmpty)
+        continue;
+      waters[e.key] = {
+        'properties': {...info, 'id': e.key},
+        'geometry': {
+          'coordinates': [info['x'], info['y']],
+        },
+      };
+    }
     for (final collection in [waterways, riverDetails]) {
       for (final feature in collection?['features'] as List? ?? const []) {
         final properties = feature['properties'];
-        if (properties is! Map || properties['kind'] != 'river') continue;
+        if (properties is! Map ||
+            !const {'river', 'lake'}.contains(properties['kind']))
+          continue;
         final id = waterFeatureId(properties);
         final name = properties[ru ? 'name_ru' : 'name_en'];
         if (id != null && name is String && name.trim().isNotEmpty) {
-          rivers.putIfAbsent(id, () => feature as Map);
+          waters.putIfAbsent(id, () => feature as Map);
         }
       }
     }
@@ -4597,12 +4676,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
             feature['properties'][ru ? 'name_en' : 'name_ru'] as String,
           ],
         ),
-      for (final entry in rivers.entries)
+      for (final entry in waters.entries)
         AtlasSearchEntry(
-          kind: 'river',
+          kind: entry.value['properties']['kind'] as String,
           id: entry.key,
           name: entry.value['properties'][ru ? 'name_ru' : 'name_en'] as String,
-          detail: tr('River', 'Река'),
+          detail: entry.value['properties']['kind'] == 'lake'
+              ? tr('Lake', 'Озеро')
+              : tr('River', 'Река'),
           searchTerms: [
             entry.value['properties'][ru ? 'name_en' : 'name_ru'] as String,
           ],
@@ -4615,13 +4696,14 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       russian: ru,
     );
     if (!mounted || result == null || practice) return;
-    if (result.kind == 'river') {
-      final feature = rivers[result.id];
+    if (result.kind == 'river' || result.kind == 'lake') {
+      final feature = waters[result.id];
       if (feature == null) return;
-      if (!showRivers) await toggleWater('river', true);
+      if (result.kind == 'lake' ? !showLakes : !showRivers)
+        await toggleWater(result.kind, true);
       if (!mounted || practice) return;
       await selectFeature(
-        'river',
+        result.kind,
         Map<String, dynamic>.from(feature['properties'] as Map),
       );
       if (!mounted) return;
@@ -4641,7 +4723,10 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               (coordinates[1] as num).toDouble(),
               (coordinates[0] as num).toDouble(),
             ),
-            4,
+            math.max(
+              5.0,
+              (feature['properties']['rank'] as num? ?? 4).toDouble() + 1,
+            ),
           ),
         );
       }
@@ -5707,6 +5792,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     required VoidCallback onClose,
     required List<Widget> children,
     bool countryPanel = false,
+    bool waterPanel = false,
     Widget? story,
     Widget? headerAction,
     Widget? trailingAction,
@@ -5717,13 +5803,18 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         constraints: BoxConstraints(
           maxWidth: countryPanel
               ? viewport.width
-              : math.min(320, math.max(0, viewport.width - 76)),
+              : math.min(
+                  waterPanel ? 392 : 320,
+                  math.max(0, viewport.width - 76),
+                ),
           maxHeight: countryPanel
               ? viewport.height
               : math.max(
                   0,
                   math.min(
-                    math.min(260, viewport.height * .45),
+                    waterPanel
+                        ? math.min(570, viewport.height * .54)
+                        : math.min(260, viewport.height * .45),
                     viewport.height - (viewport.width < 520 ? 178 : 134),
                   ),
                 ),
@@ -5886,7 +5977,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       children: children,
                     );
                     return SingleChildScrollView(
-                      key: countryPanel ? ValueKey(state?.selectedId) : null,
+                      key: countryPanel
+                          ? ValueKey((state?.selectedId, title))
+                          : ValueKey(title),
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       child: Center(
                         child: ConstrainedBox(
@@ -6798,11 +6891,23 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       positionFeatureDetails(
                         _detailCard(
                           countryPanel: panelOpen,
+                          waterPanel:
+                              featureKind == 'river' || featureKind == 'lake',
                           viewport: viewport,
                           title:
                               (feature[ru ? 'name_ru' : 'name_en']
                                   as String?) ??
-                              tr('Unnamed feature', 'Без названия'),
+                              switch (featureKind) {
+                                'lake' => tr(
+                                  'Unnamed lake',
+                                  'Озеро без названия',
+                                ),
+                                'river' => tr(
+                                  'Unnamed river',
+                                  'Река без названия',
+                                ),
+                                _ => tr('Unnamed feature', 'Без названия'),
+                              },
                           subtitle: switch (featureKind) {
                             'region' =>
                               "${tr('Region', 'Регион')} · ${countryName(feature['country_id'] as String)}",
@@ -6821,6 +6926,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           children: [
                             if (featureKind == 'region')
                               ..._regionDetails(feature),
+                            if ((featureKind == 'lake' ||
+                                    featureKind == 'river') &&
+                                waterFeatureId(feature) != null)
+                              _guidePanel(
+                                waterFeatureId(feature)!,
+                                water: true,
+                              ),
                             for (final fact
                                 in ((featureFacts[featureKind == 'capital'
                                                     ? 'capitals'

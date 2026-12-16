@@ -56,7 +56,7 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
       entry: PictureEntry(
         name: ru ? row.$1 : row.$2,
         asset: asset,
-        fact: ru ? row.$3 : row.$1,
+        fact: ru ? row.$3 : '',
         credit: credit?.$2 ?? '',
         source: credit?.$1 ?? '',
         factSource: credit?.$3 ?? '',
@@ -68,7 +68,71 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
   });
 }
 
+final _readingNotes = Expando<Map<String, dynamic>>();
+
+Future<Map<String, dynamic>> _readMore(AssetBundle bundle) async {
+  try {
+    final data = await bundle.load('assets/quizipedia/collection-reading.json');
+    final notes = jsonDecode(
+      utf8.decode(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      ),
+    ) as Map<String, dynamic>;
+    _readingNotes[bundle] = notes;
+    return notes;
+  } catch (error) {
+    _readingNotes[bundle] = null;
+    debugPrint('Collection articles unavailable: $error');
+    return {};
+  }
+}
+
 Future<List<_Specimen>> _loadCards(
+  AssetBundle bundle,
+  _VarietyItem item,
+  bool ru,
+) async {
+  final cards = await _baseCards(bundle, item, ru);
+  final notes = _readingNotes[bundle] ?? await _readMore(bundle);
+  return cards.map((card) {
+    final key = card.entry.asset ?? 'flags/${card.entry.name}';
+    final row = notes[key] as List?;
+    if (row == null) return card;
+    final extra = row[ru ? 0 : 1] as String;
+    if (extra.isEmpty) return card;
+    return (
+      entry: card.entry,
+      where: card.where,
+      note: [if (ru && card.note.isNotEmpty) card.note, extra].join('\n\n'),
+      article: card.article,
+    );
+  }).toList();
+}
+
+bool _showCollectionFact(String fact, bool ru) =>
+    fact.isNotEmpty && (ru || !RegExp('[А-Яа-яЁё]').hasMatch(fact));
+
+@visibleForTesting
+Future<Map<String, List<String>>> collectionDescriptions(
+  AssetBundle bundle,
+  bool ru,
+) async {
+  final out = <String, List<String>>{};
+  for (final item in _varietyItems) {
+    final rows = await _loadCards(bundle, item, ru);
+    out[item.slug] = [
+      for (final row in rows)
+        [
+          if (_showCollectionFact(row.entry.fact, ru)) row.entry.fact,
+          if (row.where != row.entry.fact) row.where,
+          row.note,
+        ].join(' ').trim(),
+    ];
+  }
+  return out;
+}
+
+Future<List<_Specimen>> _baseCards(
   AssetBundle bundle,
   _VarietyItem item,
   bool ru,
@@ -563,11 +627,11 @@ class _SpecimenStory extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          if (e.fact.isNotEmpty) ...[
+          if (_showCollectionFact(e.fact, ru)) ...[
             const SizedBox(height: 10),
             Text(e.fact, style: t.textTheme.bodyLarge),
           ],
-          if (card.where.isNotEmpty) ...[
+          if (card.where.isNotEmpty && card.where != e.fact) ...[
             const SizedBox(height: 18),
             Text(
               ru ? heading : 'Location',
@@ -586,7 +650,7 @@ class _SpecimenStory extends StatelessWidget {
                           'beverages',
                           'cocktails',
                         }.contains(item.slug)
-                        ? 'Состав и приготовление'
+                        ? 'О напитке и приготовлении'
                         : 'Подробнее')
                   : 'Details',
               style: t.textTheme.titleMedium?.copyWith(
