@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'place_article.dart';
@@ -211,6 +213,12 @@ class _GuidePanelState extends State<GuidePanel> {
                     semanticLabel: name(row),
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   )
+                : photo.length == 7
+                ? _GuidePhoto(
+                    key: ValueKey((photo[0], photo[5])),
+                    photo: photo,
+                    label: name(row),
+                  )
                 : Image.asset(
                     photo[0] as String,
                     semanticLabel: name(row),
@@ -286,4 +294,46 @@ class _GuidePanelState extends State<GuidePanel> {
       ],
     );
   }
+}
+
+/// Keep the Light update index small. Only load the selected photo's pack,
+/// then expose the original WebP bytes to the Flutter image decoder.
+class _GuidePhoto extends StatefulWidget {
+  const _GuidePhoto({super.key, required this.photo, required this.label});
+  final List photo;
+  final String label;
+  @override
+  State<_GuidePhoto> createState() => _GuidePhotoState();
+}
+
+class _GuidePhotoState extends State<_GuidePhoto> {
+  late final Future<Uint8List> bytes;
+
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.photo;
+    bytes = rootBundle
+        .load(p[0] as String)
+        .then(
+          (data) => Uint8List.sublistView(
+            data,
+            p[5] as int,
+            (p[5] as int) + (p[6] as int),
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List>(
+    future: bytes,
+    builder: (_, snap) => snap.hasData
+        ? Image.memory(
+            snap.requireData,
+            semanticLabel: widget.label,
+            fit: BoxFit.fitWidth,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          )
+        : const SizedBox.shrink(),
+  );
 }

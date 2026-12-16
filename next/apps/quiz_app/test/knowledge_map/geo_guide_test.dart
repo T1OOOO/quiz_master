@@ -37,12 +37,25 @@ void main() {
     for (final key in guide.regions.keys) {
       expect(all.contains(key), true, reason: key);
     }
+    final packs = <String, List<int>>{};
     for (final entry in [
       ...guide.waters.values,
       ...guide.regions.values.expand((r) => r as List),
     ]) {
       if (entry['photo'] case final List pic) {
         expect(File(pic[0]).existsSync(), true);
+        if ((pic[0] as String).endsWith('.bin')) {
+          final bytes = packs.putIfAbsent(
+            pic[0],
+            () => File(pic[0]).readAsBytesSync(),
+          );
+          final offset = pic[5] as int;
+          final length = pic[6] as int;
+          expect(offset + length, lessThanOrEqualTo(bytes.length));
+          expect(ascii.decode(bytes.sublist(offset + 8, offset + 12)), 'WEBP');
+          final h = bytes.sublist(offset + 4, offset + 8);
+          expect(h[0] + (h[1] << 8) + (h[2] << 16) + (h[3] << 24) + 8, length);
+        }
         expect(pic[1], isNotEmpty);
         expect(pic[2], isNotEmpty);
         expect(Uri.parse(pic[3]).host, 'commons.wikimedia.org');
