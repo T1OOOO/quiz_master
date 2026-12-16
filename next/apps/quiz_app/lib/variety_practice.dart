@@ -1,6 +1,12 @@
 part of 'main.dart';
 
 const _visualSets = <String, List<(String, String, String)>>{
+  'insects': _insectsCards,
+  'marine': _marineCards,
+  'freshwater': _freshwaterCards,
+  'conifers': _conifersCards,
+  'flowers': _flowersCards,
+
   "burgers": [
     (
       "Гамбургер",
@@ -1032,6 +1038,149 @@ const _visualSets = <String, List<(String, String, String)>>{
 };
 
 const _visualImages = <String, List<String>>{
+  "insects": [
+    "assets/quizipedia/media-animals-monarch_butterfly.jpg",
+    "assets/quizipedia/media-animals-blue_morpho.jpg",
+    "assets/quizipedia/media-animals-atlas_moth.jpg",
+    "assets/quizipedia/media-animals-deaths_head_hawkmoth.jpg",
+    "assets/quizipedia/media-animals-madagascar_sunset_moth.jpg",
+    "assets/quizipedia/media-animals-old_world_swallowtail.jpg",
+    "assets/quizipedia/media-animals-apollo_butterfly.jpg",
+    "assets/quizipedia/media-animals-hercules_beetle.jpg",
+    "assets/quizipedia/media-animals-goliath_beetle.jpg",
+    "assets/quizipedia/media-animals-stag_beetle.jpg",
+    "assets/quizipedia/media-animals-titan_beetle.jpg",
+    "assets/quizipedia/media-animals-sacred_scarab.jpg",
+    "assets/quizipedia/media-animals-bombardier_beetle.jpg",
+    "assets/quizipedia/media-animals-seven_spot_ladybird.jpg",
+    "assets/quizipedia/media-animals-common_glow_worm.jpg",
+    "assets/quizipedia/media-animals-western_honey_bee.jpg",
+    "assets/quizipedia/media-animals-buff_tailed_bumblebee.jpg",
+    "assets/quizipedia/media-animals-asian_giant_hornet.jpg",
+    "assets/quizipedia/media-animals-leafcutter_ant.jpg",
+    "assets/quizipedia/media-animals-honeypot_ant.jpg",
+    "assets/quizipedia/media-animals-bullet_ant.jpg",
+    "assets/quizipedia/media-animals-european_mantis.jpg",
+    "assets/quizipedia/media-animals-orchid_mantis.jpg",
+    "assets/quizipedia/media-animals-giant_stick_insect.jpg",
+    "assets/quizipedia/media-animals-emperor_dragonfly.jpg",
+    "assets/quizipedia/media-animals-desert_locust.jpg",
+    "assets/quizipedia/media-animals-periodical_cicada.jpg",
+    "assets/quizipedia/media-animals-giant_weta.jpg",
+  ],
+  "marine": [
+    "assets/quizipedia/media-animals-clownfish.jpg",
+    "assets/quizipedia/media-animals-great_white_shark.jpg",
+    "assets/quizipedia/media-animals-whale_shark.jpg",
+    "assets/quizipedia/media-animals-great_hammerhead.jpg",
+    "assets/quizipedia/media-animals-giant_oceanic_manta_ray.jpg",
+    "assets/quizipedia/media-animals-atlantic_bluefin_tuna.jpg",
+    "assets/quizipedia/media-animals-indo_pacific_sailfish.jpg",
+    "assets/quizipedia/media-animals-ocean_sunfish.jpg",
+    "assets/quizipedia/media-animals-west_indian_ocean_coelacanth.jpg",
+    "assets/quizipedia/media-animals-leafy_seadragon.jpg",
+    "assets/quizipedia/media-animals-lined_seahorse.jpg",
+    "assets/quizipedia/media-animals-red_lionfish.jpg",
+    "assets/quizipedia/media-animals-mandarin_dragonet.jpg",
+    "assets/quizipedia/media-animals-japanese_pufferfish.jpg",
+    "assets/quizipedia/media-animals-exocoetus_volitans.jpg",
+    "assets/quizipedia/media-animals-humpback_anglerfish.jpg",
+    "assets/quizipedia/rare-animal-red_handfish.webp",
+    "assets/quizipedia/rare-animal-goblin_shark.webp",
+    "assets/quizipedia/rare-animal-megamouth.webp",
+    "assets/quizipedia/rare-animal-zebra_shark.webp",
+    "assets/quizipedia/rare-animal-angelshark.webp",
+    "assets/quizipedia/rare-animal-greenland_shark.webp",
+    "assets/quizipedia/rare-animal-sandtiger_shark.webp",
+    "assets/quizipedia/rare-animal-reef_manta.webp",
+  ],
+  "freshwater": [
+    "assets/quizipedia/media-animals-goldfish.jpg",
+    "assets/quizipedia/media-animals-siamese_fighting_fish.jpg",
+    "assets/quizipedia/media-animals-koi_carp.jpg",
+    "assets/quizipedia/media-animals-telescope_goldfish.jpg",
+    "assets/quizipedia/media-animals-oranda_goldfish.jpg",
+    "assets/quizipedia/media-animals-flowerhorn_cichlid.jpg",
+    "assets/quizipedia/media-animals-guppy_fish.jpg",
+    "assets/quizipedia/media-animals-discus_fish.jpg",
+    "assets/quizipedia/media-animals-freshwater_angelfish.jpg",
+    "assets/quizipedia/media-animals-neon_tetra.jpg",
+    "assets/quizipedia/media-animals-zebrafish.jpg",
+    "assets/quizipedia/media-animals-green_swordtail.jpg",
+    "assets/quizipedia/media-animals-oscar_fish.jpg",
+    "assets/quizipedia/media-animals-asian_arowana.jpg",
+    "assets/quizipedia/media-animals-electric_eel.jpg",
+    "assets/quizipedia/media-animals-red_bellied_piranha.jpg",
+    "assets/quizipedia/media-animals-arapaima.jpg",
+    "assets/quizipedia/media-animals-baikal_oilfish.jpg",
+    "assets/quizipedia/rare-animal-devils_hole_pupfish.webp",
+    "assets/quizipedia/rare-animal-giant_freshwater_stingray.webp",
+    "assets/quizipedia/rare-animal-lake_sturgeon.webp",
+    "assets/quizipedia/rare-animal-american_paddlefish.webp",
+    "assets/quizipedia/rare-animal-mekong_giant_catfish.webp",
+    "assets/quizipedia/rare-animal-butterfly_splitfin.webp",
+    "assets/quizipedia/rare-animal-tequila_splitfin.webp",
+  ],
+  "conifers": [
+    "assets/quizipedia/rare-plant-wollemia.webp",
+    "assets/quizipedia/rare-plant-metasequoia.webp",
+    "assets/quizipedia/rare-plant-giant-sequoia.webp",
+    "assets/quizipedia/rare-plant-kauri.webp",
+    "assets/quizipedia/rare-plant-jail-island-pine.webp",
+    "assets/quizipedia/rare-plant-firs-of-sicily.webp",
+    "assets/quizipedia/rare-plant-abies-numidica.webp",
+    "assets/quizipedia/rare-plant-taiwania.webp",
+    "assets/quizipedia/rare-plant-aucuba.webp",
+    "assets/quizipedia/rare-plant-prumnopitys.webp",
+    "assets/quizipedia/rare-plant-glyptostrobus.webp",
+    "assets/quizipedia/rare-plant-austrocedrus.webp",
+    "assets/quizipedia/rare-plant-monkey-puzzle.webp",
+    "assets/quizipedia/rare-plant-cunninghamia-konishii.webp",
+    "assets/quizipedia/rare-plant-mexican-yellow-cypress.webp",
+    "assets/quizipedia/rare-plant-pinus-torreyana.webp",
+    "assets/quizipedia/rare-plant-pinus-maximartinezii.webp",
+    "assets/quizipedia/rare-plant-abies-fraseri.webp",
+    "assets/quizipedia/rare-plant-abies-guatemalensis.webp",
+    "assets/quizipedia/rare-plant-araucaria-bidwillii.webp",
+    "assets/quizipedia/rare-plant-araucaria-columnaris.webp",
+    "assets/quizipedia/rare-plant-picea-omorika.webp",
+    "assets/quizipedia/rare-plant-picea-breweriana.webp",
+    "assets/quizipedia/rare-plant-picea-morrisonicola.webp",
+    "assets/quizipedia/rare-plant-microbiota.webp",
+    "assets/quizipedia/rare-plant-fitzroya.webp",
+    "assets/quizipedia/rare-plant-tetraclinis.webp",
+    "assets/quizipedia/rare-plant-cupressus-dupreziana.webp",
+    "assets/quizipedia/rare-plant-sabina-cedrus.webp",
+  ],
+  "flowers": [
+    "assets/quizipedia/rare-plant-titan-arum.webp",
+    "assets/quizipedia/rare-plant-nepenthes-rajah.webp",
+    "assets/quizipedia/rare-plant-franklinia.webp",
+    "assets/quizipedia/rare-plant-amborella.webp",
+    "assets/quizipedia/rare-plant-jellyfish-tree.webp",
+    "assets/quizipedia/rare-plant-stenophylla.webp",
+    "assets/quizipedia/rare-plant-kokia.webp",
+    "assets/quizipedia/rare-plant-hibiscus-clayi.webp",
+    "assets/quizipedia/rare-plant-hibiscus-insularis.webp",
+    "assets/quizipedia/rare-plant-ghost-orchid.webp",
+    "assets/quizipedia/rare-plant-rothschild-slipper.webp",
+    "assets/quizipedia/rare-plant-dracula-simia.webp",
+    "assets/quizipedia/rare-plant-blue-vanda.webp",
+    "assets/quizipedia/rare-plant-lady-slipper-kentucky.webp",
+    "assets/quizipedia/rare-plant-st-helena-redwood.webp",
+    "assets/quizipedia/rare-plant-magnolia-zenii.webp",
+    "assets/quizipedia/rare-plant-magnolia-wilsonii.webp",
+    "assets/quizipedia/rare-plant-saraca-asoca.webp",
+    "assets/quizipedia/rare-plant-lotus-berthelotii.webp",
+    "assets/quizipedia/rare-plant-isoplexis.webp",
+    "assets/quizipedia/rare-plant-cypripedium-calceolus.webp",
+    "assets/quizipedia/rare-plant-cypripedium-macranthos.webp",
+    "assets/quizipedia/rare-plant-cattleya-trianae.webp",
+    "assets/quizipedia/rare-plant-eucalyptus-morrisbyi.webp",
+    "assets/quizipedia/rare-plant-eucalyptus-caesia.webp",
+    "assets/quizipedia/rare-plant-banksia-brownii.webp",
+  ],
+
   "branding": [
     "assets/quizipedia/media-brands-apple.png",
     "assets/quizipedia/media-brands-audi.png",
@@ -1189,22 +1338,26 @@ const _visualImages = <String, List<String>>{
 };
 
 class VarietyPractice extends ConsumerStatefulWidget {
-  const VarietyPractice({super.key, required this.kind, required this.play});
-  final String kind;
+  const VarietyPractice({
+    super.key,
+    required this.kind,
+    required this.play,
+    this.initialQuery = '',
+  });
+  final String kind, initialQuery;
   final bool play;
   @override
   ConsumerState<VarietyPractice> createState() => _VarietyPracticeState();
 }
 
 class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
-  late bool play = widget.play;
   late final items = _visualSets[widget.kind]!;
   late final order = List.generate(items.length, (i) => i)..shuffle();
   final scroll = ScrollController();
   int step = 0, score = 0;
   int? answer;
   late List<int> choices;
-  int get limit => play ? min(20, items.length) : items.length;
+  int get limit => min(20, items.length);
   String get keyPath => '/varieties/${widget.kind}';
   void prepare() {
     final other = List.generate(
@@ -1235,20 +1388,24 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
       order.shuffle();
       step = score = 0;
       answer = null;
-      play = true;
+
       prepare();
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final item = _varietyItems.firstWhere((i) => i.slug == widget.kind);
+    if (!widget.play) {
+      return _VarietyReader(item: item, initialQuery: widget.initialQuery);
+    }
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     String label(int i) => ru ? items[i].$1 : items[i].$2;
     Widget picture(int i, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: ColoredBox(
         color: widget.kind == "branding" ? Colors.white : Colors.transparent,
-        child: widget.kind == 'branding' && play && answer == null
+        child: widget.kind == 'branding' && answer == null
             ? SizedBox.square(
                 dimension: size,
                 child: QuizEmblem(_visualImages[widget.kind]![i]),
@@ -1264,11 +1421,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
       ),
     );
     final done = step == limit;
-    final current = done
-        ? 0
-        : play
-        ? order[step]
-        : step;
+    final current = done ? 0 : order[step];
     final clue =
         ru &&
         const {
@@ -1278,29 +1431,13 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'drinks',
           'branding',
         }.contains(widget.kind);
-    final images = play && (widget.kind == 'branding' || (!clue && step.isOdd));
+    final images = (widget.kind == 'branding' || (!clue && step.isOdd));
 
     final t = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(switch (widget.kind) {
-          "burgers" => ru ? "Бургеры" : "Burgers",
-          "sandwiches" => ru ? "Бутерброды" : "Sandwiches",
-          "drinks" => ru ? "Алкогольные напитки" : "Alcoholic drinks",
-          "weather" => ru ? "Погода" : "Weather",
-          "fruit" => ru ? "Фрукты" : "Fruits",
-          "apples" => ru ? "Сорта яблок" : "Apple varieties",
-          "branding" => ru ? "Бренды" : "Brands",
-          "mixes" => ru ? "Коктейли по составу" : "Cocktail ingredients",
-          "beverages" => ru ? "Напитки мира" : "World drinks",
-          'hair' => ru ? 'Причёски' : 'Hairstyles',
-          'cakes' => ru ? 'Торты' : 'Cakes',
-          _ => ru ? 'Пирожные' : 'Pastries',
-        }),
-        actions: [
-          if (!play)
-            TextButton(onPressed: reset, child: Text(ru ? 'Играть' : 'Play')),
-        ],
+        title: Text(item.label(ru)),
+        actions: const [_VarietyFeedback()],
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -1333,7 +1470,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                   Text('${step + 1} / $limit', textAlign: TextAlign.center),
                   if (!wide && !images) photo,
                   const SizedBox(height: 8),
-                  if (play) ...[
+                  ...[
                     Text(
                       clue
                           ? items[current].$3
@@ -1396,10 +1533,11 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                                               );
                                             }
                                           });
-                                      if (step == limit - 1)
+                                      if (step == limit - 1) {
                                         ref.read(_quizVisits.notifier).open({
                                           keyPath,
                                         }, result: '$score/$limit');
+                                      }
                                     },
                               child: images
                                   ? picture(choice, 156)
@@ -1412,37 +1550,24 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                           ),
                       ],
                     ),
-                  ] else
-                    Text(label(current), style: t.textTheme.headlineSmall),
-                  if (!play || answer != null) ...[
+                  ],
+                  if (answer != null) ...[
                     const SizedBox(height: 12),
-                    if (play)
-                      Text(
-                        (answer == current
-                                ? (ru ? 'Верно! ' : 'Correct! ')
-                                : (ru ? 'Ответ: ' : 'Answer: ')) +
-                            label(current),
-                        style: t.textTheme.titleMedium,
-                      ),
-                    if (ru && (!play || !clue))
+                    Text(
+                      (answer == current
+                              ? (ru ? 'Верно! ' : 'Correct! ')
+                              : (ru ? 'Ответ: ' : 'Answer: ')) +
+                          label(current),
+                      style: t.textTheme.titleMedium,
+                    ),
+                    if (ru && !clue)
                       Text(items[current].$3, style: t.textTheme.bodyLarge),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        if (!play)
-                          IconButton(
-                            onPressed: step == 0
-                                ? null
-                                : () => setState(() => step--),
-                            icon: const Icon(Icons.arrow_back),
-                          ),
                         Expanded(
                           child: FilledButton(
                             onPressed: () {
-                              if (step == limit - 1 && !play) {
-                                reset();
-                                return;
-                              }
                               scroll.jumpTo(0);
                               setState(() {
                                 step++;
@@ -1452,9 +1577,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                             },
                             child: Text(
                               step == limit - 1
-                                  ? (play
-                                        ? (ru ? 'Итог' : 'Results')
-                                        : (ru ? 'Начать квиз' : 'Play'))
+                                  ? (ru ? 'Итог' : 'Results')
                                   : (ru ? 'Дальше' : 'Next'),
                             ),
                           ),

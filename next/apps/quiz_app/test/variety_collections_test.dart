@@ -61,7 +61,7 @@ void main() {
       expect(find.text('Fact 1'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Start practice'));
+      await tester.tap(find.byType(FilledButton).first);
       await tester.pumpAndSettle();
       expect(find.text('1 / 4'), findsOneWidget);
       expect(find.byType(OutlinedButton), findsNWidgets(4));

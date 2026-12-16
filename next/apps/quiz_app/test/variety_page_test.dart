@@ -1,4 +1,6 @@
 import 'package:quiz_app/quiz_emblem.dart';
+import 'package:quiz_app/picture_quiz.dart';
+import 'package:flutter/services.dart';
 
 import 'dart:io';
 import 'dart:convert';
@@ -10,7 +12,138 @@ import 'package:quiz_app/main.dart';
 import 'package:quiz_app/element_stories.dart';
 import 'package:quiz_app/heavy_stories.dart';
 
+class _DirectoryAssets extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(File(key).readAsBytesSync());
+}
+
 void main() {
+  test('Feedback identifies a collection without sending the search or card number', () {
+    expect(
+      feedbackRoute(Uri.parse('/varieties/apples/card/2?q=private')),
+      '/varieties/apples',
+    );
+    expect(feedbackRoute(Uri.parse('/varieties/unknown')), '/');
+  });
+  testWidgets('Search by a card in the picture catalogue', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('varieties-search')),
+      'Фарфалле',
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('variety-pasta-read')), findsOneWidget);
+    expect(find.byKey(const Key('variety-dumplings-read')), findsNothing);
+    expect(find.byIcon(Icons.support_agent), findsOneWidget);
+  });
+
+  test(
+    'Every linked picture collection has readable cards and local media',
+    () async {
+      final bundle = _DirectoryAssets();
+
+      for (final id in [
+        'pasta',
+        'dumplings',
+        'bread',
+        'salads',
+        'worldDishes',
+        'cocktails',
+        'cats',
+        'dogs',
+        'birds',
+        'animals',
+        'rareAnimals',
+        'plants',
+        'rarePlants',
+        'cars',
+        'landmarks',
+        'flags',
+      ]) {
+        final rows = await PictureQuizPage.collectionEntries(bundle, id, true);
+        final cards = rows.where((e) => e.parentKey == null).toList();
+        expect(cards, isNotEmpty, reason: id);
+        expect(
+          cards.map((e) => e.name).toSet(),
+          hasLength(cards.length),
+          reason: id,
+        );
+        for (final entry in cards) {
+          expect(entry.name.trim(), isNotEmpty);
+          expect(
+            entry.flag != null ||
+                entry.imageUrl != null ||
+                File(entry.illustration ?? entry.asset ?? '').existsSync(),
+            isTrue,
+            reason: '$id: ${entry.name} ${entry.asset}',
+          );
+        }
+      }
+    },
+  );
+
+  for (final size in [const Size(360, 780), const Size(1280, 800)]) {
+    testWidgets('Browse, filter by use and return to the grid $size', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties/apples'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Гренни Смит'), findsOneWidget);
+      await tester.tap(find.text('Гала'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('4 / 16'), findsOneWidget);
+      expect(find.text('Где используют'), findsOneWidget);
+      await tester.tap(find.byTooltip('Следующая карточка'));
+      await tester.pumpAndSettle();
+      expect(find.text('Фуджи'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'ШАРЛОТК');
+      await tester.pumpAndSettle();
+      expect(find.text('Антоновка'), findsOneWidget);
+      expect(find.text('Гала'), findsNothing);
+      await tester.tap(find.byKey(const Key('variety-layout')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('В шарлотке'), findsOneWidget);
+      await tester.tap(find.byTooltip('Очистить'));
+      await tester.pumpAndSettle();
+      expect(find.text('Гренни Смит'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  for (final item in [
+    ('insects', 28),
+    ('marine', 24),
+    ('freshwater', 25),
+    ('flowers', 26),
+    ('conifers', 29),
+  ]) {
+    testWidgets('Nature gallery ${item.$1}', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(child: QuizApp(initialLocation: '/varieties/${item.$1}')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(item.$2.toString()), findsOneWidget);
+      await tester.tap(find.byKey(const Key('specimen-0')));
+      await tester.pumpAndSettle();
+      expect(find.text('Где встречается'), findsOneWidget);
+      expect(find.text('Подробнее'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('Only unlabelled marks before choosing a brand', (tester) async {
     await tester.pumpWidget(
       const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
@@ -66,7 +199,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       final open = find.byKey(const Key('variety-burgers-read'));
-      await tester.ensureVisible(open);
+      if (size.height < 450) {
+        await tester.dragFrom(const Offset(200, 270), const Offset(0, -275));
+        await tester.pumpAndSettle();
+      } else {
+        await tester.ensureVisible(open);
+      }
       await tester.tap(open);
       await tester.pumpAndSettle();
       expect(find.byType(VarietyPractice), findsOneWidget);

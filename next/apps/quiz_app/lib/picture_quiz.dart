@@ -843,6 +843,22 @@ Future<List<PictureEntry>> _originalEntries(
 class PictureQuizPage extends StatelessWidget {
   const PictureQuizPage({super.key, this.textTests = false});
 
+  static Future<List<PictureEntry>> collectionEntries(
+    AssetBundle bundle,
+    String kind,
+    bool ru,
+  ) async {
+    final rows = await _entries(bundle, _PictureTopic.values.byName(kind), ru);
+    // A second quiz prompt about the same photo is not a second specimen.
+    final seen = <(String, String?)>{};
+    return [
+      for (final row in rows)
+        if (row.parentKey != null || seen.add((row.name, row.asset))) row,
+    ];
+  }
+
+  static Widget? collectionImage(PictureEntry entry, bool ru) =>
+      _entryVisual(entry, ru);
   final bool textTests;
 
   static Iterable<({String id, String title, String topic})> games(

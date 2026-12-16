@@ -1,123 +1,246 @@
 part of 'main.dart';
 
-/// A visual directory of collections with a direct reading and practice path.
-class VarietyPage extends StatelessWidget {
+String _fold(String value) => value.toLowerCase().replaceAll('ё', 'е').trim();
+
+class _VarietyFeedback extends StatelessWidget {
+  const _VarietyFeedback();
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: AppLocalizations.of(context)!.feedbackSendFeedback,
+    onPressed: () =>
+        context.findAncestorStateOfType<_FeedbackOverlayState>()?._open(),
+    icon: const Icon(Icons.support_agent),
+  );
+}
+
+class VarietyPage extends StatefulWidget {
   const VarietyPage({super.key});
+  @override
+  State<VarietyPage> createState() => _VarietyPageState();
+}
+
+class _VarietyPageState extends State<VarietyPage> {
+  final query = TextEditingController();
+  String? section;
+  final scroll = ScrollController();
+  @override
+  void dispose() {
+    query.dispose();
+    scroll.dispose();
+    super.dispose();
+  }
+
+  void change(String? value) {
+    setState(() => section = value);
+    if (scroll.hasClients) scroll.jumpTo(0);
+  }
 
   @override
   Widget build(BuildContext context) {
-    var query = '';
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final sections = <String?>[
+      null,
+      ..._varietyItems.map((i) => i.section).toSet(),
+    ];
+    final visible = _varietyItems
+        .where(
+          (i) =>
+              (section == null || section == i.section) &&
+              i.matches(query.text),
+        )
+        .toList();
+    final wide = MediaQuery.sizeOf(context).width >= 970;
     final theme = Theme.of(context);
+    Widget filters() => Wrap(
+      direction: wide ? Axis.vertical : Axis.horizontal,
+      spacing: wide ? 5 : 8,
+      children: [
+        for (final s in sections)
+          ChoiceChip(
+            showCheckmark: false,
+            selected: section == s,
+            onSelected: (_) => change(s),
+            label: Text(
+              '${_sectionLabel(s, ru)}  ${_varietyItems.where((v) => (s == null || s == v.section) && v.matches(query.text)).length}',
+            ),
+          ),
+      ],
+    );
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'На главную',
+          tooltip: ru ? 'На главную' : 'Home',
           icon: const Icon(Icons.home_outlined),
           onPressed: () => context.go('/quizipedia'),
         ),
-        title: const Text('Виды'),
+        title: Text(ru ? 'Виды и подборки' : 'Collections'),
+        actions: const [_VarietyFeedback()],
       ),
       body: SafeArea(
-        child: StatefulBuilder(
-          builder: (context, setState) {
-            final visible = _varietyItems
-                .where((item) => item.matches(query))
-                .toList(growable: false);
-            return LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  12,
-                  16,
-                  constraints.maxWidth >= 720 ? 32 : 20,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1240),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Виды и подборки',
-                          style: theme.textTheme.headlineSmall,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Смотрите карточки или сразу начинайте тренировку.',
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        TextFormField(
-                          key: const Key('varieties-search'),
-                          initialValue: query,
-                          onChanged: (value) => setState(() => query = value),
-                          textInputAction: TextInputAction.search,
-                          decoration: InputDecoration(
-                            prefixIcon: const Icon(Icons.search),
-                            hintText: 'Поиск по подборкам',
-                            border: const OutlineInputBorder(),
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        if (visible.isEmpty)
-                          _VarietyEmptyState(query: query)
-                        else
-                          GridView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: visible.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount:
-                                      (min(1240.0, constraints.maxWidth - 36) /
-                                              302)
-                                          .floor()
-                                          .clamp(1, 4),
-                                  mainAxisSpacing: 16,
-                                  crossAxisSpacing: 16,
-                                  mainAxisExtent:
-                                      170 +
-                                      MediaQuery.textScalerOf(context)
-                                          .scale(194),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1530),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) => CustomScrollView(
+                      controller: scroll,
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextField(
+                                  key: const Key('varieties-search'),
+                                  controller: query,
+                                  onChanged: (_) => change(section),
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    prefixIcon: const Icon(Icons.search),
+                                    hintText: ru
+                                        ? 'Подборка или название карточки'
+                                        : 'Find collections or cards',
+                                    suffixIcon: query.text.isEmpty
+                                        ? null
+                                        : IconButton(
+                                            tooltip: ru ? 'Очистить' : 'Clear',
+                                            icon: const Icon(Icons.close),
+                                            onPressed: () {
+                                              query.clear();
+                                              change(section);
+                                            },
+                                          ),
+                                  ),
                                 ),
-                            itemBuilder: (context, index) =>
-                                _VarietyCard(item: visible[index]),
+                                if (!wide) ...[
+                                  const SizedBox(height: 8),
+                                  SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: filters(),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (visible.isEmpty)
+                          SliverToBoxAdapter(
+                            child: Center(
+                              child: TextButton(
+                                onPressed: () {
+                                  query.clear();
+                                  change(null);
+                                },
+                                child: Text(
+                                  ru
+                                      ? 'Ничего не найдено · Сбросить фильтры'
+                                      : 'No results · Reset filters',
+                                ),
+                              ),
+                            ),
+                          )
+                        else
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
+                            sliver: SliverGrid.builder(
+                              itemCount: visible.length,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ((box.maxWidth - 16) / 293)
+                                        .floor()
+                                        .clamp(1, 4),
+                                    mainAxisSpacing: 14,
+                                    crossAxisSpacing: 14,
+                                    mainAxisExtent:
+                                        155 +
+                                        MediaQuery.textScalerOf(context)
+                                            .scale(210),
+                                  ),
+                              itemBuilder: (_, i) => _VarietyCard(
+                                item: visible[i],
+                                query: query.text,
+                              ),
+                            ),
                           ),
                       ],
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+                if (wide) ...[
+                  const VerticalDivider(),
+                  SizedBox(
+                    width: 220,
+                    child: ListView(
+                      padding: const EdgeInsets.all(12),
+                      children: [
+                        Text(
+                          ru ? 'Разделы' : 'Sections',
+                          style: theme.textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 16),
+                        filters(),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
+String _sectionLabel(String? s, bool ru) => ru
+    ? s ?? 'Все'
+    : const {
+            'Еда и напитки': 'Food and drink',
+            'Животные': 'Animals',
+            'Растения': 'Plants',
+            'Путешествия': 'Travel',
+            'Техника': 'Technology',
+            'Стиль': 'Style',
+            'Природа': 'Nature',
+          }[s] ??
+          'All';
+
 class _VarietyCard extends StatelessWidget {
-  const _VarietyCard({required this.item});
+  const _VarietyCard({required this.item, required this.query});
+  final String query;
 
   final _VarietyItem item;
 
   void _open(BuildContext context, {required bool play}) {
-    if (item.kind case final kind?) {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => VarietyPractice(kind: kind, play: play),
-        ),
-      );
-      return;
-    }
-    context.push('/play/${item.id}${play ? '' : '?read=1'}');
+    final q = _fold(query);
+    final names =
+        _pictureNames[item.id] ?? _visualSets[item.slug]!.map((row) => row.$1);
+    final filtered =
+        q.isNotEmpty &&
+        !_fold(item.title).contains(q) &&
+        names.any((name) => _fold(name).contains(q));
+    context.push(
+      play
+          ? item.game
+          : Uri(
+              path: '/varieties/${item.slug}',
+              queryParameters: filtered ? {'find': q} : null,
+            ).toString(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Card(
       key: Key('variety-${item.slug}'),
       margin: EdgeInsets.zero,
@@ -149,7 +272,12 @@ class _VarietyCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.section,
+                    [
+                      _sectionLabel(item.section, ru),
+                      (_visualSets[item.kind]?.length ??
+                              _pictureNames[item.id]!.length)
+                          .toString(),
+                    ].join('  ·  '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelMedium?.copyWith(
@@ -159,14 +287,16 @@ class _VarietyCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    item.title,
-                    maxLines: 1,
+                    item.label(ru),
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    item.description,
+                    ru
+                        ? item.description
+                        : 'Browse the gallery or start a quiz',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -186,7 +316,9 @@ class _VarietyCard extends StatelessWidget {
                           key: Key('variety-${item.slug}-read'),
                           onPressed: () => _open(context, play: false),
                           icon: const Icon(Icons.menu_book_outlined, size: 18),
-                          label: const FittedBox(child: Text('Смотреть')),
+                          label: FittedBox(
+                            child: Text(ru ? 'Смотреть' : 'Browse'),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -195,7 +327,7 @@ class _VarietyCard extends StatelessWidget {
                           key: Key('variety-${item.slug}-train'),
                           onPressed: () => _open(context, play: true),
                           icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                          label: const Text('Играть'),
+                          label: FittedBox(child: Text(ru ? 'Играть' : 'Play')),
                         ),
                       ),
                     ],
@@ -208,26 +340,6 @@ class _VarietyCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _VarietyEmptyState extends StatelessWidget {
-  const _VarietyEmptyState({required this.query});
-
-  final String query;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 64),
-      child: Column(
-        children: [
-          const Icon(Icons.search_off_outlined, size: 44),
-          const SizedBox(height: 12),
-          Text('По запросу «$query» ничего не найдено.'),
-        ],
-      ),
-    ),
-  );
 }
 
 class _VarietyItem {
@@ -258,6 +370,8 @@ class _VarietyItem {
   final IconData icon;
   final String? asset;
 
+  String get game => kind == null ? '/play/$id' : '/varieties/$kind?play=1';
+  String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
   String get cover =>
@@ -266,7 +380,7 @@ class _VarietyItem {
   bool matches(String value) {
     final query = value.trim().toLowerCase().replaceAll('ё', 'е');
     if (query.isEmpty) return true;
-    return '$title $description $section ${_visualSets[kind]?.map((x) => x.$1).join(' ') ?? ''}'
+    return '$title ${label(false)} $description $section ${_pictureNames[id]?.join(' ') ?? ''} ${_visualSets[kind]?.map((x) => '${x.$1} ${x.$2}').join(' ') ?? ''}'
         .toLowerCase()
         .replaceAll('ё', 'е')
         .contains(query);
@@ -275,11 +389,57 @@ class _VarietyItem {
 
 const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
+    id: 'insects',
+    kind: 'insects',
+    title: "Насекомые",
+    description: "От крыльев махаона до надкрылий жука-оленя",
+    section: 'Животные',
+    icon: Icons.eco_outlined,
+    asset: "assets/quizipedia/media-animals-monarch_butterfly.jpg",
+  ),
+  _VarietyItem.practice(
+    id: 'marine',
+    kind: 'marine',
+    title: "Морские рыбы",
+    description: "Акулы, скаты и обитатели коралловых рифов",
+    section: 'Животные',
+    icon: Icons.eco_outlined,
+    asset: "assets/quizipedia/media-animals-clownfish.jpg",
+  ),
+  _VarietyItem.practice(
+    id: 'freshwater',
+    kind: 'freshwater',
+    title: "Пресноводные рыбы",
+    description: "От аквариумных рыб до обитателей Амазонки и Байкала",
+    section: 'Животные',
+    icon: Icons.eco_outlined,
+    asset: "assets/quizipedia/media-animals-goldfish.jpg",
+  ),
+  _VarietyItem.practice(
+    id: 'conifers',
+    kind: 'conifers',
+    title: "Хвойные растения",
+    description: "Сравните хвою, шишки и форму кроны",
+    section: 'Растения',
+    icon: Icons.eco_outlined,
+    asset: "assets/quizipedia/rare-plant-wollemia.webp",
+  ),
+  _VarietyItem.practice(
+    id: 'flowers',
+    kind: 'flowers',
+    title: "Редкие цветковые растения",
+    description: "Орхидеи, магнолии и тропические кустарники",
+    section: 'Растения',
+    icon: Icons.eco_outlined,
+    asset: "assets/quizipedia/rare-plant-titan-arum.webp",
+  ),
+
+  _VarietyItem.practice(
     id: 'cakes',
     kind: 'cakes',
     title: 'Торты',
     description: 'Классика, слои и узнаваемые десерты.',
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.cake_outlined,
     asset: 'assets/quizipedia/variety-cakes-02.webp',
   ),
@@ -288,7 +448,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'pastries',
     title: 'Пирожные',
     description: 'Небольшие десерты со всего мира.',
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.bakery_dining_outlined,
     asset: 'assets/quizipedia/variety-pastries-02.webp',
   ),
@@ -297,7 +457,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'hair',
     title: 'Причёски',
     description: 'Стили, силуэты и известные укладки.',
-    section: 'Новое',
+    section: 'Стиль',
     icon: Icons.content_cut_outlined,
     asset: 'assets/quizipedia/variety-hair-03.webp',
   ),
@@ -306,7 +466,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "burgers",
     title: "Бургеры",
     description: "От классики до рисовых булочек",
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-burgers-02.webp",
   ),
@@ -315,7 +475,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "sandwiches",
     title: "Бутерброды",
     description: "Открытые и закрытые сэндвичи мира",
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-sandwiches-02.webp",
   ),
@@ -324,7 +484,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "drinks",
     title: "Алкогольные напитки",
     description: "Узнайте напиток по сырью и подаче",
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-drinks-02.webp",
   ),
@@ -333,7 +493,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "weather",
     title: "Погода",
     description: "Облака и явления в атмосфере",
-    section: 'Новое',
+    section: 'Природа',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-weather-02.webp",
   ),
@@ -342,7 +502,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "fruit",
     title: "Фрукты",
     description: "Сравните кожуру и мякоть плодов",
-    section: 'Новое',
+    section: 'Растения',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-fruit-02.webp",
   ),
@@ -351,7 +511,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "apples",
     title: "Сорта яблок",
     description: "Подсказки о вкусе и происхождении",
-    section: 'Новое',
+    section: 'Растения',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/variety-apples-02.webp",
   ),
@@ -360,7 +520,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "branding",
     title: "Бренды",
     description: "Выберите логотип по описанию",
-    section: 'Новое',
+    section: 'Техника',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/media-brands-apple.png",
   ),
@@ -369,7 +529,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "mixes",
     title: "Коктейли по составу",
     description: "61 классический и современный микс",
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/drink-mojito.webp",
   ),
@@ -378,7 +538,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "beverages",
     title: "Напитки мира",
     description: "69 напитков из разных стран",
-    section: 'Новое',
+    section: 'Еда и напитки',
     icon: Icons.collections_outlined,
     asset: "assets/quizipedia/art-drink-lemonade.webp",
   ),

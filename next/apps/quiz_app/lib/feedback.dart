@@ -4,6 +4,13 @@ String feedbackRoute(Uri uri) {
   if (uri.path.startsWith('/join/')) return '/join/[invite]';
   // Send only known public routes; arbitrary paths may contain credentials.
   final path = uri.path;
+  if (path == '/varieties') return path;
+  final parts = uri.pathSegments;
+  if (parts.length >= 2 &&
+      parts.first == 'varieties' &&
+      _varietyItems.any((i) => i.slug == parts[1])) {
+    return '/varieties/${parts[1]}';
+  }
   if (path.startsWith('/play/') && _validGameId(path.substring(6))) return path;
   if (RegExp(
         r'^/(library|gallery|history|quizipedia|study|atlas/map-preview|atlas/history-map)?$',
@@ -183,6 +190,8 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         final route = widget.router.routeInformationProvider.value.uri.path;
         final show =
             route != '/feedback' &&
+            route != '/varieties' &&
+            !route.startsWith('/varieties/') &&
             !(finished &&
                 (route == '/session' ||
                     (route.startsWith('/quiz/') &&

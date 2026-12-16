@@ -71,6 +71,10 @@ part 'discovery.dart';
 part 'play_home.dart';
 part 'home_index.dart';
 part 'variety_page.dart';
+part 'variety_index.dart';
+part 'variety_nature.dart';
+part 'variety_reader.dart';
+part 'variety_notes.dart';
 part 'variety_practice.dart';
 part 'home_cards.g.dart';
 part 'quiz_visits.dart';
@@ -331,6 +335,44 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 _AtlasEssayPage(id: state.pathParameters['id']!),
           ),
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
+          GoRoute(
+            path: '/varieties/:kind/card/:number',
+            redirect: (_, s) =>
+                _varietyItems.any((i) => i.slug == s.pathParameters['kind'])
+                ? null
+                : '/varieties',
+            builder: (_, s) => _VarietyReader(
+              item: _varietyItems.firstWhere(
+                (i) => i.slug == s.pathParameters['kind'],
+              ),
+              start: int.tryParse(s.pathParameters['number']!) ?? 0,
+              initialQuery: s.uri.queryParameters['q'] ?? '',
+            ),
+          ),
+          GoRoute(
+            path: '/varieties/:kind',
+            redirect: (_, s) =>
+                _varietyItems.any((i) => i.slug == s.pathParameters['kind'])
+                ? null
+                : '/varieties',
+            builder: (_, s) {
+              final item = _varietyItems.firstWhere(
+                (i) => i.slug == s.pathParameters['kind'],
+              );
+              return KeyedSubtree(
+                key: ValueKey(s.uri),
+                child: item.kind == null
+                    ? _VarietyReader(
+                        item: item,
+                        initialQuery: s.uri.queryParameters['find'] ?? '',
+                      )
+                    : VarietyPractice(
+                        kind: item.slug,
+                        play: s.uri.queryParameters['play'] == '1',
+                      ),
+              );
+            },
+          ),
           GoRoute(
             path: '/atlases/anatomy',
             builder: (_, _) => const HumanAtlasPage(),
