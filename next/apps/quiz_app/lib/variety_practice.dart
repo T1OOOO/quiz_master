@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-const _visualSets = <String, List<(String, String, String)>>{
+const _originalSets = <String, List<(String, String, String)>>{
   'insects': _insectsCards,
   'marine': _marineCards,
   'freshwater': _freshwaterCards,
@@ -24,13 +24,13 @@ const _visualSets = <String, List<(String, String, String)>>{
       "Два этажа из котлет и расплавленного сыра.",
     ),
     (
-      "Бургер с беконом",
-      "Bacon burger",
+      "Бургер «Дымный бекон»",
+      "“Smoky Bacon” burger",
       "Над котлетой лежат хрустящие полоски бекона.",
     ),
     (
-      "Бургер с яйцом",
-      "Egg burger",
+      "Бургер «Солнечное утро»",
+      "“Sunny Side” burger",
       "На котлету кладут глазунью. Жидкий желток дополняет соус.",
     ),
     (
@@ -39,13 +39,13 @@ const _visualSets = <String, List<(String, String, String)>>{
       "Сладкую ноту даёт кольцо ананаса со следами гриля.",
     ),
     (
-      "Бургер с грибами",
-      "Mushroom burger",
+      "Бургер «Грибная поляна»",
+      "“Mushroom Meadow” burger",
       "Над светлым расплавленным сыром лежит горка обжаренных шампиньонов.",
     ),
     (
-      "Бургер с халапеньо",
-      "Jalapeño burger",
+      "Бургер «Огонь Мексики»",
+      "“Jalapeño Heat” burger",
       "Острые кольца перца лежат на слое гуакамоле из авокадо.",
     ),
     (
@@ -54,18 +54,18 @@ const _visualSets = <String, List<(String, String, String)>>{
       "Под рельефной хрустящей панировкой прячется куриное филе.",
     ),
     (
-      "Бургер с рваной свининой",
-      "Pulled pork burger",
+      "Бургер «Дымок и хруст»",
+      "“Smoke and Crunch” burger",
       "Мясо разделено на волокна. В этой версии сверху лежит капустный салат.",
     ),
     (
-      "Бургер с лососем",
-      "Salmon burger",
+      "Бургер «Северный берег»",
+      "“Northern Shore” burger",
       "Розовое филе с заметными слоями сочетают со светлым соусом и зеленью.",
     ),
     (
-      "Бургер с креветками",
-      "Shrimp burger",
+      "Бургер «Креветочная бухта»",
+      "“Shrimp Bay” burger",
       "Вместо привычной котлеты здесь несколько целых обжаренных ракообразных.",
     ),
     (
@@ -74,8 +74,8 @@ const _visualSets = <String, List<(String, String, String)>>{
       "У овощной котлеты яркая бордовая мякоть.",
     ),
     (
-      "Бургер с фалафелем",
-      "Falafel burger",
+      "Бургер «Нутовый квартал»",
+      "“Falafel Quarter” burger",
       "В булочку уложены шарики из измельчённых бобовых с зеленью.",
     ),
     (
@@ -84,8 +84,8 @@ const _visualSets = <String, List<(String, String, String)>>{
       "Вместо булочки начинку удерживают два плотных диска из риса.",
     ),
     (
-      "Бургер в листьях салата",
-      "Lettuce wrap",
+      "Бургер «Зелёный свёрток»",
+      "“Green Wrap” burger",
       "Котлета завёрнута в зелёные листья. Хлеба в этом варианте нет.",
     ),
   ],
@@ -161,7 +161,7 @@ const _visualSets = <String, List<(String, String, String)>>{
       "На срезе японского сэндвича видна толстая отбивная в панировке. Корки мягкого хлеба часто срезают.",
     ),
     (
-      "Сэндвич с арахисовой пастой и джемом",
+      "Пи-би-энд-джей (PB&J)",
       "PB and J",
       "В сокращении PB&J зашифрованы арахисовая паста и фруктовое желе.",
     ),
@@ -1037,7 +1037,7 @@ const _visualSets = <String, List<(String, String, String)>>{
   ],
 };
 
-const _visualImages = <String, List<String>>{
+const _originalImages = <String, List<String>>{
   "insects": [
     "assets/quizipedia/media-animals-monarch_butterfly.jpg",
     "assets/quizipedia/media-animals-blue_morpho.jpg",
@@ -1364,7 +1364,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
       items.length,
       (i) => i,
     ).where((v) => v != order[step]).toList()..shuffle();
-    choices = [order[step], ...other.take(3)]..shuffle();
+    choices = [order[step], ...other.take(5)]..shuffle();
   }
 
   @override
@@ -1405,17 +1405,22 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
       borderRadius: BorderRadius.circular(20),
       child: ColoredBox(
         color: widget.kind == "branding" ? Colors.white : Colors.transparent,
-        child: widget.kind == 'branding' && answer == null
+        child: widget.kind == 'branding'
             ? SizedBox.square(
                 dimension: size,
                 child: QuizEmblem(_visualImages[widget.kind]![i]),
+              )
+            : (_visualImages[widget.kind]?[i].contains('.bin#') ?? false)
+            ? SizedBox.square(
+                dimension: size,
+                child: _PackedPhoto(_visualImages[widget.kind]![i]),
               )
             : Image.asset(
                 _visualImages[widget.kind]?[i] ??
                     'assets/quizipedia/variety-${widget.kind}-${(i + 1).toString().padLeft(2, '0')}.webp',
                 width: size,
                 height: size,
-                fit: widget.kind == "branding" ? BoxFit.contain : BoxFit.cover,
+                fit: BoxFit.contain,
                 excludeFromSemantics: true,
               ),
       ),
@@ -1429,9 +1434,13 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'mixes',
           'beverages',
           'drinks',
+          'spirits',
           'branding',
         }.contains(widget.kind);
-    final images = (widget.kind == 'branding' || (!clue && step.isOdd));
+    final images =
+        (widget.kind == 'branding' ||
+        (widget.kind == 'spirits' && !ru) ||
+        (!clue && step.isOdd));
 
     final t = Theme.of(context);
     return Scaffold(

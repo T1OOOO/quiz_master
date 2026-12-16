@@ -63,8 +63,8 @@ void main() {
     expect(find.byKey(const Key('study-next-article')), findsOneWidget);
     expect(find.text('Отдельный вопрос 0?'), findsNothing);
     expect(find.byKey(const Key('study-answer-guide')), findsNothing);
-    await tester.ensureVisible(find.byKey(const Key('study-topic-practice')));
-    await tester.tap(find.byKey(const Key('study-topic-practice')));
+    await tester.ensureVisible(find.text('Практика'));
+    await tester.tap(find.text('Практика'));
     await tester.pumpAndSettle();
     expect(find.text('1 / 1'), findsOneWidget);
     final question = tester.widget<QuestionCard>(find.byType(QuestionCard));

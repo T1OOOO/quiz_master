@@ -371,7 +371,7 @@ function initialize() {
     for (const [layer, group] of groups) {
       if (!group.visible || !active.has(layer)) continue;
       const meshes = [];
-      group.traverse((mesh) => { if (mesh.isMesh && (displayName(key(mesh))+' '+(organ(mesh)?.slice(1,3).join(' ')||'')).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
+      group.traverse((mesh) => { if (mesh.isMesh && (subgroup(layer,mesh)+' '+displayName(key(mesh))+' '+(organ(mesh)?.slice(1,3).join(' ')||'')).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
       if (!meshes.length) continue;
       const heading = document.createElement('div');
       heading.className = 'contents-group';
@@ -384,16 +384,45 @@ function initialize() {
         clusters.get(name).push(mesh);
       }
       for (const [cluster, entries] of clusters) {
-        const subheading = document.createElement('div');
-        subheading.className = 'contents-subgroup';
-        subheading.textContent = cluster;
-        if (clusters.size > 1) fragment.append(subheading);
+        const branch = document.createElement('details');
+        branch.className = 'contents-branch';
+        branch.open = !!query || clusters.size === 1 || entries.includes(selected);
+        const heading = document.createElement('summary');
+        heading.textContent = cluster + ' · ' + entries.length;
+        branch.append(heading);
+        fragment.append(branch);
+        if (entries.length > 1 && !query) {
+          const all = document.createElement('button');
+          all.type = 'button';
+          all.className = 'select-branch';
+          all.textContent = t('Выделить целиком', 'Select group');
+          all.setAttribute('aria-label', all.textContent + ' · ' + cluster);
+          all.onclick = () => {
+            select(entries[0]);
+            for (const mesh of entries) { whole.add(mesh); paintHighlight(mesh); }
+            $('structure-name').textContent = cluster;
+            $('structure-latin').textContent = t('Выделено частей: ', 'Selected parts: ') + entries.length;
+            $('structure-description').textContent = '';
+            $('details').hidden = true;
+            $('whole').hidden = false;
+            $('whole').textContent = t('К выбранной части', 'Selected part');
+            syncContentsSelection();
+            focus();
+            if (narrow.matches) setContentsOpen(false);
+          };
+          branch.append(all);
+        }
         entries.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
         for (const mesh of entries) {
           const item = document.createElement('button');
           item.type = 'button';
           item.className = 'contents-item';
-          item.textContent = displayName(key(mesh));
+          const label = displayName(key(mesh));
+          item.setAttribute('aria-label',label);
+          item.textContent = label
+            .replace(/грудной позвонок\s*№?\s*[TCL]?(\d+)/i,'T$1')
+            .replace(/шейный позвонок\s*№?\s*[TCL]?(\d+)/i,'C$1')
+            .replace(/поясничный позвонок\s*№?\s*[TCL]?(\d+)/i,'L$1');
           item.dataset.structure = key(mesh);
           item.setAttribute('aria-current', String(mesh === selected));
           item.addEventListener('click', () => {
@@ -403,7 +432,7 @@ function initialize() {
               setContentsOpen(false);
             }
           });
-          fragment.append(item);
+          branch.append(item);
           count++;
         }
       }
@@ -418,8 +447,9 @@ function initialize() {
   }
 
   function syncContentsSelection() {
+    const picked = new Set(Array.from(whole,key));
     for (const item of $('contents-list').querySelectorAll('.contents-item')) {
-      item.setAttribute('aria-current', String(item.dataset.structure === (selected ? key(selected) : '')));
+      item.setAttribute('aria-current', String(picked.has(item.dataset.structure) || item.dataset.structure === (selected ? key(selected) : '')));
     }
   }
 
@@ -495,7 +525,8 @@ function initialize() {
   // cannot change a sibling structure or the source GLB. Keep the selected
   // answer stronger than hover feedback; click/drag state remains separate.
   function listSelection() {
-    const row = Array.from($('contents-list').children).find(el=>el.dataset.structure===key(selected));
+    const row = Array.from($('contents-list').querySelectorAll('.contents-item')).find(el=>el.dataset.structure===key(selected));
+    if(row) row.closest('details').open=true;
     row?.scrollIntoView({block:'nearest'});
   }
   function paintHighlight(mesh) {

@@ -19,12 +19,40 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 void main() {
+  testWidgets('Flags practice follows the continent filter', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: QuizApp(initialLocation: '/varieties/flags')),
+    );
+    await tester.pumpAndSettle();
+    final europe = find.text('Европа');
+    await tester.ensureVisible(europe);
+    await tester.tap(europe);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Играть').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Чей это флаг?'), findsOneWidget);
+    final options = find.byType(OutlinedButton);
+    expect(options, findsNWidgets(6));
+    final entries = await PictureQuizPage.collectionEntries(
+      _DirectoryAssets(),
+      'flags',
+      true,
+    );
+    for (final button in tester.widgetList<OutlinedButton>(options)) {
+      final name = (button.child as Text).data;
+      expect(entries.firstWhere((c) => c.name == name).region, 'Europe');
+    }
+    await tester.tap(options.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Дальше'), findsOneWidget);
+  });
+
   test('Each card in both reading languages has a full description', () async {
     final assets = _DirectoryAssets();
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
-      expect(all.length, 33);
-      expect(all.values.expand((x) => x).length, 1767);
+      expect(all.length, 37);
+      expect(all.values.expand((x) => x).length, 1897);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         expect(cover.existsSync(), isTrue, reason: group.key);
@@ -152,7 +180,7 @@ void main() {
   }
   for (final item in [
     ('insects', 28),
-    ('marine', 24),
+    ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),
     ('conifers', 29),
@@ -184,7 +212,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Играть').first);
     await tester.pumpAndSettle();
-    expect(find.byType(QuizEmblem), findsNWidgets(4));
+    expect(find.byType(QuizEmblem), findsNWidgets(6));
     final pick = find.byType(OutlinedButton).first;
     await tester.ensureVisible(pick);
     await tester.tap(pick);
@@ -238,7 +266,7 @@ void main() {
       expect(find.text('Гамбургер'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Играть').first);
       await tester.pumpAndSettle();
-      expect(find.byType(OutlinedButton), findsNWidgets(4));
+      expect(find.byType(OutlinedButton), findsNWidgets(6));
       await tester.tap(find.byType(OutlinedButton).first);
       await tester.pumpAndSettle();
       expect(find.text('Дальше'), findsOneWidget);

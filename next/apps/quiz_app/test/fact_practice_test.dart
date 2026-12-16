@@ -60,9 +60,18 @@ void main() {
     await tester.tap(find.byKey(const Key('fact-practice')));
     await tester.pumpAndSettle();
     expect(find.textContaining('question 1 of 30'), findsOneWidget);
+    await tester.tap(find.byType(OutlinedButton).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Theory'));
     await tester.pumpAndSettle();
+    expect(find.text('Country 1'), findsNothing);
+    await tester.tap(find.text('Reference'));
+    await tester.pumpAndSettle();
     expect(find.text('Country 1'), findsOneWidget);
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('question 1 of 30'), findsOneWidget);
+    expect(find.byType(ExpansionTile), findsWidgets);
   });
 
   testWidgets(

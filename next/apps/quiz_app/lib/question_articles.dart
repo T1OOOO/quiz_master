@@ -258,26 +258,34 @@ class QuestionArticleReader extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      Text(
-                        ru
-                            ? 'Источники и дальнейшее чтение'
-                            : 'Sources and further reading',
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      for (final source in article.sources)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.open_in_new, color: link),
-                          title: Text(
-                            source['title'] as String,
-                            style: const TextStyle(color: link),
-                          ),
-                          subtitle: Text(
-                            Uri.parse(source['url'] as String).host,
-                          ),
-                          onTap: () =>
-                              _openArticleSource(source['url'] as String),
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(
+                          ru
+                              ? 'Источники и дальнейшее чтение'
+                              : 'Sources and further reading',
+                          style: theme.textTheme.titleMedium,
                         ),
+                        children: [
+                          for (final source in article.sources)
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(
+                                Icons.open_in_new,
+                                color: link,
+                              ),
+                              title: Text(
+                                source['title'] as String,
+                                style: const TextStyle(color: link),
+                              ),
+                              subtitle: Text(
+                                Uri.parse(source['url'] as String).host,
+                              ),
+                              onTap: () =>
+                                  _openArticleSource(source['url'] as String),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

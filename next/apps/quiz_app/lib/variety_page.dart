@@ -366,7 +366,7 @@ class _VarietyItem {
   final String section;
   final IconData icon;
 
-  String get game => kind == null ? '/play/$id' : '/varieties/$kind?play=1';
+  String get game => '/varieties/$slug?play=1';
   String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
@@ -390,6 +390,14 @@ const _varietyItems = <_VarietyItem>[
     description: "От крыльев махаона до надкрылий жука-оленя",
     section: 'Животные',
     icon: Icons.eco_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'aquarium',
+    kind: 'aquarium',
+    title: 'Аквариумные рыбы',
+    description: 'От стайных неонов до дискусов и астронотусов',
+    section: 'Животные',
+    icon: Icons.water_outlined,
   ),
   _VarietyItem.practice(
     id: 'marine',
@@ -425,6 +433,30 @@ const _varietyItems = <_VarietyItem>[
   ),
 
   _VarietyItem.practice(
+    id: 'soups',
+    kind: 'soups',
+    title: 'Супы мира',
+    description: 'Бульоны, похлёбки и холодные супы',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'rice',
+    kind: 'rice',
+    title: 'Блюда из риса',
+    description: 'Паэлья, онигири и рис с манго',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'spirits',
+    kind: 'spirits',
+    title: 'Алкогольные бренды',
+    description: 'История марок, бутылки и этикетки',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
     id: 'cakes',
     kind: 'cakes',
     title: 'Торты',
@@ -435,7 +467,7 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: 'pastries',
     kind: 'pastries',
-    title: 'Пирожные',
+    title: 'Пирожные и десерты',
     description: 'Небольшие десерты со всего мира.',
     section: 'Еда и напитки',
     icon: Icons.bakery_dining_outlined,

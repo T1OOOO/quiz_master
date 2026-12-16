@@ -74,6 +74,9 @@ part 'variety_page.dart';
 part 'variety_index.dart';
 part 'variety_nature.dart';
 part 'variety_reader.dart';
+part 'collection_round.dart';
+part 'variety_extra.dart';
+part 'variety_media.dart';
 part 'variety_notes.dart';
 part 'variety_practice.dart';
 part 'home_cards.g.dart';
@@ -346,6 +349,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 (i) => i.slug == s.pathParameters['kind'],
               ),
               start: int.tryParse(s.pathParameters['number']!) ?? 0,
+              continent: s.uri.queryParameters['continent'] ?? '',
               initialQuery: s.uri.queryParameters['q'] ?? '',
             ),
           ),
@@ -364,10 +368,13 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 child: item.kind == null
                     ? _VarietyReader(
                         item: item,
+                        playing: s.uri.queryParameters['play'] == '1',
+                        continent: s.uri.queryParameters['continent'] ?? '',
                         initialQuery: s.uri.queryParameters['find'] ?? '',
                       )
                     : VarietyPractice(
                         kind: item.slug,
+                        initialQuery: s.uri.queryParameters['find'] ?? '',
                         play: s.uri.queryParameters['play'] == '1',
                       ),
               );

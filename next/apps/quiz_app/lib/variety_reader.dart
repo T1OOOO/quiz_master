@@ -1,6 +1,10 @@
 part of 'main.dart';
 
 const _titlesEn = {
+  'soups': 'Soups of the world',
+  'rice': 'Rice dishes',
+  'spirits': 'Alcoholic beverage brands',
+  'aquarium': 'Aquarium fish',
   'insects': 'Insects',
   'marine': 'Marine fish',
   'freshwater': 'Freshwater fish',
@@ -51,15 +55,17 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         _visualImages[kind]?[i] ??
         'assets/quizipedia/variety-$kind-${(i + 1).toString().padLeft(2, '0')}.webp';
     final credit = _natureCredits[asset];
+    final more = _moreCredits[asset];
     final info = _assetNotes[asset] ?? _notes[row.$1];
     return (
       entry: PictureEntry(
         name: ru ? row.$1 : row.$2,
         asset: asset,
         fact: ru ? row.$3 : '',
-        credit: credit?.$2 ?? '',
-        source: credit?.$1 ?? '',
-        factSource: credit?.$3 ?? '',
+        credit: credit?.$2 ?? more?.$2 ?? '',
+        source: credit?.$1 ?? more?.$1 ?? '',
+        licenseUrl: more?.$4 ?? '',
+        factSource: credit?.$3 ?? more?.$3 ?? '',
       ),
       where: ru ? info?.$1 ?? '' : '',
       note: ru ? info?.$2 ?? '' : '',
@@ -168,10 +174,14 @@ class _VarietyReader extends StatefulWidget {
   const _VarietyReader({
     required this.item,
     this.start,
+    this.playing = false,
+    this.continent = '',
     this.initialQuery = '',
   });
   final _VarietyItem item;
   final int? start;
+  final bool playing;
+  final String continent;
   final String initialQuery;
   @override
   State<_VarietyReader> createState() => _VarietyReaderState();
@@ -179,8 +189,96 @@ class _VarietyReader extends StatefulWidget {
 
 class _VarietyReaderState extends State<_VarietyReader> {
   bool grid = true;
+  late String continent = widget.continent;
+  final pager = GlobalKey<_CardPagerState>();
+  late final active = ValueNotifier(widget.start ?? -1);
+  List<_Specimen> filtered(List<_Specimen> rows) {
+    final q = _fold(query.text);
+    return rows
+        .where(
+          (c) =>
+              (continent.isEmpty || _continent(c.entry) == continent) &&
+              (q.isEmpty ||
+                  _fold('${c.entry.name} ${c.entry.fact} ${c.where} ${c.note}')
+                      .contains(q)),
+        )
+        .toList();
+  }
+
+  void open(int i) {
+    FocusScope.of(context).unfocus();
+    if (pager.currentState case final state?) {
+      state.controller.jumpToPage(i);
+      return;
+    }
+    final q = _fold(query.text);
+    context.push(
+      Uri(
+        path: '/varieties/${widget.item.slug}/card/$i',
+        queryParameters: {
+          if (q.isNotEmpty) 'q': q,
+          if (continent.isNotEmpty) 'continent': continent,
+        },
+      ).toString(),
+    );
+  }
+
+  Widget contents(List<_Specimen> cards, bool ru, {bool sheet = false}) =>
+      Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.format_list_bulleted),
+            title: Text(ru ? 'Оглавление' : 'Contents'),
+          ),
+          Expanded(
+            child: ValueListenableBuilder<int>(
+              valueListenable: active,
+              builder: (context, index, _) => ListView.builder(
+                controller: sheet ? null : toc,
+                itemExtent: 56,
+                key: ValueKey((widget.item.slug, continent, query.text)),
+                padding: const EdgeInsets.only(bottom: 84),
+                itemCount: cards.length,
+                itemBuilder: (context, i) => ListTile(
+                  dense: true,
+                  selected: i == index,
+                  selectedTileColor: Theme.of(context)
+                      .colorScheme
+                      .primaryContainer
+                      .withValues(alpha: .38),
+                  title: Text(
+                    '${i + 1}. ${cards[i].entry.name}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: () {
+                    if (sheet) Navigator.pop(context);
+                    open(i);
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+
   late final query = TextEditingController(text: widget.initialQuery);
   final scroll = ScrollController();
+  late final toc = ScrollController(
+    initialScrollOffset: max(0, (widget.start ?? 0) - 2) * 56.0,
+  );
+  void select(int i) {
+    active.value = i;
+    if (toc.hasClients) {
+      final pos = toc.position;
+      final offset = i * 56.0;
+      if (offset < pos.pixels ||
+          offset + 56 > pos.pixels + pos.viewportDimension) {
+        toc.jumpTo((offset - 112).clamp(0.0, pos.maxScrollExtent));
+      }
+    }
+  }
+
   late Future<List<_Specimen>> future;
   bool? language;
   @override
@@ -189,12 +287,23 @@ class _VarietyReaderState extends State<_VarietyReader> {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     if (language != ru) {
       language = ru;
-      future = _loadCards(DefaultAssetBundle.of(context), widget.item, ru);
+      future = _loadCards(DefaultAssetBundle.of(context), widget.item, ru).then(
+        (rows) {
+          if (widget.item.slug == 'flags')
+            rows.sort((a, b) {
+              final c = _continent(a.entry).compareTo(_continent(b.entry));
+              return c != 0 ? c : a.entry.name.compareTo(b.entry.name);
+            });
+          return rows;
+        },
+      );
     }
   }
 
   @override
   void dispose() {
+    toc.dispose();
+    active.dispose();
     scroll.dispose();
     query.dispose();
     super.dispose();
@@ -216,6 +325,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
   }
 
   void refresh() {
+    if (toc.hasClients) toc.jumpTo(0);
     if (scroll.hasClients) scroll.jumpTo(0);
     setState(() {});
   }
@@ -226,6 +336,35 @@ class _VarietyReaderState extends State<_VarietyReader> {
     final ru = language!;
     final detail = widget.start != null;
     final t = Theme.of(context);
+    final wide = MediaQuery.sizeOf(context).width >= 970;
+    if (widget.playing)
+      return FutureBuilder<List<_Specimen>>(
+        future: future,
+        builder: (context, snapshot) {
+          if (!snapshot.hasData)
+            return Scaffold(
+              appBar: AppBar(),
+              body: Center(
+                child: snapshot.hasError
+                    ? const Icon(Icons.error_outline)
+                    : const CircularProgressIndicator(),
+              ),
+            );
+          final pool = filtered(snapshot.requireData)
+              .where((c) => item.slug != 'cars' || _hasMark(c.entry.asset))
+              .toList();
+          if (pool.length < 2)
+            return Scaffold(
+              appBar: AppBar(),
+              body: Center(
+                child: Text(
+                  ru ? 'Выберите больше карточек' : 'Select more cards',
+                ),
+              ),
+            );
+          return _CollectionRound(item, pool, ru);
+        },
+      );
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -243,14 +382,31 @@ class _VarietyReaderState extends State<_VarietyReader> {
         ),
         title: Text(item.label(ru)),
         actions: [
-          if (item.kind == null)
+          if (!wide)
             IconButton(
-              tooltip: ru ? 'Материалы темы' : 'Topic guide',
-              onPressed: () => context.push('/play/${item.id}?read=1'),
-              icon: const Icon(Icons.menu_book_outlined),
+              tooltip: ru ? 'Оглавление' : 'Contents',
+              icon: const Icon(Icons.format_list_bulleted),
+              onPressed: () async {
+                final rows = await future;
+                if (!context.mounted) return;
+                showModalBottomSheet<void>(
+                  context: context,
+                  useSafeArea: true,
+                  builder: (_) => contents(filtered(rows), ru, sheet: true),
+                );
+              },
             ),
           TextButton(
-            onPressed: () => context.push(item.game),
+            onPressed: () => context.push(
+              Uri.parse(item.game)
+                  .replace(
+                    queryParameters: {
+                      'play': '1',
+                      if (continent.isNotEmpty) 'continent': continent,
+                    },
+                  )
+                  .toString(),
+            ),
             child: Text(ru ? 'Играть' : 'Play'),
           ),
           const _VarietyFeedback(),
@@ -286,266 +442,257 @@ class _VarietyReaderState extends State<_VarietyReader> {
                   }
                   final all = snapshot.data!;
                   final q = _fold(query.text);
-                  final cards = q.isEmpty
-                      ? all
-                      : all
-                            .where(
-                              (e) => _fold(
-                                '${e.entry.name} ${e.entry.fact} ${e.where} ${e.note}',
-                              ).contains(q),
-                            )
-                            .toList();
+                  final cards = filtered(all);
+                  final indices = [
+                    for (var i = 0; i < cards.length; i++)
+                      if (!grid ||
+                          item.slug != 'cars' ||
+                          _hasMark(cards[i].entry.asset))
+                        i,
+                  ];
+                  Widget layout(Widget body) => Row(
+                    children: [
+                      Expanded(child: body),
+                      if (wide) ...[
+                        const VerticalDivider(width: 1),
+                        SizedBox(width: 252, child: contents(cards, ru)),
+                      ],
+                    ],
+                  );
                   if (detail && cards.isNotEmpty) {
-                    return _CardPager(
-                      key: ValueKey((
-                        item.slug,
-                        widget.start,
-                        q,
-                        ru,
-                        cards.length,
-                      )),
-                      cards: cards,
-                      item: item,
-                      start: widget.start!.clamp(0, cards.length - 1),
-                      ru: ru,
+                    return layout(
+                      _CardPager(
+                        key: pager,
+                        onSelected: select,
+                        cards: cards,
+                        item: item,
+                        start: widget.start!.clamp(0, cards.length - 1),
+                        ru: ru,
+                      ),
                     );
                   }
-                  return Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: grid ? 1400 : 900),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(12, 4, 10, 8),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: TextField(
-                                    controller: query,
-                                    onChanged: (_) => refresh(),
-                                    decoration: InputDecoration(
-                                      isDense: true,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                        borderSide: BorderSide.none,
+                  return layout(
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: grid ? 1400 : 900,
+                        ),
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 4, 10, 8),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: TextField(
+                                      controller: query,
+                                      onChanged: (_) => refresh(),
+                                      decoration: InputDecoration(
+                                        isDense: true,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          borderSide: BorderSide.none,
+                                        ),
+                                        prefixIcon: const Icon(Icons.search),
+                                        hintText: ru
+                                            ? 'Найти в подборке'
+                                            : 'Search cards',
+                                        suffixIcon: q.isEmpty
+                                            ? null
+                                            : IconButton(
+                                                tooltip: ru
+                                                    ? 'Очистить'
+                                                    : 'Clear',
+                                                icon: const Icon(Icons.close),
+                                                onPressed: () {
+                                                  query.clear();
+                                                  refresh();
+                                                },
+                                              ),
                                       ),
-                                      prefixIcon: const Icon(Icons.search),
-                                      hintText: ru
-                                          ? 'Найти в подборке'
-                                          : 'Search cards',
-                                      suffixIcon: q.isEmpty
-                                          ? null
-                                          : IconButton(
-                                              tooltip: ru
-                                                  ? 'Очистить'
-                                                  : 'Clear',
-                                              icon: const Icon(Icons.close),
-                                              onPressed: () {
-                                                query.clear();
-                                                refresh();
-                                              },
-                                            ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  '${cards.length}',
-                                  style: t.textTheme.titleSmall,
-                                ),
-                                TextButton.icon(
-                                  key: const Key('variety-layout'),
-                                  label: Text(
-                                    grid
-                                        ? (ru ? 'Лента' : 'Feed')
-                                        : (ru ? 'Сетка' : 'Grid'),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    '${cards.length}',
+                                    style: t.textTheme.titleSmall,
                                   ),
-                                  onPressed: () {
-                                    grid = !grid;
-                                    refresh();
-                                  },
-                                  icon: Icon(
-                                    grid
-                                        ? Icons.view_agenda_outlined
-                                        : Icons.grid_view_rounded,
+                                  TextButton.icon(
+                                    key: const Key('variety-layout'),
+                                    label: Text(
+                                      grid
+                                          ? (ru ? 'Лента' : 'Feed')
+                                          : (ru ? 'Сетка' : 'Grid'),
+                                    ),
+                                    onPressed: () {
+                                      grid = !grid;
+                                      refresh();
+                                    },
+                                    icon: Icon(
+                                      grid
+                                          ? Icons.view_agenda_outlined
+                                          : Icons.grid_view_rounded,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          if (cards.isEmpty)
-                            Expanded(
-                              child: Center(
-                                child: Text(
-                                  ru ? 'Ничего не найдено' : 'No matches',
+                            if (item.slug == 'flags')
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                padding: const EdgeInsets.fromLTRB(
+                                  12,
+                                  0,
+                                  12,
+                                  8,
+                                ),
+                                child: Row(
+                                  children: [
+                                    for (final region in {
+                                      '',
+                                      ...all.map((e) => _continent(e.entry)),
+                                    })
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 6,
+                                        ),
+                                        child: ChoiceChip(
+                                          label: Text(
+                                            _continentTitle(region, ru),
+                                          ),
+                                          selected: region == continent,
+                                          onSelected: (_) {
+                                            continent = region;
+                                            refresh();
+                                          },
+                                        ),
+                                      ),
+                                  ],
                                 ),
                               ),
-                            )
-                          else
-                            Expanded(
-                              child: LayoutBuilder(
-                                builder: (context, b) {
-                                  Widget tile(BuildContext context, int i) {
-                                    final card = cards[i];
-                                    return Card(
-                                      key: ValueKey('specimen-$i'),
-                                      clipBehavior: Clip.antiAlias,
-                                      margin: EdgeInsets.zero,
-                                      child: InkWell(
-                                        onTap: () {
-                                          FocusScope.of(context).unfocus();
-                                          context.push(
-                                            Uri(
-                                              path:
-                                                  '/varieties/${item.slug}/card/$i',
-                                              queryParameters: q.isEmpty
-                                                  ? null
-                                                  : {'q': q},
-                                            ).toString(),
-                                          );
-                                        },
-                                        child: grid
-                                            ? Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.stretch,
-                                                children: [
-                                                  Expanded(
-                                                    child: _SpecimenImage(
-                                                      card.entry,
-                                                      ru,
-                                                      item.slug,
-                                                      small: true,
+                            if (indices.isEmpty && cards.isNotEmpty)
+                              TextButton(
+                                onPressed: () {
+                                  grid = false;
+                                  refresh();
+                                },
+                                child: Text(
+                                  ru ? 'Открыть статьи' : 'Open articles',
+                                ),
+                              ),
+                            if (cards.isEmpty)
+                              Expanded(
+                                child: Center(
+                                  child: Text(
+                                    ru ? 'Ничего не найдено' : 'No matches',
+                                  ),
+                                ),
+                              )
+                            else
+                              Expanded(
+                                child: LayoutBuilder(
+                                  builder: (context, b) {
+                                    Widget tile(BuildContext context, int n) {
+                                      final i = indices[n];
+                                      final card = cards[i];
+                                      return Card(
+                                        key: ValueKey('specimen-$i'),
+                                        clipBehavior: Clip.antiAlias,
+                                        margin: EdgeInsets.zero,
+                                        child: InkWell(
+                                          onTap: () => open(i),
+                                          child: grid
+                                              ? Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment
+                                                          .stretch,
+                                                  children: [
+                                                    Expanded(
+                                                      child: _SpecimenImage(
+                                                        card.entry,
+                                                        ru,
+                                                        item.slug,
+                                                        small: true,
+                                                      ),
                                                     ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                          10,
+                                                    if (item.slug !=
+                                                            'branding' &&
+                                                        item.slug != 'cars')
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              10,
+                                                            ),
+                                                        child: Text(
+                                                          card.entry.name,
+                                                          maxLines: 2,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style: t
+                                                              .textTheme
+                                                              .titleSmall,
                                                         ),
-                                                    child: Text(
-                                                      card.entry.name,
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      style: t
-                                                          .textTheme
-                                                          .titleSmall,
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            : _SpecimenStory(card, item, ru),
-                                      ),
-                                    );
-                                  }
+                                                      ),
+                                                  ],
+                                                )
+                                              : _SpecimenStory(card, item, ru),
+                                        ),
+                                      );
+                                    }
 
-                                  const pad = EdgeInsets.fromLTRB(
-                                    12,
-                                    4,
-                                    12,
-                                    90,
-                                  );
-                                  if (!grid) {
-                                    return ListView.separated(
+                                    const pad = EdgeInsets.fromLTRB(
+                                      12,
+                                      4,
+                                      12,
+                                      90,
+                                    );
+                                    if (!grid) {
+                                      return ListView.separated(
+                                        controller: scroll,
+                                        padding: pad,
+                                        itemCount: cards.length,
+                                        itemBuilder: tile,
+                                        separatorBuilder: (_, _) =>
+                                            const SizedBox(height: 16),
+                                      );
+                                    }
+                                    final cols = ((b.maxWidth - 12) / 168)
+                                        .floor()
+                                        .clamp(b.maxWidth >= 335 ? 2 : 1, 6);
+                                    return GridView.builder(
                                       controller: scroll,
                                       padding: pad,
-                                      itemCount: cards.length,
+                                      itemCount: indices.length,
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: cols,
+                                            crossAxisSpacing: 12,
+                                            mainAxisSpacing: 12,
+                                            mainAxisExtent:
+                                                min(
+                                                  236.0,
+                                                  (b.maxWidth - 12) / cols - 12,
+                                                ) +
+                                                22 +
+                                                MediaQuery.textScalerOf(context)
+                                                    .scale(40),
+                                          ),
                                       itemBuilder: tile,
-                                      separatorBuilder: (_, _) =>
-                                          const SizedBox(height: 16),
                                     );
-                                  }
-                                  final cols = ((b.maxWidth - 12) / 168)
-                                      .floor()
-                                      .clamp(b.maxWidth >= 335 ? 2 : 1, 6);
-                                  return GridView.builder(
-                                    controller: scroll,
-                                    padding: pad,
-                                    itemCount: cards.length,
-                                    gridDelegate:
-                                        SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: cols,
-                                          crossAxisSpacing: 12,
-                                          mainAxisSpacing: 12,
-                                          mainAxisExtent:
-                                              min(
-                                                236.0,
-                                                (b.maxWidth - 12) / cols - 12,
-                                              ) +
-                                              22 +
-                                              MediaQuery.textScalerOf(context)
-                                                  .scale(40),
-                                        ),
-                                    itemBuilder: tile,
-                                  );
-                                },
+                                  },
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   );
                 },
               ),
             ),
-            if (!detail && MediaQuery.sizeOf(context).width >= 1140) ...[
-              const VerticalDivider(width: 1),
-              SizedBox(
-                width: 248,
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 84),
-                  children: [
-                    Text(
-                      ru ? 'Другие подборки' : 'More collections',
-                      style: t.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    for (final section in {
-                      item.section,
-                      ..._varietyItems.map((entry) => entry.section),
-                    }) ...[
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 12, 0, 6),
-                        child: Text(
-                          _sectionLabel(section, ru),
-                          style: t.textTheme.labelLarge?.copyWith(
-                            color: t.colorScheme.primary,
-                          ),
-                        ),
-                      ),
-                      for (final other in _varietyItems.where(
-                        (entry) => entry.section == section && entry != item,
-                      ))
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                          ),
-                          leading: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: SizedBox.square(
-                              dimension: 42,
-                              child: Image.asset(
-                                other.cover,
-                                fit: BoxFit.contain,
-                                excludeFromSemantics: true,
-                                cacheWidth: 110,
-                              ),
-                            ),
-                          ),
-                          title: Text(
-                            other.label(ru),
-                            style: t.textTheme.titleSmall,
-                          ),
-                          onTap: () => context.pushReplacement(
-                            '/varieties/${other.slug}',
-                          ),
-                        ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
           ],
         ),
       ),
@@ -569,14 +716,17 @@ class _SpecimenImage extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(logo ? 12 : 0),
         child: asset != null && asset.isNotEmpty
-            ? Image.asset(
-                asset,
-                excludeFromSemantics: true,
-                fit: small && !logo && kind != 'landmarks'
-                    ? BoxFit.cover
-                    : BoxFit.contain,
-                cacheWidth: small ? 460 : null,
-              )
+            ? (kind == 'branding' ||
+                      (kind == 'cars' && small && _hasMark(asset)))
+                  ? _mark(asset)
+                  : asset.contains('.bin#')
+                  ? _PackedPhoto(asset)
+                  : Image.asset(
+                      asset,
+                      excludeFromSemantics: true,
+                      fit: BoxFit.contain,
+                      cacheWidth: small ? 460 : null,
+                    )
             : PictureQuizPage.collectionImage(entry, ru) ??
                   const Icon(Icons.photo_outlined),
       ),
@@ -626,6 +776,12 @@ class _SpecimenStory extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          if (item.slug == 'burgers' && e.name.contains('«') ||
+              item.slug == 'burgers' && e.name.contains('“'))
+            Text(
+              ru ? 'Название в меню подборки' : 'Collection menu name',
+              style: t.textTheme.labelMedium,
+            ),
           if (_showCollectionFact(e.fact, ru)) ...[
             const SizedBox(height: 10),
             Text(e.fact, style: t.textTheme.bodyLarge),
@@ -658,6 +814,15 @@ class _SpecimenStory extends StatelessWidget {
             ),
             Text(card.note, style: t.textTheme.bodyLarge),
           ],
+          if (_carMarks.containsKey(e.asset))
+            TextButton(
+              onPressed: () => launchUrl(
+                Uri.parse(
+                  'https://github.com/filippofilip95/car-logos-dataset',
+                ),
+              ),
+              child: const Text('Car Logos Dataset · MIT'),
+            ),
           if (card.article case final id?)
             TextButton.icon(
               onPressed: () => context.push('/study/$id'),
@@ -713,9 +878,11 @@ class _SpecimenStory extends StatelessWidget {
 }
 
 class _CardPager extends StatefulWidget {
+  final ValueChanged<int> onSelected;
   const _CardPager({
     super.key,
     required this.cards,
+    required this.onSelected,
     required this.start,
     required this.item,
     required this.ru,
@@ -765,7 +932,10 @@ class _CardPagerState extends State<_CardPager> {
             Expanded(
               child: PageView.builder(
                 controller: controller,
-                onPageChanged: (v) => setState(() => index = v),
+                onPageChanged: (v) {
+                  widget.onSelected(v);
+                  setState(() => index = v);
+                },
                 itemCount: widget.cards.length,
                 itemBuilder: (_, i) => SingleChildScrollView(
                   key: ValueKey(i),

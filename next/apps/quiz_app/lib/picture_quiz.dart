@@ -826,9 +826,15 @@ Future<List<PictureEntry>> _originalEntries(
   return [
     for (final animal in await loadAnimals(bundle))
       if (topic == _PictureTopic.rareAnimals
-          ? animal.isRare
+          ? animal.isRare &&
+                !const {"Рыбы", "Насекомые"}.contains(animal.groupRu)
           : (group == null
-                ? animal.kindRu == 'Вид' && animal.groupRu != 'Птицы'
+                ? animal.kindRu == 'Вид' &&
+                      !const {
+                        'Птицы',
+                        'Рыбы',
+                        'Насекомые',
+                      }.contains(animal.groupRu)
                 : animal.groupRu == group))
         if (media[animal.id] case final Map photo)
           fromMedia(

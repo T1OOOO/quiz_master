@@ -362,3 +362,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .selection{max-height:38dvh;overflow:auto}
 @media(max-width:760px),(max-height:460px){.orbit-hint{display:none}.camera{grid-template-columns:repeat(2,36px);gap:3px}.camera button{width:36px;height:36px;min-height:32px}}
 @media(max-height:460px){.camera{top:100px;grid-auto-flow:row;grid-template-columns:repeat(2,34px)}}
+
+.contents-branch {flex:none;min-width:0;}
+.contents-branch summary {cursor:pointer;padding:11px 8px;font-weight:700;color:#b5dfff;border-bottom:1px solid #344c65;}
+.contents-branch[open] summary {color:#fff;background:#203954;border-radius:10px;}
+.contents-branch .select-branch {width:100%;margin:6px 0;color:#84e7d7;}
+.contents-branch .contents-item {margin:2px 0 2px 9px;width:calc(100% - 9px);}

@@ -53,48 +53,8 @@ class LearningTopicTabs extends StatelessWidget {
       initialIndex: startInPractice ? (ru && article != null ? 2 : 1) : 0,
       child: Column(
         children: [
-          Align(
-            alignment: Alignment.center,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 4,
-                ),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: TabBar(
-                    labelPadding: const EdgeInsets.symmetric(horizontal: 3),
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    dividerColor: Colors.transparent,
-                    labelColor: Theme.of(context).colorScheme.onPrimary,
-                    tabs: [
-                      Tab(text: ru ? 'Теория' : 'Theory'),
-                      if (ru && article != null)
-                        const Tab(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text('Справочник'),
-                          ),
-                        ),
-                      Tab(text: ru ? 'Практика' : 'Practice'),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-
+          LessonNavigation(reference: ru && article != null),
+          const SizedBox(height: 8),
           Expanded(
             child: _LearningPanes(
               builders: [
@@ -147,6 +107,69 @@ class _LearningPanesState extends State<_LearningPanes> {
           ],
         );
       },
+    );
+  }
+}
+
+class LessonNavigation extends StatelessWidget {
+  const LessonNavigation({super.key, required this.reference, this.onTap});
+  final bool reference;
+  final ValueChanged<int>? onTap;
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final colors = Theme.of(context).colorScheme;
+    Tab tab(String label, IconData icon, String id) => Tab(
+      key: Key(id),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (MediaQuery.sizeOf(context).width >= 410 || !reference) ...[
+              Icon(icon, size: 19),
+              const SizedBox(width: 7),
+            ],
+            Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+          ],
+        ),
+      ),
+    );
+    return Material(
+      color: colors.surface,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: TabBar(
+            onTap: onTap,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicatorColor: colors.primary,
+            indicatorWeight: 3,
+            labelColor: colors.primary,
+            unselectedLabelColor: colors.onSurfaceVariant,
+            dividerColor: colors.outlineVariant.withValues(alpha: .38),
+            tabs: [
+              tab(
+                ru ? 'Теория' : 'Theory',
+                Icons.menu_book_rounded,
+                'fact-lesson',
+              ),
+              if (reference)
+                tab(
+                  ru ? 'Справочник' : 'Reference',
+                  Icons.library_books_outlined,
+                  'fact-reference',
+                ),
+              tab(
+                ru ? 'Практика' : 'Practice',
+                Icons.quiz_outlined,
+                'fact-practice',
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

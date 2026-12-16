@@ -798,6 +798,10 @@ class StudyArticlePage extends ConsumerWidget {
   final List<StudyQuestion>? chapterQuestions;
   @override
   Widget build(BuildContext context, WidgetRef ref) => SourceScaffold(
+    compact: true,
+    title: ref
+        .watch(studyModulesProvider)
+        .whenOrNull(data: (modules) => _studyFind(modules, moduleId)?.title),
     backLocation: startInPractice ? '/quizipedia' : '/study',
     body: ref
         .watch(studyModulesProvider)
@@ -819,8 +823,6 @@ class StudyArticlePage extends ConsumerWidget {
             }
             final bank = module.practiceIn(modules);
             final linked = bank != module;
-            final questions =
-                chapterQuestions ?? (linked ? module.review : module.questions);
             final practice = chapterQuestions ?? bank.questions;
             final fullRound = practice.length >= _studyPracticeRoundLimit;
             final wholeSet = chapterQuestions != null || practice.length <= 30;
@@ -854,13 +856,6 @@ class StudyArticlePage extends ConsumerWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      module.title,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium,
-                                    ),
-                                    const SizedBox(height: 8),
                                     if (module.id.startsWith('sport-team-') &&
                                         Localizations.localeOf(context)
                                                 .languageCode ==
@@ -887,19 +882,16 @@ class StudyArticlePage extends ConsumerWidget {
                                         ),
                                         const SizedBox(height: 6),
                                       ],
-                                      FilledButton.icon(
-                                        key: const Key('study-topic-practice'),
-                                        onPressed: () =>
-                                            DefaultTabController.of(context)
-                                                .animateTo(1),
-                                        icon: const Icon(Icons.quiz_outlined),
-                                        label: Text(
-                                          fullRound
-                                              ? '${_atlasQuizLabel(context, 'Topic quiz', 'Квиз по теме')} · $count'
-                                              : l10n.studyPractice(
-                                                  questions.length,
-                                                ),
-                                        ),
+                                      Text(
+                                        '${Localizations.localeOf(context).languageCode == "ru" ? "Практика" : "Practice"} · $count',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelLarge
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
+                                            ),
                                       ),
                                     ],
                                   ],
@@ -924,10 +916,16 @@ class StudyArticlePage extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                            if (homeChapterIndex.containsKey(
-                              'study/${module.id}',
-                            ))
-                              TopicEssay('study/${module.id}'),
+                            if (Localizations.localeOf(context).languageCode ==
+                                    'ru' &&
+                                homeChapterIndex.containsKey(
+                                  'study/${module.id}',
+                                ))
+                              _StudyArticleCard(
+                                child: Center(
+                                  child: TopicEssay('study/${module.id}'),
+                                ),
+                              ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
                             if (_studyCaseStudies[module.id]
@@ -963,36 +961,25 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                             if (module.sources.isNotEmpty)
                               _StudyArticleCard(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(20),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        AppLocalizations.of(context)!
-                                            .studySources,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleLarge,
-                                      ),
-                                      for (final source in module.sources)
-                                        ListTile(
-                                          textColor: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                          iconColor: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                          leading: const Icon(
-                                            Icons.open_in_new,
-                                          ),
-                                          title: Text(source.title),
-                                          onTap: () =>
-                                              _openStudyUrl(source.url),
-                                        ),
-                                    ],
+                                child: ExpansionTile(
+                                  leading: const Icon(Icons.link),
+                                  title: Text(
+                                    '${l10n.studySources} (${module.sources.length})',
                                   ),
+                                  children: [
+                                    for (final source in module.sources)
+                                      ListTile(
+                                        textColor: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                        iconColor: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                        leading: const Icon(Icons.open_in_new),
+                                        title: Text(source.title),
+                                        onTap: () => _openStudyUrl(source.url),
+                                      ),
+                                  ],
                                 ),
                               ),
                             if (module.sourceQuizIds.isNotEmpty)
@@ -1248,6 +1235,20 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (widget.module.id == 'anime-practice' &&
+                          sections[i].startsWith('### «'))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                              'assets/quizipedia/anime-scene-${sections.take(i).where((section) => section.startsWith('### «')).length}.webp',
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                        ),
                       for (final block
                           in box.maxWidth < 600
                               ? _studyMobileBlocks(sections[i])

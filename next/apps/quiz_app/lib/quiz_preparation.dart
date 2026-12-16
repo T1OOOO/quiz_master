@@ -597,7 +597,7 @@ class _QuizPreparationPage extends ConsumerStatefulWidget {
 
 class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
   late bool _reading = widget.location.queryParameters['read'] != '0';
-  bool _started = false;
+
   String get quizId => widget.quizId;
 
   @override
@@ -610,7 +610,6 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
         style: _actionStyle,
         key: const Key('quiz-prep-start'),
         onPressed: () {
-          setState(() => _started = true);
           DefaultTabController.of(context).animateTo(1);
         },
         icon: const Icon(Icons.play_arrow),
@@ -626,7 +625,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
     );
     return SourceScaffold(
       compact: true,
-      title: _reading || _started ? title : null,
+      title: title,
       backLocation: Uri(
         path: '/library',
         queryParameters: {
@@ -684,16 +683,14 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                   ),
                 ],
               ),
-        practice: (_) => _started
-            ? CatalogPage(
-                embedded: true,
-                quizId: quizId,
-                round: options.containsKey('round')
-                    ? int.tryParse(options['round']!) ?? -1
-                    : null,
-                difficulty: difficultyBandFromWire(options['difficulty']),
-              )
-            : Center(child: start),
+        practice: (_) => CatalogPage(
+          embedded: true,
+          quizId: quizId,
+          round: options.containsKey('round')
+              ? int.tryParse(options['round']!) ?? -1
+              : null,
+          difficulty: difficultyBandFromWire(options['difficulty']),
+        ),
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'learning_topic.dart';
+
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'dart:math';
@@ -102,6 +104,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
   String _query = '';
   String? _field, _chosen;
   bool _reference = false;
+  bool _reading = true;
+  (String, String?, String, int)? _roundFilter;
+  (String, String?, String, int) get _filter =>
+      (_scope, _field, _query, _length);
+
   int _page = 0, _length = 20;
   final _random = Random();
   int _seed = 0;
@@ -221,6 +228,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
       pool.addAll(more);
     }
     setState(() {
+      _reading = false;
+      _roundFilter = _filter;
       if (!retry) _pool = List.of(continueWith ?? questions);
       _seed = _random.nextInt(0x7fffffff);
       _round = pool
@@ -255,17 +264,6 @@ class _FactPracticePageState extends State<FactPracticePage> {
     appBar: widget.embedded
         ? null
         : AppBar(
-            actions: [
-              if (_round != null)
-                TextButton.icon(
-                  icon: const Icon(Icons.menu_book_rounded),
-                  label: Text(_t('Теория', 'Theory')),
-                  onPressed: () {
-                    setState(() => _round = null);
-                    _top();
-                  },
-                ),
-            ],
             title: Text(
               widget.title ??
                   (widget.scope == 'all'
@@ -302,18 +300,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (_round != null) {
-            return ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context)
-                  .copyWith(scrollbars: false),
-              child: _quiz(snapshot.data!),
-            );
-          }
           return _browse(snapshot.data!);
         },
       ),
     ),
-    bottomNavigationBar: _round != null && !_finished && _checked
+    bottomNavigationBar: !_reading && _round != null && !_finished && _checked
         ? SafeArea(
             top: false,
             child: Padding(
@@ -373,339 +364,356 @@ class _FactPracticePageState extends State<FactPracticePage> {
 
     final filterActive =
         _field != null || _query.isNotEmpty || _scope != widget.scope;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 780),
-        child: ListView(
-          controller: _scroll,
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
-          children: [
-            Row(
-              children: [
-                for (final ref in [false, true])
-                  Expanded(
-                    child: TextButton(
-                      key: Key(ref ? 'fact-reference' : 'fact-lesson'),
-                      onPressed: () {
-                        setState(() => _reference = ref);
-                        _top();
-                      },
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        backgroundColor: _reference == ref
-                            ? theme.colorScheme.secondaryContainer
-                            : null,
-                        foregroundColor: _reference == ref
-                            ? theme.colorScheme.onSecondaryContainer
-                            : null,
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          ref
-                              ? _t('Справочник', 'Reference')
-                              : _t('Теория', 'Theory'),
-                        ),
-                      ),
-                    ),
-                  ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: FilledButton(
-                    key: const Key('fact-practice'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                    ),
-                    onPressed: visible.isEmpty ? null : () => _start(visible),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(_t('Практика', 'Practice')),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (!_reference) ...[
-              if (_ru && factTheoryLessons.containsKey(_scope))
-                TopicEssay('play/fact-$_scope'),
-              const SizedBox(height: 12),
-              Card(
-                color: theme.colorScheme.secondaryContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _ru ? lesson.titleRu : lesson.titleEn,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(_ru ? lesson.ideaRu : lesson.ideaEn),
-                      const SizedBox(height: 12),
-                      Text(_ru ? lesson.exampleRu : lesson.exampleEn),
-                      const SizedBox(height: 12),
-                      Text(_ru ? lesson.promptRu : lesson.promptEn),
-                      TextButton.icon(
-                        onPressed: () => launchUrl(
-                          Uri.parse(lesson.sourceUrl),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                        icon: const Icon(Icons.open_in_new, size: 16),
-                        label: Text(_ru ? lesson.sourceRu : lesson.sourceEn),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _t(
-                      'Доступно вопросов: ${visible.length}',
-                      '${visible.length} questions available',
-                    ),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ),
-                if (visible.length > 10 && widget.chapter == null)
-                  PopupMenuButton<int>(
-                    tooltip: _t('Вопросов за игру', 'Round length'),
-                    initialValue: _length,
-                    onSelected: (n) => setState(() => _length = n),
-                    itemBuilder: (_) => [
-                      for (final n in {
-                        10,
-                        min(20, visible.length),
-                        min(30, visible.length),
-                      })
-                        PopupMenuItem(
-                          value: n,
-                          child: Text(_t('За игру · $n', 'Per game · $n')),
-                        ),
-                    ],
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Row(
-                        children: [
-                          Text(
-                            _t(
-                              'За игру · ${min(_length, visible.length)}',
-                              'Play · ${min(_length, visible.length)}',
-                            ),
-                            style: theme.textTheme.labelLarge,
-                          ),
-                          const Icon(Icons.expand_more_rounded),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            if (_reference) ...[
-              Row(
+    final mode = !_reading
+        ? 2
+        : _reference
+        ? 1
+        : 0;
+    final view = !_reading && _round != null
+        ? ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
+            child: _quiz(bank),
+          )
+        : Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 780),
+              child: ListView(
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
                 children: [
-                  IconButton(
-                    tooltip: _t('Поиск и фильтры', 'Search and filters'),
-                    icon: Icon(
-                      filterActive ? Icons.filter_alt : Icons.search_rounded,
-                    ),
-                    onPressed: () => setState(() => _filters = !_filters),
-                  ),
-                  if (filterActive)
-                    IconButton(
-                      tooltip: _t('Сбросить', 'Reset'),
-                      onPressed: () => setState(() {
-                        _field = null;
-                        _query = '';
-                        _search.clear();
-                        _scope = widget.scope;
-                        _page = 0;
-                        _filters = false;
-                      }),
-                      icon: const Icon(Icons.clear),
-                    ),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: _t('Назад', 'Previous'),
-                    icon: const Icon(Icons.chevron_left),
-                    onPressed: cards.length < 2 ? null : () => move(-1),
-                  ),
-                  Text(
-                    '${cards.isEmpty ? 0 : _page + 1} / ${cards.length}',
-                    style: theme.textTheme.labelLarge,
-                  ),
-                  IconButton(
-                    tooltip: _t('Вперёд', 'Next card'),
-                    icon: const Icon(Icons.chevron_right),
-                    onPressed: cards.length < 2 ? null : () => move(1),
-                  ),
-                ],
-              ),
-              if (_filters) ...[
-                if (widget.scope == 'all') ...[
-                  DropdownButtonFormField<String>(
-                    initialValue: _scope,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: _t('Раздел', 'Section'),
-                    ),
-                    items: [
-                      DropdownMenuItem(
-                        value: 'all',
-                        child: Text(_t('Все разделы', 'All sections')),
-                      ),
-                      for (final id in factPracticeSections.keys)
-                        DropdownMenuItem(
-                          value: id,
-                          child: Text(
-                            _section(id),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                    ],
-                    onChanged: (v) => setState(() {
-                      _scope = v ?? 'all';
-                      _field = null;
-                      _page = 0;
-                    }),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                TextField(
-                  controller: _search,
-                  decoration: InputDecoration(
-                    labelText: _t('Название или тема', 'Name or topic'),
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                  onChanged: (v) => setState(() {
-                    _query = v;
-                    _page = 0;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  key: ValueKey(_scope),
-                  initialValue: _field,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    labelText: _t('Тип факта', 'Fact topic'),
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                      value: null,
-                      child: Text(_t('Все факты', 'All facts')),
-                    ),
-                    for (final entry in fields.entries)
-                      DropdownMenuItem(
-                        value: entry.key,
-                        child: Text(
-                          _ru ? entry.key : entry.value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                  ],
-                  onChanged: (v) => setState(() {
-                    _field = v;
-                    _page = 0;
-                  }),
-                ),
-              ],
-              if (f == null)
-                Text(
-                  _t(
-                    'Измените поиск или тему.',
-                    'Change your search or topic.',
-                  ),
-                )
-              else
-                GestureDetector(
-                  onHorizontalDragEnd: (e) {
-                    if (cards.length > 1 &&
-                        (e.primaryVelocity ?? 0).abs() > 160)
-                      move(e.primaryVelocity! < 0 ? 1 : -1);
-                  },
-                  child: Card(
-                    margin: EdgeInsets.zero,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Row(
-                            children: [
-                              AtlasMedia(
-                                scope: f.scope,
-                                entityId: _factMediaEntityId(f),
-                                fieldPath: f.fieldPath,
-                                compact: true,
-                                thumbnailSize: 74,
-                                hideWhenMissing: true,
+                  if (!_reference) ...[
+                    if (_ru && factTheoryLessons.containsKey(_scope))
+                      TopicEssay('play/fact-$_scope'),
+                    const SizedBox(height: 12),
+                    Card(
+                      color: theme.colorScheme.secondaryContainer,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _ru ? lesson.titleRu : lesson.titleEn,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w700,
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
+                            ),
+                            const SizedBox(height: 8),
+                            Text(_ru ? lesson.ideaRu : lesson.ideaEn),
+                            const SizedBox(height: 12),
+                            Text(_ru ? lesson.exampleRu : lesson.exampleEn),
+                            const SizedBox(height: 12),
+                            Text(_ru ? lesson.promptRu : lesson.promptEn),
+                            TextButton.icon(
+                              onPressed: () => launchUrl(
+                                Uri.parse(lesson.sourceUrl),
+                                mode: LaunchMode.externalApplication,
+                              ),
+                              icon: const Icon(Icons.open_in_new, size: 16),
+                              label: Text(
+                                _ru ? lesson.sourceRu : lesson.sourceEn,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _t(
+                            'Доступно вопросов: ${visible.length}',
+                            '${visible.length} questions available',
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                      if (visible.length > 10 && widget.chapter == null)
+                        PopupMenuButton<int>(
+                          tooltip: _t('Вопросов за игру', 'Round length'),
+                          initialValue: _length,
+                          onSelected: (n) => setState(() => _length = n),
+                          itemBuilder: (_) => [
+                            for (final n in {
+                              10,
+                              min(20, visible.length),
+                              min(30, visible.length),
+                            })
+                              PopupMenuItem(
+                                value: n,
                                 child: Text(
-                                  _ru ? f.nameRu : f.nameEn,
-                                  style: theme.textTheme.headlineSmall,
+                                  _t('За игру · $n', 'Per game · $n'),
                                 ),
                               ),
+                          ],
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Row(
+                              children: [
+                                Text(
+                                  _t(
+                                    'За игру · ${min(_length, visible.length)}',
+                                    'Play · ${min(_length, visible.length)}',
+                                  ),
+                                  style: theme.textTheme.labelLarge,
+                                ),
+                                const Icon(Icons.expand_more_rounded),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (_reference) ...[
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: _t('Поиск и фильтры', 'Search and filters'),
+                          icon: Icon(
+                            filterActive
+                                ? Icons.filter_alt
+                                : Icons.search_rounded,
+                          ),
+                          onPressed: () => setState(() => _filters = !_filters),
+                        ),
+                        if (filterActive)
+                          IconButton(
+                            tooltip: _t('Сбросить', 'Reset'),
+                            onPressed: () => setState(() {
+                              _field = null;
+                              _query = '';
+                              _search.clear();
+                              _scope = widget.scope;
+                              _page = 0;
+                              _filters = false;
+                            }),
+                            icon: const Icon(Icons.clear),
+                          ),
+                        const Spacer(),
+                        IconButton(
+                          tooltip: _t('Назад', 'Previous'),
+                          icon: const Icon(Icons.chevron_left),
+                          onPressed: cards.length < 2 ? null : () => move(-1),
+                        ),
+                        Text(
+                          '${cards.isEmpty ? 0 : _page + 1} / ${cards.length}',
+                          style: theme.textTheme.labelLarge,
+                        ),
+                        IconButton(
+                          tooltip: _t('Вперёд', 'Next card'),
+                          icon: const Icon(Icons.chevron_right),
+                          onPressed: cards.length < 2 ? null : () => move(1),
+                        ),
+                      ],
+                    ),
+                    if (_filters) ...[
+                      if (widget.scope == 'all') ...[
+                        DropdownButtonFormField<String>(
+                          initialValue: _scope,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: _t('Раздел', 'Section'),
+                          ),
+                          items: [
+                            DropdownMenuItem(
+                              value: 'all',
+                              child: Text(_t('Все разделы', 'All sections')),
+                            ),
+                            for (final id in factPracticeSections.keys)
+                              DropdownMenuItem(
+                                value: id,
+                                child: Text(
+                                  _section(id),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                          ],
+                          onChanged: (v) => setState(() {
+                            _scope = v ?? 'all';
+                            _field = null;
+                            _page = 0;
+                          }),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      TextField(
+                        controller: _search,
+                        decoration: InputDecoration(
+                          labelText: _t('Название или тема', 'Name or topic'),
+                          prefixIcon: const Icon(Icons.search),
+                        ),
+                        onChanged: (v) => setState(() {
+                          _query = v;
+                          _page = 0;
+                        }),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        key: ValueKey(_scope),
+                        initialValue: _field,
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          labelText: _t('Тип факта', 'Fact topic'),
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: null,
+                            child: Text(_t('Все факты', 'All facts')),
+                          ),
+                          for (final entry in fields.entries)
+                            DropdownMenuItem(
+                              value: entry.key,
+                              child: Text(
+                                _ru ? entry.key : entry.value,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (v) => setState(() {
+                          _field = v;
+                          _page = 0;
+                        }),
+                      ),
+                    ],
+                    if (f == null)
+                      Text(
+                        _t(
+                          'Измените поиск или тему.',
+                          'Change your search or topic.',
+                        ),
+                      )
+                    else
+                      GestureDetector(
+                        onHorizontalDragEnd: (e) {
+                          if (cards.length > 1 &&
+                              (e.primaryVelocity ?? 0).abs() > 160)
+                            move(e.primaryVelocity! < 0 ? 1 : -1);
+                        },
+                        child: Card(
+                          margin: EdgeInsets.zero,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Row(
+                                  children: [
+                                    AtlasMedia(
+                                      scope: f.scope,
+                                      entityId: _factMediaEntityId(f),
+                                      fieldPath: f.fieldPath,
+                                      compact: true,
+                                      thumbnailSize: 74,
+                                      hideWhenMissing: true,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        _ru ? f.nameRu : f.nameEn,
+                                        style: theme.textTheme.headlineSmall,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              for (final q in active) ...[
+                                const Divider(height: 1),
+                                ListTile(
+                                  titleAlignment: ListTileTitleAlignment.top,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 6,
+                                  ),
+                                  title: Text(
+                                    _ru ? q.fact.fieldRu : q.fact.fieldEn,
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    _ru ? q.fact.valueRu : q.fact.valueEn,
+                                    style: theme.textTheme.bodyLarge?.copyWith(
+                                      height: 1.42,
+                                    ),
+                                  ),
+                                  trailing: IconButton(
+                                    key: Key('fact-open-${q.fact.id}'),
+                                    tooltip: _t(
+                                      'Проверить себя',
+                                      'Test yourself',
+                                    ),
+                                    onPressed: () => _start(
+                                      [q],
+                                      single: true,
+                                      continueWith: visible,
+                                    ),
+                                    icon: const Icon(
+                                      Icons.play_circle_outline_rounded,
+                                    ),
+                                  ),
+                                  onTap: () => _start(
+                                    [q],
+                                    single: true,
+                                    continueWith: visible,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
-                        for (final q in active) ...[
-                          const Divider(height: 1),
-                          ListTile(
-                            titleAlignment: ListTileTitleAlignment.top,
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 6,
-                            ),
-                            title: Text(
-                              _ru ? q.fact.fieldRu : q.fact.fieldEn,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                            subtitle: Text(
-                              _ru ? q.fact.valueRu : q.fact.valueEn,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                height: 1.42,
-                              ),
-                            ),
-                            trailing: IconButton(
-                              key: Key('fact-open-${q.fact.id}'),
-                              tooltip: _t('Проверить себя', 'Test yourself'),
-                              onPressed: () => _start(
-                                [q],
-                                single: true,
-                                continueWith: visible,
-                              ),
-                              icon: const Icon(
-                                Icons.play_circle_outline_rounded,
-                              ),
-                            ),
-                            onTap: () => _start(
-                              [q],
-                              single: true,
-                              continueWith: visible,
-                            ),
-                          ),
-                        ],
-                      ],
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          );
+    if (widget.embedded && widget.startImmediately) return view;
+    return Column(
+      children: [
+        DefaultTabController(
+          key: ValueKey(mode),
+          length: 3,
+          initialIndex: mode,
+          child: LessonNavigation(
+            reference: true,
+            onTap: (target) {
+              if (target == mode) return;
+              if (target == 2) {
+                if (_round != null && !_finished && _filter == _roundFilter) {
+                  setState(() => _reading = false);
+                } else if (visible.isNotEmpty) {
+                  _start(visible);
+                } else {
+                  setState(() => _reference = false);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        _t(
+                          'Измените фильтры, чтобы выбрать вопросы',
+                          'Change the filters to select questions',
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-            ],
-          ],
+                  );
+                }
+              } else {
+                setState(() {
+                  _reading = true;
+                  _reference = target == 1;
+                });
+              }
+              _top();
+            },
+          ),
         ),
-      ),
+        Expanded(child: view),
+      ],
     );
   }
 
@@ -951,7 +959,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
           ),
           TextButton(
             onPressed: () {
-              setState(() => _round = null);
+              setState(() {
+                _reading = true;
+                _round = null;
+              });
               _top();
             },
             child: Text(_t('К теории', 'Back to theory')),
@@ -988,6 +999,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
           ),
         ),
         const SizedBox(height: 16),
+        LinearProgressIndicator(
+          value: (_index + 1) / _round!.length,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        if (f.scope == 'countries') _CountryBanner(f.entityId),
         if (animal && !_checked) ...[
           const SizedBox(height: 12),
           AtlasMedia(
@@ -1096,54 +1112,90 @@ class _FactPracticePageState extends State<FactPracticePage> {
                           ),
                     ],
                   ),
-                  for (final source in f.sources)
-                    TextButton.icon(
-                      onPressed: () => launchUrl(
-                        Uri.parse(source.url),
-                        mode: LaunchMode.externalApplication,
-                      ),
-                      icon: const Icon(Icons.open_in_new, size: 16),
-                      label: Text(_ru ? source.titleRu : source.titleEn),
+                  if (f.sources.isNotEmpty)
+                    ExpansionTile(
+                      title: Text(_t('Источники', 'Sources')),
+                      children: [
+                        for (final source in f.sources)
+                          TextButton.icon(
+                            onPressed: () => launchUrl(
+                              Uri.parse(source.url),
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            icon: const Icon(Icons.open_in_new, size: 16),
+                            label: Text(_ru ? source.titleRu : source.titleEn),
+                          ),
+                      ],
                     ),
                 ],
               ),
             ),
           ),
         ],
-        for (final choice in q.options)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+        LayoutBuilder(
+          builder: (context, b) => Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final choice in q.options)
+                SizedBox(
+                  width: b.maxWidth >= 600 ? (b.maxWidth - 10) / 2 : b.maxWidth,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      minimumSize: const Size.fromHeight(54),
+                      padding: const EdgeInsets.all(16),
+                      backgroundColor: _checked && choice.id == q.correctId
+                          ? Theme.of(context).colorScheme.primaryContainer
+                          : _chosen == choice.id
+                          ? Theme.of(context).colorScheme.errorContainer
+                          : Theme.of(context).colorScheme.surfaceContainerHigh,
+                      disabledForegroundColor: Theme.of(context)
+                          .colorScheme
+                          .onSurface,
+                    ),
+                    onPressed: _checked ? null : () => _answer(q, choice.id),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(_ru ? choice.textRu : choice.textEn),
+                    ),
+                  ),
                 ),
-                minimumSize: const Size.fromHeight(54),
-                padding: const EdgeInsets.all(16),
-                backgroundColor: _checked && choice.id == q.correctId
-                    ? Theme.of(context).colorScheme.primaryContainer
-                    : _chosen == choice.id
-                    ? Theme.of(context).colorScheme.errorContainer
-                    : Theme.of(context).colorScheme.surfaceContainerHigh,
-                disabledForegroundColor: Theme.of(context)
-                    .colorScheme
-                    .onSurface,
-              ),
-              onPressed: _checked ? null : () => _answer(q, choice.id),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(_ru ? choice.textRu : choice.textEn),
-              ),
-            ),
+            ],
           ),
-        TextButton(
-          onPressed: () {
-            setState(() => _round = null);
-            _top();
-          },
-          child: Text(_t('К теории', 'Back to theory')),
         ),
       ],
     );
   }
+}
+
+class _CountryBanner extends StatelessWidget {
+  const _CountryBanner(this.code);
+  final String code;
+  static final _flags = rootBundle
+      .loadString('assets/quizipedia/country_flag_images.json')
+      .then((v) => jsonDecode(v)['flags'] as Map);
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Map>(
+    future: _flags,
+    builder: (context, result) {
+      final flag = result.data?[code.toUpperCase()];
+      if (flag is! String) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: 20),
+        child: Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.memory(
+              base64Decode(flag.split(',').last),
+              height: 104,
+              excludeFromSemantics: true,
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }

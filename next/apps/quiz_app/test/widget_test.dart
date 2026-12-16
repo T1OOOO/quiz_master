@@ -1331,9 +1331,7 @@ void main() {
         expect(start.hitTestable(), findsNothing);
         await tester.tap(find.text('Практика'));
         await tester.pumpAndSettle();
-        expect(start.hitTestable(), findsOneWidget);
-        await tester.tap(start);
-        await tester.pumpAndSettle();
+        expect(start.hitTestable(), findsNothing);
         expect(adapter.selectedAttempt, quizId);
         expect(find.text('Question 1'), findsOneWidget);
         final router = GoRouter.of(tester.element(find.byType(QuestionCard)));

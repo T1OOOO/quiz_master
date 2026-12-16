@@ -1,0 +1,98 @@
+part of 'main.dart';
+
+final _visualSets = {
+  ..._originalSets,
+  for (final k in _moreCards.keys) k: [...?_originalSets[k], ..._moreCards[k]!],
+};
+final _visualImages = {
+  ..._originalImages,
+  for (final k in _moreImages.keys)
+    k: [
+      for (var i = 0; i < (_originalSets[k]?.length ?? 0); i++)
+        _originalImages[k]?[i] ??
+            'assets/quizipedia/variety-$k-${(i + 1).toString().padLeft(2, '0')}.webp',
+      ..._moreImages[k]!,
+    ],
+};
+
+// The light client downloads individual packs on demand.
+class _PackedPhoto extends StatefulWidget {
+  const _PackedPhoto(this.asset);
+  final String asset;
+  @override
+  State<_PackedPhoto> createState() => _PackedPhotoState();
+}
+
+class _PackedPhotoState extends State<_PackedPhoto> {
+  static final _files = <String, Future<ByteData>>{};
+  static Future<Uint8List> read(String asset) async {
+    final parts = asset.split('#');
+    final range = parts.last.split(',').map(int.parse);
+    final file = parts.first;
+    final pending = _files.remove(file) ?? rootBundle.load(file);
+    _files[file] = pending;
+    if (_files.length > 5) _files.remove(_files.keys.first);
+    try {
+      final bytes = await pending;
+      return Uint8List.sublistView(
+        bytes,
+        range.first,
+        range.first + range.last,
+      );
+    } catch (_) {
+      if (identical(_files[file], pending)) _files.remove(file);
+      rethrow;
+    }
+  }
+
+  late Future<Uint8List> bytes = read(widget.asset);
+  @override
+  void didUpdateWidget(_PackedPhoto oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.asset != oldWidget.asset) bytes = read(widget.asset);
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List>(
+    key: ValueKey(widget.asset),
+    future: bytes,
+    builder: (context, s) {
+      if (s.hasError)
+        return Center(
+          child: IconButton(
+            onPressed: () => setState(() => bytes = read(widget.asset)),
+            icon: const Icon(Icons.refresh),
+          ),
+        );
+      if (!s.hasData) return const SizedBox.shrink();
+      return Image.memory(
+        s.requireData,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+        cacheWidth: 540,
+      );
+    },
+  );
+}
+
+bool _hasMark(String? asset) =>
+    asset != null &&
+    (asset.startsWith(QuizEmblem.prefix) || _carMarks.containsKey(asset));
+
+Widget _mark(String asset) {
+  final rect = _carMarks[asset];
+  if (rect == null) return QuizEmblem(asset);
+  return Center(
+    child: AspectRatio(
+      aspectRatio: rect.$2 * rect.$3 / rect.$4,
+      child: ClipRect(
+        child: FractionallySizedBox(
+          alignment: Alignment.topLeft,
+          widthFactor: 1 / rect.$3,
+          heightFactor: 1 / rect.$4,
+          child: _PackedPhoto(rect.$1),
+        ),
+      ),
+    ),
+  );
+}
