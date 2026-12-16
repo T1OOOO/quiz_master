@@ -14,6 +14,9 @@ import 'package:quiz_app/heavy_stories.dart';
 
 class _DirectoryAssets extends CachingAssetBundle {
   @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      File(key).readAsStringSync();
+  @override
   Future<ByteData> load(String key) async =>
       ByteData.sublistView(File(key).readAsBytesSync());
 }

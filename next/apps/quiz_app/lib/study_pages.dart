@@ -1979,7 +1979,7 @@ class _ReadingImage extends StatelessWidget {
               ),
             ),
           ),
-          if (alt != null && alt.isNotEmpty)
+          if (alt != null && alt.isNotEmpty && !alt.contains('Quiz Master'))
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
               child: Text(

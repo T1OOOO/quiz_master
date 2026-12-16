@@ -330,11 +330,6 @@ void main() {
       await tester.tap(find.byKey(const Key('study-pause')));
       await tester.pump();
       expect(find.text('Reason from the source.'), findsOneWidget);
-      expect(find.text('A primary source'), findsNothing);
-      final sources = find.byType(ExpansionTile).last;
-      await tester.ensureVisible(sources);
-      await tester.tap(sources);
-      await tester.pumpAndSettle();
       expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
       expect(_currentQuestion(tester), firstQuestion);
@@ -375,6 +370,11 @@ void main() {
       await _pump(tester, const StudyArticlePage(moduleId: 'history'));
       expect(find.byKey(const Key('study-contents')), findsOneWidget);
       await tester.drag(find.byType(ListView).first, const Offset(0, -1600));
+      await tester.pumpAndSettle();
+      expect(find.text('A primary source'), findsNothing);
+      final sources = find.byType(ExpansionTile).last;
+      await tester.ensureVisible(sources);
+      await tester.tap(sources);
       await tester.pumpAndSettle();
       expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
       expect(find.text('World History'), findsOneWidget);

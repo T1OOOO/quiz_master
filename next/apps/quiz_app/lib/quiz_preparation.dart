@@ -890,58 +890,82 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
               ],
             ),
           ),
-          data: (markdown) => SingleChildScrollView(
-            key: const Key('quiz-prep-article'),
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-            child: _StudyArticleCard(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: LayoutBuilder(
-                  builder: (context, constraints) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (homeChapterIndex.containsKey('quiz/$quizId'))
-                        TopicEssay('quiz/$quizId'),
-                      if (quizId.startsWith('prep-flags-'))
-                        FilledButton.tonalIcon(
-                          icon: const Icon(Icons.flag_outlined),
-                          label: Text(
-                            Localizations.localeOf(context).languageCode == 'ru'
-                                ? 'Флаги стран · даты и символика'
-                                : 'Country flags',
+          data: (fullText) {
+            final heading = RegExp(
+              r'^## (Источники|Sources)\s*$',
+              multiLine: true,
+            ).firstMatch(fullText);
+            final markdown = heading == null
+                ? fullText
+                : fullText.substring(0, heading.start);
+            return SingleChildScrollView(
+              key: const Key('quiz-prep-article'),
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+              child: _StudyArticleCard(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (homeChapterIndex.containsKey('quiz/$quizId'))
+                          TopicEssay('quiz/$quizId'),
+                        if (quizId.startsWith('prep-flags-'))
+                          FilledButton.tonalIcon(
+                            icon: const Icon(Icons.flag_outlined),
+                            label: Text(
+                              Localizations.localeOf(context).languageCode ==
+                                      'ru'
+                                  ? 'Флаги стран · даты и символика'
+                                  : 'Country flags',
+                            ),
+                            onPressed: () => context.push('/play/flags?read=1'),
                           ),
-                          onPressed: () => context.push('/play/flags?read=1'),
+                        SelectionArea(
+                          child: constraints.maxWidth >= 540
+                              ? _markdownBody(context, markdown)
+                              : Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    for (final block in _studyMobileBlocks(
+                                      markdown,
+                                    ))
+                                      switch (block) {
+                                        _StudyMarkdownBlock(:final markdown) =>
+                                          _markdownBody(context, markdown),
+                                        _StudyTableBlock(
+                                          :final headers,
+                                          :final rows,
+                                        ) =>
+                                          _StudyMobileTable(
+                                            headers: headers,
+                                            rows: rows,
+                                          ),
+                                      },
+                                  ],
+                                ),
                         ),
-                      SelectionArea(
-                        child: constraints.maxWidth >= 540
-                            ? _markdownBody(context, markdown)
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (final block in _studyMobileBlocks(
-                                    markdown,
-                                  ))
-                                    switch (block) {
-                                      _StudyMarkdownBlock(:final markdown) =>
-                                        _markdownBody(context, markdown),
-                                      _StudyTableBlock(
-                                        :final headers,
-                                        :final rows,
-                                      ) =>
-                                        _StudyMobileTable(
-                                          headers: headers,
-                                          rows: rows,
-                                        ),
-                                    },
-                                ],
+                        if (heading != null)
+                          ExpansionTile(
+                            title: Text(heading.group(1)!),
+                            leading: const Icon(Icons.link),
+                            children: [
+                              SelectionArea(
+                                child: _markdownBody(
+                                  context,
+                                  fullText.substring(heading.end).trim(),
+                                ),
                               ),
-                      ),
-                    ],
+                            ],
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
         );
   }
 
@@ -958,10 +982,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
               asset.startsWith('assets/study/'))) {
         return _StudyImageFallback(label: alt);
       }
-      return _ReadingImage(
-        path: asset,
-        caption: alt != null && !alt.contains('Quiz Master') ? alt : null,
-      );
+      return _ReadingImage(path: asset, caption: alt);
     },
   );
 }

@@ -1310,6 +1310,20 @@ void main() {
         );
         if (quizId != 'philias-lifestyle-part-1' &&
             quizId != 'philias-lifestyle-part-2') {
+          for (
+            var frame = 0;
+            frame < 50 &&
+                find
+                    .byKey(const Key('study-image-fallback'))
+                    .evaluate()
+                    .isNotEmpty;
+            frame++
+          ) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 20)),
+            );
+            await tester.pump(const Duration(milliseconds: 16));
+          }
           expect(find.byKey(const Key('study-image-fallback')), findsNothing);
         }
         expect(adapter.selectedAttempt, isNull);
