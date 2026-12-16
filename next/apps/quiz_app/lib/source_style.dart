@@ -103,9 +103,9 @@ class SourceScaffold extends ConsumerWidget {
                       constraints: const BoxConstraints(maxWidth: 1032),
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
-                          20,
+                          compact ? 6 : 20,
                           compact ? 4 : 16,
-                          20,
+                          compact ? 6 : 20,
                           compact ? 4 : 12,
                         ),
                         child: Row(
@@ -200,7 +200,7 @@ class SourceScaffold extends ConsumerWidget {
                               builder: (context) =>
                                   MediaQuery.textScalerOf(context).scale(14) >
                                           22 ||
-                                      MediaQuery.sizeOf(context).width < 350
+                                      MediaQuery.sizeOf(context).width < 600
                                   ? IconButton(
                                       tooltip: _atlasQuizLabel(
                                         context,

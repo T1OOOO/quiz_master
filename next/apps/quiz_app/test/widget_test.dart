@@ -1332,7 +1332,7 @@ void main() {
             find.descendant(
               of: find.byKey(const Key('quiz-prep-article')),
               matching: find.byType(Scrollable),
-            ),
+            ).first,
           );
           expect(scrollable.position.maxScrollExtent, greaterThan(10000));
           scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
