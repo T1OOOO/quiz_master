@@ -525,13 +525,12 @@ class _VarietyReaderState extends State<_VarietyReader> {
                             borderRadius: BorderRadius.circular(10),
                             child: SizedBox.square(
                               dimension: 42,
-                              child: other.cover.startsWith(QuizEmblem.prefix)
-                                  ? QuizEmblem(other.cover)
-                                  : Image.asset(
-                                      other.cover,
-                                      fit: BoxFit.cover,
-                                      cacheWidth: 110,
-                                    ),
+                              child: Image.asset(
+                                other.cover,
+                                fit: BoxFit.contain,
+                                excludeFromSemantics: true,
+                                cacheWidth: 110,
+                              ),
                             ),
                           ),
                           title: Text(

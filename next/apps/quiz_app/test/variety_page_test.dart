@@ -26,6 +26,8 @@ void main() {
       expect(all.length, 33);
       expect(all.values.expand((x) => x).length, 1767);
       for (final group in all.entries) {
+        final cover = File('assets/quizipedia/collection-${group.key}.webp');
+        expect(cover.existsSync(), isTrue, reason: group.key);
         for (final (i, description) in group.value.indexed) {
           expect(
             description.length,

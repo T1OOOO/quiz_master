@@ -251,20 +251,19 @@ class _VarietyCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: item.cover.startsWith(QuizEmblem.prefix)
-                  ? QuizEmblem(item.cover)
-                  : Image.asset(
-                      item.cover,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => ColoredBox(
-                        color: theme.colorScheme.surfaceContainerHighest,
-                        child: Icon(
-                          item.icon,
-                          size: 48,
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                    ),
+              child: ColoredBox(
+                color: const Color(0xff12243b),
+                child: Image.asset(
+                  item.cover,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => Icon(
+                    item.icon,
+                    size: 48,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
@@ -349,8 +348,7 @@ class _VarietyItem {
     required this.description,
     required this.section,
     required this.icon,
-  }) : kind = null,
-       asset = null;
+  }) : kind = null;
 
   const _VarietyItem.practice({
     required this.id,
@@ -359,7 +357,6 @@ class _VarietyItem {
     required this.description,
     required this.section,
     required this.icon,
-    required this.asset,
   });
 
   final String id;
@@ -368,14 +365,12 @@ class _VarietyItem {
   final String description;
   final String section;
   final IconData icon;
-  final String? asset;
 
   String get game => kind == null ? '/play/$id' : '/varieties/$kind?play=1';
   String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
-  String get cover =>
-      asset ?? 'assets/quizipedia/${homeChapterIndex['play/$id']!.first[5]}';
+  String get cover => 'assets/quizipedia/collection-$id.webp';
 
   bool matches(String value) {
     final query = value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -395,7 +390,6 @@ const _varietyItems = <_VarietyItem>[
     description: "От крыльев махаона до надкрылий жука-оленя",
     section: 'Животные',
     icon: Icons.eco_outlined,
-    asset: "assets/quizipedia/media-animals-monarch_butterfly.jpg",
   ),
   _VarietyItem.practice(
     id: 'marine',
@@ -404,7 +398,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Акулы, скаты и обитатели коралловых рифов",
     section: 'Животные',
     icon: Icons.eco_outlined,
-    asset: "assets/quizipedia/media-animals-clownfish.jpg",
   ),
   _VarietyItem.practice(
     id: 'freshwater',
@@ -413,7 +406,6 @@ const _varietyItems = <_VarietyItem>[
     description: "От аквариумных рыб до обитателей Амазонки и Байкала",
     section: 'Животные',
     icon: Icons.eco_outlined,
-    asset: "assets/quizipedia/media-animals-goldfish.jpg",
   ),
   _VarietyItem.practice(
     id: 'conifers',
@@ -422,7 +414,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Сравните хвою, шишки и форму кроны",
     section: 'Растения',
     icon: Icons.eco_outlined,
-    asset: "assets/quizipedia/rare-plant-wollemia.webp",
   ),
   _VarietyItem.practice(
     id: 'flowers',
@@ -431,7 +422,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Орхидеи, магнолии и тропические кустарники",
     section: 'Растения',
     icon: Icons.eco_outlined,
-    asset: "assets/quizipedia/rare-plant-titan-arum.webp",
   ),
 
   _VarietyItem.practice(
@@ -441,7 +431,6 @@ const _varietyItems = <_VarietyItem>[
     description: 'Классика, слои и узнаваемые десерты.',
     section: 'Еда и напитки',
     icon: Icons.cake_outlined,
-    asset: 'assets/quizipedia/variety-cakes-02.webp',
   ),
   _VarietyItem.practice(
     id: 'pastries',
@@ -450,7 +439,6 @@ const _varietyItems = <_VarietyItem>[
     description: 'Небольшие десерты со всего мира.',
     section: 'Еда и напитки',
     icon: Icons.bakery_dining_outlined,
-    asset: 'assets/quizipedia/variety-pastries-02.webp',
   ),
   _VarietyItem.practice(
     id: 'hair',
@@ -459,7 +447,6 @@ const _varietyItems = <_VarietyItem>[
     description: 'Стили, силуэты и известные укладки.',
     section: 'Стиль',
     icon: Icons.content_cut_outlined,
-    asset: 'assets/quizipedia/variety-hair-03.webp',
   ),
   _VarietyItem.practice(
     id: "burgers",
@@ -468,7 +455,6 @@ const _varietyItems = <_VarietyItem>[
     description: "От классики до рисовых булочек",
     section: 'Еда и напитки',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-burgers-02.webp",
   ),
   _VarietyItem.practice(
     id: "sandwiches",
@@ -477,7 +463,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Открытые и закрытые сэндвичи мира",
     section: 'Еда и напитки',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-sandwiches-02.webp",
   ),
   _VarietyItem.practice(
     id: "drinks",
@@ -486,7 +471,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Узнайте напиток по сырью и подаче",
     section: 'Еда и напитки',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-drinks-02.webp",
   ),
   _VarietyItem.practice(
     id: "weather",
@@ -495,7 +479,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Облака и явления в атмосфере",
     section: 'Природа',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-weather-02.webp",
   ),
   _VarietyItem.practice(
     id: "fruit",
@@ -504,7 +487,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Сравните кожуру и мякоть плодов",
     section: 'Растения',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-fruit-02.webp",
   ),
   _VarietyItem.practice(
     id: "apples",
@@ -513,7 +495,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Подсказки о вкусе и происхождении",
     section: 'Растения',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/variety-apples-02.webp",
   ),
   _VarietyItem.practice(
     id: "branding",
@@ -522,7 +503,6 @@ const _varietyItems = <_VarietyItem>[
     description: "Выберите логотип по описанию",
     section: 'Техника',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/media-brands-apple.png",
   ),
   _VarietyItem.practice(
     id: "mixes",
@@ -531,7 +511,6 @@ const _varietyItems = <_VarietyItem>[
     description: "61 классический и современный микс",
     section: 'Еда и напитки',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/drink-mojito.webp",
   ),
   _VarietyItem.practice(
     id: "beverages",
@@ -540,7 +519,6 @@ const _varietyItems = <_VarietyItem>[
     description: "69 напитков из разных стран",
     section: 'Еда и напитки',
     icon: Icons.collections_outlined,
-    asset: "assets/quizipedia/art-drink-lemonade.webp",
   ),
   _VarietyItem.play(
     id: 'pasta',
