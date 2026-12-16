@@ -337,27 +337,34 @@ function initialize() {
     const fragment = document.createDocumentFragment();
     let count = 0;
     // Keep the layer as the top-level section, then cluster related meshes.
-    // This makes the long BodyParts3D inventory scannable without inventing
-    // names: labels are derived from the model's existing mesh identifiers.
     function subgroup(layer, mesh) {
-      const raw = key(mesh).toLowerCase();
+      const id = key(mesh);
+      // BodyParts3D meshes are keyed by FJ numbers. Group their English
+      // anatomical names, independently of the display language.
+      const raw = (detail[id]?.en || id).toLowerCase();
       const known = organ(mesh);
-      if (known) return known[1];
+      if (known) return t(known[1],known[2]);
       if (layer === 'skeleton') {
-        if (/skull|cranium|mandible|face|orbit|nasal|hyoid/.test(raw)) return t('Череп и лицо', 'Skull and face');
-        if (/vertebra|sacrum|coccyx|spine|rib|sternum|clavicle|scapula/.test(raw)) return t('Туловище', 'Trunk');
-        if (/femur|tibia|fibula|patella|foot|ankle|tars|metatars|toe|humerus|radius|ulna|hand|carpal|metacarp|finger/.test(raw)) return t('Конечности', 'Limbs');
-        return t('Другие кости', 'Other bones');
+        if (/tooth|incisor|canine|molar/.test(raw)) return t('Зубы','Teeth');
+        if (/vertebra|atlas|axis|sacrum|coccyx|spine/.test(raw)) return t('Позвоночник','Spine');
+        if (/rib|sternum|manubrium|costal|xiphoid/.test(raw)) return t('Грудная клетка','Rib cage');
+        if (/thumb|finger|hand|carpal|capitate|trapez|hamate|pisiform|lunate|scaphoid|triquetr/.test(raw)) return t('Кисть','Hand');
+        if (/clavicle|scapula|forearm|humerus|radius|ulna/.test(raw)) return t('Плечевой пояс и рука','Shoulder girdle and arm');
+        if (/foot|tars|toe|talus|cuboid|calcaneus|cuneiform bone/.test(raw)) return t('Стопа', 'Foot');
+        if (/femur|tibia|fibula|patella|hip bone|leg/.test(raw)) return t('Таз и нога', 'Pelvis and leg');
+        if (/cartilage|hyoid/.test(raw)) return t('Шея и гортань','Neck and larynx');
+        if (/skull|cranium|mandible|face|orbit|nasal|ethmoid|frontal|lacrimal|maxilla|occipital|palatine|parietal|sphenoid|temporal|vomer|zygomatic/.test(raw)) return t('Череп и лицо', 'Skull and face');
+        return t('Другие структуры','Other structures');
       }
-      if (layer === 'muscles') {
-        if (/head|face|neck|masseter|temporalis|eye|tongue/.test(raw)) return t('Голова и шея', 'Head and neck');
-        if (/arm|hand|forearm|wrist|finger|leg|thigh|calf|foot|glute/.test(raw)) return t('Конечности', 'Limbs');
-        return t('Туловище', 'Trunk');
-      }
-      if (layer === 'arteries' || layer === 'veins' || layer === 'nerves') {
-        if (/head|brain|carotid|jugular/.test(raw)) return t('Голова и шея', 'Head and neck');
-        if (/arm|hand|leg|foot|femoral|brachial/.test(raw)) return t('Конечности', 'Limbs');
-        return t('Туловище', 'Trunk');
+      if (layer==='organs') return t('Другие органы и их части','Other organs and parts');
+      if (layer === 'nerves') return t('Глазница','Orbit');
+      if (['muscles','arteries','veins','peripheral'].includes(layer)) {
+        if (/head of|caput/.test(raw) && /biceps|triceps/.test(raw)) return t('Верхняя конечность','Upper limb');
+        if (/brain|cerebr|carotid|jugular|face|facial|neck|cervic|masseter|temporalis|eye|tongue|lingual|labial|occipital|hyoid|nasal|auricular|ophthalm|orbital|retinal|mandibul|maxillar|mental |thyroid|scalene|crani|pterygoid/.test(raw)) return t('Голова и шея', 'Head and neck');
+        if (/arm|hand|wrist|finger|thumb|radial|ulnar|palmar|brachi|axill|carpi|pollicis|deltoid|cubital|cephalic vein|scapular/.test(raw)) return t('Верхняя конечность', 'Upper limb');
+        if (/leg|thigh|calf|foot|glute|femor|patell|tibi|fibul|popliteal|saphen|plantar|pedis|toe|halluc|vastus|soleus|gastrocnem|genicular|sciatic/.test(raw)) return t('Нижняя конечность', 'Lower limb');
+        if (/thorac|abdomin|costal|pectoral|hepatic|gastric|renal|pulmon|bronch|coronar|aorta|intercostal/.test(raw)) return t('Туловище','Trunk');
+        return t('Остальные структуры','Other structures');
       }
       return layers[layer][0];
     }
@@ -380,25 +387,25 @@ function initialize() {
         const subheading = document.createElement('div');
         subheading.className = 'contents-subgroup';
         subheading.textContent = cluster;
-        fragment.append(subheading);
+        if (clusters.size > 1) fragment.append(subheading);
         entries.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
-      for (const mesh of entries) {
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.className = 'contents-item';
-        item.textContent = displayName(key(mesh));
-        item.dataset.structure = key(mesh);
-        item.setAttribute('aria-current', String(mesh === selected));
-        item.addEventListener('click', () => {
-          select(mesh);
-          focus();
-          if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
-            setContentsOpen(false);
-          }
-        });
-        fragment.append(item);
-        count++;
-      }
+        for (const mesh of entries) {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'contents-item';
+          item.textContent = displayName(key(mesh));
+          item.dataset.structure = key(mesh);
+          item.setAttribute('aria-current', String(mesh === selected));
+          item.addEventListener('click', () => {
+            select(mesh);
+            focus();
+            if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
+              setContentsOpen(false);
+            }
+          });
+          fragment.append(item);
+          count++;
+        }
       }
     }
     if (!count) {
