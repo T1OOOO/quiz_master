@@ -17,8 +17,9 @@ class _DirectoryAssets extends CachingAssetBundle {
   Future<String> loadString(String key, {bool cache = true}) async =>
       File(key).readAsStringSync();
   @override
-  Future<ByteData> load(String key) async =>
-      ByteData.sublistView(File(key).readAsBytesSync());
+  Future<ByteData> load(String key) async => key == 'AssetManifest.bin'
+      ? await rootBundle.load(key)
+      : ByteData.sublistView(File(key).readAsBytesSync());
 }
 
 void main() {
