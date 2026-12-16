@@ -1445,6 +1445,15 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
     final t = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
+        leading: BackButton(
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/varieties/${item.slug}');
+            }
+          },
+        ),
         title: Text(item.label(ru)),
         actions: const [_VarietyFeedback()],
       ),

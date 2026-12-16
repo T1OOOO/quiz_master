@@ -351,7 +351,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
               ),
             );
           final pool = filtered(snapshot.requireData)
-              .where((c) => item.slug != 'cars' || _hasMark(c.entry.asset))
+              .where((c) => item.slug != 'cars' || _quizMark(c.entry.asset))
               .toList();
           if (pool.map((c) => c.entry.name).toSet().length < 2)
             return Scaffold(
@@ -385,7 +385,14 @@ class _VarietyReaderState extends State<_VarietyReader> {
             }
           },
         ),
-        title: Text(item.label(ru)),
+        titleSpacing: 4,
+        title: Text(
+          item.label(ru),
+          maxLines: 2,
+          style: MediaQuery.sizeOf(context).width < 480
+              ? t.textTheme.titleMedium
+              : null,
+        ),
         actions: [
           if (!wide)
             IconButton(

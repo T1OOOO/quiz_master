@@ -548,9 +548,11 @@ class _MainNavigation extends StatelessWidget {
       '/study/',
       '/series/',
     ].any(path.startsWith);
+    final inCollection = path.startsWith('/varieties/');
     final inLibrary = path == '/study' || path.startsWith('/study/');
     final inAtlases = path == '/atlases' || path.startsWith('/atlases/');
     if (!map &&
+        !inCollection &&
         !inQuiz &&
         !inLibrary &&
         !inAtlases &&
@@ -567,6 +569,7 @@ class _MainNavigation extends StatelessWidget {
     final selected = switch (path) {
       '/history' => null,
       '/varieties' => 2,
+      _ when inCollection => 2,
       _ when inLibrary => 1,
       _ when inAtlases || map => null,
       _ => 0,

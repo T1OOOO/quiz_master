@@ -56,7 +56,18 @@ class _CollectionRoundState extends State<_CollectionRound> {
     final current = done ? null : pool[step];
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.item.label(ru))),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/varieties/${widget.item.slug}');
+            }
+          },
+        ),
+        title: Text(widget.item.label(ru)),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

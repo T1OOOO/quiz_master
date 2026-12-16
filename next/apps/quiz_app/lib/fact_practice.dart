@@ -1007,7 +1007,22 @@ class _FactPracticePageState extends State<FactPracticePage> {
           value: (_index + 1) / _round!.length,
           borderRadius: BorderRadius.circular(6),
         ),
-        if (f.scope == 'countries') _CountryBanner(f.entityId),
+        if (f.scope == 'countries')
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Row(
+              children: [
+                _CountryBanner(f.entityId.split(':').first),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    _ru ? f.nameRu : f.nameEn,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+              ],
+            ),
+          ),
         if (animal && !_checked) ...[
           const SizedBox(height: 12),
           AtlasMedia(
@@ -1020,7 +1035,9 @@ class _FactPracticePageState extends State<FactPracticePage> {
         ],
         const SizedBox(height: 16),
         Text(
-          factQuestionPrompt(f, russian: _ru),
+          f.scope == 'countries'
+              ? _countryPrompt(f, _ru)
+              : factQuestionPrompt(f, russian: _ru),
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 12),
@@ -1188,13 +1205,15 @@ class _CountryBanner extends StatelessWidget {
       final flag = result.data?[code.toUpperCase()];
       if (flag is! String) return const SizedBox.shrink();
       return Padding(
-        padding: const EdgeInsets.only(top: 20),
+        padding: EdgeInsets.zero,
         child: Center(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.memory(
               base64Decode(flag.split(',').last),
-              height: 104,
+              height: 62,
+              width: 96,
+              fit: BoxFit.contain,
               excludeFromSemantics: true,
             ),
           ),
@@ -1202,4 +1221,68 @@ class _CountryBanner extends StatelessWidget {
       );
     },
   );
+}
+
+String _countryPrompt(StudyFact f, bool ru) {
+  final prompts = switch (f.fieldPath.split('.').first) {
+    'capital' => ('Какой город служит столицей?', 'Which city is the capital?'),
+    'languages' => (
+      'На каком языке здесь говорят?',
+      'Which language is spoken here?',
+    ),
+    'official_languages' => (
+      'Какой язык имеет официальный статус?',
+      'Which language has official status?',
+    ),
+    'currencies' => (
+      'Какая валюта здесь в обращении?',
+      'Which currency is used here?',
+    ),
+    'neighbors' => (
+      'С какой страной есть общая граница?',
+      'Which country shares a border with it?',
+    ),
+    'region' => (
+      'В какой части света находится эта страна?',
+      'Which part of the world is it in?',
+    ),
+    'subregion' => (
+      'К какому субрегиону относится эта страна?',
+      'Which subregion does it belong to?',
+    ),
+    'area_km2' => ('Какова площадь страны?', 'What is its area?'),
+    'population' => ('Сколько здесь жителей?', 'What is its population?'),
+    'president' => (
+      'Кто возглавляет государство?',
+      'Who is the head of state?',
+    ),
+    _ => switch (f.fieldRu) {
+      'Достопримечательность' => (
+        'Какая достопримечательность находится в этой стране?',
+        'Which landmark is in this country?',
+      ),
+      'Блюдо' => (
+        'Какое блюдо характерно для местной кухни?',
+        'Which dish is associated with the local cuisine?',
+      ),
+      'Учёный' => (
+        'Какой учёный связан с этой страной?',
+        'Which scientist is associated with this country?',
+      ),
+      'Мост' => ('Какой мост здесь находится?', 'Which bridge is found here?'),
+      'Спортивная команда' => (
+        'Какая команда представляет эту страну?',
+        'Which team represents this country?',
+      ),
+      'Интересный факт' => (
+        'Что верно для этой страны?',
+        'Which statement is true about this country?',
+      ),
+      _ => (
+        'Выберите подходящий вариант. ${f.fieldRu}',
+        'Choose the matching answer. ${f.fieldEn}',
+      ),
+    },
+  };
+  return ru ? prompts.$1 : prompts.$2;
 }

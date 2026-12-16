@@ -96,3 +96,23 @@ Widget _mark(String asset) {
     ),
   );
 }
+
+// A word inside a shield is still an answer. Keep these badges in the
+// catalogue, while limiting the drill to recognisable pictorial marks.
+bool _quizMark(String? asset) =>
+    _hasMark(asset) &&
+    !const {
+      'assets/quizipedia/quiz-cars-344083.webp', // Lamborghini
+      'assets/quizipedia/quiz-cars-9590148.webp', // Nissan
+      'assets/quizipedia/quiz-cars-548599.webp', // Lotus
+      'assets/quizipedia/quiz-cars-393076.webp', // Volvo
+      'assets/quizipedia/quiz-cars-1273305.webp', // Morgan
+      'assets/quizipedia/quiz-cars-2131305.webp', // Rolls-Royce
+      'assets/quizipedia/quiz-cars-377634.webp', // Peugeot
+      'assets/quizipedia/quiz-cars-1317211.webp', // Pagani
+      'assets/quizipedia/quiz-cars-8421774.webp', // Wartburg
+      'assets/quizipedia/quiz-cars-24050852.webp', // Alfa Romeo
+      'assets/quizipedia/quiz-cars-306735.webp', // Plymouth
+      'assets/quizipedia/quiz-cars-1002298.webp', // Aston Martin
+      'assets/quizipedia/quiz-cars-763466.webp', // Lancia
+    }.contains(asset);
