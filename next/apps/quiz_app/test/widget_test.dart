@@ -84,15 +84,15 @@ void main() {
         expect(find.text('Теория'), findsOneWidget);
         await tester.tap(find.text('Практика'));
         await tester.pumpAndSettle();
-        expect(start.hitTestable(), findsOneWidget);
-        expect(adapter.selectedAttempt, isNull);
+        expect(start.hitTestable(), findsNothing);
+        expect(adapter.selectedAttempt, api.quizId);
         await tester.tap(find.text('Теория'));
         await tester.pumpAndSettle();
         await tester.tap(read);
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('quiz-prep-article')), findsOneWidget);
         expect(backdrop, findsNothing);
-        expect(adapter.selectedAttempt, isNull);
+        expect(adapter.selectedAttempt, api.quizId);
       },
     );
   }

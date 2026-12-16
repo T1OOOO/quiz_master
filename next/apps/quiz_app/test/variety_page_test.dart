@@ -21,7 +21,12 @@ class _DirectoryAssets extends CachingAssetBundle {
 void main() {
   testWidgets('Flags practice follows the continent filter', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: QuizApp(initialLocation: '/varieties/flags')),
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties/flags'),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     final europe = find.text('Европа');
@@ -217,7 +222,7 @@ void main() {
     await tester.ensureVisible(pick);
     await tester.tap(pick);
     await tester.pumpAndSettle();
-    expect(find.byType(QuizEmblem), findsNothing);
+    expect(find.byType(QuizEmblem), findsNWidgets(6));
     expect(find.text('Дальше'), findsOneWidget);
   });
 

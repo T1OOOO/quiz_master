@@ -105,6 +105,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
   String? _field, _chosen;
   bool _reference = false;
   bool _reading = true;
+  int _tabReset = 0;
   (String, String?, String, int)? _roundFilter;
   (String, String?, String, int) get _filter =>
       (_scope, _field, _query, _length);
@@ -677,7 +678,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
     return Column(
       children: [
         DefaultTabController(
-          key: ValueKey(mode),
+          key: ValueKey((mode, _tabReset)),
           length: 3,
           initialIndex: mode,
           child: LessonNavigation(
@@ -690,7 +691,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 } else if (visible.isNotEmpty) {
                   _start(visible);
                 } else {
-                  setState(() => _reference = false);
+                  setState(() {
+                    _reference = true;
+                    _tabReset++;
+                  });
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(

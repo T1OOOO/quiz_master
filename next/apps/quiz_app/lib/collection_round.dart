@@ -19,7 +19,7 @@ String _continentTitle(String key, bool ru) => key.isEmpty
           key;
 
 class _CollectionRound extends StatefulWidget {
-  const _CollectionRound(this.item, this.cards, this.ru);
+  const _CollectionRound(this.item, this.cards, this.ru, {super.key});
   final _VarietyItem item;
   final List<_Specimen> cards;
   final bool ru;

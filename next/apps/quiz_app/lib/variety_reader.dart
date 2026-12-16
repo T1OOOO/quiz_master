@@ -353,7 +353,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
           final pool = filtered(snapshot.requireData)
               .where((c) => item.slug != 'cars' || _hasMark(c.entry.asset))
               .toList();
-          if (pool.length < 2)
+          if (pool.map((c) => c.entry.name).toSet().length < 2)
             return Scaffold(
               appBar: AppBar(),
               body: Center(
@@ -362,7 +362,12 @@ class _VarietyReaderState extends State<_VarietyReader> {
                 ),
               ),
             );
-          return _CollectionRound(item, pool, ru);
+          return _CollectionRound(
+            item,
+            pool,
+            ru,
+            key: ValueKey((item.slug, ru, continent)),
+          );
         },
       );
     return Scaffold(

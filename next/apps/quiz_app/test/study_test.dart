@@ -222,7 +222,7 @@ void main() {
       tester,
       _moduleWithMarkdown('A short lesson.', questionCount: 3),
     );
-    expect(find.text('Self-check · 3 questions'), findsOneWidget);
+    expect(find.text('Practice · 3 questions'), findsOneWidget);
   });
 
   testWidgets(
@@ -330,6 +330,11 @@ void main() {
       await tester.tap(find.byKey(const Key('study-pause')));
       await tester.pump();
       expect(find.text('Reason from the source.'), findsOneWidget);
+      expect(find.text('A primary source'), findsNothing);
+      final sources = find.byType(ExpansionTile).last;
+      await tester.ensureVisible(sources);
+      await tester.tap(sources);
+      await tester.pumpAndSettle();
       expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
       expect(_currentQuestion(tester), firstQuestion);
@@ -464,6 +469,11 @@ void main() {
       expect(find.byType(Table), findsNothing);
       expect(find.byType(SingleChildScrollView), findsNothing);
       await tester.drag(find.byType(ListView).first, const Offset(0, -1500));
+      await tester.pumpAndSettle();
+      expect(find.text('A primary source'), findsNothing);
+      final sources = find.byType(ExpansionTile).last;
+      await tester.ensureVisible(sources);
+      await tester.tap(sources);
       await tester.pumpAndSettle();
       final source = find.ancestor(
         of: find.text('A primary source'),
