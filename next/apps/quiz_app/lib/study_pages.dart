@@ -540,6 +540,26 @@ String _referenceKind(String category, bool ru) => switch (category) {
   _ => ru ? 'Статья' : 'Article',
 };
 
+String _studyLibraryGroup(StudyModule module) {
+  if (module.category != 'Известные спортсмены') return module.category;
+  final parts = module.description.split('·');
+  final sport = parts.length < 2 ? '' : parts.last.trim();
+  return sport.isEmpty ? module.category : sport;
+}
+
+ScrollbarThemeData _studyLibraryScrollbarTheme(BuildContext context) {
+  final colors = Theme.of(context).colorScheme;
+  return ScrollbarTheme.of(context).copyWith(
+    thumbColor: WidgetStatePropertyAll(colors.primary),
+    trackColor: WidgetStatePropertyAll(
+      colors.primaryContainer.withValues(alpha: .48),
+    ),
+    trackBorderColor: WidgetStatePropertyAll(colors.outlineVariant),
+    thickness: const WidgetStatePropertyAll(8),
+    radius: const Radius.circular(12),
+  );
+}
+
 class StudyLibraryPage extends ConsumerStatefulWidget {
   const StudyLibraryPage({super.key, this.category});
   final String? category;
@@ -550,11 +570,13 @@ class StudyLibraryPage extends ConsumerStatefulWidget {
 
 class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
   final _feed = ScrollController();
+  final _contents = ScrollController();
   String? _selectedModuleId;
   int _selection = 0;
   @override
   void dispose() {
     _feed.dispose();
+    _contents.dispose();
     super.dispose();
   }
 
@@ -607,14 +629,20 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               final groups = <String, List<StudyModule>>{};
               for (final m in modules) {
                 if (category != null && category != m.category) continue;
-                if (!'${m.title} ${m.category}'
+                if (!'${m.title} ${m.category} ${m.description}'
                     .toLowerCase()
                     .replaceAll('ё', 'е')
                     .contains(_query))
                   continue;
-                (groups[m.category] ??= []).add(m);
+                (groups[_studyLibraryGroup(m)] ??= []).add(m);
               }
-              final names = groups.keys.toList()..sort();
+              final names = groups.keys.toList()
+                ..sort((a, b) {
+                  final byCategory = groups[a]!.first.category.compareTo(
+                    groups[b]!.first.category,
+                  );
+                  return byCategory == 0 ? a.compareTo(b) : byCategory;
+                });
               for (final group in groups.values) {
                 group.sort((a, b) => a.title.compareTo(b.title));
               }
@@ -738,48 +766,61 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                             onClose: () =>
                                 setState(() => _selectedModuleId = null),
                           ),
-                    entries: (close) => ListView(
-                      primary: false,
-                      padding: const EdgeInsets.all(6),
-                      children: [
-                        for (final item in visual)
-                          ListTile(
-                            dense: true,
-                            leading: Icon(item.$4, size: 18),
-                            title: Text(ru ? item.$1 : item.$2),
-                            onTap: () {
-                              close();
-                              context.push(item.$3);
-                            },
-                          ),
-                        for (final name in names)
-                          ListTile(
-                            dense: true,
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            title: Text(
-                              name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
+                    entries: (close) => ScrollbarTheme(
+                      data: _studyLibraryScrollbarTheme(context),
+                      child: Scrollbar(
+                        key: const Key('study-library-contents-scrollbar'),
+                        controller: _contents,
+                        thumbVisibility: true,
+                        trackVisibility: true,
+                        interactive: true,
+                        child: ListView(
+                          controller: _contents,
+                          primary: false,
+                          padding: const EdgeInsets.all(6),
+                          children: [
+                            for (final item in visual)
+                              ListTile(
+                                dense: true,
+                                leading: Icon(item.$4, size: 18),
+                                title: Text(ru ? item.$1 : item.$2),
+                                onTap: () {
+                                  close();
+                                  context.push(item.$3);
+                                },
                               ),
-                            ),
-                            trailing: Text('${groups[name]!.length}'),
-                            onTap: () {
-                              close();
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              if (_feed.hasClients)
-                                _feed.animateTo(
-                                  min(
-                                    _feed.position.maxScrollExtent,
-                                    offsets[name]!,
+                            for (final name in names)
+                              ListTile(
+                                dense: true,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                title: Text(
+                                  name,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
                                   ),
-                                  duration: const Duration(milliseconds: 280),
-                                  curve: Curves.easeOut,
-                                );
-                            },
-                          ),
-                      ],
+                                ),
+                                trailing: Text('${groups[name]!.length}'),
+                                onTap: () {
+                                  close();
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                  if (_feed.hasClients)
+                                    _feed.animateTo(
+                                      min(
+                                        _feed.position.maxScrollExtent,
+                                        offsets[name]!,
+                                      ),
+                                      duration: const Duration(
+                                        milliseconds: 280,
+                                      ),
+                                      curve: Curves.easeOut,
+                                    );
+                                },
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
                     body: Column(
                       children: [
@@ -807,142 +848,154 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                           ),
                         ),
                         Expanded(
-                          child: CustomScrollView(
-                            controller: _feed,
-                            slivers: [
-                              if (visual.isNotEmpty)
-                                SliverPadding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                  sliver: SliverGrid.builder(
-                                    gridDelegate:
-                                        SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: visualCols,
-                                          mainAxisExtent: linkHeight,
-                                          crossAxisSpacing: 8,
-                                        ),
-                                    itemCount: visual.length,
-                                    itemBuilder: (context, i) {
-                                      final item = visual[i];
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 5,
-                                        ),
-                                        child: OutlinedButton.icon(
-                                          style: OutlinedButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                            alignment: Alignment.centerLeft,
-                                          ),
-                                          onPressed: () =>
-                                              context.push(item.$3),
-                                          icon: Icon(item.$4),
-                                          label: Text(
-                                            ru ? item.$1 : item.$2,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              if (names.isEmpty && visual.isEmpty)
-                                SliverToBoxAdapter(
-                                  child: Center(
-                                    child: Text(l10n.uiNoGamesMatchYourSearch),
-                                  ),
-                                ),
-                              for (final name in names) ...[
-                                SliverToBoxAdapter(
-                                  child: SizedBox(
-                                    height: header,
-                                    child: Padding(
+                          child: ScrollbarTheme(
+                            data: _studyLibraryScrollbarTheme(context),
+                            child: Scrollbar(
+                              key: const Key('study-library-feed-scrollbar'),
+                              controller: _feed,
+                              thumbVisibility: true,
+                              trackVisibility: true,
+                              interactive: true,
+                              child: CustomScrollView(
+                                controller: _feed,
+                                slivers: [
+                                  if (visual.isNotEmpty)
+                                    SliverPadding(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 16,
                                       ),
-                                      child: Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: Text(
-                                          name,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w800,
+                                      sliver: SliverGrid.builder(
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: visualCols,
+                                              mainAxisExtent: linkHeight,
+                                              crossAxisSpacing: 8,
+                                            ),
+                                        itemCount: visual.length,
+                                        itemBuilder: (context, i) {
+                                          final item = visual[i];
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 5,
+                                            ),
+                                            child: OutlinedButton.icon(
+                                              style: OutlinedButton.styleFrom(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                    ),
+                                                alignment: Alignment.centerLeft,
                                               ),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
+                                              onPressed: () =>
+                                                  context.push(item.$3),
+                                              icon: Icon(item.$4),
+                                              label: Text(
+                                                ru ? item.$1 : item.$2,
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  if (names.isEmpty && visual.isEmpty)
+                                    SliverToBoxAdapter(
+                                      child: Center(
+                                        child: Text(
+                                          l10n.uiNoGamesMatchYourSearch,
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                                SliverPadding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    16,
-                                    0,
-                                    16,
-                                    10,
-                                  ),
-                                  sliver: SliverGrid.builder(
-                                    gridDelegate:
-                                        SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: cols,
-                                          mainAxisExtent: height,
-                                          crossAxisSpacing: 10,
-                                          mainAxisSpacing: 10,
-                                        ),
-                                    itemCount: groups[name]!.length,
-                                    itemBuilder: (context, index) {
-                                      final m = groups[name]![index];
-                                      final route =
-                                          '/study/${Uri.encodeComponent(m.id)}';
-                                      return _TopicTile(
-                                        key: ValueKey(route),
-                                        title: m.title,
-                                        visitKey: route,
-                                        art: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            14,
+                                  for (final name in names) ...[
+                                    SliverToBoxAdapter(
+                                      child: SizedBox(
+                                        height: header,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 16,
                                           ),
-                                          child: Image.asset(
-                                            _libraryArt(m),
-                                            cacheWidth: 248,
-                                            fit: BoxFit.contain,
+                                          child: Align(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              name,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w800,
+                                                  ),
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
                                           ),
                                         ),
-                                        details: Text(
-                                          l10n.studyReadingMinutes(
-                                            m.readingMinutesEstimate,
-                                          ),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        onTap: () {
-                                          if (showSideArticle) {
-                                            setState(() {
-                                              _selectedModuleId = m.id;
-                                              _selection++;
-                                            });
-                                          } else {
-                                            context.push(route);
-                                          }
+                                      ),
+                                    ),
+                                    SliverPadding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        16,
+                                        0,
+                                        16,
+                                        10,
+                                      ),
+                                      sliver: SliverGrid.builder(
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: cols,
+                                              mainAxisExtent: height,
+                                              crossAxisSpacing: 10,
+                                              mainAxisSpacing: 10,
+                                            ),
+                                        itemCount: groups[name]!.length,
+                                        itemBuilder: (context, index) {
+                                          final m = groups[name]![index];
+                                          final route =
+                                              '/study/${Uri.encodeComponent(m.id)}';
+                                          return _TopicTile(
+                                            key: ValueKey(route),
+                                            title: m.title,
+                                            visitKey: route,
+                                            art: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              child: Image.asset(
+                                                _libraryArt(m),
+                                                cacheWidth: 248,
+                                                fit: BoxFit.contain,
+                                              ),
+                                            ),
+                                            details: Text(
+                                              l10n.studyReadingMinutes(
+                                                m.readingMinutesEstimate,
+                                              ),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            onTap: () {
+                                              if (showSideArticle) {
+                                                setState(() {
+                                                  _selectedModuleId = m.id;
+                                                  _selection++;
+                                                });
+                                              } else {
+                                                context.push(route);
+                                              }
+                                            },
+                                          );
                                         },
-                                      );
-                                    },
+                                      ),
+                                    ),
+                                  ],
+                                  const SliverToBoxAdapter(
+                                    child: SizedBox(height: 80),
                                   ),
-                                ),
-                              ],
-                              const SliverToBoxAdapter(
-                                child: SizedBox(height: 80),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ],

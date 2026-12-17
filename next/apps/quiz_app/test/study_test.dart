@@ -59,6 +59,47 @@ void main() {
     );
   });
 
+  testWidgets('library groups athletes by sport and exposes draggable rails', (
+    tester,
+  ) async {
+    StudyModule athlete(String id, String title, String sport) => StudyModule(
+      id: id,
+      title: title,
+      description: 'Country · $sport',
+      category: 'Известные спортсмены',
+      readingMinutesEstimate: 1,
+      articleMarkdown: 'Context',
+      objectives: const [],
+      sourceQuizIds: const [],
+      sources: moduleFixture.sources,
+      questions: moduleFixture.questions,
+    );
+    await tester.binding.setSurfaceSize(const Size(1280, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await _pump(
+      tester,
+      const StudyLibraryPage(),
+      modules: [
+        athlete('sport-athlete-a', 'Basketball player', 'Баскетбол'),
+        athlete('sport-athlete-b', 'Tennis player', 'Теннис'),
+      ],
+    );
+
+    expect(find.text('Баскетбол'), findsWidgets);
+    expect(find.text('Теннис'), findsWidgets);
+    final feed = tester.widget<Scrollbar>(
+      find.byKey(const Key('study-library-feed-scrollbar')),
+    );
+    final contents = tester.widget<Scrollbar>(
+      find.byKey(const Key('study-library-contents-scrollbar')),
+    );
+    expect(feed.thumbVisibility, isTrue);
+    expect(contents.thumbVisibility, isTrue);
+    expect(feed.interactive, isTrue);
+    expect(contents.interactive, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('wide library keeps its catalogue while an article opens aside', (
     tester,
   ) async {

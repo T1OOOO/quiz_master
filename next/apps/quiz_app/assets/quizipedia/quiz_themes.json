@@ -509,8 +509,8 @@
    ]
   ],
   [
-   "Морские гиганты, рептилии и необычные рыбы",
-   "Sea giants, reptiles and unusual fish",
+   "Морские животные, рептилии и амфибии",
+   "Marine animals, reptiles and amphibians",
    [
     "media-animals-west_indian_ocean_coelacanth.jpg",
     "media-animals-leafy_seadragon.jpg",
@@ -622,15 +622,11 @@
     "food-kind-q570038.webp",
     "quiz-salads-5593822.webp",
     "quiz-salads-31611374.webp",
-    "quiz-salads-199795.webp",
     "quiz-salads-34864874.webp",
     "quiz-salads-29792246.webp",
     "quiz-salads-17085543.webp",
-    "quiz-salads-1950442.webp",
     "quiz-salads-9167177.webp",
-    "quiz-salads-39929318.webp",
     "quiz-salads-40980278.webp",
-    "quiz-salads-21792468.webp",
     "quiz-salads-15056714.webp",
     "quiz-salads-2107103.webp",
     "quiz-salads-10563741.webp",
@@ -638,8 +634,12 @@
     "quiz-salads-5031617.webp",
     "quiz-salads-41494488.webp",
     "quiz-salads-3077190.webp",
-    "quiz-salads-5068428.webp",
-    "quiz-salads-4151647.webp"
+    "quiz-salads-pipirrana.webp",
+    "quiz-salads-acar.webp",
+    "quiz-salads-sunomono.webp",
+    "quiz-salads-namasu.webp",
+    "quiz-salads-chevre-chaud.webp",
+    "quiz-salads-antalya-piyaz.webp"
    ]
   ],
   [
@@ -651,31 +651,31 @@
     "food-kind-q281278.webp",
     "food-kind-q1104585.webp",
     "quiz-salads-51360262.webp",
-    "quiz-salads-1310911.webp",
     "quiz-salads-4759029.webp",
     "quiz-salads-20497486.webp",
     "quiz-salads-29714187.webp",
     "quiz-salads-20755581.webp",
     "quiz-salads-12386361.webp",
     "quiz-salads-29798065.webp",
-    "quiz-salads-16651451.webp",
     "quiz-salads-14650947.webp",
     "quiz-salads-1517937.webp",
     "quiz-salads-36643469.webp",
     "quiz-salads-8209198.webp",
     "quiz-salads-347454.webp",
     "quiz-salads-23101984.webp",
-    "quiz-salads-425055.webp",
     "quiz-salads-44552245.webp",
     "quiz-salads-4087690.webp",
-    "quiz-salads-4151690.webp",
-    "quiz-salads-263656.webp",
-    "quiz-salads-8875410.webp",
     "quiz-salads-4153705.webp",
     "quiz-salads-23613409.webp",
     "quiz-salads-6059105.webp",
     "quiz-salads-23421937.webp",
-    "quiz-salads-47862657.webp"
+    "quiz-salads-47862657.webp",
+    "quiz-salads-lyonnaise.webp",
+    "quiz-salads-landaise.webp",
+    "quiz-salads-ensaladilla-rusa.webp",
+    "quiz-salads-yam-wun-sen.webp",
+    "quiz-salads-tunisian.webp",
+    "quiz-salads-parisienne.webp"
    ]
   ]
  ],
@@ -1349,8 +1349,6 @@
    "Акулы, скаты и морские глубины",
    "Sharks, rays and ocean depths",
    [
-    "media-animals-chambered_nautilus.jpg",
-    "media-animals-immortal_jellyfish.jpg",
     "rare-animal-red_handfish.webp",
     "rare-animal-goblin_shark.webp",
     "rare-animal-megamouth.webp",
@@ -1430,7 +1428,9 @@
     "rare-animal-satanic_leaf_tailed_gecko.webp",
     "rare-animal-panamanian_golden_frog.webp",
     "rare-animal-corroboree_frog.webp",
-    "rare-animal-oregon_spotted_frog.webp"
+    "rare-animal-oregon_spotted_frog.webp",
+    "media-animals-chambered_nautilus.jpg",
+    "media-animals-immortal_jellyfish.jpg"
    ]
   ]
  ]

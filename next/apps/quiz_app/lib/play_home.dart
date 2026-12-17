@@ -1270,9 +1270,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           },
         );
 
-        Widget coverFor(_Leaf card) =>
-            _categoryCat(card.topic, card.path, card.title);
-
         Widget leafTile(
           _Leaf card,
           double w,
@@ -1287,7 +1284,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             visitKey: _visitKeys(Uri.parse(card.path)).lastOrNull,
             art: ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: coverFor(card),
+              child: _chapterCover(card),
             ),
             details: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2013,6 +2010,50 @@ class _TopicAtlases extends StatelessWidget {
 }
 
 typedef _ContentsLayout = ContentsLayout;
+
+// The same bank can supply several distinct lessons. Match the field set,
+// rather than the translated chapter title or the parent category.
+const _geographyCovers = <String, String>{
+  'fact-countries/capital,languages,official_languages':
+      'assets/quizipedia/var-pack-26.bin#358550,45612',
+  'fact-countries/neighbors': 'assets/quizipedia/var-pack-26.bin#404162,45392',
+  'fact-countries/waters': 'assets/quizipedia/var-pack-26.bin#449554,48080',
+  'fact-countries/area_km2,population':
+      'assets/quizipedia/var-pack-26.bin#497634,41574',
+  'fact-countries/region,subregion':
+      'assets/quizipedia/var-pack-26.bin#539208,47492',
+  'fact-countries/currencies': 'assets/quizipedia/var-pack-26.bin#586700,45454',
+  'fact-countries/religion_shares,culture':
+      'assets/quizipedia/var-pack-26.bin#632154,48770',
+  'fact-countries/links,president':
+      'assets/quizipedia/var-pack-26.bin#680924,45858',
+  'fact-landmarks/country,city':
+      'assets/quizipedia/var-pack-26.bin#726782,46228',
+  'fact-landmarks/explanation':
+      'assets/quizipedia/var-pack-26.bin#773010,48360',
+  'geography-maps/0': 'assets/quizipedia/var-pack-26.bin#821370,46426',
+  'geography-maps/1': 'assets/quizipedia/var-pack-26.bin#867796,46088',
+};
+
+Widget _chapterCover(_Leaf card) {
+  final uri = Uri.parse(card.path);
+  final parts = uri.pathSegments;
+  final id = parts.length > 1 && parts.first == 'series'
+      ? parts.last
+      : parts.length > 1
+      ? parts[1]
+      : '';
+  final field = uri.queryParameters['fields'] ?? uri.queryParameters['part'];
+  final custom = _geographyCovers['$id/$field'];
+  if (custom != null) return _PackedPhoto(custom);
+  return Image.asset(
+    card.art,
+    cacheWidth: 288,
+    fit: BoxFit.cover,
+    excludeFromSemantics: true,
+    errorBuilder: (_, _, _) => _categoryCat(card.topic, card.path, card.title),
+  );
+}
 
 Widget _categoryCat(String topic, String path, String title) {
   final subject = '$path $title'.toLowerCase();
