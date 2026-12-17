@@ -1,5 +1,19 @@
 import 'package:flutter/material.dart';
 
+// Bundled reference points have const nested properties. Keep source data intact.
+Map<String, dynamic> categorizedLandmark(Map<String, dynamic> feature) {
+  final properties = feature['properties'] as Map;
+  return {
+    ...feature,
+    'properties': <String, dynamic>{
+      ...Map<String, dynamic>.from(properties),
+      'map_category': placeCategory(
+        properties['categories'] as List? ?? const [],
+      ),
+    },
+  };
+}
+
 String placeCategory(List categories) {
   for (final category in ['mountains', 'depressions', 'deserts', 'reserves']) {
     if (categories.contains(category)) return category;

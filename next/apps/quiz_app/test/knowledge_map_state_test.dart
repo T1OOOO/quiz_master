@@ -3,7 +3,23 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/knowledge_map/map_state.dart';
 
+import 'package:quiz_app/knowledge_map/landmarks_browser.dart';
+
 void main() {
+  test('map setup accepts immutable reference landmark properties twice', () {
+    const source = <String, dynamic>{
+      'properties': {
+        'name': 'Landmark',
+        'categories': ['museum'],
+      },
+    };
+    for (var i = 0; i < 2; i++) {
+      final feature = categorizedLandmark(source);
+      expect(feature['properties']['name'], 'Landmark');
+      expect(feature['properties']['map_category'], placeCategory(['museum']));
+      expect(source['properties'], isNot(contains('map_category')));
+    }
+  });
   test('retries a temporary 503 map asset failure and recovers', () async {
     var calls = 0;
     final delays = <Duration>[];

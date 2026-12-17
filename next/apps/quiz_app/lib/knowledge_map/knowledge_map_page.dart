@@ -1017,10 +1017,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       // use the same source, pin, browser and detail-card paths as every other
       // clickable place on the map.
       landmarks!['features'] = [
-        ...landmarks!['features'] as List,
-        ..._atlasReferenceFeatures.map(
-          (feature) => Map<String, dynamic>.from(feature),
-        ),
+        for (final feature in landmarks!['features'] as List)
+          categorizedLandmark(feature as Map<String, dynamic>),
+        ..._atlasReferenceFeatures.map(categorizedLandmark),
       ];
       places = landmarks!['features'] as List;
       final interesting =
@@ -1669,10 +1668,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           belowLayerId: _smallFlagLayer,
           minzoom: 2,
         );
-      }
-      for (final feature in landmarks!['features'] as List) {
-        final p = feature['properties'] as Map<String, dynamic>;
-        p['map_category'] = placeCategory(p['categories'] as List? ?? const []);
       }
       await addLabelLayer('capital-labels', capitals!, 4);
       await addLabelLayer('water-labels', waterLabels!, 0);
