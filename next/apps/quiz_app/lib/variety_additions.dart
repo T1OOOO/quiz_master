@@ -1239,9 +1239,9 @@ const _newImages = <String, List<String>>{
     "assets/quizipedia/var-pack-26.bin#0,22770",
     "assets/quizipedia/var-pack-26.bin#22770,19066",
     "assets/quizipedia/var-pack-26.bin#41836,20910",
-    "assets/quizipedia/var-pack-26.bin#62746,45566",
+    "assets/quizipedia/var-pack-26.bin#913884,52186",
     "assets/quizipedia/var-pack-26.bin#108312,22618",
-    "assets/quizipedia/var-pack-26.bin#130930,58864",
+    "assets/quizipedia/var-pack-26.bin#966070,21610",
     "assets/quizipedia/var-pack-26.bin#189794,21550",
     "assets/quizipedia/var-pack-26.bin#211344,23148",
     "assets/quizipedia/var-pack-26.bin#234492,20672",
@@ -1307,11 +1307,11 @@ const _newCredits = <String, (String, String, String, String)>{
     "https://www.strongbow.com/",
     "https://commons.wikimedia.org/wiki/File:Strongbow_Gold_Apple.jpg",
   ),
-  "assets/quizipedia/var-pack-26.bin#62746,45566": (
-    "https://commons.wikimedia.org/wiki/File:Bulmers_Ciders_sample_set.jpg",
-    "Wikimedia Commons · см. страницу файла",
+  "assets/quizipedia/var-pack-26.bin#913884,52186": (
     "https://bulmers.ie/our-products/",
-    "https://commons.wikimedia.org/wiki/File:Bulmers_Ciders_sample_set.jpg",
+    "Bulmers · фото продукта",
+    "https://bulmers.ie/our-products/",
+    "",
   ),
   "assets/quizipedia/var-pack-26.bin#108312,22618": (
     "https://www.thatcherscider.co.uk/ciders/gold",
@@ -1319,11 +1319,11 @@ const _newCredits = <String, (String, String, String, String)>{
     "https://www.thatcherscider.co.uk/ciders/gold",
     "https://www.thatcherscider.co.uk/ciders/gold",
   ),
-  "assets/quizipedia/var-pack-26.bin#130930,58864": (
+  "assets/quizipedia/var-pack-26.bin#966070,21610": (
     "https://kopparberg.com/our-products/kopparberg-crisp-apple/",
     "Kopparberg · фото продукта",
     "https://kopparberg.com/our-products/kopparberg-crisp-apple/",
-    "https://kopparberg.com/our-products/kopparberg-crisp-apple/",
+    "",
   ),
   "assets/quizipedia/var-pack-26.bin#189794,21550": (
     "https://www.bathirstliquor.com.au/products/rekorderlig-strawberry-lime",

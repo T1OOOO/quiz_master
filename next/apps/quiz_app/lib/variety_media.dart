@@ -125,25 +125,25 @@ bool _hasMark(String? asset) =>
 Widget _mark(String asset) {
   final rect = _carMarks[asset];
   if (rect == null) return QuizEmblem(asset);
-  final alignment = asset == 'assets/quizipedia/quiz-cars-1167786.webp'
-      ? const Alignment(-1, -.72)
-      : const Alignment(0, -.72);
-  return Center(
-    child: SizedBox(
-      width: 96,
-      height: 62,
-      child: FittedBox(
-        fit: BoxFit.contain,
-        child: SizedBox(
-          width: 100 * rect.$2 * rect.$3 / rect.$4,
-          height: 100,
-          child: ClipRect(
-            child: FractionallySizedBox(
-              alignment: alignment,
-              widthFactor: 1 / rect.$3,
-              heightFactor: 1 / rect.$4,
-              child: _PackedPhoto(rect.$1),
-            ),
+  final (image, width, height, crop) = rect;
+  return FractionallySizedBox(
+    widthFactor: .86,
+    heightFactor: .84,
+    child: FittedBox(
+      fit: BoxFit.contain,
+      child: SizedBox.fromSize(
+        size: crop.size,
+        child: ClipRect(
+          child: Stack(
+            children: [
+              Positioned(
+                left: -crop.left,
+                top: -crop.top,
+                width: width.toDouble(),
+                height: height.toDouble(),
+                child: _PackedPhoto(image),
+              ),
+            ],
           ),
         ),
       ),
@@ -170,6 +170,7 @@ bool _carMarkNeedsVehiclePhoto(String? asset) =>
       'assets/quizipedia/quiz-cars-24050852.webp', // Alfa Romeo
       'assets/quizipedia/quiz-cars-1002298.webp', // Aston Martin
       'assets/quizipedia/quiz-cars-105908.webp', // Ford
+      'assets/quizipedia/quiz-cars-306735.webp', // Plymouth
       'assets/quizipedia/quiz-cars-763466.webp', // Lancia
     }.contains(asset);
 
