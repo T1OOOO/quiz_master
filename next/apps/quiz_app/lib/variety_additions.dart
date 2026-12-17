@@ -17,6 +17,22 @@ const _quizArt = <int, String>{
   13: "assets/quizipedia/var-pack-13.bin#297450,26066",
   14: "assets/quizipedia/var-pack-13.bin#323516,24854",
   15: "assets/quizipedia/var-pack-13.bin#348370,21456",
+  16: "assets/quizipedia/var-pack-13.bin#369826,23052",
+  17: "assets/quizipedia/var-pack-13.bin#392878,20122",
+  18: "assets/quizipedia/var-pack-13.bin#413000,17518",
+  19: "assets/quizipedia/var-pack-13.bin#430518,12968",
+  20: "assets/quizipedia/var-pack-13.bin#443486,13864",
+  21: "assets/quizipedia/var-pack-13.bin#457350,22408",
+  22: "assets/quizipedia/var-pack-13.bin#479758,18760",
+  23: "assets/quizipedia/var-pack-13.bin#498518,17436",
+  24: "assets/quizipedia/var-pack-13.bin#515954,17852",
+  25: "assets/quizipedia/var-pack-13.bin#533806,21604",
+  26: "assets/quizipedia/var-pack-13.bin#555410,15520",
+  27: "assets/quizipedia/var-pack-13.bin#570930,11938",
+  28: "assets/quizipedia/var-pack-13.bin#582868,18608",
+  29: "assets/quizipedia/var-pack-13.bin#601476,16002",
+  30: "assets/quizipedia/var-pack-13.bin#617478,21626",
+  31: "assets/quizipedia/var-pack-13.bin#639104,14526",
 };
 const _birdThumbs = <String, String>{
   "assets/quizipedia/media-animals-budgerigar.jpg":

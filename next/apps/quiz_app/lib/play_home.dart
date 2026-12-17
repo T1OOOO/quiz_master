@@ -47,7 +47,6 @@ final _sportsDirectory = FutureProvider((ref) async {
   return (sections: sections, photos: photos, english: english, rounds: rounds);
 });
 
-final _articleCover = RegExp(r'^!\[[^\]]*\]\(resource:(assets/[^)]+)\)');
 const _gameCovers = {
   '/play/fact-food': 'cover-food.webp',
   '/play/organs': 'preview-anatomy-orientation.webp',
@@ -309,7 +308,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ? ref.watch(_sportsDirectory).value
         : null;
     final groupSections = <String, String>{};
-    final groupPhotos = <String, String>{};
     final sportGames = <_GameLink>[];
     for (final r in sports?.rounds ?? []) {
       final path = Uri(
@@ -323,7 +321,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           : r.group.endsWith('Сборная')
           ? strings.uiNationalTeams
           : strings.uiClubsAndVenues;
-      groupPhotos[path] = r.photo;
       groupSections[path] = discipline;
       sportGames.add((
         title: '$sport · $kind',
@@ -651,8 +648,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       ...groupSections,
       for (final e in groupSections.entries) '${e.key}&read=1': e.value,
     };
-    final articleArt = <String, String>{};
-
     for (final m in modules.value ?? const <StudyModule>[]) {
       final path = '/study/${Uri.encodeComponent(m.id)}';
       sectionByPath[path] = sectionByPath['$path/practice'] = switch (m.id) {
@@ -660,20 +655,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         'nature' || 'nature-evolution' => 'Эволюция и природа',
         _ => sports?.sections[m.id] ?? m.category,
       };
-      final photo =
-          sports?.photos[m.id] ??
-          (overview ? null : _articleCover.firstMatch(m.articleMarkdown))
-              ?.group(1);
-      if (photo != null)
-        articleArt[path] = articleArt['$path/practice'] = photo;
     }
     for (final entry in referenceCategories.entries) {
-      final module = referencesByCategory[entry.value]!.first;
       sectionByPath[entry.key] = entry.value;
-      final cover = entry.value == 'Редкие фрукты'
-          ? 'assets/quizipedia/cover-tropical.webp'
-          : articleArt['/study/${Uri.encodeComponent(module.id)}'];
-      if (cover != null) articleArt[entry.key] = cover;
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
       final id = playableQuizId(p.id);
@@ -1011,13 +995,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           final asset =
               animalArt ??
               (file == null
-                  ? (section == null
-                        ? catThemeArtAsset(current ?? 'География')
-                        : (itemsIn(section)
-                                  .map((item) => articleArt[item.path])
-                                  .whereType<String>()
-                                  .firstOrNull ??
-                              catThemeArtAsset(current ?? 'География')))
+                  ? catThemeArtAsset(current ?? 'География')
                   : 'assets/quizipedia/lesson-cat-$file.webp');
           return ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -1292,37 +1270,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           },
         );
 
-        Widget coverFor(_Leaf card) {
-          final index = switch (card.topic) {
-            'Мифология' => 6,
-            'История' when card.path.endsWith('royal-family') => 7,
-            'Наука' => card.path.contains('sky') ? 9 : 8,
-            'Искусство' => 10,
-            'Кино' => 11,
-            'Литература' => 12,
-            'Музыка' => 13,
-            'География' => 14,
-            'Спорт' => 15,
-            'Природа' when card.path.contains('insect') => 5,
-            'Гастрономия' => 4,
-            _ => null,
-          };
-          if (index != null &&
-              (card.path.endsWith('-family') ||
-                  card.art == catThemeArtAsset(card.topic) ||
-                  !card.path.contains('?') && card.path.startsWith('/play/')))
-            return _PackedPhoto(_quizArt[index]!);
-          return Image.asset(
-            card.art,
-            fit: BoxFit.contain,
-            cacheWidth: 320,
-            excludeFromSemantics: true,
-            frameBuilder: (_, child, frame, _) =>
-                frame == null ? _waitingImage : child,
-            errorBuilder: (_, _, _) =>
-                index == null ? _waitingImage : _PackedPhoto(_quizArt[index]!),
-          );
-        }
+        Widget coverFor(_Leaf card) =>
+            _categoryCat(card.topic, card.path, card.title);
 
         Widget leafTile(
           _Leaf card,
@@ -1418,11 +1367,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     subject: game.title,
                     topic: topic,
                     shelf: label(topic),
-                    art:
-                        articleArt[game.path] ??
-                        (_gameCovers[game.path] == null
-                            ? catThemeArtAsset(topic)
-                            : 'assets/quizipedia/${_gameCovers[game.path]}'),
+                    art: (_gameCovers[game.path] == null
+                        ? catThemeArtAsset(topic)
+                        : 'assets/quizipedia/${_gameCovers[game.path]}'),
                     count: game.questionCount,
                     reading: readingByGame[game.path],
                   ));
@@ -1678,32 +1625,16 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                 _ when id.startsWith('prep-flags-') => 'flags',
                 _ => null,
               };
-              final coverFile =
-                  _gameCovers[game.path.split('?').first] ?? _subjectPhotos[id];
               return _TopicTile(
                 key: ValueKey(game.path),
                 title: game.title,
                 visitKey: isQuiz ? '/${uri.pathSegments.first}/$id' : null,
-                art: _TopicThumb(
-                  topic: game.topic,
-                  id: id,
-
-                  image: cat != null
-                      ? 'assets/quizipedia/lesson-cat-$cat.webp'
-                      : groupPhotos[game.path.replaceFirst('&read=1', '')] ??
-                            articleArt[game.path] ??
-                            (coverFile == null
-                                ? catThemeCovers[const {
-                                        'mix-lab': 'Наука',
-                                        'mix-culture': 'Музыка',
-                                        'mix-travel': 'Гастрономия',
-                                        'mix-people': 'Люди',
-                                        'mix-words': 'Литература',
-                                      }[id] ??
-                                      game.topic]
-                                : 'assets/quizipedia/$coverFile'),
-                ),
-
+                art: cat == null
+                    ? _categoryCat(game.topic, game.path, game.title)
+                    : Image.asset(
+                        'assets/quizipedia/lesson-cat-$cat.webp',
+                        fit: BoxFit.contain,
+                      ),
                 details: isQuiz && game.questionCount > 1
                     ? _QuizMeta(
                         count: game.questionCount,
@@ -2036,7 +1967,7 @@ class _TopicTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 5),
-                        details,
+                        Flexible(child: details),
                         if (visitKey != null) _VisitLine(visitKey!),
                         if (actions != null) actions!,
                       ],
@@ -2082,6 +2013,53 @@ class _TopicAtlases extends StatelessWidget {
 }
 
 typedef _ContentsLayout = ContentsLayout;
+
+Widget _categoryCat(String topic, String path, String title) {
+  final subject = '$path $title'.toLowerCase();
+  bool has(String pattern) => RegExp(pattern).hasMatch(subject);
+  final index = switch (topic) {
+    _ when has('anatom|organs|bones|анатом|скелет') => 21,
+    _ when has('astronom|sky|космос|звёзд') => 9,
+    _ when has('insect|насеком') => 5,
+    _ when has('cats|dogs|кошк|собак') => 26,
+    _ when has('флаг|flag') => 14,
+    _ when has('фараон|египет|пирамид') => 25,
+    _ when has('скрип|оркестр|инструмент') => 31,
+    _ when has('балет|танц') => 27,
+    _ when has('cars|автомоб') => 18,
+    _ when has('самолёт|авиа') => 28,
+    _ when has('royal-family|монарх') => 7,
+    'Мифология' => 6,
+    'История' => 16,
+    'Наука' => has('хими|element') ? 8 : 24,
+    'Биология' => 24,
+    'Искусство' => 10,
+    'Кино' => 11,
+    'Литература' => 12,
+    'Музыка' => 13,
+    'География' => 22,
+    'Спорт' => 15,
+    'Природа' => 17,
+    'Гастрономия' => 23,
+    'Техника' => 19,
+    'Психология' => 30,
+    'Люди' => 29,
+    'Миксы' =>
+      has('кино|сцен')
+          ? 11
+          : has('клетк|наук')
+          ? 24
+          : has('запись')
+          ? 13
+          : has('мир')
+          ? 22
+          : 20,
+    _ => null,
+  };
+  return index == null
+      ? Image.asset(catThemeArtAsset(topic), fit: BoxFit.contain)
+      : _PackedPhoto(_quizArt[index]!);
+}
 
 class _TopicThumb extends StatelessWidget {
   const _TopicThumb({required this.topic, required this.id, this.image});

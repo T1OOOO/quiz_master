@@ -64,7 +64,7 @@ void main() {
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
       expect(all.length, 55);
-      expect(all.values.expand((x) => x).length, 2377);
+      expect(all.values.expand((x) => x).length, 2268);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         final packed = packedCollectionCover(group.key);
@@ -188,7 +188,9 @@ void main() {
       expect(find.text('Где используют'), findsOneWidget);
       await tester.tap(find.byTooltip('Следующая карточка'));
       await tester.pumpAndSettle();
-      expect(find.text('Фуджи'), findsOneWidget);
+      expect(find.text('Фуджи'), findsWidgets);
+      if (size.width >= 890)
+        expect(find.byKey(const Key('close-side-card')), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'ШАРЛОТК');
@@ -208,22 +210,22 @@ void main() {
     ('insects', 72),
     ('beer', 29),
     ('wine', 31),
-    ('whisky', 19),
-    ('cider', 23),
+    ('whisky', 16),
+    ('cider', 10),
     ('cheese', 36),
     ('sausage', 24),
     ('ham', 22),
-    ('cuts', 24),
+    ('cuts', 12),
     ('cured', 24),
-    ('pizza', 24),
-    ('pastadishes', 24),
+    ('pizza', 23),
+    ('pastadishes', 15),
     ('peppers', 24),
     ('steaks', 24),
     ('beef', 12),
     ('pork', 12),
     ('sauces', 36),
     ('extra', 24),
-    ('shawarma', 24),
+    ('shawarma', 9),
     ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),

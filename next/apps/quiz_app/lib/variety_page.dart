@@ -22,6 +22,10 @@ class VarietyPage extends StatefulWidget {
 class _VarietyPageState extends State<VarietyPage> {
   final query = TextEditingController();
   String? section;
+  String? focusedSlug;
+  final filtersKey = GlobalKey();
+  int columns = 1;
+  double rowStride = 1;
   final scroll = ScrollController();
   @override
   void dispose() {
@@ -31,7 +35,10 @@ class _VarietyPageState extends State<VarietyPage> {
   }
 
   void change(String? value) {
-    setState(() => section = value);
+    setState(() {
+      section = value;
+      focusedSlug = null;
+    });
     if (scroll.hasClients) scroll.jumpTo(0);
   }
 
@@ -132,7 +139,9 @@ class _VarietyPageState extends State<VarietyPage> {
                 title: Text(item.label(ru)),
                 onTap: () {
                   close();
-                  context.push('/varieties/${item.slug}');
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  change(item.section);
+                  setState(() => focusedSlug = item.slug);
                 },
               ),
         ],
@@ -142,7 +151,7 @@ class _VarietyPageState extends State<VarietyPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: ru ? 'На главную' : 'Home',
-          icon: const Icon(Icons.home_outlined),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => context.go('/quizipedia'),
         ),
         title: Text(ru ? 'Виды и подборки' : 'Collections'),
@@ -158,103 +167,136 @@ class _VarietyPageState extends State<VarietyPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1310),
               child: LayoutBuilder(
-                builder: (context, box) => CustomScrollView(
-                  controller: scroll,
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-                      sliver: SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            TextField(
-                              key: const Key('varieties-search'),
-                              controller: query,
-                              onChanged: (_) => change(section),
-                              decoration: InputDecoration(
-                                filled: true,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide.none,
-                                ),
-                                prefixIcon: const Icon(Icons.search),
-                                hintText: ru
-                                    ? 'Подборка или название карточки'
-                                    : 'Find collections or cards',
-                                suffixIcon: query.text.isEmpty
-                                    ? null
-                                    : IconButton(
-                                        tooltip: ru ? 'Очистить' : 'Clear',
-                                        icon: const Icon(Icons.close),
-                                        onPressed: () {
-                                          query.clear();
-                                          change(section);
-                                        },
-                                      ),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  for (final s in sections)
-                                    Padding(
-                                      padding: const EdgeInsets.only(right: 6),
-                                      child: ChoiceChip(
-                                        showCheckmark: false,
-                                        selected: section == s,
-                                        label: Text(
-                                          '${_sectionLabel(s, ru)}  ${_varietyItems.where((v) => (s == null || s == v.section) && v.matches(query.text)).length}',
+                builder: (context, box) {
+                  columns = ((box.maxWidth - 16) / 293).floor().clamp(1, 4);
+                  rowStride =
+                      155 + MediaQuery.textScalerOf(context).scale(210) + 14;
+                  final target = focusedSlug;
+                  if (target != null) {
+                    final index = visible.indexWhere(
+                      (item) => item.slug == target,
+                    );
+                    if (index >= 0)
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (!mounted ||
+                            !scroll.hasClients ||
+                            focusedSlug != target)
+                          return;
+                        final header =
+                            (filtersKey.currentContext?.size?.height ?? 0) + 20;
+                        scroll.jumpTo(
+                          min(
+                            scroll.position.maxScrollExtent,
+                            header + (index ~/ columns) * rowStride,
+                          ),
+                        );
+                        focusedSlug = null;
+                      });
+                  }
+                  return CustomScrollView(
+                    controller: scroll,
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            key: filtersKey,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TextField(
+                                key: const Key('varieties-search'),
+                                controller: query,
+                                onChanged: (_) => change(section),
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(18),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  prefixIcon: const Icon(Icons.search),
+                                  hintText: ru
+                                      ? 'Подборка или название карточки'
+                                      : 'Find collections or cards',
+                                  suffixIcon: query.text.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: ru ? 'Очистить' : 'Clear',
+                                          icon: const Icon(Icons.close),
+                                          onPressed: () {
+                                            query.clear();
+                                            change(section);
+                                          },
                                         ),
-                                        onSelected: (_) => change(s),
-                                      ),
-                                    ),
-                                ],
+                                ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 10),
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    for (final s in sections)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 6,
+                                        ),
+                                        child: ChoiceChip(
+                                          showCheckmark: false,
+                                          selected: section == s,
+                                          label: Text(
+                                            '${_sectionLabel(s, ru)}  ${_varietyItems.where((v) => (s == null || s == v.section) && v.matches(query.text)).length}',
+                                          ),
+                                          onSelected: (_) => change(s),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    if (visible.isEmpty)
-                      SliverToBoxAdapter(
-                        child: Center(
-                          child: TextButton(
-                            onPressed: () {
-                              query.clear();
-                              change(null);
-                            },
-                            child: Text(
-                              ru
-                                  ? 'Ничего не найдено · Сбросить фильтры'
-                                  : 'No results · Reset filters',
+                      if (visible.isEmpty)
+                        SliverToBoxAdapter(
+                          child: Center(
+                            child: TextButton(
+                              onPressed: () {
+                                query.clear();
+                                change(null);
+                              },
+                              child: Text(
+                                ru
+                                    ? 'Ничего не найдено · Сбросить фильтры'
+                                    : 'No results · Reset filters',
+                              ),
+                            ),
+                          ),
+                        )
+                      else
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
+                          sliver: SliverGrid.builder(
+                            itemCount: visible.length,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: ((box.maxWidth - 16) / 293)
+                                      .floor()
+                                      .clamp(1, 4),
+                                  mainAxisSpacing: 14,
+                                  crossAxisSpacing: 14,
+                                  mainAxisExtent:
+                                      155 +
+                                      MediaQuery.textScalerOf(context)
+                                          .scale(210),
+                                ),
+                            itemBuilder: (_, i) => _VarietyCard(
+                              item: visible[i],
+                              query: query.text,
                             ),
                           ),
                         ),
-                      )
-                    else
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
-                        sliver: SliverGrid.builder(
-                          itemCount: visible.length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: ((box.maxWidth - 16) / 293)
-                                    .floor()
-                                    .clamp(1, 4),
-                                mainAxisSpacing: 14,
-                                crossAxisSpacing: 14,
-                                mainAxisExtent:
-                                    155 +
-                                    MediaQuery.textScalerOf(context).scale(210),
-                              ),
-                          itemBuilder: (_, i) =>
-                              _VarietyCard(item: visible[i], query: query.text),
-                        ),
-                      ),
-                  ],
-                ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -267,7 +309,10 @@ class _VarietyPageState extends State<VarietyPage> {
 String _sectionLabel(String? s, bool ru) => ru
     ? s ?? 'Все'
     : const {
-            'Еда и напитки': 'Food and drink',
+            'Еда': 'Food',
+            'Напитки': 'Drinks',
+            'Мясо': 'Meat',
+            'Выпечка и десерты': 'Baking and desserts',
             'Животные': 'Animals',
             'Растения': 'Plants',
             'Путешествия': 'Travel',
@@ -505,7 +550,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'soups',
     title: 'Супы мира',
     description: 'Бульоны, похлёбки и холодные супы',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -513,7 +558,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'rice',
     title: 'Блюда из риса',
     description: 'Паэлья, онигири и рис с манго',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -521,7 +566,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'pizza',
     title: 'Пицца мира',
     description: 'Начинки, региональные стили и родственные лепёшки',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -529,7 +574,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'pastadishes',
     title: 'Блюда из пасты',
     description: 'Карбонара, аматричана, лазанья и паста с морепродуктами',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -537,7 +582,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'peppers',
     title: 'Сладкие и острые перцы',
     description: 'От болгарского перца до хабанеро и каролинского жнеца',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -545,7 +590,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'steaks',
     title: 'Виды стейков',
     description: 'Где проходит кость и как устроены волокна у разных стейков',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -553,7 +598,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'beef',
     title: 'Части говядины',
     description: 'Где расположен каждый отруб и какие блюда из него готовят',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -561,7 +606,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'pork',
     title: 'Части свинины',
     description: 'Как отличить корейку от вырезки и что идёт на запекание',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -569,7 +614,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'sauces',
     title: 'Французские соусы',
     description: 'Пять основных соусов, их производные и холодные заправки. Состав и подача',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -577,7 +622,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'extra',
     title: 'Ещё французские соусы',
     description: 'От соуса шорон до карамели. Состав, подача и десертные соусы',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -585,7 +630,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'shawarma',
     title: 'Шаурма и шаверма',
     description: '12 региональных вариантов и 12 родственных блюд. Мясо, хлеб, начинка и соусы',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -594,7 +639,7 @@ const _varietyItems = <_VarietyItem>[
     title: 'Виды колбас',
     description:
         'Чем отличаются салями, чоризо, мортаделла и ещё 21 вид колбас',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -602,7 +647,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'ham',
     title: 'Ветчина мира',
     description: 'От испанского хамона до китайской ветчины из Цзиньхуа',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -610,7 +655,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'cuts',
     title: 'Мясные отрубы',
     description: 'Говядина, свинина, курица и баранина. Как узнать отруб и для каких блюд его выбрать',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -618,7 +663,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'cured',
     title: 'Вяленое и копчёное мясо',
     description: 'Бастурма, пастрами, панчетта и другие мясные деликатесы',
-    section: 'Еда и напитки',
+    section: 'Мясо',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -626,7 +671,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'beer',
     title: 'Стили пива',
     description: 'Как отличить пильзнер от пшеничного пива, а портер от стаута',
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -634,15 +679,15 @@ const _varietyItems = <_VarietyItem>[
     kind: 'wine',
     title: 'Вино и сорта винограда',
     description: 'Виноград, регионы и способы производства',
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
     id: 'whisky',
     kind: 'whisky',
-    title: 'Виды виски',
+    title: 'Марки виски',
     description: 'Зерно, перегонка и выдержка в бочках',
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -650,7 +695,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'cider',
     title: 'Сидр, перри и родственные напитки',
     description: 'Чем отличаются традиции Нормандии, Астурии и Англии',
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -658,15 +703,16 @@ const _varietyItems = <_VarietyItem>[
     kind: 'cheese',
     title: 'Сыры мира',
     description: 'Как по корке и текстуре узнать сорт сыра',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
     id: 'spirits',
     kind: 'spirits',
-    title: 'Алкогольные бренды',
-    description: 'История марок, бутылки и этикетки',
-    section: 'Еда и напитки',
+    title: 'Производители крепких напитков',
+    description:
+        'История брендов, бутылки и этикетки виски, рома, джина и коньяка',
+    section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
@@ -674,7 +720,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'cakes',
     title: 'Торты',
     description: 'Классика, слои и узнаваемые десерты.',
-    section: 'Еда и напитки',
+    section: 'Выпечка и десерты',
     icon: Icons.cake_outlined,
   ),
   _VarietyItem.practice(
@@ -682,7 +728,7 @@ const _varietyItems = <_VarietyItem>[
     kind: 'pastries',
     title: 'Пирожные и десерты',
     description: 'Небольшие десерты со всего мира.',
-    section: 'Еда и напитки',
+    section: 'Выпечка и десерты',
     icon: Icons.bakery_dining_outlined,
   ),
   _VarietyItem.practice(
@@ -696,9 +742,10 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: "burgers",
     kind: "burgers",
-    title: "Бургеры",
-    description: "От классики до рисовых булочек",
-    section: 'Еда и напитки',
+    title: "Бургеры: сети и регионы",
+    description:
+        "Фирменные бургеры сетей, региональные стили и необычные булочки",
+    section: 'Еда',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.practice(
@@ -706,7 +753,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "sandwiches",
     title: "Бутерброды",
     description: "Открытые и закрытые сэндвичи мира",
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.practice(
@@ -714,7 +761,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "drinks",
     title: "Алкогольные напитки",
     description: "Узнайте напиток по сырью и подаче",
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.practice(
@@ -754,7 +801,7 @@ const _varietyItems = <_VarietyItem>[
     kind: "mixes",
     title: "Коктейли по составу",
     description: "61 классический и современный микс",
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.practice(
@@ -762,49 +809,49 @@ const _varietyItems = <_VarietyItem>[
     kind: "beverages",
     title: "Напитки мира",
     description: "69 напитков из разных стран",
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.play(
     id: 'pasta',
     title: 'Виды пасты',
     description: 'Формы, названия и итальянские традиции.',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.play(
     id: 'dumplings',
     title: 'Пельмени и вареники',
     description: 'Блюда с начинкой из разных стран.',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.ramen_dining_outlined,
   ),
   _VarietyItem.play(
     id: 'bread',
     title: 'Хлеб и лепёшки',
     description: 'От багета до наана.',
-    section: 'Еда и напитки',
+    section: 'Выпечка и десерты',
     icon: Icons.bakery_dining_outlined,
   ),
   _VarietyItem.play(
     id: 'salads',
     title: 'Виды салатов',
     description: 'Знакомые сочетания и мировая классика.',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.eco_outlined,
   ),
   _VarietyItem.play(
     id: 'worldDishes',
     title: 'Блюда мира',
     description: 'Путешествие по кухням разных стран.',
-    section: 'Еда и напитки',
+    section: 'Еда',
     icon: Icons.public_outlined,
   ),
   _VarietyItem.play(
     id: 'cocktails',
     title: 'Коктейли',
     description: 'Узнайте напиток по его составу.',
-    section: 'Еда и напитки',
+    section: 'Напитки',
     icon: Icons.local_bar_outlined,
   ),
   _VarietyItem.play(

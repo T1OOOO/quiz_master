@@ -8,12 +8,12 @@ const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};
 const _waitingImage = Center(
   child: Icon(Icons.image_outlined, color: Color(0xff76a7cf)),
 );
-final _visualSets = {
+final _rawSets = {
   ..._originalSets,
   for (final k in _combinedCards.keys)
     k: [...?_originalSets[k], ..._combinedCards[k]!],
 };
-final _visualImages = {
+final _rawImages = {
   ..._originalImages,
   for (final k in _combinedImages.keys)
     k: [
@@ -22,6 +22,36 @@ final _visualImages = {
             'assets/quizipedia/variety-$k-${(i + 1).toString().padLeft(2, '0')}.webp',
       ..._combinedImages[k]!,
     ],
+};
+
+// Keep the answer, photograph and source together when a card is retired.
+List<(String, String, String, String)> _catalogRows(String kind) {
+  final result = <(String, String, String, String)>[];
+  for (final (i, row) in _rawSets[kind]!.indexed) {
+    final asset =
+        _rawImages[kind]?[i] ??
+        'assets/quizipedia/variety-$kind-${(i + 1).toString().padLeft(2, '0')}.webp';
+    if (_excludedAssets.contains('$kind|$asset')) continue;
+    final name = _retitled[asset];
+    result.add((
+      name?.$1 ?? row.$1,
+      name?.$2 ?? row.$2,
+      row.$3,
+      _updatedPhotos[asset] ?? asset,
+    ));
+  }
+  result.addAll(_verifiedRows[kind] ?? const []);
+  return result;
+}
+
+final _catalogRowsByKind = {for (final k in _rawSets.keys) k: _catalogRows(k)};
+final _visualSets = {
+  for (final e in _catalogRowsByKind.entries)
+    e.key: [for (final r in e.value) (r.$1, r.$2, r.$3)],
+};
+final _visualImages = {
+  for (final e in _catalogRowsByKind.entries)
+    e.key: [for (final r in e.value) r.$4],
 };
 
 // The light client downloads individual packs on demand.

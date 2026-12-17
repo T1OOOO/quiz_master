@@ -81,6 +81,7 @@ part 'variety_extra.dart';
 part 'variety_additions.dart';
 part 'variety_meats.dart';
 part 'variety_media.dart';
+part 'variety_verified.dart';
 part 'variety_notes.dart';
 part 'variety_practice.dart';
 part 'home_cards.g.dart';
@@ -174,6 +175,9 @@ class _QuizAppState extends ConsumerState<QuizApp> {
         child: WebUpdateGate(child: child!),
       ),
       scrollBehavior: const MaterialScrollBehavior().copyWith(
+        // Answering flows remain scrollable, but their scroll indicators are
+        // visual noise on both touch devices and desktop.
+        scrollbars: false,
         dragDevices: {
           ...const MaterialScrollBehavior().dragDevices,
           PointerDeviceKind.mouse,

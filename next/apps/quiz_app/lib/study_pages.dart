@@ -331,6 +331,7 @@ class StudyQuestion {
     this.illustrationAsset,
     this.secondIllustrationAsset,
     this.citedSources,
+    this.additionalFact,
   });
   final String id, text, explanation;
   final List<String> options;
@@ -338,6 +339,9 @@ class StudyQuestion {
   final List<String> sourceRefs;
   final String? illustrationAsset, secondIllustrationAsset;
   final List<StudySource>? citedSources;
+
+  /// A short, source-backed fact that extends (rather than repeats) the answer.
+  final String? additionalFact;
 }
 
 class StudyModule {
@@ -409,6 +413,10 @@ class StudyModule {
           correctAnswer: v['correct_answer'] as int,
           explanation: v['explanation'] as String,
           sourceRefs: List<String>.from(v['source_refs'] as List),
+          // Older banks predate the separate fact field. Preserve their
+          // second explanatory sentence as a study fact so every practice
+          // question still has a useful follow-up detail in the theory view.
+          additionalFact: v['additional_fact'] as String?,
           illustrationAsset: v['illustration_asset'] as String?,
           secondIllustrationAsset: v['second_illustration_asset'] as String?,
         ),
@@ -1056,8 +1064,7 @@ class StudyArticlePage extends ConsumerWidget {
                                   child: TopicEssay('study/${module.id}'),
                                 ),
                               ),
-                            if (module.articleMarkdown.trim().isNotEmpty)
-                              article,
+
                             if (practice.isNotEmpty)
                               _StudyPracticeGuide(
                                 questions: practice,
@@ -1066,6 +1073,8 @@ class StudyArticlePage extends ConsumerWidget {
                                         .languageCode ==
                                     'ru',
                               ),
+                            if (module.articleMarkdown.trim().isNotEmpty)
+                              article,
                             if (_studyCaseStudies[module.id]
                                 case final String caseStudy)
                               _StudySubjectCaseStudy(markdown: caseStudy),
@@ -1164,41 +1173,81 @@ class StudyArticlePage extends ConsumerWidget {
 /// A lesson must prepare the learner for every question that follows it.
 /// Keep the full, source-backed answer guide in the same scrollable theory
 /// flow instead of hiding it behind another tab or after an attempt.
-class _StudyPracticeGuide extends StatelessWidget {
+class _StudyPracticeGuide extends StatefulWidget {
   const _StudyPracticeGuide({required this.questions, required this.russian});
 
   final List<StudyQuestion> questions;
   final bool russian;
 
   @override
-  Widget build(BuildContext context) => _StudyArticleCard(
-    child: ExpansionTile(
-      initiallyExpanded: questions.length <= 8,
-      leading: const Icon(Icons.fact_check_outlined),
-      title: Text(
-        russian
-            ? 'Полный разбор практики · ${questions.length}'
-            : 'Complete practice guide · ${questions.length}',
-      ),
-      subtitle: Text(
-        russian
-            ? 'Вопросы, верные ответы и объяснения'
-            : 'Questions, correct answers and explanations',
-      ),
-      children: [
-        for (final question in questions)
-          ListTile(
-            title: Text(question.text),
-            subtitle: Text(
-              '${russian ? 'Ответ' : 'Answer'} · '
-              '${question.options[question.correctAnswer]}\n\n'
-              '${question.explanation}',
+  State<_StudyPracticeGuide> createState() => _StudyPracticeGuideState();
+}
+
+class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
+  final _search = TextEditingController();
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _search.text.trim().toLowerCase();
+    final visible = widget.questions.where(
+      (question) =>
+          query.isEmpty ||
+          [
+            question.text,
+            question.explanation,
+            question.additionalFact ?? '',
+            question.options[question.correctAnswer],
+          ].join(' ').toLowerCase().contains(query),
+    );
+    return _StudyArticleCard(
+      child: ExpansionTile(
+        initiallyExpanded: widget.questions.length <= 8,
+        leading: const Icon(Icons.fact_check_outlined),
+        title: Text(
+          widget.russian
+              ? 'Полный разбор практики · ${widget.questions.length}'
+              : 'Complete practice guide · ${widget.questions.length}',
+        ),
+        subtitle: Text(
+          widget.russian
+              ? 'Вопросы, верные ответы и объяснения'
+              : 'Questions, correct answers and explanations',
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                labelText: widget.russian
+                    ? 'Найти в разборе'
+                    : 'Search the guide',
+                border: const OutlineInputBorder(),
+              ),
             ),
-            isThreeLine: true,
           ),
-      ],
-    ),
-  );
+          for (final question in visible)
+            ListTile(
+              title: Text(question.text),
+              subtitle: Text(
+                '${widget.russian ? 'Ответ' : 'Answer'} · '
+                '${question.options[question.correctAnswer]}\n\n'
+                '${question.explanation}'
+                '${question.additionalFact?.trim().isNotEmpty == true ? '\n\n${widget.russian ? 'Дополнительный факт' : 'Related fact'} · ${question.additionalFact}' : ''}',
+              ),
+              isThreeLine: true,
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Returns adjacent articles in a stable, reader-friendly order.

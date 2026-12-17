@@ -754,29 +754,104 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                 ),
               ),
               if (ru && homeChapterIndex.containsKey('quiz/${material.quizId}'))
-                TopicEssay('quiz/${material.quizId}')
-              else ...[
-                if (cover != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: _ReadingImage(path: 'assets/quizipedia/$cover'),
-                  ),
-                for (var i = 0; i < material.explanations.length; i += 4)
-                  _StudyArticleCard(
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: SelectableText(
-                        material.explanations.skip(i).take(4).join('\n\n'),
-                        style: Theme.of(context).textTheme.bodyLarge
-                            ?.copyWith(height: 1.55),
-                      ),
-                    ),
-                  ),
-              ],
+                TopicEssay('quiz/${material.quizId}'),
+              if (cover != null &&
+                  !homeChapterIndex.containsKey('quiz/${material.quizId}'))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: _ReadingImage(path: 'assets/quizipedia/$cover'),
+                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  ru ? 'Вопросы и ответы' : 'Questions and answers',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              for (final (number, explanation) in material.explanations.indexed)
+                _RoundAnswer(number + 1, explanation),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _RoundAnswer extends StatelessWidget {
+  const _RoundAnswer(this.number, this.text);
+  final int number;
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lines = text.split('\n');
+    return _StudyArticleCard(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: SelectionArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '$number. ${lines.first}',
+                style: theme.textTheme.titleMedium,
+              ),
+              for (final line
+                  in lines.skip(1).where((e) => e.trim().isNotEmpty))
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Text(
+                    line,
+                    style: line.startsWith('Ответ:')
+                        ? theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                          )
+                        : theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RoundIndex extends StatelessWidget {
+  const _RoundIndex(this.id);
+  final String id;
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return FutureBuilder<_QuizRoundMaterials>(
+      future: loadQuizRoundMaterials(DefaultAssetBundle.of(context)),
+      builder: (context, snapshot) {
+        final rounds = snapshot.data?.rounds
+            .where((r) => r.quizId == id)
+            .toList();
+        if (rounds == null || rounds.isEmpty) return const SizedBox.shrink();
+        return Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final r in rounds)
+              FilledButton.tonalIcon(
+                icon: const Icon(Icons.menu_book_outlined),
+                label: Text(
+                  ru
+                      ? 'Ответы и разбор · раунд ${r.round + 1}'
+                      : 'Answers · round ${r.round + 1}',
+                ),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => QuizRoundMaterialsPage(material: r),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -1109,6 +1184,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                     builder: (context, constraints) => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        _RoundIndex(quizId),
                         if (homeChapterIndex.containsKey('quiz/$quizId'))
                           TopicEssay('quiz/$quizId'),
                         if (quizId.startsWith('prep-flags-'))

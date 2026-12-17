@@ -103,8 +103,10 @@ func main() {
 		}
 		var bundle content.Bundle
 		bundle.Quiz.QuizID = draft.QuizID
+		bundle.PrivateGrading = make(map[string]content.Grading)
 		for _, q := range draft.Questions {
-			bundle.Quiz.Questions = append(bundle.Quiz.Questions, content.PublicQuestion{QuestionID: q.QuestionID, Stem: q.Stem})
+			bundle.Quiz.Questions = append(bundle.Quiz.Questions, content.PublicQuestion{QuestionID: q.QuestionID, Stem: q.Stem, Options: q.Options})
+			bundle.PrivateGrading[q.QuestionID] = q.Grading
 		}
 		// Production imports these files directly. A historical bundle can
 		// have the same ID but fewer questions or different ordering.
@@ -170,10 +172,12 @@ func appendRounds(generated *output, bundle content.Bundle, manifest content.Man
 				materials = nil
 				break
 			}
-			text := strings.ReplaceAll(question.Stem+"\n"+explanation, "**", "")
-			if strings.HasPrefix(bundle.Quiz.QuizID, "phobias-") && strings.HasSuffix(question.Stem, ":") && len([]rune(explanation)) < 55 {
-				text = strings.ReplaceAll(strings.TrimSuffix(question.Stem, ":")+" "+strings.TrimSuffix(explanation, ".")+".", "**", "")
+			answer := canonicalAnswer(bundle, question)
+			text := question.Stem + "\n"
+			if answer != "" {
+				text += "Ответ: " + answer + "\n"
 			}
+			text = strings.ReplaceAll(text+explanation, "**", "")
 			materials = append(materials, material{Explanation: text})
 		}
 		// A partial card would imply coverage where none exists, so publish only
@@ -189,4 +193,33 @@ func appendRounds(generated *output, bundle content.Bundle, manifest content.Man
 			Materials:   materials,
 		})
 	}
+}
+
+// canonicalAnswer resolves private grading to public option labels. The
+// reader asset receives only the human-readable answer, never option IDs.
+func canonicalAnswer(bundle content.Bundle, question content.PublicQuestion) string {
+	grading, ok := bundle.PrivateGrading[question.QuestionID]
+	if !ok {
+		return ""
+	}
+	ids := grading.CorrectOptionIDs
+	if grading.CorrectOptionID != "" {
+		ids = []string{grading.CorrectOptionID}
+	}
+	if len(ids) == 0 {
+		if len(grading.AcceptedVariants) > 0 {
+			return grading.AcceptedVariants[0]
+		}
+		return ""
+	}
+	labels := make([]string, 0, len(ids))
+	for _, id := range ids {
+		for _, option := range question.Options {
+			if option.OptionID == id {
+				labels = append(labels, option.Text)
+				break
+			}
+		}
+	}
+	return strings.Join(labels, ", ")
 }

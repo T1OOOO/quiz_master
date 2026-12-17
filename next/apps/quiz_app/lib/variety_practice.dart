@@ -1438,6 +1438,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'beer',
           'wine',
           'whisky',
+          'burgers',
           'cider',
           'ham',
           'sausage',
@@ -1459,6 +1460,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
         (!clue && step.isOdd));
 
     final t = Theme.of(context);
+    final scheme = t.colorScheme;
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(
@@ -1479,9 +1481,21 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
             final wide = b.maxWidth >= 660 && b.maxWidth > b.maxHeight;
             final size = min(266.0, min(b.maxWidth * .66, b.maxHeight * .36));
             final photo = Center(
-              child: picture(
-                current,
-                wide ? min(320.0, b.maxHeight * .79) : size,
+              child: Card(
+                elevation: 0,
+                color: scheme.surfaceContainerLow,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                  side: BorderSide(color: scheme.outlineVariant),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: picture(
+                    current,
+                    wide ? min(350.0, b.maxHeight * .79) : size,
+                  ),
+                ),
               ),
             );
             final content = ListView(
@@ -1531,9 +1545,11 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                                 : double.infinity,
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                padding: EdgeInsets.all(images ? 4 : 10),
+                                backgroundColor: scheme.primaryContainer,
+                                foregroundColor: scheme.onPrimaryContainer,
+                                padding: EdgeInsets.all(images ? 5 : 14),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(21),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                                 side:
                                     answer != null &&
@@ -1627,7 +1643,14 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                 ? Row(
                     children: [
                       Expanded(child: photo),
-                      Expanded(child: content),
+                      Expanded(
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 560),
+                            child: content,
+                          ),
+                        ),
+                      ),
                     ],
                   )
                 : Center(

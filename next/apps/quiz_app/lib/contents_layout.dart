@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class ContentsLayout extends StatelessWidget {
+class ContentsLayout extends StatefulWidget {
   const ContentsLayout({
     required this.title,
     this.onBack,
@@ -11,16 +11,27 @@ class ContentsLayout extends StatelessWidget {
     this.breakpoint = 660,
     required this.entries,
     required this.body,
+    this.detailPane,
   });
   final String title;
   final VoidCallback? onBack;
   final double breakpoint, bottomInset;
   final Widget Function(VoidCallback close) entries;
   final Widget body;
+
+  /// Replaces the table of contents in the wide-screen side panel.
+  final Widget? detailPane;
+  @override
+  State<ContentsLayout> createState() => _ContentsLayoutState();
+}
+
+class _ContentsLayoutState extends State<ContentsLayout> {
+  bool _sideOpen = true;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final wide = box.maxWidth >= breakpoint;
+      final wide = box.maxWidth >= widget.breakpoint;
       final colors = Theme.of(context).colorScheme;
       Widget panel(VoidCallback close) => SafeArea(
         child: Column(
@@ -38,7 +49,7 @@ class ContentsLayout extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        title,
+                        widget.title,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: colors.onPrimaryContainer,
@@ -54,25 +65,40 @@ class ContentsLayout extends StatelessWidget {
                         icon: const Icon(Icons.close),
                       )
                     else
-                      const SizedBox(height: 48, width: 8),
+                      IconButton(
+                        key: const Key('contents-collapse'),
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        onPressed: close,
+                        icon: const Icon(Icons.chevron_right_rounded),
+                      ),
                   ],
                 ),
               ),
-            Expanded(child: entries(close)),
+            Expanded(
+              child: wide && widget.detailPane != null
+                  ? widget.detailPane!
+                  : widget.entries(close),
+            ),
             if (box.maxHeight >= 340 &&
                 (!wide ||
-                    onBack != null ||
+                    widget.onBack != null ||
                     GoRouter.maybeOf(context)?.canPop() == true))
               Align(
-                alignment: Alignment.bottomRight,
+                alignment: Alignment.center,
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: FilledButton.tonalIcon(
-                    key: const Key('contents-back'),
-                    onPressed: wide ? (onBack ?? () => context.pop()) : close,
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    label: Text(
-                      MaterialLocalizations.of(context).backButtonTooltip,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.tonalIcon(
+                      key: const Key('contents-back'),
+                      onPressed: wide
+                          ? (widget.onBack ?? () => context.pop())
+                          : close,
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      label: Text(
+                        MaterialLocalizations.of(context).backButtonTooltip,
+                      ),
                     ),
                   ),
                 ),
@@ -84,20 +110,38 @@ class ContentsLayout extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: body),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
-              child: Material(
-                key: const Key('contents-side'),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  side: BorderSide(color: colors.outlineVariant),
+            Expanded(child: widget.body),
+            if (_sideOpen)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+                child: Material(
+                  key: const Key('contents-side'),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    side: BorderSide(color: colors.outlineVariant),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  color: colors.surfaceContainerLow,
+                  child: SizedBox(
+                    width: widget.detailPane == null
+                        ? 248
+                        : (box.maxWidth * .4).clamp(355.0, 570.0),
+                    child: panel(() => setState(() => _sideOpen = false)),
+                  ),
                 ),
-                clipBehavior: Clip.antiAlias,
-                color: colors.surfaceContainerLow,
-                child: SizedBox(width: 248, child: panel(() {})),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+                child: Center(
+                  child: IconButton.filledTonal(
+                    key: const Key('contents-reopen'),
+                    tooltip: widget.title,
+                    onPressed: () => setState(() => _sideOpen = true),
+                    icon: const Icon(Icons.menu_open_rounded),
+                  ),
+                ),
               ),
-            ),
           ],
         );
       return Scaffold(
@@ -111,18 +155,18 @@ class ContentsLayout extends StatelessWidget {
           ),
         ),
         floatingActionButton: Padding(
-          padding: EdgeInsets.only(bottom: bottomInset),
+          padding: EdgeInsets.only(bottom: widget.bottomInset),
           child: Builder(
             builder: (inner) => FloatingActionButton.small(
               heroTag: null,
               key: const Key('contents-open'),
-              tooltip: title,
+              tooltip: widget.title,
               onPressed: () => Scaffold.of(inner).openEndDrawer(),
               child: const Icon(Icons.format_list_bulleted_rounded),
             ),
           ),
         ),
-        body: body,
+        body: widget.body,
       );
     },
   );

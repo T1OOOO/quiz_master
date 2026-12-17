@@ -365,115 +365,108 @@ class _ChronologyTimelineState extends State<ChronologyTimeline> {
             height: contentHeight > textScaler.scale(180)
                 ? contentHeight
                 : textScaler.scale(180),
-            child: Scrollbar(
+            child: ListView.builder(
+              key: const Key('chronology-timeline'),
               controller: _scroll,
-              child: ListView.builder(
-                key: const Key('chronology-timeline'),
-                controller: _scroll,
-                scrollDirection: Axis.horizontal,
-                itemCount: entries.length,
-                itemBuilder: (context, index) {
-                  final entry = entries[index];
-                  final selected = widget.selectedId == entry.id;
-                  final era = eraOf(entry);
-                  final startsEra =
-                      index == 0 || eraOf(entries[index - 1]) != era;
-                  return SizedBox(
-                    width: entryWidth,
-                    child: InkWell(
-                      key: Key('chronology-entry-${entry.id}'),
-                      onTap: () => widget.onSelected(entry.id),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Column(
-                          children: [
-                            // Era band: a continuous strip, named where it starts.
-                            SizedBox(
-                              height: eraHeight,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Container(
-                                    height: 3,
-                                    margin: EdgeInsets.only(
-                                      left: startsEra ? 8 : 0,
-                                    ),
-                                    color: colors.primaryContainer,
+              scrollDirection: Axis.horizontal,
+              itemCount: entries.length,
+              itemBuilder: (context, index) {
+                final entry = entries[index];
+                final selected = widget.selectedId == entry.id;
+                final era = eraOf(entry);
+                final startsEra =
+                    index == 0 || eraOf(entries[index - 1]) != era;
+                return SizedBox(
+                  width: entryWidth,
+                  child: InkWell(
+                    key: Key('chronology-entry-${entry.id}'),
+                    onTap: () => widget.onSelected(entry.id),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Column(
+                        children: [
+                          // Era band: a continuous strip, named where it starts.
+                          SizedBox(
+                            height: eraHeight,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Container(
+                                  height: 3,
+                                  margin: EdgeInsets.only(
+                                    left: startsEra ? 8 : 0,
                                   ),
-                                  if (startsEra)
-                                    Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 8,
-                                          right: 4,
-                                        ),
-                                        child: Text(
-                                          era,
-                                          maxLines: 1,
-                                          softWrap: false,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: eraStyle,
-                                        ),
+                                  color: colors.primaryContainer,
+                                ),
+                                if (startsEra)
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 8,
+                                        right: 4,
+                                      ),
+                                      child: Text(
+                                        era,
+                                        maxLines: 1,
+                                        softWrap: false,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: eraStyle,
                                       ),
                                     ),
-                                ],
-                              ),
+                                  ),
+                              ],
                             ),
-                            SizedBox(
-                              height: dateHeight,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Text(
-                                    entry.date,
-                                    textAlign: TextAlign.center,
-                                    style: dateStyle,
-                                  ),
-                                ),
+                          ),
+                          SizedBox(
+                            height: dateHeight,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            SizedBox(
-                              height: 20,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Divider(color: colors.primary),
-                                  ),
-                                  Icon(
-                                    selected
-                                        ? Icons.radio_button_checked
-                                        : Icons.circle,
-                                    size: selected ? 20 : 12,
-                                    color: colors.primary,
-                                  ),
-                                  Expanded(
-                                    child: Divider(color: colors.primary),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Flexible(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
+                              child: Align(
+                                alignment: Alignment.bottomCenter,
                                 child: Text(
-                                  entry.title,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
+                                  entry.date,
                                   textAlign: TextAlign.center,
+                                  style: dateStyle,
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            height: 20,
+                            child: Row(
+                              children: [
+                                Expanded(child: Divider(color: colors.primary)),
+                                Icon(
+                                  selected
+                                      ? Icons.radio_button_checked
+                                      : Icons.circle,
+                                  size: selected ? 20 : 12,
+                                  color: colors.primary,
+                                ),
+                                Expanded(child: Divider(color: colors.primary)),
+                              ],
+                            ),
+                          ),
+                          Flexible(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                entry.title,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
           ),
           if (entries.isEmpty)

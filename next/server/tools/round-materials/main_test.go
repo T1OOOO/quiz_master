@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -33,7 +34,7 @@ func TestPublishedStudyCoverage(t *testing.T) {
 		}
 		next[r.QuizID]++
 		for _, m := range r.Materials {
-			if m.Explanation == "" || publicExplanation(m.Explanation) != m.Explanation {
+			if !strings.Contains(m.Explanation, "\nОтвет: ") || publicExplanation(m.Explanation) != m.Explanation {
 				t.Fatalf("invalid explanation %s/%d", r.QuizID, r.Round)
 			}
 		}
