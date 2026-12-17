@@ -1233,17 +1233,65 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
               ),
             ),
           ),
-          for (final question in visible)
-            ListTile(
-              title: Text(question.text),
-              subtitle: Text(
-                '${widget.russian ? 'Ответ' : 'Answer'} · '
-                '${question.options[question.correctAnswer]}\n\n'
-                '${question.explanation}'
-                '${question.additionalFact?.trim().isNotEmpty == true ? '\n\n${widget.russian ? 'Дополнительный факт' : 'Related fact'} · ${question.additionalFact}' : ''}',
-              ),
-              isThreeLine: true,
+          if (visible.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
             ),
+          for (final question in visible)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Divider(height: 28),
+                  Text(
+                    question.text,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${widget.russian ? 'Ответ' : 'Answer'} · ${question.options[question.correctAnswer]}',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(question.explanation),
+                  _StudyExtraFact(question.additionalFact),
+                ],
+              ),
+            ),
+          const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
+}
+
+class _StudyExtraFact extends StatelessWidget {
+  const _StudyExtraFact(this.text);
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final fact = text?.trim();
+    if (fact == null || fact.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final accent = theme.colorScheme.primary;
+    return Container(
+      margin: const EdgeInsets.only(top: 12, bottom: 4),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.lightbulb_outline_rounded, size: 20, color: accent),
+          const SizedBox(width: 8),
+          Expanded(child: Text(fact, style: theme.textTheme.bodyMedium)),
         ],
       ),
     );
@@ -2033,6 +2081,7 @@ class _StudyFeedbackPanel extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: ExplanationPanel(reveal: reveal!),
                   ),
+                if (reveal != null) _StudyExtraFact(question.additionalFact),
                 if (reveal != null)
                   QuestionArticleLink(
                     quizId: 'study-${module.id}',

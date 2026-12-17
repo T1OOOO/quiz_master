@@ -344,6 +344,7 @@ void main() {
       await tester.tap(find.text('Choice A').first);
       await tester.pump(const Duration(seconds: 2));
       expect(find.byKey(const Key('study-feedback-inline')), findsOneWidget);
+      expect(find.text('More context.'), findsOneWidget);
       expect(find.text('Reason from the source.'), findsOneWidget);
       expect(find.byKey(const Key('study-continue')), findsOneWidget);
       expect(_currentQuestion(tester), firstQuestion);
@@ -388,6 +389,13 @@ void main() {
     final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
     await _pumpStudyArticle(tester, module);
     expect(find.text('Complete practice guide · 2'), findsOneWidget);
+    expect(find.text('More context.'), findsNWidgets(2));
+    await tester.enterText(find.byType(TextField).first, 'unmatched');
+    await tester.pumpAndSettle();
+    expect(find.text('No matches'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'more context');
+    await tester.pumpAndSettle();
+    expect(find.text('More context.'), findsNWidgets(2));
     await tester.tap(find.text('Complete practice guide · 2'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Practice'));
@@ -660,6 +668,7 @@ final moduleFixture = StudyModule(
         options: const ['Choice A', 'Choice B', 'Choice C', 'Choice D'],
         correctAnswer: 2,
         explanation: 'Reason from the source.',
+        additionalFact: 'More context.',
         sourceRefs: const ['src'],
       ),
   ],
