@@ -166,7 +166,7 @@ class SourceScaffold extends ConsumerWidget {
                                   key: const Key('quiz-cover'),
                                   width: 34,
                                   height: 34,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                   cacheWidth: 90,
                                   excludeFromSemantics: true,
                                 ),
@@ -309,7 +309,7 @@ class _SourceCover extends StatelessWidget {
                   key: imageKey,
                   width: wide ? min(320, constraints.maxWidth * .38) : 88,
                   height: wide ? 104 : 72,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   cacheWidth: wide ? 600 : 160,
                   excludeFromSemantics: true,
                 ),
@@ -381,7 +381,7 @@ class SourceFolderCard extends StatelessWidget {
                       : compact
                       ? 40
                       : 54,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   cacheWidth: coverHeight >= 132 ? 384 : 176,
                   excludeFromSemantics: true,
                   errorBuilder: (_, _, _) =>

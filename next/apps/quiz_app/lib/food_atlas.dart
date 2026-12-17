@@ -73,7 +73,7 @@ class FoodDishMedia extends StatelessWidget {
       photo.asset,
       width: compact ? thumbnailSize : double.infinity,
       height: compact ? thumbnailSize : 240,
-      fit: BoxFit.cover,
+      fit: BoxFit.contain,
       errorBuilder: (context, error, stack) => missing(),
     );
     if (compact) {

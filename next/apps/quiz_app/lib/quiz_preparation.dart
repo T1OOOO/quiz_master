@@ -995,7 +995,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
               child: Image.asset(
                 'assets/categories/$cover',
                 key: const Key('quiz-prep-cover'),
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 cacheWidth: wide ? 1000 : 820,
                 excludeFromSemantics: true,
               ),

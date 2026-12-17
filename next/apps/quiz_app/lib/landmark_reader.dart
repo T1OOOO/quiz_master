@@ -162,7 +162,7 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                                     entry.asset!,
                                     width: 62,
                                     height: 50,
-                                    fit: BoxFit.cover,
+                                    fit: BoxFit.contain,
                                     cacheWidth: 176,
                                   ),
                                 ),

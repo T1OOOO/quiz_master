@@ -576,10 +576,8 @@ class _ChapterArt extends StatelessWidget {
           child: Image.asset(
             preview ?? catThemeArtAsset(topic),
             errorBuilder: (_, _, _) =>
-                Image.asset(catThemeArtAsset(topic), fit: BoxFit.cover),
-            fit: preview?.startsWith('assets/quizipedia/flag-') == true
-                ? BoxFit.contain
-                : BoxFit.cover,
+                Image.asset(catThemeArtAsset(topic), fit: BoxFit.contain),
+            fit: BoxFit.contain,
             cacheWidth: 164,
             alignment: preview == null ? Alignment.center : Alignment.topCenter,
             excludeFromSemantics: true,

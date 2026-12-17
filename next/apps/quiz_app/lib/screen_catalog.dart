@@ -236,7 +236,7 @@ class _EntryTile extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               child: _ScreenImage(
                 entry: entry,
-                fit: actors ? BoxFit.cover : BoxFit.contain,
+                fit: actors ? BoxFit.contain : BoxFit.contain,
               ),
             ),
           ),
@@ -446,7 +446,7 @@ class _EntryDetails extends StatelessWidget {
 }
 
 class _ScreenImage extends StatelessWidget {
-  const _ScreenImage({required this.entry, this.fit = BoxFit.cover});
+  const _ScreenImage({required this.entry, this.fit = BoxFit.contain});
 
   final _ScreenEntry entry;
   final BoxFit fit;

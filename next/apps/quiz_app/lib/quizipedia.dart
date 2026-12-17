@@ -874,7 +874,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     Image.asset(
                       image,
                       height: narrowTile ? 64 : 70,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       excludeFromSemantics: true,
                     ),
                     ConstrainedBox(
@@ -1082,7 +1082,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     image,
                     height: 60,
                     cacheWidth: 420,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -1130,7 +1130,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                                 )
                               : Image.asset(
                                   image,
-                                  fit: imageFit ?? BoxFit.cover,
+                                  fit: imageFit ?? BoxFit.contain,
                                   excludeFromSemantics: true,
                                 ),
                         ),
@@ -2707,7 +2707,7 @@ class _QuizGameState extends State<_QuizGame> {
                                         ? Image.asset(
                                             row['thumbnail_asset'] as String,
                                             bundle: widget.bundle,
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.contain,
                                             cacheWidth: _thumbnailDecodeWidth(
                                               context,
                                               (MediaQuery.sizeOf(context)
@@ -2875,7 +2875,7 @@ class _QuizGameState extends State<_QuizGame> {
                                                 row['thumbnail_asset']
                                                     as String,
                                                 bundle: widget.bundle,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.contain,
                                                 cacheWidth:
                                                     _thumbnailDecodeWidth(
                                                       context,
@@ -2890,7 +2890,7 @@ class _QuizGameState extends State<_QuizGame> {
                                             ? const Icon(Icons.photo_outlined)
                                             : Image.memory(
                                                 preview,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.contain,
                                                 errorBuilder: (_, _, _) =>
                                                     const Icon(
                                                       Icons.photo_outlined,

@@ -1839,7 +1839,7 @@ class _ArtistDossier extends StatelessWidget {
       asset,
       width: 64,
       height: 64,
-      fit: BoxFit.cover,
+      fit: BoxFit.contain,
       errorBuilder: (_, _, _) => const Icon(Icons.image_not_supported_outlined),
     );
   }

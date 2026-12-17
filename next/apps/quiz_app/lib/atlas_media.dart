@@ -148,7 +148,7 @@ class AtlasMedia extends StatelessWidget {
       cacheHeight: compact && preferFullAsset
           ? (thumbnailSize * MediaQuery.devicePixelRatioOf(context)).ceil()
           : null,
-      fit: compact && scope != 'brands' ? BoxFit.cover : BoxFit.contain,
+      fit: BoxFit.contain,
       errorBuilder: (context, error, stack) => fallback(),
     );
   }

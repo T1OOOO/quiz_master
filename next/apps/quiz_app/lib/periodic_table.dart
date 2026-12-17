@@ -896,7 +896,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
               'assets/quizipedia/element-photo-${element.number}.webp',
               width: size,
               height: size,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
               semanticLabel: _t(
                 context,
                 'Photo of ${element.name}',

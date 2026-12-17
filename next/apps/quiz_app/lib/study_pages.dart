@@ -888,7 +888,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                           child: Image.asset(
                                             _libraryArt(m),
                                             cacheWidth: 248,
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.contain,
                                           ),
                                         ),
                                         details: Text(
@@ -1471,7 +1471,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
                             child: Image.asset(
                               'assets/quizipedia/anime-scene-${sections.take(i).where((section) => section.startsWith('### «')).length}.webp',
                               width: double.infinity,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                               excludeFromSemantics: true,
                             ),
                           ),

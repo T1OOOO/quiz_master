@@ -188,7 +188,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                                   row['thumbnail_asset'] as String,
                                   width: 68,
                                   height: 56,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                   alignment: widget.asset == 'sports_athletes'
                                       ? Alignment.topCenter
                                       : Alignment.center,

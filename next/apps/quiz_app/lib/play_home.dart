@@ -907,7 +907,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   catThemeArtAsset(topic),
                   width: 32,
                   height: 32,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   cacheWidth: 80,
                 ),
               ),
@@ -1003,7 +1003,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
               asset,
               width: size,
               height: size,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
               cacheWidth: 112,
               excludeFromSemantics: true,
               errorBuilder: (_, _, _) => SizedBox.square(
@@ -2126,7 +2126,7 @@ class _TopicThumb extends StatelessWidget {
             : Image.asset(
                 image!,
                 cacheWidth: 288,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 excludeFromSemantics: true,
                 alignment: topic == 'Спорт'
                     ? Alignment.topCenter

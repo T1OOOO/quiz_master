@@ -764,7 +764,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
           cover ?? _discoveryCoverAsset(category),
           width: 64,
           height: 64,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           cacheWidth: 160,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => ColoredBox(

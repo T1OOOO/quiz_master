@@ -593,7 +593,7 @@ class _MainNavigation extends StatelessWidget {
         'assets/quizipedia/small-$file',
         width: size,
         height: size,
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         excludeFromSemantics: true,
       ),
     );

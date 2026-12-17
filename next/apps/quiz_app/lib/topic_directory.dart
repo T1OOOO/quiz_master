@@ -56,7 +56,7 @@ class TopicDirectory extends StatelessWidget {
                             width: 56,
                             height: 56,
                             cacheWidth: thumbnailPixels,
-                            fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                             excludeFromSemantics: true,
                             errorBuilder: (_, _, _) => CircleAvatar(
                               backgroundColor: colors.secondaryContainer,
