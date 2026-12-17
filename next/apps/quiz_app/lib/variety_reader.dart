@@ -94,7 +94,7 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         source: credit?.$1 ?? more?.$1 ?? '',
         licenseUrl: more?.$4 ?? '',
         factSource:
-            _moreCredits[_originalRice[asset]]?.$3 ??
+            _moreCredits[_originalAsset[asset]]?.$3 ??
             _verifiedSource[asset] ??
             credit?.$3 ??
             more?.$3 ??
@@ -135,7 +135,7 @@ Future<List<_Specimen>> _loadCards(
   final notes = _readingNotes[bundle] ?? await _readMore(bundle);
   return cards.map((card) {
     final key = card.entry.asset ?? 'flags/${card.entry.name}';
-    final row = notes[_originalRice[key] ?? key] as List?;
+    final row = notes[_originalAsset[key] ?? key] as List?;
     if (row == null) return card;
     final extra = row[ru ? 0 : 1] as String;
     if (extra.isEmpty) return card;

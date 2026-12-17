@@ -1097,7 +1097,26 @@ const _expandedEnglish = <String, String>{
   "assets/quizipedia/var-pack-20.bin#891462,16998":
       "Surface fish with wing-like fins.",
 };
-const _ricePhotos = <String, String>{
+const _replacementArt = <String, String>{
+  "assets/quizipedia/var-pack-18.bin#83606,37128":
+      "assets/quizipedia/var-pack-25.bin#1584170,24888",
+  "assets/quizipedia/var-pack-18.bin#166020,50998":
+      "assets/quizipedia/var-pack-25.bin#1609058,23170",
+  "assets/quizipedia/var-pack-18.bin#217018,43978":
+      "assets/quizipedia/var-pack-25.bin#1632228,23952",
+  "assets/quizipedia/var-pack-18.bin#260996,36948":
+      "assets/quizipedia/var-pack-25.bin#1656180,23798",
+  "assets/quizipedia/var-pack-18.bin#297944,51254":
+      "assets/quizipedia/var-pack-25.bin#1679978,23606",
+  "assets/quizipedia/var-pack-18.bin#349198,33814":
+      "assets/quizipedia/var-pack-25.bin#1703584,23450",
+  "assets/quizipedia/var-pack-18.bin#401442,37212":
+      "assets/quizipedia/var-pack-25.bin#1727034,29388",
+  "assets/quizipedia/var-pack-18.bin#438654,49566":
+      "assets/quizipedia/var-pack-25.bin#1756422,23964",
+  "assets/quizipedia/var-pack-18.bin#488220,21500":
+      "assets/quizipedia/var-pack-25.bin#1780386,31168",
+
   "assets/quizipedia/var-pack-08.bin#103186,55746":
       "assets/quizipedia/var-pack-25.bin#1171034,24754",
   "assets/quizipedia/var-pack-08.bin#221480,30070":
@@ -1123,4 +1142,6 @@ const _ricePhotos = <String, String>{
   "assets/quizipedia/var-pack-09.bin#390328,49468":
       "assets/quizipedia/var-pack-25.bin#1538492,45678",
 };
-final _originalRice = {for (final r in _ricePhotos.entries) r.value: r.key};
+final _originalAsset = {
+  for (final r in _replacementArt.entries) r.value: r.key,
+};

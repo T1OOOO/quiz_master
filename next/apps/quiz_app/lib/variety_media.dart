@@ -76,7 +76,7 @@ List<(String, String, String, String)> _catalogRows(String kind) {
               r.$4,
             )
           else
-            (r.$1, r.$2, r.$3, _ricePhotos[r.$4] ?? r.$4),
+            (r.$1, r.$2, r.$3, _replacementArt[r.$4] ?? r.$4),
     ...?_expandedRows[kind],
   ];
 }
