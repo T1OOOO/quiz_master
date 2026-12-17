@@ -13,7 +13,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Карта отрубов'), findsOneWidget);
+    expect(find.text('Карта говядины'), findsOneWidget);
     await tester.tap(find.byKey(const Key('cut-region-rib')));
     await tester.pump();
     expect(find.text('Рибай'), findsOneWidget);

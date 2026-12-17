@@ -1306,6 +1306,8 @@ class ExplanationPanel extends StatelessWidget {
                 revision: reveal.revision!.sha256,
                 onBeforeOpen: onBeforeArticleOpen,
               ),
+            if (reveal.quizId != null)
+              _MoreAfterAnswer(reveal, onBeforeArticleOpen),
           ],
         ),
       ),

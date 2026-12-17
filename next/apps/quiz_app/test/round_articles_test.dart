@@ -1,0 +1,43 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('question readings cover every quiz and the full reference sets', () {
+    final rounds =
+        jsonDecode(
+              File('assets/study/round-materials.json').readAsStringSync(),
+            )['rounds']
+            as List;
+    final quizzes = <String>{};
+    final covered = <String>{};
+    final counts = <String, int>{};
+    var total = 0;
+    for (final round in rounds) {
+      final id = round['quiz_id'] as String;
+      quizzes.add(id);
+      for (final item in round['materials']) {
+        total++;
+        final related = item['related'];
+        if (related != null) expect(related, hasLength(3));
+        final article = item['reading'];
+        if (article == null) continue;
+        covered.add(id);
+        for (final field in ['title', 'body']) {
+          expect((article[field] as String).trim(), isNotEmpty, reason: id);
+        }
+        final kind = article['kind'] as String;
+        counts[kind] = (counts[kind] ?? 0) + 1;
+      }
+    }
+    expect(total, greaterThanOrEqualTo(6747));
+    expect(quizzes.length, greaterThanOrEqualTo(120));
+    expect(quizzes.difference(covered), isEmpty);
+    expect(counts['geo'], greaterThanOrEqualTo(870));
+    expect(counts['book']! + counts['retelling']!, greaterThanOrEqualTo(100));
+    for (final kind in ['ballet', 'painting', 'opera']) {
+      expect(counts[kind], greaterThanOrEqualTo(50));
+    }
+  });
+}

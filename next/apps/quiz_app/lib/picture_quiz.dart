@@ -154,6 +154,21 @@ class PictureEntry {
   final WidgetBuilder? reveal;
 }
 
+bool _performanceTopic(_PictureTopic topic) =>
+    topic == _PictureTopic.works ||
+    topic == _PictureTopic.composers ||
+    topic == _PictureTopic.performers ||
+    topic == _PictureTopic.ariaWorks ||
+    topic == _PictureTopic.classicalTest ||
+    topic == _PictureTopic.operaTest ||
+    topic == _PictureTopic.balletTest;
+
+Uri _youtubePerformanceSearch(PictureEntry entry) => Uri.https(
+  'www.youtube.com',
+  '/results',
+  {'search_query': '${entry.name} ${entry.fact}'.trim()},
+);
+
 typedef PictureQuestion = ({PictureEntry answer, List<String> options});
 
 Map<String, PictureEntry> _pictureOptions(List<PictureEntry> entries) {
@@ -1601,6 +1616,22 @@ class _PictureTheoryState extends State<_PictureTheory> {
                           ),
                           const SizedBox(height: 4),
                           Text(lyrics),
+                        ],
+                        if (_performanceTopic(widget.topic)) ...[
+                          const SizedBox(height: 10),
+                          OutlinedButton.icon(
+                            key: Key('performance-link-${entry.questionKey}'),
+                            onPressed: () => launchUrl(
+                              _youtubePerformanceSearch(entry),
+                              mode: LaunchMode.externalApplication,
+                            ),
+                            icon: const Icon(Icons.play_circle_outline),
+                            label: Text(
+                              widget.ru
+                                  ? 'Найти исполнение: ${entry.name}'
+                                  : 'Find a performance: ${entry.name}',
+                            ),
+                          ),
                         ],
                         if (entry.credit.isNotEmpty) ...[
                           const SizedBox(height: 8),

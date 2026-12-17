@@ -607,7 +607,7 @@ class _QuizRoundMaterial {
 
   final String quizId, title, description;
   final int round;
-  final List<String> explanations;
+  final List<_ReadingEntry> explanations;
 }
 
 class _QuizRoundMaterials {
@@ -637,7 +637,7 @@ class _QuizRoundMaterials {
           materials is! List) {
         throw const FormatException('round material fields');
       }
-      final explanations = <String>[];
+      final explanations = <_ReadingEntry>[];
       for (final value in materials) {
         if (value is! Map || value['explanation'] is! String) {
           throw const FormatException('round explanation');
@@ -648,7 +648,7 @@ class _QuizRoundMaterials {
             explanation.contains('Other options:')) {
           throw const FormatException('unsafe round explanation');
         }
-        explanations.add(explanation);
+        explanations.add(_ReadingEntry(value));
       }
       if (explanations.isEmpty) throw const FormatException('empty round');
       rounds.add(
@@ -769,7 +769,7 @@ class QuizRoundMaterialsPage extends StatelessWidget {
 
 class _QuestionArticles extends StatefulWidget {
   const _QuestionArticles(this.articles);
-  final List<String> articles;
+  final List<_ReadingEntry> articles;
   @override
   State<_QuestionArticles> createState() => _QuestionArticlesState();
 }
@@ -780,7 +780,7 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final results = widget.articles.indexed
-        .where((r) => r.$2.toLowerCase().replaceAll('ё', 'е').contains(query))
+        .where((r) => r.$2.search.contains(query))
         .toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -806,9 +806,14 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
             key: ValueKey(i),
             child: ExpansionTile(
               title: Text(
-                '${i + 1}. ${article.split('\n').first}',
+                '${i + 1}. ${article.question}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
+              subtitle:
+                  article.reading?['kind'] == 'geo' ||
+                      article.question.startsWith('Какой стране принадлежит')
+                  ? Text(article.reading?['title'] as String? ?? article.answer)
+                  : null,
               children: [_RoundAnswer(article)],
             ),
           ),
@@ -817,39 +822,152 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
   }
 }
 
-class _RoundAnswer extends StatelessWidget {
-  const _RoundAnswer(this.text);
+class _ReadingEntry {
+  _ReadingEntry(Map row)
+    : text = row['explanation'] as String,
+      reading = row['reading'] as Map?,
+      related = (row['related'] as List?)?.cast<String>(),
+      original = row['originalExplanation'] as String?;
   final String text;
+  final String? original;
+  final Map? reading;
+  final List<String>? related;
+  String get question => text.split('\nОтвет: ').first;
+  String get answer => text.split('\nОтвет: ').last.split('\n').first;
+  String get detail =>
+      text.split('\nОтвет: ').last.split('\n').skip(1).join('\n');
+  String get search => [
+    text,
+    reading?['title'],
+    reading?['body'],
+    reading?['fact'],
+  ].whereType<String>().join(' ').toLowerCase().replaceAll('ё', 'е');
+}
+
+class _RoundAnswer extends StatelessWidget {
+  const _RoundAnswer(this.entry);
+  final _ReadingEntry entry;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final lines = text.split('\n');
-    return _StudyArticleCard(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: SelectionArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final line
-                  in lines.skip(1).where((e) => e.trim().isNotEmpty))
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text(
-                    line,
-                    style: line.startsWith('Ответ:')
-                        ? theme.textTheme.titleMedium?.copyWith(
-                            color: theme.colorScheme.primary,
-                          )
-                        : theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final read = entry.reading;
+    Widget heading(String title) => Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 6),
+      child: Text(
+        title,
+        style: theme.textTheme.titleMedium?.copyWith(
+          color: theme.colorScheme.primary,
+        ),
+      ),
+    );
+    Widget body(String text) =>
+        Text(text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.52));
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+      child: SelectionArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ...[
+              heading('Ответ: ${entry.answer}'),
+              if (entry.detail.isNotEmpty) body(entry.detail),
+            ],
+            if (read != null) ...[
+              heading(read['title'] as String),
+              if (read['kind'] == 'accepted')
+                MarkdownBody(data: read['body'] as String)
+              else
+                body(read['body'] as String),
+              if (read['fact'] case final String fact) ...[
+                heading(ru ? 'Дополнительный факт' : 'Additional fact'),
+                body(fact),
+              ],
+              if (read['source'] case final String link)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.open_in_new, size: 16),
+                    label: Text(ru ? 'Источник' : 'Source'),
+                    onPressed: () => launchUrl(
+                      Uri.parse(link),
+                      mode: LaunchMode.externalApplication,
+                    ),
                   ),
                 ),
             ],
-          ),
+            if (entry.related case final related?) ...[
+              heading(ru ? 'По этой теме' : 'Related question'),
+              Text(related[0], style: theme.textTheme.titleSmall),
+              const SizedBox(height: 6),
+              body(related[1]),
+              if (related[2] != related[1]) body(related[2]),
+            ],
+          ],
         ),
       ),
     );
   }
+}
+
+class _MoreAfterAnswer extends StatelessWidget {
+  const _MoreAfterAnswer(this.reveal, this.beforeOpen);
+  final Reveal reveal;
+  final VoidCallback? beforeOpen;
+  @override
+  Widget build(BuildContext context) => FutureBuilder<_QuizRoundMaterials>(
+    future: loadQuizRoundMaterials(DefaultAssetBundle.of(context)),
+    builder: (context, snapshot) {
+      final rounds = snapshot.data?.rounds;
+      if (rounds == null) return const SizedBox.shrink();
+      for (final round in rounds.where((r) => r.quizId == reveal.quizId)) {
+        for (final entry in round.explanations) {
+          if (entry.reading?['kind'] == 'accepted' ||
+              (entry.related == null && entry.reading == null))
+            continue;
+          if (_normalize(entry.answer) != _normalize(reveal.answer) ||
+              _normalize(entry.original ?? entry.detail) !=
+                  _normalize(reveal.explanation))
+            continue;
+          return TextButton.icon(
+            icon: const Icon(Icons.menu_book_outlined),
+            label: Text(
+              Localizations.localeOf(context).languageCode == 'ru'
+                  ? 'Подробнее по вопросу'
+                  : 'Read more (Russian)',
+            ),
+            onPressed: () {
+              beforeOpen?.call();
+              showModalBottomSheet<void>(
+                context: context,
+                useSafeArea: true,
+                isScrollControlled: true,
+                showDragHandle: true,
+                builder: (ctx) => FractionallySizedBox(
+                  heightFactor: .84,
+                  child: ListView(
+                    padding: const EdgeInsets.only(bottom: 30),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          entry.question,
+                          style: Theme.of(ctx).textTheme.titleLarge,
+                        ),
+                      ),
+                      _RoundAnswer(entry),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+        }
+      }
+      return const SizedBox.shrink();
+    },
+  );
 }
 
 class _RoundIndex extends StatelessWidget {

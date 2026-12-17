@@ -1,6 +1,81 @@
 part of 'main.dart';
 
 const _expandedRows = <String, List<(String, String, String, String)>>{
+  'pilaf': [
+    (
+      "Ферганский плов",
+      "Fergana plov",
+      "Тёмный зирвак, красная морковь и зира",
+      "assets/quizipedia/var-pack-25.bin#1811554,46908",
+    ),
+    (
+      "Самаркандский плов",
+      "Samarkand plov",
+      "Слои не перемешивают до подачи",
+      "assets/quizipedia/var-pack-25.bin#1858462,39220",
+    ),
+    (
+      "Оши софи",
+      "Oshi Sofi",
+      "Бухарский паровой плов с отдельно отваренным рисом",
+      "assets/quizipedia/var-pack-25.bin#1897682,42320",
+    ),
+    (
+      "Ташкентский свадебный плов",
+      "Tashkent wedding plov (To’y oshi)",
+      "Жёлтая морковь, нут, барбарис и перепелиные яйца",
+      "assets/quizipedia/var-pack-25.bin#1940002,44686",
+    ),
+    (
+      "Оши палав",
+      "Oshi palav",
+      "Таджикский «царь блюд» для общей большой тарелки",
+      "assets/quizipedia/var-pack-25.bin#1984688,50548",
+    ),
+    (
+      "Нухатли палов",
+      "Nuxatli palov",
+      "Узбекский плов с заранее замоченным нутом",
+      "assets/quizipedia/var-pack-25.bin#2035236,40348",
+    ),
+    (
+      "Шах-плов",
+      "Shah plov",
+      "Хрустальная корона из лаваша вокруг риса",
+      "assets/quizipedia/var-pack-25.bin#2075584,49870",
+    ),
+    (
+      "Фисинджан-плов",
+      "Fisinjan plov",
+      "Грецкий орех и гранатовый соус рядом с шафрановым рисом",
+      "assets/quizipedia/var-pack-25.bin#2125454,52708",
+    ),
+    (
+      "Туршу-говурма плов",
+      "Turşu-qovurma plov",
+      "Баранина с каштанами и сушёной сливой",
+      "assets/quizipedia/var-pack-25.bin#2178162,48514",
+    ),
+    (
+      "Сабзи-говурма плов",
+      "Sabzi-govurma plov",
+      "Зелень и тушёная баранина отдельно от риса",
+      "assets/quizipedia/var-pack-25.bin#2226676,49756",
+    ),
+    (
+      "Зерешк-поло ба морг",
+      "Zereshk polo ba morgh",
+      "Красный барбарис, шафрановый рис и курица",
+      "assets/quizipedia/var-pack-25.bin#2276432,47314",
+    ),
+    (
+      "Ич-пилав",
+      "İç pilav",
+      "Кедровые орешки, смородина и печень",
+      "assets/quizipedia/var-pack-25.bin#2323746,46298",
+    ),
+  ],
+
   "cheese": [
     (
       "Кабралес",
@@ -275,13 +350,13 @@ const _expandedRows = <String, List<(String, String, String, String)>>{
       "assets/quizipedia/var-pack-26.bin#2508530,34896",
     ),
     (
-      "Цельная утиная фуа-гра",
+      "Утиная фуа-гра",
       "Whole duck foie gras",
       "Цельная утиная печень как французский деликатес",
       "assets/quizipedia/var-pack-26.bin#2543426,25452",
     ),
     (
-      "Цельная гусиная фуа-гра",
+      "Гусиная фуа-гра",
       "Whole goose foie gras",
       "Цельная гусиная печень с более деликатным вкусом",
       "assets/quizipedia/var-pack-26.bin#2568878,22160",
@@ -507,6 +582,79 @@ const _expandedRows = <String, List<(String, String, String, String)>>{
   ],
 };
 const _expandedCredits = <String, (String, String, String, String)>{
+  "assets/quizipedia/var-pack-25.bin#1811554,46908": (
+    '',
+    'Quiz Master · AI',
+    "https://en.ferganatourism.uz/vkusnaya-fergana/album/plov",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#1858462,39220": (
+    '',
+    'Quiz Master · AI',
+    "https://www.eleanorfordfood.com/plov",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#1897682,42320": (
+    '',
+    'Quiz Master · AI',
+    "https://sp.gazeta.uz/page69855583.html",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#1940002,44686": (
+    '',
+    'Quiz Master · AI',
+    "https://spicetrekkers.com/en-ca/recipes/tashkent-wedding-plov",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#1984688,50548": (
+    '',
+    'Quiz Master · AI',
+    "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2035236,40348": (
+    '',
+    'Quiz Master · AI',
+    "https://www.orexca.com/rus/uzbekistan/cuisine/recipes.htm",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2075584,49870": (
+    '',
+    'Quiz Master · AI',
+    "https://azerbaijan.travel/experience-ganjas-local-cuisine",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2125454,52708": (
+    '',
+    'Quiz Master · AI',
+    "https://azerbaijan.az/en/related-information/293",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2178162,48514": (
+    '',
+    'Quiz Master · AI',
+    "https://www.nationalgeographic.com/travel/article/everything-you-need-to-know-about-plov",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2226676,49756": (
+    '',
+    'Quiz Master · AI',
+    "https://azerbaijan.az/en/related-information/293",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2276432,47314": (
+    '',
+    'Quiz Master · AI',
+    "https://persianmama.com/zereshk-polo-ba-morgh/",
+    '',
+  ),
+  "assets/quizipedia/var-pack-25.bin#2323746,46298": (
+    '',
+    'Quiz Master · AI',
+    "https://www.ktb.gov.tr/EN-98986/pilaf-with-liver-and-nuts.html",
+    '',
+  ),
+
   "assets/quizipedia/var-pack-26.bin#987680,33486": (
     "",
     "Quiz Master · AI",
@@ -995,6 +1143,31 @@ const _expandedCredits = <String, (String, String, String, String)>{
   ),
 };
 const _expandedEnglish = <String, String>{
+  "assets/quizipedia/var-pack-25.bin#1811554,46908":
+      "Dark zirvak, red carrots and cumin",
+  "assets/quizipedia/var-pack-25.bin#1858462,39220":
+      "Layers stay unmixed until serving",
+  "assets/quizipedia/var-pack-25.bin#1897682,42320":
+      "Bukhara steamed pilaf with separately boiled rice",
+  "assets/quizipedia/var-pack-25.bin#1940002,44686":
+      "Yellow carrots, chickpeas, barberries and quail eggs",
+  "assets/quizipedia/var-pack-25.bin#1984688,50548":
+      "Tajik “king of meals” for a shared large platter",
+  "assets/quizipedia/var-pack-25.bin#2035236,40348":
+      "Uzbek pilaf with soaked chickpeas",
+  "assets/quizipedia/var-pack-25.bin#2075584,49870":
+      "A crisp lavash crown around rice",
+  "assets/quizipedia/var-pack-25.bin#2125454,52708":
+      "Walnut and pomegranate sauce beside saffron rice",
+  "assets/quizipedia/var-pack-25.bin#2178162,48514":
+      "Lamb with chestnuts and dried plums",
+  "assets/quizipedia/var-pack-25.bin#2226676,49756":
+      "Herbs and braised lamb served apart from rice",
+  "assets/quizipedia/var-pack-25.bin#2276432,47314":
+      "Red barberries, saffron rice and chicken",
+  "assets/quizipedia/var-pack-25.bin#2323746,46298":
+      "Pine nuts, currants and liver",
+
   "assets/quizipedia/var-pack-26.bin#987680,33486": "It matures in the humid caves of the Picos de Europa, where blue-green veins develop through the paste.",
   "assets/quizipedia/var-pack-26.bin#1021166,18154": "Its thin dark vegetable-ash line is a traditional visual signature, not a flaw or mould line.",
   "assets/quizipedia/var-pack-26.bin#1039320,26636": "The rind is washed with brine and sometimes Burgundy marc, giving it a pungent aroma and a runny centre.",

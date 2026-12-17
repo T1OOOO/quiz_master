@@ -1,4 +1,54 @@
+import 'dart:async';
 import 'dart:ui';
+
+/// True for failures where repeating an asset read is useful.  Web assets can
+/// briefly be served through a proxy/CDN that returns 503 while a new release
+/// is becoming available; treating that as a permanent map failure made the
+/// atlas appear unavailable until the user found the retry button.
+bool isTransientMapLoadFailure(Object error) {
+  if (error is TimeoutException) return true;
+  final message = error.toString().toLowerCase();
+  if (RegExp(r'\b(408|429|500|502|503|504)\b').hasMatch(message)) {
+    return true;
+  }
+  return const [
+    'timeout',
+    'timed out',
+    'temporarily unavailable',
+    'network error',
+    'failed to fetch',
+    'connection reset',
+  ].any(message.contains);
+}
+
+/// Reads a map asset with small, bounded recovery for transient web failures.
+///
+/// The callback is injected so this stays usable for both [AssetBundle] reads
+/// and focused tests. Permanent malformed/missing assets surface immediately.
+Future<T> loadMapAssetWithRetry<T>(
+  Future<T> Function() read, {
+  int attempts = 3,
+  Duration perAttemptTimeout = const Duration(seconds: 12),
+  Future<void> Function(Duration delay)? wait,
+}) async {
+  assert(attempts > 0);
+  Object? lastError;
+  StackTrace? lastStack;
+  for (var attempt = 0; attempt < attempts; attempt++) {
+    try {
+      return await read().timeout(perAttemptTimeout);
+    } on Object catch (error, stack) {
+      lastError = error;
+      lastStack = stack;
+      if (!isTransientMapLoadFailure(error) || attempt == attempts - 1) {
+        Error.throwWithStackTrace(error, stack);
+      }
+      final delay = Duration(milliseconds: 250 * (attempt + 1));
+      await (wait?.call(delay) ?? Future<void>.delayed(delay));
+    }
+  }
+  Error.throwWithStackTrace(lastError!, lastStack!);
+}
 
 Future<List> queryVisibleWithRetry(
   Future<List> Function() query,

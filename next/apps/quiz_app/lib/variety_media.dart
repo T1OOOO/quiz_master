@@ -11,7 +11,7 @@ const _waitingImage = Center(
 );
 final _rawSets = {
   ..._originalSets,
-  for (final kind in ['grapes', 'greens', 'delicacies'])
+  for (final kind in ['grapes', 'greens', 'delicacies', 'pilaf'])
     kind: <(String, String, String)>[],
   for (final k in _combinedCards.keys)
     k: [...?_originalSets[k], ..._combinedCards[k]!],
@@ -189,8 +189,7 @@ Widget _mark(String asset) {
 }
 
 /// These original marks contain the manufacturer's name as an inseparable part
-/// of the badge.  The reader uses the existing vehicle photo for them, so a
-/// player never gets the answer printed inside the image.
+/// of the badge. Show the badge in the reader and exclude it from practice.
 bool _carMarkNeedsVehiclePhoto(String? asset) =>
     asset != null &&
     const {

@@ -23,7 +23,7 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 void main() {
-  for (final kind in ['cocktails', 'pastadishes', 'soups']) {
+  for (final kind in ['cocktails', 'pastadishes', 'soups', 'sauces', 'pilaf']) {
     testWidgets('Ingredient mode $kind has six choices and advances', (
       tester,
     ) async {
@@ -40,6 +40,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(Chip), findsAtLeastNWidgets(2));
       final choices = find.byType(OutlinedButton);
+      if (choices.evaluate().isEmpty) {
+        await tester.drag(find.byType(ListView).last, const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
       expect(choices, findsNWidgets(6));
       await tester.ensureVisible(choices.first);
       await tester.tap(choices.first);
@@ -47,7 +51,7 @@ void main() {
       await tester.ensureVisible(find.text('Дальше'));
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
-      expect(find.text('2 / 20'), findsOneWidget);
+      expect(find.text(kind == 'pilaf' ? '2 / 12' : '2 / 20'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -95,8 +99,8 @@ void main() {
       expect(all['salads'], hasLength(60));
       expect(all['burgers'], hasLength(27));
       expect(all['cider'], hasLength(12));
-      expect(all.length, 58);
-      expect(all.values.expand((x) => x).length, 2372);
+      expect(all.length, 59);
+      expect(all.values.expand((x) => x).length, 2385);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         final packed = packedCollectionCover(group.key);

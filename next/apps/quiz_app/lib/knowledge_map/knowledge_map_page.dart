@@ -609,7 +609,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       _downloads.value = (_finishedFiles, _startedFiles);
     }
     try {
-      return await bundle.loadString(path, cache: cache);
+      return await loadMapAssetWithRetry(
+        () => bundle.loadString(path, cache: cache),
+      );
     } finally {
       if (!_closed) {
         if (++_finishedFiles == _startedFiles) {
@@ -621,6 +623,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }
       }
     }
+  }
+
+  Future<String> _loadBaseMapAsset(String path) {
+    final bundle = widget.bundle ?? rootBundle;
+    return loadMapAssetWithRetry(() => bundle.loadString(path, cache: false));
   }
 
   int _detailTicket = 0;
@@ -946,9 +953,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     try {
       final bundle = widget.bundle ?? rootBundle;
       final controlLines = _loadControlLines(bundle);
-      final overview = await bundle.loadString(
+      final overview = await _loadBaseMapAsset(
         'assets/quizipedia/map_v2/countries_overview.geojson',
-        cache: false,
       );
       if (!mounted || generation != attempt) return;
       setState(() {
@@ -963,35 +969,16 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         });
       }
       final texts = await Future.wait([
-        bundle.loadString(
-          'assets/quizipedia/map_v2/capitals.geojson',
-          cache: false,
-        ),
-        bundle.loadString(
+        _loadBaseMapAsset('assets/quizipedia/map_v2/capitals.geojson'),
+        _loadBaseMapAsset(
           'assets/quizipedia/map_v2/waterways_overview.geojson',
-          cache: false,
         ),
-        bundle.loadString(
-          'assets/quizipedia/map_v2/country_labels.geojson',
-          cache: false,
-        ),
-        bundle.loadString('assets/quizipedia/country_facts.json', cache: false),
-        bundle.loadString(
-          'assets/quizipedia/country_flag_images.json',
-          cache: false,
-        ),
-        bundle.loadString(
-          'assets/quizipedia/map_v2/water_labels.geojson',
-          cache: false,
-        ),
-        bundle.loadString(
-          'assets/quizipedia/map_v2/landmarks.geojson',
-          cache: false,
-        ),
-        bundle.loadString(
-          'assets/quizipedia/country_interesting_facts.json',
-          cache: false,
-        ),
+        _loadBaseMapAsset('assets/quizipedia/map_v2/country_labels.geojson'),
+        _loadBaseMapAsset('assets/quizipedia/country_facts.json'),
+        _loadBaseMapAsset('assets/quizipedia/country_flag_images.json'),
+        _loadBaseMapAsset('assets/quizipedia/map_v2/water_labels.geojson'),
+        _loadBaseMapAsset('assets/quizipedia/map_v2/landmarks.geojson'),
+        _loadBaseMapAsset('assets/quizipedia/country_interesting_facts.json'),
       ]);
       await historyReady;
       if (!mounted || generation != attempt) return;

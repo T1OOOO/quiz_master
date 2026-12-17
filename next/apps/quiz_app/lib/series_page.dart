@@ -337,14 +337,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                         plan.parts[m.round].name,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      for (final text in m.explanations)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: Text(
-                            text,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ),
+                      _QuestionArticles(m.explanations),
                       const Divider(height: 36),
                     ],
                 ],

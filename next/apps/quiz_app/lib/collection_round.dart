@@ -109,6 +109,17 @@ class _CollectionRoundState extends State<_CollectionRound> {
                   const SizedBox(height: 10),
                   Text('${step + 1} / $limit', textAlign: TextAlign.center),
                   const SizedBox(height: 10),
+                  if (widget.ingredients &&
+                      _recipeMethods.containsKey(current.entry.asset))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        ru
+                            ? _recipeMethods[current.entry.asset]!.$1
+                            : _recipeMethods[current.entry.asset]!.$2,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
                   if (widget.ingredients)
                     Wrap(
                       alignment: WrapAlignment.center,
@@ -140,7 +151,9 @@ class _CollectionRoundState extends State<_CollectionRound> {
                                     ? 'Какой это коктейль?'
                                     : 'Which cocktail is this?')
                               : (ru
-                                    ? 'Какое это блюдо?'
+                                    ? (widget.item.slug == 'sauces'
+                                          ? 'Какой это соус?'
+                                          : 'Какое это блюдо?')
                                     : 'Which dish is this?'))
                         : widget.item.slug == 'flags'
                         ? (ru ? 'Чей это флаг?' : 'Whose flag is this?')

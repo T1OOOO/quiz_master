@@ -24,7 +24,7 @@ class _CutTrainerState extends State<_CutTrainer> {
   int _step = 0;
   String? _answer;
 
-  List<_CowRegion> get _regions => _cowRegions;
+  List<_CowRegion> get _regions => widget.kind == 'pork' ? _porkRegions : _cowRegions;
   bool get _isSteaks => widget.kind == 'steaks';
   _CowRegion get _question => _regions[_step % _regions.length];
 
@@ -40,7 +40,7 @@ class _CutTrainerState extends State<_CutTrainer> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(_t('Карта отрубов', 'Beef cut map')),
+        title: Text(_t(widget.kind == 'pork' ? 'Карта свинины' : 'Карта говядины', widget.kind == 'pork' ? 'Pork cut map' : 'Beef cut map')),
         actions: [
           TextButton.icon(
             onPressed: () => setState(() => _training = !_training),
@@ -65,32 +65,28 @@ class _CutTrainerState extends State<_CutTrainer> {
     children: [
       Text(
         _t(
-          'Выбирайте цветную область на узнаваемом силуэте коровы. Это карта крупных частей туши: один и тот же стейк может иметь несколько торговых названий, поэтому ниже показана его обычная, а не выдуманно точная зона.',
-          'Tap a coloured area on a recognizable side-view cow. This is a map of broad commercial regions: a steak can have different retail names, so the guide shows its usual region rather than a made-up exact spot.',
+          widget.kind == 'pork' ? 'Свинина размечена на отдельном силуэте: шея, лопатка, корейка, грудинка, окорок и голяшка — не говяжьи аналоги.' : 'Выбирайте цветную область на силуэте коровы. Это карта крупных частей туши: один и тот же стейк может иметь несколько торговых названий, поэтому показана обычная, а не выдуманно точная зона.',
+          widget.kind == 'pork' ? 'Pork has its own silhouette and anatomy: neck, shoulder, loin, belly, ham and shank are not beef equivalents.' : 'Tap a coloured area on a cow silhouette. This is a map of broad commercial regions, showing the usual rather than an invented exact location.',
         ),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const SizedBox(height: 14),
       _cowMap(scheme),
       const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: _regions
-            .map(
-              (region) => ChoiceChip(
-                key: Key('cut-region-${region.id}'),
-                label: Text(region.title(widget.ru)),
-                selected: _selected == region.id,
-                onSelected: (_) => setState(() => _selected = region.id),
-              ),
-            )
-            .toList(),
-      ),
+      Card(child: Column(children: [
+        Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: Align(alignment: Alignment.centerLeft, child: Text(_t('Дерево частей', 'Cut tree'), style: Theme.of(context).textTheme.titleMedium))),
+        for (final region in _regions) ExpansionTile(
+          key: Key('cut-tree-${region.id}'),
+          leading: Icon(_selected == region.id ? Icons.radio_button_checked : Icons.account_tree_outlined),
+          title: Text(region.title(widget.ru)),
+          children: [Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Wrap(spacing: 6, runSpacing: 6, children: region.cuts.map((cut) => ActionChip(label: Text(widget.ru ? cut.$1 : cut.$2), onPressed: () => setState(() => _selected = region.id))).toList()))],
+          onExpansionChanged: (open) { if (open) setState(() => _selected = region.id); },
+        ),
+      ])),
       const SizedBox(height: 16),
       _regionCard(
         _regions.firstWhere(
-          (r) => r.id == (_selected ?? (_isSteaks ? 'rib' : 'chuck')),
+          (r) => r.id == (_selected ?? (widget.kind == 'pork' ? 'pork_neck' : (_isSteaks ? 'rib' : 'chuck'))),
         ),
         scheme,
       ),
@@ -122,31 +118,33 @@ class _CutTrainerState extends State<_CutTrainer> {
                 painter: _CowSilhouettePainter(
                   selectedId: _selected,
                   scheme: scheme,
+                  pork: widget.kind == 'pork',
                 ),
               ),
               ..._regions.map(
                 (region) => Positioned(
-                  left: region.x * width - 17,
-                  top: region.y * height - 17,
+                        left: region.x * width - 32,
+                        top: region.y * height - 18,
                   child: Semantics(
+                            key: Key('cut-region-${region.id}'),
                     button: true,
                     label: region.title(widget.ru),
                     child: InkResponse(
                       onTap: () => setState(() => _selected = region.id),
-                      radius: 25,
+                            radius: 38,
                       child: Container(
-                        width: 34,
-                        height: 34,
+                              width: 64,
+                              height: 36,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: _selected == region.id
                               ? scheme.primary
                               : scheme.surface.withValues(alpha: .88),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: scheme.primary),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: scheme.primary, width: _selected == region.id ? 2 : 1),
                         ),
-                        child: Text(
-                          region.short,
+                                child: Text(
+                                  region.short,
                           style: TextStyle(
                             color: _selected == region.id
                                 ? scheme.onPrimary
@@ -470,10 +468,20 @@ const _cowRegions = <_CowRegion>[
   ),
 ];
 
+const _porkRegions = <_CowRegion>[
+  _CowRegion(id: 'pork_neck', ru: 'Шея', en: 'Neck', short: 'Ш', x: .22, y: .30, ruDescription: 'Мраморная верхняя часть перед лопаткой.', enDescription: 'The marbled upper front.', cuts: [('Свиная шея', 'Pork neck')]),
+  _CowRegion(id: 'pork_shoulder', ru: 'Лопатка', en: 'Shoulder', short: 'Л', x: .32, y: .48, ruDescription: 'Передняя рабочая часть для медленного приготовления.', enDescription: 'A hard-working front cut for slow cooking.', cuts: [('Свиная лопатка', 'Boston butt')]),
+  _CowRegion(id: 'pork_loin', ru: 'Корейка', en: 'Loin', short: 'К', x: .54, y: .28, ruDescription: 'Длинная спинная часть вдоль позвоночника.', enDescription: 'The long back cut.', cuts: [('Свиная корейка', 'Pork loin'), ('Свиная вырезка', 'Pork tenderloin')]),
+  _CowRegion(id: 'pork_belly', ru: 'Грудинка', en: 'Belly', short: 'Б', x: .55, y: .57, ruDescription: 'Нижняя жирная часть для грудинки и бекона.', enDescription: 'The rich lower cut.', cuts: [('Свиная грудинка', 'Pork belly')]),
+  _CowRegion(id: 'pork_ham', ru: 'Окорок', en: 'Ham', short: 'О', x: .78, y: .40, ruDescription: 'Крупная задняя часть ноги.', enDescription: 'The large rear leg.', cuts: [('Свиной окорок', 'Pork ham')]),
+  _CowRegion(id: 'pork_shank', ru: 'Рулька', en: 'Shank', short: 'Р', x: .82, y: .72, ruDescription: 'Нижняя часть ноги с костью и коллагеном.', enDescription: 'The collagen-rich lower leg.', cuts: [('Свиная рулька', 'Pork shank')]),
+];
+
 class _CowSilhouettePainter extends CustomPainter {
-  const _CowSilhouettePainter({required this.selectedId, required this.scheme});
+  const _CowSilhouettePainter({required this.selectedId, required this.scheme, required this.pork});
   final String? selectedId;
   final ColorScheme scheme;
+  final bool pork;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -513,18 +521,41 @@ class _CowSilhouettePainter extends CustomPainter {
       ..lineTo(size.width * .08, size.height * .44)
       ..lineTo(size.width * .10, size.height * .29)
       ..close();
+    if (pork) {
+      // A pig is lower, rounder and has a short snout and curled tail; this
+      // deliberately does not reuse the bovine silhouette.
+      path
+        ..reset()
+        ..moveTo(size.width * .10, size.height * .43)
+        ..quadraticBezierTo(size.width * .06, size.height * .29, size.width * .18, size.height * .25)
+        ..lineTo(size.width * .23, size.height * .13)
+        ..lineTo(size.width * .29, size.height * .25)
+        ..quadraticBezierTo(size.width * .57, size.height * .04, size.width * .84, size.height * .23)
+        ..quadraticBezierTo(size.width * .94, size.height * .34, size.width * .85, size.height * .56)
+        ..lineTo(size.width * .83, size.height * .80)
+        ..lineTo(size.width * .75, size.height * .80)
+        ..lineTo(size.width * .72, size.height * .57)
+        ..lineTo(size.width * .49, size.height * .62)
+        ..lineTo(size.width * .45, size.height * .80)
+        ..lineTo(size.width * .37, size.height * .80)
+        ..lineTo(size.width * .33, size.height * .59)
+        ..lineTo(size.width * .18, size.height * .57)
+        ..lineTo(size.width * .13, size.height * .48)
+        ..close();
+    }
     canvas.drawPath(path, body);
-    for (final region in _cowRegions) {
+    for (final region in pork ? _porkRegions : _cowRegions) {
       final chosen = selectedId == region.id;
       final paint = Paint()
         ..color = chosen
             ? scheme.primary.withValues(alpha: .62)
             : scheme.secondaryContainer.withValues(alpha: .70);
-      canvas.drawCircle(
-        Offset(region.x * size.width, region.y * size.height),
-        chosen ? size.width * .07 : size.width * .055,
-        paint,
+      final zone = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(region.x * size.width, region.y * size.height), width: size.width * .13, height: size.height * .19),
+        Radius.circular(size.width * .025),
       );
+      canvas.drawRRect(zone, paint);
+      canvas.drawRRect(zone, Paint()..color = scheme.primary.withValues(alpha: .65)..style = PaintingStyle.stroke..strokeWidth = chosen ? 3 : 1);
     }
     canvas.drawPath(path, outline);
     // A short upward tail makes the side silhouette legible without claiming
@@ -538,5 +569,5 @@ class _CowSilhouettePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CowSilhouettePainter oldDelegate) =>
-      oldDelegate.selectedId != selectedId || oldDelegate.scheme != scheme;
+      oldDelegate.selectedId != selectedId || oldDelegate.scheme != scheme || oldDelegate.pork != pork;
 }

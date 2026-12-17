@@ -145,6 +145,17 @@ class Media {
   }
 }
 
+// Older published rounds can still carry the original label. Preserve grading IDs.
+String _currentQuizText(String quiz, String text) {
+ if(quiz.startsWith('prep-capitals-')){
+ return text.replaceAll('Малабо','Сьюдад-де-ла-Пас');
+ }
+ if(quiz=='cats-behavior-and-psychology'){
+ return text.replaceAll('Исключительно людям','Преимущественно людям').replaceAll('исключительно для общения с людьми','прежде всего для общения с людьми');
+ }
+ return text;
+}
+
 class PublicQuestion {
   const PublicQuestion({
     required this.quizId,
@@ -231,7 +242,10 @@ class PublicQuestion {
             (media as List).map<Media>((item) => Media.fromJson(_map(item))),
           );
     final parsedOptions = options
-        .map((e) => PublicOption.fromJson(_map(e)))
+        .map((e) {
+ final o=PublicOption.fromJson(_map(e));
+ return PublicOption(id:o.id,text:_currentQuizText(json['quiz_id'] as String,o.text));
+ })
         .toList(growable: false);
     if (parsedOptions.map((option) => option.id).toSet().length !=
         parsedOptions.length) {
@@ -335,13 +349,13 @@ class Reveal {
       throw const FormatException('reveal');
     }
     return Reveal(
-      answer: answer['text'] as String,
+      answer: _currentQuizText(json['quiz_id'] as String,answer['text'] as String),
       correctOptionIds: single
           ? {answer['option_id'] as String}
           : multiple
           ? Set<String>.from(optionIds)
           : {},
-      explanation: json['explanation'] as String,
+      explanation: _currentQuizText(json['quiz_id'] as String,json['explanation'] as String),
       quizId: json['quiz_id'] as String,
       questionId: json['question_id'] as String,
       revision: Revision.fromJson(_map(json['question_revision'])),

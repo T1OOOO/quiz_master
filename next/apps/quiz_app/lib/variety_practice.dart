@@ -1368,6 +1368,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'beer',
           'wine',
           'grapes',
+          'pilaf',
           'delicacies',
           'whisky',
           'burgers',

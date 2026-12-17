@@ -554,10 +554,19 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.practice(
+    id: 'pilaf',
+    kind: 'pilaf',
+    title: 'Виды плова',
+    description:
+        'От ферганского плова до шах-плова. Состав и способы приготовления',
+    section: 'Еда',
+    icon: Icons.rice_bowl_outlined,
+  ),
+  _VarietyItem.practice(
     id: 'rice',
     kind: 'rice',
     title: 'Блюда из риса',
-    description: 'Паэлья, онигири и рис с манго',
+    description: 'Паэлья, онигири и другие блюда из риса',
     section: 'Еда',
     icon: Icons.restaurant_outlined,
   ),

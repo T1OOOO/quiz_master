@@ -18,6 +18,7 @@ const _titlesEn = {
   'cider': 'Cider brands',
   'wine': 'Wine styles and regions',
   'grapes': 'Wine grapes',
+  'pilaf': 'Pilaf traditions',
   'delicacies': 'Delicacies',
   'greens': 'Cabbages and salad greens',
   'whisky': 'Whisky styles',
@@ -650,7 +651,11 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                   ],
                                 ),
                               ),
-                              if (item.slug == 'beef' || item.slug == 'steaks')
+                              if (const {
+                                'beef',
+                                'pork',
+                                'steaks',
+                              }.contains(item.slug))
                                 FilledButton.tonalIcon(
                                   icon: const Icon(Icons.touch_app_outlined),
                                   label: Text(
@@ -756,50 +761,57 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                           small: true,
                                                         ),
                                                       ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets.all(
-                                                              10,
-                                                            ),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .stretch,
-                                                          children: [
-                                                            Text(
-                                                              card.entry.name,
-                                                              maxLines: 2,
-                                                              overflow:
-                                                                  TextOverflow
-                                                                      .ellipsis,
-                                                              style: t
-                                                                  .textTheme
-                                                                  .titleSmall,
-                                                            ),
-                                                            ...[
-                                                              const SizedBox(
-                                                                height: 4,
+                                                      SizedBox(
+                                                        height:
+                                                            22 +
+                                                            MediaQuery.textScalerOf(
+                                                              context,
+                                                            ).scale(96),
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets.all(
+                                                                10,
                                                               ),
+                                                          child: Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .stretch,
+                                                            children: [
                                                               Text(
-                                                                _cardSummary(
-                                                                  card,
-                                                                  ru,
-                                                                ),
-                                                                maxLines: 3,
+                                                                card.entry.name,
+                                                                maxLines: 2,
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
                                                                 style: t
                                                                     .textTheme
-                                                                    .bodySmall
-                                                                    ?.copyWith(
-                                                                      color: t
-                                                                          .colorScheme
-                                                                          .onSurfaceVariant,
-                                                                    ),
+                                                                    .titleSmall,
                                                               ),
+                                                              ...[
+                                                                const SizedBox(
+                                                                  height: 4,
+                                                                ),
+                                                                Text(
+                                                                  _cardSummary(
+                                                                    card,
+                                                                    ru,
+                                                                  ),
+                                                                  maxLines: 3,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                  style: t
+                                                                      .textTheme
+                                                                      .bodySmall
+                                                                      ?.copyWith(
+                                                                        color: t
+                                                                            .colorScheme
+                                                                            .onSurfaceVariant,
+                                                                      ),
+                                                                ),
+                                                              ],
                                                             ],
-                                                          ],
+                                                          ),
                                                         ),
                                                       ),
                                                     ],
@@ -927,8 +939,7 @@ class _SpecimenImage extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(logo ? 12 : 0),
         child: asset != null && asset.isNotEmpty
-            ? (kind == 'branding' ||
-                      (kind == 'cars' && small && _quizMark(asset)))
+            ? (kind == 'branding' || (kind == 'cars' && _hasMark(asset)))
                   ? _mark(asset)
                   : small && _birdThumbs.containsKey(asset)
                   ? _PackedPhoto(_birdThumbs[asset]!)
@@ -1011,6 +1022,25 @@ class _SpecimenStory extends StatelessWidget {
               ),
             const SizedBox(height: 10),
             Text(e.fact, style: t.textTheme.bodyLarge),
+          ],
+          if (_recipeMethods[e.asset] case final recipe?) ...[
+            const SizedBox(height: 16),
+            Text(
+              ru ? 'Ингредиенты' : 'Ingredients',
+              style: t.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _ingredientsFor(card, ru).join(' • '),
+              style: t.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              ru ? 'Как готовят' : 'Preparation',
+              style: t.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Text(ru ? recipe.$1 : recipe.$2, style: t.textTheme.bodyLarge),
           ],
           if (card.where.isNotEmpty && card.where != e.fact) ...[
             const SizedBox(height: 18),
