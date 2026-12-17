@@ -58,6 +58,28 @@ void main() {
       ),
     );
   });
+
+  testWidgets('wide library keeps its catalogue while an article opens aside', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await _pump(tester, const StudyLibraryPage());
+
+    await tester.tap(find.byKey(const Key('contents-collapse')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('/study/history')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('study-library-detail')), findsOneWidget);
+    expect(find.byKey(const Key('study-library-open-page')), findsOneWidget);
+    expect(find.byKey(const Key('study-contents')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('study-library-detail-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('study-library-detail')), findsNothing);
+    expect(find.byKey(const ValueKey('/study/history')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('feedback blocks background answers and focuses pause', (
     tester,
   ) async {

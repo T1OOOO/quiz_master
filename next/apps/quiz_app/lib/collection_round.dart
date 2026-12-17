@@ -29,6 +29,7 @@ class _CollectionRound extends StatefulWidget {
 
 class _CollectionRoundState extends State<_CollectionRound> {
   final scroll = ScrollController();
+  final _next = GlobalKey();
   late final pool = {
     for (final c in widget.cards) c.entry.name: c,
   }.values.toList()..shuffle();
@@ -118,72 +119,105 @@ class _CollectionRoundState extends State<_CollectionRound> {
                     style: Theme.of(context).textTheme.titleLarge,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 14),
-                  LayoutBuilder(
-                    builder: (context, b) => Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final c in options)
-                          SizedBox(
-                            width: b.maxWidth < 300
-                                ? b.maxWidth
-                                : (b.maxWidth - 8) / 2,
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 12,
-                                ),
-                                disabledForegroundColor: colors.onSurface,
-                                backgroundColor: chosen == null
-                                    ? null
-                                    : c == current
-                                    ? colors.primaryContainer
-                                    : c == chosen
-                                    ? colors.errorContainer
-                                    : null,
-                              ),
-                              onPressed: chosen != null
-                                  ? null
-                                  : () => setState(() {
-                                      chosen = c;
-                                      if (c == current) score++;
-                                    }),
-                              child: Text(
-                                c.entry.name,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (chosen != null) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      (chosen == current
-                              ? (ru ? 'Верно! ' : 'Correct! ')
-                              : (ru ? 'Ответ — ' : 'Answer — ')) +
-                          current.entry.name,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 10),
-                    FilledButton(
-                      onPressed: () {
-                        scroll.jumpTo(0);
-                        setState(() {
-                          step++;
-                          chosen = null;
-                          if (step < limit) options = choices();
-                        });
-                      },
+                  if (_recognitionHint(current.entry, ru) case final hint?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
                       child: Text(
-                        step + 1 == limit
-                            ? (ru ? 'Итог' : 'Results')
-                            : (ru ? 'Дальше' : 'Next'),
+                        hint,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ),
+                  const SizedBox(height: 14),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      LayoutBuilder(
+                        builder: (context, b) => Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final c in options)
+                              SizedBox(
+                                width: b.maxWidth < 300
+                                    ? b.maxWidth
+                                    : (b.maxWidth - 8) / 2,
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 12,
+                                    ),
+                                    disabledForegroundColor: colors.onSurface,
+                                    backgroundColor: chosen == null
+                                        ? null
+                                        : c == current
+                                        ? colors.primaryContainer
+                                        : c == chosen
+                                        ? colors.errorContainer
+                                        : null,
+                                  ),
+                                  onPressed: chosen != null
+                                      ? null
+                                      : () => setState(() {
+                                          chosen = c;
+                                          if (c == current) score++;
+                                          WidgetsBinding.instance
+                                              .addPostFrameCallback((_) {
+                                                final target =
+                                                    _next.currentContext;
+                                                if (target != null) {
+                                                  Scrollable.ensureVisible(
+                                                    target,
+                                                    duration: const Duration(
+                                                      milliseconds: 200,
+                                                    ),
+                                                    alignmentPolicy:
+                                                        ScrollPositionAlignmentPolicy
+                                                            .keepVisibleAtEnd,
+                                                  );
+                                                }
+                                              });
+                                        }),
+                                  child: Text(
+                                    c.entry.name,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (chosen != null) ...[
+                        const SizedBox(height: 16),
+                        Text(
+                          (chosen == current
+                                  ? (ru ? 'Верно! ' : 'Correct! ')
+                                  : (ru ? 'Ответ — ' : 'Answer — ')) +
+                              current.entry.name,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        FilledButton(
+                          key: _next,
+                          onPressed: () {
+                            scroll.jumpTo(0);
+                            setState(() {
+                              step++;
+                              chosen = null;
+                              if (step < limit) options = choices();
+                            });
+                          },
+                          child: Text(
+                            step + 1 == limit
+                                ? (ru ? 'Итог' : 'Results')
+                                : (ru ? 'Дальше' : 'Next'),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (chosen != null) ...[
                     if (_showCollectionFact(current.entry.fact, ru))
                       Text(current.entry.fact),
                     if (current.note.isNotEmpty) Text(current.note),

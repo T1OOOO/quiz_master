@@ -63,8 +63,11 @@ void main() {
     final assets = _DirectoryAssets();
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
+      expect(all['salads'], hasLength(60));
+      expect(all['burgers'], hasLength(27));
+      expect(all['cider'], hasLength(12));
       expect(all.length, 55);
-      expect(all.values.expand((x) => x).length, 2268);
+      expect(all.values.expand((x) => x).length, 2294);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         final packed = packedCollectionCover(group.key);
@@ -107,6 +110,28 @@ void main() {
     );
     expect(feedbackRoute(Uri.parse('/varieties/unknown')), '/');
   });
+  testWidgets('Burger gallery shows and searches the identifying detail', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties/burgers'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Одна котлета, овощи, без сыра'), findsOneWidget);
+    await tester.enterText(
+      find.byType(TextField).first,
+      'Картофель фри и капуста внутри',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Питтсбургский бургер'), findsWidgets);
+    expect(find.text('Гамбургер'), findsNothing);
+  });
+
   testWidgets('Search by a card in the picture catalogue', (tester) async {
     await tester.pumpWidget(
       const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
@@ -211,7 +236,7 @@ void main() {
     ('beer', 29),
     ('wine', 31),
     ('whisky', 16),
-    ('cider', 10),
+    ('cider', 12),
     ('cheese', 36),
     ('sausage', 24),
     ('ham', 22),
@@ -233,7 +258,12 @@ void main() {
   ]) {
     testWidgets('Nature gallery ${item.$1}', (tester) async {
       await tester.pumpWidget(
-        ProviderScope(child: QuizApp(initialLocation: '/varieties/${item.$1}')),
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/${item.$1}'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text(item.$2.toString()), findsOneWidget);

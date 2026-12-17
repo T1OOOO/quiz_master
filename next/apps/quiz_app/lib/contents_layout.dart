@@ -29,6 +29,16 @@ class _ContentsLayoutState extends State<ContentsLayout> {
   bool _sideOpen = true;
 
   @override
+  void didUpdateWidget(ContentsLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.detailPane != null &&
+        (oldWidget.detailPane == null ||
+            widget.detailPane!.key != oldWidget.detailPane!.key)) {
+      _sideOpen = true;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final wide = box.maxWidth >= widget.breakpoint;

@@ -693,8 +693,8 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: 'cider',
     kind: 'cider',
-    title: 'Сидр, перри и родственные напитки',
-    description: 'Чем отличаются традиции Нормандии, Астурии и Англии',
+    title: 'Марки сидра',
+    description: 'Как узнать марку по бутылке, банке и этикетке',
     section: 'Напитки',
     icon: Icons.restaurant_outlined,
   ),
@@ -709,7 +709,7 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: 'spirits',
     kind: 'spirits',
-    title: 'Производители крепких напитков',
+    title: 'Марки алкоголя',
     description:
         'История брендов, бутылки и этикетки виски, рома, джина и коньяка',
     section: 'Напитки',
@@ -808,7 +808,7 @@ const _varietyItems = <_VarietyItem>[
     id: "beverages",
     kind: "beverages",
     title: "Напитки мира",
-    description: "69 напитков из разных стран",
+    description: "Состав, подача и происхождение напитков",
     section: 'Напитки',
     icon: Icons.collections_outlined,
   ),

@@ -125,37 +125,55 @@ bool _hasMark(String? asset) =>
 Widget _mark(String asset) {
   final rect = _carMarks[asset];
   if (rect == null) return QuizEmblem(asset);
+  final alignment = asset == 'assets/quizipedia/quiz-cars-1167786.webp'
+      ? const Alignment(-1, -.72)
+      : const Alignment(0, -.72);
   return Center(
-    child: AspectRatio(
-      aspectRatio: rect.$2 * rect.$3 / rect.$4,
-      child: ClipRect(
-        child: FractionallySizedBox(
-          alignment: Alignment.topLeft,
-          widthFactor: 1 / rect.$3,
-          heightFactor: 1 / rect.$4,
-          child: _PackedPhoto(rect.$1),
+    child: SizedBox(
+      width: 96,
+      height: 62,
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(
+          width: 100 * rect.$2 * rect.$3 / rect.$4,
+          height: 100,
+          child: ClipRect(
+            child: FractionallySizedBox(
+              alignment: alignment,
+              widthFactor: 1 / rect.$3,
+              heightFactor: 1 / rect.$4,
+              child: _PackedPhoto(rect.$1),
+            ),
+          ),
         ),
       ),
     ),
   );
 }
 
-// A word inside a shield is still an answer. Keep these badges in the
-// catalogue, while limiting the drill to recognisable pictorial marks.
-bool _quizMark(String? asset) =>
-    _hasMark(asset) &&
-    !const {
+/// These original marks contain the manufacturer's name as an inseparable part
+/// of the badge.  The reader uses the existing vehicle photo for them, so a
+/// player never gets the answer printed inside the image.
+bool _carMarkNeedsVehiclePhoto(String? asset) =>
+    asset != null &&
+    const {
       'assets/quizipedia/quiz-cars-344083.webp', // Lamborghini
       'assets/quizipedia/quiz-cars-9590148.webp', // Nissan
       'assets/quizipedia/quiz-cars-548599.webp', // Lotus
       'assets/quizipedia/quiz-cars-393076.webp', // Volvo
       'assets/quizipedia/quiz-cars-1273305.webp', // Morgan
+      'assets/quizipedia/quiz-cars-59429953.webp', // Pininfarina
       'assets/quizipedia/quiz-cars-2131305.webp', // Rolls-Royce
       'assets/quizipedia/quiz-cars-377634.webp', // Peugeot
       'assets/quizipedia/quiz-cars-1317211.webp', // Pagani
       'assets/quizipedia/quiz-cars-8421774.webp', // Wartburg
       'assets/quizipedia/quiz-cars-24050852.webp', // Alfa Romeo
-      'assets/quizipedia/quiz-cars-306735.webp', // Plymouth
       'assets/quizipedia/quiz-cars-1002298.webp', // Aston Martin
+      'assets/quizipedia/quiz-cars-105908.webp', // Ford
       'assets/quizipedia/quiz-cars-763466.webp', // Lancia
     }.contains(asset);
+
+// A word inside a shield is still an answer. Keep these badges in the
+// catalogue, while limiting the drill to recognisable pictorial marks.
+bool _quizMark(String? asset) =>
+    _hasMark(asset) && !_carMarkNeedsVehiclePhoto(asset);

@@ -76,6 +76,7 @@ part 'variety_page.dart';
 part 'variety_index.dart';
 part 'variety_nature.dart';
 part 'variety_reader.dart';
+part 'variety_identifiers.dart';
 part 'collection_round.dart';
 part 'variety_extra.dart';
 part 'variety_additions.dart';

@@ -550,6 +550,8 @@ class StudyLibraryPage extends ConsumerStatefulWidget {
 
 class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
   final _feed = ScrollController();
+  String? _selectedModuleId;
+  int _selection = 0;
   @override
   void dispose() {
     _feed.dispose();
@@ -599,6 +601,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               ),
             ),
             data: (modules) {
+              final selected = _selectedModuleId == null
+                  ? null
+                  : _studyFind(modules, _selectedModuleId!);
               final groups = <String, List<StudyModule>>{};
               for (final m in modules) {
                 if (category != null && category != m.category) continue;
@@ -616,8 +621,15 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
               return LayoutBuilder(
                 builder: (context, box) {
+                  // An article needs enough room for both reading and the
+                  // catalogue.  Below this width the existing full-page
+                  // route remains the more usable mobile layout.
+                  final showSideArticle = box.maxWidth >= 1000;
+                  final detailWidth = (box.maxWidth * .4).clamp(355.0, 570.0);
                   final width =
-                      box.maxWidth - (box.maxWidth >= 660 ? 258 : 0) - 32;
+                      box.maxWidth -
+                      (showSideArticle ? detailWidth + 16 : 0) -
+                      32;
                   final cols = (width / (310 * scale.clamp(1, 1.6)))
                       .floor()
                       .clamp(1, 5);
@@ -714,7 +726,18 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         (groups[name]!.length / cols).ceil() * (height + 10);
                   }
                   return _ContentsLayout(
-                    title: l10n.studyContents,
+                    title: !showSideArticle || selected == null
+                        ? l10n.studyContents
+                        : (ru ? 'Статья' : 'Article'),
+                    breakpoint: 1000,
+                    detailPane: !showSideArticle || selected == null
+                        ? null
+                        : _StudyLibraryDetail(
+                            key: ValueKey(_selection),
+                            module: selected,
+                            onClose: () =>
+                                setState(() => _selectedModuleId = null),
+                          ),
                     entries: (close) => ListView(
                       primary: false,
                       padding: const EdgeInsets.all(6),
@@ -901,7 +924,16 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                         ),
-                                        onTap: () => context.push(route),
+                                        onTap: () {
+                                          if (showSideArticle) {
+                                            setState(() {
+                                              _selectedModuleId = m.id;
+                                              _selection++;
+                                            });
+                                          } else {
+                                            context.push(route);
+                                          }
+                                        },
                                       );
                                     },
                                   ),
@@ -1332,6 +1364,83 @@ class _StudyExtraFact extends StatelessWidget {
   );
 }
 
+/// The wide study library keeps its catalogue visible while a selected article
+/// is read in the side pane.  Full-page article routes remain available for
+/// shared links and for the practice tab.
+class _StudyLibraryDetail extends StatelessWidget {
+  const _StudyLibraryDetail({
+    super.key,
+    required this.module,
+    required this.onClose,
+  });
+
+  final StudyModule module;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final route = '/study/${Uri.encodeComponent(module.id)}';
+    return _StudyArticleContent(
+      module: module,
+      showContents: false,
+      wrap: (article) => ListView(
+        key: const Key('study-library-detail'),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  module.title,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              IconButton(
+                key: const Key('study-library-detail-close'),
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                onPressed: onClose,
+                icon: const Icon(Icons.close_rounded),
+              ),
+            ],
+          ),
+          if (module.description.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(module.description),
+          ],
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                key: const Key('study-library-open-page'),
+                onPressed: () => context.push(route),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(ru ? 'Открыть целиком' : 'Open full article'),
+              ),
+              if (module.questions.isNotEmpty ||
+                  module.review.isNotEmpty ||
+                  module.practiceId != null)
+                FilledButton.tonalIcon(
+                  key: const Key('study-library-open-practice'),
+                  onPressed: () => context.push('$route/practice'),
+                  icon: const Icon(Icons.quiz_outlined),
+                  label: Text(ru ? 'Практика' : 'Practice'),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (module.questions.isNotEmpty)
+            _StudyPracticeGuide(questions: module.questions, russian: ru),
+          article,
+        ],
+      ),
+    );
+  }
+}
+
 class _StudyArticleNavigation extends StatelessWidget {
   const _StudyArticleNavigation({
     required this.category,
@@ -1394,9 +1503,14 @@ class _StudyArticleNavigation extends StatelessWidget {
 }
 
 class _StudyArticleContent extends StatefulWidget {
-  const _StudyArticleContent({required this.module, this.wrap});
+  const _StudyArticleContent({
+    required this.module,
+    this.wrap,
+    this.showContents = true,
+  });
   final Widget Function(Widget article)? wrap;
   final StudyModule module;
+  final bool showContents;
   @override
   State<_StudyArticleContent> createState() => _StudyArticleContentState();
 }
@@ -1562,7 +1676,7 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
             _contentsHeading(sections[i]).isNotEmpty)
           i,
     ];
-    if (indices.isEmpty) return body;
+    if (!widget.showContents || indices.isEmpty) return body;
     return _ContentsLayout(
       title: AppLocalizations.of(context)!.studyContents,
       body: NotificationListener<ScrollNotification>(

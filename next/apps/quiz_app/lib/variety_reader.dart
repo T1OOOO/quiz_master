@@ -15,7 +15,7 @@ const _titlesEn = {
   'cuts': 'Meat cuts',
   'cured': 'Cured and smoked meats',
   'beer': 'Beer styles',
-  'cider': 'Cider, perry and related drinks',
+  'cider': 'Cider brands',
   'wine': 'Wine and grape varieties',
   'whisky': 'Whisky styles',
   'cheese': 'Cheeses of the world',
@@ -84,7 +84,9 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         name: ru ? row.$1 : row.$2,
         asset: asset,
         fact: ru ? row.$3 : '',
-        credit: credit?.$2 ?? more?.$2 ?? '',
+        credit: asset.startsWith('assets/quizipedia/var-pack-25.bin#')
+            ? (ru ? 'Иллюстрация · ИИ' : 'AI illustration')
+            : credit?.$2 ?? more?.$2 ?? '',
         source: credit?.$1 ?? more?.$1 ?? '',
         licenseUrl: more?.$4 ?? '',
         factSource: _verifiedSource[asset] ?? credit?.$3 ?? more?.$3 ?? '',
@@ -225,8 +227,9 @@ class _VarietyReaderState extends State<_VarietyReader> {
           (c) =>
               (continent.isEmpty || _continent(c.entry) == continent) &&
               (q.isEmpty ||
-                  _fold('${c.entry.name} ${c.entry.fact} ${c.where} ${c.note}')
-                      .contains(q)),
+                  _fold(
+                    "${c.entry.name} ${c.entry.fact} ${c.where} ${c.note} ${_recognitionHint(c.entry, language!) ?? ''}",
+                  ).contains(q)),
         )
         .toList();
   }
@@ -500,13 +503,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                     final all = snapshot.data!;
                     final q = _fold(query.text);
                     final cards = filtered(all);
-                    final indices = [
-                      for (var i = 0; i < cards.length; i++)
-                        if (!grid ||
-                            item.slug != 'cars' ||
-                            _hasMark(cards[i].entry.asset))
-                          i,
-                    ];
+                    final indices = List<int>.generate(cards.length, (i) => i);
                     Widget layout(Widget body) => ContentsLayout(
                       title: ru ? 'Оглавление' : 'Contents',
                       breakpoint: 890,
@@ -741,15 +738,46 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                               const EdgeInsets.all(
                                                                 10,
                                                               ),
-                                                          child: Text(
-                                                            card.entry.name,
-                                                            maxLines: 2,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            style: t
-                                                                .textTheme
-                                                                .titleSmall,
+                                                          child: Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .stretch,
+                                                            children: [
+                                                              Text(
+                                                                card.entry.name,
+                                                                maxLines: 2,
+                                                                overflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                                style: t
+                                                                    .textTheme
+                                                                    .titleSmall,
+                                                              ),
+                                                              if (_recognitionHint(
+                                                                    card.entry,
+                                                                    ru,
+                                                                  )
+                                                                  case final hint?) ...[
+                                                                const SizedBox(
+                                                                  height: 4,
+                                                                ),
+                                                                Text(
+                                                                  hint,
+                                                                  maxLines: 3,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                  style: t
+                                                                      .textTheme
+                                                                      .bodySmall
+                                                                      ?.copyWith(
+                                                                        color: t
+                                                                            .colorScheme
+                                                                            .onSurfaceVariant,
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            ],
                                                           ),
                                                         ),
                                                     ],
@@ -824,7 +852,18 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                           ) +
                                           22 +
                                           MediaQuery.textScalerOf(context)
-                                              .scale(40);
+                                              .scale(40) +
+                                          (const {
+                                                'beverages',
+                                                'drinks',
+                                                'cheese',
+                                                'dumplings',
+                                                'burgers',
+                                              }.contains(item.slug)
+                                              ? MediaQuery.textScalerOf(context)
+                                                        .scale(54) +
+                                                    4
+                                              : 0);
                                       rowStride = extent + 12;
                                       return GridView.builder(
                                         controller: scroll,
@@ -875,7 +914,7 @@ class _SpecimenImage extends StatelessWidget {
         padding: EdgeInsets.all(logo ? 12 : 0),
         child: asset != null && asset.isNotEmpty
             ? (kind == 'branding' ||
-                      (kind == 'cars' && small && _hasMark(asset)))
+                      (kind == 'cars' && small && _quizMark(asset)))
                   ? _mark(asset)
                   : small && _birdThumbs.containsKey(asset)
                   ? _PackedPhoto(_birdThumbs[asset]!)

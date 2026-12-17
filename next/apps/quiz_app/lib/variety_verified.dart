@@ -6,79 +6,151 @@ const _verifiedRows = <String, List<(String, String, String, String)>>{
       "Биг Мак",
       "Big Mac",
       "Двухъярусный бургер с фирменным соусом, листьями салата и кунжутной булочкой.",
-      "assets/quizipedia/var-pack-24.bin#697116,42210",
+      "assets/quizipedia/var-pack-25.bin#0,38980",
     ),
     (
       "Воппер",
       "Whopper",
       "Большой гриль-бургер с одной крупной котлетой, помидором, салатом и майонезом.",
-      "assets/quizipedia/var-pack-24.bin#739326,22624",
+      "assets/quizipedia/var-pack-25.bin#38980,38360",
     ),
     (
       "Дабл-Дабл (In-N-Out)",
       "Double-Double (In-N-Out)",
       "Две говяжьи котлеты и два ломтика американского сыра с салатом, помидором и фирменной пастой.",
-      "assets/quizipedia/var-pack-24.bin#761950,53974",
+      "assets/quizipedia/var-pack-25.bin#77340,33508",
     ),
     (
       "Бэконатор",
       "Baconator",
       "Две мясные котлеты, шесть полосок бекона и американский сыр в поджаренной булочке.",
-      "assets/quizipedia/var-pack-24.bin#815924,48492",
+      "assets/quizipedia/var-pack-25.bin#110848,38252",
     ),
     (
       "Биг Кинг",
       "Big King",
       "Две говяжьи котлеты, сыр, лук, солёные огурцы и соус King на булочке с кунжутом.",
-      "assets/quizipedia/var-pack-24.bin#864416,29454",
+      "assets/quizipedia/var-pack-25.bin#149100,37546",
     ),
     (
       "Куортер Паундер с сыром",
       "McDonald's Quarter Pounder with Cheese",
       "Крупная четвертьфунтовая говяжья котлета с сыром, луком и солёными огурцами.",
-      "assets/quizipedia/var-pack-24.bin#893870,19366",
+      "assets/quizipedia/var-pack-25.bin#186646,37140",
     ),
     (
       "Биг-эн-Тейсти",
       "Big N' Tasty",
       "Один большой говяжий бургер с сыром, салатом, помидором и соусом на мягкой булочке.",
-      "assets/quizipedia/var-pack-24.bin#913236,22538",
+      "assets/quizipedia/var-pack-25.bin#223786,37782",
     ),
     (
       "Гавайский бургер",
       "Hawaiian burger",
       "Кольцо ананаса с полосками от гриля лежит на котлете. Сладкий сок дополняет солёный соус.",
-      "assets/quizipedia/variety-burgers-06.webp",
+      "assets/quizipedia/var-pack-25.bin#261568,33716",
     ),
     (
       "Джуси Люси",
       "Jucy Lucy",
       "Миннеаполисская котлета с расплавленным сыром внутри, поэтому при разрезании начинка вытекает из центра.",
-      "assets/quizipedia/var-pack-24.bin#935774,28274",
+      "assets/quizipedia/var-pack-25.bin#295284,32282",
     ),
     (
       "Оклахомский луковый бургер",
       "Oklahoma onion burger",
       "Очень тонкий слой сырого лука жарится прямо под расплющенной котлетой, становясь карамелизированной частью мяса.",
-      "assets/quizipedia/var-pack-24.bin#964048,52926",
+      "assets/quizipedia/var-pack-25.bin#327566,35242",
     ),
     (
       "Слагбургер",
       "Slugburger",
       "В фарш добавляют крупу или крошки, а тонкую котлету жарят до хруста. Родина блюда — штат Миссисипи.",
-      "assets/quizipedia/var-pack-24.bin#1016974,15602",
+      "assets/quizipedia/var-pack-25.bin#362808,30696",
     ),
     (
       "Баттербургер Висконсина",
       "Wisconsin butter burger",
       "Котлету готовят с заметным количеством сливочного масла, а булочку также могут подрумянить на масле.",
-      "assets/quizipedia/var-pack-24.bin#1032576,20486",
+      "assets/quizipedia/var-pack-25.bin#393504,30286",
     ),
     (
       "Паровой чизбургер из Коннектикута",
       "Steamed cheeseburger",
       "Котлету и сыр готовят на пару в металлическом шкафу, поэтому мясо получается мягким, без гриля и жареной корочки.",
       "assets/quizipedia/var-pack-24.bin#1053062,21080",
+    ),
+    (
+      "Чизбургер с зелёным чили",
+      "Green Chile Cheeseburger",
+      "Рубленый печёный перец лежит поверх сыра.",
+      "assets/quizipedia/var-pack-25.bin#423790,40680",
+    ),
+    (
+      "Фрита кубана",
+      "Frita Cubana",
+      "Над тонкой пряной котлетой возвышается целый стог тончайшей картофельной соломки.",
+      "assets/quizipedia/var-pack-25.bin#464470,42710",
+    ),
+    (
+      "Пастрами-бургер",
+      "Pastrami Burger",
+      "Между верхней булочкой и котлетой видны розовые складки пастрами с пряной тёмной каймой.",
+      "assets/quizipedia/var-pack-25.bin#507180,42826",
+    ),
+    (
+      "Оливковый бургер",
+      "Olive Burger",
+      "Зелёные оливки режут кольцами или рубят и смешивают с майонезом.",
+      "assets/quizipedia/var-pack-25.bin#550006,36938",
+    ),
+    (
+      "Каролинский бургер",
+      "Carolina Burger",
+      "Под холодной капустной стружкой виден горячий мясной соус чили.",
+      "assets/quizipedia/var-pack-25.bin#586944,40464",
+    ),
+    (
+      "Пименто-чизбургер",
+      "Pimento Cheeseburger",
+      "Над котлетой видны тёртый чеддер и красные кусочки сладкого перца пименто.",
+      "assets/quizipedia/var-pack-25.bin#627408,40446",
+    ),
+    (
+      "Рамен-бургер",
+      "Ramen Burger",
+      "Вместо хлеба котлету держат две круглые лепёшки из лапши.",
+      "assets/quizipedia/var-pack-25.bin#667854,37310",
+    ),
+    (
+      "Рисовый бургер MOS",
+      "MOS Rice Burger",
+      "В обеих половинках видны отдельные зёрна риса и следы обжарки.",
+      "assets/quizipedia/var-pack-25.bin#705164,36870",
+    ),
+    (
+      "Австралийский бургер «The Lot»",
+      "Aussie Burger with the Lot",
+      "Яркая бордовая полоска под ананасом — ломтик консервированной свёклы.",
+      "assets/quizipedia/var-pack-25.bin#742034,41760",
+    ),
+    (
+      "Джерси-бургер",
+      "Jersey Burger",
+      "Розовый круг под яичницей — обжаренный ломтик pork roll.",
+      "assets/quizipedia/var-pack-25.bin#783794,42170",
+    ),
+    (
+      "Патти-мелт",
+      "Patty Melt",
+      "Вместо круглой булочки здесь два плоских ломтика поджаренного хлеба, обычно ржаного.",
+      "assets/quizipedia/var-pack-25.bin#825964,42698",
+    ),
+    (
+      "Питтсбургский бургер",
+      "Pittsburgh Burger",
+      "Картофель фри лежит прямо внутри булочки, рядом с капустным салатом.",
+      "assets/quizipedia/var-pack-25.bin#868662,41098",
     ),
   ],
   "sandwiches": [
@@ -429,8 +501,75 @@ const _verifiedCredits = <String, (String, String, String, String)>{
   ),
 };
 const _verifiedSource = {
-  "assets/quizipedia/variety-burgers-06.webp":
+  "assets/quizipedia/var-pack-25.bin#1148728,22306":
+      "https://en.wikipedia.org/wiki/T%C3%AAte_de_Moine",
+  "assets/quizipedia/var-pack-25.bin#1115296,33432":
+      "https://en.wikipedia.org/wiki/Cotija_cheese",
+  "assets/quizipedia/var-pack-25.bin#1098202,17094":
+      "https://en.wikipedia.org/wiki/Paneer",
+  "assets/quizipedia/var-pack-25.bin#1070362,27840":
+      "https://en.wikipedia.org/wiki/Halloumi",
+  "assets/quizipedia/var-pack-25.bin#1053874,16488":
+      "https://en.wikipedia.org/wiki/Oaxaca_cheese",
+  "assets/quizipedia/var-pack-25.bin#1025824,28050":
+      "https://en.wikipedia.org/wiki/Ricotta",
+  "assets/quizipedia/var-pack-25.bin#1008454,17370":
+      "https://en.wikipedia.org/wiki/Burrata",
+  "assets/quizipedia/var-pack-25.bin#992792,15662":
+      "https://en.wikipedia.org/wiki/Mozzarella",
+  "assets/quizipedia/var-pack-25.bin#962366,30426":
+      "https://en.wikipedia.org/wiki/Mimolette",
+  "assets/quizipedia/var-pack-25.bin#948722,13644":
+      "https://en.wikipedia.org/wiki/Edam_cheese",
+  "assets/quizipedia/var-pack-25.bin#923128,25594":
+      "https://en.wikipedia.org/wiki/Camembert",
+  "assets/quizipedia/var-pack-25.bin#909760,13368":
+      "https://en.wikipedia.org/wiki/Brie",
+  "assets/quizipedia/var-pack-25.bin#0,38980":
+      "https://www.mcdonalds.com/us/en-us/product/big-mac.html",
+  "assets/quizipedia/var-pack-25.bin#38980,38360": "https://news.bk.com/blog-posts/burger-king-elevates-its-most-iconic-product-the-whopper-r",
+  "assets/quizipedia/var-pack-25.bin#77340,33508":
+      "https://www.in-n-out.com/menu/",
+  "assets/quizipedia/var-pack-25.bin#110848,38252":
+      "https://order.wendys.com/us/en/national/menu/hamburgers/baconator",
+  "assets/quizipedia/var-pack-25.bin#149100,37546":
+      "https://en.wikipedia.org/wiki/Big_King",
+  "assets/quizipedia/var-pack-25.bin#186646,37140": "https://www.mcdonalds.com/us/en-us/product/quarter-pounder-with-cheese.html",
+  "assets/quizipedia/var-pack-25.bin#223786,37782":
+      "https://en.wikipedia.org/wiki/Big_N%27_Tasty",
+  "assets/quizipedia/var-pack-25.bin#261568,33716":
       "https://www.dartagnan.com/hawaiian-style-teriyaki-burger-recipe.html",
+  "assets/quizipedia/var-pack-25.bin#295284,32282":
+      "https://www.exploreminnesota.com/food-drink/best-burgers-minnesota",
+  "assets/quizipedia/var-pack-25.bin#327566,35242":
+      "https://www.oklahomahistory.net/oklahoma-onion-burger/",
+  "assets/quizipedia/var-pack-25.bin#362808,30696":
+      "https://mississippiencyclopedia.org/entries/slugburgers/",
+  "assets/quizipedia/var-pack-25.bin#393504,30286":
+      "https://sollysbutterburgers.com/",
+  "assets/quizipedia/var-pack-25.bin#423790,40680":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#464470,42710":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#507180,42826":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#550006,36938":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#586944,40464":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#627408,40446":
+      "https://burgerbeast.com/burger-styles/",
+  "assets/quizipedia/var-pack-25.bin#667854,37310":
+      "https://www.shimamotonoodle.com/",
+  "assets/quizipedia/var-pack-25.bin#705164,36870":
+      "https://www.mos.jp/menu/global/english/",
+  "assets/quizipedia/var-pack-25.bin#742034,41760":
+      "https://loveburgers.com.au/recipes/aussie-burger-with-the-lot/",
+  "assets/quizipedia/var-pack-25.bin#783794,42170": "https://www.toasttab.com/local/order/goodmoodburgers/item-jersey-burger_fcbcbd84-af57-4013-aa61-e9e28cfa022b",
+  "assets/quizipedia/var-pack-25.bin#825964,42698": "https://www.foodnetwork.com/recipes/bobby-flay/patty-melt-recipe-1938976",
+  "assets/quizipedia/var-pack-25.bin#868662,41098":
+      "https://www.ubereats.com/store/smash-pub/99AkgoXxXumEu9YXnuj_lg",
+
   "assets/quizipedia/var-pack-18.bin#509720,56432":
       "https://www.thebalvenie.com/en-us/our-whisky/doublewood-12/",
   "assets/quizipedia/var-pack-18.bin#651356,26520":
@@ -509,20 +648,6 @@ const _excludedAssets = <String>{
   "beverages|assets/quizipedia/art-drink-ponche-navideno.webp",
   "beverages|assets/quizipedia/art-drink-strawberry-daiquiri.webp",
   "beverages|assets/quizipedia/art-drink-vodka-tonic.webp",
-  "burgers|assets/quizipedia/variety-burgers-03.webp",
-  "burgers|assets/quizipedia/variety-burgers-04.webp",
-  "burgers|assets/quizipedia/variety-burgers-05.webp",
-  "burgers|assets/quizipedia/variety-burgers-06.webp",
-  "burgers|assets/quizipedia/variety-burgers-07.webp",
-  "burgers|assets/quizipedia/variety-burgers-08.webp",
-  "burgers|assets/quizipedia/variety-burgers-09.webp",
-  "burgers|assets/quizipedia/variety-burgers-10.webp",
-  "burgers|assets/quizipedia/variety-burgers-11.webp",
-  "burgers|assets/quizipedia/variety-burgers-12.webp",
-  "burgers|assets/quizipedia/variety-burgers-13.webp",
-  "burgers|assets/quizipedia/variety-burgers-14.webp",
-  "burgers|assets/quizipedia/variety-burgers-15.webp",
-  "burgers|assets/quizipedia/variety-burgers-16.webp",
   "cider|assets/quizipedia/var-pack-18.bin#1371854,18982",
   "cider|assets/quizipedia/var-pack-18.bin#1502312,33830",
   "cider|assets/quizipedia/var-pack-19.bin#1067070,19432",
