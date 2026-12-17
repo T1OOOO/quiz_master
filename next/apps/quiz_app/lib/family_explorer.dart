@@ -6,8 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 /// A bounded, embeddable relationship explorer. It has no route assumptions:
 /// callers may put it in a 540px panel or directly in a full-screen route.
 class FamilyExplorer extends StatefulWidget {
-  const FamilyExplorer({super.key, required this.royal});
-  final bool royal;
+  const FamilyExplorer({super.key, required this.royal, this.showTitle = true});
+  final bool royal, showTitle;
   @override
   State<FamilyExplorer> createState() => _FamilyExplorerState();
 }
@@ -44,28 +44,29 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
       height: 540,
       child: Column(
         children: [
-          Row(
-            children: [
-              Icon(
-                widget.royal
-                    ? Icons.account_balance_outlined
-                    : Icons.account_tree_outlined,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  ru
-                      ? (widget.royal
-                            ? 'Династии английских монархов'
-                            : 'Родословная греческих богов')
-                      : (widget.royal
-                            ? 'English royal dynasties'
-                            : 'Greek gods genealogy'),
-                  style: Theme.of(context).textTheme.titleLarge,
+          if (widget.showTitle)
+            Row(
+              children: [
+                Icon(
+                  widget.royal
+                      ? Icons.account_balance_outlined
+                      : Icons.account_tree_outlined,
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    ru
+                        ? (widget.royal
+                              ? 'Династии английских монархов'
+                              : 'Родословная греческих богов')
+                        : (widget.royal
+                              ? 'English royal dynasties'
+                              : 'Greek gods genealogy'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+              ],
+            ),
           const SizedBox(height: 8),
           TextField(
             controller: _search,

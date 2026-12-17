@@ -1,7 +1,7 @@
 part of 'main.dart';
 
-const _combinedCards = {..._moreCards, ..._newCards};
-const _combinedImages = {..._moreImages, ..._newImages};
+const _combinedCards = {..._moreCards, ..._newCards, ..._meatCards};
+const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};
 const _waitingImage = Center(
   child: Icon(Icons.image_outlined, color: Color(0xff76a7cf)),
 );

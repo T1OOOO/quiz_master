@@ -79,6 +79,7 @@ part 'variety_reader.dart';
 part 'collection_round.dart';
 part 'variety_extra.dart';
 part 'variety_additions.dart';
+part 'variety_meats.dart';
 part 'variety_media.dart';
 part 'variety_notes.dart';
 part 'variety_practice.dart';

@@ -171,7 +171,13 @@ Widget? _directGame(
       ),
       body: SafeArea(
         child: SizedBox.expand(
-          child: FamilyExplorer(royal: id == 'royal-family'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: FamilyExplorer(
+              royal: id == 'royal-family',
+              showTitle: false,
+            ),
+          ),
         ),
       ),
     );

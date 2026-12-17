@@ -53,6 +53,9 @@ void main() {
     }
     await tester.tap(options.first);
     await tester.pumpAndSettle();
+    // With longer country names the next action is below the list cache.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
     expect(find.text('Дальше'), findsOneWidget);
   });
 
@@ -60,8 +63,8 @@ void main() {
     final assets = _DirectoryAssets();
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
-      expect(all.length, 42);
-      expect(all.values.expand((x) => x).length, 2079);
+      expect(all.length, 46);
+      expect(all.values.expand((x) => x).length, 2173);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         expect(cover.existsSync(), isTrue, reason: group.key);
@@ -194,6 +197,10 @@ void main() {
     ('whisky', 19),
     ('cider', 23),
     ('cheese', 36),
+    ('sausage', 24),
+    ('ham', 22),
+    ('cuts', 24),
+    ('cured', 24),
     ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),
@@ -207,14 +214,27 @@ void main() {
       expect(find.text(item.$2.toString()), findsOneWidget);
       await tester.tap(find.byKey(const Key('specimen-0')));
       await tester.pumpAndSettle();
-      expect(
-        find.text(
-          const {'beer', 'cider', 'whisky', 'wine', 'cheese'}.contains(item.$1)
-              ? 'Как отличить'
-              : 'Где встречается',
-        ),
-        findsOneWidget,
-      );
+      if (const {
+        'beer',
+        'cider',
+        'whisky',
+        'wine',
+        'cheese',
+        'ham',
+        'cuts',
+        'sausage',
+        'cured',
+      }.contains(item.$1)) {
+        // The identifying clue and the full article are separate paragraphs.
+        expect(
+          find.byWidgetPredicate(
+            (w) => w is Text && (w.data?.length ?? 0) > 45,
+          ),
+          findsAtLeastNWidgets(2),
+        );
+      } else {
+        expect(find.text('Где встречается'), findsOneWidget);
+      }
       expect(find.text('Подробнее'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

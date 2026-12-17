@@ -1,6 +1,10 @@
 part of 'main.dart';
 
 const _titlesEn = {
+  'sausage': 'Sausage varieties',
+  'ham': 'Hams of the world',
+  'cuts': 'Meat cuts',
+  'cured': 'Cured and smoked meats',
   'beer': 'Beer styles',
   'cider': 'Cider, perry and related drinks',
   'wine': 'Wine and grape varieties',
@@ -60,7 +64,8 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         _visualImages[kind]?[i] ??
         'assets/quizipedia/variety-$kind-${(i + 1).toString().padLeft(2, '0')}.webp';
     final credit = _natureCredits[asset];
-    final more = _moreCredits[asset] ?? _newCredits[asset];
+    final more =
+        _moreCredits[asset] ?? _newCredits[asset] ?? _meatCredits[asset];
     final info = _assetNotes[asset] ?? _notes[row.$1];
     return (
       entry: PictureEntry(
@@ -758,7 +763,6 @@ class _SpecimenStory extends StatelessWidget {
       'plants' => 'Где встречается',
       'landmarks' || 'flags' => 'Расположение',
       'hair' => 'Когда выбирают',
-      'beer' || 'whisky' || 'wine' || 'cheese' || 'cider' => 'Как отличить',
       'mixes' || 'beverages' || 'cocktails' || 'drinks' => 'Как подают',
       'branding' => 'Где можно увидеть',
       'cars' => 'Где используют',
@@ -785,6 +789,23 @@ class _SpecimenStory extends StatelessWidget {
               style: t.textTheme.labelMedium,
             ),
           if (_showCollectionFact(e.fact, ru)) ...[
+            if (_meatCards.containsKey(item.slug) ||
+                const {
+                  'beer',
+                  'wine',
+                  'whisky',
+                  'cider',
+                  'cheese',
+                }.contains(item.slug))
+              Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: Text(
+                  ru ? 'Как отличить' : 'How to recognise it',
+                  style: t.textTheme.titleMedium?.copyWith(
+                    color: t.colorScheme.primary,
+                  ),
+                ),
+              ),
             const SizedBox(height: 10),
             Text(e.fact, style: t.textTheme.bodyLarge),
           ],

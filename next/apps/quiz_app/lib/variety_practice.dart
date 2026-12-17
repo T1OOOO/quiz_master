@@ -1439,6 +1439,9 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'wine',
           'whisky',
           'cider',
+          'ham',
+          'sausage',
+          'cured',
           'branding',
         }.contains(widget.kind);
     final images =
