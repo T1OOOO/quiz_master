@@ -12,8 +12,16 @@ void main() {
               as Map<String, dynamic>;
       final modules = [
         ...(load('catalog')['modules'] as List).cast<Map<String, dynamic>>(),
-        for (final name in ['logic-practice', 'guinea-pigs', 'chess-practice'])
-          load(name),
+        for (final file in Directory(
+          'assets/study',
+        ).listSync().whereType<File>())
+          if (file.path.endsWith('.json') &&
+              !const {
+                'catalog.json',
+                'question-articles.json',
+                'round-materials.json',
+              }.contains(file.uri.pathSegments.last))
+            jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
       ];
       final questions = <String, Map<String, dynamic>>{};
       for (final module in modules) {

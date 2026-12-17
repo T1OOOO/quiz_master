@@ -389,6 +389,7 @@ void main() {
     final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
     await _pumpStudyArticle(tester, module);
     expect(find.text('Complete practice guide · 2'), findsOneWidget);
+    expect(find.bySemanticsLabel('Related fact'), findsNWidgets(2));
     expect(find.text('More context.'), findsNWidgets(2));
     await tester.enterText(find.byType(TextField).first, 'unmatched');
     await tester.pumpAndSettle();

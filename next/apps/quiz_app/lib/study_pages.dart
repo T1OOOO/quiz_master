@@ -1289,7 +1289,14 @@ class _StudyExtraFact extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lightbulb_outline_rounded, size: 20, color: accent),
+          Icon(
+            Icons.lightbulb_outline_rounded,
+            size: 20,
+            color: accent,
+            semanticLabel: Localizations.localeOf(context).languageCode == 'ru'
+                ? 'Дополнительный факт'
+                : 'Related fact',
+          ),
           const SizedBox(width: 8),
           Expanded(child: Text(fact, style: theme.textTheme.bodyMedium)),
         ],
