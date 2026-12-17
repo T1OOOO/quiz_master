@@ -5,7 +5,7 @@ import 'package:quiz_app/main.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('chapter theory keeps review questions in practice', (
+  testWidgets('chapter theory includes a worked practice guide', (
     tester,
   ) async {
     final module = _module(0);
@@ -27,8 +27,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Текст статьи', findRichText: true), findsOneWidget);
-    expect(find.text('Отдельный вопрос 0?'), findsNothing);
-    expect(find.byKey(const Key('study-answer-guide')), findsNothing);
+    expect(find.text('Отдельный вопрос 0?'), findsOneWidget);
+    expect(find.text('Полный разбор практики · 1'), findsOneWidget);
   });
 
   testWidgets('a library chapter opens its article and its own questions', (
@@ -61,8 +61,8 @@ void main() {
     expect(find.text('Материал 0'), findsOneWidget);
     expect(find.byKey(const Key('study-back-to-library')), findsOneWidget);
     expect(find.byKey(const Key('study-next-article')), findsOneWidget);
-    expect(find.text('Отдельный вопрос 0?'), findsNothing);
-    expect(find.byKey(const Key('study-answer-guide')), findsNothing);
+    expect(find.text('Отдельный вопрос 0?'), findsOneWidget);
+    expect(find.text('Полный разбор практики · 1'), findsOneWidget);
     await tester.ensureVisible(find.text('Практика'));
     await tester.tap(find.text('Практика'));
     await tester.pumpAndSettle();

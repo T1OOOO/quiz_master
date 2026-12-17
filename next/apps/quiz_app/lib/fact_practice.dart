@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_media.dart';
 import 'fact_theory.dart';
+import 'family_explorer.dart';
 import 'topic_essay.dart';
 import 'fact_practice_models.dart';
 
@@ -103,7 +104,6 @@ class _FactPracticePageState extends State<FactPracticePage> {
   late String _scope = widget.scope;
   String _query = '';
   String? _field, _chosen;
-  bool _reference = false;
   bool _reading = true;
   int _tabReset = 0;
   (String, String?, String, int)? _roundFilter;
@@ -365,11 +365,9 @@ class _FactPracticePageState extends State<FactPracticePage> {
 
     final filterActive =
         _field != null || _query.isNotEmpty || _scope != widget.scope;
-    final mode = !_reading
-        ? 2
-        : _reference
-        ? 1
-        : 0;
+    // Explanations and the browsable fact cards belong to one reading flow.
+    // Readers can go from an idea to concrete examples without a duplicate tab.
+    final mode = !_reading ? 1 : 0;
     final view = !_reading && _round != null
         ? ScrollConfiguration(
             behavior: ScrollConfiguration.of(context)
@@ -384,9 +382,13 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
                 children: [
-                  if (!_reference) ...[
+                  ...[
                     if (_ru && factTheoryLessons.containsKey(_scope))
                       TopicEssay('play/fact-$_scope'),
+                    if (_scope == 'greek') ...[
+                      const SizedBox(height: 12),
+                      const FamilyExplorer(royal: false),
+                    ],
                     const SizedBox(height: 12),
                     Card(
                       color: theme.colorScheme.secondaryContainer,
@@ -469,7 +471,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                         ),
                     ],
                   ),
-                  if (_reference) ...[
+                  ...[
                     Row(
                       children: [
                         IconButton(
@@ -679,20 +681,19 @@ class _FactPracticePageState extends State<FactPracticePage> {
       children: [
         DefaultTabController(
           key: ValueKey((mode, _tabReset)),
-          length: 3,
+          length: 2,
           initialIndex: mode,
           child: LessonNavigation(
-            reference: true,
+            reference: false,
             onTap: (target) {
               if (target == mode) return;
-              if (target == 2) {
+              if (target == 1) {
                 if (_round != null && !_finished && _filter == _roundFilter) {
                   setState(() => _reading = false);
                 } else if (visible.isNotEmpty) {
                   _start(visible);
                 } else {
                   setState(() {
-                    _reference = true;
                     _tabReset++;
                   });
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -709,7 +710,6 @@ class _FactPracticePageState extends State<FactPracticePage> {
               } else {
                 setState(() {
                   _reading = true;
-                  _reference = target == 1;
                 });
               }
               _top();

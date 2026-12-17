@@ -52,18 +52,21 @@ class _GuidePhoto extends StatelessWidget {
           child: Stack(
             alignment: Alignment.bottomRight,
             children: [
-              Image.asset(
-                path,
-                width: double.infinity,
-                height: compact
-                    ? 174
-                    : (MediaQuery.sizeOf(context).height * .37).clamp(
-                        200.0,
-                        370.0,
-                      ),
-                cacheWidth: 960,
-                fit: BoxFit.contain,
-                excludeFromSemantics: true,
+              ColoredBox(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                child: Image.asset(
+                  path,
+                  width: double.infinity,
+                  height: compact
+                      ? 210
+                      : (MediaQuery.sizeOf(context).height * .34).clamp(
+                          220.0,
+                          310.0,
+                        ),
+                  cacheWidth: 960,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
               ),
               const Padding(
                 padding: EdgeInsets.all(8),

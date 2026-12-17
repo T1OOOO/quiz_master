@@ -1,3 +1,5 @@
+import 'contents_layout.dart';
+import 'family_explorer.dart';
 import 'quiz_emblem.dart';
 
 import 'package:quiz_app/quiz_outcome.dart';
@@ -76,6 +78,7 @@ part 'variety_nature.dart';
 part 'variety_reader.dart';
 part 'collection_round.dart';
 part 'variety_extra.dart';
+part 'variety_additions.dart';
 part 'variety_media.dart';
 part 'variety_notes.dart';
 part 'variety_practice.dart';

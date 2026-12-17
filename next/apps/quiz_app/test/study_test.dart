@@ -382,15 +382,14 @@ void main() {
     },
   );
 
-  testWidgets('theory keeps the round and its answers behind practice', (
+  testWidgets('theory keeps a complete answer guide before practice', (
     tester,
   ) async {
     final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
     await _pumpStudyArticle(tester, module);
-    expect(find.text(module.questions.first.text), findsNothing);
-    expect(find.text(module.questions.last.text), findsNothing);
-    expect(find.text('Answer: Choice C'), findsNothing);
-    expect(find.text('Reason from the source.'), findsNothing);
+    expect(find.text('Complete practice guide · 2'), findsOneWidget);
+    await tester.tap(find.text('Complete practice guide · 2'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.byType(QuestionCard), findsOneWidget);

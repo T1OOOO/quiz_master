@@ -774,7 +774,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
         : _matches;
     Widget tile(PeriodicElement e) => ListTile(
       key: Key('element-tile-${e.number}'),
-      leading: _SymbolTile(element: e, mode: _mode, size: 44),
+      leading: _listVisual(e, size: 44),
       title: Text(russian ? e.nameRu : e.name),
       subtitle: Text(
         '№ ${e.number} · ${familySingular(e.family, russian: russian)}',
@@ -836,7 +836,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                     ),
                     child: Row(
                       children: [
-                        _SymbolTile(element: e, mode: _mode, size: 42),
+                        _listVisual(e, size: 42),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -882,6 +882,52 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
     return Column(children: [for (final e in items) tile(e)]);
   }
 
+  /// The list is a visual catalogue too: where an editorial element photo is
+  /// available, show it without making the symbol (the fastest scanning cue)
+  /// disappear.  Elements without an approved photo keep their colour tile.
+  Widget _listVisual(PeriodicElement element, {required double size}) {
+    if (elementPhotos.containsKey(element.number)) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            Image.asset(
+              'assets/quizipedia/element-photo-${element.number}.webp',
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              semanticLabel: _t(
+                context,
+                'Photo of ${element.name}',
+                'Фото: ${element.nameRu}',
+              ),
+              errorBuilder: (_, _, _) =>
+                  _SymbolTile(element: element, mode: _mode, size: size),
+            ),
+            Container(
+              margin: const EdgeInsets.all(2),
+              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: .66),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                element.symbol,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return _SymbolTile(element: element, mode: _mode, size: size);
+  }
+
   Widget _panelPlaceholder(BuildContext context) => Padding(
     padding: const EdgeInsets.all(24),
     child: Column(
@@ -906,8 +952,18 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
         Text(
           _t(
             context,
-            'Hover highlights the period and group. Arrow keys move, Enter opens.',
-            'Наведение подсвечивает период и группу. Стрелки — перемещение, Enter — открыть.',
+            'The upper-left number is atomic number; the upper-right corner is atomic mass. A coral outline means no stable isotopes.',
+            'Слева вверху — порядковый номер, справа — атомная масса. Коралловая рамка означает: стабильных изотопов нет.',
+          ),
+          style: Theme.of(context).textTheme.bodySmall,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          _t(
+            context,
+            '57–71 and 89–103 are placed below to keep their groups aligned with the main table.',
+            '57–71 и 89–103 вынесены вниз, чтобы главная таблица сохранила выравнивание групп.',
           ),
           style: Theme.of(context).textTheme.bodySmall,
           textAlign: TextAlign.center,
@@ -1620,8 +1676,11 @@ class _TablePainter extends CustomPainter {
         weight: active ? FontWeight.bold : FontWeight.normal,
       );
     }
-    // Placeholders in period 6/7, group 3 pointing to the detached rows.
-    for (final (row, text) in [(5, '57–71'), (6, '89–103')]) {
+    // These cells are explicit wayfinding links to the detached f-block rows.
+    for (final (row, number, name) in [
+      (5, '57–71', russian ? 'лантаноиды' : 'lanthanoids'),
+      (6, '89–103', russian ? 'актиноиды' : 'actinoids'),
+    ]) {
       final rect = g.cellRect(row, 2).deflate(cell * .08);
       final color = colorOf(elementByNumber(row == 5 ? 57 : 89));
       canvas.drawRRect(
@@ -1633,10 +1692,19 @@ class _TablePainter extends CustomPainter {
       );
       _paintText(
         canvas,
-        text,
-        cell * .22,
+        number,
+        cell * .17,
         labelColor,
-        rect.center,
+        Offset(rect.center.dx, rect.center.dy - cell * .12),
+        weight: FontWeight.bold,
+        maxWidth: rect.width * .9,
+      );
+      _paintText(
+        canvas,
+        name,
+        cell * .12,
+        labelColor,
+        Offset(rect.center.dx, rect.center.dy + cell * .14),
         maxWidth: rect.width * .9,
       );
     }
@@ -1677,6 +1745,17 @@ class _TablePainter extends CustomPainter {
             ..strokeWidth = max(2, cell * .08),
         );
       }
+      // Radioactive elements remain recognisable in every colour mode.
+      if (e.hasNoStableIsotopes) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect.deflate(cell * .045), radius),
+          Paint()
+            ..color = const Color(0xffff765f)
+                .withValues(alpha: dimmed ? .35 : .9)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = max(1, cell * .025),
+        );
+      }
       if (showCursor && cursor == e.number) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(rect.inflate(gap * .8), radius),
@@ -1708,6 +1787,19 @@ class _TablePainter extends CustomPainter {
           cell * .2,
           ink.withValues(alpha: ink.a * .85),
           Offset(rect.left + cell * .06 + cell * .14, rect.top + cell * .15),
+        );
+      }
+      // Atomic mass uses the otherwise empty upper-right corner.  Keep the
+      // compact value readable on a real table instead of a decorative mark.
+      if (showName) {
+        final mass = e.mass.length > 6 ? e.mass.substring(0, 6) : e.mass;
+        _paintText(
+          canvas,
+          mass,
+          cell * .115,
+          ink.withValues(alpha: ink.a * .85),
+          Offset(rect.right - cell * .07 - cell * .19, rect.top + cell * .15),
+          maxWidth: rect.width * .38,
         );
       }
       if (showName) {

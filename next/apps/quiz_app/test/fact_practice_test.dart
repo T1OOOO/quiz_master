@@ -43,11 +43,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Country 0'), findsNothing);
-    expect(find.text('Why Australia chose Canberra'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('fact-reference')));
-    await tester.pumpAndSettle();
     expect(find.text('Country 0'), findsOneWidget);
+    expect(find.text('Why Australia chose Canberra'), findsOneWidget);
     expect(find.text('Country 1'), findsNothing);
     expect(find.text('Value 0.1'), findsOneWidget);
     await tester.tap(find.byTooltip('Next card'));
@@ -63,9 +60,6 @@ void main() {
     await tester.tap(find.byType(OutlinedButton).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Theory'));
-    await tester.pumpAndSettle();
-    expect(find.text('Country 1'), findsNothing);
-    await tester.tap(find.text('Reference'));
     await tester.pumpAndSettle();
     expect(find.text('Country 1'), findsOneWidget);
     await tester.tap(find.text('Practice'));
@@ -105,10 +99,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('fact-reference')));
-      await tester.pumpAndSettle();
       final open = find.byKey(const Key('fact-open-long-0'));
-      await tester.ensureVisible(open);
+      await tester.scrollUntilVisible(
+        open,
+        300,
+        scrollable: find.byType(Scrollable).first,
+        maxScrolls: 50,
+      );
       await tester.tap(open);
       await tester.pumpAndSettle();
       final choice = find.widgetWithText(OutlinedButton, facts.first.valueEn);
@@ -170,10 +167,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('fact-reference')));
-      await tester.pumpAndSettle();
       final question = find.byKey(const Key('fact-open-fact-0'));
-      await tester.ensureVisible(question);
+      await tester.scrollUntilVisible(
+        question,
+        300,
+        scrollable: find.byType(Scrollable).first,
+        maxScrolls: 50,
+      );
       await tester.tap(question);
       await tester.pumpAndSettle();
       final wrong = find.widgetWithText(

@@ -60,8 +60,8 @@ void main() {
     final assets = _DirectoryAssets();
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
-      expect(all.length, 37);
-      expect(all.values.expand((x) => x).length, 1897);
+      expect(all.length, 42);
+      expect(all.values.expand((x) => x).length, 2079);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         expect(cover.existsSync(), isTrue, reason: group.key);
@@ -188,7 +188,12 @@ void main() {
     });
   }
   for (final item in [
-    ('insects', 28),
+    ('insects', 72),
+    ('beer', 29),
+    ('wine', 31),
+    ('whisky', 19),
+    ('cider', 23),
+    ('cheese', 36),
     ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),
@@ -202,7 +207,14 @@ void main() {
       expect(find.text(item.$2.toString()), findsOneWidget);
       await tester.tap(find.byKey(const Key('specimen-0')));
       await tester.pumpAndSettle();
-      expect(find.text('Где встречается'), findsOneWidget);
+      expect(
+        find.text(
+          const {'beer', 'cider', 'whisky', 'wine', 'cheese'}.contains(item.$1)
+              ? 'Как отличить'
+              : 'Где встречается',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Подробнее'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

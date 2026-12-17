@@ -107,6 +107,18 @@ const _pictureSections = {
 };
 
 const _specialGames = [
+  (
+    'greek-family',
+    'Мифология',
+    'Родословная греческих богов',
+    'Greek gods family tree',
+  ),
+  (
+    'royal-family',
+    'История',
+    'Династии Англии и Британии',
+    'English and British monarchs',
+  ),
   ('elements', 'Наука', 'Химия вокруг нас', 'Everyday chemistry'),
   (
     'name-element',
@@ -147,6 +159,23 @@ Widget? _directGame(
   String? group,
   String? fields,
 }) {
+  if (id == 'greek-family' || id == 'royal-family') {
+    final item = _specialGames.firstWhere((g) => g.$1 == id);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          Localizations.localeOf(context).languageCode == 'ru'
+              ? item.$3
+              : item.$4,
+        ),
+      ),
+      body: SafeArea(
+        child: SizedBox.expand(
+          child: FamilyExplorer(royal: id == 'royal-family'),
+        ),
+      ),
+    );
+  }
   if (read) {
     if (Localizations.localeOf(context).languageCode == 'ru' &&
         const {'elements', 'name-element', 'bones', 'organs'}.contains(id))
@@ -317,6 +346,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           keywords: '',
           questionCount: {'organs', 'bones'}.contains(id)
               ? 6
+              : id.endsWith('-family')
+              ? 0
               : playableQuestionCount(id),
         ),
       for (final entry in factPracticeSections.entries)
@@ -1255,6 +1286,38 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           },
         );
 
+        Widget coverFor(_Leaf card) {
+          final index = switch (card.topic) {
+            'Мифология' => 6,
+            'История' when card.path.endsWith('royal-family') => 7,
+            'Наука' => card.path.contains('sky') ? 9 : 8,
+            'Искусство' => 10,
+            'Кино' => 11,
+            'Литература' => 12,
+            'Музыка' => 13,
+            'География' => 14,
+            'Спорт' => 15,
+            'Природа' when card.path.contains('insect') => 5,
+            'Гастрономия' => 4,
+            _ => null,
+          };
+          if (index != null &&
+              (card.path.endsWith('-family') ||
+                  card.art == catThemeArtAsset(card.topic) ||
+                  !card.path.contains('?') && card.path.startsWith('/play/')))
+            return _PackedPhoto(_quizArt[index]!);
+          return Image.asset(
+            card.art,
+            fit: BoxFit.contain,
+            cacheWidth: 320,
+            excludeFromSemantics: true,
+            frameBuilder: (_, child, frame, _) =>
+                frame == null ? _waitingImage : child,
+            errorBuilder: (_, _, _) =>
+                index == null ? _waitingImage : _PackedPhoto(_quizArt[index]!),
+          );
+        }
+
         Widget leafTile(
           _Leaf card,
           double w,
@@ -1269,15 +1332,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             visitKey: _visitKeys(Uri.parse(card.path)).lastOrNull,
             art: ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: Image.asset(
-                card.art,
-                fit:
-                    card.art.contains('/flag-') ||
-                        card.art.contains('media-brands-')
-                    ? BoxFit.contain
-                    : BoxFit.cover,
-                excludeFromSemantics: true,
-              ),
+              child: coverFor(card),
             ),
             details: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1296,7 +1351,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   children: [
                     Expanded(
                       child: Text(
-                        card.path.startsWith('/play/fact-')
+                        card.path.endsWith('-family')
+                            ? t('Интерактивная схема', 'Interactive tree')
+                            : card.path.startsWith('/play/fact-')
                             ? t(
                                 'В базе · ${card.count}',
                                 'Bank · ${card.count}',
@@ -2018,120 +2075,7 @@ class _TopicAtlases extends StatelessWidget {
   }
 }
 
-class _ContentsLayout extends StatelessWidget {
-  const _ContentsLayout({
-    required this.title,
-    required this.entries,
-    required this.body,
-  });
-  final String title;
-  final Widget Function(VoidCallback close) entries;
-  final Widget body;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final wide = box.maxWidth >= 660;
-      final colors = Theme.of(context).colorScheme;
-      Widget panel(VoidCallback close) => SafeArea(
-        child: Column(
-          children: [
-            if (box.maxHeight >= 64)
-              Material(
-                color: colors.primaryContainer,
-                child: Row(
-                  children: [
-                    const SizedBox(width: 12),
-                    Icon(
-                      Icons.format_list_bulleted_rounded,
-                      color: colors.onPrimaryContainer,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: colors.onPrimaryContainer,
-                              fontWeight: FontWeight.w800,
-                            ),
-                      ),
-                    ),
-                    if (!wide)
-                      IconButton(
-                        tooltip: MaterialLocalizations.of(context)
-                            .closeButtonTooltip,
-                        onPressed: close,
-                        icon: const Icon(Icons.close),
-                      )
-                    else
-                      const SizedBox(height: 48, width: 8),
-                  ],
-                ),
-              ),
-            Expanded(child: entries(close)),
-            if (box.maxHeight >= 340 &&
-                (!wide || GoRouter.maybeOf(context)?.canPop() == true))
-              Align(
-                alignment: Alignment.bottomRight,
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: FilledButton.tonalIcon(
-                    key: const Key('contents-back'),
-                    onPressed: wide ? () => context.pop() : close,
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    label: Text(
-                      MaterialLocalizations.of(context).backButtonTooltip,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      );
-      if (wide)
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: body),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
-              child: Material(
-                key: const Key('contents-side'),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
-                  side: BorderSide(color: colors.outlineVariant),
-                ),
-                clipBehavior: Clip.antiAlias,
-                color: colors.surfaceContainerLow,
-                child: SizedBox(width: 248, child: panel(() {})),
-              ),
-            ),
-          ],
-        );
-      return Scaffold(
-        backgroundColor: Colors.transparent,
-        resizeToAvoidBottomInset: false,
-        endDrawer: Drawer(
-          width: min(box.maxWidth * .9, 330.0),
-          child: Builder(
-            builder: (inner) =>
-                panel(() => Scaffold.of(inner).closeEndDrawer()),
-          ),
-        ),
-        floatingActionButton: Builder(
-          builder: (inner) => FloatingActionButton.small(
-            heroTag: null,
-            key: const Key('contents-open'),
-            tooltip: title,
-            onPressed: () => Scaffold.of(inner).openEndDrawer(),
-            child: const Icon(Icons.format_list_bulleted_rounded),
-          ),
-        ),
-        body: body,
-      );
-    },
-  );
-}
+typedef _ContentsLayout = ContentsLayout;
 
 class _TopicThumb extends StatelessWidget {
   const _TopicThumb({required this.topic, required this.id, this.image});

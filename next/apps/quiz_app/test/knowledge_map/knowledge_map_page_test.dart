@@ -411,7 +411,7 @@ void main() {
         findsOneWidget,
       );
     }
-    for (final caption in ['Menu', 'Layers', 'Quiz', 'Overview']) {
+    for (final caption in ['Menu', 'Layers', 'Practice', 'Overview']) {
       final label = find.descendant(of: toolbar, matching: find.text(caption));
       expect(label, findsOneWidget);
       final paragraph = tester.renderObject<RenderParagraph>(
@@ -1142,6 +1142,10 @@ void main() {
       find.byKey(const ValueKey('practice-map')),
     );
     expect(find.text('Find the country on the map'), findsOneWidget);
+    expect(
+      find.text('Choose the answer by tapping the country itself on the map.'),
+      findsOneWidget,
+    );
     for (var i = 1; i <= 5; i++) {
       await tester.tap(find.byTooltip('Hint $i'));
       await tester.pumpAndSettle();

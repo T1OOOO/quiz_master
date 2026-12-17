@@ -49,21 +49,88 @@ class _VarietyPageState extends State<VarietyPage> {
               i.matches(query.text),
         )
         .toList();
-    final wide = MediaQuery.sizeOf(context).width >= 970;
+    final needle = query.text.trim().toLowerCase().replaceAll('ё', 'е');
+    if (needle.isNotEmpty) {
+      bool titleMatch(_VarietyItem item) =>
+          item.label(ru).toLowerCase().replaceAll('ё', 'е').contains(needle);
+      final matches = visible.where(titleMatch).toList();
+      visible.removeWhere(titleMatch);
+      visible.insertAll(0, matches);
+    }
     final theme = Theme.of(context);
-    Widget filters() => Wrap(
-      direction: wide ? Axis.vertical : Axis.horizontal,
-      spacing: wide ? 5 : 8,
+    void back() {
+      if (section != null) {
+        change(null);
+        return;
+      }
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/quizipedia');
+      }
+    }
+
+    Widget index(VoidCallback close) => ListView(
+      padding: const EdgeInsets.symmetric(vertical: 6),
       children: [
-        for (final s in sections)
-          ChoiceChip(
-            showCheckmark: false,
+        for (final s in sections) ...[
+          ListTile(
+            dense: true,
             selected: section == s,
-            onSelected: (_) => change(s),
-            label: Text(
-              '${_sectionLabel(s, ru)}  ${_varietyItems.where((v) => (s == null || s == v.section) && v.matches(query.text)).length}',
+            selectedTileColor: theme.colorScheme.primaryContainer.withValues(
+              alpha: .36,
             ),
+            leading: Icon(
+              s == null
+                  ? Icons.grid_view_rounded
+                  : _varietyItems.firstWhere((it) => it.section == s).icon,
+              size: 20,
+            ),
+            title: Text(
+              _sectionLabel(s, ru),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            trailing: Text(
+              _varietyItems
+                  .where(
+                    (v) =>
+                        (s == null || s == v.section) && v.matches(query.text),
+                  )
+                  .length
+                  .toString(),
+            ),
+            onTap: () {
+              change(s);
+              close();
+            },
           ),
+          if (s != null)
+            for (final item in _varietyItems.where(
+              (v) => v.section == s && v.matches(query.text),
+            ))
+              ListTile(
+                contentPadding: const EdgeInsetsDirectional.only(
+                  start: 22,
+                  end: 6,
+                ),
+                dense: true,
+                visualDensity: VisualDensity.compact,
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    item.cover,
+                    width: 32,
+                    height: 32,
+                    cacheWidth: 72,
+                  ),
+                ),
+                title: Text(item.label(ru)),
+                onTap: () {
+                  close();
+                  context.push('/varieties/${item.slug}');
+                },
+              ),
+        ],
       ],
     );
     return Scaffold(
@@ -77,121 +144,113 @@ class _VarietyPageState extends State<VarietyPage> {
         actions: const [_VarietyFeedback()],
       ),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1530),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, box) => CustomScrollView(
-                      controller: scroll,
-                      slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextField(
-                                  key: const Key('varieties-search'),
-                                  controller: query,
-                                  onChanged: (_) => change(section),
-                                  decoration: InputDecoration(
-                                    filled: true,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(18),
-                                      borderSide: BorderSide.none,
+        child: ContentsLayout(
+          title: ru ? 'Оглавление' : 'Contents',
+          breakpoint: 890,
+          onBack: back,
+          entries: index,
+          body: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1310),
+              child: LayoutBuilder(
+                builder: (context, box) => CustomScrollView(
+                  controller: scroll,
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextField(
+                              key: const Key('varieties-search'),
+                              controller: query,
+                              onChanged: (_) => change(section),
+                              decoration: InputDecoration(
+                                filled: true,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(18),
+                                  borderSide: BorderSide.none,
+                                ),
+                                prefixIcon: const Icon(Icons.search),
+                                hintText: ru
+                                    ? 'Подборка или название карточки'
+                                    : 'Find collections or cards',
+                                suffixIcon: query.text.isEmpty
+                                    ? null
+                                    : IconButton(
+                                        tooltip: ru ? 'Очистить' : 'Clear',
+                                        icon: const Icon(Icons.close),
+                                        onPressed: () {
+                                          query.clear();
+                                          change(section);
+                                        },
+                                      ),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  for (final s in sections)
+                                    Padding(
+                                      padding: const EdgeInsets.only(right: 6),
+                                      child: ChoiceChip(
+                                        showCheckmark: false,
+                                        selected: section == s,
+                                        label: Text(
+                                          '${_sectionLabel(s, ru)}  ${_varietyItems.where((v) => (s == null || s == v.section) && v.matches(query.text)).length}',
+                                        ),
+                                        onSelected: (_) => change(s),
+                                      ),
                                     ),
-                                    prefixIcon: const Icon(Icons.search),
-                                    hintText: ru
-                                        ? 'Подборка или название карточки'
-                                        : 'Find collections or cards',
-                                    suffixIcon: query.text.isEmpty
-                                        ? null
-                                        : IconButton(
-                                            tooltip: ru ? 'Очистить' : 'Clear',
-                                            icon: const Icon(Icons.close),
-                                            onPressed: () {
-                                              query.clear();
-                                              change(section);
-                                            },
-                                          ),
-                                  ),
-                                ),
-                                if (!wide) ...[
-                                  const SizedBox(height: 8),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: filters(),
-                                  ),
                                 ],
-                              ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (visible.isEmpty)
+                      SliverToBoxAdapter(
+                        child: Center(
+                          child: TextButton(
+                            onPressed: () {
+                              query.clear();
+                              change(null);
+                            },
+                            child: Text(
+                              ru
+                                  ? 'Ничего не найдено · Сбросить фильтры'
+                                  : 'No results · Reset filters',
                             ),
                           ),
                         ),
-                        if (visible.isEmpty)
-                          SliverToBoxAdapter(
-                            child: Center(
-                              child: TextButton(
-                                onPressed: () {
-                                  query.clear();
-                                  change(null);
-                                },
-                                child: Text(
-                                  ru
-                                      ? 'Ничего не найдено · Сбросить фильтры'
-                                      : 'No results · Reset filters',
-                                ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
+                        sliver: SliverGrid.builder(
+                          itemCount: visible.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: ((box.maxWidth - 16) / 293)
+                                    .floor()
+                                    .clamp(1, 4),
+                                mainAxisSpacing: 14,
+                                crossAxisSpacing: 14,
+                                mainAxisExtent:
+                                    155 +
+                                    MediaQuery.textScalerOf(context).scale(210),
                               ),
-                            ),
-                          )
-                        else
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
-                            sliver: SliverGrid.builder(
-                              itemCount: visible.length,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: ((box.maxWidth - 16) / 293)
-                                        .floor()
-                                        .clamp(1, 4),
-                                    mainAxisSpacing: 14,
-                                    crossAxisSpacing: 14,
-                                    mainAxisExtent:
-                                        155 +
-                                        MediaQuery.textScalerOf(context)
-                                            .scale(210),
-                                  ),
-                              itemBuilder: (_, i) => _VarietyCard(
-                                item: visible[i],
-                                query: query.text,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
+                          itemBuilder: (_, i) =>
+                              _VarietyCard(item: visible[i], query: query.text),
+                        ),
+                      ),
+                  ],
                 ),
-                if (wide) ...[
-                  const VerticalDivider(),
-                  SizedBox(
-                    width: 220,
-                    child: ListView(
-                      padding: const EdgeInsets.all(12),
-                      children: [
-                        Text(
-                          ru ? 'Разделы' : 'Sections',
-                          style: theme.textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 16),
-                        filters(),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
+              ),
             ),
           ),
         ),
@@ -445,6 +504,46 @@ const _varietyItems = <_VarietyItem>[
     kind: 'rice',
     title: 'Блюда из риса',
     description: 'Паэлья, онигири и рис с манго',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'beer',
+    kind: 'beer',
+    title: 'Стили пива',
+    description: 'Как отличить пильзнер от пшеничного пива, а портер от стаута',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'wine',
+    kind: 'wine',
+    title: 'Вино и сорта винограда',
+    description: 'Виноград, регионы и способы производства',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'whisky',
+    kind: 'whisky',
+    title: 'Виды виски',
+    description: 'Зерно, перегонка и выдержка в бочках',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'cider',
+    kind: 'cider',
+    title: 'Сидр, перри и родственные напитки',
+    description: 'Чем отличаются традиции Нормандии, Астурии и Англии',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'cheese',
+    kind: 'cheese',
+    title: 'Сыры мира',
+    description: 'Как по корке и текстуре узнать сорт сыра',
     section: 'Еда и напитки',
     icon: Icons.restaurant_outlined,
   ),

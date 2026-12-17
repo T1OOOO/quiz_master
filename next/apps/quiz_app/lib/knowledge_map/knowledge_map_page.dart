@@ -76,6 +76,157 @@ const _countryNamePlacements = {
 };
 const _atlasToolbarHeight = 56.0;
 const _aboveAtlasToolbar = 12 + _atlasToolbarHeight + 8;
+
+// These are deliberately point markers: the polar regions, a sea area and a
+// mountain range cannot honestly be represented by a country-shaped pin. They
+// are kept with the atlas (rather than a remote API) so every map build has
+// the same explorable reference points.
+const _atlasReferenceFeatures = <Map<String, dynamic>>[
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [0.0, 90.0],
+    },
+    'properties': {
+      'id': 'geographic-north-pole',
+      'country_id': 'AQ',
+      'kind': 'landmark',
+      'categories': ['nature_wonders'],
+      'name_ru': 'Северный географический полюс',
+      'name_en': 'Geographic North Pole',
+      'explanation_ru': 'Точка 90° северной широты лежит в Северном Ледовитом океане, на дрейфующем морском льду. Здесь сходятся все меридианы; «север» на карте становится направлением от полюса.',
+      'explanation_en': 'The point at 90° north lies in the Arctic Ocean on drifting sea ice. Every meridian meets here, so on a map “south” is the only direction away from the pole.',
+      'source_url': 'https://www.britannica.com/place/North-Pole',
+      'coordinate_source_url': 'https://www.openstreetmap.org/?mlat=90&mlon=0',
+      'data_attribution': 'Encyclopaedia Britannica',
+    },
+  },
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [0.0, -90.0],
+    },
+    'properties': {
+      'id': 'geographic-south-pole',
+      'country_id': 'AQ',
+      'kind': 'landmark',
+      'categories': ['nature_wonders'],
+      'name_ru': 'Южный географический полюс',
+      'name_en': 'Geographic South Pole',
+      'explanation_ru': 'Точка 90° южной широты находится на высоком ледяном плато Антарктиды. Это географический полюс, а не магнитный: положение магнитного полюса со временем меняется.',
+      'explanation_en': 'The point at 90° south sits on Antarctica’s high ice plateau. It is the geographic pole, not the magnetic pole, whose position changes over time.',
+      'source_url': 'https://www.bas.ac.uk/about/antarctica/geography/',
+      'coordinate_source_url': 'https://www.openstreetmap.org/?mlat=-90&mlon=0',
+      'data_attribution': 'British Antarctic Survey',
+    },
+  },
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [-71.0, 26.0],
+    },
+    'properties': {
+      'id': 'bermuda-triangle',
+      'country_id': 'BS',
+      'kind': 'landmark',
+      'categories': ['nature_wonders'],
+      'name_ru': 'Бермудский треугольник',
+      'name_en': 'Bermuda Triangle',
+      'explanation_ru': 'Условное название района между Флоридой, Бермудскими островами и Пуэрто-Рико. У него нет официальных границ; исследования не подтверждают, что исчезновения судов и самолётов здесь происходят чаще, чем на других загруженных морских путях.',
+      'explanation_en': 'A popular name for an area between Florida, Bermuda and Puerto Rico. It has no official boundaries, and research does not show ship or aircraft losses to be unusually frequent compared with other busy sea routes.',
+      'source_url': 'https://www.britannica.com/place/Bermuda-Triangle',
+      'coordinate_source_url':
+          'https://www.openstreetmap.org/?mlat=26&mlon=-71',
+      'data_attribution': 'Encyclopaedia Britannica',
+    },
+  },
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [86.9250, 27.9881],
+    },
+    'properties': {
+      'id': 'mount-everest-reference',
+      'country_id': 'NP',
+      'kind': 'landmark',
+      'categories': ['mountains'],
+      'name_ru': 'Эверест (Джомолунгма)',
+      'name_en': 'Mount Everest',
+      'explanation_ru': 'Вершина на границе Непала и Тибета (Китай) — высшая точка суши над средним уровнем моря: 8 848,86 м. Высота над уровнем моря — один из способов сравнивать горы; высота от подножия и удалённость от центра Земли дают другие рекорды.',
+      'explanation_en': 'On the Nepal–Tibet (China) border, this summit is the highest point above mean sea level at 8,848.86 m. Base-to-peak height and distance from Earth’s centre are different ways to compare mountains.',
+      'source_url':
+          'https://education.nationalgeographic.org/resource/mount-everest/',
+      'coordinate_source_url':
+          'https://www.openstreetmap.org/?mlat=27.9881&mlon=86.9250',
+      'data_attribution':
+          'National Geographic Education; photo: Wikimedia Commons',
+      'thumbnail_asset':
+          'assets/quizipedia/media-countries-mount-everest-wonder.jpg',
+      'image_attribution': 'Wikimedia Commons (Mount Everest)',
+      'image_license': 'CC BY-SA 4.0',
+      'image_license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+      'image_source_url': 'https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg',
+    },
+  },
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [-78.817, -1.469],
+    },
+    'properties': {
+      'id': 'chimborazo-reference',
+      'country_id': 'EC',
+      'kind': 'landmark',
+      'categories': ['mountains'],
+      'name_ru': 'Чимборасо',
+      'name_en': 'Chimborazo',
+      'explanation_ru': 'Эквадорский вулкан не выше Эвереста над уровнем моря, но его вершина дальше всего от центра Земли. Причина — экваториальное утолщение Земли: Чимборасо расположен почти у экватора.',
+      'explanation_en': 'This Ecuadorian volcano is not higher than Everest above sea level, but its summit is farthest from Earth’s centre. Earth’s equatorial bulge matters because Chimborazo lies almost on the Equator.',
+      'source_url': 'https://oceanservice.noaa.gov/facts/highestpoint.html',
+      'coordinate_source_url':
+          'https://www.openstreetmap.org/?mlat=-1.469&mlon=-78.817',
+      'data_attribution': 'NOAA Ocean Service; illustration: Quizipedia',
+      'thumbnail_asset':
+          'assets/quizipedia/media-countries-chimborazo-farthest-point.jpg',
+      'image_attribution': 'Quizipedia illustration',
+      'image_license': 'CC BY-SA 4.0',
+      'image_license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+      'image_source_url':
+          'https://www.britannica.com/place/Chimborazo-mountain',
+    },
+  },
+  {
+    'type': 'Feature',
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [-155.468, 19.820],
+    },
+    'properties': {
+      'id': 'mauna-kea-reference',
+      'country_id': 'US',
+      'kind': 'landmark',
+      'categories': ['mountains'],
+      'name_ru': 'Мауна-Кеа',
+      'name_en': 'Mauna Kea',
+      'explanation_ru': 'Потухший вулкан на Гавайях поднимается над уровнем моря примерно на 4 207 м, но от подводного основания до вершины его высота превышает 10 км. Поэтому его часто называют самой высокой горой при измерении «от основания до вершины».',
+      'explanation_en': 'This dormant Hawaiian volcano rises about 4,207 m above sea level, but exceeds 10 km from its submarine base to summit. That makes it a leading answer when “tallest” means base to peak.',
+      'source_url': 'https://oceanservice.noaa.gov/facts/highestpoint.html',
+      'coordinate_source_url':
+          'https://www.openstreetmap.org/?mlat=19.820&mlon=-155.468',
+      'data_attribution': 'NOAA Ocean Service; photo: Wikimedia Commons',
+      'thumbnail_asset': 'assets/quizipedia/media-countries-mauna-kea-observatories-hawaii.jpg',
+      'image_attribution': 'Wikimedia Commons (Mauna Kea Observatories)',
+      'image_license': 'CC BY-SA 4.0',
+      'image_license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+      'image_source_url': 'https://commons.wikimedia.org/wiki/File:Mauna_Kea_Summit_2021-06-16_33_(cropped).jpg',
+    },
+  },
+];
 final _countryLabelLayers = [
   ..._unselectedCountryLabelLayers,
   _selectedLabelLayer,
@@ -875,6 +1026,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               as Map<String, dynamic>;
       waterLabels = jsonDecode(texts[5]) as Map<String, dynamic>;
       landmarks = jsonDecode(texts[6]) as Map<String, dynamic>;
+      // Keep reference places alongside the curated landmark catalogue.  They
+      // use the same source, pin, browser and detail-card paths as every other
+      // clickable place on the map.
+      landmarks!['features'] = [
+        ...landmarks!['features'] as List,
+        ..._atlasReferenceFeatures.map(
+          (feature) => Map<String, dynamic>.from(feature),
+        ),
+      ];
       places = landmarks!['features'] as List;
       final interesting =
           (jsonDecode(texts[7]) as Map<String, dynamic>)['countries']
@@ -1830,6 +1990,46 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       placesOpen = false;
     });
   }
+
+  /// A city label is a map target, not just decoration.  When the local guide
+  /// knows the city, keep its richer text and photograph in the click card.
+  /// This deliberately uses the existing guide packs: it does not make the
+  /// atlas depend on a network image request.
+  Widget _majorCityGuide(Map<String, dynamic> city) => FutureBuilder<GeoGuide>(
+    future: _guide,
+    builder: (_, guideSnapshot) {
+      final guide = guideSnapshot.data;
+      final countryId = city['country_id'] as String?;
+      if (guide == null || countryId == null) return const SizedBox.shrink();
+      return FutureBuilder<Map>(
+        future: _locations,
+        builder: (_, locationsSnapshot) {
+          final entries = GeoGuide.combine(
+            guide.regions[countryId] as List? ?? const [],
+            locationsSnapshot.data?[countryId] as List? ?? const [],
+          );
+          final names = <String>{
+            for (final key in ['name_ru', 'name_en'])
+              if (city[key] is String)
+                (city[key] as String).trim().toLowerCase(),
+          };
+          final matches = entries
+              .where((entry) {
+                if (entry['kind'] != 'city') return false;
+                return ['name_ru', 'name_en'].any(
+                  (key) => names.contains(
+                    (entry[key] as String? ?? '').trim().toLowerCase(),
+                  ),
+                );
+              })
+              .toList(growable: false);
+          return matches.isEmpty
+              ? const SizedBox.shrink()
+              : GuidePanel(entries: matches, ru: ru);
+        },
+      );
+    },
+  );
 
   Future<void> _installCountryMarkers(
     MapLibreMapController c,
@@ -5616,7 +5816,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   (
                     Icons.school_outlined,
                     practiceLabel,
-                    compact ? tr('Quiz', 'Тест') : practiceLabel,
+                    compact ? tr('Practice', 'Тренировка') : practiceLabel,
                     false,
                     () => setPractice(true),
                   ),
@@ -7092,6 +7292,34 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           onClose: () =>
                               setState(() => selectedMajorCity = null),
                           children: [
+                            if (flags[selectedMajorCity!['country_id']]
+                                is String)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Row(
+                                  children: [
+                                    Image.memory(
+                                      flagImageBytes(
+                                        flags[selectedMajorCity!['country_id']]
+                                            as String,
+                                      ),
+                                      width: 30,
+                                      height: 20,
+                                      fit: BoxFit.cover,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      tr(
+                                        'Tap another city marker to compare places.',
+                                        'Нажмите другую метку города, чтобы сравнить места.',
+                                      ),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
                             if (selectedMajorCity!['population_approx'] is num)
                               Text(
                                 '${tr('Population', 'Население')} ${formatCountryNumber(selectedMajorCity!['population_approx'] as num, russian: ru)}',
@@ -7104,6 +7332,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                               ),
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
+                            _majorCityGuide(selectedMajorCity!),
                           ],
                         ),
                       ),

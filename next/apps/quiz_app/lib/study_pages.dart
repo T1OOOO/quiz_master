@@ -205,7 +205,12 @@ int _studyImageCacheWidth(BuildContext context) {
 }
 
 class _StudyMobileTable extends StatelessWidget {
-  const _StudyMobileTable({required this.headers, required this.rows});
+  const _StudyMobileTable({
+    required this.headers,
+    required this.rows,
+    this.flags = const {},
+  });
+  final Map<String, String> flags;
   final List<String> headers;
   final List<List<String>> rows;
 
@@ -229,6 +234,21 @@ class _StudyMobileTable extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (flags[rows[rowIndex].first] case final path?) ...[
+                  Image.asset(
+                    path,
+                    width: 156,
+                    height: 98,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerLeft,
+                    semanticLabel: rows[rowIndex].first,
+                  ),
+                  if (path.endsWith('/flag-af.png'))
+                    const Text(
+                      'На фото исторический триколор Афганистана. Ниже описан современный флаг де-факто властей.',
+                    ),
+                  const SizedBox(height: 8),
+                ],
                 for (
                   var cellIndex = 0;
                   cellIndex < headers.length;
@@ -596,7 +616,89 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                   final height = 82 + 66 * scale;
                   final header = 34 + 26 * scale;
                   final offsets = <String, double>{};
-                  double offset = 0;
+                  final visual =
+                      [
+                            (
+                              'Страны и флаги',
+                              'Countries and flags',
+                              '/play/flags?read=1',
+                              Icons.flag_outlined,
+                            ),
+                            (
+                              'Картины',
+                              'Paintings',
+                              '/play/paintings?read=1',
+                              Icons.palette_outlined,
+                            ),
+                            (
+                              'Художники',
+                              'Painters',
+                              '/play/painters?read=1',
+                              Icons.brush_outlined,
+                            ),
+                            (
+                              'Фильмы',
+                              'Films',
+                              '/play/films?read=1',
+                              Icons.movie_outlined,
+                            ),
+                            (
+                              'Сериалы',
+                              'TV series',
+                              Uri(
+                                path: '/study',
+                                queryParameters: {
+                                  'category': 'Культовые сериалы',
+                                },
+                              ).toString(),
+                              Icons.tv_outlined,
+                            ),
+                            (
+                              'Актёры',
+                              'Actors',
+                              '/play/actors?read=1',
+                              Icons.theater_comedy_outlined,
+                            ),
+                            (
+                              'Музыкальные хиты',
+                              'Popular songs',
+                              '/play/hits?read=1',
+                              Icons.music_note_outlined,
+                            ),
+                            (
+                              'Греческие боги',
+                              'Greek gods',
+                              '/play/greek-family',
+                              Icons.account_tree_outlined,
+                            ),
+                            (
+                              'Монархи Англии и Британии',
+                              'English and British monarchs',
+                              '/play/royal-family',
+                              Icons.account_tree_outlined,
+                            ),
+                            (
+                              'Виды и подборки',
+                              'Visual collections',
+                              '/varieties',
+                              Icons.collections_outlined,
+                            ),
+                          ]
+                          .where(
+                            (v) =>
+                                category == null &&
+                                '${v.$1} ${v.$2}'
+                                    .toLowerCase()
+                                    .replaceAll('ё', 'е')
+                                    .contains(_query),
+                          )
+                          .toList();
+                  final visualCols = (width / (164 * scale.clamp(1, 1.6)))
+                      .floor()
+                      .clamp(1, 5);
+                  final linkHeight = 40.0 + 30 * scale;
+                  double offset =
+                      (visual.length / visualCols).ceil() * linkHeight;
                   for (final name in names) {
                     offsets[name] = offset;
                     offset +=
@@ -609,6 +711,16 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                       primary: false,
                       padding: const EdgeInsets.all(6),
                       children: [
+                        for (final item in visual)
+                          ListTile(
+                            dense: true,
+                            leading: Icon(item.$4, size: 18),
+                            title: Text(ru ? item.$1 : item.$2),
+                            onTap: () {
+                              close();
+                              context.push(item.$3);
+                            },
+                          ),
                         for (final name in names)
                           ListTile(
                             dense: true,
@@ -667,28 +779,46 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                           child: CustomScrollView(
                             controller: _feed,
                             slivers: [
-                              if (category == null && _query.isEmpty)
-                                SliverToBoxAdapter(
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                      ),
-                                      child: TextButton.icon(
-                                        onPressed: () =>
-                                            context.push('/play/flags?read=1'),
-                                        icon: const Icon(Icons.flag_outlined),
-                                        label: Text(
-                                          ru
-                                              ? 'Страны и флаги'
-                                              : 'Countries and flags',
+                              if (visual.isNotEmpty)
+                                SliverPadding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  sliver: SliverGrid.builder(
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: visualCols,
+                                          mainAxisExtent: linkHeight,
+                                          crossAxisSpacing: 8,
                                         ),
-                                      ),
-                                    ),
+                                    itemCount: visual.length,
+                                    itemBuilder: (context, i) {
+                                      final item = visual[i];
+                                      return Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 5,
+                                        ),
+                                        child: OutlinedButton.icon(
+                                          style: OutlinedButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                            ),
+                                            alignment: Alignment.centerLeft,
+                                          ),
+                                          onPressed: () =>
+                                              context.push(item.$3),
+                                          icon: Icon(item.$4),
+                                          label: Text(
+                                            ru ? item.$1 : item.$2,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
-                              if (names.isEmpty)
+                              if (names.isEmpty && visual.isEmpty)
                                 SliverToBoxAdapter(
                                   child: Center(
                                     child: Text(l10n.uiNoGamesMatchYourSearch),
@@ -928,6 +1058,14 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
+                            if (practice.isNotEmpty)
+                              _StudyPracticeGuide(
+                                questions: practice,
+                                russian:
+                                    Localizations.localeOf(context)
+                                        .languageCode ==
+                                    'ru',
+                              ),
                             if (_studyCaseStudies[module.id]
                                 case final String caseStudy)
                               _StudySubjectCaseStudy(markdown: caseStudy),
@@ -1020,6 +1158,46 @@ class StudyArticlePage extends ConsumerWidget {
             );
           },
         ),
+  );
+}
+
+/// A lesson must prepare the learner for every question that follows it.
+/// Keep the full, source-backed answer guide in the same scrollable theory
+/// flow instead of hiding it behind another tab or after an attempt.
+class _StudyPracticeGuide extends StatelessWidget {
+  const _StudyPracticeGuide({required this.questions, required this.russian});
+
+  final List<StudyQuestion> questions;
+  final bool russian;
+
+  @override
+  Widget build(BuildContext context) => _StudyArticleCard(
+    child: ExpansionTile(
+      initiallyExpanded: questions.length <= 8,
+      leading: const Icon(Icons.fact_check_outlined),
+      title: Text(
+        russian
+            ? 'Полный разбор практики · ${questions.length}'
+            : 'Complete practice guide · ${questions.length}',
+      ),
+      subtitle: Text(
+        russian
+            ? 'Вопросы, верные ответы и объяснения'
+            : 'Questions, correct answers and explanations',
+      ),
+      children: [
+        for (final question in questions)
+          ListTile(
+            title: Text(question.text),
+            subtitle: Text(
+              '${russian ? 'Ответ' : 'Answer'} · '
+              '${question.options[question.correctAnswer]}\n\n'
+              '${question.explanation}',
+            ),
+            isThreeLine: true,
+          ),
+      ],
+    ),
   );
 }
 

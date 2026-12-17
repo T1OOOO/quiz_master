@@ -1435,6 +1435,10 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'beverages',
           'drinks',
           'spirits',
+          'beer',
+          'wine',
+          'whisky',
+          'cider',
           'branding',
         }.contains(widget.kind);
     final images =
@@ -1486,7 +1490,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                   LinearProgressIndicator(value: (step + 1) / limit),
                   const SizedBox(height: 6),
                   Text('${step + 1} / $limit', textAlign: TextAlign.center),
-                  if (!wide && !images) photo,
+                  if (!wide && !images && !clue) photo,
                   const SizedBox(height: 8),
                   ...[
                     Text(
@@ -1578,6 +1582,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                           label(current),
                       style: t.textTheme.titleMedium,
                     ),
+                    if (clue && !images) photo,
                     if (ru && !clue)
                       Text(items[current].$3, style: t.textTheme.bodyLarge),
                     const SizedBox(height: 12),
@@ -1606,7 +1611,7 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                 ],
               ],
             );
-            return wide && !images && !done
+            return wide && !images && !clue && !done
                 ? Row(
                     children: [
                       Expanded(child: photo),

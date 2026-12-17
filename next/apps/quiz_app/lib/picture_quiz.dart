@@ -22,6 +22,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'animal_atlas.dart';
 import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
+import 'topic_essay.dart';
 import 'playable_counts.dart';
 
 part 'landmark_reader.dart';
@@ -1181,7 +1182,6 @@ class _PictureTopicPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LearningTopicPage(
-    article: 'play/${topic.name}',
     title: ru ? topic.ru : topic.en,
     startInPractice: startInPractice,
     theory: (_) => _PictureTheory(
@@ -1362,6 +1362,13 @@ class _PictureTheoryState extends State<_PictureTheory> {
             final columns = (box.maxWidth / 325).floor().clamp(1, 4);
             return CustomScrollView(
               slivers: [
+                if (widget.ru)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                      child: TopicEssay('play/${widget.topic.name}'),
+                    ),
+                  ),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
@@ -1432,6 +1439,8 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
+          if (widget.ru) TopicEssay('play/${widget.topic.name}'),
+          if (widget.ru) const SizedBox(height: 12),
           for (final (position, entry) in entries.indexed) ...[
             Card(
               key: Key('picture-theory-${entry.questionKey}'),

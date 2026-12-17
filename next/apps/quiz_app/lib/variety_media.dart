@@ -1,17 +1,23 @@
 part of 'main.dart';
 
+const _combinedCards = {..._moreCards, ..._newCards};
+const _combinedImages = {..._moreImages, ..._newImages};
+const _waitingImage = Center(
+  child: Icon(Icons.image_outlined, color: Color(0xff76a7cf)),
+);
 final _visualSets = {
   ..._originalSets,
-  for (final k in _moreCards.keys) k: [...?_originalSets[k], ..._moreCards[k]!],
+  for (final k in _combinedCards.keys)
+    k: [...?_originalSets[k], ..._combinedCards[k]!],
 };
 final _visualImages = {
   ..._originalImages,
-  for (final k in _moreImages.keys)
+  for (final k in _combinedImages.keys)
     k: [
       for (var i = 0; i < (_originalSets[k]?.length ?? 0); i++)
         _originalImages[k]?[i] ??
             'assets/quizipedia/variety-$k-${(i + 1).toString().padLeft(2, '0')}.webp',
-      ..._moreImages[k]!,
+      ..._combinedImages[k]!,
     ],
 };
 
@@ -64,12 +70,16 @@ class _PackedPhotoState extends State<_PackedPhoto> {
             icon: const Icon(Icons.refresh),
           ),
         );
-      if (!s.hasData) return const SizedBox.shrink();
+      if (!s.hasData) return _waitingImage;
       return Image.memory(
         s.requireData,
         fit: BoxFit.contain,
         excludeFromSemantics: true,
         cacheWidth: 540,
+        frameBuilder: (_, child, frame, _) =>
+            frame == null ? _waitingImage : child,
+        errorBuilder: (_, _, _) =>
+            const Center(child: Icon(Icons.broken_image_outlined)),
       );
     },
   );

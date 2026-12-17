@@ -1,6 +1,11 @@
 part of 'main.dart';
 
 const _titlesEn = {
+  'beer': 'Beer styles',
+  'cider': 'Cider, perry and related drinks',
+  'wine': 'Wine and grape varieties',
+  'whisky': 'Whisky styles',
+  'cheese': 'Cheeses of the world',
   'soups': 'Soups of the world',
   'rice': 'Rice dishes',
   'spirits': 'Alcoholic beverage brands',
@@ -55,7 +60,7 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         _visualImages[kind]?[i] ??
         'assets/quizipedia/variety-$kind-${(i + 1).toString().padLeft(2, '0')}.webp';
     final credit = _natureCredits[asset];
-    final more = _moreCredits[asset];
+    final more = _moreCredits[asset] ?? _newCredits[asset];
     final info = _assetNotes[asset] ?? _notes[row.$1];
     return (
       entry: PictureEntry(
@@ -223,45 +228,32 @@ class _VarietyReaderState extends State<_VarietyReader> {
     );
   }
 
-  Widget contents(List<_Specimen> cards, bool ru, {bool sheet = false}) =>
-      Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.format_list_bulleted),
-            title: Text(ru ? 'Оглавление' : 'Contents'),
-          ),
-          Expanded(
-            child: ValueListenableBuilder<int>(
-              valueListenable: active,
-              builder: (context, index, _) => ListView.builder(
-                controller: sheet ? null : toc,
-                itemExtent: 56,
-                key: ValueKey((widget.item.slug, continent, query.text)),
-                padding: const EdgeInsets.only(bottom: 84),
-                itemCount: cards.length,
-                itemBuilder: (context, i) => ListTile(
-                  dense: true,
-                  selected: i == index,
-                  selectedTileColor: Theme.of(context)
-                      .colorScheme
-                      .primaryContainer
-                      .withValues(alpha: .38),
-                  title: Text(
-                    '${i + 1}. ${cards[i].entry.name}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  onTap: () {
-                    if (sheet) Navigator.pop(context);
-                    open(i);
-                  },
-                ),
-              ),
+  Widget contents(List<_Specimen> cards, VoidCallback close) =>
+      ValueListenableBuilder<int>(
+        valueListenable: active,
+        builder: (context, index, _) => ListView.builder(
+          controller: toc,
+          itemExtent: 56,
+          key: ValueKey((widget.item.slug, continent, query.text)),
+          padding: const EdgeInsets.only(bottom: 84),
+          itemCount: cards.length,
+          itemBuilder: (context, i) => ListTile(
+            dense: true,
+            selected: i == index,
+            selectedTileColor: Theme.of(context).colorScheme.primaryContainer
+                .withValues(alpha: .38),
+            title: Text(
+              '${i + 1}. ${cards[i].entry.name}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
+            onTap: () {
+              close();
+              open(i);
+            },
           ),
-        ],
+        ),
       );
-
   late final query = TextEditingController(text: widget.initialQuery);
   final scroll = ScrollController();
   late final toc = ScrollController(
@@ -336,7 +328,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
     final ru = language!;
     final detail = widget.start != null;
     final t = Theme.of(context);
-    final wide = MediaQuery.sizeOf(context).width >= 970;
+
     if (widget.playing)
       return FutureBuilder<List<_Specimen>>(
         future: future,
@@ -394,20 +386,6 @@ class _VarietyReaderState extends State<_VarietyReader> {
               : null,
         ),
         actions: [
-          if (!wide)
-            IconButton(
-              tooltip: ru ? 'Оглавление' : 'Contents',
-              icon: const Icon(Icons.format_list_bulleted),
-              onPressed: () async {
-                final rows = await future;
-                if (!context.mounted) return;
-                showModalBottomSheet<void>(
-                  context: context,
-                  useSafeArea: true,
-                  builder: (_) => contents(filtered(rows), ru, sheet: true),
-                );
-              },
-            ),
           TextButton(
             onPressed: () => context.push(
               Uri.parse(item.game)
@@ -462,14 +440,21 @@ class _VarietyReaderState extends State<_VarietyReader> {
                           _hasMark(cards[i].entry.asset))
                         i,
                   ];
-                  Widget layout(Widget body) => Row(
-                    children: [
-                      Expanded(child: body),
-                      if (wide) ...[
-                        const VerticalDivider(width: 1),
-                        SizedBox(width: 252, child: contents(cards, ru)),
-                      ],
-                    ],
+                  Widget layout(Widget body) => ContentsLayout(
+                    title: ru ? 'Оглавление' : 'Contents',
+                    breakpoint: 890,
+                    bottomInset: detail ? 76 : 0,
+                    onBack: () {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go(
+                          detail ? '/varieties/${item.slug}' : '/varieties',
+                        );
+                      }
+                    },
+                    entries: (close) => contents(cards, close),
+                    body: body,
                   );
                   if (detail && cards.isNotEmpty) {
                     return layout(
@@ -731,6 +716,8 @@ class _SpecimenImage extends StatelessWidget {
             ? (kind == 'branding' ||
                       (kind == 'cars' && small && _hasMark(asset)))
                   ? _mark(asset)
+                  : small && _birdThumbs.containsKey(asset)
+                  ? _PackedPhoto(_birdThumbs[asset]!)
                   : asset.contains('.bin#')
                   ? _PackedPhoto(asset)
                   : Image.asset(
@@ -738,6 +725,8 @@ class _SpecimenImage extends StatelessWidget {
                       excludeFromSemantics: true,
                       fit: BoxFit.contain,
                       cacheWidth: small ? 460 : null,
+                      frameBuilder: (_, child, frame, _) =>
+                          frame == null ? _waitingImage : child,
                     )
             : PictureQuizPage.collectionImage(entry, ru) ??
                   const Icon(Icons.photo_outlined),
@@ -769,6 +758,7 @@ class _SpecimenStory extends StatelessWidget {
       'plants' => 'Где встречается',
       'landmarks' || 'flags' => 'Расположение',
       'hair' => 'Когда выбирают',
+      'beer' || 'whisky' || 'wine' || 'cheese' || 'cider' => 'Как отличить',
       'mixes' || 'beverages' || 'cocktails' || 'drinks' => 'Как подают',
       'branding' => 'Где можно увидеть',
       'cars' => 'Где используют',

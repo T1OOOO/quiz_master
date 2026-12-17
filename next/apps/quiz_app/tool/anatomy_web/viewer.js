@@ -352,7 +352,10 @@ function initialize() {
         if (/clavicle|scapula|forearm|humerus|radius|ulna/.test(raw)) return t('Плечевой пояс и рука','Shoulder girdle and arm');
         if (/foot|tars|toe|talus|cuboid|calcaneus|cuneiform bone/.test(raw)) return t('Стопа', 'Foot');
         if (/femur|tibia|fibula|patella|hip bone|leg/.test(raw)) return t('Таз и нога', 'Pelvis and leg');
-        if (/cartilage|hyoid/.test(raw)) return t('Шея и гортань','Neck and larynx');
+        // These are separate navigational branches.  The old combined label
+        // made it hard to start from “neck” and then find the larynx.
+        if (/larynx|thyroid cartilage|cricoid|arytenoid|epiglott/.test(raw)) return t('Гортань','Larynx');
+        if (/cartilage|hyoid|cervic/.test(raw)) return t('Шея','Neck');
         if (/skull|cranium|mandible|face|orbit|nasal|ethmoid|frontal|lacrimal|maxilla|occipital|palatine|parietal|sphenoid|temporal|vomer|zygomatic/.test(raw)) return t('Череп и лицо', 'Skull and face');
         return t('Другие структуры','Other structures');
       }
@@ -391,49 +394,59 @@ function initialize() {
         heading.textContent = cluster + ' · ' + entries.length;
         branch.append(heading);
         fragment.append(branch);
-        if (entries.length > 1 && !query) {
-          const all = document.createElement('button');
-          all.type = 'button';
-          all.className = 'select-branch';
-          all.textContent = t('Выделить целиком', 'Select group');
-          all.setAttribute('aria-label', all.textContent + ' · ' + cluster);
-          all.onclick = () => {
-            select(entries[0]);
-            for (const mesh of entries) { whole.add(mesh); paintHighlight(mesh); }
-            $('structure-name').textContent = cluster;
-            $('structure-latin').textContent = t('Выделено частей: ', 'Selected parts: ') + entries.length;
-            $('structure-description').textContent = '';
-            $('details').hidden = true;
-            $('whole').hidden = false;
-            $('whole').textContent = t('К выбранной части', 'Selected part');
-            syncContentsSelection();
-            focus();
-            if (narrow.matches) setContentsOpen(false);
-          };
-          branch.append(all);
-        }
         entries.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
+        // A left/right mesh pair is a real tree node, rather than two
+        // shortened duplicate buttons.  For example, «Плечевая кость» opens
+        // to «Левая» and «Правая»; screen readers keep the full name.
+        const sideOf = (label) => /(^|\s)(левая|левый|left)(\s|$)/i.test(label)
+          ? t('Левая','Left')
+          : /(^|\s)(правая|правый|right)(\s|$)/i.test(label)
+          ? t('Правая','Right') : null;
+        const baseOf = (label) => label
+          .replace(/^(левая|левый|правая|правый|left|right)\s+/i,'')
+          .replace(/\s+(левая|левый|правая|правый|left|right)$/i,'');
+        const pairs = new Map();
         for (const mesh of entries) {
-          const item = document.createElement('button');
-          item.type = 'button';
-          item.className = 'contents-item';
           const label = displayName(key(mesh));
-          item.setAttribute('aria-label',label);
-          item.textContent = label
-            .replace(/грудной позвонок\s*№?\s*[TCL]?(\d+)/i,'T$1')
-            .replace(/шейный позвонок\s*№?\s*[TCL]?(\d+)/i,'C$1')
-            .replace(/поясничный позвонок\s*№?\s*[TCL]?(\d+)/i,'L$1');
-          item.dataset.structure = key(mesh);
-          item.setAttribute('aria-current', String(mesh === selected));
-          item.addEventListener('click', () => {
-            select(mesh);
-            focus();
-            if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
-              setContentsOpen(false);
-            }
-          });
-          branch.append(item);
-          count++;
+          const base = sideOf(label) ? baseOf(label) : label;
+          if (!pairs.has(base)) pairs.set(base, []);
+          pairs.get(base).push(mesh);
+        }
+        for (const [base, pairedMeshes] of pairs) {
+          const isPair = pairedMeshes.length > 1 && pairedMeshes.some((mesh) => sideOf(displayName(key(mesh))));
+          let destination = branch;
+          if (isPair) {
+            const pair = document.createElement('details');
+            pair.className = 'contents-pair';
+            pair.open = pairedMeshes.includes(selected);
+            const pairHeading = document.createElement('summary');
+            pairHeading.textContent = `${base} · ${pairedMeshes.length}`;
+            pair.append(pairHeading);
+            branch.append(pair);
+            destination = pair;
+          }
+          for (const mesh of pairedMeshes) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'contents-item';
+            const label = displayName(key(mesh));
+            item.setAttribute('aria-label',label);
+            item.textContent = isPair ? sideOf(label) : label
+              .replace(/грудной позвонок\s*№?\s*[TCL]?(\d+)/i,'T$1')
+              .replace(/шейный позвонок\s*№?\s*[TCL]?(\d+)/i,'C$1')
+              .replace(/поясничный позвонок\s*№?\s*[TCL]?(\d+)/i,'L$1');
+            item.dataset.structure = key(mesh);
+            item.setAttribute('aria-current', String(mesh === selected));
+            item.addEventListener('click', () => {
+              select(mesh);
+              focus();
+              if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
+                setContentsOpen(false);
+              }
+            });
+            destination.append(item);
+            count++;
+          }
         }
       }
     }

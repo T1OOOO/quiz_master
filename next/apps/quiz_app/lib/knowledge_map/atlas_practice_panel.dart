@@ -184,6 +184,19 @@ class AtlasPracticePanel extends StatelessWidget {
                         'Какой флаг у выделенной страны?',
                       ),
                     }, style: text.bodyMedium),
+                    if (mode < 2)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Text(
+                          tr(
+                            'Choose the answer by tapping the country itself on the map.',
+                            'Выберите ответ, нажав на саму страну на карте.',
+                          ),
+                          style: text.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 4),
                     if (mode == 0)
                       Text(
