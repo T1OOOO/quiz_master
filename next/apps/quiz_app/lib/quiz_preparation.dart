@@ -688,7 +688,7 @@ class QuizRoundMaterialsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final preparation = _quizPreparations[material.quizId];
-    final cover = _subjectPhotos[material.quizId];
+
     final title = _roundHeadings[material.quizId]?.elementAtOrNull(
       material.round,
     );
@@ -753,23 +753,12 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                   ),
                 ),
               ),
+              _QuestionArticles(material.explanations),
               if (ru && homeChapterIndex.containsKey('quiz/${material.quizId}'))
-                TopicEssay('quiz/${material.quizId}'),
-              if (cover != null &&
-                  !homeChapterIndex.containsKey('quiz/${material.quizId}'))
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: _ReadingImage(path: 'assets/quizipedia/$cover'),
+                ExpansionTile(
+                  title: const Text('Обзор темы'),
+                  children: [TopicEssay('quiz/${material.quizId}')],
                 ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Text(
-                  ru ? 'Вопросы и ответы' : 'Questions and answers',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-              for (final (number, explanation) in material.explanations.indexed)
-                _RoundAnswer(number + 1, explanation),
             ],
           ),
         ),
@@ -778,9 +767,58 @@ class QuizRoundMaterialsPage extends StatelessWidget {
   }
 }
 
+class _QuestionArticles extends StatefulWidget {
+  const _QuestionArticles(this.articles);
+  final List<String> articles;
+  @override
+  State<_QuestionArticles> createState() => _QuestionArticlesState();
+}
+
+class _QuestionArticlesState extends State<_QuestionArticles> {
+  String query = '';
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final results = widget.articles.indexed
+        .where((r) => r.$2.toLowerCase().replaceAll('ё', 'е').contains(query))
+        .toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: TextField(
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              hintText: ru
+                  ? 'Найти вопрос или ответ'
+                  : 'Search questions and answers',
+              suffixText: '${results.length} / ${widget.articles.length}',
+            ),
+            onChanged: (s) => setState(
+              () => query = s.toLowerCase().trim().replaceAll('ё', 'е'),
+            ),
+          ),
+        ),
+        if (results.isEmpty) Text(ru ? 'Ничего не найдено' : 'No matches'),
+        for (final (i, article) in results)
+          Card(
+            key: ValueKey(i),
+            child: ExpansionTile(
+              title: Text(
+                '${i + 1}. ${article.split('\n').first}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              children: [_RoundAnswer(article)],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _RoundAnswer extends StatelessWidget {
-  const _RoundAnswer(this.number, this.text);
-  final int number;
+  const _RoundAnswer(this.text);
   final String text;
   @override
   Widget build(BuildContext context) {
@@ -793,10 +831,6 @@ class _RoundAnswer extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                '$number. ${lines.first}',
-                style: theme.textTheme.titleMedium,
-              ),
               for (final line
                   in lines.skip(1).where((e) => e.trim().isNotEmpty))
                 Padding(
@@ -840,8 +874,8 @@ class _RoundIndex extends StatelessWidget {
                 icon: const Icon(Icons.menu_book_outlined),
                 label: Text(
                   ru
-                      ? 'Ответы и разбор · раунд ${r.round + 1}'
-                      : 'Answers · round ${r.round + 1}',
+                      ? 'Статьи по вопросам · раунд ${r.round + 1} (${r.explanations.length})'
+                      : 'Question articles · round ${r.round + 1} (${r.explanations.length})',
                 ),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -1186,7 +1220,15 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                       children: [
                         _RoundIndex(quizId),
                         if (homeChapterIndex.containsKey('quiz/$quizId'))
-                          TopicEssay('quiz/$quizId'),
+                          ExpansionTile(
+                            title: Text(
+                              Localizations.localeOf(context).languageCode ==
+                                      'ru'
+                                  ? 'Обзор темы'
+                                  : 'Overview',
+                            ),
+                            children: [TopicEssay('quiz/$quizId')],
+                          ),
                         if (quizId.startsWith('prep-flags-'))
                           FilledButton.tonalIcon(
                             icon: const Icon(Icons.flag_outlined),

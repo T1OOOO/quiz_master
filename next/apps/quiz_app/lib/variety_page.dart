@@ -124,10 +124,10 @@ class _VarietyPageState extends State<VarietyPage> {
                 visualDensity: VisualDensity.compact,
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: _packedCovers.containsKey(item.id)
+                  child: packedCollectionCover(item.id) != null
                       ? SizedBox.square(
                           dimension: 32,
-                          child: _PackedPhoto(_packedCovers[item.id]!),
+                          child: _PackedPhoto(packedCollectionCover(item.id)!),
                         )
                       : Image.asset(
                           item.cover,
@@ -155,7 +155,7 @@ class _VarietyPageState extends State<VarietyPage> {
           onPressed: () => context.go('/quizipedia'),
         ),
         title: Text(ru ? 'Виды и подборки' : 'Collections'),
-        actions: const [_VarietyFeedback()],
+        actions: [_RecipeMenu(ru), const _VarietyFeedback()],
       ),
       body: SafeArea(
         child: ContentsLayout(
@@ -362,9 +362,9 @@ class _VarietyCard extends StatelessWidget {
             Expanded(
               child: ColoredBox(
                 color: const Color(0xff12243b),
-                child: _packedCovers.containsKey(item.id)
+                child: packedCollectionCover(item.id) != null
                     ? SizedBox.expand(
-                        child: _PackedPhoto(_packedCovers[item.id]!),
+                        child: _PackedPhoto(packedCollectionCover(item.id)!),
                       )
                     : Image.asset(
                         item.cover,
@@ -507,7 +507,7 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: 'aquarium',
     kind: 'aquarium',
-    title: 'Аквариумные рыбы',
+    title: 'Аквариумные рыбки',
     description: 'От стайных неонов до дискусов и астронотусов',
     section: 'Животные',
     icon: Icons.water_outlined,
@@ -677,10 +677,18 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: 'wine',
     kind: 'wine',
-    title: 'Вино и сорта винограда',
-    description: 'Виноград, регионы и способы производства',
+    title: 'Стили и регионы вина',
+    description: 'Игристые, креплёные и десертные вина',
     section: 'Напитки',
     icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'grapes',
+    kind: 'grapes',
+    title: 'Винные сорта винограда',
+    description: 'Белые и красные сорта, грозди и аромат',
+    section: 'Напитки',
+    icon: Icons.eco,
   ),
   _VarietyItem.practice(
     id: 'whisky',
@@ -697,6 +705,22 @@ const _varietyItems = <_VarietyItem>[
     description: 'Как узнать марку по бутылке, банке и этикетке',
     section: 'Напитки',
     icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'greens',
+    kind: 'greens',
+    title: 'Капуста и листовые салаты',
+    description: 'Кочаны, соцветия и салатные листья',
+    section: 'Еда',
+    icon: Icons.grass,
+  ),
+  _VarietyItem.practice(
+    id: 'delicacies',
+    kind: 'delicacies',
+    title: 'Деликатесы',
+    description: 'Вагю, говядина Кобе и фуа-гра',
+    section: 'Еда',
+    icon: Icons.restaurant,
   ),
   _VarietyItem.practice(
     id: 'cheese',

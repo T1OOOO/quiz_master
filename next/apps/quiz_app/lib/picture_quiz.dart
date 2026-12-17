@@ -379,6 +379,19 @@ Future<List<PictureEntry>> _entries(
   ];
 }
 
+/// Long editorial essays are useful context, but must not take over the top
+/// of a collection before a reader reaches the equally important cards.
+Widget _collapsedTopicEssay(String topic) => Card(
+  child: ExpansionTile(
+    key: Key('picture-essay-$topic'),
+    leading: const Icon(Icons.article_outlined),
+    title: const Text('Обзор темы'),
+    subtitle: const Text('Открыть большую статью и источники'),
+    childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+    children: [TopicEssay(topic)],
+  ),
+);
+
 Future<List<PictureEntry>> _originalEntries(
   AssetBundle bundle,
   _PictureTopic topic,
@@ -1366,7 +1379,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                      child: TopicEssay('play/${widget.topic.name}'),
+                      child: _collapsedTopicEssay('play/${widget.topic.name}'),
                     ),
                   ),
                 SliverToBoxAdapter(
@@ -1439,9 +1452,16 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
-          if (widget.ru) TopicEssay('play/${widget.topic.name}'),
+          if (widget.ru) _collapsedTopicEssay('play/${widget.topic.name}'),
+          if (widget.ru && article != null) ...[
+            const SizedBox(height: 12),
+            ExpansionTile(
+              title: const Text("Дополнительное чтение"),
+              children: [introduction],
+            ),
+          ],
           if (widget.ru) const SizedBox(height: 12),
-          for (final (position, entry) in entries.indexed) ...[
+          for (final entry in entries) ...[
             Card(
               key: Key('picture-theory-${entry.questionKey}'),
               clipBehavior: Clip.antiAlias,
@@ -1661,7 +1681,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 ),
               ),
             ),
-            if (position == 0 && article != null) introduction,
           ],
         ],
       );

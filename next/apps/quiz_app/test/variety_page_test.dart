@@ -23,6 +23,35 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 void main() {
+  for (final kind in ['cocktails', 'pastadishes', 'soups']) {
+    testWidgets('Ingredient mode $kind has six choices and advances', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/$kind'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Угадать по составу').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(Chip), findsAtLeastNWidgets(2));
+      final choices = find.byType(OutlinedButton);
+      expect(choices, findsNWidgets(6));
+      await tester.ensureVisible(choices.first);
+      await tester.tap(choices.first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Дальше'));
+      await tester.tap(find.text('Дальше'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 / 20'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('Flags practice follows the continent filter', (tester) async {
     await tester.pumpWidget(
       DefaultAssetBundle(
@@ -66,8 +95,8 @@ void main() {
       expect(all['salads'], hasLength(60));
       expect(all['burgers'], hasLength(27));
       expect(all['cider'], hasLength(12));
-      expect(all.length, 55);
-      expect(all.values.expand((x) => x).length, 2294);
+      expect(all.length, 58);
+      expect(all.values.expand((x) => x).length, 2372);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
         final packed = packedCollectionCover(group.key);
@@ -234,23 +263,23 @@ void main() {
   for (final item in [
     ('insects', 72),
     ('beer', 29),
-    ('wine', 31),
+    ('wine', 24),
     ('whisky', 16),
     ('cider', 12),
-    ('cheese', 36),
+    ('cheese', 47),
     ('sausage', 24),
     ('ham', 22),
     ('cuts', 12),
     ('cured', 24),
     ('pizza', 23),
-    ('pastadishes', 15),
+    ('pastadishes', 27),
     ('peppers', 24),
     ('steaks', 24),
     ('beef', 12),
     ('pork', 12),
     ('sauces', 36),
     ('extra', 24),
-    ('shawarma', 9),
+    ('shawarma', 15),
     ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),

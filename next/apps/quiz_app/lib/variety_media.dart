@@ -1,7 +1,8 @@
 part of 'main.dart';
 
 @visibleForTesting
-String? packedCollectionCover(String id) => _packedCovers[id];
+String? packedCollectionCover(String id) =>
+    _packedCovers[id] ?? _expandedRows[id]?.firstOrNull?.$4;
 
 const _combinedCards = {..._moreCards, ..._newCards, ..._meatCards};
 const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};
@@ -10,6 +11,8 @@ const _waitingImage = Center(
 );
 final _rawSets = {
   ..._originalSets,
+  for (final kind in ['grapes', 'greens', 'delicacies'])
+    kind: <(String, String, String)>[],
   for (final k in _combinedCards.keys)
     k: [...?_originalSets[k], ..._combinedCards[k]!],
 };
@@ -25,7 +28,7 @@ final _rawImages = {
 };
 
 // Keep the answer, photograph and source together when a card is retired.
-List<(String, String, String, String)> _catalogRows(String kind) {
+List<(String, String, String, String)> _baseRows(String kind) {
   final result = <(String, String, String, String)>[];
   for (final (i, row) in _rawSets[kind]!.indexed) {
     final asset =
@@ -42,6 +45,40 @@ List<(String, String, String, String)> _catalogRows(String kind) {
   }
   result.addAll(_verifiedRows[kind] ?? const []);
   return result;
+}
+
+const _cultivars = <String>{
+  "Каберне-совиньон",
+  "Мерло",
+  "Пино-нуар",
+  "Сира",
+  "Шардоне",
+  "Рислинг",
+  "Совиньон-блан",
+  "Мальбек",
+  "Зинфандель",
+  "Санджовезе",
+  "Саперави",
+};
+List<(String, String, String, String)> _catalogRows(String kind) {
+  final rows = _baseRows(kind == 'grapes' ? 'wine' : kind);
+  return [
+    for (final r in rows)
+      if ((kind != 'wine' && kind != 'grapes') ||
+          _cultivars.contains(r.$1) == (kind == 'grapes'))
+        if (kind != 'rice' ||
+            !const {'Долма', 'Бибинка', 'Кхао ниао мамуанг'}.contains(r.$1))
+          if (r.$1 == 'Ледяное вино')
+            (
+              'Айсвайн (Eiswein)',
+              'Ice wine (Eiswein)',
+              'Сладкое вино из винограда, замёрзшего на лозе. При отжиме лёд остаётся в прессе, а сок получается концентрированным.',
+              r.$4,
+            )
+          else
+            (r.$1, r.$2, r.$3, _ricePhotos[r.$4] ?? r.$4),
+    ...?_expandedRows[kind],
+  ];
 }
 
 final _catalogRowsByKind = {for (final k in _rawSets.keys) k: _catalogRows(k)};

@@ -19,7 +19,14 @@ String _continentTitle(String key, bool ru) => key.isEmpty
           key;
 
 class _CollectionRound extends StatefulWidget {
-  const _CollectionRound(this.item, this.cards, this.ru, {super.key});
+  const _CollectionRound(
+    this.item,
+    this.cards,
+    this.ru, {
+    super.key,
+    this.ingredients = false,
+  });
+  final bool ingredients;
   final _VarietyItem item;
   final List<_Specimen> cards;
   final bool ru;
@@ -60,7 +67,9 @@ class _CollectionRoundState extends State<_CollectionRound> {
       appBar: AppBar(
         leading: BackButton(
           onPressed: () {
-            if (context.canPop()) {
+            if (widget.ingredients) {
+              Navigator.of(context).pop();
+            } else if (context.canPop()) {
               context.pop();
             } else {
               context.go('/varieties/${widget.item.slug}');
@@ -100,18 +109,40 @@ class _CollectionRoundState extends State<_CollectionRound> {
                   const SizedBox(height: 10),
                   Text('${step + 1} / $limit', textAlign: TextAlign.center),
                   const SizedBox(height: 10),
-                  SizedBox(
-                    height: min(MediaQuery.sizeOf(context).height * .25, 210.0),
-                    child: _SpecimenImage(
-                      current.entry,
-                      ru,
-                      widget.item.slug,
-                      small: true,
+                  if (widget.ingredients)
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final ingredient in _ingredientsFor(current, ru))
+                          Chip(label: Text(ingredient, softWrap: true)),
+                      ],
+                    )
+                  else
+                    SizedBox(
+                      height: min(
+                        MediaQuery.sizeOf(context).height * .25,
+                        210.0,
+                      ),
+                      child: _SpecimenImage(
+                        current.entry,
+                        ru,
+                        widget.item.slug,
+                        small: true,
+                      ),
                     ),
-                  ),
                   const SizedBox(height: 14),
                   Text(
-                    widget.item.slug == 'flags'
+                    widget.ingredients
+                        ? (widget.item.slug == 'cocktails'
+                              ? (ru
+                                    ? 'Какой это коктейль?'
+                                    : 'Which cocktail is this?')
+                              : (ru
+                                    ? 'Какое это блюдо?'
+                                    : 'Which dish is this?'))
+                        : widget.item.slug == 'flags'
                         ? (ru ? 'Чей это флаг?' : 'Whose flag is this?')
                         : widget.item.slug == 'cars'
                         ? (ru ? 'Какая это марка?' : 'Which make is this?')
@@ -119,15 +150,16 @@ class _CollectionRoundState extends State<_CollectionRound> {
                     style: Theme.of(context).textTheme.titleLarge,
                     textAlign: TextAlign.center,
                   ),
-                  if (_recognitionHint(current.entry, ru) case final hint?)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        hint,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge,
+                  if (!widget.ingredients)
+                    if (_recognitionHint(current.entry, ru) case final hint?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          hint,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
                       ),
-                    ),
                   const SizedBox(height: 14),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -189,6 +221,16 @@ class _CollectionRoundState extends State<_CollectionRound> {
                         ),
                       ),
                       if (chosen != null) ...[
+                        if (widget.ingredients)
+                          SizedBox(
+                            height: 150,
+                            child: _SpecimenImage(
+                              current.entry,
+                              ru,
+                              widget.item.slug,
+                              small: true,
+                            ),
+                          ),
                         const SizedBox(height: 16),
                         Text(
                           (chosen == current

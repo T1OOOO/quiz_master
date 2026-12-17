@@ -16,7 +16,10 @@ const _titlesEn = {
   'cured': 'Cured and smoked meats',
   'beer': 'Beer styles',
   'cider': 'Cider brands',
-  'wine': 'Wine and grape varieties',
+  'wine': 'Wine styles and regions',
+  'grapes': 'Wine grapes',
+  'delicacies': 'Delicacies',
+  'greens': 'Cabbages and salad greens',
   'whisky': 'Whisky styles',
   'cheese': 'Cheeses of the world',
   'soups': 'Soups of the world',
@@ -74,6 +77,7 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
         'assets/quizipedia/variety-$kind-${(i + 1).toString().padLeft(2, '0')}.webp';
     final credit = _natureCredits[asset];
     final more =
+        _expandedCredits[asset] ??
         _verifiedCredits[asset] ??
         _moreCredits[asset] ??
         _newCredits[asset] ??
@@ -83,13 +87,18 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
       entry: PictureEntry(
         name: ru ? row.$1 : row.$2,
         asset: asset,
-        fact: ru ? row.$3 : '',
+        fact: ru ? row.$3 : _expandedEnglish[asset] ?? '',
         credit: asset.startsWith('assets/quizipedia/var-pack-25.bin#')
             ? (ru ? 'Иллюстрация · ИИ' : 'AI illustration')
             : credit?.$2 ?? more?.$2 ?? '',
         source: credit?.$1 ?? more?.$1 ?? '',
         licenseUrl: more?.$4 ?? '',
-        factSource: _verifiedSource[asset] ?? credit?.$3 ?? more?.$3 ?? '',
+        factSource:
+            _moreCredits[_originalRice[asset]]?.$3 ??
+            _verifiedSource[asset] ??
+            credit?.$3 ??
+            more?.$3 ??
+            '',
       ),
       where: ru ? info?.$1 ?? '' : '',
       note: ru ? info?.$2 ?? '' : '',
@@ -126,7 +135,7 @@ Future<List<_Specimen>> _loadCards(
   final notes = _readingNotes[bundle] ?? await _readMore(bundle);
   return cards.map((card) {
     final key = card.entry.asset ?? 'flags/${card.entry.name}';
-    final row = notes[key] as List?;
+    final row = notes[_originalRice[key] ?? key] as List?;
     if (row == null) return card;
     final extra = row[ru ? 0 : 1] as String;
     if (extra.isEmpty) return card;
@@ -641,6 +650,23 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                   ],
                                 ),
                               ),
+                              if (item.slug == 'beef' || item.slug == 'steaks')
+                                FilledButton.tonalIcon(
+                                  icon: const Icon(Icons.touch_app_outlined),
+                                  label: Text(
+                                    ru
+                                        ? 'Карта отрубов и тренажёр'
+                                        : 'Cut map and trainer',
+                                  ),
+                                  onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          _CutTrainer(kind: item.slug, ru: ru),
+                                    ),
+                                  ),
+                                ),
+                              if (_recipeKinds.contains(item.slug))
+                                _RecipeButton(item, all, ru),
                               if (item.slug == 'flags')
                                 SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
@@ -730,56 +756,52 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                           small: true,
                                                         ),
                                                       ),
-                                                      if (item.slug !=
-                                                              'branding' &&
-                                                          item.slug != 'cars')
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(
-                                                                10,
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              10,
+                                                            ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .stretch,
+                                                          children: [
+                                                            Text(
+                                                              card.entry.name,
+                                                              maxLines: 2,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              style: t
+                                                                  .textTheme
+                                                                  .titleSmall,
+                                                            ),
+                                                            ...[
+                                                              const SizedBox(
+                                                                height: 4,
                                                               ),
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .stretch,
-                                                            children: [
                                                               Text(
-                                                                card.entry.name,
-                                                                maxLines: 2,
+                                                                _cardSummary(
+                                                                  card,
+                                                                  ru,
+                                                                ),
+                                                                maxLines: 3,
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
                                                                 style: t
                                                                     .textTheme
-                                                                    .titleSmall,
+                                                                    .bodySmall
+                                                                    ?.copyWith(
+                                                                      color: t
+                                                                          .colorScheme
+                                                                          .onSurfaceVariant,
+                                                                    ),
                                                               ),
-                                                              if (_recognitionHint(
-                                                                    card.entry,
-                                                                    ru,
-                                                                  )
-                                                                  case final hint?) ...[
-                                                                const SizedBox(
-                                                                  height: 4,
-                                                                ),
-                                                                Text(
-                                                                  hint,
-                                                                  maxLines: 3,
-                                                                  overflow:
-                                                                      TextOverflow
-                                                                          .ellipsis,
-                                                                  style: t
-                                                                      .textTheme
-                                                                      .bodySmall
-                                                                      ?.copyWith(
-                                                                        color: t
-                                                                            .colorScheme
-                                                                            .onSurfaceVariant,
-                                                                      ),
-                                                                ),
-                                                              ],
                                                             ],
-                                                          ),
+                                                          ],
                                                         ),
+                                                      ),
                                                     ],
                                                   )
                                                 : _SpecimenStory(
@@ -853,17 +875,9 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                           22 +
                                           MediaQuery.textScalerOf(context)
                                               .scale(40) +
-                                          (const {
-                                                'beverages',
-                                                'drinks',
-                                                'cheese',
-                                                'dumplings',
-                                                'burgers',
-                                              }.contains(item.slug)
-                                              ? MediaQuery.textScalerOf(context)
-                                                        .scale(54) +
-                                                    4
-                                              : 0);
+                                          MediaQuery.textScalerOf(context)
+                                              .scale(56) +
+                                          4;
                                       rowStride = extent + 12;
                                       return GridView.builder(
                                         controller: scroll,

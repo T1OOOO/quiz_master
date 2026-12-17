@@ -242,7 +242,33 @@ class PublicQuestion {
       id: json['question_id'] as String,
       revision: Revision.fromJson(_map(json['revision'])),
       stem: json['stem'] as String,
-      options: parsedOptions,
+      // Older imports interpreted the mirepoix ratios as durations. Keep option IDs intact.
+      options:
+          json['quiz_id'] == 'gastronomy-cooking-techniques' &&
+              (json['stem'] as String).startsWith(
+                'Какая пропорция лука, моркови и сельдерея',
+              )
+          ? parsedOptions
+                .map((o) {
+                  final seconds = int.tryParse(o.text);
+                  if (seconds == null ||
+                      !const {
+                        3661,
+                        10861,
+                        7261,
+                        7321,
+                        3721,
+                        10921,
+                      }.contains(seconds))
+                    return o;
+                  return PublicOption(
+                    id: o.id,
+                    text:
+                        '${seconds ~/ 3600} : ${seconds % 3600 ~/ 60} : ${seconds % 60}',
+                  );
+                })
+                .toList(growable: false)
+          : parsedOptions,
       kind: kind,
       difficulty: difficulty,
       difficultyLevel: difficultyLevel as int?,
