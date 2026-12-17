@@ -1,5 +1,8 @@
 part of 'main.dart';
 
+@visibleForTesting
+String? packedCollectionCover(String id) => _packedCovers[id];
+
 const _combinedCards = {..._moreCards, ..._newCards, ..._meatCards};
 const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};
 const _waitingImage = Center(

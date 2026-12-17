@@ -117,12 +117,17 @@ class _VarietyPageState extends State<VarietyPage> {
                 visualDensity: VisualDensity.compact,
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: Image.asset(
-                    item.cover,
-                    width: 32,
-                    height: 32,
-                    cacheWidth: 72,
-                  ),
+                  child: _packedCovers.containsKey(item.id)
+                      ? SizedBox.square(
+                          dimension: 32,
+                          child: _PackedPhoto(_packedCovers[item.id]!),
+                        )
+                      : Image.asset(
+                          item.cover,
+                          width: 32,
+                          height: 32,
+                          cacheWidth: 72,
+                        ),
                 ),
                 title: Text(item.label(ru)),
                 onTap: () {
@@ -312,16 +317,20 @@ class _VarietyCard extends StatelessWidget {
             Expanded(
               child: ColoredBox(
                 color: const Color(0xff12243b),
-                child: Image.asset(
-                  item.cover,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => Icon(
-                    item.icon,
-                    size: 48,
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
+                child: _packedCovers.containsKey(item.id)
+                    ? SizedBox.expand(
+                        child: _PackedPhoto(_packedCovers[item.id]!),
+                      )
+                    : Image.asset(
+                        item.cover,
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, _, _) => Icon(
+                          item.icon,
+                          size: 48,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
               ),
             ),
             Padding(
@@ -504,6 +513,78 @@ const _varietyItems = <_VarietyItem>[
     kind: 'rice',
     title: 'Блюда из риса',
     description: 'Паэлья, онигири и рис с манго',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'pizza',
+    kind: 'pizza',
+    title: 'Пицца мира',
+    description: 'Начинки, региональные стили и родственные лепёшки',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'pastadishes',
+    kind: 'pastadishes',
+    title: 'Блюда из пасты',
+    description: 'Карбонара, аматричана, лазанья и паста с морепродуктами',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'peppers',
+    kind: 'peppers',
+    title: 'Сладкие и острые перцы',
+    description: 'От болгарского перца до хабанеро и каролинского жнеца',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'steaks',
+    kind: 'steaks',
+    title: 'Виды стейков',
+    description: 'Где проходит кость и как устроены волокна у разных стейков',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'beef',
+    kind: 'beef',
+    title: 'Части говядины',
+    description: 'Где расположен каждый отруб и какие блюда из него готовят',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'pork',
+    kind: 'pork',
+    title: 'Части свинины',
+    description: 'Как отличить корейку от вырезки и что идёт на запекание',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'sauces',
+    kind: 'sauces',
+    title: 'Французские соусы',
+    description: 'Пять основных соусов, их производные и холодные заправки. Состав и подача',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'extra',
+    kind: 'extra',
+    title: 'Ещё французские соусы',
+    description: 'От соуса шорон до карамели. Состав, подача и десертные соусы',
+    section: 'Еда и напитки',
+    icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.practice(
+    id: 'shawarma',
+    kind: 'shawarma',
+    title: 'Шаурма и шаверма',
+    description: '12 региональных вариантов и 12 родственных блюд. Мясо, хлеб, начинка и соусы',
     section: 'Еда и напитки',
     icon: Icons.restaurant_outlined,
   ),

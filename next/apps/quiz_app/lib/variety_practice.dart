@@ -1442,6 +1442,15 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
           'ham',
           'sausage',
           'cured',
+          'sauces',
+          'extra',
+          'steaks',
+          'shawarma',
+          'pizza',
+          'pastadishes',
+          'beef',
+          'pork',
+          'peppers',
           'branding',
         }.contains(widget.kind);
     final images =

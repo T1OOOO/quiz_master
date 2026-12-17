@@ -1,6 +1,15 @@
 part of 'main.dart';
 
 const _titlesEn = {
+  'pizza': 'Pizza around the world',
+  'pastadishes': 'Pasta dishes',
+  'peppers': 'Sweet and hot peppers',
+  'steaks': 'Beef steaks',
+  'beef': 'Cuts of beef',
+  'pork': 'Cuts of pork',
+  'sauces': 'French sauces',
+  'extra': 'More French sauces',
+  'shawarma': 'Shawarma and related dishes',
   'sausage': 'Sausage varieties',
   'ham': 'Hams of the world',
   'cuts': 'Meat cuts',
@@ -829,6 +838,14 @@ class _SpecimenStory extends StatelessWidget {
                           'cocktails',
                         }.contains(item.slug)
                         ? 'О напитке и приготовлении'
+                        : const {
+                            'sauces',
+                            'extra',
+                            'pastadishes',
+                            'pizza',
+                            'shawarma',
+                          }.contains(item.slug)
+                        ? 'Состав и подача'
                         : 'Подробнее')
                   : 'Details',
               style: t.textTheme.titleMedium?.copyWith(

@@ -63,11 +63,25 @@ void main() {
     final assets = _DirectoryAssets();
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
-      expect(all.length, 46);
-      expect(all.values.expand((x) => x).length, 2173);
+      expect(all.length, 55);
+      expect(all.values.expand((x) => x).length, 2377);
       for (final group in all.entries) {
         final cover = File('assets/quizipedia/collection-${group.key}.webp');
-        expect(cover.existsSync(), isTrue, reason: group.key);
+        final packed = packedCollectionCover(group.key);
+        if (packed == null) {
+          expect(cover.existsSync(), isTrue, reason: group.key);
+        } else {
+          final parts = packed.split('#');
+          final bytes = File(parts.first).readAsBytesSync();
+          final range = parts.last.split(',').map(int.parse);
+          expect(range.first + range.last, lessThanOrEqualTo(bytes.length));
+          expect(
+            String.fromCharCodes(
+              bytes.sublist(range.first + 8, range.first + 12),
+            ),
+            'WEBP',
+          );
+        }
         for (final (i, description) in group.value.indexed) {
           expect(
             description.length,
@@ -201,6 +215,15 @@ void main() {
     ('ham', 22),
     ('cuts', 24),
     ('cured', 24),
+    ('pizza', 24),
+    ('pastadishes', 24),
+    ('peppers', 24),
+    ('steaks', 24),
+    ('beef', 12),
+    ('pork', 12),
+    ('sauces', 36),
+    ('extra', 24),
+    ('shawarma', 24),
     ('marine', 57),
     ('freshwater', 25),
     ('flowers', 26),
@@ -214,17 +237,18 @@ void main() {
       expect(find.text(item.$2.toString()), findsOneWidget);
       await tester.tap(find.byKey(const Key('specimen-0')));
       await tester.pumpAndSettle();
-      if (const {
-        'beer',
-        'cider',
-        'whisky',
-        'wine',
-        'cheese',
-        'ham',
-        'cuts',
-        'sausage',
-        'cured',
-      }.contains(item.$1)) {
+      if (packedCollectionCover(item.$1) != null ||
+          const {
+            'beer',
+            'cider',
+            'whisky',
+            'wine',
+            'cheese',
+            'ham',
+            'cuts',
+            'sausage',
+            'cured',
+          }.contains(item.$1)) {
         // The identifying clue and the full article are separate paragraphs.
         expect(
           find.byWidgetPredicate(
@@ -235,7 +259,20 @@ void main() {
       } else {
         expect(find.text('Где встречается'), findsOneWidget);
       }
-      expect(find.text('Подробнее'), findsOneWidget);
+      expect(
+        find.text(
+          const {
+                'sauces',
+                'extra',
+                'pastadishes',
+                'pizza',
+                'shawarma',
+              }.contains(item.$1)
+              ? 'Состав и подача'
+              : 'Подробнее',
+        ),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   }
