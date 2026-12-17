@@ -932,62 +932,82 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                         ),
                                       ),
                                     ),
-                                    SliverPadding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                        16,
-                                        0,
-                                        16,
-                                        10,
-                                      ),
-                                      sliver: SliverGrid.builder(
-                                        gridDelegate:
-                                            SliverGridDelegateWithFixedCrossAxisCount(
-                                              crossAxisCount: cols,
-                                              mainAxisExtent: height,
-                                              crossAxisSpacing: 10,
-                                              mainAxisSpacing: 10,
-                                            ),
-                                        itemCount: groups[name]!.length,
-                                        itemBuilder: (context, index) {
-                                          final m = groups[name]![index];
-                                          final route =
-                                              '/study/${Uri.encodeComponent(m.id)}';
-                                          return _TopicTile(
-                                            key: ValueKey(route),
-                                            title: m.title,
-                                            visitKey: route,
-                                            art: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(14),
-                                              child: Image.asset(
-                                                _libraryArt(m),
-                                                cacheWidth: 248,
-                                                fit: BoxFit.contain,
-                                              ),
-                                            ),
-                                            details: Text(
-                                              l10n.studyReadingMinutes(
-                                                m.readingMinutesEstimate,
-                                              ),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                            onTap: () {
-                                              if (showSideArticle) {
-                                                setState(() {
-                                                  _selectedModuleId = m.id;
-                                                  _selection++;
-                                                });
-                                              } else {
-                                                context.push(route);
-                                              }
-                                            },
+                                    SliverLayoutBuilder(
+                                      builder: (context, constraints) {
+                                        // Each grid otherwise creates its first child to estimate its extent,
+                                        // fetching a photo from every sport when the library first opens.
+                                        final extent =
+                                            (groups[name]!.length / cols)
+                                                .ceil() *
+                                            (height + 10);
+                                        if (constraints.remainingCacheExtent <=
+                                                0 ||
+                                            constraints.scrollOffset +
+                                                    constraints.cacheOrigin >=
+                                                extent) {
+                                          return SliverToBoxAdapter(
+                                            child: SizedBox(height: extent),
                                           );
-                                        },
-                                      ),
+                                        }
+                                        return SliverPadding(
+                                          padding: const EdgeInsets.fromLTRB(
+                                            16,
+                                            0,
+                                            16,
+                                            10,
+                                          ),
+                                          sliver: SliverGrid.builder(
+                                            gridDelegate:
+                                                SliverGridDelegateWithFixedCrossAxisCount(
+                                                  crossAxisCount: cols,
+                                                  mainAxisExtent: height,
+                                                  crossAxisSpacing: 10,
+                                                  mainAxisSpacing: 10,
+                                                ),
+                                            itemCount: groups[name]!.length,
+                                            itemBuilder: (context, index) {
+                                              final m = groups[name]![index];
+                                              final route =
+                                                  '/study/${Uri.encodeComponent(m.id)}';
+                                              return _TopicTile(
+                                                key: ValueKey(route),
+                                                title: m.title,
+                                                visitKey: route,
+                                                art: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  child: Image.asset(
+                                                    _libraryArt(m),
+                                                    cacheWidth: 248,
+                                                    fit: BoxFit.contain,
+                                                  ),
+                                                ),
+                                                details: Text(
+                                                  l10n.studyReadingMinutes(
+                                                    m.readingMinutesEstimate,
+                                                  ),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                                onTap: () {
+                                                  if (showSideArticle) {
+                                                    setState(() {
+                                                      _selectedModuleId = m.id;
+                                                      _selection++;
+                                                    });
+                                                  } else {
+                                                    context.push(route);
+                                                  }
+                                                },
+                                              );
+                                            },
+                                          ),
+                                        );
+                                      },
                                     ),
                                   ],
                                   const SliverToBoxAdapter(
