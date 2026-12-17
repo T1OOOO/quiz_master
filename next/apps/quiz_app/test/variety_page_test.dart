@@ -408,6 +408,11 @@ void main() {
       expect(find.byType(OutlinedButton), findsNWidgets(6));
       await tester.tap(find.byType(OutlinedButton).first);
       await tester.pumpAndSettle();
+      // Tall answers can leave the next action outside ListView's build cache.
+      if (find.text('Дальше').evaluate().isEmpty) {
+        await tester.drag(find.byType(ListView).last, const Offset(0, -350));
+        await tester.pumpAndSettle();
+      }
       expect(find.text('Дальше'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
