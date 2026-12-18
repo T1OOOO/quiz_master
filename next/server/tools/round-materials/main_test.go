@@ -46,3 +46,18 @@ func TestPublishedStudyCoverage(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckAnswersPreservesEditorialProseButRejectsDrift(t *testing.T) {
+	reader := func(s string) output {
+		return output{SchemaVersion: schema, Rounds: []roundMaterial{{QuizID: "test", Materials: []material{{Explanation: s}}}}}
+	}
+	source := reader("Автор?\nОтвет: Ван Гог\nКороткая заметка.")
+	if err := checkAnswers(source, reader("Автор?\nОтвет: Ван Гог\nПодробный разбор.")); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{"Автор?\nОтвет: Дали", "Автор?\nОтвет: Ван Гог или Дали", "Год?\nОтвет: Ван Гог"} {
+		if checkAnswers(source, reader(bad)) == nil {
+			t.Errorf("accepted mismatch %q", bad)
+		}
+	}
+}

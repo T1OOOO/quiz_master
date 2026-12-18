@@ -53,6 +53,10 @@ class _CutTrainerState extends State<_CutTrainer> {
 
   List<_CowRegion> get _regions =>
       _animal == CutTrainerAnimal.pork ? _porkRegions : _cowRegions;
+  String _marker(_CowRegion r) => '${_regions.indexOf(r) + 1}';
+  String _areaLabel(_CowRegion r) =>
+      _t('Участок ${_marker(r)}', 'Region ${_marker(r)}');
+  bool get _conceal => _training && _step.isEven && _answer == null;
   bool get _isPork => _animal == CutTrainerAnimal.pork;
   _CowRegion get _question => _regions[(_step ~/ 2) % _regions.length];
 
@@ -77,12 +81,8 @@ class _CutTrainerState extends State<_CutTrainer> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          _t(
-            _isPork ? 'Атлас отрубов: свинина' : 'Атлас отрубов: говядина',
-            _isPork ? 'Cut atlas: pork' : 'Cut atlas: beef',
-          ),
-        ),
+        titleSpacing: 8,
+        title: Text(_t('Отрубы', 'Meat cuts')),
         actions: [
           const _VarietyFeedback(),
           TextButton.icon(
@@ -264,7 +264,9 @@ class _CutTrainerState extends State<_CutTrainer> {
                       CustomPaint(
                         size: Size(width, height),
                         painter: _CutModelPainter(
-                          selectedId: _training ? _answer : _selected,
+                          selectedId: _training
+                              ? (_answer == null ? null : _question.id)
+                              : _selected,
                           scheme: scheme,
                           pork: _isPork,
                           yaw: _yaw,
@@ -283,7 +285,9 @@ class _CutTrainerState extends State<_CutTrainer> {
                             child: Semantics(
                               key: Key('cut-region-${region.id}'),
                               button: true,
-                              label: region.title(widget.ru),
+                              label: _conceal
+                                  ? _areaLabel(region)
+                                  : region.title(widget.ru),
                               child: InkResponse(
                                 onTap: _training && _answer != null
                                     ? null
@@ -316,7 +320,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                                     ),
                                   ),
                                   child: Text(
-                                    region.short,
+                                    _conceal ? _marker(region) : region.short,
                                     style: TextStyle(
                                       color:
                                           (_training ? _answer : _selected) ==
@@ -418,10 +422,10 @@ class _CutTrainerState extends State<_CutTrainer> {
     final q = _question;
     final locate = _step.isEven;
     final options = locate
-        ? (_regions.where((r) => r.id != q.id).take(3).toList()..insert(1, q))
-        : q.cuts.take(1).followedBy(_wrongCuts(q)).take(4).toList();
+        ? [..._regions]
+        : q.cuts.take(1).followedBy(_wrongCuts(q)).take(6).toList();
     final correct = locate ? q.id : q.cuts.first.$1;
-    options.shuffle(Random(_step + 17));
+    if (!locate) options.shuffle(Random(_step + 17));
     final answerCorrect = _answer == correct;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -436,7 +440,7 @@ class _CutTrainerState extends State<_CutTrainer> {
         Text(
           locate
               ? _t(
-                  'Где находится ${q.title(true)}?',
+                  'Где находится отруб «${q.title(true)}»?',
                   'Where is ${q.title(false)}?',
                 )
               : _t(
@@ -467,7 +471,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                 ? (option as _CowRegion).id
                 : (option as (String, String)).$1;
             final label = locate
-                ? (option as _CowRegion).title(widget.ru)
+                ? _areaLabel(option as _CowRegion)
                 : (widget.ru
                       ? (option as (String, String)).$1
                       : (option as (String, String)).$2);
@@ -504,12 +508,12 @@ class _CutTrainerState extends State<_CutTrainer> {
               child: Text(
                 answerCorrect
                     ? _t(
-                        'Верно! ${q.description(true)}',
+                        'Верно! ${locate ? _areaLabel(q) : q.cuts.first.$1}. ${q.description(true)}',
                         'Correct! ${q.description(false)}',
                       )
                     : _t(
-                        'Пока нет. Правильный ответ: ${locate ? q.title(true) : q.cuts.first.$1}. ${q.description(true)}',
-                        'Not yet. Correct answer: ${locate ? q.title(false) : q.cuts.first.$2}. ${q.description(false)}',
+                        'Пока нет. Правильный ответ: ${locate ? _areaLabel(q) : q.cuts.first.$1}. ${q.description(true)}',
+                        'Not yet. Correct answer: ${locate ? _areaLabel(q) : q.cuts.first.$2}. ${q.description(false)}',
                       ),
               ),
             ),

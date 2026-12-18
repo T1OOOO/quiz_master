@@ -59,7 +59,11 @@ func main() {
 	outputPath := flag.String("output", "next/apps/quiz_app/assets/study/round-materials.json", "public reader asset")
 	quiz := flag.String("quiz", "", "optional canonical quiz id")
 	apply := flag.Bool("apply", false, "write the generated asset")
+	check := flag.Bool("check-answers", false, "compare published question/answer pairs without overwriting editorial articles")
 	flag.Parse()
+	if *check && (*apply || *quiz != "") {
+		fail(fmt.Errorf("--check-answers requires the full catalog and cannot be combined with --apply"))
+	}
 
 	repoRoot, err := filepath.Abs(*repo)
 	fail(err)
@@ -127,6 +131,19 @@ func main() {
 		}
 		return generated.Rounds[i].QuizID < generated.Rounds[j].QuizID
 	})
+	if *check {
+		path := *outputPath
+		if !filepath.IsAbs(path) {
+			path = filepath.Join(repoRoot, path)
+		}
+		raw, err := os.ReadFile(path)
+		fail(err)
+		var published output
+		fail(json.Unmarshal(raw, &published))
+		fail(checkAnswers(generated, published))
+		fmt.Printf("Checked question and answer order in %d rounds\n", len(generated.Rounds))
+		return
+	}
 	if !*apply {
 		fmt.Printf("ready: %d exact public round materials\n", len(generated.Rounds))
 		return
@@ -222,4 +239,28 @@ func canonicalAnswer(bundle content.Bundle, question content.PublicQuestion) str
 		}
 	}
 	return strings.Join(labels, ", ")
+}
+
+// The prose after the answer may have been expanded independently. Compare
+// the exact prompt and answer at each coordinate used by the practice UI.
+func checkAnswers(expected, published output) error {
+	if published.SchemaVersion != schema || len(expected.Rounds) == 0 || len(published.Rounds) != len(expected.Rounds) {
+		return fmt.Errorf("unexpected reader schema or round count")
+	}
+	for i, want := range expected.Rounds {
+		got := published.Rounds[i]
+		if want.QuizID != got.QuizID || want.Round != got.Round || len(want.Materials) != len(got.Materials) {
+			return fmt.Errorf("quiz %s round %d: unexpected coordinate or question count", want.QuizID, want.Round)
+		}
+		for j, question := range want.Materials {
+			prefix, rest, ok := strings.Cut(question.Explanation, "\nОтвет: ")
+			answer, _, _ := strings.Cut(rest, "\n")
+			key := prefix + "\nОтвет: " + answer
+			actual := got.Materials[j].Explanation
+			if !ok || answer == "" || (actual != key && !strings.HasPrefix(actual, key+"\n")) {
+				return fmt.Errorf("quiz %s round %d question %d: prompt or answer differs from practice", want.QuizID, want.Round, j+1)
+			}
+		}
+	}
+	return nil
 }

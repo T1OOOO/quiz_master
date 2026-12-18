@@ -164,9 +164,15 @@ Widget? _directGame(
       appBar: AppBar(
         actions: const [_VarietyFeedback()],
         title: Text(
-          Localizations.localeOf(context).languageCode == 'ru'
-              ? item.$3
-              : item.$4,
+          id == 'greek-family'
+              ? (Localizations.localeOf(context).languageCode == 'ru'
+                    ? 'Боги Древней Греции'
+                    : 'Ancient Greek gods')
+              : (Localizations.localeOf(context).languageCode == 'ru'
+                    ? item.$3
+                    : item.$4),
+          maxLines: 2,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
       body: SafeArea(

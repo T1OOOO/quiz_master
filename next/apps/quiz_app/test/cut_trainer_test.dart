@@ -17,7 +17,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Атлас отрубов: говядина'), findsOneWidget);
+      expect(find.text('Говядина'), findsOneWidget);
       expect(find.byKey(const Key('cut-3d-model')), findsOneWidget);
       await tester.drag(
         find.byKey(const Key('cut-3d-model')),
@@ -26,7 +26,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Свинина'));
       await tester.pump();
-      expect(find.text('Атлас отрубов: свинина'), findsOneWidget);
+      expect(find.text('Свинина'), findsOneWidget);
       await tester.tap(find.text('Говядина'));
       await tester.pump();
 
@@ -39,6 +39,8 @@ void main() {
       await tester.tap(start);
       await tester.pump();
       expect(find.textContaining('Где находится'), findsOneWidget);
+      expect(find.text('Голова и щёки'), findsNothing);
+      expect(find.text('Участок 1'), findsOneWidget);
       final wrongOption = find.byKey(const Key('cut-option-chuck'));
       await tester.ensureVisible(wrongOption);
       await tester.tap(wrongOption);

@@ -24,6 +24,12 @@ class FamilyExplorer extends StatefulWidget {
 class _FamilyExplorerState extends State<FamilyExplorer> {
   final _search = TextEditingController();
   String? _selected;
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.royal) _selected = 'zeus';
+  }
+
   bool _training = false;
 
   @override
@@ -46,7 +52,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
               .toList();
     FamilyMember? current;
     for (final member in all) {
-      if (member.id == _selected) {
+      if (member.id == _selected && shown.contains(member)) {
         current = member;
         break;
       }
