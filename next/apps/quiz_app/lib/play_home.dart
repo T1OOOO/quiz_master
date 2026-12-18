@@ -2046,14 +2046,46 @@ Widget _chapterCover(_Leaf card) {
   final field = uri.queryParameters['fields'] ?? uri.queryParameters['part'];
   final custom = _geographyCovers['$id/$field'];
   if (custom != null) return _PackedPhoto(custom);
+  final asset = _chapterCoverAsset(card);
+  // The travel shelf uses a few older square illustrations.  Giving them a
+  // small, solid frame prevents the subject at the edge of the illustration
+  // from looking like it was cut off by the card, while retaining a consistent
+  // blue surface behind every cover.
+  if (card.shelf == 'Вокруг света') {
+    return ColoredBox(
+      color: const Color(0xff102c45),
+      child: Padding(
+        padding: const EdgeInsets.all(5),
+        child: Image.asset(
+          asset,
+          cacheWidth: 288,
+          fit: BoxFit.contain,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) =>
+              _categoryCat(card.topic, card.path, card.title),
+        ),
+      ),
+    );
+  }
   return Image.asset(
-    card.art,
+    asset,
     cacheWidth: 288,
     fit: BoxFit.cover,
     excludeFromSemantics: true,
     errorBuilder: (_, _, _) => _categoryCat(card.topic, card.path, card.title),
   );
 }
+
+// The generated home catalogue used decorative images for two travel lessons
+// that described something else (a trumpeter and a theatre scene).  Keep the
+// catalogue data immutable here and correct the presentation at the shared
+// cover boundary instead.
+String _chapterCoverAsset(_Leaf card) => switch (card.title) {
+  'Что у нас в чашке?' => 'assets/quizipedia/art-drink-masala-chai-thumb.webp',
+  'Как решения меняли историю' =>
+    'assets/quizipedia/media-thumb-countries-acropolis-of-athens.jpg',
+  _ => card.art,
+};
 
 Widget _categoryCat(String topic, String path, String title) {
   final subject = '$path $title'.toLowerCase();

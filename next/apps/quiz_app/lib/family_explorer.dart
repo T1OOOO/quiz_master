@@ -3,6 +3,15 @@ import 'family_data.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+const _greekPortraits = <String, String>{
+  'zeus': 'assets/quizipedia/media-greek-zeus.jpg',
+  'hera': 'assets/quizipedia/media-greek-hera.jpg',
+  'poseidon': 'assets/quizipedia/media-greek-poseidon.jpg',
+  'athena': 'assets/quizipedia/media-greek-athena.jpg',
+  'apollo': 'assets/quizipedia/media-greek-apollo.jpg',
+  'artemis': 'assets/quizipedia/media-greek-artemis.jpg',
+};
+
 /// A bounded, embeddable relationship explorer. It has no route assumptions:
 /// callers may put it in a 540px panel or directly in a full-screen route.
 class FamilyExplorer extends StatefulWidget {
@@ -43,7 +52,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
       }
     }
     return SizedBox(
-      height: 540,
+      height: 580,
       child: Column(
         children: [
           if (widget.showTitle)
@@ -60,10 +69,10 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                     ru
                         ? (widget.royal
                               ? 'Династии английских монархов'
-                              : 'Родословная греческих богов')
+                              : 'Родословная древнегреческих богов')
                         : (widget.royal
                               ? 'English royal dynasties'
-                              : 'Greek gods genealogy'),
+                              : 'Ancient Greek gods genealogy'),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -221,12 +230,25 @@ class _PersonNode extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              member.parents.isEmpty
-                  ? Icons.auto_awesome
-                  : Icons.person_outline,
-              size: 17,
-            ),
+            if (_greekPortraits[member.id] case final portrait?)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  portrait,
+                  width: 42,
+                  height: 42,
+                  fit: BoxFit.cover,
+                  semanticLabel: ru ? member.ru : member.en,
+                ),
+              )
+            else
+              Icon(
+                member.parents.isEmpty
+                    ? Icons.auto_awesome
+                    : Icons.person_outline,
+                size: 17,
+              ),
+            const SizedBox(height: 4),
             Text(
               ru ? member.ru : member.en,
               maxLines: 2,
@@ -271,8 +293,21 @@ class _Details extends StatelessWidget {
       );
     final children = all.where((m) => m.parents.contains(member!.id)).toList();
     final parents = all.where((m) => member!.parents.contains(m.id)).toList();
+    final portrait = royal ? null : _greekPortraits[member!.id];
     return ListView(
       children: [
+        if (portrait != null)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.asset(
+              portrait,
+              height: 156,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              semanticLabel: ru ? member!.ru : member!.en,
+            ),
+          ),
+        if (portrait != null) const SizedBox(height: 10),
         Text(
           ru ? member!.ru : member!.en,
           style: Theme.of(context).textTheme.titleLarge,
@@ -281,13 +316,13 @@ class _Details extends StatelessWidget {
         Text(ru ? member!.detailRu : member!.detailEn),
         const SizedBox(height: 12),
         _Links(
-          title: ru ? 'Родители' : 'Parents',
+          title: ru ? 'Родители в этой версии мифа' : 'Parents in this version',
           items: parents,
           ru: ru,
           onPick: onPick,
         ),
         _Links(
-          title: ru ? 'Дети' : 'Children',
+          title: ru ? 'Дети в этой версии мифа' : 'Children in this version',
           items: children,
           ru: ru,
           onPick: onPick,
@@ -427,7 +462,7 @@ class _DivinePracticeState extends State<_DivinePractice> {
         ),
         Text(
           ru
-              ? 'Кто из этих персонажей — один из родителей по этой родословной?'
+              ? 'Кто из этих древнегреческих персонажей — один из родителей по этой родословной?'
               : 'Which of these figures is a parent in this family tree?',
           textAlign: TextAlign.center,
         ),

@@ -144,8 +144,7 @@ List<(String, String, String, String)> _catalogRows(String kind) {
   if (kind == 'mixes') {
     final names = rows.map((row) => row.$1).toSet();
     for (final row in _baseRows('beverages')) {
-      if (_alcoholMixNames.contains(row.$1) && names.add(row.$1))
-        rows.add(row);
+      if (_alcoholMixNames.contains(row.$1) && names.add(row.$1)) rows.add(row);
     }
   }
   final eligible = rows.where(
@@ -252,6 +251,19 @@ bool _hasMark(String? asset) =>
     (asset.startsWith(QuizEmblem.prefix) || _carMarks.containsKey(asset));
 
 Widget _mark(String asset) {
+  // Nissan Motor Corporation, https://commons.wikimedia.org/wiki/File:Nissan_2020_logo.svg
+  if (asset == _nissanVehicleAsset) {
+    return ColoredBox(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Image.asset(
+          'assets/quizipedia/nissan-badge.png',
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
+  }
   final rect = _carMarks[asset];
   if (rect == null) return QuizEmblem(asset);
   final (image, width, height, crop) = rect;
@@ -280,13 +292,13 @@ Widget _mark(String asset) {
   );
 }
 
-/// These original marks contain the manufacturer's name as an inseparable part
-/// of the badge. Show the badge in the reader and exclude it from practice.
+const _nissanVehicleAsset = 'assets/quizipedia/quiz-cars-9590148.webp';
+
 bool _carMarkNeedsVehiclePhoto(String? asset) =>
     asset != null &&
     const {
       'assets/quizipedia/quiz-cars-344083.webp', // Lamborghini
-      'assets/quizipedia/quiz-cars-9590148.webp', // Nissan
+      _nissanVehicleAsset, // Nissan: wordmark-bearing badge, reader only
       'assets/quizipedia/quiz-cars-548599.webp', // Lotus
       'assets/quizipedia/quiz-cars-393076.webp', // Volvo
       'assets/quizipedia/quiz-cars-1273305.webp', // Morgan

@@ -1,3 +1,4 @@
+import 'country_reading_index.dart';
 import 'learning_topic.dart';
 
 import 'package:quiz_app/quiz_outcome.dart';
@@ -133,14 +134,26 @@ class _FactPracticePageState extends State<FactPracticePage> {
   final _photos = <String, Map>{};
   final _credits = <String, Map>{};
 
+  CountryReadingIndex? _countries;
+  String? _focusId;
+
   Future<List<FactQuestion>> _load() async {
+    final facts =
+        widget.facts ??
+        (widget.chapter == null
+            ? await loadStudyFacts(widget.scope, bundle: widget.bundle)
+            : widget.chapter!.map((q) => q.fact).toList());
+    if (facts.any((f) => f.scope == 'countries')) {
+      final notes = widget.facts != null
+          ? const <String, dynamic>{}
+          : jsonDecode(
+              await rootBundle.loadString('assets/study/capital-notes.json'),
+            ) as Map<String, dynamic>;
+      _countries = CountryReadingIndex(facts, capitalNotes: notes);
+    }
     final questions =
         widget.chapter ??
-        buildFactQuestions(
-          widget.facts ??
-              await loadStudyFacts(widget.scope, bundle: widget.bundle),
-          seed: _random.nextInt(0x7fffffff),
-        );
+        buildFactQuestions(facts, seed: _random.nextInt(0x7fffffff));
     final entityIds = widget.entityIds;
     final filtered = widget.fields == null
         ? questions
@@ -341,14 +354,17 @@ class _FactPracticePageState extends State<FactPracticePage> {
         .where(
           (q) =>
               (_field == null || q.fact.fieldRu == _field) &&
-              '${q.fact.nameRu} ${q.fact.nameEn} ${q.fact.fieldRu} ${q.fact.fieldEn}'
+              '${q.fact.nameRu} ${q.fact.nameEn} ${q.fact.fieldRu} ${q.fact.fieldEn} ${q.fact.valueRu} ${q.fact.valueEn}'
                   .toLowerCase()
                   .contains(query),
         )
         .toList();
     final groups = <String, List<FactQuestion>>{};
     for (final q in visible) {
-      groups.putIfAbsent('${q.fact.scope}/${q.fact.entityId}', () => []).add(q);
+      final groupId = q.fact.scope == 'countries'
+          ? q.fact.entityId.split(':').first
+          : q.fact.entityId;
+      groups.putIfAbsent('${q.fact.scope}/$groupId', () => []).add(q);
     }
     final cards = groups.values.toList();
     final theme = Theme.of(context);
@@ -356,7 +372,11 @@ class _FactPracticePageState extends State<FactPracticePage> {
         factTheoryLessons[_scope] ??
         factTheoryLessons[visible.firstOrNull?.fact.scope] ??
         factTheoryLessons.values.first;
+    if (_page >= cards.length) _page = 0;
     final active = cards.isEmpty ? <FactQuestion>[] : cards[_page];
+    final ordered = [...active];
+    final focus = ordered.indexWhere((q) => q.fact.id == _focusId);
+    if (focus > 0) ordered.insert(0, ordered.removeAt(focus));
     final f = active.firstOrNull?.fact;
     void move(int delta) {
       setState(() => _page = (_page + delta) % cards.length);
@@ -383,46 +403,49 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
                 children: [
                   ...[
-                    if (_ru && factTheoryLessons.containsKey(_scope))
+                    if (_scope != 'countries' &&
+                        _ru &&
+                        factTheoryLessons.containsKey(_scope))
                       TopicEssay('play/fact-$_scope'),
                     if (_scope == 'greek') ...[
                       const SizedBox(height: 12),
                       const FamilyExplorer(royal: false),
                     ],
                     const SizedBox(height: 12),
-                    Card(
-                      color: theme.colorScheme.secondaryContainer,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _ru ? lesson.titleRu : lesson.titleEn,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
+                    if (_scope != 'countries')
+                      Card(
+                        color: theme.colorScheme.secondaryContainer,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                _ru ? lesson.titleRu : lesson.titleEn,
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(_ru ? lesson.ideaRu : lesson.ideaEn),
-                            const SizedBox(height: 12),
-                            Text(_ru ? lesson.exampleRu : lesson.exampleEn),
-                            const SizedBox(height: 12),
-                            Text(_ru ? lesson.promptRu : lesson.promptEn),
-                            TextButton.icon(
-                              onPressed: () => launchUrl(
-                                Uri.parse(lesson.sourceUrl),
-                                mode: LaunchMode.externalApplication,
+                              const SizedBox(height: 8),
+                              Text(_ru ? lesson.ideaRu : lesson.ideaEn),
+                              const SizedBox(height: 12),
+                              Text(_ru ? lesson.exampleRu : lesson.exampleEn),
+                              const SizedBox(height: 12),
+                              Text(_ru ? lesson.promptRu : lesson.promptEn),
+                              TextButton.icon(
+                                onPressed: () => launchUrl(
+                                  Uri.parse(lesson.sourceUrl),
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                                icon: const Icon(Icons.open_in_new, size: 16),
+                                label: Text(
+                                  _ru ? lesson.sourceRu : lesson.sourceEn,
+                                ),
                               ),
-                              icon: const Icon(Icons.open_in_new, size: 16),
-                              label: Text(
-                                _ru ? lesson.sourceRu : lesson.sourceEn,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                   ],
                   Row(
                     children: [
@@ -625,7 +648,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                                   ],
                                 ),
                               ),
-                              for (final q in active) ...[
+                              for (final q in ordered) ...[
                                 const Divider(height: 1),
                                 ListTile(
                                   titleAlignment: ListTileTitleAlignment.top,
@@ -634,16 +657,42 @@ class _FactPracticePageState extends State<FactPracticePage> {
                                     vertical: 6,
                                   ),
                                   title: Text(
-                                    _ru ? q.fact.fieldRu : q.fact.fieldEn,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color: theme.colorScheme.primary,
-                                    ),
+                                    _prompt(q.fact),
+                                    style: theme.textTheme.titleMedium,
                                   ),
-                                  subtitle: Text(
-                                    _ru ? q.fact.valueRu : q.fact.valueEn,
-                                    style: theme.textTheme.bodyLarge?.copyWith(
-                                      height: 1.42,
-                                    ),
+                                  subtitle: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        _ru ? q.fact.valueRu : q.fact.valueEn,
+                                        style: theme.textTheme.titleMedium
+                                            ?.copyWith(
+                                              color: theme.colorScheme.primary,
+                                            ),
+                                      ),
+                                      if (q.fact.scope == 'countries')
+                                        _countryDetails(q.fact)
+                                      else
+                                        for (final contextFact
+                                            in q.contextFacts.where(
+                                              (other) =>
+                                                  other.entityId ==
+                                                      q.fact.entityId &&
+                                                  other.fieldPath
+                                                          .split('.')
+                                                          .first ==
+                                                      q.fact.fieldPath
+                                                          .split('.')
+                                                          .first,
+                                            ))
+                                          Text(
+                                            _ru
+                                                ? contextFact.valueRu
+                                                : contextFact.valueEn,
+                                          ),
+                                    ],
                                   ),
                                   trailing: IconButton(
                                     key: Key('fact-open-${q.fact.id}'),
@@ -709,6 +758,13 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 }
               } else {
                 setState(() {
+                  if (_round != null && !_finished && _index < _round!.length) {
+                    _focusId = _round![_index].fact.id;
+                    final target = cards.indexWhere(
+                      (list) => list.any((q) => q.fact.id == _focusId),
+                    );
+                    if (target >= 0) _page = target;
+                  }
                   _reading = true;
                 });
               }
@@ -718,6 +774,21 @@ class _FactPracticePageState extends State<FactPracticePage> {
         ),
         Expanded(child: view),
       ],
+    );
+  }
+
+  String _prompt(StudyFact f) => f.scope == 'countries'
+      ? _countryPrompt(f, _ru)
+      : factQuestionPrompt(f, russian: _ru);
+
+  Widget _countryDetails(StudyFact f) {
+    final text = _countries?.explain(f, _ru) ?? '';
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45),
+      ),
     );
   }
 
@@ -1034,12 +1105,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
           ),
         ],
         const SizedBox(height: 16),
-        Text(
-          f.scope == 'countries'
-              ? _countryPrompt(f, _ru)
-              : factQuestionPrompt(f, russian: _ru),
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        Text(_prompt(f), style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
         if (_checked) ...[
           Card(
@@ -1073,21 +1139,25 @@ class _FactPracticePageState extends State<FactPracticePage> {
                     _t('Почему этот ответ', 'Why this answer'),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
-                  Text(
-                    f.isBreedPhoto
-                        ? (_ru ? f.valueRu : f.valueEn)
-                        : _t(
-                            '${f.nameRu} · ${f.fieldRu}: ${f.valueRu}',
-                            '${f.nameEn} · ${f.fieldEn}: ${f.valueEn}',
-                          ),
-                  ),
-                  for (final contextFact in q.contextFacts)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        _ru ? contextFact.valueRu : contextFact.valueEn,
-                      ),
+                  if (f.scope == 'countries')
+                    _countryDetails(f)
+                  else
+                    Text(
+                      f.isBreedPhoto
+                          ? (_ru ? f.valueRu : f.valueEn)
+                          : _t(
+                              '${f.nameRu} · ${f.fieldRu}: ${f.valueRu}',
+                              '${f.nameEn} · ${f.fieldEn}: ${f.valueEn}',
+                            ),
                     ),
+                  if (f.scope != "countries")
+                    for (final contextFact in q.contextFacts)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          _ru ? contextFact.valueRu : contextFact.valueEn,
+                        ),
+                      ),
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
                     title: Text(
@@ -1224,7 +1294,26 @@ class _CountryBanner extends StatelessWidget {
 }
 
 String _countryPrompt(StudyFact f, bool ru) {
+  final field = ru ? f.fieldRu : f.fieldEn;
+  if (f.fieldPath.endsWith('.relation')) {
+    final item = field.substring(field.indexOf(':') + 1).trim();
+    return ru
+        ? 'Как связаны ${f.nameRu} и $item?'
+        : 'How are ${f.nameEn} and $item connected?';
+  }
   final prompts = switch (f.fieldPath.split('.').first) {
+    'waters' => (
+      'С каким водоёмом связана эта страна?',
+      'Which body of water is associated with this country?',
+    ),
+    'culture' => (
+      'Что относится к культуре этой страны?',
+      'Which cultural tradition is associated with this country?',
+    ),
+    'religion_shares' => (
+      'Какова доля населения по категории «$field»?',
+      'What is the population share for “$field”?',
+    ),
     'capital' => ('Какой город служит столицей?', 'Which city is the capital?'),
     'languages' => (
       'На каком языке здесь говорят?',
@@ -1284,5 +1373,5 @@ String _countryPrompt(StudyFact f, bool ru) {
       ),
     },
   };
-  return ru ? prompts.$1 : prompts.$2;
+  return '${ru ? f.nameRu : f.nameEn} · ${ru ? prompts.$1 : prompts.$2}';
 }

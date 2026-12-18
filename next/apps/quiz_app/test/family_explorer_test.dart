@@ -8,7 +8,10 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FamilyExplorer(royal: false))),
+      MaterialApp(
+        theme: ThemeData(useMaterial3: false),
+        home: const Scaffold(body: FamilyExplorer(royal: false)),
+      ),
     );
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
@@ -31,13 +34,18 @@ void main() {
   });
   testWidgets('both explorers expose a searchable diagram', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: FamilyExplorer(royal: false))),
+      MaterialApp(
+        theme: ThemeData(useMaterial3: false),
+        home: const Scaffold(body: FamilyExplorer(royal: false)),
+      ),
     );
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Chaos'), findsOneWidget);
+    expect(find.text('Ancient Greek gods genealogy'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Zeus');
     await tester.pump();
     expect(find.text('Zeus'), findsWidgets);
+    expect(find.byType(Image), findsWidgets);
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(

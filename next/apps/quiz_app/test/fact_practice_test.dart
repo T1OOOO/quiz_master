@@ -1,3 +1,4 @@
+import 'package:quiz_app/country_reading_index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,23 @@ import 'package:quiz_app/fact_practice_models.dart';
 import 'package:quiz_app/fact_theory.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'country readings cover practice and join the exact named object',
+    () async {
+      final facts = await loadStudyFacts('countries');
+      final index = CountryReadingIndex(facts);
+      final questions = buildFactQuestions(facts);
+      expect(questions.length, greaterThan(6000));
+      for (final q in questions) {
+        final fact = q.fact;
+        final text = index.explain(fact, true);
+        expect(text, isNotEmpty, reason: fact.id);
+        if (fact.fieldPath.endsWith('.name'))
+          expect(text, contains(fact.valueRu), reason: fact.id);
+      }
+    },
+  );
   test('every practice section has a bilingual concept-first lesson', () {
     expect(factTheoryLessons.keys, containsAll(factPracticeSections.keys));
     for (final lesson in factTheoryLessons.values) {
@@ -44,7 +62,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Country 0'), findsOneWidget);
-    expect(find.text('Why Australia chose Canberra'), findsOneWidget);
+    expect(find.text('Why Australia chose Canberra'), findsNothing);
+    expect(
+      find.textContaining('Country 0 · Which city is the capital?'),
+      findsOneWidget,
+    );
     expect(find.text('Country 1'), findsNothing);
     expect(find.text('Value 0.1'), findsOneWidget);
     await tester.tap(find.byTooltip('Next card'));
@@ -59,9 +81,13 @@ void main() {
     expect(find.textContaining('question 1 of 30'), findsOneWidget);
     await tester.tap(find.byType(OutlinedButton).first);
     await tester.pumpAndSettle();
+    final current = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere((s) => s.startsWith('Country ') && s.contains(' · '));
     await tester.tap(find.text('Theory'));
     await tester.pumpAndSettle();
-    expect(find.text('Country 1'), findsOneWidget);
+    expect(find.text(current), findsOneWidget);
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.textContaining('question 1 of 30'), findsOneWidget);
