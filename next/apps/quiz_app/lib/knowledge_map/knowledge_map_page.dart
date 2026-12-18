@@ -627,7 +627,13 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
 
   Future<String> _loadBaseMapAsset(String path) {
     final bundle = widget.bundle ?? rootBundle;
-    return loadMapAssetWithRetry(() => bundle.loadString(path, cache: false));
+    // Fixtures own their asset lifecycle. The production bundle is immutable,
+    // so retain its decoded text across route transitions instead of fetching
+    // the complete base map every time the user returns to the atlas.
+    if (widget.bundle != null) {
+      return loadMapAssetWithRetry(() => bundle.loadString(path, cache: false));
+    }
+    return loadCachedMapAsset(path, () => bundle.loadString(path));
   }
 
   int _detailTicket = 0;
@@ -1801,6 +1807,12 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       if (!mounted || generation != attempt || controller != c || failed) {
         return;
       }
+      // Make the local Natural Earth relief visible with the first ready
+      // frame, rather than briefly exposing the flat fallback sea.
+      await relief.install(c, belowLayerId: 'thematic-countries');
+      if (!mounted || generation != attempt || c != controller || failed) {
+        return;
+      }
       startupTimer?.cancel();
       setState(() {
         ready = true;
@@ -1829,7 +1841,6 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         }),
       );
       if (thematic != 'none') unawaited(setThematic(thematic));
-      unawaited(relief.install(c, belowLayerId: 'thematic-countries'));
       onCameraSettled();
     } catch (error, stack) {
       debugPrint('Knowledge map: setup failed at $stage: $error\n$stack');

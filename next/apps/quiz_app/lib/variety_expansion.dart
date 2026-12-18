@@ -1,6 +1,9 @@
 part of 'main.dart';
 
-const _expandedRows = <String, List<(String, String, String, String)>>{
+final _expandedRows = <String, List<(String, String, String, String)>>{
+  'branding': [
+    for (final b in brandingAdditions) (b.nameRu, b.nameEn, b.factRu, b.asset),
+  ],
   'pilaf': [
     (
       "Ферганский плов",
@@ -73,6 +76,60 @@ const _expandedRows = <String, List<(String, String, String, String)>>{
       "İç pilav",
       "Кедровые орешки, смородина и печень",
       "assets/quizipedia/var-pack-25.bin#2323746,46298",
+    ),
+    (
+      "Кабули-палау",
+      "Kabuli palaw",
+      "В афганском плове морковную соломку и изюм видно сразу. Их готовят отдельно, чтобы морковь сохранила форму, а изюм не разварился в бульоне. Если приподнять яркий верхний слой, под ним откроется рассыпчатый рис, пропитанный соком баранины. Коричневатый цвет рису даёт насыщенный мясной бульон с подрумяненным луком. Морковь нарезают вдоль, чтобы длинные полоски не затерялись между зёрнами, а изюм снимают с огня сразу после набухания.",
+      "assets/quizipedia/pilaf590-0.webp",
+    ),
+    (
+      "Альбалу-поло",
+      "Albaloo polo",
+      "У этого иранского плова часть зёрен становится розовой от вишнёвого сока, часть остаётся белой, а шафран придаёт отдельной порции риса золотистый оттенок. Для блюда берут кислую вишню. Её недолго варят с сахаром и откидывают на сито. Так можно добавить в рис ровно столько сиропа, чтобы он окрасил зёрна, но не склеил их. Удобнее смешать несколько порций уже при подаче. Тогда у каждой ложки будет свой баланс кислинки и сладости.",
+      "assets/quizipedia/pilaf590-1.webp",
+    ),
+    (
+      "Лубия-поло",
+      "Lubia polo",
+      "Зелёную фасоль для лубия-поло нарезают короткими отрезками. В готовом иранском плове они попадаются в каждой ложке вместе с кусочками мяса. Красноватый цвет риса здесь объясняет томатная паста. Её обжаривают с луком и специями, а затем тушат с фасолью. Густая заправка покрывает зёрна тонким слоем и не стекает на дно. В отличие от крупной белой фасоли, молодые стручки можно готовить без предварительного замачивания.",
+      "assets/quizipedia/pilaf590-2.webp",
+    ),
+    (
+      "Багали-поло",
+      "Baghali polo",
+      "Крупные плоские зелёные половинки среди длинных зёрен риса помогают узнать багали-поло. Это садовые бобы, или фава. С каждого боба снимают плотную наружную кожицу, чтобы нежная сердцевина успела приготовиться вместе с рисом. Знакомый аромат даёт щедрая порция укропа. В Иране такой рис часто подают с томлёной бараньей голенью. Есть и другой способ подачи, когда к рису приносят запечённую курицу вместе с соком, который выделился при запекании.",
+      "assets/quizipedia/pilaf590-3.webp",
+    ),
+    (
+      "Адас-поло",
+      "Adas polo",
+      "В названии иранского адас-поло слово «адас» означает чечевицу. Для плова удобна зелёная или коричневая чечевица, которая после варки остаётся целой. Её доводят почти до готовности отдельно от риса, поскольку зерну и бобовым нужно разное время. Сладость фиников и изюма подчёркивает вкус подрумяненного лука. Для контраста орехово-пряную чечевицу оставляют внутри, а фруктовую смесь выкладывают поверх готовой горки риса.",
+      "assets/quizipedia/pilaf590-4.webp",
+    ),
+    (
+      "Сабзи-поло ба махи",
+      "Sabzi polo ba mahi",
+      "В Иране к Новрузу часто готовят сабзи-поло ба махи. Первая часть названия обозначает рис с зеленью, а «ба махи» означает «с рыбой». В каждой ложке видны мелкие кусочки ароматных трав. Укроп, петрушку, кинзу и зелёный лук рубят вручную и распределяют между слоями риса. Рыбу готовят отдельно, чтобы корочка сохранилась до подачи. Травы перед нарезкой обсушивают, иначе они слипаются и в рисе остаются плотные зелёные комочки.",
+      "assets/quizipedia/pilaf590-5.webp",
+    ),
+    (
+      "Перде-пилавы",
+      "Perde pilavı",
+      "В турецком Сиирте плов прячут под тонкой оболочкой из теста. Слово «перде» означает «занавес». Миндальный узор на поверхности собирают ещё до выпечки. Очищенные ядра прижимают к смазанным маслом стенкам формы и закрывают пластом теста. Когда готовый плов переворачивают на блюдо, орехи оказываются снаружи. Если разрезать купол за столом, на срезе будут хорошо видны рассыпчатый рис и кусочки курицы.",
+      "assets/quizipedia/pilaf590-6.webp",
+    ),
+    (
+      "Морасса-поло",
+      "Morasa polo",
+      "Название этого праздничного иранского плова переводят как «рис, украшенный драгоценностями». Красные ягоды барбариса, зелёные фисташки и янтарные полоски цедры раскладывают по белому рису так, чтобы цвета не смешались. У каждого украшения свой вкус. Кислые ягоды уравновешивают сладость изюма и засахаренной апельсиновой кожуры. Цедру бланшируют несколько раз со сменой воды, чтобы смягчить присущую апельсиновой кожуре горечь.",
+      "assets/quizipedia/pilaf590-7.webp",
+    ),
+    (
+      "Бахш",
+      "Bakhsh",
+      "Бахш узнают по густому зелёному цвету. В кухне бухарских евреев для этого плова берут сразу несколько пучков кинзы. Мясо режут очень мелко, поэтому оно распределяется по всему казану и почти теряется среди риса и зелени. В некоторых семьях бахш готовят к ужину в пятницу, когда начинается шаббат. Мелкая нарезка позволяет мясу равномерно отдать сок рису, а густой аромат кинзы проникает даже в нижний слой.",
+      "assets/quizipedia/pilaf590-8.webp",
     ),
   ],
 
@@ -439,6 +496,7 @@ const _expandedRows = <String, List<(String, String, String, String)>>{
     ),
   ],
   "greens": [
+    ...greensAdditions,
     (
       "Белокочанная капуста",
       "Green cabbage",
@@ -581,7 +639,65 @@ const _expandedRows = <String, List<(String, String, String, String)>>{
     ),
   ],
 };
-const _expandedCredits = <String, (String, String, String, String)>{
+final _expandedCredits = <String, (String, String, String, String)>{
+  for (final b in brandingAdditions)
+    b.asset: (b.source, b.nameEn, b.source, ''),
+  for (final g in greensSources.entries)
+    g.key: ('', 'Quiz Master · AI', g.value, ''),
+  "assets/quizipedia/pilaf590-8.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://foodish.anumuseum.org.il/en/recipe/bakhsh-bukharian-rice/",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-7.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://iranpress.com/content/34264/jewelled-rice-%28morasa-polo%29",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-6.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://beta.kulturportali.gov.tr/turkiye/siirt/neyenir/perde-pilav",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-5.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://saffronandherbs.com/2021/03/18/sabzi-polo-ba-mahi/",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-4.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://www.thekitchn.com/adas-polo-recipe-23100105",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-3.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://www.foodnetwork.com/recipes/food-network-kitchen/baghali-polo-18834552",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-2.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://www.theranchkitchen.com/recipes/main-recipes/lubia-polo-rice-with-lamb-or-beef-and-rice",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-1.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://uniqop.com/albaloo-polo-recipe/",
+    "",
+  ),
+  "assets/quizipedia/pilaf590-0.webp": (
+    "",
+    "Quiz Master · AI",
+    "https://catholiccharities.org/wp-content/uploads/CCGH-Recipe-Book-2024.pdf#page=16",
+    "",
+  ),
   "assets/quizipedia/var-pack-25.bin#1811554,46908": (
     '',
     'Quiz Master · AI',
@@ -1142,7 +1258,18 @@ const _expandedCredits = <String, (String, String, String, String)>{
     "",
   ),
 };
-const _expandedEnglish = <String, String>{
+final _expandedEnglish = <String, String>{
+  for (final b in brandingAdditions) b.asset: b.factEn,
+  ...greensEnglish,
+  "assets/quizipedia/pilaf590-8.webp": "Several bunches of finely chopped cilantro give this pilaf its deep green colour. In Bukharian Jewish cooking the meat for bakhsh is diced very fine, so that tiny pieces appear throughout the rice instead of sitting in a layer on top. The herbs soften and darken as they cook with the grains. Some families make bakhsh for Friday evening dinner at the start of Shabbat.",
+  "assets/quizipedia/pilaf590-7.webp": "The Persian name evokes rice set with jewels. Red barberries, green pistachios and amber strips of candied orange peel stand out against white rice. The cook keeps each garnish separate until serving so that the colours remain distinct. The tart berries balance the sweetness of the raisins and orange peel. Several changes of water during blanching soften the bitterness of the citrus rind.",
+  "assets/quizipedia/pilaf590-6.webp": "This speciality of Siirt in Türkiye conceals its chicken pilaf inside a thin pastry shell. Perde means curtain. The almond pattern starts on the inside of the baking mould. Butter holds the blanched nuts in place while the cook lines the mould with dough and fills it with rice and chicken. Turning the baked pilaf out onto a platter reveals the almonds set in the golden crust.",
+  "assets/quizipedia/pilaf590-5.webp": "Iranian families often serve this combination of fish and herbed rice for Nowruz, the Persian New Year. Sabzi polo refers to the herb rice and ba mahi means with fish. Dill, parsley, cilantro and scallions give the rice its green appearance. Drying the washed herbs well before chopping keeps them from clumping together. Cooking the fish separately preserves the crisp surface until serving time.",
+  "assets/quizipedia/pilaf590-4.webp": "Adas means lentils in Persian. Brown or green lentils hold their shape well enough to remain distinct in the finished rice. Cooking them separately first gives the cook control over their texture, since the lentils and rice soften at different rates. A topping of browned onions, dates and raisins brings sweetness to the earthy lentils. A pinch of cinnamon scents the topping as it warms.",
+  "assets/quizipedia/pilaf590-3.webp": "The large, flat green pieces among the white grains are fava beans. Removing the outer skin of each bean exposes two tender halves that cook quickly with the rice. Chopped dill lends a distinct scent and leaves fine green flecks between the grains. In Iran the rice is often served alongside a slow-cooked lamb shank. A little of the braising liquid can be spooned over each serving at the table.",
+  "assets/quizipedia/pilaf590-2.webp": "Short pieces of green bean are scattered through this Iranian rice dish. Each spoonful should pick up a few pieces of beef as well as beans. Tomato paste fried with onion and spices accounts for the orange colour of the rice. The cook reduces the sauce before layering it with the grains. A thick sauce clings to the rice and leaves room for the steam to circulate as the dish finishes cooking.",
+  "assets/quizipedia/pilaf590-1.webp": "In this Iranian dish, sour cherries colour some of the grains pink while others stay white. Saffron gives a third portion a golden tint. Cooking the cherries briefly with sugar and then draining them lets the cook control how much juice reaches the rice. A small amount of syrup spreads the colour without making the grains sticky. Small meatballs provide a savoury contrast to the fruit.",
+  "assets/quizipedia/pilaf590-0.webp": "The most useful clue to this Afghan pilaf is the pile of thin carrot strips with dark raisins scattered over the top. Underneath, the rice has taken on a tawny colour from the rich lamb stock. The carrots keep their shape because they cook apart from the rice. The raisins need only a moment in the hot oil to plump up. That short cooking time helps them stay whole when the platter is assembled.",
   "assets/quizipedia/var-pack-25.bin#1811554,46908":
       "Dark zirvak, red carrots and cumin",
   "assets/quizipedia/var-pack-25.bin#1858462,39220":

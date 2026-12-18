@@ -109,8 +109,8 @@ const _specialGames = [
   (
     'greek-family',
     'Мифология',
-    'Родословная греческих богов',
-    'Greek gods family tree',
+    'Родословная древнегреческих богов',
+    'Ancient Greek gods family tree',
   ),
   (
     'royal-family',
@@ -162,6 +162,7 @@ Widget? _directGame(
     final item = _specialGames.firstWhere((g) => g.$1 == id);
     return Scaffold(
       appBar: AppBar(
+        actions: const [_VarietyFeedback()],
         title: Text(
           Localizations.localeOf(context).languageCode == 'ru'
               ? item.$3

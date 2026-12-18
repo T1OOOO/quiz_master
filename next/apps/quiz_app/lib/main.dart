@@ -74,6 +74,8 @@ part 'play_home.dart';
 part 'home_index.dart';
 part 'cut_trainer.dart';
 part 'variety_expansion.dart';
+part 'greens_additions.dart';
+part 'branding_additions.dart';
 part 'recipe_ingredients.dart';
 part 'variety_page.dart';
 part 'variety_index.dart';
@@ -670,16 +672,15 @@ class _MainNavigation extends StatelessWidget {
                             'home-anatomy.webp',
                             ru ? 'Анатомия' : 'Anatomy',
                           ),
-                          ('/play/greek-family', 'tree', ru ? 'Боги' : 'Gods'),
+                          (
+                            '/play/greek-family',
+                            'tree',
+                            ru ? 'Боги\nДревней Греции' : 'Greek gods',
+                          ),
                           (
                             '/varieties/beef?trainer=1',
                             'beef',
-                            ru ? 'Говядина' : 'Beef',
-                          ),
-                          (
-                            '/varieties/pork?trainer=1',
-                            'pork',
-                            ru ? 'Свинина' : 'Pork',
+                            ru ? 'Разделка' : 'Meat cuts',
                           ),
                           (
                             '/atlases/elements',
@@ -690,6 +691,17 @@ class _MainNavigation extends StatelessWidget {
                           TextButton(
                             style:
                                 path == url ||
+                                    (art == 'beef' &&
+                                        const {
+                                          '/varieties/beef',
+                                          '/varieties/pork',
+                                        }.contains(path) &&
+                                        GoRouter.of(context)
+                                                .routeInformationProvider
+                                                .value
+                                                .uri
+                                                .queryParameters['trainer'] ==
+                                            '1') ||
                                     (map && url == '/atlas/map-preview')
                                 ? TextButton.styleFrom(
                                     backgroundColor: Theme.of(context)
@@ -736,6 +748,7 @@ class _MainNavigation extends StatelessWidget {
                                 const SizedBox(height: 3),
                                 Text(
                                   label,
+                                  textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.labelMedium
                                       ?.copyWith(
                                         color: Theme.of(context)

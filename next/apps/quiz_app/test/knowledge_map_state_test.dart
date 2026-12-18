@@ -65,4 +65,45 @@ void main() {
 
     expect(calls, 1);
   });
+
+  test(
+    'shares an in-flight immutable map asset between atlas visits',
+    () async {
+      clearMapAssetCache();
+      var calls = 0;
+      final first = loadCachedMapAsset('map.geojson', () async {
+        calls++;
+        await Future<void>.delayed(Duration.zero);
+        return 'map-data';
+      });
+      final second = loadCachedMapAsset('map.geojson', () async {
+        calls++;
+        return 'other-data';
+      });
+
+      expect(await Future.wait([first, second]), ['map-data', 'map-data']);
+      expect(calls, 1);
+    },
+  );
+
+  test('evicts failed cached map assets for a later visit', () async {
+    clearMapAssetCache();
+    var calls = 0;
+    await expectLater(
+      loadCachedMapAsset('retry.geojson', () async {
+        calls++;
+        throw FormatException('invalid map GeoJSON');
+      }),
+      throwsA(isA<FormatException>()),
+    );
+
+    expect(
+      await loadCachedMapAsset('retry.geojson', () async {
+        calls++;
+        return 'recovered';
+      }),
+      'recovered',
+    );
+    expect(calls, 2);
+  });
 }

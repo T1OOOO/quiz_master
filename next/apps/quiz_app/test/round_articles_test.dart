@@ -56,6 +56,14 @@ void main() {
           expect((article[field] as String).trim(), isNotEmpty, reason: id);
         }
         final kind = article['kind'] as String;
+        if (kind == 'questionArticle') {
+          final body = (article['body'] as String).trim();
+          final fact = (article['fact'] as String).trim();
+          expect(body.length, greaterThanOrEqualTo(200), reason: id);
+          expect(fact.length, greaterThanOrEqualTo(50), reason: id);
+          expect('$body $fact'.length, greaterThanOrEqualTo(350), reason: id);
+          expect(item['related'], isNull, reason: id);
+        }
         counts[kind] = (counts[kind] ?? 0) + 1;
       }
     }
@@ -63,6 +71,7 @@ void main() {
     expect(total, greaterThanOrEqualTo(6747));
     expect(quizzes.length, greaterThanOrEqualTo(120));
     expect(quizzes.difference(covered), isEmpty);
+    expect(counts['questionArticle'], greaterThanOrEqualTo(500));
     expect(counts['geo'], greaterThanOrEqualTo(870));
     expect(counts['book']! + counts['retelling']!, greaterThanOrEqualTo(100));
     for (final kind in ['ballet', 'painting', 'opera']) {

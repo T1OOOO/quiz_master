@@ -714,7 +714,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               Icons.music_note_outlined,
                             ),
                             (
-                              'Греческие боги',
+                              'Древнегреческие боги',
                               'Greek gods',
                               '/play/greek-family',
                               Icons.account_tree_outlined,
@@ -759,13 +759,13 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         : (ru ? 'Статья' : 'Article'),
                     breakpoint: 1000,
                     showContentsLabel: true,
+                    onShowContents: () =>
+                        setState(() => _selectedModuleId = null),
                     detailPane: !showSideArticle || selected == null
                         ? null
                         : _StudyLibraryDetail(
                             key: ValueKey(_selection),
                             module: selected,
-                            onClose: () =>
-                                setState(() => _selectedModuleId = null),
                           ),
                     entries: (close) => ScrollbarTheme(
                       data: _studyLibraryScrollbarTheme(context),
@@ -1442,14 +1442,9 @@ class _StudyExtraFact extends StatelessWidget {
 /// is read in the side pane.  Full-page article routes remain available for
 /// shared links and for the practice tab.
 class _StudyLibraryDetail extends StatefulWidget {
-  const _StudyLibraryDetail({
-    super.key,
-    required this.module,
-    required this.onClose,
-  });
+  const _StudyLibraryDetail({super.key, required this.module});
 
   final StudyModule module;
-  final VoidCallback onClose;
 
   @override
   State<_StudyLibraryDetail> createState() => _StudyLibraryDetailState();
@@ -1466,7 +1461,6 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
   @override
   Widget build(BuildContext context) {
     final module = widget.module;
-    final onClose = widget.onClose;
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final route = '/study/${Uri.encodeComponent(module.id)}';
     return _StudyArticleContent(
@@ -1494,12 +1488,6 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                       style: Theme.of(context).textTheme.titleLarge
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
-                  ),
-                  IconButton(
-                    key: const Key('study-library-detail-close'),
-                    tooltip: ru ? 'Оглавление' : 'Contents',
-                    onPressed: onClose,
-                    icon: const Icon(Icons.format_list_bulleted_rounded),
                   ),
                 ],
               ),

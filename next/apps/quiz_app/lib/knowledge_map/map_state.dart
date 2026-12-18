@@ -50,6 +50,42 @@ Future<T> loadMapAssetWithRetry<T>(
   Error.throwWithStackTrace(lastError!, lastStack!);
 }
 
+/// Process-lifetime cache for immutable map assets.
+///
+/// Recreating the atlas route must not start a second fetch for the same
+/// bundled GeoJSON while the first map is still being displayed (or loading).
+/// Failed reads are deliberately evicted: a temporary CDN error should still
+/// be eligible for the normal retry path on the next visit.
+final Map<String, Future<String>> _mapAssetCache = {};
+
+Future<String> loadCachedMapAsset(
+  String path,
+  Future<String> Function() read, {
+  int attempts = 3,
+  Duration perAttemptTimeout = const Duration(seconds: 12),
+  Future<void> Function(Duration delay)? wait,
+}) {
+  final cached = _mapAssetCache[path];
+  if (cached != null) return cached;
+
+  final result = loadMapAssetWithRetry(
+    read,
+    attempts: attempts,
+    perAttemptTimeout: perAttemptTimeout,
+    wait: wait,
+  );
+  _mapAssetCache[path] = result;
+  return result.catchError((Object error, StackTrace stack) {
+    if (identical(_mapAssetCache[path], result)) {
+      _mapAssetCache.remove(path);
+    }
+    Error.throwWithStackTrace(error, stack);
+  });
+}
+
+/// Test seam for asserting that a failed read is not retained forever.
+void clearMapAssetCache() => _mapAssetCache.clear();
+
 Future<List> queryVisibleWithRetry(
   Future<List> Function() query,
   bool Function() current,

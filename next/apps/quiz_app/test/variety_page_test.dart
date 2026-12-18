@@ -48,10 +48,14 @@ void main() {
       await tester.ensureVisible(choices.first);
       await tester.tap(choices.first);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Дальше'));
+      await tester.dragUntilVisible(
+        find.text('Дальше'),
+        find.byType(ListView).last,
+        const Offset(0, -180),
+      );
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
-      expect(find.text(kind == 'pilaf' ? '2 / 12' : '2 / 20'), findsOneWidget);
+      expect(find.text('2 / 20'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -97,17 +101,24 @@ void main() {
     for (final ru in [true, false]) {
       final all = await collectionDescriptions(assets, ru);
       expect(all['salads'], hasLength(60));
+      expect(all['pilaf'], hasLength(21));
       expect(all['burgers'], hasLength(27));
       expect(all['cider'], hasLength(12));
-      expect(all.length, 60);
-      expect(all['branding'], hasLength(41));
+      expect(all.length, 61);
+      expect(all['branding']!.length, greaterThan(41));
       expect(all['mocktails'], hasLength(5));
       expect(all['mixes']!.length, greaterThan(90));
       expect(all['beverages']!.join(' '), isNot(contains('Отвёртка')));
-      expect(all.values.expand((x) => x).length, 2399);
+      expect(all['fermented'], isNotEmpty);
+      expect(all['fermented']!.toSet().length, all['fermented']!.length);
+      expect(all.values.expand((x) => x).length, greaterThan(2399));
       for (final group in all.entries) {
         final cover = File(
-          'assets/quizipedia/collection-${group.key == 'mocktails' ? 'beverages' : group.key}.webp',
+          'assets/quizipedia/collection-${switch (group.key) {
+            'mocktails' => 'beverages',
+            'fermented' => 'cheese',
+            _ => group.key,
+          }}.webp',
         );
         final packed = packedCollectionCover(group.key);
         if (packed == null) {

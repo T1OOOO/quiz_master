@@ -13,6 +13,7 @@ class ContentsLayout extends StatefulWidget {
     required this.body,
     this.detailPane,
     this.showContentsLabel = false,
+    this.onShowContents,
   });
   final String title;
   final VoidCallback? onBack;
@@ -23,6 +24,7 @@ class ContentsLayout extends StatefulWidget {
   /// Replaces the table of contents in the wide-screen side panel.
   final Widget? detailPane;
   final bool showContentsLabel;
+  final VoidCallback? onShowContents;
   @override
   State<ContentsLayout> createState() => _ContentsLayoutState();
 }
@@ -62,16 +64,30 @@ class _ContentsLayoutState extends State<ContentsLayout> {
                       color: colors.onPrimaryContainer,
                     ),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: colors.onPrimaryContainer,
-                              fontWeight: FontWeight.w800,
-                            ),
+                    if (wide &&
+                        widget.detailPane != null &&
+                        widget.onShowContents != null)
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton(
+                            key: const Key('study-library-detail-close'),
+                            onPressed: widget.onShowContents,
+                            child: Text(label),
+                          ),
+                        ),
+                      )
+                    else
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                color: colors.onPrimaryContainer,
+                                fontWeight: FontWeight.w800,
+                              ),
+                        ),
                       ),
-                    ),
                     if (!wide)
                       IconButton(
                         tooltip: MaterialLocalizations.of(context)

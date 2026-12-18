@@ -3,6 +3,21 @@ part of 'main.dart';
 /// A small, deliberately conservative anatomical guide.  It teaches the
 /// broad commercial regions, not an imaginary exact location for every
 /// branded steak name (which varies between butchers and countries).
+/// The starting view of the unified meat-cut trainer.
+///
+/// Navigation can use [buildCutTrainerPage] without needing to know whether
+/// the visitor arrived from beef, pork or a steak article.  The in-page switch
+/// always keeps both animals available.
+enum CutTrainerAnimal { beef, pork }
+
+Widget buildCutTrainerPage({
+  bool ru = true,
+  CutTrainerAnimal initialAnimal = CutTrainerAnimal.beef,
+}) => _CutTrainer(
+  kind: initialAnimal == CutTrainerAnimal.pork ? 'pork' : 'beef',
+  ru: ru,
+);
+
 class _CutTrainer extends StatefulWidget {
   const _CutTrainer({required this.kind, required this.ru});
 
@@ -21,13 +36,24 @@ Widget buildCutTrainerForTest({String kind = 'steaks', bool ru = true}) =>
 class _CutTrainerState extends State<_CutTrainer> {
   String? _selected;
   bool _training = false;
+  late CutTrainerAnimal _animal;
+  double _yaw = -.18;
+  double _pitch = .08;
 
   int _step = 0;
   String? _answer;
 
+  @override
+  void initState() {
+    super.initState();
+    _animal = widget.kind == 'pork'
+        ? CutTrainerAnimal.pork
+        : CutTrainerAnimal.beef;
+  }
+
   List<_CowRegion> get _regions =>
-      widget.kind == 'pork' ? _porkRegions : _cowRegions;
-  bool get _isSteaks => widget.kind == 'steaks';
+      _animal == CutTrainerAnimal.pork ? _porkRegions : _cowRegions;
+  bool get _isPork => _animal == CutTrainerAnimal.pork;
   _CowRegion get _question => _regions[(_step ~/ 2) % _regions.length];
 
   String _t(String ru, String en) => widget.ru ? ru : en;
@@ -37,6 +63,15 @@ class _CutTrainerState extends State<_CutTrainer> {
     _answer = null;
   });
 
+  void _switchAnimal(CutTrainerAnimal animal) => setState(() {
+    _animal = animal;
+    _selected = null;
+    _answer = null;
+    _step = 0;
+    _yaw = animal == CutTrainerAnimal.pork ? .18 : -.18;
+    _pitch = .08;
+  });
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -44,11 +79,12 @@ class _CutTrainerState extends State<_CutTrainer> {
       appBar: AppBar(
         title: Text(
           _t(
-            widget.kind == 'pork' ? 'Карта свинины' : 'Карта говядины',
-            widget.kind == 'pork' ? 'Pork cut map' : 'Beef cut map',
+            _isPork ? 'Атлас отрубов: свинина' : 'Атлас отрубов: говядина',
+            _isPork ? 'Cut atlas: pork' : 'Cut atlas: beef',
           ),
         ),
         actions: [
+          const _VarietyFeedback(),
           TextButton.icon(
             onPressed: () => setState(() => _training = !_training),
             icon: Icon(_training ? Icons.map_outlined : Icons.school_outlined),
@@ -102,20 +138,36 @@ class _CutTrainerState extends State<_CutTrainer> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (!split) _cowMap(scheme),
+      const SizedBox(height: 10),
+      Semantics(
+        label: _t('Выбор животного', 'Animal selection'),
+        child: SegmentedButton<CutTrainerAnimal>(
+          segments: [
+            ButtonSegment(
+              value: CutTrainerAnimal.beef,
+              icon: const Icon(Icons.set_meal_outlined),
+              label: Text(_t('Говядина', 'Beef')),
+            ),
+            ButtonSegment(
+              value: CutTrainerAnimal.pork,
+              icon: const Icon(Icons.restaurant_outlined),
+              label: Text(_t('Свинина', 'Pork')),
+            ),
+          ],
+          selected: {_animal},
+          onSelectionChanged: (value) => _switchAnimal(value.first),
+        ),
+      ),
+      const SizedBox(height: 12),
       Text(
         _t(
-          'Нажмите на участок силуэта, чтобы узнать название отруба.',
-          'Tap the silhouette to identify a cut.',
+          'Потяните модель, чтобы повернуть её. Нажмите на цветную область или название, чтобы открыть отруб.',
+          'Drag the model to rotate it. Tap a coloured region or name to open a cut.',
         ),
       ),
       _regionCard(
         _regions.firstWhere(
-          (r) =>
-              r.id ==
-              (_selected ??
-                  (widget.kind == 'pork'
-                      ? 'pork_neck'
-                      : (_isSteaks ? 'rib' : 'chuck'))),
+          (r) => r.id == (_selected ?? (_isPork ? 'pork_neck' : 'rib')),
         ),
         scheme,
       ),
@@ -175,7 +227,7 @@ class _CutTrainerState extends State<_CutTrainer> {
           _answer = null;
         }),
         icon: const Icon(Icons.play_arrow_rounded),
-        label: Text(_t('Потренироваться', 'Start training')),
+        label: Text(_t('Начать тренировку', 'Start practice')),
       ),
     ],
   );
@@ -185,77 +237,151 @@ class _CutTrainerState extends State<_CutTrainer> {
       final width = constraints.maxWidth.clamp(0.0, 680.0).toDouble();
       final height = width * .52;
       return Center(
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Stack(
-            children: [
-              CustomPaint(
-                size: Size(width, height),
-                painter: _CowSilhouettePainter(
-                  selectedId: _training ? _answer : _selected,
-                  scheme: scheme,
-                  pork: widget.kind == 'pork',
-                ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              label: _t(
+                'Интерактивная 3D модель отрубов',
+                'Interactive 3D cut model',
               ),
-              ..._regions.map(
-                (region) => Positioned(
-                  left: region.x * width - 32,
-                  top: region.y * height - 18,
-                  child: Semantics(
-                    key: Key('cut-region-${region.id}'),
-                    button: true,
-                    label: region.title(widget.ru),
-                    child: InkResponse(
-                      onTap: _training && _answer != null
-                          ? null
-                          : () => setState(() {
-                              if (_training) {
-                                _answer = region.id;
-                              } else {
-                                _selected = region.id;
-                              }
-                            }),
-                      radius: 38,
-                      child: Container(
-                        width: 64,
-                        height: 36,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: (_training ? _answer : _selected) == region.id
-                              ? scheme.primary
-                              : scheme.surface.withValues(alpha: .88),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: scheme.primary,
-                            width:
-                                (_training ? _answer : _selected) == region.id
-                                ? 2
-                                : 1,
-                          ),
-                        ),
-                        child: Text(
-                          region.short,
-                          style: TextStyle(
-                            color:
-                                (_training ? _answer : _selected) == region.id
-                                ? scheme.onPrimary
-                                : scheme.primary,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 11,
-                          ),
+              hint: _t(
+                'Проведите пальцем, чтобы повернуть модель',
+                'Drag to rotate the model',
+              ),
+              child: GestureDetector(
+                key: const Key('cut-3d-model'),
+                onPanUpdate: (details) => setState(() {
+                  _yaw += details.delta.dx / max(width, 1) * pi;
+                  _pitch = (_pitch - details.delta.dy / max(height, 1) * .7)
+                      .clamp(-.24, .26);
+                }),
+                child: SizedBox(
+                  width: width,
+                  height: height,
+                  child: Stack(
+                    children: [
+                      CustomPaint(
+                        size: Size(width, height),
+                        painter: _CutModelPainter(
+                          selectedId: _training ? _answer : _selected,
+                          scheme: scheme,
+                          pork: _isPork,
+                          yaw: _yaw,
+                          pitch: _pitch,
                         ),
                       ),
-                    ),
+                      if (cos(_yaw).abs() > .45)
+                        ..._regions.map((region) {
+                          final point = _projectRegion(region, width, height);
+                          return Positioned(
+                            left: (point.dx - 17).clamp(
+                              0.0,
+                              max(0.0, width - 34),
+                            ),
+                            top: point.dy - 18,
+                            child: Semantics(
+                              key: Key('cut-region-${region.id}'),
+                              button: true,
+                              label: region.title(widget.ru),
+                              child: InkResponse(
+                                onTap: _training && _answer != null
+                                    ? null
+                                    : () => setState(() {
+                                        if (_training) {
+                                          _answer = region.id;
+                                        } else {
+                                          _selected = region.id;
+                                        }
+                                      }),
+                                radius: 38,
+                                child: Container(
+                                  width: 34,
+                                  height: 36,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        (_training ? _answer : _selected) ==
+                                            region.id
+                                        ? scheme.primary
+                                        : scheme.surface.withValues(alpha: .90),
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: scheme.primary,
+                                      width:
+                                          (_training ? _answer : _selected) ==
+                                              region.id
+                                          ? 2
+                                          : 1,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    region.short,
+                                    style: TextStyle(
+                                      color:
+                                          (_training ? _answer : _selected) ==
+                                              region.id
+                                          ? scheme.onPrimary
+                                          : scheme.primary,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  tooltip: _t('Повернуть влево', 'Rotate left'),
+                  onPressed: () => setState(() => _yaw -= .25),
+                  icon: const Icon(Icons.rotate_left_rounded),
+                ),
+                Text(
+                  _t('3D-вид', '3D view'),
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+                IconButton(
+                  tooltip: _t('Повернуть вправо', 'Rotate right'),
+                  onPressed: () => setState(() => _yaw += .25),
+                  icon: const Icon(Icons.rotate_right_rounded),
+                ),
+                IconButton(
+                  tooltip: _t('Сбросить ракурс', 'Reset view'),
+                  onPressed: () => setState(() {
+                    _yaw = _isPork ? .18 : -.18;
+                    _pitch = .08;
+                  }),
+                  icon: const Icon(Icons.center_focus_strong_rounded),
+                ),
+              ],
+            ),
+          ],
         ),
       );
     },
   );
+
+  Offset _projectRegion(_CowRegion region, double width, double height) {
+    final z = switch (region.id) {
+      'tail' => 0.0,
+      'head' || 'pork_shank' => .074,
+      _ => .122,
+    };
+    return _CutView(
+      Size(width, height),
+      _yaw,
+      _pitch,
+    ).point(region.x, region.y, cos(_yaw) >= 0 ? z : -z).$1;
+  }
 
   Widget _regionCard(_CowRegion region, ColorScheme scheme) => Card(
     color: scheme.primaryContainer.withValues(alpha: .55),
@@ -301,7 +427,7 @@ class _CutTrainerState extends State<_CutTrainer> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          widget.kind == 'pork'
+          _isPork
               ? _t('Отрубы свинины', 'Pork cuts')
               : _t('Тренажёр частей говядины', 'Beef region trainer'),
           style: Theme.of(context).textTheme.headlineSmall,
@@ -317,6 +443,18 @@ class _CutTrainerState extends State<_CutTrainer> {
                   'Что получают из области «${q.title(true)}»?',
                   'What is typically cut from ${q.title(false)}?',
                 ),
+        ),
+        const SizedBox(height: 8),
+        TextButton.icon(
+          onPressed: () => _switchAnimal(
+            _isPork ? CutTrainerAnimal.beef : CutTrainerAnimal.pork,
+          ),
+          icon: const Icon(Icons.swap_horiz_rounded),
+          label: Text(
+            _isPork
+                ? _t('Перейти к говядине', 'Switch to beef')
+                : _t('Перейти к свинине', 'Switch to pork'),
+          ),
         ),
         const SizedBox(height: 14),
         if (locate && !split) _cowMap(scheme),
@@ -366,12 +504,12 @@ class _CutTrainerState extends State<_CutTrainer> {
               child: Text(
                 answerCorrect
                     ? _t(
-                        'Верно. ${q.description(true)}',
-                        'Correct. ${q.description(false)}',
+                        'Верно! ${q.description(true)}',
+                        'Correct! ${q.description(false)}',
                       )
                     : _t(
-                        'Правильный ответ: ${locate ? q.title(true) : q.cuts.first.$1}. ${q.description(true)}',
-                        'Correct answer: ${locate ? q.title(false) : q.cuts.first.$2}. ${q.description(false)}',
+                        'Пока нет. Правильный ответ: ${locate ? q.title(true) : q.cuts.first.$1}. ${q.description(true)}',
+                        'Not yet. Correct answer: ${locate ? q.title(false) : q.cuts.first.$2}. ${q.description(false)}',
                       ),
               ),
             ),
@@ -635,128 +773,203 @@ const _porkRegions = <_CowRegion>[
   ),
 ];
 
-class _CowSilhouettePainter extends CustomPainter {
-  const _CowSilhouettePainter({
+class _CutModelPainter extends CustomPainter {
+  const _CutModelPainter({
     required this.selectedId,
     required this.scheme,
     required this.pork,
+    required this.yaw,
+    required this.pitch,
   });
   final String? selectedId;
   final ColorScheme scheme;
   final bool pork;
+  final double yaw;
+  final double pitch;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final body = Paint()..color = scheme.surfaceContainerHighest;
-    final outline = Paint()
-      ..color = scheme.outline.withValues(alpha: .75)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    final path = Path()
-      ..moveTo(size.width * .16, size.height * .26)
-      ..lineTo(size.width * .22, size.height * .18)
-      ..lineTo(size.width * .31, size.height * .23)
-      ..quadraticBezierTo(
-        size.width * .58,
-        size.height * .08,
-        size.width * .86,
-        size.height * .24,
-      )
-      ..quadraticBezierTo(
-        size.width * .95,
-        size.height * .30,
-        size.width * .91,
-        size.height * .54,
-      )
-      ..lineTo(size.width * .90, size.height * .78)
-      ..lineTo(size.width * .83, size.height * .78)
-      ..lineTo(size.width * .79, size.height * .52)
-      ..lineTo(size.width * .58, size.height * .61)
-      ..lineTo(size.width * .55, size.height * .79)
-      ..lineTo(size.width * .48, size.height * .79)
-      ..lineTo(size.width * .45, size.height * .61)
-      ..lineTo(size.width * .34, size.height * .60)
-      ..lineTo(size.width * .30, size.height * .80)
-      ..lineTo(size.width * .23, size.height * .80)
-      ..lineTo(size.width * .22, size.height * .56)
-      ..lineTo(size.width * .15, size.height * .49)
-      ..lineTo(size.width * .08, size.height * .44)
-      ..lineTo(size.width * .10, size.height * .29)
-      ..close();
-    if (pork) {
-      // A pig is lower, rounder and has a short snout and curled tail; this
-      // deliberately does not reuse the bovine silhouette.
-      path
-        ..reset()
-        ..moveTo(size.width * .10, size.height * .43)
-        ..quadraticBezierTo(
-          size.width * .06,
-          size.height * .29,
-          size.width * .18,
-          size.height * .25,
-        )
-        ..lineTo(size.width * .23, size.height * .13)
-        ..lineTo(size.width * .29, size.height * .25)
-        ..quadraticBezierTo(
-          size.width * .57,
-          size.height * .04,
-          size.width * .84,
-          size.height * .23,
-        )
-        ..quadraticBezierTo(
-          size.width * .94,
-          size.height * .34,
-          size.width * .85,
-          size.height * .56,
-        )
-        ..lineTo(size.width * .83, size.height * .80)
-        ..lineTo(size.width * .75, size.height * .80)
-        ..lineTo(size.width * .72, size.height * .57)
-        ..lineTo(size.width * .49, size.height * .62)
-        ..lineTo(size.width * .45, size.height * .80)
-        ..lineTo(size.width * .37, size.height * .80)
-        ..lineTo(size.width * .33, size.height * .59)
-        ..lineTo(size.width * .18, size.height * .57)
-        ..lineTo(size.width * .13, size.height * .48)
-        ..close();
+    final view = _CutView(size, yaw, pitch);
+    final parts = <(double, Path, Color)>[];
+    final base = Color.lerp(
+      scheme.primary,
+      scheme.surfaceContainerHighest,
+      .5,
+    )!;
+    final skin = pork ? const Color(0xffe99783) : const Color(0xffbb7145);
+    final dark = const Color(0xff283449);
+    final cream = const Color(0xffffe6bd);
+    final regions = pork ? _porkRegions : _cowRegions;
+
+    // Each closed ellipsoid is tessellated in model space. Sorting the
+    // projected faces lets the closer shoulder hide the far leg as it turns.
+    void volume(
+      double x,
+      double y,
+      double z,
+      double rx,
+      double ry,
+      double rz,
+      Color color, {
+      bool cut = false,
+      int rings = 6,
+    }) {
+      final steps = 2 * rings;
+      final grid = List.generate(rings + 1, (i) {
+        final lat = pi * (i / rings - .5);
+        return List.generate(steps, (j) {
+          final lon = j * pi * 2 / steps;
+          final px = x + rx * cos(lat) * cos(lon),
+              py = y + ry * sin(lat),
+              pz = z + rz * cos(lat) * sin(lon);
+          return (view.point(px, py, pz), px, py, pz);
+        });
+      });
+      for (var i = 0; i < rings; i++) {
+        for (var j = 0; j < steps; j++) {
+          final next = (j + 1) % steps;
+          final a = grid[i][j],
+              b = grid[i][next],
+              c = grid[i + 1][next],
+              d = grid[i + 1][j];
+          final px = (a.$2 + b.$2 + c.$2 + d.$2) / 4;
+          final py = (a.$3 + b.$3 + c.$3 + d.$3) / 4;
+          final pz = (a.$4 + b.$4 + c.$4 + d.$4) / 4;
+          final nx = (px - x) / rx, ny = (py - y) / ry, nz = (pz - z) / rz;
+          final depth = nz * cos(yaw) - nx * sin(yaw);
+          if (depth * cos(pitch) + ny * sin(pitch) < -.08) continue;
+          var tint = color;
+          if (cut) {
+            var closest = double.infinity;
+            for (final (index, r) in regions.indexed) {
+              final dx = px - r.x, dy = (py - r.y) * .52;
+              final distance = dx * dx + dy * dy;
+              if (distance < closest) {
+                closest = distance;
+                tint = selectedId == r.id
+                    ? const Color(0xffffbc4f)
+                    : Color.lerp(base, skin, .14 + .16 * (index % 4))!;
+              }
+            }
+          }
+          final light =
+              (-.32 * (nx * cos(yaw) + nz * sin(yaw)) - .65 * ny + .55 * depth)
+                  .clamp(-1.0, 1.0);
+          final shaded = Color.lerp(
+            tint,
+            light > 0 ? Colors.white : dark,
+            light.abs() * (light > 0 ? .26 : .48),
+          )!;
+          final face = Path()
+            ..addPolygon([a.$1.$1, b.$1.$1, c.$1.$1, d.$1.$1], true);
+          parts.add((view.point(px, py, pz).$2, face, shaded));
+        }
+      }
     }
-    canvas.drawPath(path, body);
-    for (final region in pork ? _porkRegions : _cowRegions) {
-      final chosen = selectedId == region.id;
-      final paint = Paint()
-        ..color = chosen
-            ? scheme.primary.withValues(alpha: .62)
-            : scheme.secondaryContainer.withValues(alpha: .70);
-      final zone = RRect.fromRectAndRadius(
-        Rect.fromCenter(
-          center: Offset(region.x * size.width, region.y * size.height),
-          width: size.width * .13,
-          height: size.height * .19,
-        ),
-        Radius.circular(size.width * .025),
-      );
-      canvas.drawRRect(zone, paint);
-      canvas.drawRRect(
-        zone,
-        Paint()
-          ..color = scheme.primary.withValues(alpha: .65)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = chosen ? 3 : 1,
-      );
-    }
-    canvas.drawPath(path, outline);
-    // A short upward tail makes the side silhouette legible without claiming
-    // that any named steak comes from it.
-    canvas.drawLine(
-      Offset(size.width * .90, size.height * .25),
-      Offset(size.width * .99, size.height * .12),
-      outline,
+
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size.width * .52, size.height * .9),
+        width: size.width * (.30 + .51 * cos(yaw).abs()),
+        height: size.height * .095,
+      ),
+      Paint()..color = scheme.shadow.withValues(alpha: .18),
     );
+    for (final side in [-1.0, 1.0]) {
+      for (final x in [.31, .813]) {
+        final offset = x < .4 ? -.022 : .021;
+        volume(x, .596, side * .064, .065, .158, .055, base, cut: true);
+        volume(x + offset, .748, side * .064, .031, .125, .027, skin);
+        volume(x + offset - .008, .859, side * .064, .039, .036, .034, dark);
+      }
+    }
+    volume(
+      .57,
+      .414,
+      0,
+      .35,
+      pork ? .239 : .227,
+      .133,
+      base,
+      cut: true,
+      rings: 15,
+    );
+    volume(.797, .424, 0, .127, .215, .126, base, cut: true, rings: 9);
+    volume(.30, .389, 0, .135, .208, .123, base, cut: true, rings: 9);
+    volume(.20, .349, 0, .111, .145, .090, skin, cut: true);
+    volume(.122, .342, 0, .087, pork ? .144 : .17, .079, skin, rings: 9);
+    volume(
+      .072,
+      pork ? .401 : .463,
+      0,
+      .059,
+      .074,
+      .072,
+      pork ? const Color(0xfff4a9a7) : cream,
+    );
+    for (final side in [-1.0, 1.0]) {
+      volume(
+        .024,
+        pork ? .385 : .456,
+        side * .032,
+        .01,
+        .018,
+        .012,
+        dark,
+        rings: 4,
+      );
+      volume(.086, .314, side * .07, .012, .021, .011, dark, rings: 4);
+      volume(.147, .20, side * .077, .031, pork ? .08 : .045, .046, skin);
+      if (!pork)
+        volume(.116, .16, side * .044, .012, .063, .016, cream, rings: 5);
+    }
+    for (var i = 0; i < 12; i++) {
+      final t = i / 11;
+      volume(
+        pork ? .928 - .028 * cos(t * pi * 2) : .88 + .066 * sin(t * pi * .62),
+        pork ? .311 - .058 * sin(t * pi * 2) : .314 + t * .34,
+        0,
+        .011,
+        .027,
+        .012,
+        !pork && i > 9 ? dark : skin,
+        rings: 3,
+      );
+    }
+    parts.sort((a, b) => a.$1.compareTo(b.$1));
+    final paint = Paint();
+    for (final (_, face, color) in parts) {
+      paint
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .85;
+      canvas.drawPath(face, paint);
+      canvas.drawPath(face, paint..style = PaintingStyle.fill);
+    }
   }
 
   @override
-  bool shouldRepaint(covariant _CowSilhouettePainter oldDelegate) =>
+  bool shouldRepaint(covariant _CutModelPainter oldDelegate) =>
       oldDelegate.selectedId != selectedId ||
       oldDelegate.scheme != scheme ||
-      oldDelegate.pork != pork;
+      oldDelegate.pork != pork ||
+      oldDelegate.yaw != yaw ||
+      oldDelegate.pitch != pitch;
+}
+
+class _CutView {
+  const _CutView(this.size, this.yaw, this.pitch);
+  final Size size;
+  final double yaw, pitch;
+
+  (Offset, double) point(double x, double y, double z) {
+    final dx = x - .50, dy = (y - .5) * size.height / size.width;
+    final right = dx * cos(yaw) + z * sin(yaw);
+    final depth = z * cos(yaw) - dx * sin(yaw);
+    final up = dy * cos(pitch) - depth * sin(pitch);
+    return (
+      Offset(size.width * (.5 + right), size.height * .5 + size.width * up),
+      depth * cos(pitch) + dy * sin(pitch),
+    );
+  }
 }

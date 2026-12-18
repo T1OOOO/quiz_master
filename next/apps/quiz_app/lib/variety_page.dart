@@ -330,8 +330,7 @@ class _VarietyCard extends StatelessWidget {
 
   void _open(BuildContext context, {required bool play}) {
     final q = _fold(query);
-    final names =
-        _pictureNames[item.id] ?? _visualSets[item.slug]!.map((row) => row.$1);
+    final names = item.searchNames;
     final filtered =
         q.isNotEmpty &&
         !_fold(item.title).contains(q) &&
@@ -362,20 +361,35 @@ class _VarietyCard extends StatelessWidget {
             Expanded(
               child: ColoredBox(
                 color: const Color(0xff12243b),
-                child: packedCollectionCover(item.id) != null
-                    ? SizedBox.expand(
-                        child: _PackedPhoto(packedCollectionCover(item.id)!),
-                      )
-                    : Image.asset(
-                        item.cover,
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true,
-                        errorBuilder: (_, _, _) => Icon(
-                          item.icon,
-                          size: 48,
-                          color: theme.colorScheme.primary,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    packedCollectionCover(item.id) != null
+                        ? _PackedPhoto(packedCollectionCover(item.id)!)
+                        : Image.asset(
+                            item.cover,
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true,
+                            errorBuilder: (_, _, _) => Icon(
+                              item.icon,
+                              size: 48,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                    const Align(
+                      alignment: Alignment.bottomRight,
+                      child: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: Icon(
+                          Icons.pets_rounded,
+                          size: 22,
+                          color: Color(0xccd7ecff),
+                          semanticLabel: 'Quizipedia cat mark',
                         ),
                       ),
+                    ),
+                  ],
+                ),
               ),
             ),
             Padding(
@@ -386,9 +400,7 @@ class _VarietyCard extends StatelessWidget {
                   Text(
                     [
                       _sectionLabel(item.section, ru),
-                      (_visualSets[item.kind]?.length ??
-                              _pictureNames[item.id]!.length)
-                          .toString(),
+                      item.countLabel(ru),
                     ].join('  ·  '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -416,9 +428,9 @@ class _VarietyCard extends StatelessWidget {
                     ),
                   ),
                   _VisitLine(
-                    item.kind == null
+                    item.kind == null && item.sources == null
                         ? '/play/${item.id}'
-                        : '/varieties/${item.kind}',
+                        : '/varieties/${item.slug}',
                   ),
                   const SizedBox(height: 8),
                   Row(
@@ -462,7 +474,18 @@ class _VarietyItem {
     required this.section,
     required this.icon,
   }) : kind = null,
-       coverId = null;
+       coverId = null,
+       sources = null;
+
+  const _VarietyItem.virtual({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.section,
+    required this.icon,
+    required this.sources,
+    required this.coverId,
+  }) : kind = null;
 
   const _VarietyItem.practice({
     required this.id,
@@ -472,7 +495,7 @@ class _VarietyItem {
     required this.section,
     required this.icon,
     this.coverId,
-  });
+  }) : sources = null;
 
   final String id;
   final String? kind;
@@ -481,12 +504,21 @@ class _VarietyItem {
   final String section;
   final IconData icon;
   final String? coverId;
+  final List<String>? sources;
 
   String get game => '/varieties/$slug?play=1';
   String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
   String get cover => 'assets/quizipedia/collection-${coverId ?? id}.webp';
+
+  Iterable<String> get searchNames =>
+      _pictureNames[id] ?? _visualSets[slug]?.map((row) => row.$1) ?? const [];
+
+  String countLabel(bool ru) => sources == null
+      ? (_visualSets[kind]?.length ?? _pictureNames[id]!.length).toString()
+      : {for (final slug in sources!) ...?_visualImages[slug]}.length
+            .toString();
 
   bool matches(String value) {
     final query = value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -741,6 +773,15 @@ const _varietyItems = <_VarietyItem>[
     description: 'Как по корке и текстуре узнать сорт сыра',
     section: 'Еда',
     icon: Icons.restaurant_outlined,
+  ),
+  _VarietyItem.virtual(
+    id: 'fermented',
+    title: 'Ферментированные продукты',
+    description: 'Как брожение меняет вкус сыра, пива, вина и сидра',
+    section: 'Еда',
+    icon: Icons.science_outlined,
+    coverId: 'cheese',
+    sources: ['cheese', 'beer', 'wine', 'cider'],
   ),
   _VarietyItem.practice(
     id: 'spirits',

@@ -190,6 +190,8 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         final route = widget.router.routeInformationProvider.value.uri.path;
         final show =
             route != '/feedback' &&
+            route != '/play/greek-family' &&
+            route != '/play/royal-family' &&
             route != '/varieties' &&
             !route.startsWith('/varieties/') &&
             !(finished &&

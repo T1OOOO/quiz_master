@@ -872,7 +872,8 @@ class _RoundAnswer extends StatelessWidget {
           children: [
             ...[
               heading('Ответ: ${entry.answer}'),
-              if (entry.detail.isNotEmpty) body(entry.detail),
+              if (entry.detail.isNotEmpty && read?['kind'] != 'questionArticle')
+                body(entry.detail),
             ],
             if (read != null) ...[
               heading(read['title'] as String),

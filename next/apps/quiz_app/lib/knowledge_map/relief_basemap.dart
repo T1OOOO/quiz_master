@@ -16,6 +16,10 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 class ReliefBasemap {
   ReliefBasemap();
 
+  // The images are static application assets. Sharing the pending read also
+  // prevents a quick leave-and-return from issuing four duplicate web fetches.
+  static final Map<String, Future<Uint8List>> _assetCache = {};
+
   int _generation = 0;
 
   Future<void> install(
@@ -128,11 +132,22 @@ class ReliefBasemap {
     }
   }
 
-  Future<Uint8List> _read(_ReliefQuadrant quadrant) async {
-    final data = await rootBundle.load(
-      'assets/quizipedia/relief/relief_${quadrant.id}.jpg',
-    );
-    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  Future<Uint8List> _read(_ReliefQuadrant quadrant) {
+    final path = 'assets/quizipedia/relief/relief_${quadrant.id}.jpg';
+    return _assetCache.putIfAbsent(path, () => _readAndCache(path));
+  }
+
+  static Future<Uint8List> _readAndCache(String path) async {
+    try {
+      final data = await rootBundle.load(path);
+      return Uint8List.fromList(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      );
+    } catch (_) {
+      // Do not retain an unsuccessful transient web read.
+      _assetCache.remove(path);
+      rethrow;
+    }
   }
 }
 

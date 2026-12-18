@@ -2,7 +2,8 @@ part of 'main.dart';
 
 @visibleForTesting
 String? packedCollectionCover(String id) =>
-    _packedCovers[id] ?? _expandedRows[id]?.firstOrNull?.$4;
+    _packedCovers[id] ??
+    _expandedRows[id]?.where((row) => row.$4.contains('.bin#')).firstOrNull?.$4;
 
 const _combinedCards = {..._moreCards, ..._newCards, ..._meatCards};
 const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};

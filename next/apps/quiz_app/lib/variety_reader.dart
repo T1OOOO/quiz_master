@@ -23,6 +23,7 @@ const _titlesEn = {
   'greens': 'Cabbages and salad greens',
   'whisky': 'Whisky styles',
   'cheese': 'Cheeses of the world',
+  'fermented': 'Fermented foods and drinks',
   'soups': 'Soups of the world',
   'rice': 'Rice dishes',
   'spirits': 'Alcoholic beverage brands',
@@ -178,6 +179,19 @@ Future<List<_Specimen>> _baseCards(
   _VarietyItem item,
   bool ru,
 ) async {
+  if (item.sources case final sources?) {
+    final cards = <_Specimen>[];
+    for (final slug in sources) {
+      final source = _varietyItems.firstWhere(
+        (candidate) => candidate.slug == slug,
+      );
+      cards.addAll(await _baseCards(bundle, source, ru));
+    }
+    final seen = <String>{};
+    return cards
+        .where((card) => seen.add(card.entry.asset ?? card.entry.name))
+        .toList();
+  }
   if (item.kind case final kind?) {
     return _nativeCards(kind, ru);
   }
@@ -238,6 +252,8 @@ class _VarietyReaderState extends State<_VarietyReader> {
         .where(
           (c) =>
               (continent.isEmpty || _continent(c.entry) == continent) &&
+              (group.isEmpty ||
+                  _collectionGroup(widget.item.slug, c.entry.name) == group) &&
               (q.isEmpty ||
                   _fold(
                     "${c.entry.name} ${c.entry.fact} ${c.where} ${c.note} ${_recognitionHint(c.entry, language!) ?? ''}",
@@ -271,6 +287,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
 
   int feedStart = 0;
   int? sideIndex;
+  String group = '';
   int columns = 1;
   double rowStride = 1;
 
@@ -515,6 +532,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                     final all = snapshot.data!;
                     final q = _fold(query.text);
                     final cards = filtered(all);
+                    final groups = _collectionGroups(item.slug, all);
                     final indices = List<int>.generate(cards.length, (i) => i);
                     Widget layout(Widget body) => ContentsLayout(
                       title: ru ? 'Оглавление' : 'Contents',
@@ -653,6 +671,44 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                   ],
                                 ),
                               ),
+                              if (groups.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    0,
+                                    12,
+                                    8,
+                                  ),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: [
+                                        ChoiceChip(
+                                          label: Text(ru ? 'Все' : 'All'),
+                                          selected: group.isEmpty,
+                                          onSelected: (_) => setState(() {
+                                            group = '';
+                                            refresh();
+                                          }),
+                                        ),
+                                        for (final value in groups)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 8,
+                                            ),
+                                            child: ChoiceChip(
+                                              label: Text(value),
+                                              selected: group == value,
+                                              onSelected: (_) => setState(() {
+                                                group = value;
+                                                refresh();
+                                              }),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               if (const {
                                 'beef',
                                 'pork',
@@ -923,6 +979,96 @@ class _VarietyReaderState extends State<_VarietyReader> {
       ),
     );
   }
+}
+
+List<String> _collectionGroups(String kind, List<_Specimen> rows) =>
+    {for (final row in rows) _collectionGroup(kind, row.entry.name)}
+        .where((value) => value.isNotEmpty)
+        .toList()
+      ..sort();
+
+String _collectionGroup(String kind, String name) {
+  if (kind == 'landmarks') {
+    const countries = <String, String>{
+      'Колизей': 'Италия',
+      'Пизанская башня': 'Италия',
+      'Тадж-Махал': 'Индия',
+      'Кутб-Минар': 'Индия',
+      'Хава-Махал': 'Индия',
+      'Пирамида Хеопса': 'Египет',
+      'Храмы Абу-Симбела': 'Египет',
+      'Эль-Хазне': 'Иордания',
+      'Сиднейский оперный театр': 'Австралия',
+      'Эйфелева башня': 'Франция',
+      'Мон-Сен-Мишель': 'Франция',
+      'Опера Гарнье': 'Франция',
+      'Статуя Свободы': 'США',
+      'Мост «Золотые Ворота»': 'США',
+      'Спейс-Нидл': 'США',
+      'Дом над водопадом': 'США',
+      'Тауэрский мост': 'Великобритания',
+      'Биг-Бен и башня Елизаветы': 'Великобритания',
+      'Стоунхендж': 'Великобритания',
+      'Лондонский Тауэр': 'Великобритания',
+      'Афинский Акрополь': 'Греция',
+      'Саграда Фамилия': 'Испания',
+      'Альгамбра': 'Испания',
+      'Сеговийский алькасар': 'Испания',
+      'Собор Василия Блаженного': 'Россия',
+      'Спас на Крови': 'Россия',
+      'Статуя Христа-Искупителя': 'Бразилия',
+      'Бранденбургские ворота': 'Германия',
+      'Замок Нойшванштайн': 'Германия',
+      'Атомиум': 'Бельгия',
+      'Круглая башня Рундеторн': 'Дания',
+      'Айя-София': 'Турция',
+      'Голубая мечеть': 'Турция',
+      'Замок Химэдзи': 'Япония',
+      'Святилище Ицукусима': 'Япония',
+      'Фусими Инари-тайся': 'Япония',
+      'Храм Неба': 'Китай',
+      'Запретный город': 'Китай',
+      'Великая Китайская стена, Бадалин': 'Китай',
+      'Мерлайон': 'Сингапур',
+      'Ват Арун': 'Таиланд',
+      'Ступа Боднатх': 'Непал',
+      'Мечеть Кутубия': 'Марокко',
+      'Большая мечеть Дженне': 'Мали',
+      'Си-Эн Тауэр': 'Канада',
+      'Башня Белен': 'Португалия',
+      'Дворец Пена': 'Португалия',
+      'Мачу-Пикчу': 'Перу',
+      'Ангкор-Ват': 'Камбоджа',
+      'Боробудур': 'Индонезия',
+      'Пирамида Кукулькана': 'Мексика',
+      'Моаи Аху-Тонгарики': 'Чили',
+      'Невьянская наклонная башня': 'Россия',
+      'Скульптуры «Келпи»': 'Великобритания',
+      'Дворец Потала': 'Китай',
+    };
+    return countries[name] ?? 'Другие страны';
+  }
+  if (kind == 'rarePlants') {
+    if (RegExp('Непентес|Саррацения|Дарлингтония|Раффлезия').hasMatch(name)) {
+      return 'Хищные и необычные';
+    }
+    if (RegExp('Орхидея|Ванда|Венерин башмачок|Каттлея|Нефритовая лоза')
+        .hasMatch(name)) {
+      return 'Орхидеи и лианы';
+    }
+    if (RegExp(
+      'Пихта|Ель|Сосна|Араукария|Кипарис|Секвой|Тайвания|Агатис|Куннингамия|Можжевельник|Австроцедрус|Фицройя|Тетраклинис|Прумнопитис|Глиптостробус|Акмопиле|Метасеквойя',
+    ).hasMatch(name)) {
+      return 'Деревья и хвойные';
+    }
+    if (RegExp(
+      'Пальма|Пальм|Брахея|Юбея|Гиофорба|Беккариофеникс|Тахина|Равенея|Баобаб|Драцена|Колчанное|Сокотрийская',
+    ).hasMatch(name)) {
+      return 'Пальмы и суккуленты';
+    }
+    return 'Цветковые и кустарники';
+  }
+  return '';
 }
 
 class _SpecimenImage extends StatelessWidget {
