@@ -53,7 +53,8 @@ class _VarietyPageState extends State<VarietyPage> {
         .where(
           (i) =>
               (section == null || section == i.section) &&
-              i.matches(query.text),
+              (i.matches(query.text) ||
+                  _guideMatches(i.slug, _fold(query.text))),
         )
         .toList();
     final needle = query.text.trim().toLowerCase().replaceAll('ё', 'е');
@@ -330,6 +331,12 @@ class _VarietyCard extends StatelessWidget {
 
   void _open(BuildContext context, {required bool play}) {
     final q = _fold(query);
+    if (_guideMatches(item.slug, q) &&
+        !_fold(item.label(true)).contains(q) &&
+        !_fold(item.label(false)).contains(q)) {
+      context.push(_guidePath(item.slug, query: q, play: play));
+      return;
+    }
     final names = item.searchNames;
     final filtered =
         q.isNotEmpty &&

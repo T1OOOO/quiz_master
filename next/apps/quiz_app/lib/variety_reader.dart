@@ -155,6 +155,17 @@ bool _showCollectionFact(String fact, bool ru) =>
     fact.isNotEmpty && (ru || !RegExp('[А-Яа-яЁё]').hasMatch(fact));
 
 @visibleForTesting
+Future<Map<String, List<String>>> collectionNames(
+  AssetBundle bundle,
+  bool ru,
+) async => {
+  for (final item in _varietyItems)
+    item.slug: [
+      for (final row in await _baseCards(bundle, item, ru)) row.entry.name,
+    ],
+};
+
+@visibleForTesting
 Future<Map<String, List<String>>> collectionDescriptions(
   AssetBundle bundle,
   bool ru,
@@ -671,6 +682,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                   ],
                                 ),
                               ),
+                              _GuideButton(item, q, ru),
                               if (groups.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.fromLTRB(

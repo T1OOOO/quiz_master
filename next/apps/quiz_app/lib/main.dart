@@ -81,6 +81,8 @@ part 'variety_page.dart';
 part 'variety_index.dart';
 part 'variety_nature.dart';
 part 'variety_reader.dart';
+part 'variety_guide.dart';
+part 'guide_index.g.dart';
 part 'variety_identifiers.dart';
 part 'collection_round.dart';
 part 'variety_extra.dart';
@@ -377,6 +379,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
               final item = _varietyItems.firstWhere(
                 (i) => i.slug == s.pathParameters['kind'],
               );
+              if (s.uri.queryParameters['guide'] == '1' &&
+                  _guideIndex.containsKey(item.slug)) {
+                return _GuidePage(
+                  key: ValueKey(s.uri),
+                  item: item,
+                  initialQuery: s.uri.queryParameters['find'] ?? '',
+                  play: s.uri.queryParameters['play'] == '1',
+                );
+              }
               if (s.uri.queryParameters['trainer'] == '1' &&
                   const {'beef', 'pork'}.contains(item.slug)) {
                 return KeyedSubtree(

@@ -1,0 +1,455 @@
+part of 'main.dart';
+
+class _GuideEntry {
+  _GuideEntry(Map<String, dynamic> raw, bool ru)
+    : title = raw[ru ? 'ru' : 'en'] as String,
+      other = raw[ru ? 'en' : 'ru'] as String,
+      article = raw[ru ? 'text' : 'english'] as String,
+      url = Uri.parse(raw['source'] as String);
+  final String title, other, article;
+  final Uri url;
+
+  bool matches(String term) =>
+      _fold('$title $other $article').contains(_fold(term));
+  String get clue {
+    var value = article;
+    for (final name in [
+      title,
+      other,
+    ]..sort((a, b) => b.length.compareTo(a.length))) {
+      value = value.replaceAll(
+        RegExp(RegExp.escape(name), caseSensitive: false),
+        '…',
+      );
+    }
+    return value;
+  }
+}
+
+bool _guideMatches(String slug, String term) =>
+    term.isNotEmpty &&
+    (_guideIndex[slug]?.names.any(
+          (name) => _fold(name).contains(_fold(term)),
+        ) ??
+        false);
+
+String _guidePath(String slug, {String query = '', bool play = false}) => Uri(
+  path: '/varieties/$slug',
+  queryParameters: {
+    'guide': '1',
+    if (query.isNotEmpty) 'find': query,
+    if (play) 'play': '1',
+  },
+).toString();
+
+class _GuideButton extends StatelessWidget {
+  const _GuideButton(this.item, this.term, this.ru);
+  final _VarietyItem item;
+  final String term;
+  final bool ru;
+  @override
+  Widget build(BuildContext context) {
+    final index = _guideIndex[item.slug];
+    if (index == null) return const SizedBox.shrink();
+    final match = _guideMatches(item.slug, term);
+    final n = index.names.length ~/ 2;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+      child: SizedBox(
+        width: double.infinity,
+        child: TextButton.icon(
+          key: Key('guide-open-${item.slug}'),
+          style: TextButton.styleFrom(
+            alignment: AlignmentDirectional.centerStart,
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer
+                .withValues(alpha: .32),
+          ),
+          onPressed: () =>
+              context.push(_guidePath(item.slug, query: match ? term : '')),
+          icon: const Icon(Icons.auto_stories_outlined, size: 19),
+          label: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  match
+                      ? (ru ? 'Найдено в справочнике' : 'Found in the guide')
+                      : (ru
+                            ? 'Ещё в справочнике · $n'
+                            : 'More in the guide · $n'),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GuidePage extends StatefulWidget {
+  const _GuidePage({
+    super.key,
+    required this.item,
+    required this.initialQuery,
+    required this.play,
+  });
+  final _VarietyItem item;
+  final String initialQuery;
+  final bool play;
+  @override
+  State<_GuidePage> createState() => _GuidePageState();
+}
+
+class _GuidePageState extends State<_GuidePage> {
+  late final query = TextEditingController(text: widget.initialQuery);
+  late bool playing = widget.play;
+  late Future<List<_GuideEntry>> cards;
+  List<_Specimen> _original = [];
+  bool? previousRu;
+  AssetBundle? lastBundle;
+  @override
+  void dispose() {
+    query.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final bundle = DefaultAssetBundle.of(context);
+    if (ru != previousRu || bundle != lastBundle) {
+      lastBundle = bundle;
+      previousRu = ru;
+      cards = _load(bundle, ru);
+    }
+  }
+
+  Future<List<_GuideEntry>> _load(AssetBundle bundle, bool ru) async {
+    final index = _guideIndex[widget.item.slug]!;
+    final data = jsonDecode(
+      await bundle.loadString('assets/quizipedia/guide-${index.file}.json'),
+    ) as Map<String, dynamic>;
+    final original = await _loadCards(bundle, widget.item, ru);
+    if (bundle == lastBundle && previousRu == ru) _original = original;
+    final rows = (data[widget.item.slug] as List).cast<Map<String, dynamic>>();
+    return rows.map((r) => _GuideEntry(r, ru)).toList();
+  }
+
+  void back() {
+    if (playing && !widget.play) {
+      setState(() => playing = false);
+      return;
+    }
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/varieties/${widget.item.slug}');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = previousRu!;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        leading: BackButton(onPressed: back),
+        title: Text(
+          widget.item.label(ru),
+          style: theme.textTheme.titleMedium,
+          maxLines: 2,
+        ),
+        actions: [const _VarietyFeedback()],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 840),
+            child: FutureBuilder<List<_GuideEntry>>(
+              future: cards,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.refresh),
+                      onPressed: () =>
+                          setState(() => cards = _load(lastBundle!, ru)),
+                      label: Text(ru ? 'Загрузить ещё раз' : 'Retry'),
+                    ),
+                  );
+                }
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final entries = snapshot.requireData;
+                if (playing) {
+                  return _GuidePractice(
+                    key: ValueKey(ru),
+                    entries: entries,
+                    options: [for (final card in _original) card.entry.name],
+                    ru: ru,
+                    done: () => setState(() => playing = false),
+                  );
+                }
+                final visible = entries
+                    .where((e) => e.matches(query.text))
+                    .toList();
+                final term = _fold(query.text.trim());
+                final original = _original
+                    .where(
+                      (card) =>
+                          term.isEmpty ||
+                          _fold(
+                            '${card.entry.name} ${card.entry.fact} ${card.where} ${card.note}',
+                          ).contains(term),
+                    )
+                    .toList();
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              ru
+                                  ? 'Всего · ${visible.length + original.length}'
+                                  : 'Total · ${visible.length + original.length}',
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          FilledButton.tonalIcon(
+                            key: const Key('guide-practice'),
+                            onPressed: () => setState(() => playing = true),
+                            icon: const Icon(Icons.quiz_outlined, size: 18),
+                            label: Text(ru ? 'Угадать' : 'Practice'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+                      child: TextField(
+                        controller: query,
+                        onChanged: (_) => setState(() {}),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          filled: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          prefixIcon: const Icon(Icons.search),
+                          hintText: ru ? 'Поиск по статьям' : 'Search articles',
+                          suffixIcon: query.text.isEmpty
+                              ? null
+                              : IconButton(
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () => setState(query.clear),
+                                ),
+                        ),
+                      ),
+                    ),
+                    if (visible.isEmpty && original.isEmpty)
+                      Expanded(
+                        child: Center(
+                          child: Text(ru ? 'Нет совпадений' : 'No matches'),
+                        ),
+                      )
+                    else
+                      Expanded(
+                        child: Scrollbar(
+                          child: ListView.builder(
+                            key: ValueKey(query.text),
+                            padding: const EdgeInsets.fromLTRB(10, 0, 10, 24),
+                            itemCount: visible.length + original.length,
+                            itemBuilder: (context, index) {
+                              if (index < visible.length) {
+                                return _GuideArticle(visible[index], ru);
+                              }
+                              final card = original[index - visible.length];
+                              return Card(
+                                child: ExpansionTile(
+                                  key: PageStorageKey((
+                                    widget.item.slug,
+                                    card.entry.name,
+                                    index,
+                                  )),
+                                  leading: const Icon(Icons.image_outlined),
+                                  title: Text(card.entry.name),
+                                  children: [
+                                    _SpecimenStory(card, widget.item, ru),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GuideArticle extends StatelessWidget {
+  const _GuideArticle(this.entry, this.ru);
+  final _GuideEntry entry;
+  final bool ru;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SelectableText(
+              entry.title,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (_fold(entry.other) != _fold(entry.title))
+              Text(
+                entry.other,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            const SizedBox(height: 10),
+            SelectableText(
+              entry.article,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                icon: const Icon(Icons.open_in_new, size: 16),
+                onPressed: () => launchUrl(entry.url),
+                label: Text(
+                  '${ru ? 'Источник' : 'Source'} · ${entry.url.host.replaceFirst('www.', '')}',
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GuidePractice extends StatefulWidget {
+  const _GuidePractice({
+    super.key,
+    required this.entries,
+    required this.options,
+    required this.ru,
+    required this.done,
+  });
+  final List<_GuideEntry> entries;
+  final List<String> options;
+  final bool ru;
+  final VoidCallback done;
+  @override
+  State<_GuidePractice> createState() => _GuidePracticeState();
+}
+
+class _GuidePracticeState extends State<_GuidePractice> {
+  late final pool = [...widget.entries]..shuffle();
+  int step = 0;
+  String? pick;
+  late final options = List.generate(pool.length, (i) {
+    final options = <String>{
+      ...widget.options,
+      for (final row in pool) row.title,
+    };
+    final others =
+        options.where((v) => _fold(v) != _fold(pool[i].title)).toList()
+          ..shuffle();
+    return [pool[i].title, ...others.take(5)]..shuffle();
+  });
+  @override
+  Widget build(BuildContext context) {
+    final ru = widget.ru;
+    final entry = pool[step];
+    final colors = Theme.of(context).colorScheme;
+    return SingleChildScrollView(
+      key: ValueKey((step, pick)),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  ru ? 'Угадайте по описанию' : 'Identify by description',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              Text('${step + 1} / ${pool.length}'),
+            ],
+          ),
+          const SizedBox(height: 10),
+          LinearProgressIndicator(value: (step + 1) / pool.length),
+          const SizedBox(height: 18),
+          if (pick == null)
+            Text(
+              entry.clue,
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(height: 1.48),
+            )
+          else ...[
+            Text(
+              pick == entry.title
+                  ? (ru ? 'Верно!' : 'Correct!')
+                  : (ru ? 'Ответ: ${entry.title}' : 'Answer: ${entry.title}'),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 10),
+            FilledButton(
+              onPressed: step + 1 == pool.length
+                  ? widget.done
+                  : () => setState(() {
+                      step++;
+                      pick = null;
+                    }),
+              child: Text(
+                step + 1 == pool.length
+                    ? (ru ? 'К статьям' : 'Back to guide')
+                    : (ru ? 'Дальше' : 'Next'),
+              ),
+            ),
+            _GuideArticle(entry, ru),
+          ],
+          if (pick == null) ...[
+            const SizedBox(height: 18),
+            for (final v in options[step])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colors.onSurface,
+                  ),
+                  onPressed: () => setState(() => pick = v),
+                  child: Text(v, textAlign: TextAlign.center),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}

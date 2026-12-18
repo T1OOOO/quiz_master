@@ -1,0 +1,120 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:quiz_app/main.dart';
+
+/// Reads the checked-in quiz assets while keeping these tests independent of
+/// Flutter's generated asset manifest.
+class _DirectoryAssets extends CachingAssetBundle {
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      File(key).readAsStringSync();
+
+  @override
+  Future<ByteData> load(String key) async => key == 'AssetManifest.bin'
+      ? rootBundle.load(key)
+      : ByteData.sublistView(File(key).readAsBytesSync());
+}
+
+void main() {
+  test(
+    'Every collection has a bilingual guide with unique named entries',
+    () async {
+      final assets = _DirectoryAssets();
+      final names = await collectionNames(assets, true);
+      final guides = <String, List<Map<String, dynamic>>>{};
+      for (final file in [
+        'guide-food.json',
+        'guide-nature.json',
+        'guide-tasting.json',
+        'guide-world.json',
+      ]) {
+        final raw = jsonDecode(
+          File('assets/quizipedia/$file').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        for (final entry in raw.entries) {
+          guides[entry.key] = (entry.value as List)
+              .cast<Map<String, dynamic>>();
+        }
+      }
+      expect(guides.keys.toSet(), names.keys.toSet());
+      for (final row in guides.entries) {
+        expect(row.value, isNotEmpty, reason: row.key);
+        final titles = <String>{};
+        for (final article in row.value) {
+          final ru = article['ru'] as String;
+          final en = article['en'] as String;
+          expect(
+            (article['text'] as String).length,
+            greaterThanOrEqualTo(350),
+            reason: '${row.key} ru',
+          );
+          expect(
+            (article['english'] as String).length,
+            greaterThanOrEqualTo(350),
+            reason: '${row.key} en',
+          );
+          expect(en.trim(), isNotEmpty);
+          expect(names[row.key], isNot(contains(ru)));
+          expect(article['source'], startsWith('https://'), reason: row.key);
+          expect(
+            titles.add(ru.trim().toLowerCase()),
+            isTrue,
+            reason: '${row.key} duplicate title',
+          );
+          expect(
+            ru.trim().toLowerCase() == en.trim().toLowerCase() ||
+                titles.add(en.trim().toLowerCase()),
+            isTrue,
+            reason: '${row.key} duplicate English title',
+          );
+        }
+      }
+    },
+  );
+
+  testWidgets(
+    'Pilaf guide fits a narrow screen, searches, and practices six choices',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: const ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/pilaf?guide=1'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField);
+      expect(search, findsOneWidget);
+      await tester.enterText(search, 'рис');
+      await tester.pumpAndSettle();
+      expect(find.byType(Card), findsAtLeastNWidgets(1));
+
+      await tester.tap(find.byKey(const Key('guide-practice')));
+      await tester.pumpAndSettle();
+      final choices = find.byType(OutlinedButton);
+      expect(choices, findsNWidgets(6));
+      await tester.ensureVisible(choices.first);
+      await tester.tap(choices.first);
+      await tester.pumpAndSettle();
+      expect(find.byType(FilledButton), findsAtLeastNWidgets(1));
+      expect(find.text('Дальше'), findsOneWidget);
+      await tester.ensureVisible(find.text('Дальше'));
+      await tester.tap(find.text('Дальше'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 / 2'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
