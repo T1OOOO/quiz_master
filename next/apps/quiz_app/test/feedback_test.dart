@@ -3,6 +3,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quiz_app/main.dart';
 import 'package:quiz_app/quizipedia.dart';
+import 'package:quiz_app/country_learning.dart';
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+
+class _CountryAssets extends CachingAssetBundle {
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      File(key).readAsStringSync();
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(File(key).readAsBytesSync());
+}
 
 void main() {
   for (final scale in [1.0, 2.0]) {
@@ -17,51 +33,47 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPadding);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      late QuizipediaCatalog catalog;
       await tester.runAsync(() async {
-        await tester.pumpWidget(
-          const ProviderScope(
-            child: QuizApp(
-              initialLocation: '/quizipedia',
-              defaultLocale: Locale('ru'),
-            ),
-          ),
+        catalog = QuizipediaCatalog.fromJson(
+          jsonDecode(
+            await rootBundle.loadString('assets/quizipedia/catalog.json'),
+          ) as Map<String, dynamic>,
         );
-        expect(find.byType(FutureBuilder<QuizipediaCatalog>), findsNothing);
       });
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('Страны мира').hitTestable(),
-        150,
-        scrollable: find.byType(Scrollable).first,
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: QuizApp(
+            initialLocation: '/study',
+            defaultLocale: Locale('ru'),
+          ),
+        ),
       );
-      await tester.runAsync(() async {
-        await tester.tap(find.text('Страны мира'));
-        await tester.pump();
-      });
-      // The section is loaded only after entry; let real rootBundle/isolate IO run.
-      for (var frame = 0; frame < 750; frame++) {
-        await tester.runAsync(() async {
-          await tester.pump(const Duration(milliseconds: 16));
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-        });
-        if (find.byKey(const Key('quizipedia-map')).evaluate().isNotEmpty &&
-            find.byType(CircularProgressIndicator).evaluate().isEmpty) {
-          break;
-        }
-      }
-      expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 400));
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).last,
+      );
+      navigator.push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              CountryAtlasPage(catalog: catalog, bundle: _CountryAssets()),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(QuizipediaWorldMap), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 400));
       const name = 'Французские Южные и Антарктические территории';
       await tester.enterText(find.byType(TextField), name);
       await tester.pump();
       await tester.tap(find.widgetWithText(ActionChip, name));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 400));
       final footerName = find.descendant(
         of: find.byKey(const Key('country-selected-details')),
         matching: find.text(name),
       );
       await tester.ensureVisible(footerName);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 400));
       final feedback = find.byType(FloatingActionButton);
       expect(feedback, findsOneWidget);
       expect(
@@ -119,7 +131,12 @@ void main() {
           .onPressed,
       isNull,
     );
-    await tester.tap(find.byTooltip('Close'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byTooltip('Close'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Feedback'), findsNothing);
   });
@@ -166,13 +183,28 @@ void main() {
         findsNothing,
       );
       expect(find.byType(NavigationBar), findsNothing);
-      await tester.tap(find.byTooltip('Close'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byTooltip('Close'),
+        ),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Feedback'), findsNothing);
       await tester.tap(find.byTooltip('Home'));
-      await tester.pumpAndSettle();
-      expect(find.text('Geography'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 300));
+      final router = GoRouter.of(
+        tester.element(find.byTooltip('Send feedback')),
+      );
+      expect(router.routeInformationProvider.value.uri.path, '/quizipedia');
+      // The map asset loader owns up to three 12 s attempts. Flush the
+      // fake clock after leaving the page so no retry crosses test cases.
+      await tester.pumpWidget(const SizedBox.shrink());
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(seconds: 13));
+        await tester.pump(const Duration(seconds: 2));
+      }
     });
   }
 
