@@ -26,6 +26,7 @@ void main() {
     () async {
       final assets = _DirectoryAssets();
       final names = await collectionNames(assets, true);
+      final englishNames = await collectionNames(assets, false);
       final guides = <String, List<Map<String, dynamic>>>{};
       for (final file in [
         'guide-food.json',
@@ -60,6 +61,7 @@ void main() {
           );
           expect(en.trim(), isNotEmpty);
           expect(names[row.key], isNot(contains(ru)));
+          expect(englishNames[row.key], isNot(contains(en)));
           expect(article['source'], startsWith('https://'), reason: row.key);
           expect(
             titles.add(ru.trim().toLowerCase()),
@@ -113,7 +115,14 @@ void main() {
       await tester.ensureVisible(find.text('Дальше'));
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
-      expect(find.text('2 / 2'), findsOneWidget);
+      final count =
+          (jsonDecode(
+                    File('assets/quizipedia/guide-food.json')
+                        .readAsStringSync(),
+                  )['pilaf']
+                  as List)
+              .length;
+      expect(find.text('2 / $count'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

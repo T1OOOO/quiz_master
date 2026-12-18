@@ -1,0 +1,2604 @@
+{
+  "baseline": "3eb67865c3d1",
+  "language": "ru",
+  "quiz_count": 120,
+  "round_count": 288,
+  "material_count": 6747,
+  "minimum": 350,
+  "method": "python study/audit_explanations.py --check",
+  "short_before": 3400,
+  "short_after": 0,
+  "unique_articles_added": 3248,
+  "minimum_new_body_and_fact": 451,
+  "guide_collections": 61,
+  "guide_additions": 122,
+  "review": "Agent-assisted drafting and screening with manual spot checks. Structural validation covers all rounds. Individual facts have not all been independently verified.",
+  "updated_question_records": 701,
+  "changed_answer_count": 323,
+  "answer_changes": [
+    {
+      "bank": "quizzes/Psychology/phobias_animals.json",
+      "ids": [
+        "q_phobias_part_10_1"
+      ],
+      "previous": "Лошадей (эквинофобия)",
+      "answer": "Лошадей"
+    },
+    {
+      "bank": "quizzes/Psychology/phobias_animals.json",
+      "ids": [
+        "q_phobias_part_10_12"
+      ],
+      "previous": "Арахнофобия (страх пауков)",
+      "answer": "Арахнофобия"
+    },
+    {
+      "bank": "quizzes/Psychology/phobias_animals.json",
+      "ids": [
+        "q_phobias_part_11_7"
+      ],
+      "previous": "Среднестатистический (согласно некоторым данным)",
+      "answer": "9,1%"
+    },
+    {
+      "bank": "quizzes/Psychology/phobias_animals.json",
+      "ids": [
+        "q_phobias_part_6_10"
+      ],
+      "previous": "9,1% – 12,5%",
+      "answer": "12,5%"
+    },
+    {
+      "bank": "quizzes/Psychology/phobias_animals.json",
+      "ids": [
+        "q_phobias_part_6_21"
+      ],
+      "previous": "Желтые продукты и школьные автобусы",
+      "answer": "Жёлтые продукты и школьные автобусы"
+    },
+    {
+      "bank": "quizzes/Psychology/phobias_general.json",
+      "ids": [
+        "q_phobias_part_5_6"
+      ],
+      "previous": "Мальчиками",
+      "answer": "Гилофобия"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_5.json",
+      "ids": [
+        "q_ha1_p5_10"
+      ],
+      "previous": "Зеленый",
+      "answer": "Лосьон после бритья"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_1.json",
+      "ids": [
+        "q_ha1_p1_10"
+      ],
+      "previous": "Красная",
+      "answer": "Американскую стоматологическую ассоциацию"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_1.json",
+      "ids": [
+        "q_ha1_p1_21"
+      ],
+      "previous": "Рейс 170",
+      "answer": "American Airlines"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_11"
+      ],
+      "previous": "Ларри Бальзак",
+      "answer": "Офицер Бальзак"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_21"
+      ],
+      "previous": "10",
+      "answer": "9"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_14"
+      ],
+      "previous": "8:00",
+      "answer": "Ночное отключение электричества"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_5"
+      ],
+      "previous": "В питомнике (The Kennel)",
+      "answer": "Паука-птицееда"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_1.json",
+      "ids": [
+        "q_ha1_p1_18"
+      ],
+      "previous": "Стеклянные снежные шары (Snow Globes)",
+      "answer": "Стеклянные ёлочные игрушки"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_40_new_year_traditions_2_41"
+      ],
+      "previous": "Пушок",
+      "answer": "Коляда"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_lore.json",
+      "ids": [
+        "8687863e-2339-49a2-8d55-e2ccbd3d930e"
+      ],
+      "previous": "Золотая искра",
+      "answer": "Жизненную сущность трансформера"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_3"
+      ],
+      "previous": "Знаменитый спортсмен (Бо Джексон или бейсболист)",
+      "answer": "Майкла Джордана"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_6"
+      ],
+      "previous": "Свитер",
+      "answer": "Верёвку с подвесной рукояткой"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_7_new_year_traditions_2_8"
+      ],
+      "previous": "Цинга",
+      "answer": "Первый гость (first-footer)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_81_new_year_mythology_82"
+      ],
+      "previous": "Комета",
+      "answer": "Виксен"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_5_new_year_traditions_1_6"
+      ],
+      "previous": "Чтобы год был легким",
+      "answer": "Чтобы 'впрыгнуть' в январь, оставив проблемы сзади"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_13_new_year_traditions_2_14"
+      ],
+      "previous": "18",
+      "answer": "Двенадцать виноградин"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_74_new_year_traditions_2_75"
+      ],
+      "previous": "До свидания",
+      "answer": "Гранат"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_90_new_year_history_science_2_91"
+      ],
+      "previous": "Иран",
+      "answer": "Греция"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_57_new_year_cinema_ru_58"
+      ],
+      "previous": "Мясной холодец",
+      "answer": "Заливная рыба"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_54_new_year_history_science_1_55"
+      ],
+      "previous": "Джентльмены удачи",
+      "answer": "Эта веселая планета"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_55_new_year_traditions_2_56"
+      ],
+      "previous": "8",
+      "answer": "Тосикоси соба"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_70_new_year_traditions_2_71"
+      ],
+      "previous": "Pogonophobia",
+      "answer": "Дзёя-но-канэ"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_34_new_year_history_science_1_35"
+      ],
+      "previous": "Фиджи",
+      "answer": "Кирибати"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_28_new_year_mythology_29"
+      ],
+      "previous": "Драгоценные камни",
+      "answer": "Золотые монеты"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_53_new_year_mythology_54"
+      ],
+      "previous": "1 выпуск",
+      "answer": "8 выпуск"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_8_new_year_traditions_1_9"
+      ],
+      "previous": "Блюдце с молоком",
+      "answer": "Деревянную лошадку Дала"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_3_new_year_traditions_2_4"
+      ],
+      "previous": "Эми Полер",
+      "answer": "Хогманай"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_50_new_year_traditions_2_51"
+      ],
+      "previous": "Полярный экспресс",
+      "answer": "Осодзи"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_58_new_year_history_science_1_59"
+      ],
+      "previous": "Художница",
+      "answer": "Скрипачка"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_37_new_year_traditions_2_38"
+      ],
+      "previous": "Кашалот (Sperm whale)",
+      "answer": "Пуэрта-дель-Соль"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_arts_literature.json",
+      "ids": [
+        "q_new_year_arts_literature_53_new_year_arts_literature_54"
+      ],
+      "previous": "Ну, погоди!",
+      "answer": "Зима в Простоквашино"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_20_new_year_traditions_2_21"
+      ],
+      "previous": "Скрэнтон",
+      "answer": "Хацумодэ"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_63_new_year_traditions_2_64"
+      ],
+      "previous": "Fear of ice",
+      "answer": "Кадомацу"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_13"
+      ],
+      "previous": "Colgate",
+      "answer": "Он пугается старика Марли"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_10_new_year_history_science_1_11"
+      ],
+      "previous": "Шри-Ланка",
+      "answer": "Мьянма"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_11_new_year_history_science_2_12"
+      ],
+      "previous": "3",
+      "answer": "Шесть"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_26_new_year_traditions_1_27"
+      ],
+      "previous": "Швеция",
+      "answer": "Словакия, Чехия, Финляндия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_53_new_year_history_science_1_54"
+      ],
+      "previous": "Двенадцать месяцев",
+      "answer": "Падал прошлогодний снег"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_intl.json",
+      "ids": [
+        "q_cinema_intl_27"
+      ],
+      "previous": "Джек Фрост",
+      "answer": "Ледяной Джек"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_16_new_year_history_science_1_17"
+      ],
+      "previous": "Чили",
+      "answer": "Аргентина"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_87_new_year_history_science_2_88"
+      ],
+      "previous": "Они не дышат зимой",
+      "answer": "Их хвоинки покрыты восковым слоем (кутикулой), снижающим испарение"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_47_new_year_traditions_2_48"
+      ],
+      "previous": "Деревянный Ник",
+      "answer": "Тио де Надаль (Tió de Nadal)"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_animation_unicron_tech.json",
+      "ids": [
+        "q_transformers_part_5_8_tf_109"
+      ],
+      "previous": "Кейси Кейсем",
+      "answer": "Дон Мессик"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_3_new_year_cinema_ru_4"
+      ],
+      "previous": "Николай Расторгуев",
+      "answer": "Борис Гребенщиков"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_50_new_year_history_science_1_51"
+      ],
+      "previous": "Зигзаг удачи",
+      "answer": "Ледяная внучка"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_intl.json",
+      "ids": [
+        "q_cinema_intl_43"
+      ],
+      "previous": "Прохожего, указывающего дорогу в холле",
+      "answer": "Самого себя"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_18_new_year_history_science_1_19"
+      ],
+      "previous": "Пальма",
+      "answer": "Цветущий персик или мандарин"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_31_new_year_history_science_1_32"
+      ],
+      "previous": "Для игры в прятки",
+      "answer": "Это 'Año Viejo', который сожгут в полночь"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_9_new_year_traditions_1_10"
+      ],
+      "previous": "Заметает зима",
+      "answer": "Приходи на меня посмотреть"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_39_new_year_cinema_ru_40"
+      ],
+      "previous": "Часы",
+      "answer": "Бритву с плавающими ножами"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_70_new_year_cinema_ru_71"
+      ],
+      "previous": "Михаил Жаров",
+      "answer": "Александр Хвыля"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_30_new_year_history_science_1_31"
+      ],
+      "previous": "Кипр",
+      "answer": "Испания"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_18_new_year_mythology_19"
+      ],
+      "previous": "Чтобы дети не играли с ними",
+      "answer": "Чтобы ведьмы не украли их для полетов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_41_new_year_mythology_42"
+      ],
+      "previous": "Вино",
+      "answer": "Гиннесс"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_32_new_year_traditions_2_33"
+      ],
+      "previous": "Зимние эльфы",
+      "answer": "Йольские парни (Jólasveinarnir)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_91_new_year_history_science_2_92"
+      ],
+      "previous": "Козунак",
+      "answer": "Баница"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_24_new_year_mythology_25"
+      ],
+      "previous": "Камень",
+      "answer": "Кусок угля"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_93_new_year_mythology_94"
+      ],
+      "previous": "Армения",
+      "answer": "Греция"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_1_new_year_traditions_1_2"
+      ],
+      "previous": "Коста-Рика",
+      "answer": "Панама"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_29_new_year_traditions_2_30"
+      ],
+      "previous": "Фосфор",
+      "answer": "Магний или алюминий"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_35_new_year_history_science_1_36"
+      ],
+      "previous": "Фикус",
+      "answer": "Манговое дерево или банан"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_65_new_year_history_science_1_66"
+      ],
+      "previous": "Ёлки Новые",
+      "answer": "Ёлки 2"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_3_new_year_traditions_1_4"
+      ],
+      "previous": "Огромные факелы",
+      "answer": "Бочки с дегтем, которые катят по улицам"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_24_new_year_traditions_2_25"
+      ],
+      "previous": "Дюймы",
+      "answer": "Микки (Mickeys)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_35_new_year_cinema_ru_36"
+      ],
+      "previous": "Казань",
+      "answer": "Москва"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_14_new_year_history_science_1_15"
+      ],
+      "previous": "Колумбия",
+      "answer": "Эквадор"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_42_new_year_traditions_2_43"
+      ],
+      "previous": "Глаз",
+      "answer": "Нос"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_1_new_year_food_drinks_2"
+      ],
+      "previous": "Последняя сказка Риты",
+      "answer": "Северный ветер"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_17_new_year_history_science_1_18"
+      ],
+      "previous": "Джибути",
+      "answer": "Эфиопия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_19_new_year_history_science_1_20"
+      ],
+      "previous": "Англия",
+      "answer": "Германия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_32_new_year_history_science_1_33"
+      ],
+      "previous": "Стирать одежду",
+      "answer": "Подметать пол"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_36_new_year_history_science_1_37"
+      ],
+      "previous": "Филиппины",
+      "answer": "Лаос"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_95_new_year_mythology_96"
+      ],
+      "previous": "Вьетнам",
+      "answer": "Китай"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_30_new_year_traditions_1_31"
+      ],
+      "previous": "Отца Кейт",
+      "answer": "Брата главного героя (Брэда)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_67_new_year_traditions_1_68"
+      ],
+      "previous": "Испания",
+      "answer": "Молдавия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_30_new_year_traditions_2_31"
+      ],
+      "previous": "Бразилия",
+      "answer": "Венесуэла (Каракас)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_67_new_year_history_science_2_68"
+      ],
+      "previous": "451",
+      "answer": "212"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_46_new_year_mythology_47"
+      ],
+      "previous": "Имя бога холода",
+      "answer": "Праздник середины зимы и зимнего солнцестояния"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_86_new_year_cinema_ru_87"
+      ],
+      "previous": "Карнавальная ночь",
+      "answer": "Ирония судьбы, или С легким паром!"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_31_new_year_food_drinks_32"
+      ],
+      "previous": "Огонь",
+      "answer": "Золото и богатство"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_14_new_year_mythology_15"
+      ],
+      "previous": "Тапио (хотя он бог леса, но покровительствует охотникам-лыжникам)",
+      "answer": "Лемминкяйнен"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_90_new_year_mythology_91"
+      ],
+      "previous": "Исландия",
+      "answer": "Эстония"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_38_new_year_traditions_1_39"
+      ],
+      "previous": "Слалом",
+      "answer": "Фристайл (акробатика)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_intl.json",
+      "ids": [
+        "q_cinema_intl_31"
+      ],
+      "previous": "Слишком высокий",
+      "answer": "Случайно подслушал разговор"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_20_new_year_cinema_ru_21"
+      ],
+      "previous": "Медведь (Степан)",
+      "answer": "Собака (Пират и Йоко)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_67_new_year_cinema_ru_68"
+      ],
+      "previous": "Мосфильм",
+      "answer": "Телецентр Останкино"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_6_new_year_food_drinks_7"
+      ],
+      "previous": "O Tannenbaum",
+      "answer": "Hark! The Herald Angels Sing"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_56_new_year_history_science_1_57"
+      ],
+      "previous": "Гела Месхи",
+      "answer": "Григорий Добрыгин"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_33_new_year_traditions_1_34"
+      ],
+      "previous": "Норвегия",
+      "answer": "Финляндия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_75_new_year_traditions_2_76"
+      ],
+      "previous": "Аргентина",
+      "answer": "Венесуэла (Каракас)"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_trivia.json",
+      "ids": [
+        "q_nature_raccoons_trivia_030"
+      ],
+      "previous": "Raccoon State",
+      "answer": "Ракета"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_18_new_year_cinema_ru_19"
+      ],
+      "previous": "Гида-экскурсовода",
+      "answer": "Министра"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_55_new_year_cinema_ru_56"
+      ],
+      "previous": "Ёлки 4",
+      "answer": "Ёлки 1914"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_13_new_year_food_drinks_14"
+      ],
+      "previous": "Золотая монета",
+      "answer": "Свинья"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_62_new_year_history_science_1_63"
+      ],
+      "previous": "Зигзаг удачи",
+      "answer": "Эта веселая планета"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_75_new_year_history_science_2_76"
+      ],
+      "previous": "20 mph",
+      "answer": "3 mph"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_105_new_year_mythology_106"
+      ],
+      "previous": "Полярный медведь",
+      "answer": "Бык Холода"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_20_new_year_traditions_1_21"
+      ],
+      "previous": "Бэтмен и Робин",
+      "answer": "Бэтмен возвращается (1992)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_73_new_year_traditions_2_74"
+      ],
+      "previous": "Праздник света",
+      "answer": "День Святой Люсии"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_77_new_year_traditions_2_78"
+      ],
+      "previous": "Wonderful Life",
+      "answer": "Auld Lang Syne"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_culture.json",
+      "ids": [
+        "q_nature_raccoons_culture_010"
+      ],
+      "previous": "Полощет белье персонажей",
+      "answer": "Мико"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_22_new_year_food_drinks_23"
+      ],
+      "previous": "В нем плавают яблоки",
+      "answer": "Над ним поджигают пропитанный ромом сахарный конус"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_49_new_year_history_science_1_50"
+      ],
+      "previous": "Париж",
+      "answer": "Санкт-Петербург"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_59_new_year_history_science_1_60"
+      ],
+      "previous": "Гардемарины, вперёд!",
+      "answer": "Чародеи"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_69_new_year_history_science_2_70"
+      ],
+      "previous": "15 mph",
+      "answer": "3 mph"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_28_new_year_traditions_1_29"
+      ],
+      "previous": "Солдаты неудачи",
+      "answer": "Отпуск по обмену"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_58_new_year_traditions_1_59"
+      ],
+      "previous": "Супермен",
+      "answer": "Праздничный броненосец"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_hardcore.json",
+      "ids": [
+        "fe7dbfbd-9ab1-42da-88f6-eb542915439d"
+      ],
+      "previous": "В грузовик-машину времени",
+      "answer": "Гигаватт"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_lore.json",
+      "ids": [
+        "bd28a2cc-b594-4afe-a10f-63cc909de375"
+      ],
+      "previous": "Проул (Prowl)",
+      "answer": "Проул"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_toys.json",
+      "ids": [
+        "f91ec97c-8468-4928-b821-7f8bde436e2a"
+      ],
+      "previous": "Она светилась",
+      "answer": "В лазерный пистолет"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_arts_literature.json",
+      "ids": [
+        "q_new_year_arts_literature_48_new_year_arts_literature_49"
+      ],
+      "previous": "О покупке подарков",
+      "answer": "О любви у камина"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_intl.json",
+      "ids": [
+        "q_cinema_intl_44"
+      ],
+      "previous": "Зикс",
+      "answer": "Бриона"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_46_new_year_cinema_ru_47"
+      ],
+      "previous": "Ледяным копьем",
+      "answer": "Посохом"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_84_new_year_history_science_1_85"
+      ],
+      "previous": "Троица",
+      "answer": "Коляда (или Йоль)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_95_new_year_history_science_1_96"
+      ],
+      "previous": "Лондон",
+      "answer": "Франкенмут (США, Мичиган)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_103_new_year_mythology_104"
+      ],
+      "previous": "Саамы",
+      "answer": "Якуты"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_42_new_year_traditions_1_43"
+      ],
+      "previous": "Италия",
+      "answer": "Великобритания (древние кельты)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_25_new_year_traditions_2_26"
+      ],
+      "previous": "Учителем младших классов",
+      "answer": "Сыном владельца почтовой академии"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_39_new_year_traditions_2_40"
+      ],
+      "previous": "Мультиварка",
+      "answer": "Гриль Джорджа Формана"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_2.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_391"
+      ],
+      "previous": "285 градусов",
+      "answer": "180 градусов"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_culture.json",
+      "ids": [
+        "q_nature_raccoons_culture_019"
+      ],
+      "previous": "Енота Кевина",
+      "answer": "Слай Купер"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_45_new_year_cinema_ru_46"
+      ],
+      "previous": "Инженер",
+      "answer": "Учительница русского языка и литературы"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_60_new_year_cinema_ru_61"
+      ],
+      "previous": "Пупса",
+      "answer": "Она не хотела куклу, она хотела ограбление"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_65_new_year_cinema_ru_66"
+      ],
+      "previous": "Лия Ахеджакова",
+      "answer": "Барбара Брыльска"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_68_new_year_mythology_69"
+      ],
+      "previous": "Картофелина",
+      "answer": "Пуговица"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_11_new_year_traditions_1_12"
+      ],
+      "previous": "Вилку",
+      "answer": "Он никого не одушевлял, это другой фильм"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_24_new_year_traditions_1_25"
+      ],
+      "previous": "Соковия",
+      "answer": "Алдовия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_41_new_year_traditions_2_42"
+      ],
+      "previous": "Математический",
+      "answer": "Департамент классической филологии (Classics Department)"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_hardcore.json",
+      "ids": [
+        "ffab36d7-2d33-4a5c-ba5e-71c648e545a8"
+      ],
+      "previous": "Очистители",
+      "answer": "Мегатрон"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_53_new_year_cinema_ru_54"
+      ],
+      "previous": "Меховую шубу",
+      "answer": "Фотоаппарат"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_9_new_year_food_drinks_10"
+      ],
+      "previous": "Грибы-лисички",
+      "answer": "Мед"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_33_new_year_food_drinks_34"
+      ],
+      "previous": "Златны Капр",
+      "answer": "Ваночни Капр"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_77_new_year_traditions_1_78"
+      ],
+      "previous": "Раздражение от мигающего света",
+      "answer": "Аллергия на споры плесени и пыльцу на хвое"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_27_new_year_traditions_2_28"
+      ],
+      "previous": "Мандариновая зависимость",
+      "answer": "Синдром рождественской елки"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_2.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_131"
+      ],
+      "previous": "Челюсть может двигаться в обоих направлениях (включая боковые движения)",
+      "answer": "Челюсть двигается только вверх-вниз"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_45_new_year_history_science_1_46"
+      ],
+      "previous": "Снеговик-почтовик",
+      "answer": "Зима в Простоквашино"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_68_new_year_history_science_2_69"
+      ],
+      "previous": "Самый длинный рождественский носок",
+      "answer": "Крупнейшая в мире битва снежками"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_82_new_year_history_science_2_83"
+      ],
+      "previous": "Картон и бумага",
+      "answer": "Крашеные гусиные перья"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_1_new_year_mythology_2"
+      ],
+      "previous": "Северный житель",
+      "answer": "Рождественский козел"
+    },
+    {
+      "bank": "quizzes/Collections/dogs-breeds.json",
+      "ids": [
+        "q_dog_history_299"
+      ],
+      "previous": "Терьер (жесткошерстный)",
+      "answer": "Цезарь"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_64_new_year_cinema_ru_65"
+      ],
+      "previous": "Олег Табаков",
+      "answer": "Георгий Вицин"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_21_new_year_history_science_1_22"
+      ],
+      "previous": "Малайзия",
+      "answer": "Филиппины"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_40_new_year_history_science_1_41"
+      ],
+      "previous": "Словакия",
+      "answer": "Болгария"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_22_new_year_traditions_1_23"
+      ],
+      "previous": "Бойфренд из будущего",
+      "answer": "Вечное сияние чистого разума"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_34_new_year_traditions_1_35"
+      ],
+      "previous": "Сара",
+      "answer": "Кейт"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_56_new_year_traditions_1_57"
+      ],
+      "previous": "Деревянный Ник",
+      "answer": "Tió de Nadal (или Caga Tió)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_60_new_year_traditions_1_61"
+      ],
+      "previous": "Могул",
+      "answer": "Трамплин (K-точка)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_62_new_year_traditions_1_63"
+      ],
+      "previous": "Фосфор",
+      "answer": "Магний или алюминий"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_18_new_year_traditions_2_19"
+      ],
+      "previous": "Полярная ось",
+      "answer": "Нулевой (Гринвичский) меридиан"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_19_new_year_traditions_2_20"
+      ],
+      "previous": "Египет",
+      "answer": "Китай"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_48_new_year_traditions_2_49"
+      ],
+      "previous": "Медную монету",
+      "answer": "Свечу или электрический светильник-горку"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_66_new_year_history_science_1_67"
+      ],
+      "previous": "Взрыв петард",
+      "answer": "Столкновение автобуса с бензовозом"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_69_new_year_history_science_1_70"
+      ],
+      "previous": "Чудо на 34-й улице",
+      "answer": "Эта прекрасная жизнь (It's a Wonderful Life)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_107_new_year_history_science_1_108"
+      ],
+      "previous": "Grand American Parade",
+      "answer": "Macy's Thanksgiving Day Parade"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_27_new_year_mythology_28"
+      ],
+      "previous": "Пост",
+      "answer": "Двенадцать дней Рождества"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_arts_literature.json",
+      "ids": [
+        "q_new_year_arts_literature_35_new_year_arts_literature_36"
+      ],
+      "previous": "Сергею Эфрону",
+      "answer": "Райнеру Марии Рильке"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_32_new_year_cinema_ru_33"
+      ],
+      "previous": "Ребенком, который не дает ему спать",
+      "answer": "Персонажем Сергея Светлакова"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_42_new_year_history_science_1_43"
+      ],
+      "previous": "Япония",
+      "answer": "Китай"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_55_new_year_history_science_1_56"
+      ],
+      "previous": "Выигрыш в лотерею 1 миллиона",
+      "answer": "Богатый барон влюбляется в простую девушку"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_44_new_year_history_science_2_45"
+      ],
+      "previous": "Россия",
+      "answer": "Япония"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_92_new_year_history_science_2_93"
+      ],
+      "previous": "Они слишком дорогие",
+      "answer": "Они 'разгребают' удачу назад и могут 'улететь' с вашим счастьем"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_12_new_year_mythology_13"
+      ],
+      "previous": "Майя",
+      "answer": "Японцы"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_45_new_year_mythology_46"
+      ],
+      "previous": "Сербия",
+      "answer": "Россия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_58_new_year_mythology_59"
+      ],
+      "previous": "Япония",
+      "answer": "США"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_64_new_year_traditions_1_65"
+      ],
+      "previous": "Склонность к накопительству",
+      "answer": "Процесс, когда небольшое событие быстро нарастает и становится масштабным"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_49_new_year_traditions_2_50"
+      ],
+      "previous": "Золотой ключ",
+      "answer": "Маринованный огурец (Christmas Pickle)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_5_new_year_cinema_ru_6"
+      ],
+      "previous": "Компьютер",
+      "answer": "Чтобы дедушка был рядом"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_46_new_year_history_science_1_47"
+      ],
+      "previous": "Президент и его внучка",
+      "answer": "Приходи на меня посмотреть"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_88_new_year_mythology_89"
+      ],
+      "previous": "Бутылку вина",
+      "answer": "Плод граната"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_6_new_year_traditions_1_7"
+      ],
+      "previous": "Польша",
+      "answer": "Великобритания"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_7_new_year_traditions_1_8"
+      ],
+      "previous": "Тронко",
+      "answer": "Цепу"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_13_new_year_traditions_1_14"
+      ],
+      "previous": "Бедная Саша",
+      "answer": "Приходи на меня посмотреть"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_18_new_year_traditions_1_19"
+      ],
+      "previous": "Плотником",
+      "answer": "Сыном владельца почтовой академии"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_40_new_year_traditions_1_41"
+      ],
+      "previous": "Клюшка",
+      "answer": "Спортсмены управляют санями телом (руками и ногами)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_53_new_year_traditions_1_54"
+      ],
+      "previous": "С налоговым инспектором",
+      "answer": "С женой влиятельного силового чиновника"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_61_new_year_traditions_2_62"
+      ],
+      "previous": "Freezing rain",
+      "answer": "Storm with 35mph+ winds and low visibility for 3+ hours"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_99_new_year_history_science_2_100"
+      ],
+      "previous": "Больше путешествовать",
+      "answer": "Начать ходить в спортзал (худеть)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_22_new_year_mythology_23"
+      ],
+      "previous": "Звездный дождь",
+      "answer": "Северное сияние"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_25_new_year_mythology_26"
+      ],
+      "previous": "Чтобы в доме было чисто",
+      "answer": "Чтобы ведьмы не украли их для полетов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_26_new_year_mythology_27"
+      ],
+      "previous": "Болгария",
+      "answer": "Украина"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_64_new_year_mythology_65"
+      ],
+      "previous": "Рекорд ЮНЕСКО",
+      "answer": "Рекорд Гиннесса"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_90_new_year_cinema_ru_91"
+      ],
+      "previous": "Дальнего родственника",
+      "answer": "Её отца"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_112_new_year_history_science_1_113"
+      ],
+      "previous": "Spring Forward",
+      "answer": "Boxing Day Rush"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_74_new_year_history_science_2_75"
+      ],
+      "previous": "99%",
+      "answer": "90%"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_108_new_year_history_science_2_109"
+      ],
+      "previous": "Ровно 100 метров",
+      "answer": "Более 67 метров (221 фут)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_71_new_year_traditions_1_72"
+      ],
+      "previous": "Пластик ПВХ",
+      "answer": "Акрил или поликарбонат"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_arts_literature.json",
+      "ids": [
+        "q_new_year_arts_literature_19_new_year_arts_literature_20"
+      ],
+      "previous": "Эффект елки",
+      "answer": "Мелотерапия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_93_new_year_history_science_2_94"
+      ],
+      "previous": "Осьминог",
+      "answer": "Омар (лобстер)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_37_new_year_mythology_38"
+      ],
+      "previous": "Башмаки",
+      "answer": "Метлы и швабры"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_39_new_year_mythology_40"
+      ],
+      "previous": "Скатывать его в шарики и бросать в птиц",
+      "answer": "Стучать им по стенам и дверям дома"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_67_new_year_mythology_68"
+      ],
+      "previous": "Рекорд по прыжкам в воду",
+      "answer": "Мировой рекорд массового сбора"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_89_new_year_mythology_90"
+      ],
+      "previous": "Азорские острова",
+      "answer": "Микронезия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_94_new_year_mythology_95"
+      ],
+      "previous": "Германия",
+      "answer": "Австрия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_96_new_year_mythology_97"
+      ],
+      "previous": "Замороженный дождь",
+      "answer": "Эдвард вырезает ледяные скульптуры"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_2_new_year_traditions_1_3"
+      ],
+      "previous": "Для защиты от злых духов",
+      "answer": "Чтобы богатство хозяев было тяжелым"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_16_new_year_traditions_1_17"
+      ],
+      "previous": "Харви Дент",
+      "answer": "Освальд Кобблпот"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_25_new_year_food_drinks_26"
+      ],
+      "previous": "Тишину",
+      "answer": "Изобилие и прогресс (рыба плывет вперед)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_28_new_year_food_drinks_29"
+      ],
+      "previous": "Картофельное пюре",
+      "answer": "Черноглазый горох и рис"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_34_new_year_food_drinks_35"
+      ],
+      "previous": "Пунш",
+      "answer": "Эгг-ног"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_8_new_year_history_science_1_9"
+      ],
+      "previous": "Эфиопия",
+      "answer": "Иран"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_17_new_year_traditions_1_18"
+      ],
+      "previous": "Швейцария",
+      "answer": "Чехословакия и ГДР"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_49_new_year_traditions_1_50"
+      ],
+      "previous": "Термиты",
+      "answer": "Черви мопане"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_34_new_year_cinema_ru_35"
+      ],
+      "previous": "Выиграть в лотерею",
+      "answer": "Сделать предложение руки и сердца"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_50_new_year_cinema_ru_51"
+      ],
+      "previous": "Не делайте из еды культа!",
+      "answer": "О, тепленькая пошла!"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_37_new_year_traditions_1_38"
+      ],
+      "previous": "Снеговик",
+      "answer": "Черт (Крампус)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_51_new_year_traditions_1_52"
+      ],
+      "previous": "Сурваки",
+      "answer": "Mari Lwyd"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_73_new_year_cinema_ru_74"
+      ],
+      "previous": "Он был недоволен костюмом",
+      "answer": "Его роль была слишком маленькой"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_83_new_year_cinema_ru_84"
+      ],
+      "previous": "Корней Чуковский",
+      "answer": "Александр Афанасьев (народные сказки)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_100_new_year_history_science_1_101"
+      ],
+      "previous": "Christmas (Мичиган)",
+      "answer": "Santa Claus (Индиана)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_94_new_year_history_science_2_95"
+      ],
+      "previous": "Зеркало",
+      "answer": "Пучок сена"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_9_new_year_mythology_10"
+      ],
+      "previous": "Это просто традиция, возникшая в XIX веке",
+      "answer": "Маленькая девочка Вирджиния О’Хэнлон"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_99_new_year_mythology_100"
+      ],
+      "previous": "Футурама",
+      "answer": "Бэтмен. Мультсериал (эпизод 'Christmas With the Joker')"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_55_new_year_traditions_1_56"
+      ],
+      "previous": "Хлорофилл",
+      "answer": "Пинен (терпены)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_44_new_year_traditions_2_45"
+      ],
+      "previous": "Это зависит от температуры",
+      "answer": "Ложь (он прозрачный/полупрозрачный)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_31_new_year_traditions_2_32"
+      ],
+      "previous": "Шведы",
+      "answer": "Исландцы"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_44_new_year_food_drinks_45"
+      ],
+      "previous": "Последний удар часов",
+      "answer": "Первого гостя, приносящего уголь"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_31_new_year_mythology_32"
+      ],
+      "previous": "He retires",
+      "answer": "He falls off a roof"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_14_new_year_traditions_1_15"
+      ],
+      "previous": "Ёлки 2",
+      "answer": "Ёлки 5"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_76_new_year_traditions_2_77"
+      ],
+      "previous": "Средиземье",
+      "answer": "Нарния"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_84_new_year_cinema_ru_85"
+      ],
+      "previous": "Министра культуры",
+      "answer": "Президента России"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_33_new_year_history_science_1_34"
+      ],
+      "previous": "Ловля рыбы руками",
+      "answer": "Перетягивание каната через реку"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_114_new_year_history_science_1_115"
+      ],
+      "previous": "За дровами",
+      "answer": "За подснежниками"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_96_new_year_history_science_2_97"
+      ],
+      "previous": "Говядина",
+      "answer": "Гусь или курица"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_44_new_year_mythology_45"
+      ],
+      "previous": "Книги со стихами",
+      "answer": "Красные конверты с деньгами (Хунбао)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_33_new_year_traditions_2_34"
+      ],
+      "previous": "Голубой",
+      "answer": "Весь спектр (снег полупрозрачен)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_intl.json",
+      "ids": [
+        "q_cinema_intl_46"
+      ],
+      "previous": "Собаки (Альберт и Дафна)",
+      "answer": "Олень"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_23_new_year_cinema_ru_24"
+      ],
+      "previous": "Кафе 'Снежинка'",
+      "answer": "Это не ресторан, а Дом Культуры"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_62_new_year_cinema_ru_63"
+      ],
+      "previous": "Ну что вы все, как дети малые?",
+      "answer": "Какая гадость эта ваша заливная рыба!"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_98_new_year_history_science_1_99"
+      ],
+      "previous": "2005",
+      "answer": "2015"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_13_new_year_mythology_14"
+      ],
+      "previous": "Тюр",
+      "answer": "Один (Вотан)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_74_new_year_traditions_1_75"
+      ],
+      "previous": "Дания",
+      "answer": "Великобритания (Музей Виктории и Альберта)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_57_new_year_traditions_2_58"
+      ],
+      "previous": "A night where it snows more than 10 inches",
+      "answer": "A period where the sun doesn't rise for over 24 hours"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_culture.json",
+      "ids": [
+        "q_nature_raccoons_culture_035"
+      ],
+      "previous": "Страна чудес Вилли (Willy's Wonderland)",
+      "answer": "Шапка из енотового меха"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_85_new_year_cinema_ru_86"
+      ],
+      "previous": "С легким паром!",
+      "answer": "О, тепленькая пошла!"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_41_new_year_food_drinks_42"
+      ],
+      "previous": "Ирландия",
+      "answer": "Шотландия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_93_new_year_history_science_1_94"
+      ],
+      "previous": "15-20 лет",
+      "answer": "7-10 лет"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_59_new_year_traditions_1_60"
+      ],
+      "previous": "Ирина Роднина",
+      "answer": "Такого атлета не существует в истории"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_35_new_year_food_drinks_36"
+      ],
+      "previous": "Лимон",
+      "answer": "Картофель (хотя это овощ)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_88_new_year_history_science_2_89"
+      ],
+      "previous": "Италия",
+      "answer": "Дания"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_97_new_year_history_science_2_98"
+      ],
+      "previous": "Серебряную монету",
+      "answer": "Кусок угля"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_52_new_year_traditions_1_53"
+      ],
+      "previous": "Марковия",
+      "answer": "Алдовия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_69_new_year_traditions_1_70"
+      ],
+      "previous": "Зависимость от мандаринов",
+      "answer": "Аллергия на споры плесени и пыльцу, живущую на живой хвое"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_52_new_year_traditions_2_53"
+      ],
+      "previous": "Стеклярус",
+      "answer": "Литой полиэтилен"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_62_new_year_traditions_2_63"
+      ],
+      "previous": "Over 500",
+      "answer": "Around 50"
+    },
+    {
+      "bank": "quizzes/Collections/philias-abstract-other.json",
+      "ids": [
+        "q_philias_100_73"
+      ],
+      "previous": "Фуррифилия",
+      "answer": "Плюшефилия"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_2.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_248"
+      ],
+      "previous": "285 градусов",
+      "answer": "180 градусов"
+    },
+    {
+      "bank": "quizzes/Nature/Dogs/dogs_biology_senses_part_3.json",
+      "ids": [
+        "q_dog_biology_368"
+      ],
+      "previous": "400 миллионов",
+      "answer": "700 миллионов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_36_new_year_cinema_ru_37"
+      ],
+      "previous": "О пользе смеха",
+      "answer": "Есть ли жизнь на Марсе?"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_98_new_year_cinema_ru_99"
+      ],
+      "previous": "Себейкины и Полуорковы",
+      "answer": "Ивановы и Петровы"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_42_new_year_food_drinks_43"
+      ],
+      "previous": "Мексика",
+      "answer": "Бразилия"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_81_new_year_history_science_1_82"
+      ],
+      "previous": "1896 (Первый ЧМ)",
+      "answer": "2005"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_99_new_year_history_science_1_100"
+      ],
+      "previous": "Space Pine",
+      "answer": "Upside Down Tree"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_3.json",
+      "ids": [
+        "q_nature_cats_history_culture_cat_262"
+      ],
+      "previous": "Не указано",
+      "answer": "5 лет"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_animation_unicron_tech.json",
+      "ids": [
+        "q_transformers_part_5_16_tf_117"
+      ],
+      "previous": "Ни во что, это просто база",
+      "answer": "Стационарную базу в горе"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_113_new_year_history_science_1_114"
+      ],
+      "previous": "Россия",
+      "answer": "Некоторые города Германии и Нидерландов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_54_new_year_mythology_55"
+      ],
+      "previous": "Баба-Яга",
+      "answer": "Фрау Холле (Госпожа Метелица)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_76_new_year_mythology_77"
+      ],
+      "previous": "Белого медведя",
+      "answer": "Там используют хай-тек корабль 'S-1'"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_31_new_year_traditions_1_32"
+      ],
+      "previous": "Лефу",
+      "answer": "Огромный орган по имени Форте"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_culture.json",
+      "ids": [
+        "q_nature_raccoons_culture_038"
+      ],
+      "previous": "Деревянной ложкой",
+      "answer": "Зигзагун"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_36_new_year_food_drinks_37"
+      ],
+      "previous": "Плов",
+      "answer": "Острый тушеный цыпленок с яйцами"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_90_new_year_history_science_1_91"
+      ],
+      "previous": "Норвегия",
+      "answer": "США (штат Мэн)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_68_new_year_traditions_1_69"
+      ],
+      "previous": "Forest Share",
+      "answer": "Rent-a-Tree"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_53_new_year_traditions_2_54"
+      ],
+      "previous": "Skype",
+      "answer": "Виртуальные туры (360-видео)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_88_new_year_cinema_ru_89"
+      ],
+      "previous": "Не делайте из еды культа!",
+      "answer": "Русский язык и литературу"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_109_new_year_history_science_1_110"
+      ],
+      "previous": "1965",
+      "answer": "2008 (Phoenix lander)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_7_new_year_mythology_8"
+      ],
+      "previous": "Имир",
+      "answer": "Имя неизвестно (просто инеистый великан)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_19_new_year_traditions_1_20"
+      ],
+      "previous": "Фрэнк Оз",
+      "answer": "Кевин Плэш"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_46_new_year_traditions_1_47"
+      ],
+      "previous": "Ледоруб",
+      "answer": "Ресурфейсер (Замбони)"
+    },
+    {
+      "bank": "quizzes/Cinema/Transformers/tf_movies_bayverse.json",
+      "ids": [
+        "a8363e68-2fbd-4b32-9a4b-b1e350420894"
+      ],
+      "previous": "Кроватку-радионяню",
+      "answer": "Спутник"
+    },
+    {
+      "bank": "quizzes/Cinema/HomeAlone/home_alone_1_part_3.json",
+      "ids": [
+        "q_ha1_p3_2"
+      ],
+      "previous": "People",
+      "answer": "Playboy"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_10_new_year_cinema_ru_11"
+      ],
+      "previous": "Автомобиль 'Волга'",
+      "answer": "Меховую шубу"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_24_new_year_food_drinks_25"
+      ],
+      "previous": "Свиньи хорошо переносят холод",
+      "answer": "Свиньи роют землю вперед, символизируя прогресс"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_107_new_year_history_science_2_108"
+      ],
+      "previous": "Из цветной бумаги",
+      "answer": "Из крашеных гусиных перьев"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_38_new_year_traditions_2_39"
+      ],
+      "previous": "Супермен",
+      "answer": "Праздничный броненосец (Holiday Armadillo)"
+    },
+    {
+      "bank": "quizzes/Collections/cats-trivia-records.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_153"
+      ],
+      "previous": "36,6°C",
+      "answer": "38°C"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_arts_literature.json",
+      "ids": [
+        "q_new_year_arts_literature_22_new_year_arts_literature_23"
+      ],
+      "previous": "Гэндальф",
+      "answer": "Галадриэль"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_102_new_year_history_science_2_103"
+      ],
+      "previous": "Родители приехали к ним без предупреждения",
+      "answer": "Их рейс на Фиджи отменили из-за тумана"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_66_new_year_mythology_67"
+      ],
+      "previous": "Закон гравитации",
+      "answer": "Закон диффузии (в условиях пересыщения водяного пара)"
+    },
+    {
+      "bank": "quizzes/Collections/cats-trivia-records.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_278"
+      ],
+      "previous": "У кошек почти в 2 раза больше (300 млн против 160 млн)",
+      "answer": "У кошек в 2 раза меньше"
+    },
+    {
+      "bank": "quizzes/Collections/cats-trivia-records.json",
+      "ids": [
+        "q_nature_cats_history_culture_cat_166"
+      ],
+      "previous": "Четыре",
+      "answer": "Две"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_71_new_year_cinema_ru_72"
+      ],
+      "previous": "Холодный чай",
+      "answer": "Настоящую водку"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_52_new_year_history_science_2_53"
+      ],
+      "previous": "Dubai New Year Gala",
+      "answer": "Burj Khalifa Show"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_15_new_year_mythology_16"
+      ],
+      "previous": "Шторы",
+      "answer": "Самого человека"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_40_new_year_mythology_41"
+      ],
+      "previous": "Утки",
+      "answer": "Чистики"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_60_new_year_mythology_61"
+      ],
+      "previous": "Медведь на заправке",
+      "answer": "Старший брат Артура, ответственный за логистику"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_91_new_year_mythology_92"
+      ],
+      "previous": "Болгария",
+      "answer": "Украина"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_65_new_year_mythology_66"
+      ],
+      "previous": "Серебристые облака",
+      "answer": "Гало"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_87_new_year_mythology_88"
+      ],
+      "previous": "Это символ конца уборки",
+      "answer": "Чтобы ведьмы не украли их для полетов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_47_new_year_traditions_1_48"
+      ],
+      "previous": "Санный спорт",
+      "answer": "Горнолыжный спорт"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_2.json",
+      "ids": [
+        "q_new_year_traditions_2_56_new_year_traditions_2_57"
+      ],
+      "previous": "Гало",
+      "answer": "Огни святого Эльма (в снежную бурю)"
+    },
+    {
+      "bank": "quizzes/Collections/dogs-history-culture.json",
+      "ids": [
+        "q_dog_history_347"
+      ],
+      "previous": "15 000 долларов",
+      "answer": "50 000 долларов"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_57_new_year_mythology_58"
+      ],
+      "previous": "1890",
+      "answer": "1931"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_109_new_year_mythology_110"
+      ],
+      "previous": "Гномы Крампуса",
+      "answer": "Йольские парни (Йоласвейнары)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_45_new_year_traditions_1_46"
+      ],
+      "previous": "Красный кафтан с мехом",
+      "answer": "Грязный мех и лохмотья"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_96_new_year_history_science_1_97"
+      ],
+      "previous": "Танины",
+      "answer": "Терпены (пинен)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_food_drinks.json",
+      "ids": [
+        "q_new_year_food_drinks_3_new_year_food_drinks_4"
+      ],
+      "previous": "Василиса",
+      "answer": "Снегурочка"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_77_new_year_mythology_78"
+      ],
+      "previous": "Зубная Фея",
+      "answer": "Джек Фрост"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_77_new_year_cinema_ru_78"
+      ],
+      "previous": "Армен Джигарханян",
+      "answer": "Олег Басилашвили"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_63_new_year_mythology_64"
+      ],
+      "previous": "2010",
+      "answer": "2004"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_72_new_year_traditions_1_73"
+      ],
+      "previous": "Керамогранит",
+      "answer": "Светодиоды и парафин (LED Wax)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_105_new_year_history_science_1_106"
+      ],
+      "previous": "Podcast Christmas",
+      "answer": "Newsletter videos (видео-отчеты за год)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_2.json",
+      "ids": [
+        "q_new_year_history_science_2_89_new_year_history_science_2_90"
+      ],
+      "previous": "Бельгийский гений",
+      "answer": "Утомительный эгоцентричный коротышка"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_75_new_year_traditions_1_76"
+      ],
+      "previous": "Сахар",
+      "answer": "Антипирены"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_traditions_1.json",
+      "ids": [
+        "q_new_year_traditions_1_65_new_year_traditions_1_66"
+      ],
+      "previous": "Сухой праздник",
+      "answer": "Зеленое Рождество"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_2.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_101"
+      ],
+      "previous": "У кошек их почти в 2 раза больше (около 300 млн)",
+      "answer": "У кошек их в 2 раза меньше"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_43_new_year_mythology_44"
+      ],
+      "previous": "Богатство купцов",
+      "answer": "Шовинизму и Упадку — Бой и Анафема (объединение классов)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_76_new_year_cinema_ru_77"
+      ],
+      "previous": "Он хотел рассмешить Рязанова",
+      "answer": "В павильоне Мосфильма действительно редко была горячая вода"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_history_science_1.json",
+      "ids": [
+        "q_new_year_history_science_1_79_new_year_history_science_1_80"
+      ],
+      "previous": "Зимний овен",
+      "answer": "Евльский козел (Gävlebocken)"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_11_new_year_mythology_12"
+      ],
+      "previous": "Гало",
+      "answer": "Полярное сияние"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_79_new_year_cinema_ru_80"
+      ],
+      "previous": "Здание гостиницы 'Космос'",
+      "answer": "Телецентр Останкино"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_98_new_year_mythology_99"
+      ],
+      "previous": "Джеймс Гандольфини",
+      "answer": "Бен Аффлек"
+    },
+    {
+      "bank": "quizzes/Nature/Cats/cats_biology_senses_part_1.json",
+      "ids": [
+        "q_nature_cats_anatomy_cat_053"
+      ],
+      "previous": "Передвижение сначала обеих правых, а затем обеих левых лап",
+      "answer": "Иноходь"
+    },
+    {
+      "bank": "quizzes/Nature/Raccoons/nature_raccoons_culture.json",
+      "ids": [
+        "q_nature_raccoons_culture_024"
+      ],
+      "previous": "Были вырезаны из финальной версии, но должны были быть ведущими новостей в некоторых странах",
+      "answer": "Не упоминаются вообще"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_mythology.json",
+      "ids": [
+        "q_new_year_mythology_73_new_year_mythology_74"
+      ],
+      "previous": "Он выиграл конкурс",
+      "answer": "Предыдущий Санта упал с его крыши"
+    },
+    {
+      "bank": "quizzes/NewYear/new_year_cinema_ru.json",
+      "ids": [
+        "q_new_year_cinema_ru_75_new_year_cinema_ru_76"
+      ],
+      "previous": "На пьесе Островского",
+      "answer": "На истории знакомого сценаристов, которого по ошибке отправили в другой город после бани"
+    },
+    {
+      "bank": "quizzes/Collections/philias-abstract-other.json",
+      "ids": [
+        "q_philias_300_84"
+      ],
+      "previous": "Тачеризм",
+      "answer": "Фроттеризм"
+    },
+    {
+      "bank": "quizzes/Cinema/Thematic80/tv_series.json",
+      "ids": [
+        "q_tv_fresh_15"
+      ],
+      "previous": "Шурином",
+      "answer": "Отцом"
+    }
+  ]
+}
