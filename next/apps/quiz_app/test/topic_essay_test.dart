@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:quiz_app/essay_pack.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/main.dart' show homeChapterIndex;
 
@@ -8,15 +10,18 @@ void main() {
   test('Every home topic has a distinct illustrated article and a source', () {
     final paragraphs = <String>{};
     final titles = <String>{};
-    final files = Directory('assets/study/essays')
+    final files = Directory('assets/study/essays/source')
         .listSync()
         .where((f) => f.path.endsWith('.json'));
     expect(files.length, homeChapterIndex.length);
     for (final key in homeChapterIndex.keys) {
       final file = File(
-        'assets/study/essays/${key.replaceFirst('/', '-')}.json',
+        'assets/study/essays/source/${key.replaceFirst('/', '-')}.json',
       );
       final data = jsonDecode(file.readAsStringSync()) as Map;
+      final id = key.replaceFirst('/', '-');
+      final pack = jsonDecode(File(essayPackPath(id)).readAsStringSync());
+      expect(pack[id], data, reason: 'Run dart run tool/pack_essays.dart');
       final body = data['body'] as String;
       expect(titles.add(data['title']), isTrue, reason: key);
       expect(

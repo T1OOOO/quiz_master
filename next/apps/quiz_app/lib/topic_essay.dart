@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The article is independent of the question bank. Load only the requested
-/// subject, and only after opening the reading pane.
+import 'essay_pack.dart';
+
 class TopicEssay extends StatelessWidget {
   const TopicEssay(this.topic, {super.key, this.fallback, this.page = false});
   final String topic;
@@ -18,8 +18,8 @@ class TopicEssay extends StatelessWidget {
   Widget build(BuildContext context) {
     if (Localizations.localeOf(context).languageCode != 'ru')
       return fallback ?? const SizedBox.shrink();
-    final path =
-        'assets/study/essays/' + topic.replaceFirst('/', '-') + '.json';
+    final key = topic.replaceFirst('/', '-');
+    final path = essayPackPath(key);
     final reader = FutureBuilder<Map<String, dynamic>>(
       key: ValueKey(topic),
       future: DefaultAssetBundle.of(context).loadStructuredData(path, _parse),
@@ -32,7 +32,8 @@ class TopicEssay extends StatelessWidget {
                 ),
               );
         if (!snapshot.hasData) return const LinearProgressIndicator();
-        final d = snapshot.requireData;
+        final d = snapshot.requireData[key] as Map<String, dynamic>?;
+        if (d == null) return fallback ?? const SizedBox.shrink();
         final theme = Theme.of(context);
         final paragraphs = (d['body'] as String).split('\n\n');
         final sources = <String>{
