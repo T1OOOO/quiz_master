@@ -1504,147 +1504,161 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         ? <String, (String, List<Widget>)>{}
         : _homeTopics(context);
     final background = Theme.of(context).colorScheme.surface;
-    return Scaffold(
-      backgroundColor: background,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        centerTitle: false,
-        backgroundColor: background,
-        scrolledUnderElevation: 0,
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (MediaQuery.sizeOf(context).width >= 430) ...[
-              const Icon(Icons.auto_stories_outlined, size: 23),
-              const SizedBox(width: 10),
-            ],
-            Flexible(child: Text(_t(context, 'Quizipedia', 'Квизипедия'))),
-          ],
-        ),
-        actions: [
-          if (widget.homeContent == null && widget.homeBuilder == null)
-            IconButton(
-              tooltip: _t(context, 'Search atlases', 'Поиск по атласам'),
-              icon: const Icon(Icons.search),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => AtlasSearchPage(bundle: widget.bundle),
-                ),
-              ),
-            ),
-          if (widget.onSettings != null)
-            if (widget.simpleHome &&
-                MediaQuery.textScalerOf(context).scale(14) <= 16 &&
-                (MediaQuery.sizeOf(context).width >= 600 ||
-                    (MediaQuery.sizeOf(context).width >= 380 &&
-                        MediaQuery.sizeOf(context).width < 500)))
-              Tooltip(
-                message: _t(context, 'Settings · Language', 'Настройки · Язык'),
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                  ),
-                  onPressed: widget.onSettings,
-                  icon: const Icon(Icons.settings_outlined, size: 19),
-                  label: Text(_t(context, 'Settings', 'Настройки')),
-                ),
-              )
-            else
-              IconButton(
-                tooltip: _t(context, 'Settings · Language', 'Настройки · Язык'),
-                onPressed: widget.onSettings,
-                icon: const Icon(Icons.settings_outlined),
-              ),
-          if (widget.simpleHome)
-            if (MediaQuery.sizeOf(context).width < 500)
-              IconButton(
-                key: const Key('home-light-download'),
-                icon: const Icon(Icons.download_rounded),
-                tooltip: _t(context, 'Download app', 'Скачать приложение'),
-                onPressed: () => context.push('/downloads'),
-              )
-            else
-              TextButton.icon(
-                key: const Key('home-light-download'),
-                icon: const Icon(Icons.download_rounded, size: 20),
-                label: Text(_t(context, 'Download app', 'Скачать приложение')),
-                onPressed: () => context.push('/downloads'),
-              ),
-          // The global feedback action occupies the last app bar slot.
-          if (widget.simpleHome) const SizedBox(width: 52),
-          if (!widget.simpleHome)
-            IconButton(
-              tooltip: _t(context, 'Credits', 'Источники'),
-              icon: const Icon(Icons.info_outline),
-              onPressed: () async {
-                try {
-                  final catalog = await _load();
-                  if (context.mounted) _showCredits(context, catalog);
-                } catch (_) {
-                  // The topic screen displays the load error and its retry action.
-                }
-              },
-            ),
-        ],
-      ),
-      body:
-          widget.homeBuilder?.call([
-            if (widget.homeTopic case final subject?)
-              for (final section in _homeTopics(
-                context,
-                subject: subject,
-              ).values)
-                ...section.$2,
-          ]) ??
-          widget.homeContent ??
-          LayoutBuilder(
-            builder: (context, box) => ListView(
-              scrollCacheExtent: const ScrollCacheExtent.pixels(0),
-              padding: EdgeInsets.symmetric(
-                horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
-                vertical: 12,
-              ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return Scaffold(
+          backgroundColor: background,
+          appBar: AppBar(
+            automaticallyImplyLeading: false,
+            centerTitle: false,
+            backgroundColor: background,
+            scrolledUnderElevation: 0,
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                if (widget.simpleHome)
-                  _editorialHome(
-                    context,
-                    widget.onOpenMap ??
-                        () => _openHomeTopic(context, topics['geography']!),
-                  )
-                else
-                  _homeCategories(context, topics),
-                if (!widget.simpleHome) ...[
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton.icon(
-                      onPressed: () => setState(() => _challenge = !_challenge),
-                      icon: Icon(
-                        _challenge
-                            ? Icons.menu_book_outlined
-                            : Icons.quiz_outlined,
-                      ),
-                      label: Text(
-                        _challenge
-                            ? _t(context, 'Explore', 'Изучение')
-                            : _t(context, 'Training', 'Тренировка'),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  for (final entry in topics.entries)
-                    KeyedSubtree(
-                      key: Key('home-topic-${entry.key}'),
-                      child: _topicSection(
-                        context,
-                        entry.value.$1,
-                        entry.value.$2,
-                      ),
-                    ),
+                if (width >= 430) ...[
+                  const Icon(Icons.auto_stories_outlined, size: 23),
+                  const SizedBox(width: 10),
                 ],
+                Flexible(child: Text(_t(context, 'Quizipedia', 'Квизипедия'))),
               ],
             ),
+            actions: [
+              if (widget.homeContent == null && widget.homeBuilder == null)
+                IconButton(
+                  tooltip: _t(context, 'Search atlases', 'Поиск по атласам'),
+                  icon: const Icon(Icons.search),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AtlasSearchPage(bundle: widget.bundle),
+                    ),
+                  ),
+                ),
+              if (widget.onSettings != null)
+                if (widget.simpleHome &&
+                    MediaQuery.textScalerOf(context).scale(14) <= 16 &&
+                    (width >= 600 || (width >= 380 && width < 500)))
+                  Tooltip(
+                    message: _t(
+                      context,
+                      'Settings · Language',
+                      'Настройки · Язык',
+                    ),
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                      ),
+                      onPressed: widget.onSettings,
+                      icon: const Icon(Icons.settings_outlined, size: 19),
+                      label: Text(_t(context, 'Settings', 'Настройки')),
+                    ),
+                  )
+                else
+                  IconButton(
+                    tooltip: _t(
+                      context,
+                      'Settings · Language',
+                      'Настройки · Язык',
+                    ),
+                    onPressed: widget.onSettings,
+                    icon: const Icon(Icons.settings_outlined),
+                  ),
+              if (widget.simpleHome)
+                if (width < 500)
+                  IconButton(
+                    key: const Key('home-light-download'),
+                    icon: const Icon(Icons.download_rounded),
+                    tooltip: _t(context, 'Download app', 'Скачать приложение'),
+                    onPressed: () => context.push('/downloads'),
+                  )
+                else
+                  TextButton.icon(
+                    key: const Key('home-light-download'),
+                    icon: const Icon(Icons.download_rounded, size: 20),
+                    label: Text(
+                      _t(context, 'Download app', 'Скачать приложение'),
+                    ),
+                    onPressed: () => context.push('/downloads'),
+                  ),
+              // The global feedback action occupies the last app bar slot.
+              if (widget.simpleHome) const SizedBox(width: 52),
+              if (!widget.simpleHome)
+                IconButton(
+                  tooltip: _t(context, 'Credits', 'Источники'),
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () async {
+                    try {
+                      final catalog = await _load();
+                      if (context.mounted) _showCredits(context, catalog);
+                    } catch (_) {
+                      // The topic screen displays the load error and its retry action.
+                    }
+                  },
+                ),
+            ],
           ),
+          body:
+              widget.homeBuilder?.call([
+                if (widget.homeTopic case final subject?)
+                  for (final section in _homeTopics(
+                    context,
+                    subject: subject,
+                  ).values)
+                    ...section.$2,
+              ]) ??
+              widget.homeContent ??
+              LayoutBuilder(
+                builder: (context, box) => ListView(
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
+                    vertical: 12,
+                  ),
+                  children: [
+                    if (widget.simpleHome)
+                      _editorialHome(
+                        context,
+                        widget.onOpenMap ??
+                            () => _openHomeTopic(context, topics['geography']!),
+                      )
+                    else
+                      _homeCategories(context, topics),
+                    if (!widget.simpleHome) ...[
+                      const SizedBox(height: 12),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              setState(() => _challenge = !_challenge),
+                          icon: Icon(
+                            _challenge
+                                ? Icons.menu_book_outlined
+                                : Icons.quiz_outlined,
+                          ),
+                          label: Text(
+                            _challenge
+                                ? _t(context, 'Explore', 'Изучение')
+                                : _t(context, 'Training', 'Тренировка'),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      for (final entry in topics.entries)
+                        KeyedSubtree(
+                          key: Key('home-topic-${entry.key}'),
+                          child: _topicSection(
+                            context,
+                            entry.value.$1,
+                            entry.value.$2,
+                          ),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+        );
+      },
     );
   }
 }

@@ -101,10 +101,10 @@ void main() {
       expect(all['cider'], hasLength(12));
       expect(all.length, 60);
       expect(all['branding'], hasLength(41));
-      expect(all['mocktails'], hasLength(6));
+      expect(all['mocktails'], hasLength(5));
       expect(all['mixes']!.length, greaterThan(90));
       expect(all['beverages']!.join(' '), isNot(contains('Отвёртка')));
-      expect(all.values.expand((x) => x).length, 2400);
+      expect(all.values.expand((x) => x).length, 2399);
       for (final group in all.entries) {
         final cover = File(
           'assets/quizipedia/collection-${group.key == 'mocktails' ? 'beverages' : group.key}.webp',

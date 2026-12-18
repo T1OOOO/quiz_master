@@ -87,6 +87,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                   setState(() => _training = choice.first),
               showSelectedIcon: false,
             ),
+          if (!widget.royal) const SizedBox(height: 8),
           if (_training && !widget.royal)
             Expanded(child: _DivinePractice(ru: ru))
           else ...[
@@ -371,8 +372,13 @@ class _DivinePractice extends StatefulWidget {
 }
 
 class _DivinePracticeState extends State<_DivinePractice> {
-  final deck = greekFamily.where((m) => m.parents.isNotEmpty).toList()
-    ..shuffle();
+  final deck =
+      greekFamily
+          .where(
+            (m) => greekFamily.any((parent) => m.parents.contains(parent.id)),
+          )
+          .toList()
+        ..shuffle();
   int step = 0, score = 0;
   String? picked;
   late List<FamilyMember> choices;

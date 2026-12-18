@@ -21,12 +21,14 @@ Widget buildCutTrainerForTest({String kind = 'steaks', bool ru = true}) =>
 class _CutTrainerState extends State<_CutTrainer> {
   String? _selected;
   bool _training = false;
+
   int _step = 0;
   String? _answer;
 
-  List<_CowRegion> get _regions => widget.kind == 'pork' ? _porkRegions : _cowRegions;
+  List<_CowRegion> get _regions =>
+      widget.kind == 'pork' ? _porkRegions : _cowRegions;
   bool get _isSteaks => widget.kind == 'steaks';
-  _CowRegion get _question => _regions[_step % _regions.length];
+  _CowRegion get _question => _regions[(_step ~/ 2) % _regions.length];
 
   String _t(String ru, String en) => widget.ru ? ru : en;
 
@@ -40,7 +42,12 @@ class _CutTrainerState extends State<_CutTrainer> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(_t(widget.kind == 'pork' ? 'Карта свинины' : 'Карта говядины', widget.kind == 'pork' ? 'Pork cut map' : 'Beef cut map')),
+        title: Text(
+          _t(
+            widget.kind == 'pork' ? 'Карта свинины' : 'Карта говядины',
+            widget.kind == 'pork' ? 'Pork cut map' : 'Beef cut map',
+          ),
+        ),
         actions: [
           TextButton.icon(
             onPressed: () => setState(() => _training = !_training),
@@ -52,44 +59,114 @@ class _CutTrainerState extends State<_CutTrainer> {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-          child: _training ? _trainer(scheme) : _guide(scheme),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final split =
+                box.maxWidth >= 640 &&
+                box.maxHeight < 460 &&
+                (!_training || _step.isEven);
+            final details = SingleChildScrollView(
+              key: ValueKey((_training, _step)),
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 32),
+              child: _training
+                  ? _trainer(scheme, split)
+                  : _guide(scheme, split),
+            );
+            if (!split) return details;
+            return Row(
+              children: [
+                Expanded(
+                  flex: 6,
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: (box.maxHeight - 8) / .52,
+                        ),
+                        child: _cowMap(scheme),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(flex: 5, child: details),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _guide(ColorScheme scheme) => Column(
+  Widget _guide(ColorScheme scheme, bool split) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      if (!split) _cowMap(scheme),
       Text(
         _t(
-          widget.kind == 'pork' ? 'Свинина размечена на отдельном силуэте: шея, лопатка, корейка, грудинка, окорок и голяшка — не говяжьи аналоги.' : 'Выбирайте цветную область на силуэте коровы. Это карта крупных частей туши: один и тот же стейк может иметь несколько торговых названий, поэтому показана обычная, а не выдуманно точная зона.',
-          widget.kind == 'pork' ? 'Pork has its own silhouette and anatomy: neck, shoulder, loin, belly, ham and shank are not beef equivalents.' : 'Tap a coloured area on a cow silhouette. This is a map of broad commercial regions, showing the usual rather than an invented exact location.',
+          'Нажмите на участок силуэта, чтобы узнать название отруба.',
+          'Tap the silhouette to identify a cut.',
         ),
-        style: Theme.of(context).textTheme.bodyMedium,
       ),
-      const SizedBox(height: 14),
-      _cowMap(scheme),
-      const SizedBox(height: 12),
-      Card(child: Column(children: [
-        Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: Align(alignment: Alignment.centerLeft, child: Text(_t('Дерево частей', 'Cut tree'), style: Theme.of(context).textTheme.titleMedium))),
-        for (final region in _regions) ExpansionTile(
-          key: Key('cut-tree-${region.id}'),
-          leading: Icon(_selected == region.id ? Icons.radio_button_checked : Icons.account_tree_outlined),
-          title: Text(region.title(widget.ru)),
-          children: [Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Wrap(spacing: 6, runSpacing: 6, children: region.cuts.map((cut) => ActionChip(label: Text(widget.ru ? cut.$1 : cut.$2), onPressed: () => setState(() => _selected = region.id))).toList()))],
-          onExpansionChanged: (open) { if (open) setState(() => _selected = region.id); },
-        ),
-      ])),
-      const SizedBox(height: 16),
       _regionCard(
         _regions.firstWhere(
-          (r) => r.id == (_selected ?? (widget.kind == 'pork' ? 'pork_neck' : (_isSteaks ? 'rib' : 'chuck'))),
+          (r) =>
+              r.id ==
+              (_selected ??
+                  (widget.kind == 'pork'
+                      ? 'pork_neck'
+                      : (_isSteaks ? 'rib' : 'chuck'))),
         ),
         scheme,
       ),
+      Card(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  _t('Дерево частей', 'Cut tree'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ),
+            for (final region in _regions)
+              ExpansionTile(
+                key: Key('cut-tree-${region.id}'),
+                leading: Icon(
+                  (_training ? _answer : _selected) == region.id
+                      ? Icons.radio_button_checked
+                      : Icons.account_tree_outlined,
+                ),
+                title: Text(region.title(widget.ru)),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: region.cuts
+                          .map(
+                            (cut) => ActionChip(
+                              label: Text(widget.ru ? cut.$1 : cut.$2),
+                              onPressed: () =>
+                                  setState(() => _selected = region.id),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                ],
+                onExpansionChanged: (open) {
+                  if (open) setState(() => _selected = region.id);
+                },
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
       const SizedBox(height: 18),
       FilledButton.icon(
         key: const Key('cut-trainer-start'),
@@ -105,7 +182,7 @@ class _CutTrainerState extends State<_CutTrainer> {
 
   Widget _cowMap(ColorScheme scheme) => LayoutBuilder(
     builder: (context, constraints) {
-      final width = constraints.maxWidth.clamp(280.0, 720.0).toDouble();
+      final width = constraints.maxWidth.clamp(0.0, 680.0).toDouble();
       final height = width * .52;
       return Center(
         child: SizedBox(
@@ -116,37 +193,52 @@ class _CutTrainerState extends State<_CutTrainer> {
               CustomPaint(
                 size: Size(width, height),
                 painter: _CowSilhouettePainter(
-                  selectedId: _selected,
+                  selectedId: _training ? _answer : _selected,
                   scheme: scheme,
                   pork: widget.kind == 'pork',
                 ),
               ),
               ..._regions.map(
                 (region) => Positioned(
-                        left: region.x * width - 32,
-                        top: region.y * height - 18,
+                  left: region.x * width - 32,
+                  top: region.y * height - 18,
                   child: Semantics(
-                            key: Key('cut-region-${region.id}'),
+                    key: Key('cut-region-${region.id}'),
                     button: true,
                     label: region.title(widget.ru),
                     child: InkResponse(
-                      onTap: () => setState(() => _selected = region.id),
-                            radius: 38,
+                      onTap: _training && _answer != null
+                          ? null
+                          : () => setState(() {
+                              if (_training) {
+                                _answer = region.id;
+                              } else {
+                                _selected = region.id;
+                              }
+                            }),
+                      radius: 38,
                       child: Container(
-                              width: 64,
-                              height: 36,
+                        width: 64,
+                        height: 36,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: _selected == region.id
+                          color: (_training ? _answer : _selected) == region.id
                               ? scheme.primary
                               : scheme.surface.withValues(alpha: .88),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: scheme.primary, width: _selected == region.id ? 2 : 1),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: scheme.primary,
+                            width:
+                                (_training ? _answer : _selected) == region.id
+                                ? 2
+                                : 1,
+                          ),
                         ),
-                                child: Text(
-                                  region.short,
+                        child: Text(
+                          region.short,
                           style: TextStyle(
-                            color: _selected == region.id
+                            color:
+                                (_training ? _answer : _selected) == region.id
                                 ? scheme.onPrimary
                                 : scheme.primary,
                             fontWeight: FontWeight.w800,
@@ -196,19 +288,22 @@ class _CutTrainerState extends State<_CutTrainer> {
     ),
   );
 
-  Widget _trainer(ColorScheme scheme) {
+  Widget _trainer(ColorScheme scheme, bool split) {
     final q = _question;
     final locate = _step.isEven;
     final options = locate
         ? (_regions.where((r) => r.id != q.id).take(3).toList()..insert(1, q))
         : q.cuts.take(1).followedBy(_wrongCuts(q)).take(4).toList();
     final correct = locate ? q.id : q.cuts.first.$1;
+    options.shuffle(Random(_step + 17));
     final answerCorrect = _answer == correct;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _t('Тренажёр частей говядины', 'Beef region trainer'),
+          widget.kind == 'pork'
+              ? _t('Отрубы свинины', 'Pork cuts')
+              : _t('Тренажёр частей говядины', 'Beef region trainer'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 8),
@@ -224,7 +319,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                 ),
         ),
         const SizedBox(height: 14),
-        if (locate) _cowMap(scheme),
+        if (locate && !split) _cowMap(scheme),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
@@ -469,16 +564,83 @@ const _cowRegions = <_CowRegion>[
 ];
 
 const _porkRegions = <_CowRegion>[
-  _CowRegion(id: 'pork_neck', ru: 'Шея', en: 'Neck', short: 'Ш', x: .22, y: .30, ruDescription: 'Мраморная верхняя часть перед лопаткой.', enDescription: 'The marbled upper front.', cuts: [('Свиная шея', 'Pork neck')]),
-  _CowRegion(id: 'pork_shoulder', ru: 'Лопатка', en: 'Shoulder', short: 'Л', x: .32, y: .48, ruDescription: 'Передняя рабочая часть для медленного приготовления.', enDescription: 'A hard-working front cut for slow cooking.', cuts: [('Свиная лопатка', 'Boston butt')]),
-  _CowRegion(id: 'pork_loin', ru: 'Корейка', en: 'Loin', short: 'К', x: .54, y: .28, ruDescription: 'Длинная спинная часть вдоль позвоночника.', enDescription: 'The long back cut.', cuts: [('Свиная корейка', 'Pork loin'), ('Свиная вырезка', 'Pork tenderloin')]),
-  _CowRegion(id: 'pork_belly', ru: 'Грудинка', en: 'Belly', short: 'Б', x: .55, y: .57, ruDescription: 'Нижняя жирная часть для грудинки и бекона.', enDescription: 'The rich lower cut.', cuts: [('Свиная грудинка', 'Pork belly')]),
-  _CowRegion(id: 'pork_ham', ru: 'Окорок', en: 'Ham', short: 'О', x: .78, y: .40, ruDescription: 'Крупная задняя часть ноги.', enDescription: 'The large rear leg.', cuts: [('Свиной окорок', 'Pork ham')]),
-  _CowRegion(id: 'pork_shank', ru: 'Рулька', en: 'Shank', short: 'Р', x: .82, y: .72, ruDescription: 'Нижняя часть ноги с костью и коллагеном.', enDescription: 'The collagen-rich lower leg.', cuts: [('Свиная рулька', 'Pork shank')]),
+  _CowRegion(
+    id: 'pork_neck',
+    ru: 'Шея',
+    en: 'Neck',
+    short: 'Ш',
+    x: .22,
+    y: .30,
+    ruDescription: 'Мраморная верхняя часть перед лопаткой.',
+    enDescription: 'The marbled upper front.',
+    cuts: [('Свиная шея', 'Pork neck')],
+  ),
+  _CowRegion(
+    id: 'pork_shoulder',
+    ru: 'Лопатка',
+    en: 'Shoulder',
+    short: 'Л',
+    x: .32,
+    y: .48,
+    ruDescription: 'Передняя рабочая часть для медленного приготовления.',
+    enDescription: 'A hard-working front cut for slow cooking.',
+    cuts: [('Свиная лопатка', 'Boston butt')],
+  ),
+  _CowRegion(
+    id: 'pork_loin',
+    ru: 'Корейка',
+    en: 'Loin',
+    short: 'К',
+    x: .54,
+    y: .28,
+    ruDescription: 'Длинная спинная часть вдоль позвоночника.',
+    enDescription: 'The long back cut.',
+    cuts: [
+      ('Свиная корейка', 'Pork loin'),
+      ('Свиная вырезка', 'Pork tenderloin'),
+    ],
+  ),
+  _CowRegion(
+    id: 'pork_belly',
+    ru: 'Грудинка',
+    en: 'Belly',
+    short: 'Б',
+    x: .55,
+    y: .57,
+    ruDescription: 'Нижняя жирная часть для грудинки и бекона.',
+    enDescription: 'The rich lower cut.',
+    cuts: [('Свиная грудинка', 'Pork belly')],
+  ),
+  _CowRegion(
+    id: 'pork_ham',
+    ru: 'Окорок',
+    en: 'Ham',
+    short: 'О',
+    x: .78,
+    y: .40,
+    ruDescription: 'Крупная задняя часть ноги.',
+    enDescription: 'The large rear leg.',
+    cuts: [('Свиной окорок', 'Pork ham')],
+  ),
+  _CowRegion(
+    id: 'pork_shank',
+    ru: 'Рулька',
+    en: 'Shank',
+    short: 'Р',
+    x: .82,
+    y: .72,
+    ruDescription: 'Нижняя часть ноги с костью и коллагеном.',
+    enDescription: 'The collagen-rich lower leg.',
+    cuts: [('Свиная рулька', 'Pork shank')],
+  ),
 ];
 
 class _CowSilhouettePainter extends CustomPainter {
-  const _CowSilhouettePainter({required this.selectedId, required this.scheme, required this.pork});
+  const _CowSilhouettePainter({
+    required this.selectedId,
+    required this.scheme,
+    required this.pork,
+  });
   final String? selectedId;
   final ColorScheme scheme;
   final bool pork;
@@ -527,11 +689,26 @@ class _CowSilhouettePainter extends CustomPainter {
       path
         ..reset()
         ..moveTo(size.width * .10, size.height * .43)
-        ..quadraticBezierTo(size.width * .06, size.height * .29, size.width * .18, size.height * .25)
+        ..quadraticBezierTo(
+          size.width * .06,
+          size.height * .29,
+          size.width * .18,
+          size.height * .25,
+        )
         ..lineTo(size.width * .23, size.height * .13)
         ..lineTo(size.width * .29, size.height * .25)
-        ..quadraticBezierTo(size.width * .57, size.height * .04, size.width * .84, size.height * .23)
-        ..quadraticBezierTo(size.width * .94, size.height * .34, size.width * .85, size.height * .56)
+        ..quadraticBezierTo(
+          size.width * .57,
+          size.height * .04,
+          size.width * .84,
+          size.height * .23,
+        )
+        ..quadraticBezierTo(
+          size.width * .94,
+          size.height * .34,
+          size.width * .85,
+          size.height * .56,
+        )
         ..lineTo(size.width * .83, size.height * .80)
         ..lineTo(size.width * .75, size.height * .80)
         ..lineTo(size.width * .72, size.height * .57)
@@ -551,11 +728,21 @@ class _CowSilhouettePainter extends CustomPainter {
             ? scheme.primary.withValues(alpha: .62)
             : scheme.secondaryContainer.withValues(alpha: .70);
       final zone = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(region.x * size.width, region.y * size.height), width: size.width * .13, height: size.height * .19),
+        Rect.fromCenter(
+          center: Offset(region.x * size.width, region.y * size.height),
+          width: size.width * .13,
+          height: size.height * .19,
+        ),
         Radius.circular(size.width * .025),
       );
       canvas.drawRRect(zone, paint);
-      canvas.drawRRect(zone, Paint()..color = scheme.primary.withValues(alpha: .65)..style = PaintingStyle.stroke..strokeWidth = chosen ? 3 : 1);
+      canvas.drawRRect(
+        zone,
+        Paint()
+          ..color = scheme.primary.withValues(alpha: .65)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = chosen ? 3 : 1,
+      );
     }
     canvas.drawPath(path, outline);
     // A short upward tail makes the side silhouette legible without claiming
@@ -569,5 +756,7 @@ class _CowSilhouettePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CowSilhouettePainter oldDelegate) =>
-      oldDelegate.selectedId != selectedId || oldDelegate.scheme != scheme || oldDelegate.pork != pork;
+      oldDelegate.selectedId != selectedId ||
+      oldDelegate.scheme != scheme ||
+      oldDelegate.pork != pork;
 }

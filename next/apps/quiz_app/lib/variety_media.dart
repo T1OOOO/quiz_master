@@ -31,17 +31,61 @@ const _plainDrinkNames = {
   'Кафе-де-ойя',
   'Салеп',
   'Мате',
-  'Терерé',
+  'Терере',
+};
+const _alcoholMixNames = {
+  'Красный глинтвейн',
+  'Шведский глёг',
+  'Горячий тодди',
+  'Красная сангрия',
+  'Тинто де верано',
+  'Калимочо',
+  'Ребухито',
+  'Мексиканский рождественский пунш с ромом',
+  'Горячий ром с маслом',
+  'Чёрный бархат',
+  'Мичелада',
+  'Винный шпритцер',
+  'Кир рояль',
+  'Пиммс-кап',
+  'Хьюго',
+  'Лимончелло-спритц',
+  'Фаризей',
+  'Кофе по-рюдесхаймски',
+  'Карахильо с бренди',
+  'Бомбардино',
+  'Сноуболл',
+  'Эгг-ног с бурбоном',
+  'Белый глинтвейн',
+  'Снейкбайт',
+  'Монако',
+  'Подводная лодка',
+  'Бойлермейкер',
+  'Пунш плантатора',
+  'Джин-тоник',
+  'Водка-тоник',
+  'Сомэк',
+  'Саке-бомб с пивом',
+  'Хересный кобблер',
+  'Отвёртка',
+  'Грейхаунд',
+  'Солёная собака',
+  'Харви Уоллбенгер',
+  'Белый русский',
+  'Крёстный отец',
+  'Ржавый гвоздь',
+  'Голубая лагуна',
+  'Кейп-коддер',
+  'Яблочный мартини',
+  'Клубничный дайкири',
+  'Бренди краста',
+  'Порто-флип',
 };
 const _waitingImage = Center(
   child: Icon(Icons.image_outlined, color: Color(0xff76a7cf)),
 );
 final _rawSets = {
   ..._originalSets,
-  'mocktails': [
-    for (final row in _originalSets['beverages']!)
-      if (_softMixNames.contains(row.$1)) row,
-  ],
   for (final kind in ['grapes', 'greens', 'delicacies', 'pilaf'])
     kind: <(String, String, String)>[],
   for (final k in _combinedCards.keys)
@@ -49,10 +93,6 @@ final _rawSets = {
 };
 final _rawImages = {
   ..._originalImages,
-  'mocktails': [
-    for (final (index, row) in _originalSets['beverages']!.indexed)
-      if (_softMixNames.contains(row.$1)) _originalImages['beverages']![index],
-  ],
   for (final k in _combinedImages.keys)
     k: [
       for (var i = 0; i < (_originalSets[k]?.length ?? 0); i++)
@@ -96,13 +136,15 @@ const _cultivars = <String>{
   "Саперави",
 };
 List<(String, String, String, String)> _catalogRows(String kind) {
+  if (kind == 'mocktails')
+    return _baseRows('beverages')
+        .where((r) => _softMixNames.contains(r.$1))
+        .toList();
   final rows = _baseRows(kind == 'grapes' ? 'wine' : kind);
   if (kind == 'mixes') {
     final names = rows.map((row) => row.$1).toSet();
     for (final row in _baseRows('beverages')) {
-      if (!_softMixNames.contains(row.$1) &&
-          !_plainDrinkNames.contains(row.$1) &&
-          names.add(row.$1))
+      if (_alcoholMixNames.contains(row.$1) && names.add(row.$1))
         rows.add(row);
     }
   }
@@ -129,7 +171,9 @@ List<(String, String, String, String)> _catalogRows(String kind) {
   ];
 }
 
-final _catalogRowsByKind = {for (final k in _rawSets.keys) k: _catalogRows(k)};
+final _catalogRowsByKind = {
+  for (final k in {..._rawSets.keys, 'mocktails'}) k: _catalogRows(k),
+};
 final _visualSets = {
   for (final e in _catalogRowsByKind.entries)
     e.key: [for (final r in e.value) (r.$1, r.$2, r.$3)],
