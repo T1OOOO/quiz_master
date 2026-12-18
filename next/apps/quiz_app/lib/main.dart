@@ -371,10 +371,20 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 _varietyItems.any((i) => i.slug == s.pathParameters['kind'])
                 ? null
                 : '/varieties',
-            builder: (_, s) {
+            builder: (context, s) {
               final item = _varietyItems.firstWhere(
                 (i) => i.slug == s.pathParameters['kind'],
               );
+              if (s.uri.queryParameters['trainer'] == '1' &&
+                  const {'beef', 'pork'}.contains(item.slug)) {
+                return KeyedSubtree(
+                  key: ValueKey(item.slug),
+                  child: _CutTrainer(
+                    kind: item.slug,
+                    ru: Localizations.localeOf(context).languageCode == 'ru',
+                  ),
+                );
+              }
               return KeyedSubtree(
                 key: ValueKey(s.uri),
                 child: item.kind == null
@@ -660,6 +670,17 @@ class _MainNavigation extends StatelessWidget {
                             'home-anatomy.webp',
                             ru ? 'Анатомия' : 'Anatomy',
                           ),
+                          ('/play/greek-family', 'tree', ru ? 'Боги' : 'Gods'),
+                          (
+                            '/varieties/beef?trainer=1',
+                            'beef',
+                            ru ? 'Говядина' : 'Beef',
+                          ),
+                          (
+                            '/varieties/pork?trainer=1',
+                            'pork',
+                            ru ? 'Свинина' : 'Pork',
+                          ),
                           (
                             '/atlases/elements',
                             'home-chemistry.webp',
@@ -696,7 +717,21 @@ class _MainNavigation extends StatelessWidget {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(8),
-                                  child: navigationArt(art, 32),
+                                  child: switch (art) {
+                                    'tree' => const Icon(
+                                      Icons.account_tree_rounded,
+                                      size: 30,
+                                    ),
+                                    'pork' => const Text(
+                                      '🐖',
+                                      style: TextStyle(fontSize: 25),
+                                    ),
+                                    'beef' => const Text(
+                                      '🐂',
+                                      style: TextStyle(fontSize: 25),
+                                    ),
+                                    _ => navigationArt(art, 32),
+                                  },
                                 ),
                                 const SizedBox(height: 3),
                                 Text(

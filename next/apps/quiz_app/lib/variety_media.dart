@@ -6,11 +6,42 @@ String? packedCollectionCover(String id) =>
 
 const _combinedCards = {..._moreCards, ..._newCards, ..._meatCards};
 const _combinedImages = {..._moreImages, ..._newImages, ..._meatImages};
+const _softMixNames = {
+  'Домашний лимонад',
+  'Манговый ласси',
+  'Ширли Темпл',
+  'Арнольд Палмер',
+  'Мазагран',
+  'Кафе бомбон',
+};
+const _plainDrinkNames = {
+  'Колд-брю',
+  'Матча усуча',
+  'Масала-чай',
+  'Горячий шоколад',
+  'Холодный каркаде',
+  'Имбирный чай',
+  'Айран',
+  'Персиковый компот',
+  'Мексиканская орчата',
+  'Мугитя',
+  'Марокканский мятный чай',
+  'Те-тарик',
+  'Тайский чай со льдом',
+  'Кафе-де-ойя',
+  'Салеп',
+  'Мате',
+  'Терерé',
+};
 const _waitingImage = Center(
   child: Icon(Icons.image_outlined, color: Color(0xff76a7cf)),
 );
 final _rawSets = {
   ..._originalSets,
+  'mocktails': [
+    for (final row in _originalSets['beverages']!)
+      if (_softMixNames.contains(row.$1)) row,
+  ],
   for (final kind in ['grapes', 'greens', 'delicacies', 'pilaf'])
     kind: <(String, String, String)>[],
   for (final k in _combinedCards.keys)
@@ -18,6 +49,10 @@ final _rawSets = {
 };
 final _rawImages = {
   ..._originalImages,
+  'mocktails': [
+    for (final (index, row) in _originalSets['beverages']!.indexed)
+      if (_softMixNames.contains(row.$1)) _originalImages['beverages']![index],
+  ],
   for (final k in _combinedImages.keys)
     k: [
       for (var i = 0; i < (_originalSets[k]?.length ?? 0); i++)
@@ -62,21 +97,34 @@ const _cultivars = <String>{
 };
 List<(String, String, String, String)> _catalogRows(String kind) {
   final rows = _baseRows(kind == 'grapes' ? 'wine' : kind);
+  if (kind == 'mixes') {
+    final names = rows.map((row) => row.$1).toSet();
+    for (final row in _baseRows('beverages')) {
+      if (!_softMixNames.contains(row.$1) &&
+          !_plainDrinkNames.contains(row.$1) &&
+          names.add(row.$1))
+        rows.add(row);
+    }
+  }
+  final eligible = rows.where(
+    (r) =>
+        ((kind != 'wine' && kind != 'grapes') ||
+            _cultivars.contains(r.$1) == (kind == 'grapes')) &&
+        (kind != 'rice' ||
+            !const {'Долма', 'Бибинка', 'Кхао ниао мамуанг'}.contains(r.$1)) &&
+        (kind != 'beverages' || _plainDrinkNames.contains(r.$1)),
+  );
   return [
-    for (final r in rows)
-      if ((kind != 'wine' && kind != 'grapes') ||
-          _cultivars.contains(r.$1) == (kind == 'grapes'))
-        if (kind != 'rice' ||
-            !const {'Долма', 'Бибинка', 'Кхао ниао мамуанг'}.contains(r.$1))
-          if (r.$1 == 'Ледяное вино')
-            (
-              'Айсвайн (Eiswein)',
-              'Ice wine (Eiswein)',
-              'Сладкое вино из винограда, замёрзшего на лозе. При отжиме лёд остаётся в прессе, а сок получается концентрированным.',
-              r.$4,
-            )
-          else
-            (r.$1, r.$2, r.$3, _replacementArt[r.$4] ?? r.$4),
+    for (final r in eligible)
+      if (r.$1 == 'Ледяное вино')
+        (
+          'Айсвайн (Eiswein)',
+          'Ice wine (Eiswein)',
+          'Сладкое вино из винограда, замёрзшего на лозе. При отжиме лёд остаётся в прессе, а сок получается концентрированным.',
+          r.$4,
+        )
+      else
+        (r.$1, r.$2, r.$3, _replacementArt[r.$4] ?? r.$4),
     ...?_expandedRows[kind],
   ];
 }

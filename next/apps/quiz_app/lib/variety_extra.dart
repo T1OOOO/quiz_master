@@ -2812,7 +2812,7 @@ const _carMarks = <String, (String, int, int, Rect)>{
     "assets/quizipedia/var-pack-10.bin#623790,5098",
     640,
     480,
-    Rect.fromLTRB(76, 23, 565, 179),
+    Rect.fromLTRB(55, 18, 585, 462),
   ),
   "assets/quizipedia/quiz-cars-2519622.webp": (
     "assets/quizipedia/var-pack-10.bin#628888,5295",

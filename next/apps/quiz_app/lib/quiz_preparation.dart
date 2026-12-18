@@ -1336,17 +1336,9 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                     builder: (context, constraints) => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _RoundIndex(quizId),
                         if (homeChapterIndex.containsKey('quiz/$quizId'))
-                          ExpansionTile(
-                            title: Text(
-                              Localizations.localeOf(context).languageCode ==
-                                      'ru'
-                                  ? 'Обзор темы'
-                                  : 'Overview',
-                            ),
-                            children: [TopicEssay('quiz/$quizId')],
-                          ),
+                          TopicEssay('quiz/$quizId'),
+                        _RoundIndex(quizId),
                         if (quizId.startsWith('prep-flags-'))
                           FilledButton.tonalIcon(
                             icon: const Icon(Icons.flag_outlined),

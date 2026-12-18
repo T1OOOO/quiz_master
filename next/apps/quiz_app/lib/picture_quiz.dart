@@ -1467,7 +1467,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
-          if (widget.ru) _collapsedTopicEssay('play/${widget.topic.name}'),
+          if (widget.ru) TopicEssay('play/${widget.topic.name}'),
           if (widget.ru && article != null) ...[
             const SizedBox(height: 12),
             ExpansionTile(

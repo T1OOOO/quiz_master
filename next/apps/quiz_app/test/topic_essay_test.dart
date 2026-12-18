@@ -21,7 +21,7 @@ void main() {
       expect(titles.add(data['title']), isTrue, reason: key);
       expect(
         body.split(RegExp(r'\s+')).length,
-        greaterThanOrEqualTo(90),
+        greaterThanOrEqualTo(240),
         reason: key,
       );
       expect(body, isNot(contains('Механизм здесь важнее')));
@@ -29,6 +29,17 @@ void main() {
       expect(blocks.length, greaterThanOrEqualTo(3), reason: key);
       for (final b in blocks) {
         expect(paragraphs.add(b.trim()), isTrue, reason: '$key $b');
+      }
+      expect(body, isNot(contains('Полезно сравнить «')), reason: key);
+      if (data['extraImage'] != null) {
+        expect(data['extraImage'], isNot(data['image']), reason: key);
+        expect(File(data['extraImage']).existsSync(), isTrue, reason: key);
+        expect(data['extraCaption'], isNotEmpty, reason: key);
+      }
+      for (final source in [data['source'], ...?data['sources'] as List?]) {
+        final uri = Uri.parse(source);
+        expect(uri.host, isNotEmpty, reason: key);
+        expect(uri.scheme, 'https', reason: key);
       }
       expect(data['caption'], isNotEmpty, reason: key);
       expect(File(data['image']).existsSync(), isTrue, reason: key);

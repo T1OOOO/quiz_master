@@ -15,6 +15,8 @@ class FamilyExplorer extends StatefulWidget {
 class _FamilyExplorerState extends State<FamilyExplorer> {
   final _search = TextEditingController();
   String? _selected;
+  bool _training = false;
+
   @override
   void dispose() {
     _search.dispose();
@@ -68,46 +70,67 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
               ],
             ),
           const SizedBox(height: 8),
-          TextField(
-            controller: _search,
-            onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              isDense: true,
-              prefixIcon: const Icon(Icons.search),
-              hintText: ru
-                  ? 'Найти имя или династию'
-                  : 'Find a name or dynasty',
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: _Diagram(
-                    members: shown,
-                    ru: ru,
-                    selected: _selected,
-                    onPick: (id) => setState(() => _selected = id),
-                  ),
+          if (!widget.royal)
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(
+                  value: false,
+                  label: Text(ru ? 'Родословная' : 'Family tree'),
                 ),
-                const VerticalDivider(width: 20),
-                Expanded(
-                  flex: 2,
-                  child: _Details(
-                    member: current,
-                    all: all,
-                    ru: ru,
-                    royal: widget.royal,
-                    onPick: (id) => setState(() => _selected = id),
-                  ),
+                ButtonSegment(
+                  value: true,
+                  label: Text(ru ? 'Тренировка' : 'Practice'),
                 ),
               ],
+              selected: {_training},
+              onSelectionChanged: (choice) =>
+                  setState(() => _training = choice.first),
+              showSelectedIcon: false,
             ),
-          ),
+          if (_training && !widget.royal)
+            Expanded(child: _DivinePractice(ru: ru))
+          else ...[
+            TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                isDense: true,
+                prefixIcon: const Icon(Icons.search),
+                hintText: ru
+                    ? 'Найти имя или династию'
+                    : 'Find a name or dynasty',
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: _Diagram(
+                      members: shown,
+                      ru: ru,
+                      selected: _selected,
+                      onPick: (id) => setState(() => _selected = id),
+                    ),
+                  ),
+                  const VerticalDivider(width: 20),
+                  Expanded(
+                    flex: 2,
+                    child: _Details(
+                      member: current,
+                      all: all,
+                      ru: ru,
+                      royal: widget.royal,
+                      onPick: (id) => setState(() => _selected = id),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -338,4 +361,128 @@ class _Links extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _DivinePractice extends StatefulWidget {
+  const _DivinePractice({required this.ru});
+  final bool ru;
+  @override
+  State<_DivinePractice> createState() => _DivinePracticeState();
+}
+
+class _DivinePracticeState extends State<_DivinePractice> {
+  final deck = greekFamily.where((m) => m.parents.isNotEmpty).toList()
+    ..shuffle();
+  int step = 0, score = 0;
+  String? picked;
+  late List<FamilyMember> choices;
+  @override
+  void initState() {
+    super.initState();
+    deal();
+  }
+
+  void deal() {
+    final child = deck[step];
+    final parents =
+        greekFamily.where((p) => child.parents.contains(p.id)).toList()
+          ..shuffle();
+    final others =
+        greekFamily
+            .where((p) => p.id != child.id && !child.parents.contains(p.id))
+            .toList()
+          ..shuffle();
+    choices = [parents.first, ...others.take(3)]..shuffle();
+    picked = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ru = widget.ru;
+    final child = deck[step];
+    String name(FamilyMember m) => ru ? m.ru : m.en;
+    final done = picked != null;
+    final last = step == deck.length - 1;
+    return ListView(
+      key: ValueKey(step),
+      padding: const EdgeInsets.all(12),
+      children: [
+        Text(
+          ru
+              ? 'Вопрос ${step + 1} из ${deck.length}   ·   Верно $score'
+              : '${step + 1} / ${deck.length}   ·   Correct $score',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 10),
+        Text(
+          name(child),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        Text(
+          ru
+              ? 'Кто из этих персонажей — один из родителей по этой родословной?'
+              : 'Which of these figures is a parent in this family tree?',
+          textAlign: TextAlign.center,
+        ),
+        for (final c in choices)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: OutlinedButton.icon(
+              icon: Icon(
+                !done
+                    ? Icons.help_outline
+                    : child.parents.contains(c.id)
+                    ? Icons.check_circle
+                    : picked == c.id
+                    ? Icons.cancel
+                    : Icons.remove,
+                color: !done
+                    ? null
+                    : child.parents.contains(c.id)
+                    ? Colors.green
+                    : picked == c.id
+                    ? Theme.of(context).colorScheme.error
+                    : null,
+              ),
+              label: Text(name(c)),
+              onPressed: done
+                  ? null
+                  : () => setState(() {
+                      picked = c.id;
+                      if (child.parents.contains(c.id)) score++;
+                    }),
+            ),
+          ),
+        if (done) ...[
+          const SizedBox(height: 8),
+          Text(
+            (child.parents.contains(picked)
+                    ? (ru ? 'Верно! ' : 'Correct! ')
+                    : (ru ? 'Ответ: ' : 'Answer: ')) +
+                greekFamily
+                    .where((p) => child.parents.contains(p.id))
+                    .map(name)
+                    .join(' · '),
+          ),
+          Text(ru ? child.detailRu : child.detailEn),
+          FilledButton(
+            onPressed: () => setState(() {
+              if (last) {
+                deck.shuffle();
+                step = 0;
+                score = 0;
+              } else {
+                step++;
+              }
+              deal();
+            }),
+            child: Text(
+              last ? (ru ? 'Ещё раз' : 'Again') : (ru ? 'Дальше' : 'Next'),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 }

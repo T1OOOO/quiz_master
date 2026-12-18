@@ -461,7 +461,8 @@ class _VarietyItem {
     required this.description,
     required this.section,
     required this.icon,
-  }) : kind = null;
+  }) : kind = null,
+       coverId = null;
 
   const _VarietyItem.practice({
     required this.id,
@@ -470,6 +471,7 @@ class _VarietyItem {
     required this.description,
     required this.section,
     required this.icon,
+    this.coverId,
   });
 
   final String id;
@@ -478,12 +480,13 @@ class _VarietyItem {
   final String description;
   final String section;
   final IconData icon;
+  final String? coverId;
 
   String get game => '/varieties/$slug?play=1';
   String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
-  String get cover => 'assets/quizipedia/collection-$id.webp';
+  String get cover => 'assets/quizipedia/collection-${coverId ?? id}.webp';
 
   bool matches(String value) {
     final query = value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -832,18 +835,27 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.practice(
     id: "mixes",
     kind: "mixes",
-    title: "Коктейли по составу",
-    description: "61 классический и современный микс",
+    title: "Алкогольные коктейли",
+    description: "Классика баров, пунши и горячие коктейли",
     section: 'Напитки',
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.practice(
     id: "beverages",
     kind: "beverages",
-    title: "Напитки мира",
-    description: "Состав, подача и происхождение напитков",
+    title: "Безалкогольные напитки",
+    description: "Чай, кофе, кисломолочные и фруктовые напитки",
     section: 'Напитки',
     icon: Icons.collections_outlined,
+  ),
+  _VarietyItem.practice(
+    id: "mocktails",
+    kind: "mocktails",
+    title: "Безалкогольные коктейли",
+    description: "Лимонады, фруктовые миксы и коктейли без алкоголя",
+    section: 'Напитки',
+    icon: Icons.local_cafe_outlined,
+    coverId: 'beverages',
   ),
   _VarietyItem.play(
     id: 'pasta',
@@ -882,8 +894,8 @@ const _varietyItems = <_VarietyItem>[
   ),
   _VarietyItem.play(
     id: 'cocktails',
-    title: 'Коктейли',
-    description: 'Узнайте напиток по его составу.',
+    title: 'Коктейли по фото',
+    description: 'Узнайте коктейль по внешнему виду и подаче.',
     section: 'Напитки',
     icon: Icons.local_bar_outlined,
   ),

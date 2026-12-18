@@ -245,7 +245,9 @@ void main() {
         final image = tester.widget<Image>(
           find.descendant(of: tile, matching: find.byType(Image)).first,
         );
-        covers.add((image.image as AssetImage).assetName);
+        final source = image.image;
+        final provider = source is ResizeImage ? source.imageProvider : source;
+        covers.add((provider as AssetImage).assetName);
       }
       expect(covers, hasLength(4));
       final flags = find.widgetWithText(ListTile, 'Флаги');

@@ -758,6 +758,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         ? l10n.studyContents
                         : (ru ? 'Статья' : 'Article'),
                     breakpoint: 1000,
+                    showContentsLabel: true,
                     detailPane: !showSideArticle || selected == null
                         ? null
                         : _StudyLibraryDetail(
@@ -1440,7 +1441,7 @@ class _StudyExtraFact extends StatelessWidget {
 /// The wide study library keeps its catalogue visible while a selected article
 /// is read in the side pane.  Full-page article routes remain available for
 /// shared links and for the practice tab.
-class _StudyLibraryDetail extends StatelessWidget {
+class _StudyLibraryDetail extends StatefulWidget {
   const _StudyLibraryDetail({
     super.key,
     required this.module,
@@ -1451,64 +1452,92 @@ class _StudyLibraryDetail extends StatelessWidget {
   final VoidCallback onClose;
 
   @override
+  State<_StudyLibraryDetail> createState() => _StudyLibraryDetailState();
+}
+
+class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
+  final _scroll = ScrollController();
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final module = widget.module;
+    final onClose = widget.onClose;
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final route = '/study/${Uri.encodeComponent(module.id)}';
     return _StudyArticleContent(
       module: module,
       showContents: false,
-      wrap: (article) => ListView(
-        key: const Key('study-library-detail'),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
-        children: [
-          Row(
+      wrap: (article) => ScrollbarTheme(
+        data: _studyLibraryScrollbarTheme(context),
+        child: Scrollbar(
+          key: const Key('study-article-scrollbar'),
+          thumbVisibility: true,
+          trackVisibility: true,
+          interactive: true,
+          controller: _scroll,
+          child: ListView(
+            controller: _scroll,
+            primary: false,
+            key: const Key('study-library-detail'),
+            padding: const EdgeInsets.fromLTRB(12, 10, 21, 20),
             children: [
-              Expanded(
-                child: Text(
-                  module.title,
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w800),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      module.title,
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  IconButton(
+                    key: const Key('study-library-detail-close'),
+                    tooltip: ru ? 'Оглавление' : 'Contents',
+                    onPressed: onClose,
+                    icon: const Icon(Icons.format_list_bulleted_rounded),
+                  ),
+                ],
               ),
-              IconButton(
-                key: const Key('study-library-detail-close'),
-                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                onPressed: onClose,
-                icon: const Icon(Icons.close_rounded),
+              if (module.description.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(module.description),
+              ],
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    key: const Key('study-library-open-page'),
+                    onPressed: () => context.push(route),
+                    icon: const Icon(Icons.open_in_new_rounded),
+                    label: Text(ru ? 'Открыть целиком' : 'Open full article'),
+                  ),
+                  if (module.questions.isNotEmpty ||
+                      module.review.isNotEmpty ||
+                      module.practiceId != null)
+                    FilledButton.tonalIcon(
+                      key: const Key('study-library-open-practice'),
+                      onPressed: () => context.push('$route/practice'),
+                      icon: const Icon(Icons.quiz_outlined),
+                      label: Text(ru ? 'Практика' : 'Practice'),
+                    ),
+                ],
               ),
+              const SizedBox(height: 12),
+              if (ru && homeChapterIndex.containsKey('study/${module.id}'))
+                TopicEssay('study/${module.id}'),
+              article,
+              if (module.questions.isNotEmpty)
+                _StudyPracticeGuide(questions: module.questions, russian: ru),
             ],
           ),
-          if (module.description.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(module.description),
-          ],
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
-                key: const Key('study-library-open-page'),
-                onPressed: () => context.push(route),
-                icon: const Icon(Icons.open_in_new_rounded),
-                label: Text(ru ? 'Открыть целиком' : 'Open full article'),
-              ),
-              if (module.questions.isNotEmpty ||
-                  module.review.isNotEmpty ||
-                  module.practiceId != null)
-                FilledButton.tonalIcon(
-                  key: const Key('study-library-open-practice'),
-                  onPressed: () => context.push('$route/practice'),
-                  icon: const Icon(Icons.quiz_outlined),
-                  label: Text(ru ? 'Практика' : 'Practice'),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (module.questions.isNotEmpty)
-            _StudyPracticeGuide(questions: module.questions, russian: ru),
-          article,
-        ],
+        ),
       ),
     );
   }

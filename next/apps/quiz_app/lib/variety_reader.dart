@@ -43,7 +43,8 @@ const _titlesEn = {
   'apples': 'Apple varieties',
   'branding': 'Brands',
   'mixes': 'Cocktail ingredients',
-  'beverages': 'World drinks',
+  'beverages': 'Non-alcoholic drinks',
+  'mocktails': 'Alcohol-free cocktails',
   'pasta': 'Pasta shapes',
   'dumplings': 'Dumplings',
   'bread': 'Bread and flatbreads',
@@ -189,6 +190,7 @@ Future<List<_Specimen>> _baseCards(
     for (final e in rows.where(
       (v) =>
           v.parentKey == null &&
+          (item.slug != 'cars' || _hasMark(v.asset)) &&
           !_excludedAssets.contains('${item.slug}|${v.asset}'),
     ))
       (
@@ -983,7 +985,11 @@ class _SpecimenStory extends StatelessWidget {
       'plants' => 'Где встречается',
       'landmarks' || 'flags' => 'Расположение',
       'hair' => 'Когда выбирают',
-      'mixes' || 'beverages' || 'cocktails' || 'drinks' => 'Как подают',
+      'mixes' ||
+      'mocktails' ||
+      'beverages' ||
+      'cocktails' ||
+      'drinks' => 'Как подают',
       'branding' => 'Где можно увидеть',
       'cars' => 'Где используют',
       'cakes' || 'pastries' || 'burgers' || 'sandwiches' => 'Как подают',

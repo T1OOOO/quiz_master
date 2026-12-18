@@ -500,6 +500,105 @@ const _originalSets = <String, List<(String, String, String)>>{
       "YouTube",
       "Видеоплатформа, на эмблеме которой видна кнопка воспроизведения.",
     ),
+    ("Amazon", "Amazon", "Стрелка от A к Z обещает широкий выбор товаров."),
+    (
+      "Chanel",
+      "Chanel",
+      "Две переплетённые буквы C связаны с именем Коко Шанель.",
+    ),
+    (
+      "Coca-Cola",
+      "Coca-Cola",
+      "Название написано характерным рукописным шрифтом Spencerian.",
+    ),
+    ("DC", "DC", "Круглый знак издателя комиксов о Бэтмене и Супермене."),
+    (
+      "Dior",
+      "Dior",
+      "Название французского модного дома составлено из фамилии Кристиана Диора.",
+    ),
+    (
+      "Google",
+      "Google",
+      "Четыре основных цвета в слове намеренно нарушены зелёной буквой L.",
+    ),
+    ("HBO", "HBO", "В букве O этого телеканала виден круглый объектив."),
+    (
+      "H&M",
+      "H&M",
+      "Красная монограмма шведской сети одежды сокращает Hennes & Mauritz.",
+    ),
+    (
+      "Honda",
+      "Honda",
+      "Буква H в рамке используется японским производителем автомобилей и мотоциклов.",
+    ),
+    (
+      "LEGO",
+      "LEGO",
+      "Четыре белые буквы на красном квадрате узнают по конструкторам с шипами.",
+    ),
+    (
+      "Lexus",
+      "Lexus",
+      "Стилизованная буква L в овале принадлежит премиальной марке Toyota.",
+    ),
+    (
+      "L'Oréal Paris",
+      "L'Oréal Paris",
+      "Косметическая марка часто сопровождает название фразой «Because you're worth it».",
+    ),
+    (
+      "Microsoft",
+      "Microsoft",
+      "Четыре цветных квадрата напоминают окно и входят в знак компании.",
+    ),
+    (
+      "MINI",
+      "MINI",
+      "Круглая эмблема с крыльями связана с компактными британскими автомобилями.",
+    ),
+    (
+      "Nescafé",
+      "Nescafé",
+      "У кофейной марки в названии соединены слова Nestlé и café.",
+    ),
+    (
+      "Netflix",
+      "Netflix",
+      "Красная буква N — знак стримингового сервиса фильмов и сериалов.",
+    ),
+    (
+      "Nintendo",
+      "Nintendo",
+      "Игровая компания использует своё имя внутри вытянутого овала.",
+    ),
+    ("Pixar", "Pixar", "В заставке студии лампа прыгает на букву I."),
+    (
+      "Samsung",
+      "Samsung",
+      "Название корейской компании заключено в наклонный синий овал.",
+    ),
+    (
+      "Sony",
+      "Sony",
+      "Чёрная надпись принадлежит японской компании электроники и музыки.",
+    ),
+    (
+      "Sprite",
+      "Sprite",
+      "Зелёно-жёлтый знак лимонно-лаймового напитка часто обыгрывает пузырьки.",
+    ),
+    (
+      "Toyota",
+      "Toyota",
+      "Три овала в эмблеме образуют букву T и перекрывающиеся кольца.",
+    ),
+    (
+      "Zara",
+      "Zara",
+      "Короткое название с крупными засечками принадлежит испанской сети одежды.",
+    ),
   ],
   "mixes": [
     ("Мохито", "Mojito", "Ром, лайм и мята"),
@@ -1130,6 +1229,29 @@ const _originalImages = <String, List<String>>{
     "assets/quizipedia/media-brands-warner-bros.png",
     "assets/quizipedia/media-brands-windows.png",
     "assets/quizipedia/media-brands-youtube.png",
+    "assets/quizipedia/media-brands-amazon.png",
+    "assets/quizipedia/media-brands-chanel.png",
+    "assets/quizipedia/media-brands-coca-cola.png",
+    "assets/quizipedia/media-brands-dc.png",
+    "assets/quizipedia/media-brands-dior.png",
+    "assets/quizipedia/media-brands-google.png",
+    "assets/quizipedia/media-brands-hbo.png",
+    "assets/quizipedia/media-brands-hm.png",
+    "assets/quizipedia/media-brands-honda.png",
+    "assets/quizipedia/media-brands-lego.png",
+    "assets/quizipedia/media-brands-lexus.png",
+    "assets/quizipedia/media-brands-loreal-paris.png",
+    "assets/quizipedia/media-brands-microsoft.png",
+    "assets/quizipedia/media-brands-mini.png",
+    "assets/quizipedia/media-brands-nescafe.png",
+    "assets/quizipedia/media-brands-netflix.png",
+    "assets/quizipedia/media-brands-nintendo.png",
+    "assets/quizipedia/media-brands-pixar.png",
+    "assets/quizipedia/media-brands-samsung.png",
+    "assets/quizipedia/media-brands-sony.png",
+    "assets/quizipedia/media-brands-sprite.png",
+    "assets/quizipedia/media-brands-toyota.png",
+    "assets/quizipedia/media-brands-zara.png",
   ],
   "mixes": [
     "assets/quizipedia/drink-mojito.webp",
@@ -1282,18 +1404,44 @@ class VarietyPractice extends ConsumerStatefulWidget {
 
 class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
   late final items = _visualSets[widget.kind]!;
-  late final order = List.generate(items.length, (i) => i)..shuffle();
+  // Keep wordmarks in the reader. Do not print the answer on a quiz option.
+  late final order = [
+    for (final (i, row) in items.indexed)
+      if (widget.kind != 'branding' ||
+          const {
+            'Apple',
+            'Audi',
+            'BMW',
+            'Converse',
+            'Electronic Arts',
+            'Gucci',
+            'Adidas',
+            'McDonald’s',
+            'Mercedes-Benz',
+            'Nike',
+            'Pepsi',
+            'PlayStation',
+            'Spotify',
+            'Ubisoft',
+            'Volkswagen',
+            'Warner Bros.',
+            'Windows',
+            'YouTube',
+            'Honda',
+            'Lexus',
+            'Chanel',
+            'Toyota',
+          }.contains(row.$2))
+        i,
+  ]..shuffle();
   final scroll = ScrollController();
   int step = 0, score = 0;
   int? answer;
   late List<int> choices;
-  int get limit => min(20, items.length);
+  int get limit => min(20, order.length);
   String get keyPath => '/varieties/${widget.kind}';
   void prepare() {
-    final other = List.generate(
-      items.length,
-      (i) => i,
-    ).where((v) => v != order[step]).toList()..shuffle();
+    final other = order.where((v) => v != order[step]).toList()..shuffle();
     choices = [order[step], ...other.take(5)]..shuffle();
   }
 

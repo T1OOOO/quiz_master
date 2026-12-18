@@ -99,10 +99,16 @@ void main() {
       expect(all['salads'], hasLength(60));
       expect(all['burgers'], hasLength(27));
       expect(all['cider'], hasLength(12));
-      expect(all.length, 59);
-      expect(all.values.expand((x) => x).length, 2385);
+      expect(all.length, 60);
+      expect(all['branding'], hasLength(41));
+      expect(all['mocktails'], hasLength(6));
+      expect(all['mixes']!.length, greaterThan(90));
+      expect(all['beverages']!.join(' '), isNot(contains('Отвёртка')));
+      expect(all.values.expand((x) => x).length, 2400);
       for (final group in all.entries) {
-        final cover = File('assets/quizipedia/collection-${group.key}.webp');
+        final cover = File(
+          'assets/quizipedia/collection-${group.key == 'mocktails' ? 'beverages' : group.key}.webp',
+        );
         final packed = packedCollectionCover(group.key);
         if (packed == null) {
           expect(cover.existsSync(), isTrue, reason: group.key);

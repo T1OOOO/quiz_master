@@ -12,6 +12,7 @@ class ContentsLayout extends StatefulWidget {
     required this.entries,
     required this.body,
     this.detailPane,
+    this.showContentsLabel = false,
   });
   final String title;
   final VoidCallback? onBack;
@@ -21,6 +22,7 @@ class ContentsLayout extends StatefulWidget {
 
   /// Replaces the table of contents in the wide-screen side panel.
   final Widget? detailPane;
+  final bool showContentsLabel;
   @override
   State<ContentsLayout> createState() => _ContentsLayoutState();
 }
@@ -43,6 +45,9 @@ class _ContentsLayoutState extends State<ContentsLayout> {
     builder: (context, box) {
       final wide = box.maxWidth >= widget.breakpoint;
       final colors = Theme.of(context).colorScheme;
+      final label = Localizations.localeOf(context).languageCode == 'ru'
+          ? 'Оглавление'
+          : 'Contents';
       Widget panel(VoidCallback close) => SafeArea(
         child: Column(
           children: [
@@ -144,12 +149,22 @@ class _ContentsLayoutState extends State<ContentsLayout> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
                 child: Center(
-                  child: IconButton.filledTonal(
-                    key: const Key('contents-reopen'),
-                    tooltip: widget.title,
-                    onPressed: () => setState(() => _sideOpen = true),
-                    icon: const Icon(Icons.menu_open_rounded),
-                  ),
+                  child: widget.showContentsLabel
+                      ? RotatedBox(
+                          quarterTurns: 3,
+                          child: FilledButton.tonalIcon(
+                            key: const Key('contents-reopen'),
+                            onPressed: () => setState(() => _sideOpen = true),
+                            icon: const Icon(Icons.menu_open_rounded),
+                            label: Text(label),
+                          ),
+                        )
+                      : IconButton.filledTonal(
+                          key: const Key('contents-reopen'),
+                          tooltip: widget.title,
+                          onPressed: () => setState(() => _sideOpen = true),
+                          icon: const Icon(Icons.menu_open_rounded),
+                        ),
                 ),
               ),
           ],
@@ -167,13 +182,21 @@ class _ContentsLayoutState extends State<ContentsLayout> {
         floatingActionButton: Padding(
           padding: EdgeInsets.only(bottom: widget.bottomInset),
           child: Builder(
-            builder: (inner) => FloatingActionButton.small(
-              heroTag: null,
-              key: const Key('contents-open'),
-              tooltip: widget.title,
-              onPressed: () => Scaffold.of(inner).openEndDrawer(),
-              child: const Icon(Icons.format_list_bulleted_rounded),
-            ),
+            builder: (inner) => widget.showContentsLabel
+                ? FloatingActionButton.extended(
+                    heroTag: null,
+                    key: const Key('contents-open'),
+                    onPressed: () => Scaffold.of(inner).openEndDrawer(),
+                    icon: const Icon(Icons.format_list_bulleted_rounded),
+                    label: Text(label),
+                  )
+                : FloatingActionButton.small(
+                    heroTag: null,
+                    key: const Key('contents-open'),
+                    tooltip: widget.title,
+                    onPressed: () => Scaffold.of(inner).openEndDrawer(),
+                    child: const Icon(Icons.format_list_bulleted_rounded),
+                  ),
           ),
         ),
         body: widget.body,

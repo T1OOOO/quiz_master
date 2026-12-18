@@ -35,13 +35,114 @@ class TopicEssay extends StatelessWidget {
         final d = snapshot.requireData;
         final theme = Theme.of(context);
         final paragraphs = (d['body'] as String).split('\n\n');
-        final image = d['image'] as String;
+        final sources = <String>{
+          d['source'] as String,
+          ...?(d['sources'] as List?)?.cast<String>(),
+        };
         Widget link(String label, String url) => TextButton.icon(
           onPressed: () =>
               launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
           icon: const Icon(Icons.open_in_new, size: 15),
           label: Text(label),
         );
+        List<Widget> figure(Map<String, dynamic> d) {
+          final image = d['image'] as String;
+          return [
+            const SizedBox(height: 16),
+            Semantics(
+              button: true,
+              label: d['caption'],
+              hint: 'Увеличить иллюстрацию',
+              child: InkWell(
+                onTap: () => showDialog<void>(
+                  context: context,
+                  builder: (ctx) => Dialog.fullscreen(
+                    backgroundColor: Colors.black,
+                    child: SafeArea(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          InteractiveViewer(
+                            maxScale: 6,
+                            child: Image.asset(
+                              image,
+                              fit: BoxFit.contain,
+                              semanticLabel: d['caption'],
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: CloseButton(color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: ColoredBox(
+                    color: theme.colorScheme.surfaceContainerLow,
+                    child: Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight:
+                                  MediaQuery.sizeOf(context).height
+                                      .clamp(420, 820) *
+                                  .43,
+                            ),
+                            child: Image.asset(
+                              image,
+                              fit: BoxFit.contain,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.all(8),
+                          child: CircleAvatar(
+                            radius: 15,
+                            backgroundColor: Colors.black54,
+                            child: Icon(
+                              Icons.zoom_in,
+                              color: Colors.white,
+                              size: 19,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                d['caption'],
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  height: 1.4,
+                ),
+              ),
+            ),
+            if (d['credit'] != null)
+              Text(d['credit'], style: theme.textTheme.bodySmall),
+
+            if (d['photo'] != null || d['licenseUrl'] != null)
+              Wrap(
+                children: [
+                  if (d['photo'] != null) link('Иллюстрация', d['photo']),
+                  if (d['licenseUrl'] != null)
+                    link('Лицензия', d['licenseUrl']),
+                ],
+              ),
+          ];
+        }
+
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
@@ -75,100 +176,26 @@ class TopicEssay extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (i == 0) ...[
-                      const SizedBox(height: 16),
-                      Semantics(
-                        button: true,
-                        label: d['caption'],
-                        hint: 'Увеличить иллюстрацию',
-                        child: InkWell(
-                          onTap: () => showDialog<void>(
-                            context: context,
-                            builder: (ctx) => Dialog.fullscreen(
-                              backgroundColor: Colors.black,
-                              child: SafeArea(
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    InteractiveViewer(
-                                      maxScale: 6,
-                                      child: Image.asset(
-                                        image,
-                                        fit: BoxFit.contain,
-                                        semanticLabel: d['caption'],
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: CloseButton(color: Colors.white),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: ColoredBox(
-                              color: theme.colorScheme.surfaceContainerLow,
-                              child: Stack(
-                                alignment: Alignment.bottomRight,
-                                children: [
-                                  Center(
-                                    child: ConstrainedBox(
-                                      constraints: BoxConstraints(
-                                        maxHeight:
-                                            MediaQuery.sizeOf(context).height
-                                                .clamp(420, 820) *
-                                            .43,
-                                      ),
-                                      child: Image.asset(
-                                        image,
-                                        fit: BoxFit.contain,
-                                        excludeFromSemantics: true,
-                                      ),
-                                    ),
-                                  ),
-                                  const Padding(
-                                    padding: EdgeInsets.all(8),
-                                    child: CircleAvatar(
-                                      radius: 15,
-                                      backgroundColor: Colors.black54,
-                                      child: Icon(
-                                        Icons.zoom_in,
-                                        color: Colors.white,
-                                        size: 19,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(
-                          d['caption'],
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                            height: 1.4,
-                          ),
-                        ),
-                      ),
-                      if (d['credit'] != null)
-                        Text(d['credit'], style: theme.textTheme.bodySmall),
-                    ],
+                    if (i == 0) ...figure(d),
+                    if (i == paragraphs.length ~/ 2 && d['extraImage'] != null)
+                      ...figure({
+                        'image': d['extraImage'],
+                        'caption': d['extraCaption'],
+                        'credit': d['extraCredit'],
+                        'photo': d['extraPhoto'],
+                        'licenseUrl': d['extraLicenseUrl'],
+                      }),
                   ],
-                  Wrap(
-                    children: [
-                      link('Источник', d['source']),
-                      if (d['photo'] != null) link('Иллюстрация', d['photo']),
-                      if (d['licenseUrl'] != null)
-                        link('Лицензия', d['licenseUrl']),
-                    ],
-                  ),
+                  const Divider(height: 26),
+                  Text('Источники', style: theme.textTheme.titleMedium),
+                  for (final url in sources)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: link(
+                        Uri.parse(url).host.replaceFirst('www.', ''),
+                        url,
+                      ),
+                    ),
                   if (!page) const Divider(height: 28),
                 ],
               ),
