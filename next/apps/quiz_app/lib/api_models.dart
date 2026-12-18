@@ -147,13 +147,61 @@ class Media {
 
 // Older published rounds can still carry the original label. Preserve grading IDs.
 String _currentQuizText(String quiz, String text) {
- if(quiz.startsWith('prep-capitals-')){
- return text.replaceAll('Малабо','Сьюдад-де-ла-Пас');
- }
- if(quiz=='cats-behavior-and-psychology'){
- return text.replaceAll('Исключительно людям','Преимущественно людям').replaceAll('исключительно для общения с людьми','прежде всего для общения с людьми');
- }
- return text;
+  // Older published revisions still credit the lyricist incorrectly.
+  if (quiz == 'prep-history-events') {
+    if (text ==
+        'В каком году произошло событие «Санто-Доминго переносится на западный берег» в «Колониальный город Санто-Доминго»?')
+      return 'В каком году Николас де Овандо перенёс Санто-Доминго на западный берег реки Осама?';
+    if (text ==
+        'В каком году произошло событие «Сан-Сальвадор в Сьюдад-Вьехе» в «Сьюдад-Вьеха»?')
+      return 'В каком году испанцы повторно основали Сан-Сальвадор в долине Ла-Бермуда, на месте нынешней Сьюдад-Вьехи?';
+    if (text ==
+        'В каком году произошло событие «У бухты Синт-Анна возникает Виллемстад» в «Виллемстад, бухта Синт-Анна»?')
+      return 'В каком году голландцы заняли Кюрасао и выбрали бухту Синт-Анна для будущего Виллемстада?';
+    if (text ==
+        'Во время испанского завоевания здесь был основан Сан-Сальвадор. Поселение оставили через 17 лет; остатки площади и зданий сохранились как археологический памятник. Источник для проверки: https://whc.unesco.org/en/tentativelists/209/')
+      return 'В 1528 году началась история второго поселения Сан-Сальвадор в долине Ла-Бермуда. Источник для проверки: https://whc.unesco.org/en/tentativelists/209/';
+    if (text ==
+        'На восточном берегу бухты голландцы начали строить форт Амстердам. Вокруг гавани постепенно вырос город с торговыми кварталами по обе стороны воды. Источник для проверки: https://whc.unesco.org/en/list/819/')
+      return 'Отсчёт истории Виллемстада ведут от захвата острова голландцами в 1634 году. Источник для проверки: https://whc.unesco.org/en/list/819/';
+  }
+  if (quiz == 'phobias-animals') {
+    return text.replaceAll('человек with ', 'человек с ');
+  }
+  if (quiz == 'prep-compositions') {
+    if (text ==
+        'Кто написал единственный Фортепианный концерт ля минор, Op. 16, впервые исполненный композитором-солистом в 1869 году?')
+      return 'Кто написал Фортепианный концерт ля минор, Op. 16, на премьере которого в Копенгагене солировал Эдмунд Нойперт?';
+    if (text ==
+        'Кто написал Сонату для фортепиано № 14 до-диез минор, Op. 27 № 2, которую издатель позднее назвал «Лунной»?')
+      return 'Кто написал Сонату для фортепиано № 14 до-диез минор, Op. 27 № 2, которую позднее прозвали «Лунной»?';
+  }
+  if (quiz == 'prep-musicals') {
+    if (text ==
+        'Кто написал музыку к «Параду» (Parade), либретто и тексты которого создал Альфред Ури?')
+      return 'Кто написал музыку и слова песен к мюзиклу «Парад» (Parade) на либретто Альфреда Ури?';
+    if (text ==
+        'Музыку Parade написал Джейсон Роберт Браун, а Альфред Ури — книгу и тексты. Ури важен для авторства спектакля, однако в вопросе спрашивается именно музыка.')
+      return 'Джейсон Роберт Браун написал и музыку, и тексты песен. Альфред Ури подготовил либретто по материалам дела Лео Франка, управляющего карандашной фабрикой в Атланте.';
+    if (text ==
+        'Кто написал музыку к «Свету на площади» (The Light in the Piazza), для которого Крейг Лукас создал книгу и тексты?')
+      return 'Кто написал музыку и тексты песен мюзикла «Свет на площади» (The Light in the Piazza)?';
+    if (text ==
+        'Адам Геттель — композитор The Light in the Piazza, а Крейг Лукас написал книгу и тексты. Роджерс — автор классического бродвейского поколения, но это не его произведение.')
+      return 'Адам Геттель сочинил музыку и написал слова песен. Крейг Лукас создал либретто по повести Элизабет Спенсер. Именно она придумала историю Клары и Фабрицио, влюбившихся друг в друга во время итальянского путешествия.';
+  }
+  if (quiz.startsWith('prep-capitals-')) {
+    return text.replaceAll('Малабо', 'Сьюдад-де-ла-Пас');
+  }
+  if (quiz == 'cats-behavior-and-psychology') {
+    return text
+        .replaceAll('Исключительно людям', 'Преимущественно людям')
+        .replaceAll(
+          'исключительно для общения с людьми',
+          'прежде всего для общения с людьми',
+        );
+  }
+  return text;
 }
 
 class PublicQuestion {
@@ -243,9 +291,12 @@ class PublicQuestion {
           );
     final parsedOptions = options
         .map((e) {
- final o=PublicOption.fromJson(_map(e));
- return PublicOption(id:o.id,text:_currentQuizText(json['quiz_id'] as String,o.text));
- })
+          final o = PublicOption.fromJson(_map(e));
+          return PublicOption(
+            id: o.id,
+            text: _currentQuizText(json['quiz_id'] as String, o.text),
+          );
+        })
         .toList(growable: false);
     if (parsedOptions.map((option) => option.id).toSet().length !=
         parsedOptions.length) {
@@ -255,7 +306,7 @@ class PublicQuestion {
       quizId: json['quiz_id'] as String,
       id: json['question_id'] as String,
       revision: Revision.fromJson(_map(json['revision'])),
-      stem: json['stem'] as String,
+      stem: _currentQuizText(json['quiz_id'] as String, json['stem'] as String),
       // Older imports interpreted the mirepoix ratios as durations. Keep option IDs intact.
       options:
           json['quiz_id'] == 'gastronomy-cooking-techniques' &&
@@ -349,13 +400,19 @@ class Reveal {
       throw const FormatException('reveal');
     }
     return Reveal(
-      answer: _currentQuizText(json['quiz_id'] as String,answer['text'] as String),
+      answer: _currentQuizText(
+        json['quiz_id'] as String,
+        answer['text'] as String,
+      ),
       correctOptionIds: single
           ? {answer['option_id'] as String}
           : multiple
           ? Set<String>.from(optionIds)
           : {},
-      explanation: _currentQuizText(json['quiz_id'] as String,json['explanation'] as String),
+      explanation: _currentQuizText(
+        json['quiz_id'] as String,
+        json['explanation'] as String,
+      ),
       quizId: json['quiz_id'] as String,
       questionId: json['question_id'] as String,
       revision: Revision.fromJson(_map(json['question_revision'])),
