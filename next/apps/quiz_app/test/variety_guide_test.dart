@@ -20,6 +20,43 @@ class _DirectoryAssets extends CachingAssetBundle {
       : ByteData.sublistView(File(key).readAsBytesSync());
 }
 
+class _GuidePhotoAssets extends _DirectoryAssets {
+  static const _photo = 'assets/quizipedia/guide-photos/test.webp';
+  static const _pixel =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLQJwAAAABJRU5ErkJggg==';
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) {
+    if (key == 'assets/quizipedia/guide-photos.json') {
+      return Future.value(
+        jsonEncode({
+          'pilaf/Kashmiri pulao': {'asset': _photo, 'ai': true},
+          'pilaf/Havij polo': {
+            'asset': _photo,
+            'source': 'https://commons.wikimedia.org/wiki/File:Test.webp',
+            'author': 'Example photographer',
+            'license': 'CC BY 4.0',
+            'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/',
+          },
+          // This invalid record must not hide either valid image.
+          'pilaf/Broken': {'asset': _photo, 'author': 'No license'},
+        }),
+      );
+    }
+    return super.loadString(key, cache: cache);
+  }
+
+  @override
+  Future<ByteData> load(String key) {
+    if (key == _photo) {
+      return Future.value(
+        ByteData.sublistView(Uint8List.fromList(base64Decode(_pixel))),
+      );
+    }
+    return super.load(key);
+  }
+}
+
 void main() {
   test(
     'Every collection has a bilingual guide with unique named entries',
@@ -123,6 +160,32 @@ void main() {
                   as List)
               .length;
       expect(find.text('2 / $count'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Guide pictures keep AI labelling and photo credit when one record is bad',
+    (tester) async {
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _GuidePhotoAssets(),
+          child: const ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/pilaf?guide=1'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'Кашмирский');
+      await tester.pumpAndSettle();
+      expect(find.text('ИИ-иллюстрация'), findsOneWidget);
+      expect(find.byType(Image), findsAtLeastNWidgets(1));
+
+      await tester.enterText(find.byType(TextField), 'Хавидж');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Example photographer'), findsOneWidget);
+      expect(find.text('CC BY 4.0'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

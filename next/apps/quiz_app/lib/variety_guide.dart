@@ -1,13 +1,14 @@
 part of 'main.dart';
 
 class _GuideEntry {
-  _GuideEntry(Map<String, dynamic> raw, bool ru)
+  _GuideEntry(Map<String, dynamic> raw, bool ru, this.photo)
     : title = raw[ru ? 'ru' : 'en'] as String,
       other = raw[ru ? 'en' : 'ru'] as String,
       article = raw[ru ? 'text' : 'english'] as String,
       url = Uri.parse(raw['source'] as String);
   final String title, other, article;
   final Uri url;
+  final _GuidePhoto? photo;
 
   bool matches(String term) =>
       _fold('$title $other $article').contains(_fold(term));
@@ -24,6 +25,57 @@ class _GuideEntry {
     }
     return value;
   }
+}
+
+/// A local photograph is deliberately optional. Articles remain readable when
+/// an image is unavailable, and the data file keeps the image's provenance out
+/// of the editorial guide copy.
+class _GuidePhoto {
+  const _GuidePhoto({
+    required this.asset,
+    required this.ai,
+    this.emblem = false,
+    this.source,
+    this.author,
+    this.license,
+    this.licenseUrl,
+  });
+
+  factory _GuidePhoto.fromJson(Map<String, dynamic> row) {
+    final asset = row['asset'];
+    final ai = row['ai'] == true;
+    if (asset is! String || asset.trim().isEmpty) {
+      throw const FormatException('guide photo asset');
+    }
+    if (ai) return _GuidePhoto(asset: asset, ai: true);
+    final source = row['source'];
+    final author = row['author'];
+    final license = row['license'];
+    final licenseUrl = row['licenseUrl'];
+    if (![
+      asset,
+      source,
+      author,
+      license,
+      licenseUrl,
+    ].every((value) => value is String && value.trim().isNotEmpty)) {
+      throw const FormatException('guide photo metadata');
+    }
+    return _GuidePhoto(
+      asset: asset,
+      ai: false,
+      emblem: row['emblem'] == true,
+      source: Uri.parse(source as String),
+      author: author as String,
+      license: license as String,
+      licenseUrl: Uri.parse(licenseUrl as String),
+    );
+  }
+
+  final String asset;
+  final bool ai, emblem;
+  final Uri? source, licenseUrl;
+  final String? author, license;
 }
 
 bool _guideMatches(String slug, String term) =>
@@ -128,13 +180,41 @@ class _GuidePageState extends State<_GuidePage> {
 
   Future<List<_GuideEntry>> _load(AssetBundle bundle, bool ru) async {
     final index = _guideIndex[widget.item.slug]!;
-    final data = jsonDecode(
-      await bundle.loadString('assets/quizipedia/guide-${index.file}.json'),
-    ) as Map<String, dynamic>;
+    final loaded = await Future.wait([
+      bundle.loadString('assets/quizipedia/guide-${index.file}.json'),
+      _loadPhotos(bundle),
+    ]);
+    final data = jsonDecode(loaded.first as String) as Map<String, dynamic>;
+    final photos = loaded.last as Map<String, _GuidePhoto>;
     final original = await _loadCards(bundle, widget.item, ru);
     if (bundle == lastBundle && previousRu == ru) _original = original;
     final rows = (data[widget.item.slug] as List).cast<Map<String, dynamic>>();
-    return rows.map((r) => _GuideEntry(r, ru)).toList();
+    return rows
+        .map(
+          (r) => _GuideEntry(r, ru, photos['${widget.item.slug}/${r['en']}']),
+        )
+        .toList();
+  }
+
+  Future<Map<String, _GuidePhoto>> _loadPhotos(AssetBundle bundle) async {
+    try {
+      final raw = jsonDecode(
+        await bundle.loadString('assets/quizipedia/guide-photos.json'),
+      ) as Map<String, dynamic>;
+      final photos = <String, _GuidePhoto>{};
+      for (final entry in raw.entries) {
+        try {
+          photos[entry.key] = _GuidePhoto.fromJson(
+            Map<String, dynamic>.from(entry.value as Map),
+          );
+        } catch (_) {
+          // A bad credit must not make unrelated, reviewed images disappear.
+        }
+      }
+      return photos;
+    } catch (_) {
+      return const {};
+    }
   }
 
   void back() {
@@ -327,6 +407,10 @@ class _GuideArticle extends StatelessWidget {
                   color: theme.colorScheme.primary,
                 ),
               ),
+            if (entry.photo case final photo?) ...[
+              const SizedBox(height: 12),
+              _GuideImage(photo: photo, entry: entry, ru: ru),
+            ],
             const SizedBox(height: 10),
             SelectableText(
               entry.article,
@@ -346,6 +430,77 @@ class _GuideArticle extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _GuideImage extends StatelessWidget {
+  const _GuideImage({
+    required this.photo,
+    required this.entry,
+    required this.ru,
+  });
+  final _GuidePhoto photo;
+  final _GuideEntry entry;
+  final bool ru;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: ColoredBox(
+            color: photo.emblem
+                ? const Color(0xffe9f2fa)
+                : colors.surfaceContainerHighest.withValues(alpha: .58),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Image.asset(
+                  photo.asset,
+                  fit: BoxFit.contain,
+                  semanticLabel: entry.title,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (photo.ai)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              ru ? 'ИИ-иллюстрация' : 'AI illustration',
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: colors.onSurfaceVariant),
+            ),
+          )
+        else
+          Wrap(
+            spacing: 2,
+            children: [
+              TextButton.icon(
+                icon: const Icon(Icons.photo_camera_outlined, size: 16),
+                onPressed: () => launchUrl(photo.source!),
+                label: Text(
+                  photo.emblem
+                      ? '${ru ? 'Эмблема' : 'Emblem'} · ${photo.author}'
+                      : '${ru ? 'Фото' : 'Photo'} · ${photo.author}',
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              TextButton.icon(
+                icon: const Icon(Icons.gavel_outlined, size: 16),
+                onPressed: () => launchUrl(photo.licenseUrl!),
+                label: Text(photo.license!),
+              ),
+            ],
+          ),
+      ],
     );
   }
 }
