@@ -246,7 +246,12 @@ void main() {
 
   testWidgets('Search by a card in the picture catalogue', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties'),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.enterText(
@@ -313,8 +318,11 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
       await tester.pumpWidget(
-        const ProviderScope(
-          child: QuizApp(initialLocation: '/varieties/apples'),
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: const ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/apples'),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -423,7 +431,12 @@ void main() {
 
   testWidgets('Only unlabelled marks before choosing a brand', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties'),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('varieties-search')), 'Бренды');
@@ -466,7 +479,12 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
       await tester.pumpWidget(
-        const ProviderScope(child: QuizApp(initialLocation: '/varieties')),
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: const ProviderScope(
+            child: QuizApp(initialLocation: '/varieties'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('varieties-search')), findsOneWidget);
