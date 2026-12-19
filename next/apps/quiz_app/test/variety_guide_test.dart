@@ -21,7 +21,7 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 class _GuidePhotoAssets extends _DirectoryAssets {
-  static const _photo = 'assets/quizipedia/guide-photos/test.webp';
+  static const _photo = 'assets/quizipedia/guide-photos/pilaf.bin';
   static const _pixel =
       'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLQJwAAAABJRU5ErkJggg==';
 
@@ -30,16 +30,25 @@ class _GuidePhotoAssets extends _DirectoryAssets {
     if (key == 'assets/quizipedia/guide-photos.json') {
       return Future.value(
         jsonEncode({
-          'pilaf/Kashmiri pulao': {'asset': _photo, 'ai': true},
+          'pilaf/Kashmiri pulao': {
+            'offset': 0,
+            'size': base64Decode(_pixel).length,
+            'ai': true,
+          },
           'pilaf/Havij polo': {
-            'asset': _photo,
+            'offset': 0,
+            'size': base64Decode(_pixel).length,
             'source': 'https://commons.wikimedia.org/wiki/File:Test.webp',
             'author': 'Example photographer',
             'license': 'CC BY 4.0',
             'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/',
           },
           // This invalid record must not hide either valid image.
-          'pilaf/Broken': {'asset': _photo, 'author': 'No license'},
+          'pilaf/Broken': {
+            'offset': 0,
+            'size': base64Decode(_pixel).length,
+            'author': 'No license',
+          },
         }),
       );
     }

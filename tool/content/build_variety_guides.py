@@ -1,5 +1,6 @@
 """Validate bilingual entries and build the lightweight collection search index."""
 import argparse
+import hashlib
 import json
 import re
 import unicodedata
@@ -55,23 +56,34 @@ def build():
             found[slug] = suffix, names
     photos = json.loads((APP / 'assets/quizipedia/guide-photos.json').read_text('utf8'))
     titles = {f'{slug}/{name}' for slug, (_, names) in found.items() for name in names[1::2]}
+    packs = {}
+    ends = {}
     used = set()
     for key, photo in photos.items():
         asset = photo['asset']
-        if key not in titles or not re.fullmatch(r'assets/quizipedia/guide-photos/[a-z0-9-]+[.]webp', asset):
+        slug = key.split('/')[0]
+        if key not in titles or asset != f'assets/quizipedia/guide-photos/{slug}.bin':
             raise ValueError(f'Unexpected guide image: {key}')
-        if not (APP / asset).is_file() or asset in used:
-            raise ValueError(f'Missing or reused guide image: {key}')
-        used.add(asset)
-        if photo.get('ai') is True:
-            if not Path(asset).name.startswith('ai-'):
-                raise ValueError(f'Invalid illustration: {key}')
-        elif (Path(asset).name.startswith('ai-') or not photo['author'].strip()
+        if asset not in packs:
+            packs[asset] = (APP / asset).read_bytes()
+        start = photo['offset']
+        end = start + photo['size']
+        data = packs[asset][start:end]
+        digest = hashlib.sha256(data).hexdigest()
+        if (start != ends.get(asset, 0) or len(data) != photo['size']
+                or data[:4] != b'RIFF' or data[8:12] != b'WEBP'
+                or digest != photo['sha256'] or digest in used):
+            raise ValueError(f'Missing, corrupt or reused guide image: {key}')
+        ends[asset] = end
+        used.add(digest)
+        if photo.get('ai') is not True and (not photo['author'].strip()
               or not photo['license'].strip() or any(
                   urlsplit(photo[field]).scheme != 'https' or not urlsplit(photo[field]).hostname
                   for field in ('source', 'licenseUrl'))):
             raise ValueError(f'Invalid photo credit: {key}')
-    if used != {p.relative_to(APP).as_posix() for p in (APP / 'assets/quizipedia/guide-photos').glob('*.webp')}:
+    if any(ends[k] != len(v) for k, v in packs.items()):
+        raise ValueError('Unreferenced guide image data')
+    if set(packs) != {p.relative_to(APP).as_posix() for p in (APP / 'assets/quizipedia/guide-photos').glob('*')}:
         raise ValueError('Unreferenced guide image')
     if set(found) != expected:
         raise ValueError(f'check collection IDs: {set(found) ^ expected}')

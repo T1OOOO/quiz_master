@@ -32,7 +32,7 @@ class _GuideEntry {
 /// of the editorial guide copy.
 class _GuidePhoto {
   const _GuidePhoto({
-    required this.asset,
+    required this.bytes,
     required this.ai,
     this.emblem = false,
     this.source,
@@ -41,19 +41,23 @@ class _GuidePhoto {
     this.licenseUrl,
   });
 
-  factory _GuidePhoto.fromJson(Map<String, dynamic> row) {
-    final asset = row['asset'];
+  factory _GuidePhoto.fromJson(Map<String, dynamic> row, ByteData pack) {
+    final start = row['offset'] as int;
+    final bytes = Uint8List.sublistView(
+      pack,
+      start,
+      start + (row['size'] as int),
+    );
     final ai = row['ai'] == true;
-    if (asset is! String || asset.trim().isEmpty) {
+    if (bytes.isEmpty) {
       throw const FormatException('guide photo asset');
     }
-    if (ai) return _GuidePhoto(asset: asset, ai: true);
+    if (ai) return _GuidePhoto(bytes: bytes, ai: true);
     final source = row['source'];
     final author = row['author'];
     final license = row['license'];
     final licenseUrl = row['licenseUrl'];
     if (![
-      asset,
       source,
       author,
       license,
@@ -62,7 +66,7 @@ class _GuidePhoto {
       throw const FormatException('guide photo metadata');
     }
     return _GuidePhoto(
-      asset: asset,
+      bytes: bytes,
       ai: false,
       emblem: row['emblem'] == true,
       source: Uri.parse(source as String),
@@ -72,7 +76,7 @@ class _GuidePhoto {
     );
   }
 
-  final String asset;
+  final Uint8List bytes;
   final bool ai, emblem;
   final Uri? source, licenseUrl;
   final String? author, license;
@@ -202,10 +206,16 @@ class _GuidePageState extends State<_GuidePage> {
         await bundle.loadString('assets/quizipedia/guide-photos.json'),
       ) as Map<String, dynamic>;
       final photos = <String, _GuidePhoto>{};
+      // One pack per collection keeps Light's update manifest below 2 MiB.
+      final slug = widget.item.slug;
+      final path = 'assets/quizipedia/guide-photos/$slug.bin';
+      final pack = await bundle.load(path);
       for (final entry in raw.entries) {
+        if (!entry.key.startsWith('$slug/')) continue;
         try {
           photos[entry.key] = _GuidePhoto.fromJson(
             Map<String, dynamic>.from(entry.value as Map),
+            pack,
           );
         } catch (_) {
           // A bad credit must not make unrelated, reviewed images disappear.
@@ -460,8 +470,8 @@ class _GuideImage extends StatelessWidget {
               aspectRatio: 16 / 9,
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(
-                  photo.asset,
+                child: Image.memory(
+                  photo.bytes,
                   fit: BoxFit.contain,
                   semanticLabel: entry.title,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
