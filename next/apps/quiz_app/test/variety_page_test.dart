@@ -23,6 +23,55 @@ class _DirectoryAssets extends CachingAssetBundle {
 }
 
 void main() {
+  test('Every tile has independent bilingual catalogue copy', () async {
+    final copy = jsonDecode(
+      File('assets/quizipedia/card-copy.json').readAsStringSync(),
+    ) as Map;
+    final amounts = RegExp(
+      r'\d+\s*(?:г|мл|ml|oz)\b|^(?:состав|ingredients)\s*:',
+      caseSensitive: false,
+    );
+    void check(String slug, String name) {
+      final key = '$slug/$name';
+      final row = copy[key] as List?;
+      expect(row, hasLength(4), reason: key);
+      for (final line in row!.take(2).cast<String>()) {
+        expect(line.trim().length, greaterThan(24), reason: key);
+        expect(amounts.hasMatch(line), isFalse, reason: key);
+      }
+      if (const {
+        'soups',
+        'mixes',
+        'dumplings',
+        'pilaf',
+        'pizza',
+      }.contains(slug)) {
+        expect(row[2], isNotEmpty, reason: key);
+        expect(row[3], isNotEmpty, reason: key);
+      }
+    }
+
+    for (final ru in [true, false]) {
+      final collections = await collectionNames(_DirectoryAssets(), ru);
+      for (final entry in collections.entries) {
+        for (final name in entry.value) {
+          check(entry.key, name);
+        }
+      }
+    }
+    for (final group in ['food', 'nature', 'tasting', 'world']) {
+      final data = jsonDecode(
+        File('assets/quizipedia/guide-$group.json').readAsStringSync(),
+      ) as Map;
+      data.forEach((slug, rows) {
+        for (final row in rows) {
+          check(slug, row['en']);
+          expect(copy['$slug/${row['ru']}'], copy['$slug/${row['en']}']);
+        }
+      });
+    }
+  });
+
   for (final kind in ['cocktails', 'pastadishes', 'soups', 'sauces', 'pilaf']) {
     testWidgets('Ingredient mode $kind has six choices and advances', (
       tester,
@@ -181,7 +230,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Одна котлета, овощи, без сыра'), findsOneWidget);
+    final copy = jsonDecode(
+      File('assets/quizipedia/card-copy.json').readAsStringSync(),
+    );
+    expect(find.text(copy['burgers/Гамбургер'][0]), findsOneWidget);
+    expect(find.text('Одна котлета, овощи, без сыра'), findsNothing);
     await tester.enterText(
       find.byType(TextField).first,
       'Картофель фри и капуста внутри',

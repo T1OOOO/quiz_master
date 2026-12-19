@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'anatomy_practice.dart';
+import 'anatomy_hierarchy.dart';
 import 'organ_atlas_models.dart';
 import 'organ_atlas_3d.dart';
 import 'map_interaction.dart';
@@ -536,6 +537,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
           onTap: () => _select(item),
         ),
     ];
+    final groupedRows = _groupedRows(shown);
     final content = MapScrollView(
       key: const Key('organ-scroll'),
       padding: const EdgeInsets.all(12),
@@ -741,7 +743,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
                           ),
                           children: _systemGroups(shown),
                         ),
-                      ...rows,
+                      ...groupedRows,
                     ],
             ),
           TextButton.icon(
@@ -797,6 +799,48 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
       ),
       body: SafeArea(child: content),
     );
+  }
+
+  List<Widget> _groupedRows(List<OrganStructure> shown) {
+    return [
+      for (final group in anatomyCatalogueGroups(shown))
+        if (group.items.length == 1)
+          ListTile(
+            key: Key('organ-list-${group.items.single.id}'),
+            title: Text(_name(group.items.single)),
+            subtitle: Text(_filterLabel(context, group.items.single.kind)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _select(group.items.single),
+          )
+        else
+          ExpansionTile(
+            key: Key('anatomy-group-${group.id}'),
+            title: Text(_ru ? group.nameRu : group.nameEn),
+            subtitle: Text(
+              group.id.startsWith('pair-')
+                  ? _t('Choose a side', 'Выберите сторону')
+                  : '${group.items.length} ${_t('structures', 'структур')}',
+            ),
+            children: [
+              for (final item in group.items)
+                ListTile(
+                  key: Key('organ-list-${item.id}'),
+                  contentPadding: const EdgeInsetsDirectional.only(
+                    start: 32,
+                    end: 16,
+                  ),
+                  title: Text(
+                    group.id.startsWith('pair-')
+                        ? anatomySideLabel(item, russian: _ru)
+                        : _name(item),
+                  ),
+                  subtitle: Text(_filterLabel(context, item.kind)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _select(item),
+                ),
+            ],
+          ),
+    ];
   }
 
   List<Widget> _systemGroups(List<OrganStructure> shown) {

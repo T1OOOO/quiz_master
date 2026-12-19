@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'family_data.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:url_launcher/url_launcher.dart';
 
 const _greekPortraits = <String, String>{
@@ -11,6 +14,62 @@ const _greekPortraits = <String, String>{
   'apollo': 'assets/quizipedia/media-greek-apollo.jpg',
   'artemis': 'assets/quizipedia/media-greek-artemis.jpg',
 };
+
+const _packedGreekPortraits = <String, _PackedGreekPortrait>{
+  'hades': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#0,45837',
+    artist: 'Unknown author',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hades_drawing.png',
+  ),
+  'demeter': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#45837,96189',
+    artist: 'Evelyn De Morgan (1855–1919)',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Evelyn_de_Morgan_-_Demeter_Mourning_for_Persephone,_1906.jpg',
+  ),
+  'aphrodite': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#142026,64406',
+    artist: 'Tangopaso',
+    license: 'Public domain dedication',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aphrodite_(Louvre,_CA_1970).jpg',
+  ),
+  'ares': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#206432,42410',
+    artist: 'Unknown author',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ares_(Mars)_-_the_Greek_god_of_war.jpg',
+  ),
+  'cronus': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#248842,39294',
+    artist: 'Unknown ancient Greek vase painter',
+    license: 'Public domain',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Cronus_black_figure.jpg',
+  ),
+  'atlas': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#288136,64765',
+    artist: 'Bernard Picart (1673–1733)',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Atlas,_from_Tableaux_du_temple_des_Muses.jpg',
+  ),
+  'hestia': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/greek-portraits.bin#352901,37857',
+    artist: 'Unknown author',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hestia_drawing.png',
+  ),
+};
+
+class _PackedGreekPortrait {
+  const _PackedGreekPortrait({
+    required this.asset,
+    required this.artist,
+    required this.license,
+    required this.sourceUrl,
+  });
+  final String asset, artist, license, sourceUrl;
+}
 
 /// A bounded, embeddable relationship explorer. It has no route assumptions:
 /// callers may put it in a 540px panel or directly in a full-screen route.
@@ -127,6 +186,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                     flex: 3,
                     child: _Diagram(
                       members: shown,
+                      all: all,
                       ru: ru,
                       selected: _selected,
                       onPick: (id) => setState(() => _selected = id),
@@ -156,11 +216,13 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
 class _Diagram extends StatelessWidget {
   const _Diagram({
     required this.members,
+    required this.all,
     required this.ru,
     required this.selected,
     required this.onPick,
   });
   final List<FamilyMember> members;
+  final List<FamilyMember> all;
   final bool ru;
   final String? selected;
   final ValueChanged<String> onPick;
@@ -174,6 +236,30 @@ class _Diagram extends StatelessWidget {
       label: ru ? 'Интерактивная схема родства' : 'Interactive family diagram',
       child: ListView(
         children: [
+          if (selected != null &&
+              !members.any((member) => member.id == selected))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                ru
+                    ? 'Выбранное божество скрыто фильтром. Очистите поиск, чтобы увидеть его связи.'
+                    : 'The selected deity is hidden by the filter. Clear search to see its connections.',
+              ),
+            ),
+          if (all.where((member) => member.id == selected).firstOrNull
+              case final current?) ...[
+            _RelationshipGraph(
+              member: current,
+              members: all,
+              ru: ru,
+              onPick: onPick,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              ru ? 'Все фигуры в родословной' : 'All figures in the genealogy',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ],
           for (final entry in groups.entries) ...[
             Padding(
               padding: const EdgeInsets.only(top: 4, bottom: 5),
@@ -202,16 +288,145 @@ class _Diagram extends StatelessWidget {
   }
 }
 
+/// A focused branch makes the parent-child links visible without drawing a
+/// misleading single lineage for myths that have several traditions.
+class _RelationshipGraph extends StatelessWidget {
+  const _RelationshipGraph({
+    required this.member,
+    required this.members,
+    required this.ru,
+    required this.onPick,
+  });
+  final FamilyMember member;
+  final List<FamilyMember> members;
+  final bool ru;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final parents = members
+        .where((item) => member.parents.contains(item.id))
+        .toList();
+    final children = members
+        .where((item) => item.parents.contains(member.id))
+        .toList();
+    return Semantics(
+      label: ru
+          ? 'Граф родства выбранного божества'
+          : 'Relationship graph for the selected deity',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                ru ? 'Связи выбранного божества' : 'Selected deity connections',
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 94,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    _GraphPeople(
+                      label: ru ? 'Родители' : 'Parents',
+                      people: parents,
+                      ru: ru,
+                      onPick: onPick,
+                    ),
+                    const _GraphArrow(),
+                    _PersonNode(
+                      member: member,
+                      ru: ru,
+                      selected: true,
+                      compact: true,
+                      onTap: () => onPick(member.id),
+                    ),
+                    const _GraphArrow(),
+                    _GraphPeople(
+                      label: ru ? 'Дети' : 'Children',
+                      people: children,
+                      ru: ru,
+                      onPick: onPick,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GraphPeople extends StatelessWidget {
+  const _GraphPeople({
+    required this.label,
+    required this.people,
+    required this.ru,
+    required this.onPick,
+  });
+  final String label;
+  final List<FamilyMember> people;
+  final bool ru;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: label,
+    child: Row(
+      children: [
+        for (final person in people)
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: _PersonNode(
+              member: person,
+              ru: ru,
+              selected: false,
+              compact: true,
+              onTap: () => onPick(person.id),
+            ),
+          ),
+        if (people.isEmpty)
+          SizedBox(
+            width: 112,
+            child: Text(
+              ru ? 'Не указаны' : 'Not specified',
+              textAlign: TextAlign.center,
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _GraphArrow extends StatelessWidget {
+  const _GraphArrow();
+
+  @override
+  Widget build(BuildContext context) =>
+      const SizedBox(width: 30, child: Icon(Icons.arrow_forward, size: 18));
+}
+
 class _PersonNode extends StatelessWidget {
   const _PersonNode({
     required this.member,
     required this.ru,
     required this.selected,
     required this.onTap,
+    this.compact = false,
   });
   final FamilyMember member;
   final bool ru, selected;
   final VoidCallback onTap;
+  final bool compact;
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
@@ -236,16 +451,12 @@ class _PersonNode extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (_greekPortraits[member.id] case final portrait?)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  portrait,
-                  width: 42,
-                  height: 42,
-                  fit: BoxFit.cover,
-                  semanticLabel: ru ? member.ru : member.en,
-                ),
+            if (_hasGreekPortrait(member.id))
+              _GreekPortraitImage(
+                id: member.id,
+                width: 42,
+                height: 42,
+                label: ru ? member.ru : member.en,
               )
             else
               Icon(
@@ -262,7 +473,7 @@ class _PersonNode extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelMedium,
             ),
-            if (member.parents.isNotEmpty)
+            if (!compact && member.parents.isNotEmpty)
               Text(
                 '↑ ${member.parents.length}',
                 style: Theme.of(context).textTheme.labelSmall,
@@ -272,6 +483,72 @@ class _PersonNode extends StatelessWidget {
       ),
     ),
   );
+}
+
+bool _hasGreekPortrait(String id) =>
+    _greekPortraits.containsKey(id) || _packedGreekPortraits.containsKey(id);
+
+class _GreekPortraitImage extends StatelessWidget {
+  const _GreekPortraitImage({
+    required this.id,
+    required this.width,
+    required this.height,
+    required this.label,
+    this.radius = 8,
+  });
+  final String id, label;
+  final double width, height, radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final direct = _greekPortraits[id];
+    if (direct != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.asset(
+          direct,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          semanticLabel: label,
+        ),
+      );
+    }
+    final packed = _packedGreekPortraits[id]!;
+    return FutureBuilder<Uint8List>(
+      future: _PackedGreekPortraitReader.read(packed.asset),
+      builder: (_, snapshot) {
+        if (!snapshot.hasData) {
+          return SizedBox(width: width, height: height);
+        }
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: Image.memory(
+            snapshot.requireData,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            semanticLabel: label,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _PackedGreekPortraitReader {
+  static final _files = <String, Future<ByteData>>{};
+
+  static Future<Uint8List> read(String asset) async {
+    final parts = asset.split('#');
+    final range = parts.last.split(',').map(int.parse).toList(growable: false);
+    final pending = _files.putIfAbsent(
+      parts.first,
+      () => rootBundle.load(parts.first),
+    );
+    final bytes = await pending;
+    return Uint8List.sublistView(bytes, range[0], range[0] + range[1]);
+  }
 }
 
 class _Details extends StatelessWidget {
@@ -288,7 +565,7 @@ class _Details extends StatelessWidget {
   final ValueChanged<String> onPick;
   @override
   Widget build(BuildContext context) {
-    if (member == null)
+    if (member == null) {
       return Center(
         child: Text(
           ru
@@ -297,23 +574,22 @@ class _Details extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
       );
+    }
     final children = all.where((m) => m.parents.contains(member!.id)).toList();
     final parents = all.where((m) => member!.parents.contains(m.id)).toList();
-    final portrait = royal ? null : _greekPortraits[member!.id];
+    final hasPortrait = !royal && _hasGreekPortrait(member!.id);
+    final portraitCredit = royal ? null : _packedGreekPortraits[member!.id];
     return ListView(
       children: [
-        if (portrait != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Image.asset(
-              portrait,
-              height: 156,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              semanticLabel: ru ? member!.ru : member!.en,
-            ),
+        if (hasPortrait)
+          _GreekPortraitImage(
+            id: member!.id,
+            height: 156,
+            width: double.infinity,
+            label: ru ? member!.ru : member!.en,
+            radius: 16,
           ),
-        if (portrait != null) const SizedBox(height: 10),
+        if (hasPortrait) const SizedBox(height: 10),
         Text(
           ru ? member!.ru : member!.en,
           style: Theme.of(context).textTheme.titleLarge,
@@ -354,6 +630,19 @@ class _Details extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
+        if (portraitCredit != null)
+          TextButton.icon(
+            onPressed: () => launchUrl(
+              Uri.parse(portraitCredit.sourceUrl),
+              mode: LaunchMode.externalApplication,
+            ),
+            icon: const Icon(Icons.photo_camera_outlined, size: 16),
+            label: Text(
+              '${ru ? 'Изображение' : 'Image'}: ${portraitCredit.artist} · ${portraitCredit.license}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         if (!royal)
           Padding(
             padding: const EdgeInsets.only(top: 8),

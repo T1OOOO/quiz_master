@@ -580,6 +580,51 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     super.dispose();
   }
 
+  late final _previewIndex = _loadPreviews();
+
+  Future<Map<String, dynamic>> _loadPreviews() async {
+    try {
+      return jsonDecode(
+        await rootBundle.loadString('assets/quizipedia/study-thumbs.json'),
+      ) as Map<String, dynamic>;
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Widget _preview(StudyModule m) {
+    final path = _libraryArt(m);
+    Widget fallback() => ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: const Center(child: Icon(Icons.auto_stories_outlined)),
+    );
+    Widget full() => Image.asset(
+      path,
+      cacheWidth: 248,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => Image.asset(
+        catThemeArtAsset(_studyLibraryFolder(m.category)),
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => fallback(),
+      ),
+      frameBuilder: (_, child, frame, _) => frame == null ? fallback() : child,
+    );
+    return FutureBuilder<Map<String, dynamic>>(
+      key: ValueKey('study-preview/$path'),
+      future: _previewIndex,
+      builder: (_, snapshot) {
+        if (!snapshot.hasData) return fallback();
+        if (snapshot.data![path] case [int offset, int size]) {
+          return _PackedPhoto(
+            'assets/quizipedia/study-thumbs.bin#$offset,$size',
+            fallback: full,
+          );
+        }
+        return full();
+      },
+    );
+  }
+
   String _libraryArt(StudyModule m) {
     final illustration = _studyIllustration(m);
     if (illustration != null &&
@@ -977,11 +1022,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                                 art: ClipRRect(
                                                   borderRadius:
                                                       BorderRadius.circular(14),
-                                                  child: Image.asset(
-                                                    _libraryArt(m),
-                                                    cacheWidth: 248,
-                                                    fit: BoxFit.contain,
-                                                  ),
+                                                  child: _preview(m),
                                                 ),
                                                 details: Text(
                                                   l10n.studyReadingMinutes(

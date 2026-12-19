@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 class _GuideEntry {
-  _GuideEntry(Map<String, dynamic> raw, bool ru, this.photo)
+  _GuideEntry(Map<String, dynamic> raw, bool ru, this.photo, this.copy)
     : title = raw[ru ? 'ru' : 'en'] as String,
       other = raw[ru ? 'en' : 'ru'] as String,
       article = raw[ru ? 'text' : 'english'] as String,
@@ -11,9 +11,11 @@ class _GuideEntry {
   final String? prompt;
   final Uri url;
   final _GuidePhoto? photo;
+  final List<dynamic>? copy;
 
   bool matches(String term) =>
-      _fold('$title $other $article').contains(_fold(term));
+      _fold('$title $other $article ${copy?.join(' ') ?? ''}')
+          .contains(_fold(term));
   String get clue {
     var value = prompt ?? article;
     for (final name in [
@@ -219,6 +221,7 @@ class _GuidePage extends StatefulWidget {
 
 class _GuidePageState extends State<_GuidePage> {
   late final query = TextEditingController(text: widget.initialQuery);
+  bool grid = true;
   late bool playing = widget.play;
   late Future<List<_GuideEntry>> cards;
   List<_Specimen> _original = [];
@@ -247,9 +250,11 @@ class _GuidePageState extends State<_GuidePage> {
     final loaded = await Future.wait([
       bundle.loadString('assets/quizipedia/guide-${index.file}.json'),
       _loadPhotos(bundle),
+      _loadCopy(bundle),
     ]);
     final data = jsonDecode(loaded.first as String) as Map<String, dynamic>;
-    final photos = loaded.last as Map<String, _GuidePhoto>;
+    final copy = loaded[2] as Map<String, dynamic>;
+    final photos = loaded[1] as Map<String, _GuidePhoto>;
     final original = widget.item.guideOnly
         ? <_Specimen>[]
         : await _loadCards(bundle, widget.item, ru);
@@ -257,7 +262,12 @@ class _GuidePageState extends State<_GuidePage> {
     final rows = (data[widget.item.slug] as List).cast<Map<String, dynamic>>();
     return rows
         .map(
-          (r) => _GuideEntry(r, ru, photos['${widget.item.slug}/${r['en']}']),
+          (r) => _GuideEntry(
+            r,
+            ru,
+            photos['${widget.item.slug}/${r['en']}'],
+            copy['${widget.item.slug}/${r['en']}'] as List?,
+          ),
         )
         .toList();
   }
@@ -327,7 +337,9 @@ class _GuidePageState extends State<_GuidePage> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 840),
+            constraints: BoxConstraints(
+              maxWidth: grid && !playing ? 1600 : 840,
+            ),
             child: FutureBuilder<List<_GuideEntry>>(
               future: cards,
               builder: (context, snapshot) {
@@ -363,7 +375,7 @@ class _GuidePageState extends State<_GuidePage> {
                       (card) =>
                           term.isEmpty ||
                           _fold(
-                            '${card.entry.name} ${card.entry.fact} ${card.where} ${card.note}',
+                            '${card.entry.name} ${_cardCopy[card.entry]?.join(' ') ?? ''} ${card.entry.fact} ${card.where} ${card.note}',
                           ).contains(term),
                     )
                     .toList();
@@ -392,6 +404,18 @@ class _GuidePageState extends State<_GuidePage> {
                                   ? 'Всего · ${visible.length + original.length}'
                                   : 'Total · ${visible.length + original.length}',
                               style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          IconButton(
+                            key: const Key('guide-layout'),
+                            tooltip: grid
+                                ? (ru ? 'Лента' : 'List')
+                                : (ru ? 'Плитка' : 'Grid'),
+                            onPressed: () => setState(() => grid = !grid),
+                            icon: Icon(
+                              grid
+                                  ? Icons.view_agenda_outlined
+                                  : Icons.grid_view_rounded,
                             ),
                           ),
                           FilledButton.tonalIcon(
@@ -429,6 +453,16 @@ class _GuidePageState extends State<_GuidePage> {
                       Expanded(
                         child: Center(
                           child: Text(ru ? 'Нет совпадений' : 'No matches'),
+                        ),
+                      )
+                    else if (grid)
+                      Expanded(
+                        child: _GuideTiles(
+                          key: ValueKey((query.text, ru)),
+                          entries: visible,
+                          original: original,
+                          item: widget.item,
+                          ru: ru,
                         ),
                       )
                     else
@@ -498,6 +532,7 @@ class _GuideArticle extends StatelessWidget {
                   color: theme.colorScheme.primary,
                 ),
               ),
+            _OriginLine(entry.copy, ru),
             if (entry.photo case final photo?) ...[
               const SizedBox(height: 12),
               _GuideImage(photo: photo, entry: entry, ru: ru),
@@ -701,6 +736,244 @@ class _GuidePracticeState extends State<_GuidePractice> {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _GuideTiles extends StatefulWidget {
+  const _GuideTiles({
+    super.key,
+    required this.entries,
+    required this.original,
+    required this.item,
+    required this.ru,
+  });
+  final List<_GuideEntry> entries;
+  final List<_Specimen> original;
+  final _VarietyItem item;
+  final bool ru;
+  @override
+  State<_GuideTiles> createState() => _GuideTilesState();
+}
+
+class _GuideTilesState extends State<_GuideTiles> {
+  int selected = 0;
+  int get count => widget.entries.length + widget.original.length;
+  Widget story(int i) => i < widget.entries.length
+      ? _GuideArticle(widget.entries[i], widget.ru)
+      : _SpecimenStory(
+          widget.original[i - widget.entries.length],
+          widget.item,
+          widget.ru,
+        );
+
+  void open(int i, bool wide) {
+    setState(() => selected = i);
+    if (wide) return;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (context) => FractionallySizedBox(
+        heightFactor: .9,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(10, 0, 10, 32),
+          child: story(i),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ru = widget.ru;
+    if (count == 1) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(10),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
+            child: story(0),
+          ),
+        ),
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= 940;
+        final pane = (box.maxWidth * .345).clamp(360.0, 540.0);
+        final available = box.maxWidth - (wide ? pane : 0);
+        final columns = ((available - 14) / 184).floor().clamp(
+          available >= 324 ? 2 : 1,
+          6,
+        );
+        final height =
+            ((available - 28) / columns - 10).clamp(124.0, 227.0) +
+            32 +
+            MediaQuery.textScalerOf(context).scale(106);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: GridView.builder(
+                key: const Key('guide-tiles'),
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 12,
+                  mainAxisExtent: height,
+                ),
+                itemCount: count,
+                itemBuilder: (ctx, i) {
+                  final e = i < widget.entries.length
+                      ? widget.entries[i]
+                      : null;
+                  final old = e == null
+                      ? widget.original[i - widget.entries.length]
+                      : null;
+                  final name = e?.title ?? old!.entry.name;
+                  final brief = e == null
+                      ? _cardSummary(old!, ru)
+                      : (e.copy?[ru ? 0 : 1] as String? ??
+                            _briefText(e.article));
+                  final photo = e?.photo;
+                  final chosen = selected == i && wide;
+                  return Card(
+                    margin: EdgeInsets.zero,
+                    clipBehavior: Clip.antiAlias,
+                    color: chosen
+                        ? theme.colorScheme.primaryContainer
+                        : theme.colorScheme.surfaceContainerLow,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      side: BorderSide(
+                        width: chosen ? 2 : 1,
+                        color: chosen
+                            ? theme.colorScheme.primary
+                            : theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    child: InkWell(
+                      onTap: () => open(i, wide),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: old != null
+                                ? _SpecimenImage(
+                                    old.entry,
+                                    ru,
+                                    widget.item.slug,
+                                    small: true,
+                                  )
+                                : photo == null
+                                ? const Icon(Icons.image_outlined)
+                                : Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      ColoredBox(
+                                        color: photo.emblem
+                                            ? Colors.white
+                                            : theme
+                                                  .colorScheme
+                                                  .surfaceContainerHigh,
+                                        child: Image.memory(
+                                          photo.bytes,
+                                          fit: photo.emblem
+                                              ? BoxFit.contain
+                                              : BoxFit.cover,
+                                          cacheWidth: 420,
+                                          excludeFromSemantics: true,
+                                          errorBuilder: (_, _, _) => const Icon(
+                                            Icons.broken_image_outlined,
+                                          ),
+                                        ),
+                                      ),
+                                      if (photo.ai)
+                                        Positioned(
+                                          right: 7,
+                                          bottom: 6,
+                                          child: DecoratedBox(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black87,
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 7,
+                                                    vertical: 3,
+                                                  ),
+                                              child: Text(
+                                                ru ? 'ИИ' : 'AI',
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 11,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                          ),
+                          SizedBox(
+                            height:
+                                24 +
+                                MediaQuery.textScalerOf(context).scale(106),
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    name,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Flexible(
+                                    child: Text(
+                                      brief,
+                                      maxLines: 4,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            if (wide)
+              SizedBox(
+                width: pane,
+                child: SingleChildScrollView(
+                  key: ValueKey(selected),
+                  primary: false,
+                  padding: const EdgeInsets.only(right: 10, bottom: 32),
+                  child: story(selected),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

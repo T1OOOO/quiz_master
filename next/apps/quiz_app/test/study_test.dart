@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter/services.dart';
@@ -46,17 +49,20 @@ void main() {
   );
   testWidgets('study card uses its own illustrated cover', (tester) async {
     await _pump(tester, const StudyLibraryPage());
-    final image = tester.widget<Image>(find.byType(Image).last);
-    expect(
-      (image.image as ResizeImage).imageProvider,
-      isA<AssetImage>().having(
-        (a) => a.assetName,
-        'illustrated tile',
-        equals(
-          'assets/quizipedia/${homeChapterIndex['study/history']!.first[5]}',
-        ),
-      ),
+    final path =
+        'assets/quizipedia/${homeChapterIndex['study/history']!.first[5]}';
+    expect(find.byKey(ValueKey('study-preview/$path')), findsOneWidget);
+    final index = jsonDecode(
+      File('assets/quizipedia/study-thumbs.json').readAsStringSync(),
     );
+    final bytes = File('assets/quizipedia/study-thumbs.bin').readAsBytesSync();
+    for (final row in index.values) {
+      final offset = row[0] as int;
+      final length = row[1] as int;
+      expect(offset + length, lessThanOrEqualTo(bytes.length));
+      expect(ascii.decode(bytes.sublist(offset + 8, offset + 12)), 'WEBP');
+    }
+    expect(index[path], isNotNull);
   });
 
   testWidgets('library groups athletes by sport and exposes draggable rails', (

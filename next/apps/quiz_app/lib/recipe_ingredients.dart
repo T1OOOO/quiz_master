@@ -5,22 +5,77 @@ List<String> _ingredientsFor(_Specimen card, bool ru) {
   return (ru ? pair?.$1 : pair?.$2) ?? const [];
 }
 
+// Keep the compact catalogue copy separate from ingredients and instructions.
+final _catalogueCopy = Expando<Future<Map<String, dynamic>>>();
+final _cardCopy = Expando<List<dynamic>>();
+
+Future<Map<String, dynamic>> _loadCopy(AssetBundle bundle) =>
+    _catalogueCopy[bundle] ??= () async {
+      try {
+        return jsonDecode(
+          await bundle.loadString('assets/quizipedia/card-copy.json'),
+        ) as Map<String, dynamic>;
+      } catch (_) {
+        return <String, dynamic>{};
+      }
+    }();
+
+String _briefText(String text) {
+  final candidates = text.split(RegExp(r'(?<=[.!?])\s+|\n+'));
+  for (final sentence in candidates) {
+    final value = sentence.replaceAll('**', '').trim();
+    if (value.length < 16 ||
+        RegExp(
+          r'^[•*0-9–-]|\d+\s*(мл|г\b|ml|oz)| · |^(добавьте|влейте|украсьте|смешайте|состав|ingredients|garnish|add |pour )',
+          caseSensitive: false,
+        ).hasMatch(value)) {
+      continue;
+    }
+    return value;
+  }
+  return '';
+}
+
 String _cardSummary(_Specimen card, bool ru) {
-  final ingredients = _ingredientsFor(card, ru);
-  if (ingredients.isNotEmpty) return ingredients.join(' · ');
-  final hint = _recognitionHint(card.entry, ru);
-  if (hint != null) return hint;
-  final fact = card.entry.fact.trim();
-  final source = _showCollectionFact(fact, ru) && fact.length >= 22
-      ? fact
-      : card.note.isNotEmpty
-      ? card.note
-      : card.where.isNotEmpty
-      ? card.where
-      : _showCollectionFact(fact, ru)
-      ? fact
-      : '';
-  return source.split('\n').first.replaceAll('**', '').trim();
+  final copy = _cardCopy[card.entry];
+  if (copy != null) return copy[ru ? 0 : 1] as String;
+  for (final value in [card.entry.fact, card.note, card.where]) {
+    if (!_showCollectionFact(value, ru)) continue;
+    final line = _briefText(value);
+    if (line.isNotEmpty) return line;
+  }
+  return _recognitionHint(card.entry, ru) ?? '';
+}
+
+class _OriginLine extends StatelessWidget {
+  const _OriginLine(this.copy, this.ru);
+  final List<dynamic>? copy;
+  final bool ru;
+  @override
+  Widget build(BuildContext context) {
+    final place = copy?[ru ? 2 : 3] as String?;
+    if (place == null || place.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 6),
+      child: Row(
+        children: [
+          Icon(
+            Icons.public_rounded,
+            color: Theme.of(context).colorScheme.primary,
+            size: 18,
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              ru ? 'Происхождение · $place' : 'Origin · $place',
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _RecipeButton extends StatelessWidget {

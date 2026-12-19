@@ -185,7 +185,8 @@ final _visualImages = {
 
 // The light client downloads individual packs on demand.
 class _PackedPhoto extends StatefulWidget {
-  const _PackedPhoto(this.asset);
+  const _PackedPhoto(this.asset, {this.fallback});
+  final Widget Function()? fallback;
   final String asset;
   @override
   State<_PackedPhoto> createState() => _PackedPhotoState();
@@ -225,6 +226,7 @@ class _PackedPhotoState extends State<_PackedPhoto> {
     key: ValueKey(widget.asset),
     future: bytes,
     builder: (context, s) {
+      if (s.hasError && widget.fallback != null) return widget.fallback!();
       if (s.hasError)
         return Center(
           child: IconButton(
@@ -237,10 +239,11 @@ class _PackedPhotoState extends State<_PackedPhoto> {
         s.requireData,
         fit: BoxFit.contain,
         excludeFromSemantics: true,
-        cacheWidth: 540,
+        cacheWidth: widget.fallback == null ? 540 : 240,
         frameBuilder: (_, child, frame, _) =>
             frame == null ? _waitingImage : child,
         errorBuilder: (_, _, _) =>
+            widget.fallback?.call() ??
             const Center(child: Icon(Icons.broken_image_outlined)),
       );
     },

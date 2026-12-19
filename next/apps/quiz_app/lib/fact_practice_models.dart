@@ -1495,28 +1495,36 @@ List<FactQuestion> buildFactQuestions(
         fact: fact,
         options: List.unmodifiable(options),
         correctId: fact.id,
+        // The reading view is also the explanation for a practice question.
+        // Keep neighbouring facts even if their path is short metadata (for
+        // example, a landmark's city and country).  An explanation question
+        // otherwise had no context when all of its sibling facts were such
+        // metadata, making the theory look like an isolated flashcard.
         contextFacts: List.unmodifiable(
           (byEntity[key]!
                   .where(
                     (item) =>
-                        item.id != fact.id &&
-                        item.valueRu != fact.valueRu &&
-                        RegExp(r'note|description|summary|explanation|facts\.')
-                            .hasMatch(item.fieldPath),
+                        item.id != fact.id && item.valueRu != fact.valueRu,
                   )
                   .toList()
                 ..sort((a, b) {
+                  final aNarrative = RegExp(
+                    r'note|description|summary|explanation|facts\.',
+                  ).hasMatch(a.fieldPath);
+                  final bNarrative = RegExp(
+                    r'note|description|summary|explanation|facts\.',
+                  ).hasMatch(b.fieldPath);
                   final aRelated =
                       a.fieldPath.split('.').first ==
                       fact.fieldPath.split('.').first;
                   final bRelated =
                       b.fieldPath.split('.').first ==
                       fact.fieldPath.split('.').first;
-                  return aRelated == bRelated
-                      ? a.id.compareTo(b.id)
-                      : (aRelated ? -1 : 1);
+                  if (aNarrative != bNarrative) return aNarrative ? -1 : 1;
+                  if (aRelated != bRelated) return aRelated ? -1 : 1;
+                  return a.id.compareTo(b.id);
                 }))
-              .take(3),
+              .take(6),
         ),
       ),
     );

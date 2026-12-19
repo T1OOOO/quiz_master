@@ -1467,12 +1467,17 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
-          if (widget.ru) TopicEssay('play/${widget.topic.name}'),
+          // Keep the introductory material in the same visual container as
+          // the collection cards.  A bare essay at the top looked detached
+          // from the rest of the theory (notably in “Rare plants”).
+          if (widget.ru) _collapsedTopicEssay('play/${widget.topic.name}'),
           if (widget.ru && article != null) ...[
             const SizedBox(height: 12),
-            ExpansionTile(
-              title: const Text("Дополнительное чтение"),
-              children: [introduction],
+            Card(
+              child: ExpansionTile(
+                title: const Text("Дополнительное чтение"),
+                children: [introduction],
+              ),
             ),
           ],
           if (widget.ru) const SizedBox(height: 12),

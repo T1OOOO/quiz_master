@@ -140,6 +140,11 @@ Future<List<_Specimen>> _loadCards(
   bool ru,
 ) async {
   final cards = await _baseCards(bundle, item, ru);
+  final copy = await _loadCopy(bundle);
+  for (final card in cards) {
+    final row = copy['${item.slug}/${card.entry.name}'];
+    if (row is List) _cardCopy[card.entry] = row;
+  }
   final notes = _readingNotes[bundle] ?? await _readMore(bundle);
   return cards.map((card) {
     final key = card.entry.asset ?? 'flags/${card.entry.name}';
@@ -291,7 +296,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                   _collectionGroup(widget.item.slug, c.entry.name) == group) &&
               (q.isEmpty ||
                   _fold(
-                    "${c.entry.name} ${c.entry.fact} ${c.where} ${c.note} ${_recognitionHint(c.entry, language!) ?? ''}",
+                    "${c.entry.name} ${_cardCopy[c.entry]?.join(' ') ?? ''} ${c.entry.fact} ${c.where} ${c.note} ${_recognitionHint(c.entry, language!) ?? ''}",
                   ).contains(q)),
         )
         .toList();
@@ -860,7 +865,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                             22 +
                                                             MediaQuery.textScalerOf(
                                                               context,
-                                                            ).scale(96),
+                                                            ).scale(112),
                                                         child: Padding(
                                                           padding:
                                                               const EdgeInsets.all(
@@ -890,7 +895,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                                     card,
                                                                     ru,
                                                                   ),
-                                                                  maxLines: 3,
+                                                                  maxLines: 4,
                                                                   overflow:
                                                                       TextOverflow
                                                                           .ellipsis,
@@ -982,7 +987,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                           MediaQuery.textScalerOf(context)
                                               .scale(40) +
                                           MediaQuery.textScalerOf(context)
-                                              .scale(56) +
+                                              .scale(72) +
                                           4;
                                       rowStride = extent + 12;
                                       return GridView.builder(
@@ -1190,6 +1195,7 @@ class _SpecimenStory extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          _OriginLine(_cardCopy[e], ru),
           if (_showCollectionFact(e.fact, ru)) ...[
             if (_meatCards.containsKey(item.slug) ||
                 const {
@@ -1292,6 +1298,15 @@ class _SpecimenStory extends StatelessWidget {
                 (e.factSource, ru ? 'Источник' : 'Source'),
                 (e.source, ru ? 'Иллюстрация' : 'Image'),
                 (e.licenseUrl, ru ? 'Лицензия' : 'Licence'),
+                if (const {'beef', 'pork', 'steaks'}.contains(item.slug))
+                  (
+                    Uri.https('commons.wikimedia.org', '/w/index.php', {
+                      'title': 'Special:MediaSearch',
+                      'type': 'image',
+                      'search': e.name,
+                    }).toString(),
+                    ru ? 'Другие фото' : 'More photos',
+                  ),
               ])
                 if (pair.$1.startsWith('https://') ||
                     pair.$1.startsWith('http://'))

@@ -672,26 +672,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                                               color: theme.colorScheme.primary,
                                             ),
                                       ),
-                                      if (q.fact.scope == 'countries')
-                                        _countryDetails(q.fact)
-                                      else
-                                        for (final contextFact
-                                            in q.contextFacts.where(
-                                              (other) =>
-                                                  other.entityId ==
-                                                      q.fact.entityId &&
-                                                  other.fieldPath
-                                                          .split('.')
-                                                          .first ==
-                                                      q.fact.fieldPath
-                                                          .split('.')
-                                                          .first,
-                                            ))
-                                          Text(
-                                            _ru
-                                                ? contextFact.valueRu
-                                                : contextFact.valueEn,
-                                          ),
+                                      _theoryDetails(q),
                                     ],
                                   ),
                                   trailing: IconButton(
@@ -788,6 +769,60 @@ class _FactPracticePageState extends State<FactPracticePage> {
       child: Text(
         text,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45),
+      ),
+    );
+  }
+
+  /// Shows the answer in its factual setting.  Practice and theory use the
+  /// same [FactQuestion], so every answer remains traceable to the source
+  /// fact and its sibling facts instead of relying on a generic topic intro.
+  Widget _theoryDetails(FactQuestion q) {
+    final relatedFacts = q.contextFacts
+        .where((other) => other.entityId == q.fact.entityId)
+        .toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (q.fact.scope == 'countries') _countryDetails(q.fact),
+          if (relatedFacts.isNotEmpty) ...[
+            Text(
+              _t('Связанные факты', 'Related facts'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 3),
+            for (final fact in relatedFacts)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(
+                  '${_ru ? fact.fieldRu : fact.fieldEn}: '
+                  '${_ru ? fact.valueRu : fact.valueEn}',
+                ),
+              ),
+          ],
+          if (q.fact.sources.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            TextButton.icon(
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () => launchUrl(
+                Uri.parse(q.fact.sources.first.url),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.open_in_new, size: 15),
+              label: Text(
+                _t(
+                  'Источник ответа: ${q.fact.sources.first.titleRu}',
+                  'Answer source: ${q.fact.sources.first.titleEn}',
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

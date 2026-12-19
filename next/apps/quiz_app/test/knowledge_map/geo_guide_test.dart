@@ -150,4 +150,40 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('A city chip reports its coordinates to the atlas', (
+    tester,
+  ) async {
+    Map? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GuidePanel(
+            entries: const [
+              {
+                'name_ru': 'Кокшетау',
+                'name_en': 'Kokshetau',
+                'kind': 'city',
+                'x': 69.39,
+                'y': 53.28,
+              },
+              {
+                'name_ru': 'Щучинск',
+                'name_en': 'Shchuchinsk',
+                'kind': 'city',
+                'x': 70.20,
+                'y': 52.93,
+              },
+            ],
+            ru: true,
+            onCitySelected: (city) => selected = city,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Щучинск'));
+    await tester.pumpAndSettle();
+    expect(selected?['name_ru'], 'Щучинск');
+    expect(selected?['x'], 70.20);
+  });
 }

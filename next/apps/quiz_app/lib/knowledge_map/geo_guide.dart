@@ -101,9 +101,13 @@ class GuidePanel extends StatefulWidget {
     required this.entries,
     required this.ru,
     this.water = false,
+    this.onCitySelected,
   });
   final List entries;
   final bool ru, water;
+
+  /// Lets the atlas draw a focus marker while preserving this guide card.
+  final ValueChanged<Map>? onCitySelected;
   @override
   State<GuidePanel> createState() => _GuidePanelState();
 }
@@ -193,7 +197,10 @@ class _GuidePanelState extends State<GuidePanel> {
                       size: 17,
                     ),
                     selected: i == selected,
-                    onSelected: (_) => setState(() => selected = i),
+                    onSelected: (_) {
+                      setState(() => selected = i);
+                      if (r['kind'] == 'city') widget.onCitySelected?.call(r);
+                    },
                     showCheckmark: false,
                   ),
               ],

@@ -45,6 +45,8 @@ const _majorCityBands = [
   ('major-city-local-pins', 5.0, 4, 10),
 ];
 const _majorCityLabelLayer = 'major-city-labels';
+const _guideCityFocusSource = 'guide-city-focus';
+const _guideCityFocusLayer = 'guide-city-focus';
 const _smallFlagLayer = 'country-small-flags';
 const _selectedLabelLayer = 'country-selected-label';
 const _selectedFillLayer = 'country-selection-fill';
@@ -588,7 +590,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               final cards = [
                 for (final row in merged) GeoGuide.withFacts(row, facts),
               ];
-              return GuidePanel(entries: cards, ru: ru);
+              return GuidePanel(
+                entries: cards,
+                ru: ru,
+                onCitySelected: (city) => unawaited(_focusGuideCity(city)),
+              );
             },
           );
         },
@@ -684,6 +690,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool showMajorCities = false;
   bool majorCitiesInstalled = false;
   Future<void>? majorCitiesRequest;
+  bool guideCityFocusInstalled = false;
+  Future<void>? guideCityFocusRequest;
   bool layersOpen = false, mapMenuOpen = false;
   bool showGeographyLines = false;
   bool geographyLinesInstalled = false;
@@ -1200,6 +1208,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     geographyLinesInstalled = false;
     majorCitiesInstalled = false;
     majorCitiesRequest = null;
+    guideCityFocusInstalled = false;
+    guideCityFocusRequest = null;
     final attempt = generation;
     final details = _mapDetailsReady;
     final alreadyEnriched = state != null;
@@ -1984,6 +1994,68 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     });
   }
 
+  /// City chips belong to the regional guide, so selecting one must not close
+  /// that guide. A dedicated GeoJSON point makes the chosen place obvious on
+  /// the map even when it is not one of Natural Earth's major-city markers.
+  Future<void> _focusGuideCity(Map city) async {
+    final x = city['x'];
+    final y = city['y'];
+    if (x is! num || y is! num) return;
+    final c = controller;
+    if (!ready || c == null) return;
+    final attempt = generation;
+    bool current() => mounted && generation == attempt && controller == c;
+    try {
+      if (!guideCityFocusInstalled) {
+        await (guideCityFocusRequest ??= _installGuideCityFocus(c, current));
+      }
+      if (!current() || !guideCityFocusInstalled) return;
+      await c.setGeoJsonSource(_guideCityFocusSource, {
+        'type': 'FeatureCollection',
+        'features': [
+          {
+            'type': 'Feature',
+            'properties': {'name': city[ru ? 'name_ru' : 'name_en']},
+            'geometry': {
+              'type': 'Point',
+              'coordinates': [x.toDouble(), y.toDouble()],
+            },
+          },
+        ],
+      });
+    } catch (error) {
+      debugPrint('Knowledge map: guide city focus failed: $error');
+      if (current()) {
+        guideCityFocusInstalled = false;
+        guideCityFocusRequest = null;
+      }
+    }
+  }
+
+  Future<void> _installGuideCityFocus(
+    MapLibreMapController c,
+    bool Function() current,
+  ) async {
+    await c.addGeoJsonSource(_guideCityFocusSource, {
+      'type': 'FeatureCollection',
+      'features': <Object>[],
+    });
+    if (!current()) return;
+    await c.addCircleLayer(
+      _guideCityFocusSource,
+      _guideCityFocusLayer,
+      const CircleLayerProperties(
+        circleRadius: 11,
+        circleColor: '#ffd166',
+        circleOpacity: .96,
+        circleStrokeColor: '#163d67',
+        circleStrokeWidth: 2.5,
+      ),
+      belowLayerId: _smallFlagLayer,
+    );
+    if (current()) guideCityFocusInstalled = true;
+  }
+
   /// A city label is a map target, not just decoration.  When the local guide
   /// knows the city, keep its richer text and photograph in the click card.
   /// This deliberately uses the existing guide packs: it does not make the
@@ -2018,7 +2090,11 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
               .toList(growable: false);
           return matches.isEmpty
               ? const SizedBox.shrink()
-              : GuidePanel(entries: matches, ru: ru);
+              : GuidePanel(
+                  entries: matches,
+                  ru: ru,
+                  onCitySelected: (entry) => unawaited(_focusGuideCity(entry)),
+                );
         },
       );
     },

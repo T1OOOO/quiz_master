@@ -165,6 +165,22 @@ class _CutTrainerState extends State<_CutTrainer> {
           'Drag the model to rotate it. Tap a coloured region or name to open a cut.',
         ),
       ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          for (final region in _regions)
+            ChoiceChip(
+              avatar: CircleAvatar(child: Text(_marker(region))),
+              label: Text(region.title(widget.ru)),
+              showCheckmark: false,
+              selected:
+                  (_selected ?? (_isPork ? 'pork_neck' : 'rib')) == region.id,
+              onSelected: (_) => setState(() => _selected = region.id),
+            ),
+        ],
+      ),
       _regionCard(
         _regions.firstWhere(
           (r) => r.id == (_selected ?? (_isPork ? 'pork_neck' : 'rib')),
@@ -200,13 +216,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                       spacing: 6,
                       runSpacing: 6,
                       children: region.cuts
-                          .map(
-                            (cut) => ActionChip(
-                              label: Text(widget.ru ? cut.$1 : cut.$2),
-                              onPressed: () =>
-                                  setState(() => _selected = region.id),
-                            ),
-                          )
+                          .map((cut) => _cutButton(region, cut))
                           .toList(),
                     ),
                   ),
@@ -309,7 +319,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                                             region.id
                                         ? scheme.primary
                                         : scheme.surface.withValues(alpha: .90),
-                                    borderRadius: BorderRadius.circular(10),
+                                    shape: BoxShape.circle,
                                     border: Border.all(
                                       color: scheme.primary,
                                       width:
@@ -320,7 +330,7 @@ class _CutTrainerState extends State<_CutTrainer> {
                                     ),
                                   ),
                                   child: Text(
-                                    _conceal ? _marker(region) : region.short,
+                                    _marker(region),
                                     style: TextStyle(
                                       color:
                                           (_training ? _answer : _selected) ==
@@ -387,6 +397,50 @@ class _CutTrainerState extends State<_CutTrainer> {
     ).point(region.x, region.y, cos(_yaw) >= 0 ? z : -z).$1;
   }
 
+  Future<void> _showCut(_CowRegion region, (String, String) cut) async {
+    setState(() => _selected = region.id);
+    final bundle = DefaultAssetBundle.of(context);
+    final pork = _isPork;
+    final ru = widget.ru;
+    final target = switch (cut.$2) {
+      'Pork ham' => 'Leg of pork',
+      'Pork shank' => 'Ham hock',
+      _ => cut.$2,
+    };
+    for (final slug in (pork ? ['pork'] : ['beef', 'steaks'])) {
+      final item = _varietyItems.firstWhere((e) => e.slug == slug);
+      final en = await _loadCards(bundle, item, false);
+      final index = en.indexWhere((c) => c.entry.name == target);
+      if (index < 0) continue;
+      final row = ru
+          ? (await _loadCards(bundle, item, true))[index]
+          : en[index];
+      if (!mounted) return;
+      await showModalBottomSheet<void>(
+        context: context,
+        useSafeArea: true,
+        isScrollControlled: true,
+        showDragHandle: true,
+        constraints: const BoxConstraints(maxWidth: 920),
+        builder: (_) => FractionallySizedBox(
+          heightFactor: .88,
+          child: SingleChildScrollView(
+            key: const Key('cut-detail'),
+            padding: const EdgeInsets.all(12),
+            child: _SpecimenStory(row, item, ru),
+          ),
+        ),
+      );
+      return;
+    }
+  }
+
+  Widget _cutButton(_CowRegion region, (String, String) cut) => ActionChip(
+    avatar: const Icon(Icons.image_outlined, size: 17),
+    label: Text(widget.ru ? cut.$1 : cut.$2),
+    onPressed: () => _showCut(region, cut),
+  );
+
   Widget _regionCard(_CowRegion region, ColorScheme scheme) => Card(
     color: scheme.primaryContainer.withValues(alpha: .55),
     child: Padding(
@@ -410,7 +464,7 @@ class _CutTrainerState extends State<_CutTrainer> {
             spacing: 6,
             runSpacing: 6,
             children: region.cuts
-                .map((cut) => Chip(label: Text(widget.ru ? cut.$1 : cut.$2)))
+                .map((cut) => _cutButton(region, cut))
                 .toList(),
           ),
         ],
@@ -545,10 +599,10 @@ class _CowRegion {
     required this.enDescription,
     required this.x,
     required this.y,
-    required this.short,
+
     required this.cuts,
   });
-  final String id, ru, en, ruDescription, enDescription, short;
+  final String id, ru, en, ruDescription, enDescription;
   final double x, y;
   final List<(String, String)> cuts;
   String title(bool russian) => russian ? ru : en;
@@ -560,7 +614,6 @@ const _cowRegions = <_CowRegion>[
     id: 'head',
     ru: 'Голова и щёки',
     en: 'Head and cheeks',
-    short: 'Г',
     x: .10,
     y: .34,
     ruDescription: 'Щёки — мышцы головы, а не часть лопатки: они богаты коллагеном и хороши для долгого томления.',
@@ -571,7 +624,6 @@ const _cowRegions = <_CowRegion>[
     id: 'chuck',
     ru: 'Шея и лопатка',
     en: 'Neck and chuck',
-    short: 'Л',
     x: .27,
     y: .35,
     ruDescription: 'Передняя верхняя часть туши. Здесь получают лопаточные стейки; границы отдельных мышц зависят от схемы разделки.',
@@ -592,7 +644,6 @@ const _cowRegions = <_CowRegion>[
     id: 'rib',
     ru: 'Рёберная часть',
     en: 'Rib',
-    short: 'Р',
     x: .44,
     y: .32,
     ruDescription: 'Спинная зона над рёбрами с выраженной мраморностью. Рибай и томагавк получают отсюда; «кап» — наружная мышца рибая.',
@@ -608,7 +659,6 @@ const _cowRegions = <_CowRegion>[
     id: 'short_loin',
     ru: 'Короткая поясница',
     en: 'Short loin',
-    short: 'П',
     x: .59,
     y: .31,
     ruDescription: 'Участок за рёбрами вдоль позвоночника. Он даёт стрип и вырезку; Ти-бон и портерхаус соединяют их на Т-образной кости.',
@@ -626,7 +676,6 @@ const _cowRegions = <_CowRegion>[
     id: 'sirloin',
     ru: 'Филейный край',
     en: 'Sirloin',
-    short: 'С',
     x: .73,
     y: .34,
     ruDescription: 'Задняя верхняя часть перед ногой. Она включает несколько мышц, поэтому пиканья, три-тип и бавет — близкие, но не один и тот же отруб.',
@@ -643,7 +692,6 @@ const _cowRegions = <_CowRegion>[
     id: 'round',
     ru: 'Огузок и задняя нога',
     en: 'Round and hind leg',
-    short: 'О',
     x: .87,
     y: .44,
     ruDescription: 'Постная задняя часть. Мышцы здесь работают больше, поэтому круглые стейки обычно плотнее рибая.',
@@ -659,7 +707,6 @@ const _cowRegions = <_CowRegion>[
     id: 'brisket',
     ru: 'Грудинка',
     en: 'Brisket',
-    short: 'Гр',
     x: .30,
     y: .60,
     ruDescription: 'Нижняя грудная часть перед передними ногами: много соединительной ткани, поэтому её чаще коптят или долго томят.',
@@ -670,7 +717,6 @@ const _cowRegions = <_CowRegion>[
     id: 'plate',
     ru: 'Покромка и диафрагма',
     en: 'Plate and diaphragm',
-    short: 'Д',
     x: .49,
     y: .58,
     ruDescription: 'Нижняя рёберно-диафрагмальная зона. Короткие рёбра, скирт и хэнгер связаны с ней, но разделка и терминология различаются по рынкам.',
@@ -685,18 +731,16 @@ const _cowRegions = <_CowRegion>[
     id: 'flank',
     ru: 'Пашина',
     en: 'Flank',
-    short: 'Пш',
     x: .66,
     y: .59,
     ruDescription: 'Нижняя брюшная часть позади рёбер. Фланк — длинная плоская мышца с заметным направлением волокон.',
     enDescription: 'The lower abdomen behind the ribs. Flank is a long, flat muscle with very visible grain.',
-    cuts: [('Пашина', 'Flank steak'), ('Фланк', 'Flank steak')],
+    cuts: [('Пашина (фланк)', 'Flank steak')],
   ),
   _CowRegion(
     id: 'tail',
     ru: 'Хвост',
     en: 'Tail',
-    short: 'Х',
     x: .97,
     y: .30,
     ruDescription: 'Хвост — отдельная цепочка позвонков, не «стейковая» мышца; его используют для насыщенных бульонов и тушения.',
@@ -710,7 +754,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_neck',
     ru: 'Шея',
     en: 'Neck',
-    short: 'Ш',
     x: .22,
     y: .30,
     ruDescription: 'Мраморная верхняя часть перед лопаткой.',
@@ -721,7 +764,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_shoulder',
     ru: 'Лопатка',
     en: 'Shoulder',
-    short: 'Л',
     x: .32,
     y: .48,
     ruDescription: 'Передняя рабочая часть для медленного приготовления.',
@@ -732,7 +774,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_loin',
     ru: 'Корейка',
     en: 'Loin',
-    short: 'К',
     x: .54,
     y: .28,
     ruDescription: 'Длинная спинная часть вдоль позвоночника.',
@@ -746,7 +787,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_belly',
     ru: 'Грудинка',
     en: 'Belly',
-    short: 'Б',
     x: .55,
     y: .57,
     ruDescription: 'Нижняя жирная часть для грудинки и бекона.',
@@ -757,7 +797,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_ham',
     ru: 'Окорок',
     en: 'Ham',
-    short: 'О',
     x: .78,
     y: .40,
     ruDescription: 'Крупная задняя часть ноги.',
@@ -768,7 +807,6 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_shank',
     ru: 'Рулька',
     en: 'Shank',
-    short: 'Р',
     x: .82,
     y: .72,
     ruDescription: 'Нижняя часть ноги с костью и коллагеном.',
@@ -816,7 +854,7 @@ class _CutModelPainter extends CustomPainter {
       double rz,
       Color color, {
       bool cut = false,
-      int rings = 6,
+      int rings = 10,
     }) {
       final steps = 2 * rings;
       final grid = List.generate(rings + 1, (i) {
@@ -896,12 +934,12 @@ class _CutModelPainter extends CustomPainter {
       .133,
       base,
       cut: true,
-      rings: 15,
+      rings: 25,
     );
-    volume(.797, .424, 0, .127, .215, .126, base, cut: true, rings: 9);
-    volume(.30, .389, 0, .135, .208, .123, base, cut: true, rings: 9);
+    volume(.797, .424, 0, .127, .215, .126, base, cut: true, rings: 15);
+    volume(.30, .389, 0, .135, .208, .123, base, cut: true, rings: 15);
     volume(.20, .349, 0, .111, .145, .090, skin, cut: true);
-    volume(.122, .342, 0, .087, pork ? .144 : .17, .079, skin, rings: 9);
+    volume(.122, .342, 0, .087, pork ? .144 : .17, .079, skin, rings: 15);
     volume(
       .072,
       pork ? .401 : .463,
@@ -924,8 +962,9 @@ class _CutModelPainter extends CustomPainter {
       );
       volume(.086, .314, side * .07, .012, .021, .011, dark, rings: 4);
       volume(.147, .20, side * .077, .031, pork ? .08 : .045, .046, skin);
-      if (!pork)
+      if (!pork) {
         volume(.116, .16, side * .044, .012, .063, .016, cream, rings: 5);
+      }
     }
     for (var i = 0; i < 12; i++) {
       final t = i / 11;

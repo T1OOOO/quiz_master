@@ -18,6 +18,7 @@ void main() {
           if (file.path.endsWith('.json') &&
               !const {
                 'catalog.json',
+                'capital-notes.json',
                 'question-articles.json',
                 'round-materials.json',
               }.contains(file.uri.pathSegments.last))

@@ -42,6 +42,11 @@ void main() {
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Chaos'), findsOneWidget);
     expect(find.text('Ancient Greek gods genealogy'), findsOneWidget);
+    expect(find.text('Selected deity connections'), findsOneWidget);
+    await tester.tap(find.text('Cronus').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Zeus'), findsWidgets);
+    expect(find.text('Hera'), findsWidgets);
     await tester.enterText(find.byType(TextField), 'Zeus');
     await tester.pump();
     expect(find.text('Zeus'), findsWidgets);
