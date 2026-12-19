@@ -7,17 +7,17 @@
     {
       "id": "q_new_year_traditions_2_0_new_year_traditions_2_1",
       "type": "choice",
-      "text": "В какой стране находится самый глубокий винный погреб в мире — «Милештий Мичь»?",
+      "text": "В какой стране находится винный погреб «Милештий Мичь»?",
       "options": [
         "Испания",
         "Чили",
-        "Молдавия",
+        "Румыния",
         "Франция",
-        "Италия",
+        "Молдавия",
         "Грузия"
       ],
       "correct_answer": 4,
-      "explanation": "Протяженность этого подземного хранилища в Молдавии составляет около 200 километров.",
+      "explanation": "Винные подвалы «Милештий Мичь» находятся в Молдавии, недалеко от Кишинёва. Комплекс использует протяжённые известняковые выработки и известен огромной коллекцией бутылок. Его часто называют одним из крупнейших винных погребов мира; Италия к расположению комплекса отношения не имеет.",
       "correct_multi": null,
       "difficulty": 4
     },
@@ -143,7 +143,7 @@
     {
       "id": "q_new_year_traditions_2_8_new_year_traditions_2_9",
       "type": "choice",
-      "text": "Какое государство признано крупнейшим архипелагом в мире по количеству островов?",
+      "text": "Какое государство является крупнейшим государством-архипелагом по площади?",
       "options": [
         "Великобритания",
         "Мальдивы",
@@ -153,7 +153,7 @@
         "Япония"
       ],
       "correct_answer": 2,
-      "explanation": "Индонезия — крупнейшее островное государство, состоящее из тысяч островов.",
+      "explanation": "Индонезия — крупнейшее государство-архипелаг по площади и населению; оно состоит примерно из 17 тысяч островов. Однако она не занимает первое место в мире по простому числу островов: у некоторых североевропейских стран их насчитываются сотни тысяч. Поэтому критерий площади или статуса архипелажного государства необходимо отличать от подсчёта отдельных островов.",
       "correct_multi": null,
       "difficulty": 4
     },
@@ -211,7 +211,7 @@
     {
       "id": "q_new_year_traditions_2_12_new_year_traditions_2_13",
       "type": "choice",
-      "text": "Какой город официально признан самым южным поселением на планете?",
+      "text": "Какой чилийский город на острове Наварино у пролива Бигл находится южнее аргентинской Ушуайи?",
       "options": [
         "Кейптаун",
         "Пуэрто-Уильямс",
@@ -221,7 +221,7 @@
         "Ушуая"
       ],
       "correct_answer": 1,
-      "explanation": "Город Пуэрто-Уильямс в Чили носит официальный статус самого южного в мире.",
+      "explanation": "Пуэрто-Уильямс находится на северном берегу чилийского острова Наварино. Через пролив от него лежит большой остров Огненная Земля, на котором расположена Ушуайя. Эти города принадлежат разным странам и соперничают за звание самого южного города мира. Если сравнить их координаты, чилийский порт окажется немного ближе к Южному полюсу.",
       "correct_multi": null,
       "difficulty": 4
     },
@@ -483,17 +483,17 @@
     {
       "id": "q_new_year_traditions_2_28_new_year_traditions_2_29",
       "type": "choice",
-      "text": "Как называется современный тренд по аренде живой елки в горшке, которую потом возвращают в питомник?",
+      "text": "Какую ель выращивает в контейнерах британское хозяйство Cotswold Fir для праздничной аренды Rental Claus?",
       "options": [
-        "Forest Share",
-        "Pot Luck",
-        "Eco-Fir (Rent-a-Tree)",
-        "Save the Pine",
-        "Xmas Recycle",
-        "Green Loop"
+        "Ель колючую",
+        "Ель сербскую",
+        "Ель обыкновенную",
+        "Ель ситхинскую",
+        "Ель канадскую",
+        "Ель восточную"
       ],
       "correct_answer": 2,
-      "explanation": "Экологический тренд позволяет сохранить деревья живыми после праздников.",
+      "explanation": "Британское хозяйство Cotswold Fir сдаёт в аренду живые ели обыкновенные. На английском этот вид называется Norway spruce. Деревья с самого начала растут в контейнерах, поэтому к празднику их не нужно выкапывать и обрезать корни. Покупатель выбирает ель подходящего размера и после Рождества возвращает её в хозяйство.",
       "correct_multi": null,
       "difficulty": 4
     },
@@ -602,7 +602,7 @@
     {
       "id": "q_new_year_traditions_2_35_new_year_traditions_2_36",
       "type": "choice",
-      "text": "Как называется зимнее солнцестояние, слово которого происходит от латыни и означает 'солнце стоит на месте'?",
+      "text": "Как называется астрономическое явление, слово которого происходит от латыни и означает «солнце стоит на месте»?",
       "options": [
         "Апогей",
         "Йоль",
@@ -612,7 +612,7 @@
         "Зенит"
       ],
       "correct_answer": 3,
-      "explanation": "Слово 'solstice' происходит от sol (солнце) и sistere (стоять).",
+      "explanation": "Солнцестояние — момент года, когда видимый путь Солнца достигает наибольшего северного или южного склонения. Латинское solstitium образовано от sol, «солнце», и sistere, «останавливаться», поскольку около этой даты изменение высоты полуденного Солнца кажется медленным. Зимнее и летнее солнцестояния отмечают крайние точки годового цикла освещённости.",
       "correct_multi": null,
       "difficulty": 5
     },
@@ -1027,7 +1027,7 @@
     {
       "id": "q_new_year_traditions_2_60_new_year_traditions_2_61",
       "type": "choice",
-      "text": "What ancient monument is specifically aligned with the sunrise on the winter solstice?",
+      "text": "What ancient monument is specifically aligned with the sunset on the winter solstice?",
       "options": [
         "Pyramids of Giza",
         "Stonehenge",
@@ -1037,7 +1037,7 @@
         "Chichen Itza"
       ],
       "correct_answer": 1,
-      "explanation": "Stonehenge was built to align with the sun's position during the solstices.",
+      "explanation": "Stonehenge is specifically aligned with the sunset at the winter solstice and with the sunrise at the summer solstice. The monument’s main axis frames these solar directions, making the seasonal events central to its modern interpretation. Its prehistoric builders left no written explanation, so the exact ritual use remains uncertain, but the astronomical alignment is a documented feature of the site.",
       "correct_multi": null,
       "difficulty": 6
     },

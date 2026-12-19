@@ -1,0 +1,1416 @@
+{
+  "baseline": "d66494b170f6",
+  "rounds": 288,
+  "quizzes": 120,
+  "materials": 6747,
+  "distinct_prompt_answer_reading": 6002,
+  "screening": "Gemini screened distinct texts. Agents and editor reviewed flagged items against selected sources. This is not an independent expert check of every claim.",
+  "flagged": 231,
+  "updated_distinct": 233,
+  "updated_materials": 249,
+  "practice_changes": 198,
+  "guide_additions": 610,
+  "guide_collections": 61,
+  "guide_entries": 864,
+  "guide_review": "Bilingual drafts compared to source extracts with Gemini, 24 editorial overrides. References are embedded in guide files.",
+  "review": [
+    {
+      "quiz": "animation-studios-pixar-dreamworks",
+      "question_id": "theme-pixar-002",
+      "answer": "Пиццерия оформлена как космопорт",
+      "source": "https://www.pixar.com/toy-story"
+    },
+    {
+      "quiz": "animation-studios-pixar-dreamworks",
+      "question_id": "theme-pixar-022",
+      "answer": "Веспу",
+      "source": "https://www.pixar.com/luca"
+    },
+    {
+      "quiz": "cats-behavior-and-psychology",
+      "question_id": "q_nature_cats_behavior_cat_054",
+      "answer": "Для людей",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7765146/"
+    },
+    {
+      "quiz": "cats-biology-anatomy",
+      "question_id": "q_nature_cats_history_culture_cat_107",
+      "answer": "Бакэнэко",
+      "source": "https://glam.uoregon.edu/yokaisenjafuda/page/cats"
+    },
+    {
+      "quiz": "cats-biology-anatomy",
+      "question_id": "q_nature_cats_anatomy_cat_346",
+      "answer": "Специализированные мышцы вибрисс",
+      "source": "https://era.ed.ac.uk/server/api/core/bitstreams/5d86b000-6395-4cbb-9fcf-c2c8bd695e93/content#page=27"
+    },
+    {
+      "quiz": "cats-biology-anatomy",
+      "question_id": "q_nature_cats_anatomy_cat_132",
+      "answer": "Около 53",
+      "source": "https://www.gutenberg.org/cache/epub/58394/pg58394-images.html"
+    },
+    {
+      "quiz": "cats-biology-anatomy",
+      "question_id": "q_nature_cats_breeds_cat_192",
+      "answer": "Шартрез",
+      "source": "https://cfa.org/breed/chartreux/"
+    },
+    {
+      "quiz": "cats-biology-senses-part-1",
+      "question_id": "q_nature_cats_anatomy_cat_002",
+      "answer": "Сладкий",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370246/"
+    },
+    {
+      "quiz": "cats-biology-senses-part-1",
+      "question_id": "q_nature_cats_anatomy_cat_051",
+      "answer": "Около 200 градусов",
+      "source": "https://www.dvm360.com/view/vision-in-dogs-and-cats"
+    },
+    {
+      "quiz": "cats-biology-senses-part-2",
+      "question_id": "q_nature_cats_anatomy_cat_075",
+      "answer": "Примерно в 5–6 раз выше",
+      "source": "https://www.hillspet.com/cat-care/training/managing-your-cats-jumping"
+    },
+    {
+      "quiz": "cats-biology-senses-part-3",
+      "question_id": "q_nature_cats_behavior_cat_347",
+      "answer": "Хоминг",
+      "source": "https://link.springer.com/article/10.1007/s44338-026-00275-y"
+    },
+    {
+      "quiz": "cats-biology-senses-part-3",
+      "question_id": "q_nature_cats_history_culture_cat_312",
+      "answer": "Из-за роста численности крыс",
+      "source": "https://www.hurriyetdailynews.com/amp/the-nine-lives-of-russias-hermitage-museum-cats-91288"
+    },
+    {
+      "quiz": "cats-biology-senses-part-4",
+      "question_id": "q_nature_cats_history_culture_cat_311",
+      "answer": "Кошек перевозили на судах по торговым маршрутам",
+      "source": "https://www.york.ac.uk/news-and-events/news/2017/research/cats-dna-domestication/"
+    },
+    {
+      "quiz": "cats-biology-senses-part-4",
+      "question_id": "q_nature_cats_breeds_cat_047",
+      "answer": "Мейн-кун",
+      "source": "https://cfa.org/cat-talk/most-popular-breeds-for-2026/"
+    },
+    {
+      "quiz": "cats-biology-senses-part-4",
+      "question_id": "q_nature_cats_breeds_cat_151",
+      "answer": "20 трюков",
+      "source": "https://www.guinnessworldrecords.com/news/2016/9/purr-fect-kitty-didga-enters-guinness-world-records-2017-book-with-most-tricks-by-443138"
+    },
+    {
+      "quiz": "cats-biology-senses-part-4",
+      "question_id": "q_nature_cats_breeds_cat_180",
+      "answer": "Пикси-боб и полидактильный мейн-кун",
+      "source": "https://tica.org/breed/maine-coon-polydactyl/"
+    },
+    {
+      "quiz": "cats-breeds",
+      "question_id": "q_nature_cats_breeds_cat_114",
+      "answer": "Канада",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/Sphynx/"
+    },
+    {
+      "quiz": "cats-breeds",
+      "question_id": "q_nature_cats_breeds_cat_222",
+      "answer": "Тонкий пух, почти незаметный глазу",
+      "source": "https://cfa.org/kids/breeds-and-colors/"
+    },
+    {
+      "quiz": "cats-breeds",
+      "question_id": "q_nature_cats_breeds_cat_186",
+      "answer": "29 пальцев",
+      "source": "https://www.guinnessworldrecords.es/world-records/most-toes-on-a-cat"
+    },
+    {
+      "quiz": "cats-breeds",
+      "question_id": "q_nature_cats_breeds_cat_162",
+      "answer": "Около 18,3 кг (40,3 фунта)",
+      "source": "https://www.guinnessworldrecords.com/news/2019/2/a-history-of-big-cats-as-another-maine-coon-becomes-the-worlds-longest-feline-558144"
+    },
+    {
+      "quiz": "cats-breeds",
+      "question_id": "q_nature_cats_breeds_cat_343",
+      "answer": "Сококе",
+      "source": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/Sokoke/"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_nature_cats_history_culture_cat_375",
+      "answer": "Авраам Линкольн и Билл Клинтон",
+      "source": "https://www.whitehousehistory.org/here-kitty-kitty"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_cat_new_fam_2",
+      "answer": "Колетт",
+      "source": "https://www.royalcanin.com/uk/cats/breeds/chartreux"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_nature_cats_history_culture_cat_142",
+      "answer": "Он мог похитить душу умершего, перепрыгнув через тело до похорон",
+      "source": "https://www.dundee.ac.uk/sites/default/files/2021-06/Scottish%20Travel%20Guide.pdf#page=10"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_nature_cats_history_culture_cat_140",
+      "answer": "В источнике это не сказано",
+      "source": "https://seidrloom.com/texts/gylfaginning/"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_nature_cats_history_culture_cat_292",
+      "answer": "Две",
+      "source": "https://seidrloom.com/texts/gylfaginning/"
+    },
+    {
+      "quiz": "cats-history-culture",
+      "question_id": "q_nature_cats_history_culture_cat_188",
+      "answer": "38 лет и 3 дня",
+      "source": "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever"
+    },
+    {
+      "quiz": "cats-trivia-records",
+      "question_id": "q_nature_cats_behavior_cat_179",
+      "answer": "Примерно в 5–9 месяцев",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7149628/"
+    },
+    {
+      "quiz": "cats-trivia-records",
+      "question_id": "q_nature_cats_anatomy_cat_040",
+      "answer": "От 19 до 23",
+      "source": "https://www.cats.org.uk/cats-blog/why-do-cats-have-tails"
+    },
+    {
+      "quiz": "cats-trivia-records",
+      "question_id": "q_nature_cats_history_culture_cat_190",
+      "answer": "Охранять помещения от грызунов",
+      "source": "https://artsandculture.google.com/story/why-do-cats-live-in-the-hermitage-museum/5AVRfAzyaqC6Jg?hl=en"
+    },
+    {
+      "quiz": "cats-trivia-records",
+      "question_id": "q_nature_cats_history_culture_cat_057",
+      "answer": "Kindle",
+      "source": "https://www.encyclopedia.com/education/dictionaries-thesauruses-pictures-and-press-releases/clowder-cludder-clutter"
+    },
+    {
+      "quiz": "cats-trivia-records",
+      "question_id": "q_nature_cats_history_culture_cat_061",
+      "answer": "Из Ярославской области",
+      "source": "https://novayagazeta.ru/articles/2023/05/08/pochetnye-kogti-leningrada"
+    },
+    {
+      "quiz": "cinema-science-fiction-worlds",
+      "question_id": "theme-sw-021",
+      "answer": "Чалмун",
+      "source": "https://elv.comicfiles.ru/Weekly/2019.10.16/Update/Star%20Wars%20Insider%20192.pdf#page=53"
+    },
+    {
+      "quiz": "cinema-science-fiction-worlds",
+      "question_id": "theme-sw-024",
+      "answer": "Световой меч Люка и Анакина",
+      "source": "https://www.starwars.com/films/star-wars-episode-vii-the-force-awakens"
+    },
+    {
+      "quiz": "cinema-science-fiction-worlds",
+      "question_id": "theme-terminator-019",
+      "answer": "Микросхема и правая рука-эндоскелет",
+      "source": "https://indiegroundfilms.wordpress.com/wp-content/uploads/2014/01/terminator-2-revised-final-numbered-shooting.pdf"
+    },
+    {
+      "quiz": "dogs-biology-anatomy",
+      "question_id": "q_dog_myth_382",
+      "answer": "Сердце покойного",
+      "source": "https://en.wikipedia.org/wiki/Weighing_of_the_Heart"
+    },
+    {
+      "quiz": "dogs-biology-anatomy",
+      "question_id": "q_dog_mythology_565",
+      "answer": "С шаром (жемчужиной)",
+      "source": "https://en.wikipedia.org/wiki/Chinese_guardian_lions"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-1",
+      "question_id": "q_dog_breeds_82",
+      "answer": "Далматин",
+      "source": "https://www.akc.org/expert-advice/dog-breeds/dalmatian-history/"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-1",
+      "question_id": "q_dog_breeds_232",
+      "answer": "Выжла (Венгерская легавая)",
+      "source": "https://www.akc.org/expert-advice/dog-breeds/vizsla-right-for-you/"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-1",
+      "question_id": "q_dog_history_63",
+      "answer": "Рин Тин Тин",
+      "source": "https://en.wikipedia.org/wiki/Rin_Tin_Tin"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-1",
+      "question_id": "q_dog_history_524",
+      "answer": "Капитан Макс фон Штефаниц",
+      "source": "https://en.wikipedia.org/wiki/Max_von_Stephanitz"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-1",
+      "question_id": "q_dog_hearing_3006",
+      "answer": "Наружный слуховой проход",
+      "source": "https://en.wikipedia.org/wiki/Ear"
+    },
+    {
+      "quiz": "dogs-biology-senses-part-3",
+      "question_id": "q_dog_perception_5012",
+      "answer": "Заранее решить, как учитывать возможные социальные подсказки владельца",
+      "source": "https://en.wikipedia.org/wiki/Double-blind_experiment"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_science_237",
+      "answer": "Английский пойнтер",
+      "source": "https://www.velcro.com/news-and-blog/2026/02/an-idea-that-stuck-how-george-de-mestral-invented-the-velcro-fastener/"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_science_41",
+      "answer": "Застежка-липучка (Velcro)",
+      "source": "https://www.velcro.com/original-thinking/our-story/"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_history_83",
+      "answer": "Грейхаунд (борзая)",
+      "source": "https://www.biblegateway.com/passage/?search=Proverbs%2030%3A29-31&version=KJV"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_crufts_582",
+      "answer": "9 лет и 195 дней",
+      "source": "https://crufts.org.uk/about-us/history/best-in-show-winners/"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_history_97",
+      "answer": "Гай",
+      "source": "https://en.wikipedia.org/wiki/Meghan,_Duchess_of_Sussex"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_culture_08",
+      "answer": "Рихарду Вагнеру",
+      "source": "https://en.wikipedia.org/wiki/Richard_Wagner"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_records_544",
+      "answer": "469",
+      "source": "https://www.guinnessworldrecords.com/news/2016/1/classics-dog-with-largest-repertoire-of-tricks-412137"
+    },
+    {
+      "quiz": "dogs-breeds",
+      "question_id": "q_dog_records_66",
+      "answer": "Брэнди",
+      "source": "https://www.guinnessworldrecords.com/world-records/longest-tongue-ever-dog"
+    },
+    {
+      "quiz": "dogs-history-culture",
+      "question_id": "q_dog_history_335",
+      "answer": "Миннесота",
+      "source": "https://www.wmuk.org/2019-02-27/duke-the-beloved-dog-mayor-of-minnesota-township-passes-away"
+    },
+    {
+      "quiz": "dogs-history-culture",
+      "question_id": "q_dog_show_306",
+      "answer": "Число заявок (entries), а не число собак",
+      "source": "https://crufts.org.uk/press-releases/crufts-2026-entries-surpass-last-year-with-strong-uk-presence-and-record-international-participation/"
+    },
+    {
+      "quiz": "dogs-history-culture",
+      "question_id": "q_dog_history_264",
+      "answer": "Пиклз",
+      "source": "https://en.wikipedia.org/wiki/Pickles_(dog)"
+    },
+    {
+      "quiz": "dogs-history-culture",
+      "question_id": "q_dog_history_520",
+      "answer": "Немецкая овчарка",
+      "source": "https://en.wikipedia.org/wiki/Rin_Tin_Tin"
+    },
+    {
+      "quiz": "dogs-science-and-experiments",
+      "question_id": "q_dog_new_sci_2",
+      "answer": "Обонятельная луковица",
+      "source": "https://en.wikipedia.org/wiki/Olfactory_bulb"
+    },
+    {
+      "quiz": "dogs-trivia-records-and-sports-part-1",
+      "question_id": "q_dog_biology_376",
+      "answer": "На подушечках лап",
+      "source": "https://en.wikipedia.org/wiki/Dog_anatomy"
+    },
+    {
+      "quiz": "dogs-trivia-records-and-sports-part-1",
+      "question_id": "sport-f00921fd2e5c",
+      "answer": "Смена стороны",
+      "source": "https://en.wikipedia.org/wiki/Dog_agility"
+    },
+    {
+      "quiz": "dogs-trivia-records-and-sports-part-2",
+      "question_id": "q_dog_history_68",
+      "answer": "Пиренейская горная собака",
+      "source": "https://www.wmuk.org/2019-02-27/duke-the-beloved-dog-mayor-of-minnesota-township-passes-away"
+    },
+    {
+      "quiz": "dogs-trivia-records-and-sports-part-3",
+      "question_id": "q_dog_sport_400",
+      "answer": "Касание собаки или препятствия руками",
+      "source": "https://www.royalkennelclub.com/activities/activities/agility/new-to-agility/agility-course-obstacles"
+    },
+    {
+      "quiz": "dogs-trivia-records-and-sports-part-3",
+      "question_id": "sport-2eedb26c93c8",
+      "answer": "Каюр (погонщик собачьей упряжки)",
+      "source": "https://iditarod.com/edu/what-those-mushing-words-mean/"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_14_food_37",
+      "answer": "Астровые (Сложноцветные)",
+      "source": "https://www.lsuagcenter.com/~/media/system/a/c/0/1/ac016f67f9e9fcc40cb4ed25ddcbe6f7/p3761p_sustgardlettuce_rh0721pdf.pdf#page=2"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_25_food_55",
+      "answer": "Сухой воздух, пониженное давление и шум в салоне",
+      "source": "https://www.weather.gov.hk/en/education/weather/weather-and-life/00503-why-does-food-taste-bland-on-airplanes.html"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_33_food_91",
+      "answer": "Измерение талии и оценка факторов метаболического синдрома",
+      "source": "https://kennet.mhlw.go.jp/information/information/policy/metabolic.html"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_58_food_208",
+      "answer": "Сочная часть образована разросшимся цветоложем",
+      "source": "https://www.life.illinois.edu/help/digitalflowers/Fruits/50.htm"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_61_food_217",
+      "answer": "Буррито",
+      "source": "https://madisonian.net/downloads/sandwiches/order.pdf#page=1"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_80_food_287",
+      "answer": "Ариллусы",
+      "source": "https://www.fao.org/4/AD523E/ad523e05.htm"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_84_food_300",
+      "answer": "Сирена",
+      "source": "https://about.starbucks.com/history/the-story-of-the-siren/"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_94_food_p5_15",
+      "answer": "Хаш",
+      "source": "https://armenia.travel/articles/top-winter-activities-in-armenia/"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_1_99_food_p5_29",
+      "answer": "Рис и фасоль",
+      "source": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_versao_resumida.pdf#page=20"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_2_4_food_p5_41",
+      "answer": "Аризона",
+      "source": "https://www.nps.gov/sagu/index.htm"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_2_18_food_612",
+      "answer": "Чтобы снять спелые плоды с верхушек кактусов",
+      "source": "https://npgallery.nps.gov/GetAsset/1073cb1a-5bb0-4114-a4ec-e396310a5654/#page=13"
+    },
+    {
+      "quiz": "gastronomy-1",
+      "question_id": "q_gastronomy_общие_факты_2_19_food_614",
+      "answer": "Камуфляжную",
+      "source": "https://www.gov.uk/foreign-travel-advice/barbados/safety-and-security"
+    },
+    {
+      "quiz": "gastronomy-animal-products",
+      "question_id": "q_gastronomy_сыры_и_молочные_продукты_14_food_236",
+      "answer": "Leche de tigre",
+      "source": "https://www.peru.travel/es/experiencias/fotografia-y-contemplacion-descubre-la-esencia-espiritual-del-candelabro-de-paracas"
+    },
+    {
+      "quiz": "gastronomy-animal-products",
+      "question_id": "q_gastronomy_сыры_и_молочные_продукты_20_food_631",
+      "answer": "Чеддер",
+      "source": "https://www.nealsyarddairy.co.uk/blogs/news/industry-neal-s-yard-dairy-exposes-international-fraud-scheme-calls-for-vigilance"
+    },
+    {
+      "quiz": "gastronomy-animal-products",
+      "question_id": "q_gastronomy_сыры_и_молочные_продукты_21_food_637",
+      "answer": "13 %",
+      "source": "https://www.nutella.com/uk/en/inside-nutella/faqs/hazelnuts"
+    },
+    {
+      "quiz": "gastronomy-animal-products",
+      "question_id": "q_gastronomy_мясо_и_рыба_6_food_186",
+      "answer": "Мацусака",
+      "source": "https://www.city.matsusaka.mie.jp/site/matsusakaushi/matsusakaushitowa.html"
+    },
+    {
+      "quiz": "gastronomy-cooking-techniques",
+      "question_id": "q_gastronomy_техника_приготовления_12_food_140",
+      "answer": "Анкимо",
+      "source": "https://www.finedininglovers.ca/explore/articles/monkfish-liver-what-it-and-how-eat-it"
+    },
+    {
+      "quiz": "gastronomy-cooking-techniques",
+      "question_id": "q_gastronomy_техника_приготовления_26_food_256",
+      "answer": "Турне",
+      "source": "https://www.ciaconsulting.org/wp-content/uploads/2025/10/Glossary-of-French-Cooking-Terms-v.100-CP.pdf#page=8"
+    },
+    {
+      "quiz": "gastronomy-drinks-and-alcohol",
+      "question_id": "q_gastronomy_напитки_и_алкоголь_33_food_440",
+      "answer": "Ток",
+      "source": "https://dictionary.cambridge.org/us/dictionary/french-english/toque"
+    },
+    {
+      "quiz": "gastronomy-drinks-and-alcohol",
+      "question_id": "q_gastronomy_напитки_и_алкоголь_38_food_p5_23",
+      "answer": "Мягкие землистые, шоколадные и карамельные ноты",
+      "source": "https://kopiluwakcoffee.ch/en/faq/"
+    },
+    {
+      "quiz": "gastronomy-spices-and-ingredients",
+      "question_id": "q_gastronomy_специи_и_ингредиенты_0_food_5",
+      "answer": "Сливочное масло",
+      "source": "https://www.lemonde.fr/en/lifestyle/article/2024/03/12/le-monde-s-selection-of-france-s-15-best-croissants_6611011_37.html"
+    },
+    {
+      "quiz": "gastronomy-spices-and-ingredients",
+      "question_id": "q_gastronomy_специи_и_ингредиенты_8_food_175",
+      "answer": "Смесь муки и жира для загущения",
+      "source": "https://guide.michelin.com/en/article/dining-in/what-is-roux"
+    },
+    {
+      "quiz": "gastronomy-sweets-and-desserts",
+      "question_id": "q_gastronomy_сладости_и_десерты_3_food_48",
+      "answer": "Карнаубский воск",
+      "source": "https://www.hfpappexternal.fda.gov/scripts/Fdcc/index.cfm?id=CARNAUBAWAX&set=FoodSubstances"
+    },
+    {
+      "quiz": "gastronomy-sweets-and-desserts",
+      "question_id": "q_gastronomy_сладости_и_десерты_7_food_138",
+      "answer": "С персиком",
+      "source": "https://www.alabama.travel/article/chill-out-with-alabama-s-best-frozen-treats/"
+    },
+    {
+      "quiz": "gastronomy-sweets-and-desserts",
+      "question_id": "q_sweets_source_24",
+      "answer": "Белый шоколад",
+      "source": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/de/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FMeetings%252FCX-708-09%252Fal72_10e.pdf#page=57"
+    },
+    {
+      "quiz": "gastronomy-traditions-and-etiquette",
+      "question_id": "q_gastronomy_традиции_и_этикет_6_food_78",
+      "answer": "Ушуайя",
+      "source": "https://www.euronews.com/2019/05/29/puerto-williams-chile-now-worlds-southernmost-city-not-ushuaia-argentina"
+    },
+    {
+      "quiz": "gastronomy-traditions-and-etiquette",
+      "question_id": "q_gastronomy_традиции_и_этикет_12_food_110",
+      "answer": "Во всех странах Евросоюза",
+      "source": "https://trade.ec.europa.eu/access-to-markets/en/content/health-and-consumer-protection-animal-and-plant-product"
+    },
+    {
+      "quiz": "gastronomy-traditions-and-etiquette",
+      "question_id": "q_gastronomy_традиции_и_этикет_26_food_254",
+      "answer": "Индия и Ближний Восток",
+      "source": "https://www.pwc.com.au/asia-practice/assets/india-country.pdf#page=67"
+    },
+    {
+      "quiz": "gastronomy-traditions-and-etiquette",
+      "question_id": "q_gastronomy_традиции_и_этикет_45_food_644",
+      "answer": "In-N-Out Burger",
+      "source": "https://www.in-n-out.com/history"
+    },
+    {
+      "quiz": "home-alone-1-part-1",
+      "question_id": "q_ha1_p1_4",
+      "answer": "Митч Мерфи",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-1",
+      "question_id": "q_ha1_p1_5",
+      "answer": "Авиабилет Кевина",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-1",
+      "question_id": "q_ha1_p1_6",
+      "answer": "Несколько драже Tic Tac",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-1",
+      "question_id": "q_ha1_p1_9",
+      "answer": "Мороженое",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-2",
+      "question_id": "q_ha1_p2_6",
+      "answer": "Эта замечательная жизнь (It's a Wonderful Life)",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-2",
+      "question_id": "house-2c806d0a966e9",
+      "answer": "Марли",
+      "source": "https://catalog.afi.com/Film/58544-HOME-ALONE"
+    },
+    {
+      "quiz": "home-alone-1-part-3",
+      "question_id": "q_ha1_p3_1",
+      "answer": "Три",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-3",
+      "question_id": "house-16457621f6f52",
+      "answer": "Зубная щётка",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-1990.pdf"
+    },
+    {
+      "quiz": "home-alone-1-part-4",
+      "question_id": "q_ha1_p4_9",
+      "answer": "5 (Базз, Меган, Линни, Джефф, Кевин)",
+      "source": "https://www.filmsite.org/homealone.html"
+    },
+    {
+      "quiz": "home-alone-1-part-4",
+      "question_id": "q_ha1_p4_12",
+      "answer": "Мерфи (Murphy)",
+      "source": "https://catalog.afi.com/Film/58544-HOME-ALONE"
+    },
+    {
+      "quiz": "home-alone-2",
+      "question_id": "q_ha2_p1_1",
+      "answer": "Cool Jerk",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-2-lost-in-new-york-1992.pdf#page=5"
+    },
+    {
+      "quiz": "home-alone-2",
+      "question_id": "q_ha2_p1_15",
+      "answer": "Чёрный",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-2-lost-in-new-york-1992.pdf"
+    },
+    {
+      "quiz": "home-alone-2",
+      "question_id": "q_ha2_p2_24",
+      "answer": "Вернуть семью",
+      "source": "https://apnews.com/article/7aa1a4737aa32cd97365846fe5d50568"
+    },
+    {
+      "quiz": "home-alone-2",
+      "question_id": "q_ha2_p3_1",
+      "answer": "Polaroid",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/home-alone-2-lost-in-new-york-1992.pdf"
+    },
+    {
+      "quiz": "home-alone-2",
+      "question_id": "q_ha2_p3_6",
+      "answer": "I did it again!",
+      "source": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=home-alone-2-lost-in-new-york"
+    },
+    {
+      "quiz": "lotr-trilogy",
+      "question_id": "lotr_tt_6",
+      "answer": "Энтмут",
+      "source": "https://tolkiengateway.net/wiki/Entmoot"
+    },
+    {
+      "quiz": "lotr-trilogy",
+      "question_id": "lotr_tt_50",
+      "answer": "Андурил",
+      "source": "https://tolkiengateway.net/wiki/And%C3%BAril"
+    },
+    {
+      "quiz": "lotr-trilogy",
+      "question_id": "lotr_tt_70",
+      "answer": "Владычица Звёзд",
+      "source": "https://tolkiengateway.net/wiki/Phial_of_Galadriel"
+    },
+    {
+      "quiz": "lotr-trilogy",
+      "question_id": "lotr_tt_76",
+      "answer": "Средиземье",
+      "source": "https://tolkiengateway.net/wiki/Straight_Road"
+    },
+    {
+      "quiz": "nature-raccoons-culture",
+      "question_id": "q_nature_raccoons_culture_013",
+      "answer": "Марио",
+      "source": "https://iwataasks.nintendo.com/interviews/wii/nsmb/1/6/"
+    },
+    {
+      "quiz": "nature-raccoons-culture",
+      "question_id": "q_nature_raccoons_culture_018",
+      "answer": "Неофициальный талисман",
+      "source": "https://www.torontotoday.ca/local/arts-culture/mural-trinity-bellwoods-park-toronto-artist-mischievous-racoons-13016422"
+    },
+    {
+      "quiz": "nature-raccoons-habitat",
+      "question_id": "q_nature_raccoons_habitat_017",
+      "answer": "Практически во всех штатах, кроме высокогорных и пустынных зон",
+      "source": "https://portal.ct.gov/DEEP/Wildlife/Fact-Sheets/Raccoon"
+    },
+    {
+      "quiz": "nature-raccoons-habitat",
+      "question_id": "q_nature_raccoons_habitat_022",
+      "answer": "Да, в южных регионах России",
+      "source": "https://npsochi.ru/upload/iblock/9da/uo7h85sdej2m66gy7yio4h3i2mh8fmj5.pdf#page=156"
+    },
+    {
+      "quiz": "nature-raccoons-habitat",
+      "question_id": "q_nature_raccoons_habitat_024",
+      "answer": "Да, в разных полостях одного дерева",
+      "source": "https://ask.ifas.ufl.edu/publication/UW033"
+    },
+    {
+      "quiz": "nature-raccoons-science",
+      "question_id": "q_nature_raccoons_science_001",
+      "answer": "Procyon lotor",
+      "source": "https://exopla.net/canis-minor/"
+    },
+    {
+      "quiz": "nature-raccoons-science",
+      "question_id": "q_nature_raccoons_science_040",
+      "answer": "Нет, ни в природе, ни в зоопарках",
+      "source": "https://www.ats.aq/e/faflo.html"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_001",
+      "answer": "Открыть сложные затворы и замки",
+      "source": "https://www.apa.org/monitor/2010/11/raccoon.aspx"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_003",
+      "answer": "Подшерсток",
+      "source": "https://publications.gc.ca/collections/collection_2014/aac-aafc/agrhist/A73-1362-1975-eng.pdf#page=50"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_009",
+      "answer": "На передних лапах, в области запястий и над когтями",
+      "source": "https://www.pubs.ext.vt.edu/CNRE/cnre-148/cnre-148.html"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_019",
+      "answer": "Теодор Рузвельт",
+      "source": "https://www.nps.gov/thrb/learn/historyculture/the-roosevelt-pets.htm"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_025",
+      "answer": "Суперсемейка 2",
+      "source": "https://movies.disney.com/incredibles-2"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_027",
+      "answer": "Германия",
+      "source": "https://onlinelibrary.wiley.com/doi/10.1002/wll2.12044"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_031",
+      "answer": "Опоссум",
+      "source": "https://www.maine.gov/ifw/docs/21-MDIFW-7-Furbearer-Plan.pdf#page=170"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_032",
+      "answer": "Резкое снижение численности добычи енотов в локальной зоне",
+      "source": "https://www.nature.com/articles/s41598-020-77016-y"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_042",
+      "answer": "Используют разные ориентиры, но не всегда находят дорогу",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37369730/"
+    },
+    {
+      "quiz": "nature-raccoons-trivia",
+      "question_id": "q_nature_raccoons_trivia_047",
+      "answer": "Одной лапой, прижимая к ладони длинными пальцами",
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2240708?filename=KLMN_Featured_Creature_2017_May_Raccoon.pdf#page=1"
+    },
+    {
+      "quiz": "new-year-arts-literature",
+      "question_id": "q_new_year_arts_literature_25_new_year_arts_literature_26",
+      "answer": "Ледяная дева",
+      "source": "https://content.e-schools.info/kurganivska/library/CD_Paraschich_Hresomatiya_Vse_Hudozhestvenniye_Proizvedeniya_Svitivoy_Literaturi_5_klass.pdf#page=757"
+    },
+    {
+      "quiz": "new-year-arts-literature",
+      "question_id": "q_new_year_arts_literature_33_new_year_arts_literature_34",
+      "answer": "Борис Пастернак",
+      "source": "https://www.culture.ru/poems/13870/sneg-idet"
+    },
+    {
+      "quiz": "new-year-arts-literature",
+      "question_id": "q_new_year_arts_literature_34_new_year_arts_literature_35",
+      "answer": "Иосиф Бродский",
+      "source": "https://brodsky.press/poems/rozhdestvenskii-romans"
+    },
+    {
+      "quiz": "new-year-cinema-intl",
+      "question_id": "q_cinema_intl_17",
+      "answer": "Утюг",
+      "source": "https://bluecatscreenplay.com/wp-content/uploads/2024/02/Home-Alone-Script.pdf#page=88"
+    },
+    {
+      "quiz": "new-year-cinema-intl",
+      "question_id": "q_cinema_intl_22",
+      "answer": "Чемпионы турнира со своими парами",
+      "source": "https://www.harrypotter.com/fact-file/magical-miscellany/yule-ball"
+    },
+    {
+      "quiz": "new-year-cinema-intl",
+      "question_id": "q_cinema_intl_23",
+      "answer": "Now I have a machine gun. Ho-Ho-Ho.",
+      "source": "https://assets.scriptslug.com/live/pdf/scripts/die-hard-1988.pdf?v=1729114895#page=29"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_0_new_year_cinema_ru_1",
+      "answer": "Трактористом",
+      "source": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%BE%D1%82%D0%B0_%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_25_new_year_cinema_ru_26",
+      "answer": "Валерий Золотухин",
+      "source": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D1%80%D0%BE%D0%B4%D0%B5%D0%B8"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_32_new_year_cinema_ru_33",
+      "answer": "В Москве",
+      "source": "https://ru.wikipedia.org/wiki/%D0%81%D0%BB%D0%BA%D0%B8_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_39_new_year_cinema_ru_40",
+      "answer": "Бритву с плавающими ножами",
+      "source": "https://en.wikipedia.org/wiki/The_Irony_of_Fate"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_80_new_year_cinema_ru_81",
+      "answer": "Зима в Простоквашино",
+      "source": "https://en.wikipedia.org/wiki/Three_from_Prostokvashino"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_84_new_year_cinema_ru_85",
+      "answer": "Президента России",
+      "source": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%B2%D0%BD%D1%83%D1%87%D0%BA%D0%B0"
+    },
+    {
+      "quiz": "new-year-cinema-ru",
+      "question_id": "q_new_year_cinema_ru_93_new_year_cinema_ru_94",
+      "answer": "Олег Табаков",
+      "source": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%B2%D0%BD%D1%83%D1%87%D0%BA%D0%B0"
+    },
+    {
+      "quiz": "new-year-food-drinks",
+      "question_id": "q_new_year_food_drinks_11_new_year_food_drinks_12",
+      "answer": "256 см",
+      "source": "https://en.wikipedia.org/wiki/Capracotta"
+    },
+    {
+      "quiz": "new-year-history-science-1",
+      "question_id": "q_new_year_history_science_1_4_new_year_history_science_1_5",
+      "answer": "Сонгкран",
+      "source": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/493494"
+    },
+    {
+      "quiz": "new-year-history-science-1",
+      "question_id": "q_new_year_history_science_1_25_new_year_history_science_1_26",
+      "answer": "Финляндия",
+      "source": "https://yle.fi/a/74-20066329"
+    },
+    {
+      "quiz": "new-year-history-science-1",
+      "question_id": "q_new_year_history_science_1_54_new_year_history_science_1_55",
+      "answer": "Эта веселая планета",
+      "source": "https://www.youtube.com/watch?v=uRpOpKJeJYk"
+    },
+    {
+      "quiz": "new-year-history-science-1",
+      "question_id": "q_new_year_history_science_1_67_new_year_history_science_1_68",
+      "answer": "Снеговика",
+      "source": "https://www.filmbankmedia.com/films/archive/details/5833-jack-frost/"
+    },
+    {
+      "quiz": "new-year-history-science-1",
+      "question_id": "q_new_year_history_science_1_110_new_year_history_science_1_111",
+      "answer": "JOMO (Joy of Missing Out)",
+      "source": "https://books.google.com/books/about/The_Joy_of_Missing_Out.html?id=z8v0AgAAQBAJ"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_18_new_year_history_science_2_19",
+      "answer": "1607",
+      "source": "https://www.nps.gov/jame/learn/historyculture/a-short-history-of-jamestown.htm"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_27_new_year_history_science_2_28",
+      "answer": "Теодор Рузвельт",
+      "source": "https://reagan.blogs.archives.gov/2023/12/22/oh-by-gosh-by-golly-christmas-at-the-white-house/"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_51_new_year_history_science_2_52",
+      "answer": "16 восходов и 16 закатов",
+      "source": "https://science.nasa.gov/blogs/earth-matters/2016/01/15/sunrise-to-sunset/"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_53_new_year_history_science_2_54",
+      "answer": "Рекорд Гиннесса",
+      "source": "https://www.guinnessworldrecords.com/about-us"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_54_new_year_history_science_2_55",
+      "answer": "Набана но Сато",
+      "source": "https://www.japan-guide.com/blog/scott/121127.html"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_55_new_year_history_science_2_56",
+      "answer": "ОАЭ",
+      "source": "https://www.visitdubai.com/places-to-visit/ski-dubai"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_58_new_year_history_science_2_59",
+      "answer": "3 473 человека",
+      "source": "https://www.guinnessworldrecords.com/world-records/106250-largest-gathering-of-people-wearing-christmas-jumpers-sweaters"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_80_new_year_history_science_2_81",
+      "answer": "Groundhog",
+      "source": "https://www.groundhog.org/event/groundhog-day/"
+    },
+    {
+      "quiz": "new-year-history-science-2",
+      "question_id": "q_new_year_history_science_2_95_new_year_history_science_2_96",
+      "answer": "12",
+      "source": "https://www.poland.travel/en/wp-content/uploads/sites/17/2025/12/Kulinaria_EN.pdf#page=20"
+    },
+    {
+      "quiz": "new-year-mythology",
+      "question_id": "q_new_year_mythology_6_new_year_mythology_7",
+      "answer": "Волк Сколль",
+      "source": "https://hrafn-wikinger.com/en/sources/prose-edda/gylfaginning/"
+    },
+    {
+      "quiz": "new-year-traditions-1",
+      "question_id": "q_new_year_traditions_1_19_new_year_traditions_1_20",
+      "answer": "Кевин Клэш",
+      "source": "https://www.rottentomatoes.com/m/teenage_mutant_ninja_turtles_the_movie/cast-and-crew"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_0_new_year_traditions_2_1",
+      "answer": "Молдавия",
+      "source": "https://en.wikipedia.org/wiki/Mile%C8%99tii_Mici"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_8_new_year_traditions_2_9",
+      "answer": "Индонезия",
+      "source": "https://en.wikipedia.org/wiki/Indonesia"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_12_new_year_traditions_2_13",
+      "answer": "Пуэрто-Уильямс",
+      "source": "https://chile.travel/en/attractions/puerto-williams/"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_28_new_year_traditions_2_29",
+      "answer": "Ель обыкновенную",
+      "source": "https://rentalclaus.com/collections/rental-trees"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_35_new_year_traditions_2_36",
+      "answer": "Солнцестояние (Solstice)",
+      "source": "https://en.wikipedia.org/wiki/Solstice"
+    },
+    {
+      "quiz": "new-year-traditions-2",
+      "question_id": "q_new_year_traditions_2_60_new_year_traditions_2_61",
+      "answer": "Stonehenge",
+      "source": "https://en.wikipedia.org/wiki/Stonehenge"
+    },
+    {
+      "quiz": "philias-animals",
+      "question_id": "q_philias_100_36",
+      "answer": "Териофилия",
+      "source": "https://en.wikipedia.org/wiki/List_of_philias"
+    },
+    {
+      "quiz": "philias-lifestyle-part-2",
+      "question_id": "scene-91c88705307995",
+      "answer": "Славянофильство",
+      "source": "https://en.wikipedia.org/wiki/Aleksey_Khomyakov"
+    },
+    {
+      "quiz": "philias-lifestyle-part-2",
+      "question_id": "scene-b913557247a838",
+      "answer": "Русофилия",
+      "source": "https://en.wikipedia.org/wiki/Russophilia"
+    },
+    {
+      "quiz": "philias-nature",
+      "question_id": "q_philias_300_73",
+      "answer": "Пиромания",
+      "source": "https://my.clevelandclinic.org/health/diseases/pyromania"
+    },
+    {
+      "quiz": "philias-nature",
+      "question_id": "scene-4c83996cc2f91e",
+      "answer": "Снег",
+      "source": "https://en.wikipedia.org/wiki/Snowy_owl"
+    },
+    {
+      "quiz": "phobias-celebrities",
+      "question_id": "stage-754ff9cf179f",
+      "answer": "Уилла Хантинга",
+      "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting"
+    },
+    {
+      "quiz": "phobias-general",
+      "question_id": "q_phobias_part_7_19",
+      "answer": "Зомби",
+      "source": "https://en.wikipedia.org/wiki/Specific_phobia"
+    },
+    {
+      "quiz": "prep-ballet",
+      "question_id": "music-oct3-038",
+      "answer": "Игорь Стравинский",
+      "source": "https://en.wikipedia.org/wiki/The_Firebird"
+    },
+    {
+      "quiz": "prep-ballet",
+      "question_id": "prep-ballet-expanded-047",
+      "answer": "Гектор Берлиоз",
+      "source": "https://en.wikipedia.org/wiki/Symphonie_fantastique"
+    },
+    {
+      "quiz": "prep-ballet",
+      "question_id": "prep-ballet-expanded-048",
+      "answer": "Леонард Бернстайн",
+      "source": "https://en.wikipedia.org/wiki/Serenade_after_Plato%27s_%22Symposium%22"
+    },
+    {
+      "quiz": "prep-ballet",
+      "question_id": "prep-ballet-expanded-049",
+      "answer": "Фриц Коэн",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Table"
+    },
+    {
+      "quiz": "prep-capitals-americas",
+      "question_id": "capitals-americas-capw-82c7cc696a9a",
+      "answer": "Сент-Джорджес",
+      "source": "https://en.wikipedia.org/wiki/St._George%27s,_Grenada"
+    },
+    {
+      "quiz": "prep-compositions",
+      "question_id": "compositions035",
+      "answer": "Дмитрий Шостакович",
+      "source": "https://shostakovich-en.ru/152en"
+    },
+    {
+      "quiz": "prep-compositions",
+      "question_id": "compositions042",
+      "answer": "Морис Равель",
+      "source": "https://en.wikipedia.org/wiki/Paul_Wittgenstein"
+    },
+    {
+      "quiz": "prep-film-directors-1",
+      "question_id": "prep-film-directors-4",
+      "answer": "Эльдар Рязанов",
+      "source": "https://en.wikipedia.org/wiki/Office_Romance"
+    },
+    {
+      "quiz": "prep-film-directors-1",
+      "question_id": "prep-film-directors-11",
+      "answer": "Георгий Данелия",
+      "source": "https://en.wikipedia.org/wiki/Kin-dza-dza!"
+    },
+    {
+      "quiz": "prep-flags-africa",
+      "question_id": "flags-africa-flag-4a7e2bc",
+      "answer": "Ангола",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Angola"
+    },
+    {
+      "quiz": "prep-flags-africa",
+      "question_id": "flags-africa-flag-7d3e1a9",
+      "answer": "Габон",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Gabon"
+    },
+    {
+      "quiz": "prep-flags-africa",
+      "question_id": "flags-africa-flag-d393bd2",
+      "answer": "Судан",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Sudan"
+    },
+    {
+      "quiz": "prep-flags-africa",
+      "question_id": "flags-africa-flag-1b86425",
+      "answer": "Эсватини",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Eswatini"
+    },
+    {
+      "quiz": "prep-flags-africa",
+      "question_id": "flags-africa-flag-91522cf",
+      "answer": "Зимбабве",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Zimbabwe"
+    },
+    {
+      "quiz": "prep-flags-americas",
+      "question_id": "flags-americas-flag-2e693b3",
+      "answer": "Сент-Винсент и Гренадины",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Saint_Vincent_and_the_Grenadines"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-6a29f0d",
+      "answer": "Турция",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Turkey"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-2070771",
+      "answer": "Лаосская Народно-Демократическая Республика",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Laos"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-dc6e2fb",
+      "answer": "Науру",
+      "source": "https://www.nauru.gov.nr/about-naoero/dei-naoero%27s-stories/the-naoero-flag.aspx"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-6aa8bbd",
+      "answer": "Папуа-Новая Гвинея",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Papua_New_Guinea"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-31bf6bf",
+      "answer": "Государство Палестина",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Palestine"
+    },
+    {
+      "quiz": "prep-flags-asia-oceania",
+      "question_id": "flags-asia-oceania-flag-f98374c",
+      "answer": "Соломоновы Острова",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_the_Solomon_Islands"
+    },
+    {
+      "quiz": "prep-flags-europe",
+      "question_id": "flags-europe-flag-9c5a7e4",
+      "answer": "Болгария",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Bulgaria"
+    },
+    {
+      "quiz": "prep-flags-europe",
+      "question_id": "flags-europe-flag-7c1e5a9",
+      "answer": "Чехия",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Slovakia"
+    },
+    {
+      "quiz": "prep-flags-europe",
+      "question_id": "flags-europe-flag-b27917f",
+      "answer": "Сербия",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Slovenia"
+    },
+    {
+      "quiz": "prep-folklore",
+      "question_id": "prep-folklore-024",
+      "answer": "Берёт клетку вместе с птицей",
+      "source": "https://en.wikipedia.org/wiki/The_Firebird"
+    },
+    {
+      "quiz": "prep-greek-mythology",
+      "question_id": "greek-037",
+      "answer": "Затыкает уши спутникам воском и велит привязать себя к мачте",
+      "source": "https://www.theoi.com/Pontios/Seirenes.html"
+    },
+    {
+      "quiz": "prep-greek-mythology",
+      "question_id": "greek-038",
+      "answer": "Днём ткёт покрывало, а ночью распускает",
+      "source": "https://en.wikipedia.org/wiki/Penelope"
+    },
+    {
+      "quiz": "prep-musicals",
+      "question_id": "music-oct3-015",
+      "answer": "Эндрю Ллойд Уэббер",
+      "source": "https://www.concordtheatricals.com/p/44761/sunset-boulevard-lloyd-webber"
+    },
+    {
+      "quiz": "prep-musicals",
+      "question_id": "music-new-047",
+      "answer": "Эндрю Ллойд Уэббер",
+      "source": "https://www.andrewlloydwebber.com/show/woman-in-white"
+    },
+    {
+      "quiz": "prep-norse-mythology",
+      "question_id": "norse-016",
+      "answer": "Хёд",
+      "source": "https://en.wikipedia.org/wiki/Baldr"
+    },
+    {
+      "quiz": "prep-norse-mythology",
+      "question_id": "norse-034",
+      "answer": "В лосося",
+      "source": "https://en.wikipedia.org/wiki/Loki"
+    },
+    {
+      "quiz": "prep-norse-mythology",
+      "question_id": "norse-037",
+      "answer": "Омела",
+      "source": "https://sedishcom.com/entries/baldrs-death/baldrs-death/"
+    },
+    {
+      "quiz": "prep-opera",
+      "question_id": "opera-new-021",
+      "answer": "Джузеппе Верди",
+      "source": "https://en.wikipedia.org/wiki/La_forza_del_destino"
+    },
+    {
+      "quiz": "prep-opera",
+      "question_id": "opera-new-036",
+      "answer": "Бенджамин Бриттен",
+      "source": "https://en.wikipedia.org/wiki/Peter_Grimes"
+    },
+    {
+      "quiz": "tf-animation-series",
+      "question_id": "768166e9-842f-4c8a-ac04-5e1707d720f7",
+      "answer": "Максималы и Предаконы",
+      "source": "https://tfwiki.net/wiki/Beast_Wars_(cartoon)"
+    },
+    {
+      "quiz": "tf-animation-series",
+      "question_id": "a707615c-f811-4083-a6f4-5c3e4187b182",
+      "answer": "Тёмный Энергон, или Кровь Юникрона",
+      "source": "https://tfwiki.net/wiki/Dark_energon"
+    },
+    {
+      "quiz": "tf-animation-series",
+      "question_id": "bc1f61c2-6aa7-4222-9ad7-896b0815c685",
+      "answer": "Молодым капитаном ремонтной бригады",
+      "source": "https://tfwiki.net/wiki/Optimus_Prime_(Animated)"
+    },
+    {
+      "quiz": "tf-animation-series",
+      "question_id": "tf_animation_series_new_020",
+      "answer": "Их космическим кораблём",
+      "source": "https://tfwiki.net/wiki/Omega_Supreme_(Animated)"
+    },
+    {
+      "quiz": "tf-animation-unicron-tech",
+      "question_id": "q_transformers_part_5_1_tf_102",
+      "answer": "Старскрим",
+      "source": "https://tfwiki.net/wiki/Starscream_(Armada)"
+    },
+    {
+      "quiz": "tf-general",
+      "question_id": "e1a1cb74-4809-41e6-9902-088ef7ef6c74",
+      "answer": "Арчибальд Уитвики",
+      "source": "https://tfwiki.net/wiki/Archibald_Witwicky"
+    },
+    {
+      "quiz": "tf-general",
+      "question_id": "tf-quiz-a5be8f144d09",
+      "answer": "Рыбачат",
+      "source": "https://tfwiki.net/wiki/Transformers:_The_Movie"
+    },
+    {
+      "quiz": "tf-hardcore",
+      "question_id": "c89a680c-f6cf-49c9-bfa3-2a98f8b3c483",
+      "answer": "Имя Оптимуса Прайма до войны",
+      "source": "https://tfwiki.net/wiki/Orion_Pax"
+    },
+    {
+      "quiz": "tf-hardcore",
+      "question_id": "tf-quiz-27d94e6effca",
+      "answer": "Сьюзен Блу",
+      "source": "https://www.behindthevoiceactors.com/movies/Transformers-The-Movie/Arcee/"
+    },
+    {
+      "quiz": "tf-lore",
+      "question_id": "1f98a940-dc5d-4002-be05-b03eec6fed1f",
+      "answer": "Гаррус-9",
+      "source": "https://tfwiki.net/wiki/Garrus-9"
+    },
+    {
+      "quiz": "tf-lore",
+      "question_id": "ca4da35f-3c0f-491c-8c2a-c30bfdbdc6b0",
+      "answer": "Фильм 1986 года",
+      "source": "https://www.youtube.com/watch?v=fOFKJPQUKRw"
+    },
+    {
+      "quiz": "tf-movies-bayverse",
+      "question_id": "a7713413-332f-4ab3-b12b-699431ba174e",
+      "answer": "Модифицированный военный тягач Mack Granite с бензовозным прицепом",
+      "source": "https://www.overdriveonline.com/business/article/14875823/mack-granite-stars-in-transformers-movie"
+    },
+    {
+      "quiz": "tf-movies-bayverse",
+      "question_id": "40c330bc-c6a9-4d28-851d-0c3c99d7605a",
+      "answer": "К американскому военному спутнику связи",
+      "source": "https://www.transformers-universe.com/index.php/en/reviews/movieverse/dark-of-the-moon/soundwave"
+    },
+    {
+      "quiz": "tf-movies-bayverse",
+      "question_id": "2c6e2743-14cd-44b4-b7d0-61dc6dd4b844",
+      "answer": "В Эд-Дейре, или Монастыре",
+      "source": "https://www.movie-locations.com/movies/t/Transformers-Revenge-Of-The-Fallen.php"
+    },
+    {
+      "quiz": "tf-movies-modern",
+      "question_id": "370a860e-da18-491a-9ae9-35aae1ad5173",
+      "answer": "Скурдж (Scourge)",
+      "source": "https://www.hasbropulse.com/product/transformers-studio-series-rise-of-the-beasts-leader-class-scourge/G21895X00"
+    },
+    {
+      "quiz": "tf-movies-modern",
+      "question_id": "c6d5f2e6-4ed7-4009-a8f9-bd7bfeb2ed12",
+      "answer": "Акселон",
+      "source": "https://tfwiki.net/wiki/Axalon"
+    },
+    {
+      "quiz": "tf-movies-modern",
+      "question_id": "a45c5c17-e171-46eb-acf4-dfb873ca66a9",
+      "answer": "Скурдж (Scourge)",
+      "source": "https://www.hasbropulse.com/product/transformers-studio-series-rise-of-the-beasts-leader-class-scourge/G21895X00"
+    },
+    {
+      "quiz": "tf-movies-modern",
+      "question_id": "a1000000-0000-4000-8000-00000000m009",
+      "answer": "Сэр Эдмунд Бёртон",
+      "source": "https://time.com/4591982/transformer-last-knight-trailer/"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "e95eae03-53d1-46c0-9ad9-ffb00e37fcc0",
+      "answer": "Крепыш Максимус (Fortress Maximus)",
+      "source": "https://shwiggie.com/tfrs/articles/g1_japan_headmasters.html"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "f806fb79-e61e-4550-9403-4adfbfc3560f",
+      "answer": "Император Разрушения",
+      "source": "https://www.takaratomy.co.jp/products/metacolle/transformers/megatron.html"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "19291132-3a80-488c-8a33-a2886fcaa16f",
+      "answer": "Девастатор",
+      "source": "https://www.transformerland.com/wiki/toy-info/transformers-g1-combiners-constructicons-devastator-g1-devastator/832/"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "70b4efe8-eb6c-4bcd-b015-9a006cd5126d",
+      "answer": "Саундвейв",
+      "source": "https://www.hasbropulse.com/product/transformers-studio-series-leader-class-the-transformers-the-movie-soundwave/G19045X00"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "8b778ea8-76e3-4779-a862-7e2871d31d1c",
+      "answer": "Человек-дальнобойщик, который соединяется с пустым транстектором",
+      "source": "https://www.takaratomy.co.jp/english/product_release/pdf/p240410_en.pdf#page=2"
+    },
+    {
+      "quiz": "tf-toys",
+      "question_id": "tf-quiz-b1e5d161babc",
+      "answer": "Джаз",
+      "source": "https://tfwiki.net/wiki/Jazz_(G1)/toys"
+    },
+    {
+      "quiz": "theme-harry-potter",
+      "question_id": "q_hp_fresh_11",
+      "answer": "Алохомора",
+      "source": "https://www.wizardingworld.com/features/every-spell-in-harry-potter"
+    },
+    {
+      "quiz": "theme-tv-series",
+      "question_id": "q_tv_fresh_21",
+      "answer": "Миссис Хадсон",
+      "source": "https://downloads.bbc.co.uk/writersroom/scripts/Sherlock-A-Study-in-Pink-final-shooting-script.pdf#page=23"
+    },
+    {
+      "quiz": "vocabulary-foreign",
+      "question_id": "scene-123c0cfbe2ed0c",
+      "answer": "Пролог",
+      "source": "https://mcoip.ru/wp-content/uploads/2023/04/kratkij-slovar-teatralnyh-terminov-dlya-detej.pdf#page=26"
+    },
+    {
+      "quiz": "vocabulary-historical",
+      "question_id": "q_vocabulary_400_90",
+      "answer": "наоборот, вывернуто наизнанку, превратно",
+      "source": "https://gufo.me/dict/dal/%D0%BD%D0%B0%D0%BE%D0%BF%D0%B0%D0%BA%D0%BE"
+    },
+    {
+      "quiz": "vocabulary-historical",
+      "question_id": "q_vocabulary_200_77",
+      "answer": "вечно, не имея начала и конца",
+      "source": "https://scicenter.online/russkogo-yazyika-istoriya-scicenter/bezlesnyiy-169260.html"
+    },
+    {
+      "quiz": "vocabulary-historical",
+      "question_id": "scene-8c1f7194ed9cbc",
+      "answer": "Зеница",
+      "source": "https://vasmer.ru/word/%D0%B7%D0%B5%D0%BD%D0%B8%CC%81%D1%86%D0%B0"
+    }
+  ]
+}

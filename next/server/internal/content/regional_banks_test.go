@@ -28,8 +28,8 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 		id     string
 	}
 	sources := []sourceSpec{
-		{"quizzes/Preparation/prep_capitals_world.json", "9ed8b624bc27d364f4e0ab4447c4545223b9f0472cffc72314f98de1a9615e7c", "capitals", "География/Столицы"},
-		{"quizzes/Preparation/prep_flags_world.json", "52de3206a1a73786b978ceab485e96555b4d57dcb4ae72099d7c005890ca51f9", "flags", "География/Флаги"},
+		{"quizzes/Preparation/prep_capitals_world.json", "eba7423e691104d882d7d2fe34c5ae1a0884c674e76494ef37e2a2937ee83b40", "capitals", "География/Столицы"},
+		{"quizzes/Preparation/prep_flags_world.json", "1e1eba9e9dccd975a201fc33aa47c863b33919593031ee699280aed84fc92cec", "flags", "География/Флаги"},
 	}
 	regions := []string{"europe", "africa", "americas", "asia-oceania"}
 	// Some banks deliberately add a second learning direction once the direct
