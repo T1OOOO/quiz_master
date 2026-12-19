@@ -41,6 +41,8 @@ const _titlesEn = {
   'drinks': 'Alcoholic drinks',
   'weather': 'Weather',
   'fruit': 'Fruit',
+  'nuts': 'Nuts',
+  'vegetables': 'Vegetables',
   'apples': 'Apple varieties',
   'branding': 'Brands',
   'mixes': 'Cocktail ingredients',
@@ -190,6 +192,25 @@ Future<List<_Specimen>> _baseCards(
   _VarietyItem item,
   bool ru,
 ) async {
+  if (item.guideOnly) {
+    final index = _guideIndex[item.slug]!;
+    final data = jsonDecode(
+      await bundle.loadString('assets/quizipedia/guide-${index.file}.json'),
+    ) as Map<String, dynamic>;
+    return [
+      for (final row in (data[item.slug] as List).cast<Map<String, dynamic>>())
+        (
+          entry: PictureEntry(
+            name: row[ru ? 'ru' : 'en'] as String,
+            fact: row[ru ? 'text' : 'english'] as String,
+            factSource: row['source'] as String,
+          ),
+          where: '',
+          note: '',
+          article: null,
+        ),
+    ];
+  }
   if (item.sources case final sources?) {
     final cards = <_Specimen>[];
     for (final slug in sources) {

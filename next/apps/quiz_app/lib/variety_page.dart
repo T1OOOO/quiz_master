@@ -125,7 +125,9 @@ class _VarietyPageState extends State<VarietyPage> {
                 visualDensity: VisualDensity.compact,
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: packedCollectionCover(item.id) != null
+                  child: item.guideOnly
+                      ? _GuideCollectionCover(item.slug, fallback: item.icon)
+                      : packedCollectionCover(item.id) != null
                       ? SizedBox.square(
                           dimension: 32,
                           child: _PackedPhoto(packedCollectionCover(item.id)!),
@@ -331,6 +333,10 @@ class _VarietyCard extends StatelessWidget {
 
   void _open(BuildContext context, {required bool play}) {
     final q = _fold(query);
+    if (item.guideOnly) {
+      context.push(_guidePath(item.slug, query: q, play: play));
+      return;
+    }
     if (_guideMatches(item.slug, q) &&
         !_fold(item.label(true)).contains(q) &&
         !_fold(item.label(false)).contains(q)) {
@@ -371,7 +377,9 @@ class _VarietyCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    packedCollectionCover(item.id) != null
+                    item.guideOnly
+                        ? _GuideCollectionCover(item.slug, fallback: item.icon)
+                        : packedCollectionCover(item.id) != null
                         ? _PackedPhoto(packedCollectionCover(item.id)!)
                         : Image.asset(
                             item.cover,
@@ -481,6 +489,7 @@ class _VarietyItem {
     required this.section,
     required this.icon,
   }) : kind = null,
+       guideOnly = false,
        coverId = null,
        sources = null;
 
@@ -492,7 +501,8 @@ class _VarietyItem {
     required this.icon,
     required this.sources,
     required this.coverId,
-  }) : kind = null;
+  }) : kind = null,
+       guideOnly = false;
 
   const _VarietyItem.practice({
     required this.id,
@@ -502,7 +512,19 @@ class _VarietyItem {
     required this.section,
     required this.icon,
     this.coverId,
-  }) : sources = null;
+  }) : sources = null,
+       guideOnly = false;
+
+  const _VarietyItem.guide({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.section,
+    required this.icon,
+  }) : kind = null,
+       guideOnly = true,
+       coverId = null,
+       sources = null;
 
   final String id;
   final String? kind;
@@ -512,18 +534,26 @@ class _VarietyItem {
   final IconData icon;
   final String? coverId;
   final List<String>? sources;
+  final bool guideOnly;
 
-  String get game => '/varieties/$slug?play=1';
+  String get game =>
+      guideOnly ? _guidePath(slug, play: true) : '/varieties/$slug?play=1';
   String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
   String get slug => kind ?? id;
 
   String get cover => 'assets/quizipedia/collection-${coverId ?? id}.webp';
 
-  Iterable<String> get searchNames =>
-      _pictureNames[id] ?? _visualSets[slug]?.map((row) => row.$1) ?? const [];
+  Iterable<String> get searchNames => guideOnly
+      ? _guideIndex[slug]?.names ?? const []
+      : _pictureNames[id] ??
+            _visualSets[slug]?.map((row) => row.$1) ??
+            const [];
 
   String countLabel(bool ru) => sources == null
-      ? (_visualSets[kind]?.length ?? _pictureNames[id]!.length).toString()
+      ? (guideOnly
+                ? (_guideIndex[slug]?.names.length ?? 0) ~/ 2
+                : _visualSets[kind]?.length ?? _pictureNames[id]!.length)
+            .toString()
       : {for (final slug in sources!) ...?_visualImages[slug]}.length
             .toString();
 
@@ -863,6 +893,22 @@ const _varietyItems = <_VarietyItem>[
     description: "Сравните кожуру и мякоть плодов",
     section: 'Растения',
     icon: Icons.collections_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'nuts',
+    title: 'Орехи',
+    description:
+        'Вкус, скорлупа, происхождение и применение орехов и похожих семян',
+    section: 'Растения',
+    icon: Icons.spa_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'vegetables',
+    title: 'Овощи',
+    description:
+        'Корнеплоды, капусты и плодовые овощи с признаками и способами готовки',
+    section: 'Растения',
+    icon: Icons.eco_outlined,
   ),
   _VarietyItem.practice(
     id: "apples",

@@ -9807,5 +9807,455 @@
     "offset": 761378,
     "size": 50642,
     "sha256": "d2318beddbc16e7b6e2004ccb272a7584647e6eb2504d5ce2c35a0a6df00d2ce"
+  },
+  "nuts/Walnut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 21602,
+    "sha256": "7c49a97962e26ee9aaabd9708642e99e79830f79e1c7711b035a2a1ad7b8220c"
+  },
+  "nuts/Hazelnut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 21602,
+    "size": 23772,
+    "sha256": "12fa05c4bdc708d5e6551214b07ffb1a59197d2f6b60f7749bd8531cd0d41bff"
+  },
+  "nuts/Almond": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 45374,
+    "size": 24330,
+    "sha256": "cfd6a386c837e2eb1eddc8d863eb698d610fc74e18a612c4190cfee56a68756b"
+  },
+  "nuts/Pistachio": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "THOR",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 69704,
+    "size": 46416,
+    "sha256": "5f7fa794802adb2fa0ac34410ed044f32064b30139759ce5c28be66bbb1b6c4d"
+  },
+  "nuts/Cashew": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "User Femto on en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CashewSnack.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 116120,
+    "size": 53898,
+    "sha256": "0050b39f6c021e2a9eb9dd6048912b64708508c97247a95bc4fc8c783e4c185d"
+  },
+  "nuts/Pecan": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pecan_halves_with_centimeter_scale.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 170018,
+    "size": 70934,
+    "sha256": "f48515211670f92720865d4996e7aae9d10cf87bde4ef3315f44a251ea79d948"
+  },
+  "nuts/Brazil nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "nick fullerton from 'Vallejo, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Brazil_nuts..jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 240952,
+    "size": 83568,
+    "sha256": "cb8f6bcfa841ce9eb1e19e0db971faf75430aa7ad251372dd00dae1db8a31924"
+  },
+  "nuts/Macadamia": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "sunnysun0804",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Macadamia_nuts,_with_one_cracked_and_exposing_the_nut.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 324520,
+    "size": 25186,
+    "sha256": "3f888802ec37fb862cad9569fb632a76b5424a5c09825f59de01bfb01dbe715c"
+  },
+  "nuts/Peanut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 349706,
+    "size": 19858,
+    "sha256": "4fd8a005747a5ffec5ebda29be15566f73830b573003b2c4498965d4fb7d7ac4"
+  },
+  "nuts/Pine nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Burgkirsch",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinoli.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 369564,
+    "size": 9926,
+    "sha256": "ba5bf68dffd05a9ded5e563bdbe7f12f9623aabeb0fb956ea0687f8c5e1710d3"
+  },
+  "nuts/Chestnut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "domdomegg",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chestnuts_at_Ljubljana_Central_Market.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 379490,
+    "size": 41184,
+    "sha256": "dadec444f585e0fefcf5027cb4c6454081e41b917dec67a76832e73662c773a9"
+  },
+  "nuts/Pili nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Lance Catedral from Quezon City, Metro Manila, Philippines",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pili_nut_(Canarium_ovatum).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 420674,
+    "size": 57502,
+    "sha256": "fb9765e25f4bb655b448b321187c4ef6faabaa376472eacc1b5242fd9828db41"
+  },
+  "nuts/Black walnut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Geo Lightspeed7",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_walnut_cracked_open_to_expose_meat.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 478176,
+    "size": 26562,
+    "sha256": "99ba7a5d984a890e35ddc3ad21c0b52b4ad67bb1e45002edcd6c0c5ed51dc909"
+  },
+  "nuts/Shagbark hickory": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Peter Dziuk",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carya_ovata_mature_fruit.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 504738,
+    "size": 49276,
+    "sha256": "6f95f3f947d1e58e0e3963b1b3f4fc8b3d6c7c9337373e83be0525ebb596805f"
+  },
+  "nuts/Bunya nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Kalebzhan",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:AraucariaBidwillii_cones.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 554014,
+    "size": 60140,
+    "sha256": "12cedf70bf66d479329cc9b1d41ea23d227e7d780f8cf80308c37318ec4f5bcf"
+  },
+  "nuts/Ginkgo": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Aomorikuma",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ginkgo_Seed.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 614154,
+    "size": 31586,
+    "sha256": "d4f3aaccd9ccdc07900ee49359448f1d44c7973f11b8f9ff12534bb56658b7fe"
+  },
+  "nuts/Tiger nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Marco Schmidt [1]",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyperus_esculentus_MS_4388.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 645740,
+    "size": 71956,
+    "sha256": "7305d9a1fa8b6d7cb89886cca2e6a419417da698b721e13122413bd1e3860d7b"
+  },
+  "nuts/Water caltrop": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Yuksing",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Trapa_bicornis_1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 717696,
+    "size": 12568,
+    "sha256": "27fabdfbeb66681d3303d8e64bc231bf1536fbf5a5fe75b0fa07c9f3a3f1a565"
+  },
+  "nuts/Acorn": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quercus_robur_acorn_-_Keila.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 730264,
+    "size": 18100,
+    "sha256": "f8658be640c2aaebecb3612f97042205c05801a22a96acad16a977acaba8daab"
+  },
+  "nuts/Baru nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Shaitan (Bruno Rios Evangelista)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castanhas_de_Baru_em_cima_de_um_prato.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 748364,
+    "size": 8692,
+    "sha256": "40011e81aad50064e83385ed5eafc9772db9a505c9651db7a720df4b7961b5f1"
+  },
+  "vegetables/Carrot": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 29404,
+    "sha256": "28f908a0e2341f818e3c846b547c70472cff4cd391278ee7383c9e85c8869262"
+  },
+  "vegetables/Beetroot": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "BriannaWalther",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Detroitdarkredbeets.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 29404,
+    "size": 39992,
+    "sha256": "7bd7f581ac4b9491e3c7d085a1cf16bca7884ced8841ed4eebb4ee00de569801"
+  },
+  "vegetables/Parsnip": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Goldlocki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PastinakePflanzegeerntet.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 69396,
+    "size": 92360,
+    "sha256": "4ae9dd4102329f6b98e15031f3718171d10fffabc492c533a2ef574b65cfaa2e"
+  },
+  "vegetables/Turnip": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "thebittenword.com",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turnip_2622027.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 161756,
+    "size": 25642,
+    "sha256": "b3cbbaeac78b417d0d2fdd059cb3421a5cadd1a9dcc2cebd1f1565dd68d914b6"
+  },
+  "vegetables/Rutabaga": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Picasa user Seedambassadors",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rutabaga,_variety_nadmorska.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 187398,
+    "size": 108480,
+    "sha256": "72ac45d4ab83df7bfc77c46354f5b040a2f334aed03ae9c64548204ef369560f"
+  },
+  "vegetables/Daikon": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "KimYunmi",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 295878,
+    "size": 25920,
+    "sha256": "ee1561242837b03e53d2f820a2c4cdbdba1ff5dac39fd5c6a6253f814cae64bc"
+  },
+  "vegetables/Radish": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Self, en:User:Jengod",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Radish_3371103037_4ab07db0bf_o.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 321798,
+    "size": 83104,
+    "sha256": "b3936f7d71f59f167fc5b0a0463be789ce485b0ef90f6384eefec53cdb59c433"
+  },
+  "vegetables/Celeriac": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "DocteurCosmos",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri-rave-fendu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 404902,
+    "size": 31414,
+    "sha256": "967e2a45c125d1a255ffdc21b4dc9598fa0a6079f3c6799f02ca90215791581e"
+  },
+  "vegetables/Kohlrabi": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Unknown",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._gongylodes_(kohlrabi).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 436316,
+    "size": 39818,
+    "sha256": "c510c287610da5780ac31d8f22cf3227082577b1fe512d56cb792ba119732e6a"
+  },
+  "vegetables/Romanesco broccoli": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_(Brassica_oleracea).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 476134,
+    "size": 41698,
+    "sha256": "44f908117696e38fae7c490858537e23cfd8d41b7e79ac04b9031d5deebb9d6e"
+  },
+  "vegetables/Cauliflower": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Coyau / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chou-fleur_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 517832,
+    "size": 17282,
+    "sha256": "3855097abde192b884417be1ba28caa0082fb907451a219b14c90bb1509bbc5b"
+  },
+  "vegetables/Broccoli": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "David",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Basket_of_broccoli_in_Singapore_market.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 535114,
+    "size": 70944,
+    "sha256": "bd1b2de619d3791cd3be2fb01547bc43ddc5edfcd669e9a5a82919355e3212e3"
+  },
+  "vegetables/Brussels sprout": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Eric Hunt",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Brussels_sprout_closeup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 606058,
+    "size": 94370,
+    "sha256": "52de4cf60eb71f2cc73bcdd857a89e61bb11a4ac299ff84436b29ce8e5851b22"
+  },
+  "vegetables/Savoy cabbage": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Evelyn Gunn",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Savoy_Cabbage.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 700428,
+    "size": 85510,
+    "sha256": "561e72c5a9f1ac4c8a210bdd1fa78c6ab69e623fc501b29e78a479d80cf5030a"
+  },
+  "vegetables/Bok choy": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "spurekar",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 785938,
+    "size": 18198,
+    "sha256": "d81e36708a041f7fb718aaf87dbbc0fedac387b74b7778854a8f28e7a19c12f6"
+  },
+  "vegetables/Napa cabbage": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Bayartai",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 804136,
+    "size": 51466,
+    "sha256": "98f1b6ec2e5ddc869f1200e112f32c5b49fa990c67ca4d4ea5ed7cf5d2abfbca"
+  },
+  "vegetables/Artichoke": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Jamain",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Artichoke_J1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 855602,
+    "size": 42104,
+    "sha256": "e395270c826e18bbfaaaa6bc1b65243717385deead02f237b38f38103a620a7c"
+  },
+  "vegetables/Asparagus": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Evan-Amos",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asparagus-Bundle.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 897706,
+    "size": 21316,
+    "sha256": "6022c3fea98a3ad46c4803769b69e2be3e3668732541393c3fc3f52a64930007"
+  },
+  "vegetables/Leek": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Amada44",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leek_on_white_background_-_0947.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 919022,
+    "size": 11556,
+    "sha256": "6f1a3f746989dac2da75d37d2246b0d68d70bcf9e380d809930cba4572f48a92"
+  },
+  "vegetables/Fennel": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Arnaud 25",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fenouil.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 930578,
+    "size": 27640,
+    "sha256": "351995b3e48016afc226e2542bf25383f2a9fee8b5f975df6d844c00bacdd05e"
+  },
+  "vegetables/Okra": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Earth100",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 958218,
+    "size": 36636,
+    "sha256": "c6b47e28c334a19c3b3f422cf1a7a6e594dce26d98cd1a1759ed91ea683f14d8"
+  },
+  "vegetables/Eggplant": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Joydeep",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 994854,
+    "size": 55362,
+    "sha256": "9c7760225b66b3906af43264ffca1eb7458b16714d9f109cf5668510e69ede98"
+  },
+  "vegetables/Zucchini": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1050216,
+    "size": 22340,
+    "sha256": "af41bfa0dea8ee9b5c83572f1ce0ed9941c82716b1ad2a00bf1ab32c219dc359"
+  },
+  "vegetables/Chayote": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Praveenp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chayote_from_Kattappana,_Kerala.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1072556,
+    "size": 22572,
+    "sha256": "265504c8c77b6f87d00f854ff0f8a67d8a4f526ef02c59966a7950df6bae681a"
+  },
+  "vegetables/Jerusalem artichoke": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Christian Guthier",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jerusalem_Artichokes_tubers.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1095128,
+    "size": 77736,
+    "sha256": "fae443f8f3e3c3d2c458e4a304627a4ab1315f1f0608976a97a2d8b3984899e3"
   }
 }

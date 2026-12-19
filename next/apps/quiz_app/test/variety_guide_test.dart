@@ -106,8 +106,15 @@ void main() {
             reason: '${row.key} en',
           );
           expect(en.trim(), isNotEmpty);
-          expect(names[row.key], isNot(contains(ru)));
-          expect(englishNames[row.key], isNot(contains(en)));
+          if (!const {'nuts', 'vegetables'}.contains(row.key)) {
+            expect(names[row.key], isNot(contains(ru)));
+            expect(englishNames[row.key], isNot(contains(en)));
+          } else {
+            expect(article['clue'], isNotEmpty);
+            expect(article['clueEn'], isNotEmpty);
+            expect(names[row.key], contains(ru));
+            expect(englishNames[row.key], contains(en));
+          }
           expect(article['source'], startsWith('https://'), reason: row.key);
           expect(
             titles.add(ru.trim().toLowerCase()),
@@ -172,6 +179,28 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  for (final slug in ['nuts', 'vegetables']) {
+    testWidgets('$slug opens its guide and starts six-choice practice', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _DirectoryAssets(),
+          child: ProviderScope(
+            child: QuizApp(initialLocation: '/varieties/$slug?guide=1'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('guide-practice')), findsOneWidget);
+      expect(find.text('Всего · ${slug == 'nuts' ? 20 : 25}'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('guide-practice')));
+      await tester.pumpAndSettle();
+      expect(find.byType(OutlinedButton), findsNWidgets(6));
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets(
     'Guide pictures keep AI labelling and photo credit when one record is bad',

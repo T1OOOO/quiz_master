@@ -379,7 +379,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
               final item = _varietyItems.firstWhere(
                 (i) => i.slug == s.pathParameters['kind'],
               );
-              if (s.uri.queryParameters['guide'] == '1' &&
+              if ((s.uri.queryParameters['guide'] == '1' || item.guideOnly) &&
                   _guideIndex.containsKey(item.slug)) {
                 return _GuidePage(
                   key: ValueKey(s.uri),

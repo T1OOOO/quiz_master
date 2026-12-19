@@ -2389,5 +2389,414 @@
       "text": "Это редкое цветковое растение из семейства колокольчиковых, которое на Гавайях называют «хаха», некогда населяло низинные леса гор Вайанаэ и Коолау на острове Оаху. Один из двух его подвидов не встречался с 1932 года, а второй заново открыли в 1971-м, но к 2002 году погибло последнее дикое растение. В США вид официально внесён в список исчезающих. Сегодня его сохраняют благодаря размножению в гавайских питомниках и высадке на огороженных охраняемых участках острова, возвращая в подходящую природную среду.",
       "english": "Known locally in Hawaiian as haha, this rare bellflower-family lobelioid once inhabited lowland forests in the Waianae and Koʻolau Mountains of Oahu. Of its two subspecies, one has been unseen since 1932, while the other was rediscovered in 1971 only to dwindle from roughly sixty plants to its final wild survivor in 2002. Now extinct in the wild and federally listed as endangered, the species endures through propagation in Hawaiian facilities, with cultivated plants reintroduced into fenced habitats across the island."
     }
+  ],
+  "nuts": [
+    {
+      "ru": "Грецкий орех",
+      "en": "Walnut",
+      "text": "Светлое складчатое ядро грецкого ореха обычно разделено на две доли и покрыто тонкой золотистой кожицей с лёгкой горчинкой. В грузинской кухне ядра растирают с чесноком, кориандром, пряностями и водой до густого соуса баже для птицы. В бытовой речи ядро называют орехом, а ботаническое описание плода сложнее: съедаемое семя заключено в древесную скорлупу и зелёную наружную оболочку. Незрелые зелёные плоды, пока скорлупа мягкая, используют для варенья или маринования, но зрелые ядра ценят за маслянистый вкус.",
+      "english": "The pale, folded kernel of a walnut is usually divided into two lobes and covered by a thin tan skin with mild astringency. In Georgian cooking, kernels are ground with garlic, coriander, spices, and water into the thick bazhe sauce served with poultry. Everyday language calls the kernel a nut, while the botany of the whole fruit is more complex: the edible seed sits within a woody shell and a green outer covering. Before the shell hardens, immature green fruits are used for preserves or pickles; mature kernels are valued for their rich, oily flavour.",
+      "source": "https://en.wikipedia.org/wiki/Walnut",
+      "clue": "Светлое ядро напоминает два полушария мозга. Его растирают для грузинского соуса баже.",
+      "clueEn": "The pale kernel resembles two halves of a brain. It is ground into the Georgian sauce bazhe."
+    },
+    {
+      "ru": "Фундук",
+      "en": "Hazelnut",
+      "text": "Круглое плотное ядро лещины прячется в гладкой коричневой скорлупе и обернуто сухой бурой плёнкой. При обжарке при 160 °C плёнка темнеет и легко счищается полотенцем, а сам орех приобретает насыщенный вкус с нотами жареного какао. Из тёплых ядер делают хрустящее пралине с карамелью или перетирают их с молочным шоколадом в нежную итальянскую пасту джандуйю. В отличие от миндаля и кешью, плод кустарника Corylus — настоящий ботанический орех, а его пыльца созревает и разлетается ветром ещё зимой.",
+      "english": "Growing in leafy husks on Corylus shrubs, hazelnuts are among the few culinary nuts that are true botanical nuts. Each round, firm kernel wears a papery brown skin that slips off after roasting at 160 °C. Heat unlocks a deep toasty flavor essential for caramelized praline and Italian gianduja, where finely ground nuts are blended with chocolate. Remarkably, hazel catkins release wind-borne pollen in late winter, long before the leaves open.",
+      "source": "https://en.wikipedia.org/wiki/Hazelnut",
+      "clue": "Круглое ядро лещины после обжарки идёт в пралине и итальянскую джандуйю.",
+      "clueEn": "The round kernel of a hazel shrub is roasted for praline and Italian gianduja."
+    },
+    {
+      "ru": "Миндаль",
+      "en": "Almond",
+      "text": "Продолговатое заострённое семя миндаля покрыто шероховатой коричневой кожицей, под которой скрыта плотная белая мякоть. Для марципана ядра ошпаривают кипятком, очищают от кожицы и перетирают с сахарной пудрой в пластичную пасту; также из миндальной муки пекут макаронс. Миндаль — близкий родственник персика, но его зелёная оболочка высыхает и трескается, оставляя косточку. Дикий горький миндаль содержит токсичный амигдалин, поэтому в пищу идут только сладкие сорта.",
+      "english": "Unlike a true nut, the almond is the elongated, pointed seed inside a dried fruit closely related to the peach. Its grooved brown skin conceals crisp ivory flesh with a mild, milky sweetness. To make marzipan, bakers blanch the seeds in boiling water, slip off the skins, and grind them with sugar into a pliable paste; finely milled almonds also form the base of French macarons. Wild bitter almonds contain toxic amygdalin, so culinary almonds come from domesticated sweet varieties bred over millennia.",
+      "source": "https://en.wikipedia.org/wiki/Almond",
+      "clue": "Из этого продолговатого семени в коричневой кожице делают марципан.",
+      "clueEn": "This elongated, brown-skinned seed is ground to make marzipan."
+    },
+    {
+      "ru": "Фисташка",
+      "en": "Pistachio",
+      "text": "Созревшая фисташка сама раскрывает бежевую скорлупу с громким щелчком, обнажая ярко-зелёное ядро в фиолетовой кожице. Зелёный цвет даёт хлорофилл, а фиолетовый — антоцианы, как в чернике. На Сицилии несолёные ядра растирают с оливковым маслом и пекорино в песто для пасты, а в Турции ими наполняют пахлаву. Фисташковое дерево двудомно: чтобы завязались плоды, в саду рядом с женскими деревьями всегда сажают мужские.",
+      "english": "When ripe, a pistachio pops its beige shell open with an audible snap, exposing a green kernel wrapped in a purplish skin. Chlorophyll colors the flesh green, while anthocyanins—the pigments in blueberries—tint the skin. In Sicily, unsalted kernels are ground with olive oil and pecorino into pesto for pasta, and bakers layer them into baklava. Pistacia vera trees are dioecious, so male and female trees must grow nearby to yield a crop.",
+      "source": "https://en.wikipedia.org/wiki/Pistachio",
+      "clue": "Под приоткрытой бежевой скорлупой видно зелёное ядро с фиолетовой кожицей.",
+      "clueEn": "A split beige shell reveals a green kernel with a purplish skin."
+    },
+    {
+      "ru": "Кешью",
+      "en": "Cashew",
+      "text": "На конце сочного жёлтого или красного «яблока кешью» — разросшейся плодоножки — находится твёрдая оболочка со светлым изогнутым ядром. Пищевой кешью продают очищенным, потому что оболочка содержит едкую смолу cashew nutshell liquid. Её основные природные компоненты — анакардовая кислота, кардол и карданол, а не то же самое вещество, что урушиол ядовитого плюща. Оболочки промышленно обрабатывают до извлечения ядра. Мягкие маслянистые ядра после замачивания хорошо измельчаются с водой и специями в кремовую основу для карри корма без молочных сливок.",
+      "english": "A hard shell containing the pale curved kernel grows at the end of the juicy yellow or red cashew apple, an enlarged stalk rather than a true apple. Edible cashews are sold shelled because the shell contains a caustic resin called cashew nutshell liquid. Its main natural components are anacardic acid, cardol, and cardanol, not the same substance as poison ivy’s urushiol. Shells are industrially treated before the kernel is removed. Once soaked, the mild oily kernels blend readily with water and spices into a creamy base for korma-style curries without dairy cream.",
+      "source": "https://en.wikipedia.org/wiki/Cashew",
+      "clue": "Светлое изогнутое ядро растёт в оболочке на конце сочного ложного плода, похожего на яблоко.",
+      "clueEn": "The curved pale kernel grows in a shell attached to the end of a fleshy, apple-like structure."
+    },
+    {
+      "ru": "Пекан",
+      "en": "Pecan",
+      "text": "На юге США пекан выкладывают ровным слоем поверх заливки из кукурузного сиропа, яиц и сливочного масла, запекая знаменитый пирог. Его длинные половинки легко узнать по продольным глубоким бороздкам и выраженному карамельному вкусу, который усиливается при подсушивании на сковороде. Ботанически это костянка североамериканского дерева рода гикори, где на долю жиров приходится свыше семидесяти процентов массы. В Луизиане ядра уваривают со сливками и коричневым сахаром в тягучие конфеты пралине.",
+      "english": "Southern US bakers arrange pecan halves across a filling of eggs, butter, and corn syrup to bake classic pecan pie. Each elongated kernel has two deep parallel ridges and a natural caramel flavour that deepens after brief dry-toasting. Botanically, this North American hickory relative produces a drupe whose edible seed contains more than seventy percent fat. Beyond pies, New Orleans cooks simmer the halves with brown sugar and cream, dropping spoonfuls onto marble to set into crisp pralines.",
+      "source": "https://en.wikipedia.org/wiki/Pecan",
+      "clue": "Длинные ребристые половинки с карамельным вкусом покрывают традиционный пирог юга США.",
+      "clueEn": "Long, ridged halves with a caramel flavour top a pie from the southern United States."
+    },
+    {
+      "ru": "Бразильский орех",
+      "en": "Brazil nut",
+      "text": "Бразильский орех — крупное трёхгранное семя из древесного плода, похожего на тяжёлую коробочку. У него плотная кремовая текстура и мягкий землистый вкус. Его едят в ореховых смесях, перемалывают в печенье и делают из него растительный крем. Плоды собирают главным образом в амазонских лесах Боливии, Бразилии и Перу. Важная особенность — очень высокое содержание селена: несколько крупных ядер могут дать больше суточной нормы. Регулярное переедание способно привести к избытку селена, поэтому это продукт для небольших порций, а не горсти каждый день.",
+      "english": "Brazil nut is a large triangular seed from a heavy woody fruit. It has a dense creamy texture and mild earthy flavour. It appears in mixed nuts, biscuits, and blended plant creams. The fruits are gathered mainly in Amazonian forests of Bolivia, Brazil, and Peru. A notable feature is its very high selenium content: a few large kernels can exceed a daily requirement. Frequent overconsumption can contribute to excess selenium, so it suits small portions rather than a large daily handful.",
+      "source": "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
+      "clue": "В шаровидном древесном плоде амазонского дерева тесно уложены крупные трёхгранные семена.",
+      "clueEn": "Large wedge-shaped seeds fit tightly inside a round, woody fruit from the Amazon."
+    },
+    {
+      "ru": "Макадамия",
+      "en": "Macadamia",
+      "text": "Под гладкой коричневой скорлупой макадамии скрывается почти шарообразное кремовое ядро. Оно хрустит при первом укусе, а затем легко растирается в маслянистую пасту. Деревья этого рода происходят из лесов восточной Австралии. Позже макадамию завезли на Гавайи, где её начали выращивать в промышленных масштабах. Измельчённые ядра смешивают с сухарями и зеленью, выкладывают на филе белой рыбы и запекают до золотистой корочки. В печенье их часто сочетают с белым шоколадом.",
+      "english": "A smooth brown shell encloses the nearly spherical, cream-coloured macadamia kernel. Crisp at first bite, it grinds easily into a rich, buttery paste. Macadamia trees are native to the forests of eastern Australia. They were later introduced to Hawaii, where commercial orchards became an important source of the nuts. For a savoury crust, cooks mix chopped kernels with breadcrumbs and herbs and press them onto white fish before baking. In cookies they are often paired with white chocolate.",
+      "source": "https://en.wikipedia.org/wiki/Macadamia",
+      "clue": "Почти шарообразное светлое ядро австралийского дерева скрыто под особенно прочной гладкой скорлупой.",
+      "clueEn": "An exceptionally tough, smooth shell surrounds the almost spherical pale kernel of this Australian tree."
+    },
+    {
+      "ru": "Арахис",
+      "en": "Peanut",
+      "text": "После оплодотворения цветка у арахиса вытягивается особый вырост — гинофор. Он уносит завязь в землю, и уже там созревает боб. Под его сетчатой оболочкой обычно лежат два семени в тонкой красноватой кожице. По родству арахис ближе к фасоли, хотя на кухне его используют как орех. В Таиланде из обжаренных ядер делают густой соус к шашлычкам сатай. В Индии их скрепляют горячим сиропом из тростникового сахара и разрезают на хрустящие плитки чикки.",
+      "english": "After fertilisation, a slender structure called a peg grows from the base of the peanut flower. It carries the ovary underground, where a pod develops. The netted shell often holds two seeds in thin reddish skins. Peanuts are legumes, close relatives of beans. In Thailand, ground roasted peanuts give a rich texture to the dipping sauce served with satay skewers. In India, whole peanuts bound together with melted jaggery form the crunchy sweet called chikki.",
+      "source": "https://en.wikipedia.org/wiki/Peanut",
+      "clue": "Завязь после цветения уходит в землю. Там созревает боб в сетчатой оболочке.",
+      "clueEn": "After flowering, the ovary is carried underground. A pod with a netted shell matures there."
+    },
+    {
+      "ru": "Кедровый орех",
+      "en": "Pine nut",
+      "text": "В мраморной ступке мелкие светлые семена сосновых шишек растирают с листьями базилика, чесноком, сыром и оливковым маслом, готовя классический генуэзский песто. У продолговатых ядер мягкая маслянистая консистенция и лёгкий хвойный аромат. Вызревание шишки занимает от полутора до трёх лет, а извлекают семена вручную или просушиванием, что объясняет высокую цену продукта. В ближневосточной кухне их быстро подрумянивают на сливочном масле и посыпают ими пряный рис с бараниной.",
+      "english": "Genoese cooks crush these small pale seeds from conifer cones together with fresh basil, garlic, aged cheese, and olive oil to build traditional pesto. Elongated and ivory-coloured, the kernels have a tender bite and a delicate resinous sweetness. Each cone takes up to three years to mature before harvesters dry it to release the tightly packed seeds, making them labour-intensive to gather. In Levantine kitchens, the seeds are toasted in butter and scattered over spiced lamb and rice.",
+      "source": "https://en.wikipedia.org/wiki/Pine_nut",
+      "clue": "Мелкие светлые семена из сосновых шишек растирают с базиликом для песто.",
+      "clueEn": "These small pale seeds from conifer cones are crushed with basil to make pesto."
+    },
+    {
+      "ru": "Каштан",
+      "en": "Chestnut",
+      "text": "Осенью на улицах Рима и Парижа торговцы надрезают глянцевую кожуру этих орехов и жарят их на углях в дырявых сковородах. Внутри густой колючей плюски дерева Castanea созревают плоды, где почти нет жиров, зато много крахмала. В отличие от ядовитого конского каштана, у съедобного на макушке есть заострённый хохолок. Варёные ядра протирают со сливками и сахаром для десерта монблан, а сушёные мелют в муку для тосканских лепёшек кастаньяччо.",
+      "english": "Autumn street vendors across Rome and Paris score the glossy brown skin of these nuts before roasting them over charcoal so they do not burst. Inside the densely spined burr of Castanea trees grow starchy kernels with very little oil, making them behave more like potatoes than almonds. Unlike the toxic horse chestnut, an edible nut ends in a tiny tufted point. Cooks simmer peeled kernels in milk to purée into French Mont Blanc dessert or grind dried nuts into flour for Tuscan castagnaccio flatbread.",
+      "source": "https://en.wikipedia.org/wiki/Chestnut",
+      "clue": "Плоды в густой колючей плюске богаты крахмалом. Осенью их жарят прямо на улицах европейских городов.",
+      "clueEn": "Starchy nuts grow in a densely spined burr. European street vendors roast them in autumn."
+    },
+    {
+      "ru": "Пили",
+      "en": "Pili nut",
+      "text": "Вытянутую, заострённую с обоих концов скорлупу этого филиппинского деликатеса так трудно расколоть, что сборщики в регионе Бикол используют специальный тесак. Дерево Canarium ovatum даёт костянки с мягкой фиолетовой мякотью, под которой и скрыт орех, причём саму мякоть местные жители тоже едят варёной. Белое ядро на две трети состоит из жиров, поэтому тает во рту. Измельчённые ядра растирают с сахаром и молоком для конфет мазапан де пили, а целые обжаривают и покрывают хрустящей карамелью.",
+      "english": "Pointed at both ends, the elongated shell of this Philippine delicacy is so hard that harvesters in the Bicol region crack it open with a heavy bolo knife. Trees of the genus Canarium bear purple drupes whose outer pulp is actually boiled and eaten locally as a savoury side dish. Inside sits a pale, buttery kernel containing over 70 percent fat that melts on the tongue. Bakers glaze roasted kernels in caramel for crisp candies or grind them with sugar and milk into traditional mazapan de pili.",
+      "source": "https://en.wikipedia.org/wiki/Canarium_ovatum",
+      "clue": "У этого филиппинского деликатеса очень твёрдая вытянутая скорлупа и нежное маслянистое ядро. Дерево относится к роду Canarium.",
+      "clueEn": "This Philippine delicacy has an elongated hard shell and a buttery kernel. It grows on a tree of the genus Canarium."
+    },
+    {
+      "ru": "Чёрный орех",
+      "en": "Black walnut",
+      "text": "Глубоко изрезанная тёмная скорлупа этого североамериканского родственника грецкого ореха настолько толста, что её нередко колют тисками, а зелёная кожура надолго красит руки соком. Ядро здесь мельче, чем у грецкого, зато отличается резким пряно-древесным ароматом. Из-за высокой прочности дроблёную скорлупу даже применяют как абразив для чистки авиадвигателей. На кухне рубленые ядра кладут в сливочное мороженое, шоколадный фадж и кукурузный хлеб.",
+      "english": "Deeply furrowed and extraordinarily thick, the dark shell of this North American relative of the Persian walnut often requires a bench vice to crack. Its green hull contains juglone, a compound that stains skin dark brown for days, while ground shells are tough enough to clean jet engines as a mild abrasive. Though smaller than a Persian walnut, the kernel packs a pungent, earthy aroma that stands up to heat. Bakers fold chopped kernels into vanilla ice cream, chocolate fudge, and skillet cornbread.",
+      "source": "https://en.wikipedia.org/wiki/Juglans_nigra",
+      "clue": "Североамериканский родственник грецкого ореха отличается глубоко изрезанной толстой скорлупой и выраженным ароматом ядра.",
+      "clueEn": "This North American relative of the Persian walnut has a deeply furrowed, thick shell and a strongly aromatic kernel."
+    },
+    {
+      "ru": "Кария овальная",
+      "en": "Shagbark hickory",
+      "text": "Ствол этого североамериканского дерева Carya ovata легко узнать издалека: серая кора отслаивается длинными изогнутыми полосами, придавая ему лохматый вид. Осенью толстая зелёная оболочка плода раскрывается четырьмя створками, освобождая светлый угловатый орех. Его древесину и ту же отслоившуюся кору издавна используют для копчения бекона и варки ароматного сиропа. Сладковатые, чуть терпкие ядра, близкие по вкусу к пекану, запекают в открытых пирогах с патокой и добавляют в овсяное печенье.",
+      "english": "Long, shaggy strips of grey bark peel away from the trunk of this North American tree, making Carya ovata unmistakable in autumn woods. When ripe, its thick green husk splits neatly into four sections to release a pale, four-angled nut closely related to the pecan. Beyond yielding nuts, the peeled bark itself is toasted and simmered with sugar to make smoky hickory syrup. Cooks chop the sweet, slightly astringent kernels for molasses pies, spiced cakes, and crisp oatmeal cookies.",
+      "source": "https://en.wikipedia.org/wiki/Carya_ovata",
+      "clue": "У этого североамериканского дерева кора отслаивается длинными полосами. Зелёная оболочка ореха раскрывается четырьмя створками.",
+      "clueEn": "Long strips of bark peel away from the trunk of this North American tree. Its husk splits into four sections."
+    },
+    {
+      "ru": "Буния",
+      "en": "Bunya nut",
+      "text": "Огромная шишка австралийской араукарии Бидвилла весит до десяти килограммов, поэтому в парках под деревьями ставят предупреждающие знаки на время созревания. Внутри каждой шишки спрятано до ста крупных крахмалистых семян, которые ботанически относятся к хвойным, а не к орехам. Каждые три года обильный урожай собирал племена Квинсленда на многонедельные праздники. Семена варят в подсоленной воде около получаса или запекают в углях: мягкая мякоть со вкусом каштана и картофеля идёт в ньокки, хлеб и песто.",
+      "english": "Weighing up to ten kilograms, the huge cone of this Australian conifer is so hazardous when it drops that Queensland parks fence off trees during harvest. Each cone holds up to a hundred large seeds—botanically conifer seeds, not true nuts. Every three years, bumper crops drew Aboriginal groups across eastern Australia to weeks-long festivals. Boiled in salted water or roasted in embers, the starchy seeds recall chestnuts and potatoes and work well in gnocchi, pesto, or crusty bread.",
+      "source": "https://en.wikipedia.org/wiki/Araucaria_bidwillii",
+      "clue": "В огромной шишке австралийской араукарии созревают крупные семена, по вкусу напоминающие каштан и картофель.",
+      "clueEn": "An Australian conifer produces huge cones with large seeds whose flavour recalls chestnuts and potatoes."
+    },
+    {
+      "ru": "Гинкго",
+      "en": "Ginkgo",
+      "text": "Гинкго двулопастный легко узнать по веерообразным листьям. Осенью под женскими деревьями появляются похожие на мелкие абрикосы семена. Мясистая наружная оболочка при созревании приобретает резкий неприятный запах. Внутри скрыта светлая твёрдая скорлупа, из-за которой семена получили торговое название «орехи гинкго». У голосеменных растений нет завязи, поэтому вокруг семени не образуется плод. Сырые и жареные семена гинкго могут вызвать тяжёлое отравление. Их не следует есть.",
+      "english": "Ginkgo trees are easy to recognise by their fan-shaped leaves. In autumn, seeds resembling small apricots fall from female trees. The fleshy outer coat develops a strong, unpleasant smell as it ripens. Inside is a pale, hard shell that explains the market name “ginkgo nut”. Ginkgo is a gymnosperm. Its seeds develop without an ovary around them, so the fleshy covering is part of the seed itself. Both raw and roasted ginkgo seeds can cause serious poisoning and should not be eaten.",
+      "source": "https://www.poison.org/articles/ginkgo-biloba-risks-benefits-181",
+      "clue": "У дерева веерообразные листья. Мясистая оболочка семян резко пахнет, а сами семена могут вызвать отравление даже после обжаривания.",
+      "clueEn": "The tree has fan-shaped leaves. Its seeds have a pungent fleshy coat and can cause poisoning even after roasting."
+    },
+    {
+      "ru": "Чуфа",
+      "en": "Tiger nut",
+      "text": "Подземные клубеньки сыти съедобной из семейства осоковых выглядят как мелкие морщинистые горошины с тёмными полосками. На одном растении образуется множество таких клубеньков, каждый на конце тонкого подземного побега. Мякоть чуфы сладковатая, с лёгким привкусом миндаля и кокоса. В Валенсии сухие клубни вымачивают, измельчают с холодной водой, отжимают и подслащивают, получая прохладную орчату, а из молотой чуфы пекут рассыпчатое печенье.",
+      "english": "Small, wrinkled tubers of yellow nutsedge grow underground on a sedge rather than a tree, marked by dark horizontal stripes. A single plant can form many tubers, each at the tip of a slender underground stem. Naturally sweet with a mild almond note, they are soaked overnight in Valencia, blended with cold water, strained through cloth, and sweetened into chilled horchata de chufa. Dried tubers are also milled into gluten-free flour for cookies and flatbreads.",
+      "source": "https://en.wikipedia.org/wiki/Cyperus_esculentus",
+      "clue": "Из сладковатых морщинистых клубеньков растения семейства осоковых в Валенсии делают орчату.",
+      "clueEn": "Sweet, wrinkled tubers of a sedge are used in Valencia to make horchata."
+    },
+    {
+      "ru": "Водяной орех",
+      "en": "Water caltrop",
+      "text": "Плавающая розетка ромбических листьев держится на воде благодаря вздутым черешкам, а под ней формируется тёмный плод водяного ореха с острыми рогами. Колючие выросты работают как якорь, цепляясь за илистое дно водоёма. Внутри твёрдой оболочки скрыто белое крахмалистое семя с мягким каштановым вкусом. В Индии сушёные ядра мелют в муку сингара для постных лепёшек пури, а в Китае целые плоды варят в подсоленной воде и едят тёплыми.",
+      "english": "Beneath a floating rosette of leaves buoyed by air-filled stems, water caltrop forms a dark, woody fruit with sharp pointed horns. Those spines anchor the seed in muddy riverbeds and echo the iron caltrops once scattered to stop cavalry. Inside the hard shell lies a white, starchy kernel tasting like mild chestnut. In India, dried kernels become singhara flour for fasting flatbreads, while Chinese street vendors boil whole fruits in salted water.",
+      "source": "https://en.wikipedia.org/wiki/Water_caltrop",
+      "clue": "Тёмный плод с острыми рогами образуется под плавающей розеткой листьев.",
+      "clueEn": "A dark fruit with pointed horns forms beneath a floating rosette of leaves."
+    },
+    {
+      "ru": "Жёлудь",
+      "en": "Acorn",
+      "text": "Гладкий плод дуба сидит в чешуйчатой чашечке-плюске, похожей на маленькую шапку, и ботанически считается настоящим орехом, в отличие от миндаля или арахиса. В урожайный год один взрослый дуб даёт до десяти тысяч желудей. Сырое ядро резко вяжет из-за танинов, поэтому его дробят и вымачивают в сменной воде. В Корее из очищенного желудёвого крахмала варят упругое желе тоторимук, подавая его ломтиками с соевым соусом, чесноком и кунжутным маслом.",
+      "english": "A smooth oak fruit sits inside a scaly cupule that looks like a tiny cap, making the acorn a true botanical nut unlike almonds or peanuts. During a mast year, one mature oak can drop up to ten thousand acorns. Raw kernels taste harshly bitter from tannins, so cooks shell, grind, and leach them in repeated baths of cold water. In Korea, the extracted starch is simmered into firm dotorimuk jelly, served chilled with soy sauce, garlic, and toasted sesame oil.",
+      "source": "https://en.wikipedia.org/wiki/Acorn",
+      "clue": "У плода дуба есть характерная чашечка, похожая на маленькую шапку.",
+      "clueEn": "The fruit of the oak wears a little cup that looks like a cap."
+    },
+    {
+      "ru": "Бару",
+      "en": "Baru nut",
+      "text": "Внутри плода дерева Dipteryx alata из бразильского Серрадо лежит сверхтвёрдая косточка с тёмным семенем бару. Плоды собирают только с земли после опадения, а косточки раскалывают вручную рычажным прессом. Сырое ядро плохо усваивается, но обжаривание делает его хрустящим и даёт вкус арахиса с лёгкой нотой какао. В Бразилии жареный бару перетирают в ореховую пасту, добавляют в гранолу или дробят в посыпку для шоколадных конфет бригадейру.",
+      "english": "Inside the woody pod of Dipteryx alata from Brazil's Cerrado savanna sits a rock-hard stone holding one dark-skinned baru seed. Harvesters collect fallen pods from the ground and split each stone by hand with a levered cutter. Roasting neutralizes raw digestive inhibitors and turns the kernel crisp, tasting like peanuts with a touch of cocoa. Brazilian cooks grind roasted baru into nut butter, stir it into granola, or roll chocolate brigadeiro truffles in crushed pieces.",
+      "source": "https://en.wikipedia.org/wiki/Dipteryx_alata",
+      "clue": "Тёмное семя дерева Dipteryx alata из бразильского Серрадо после обжаривания напоминает арахис.",
+      "clueEn": "The dark seed of Dipteryx alata from the Brazilian Cerrado tastes similar to peanuts when roasted."
+    }
+  ],
+  "vegetables": [
+    {
+      "ru": "Морковь",
+      "en": "Carrot",
+      "text": "Оранжевая морковь стала особенно распространённой в Нидерландах около 1600 года, однако рассказ о её специальном выведении в честь Дома Оранских не подтверждён. До неё выращивали фиолетовые, жёлтые и белые формы, которые встречаются и сейчас. Это хрустящий сладковатый главный корень, а его привычную окраску создаёт бета-каротин, предшественник витамина A. Морковь режут соломкой для плова, натирают в салаты, добавляют в мирпуа и глазируют с маслом и тимьяном к птице или тушёному мясу.",
+      "english": "Orange carrots became especially widespread in the Netherlands around 1600, but the story that they were bred specifically to honour the House of Orange is not established. Purple, yellow, and white forms were cultivated earlier and still exist today. Carrot is a crisp, sweet taproot whose familiar colour comes from beta-carotene, a precursor of vitamin A. Cooks cut it into matchsticks for pilaf, shred it for salads, add it to mirepoix, or glaze young carrots with butter and thyme beside roast poultry or braised meat.",
+      "source": "https://en.wikipedia.org/wiki/Carrot",
+      "clue": "Сладкий корнеплод чаще всего оранжевый, хотя встречаются также фиолетовые, белые и жёлтые сорта.",
+      "clueEn": "This sweet root is usually orange, but purple, white and yellow varieties also exist."
+    },
+    {
+      "ru": "Свёкла",
+      "en": "Beetroot",
+      "text": "Насыщенный бордовый цвет свёклы и густой рубиновый оттенок бульона в борще создают природные пигменты беталаины. У этого округлого или вытянутого корнеплода плотная сладковатая мякоть с лёгким землистым привкусом, за который отвечает вещество геосмин. Чтобы сохранить максимум цвета и сока, свёклу запекают целиком в фольге при 200 °C, а затем режут дольками в тёплый салат с козьим сыром и грецкими орехами, либо тушат с уксусом для борща.",
+      "english": "Deep burgundy pigments called betalains give beetroot its intense colour and turn the broth of borscht a vivid crimson. Beneath the rough skin lies dense, sweet flesh with a mild earthy flavour caused by geosmin, the same compound behind the scent of rain on dry soil. Roasting whole bulbs wrapped in foil at 200 °C keeps their juice intact; once peeled, they are sliced into salads with goat cheese and walnuts, pickled in vinegar, or braised for borscht.",
+      "source": "https://en.wikipedia.org/wiki/Beetroot",
+      "clue": "Беталаины придают этому корнеплоду насыщенную бордовую окраску и окрашивают бульон борща.",
+      "clueEn": "Betalains give this root its deep burgundy colour and tint the broth of borscht."
+    },
+    {
+      "ru": "Пастернак",
+      "en": "Parsnip",
+      "text": "Снаружи пастернак легко принять за крупную белую морковь, но его кремовая мякоть плотнее, крахмалистее и пахнет пряной зеленью. До появления тростникового сахара в Европе этот корень нередко использовали как натуральный подсластитель, тем более что после первых заморозков крахмал в нём переходит в сахара. В духовке брусочки пастернака с оливковым маслом и солью карамелизуются, раскрывая сладковатый ореховый аромат; из них также варят бархатистый крем-суп.",
+      "english": "At first glance parsnip looks like a pale, cream-coloured carrot, yet its flesh is starchier and carries an aromatic, slightly spicy scent. Before cane sugar became widely available in Europe, cooks often relied on this root as a sweetener, especially after autumn frosts convert its starch into sugar. Cutting parsnips into batons and roasting them with olive oil brings out a rich, nutty sweetness, while simmering them in cream produces a smooth soup or mash.",
+      "source": "https://en.wikipedia.org/wiki/Parsnip",
+      "clue": "Кремовый корнеплод похож на белую морковь. При запекании у него появляется сладковатый ореховый аромат.",
+      "clueEn": "This cream-coloured root resembles a white carrot. Roasting brings out its sweet, nutty aroma."
+    },
+    {
+      "ru": "Репа",
+      "en": "Turnip",
+      "text": "У репы гладкий округлый корнеплод с хрустящей белой мякотью и характерными фиолетовыми плечиками в верхней части, которая выглядывала на солнце. С точки зрения ботаники это тот же вид Brassica rapa, что и пекинская капуста, а на Руси репа веками заменяла картофель: её целиком парили в глиняных горшках в остывающей печи до мягкости. Молодые мелкие плоды едят сырыми в салатах или быстро маринуют, а крупные тушат с мясом и добавляют в овощные рагу.",
+      "english": "Round and crisp, the turnip is easy to spot by its snowy white flesh and purple shoulders tinted by sunlight above the soil. Botanically it belongs to Brassica rapa, the same species as napa cabbage and bok choy. Long before potatoes reached Russia, turnips were a daily staple, traditionally steamed whole in clay pots inside a cooling oven. Small young roots are sliced raw into salads or pickled, while mature ones are diced into stews and roasted with herbs.",
+      "source": "https://en.wikipedia.org/wiki/Turnip",
+      "clue": "Округлый корнеплод часто имеет белую мякоть и фиолетовые плечики. На Руси его традиционно парили.",
+      "clueEn": "A round root often has white flesh and purple shoulders. Steaming it was traditional in Russia."
+    },
+    {
+      "ru": "Брюква",
+      "en": "Rutabaga",
+      "text": "Брюква, известная по-английски как swede или rutabaga, — холодостойкая форма Brassica napus с плотной желтоватой мякотью. Её происхождение связывают с естественной гибридизацией репы Brassica rapa и капусты Brassica oleracea в Северной Европе, но точное место и время остаются предметом исторических реконструкций. Она обычно крупнее репы и хорошо хранится, поэтому товарные корнеплоды иногда покрывают пищевым воском. В Шотландии neeps отваривают и разминают с маслом и перцем, подавая к хаггису и картофелю.",
+      "english": "Rutabaga, called swede in Britain, is a cold-tolerant form of Brassica napus with firm yellow flesh. Its origin is linked to spontaneous hybridisation between turnip, Brassica rapa, and cabbage, Brassica oleracea, in Northern Europe, although the precise place and date remain uncertain. It usually grows larger than turnip and stores well, so commercial roots are sometimes coated with food-grade wax. In Scotland, neeps are peeled, boiled, then mashed with butter and pepper for haggis and potatoes.",
+      "source": "https://en.wikipedia.org/wiki/Rutabaga",
+      "clue": "Этот родственник репы обычно крупнее неё, с желтоватой мякотью. В Шотландии его подают в виде пюре к хаггису.",
+      "clueEn": "This larger relative of the turnip usually has yellow flesh. In Scotland it is mashed and served with haggis."
+    },
+    {
+      "ru": "Дайкон",
+      "en": "Daikon",
+      "text": "Дайкон — длинный белый корень японской разновидности редьки с гладкой кожицей и сочной хрустящей мякотью. Название буквально означает «большой корень». Натёртый дайкон-ороси подают к жареной рыбе или темпуре, а корни для такуана сушат и ферментируют с рисовыми отрубями, солью и приправами. Дайкон часто мягче небольшого красного редиса, но не лишён остроты. Как и другие редьки, он содержит глюкозинолаты, которые при разрезании дают горчичные изотиоцианаты. Их количество и вкус зависят от сорта и условий выращивания.",
+      "english": "Daikon is the long white root of a Japanese radish, with smooth skin and crisp, juicy flesh. Its name literally means “big root.” Finely grated daikon oroshi accompanies grilled fish or tempura, while roots for takuan are dried and fermented with rice bran, salt, and seasonings. Daikon is often milder than a small red radish, but it is not free of pungency. Like other radishes, it contains glucosinolates that form mustard-like isothiocyanates when cut. Their level and flavour vary with cultivar and growing conditions.",
+      "source": "https://en.wikipedia.org/wiki/Daikon",
+      "clue": "Длинный белый корнеплод в Японии трут для подачи к рыбе или маринуют для такуана.",
+      "clueEn": "In Japan this long white root is grated to serve with fish or pickled to make takuan."
+    },
+    {
+      "ru": "Редис",
+      "en": "Radish",
+      "text": "Хрустящая белая мякоть под тонкой красной кожицей делает редис одним из первых весенних овощей на столе. В окрошку его режут тонкими кружочками или мелким кубиком, чтобы добавить холодному супу свежесть и легкую перечную остроту. Острый вкус дают природные соединения серы, которые усиливаются при жаркой погоде и нехватке полива. Помимо привычных красных корнеплодов существуют белые, желтые и фиолетовые сорта, а молодые листья этого растения вполне съедобны и годятся для зеленых щей или песто.",
+      "english": "Crisp white flesh beneath a thin red skin makes the radish one of the earliest spring vegetables harvested. Sliced thinly or diced, it is a classic addition to okroshka, giving the cold soup a refreshing crunch and gentle peppery heat. That sharpness comes from sulfur-based glucosinolates, which intensify during hot, dry weather. Although red globes are the most familiar, radishes also grow white, yellow, or purple, and their tender green tops can be sautéed with butter or blended into pesto.",
+      "source": "https://en.wikipedia.org/wiki/Radish",
+      "clue": "Небольшой хрустящий корнеплод с красной кожицей и белой серединой часто нарезают в окрошку.",
+      "clueEn": "This small, crunchy root with red skin and a white centre is often sliced into the cold soup okroshka."
+    },
+    {
+      "ru": "Корневой сельдерей",
+      "en": "Celeriac",
+      "text": "Под грубой бугристой кожицей бежевого цвета скрывается плотная кремово-белая мякоть с насыщенным пряным ароматом и легким ореховым привкусом. Чтобы приготовить классический французский салат ремулад, очищенный корневой сельдерей нарезают тонкой соломкой, сразу сбрызгивают лимонным соком от потемнения и заправляют соусом из майонеза, дижонской горчицы, каперсов и зелени. Ботанически это не отдельный вид, а разновидность обычного сельдерея, у которой в пищу идет разросшееся основание стебля.",
+      "english": "Beneath its rough, knobbly beige skin, celeriac hides firm, creamy-white flesh with a bold herbal aroma and a subtle nutty sweetness. For the classic French céleri rémoulade, the deeply peeled root is cut into fine matchsticks, tossed immediately with lemon juice to prevent browning, and dressed with mayonnaise, Dijon mustard, capers, and herbs. Botanically, it is not a separate species from stalk celery, but a cultivated variety of Apium graveolens bred for its swollen hypocotyl.",
+      "source": "https://en.wikipedia.org/wiki/Celeriac",
+      "clue": "Бугристый бежевый корнеплод с сильным пряным запахом нарезают соломкой для французского салата с соусом ремулад.",
+      "clueEn": "This knobbly beige root with a strong herbal aroma is cut into matchsticks for a French rémoulade salad."
+    },
+    {
+      "ru": "Кольраби",
+      "en": "Kohlrabi",
+      "text": "Светло-зеленый или фиолетовый шар кольраби формируется прямо над почвой, а от его боков расходятся длинные черешки с плотными листьями. Хотя немецкое название этого овоща переводится как «капустная репа», съедобная часть представляет собой не корень, а утолщенный стебель, который по вкусу напоминает сладкую и сочную капустную кочерыжку без горечи. Молодую кольраби очищают от жесткой кожицы и натирают в свежий салат с яблоком и сметаной, а более крупные плоды тушат в сливках или запекают ломтиками.",
+      "english": "Growing entirely above the soil, kohlrabi forms a pale green or purple globe with long leaf stalks sprouting directly from its rounded sides. Even though its German name translates as \"cabbage turnip,\" the edible bulb is actually a swollen stem rather than a root, tasting like a sweeter, crisper broccoli stalk. After peeling away the fibrous outer skin, cooks slice young bulbs raw into slaws with apple and lemon, or dice them to roast with olive oil while simmering the tender leaves in soup.",
+      "source": "https://en.wikipedia.org/wiki/Kohlrabi",
+      "clue": "Съедобный шар растёт над землёй. Листья на длинных черешках отходят прямо от утолщённого стебля.",
+      "clueEn": "An edible globe grows above ground. Long leaf stalks sprout directly from the swollen stem."
+    },
+    {
+      "ru": "Романеско",
+      "en": "Romanesco broccoli",
+      "text": "Капуста романеско узнаваема по салатово-зелёным коническим зачаткам соцветий, уложенным в повторяющиеся спирали. Малые конусы напоминают форму всей головки, поэтому её рисунок описывают как приближённо фрактальный. Число спиралей часто связано с числами Фибоначчи, хотя перед нами живое растение, а не идеальная математическая фигура. Романеско — культурная форма Brassica oleracea, связанная с окрестностями Рима. Соцветия быстро бланшируют или запекают с чесноком и оливковым маслом, сохраняя хруст и рельеф.",
+      "english": "Romanesco is recognisable by lime-green conical developing florets arranged in repeating spirals. The smaller cones echo the shape of the whole head, so its pattern is often described as approximately fractal. The spiral counts commonly relate to Fibonacci numbers, although this is a living plant rather than a perfect mathematical figure. Romanesco is a cultivated form of Brassica oleracea associated with the Roman countryside. Cooks briefly blanch or roast the florets with garlic and olive oil to retain their crisp texture and distinctive ridges.",
+      "source": "https://en.wikipedia.org/wiki/Romanesco_broccoli",
+      "clue": "Салатовые конусы образуют спирали. Каждый конус повторяет форму всей головки.",
+      "clueEn": "Lime-green cones form spirals. Each cone repeats the shape of the whole head."
+    },
+    {
+      "ru": "Цветная капуста",
+      "en": "Cauliflower",
+      "text": "Плотная головка цветной капусты состоит из зачатков соцветий, тесно собранных на коротких побегах до раскрытия цветков. У белых сортов производители иногда подворачивают или связывают окружающие листья над головкой, чтобы защитить её от света и сохранить светлую окраску. Это приём выращивания, а не правило для всех сортов. Бывают также фиолетовые формы с антоцианами и оранжевые с бета-каротином. Соцветия запекают целиком, превращают в крем-суп или измельчают в крошку для гарнира.",
+      "english": "A cauliflower head is made of developing inflorescences packed tightly on short shoots before the flowers open. For white cultivars, growers sometimes fold or tie surrounding leaves over the head to shield it from light and preserve a pale colour. This is a cultivation practice, not a rule for every cultivar. Purple forms contain anthocyanins and orange forms contain beta-carotene. Cooks roast the florets or a whole head, blend them into creamy soup, or pulse them into small grains for a side dish.",
+      "source": "https://en.wikipedia.org/wiki/Cauliflower",
+      "clue": "Плотная головка из недоразвитых соцветий часто бывает белой. Иногда её прикрывают листьями от солнца.",
+      "clueEn": "The compact head of immature flower structures is often white. Growers sometimes shade it with leaves."
+    },
+    {
+      "ru": "Брокколи",
+      "en": "Broccoli",
+      "text": "Ветвистые головки брокколи сложены из сотен крошечных зелёных бутонов, которые раскроются жёлтыми цветками, если затянуть со сбором урожая. Под пышной верхушкой скрыт толстый сочный стебель: сняв с него жёсткую кожицу, сердцевину нарезают ломтиками и готовят наравне с соцветиями. После срезки центральной головки растение не погибает, а выпускает из пазух листьев новые боковые побеги. Соцветия быстро бланшируют в кипятке, обжаривают с чесноком в масле или добавляют в пасту с сыром.",
+      "english": "Thousands of tiny green flower buds pack together into branching heads atop thick, sturdy stalks. Peeling away the fibrous outer layer of the stem reveals a crisp, sweet core that cooks just as well as the tender florets. Interestingly, harvesting the main central head triggers many varieties to produce smaller edible side shoots for several more weeks. In the kitchen, chefs steam the florets briefly to keep their crunch, toss them into garlic stir-fries, or fold them into creamy pasta dishes.",
+      "source": "https://en.wikipedia.org/wiki/Broccoli",
+      "clue": "Зелёные бутоны собраны в рыхлые ветвистые головки на толстых съедобных стеблях.",
+      "clueEn": "Green buds cluster in branching heads on thick edible stalks."
+    },
+    {
+      "ru": "Брюссельская капуста",
+      "en": "Brussels sprout",
+      "text": "Брюссельская капуста образует десятки маленьких кочанчиков в пазухах листьев вдоль высокого центрального стебля. Каждый кочанчик — плотная почка из перекрывающихся листьев, а не отдельный плод. Название связано с Брюсселем, где овощ давно выращивали и откуда он получил европейскую известность. После прохладной погоды вкус нередко становится слаще, но это зависит от сорта и условий, а не служит обязательным признаком. Кочанчики разрезают пополам и быстро запекают с маслом, чтобы края подрумянились без запаха переваренной капусты.",
+      "english": "Brussels sprouts form dozens of small cabbage-like buds in the leaf axils along a tall central stem. Each sprout is a compact bud of overlapping leaves, not a separate fruit. The name is associated with Brussels, where the vegetable was cultivated for centuries and gained wider European recognition. Cool weather can make the flavour seem sweeter, although this varies by cultivar and conditions. Cooks halve sprouts and roast them quickly with oil so the cut sides brown without the odour associated with prolonged boiling.",
+      "source": "https://en.wikipedia.org/wiki/Brussels_sprout",
+      "clue": "В пазухах листьев вдоль высокого стебля вырастают десятки миниатюрных кочанчиков.",
+      "clueEn": "Dozens of miniature heads develop where leaves join a tall central stalk."
+    },
+    {
+      "ru": "Савойская капуста",
+      "en": "Savoy cabbage",
+      "text": "Савойская капуста образует более рыхлый кочан, чем гладколистная белокочанная, и легко узнаётся по тёмно-зелёным сильно гофрированным листьям с выпуклой сеткой жилок. Название связывают с исторической областью Савойя, однако оно не доказывает единственное место происхождения всех современных сортов. После короткого бланширования листья становятся гибкими и подходят для голубцов, хотя у них, как и у другой капусты, есть заметные жилки. Внутренние листья тонко шинкуют в салат, а наружные тушат с маслом или сливками.",
+      "english": "Savoy cabbage makes a looser head than smooth-leaved white cabbage and is easy to recognise by its dark green, deeply crinkled leaves with raised veins. Its name is associated with the historic Savoy region, but it does not establish one exclusive origin for every modern cultivar. Brief blanching makes the leaves flexible for stuffed cabbage rolls, although they still have visible ribs like other cabbages. Cooks shred the tender inner leaves for slaw and braise the outer leaves with butter or cream.",
+      "source": "https://en.wikipedia.org/wiki/Savoy_cabbage",
+      "clue": "Листья этого кочана сильно гофрированы, словно стёганая ткань. Ими удобно оборачивать начинку голубцов.",
+      "clueEn": "The leaves of this head are deeply crinkled like quilted fabric. They wrap neatly around a filling."
+    },
+    {
+      "ru": "Пак-чой",
+      "en": "Bok choy",
+      "text": "Открытая розетка пак-чоя объединяет мясистые белые или бледно-зелёные черешки ложковидной формы и гладкие тёмно-зелёные листья. В отличие от пекинской капусты, это китайское растение никогда не сворачивается в плотный кочан, а его название на кантонском диалекте означает «белый овощ». Из-за разной плотности частей стебли и листья готовят раздельно: хрустящие черешки сначала быстро обжаривают в раскалённом воке с имбирём и чесноком, а нежную зелень добавляют за минуту до снятия с огня или кладут в горячий бульон.",
+      "english": "Fleshy, spoon-shaped white or pale green stalks flare outward into smooth, dark green leaves, forming an open rosette rather than a tight head. Cultivated in China for over fifteen centuries, its name translates from Cantonese as \"white vegetable.\" Because the juicy stems take longer to soften than the delicate greens, cooks slice them apart before heating a wok: the crisp stalks go in first with ginger and garlic, while the leaves are tossed in during the final minute or dropped straight into simmering noodle broths.",
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-chinese-cabbage-and-bok-choy",
+      "clue": "Мясистые ложковидные черешки собраны в открытую розетку с тёмно-зелёными листьями. Их часто обжаривают в воке.",
+      "clueEn": "Fleshy spoon-shaped stalks form an open rosette with dark green leaves. They are often stir-fried in a wok."
+    },
+    {
+      "ru": "Пекинская капуста",
+      "en": "Napa cabbage",
+      "text": "Пекинская капуста образует плотный продолговатый кочан из светло-зелёных морщинистых листьев с широкими белыми сочными жилками. Это культурная группа Brassica rapa, близкая к репе и пак-чою, но при готовке она, как и другие крестоцветные, всё же может давать сернистые ноты. Её ценят за нежные листья и хрустящие основания. Для пэчу-кимчхи половинки кочана солят, затем промазывают пастой кочукару с чесноком и ферментированными морепродуктами. В воке плотные белые части кладут раньше, а тонкие листовые края добавляют в конце.",
+      "english": "Napa cabbage forms a dense, elongated head of pale green crinkled leaves with broad, juicy white ribs. It is a cultivated group of Brassica rapa, closely related to turnip and bok choy, although, like other brassicas, it can still develop sulfurous notes during cooking. It is valued for tender leaves and crisp bases. For baechu kimchi, halved heads are salted and coated with gochugaru paste, garlic, and fermented seafood. In a wok, cooks add the thick white ribs first and the thin leafy edges near the end.",
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-chinese-cabbage-and-bok-choy",
+      "clue": "Вытянутый кочан с нежными светлыми листьями и широкими белыми жилками используют для корейского пэчу-кимчхи.",
+      "clueEn": "An elongated head with pale, tender leaves and broad white ribs is used for Korean baechu kimchi."
+    },
+    {
+      "ru": "Артишок",
+      "en": "Artichoke",
+      "text": "Крупная зелёная или фиолетовая корзинка этого родственника чертополоха представляет собой нераспустившийся бутон. Съедобны здесь нижние мясистые части плотных чешуй и нежное цветоложе, скрытое под волокнистым пухом несозревших цветков. Содержащийся в растении цинарин временно обманывает вкусовые рецепторы, из-за чего обычная вода после артишока кажется сладкой. Римляне жарят молодые бутоны целиком в оливковом масле до хрустящих лепестков, а зрелые варят на пару и макают чешуи в лимонный айоли.",
+      "english": "Harvested before blooming, this large green or purple thistle relative is actually an unopened flower bud. Only the fleshy lower bases of its overlapping bracts and the tender heart beneath the fuzzy choke are eaten. A natural compound called cynarin temporarily alters taste receptors, making plain water taste noticeably sweet right after a bite. In Rome, young buds are deep-fried whole in olive oil until crisp, while mature globes are steamed and served with lemon-garlic aioli for dipping each leaf.",
+      "source": "https://en.wikipedia.org/wiki/Artichoke",
+      "clue": "В нераспустившейся корзинке родственника чертополоха едят мясистое цветоложе и основания чешуй.",
+      "clueEn": "The unopened flower head of a thistle relative has an edible heart and fleshy bases on its bracts."
+    },
+    {
+      "ru": "Спаржа",
+      "en": "Asparagus",
+      "text": "Спаржа — молодые побеги многолетнего растения с плотно сомкнутыми чешуйчатыми верхушками. Зелёная, белая и фиолетовая спаржа относятся к одному виду, Asparagus officinalis, но белые побеги выращивают без света, окучивая их землёй или закрывая грядку, поэтому в них не образуется зелёный хлорофилл. В тёплую погоду побеги растут быстро, и их собирают часто, пока верхушки не раскрылись. Зелёные стебли быстро обжаривают или запекают, а белые обычно очищают от жёсткой кожицы и мягко отваривают к голландскому соусу.",
+      "english": "Asparagus consists of young shoots of the perennial Asparagus officinalis with tightly closed, scale-like tips. Green, white, and purple asparagus belong to the same species, but white spears are grown without light by mounding soil or covering the bed, so they do not develop green chlorophyll. In warm weather the shoots grow quickly and are harvested often before the tips open. Green spears are quickly sautéed or roasted, while white spears are usually peeled of their tough outer skin and gently simmered for hollandaise.",
+      "source": "https://en.wikipedia.org/wiki/Asparagus",
+      "clue": "Молодые побеги с плотно сомкнутыми верхушками остаются белыми, если выращивать их без доступа света.",
+      "clueEn": "Young shoots with tightly closed tips stay white when grown in darkness."
+    },
+    {
+      "ru": "Лук-порей",
+      "en": "Leek",
+      "text": "Лук-порей не образует круглую луковицу. Его белая ножка состоит из плотно охватывающих друг друга оснований широких плоских листьев. Стебли часто окучивают землёй, чтобы отбелить и удлинить нежную часть, поэтому между слоями может оставаться песок и их промывают после продольного разреза. Порей — один из национальных символов Уэльса, но исторические рассказы о конкретных средневековых сражениях относятся скорее к легенде. Белую часть медленно томят с картофелем для супов и соусов, а тёмные жёсткие листья добавляют в бульон.",
+      "english": "Leek does not make a round bulb. Its white shaft consists of overlapping bases of broad, flat leaves. Growers often mound soil around the stems to blanch and lengthen the tender part, so grit can remain between layers and they should be washed after slicing lengthwise. Leek is one of the national symbols of Wales, while accounts tying it to a particular medieval battle belong more to legend than secure history. Cooks slowly sweat the white part with potatoes for soups and sauces, then use the tougher dark leaves to flavour stock.",
+      "source": "https://en.wikipedia.org/wiki/Leek",
+      "clue": "Белая ножка со слабым луковым вкусом состоит из плотно охватывающих друг друга оснований плоских листьев.",
+      "clueEn": "The mild, onion-flavoured white shaft consists of overlapping bases of broad flat leaves."
+    },
+    {
+      "ru": "Фенхель",
+      "en": "Fennel",
+      "text": "У фенхеля белая хрустящая «луковица» образована не черешками, а плотно налегающими друг на друга утолщёнными основаниями листьев. Над ней растёт ажурная зелень, похожая на укроп. Выраженный анисовый аромат фенхелю придаёт анетол, характерный также для аниса и бадьяна. Греческое marathos означает фенхель и связано с названием равнины Марафон. Сырой фенхель тонко строгают в салаты с цитрусами, а при запекании его вкус становится мягче и слаще, хотя анисовая нота полностью не исчезает.",
+      "english": "Fennel’s crisp white “bulb” is not made of petioles but of thickened, tightly overlapping leaf bases. Feathery fronds resembling dill rise above it. Anethole gives fennel its clear anise aroma and is also characteristic of anise and star anise. The Greek word marathos means fennel and is linked to the name of the Plain of Marathon. Raw fennel is shaved into citrus salads, while roasting makes its flavour milder and sweeter without entirely removing its anise note.",
+      "source": "https://en.wikipedia.org/wiki/Fennel",
+      "clue": "Утолщённые основания листьев образуют белую «луковицу» с анисовым ароматом. Зелень напоминает укроп.",
+      "clueEn": "Thick leaf bases form a white, anise-scented “bulb”. The feathery leaves resemble dill."
+    },
+    {
+      "ru": "Бамия",
+      "en": "Okra",
+      "text": "При поперечной нарезке ребристые зелёные стручки бамии раскрывают пятиугольный узор, похожий на звёздочку с белыми семенами внутри. Молодые плоды покрыты лёгким пушком и богаты растительной слизью — муцилажем, который выделяется при нагревании и естественно загущает луизианский суп гамбо. Бамия относится к семейству мальвовых и приходится близкой родственницей гибискусу. Её быстро обжаривают на сильном огне с томатами и чесноком, маринуют целиком или панируют в кукурузной муке.",
+      "english": "Slicing across the ridged green pods of okra reveals a neat five-pointed star filled with pale round seeds. Inside the tender, lightly fuzzy walls sits natural mucilage, a soluble fiber that releases during simmering and gives Louisiana gumbo its signature body. Botanically, okra belongs to the mallow family, making it a close relative of hibiscus and cotton. Cooks sear whole young pods over high heat with tomatoes and spices, pickle them in vinegar, or fry them in a crisp cornmeal crust.",
+      "source": "https://en.wikipedia.org/wiki/Okra",
+      "clue": "Ребристые зелёные плоды в разрезе напоминают звёздочки. При тушении они загущают гамбо.",
+      "clueEn": "The ridged green pods form stars in cross section and help thicken gumbo."
+    },
+    {
+      "ru": "Баклажан",
+      "en": "Eggplant",
+      "text": "Под глянцевой кожицей баклажана, чаще всего тёмно-фиолетовой, но иногда белой или полосатой, скрывается рыхлая кремовая мякоть с мелкими мягкими семенами. Её пористая структура заполнена воздухом и при жарке активно впитывает масло, пока нагрев не разрушит воздушные камеры. С точки зрения ботаники это крупная ягода из семейства паслёновых, родственница томата и картофеля. Целые плоды запекают на открытом огне до дымного аромата, а затем разминают мякоть с тахини и лимонным соком для бабагануша.",
+      "english": "Beneath its glossy skin—commonly deep purple, though also white, green, or striped—eggplant hides pale, spongy flesh packed with microscopic air pockets. Those tiny cavities soak up cooking oil rapidly until heat collapses the cell walls and turns the interior silky. Though treated as a vegetable, eggplant is botanically a berry in the nightshade family, related to tomatoes. Charring whole fruits over flame yields smoky pulp that is mashed with tahini, garlic, and lemon juice for baba ganoush.",
+      "source": "https://en.wikipedia.org/wiki/Eggplant",
+      "clue": "Губчатая мякоть под глянцевой, часто фиолетовой кожицей впитывает масло. Печёную мякоть используют для бабагануша.",
+      "clueEn": "Spongy flesh beneath glossy, often purple skin absorbs oil. The roasted flesh goes into baba ganoush."
+    },
+    {
+      "ru": "Цукини",
+      "en": "Zucchini",
+      "text": "Летний кабачок цукини снимают с куста недозрелым, пока его тёмно-зелёная кожица остаётся тонкой, а плотная водянистая мякоть содержит лишь мягкие зачатки семян. Само название пришло из итальянского языка и буквально означает «маленькая тыква»; сорт вывели в окрестностях Милана в XIX веке. На Апеннинах ценят не только плоды, но и крупные жёлтые цветки растения: их начиняют рикоттой с зеленью и обжаривают в лёгком кляре. Сами цукини нарезают тонкими ломтиками для гриля, тушат в рататуе или трут в оладьи.",
+      "english": "Harvested well before maturity, zucchini is a slender summer squash with thin dark green skin, crisp pale flesh, and barely formed edible seeds. Its name comes from the Italian for little squash, and the modern cultivar was bred near Milan in the late nineteenth century. In Italy, the plant's large yellow blossoms are equally prized: cooks stuff them with ricotta and herbs before frying them in a light batter. The squash itself is grilled in ribbons, simmered in ratatouille, or grated into fritters.",
+      "source": "https://en.wikipedia.org/wiki/Zucchini",
+      "clue": "Этот летний кабачок с тонкой, часто тёмно-зелёной кожицей собирают молодым. В Италии готовят и его цветки.",
+      "clueEn": "This summer squash is picked young, often with thin dark green skin. Its flowers are also cooked in Italy."
+    },
+    {
+      "ru": "Чайот",
+      "en": "Chayote",
+      "text": "Грушевидный плод чайота с бледно-зелёной кожицей и характерными продольными складками принадлежит к семейству тыквенных. В отличие от кабачков и огурцов, внутри него находится всего одно крупное плоское семя, которое остаётся мягким и съедобным целиком. Растение одомашнили в Мезоамерике, причём в пищу идут не только плоды, но и молодые побеги, листья и крахмалистые клубни. Хрустящую белую мякоть нарезают соломкой в салаты с лаймом, тушат в супах или запекают половинки с мясной начинкой.",
+      "english": "Shaped like a pale green pear with deep lengthwise creases, chayote is a crisp member of the squash family. Unlike multi-seeded gourds, each fruit holds a single large, flat seed that is tender and edible with a mild nutty taste. Domesticated in Mesoamerica, the entire vine is useful in the kitchen: people eat its young shoots, leaves, and starchy roots alongside the fruit. Its watery white flesh is julienned raw into lime-dressed slaws, simmered in broths, or halved and baked with savory fillings.",
+      "source": "https://en.wikipedia.org/wiki/Chayote",
+      "clue": "У грушевидного плода семейства тыквенных есть продольная складка и одно крупное плоское семя.",
+      "clueEn": "This pear-shaped member of the squash family has a lengthwise crease and a single large, flat seed."
+    },
+    {
+      "ru": "Топинамбур",
+      "en": "Jerusalem artichoke",
+      "text": "Бугристые клубни топинамбура с тонкой светло-коричневой кожицей растут на корнях многолетнего родственника подсолнечника из Северной Америки. К Иерусалиму и артишокам он отношения не имеет: английское название возникло из искажённого итальянского слова girasole — «подсолнух». Вместо крахмала клубни накапливают инулин, благодаря чему сырая белая мякоть остаётся хрустящей и слегка сладковатой. Её строгают тонкими ломтиками в салаты с лимоном, запекают до румяной корочки или варят в крем-супе.",
+      "english": "Growing underground on a North American sunflower species, Jerusalem artichokes form knobbly, tan-skinned tubers with crisp white flesh. Despite the name, they have no tie to Jerusalem or true artichokes; the word likely evolved from girasole, the Italian name for sunflower. Because the tubers store carbohydrates as inulin rather than starch, they taste lightly sweet and stay crunchy when eaten raw. Cooks shave them thinly into lemony salads, roast them until caramelized, or puree them into velvety soups.",
+      "source": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+      "clue": "Бугристые клубни родственника подсолнечника содержат инулин. Сырыми они хрустят и слегка сладят.",
+      "clueEn": "The knobbly tubers of this sunflower relative contain inulin. They are crisp and slightly sweet when raw."
+    }
   ]
 }

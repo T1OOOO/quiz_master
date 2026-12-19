@@ -5,15 +5,17 @@ class _GuideEntry {
     : title = raw[ru ? 'ru' : 'en'] as String,
       other = raw[ru ? 'en' : 'ru'] as String,
       article = raw[ru ? 'text' : 'english'] as String,
+      prompt = raw[ru ? 'clue' : 'clueEn'] as String?,
       url = Uri.parse(raw['source'] as String);
   final String title, other, article;
+  final String? prompt;
   final Uri url;
   final _GuidePhoto? photo;
 
   bool matches(String term) =>
       _fold('$title $other $article').contains(_fold(term));
   String get clue {
-    var value = article;
+    var value = prompt ?? article;
     for (final name in [
       title,
       other,
@@ -97,6 +99,53 @@ String _guidePath(String slug, {String query = '', bool play = false}) => Uri(
     if (play) 'play': '1',
   },
 ).toString();
+
+/// Resolves the first credited guide image as an on-demand collection cover.
+/// The same image pack is used by the article, so the shelf does not need a
+/// second copy of the image or a separately maintained cover catalogue.
+class _GuideCollectionCover extends StatefulWidget {
+  const _GuideCollectionCover(this.slug, {required this.fallback});
+  final String slug;
+  final IconData fallback;
+
+  @override
+  State<_GuideCollectionCover> createState() => _GuideCollectionCoverState();
+}
+
+class _GuideCollectionCoverState extends State<_GuideCollectionCover> {
+  static final _covers = <String, Future<String?>>{};
+
+  Future<String?> _cover(AssetBundle bundle) =>
+      _covers.putIfAbsent(widget.slug, () async {
+        try {
+          final data = jsonDecode(
+            await bundle.loadString('assets/quizipedia/guide-photos.json'),
+          ) as Map<String, dynamic>;
+          final entry = data.entries.firstWhere(
+            (row) => row.key.startsWith('${widget.slug}/'),
+          );
+          final photo = Map<String, dynamic>.from(entry.value as Map);
+          final asset = photo['asset'];
+          final offset = photo['offset'];
+          final size = photo['size'];
+          if (asset is! String || offset is! int || size is! int || size <= 0) {
+            return null;
+          }
+          return '$asset#$offset,$size';
+        } catch (_) {
+          return null;
+        }
+      });
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<String?>(
+    future: _cover(DefaultAssetBundle.of(context)),
+    builder: (context, snapshot) {
+      if (snapshot.data case final cover?) return _PackedPhoto(cover);
+      return Center(child: Icon(widget.fallback, size: 44));
+    },
+  );
+}
 
 class _GuideButton extends StatelessWidget {
   const _GuideButton(this.item, this.term, this.ru);
@@ -190,7 +239,9 @@ class _GuidePageState extends State<_GuidePage> {
     ]);
     final data = jsonDecode(loaded.first as String) as Map<String, dynamic>;
     final photos = loaded.last as Map<String, _GuidePhoto>;
-    final original = await _loadCards(bundle, widget.item, ru);
+    final original = widget.item.guideOnly
+        ? <_Specimen>[]
+        : await _loadCards(bundle, widget.item, ru);
     if (bundle == lastBundle && previousRu == ru) _original = original;
     final rows = (data[widget.item.slug] as List).cast<Map<String, dynamic>>();
     return rows
@@ -235,7 +286,9 @@ class _GuidePageState extends State<_GuidePage> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go('/varieties/${widget.item.slug}');
+      context.go(
+        widget.item.guideOnly ? '/varieties' : '/varieties/${widget.item.slug}',
+      );
     }
   }
 
