@@ -351,6 +351,16 @@ class _GuidePageState extends State<_GuidePage> {
                     .toList();
                 return Column(
                   children: [
+                    if (widget.item.slug == 'mushrooms')
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                        child: Text(
+                          ru
+                              ? 'По фото нельзя определить, безопасно ли есть гриб. Покажите находку специалисту.'
+                              : 'A photo cannot tell you if a mushroom is safe to eat. Have an expert identify it.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,

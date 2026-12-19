@@ -895,6 +895,27 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.guide(
+    id: 'berries',
+    title: 'Ягоды',
+    description: 'Садовые и лесные ягоды, строение плодов и вкус',
+    section: 'Растения',
+    icon: Icons.local_florist_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'mushrooms',
+    title: 'Грибы',
+    description: 'Форма, место обитания и роль в природе',
+    section: 'Природа',
+    icon: Icons.forest_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'herbs',
+    title: 'Пряная зелень',
+    description: 'Как отличить пряные травы и в какие блюда их добавляют',
+    section: 'Растения',
+    icon: Icons.grass_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'nuts',
     title: 'Орехи',
     description:

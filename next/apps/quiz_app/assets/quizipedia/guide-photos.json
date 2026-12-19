@@ -10257,5 +10257,3385 @@
     "offset": 1095128,
     "size": 77736,
     "sha256": "fae443f8f3e3c3d2c458e4a304627a4ab1315f1f0608976a97a2d8b3984899e3"
+  },
+  "berries/Garden strawberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 22836,
+    "sha256": "bf9a0fe2002b76a77af1aea3d62a3a7c19b3e924fa636a2ef0a06e1b21f41c73"
+  },
+  "berries/Wild strawberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Reinhold Möller",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Walderdbeere_Frucht-20210617-RM-124006.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 22836,
+    "size": 42258,
+    "sha256": "6779f68dd19264d6092951ec67866e6f6fc5f87a42d5774d85b86eb1f9e2f68b"
+  },
+  "berries/Raspberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 65094,
+    "size": 68112,
+    "sha256": "0eba4ea4a71b67b5f85ee73682a1cdb0556d6d8cadfb79a74247480dde1ea365"
+  },
+  "berries/Blackberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ragesoss",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe,_ripening,_and_green_blackberries.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 133206,
+    "size": 38022,
+    "sha256": "81a32078101c1046962f154204bc322ea85ad63467208d5154d913054cf7f762"
+  },
+  "berries/Cloudberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Littleisland lighthouse , Bjørn Tennøe",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cloudberries.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 171228,
+    "size": 31150,
+    "sha256": "1c55585eda10f2e3507e85f66565e292d3389381731636d11f47b4e198304675"
+  },
+  "berries/Arctic raspberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ztaffanb",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubus_arcticus_berry.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 202378,
+    "size": 68158,
+    "sha256": "0489c5550ef313a2383bb7c04bc26b142903c14605ed6e74bbe9eb0e325d63de"
+  },
+  "berries/Blueberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "The original Uploader was Oven Fresh at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 270536,
+    "size": 17960,
+    "sha256": "ee24e117595493da2dcdaeba9724115809c50ec11e0a47f6f16013f52405a53c"
+  },
+  "berries/Bilberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ilena from Perth, Australia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bilberry.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 288496,
+    "size": 35242,
+    "sha256": "884d9c7109fae4f3e50882313cdbc8e956773a26ddf9e1a03e9bf9506947609d"
+  },
+  "berries/Lingonberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Jonas Bergsten",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vaccinium_vitis-idaea_20060824_003.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 323738,
+    "size": 74044,
+    "sha256": "003d97a7ef0421d4c4a6078a8574f8785f3e1edc5c749c199c827bc386f49b7e"
+  },
+  "berries/Cranberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Cjboffoli",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cranberries20101210.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 397782,
+    "size": 23098,
+    "sha256": "a26a24b71b95f6a1d0ac51d976cf6ddf6f83ad80224510cf5123e662668c467f"
+  },
+  "berries/Blackcurrant": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Jerzy Opioła",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribes_nigrum_a1.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 420880,
+    "size": 71110,
+    "sha256": "4f7f32c8811bf7d42ceefc4dac30c85a54af2f970b0fab6529bdc78a6c55c66f"
+  },
+  "berries/Redcurrant": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Lukas Riebling",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribes_rubrum2005-07-17.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 491990,
+    "size": 24384,
+    "sha256": "404ea646ca6c77d483b84fc26efa2928ae4e9fc5e14aae7127daa88da76e9f57"
+  },
+  "berries/Gooseberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Darkone",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Stachelbeere_(Ribes_uva-crispa).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 516374,
+    "size": 58156,
+    "sha256": "23cf192b14b5d81a10c5feef9c569d10397fce3ef071b33350bae3075ef1680d"
+  },
+  "berries/Sea buckthorn": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tyrnin_marjoja.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 574530,
+    "size": 61132,
+    "sha256": "abb4e28ade469afc02cb7e4043f5df0c3d28fb5d941220f7e2b20d3a3d474af3"
+  },
+  "berries/Jostaberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "I, Zualio",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribes_nidigrolaria.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 635662,
+    "size": 34184,
+    "sha256": "67ace0a88d1f194c36307f51aa683af396af892d093cf1dc332749d27f5e5b8a"
+  },
+  "berries/Black chokeberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "manfred.sause@volloeko.de",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aronia_melanocarpa_cv_Rubina_P1020524.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 669846,
+    "size": 90836,
+    "sha256": "879d016e5f7ce294d50315cde23a25e35ed613b9ce242cc45f8a9297ea8ee23d"
+  },
+  "berries/Haskap": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Opioła Jerzy (Poland)",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Lonicera_coerulea_a3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 760682,
+    "size": 23314,
+    "sha256": "d59b8376d7d2e06ddaae07d9f252b4c623dd2f6702096fc304a8bba06a688825"
+  },
+  "berries/Black mulberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Miloslav Bahna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe_fruit_of_morus_nigra.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 783996,
+    "size": 58782,
+    "sha256": "3e605997f296b7121ddf87a24003a89a5f45aa0ac8d5943da6ff70dd90486681"
+  },
+  "berries/Dewberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubus_caesius_fruit_-_Keila.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 842778,
+    "size": 18762,
+    "sha256": "a24e56fc82dc16c4e1664af5ffa96bcbc1a295ee7930e98d589f172b1f4f90ae"
+  },
+  "berries/Cornelian cherry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "CarTick at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cornelian_cherry_1.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 861540,
+    "size": 31366,
+    "sha256": "cbc9feeb54d256289ec251d7149ebd480c30f10092e8700df604bd97bdcaeaf2"
+  },
+  "berries/Saskatoon berry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Ken Eckert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saskatoon_Berries_in_Alberta.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 892906,
+    "size": 29042,
+    "sha256": "158fadf29a5d3c2b36ab0c14069ffc18d3d3ef0d1a38aaae0382aa986670b96f"
+  },
+  "berries/Boysenberry": {
+    "asset": "assets/quizipedia/guide-photos/berries.bin",
+    "author": "Baybay1901",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boysenberry-LosAngeles2017.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 921948,
+    "size": 74330,
+    "sha256": "278f161008c90c7dd06a3a3037883652fdb695894cdcb505b8e4cfc1915c473a"
+  },
+  "mushrooms/Porcini": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boletus_edulis_JPG9.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 0,
+    "size": 27204,
+    "sha256": "7bb53610eed30df9b6bd028ce47fb56d7e479ee80cd2b95c1a5176a1142959cb"
+  },
+  "mushrooms/Golden chanterelle": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Andreas Kunze",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 27204,
+    "size": 67870,
+    "sha256": "b89803c99eaab2a62c81f08dd239933cdca52f208273ef2ab93cd02ae9358d5e"
+  },
+  "mushrooms/Button mushroom": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "chris_73",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChampignonMushroom.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 95074,
+    "size": 31956,
+    "sha256": "df793ae67013db87a2270b8169a2b64b9d067fc00eaa714f4895a202583b8d02"
+  },
+  "mushrooms/Oyster mushroom": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "voir ci-dessous / see below",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 127030,
+    "size": 47958,
+    "sha256": "5912cf0756467d83106f75a087d1f3e64e87e8d9875961cf564fbb8faf15c5ba"
+  },
+  "mushrooms/Shiitake": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "frankenstoen from Portland, Oregon",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 174988,
+    "size": 48260,
+    "sha256": "f7e424a612496dad181d0713124196adde70bb9368a0ffa2b0f7e7aeecc1cc78"
+  },
+  "mushrooms/Enoki": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "frankenstoen",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes_(Enokitake,_winter_mushroom).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 223248,
+    "size": 37014,
+    "sha256": "0aa1f43dccbdc666030a3da3e47b47887b7c510b226bb0542d6a3ac5f4749fcb"
+  },
+  "mushrooms/Lion's mane": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "(c) Alison Northup, some rights reserved (CC BY)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lion%27s-mane_mushroom_imported_from_iNaturalist_photo_29576097_on_21_March_2024.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 260262,
+    "size": 79160,
+    "sha256": "f6899b59984d09cf6c64ae16662c598da0a5eaad625529c7afe47f0b82007ce1"
+  },
+  "mushrooms/Maitake": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Lukas from London, England",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grifola_frondosa_(29715305790).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 339422,
+    "size": 86804,
+    "sha256": "d1e1856ae57cb6348395b31c063814a2ec30385723fb1d13e20b7f664b8dcbf5"
+  },
+  "mushrooms/Yellow morel": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "TOMMES-WIKI",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morchella_esculenta_-_DE_-_TH_-_2013-05-01_-_01.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 426226,
+    "size": 68236,
+    "sha256": "4a6cb558a125f3a9e4177ea6aa2e431762db5417f0119fb0a7dd4b21047701dd"
+  },
+  "mushrooms/Fly agaric": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Kieran Roy Powell",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 494462,
+    "size": 112610,
+    "sha256": "c6c55f3e8d18bf3d49fb21e1c82ff5dbeed5dcf3ae092cdaf3871f2b8121e143"
+  },
+  "mushrooms/Death cap": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Archenzo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_1.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 607072,
+    "size": 72018,
+    "sha256": "2bbe2b8d4cf3b2a76137c5eb361b41e08b0ac025a0b37d14b8b17f50aecf4e2c"
+  },
+  "mushrooms/Périgord black truffle": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "moi-même",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Truffe_noire_du_P%C3%A9rigord.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 679090,
+    "size": 44008,
+    "sha256": "920b9097b73b7607bff3c670c9d67271b565275a8ed34ba435a7965bb41f30ef"
+  },
+  "mushrooms/Saffron milk cap": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "2009-09-28_Lactarius_deliciosus.jpg : furtwangl from West Seattle derivative work: Ak ccm ( talk )",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 723098,
+    "size": 63154,
+    "sha256": "7db449874feb528fa3ef0d3673307768ef2ffa4bc7fd14126e2585f7fce0024a"
+  },
+  "mushrooms/Birch bolete": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leccinum_scabrum_JPG7.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 786252,
+    "size": 92092,
+    "sha256": "79b18380155c02a74307a7c6ed9b877897947c973471ed7b528b000266210d41"
+  },
+  "mushrooms/Slippery Jack": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "walt sturgeon (Mycowalt)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suillus_luteus_475376.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 878344,
+    "size": 70686,
+    "sha256": "24bd7a0d0efcbd644d80e65927fb28659508ad19700005ec8d922413b52b4d8a"
+  },
+  "mushrooms/Shaggy ink cap": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Bigredwine1",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coprinus_comatus,_the_shaggy_ink_cap,_lawyer%27s_wig,_or_shaggy_mane_mushroom.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 949030,
+    "size": 93172,
+    "sha256": "64675b3328301000582a49b92d0d4952dd087dfa96bd87dc04179e8ed1d6e041"
+  },
+  "mushrooms/Giant puffball": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "The original uploader was Sulfur at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_Puffball.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1042202,
+    "size": 47148,
+    "sha256": "ebf7e9f57c59faa43b20af1d1889777cd96a7da5f4d0b39b4ee31652c8fc703b"
+  },
+  "mushrooms/Wood ear": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Stu's Images",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jelly_Ear,_Auricularia_auricula-judae,_UK_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1089350,
+    "size": 40404,
+    "sha256": "325867a1f72391625420d1fec8e8c6b64153fdb2612a2cf74a947aa5ed669d50"
+  },
+  "mushrooms/Turkey tail": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Jerzy Opioła",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trametes_versicolor_G4_(1).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1129754,
+    "size": 52568,
+    "sha256": "6c5b2ccd1ee3129e4a6129c178e6e5a326d2f229fb33553eca24f0e1a028394f"
+  },
+  "mushrooms/Common stinkhorn": {
+    "asset": "assets/quizipedia/guide-photos/mushrooms.bin",
+    "author": "Jörg Hempel",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Phallus_impudicus_LC0235.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 1182322,
+    "size": 65862,
+    "sha256": "526743ce99ae122aa6745619933b793939144186007737f75c128531b0117f9e"
+  },
+  "herbs/Parsley": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Tharish",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parsley100.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 30958,
+    "sha256": "705220283de364500d584518dfb7562a41fed30629f797002b7d6ea75f920b60"
+  },
+  "herbs/Chervil": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Edsel Little",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmer%27s_Market_-_Chervil_(3497853296).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 30958,
+    "size": 49588,
+    "sha256": "b9e65602ee85ed3fd8ece32e3242b0f4c48612317d37a48bfafeb0aa9827e1a3"
+  },
+  "herbs/Tarragon": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "No machine-readable author provided. Ies assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Estragon_1511.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 80546,
+    "size": 22642,
+    "sha256": "e3245b0964bfd876074748a9d255750ecf77ade75a679ffae814e8b5c9bcd0db"
+  },
+  "herbs/Lovage": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "4028mdk09",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liebst%C3%B6ckel.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 103188,
+    "size": 85740,
+    "sha256": "650878ab9dc63e5669afcce290249803ea37befa436184d4965b1e44286fb015"
+  },
+  "herbs/Marjoram": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Steffen Bauer Saatpilot.de",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Origanum_majorana_(sweet_marjoram),_sweet_marjoram_forming_a_dense,_low_herb_clump_(SaatPilot).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 188928,
+    "size": 76330,
+    "sha256": "47f8a2ec935d9e31ba2601f4f870acefe63f296dda0a1876ce8a974905068a0e"
+  },
+  "herbs/Oregano": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_-_harilik_pune.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 265258,
+    "size": 27194,
+    "sha256": "d2ba2975f631fb3028cc692df41bcd63fa280aeaf78301ec44e42ab2d1efa54b"
+  },
+  "herbs/Rosemary": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Margalob",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 292452,
+    "size": 31888,
+    "sha256": "63409c86726e837b1731570cedc5eee9b2209a62fd7db19414bde37e2a07d137"
+  },
+  "herbs/Thyme": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Cesdeva",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:CommonThyme.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 324340,
+    "size": 85768,
+    "sha256": "af830579a9b5f67e614be6ebe98cb153e948472cc6e2b01ca9c5d1fb8436631d"
+  },
+  "herbs/Common sage": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 410108,
+    "size": 98622,
+    "sha256": "a2de490a2289b064f3d50aeec9d02cb95de84e630784a8fca8cd9fe4d179ef43"
+  },
+  "herbs/Summer savory": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "No machine-readable author provided. Bogdan assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Satureja_hortensis_bgiu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 508730,
+    "size": 83522,
+    "sha256": "a0f5d270238dc7b0a1b1a3fba6dccbeaa8a773ecf875ef1bfa174f4c95323069"
+  },
+  "herbs/Lemon balm": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Amitchell125",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 592252,
+    "size": 151912,
+    "sha256": "fe8850643285ae58de299e936a287e5f111b9acf217ce79ad960e6efa2c0a5c4"
+  },
+  "herbs/Spearmint": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Simon Eugster -- Simon 13:07, 2 July 2006 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Minze.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 744164,
+    "size": 28572,
+    "sha256": "a0ded4830de8d0ae2f008fe75a370c28997b2da522d70d5306f189e5506e821e"
+  },
+  "herbs/Shiso": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Dalgial",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Perilla_frutescens_var._acuta.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 772736,
+    "size": 106690,
+    "sha256": "0dbe303efa1ca17548c1dbd46dbde2ed661cae6d63ad459184731dacc5577f24"
+  },
+  "herbs/Culantro": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Maxintaft",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:EryngiumfoetidumMM.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 879426,
+    "size": 83020,
+    "sha256": "07e0d68e6f01c7da48192d70152dde115d356cc1d6039da93ca903094ef4a71c"
+  },
+  "herbs/Vietnamese coriander": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "en:user:Peon374",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Laksa-bush.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 962446,
+    "size": 76476,
+    "sha256": "5d5fb154a47fbf1d19fcae42d2ad5cd477ee4d498c9d57d547e53ce7be69c2c6"
+  },
+  "herbs/Curry leaves": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Flocci Nivis",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20260317_Murraya_koenigii_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1038922,
+    "size": 35394,
+    "sha256": "6878cd08ffa92115195463f9b7e7b79e56444a339d7a03db7556ab11b4441830"
+  },
+  "herbs/Garlic chives": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1074316,
+    "size": 107842,
+    "sha256": "c2577968ae14c7342735e621e746b15e167a975876531bb783fd93f88f2605c9"
+  },
+  "herbs/Lemon verbena": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Krzysztof Golik",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloysia_citriodora_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1182158,
+    "size": 28760,
+    "sha256": "2f0b23ecf589da79b783ddab14adaa2dadabc34b11bfe7ce26113244e03f75e6"
+  },
+  "herbs/Sorrel": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Rumex_acetosa_-_Habit.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1210918,
+    "size": 73136,
+    "sha256": "aef3edec3129dfb37db1c88e3119f9ea9129c723cbbfefb437347f581833cad2"
+  },
+  "herbs/Salad burnet": {
+    "asset": "assets/quizipedia/guide-photos/herbs.bin",
+    "author": "AnRo0002",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:20210207Sanguisorba_minor1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1284054,
+    "size": 69526,
+    "sha256": "a8707853f38ca36f70e8a90b12d8decc5f0c837aa24f7a56a1a09f6fbdfc894e"
+  },
+  "nuts/Candlenut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Craig Franklin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Aleurites_moluccana_candlenut_bottom.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 757056,
+    "size": 18470,
+    "sha256": "88d83b0c1d4ea027fe76054da82369cf19a171b2b303cc203670a731123ad714"
+  },
+  "nuts/Kola nut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Frais_(Beynost)_noix_de_cola_de_C%C3%B4te_d%27Ivoire_(ao%C3%BBt_2023).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 775526,
+    "size": 83354,
+    "sha256": "9068e127786c970c1328ece5c453e926346f448ff9cb8f5e374d0852644814f8"
+  },
+  "nuts/Sacha inchi": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Michael Hermann",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plukenetia_volubilis_(Sacha_Inchi)_Euphorbiaceae_Peru.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 858880,
+    "size": 71482,
+    "sha256": "2ec7fb575a3803fa32476251bc8743c14d57a033a7ca3f340be7889b73dc7851"
+  },
+  "nuts/Malabar chestnut": {
+    "asset": "assets/quizipedia/guide-photos/nuts.bin",
+    "author": "Alejandro Bayer Tamayo from Armenia, Colombia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceibo_-_Casta%C3%B1o_(Pachira_acuatica)_-_Flickr_-_Alejandro_Bayer.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 930362,
+    "size": 59936,
+    "sha256": "71af7f30e1cc86b73f56e12b7d215b845dd9917f580c464e1d3a474fb0d4883f"
+  },
+  "vegetables/Salsify": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Dennis Lamczak",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tragopogon_porrifolius_root.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1172864,
+    "size": 29266,
+    "sha256": "4a4ae8794991f23ef2f54c8fb77953b04e00abe299c77d0006e1286b1a2abecf"
+  },
+  "vegetables/Black salsify": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Steffen Bauer Saatpilot.de",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scorzonera_hispanica_(black_salsify),_bunch_of_freshly_dug_black_salsify_roots_with_dark_skin_and_long_green_leaves_on_the_ground_(SaatPilot).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1202130,
+    "size": 123938,
+    "sha256": "58a297d85a1bea49c0f32bdc194d69fbd20582c7ee61ebf205d5dba66af7cde1"
+  },
+  "vegetables/Jicama": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Eric in SF",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pachyrhizus_erosus_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1326068,
+    "size": 46526,
+    "sha256": "334ad6797f47d5b40f484fa25e1c3e602939e44790d210406d1906a286ddcd72"
+  },
+  "vegetables/Tatsoi": {
+    "asset": "assets/quizipedia/guide-photos/vegetables.bin",
+    "author": "Idéalités",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brassica_rapa_subsp_narinosa.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1372594,
+    "size": 72268,
+    "sha256": "0897f1c02cefd8410877991a07d8078d4c3aba2bb0426625fb99b28b17b6c854"
+  },
+  "salads/Gỏi ngó sen": {
+    "asset": "assets/quizipedia/guide-photos/salads.bin",
+    "author": "USDAgov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0051).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 673542,
+    "size": 60674,
+    "sha256": "5cab1362444990202ca0cc85c7669651bd68aae748ac932d042c7424a20f9d15"
+  },
+  "salads/Malfouf salad": {
+    "asset": "assets/quizipedia/guide-photos/salads.bin",
+    "author": "Canbel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malfouf_salad.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 734216,
+    "size": 62914,
+    "sha256": "344fbe87f9707430acc1e4925f915bf98566e3a667b4926ea2673421c725bb56"
+  },
+  "salads/Goma-ae": {
+    "asset": "assets/quizipedia/guide-photos/salads.bin",
+    "author": "Alice Seba (vegetarianlost.com)",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goma-ae_salad.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 797130,
+    "size": 50002,
+    "sha256": "9e7b48c98e72a7248e6b128cdccd067904eddcb4cbe9091484de9554e75b1d97"
+  },
+  "salads/Sicilian orange salad": {
+    "asset": "assets/quizipedia/guide-photos/salads.bin",
+    "author": "Jonathan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fennel_and_orange_salad.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 847132,
+    "size": 24520,
+    "sha256": "1a8c026b812614a435f158e3fdfd4c02e22aca75e1956a7b8cabb2a05ac7f713"
+  },
+  "salads/Bionico": {
+    "asset": "assets/quizipedia/guide-photos/salads.bin",
+    "author": "RileyOne",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bionico_Close_Up.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 871652,
+    "size": 93680,
+    "sha256": "f6f003a81b962e4e8157b6beb5d524da48fccf6247dec45d4d5920b9336615af"
+  },
+  "extra/Persillade": {
+    "asset": "assets/quizipedia/guide-photos/extra.bin",
+    "author": "michael clarke stuff",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oysters_Persillade.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 378590,
+    "size": 66680,
+    "sha256": "ea7a5f5c150143025f9b2065411c9baded83ccccd3294a3d6c702080ceb29463"
+  },
+  "extra/Tapenade": {
+    "asset": "assets/quizipedia/guide-photos/extra.bin",
+    "author": "Marc Giacone",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuillere_de_tapenade.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 445270,
+    "size": 53844,
+    "sha256": "e90f95aea167290ecbb77762e2b6e559a9438381ef98473186494ddeb71542e5"
+  },
+  "extra/Dijon mustard": {
+    "asset": "assets/quizipedia/guide-photos/extra.bin",
+    "author": "Rainer Zenz .",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dijon_mustard_on_a_spoon_-_20051218.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 499114,
+    "size": 16626,
+    "sha256": "f0d634eb27aa8c5e88c0615c7d1ed865b15af5fe0d7ecb30619e665a4ba8ff78"
+  },
+  "cocktails/Cape Codder": {
+    "asset": "assets/quizipedia/guide-photos/cocktails.bin",
+    "author": "TheCulinaryGeek from Chicago, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Cod_Tall_(5076311093).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 530190,
+    "size": 19178,
+    "sha256": "0c34b3ab3fa07e7066c41d48337188f65f053e0a56d316527b4dbbcc82ade336"
+  },
+  "cocktails/Blue Hawaii": {
+    "asset": "assets/quizipedia/guide-photos/cocktails.bin",
+    "author": "Monoukotori at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bluehawaiian.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 549368,
+    "size": 58034,
+    "sha256": "a7a6d3976eb13e50279d013bd3d52abdf9d8a8c2d599ee537ee27886041af405"
+  },
+  "cocktails/White Russian": {
+    "asset": "assets/quizipedia/guide-photos/cocktails.bin",
+    "author": "Marcelo Braga",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White-Russian.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 607402,
+    "size": 34808,
+    "sha256": "e99e9784f711c6ca57dec18e999fffa9bb2a8e1b96a1d74465c64b1185fb2ae4"
+  },
+  "cocktails/Planter's Punch": {
+    "asset": "assets/quizipedia/guide-photos/cocktails.bin",
+    "author": "Foto: Achim Schleuning",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Planters_Punch_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 642210,
+    "size": 49636,
+    "sha256": "37f5adb4926c8e31c96f556dc73402e60cba9f0def562339d8f457c51f7f3018"
+  },
+  "spirits/Canadian Mist": {
+    "asset": "assets/quizipedia/guide-photos/spirits.bin",
+    "author": "Bri",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canadian_Mist.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 597672,
+    "size": 69338,
+    "sha256": "699643c07635595aad86f862b94e9685715649bddad9306ddd730b58818a63d3"
+  },
+  "spirits/Jack Daniel's": {
+    "asset": "assets/quizipedia/guide-photos/spirits.bin",
+    "author": "Ben Jacobson ( Kranar Drogin )",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Daniel_Distillery_Lynchburg_TN_001.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 667010,
+    "size": 69290,
+    "sha256": "729f5ab3f51b2e139178307e28d965a50006806990a2871338dc6389342a305a"
+  },
+  "spirits/Tullamore Dew": {
+    "asset": "assets/quizipedia/guide-photos/spirits.bin",
+    "author": "User Dom0803",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tullamore_Dew_Whiskey.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 736300,
+    "size": 38000,
+    "sha256": "da143e1400d10cb91f7001989ca6f6a29d3899099a6fef0e4d674762620470c0"
+  },
+  "spirits/Stolichnaya": {
+    "asset": "assets/quizipedia/guide-photos/spirits.bin",
+    "author": "C Watts",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anchorage_Alaska_Museum_Russia_Exhibit_-_Stolichnaya_vodka.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 774300,
+    "size": 24878,
+    "sha256": "e4d08695d8c878cfbee386168ae18781ba6b476b9056bd4af68e8a1ee80ee8cb"
+  },
+  "spirits/Ballantine's": {
+    "asset": "assets/quizipedia/guide-photos/spirits.bin",
+    "author": "HavasBallantines",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Finest_new_serve.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 799178,
+    "size": 22816,
+    "sha256": "b4437e7eb9af1b1611b4b87b6f2077500076228b0282a9623e2b9d9265886fcb"
+  },
+  "cider/Rekorderlig": {
+    "asset": "assets/quizipedia/guide-photos/cider.bin",
+    "author": "Ossewa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rekorderlig_Wild_Berries_Cider.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 613054,
+    "size": 66440,
+    "sha256": "cb7e27429f7feff00afb6abea9f6c50de7c9db491e25a0e82f60706af9e5bdeb"
+  },
+  "cider/Apfelwein": {
+    "asset": "assets/quizipedia/guide-photos/cider.bin",
+    "author": "Eva K. on Commons / Eva K. on German Wikipedia",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Apfelwein_Geripptes_Bembel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 679494,
+    "size": 84504,
+    "sha256": "bc509996d9ca26670ae5b2d680b8cca6d184ceca32e8deb348f8ab5c5b483bfb"
+  },
+  "cider/Babycham": {
+    "asset": "assets/quizipedia/guide-photos/cider.bin",
+    "author": "Wurzeller",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Babycham_fawn_SheptonMallet.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 763998,
+    "size": 65694,
+    "sha256": "36e565da7d8ac808852c3e7f29e1a53169a7805c213c66a153272bb8d3b07e2d"
+  },
+  "cider/Pommeau": {
+    "asset": "assets/quizipedia/guide-photos/cider.bin",
+    "author": "DamienDamienDamien",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PommeaudeNormandie.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 829692,
+    "size": 32430,
+    "sha256": "f92db9bbef40c434da2a46e329d0db4d7e9a4ddc4641d14f02dfcf5084d9fe3c"
+  },
+  "shawarma/Patlıcan kebabı": {
+    "asset": "assets/quizipedia/guide-photos/shawarma.bin",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Patl%C4%B1can_kebap.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 853094,
+    "size": 27208,
+    "sha256": "34295d5431c15b9b48752a44d1c39aabbb5f08378795923fc8dff74761e0eed5"
+  },
+  "shawarma/Pljeskavica": {
+    "asset": "assets/quizipedia/guide-photos/shawarma.bin",
+    "author": "Biso",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pleskavitsa.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 880302,
+    "size": 72962,
+    "sha256": "4b44cb0825e1b783b8d8f2ad15e8906a6076de0560a7eae0e67589c3db55e1a8"
+  },
+  "shawarma/Falafel": {
+    "asset": "assets/quizipedia/guide-photos/shawarma.bin",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 953264,
+    "size": 48764,
+    "sha256": "84284c3e6e4019c416d83afabe7d9b527c7fbd10ab197813bae8529700a70b45"
+  },
+  "shawarma/Hawawshi": {
+    "asset": "assets/quizipedia/guide-photos/shawarma.bin",
+    "author": "Mkevy",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_meatloaf.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1002028,
+    "size": 34364,
+    "sha256": "de92cd9e1c8ebfd36693a4e01c1706dca5d3ba6836db55f1f7256a021decdbbd"
+  },
+  "pasta/Casunziei": {
+    "asset": "assets/quizipedia/guide-photos/pasta.bin",
+    "author": "ildirettore (original version) ; cropped by Off-shell",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Casunziei_alle_rape_rosse_al_rifugio_Venezia_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 498584,
+    "size": 50458,
+    "sha256": "05aabe962195e53aa2cee4cfdaabcbd8b4a4bb66d8c7485f34fd376dd8c54f43"
+  },
+  "pasta/Agnolini": {
+    "asset": "assets/quizipedia/guide-photos/pasta.bin",
+    "author": "Teseo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Agnolini_mantovani.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 549042,
+    "size": 65150,
+    "sha256": "12f6e04c734fd134ee66de516266a1f29031c06d432d5a41dad6820d5e4a0844"
+  },
+  "pasta/Maccheroncini di Campofilone": {
+    "asset": "assets/quizipedia/guide-photos/pasta.bin",
+    "author": "Popo le Chien",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maccheroncini_campofilone_side.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 614192,
+    "size": 13640,
+    "sha256": "1ebc3bf406e14cbb36ba646adefe9235d5b7f63a91e882ec89547c0558021c36"
+  },
+  "pasta/Su filindeu": {
+    "asset": "assets/quizipedia/guide-photos/pasta.bin",
+    "author": "Aggrucar",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Filindeu_in_brodo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 627832,
+    "size": 19590,
+    "sha256": "0231b05ad1d4b814ac349ffbd53ab4c65264b46aa629d6180bae87e2319190de"
+  },
+  "pasta/Crozets de Savoie": {
+    "asset": "assets/quizipedia/guide-photos/pasta.bin",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crozets.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 647422,
+    "size": 27614,
+    "sha256": "78c997f001a2e3ebf56cee9c9e89500f9244dc2008d697b4848ac77c9840b7db"
+  },
+  "pork/Pig's blood": {
+    "asset": "assets/quizipedia/guide-photos/pork.bin",
+    "author": "Anna Frodesiak",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pig_blood_curd_-_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 472698,
+    "size": 33462,
+    "sha256": "a779e973c6161e968723043fa5b9b4b47b584147f6d1dba3a21a6c57dd01bc46"
+  },
+  "pork/Pork chop": {
+    "asset": "assets/quizipedia/guide-photos/pork.bin",
+    "author": "penny from Oakland, California, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pork_chops_167541218.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 506160,
+    "size": 59830,
+    "sha256": "6eb121d13845fe3bc674b1cd0d63df3ddc86d9e58d1cfb83d678c5c322889a74"
+  },
+  "pork/Pork steak": {
+    "asset": "assets/quizipedia/guide-photos/pork.bin",
+    "author": "ノボホショコロトソ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%83%9D%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 565990,
+    "size": 51792,
+    "sha256": "efe0bf50dba3f16c5249107ca6187733fd30c7833aee953c280e5fec00845cb1"
+  },
+  "pork/Salo": {
+    "asset": "assets/quizipedia/guide-photos/pork.bin",
+    "author": "Beiot",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sa%C5%82o.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 617782,
+    "size": 40468,
+    "sha256": "da4f60a93179bb454ed90affd1e48e4efc90547e40c0258773fd4a56f451c208"
+  },
+  "soups/Egg drop soup": {
+    "asset": "assets/quizipedia/guide-photos/soups.bin",
+    "author": "Sharon Chen from Austin, United States",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:5-Minute_Egg_Drop_Soup-5_(32079790121).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 809810,
+    "size": 45576,
+    "sha256": "3a6a78e5a2bbfe775138246ff6883bbd1d4646001fbb0136a73876dd2a5fb359"
+  },
+  "soups/Sambar": {
+    "asset": "assets/quizipedia/guide-photos/soups.bin",
+    "author": "Kalaiselvi Murugesan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_sambar.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 855386,
+    "size": 32042,
+    "sha256": "24fb6143e8a415eb9d3e88fc23b4a78e68bd684f7580fd2bc20d8675144be40d"
+  },
+  "soups/Flaki": {
+    "asset": "assets/quizipedia/guide-photos/soups.bin",
+    "author": "Alina Zienowicz Ala z",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flaki_(1).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 887428,
+    "size": 64418,
+    "sha256": "58b4f45e8dc6074befd0ae73f65cca57a5d8d0ec5674979ec85552d5a3ce984d"
+  },
+  "soups/Kulajda": {
+    "asset": "assets/quizipedia/guide-photos/soups.bin",
+    "author": "Chmee2",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulajda_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 951846,
+    "size": 19486,
+    "sha256": "9e715a8f7789863d7ccc842ab109ba430a04b28a773251790f832f662260b5a8"
+  },
+  "soups/Ash reshteh": {
+    "asset": "assets/quizipedia/guide-photos/soups.bin",
+    "author": "AilinParsa",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ash_Reshteh.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 971332,
+    "size": 17308,
+    "sha256": "d2c8ef61d8387cba4166f828fb41db694e342cf8d2d992448b53c386fbbcee6d"
+  },
+  "pilaf/Hyderabadi biryani": {
+    "asset": "assets/quizipedia/guide-photos/pilaf.bin",
+    "author": "Garrett Ziegler from New York, United States",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 798988,
+    "size": 54998,
+    "sha256": "f745778ccbd808fe1890e1aaf2329b446f8d6cd5523cc69ab1241aa3ee40bd67"
+  },
+  "pilaf/Kabsa": {
+    "asset": "assets/quizipedia/guide-photos/pilaf.bin",
+    "author": "Miansari66",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Machboos_(cropped).JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 853986,
+    "size": 65322,
+    "sha256": "606189b2b3137e2eea29c53d76a5160295d0835eecd54a541b72f7130f183c52"
+  },
+  "pilaf/Mandi": {
+    "asset": "assets/quizipedia/guide-photos/pilaf.bin",
+    "author": "Kavali Chandrakanth KCK",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 919308,
+    "size": 71400,
+    "sha256": "9c9c2e02f357927c52c3f5ae9ef147733f46fdd5bdd7ab84d22a99344808757d"
+  },
+  "rice/Mochi": {
+    "asset": "assets/quizipedia/guide-photos/rice.bin",
+    "author": "Kropsoq",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mochi_002.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 708202,
+    "size": 5994,
+    "sha256": "1f603cb5f45562452be9a5a61da00c4a45ee7281ab41f6131d53c5925e19b3cc"
+  },
+  "rice/Arroz chaufa": {
+    "asset": "assets/quizipedia/guide-photos/rice.bin",
+    "author": "Arnold Gatilao from Oakland, CA, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arroz_Chaufa_(2663617900).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 714196,
+    "size": 45488,
+    "sha256": "1f4f7beba304cd29cfa8f54e44a3bb9027effc8b777760cea099b656f6544996"
+  },
+  "rice/Bisi bele bath": {
+    "asset": "assets/quizipedia/guide-photos/rice.bin",
+    "author": "Food and Remedy, LLC",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bisi_Bele_Bath_(Bisibelebath).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 759684,
+    "size": 33070,
+    "sha256": "73106496f0cba124f63b7e8a2a2eea5d75c5f40b34e5ac7fcb5226e3b85ea579"
+  },
+  "rice/Pulihora": {
+    "asset": "assets/quizipedia/guide-photos/rice.bin",
+    "author": "KALX999",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pulihara.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 792754,
+    "size": 64252,
+    "sha256": "cb8b876efecb231950ec36623ddaae07f48426612731024430c07f1612804c5a"
+  },
+  "pizza/Buffalo-style pizza": {
+    "asset": "assets/quizipedia/guide-photos/pizza.bin",
+    "author": "Altoid52",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buffalo-Style_Pizza_Slice.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 861136,
+    "size": 46232,
+    "sha256": "e8f26bcf083a657b9b134fee87fcca5ee3de2b7f6c2feff389535e0096783ded"
+  },
+  "pizza/Colorado-style pizza": {
+    "asset": "assets/quizipedia/guide-photos/pizza.bin",
+    "author": "Nick Loyless",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorado_Pizza.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 907368,
+    "size": 38082,
+    "sha256": "9d936b8336ebea7e1ec8592e613f29a0a7c7a6558a8db44c2e3bd0433dccc580"
+  },
+  "pizza/Taco pizza": {
+    "asset": "assets/quizipedia/guide-photos/pizza.bin",
+    "author": "Junk Food Living",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taco_pizza_from_Casey%27s_General_Store.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 945450,
+    "size": 52128,
+    "sha256": "a9d0c28e8cfb06b725481a1fd9f50c525775042715e60b76335fa39849516530"
+  },
+  "pastadishes/Pastitsio": {
+    "asset": "assets/quizipedia/guide-photos/pastadishes.bin",
+    "author": "Sam Bailey",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pastitsio_homemade.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 678226,
+    "size": 25572,
+    "sha256": "4b075b7c1ea77536d0ebd094d2cb198d0c660a32fc3ece72d48b51e86333df3f"
+  },
+  "pastadishes/Pasta primavera": {
+    "asset": "assets/quizipedia/guide-photos/pastadishes.bin",
+    "author": "Jeremy Keith",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_primavera.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 703798,
+    "size": 42650,
+    "sha256": "997bbbb73bfa69e7c97a4520a4083e4fdd843301863503094a7bac1ead7907f3"
+  },
+  "pastadishes/Baked ziti": {
+    "asset": "assets/quizipedia/guide-photos/pastadishes.bin",
+    "author": "10Rosso",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ziti_al_rag%C3%B9.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 746448,
+    "size": 57028,
+    "sha256": "7a3c75fcbd1fc59c88b7529cf44c2d498e096ce5385bdcf95f282b88b39abc2f"
+  },
+  "pastadishes/Macaroni pie": {
+    "asset": "assets/quizipedia/guide-photos/pastadishes.bin",
+    "author": "Wendy Harman from Washington DC, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Macaroni_pie_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 803476,
+    "size": 40454,
+    "sha256": "735c9f969703704ae83a2972f292c68d04a41b6e80ab64ffb70ebe50f1e6e99c"
+  },
+  "peppers/Facing heaven pepper": {
+    "asset": "assets/quizipedia/guide-photos/peppers.bin",
+    "author": "Richard Elzey",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Facing_heaven_chillies.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 583434,
+    "size": 18296,
+    "sha256": "a9e7d8799d8382db3d20739a20cb611174e695251ba962806446e4eb228dec21"
+  },
+  "peppers/Guntur chilli": {
+    "asset": "assets/quizipedia/guide-photos/peppers.bin",
+    "author": "Visakha Budathadu",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andhra_Chillies.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 601730,
+    "size": 53772,
+    "sha256": "0efa9b399e50603e23410d5727319ab2c75ed4f9f27ea1ca9b1e8b38ee7f77ed"
+  },
+  "peppers/Pequin pepper": {
+    "asset": "assets/quizipedia/guide-photos/peppers.bin",
+    "author": "Stephen J Alexander",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chile_pequin_fruit_and_flower_closeup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 655502,
+    "size": 27652,
+    "sha256": "2b180e5eff9254768c48754fd84796d9b25d45c256dddbd243c63c422e63385a"
+  },
+  "peppers/Piquillo pepper": {
+    "asset": "assets/quizipedia/guide-photos/peppers.bin",
+    "author": "sindändùne -",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Piquillo_Peppers.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 683154,
+    "size": 28110,
+    "sha256": "a75c53968e40f98a0481edd357ef5d7377db582a5ec7d90389f4fd488f72b804"
+  },
+  "peppers/Lemon drop pepper": {
+    "asset": "assets/quizipedia/guide-photos/peppers.bin",
+    "author": "User:Carstor",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:C_baccatum_lemon_drop_fruit.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 711264,
+    "size": 34592,
+    "sha256": "f71b8c953decce8f1e38e92ba2ef9ae8cec7c5198baa95f0b0453b90fe1c77d4"
+  },
+  "sauces/Sauce vierge": {
+    "asset": "assets/quizipedia/guide-photos/sauces.bin",
+    "author": "Ralph Daily from Birmingham, United States",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gulf_Red_Snapper_(20988408955).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 432916,
+    "size": 46976,
+    "sha256": "e664f247c7c2d94c31dee3131b2e8ac0a4ff1f271aaca0423dc74c3616bb79f1"
+  },
+  "sauces/Sauce américaine": {
+    "asset": "assets/quizipedia/guide-photos/sauces.bin",
+    "author": "nyaa_birdies_perch",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hoamard_%C3%A0_l%27am%C3%A9ricaine.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 479892,
+    "size": 29152,
+    "sha256": "c3b60da775c1222d91c3331cbba006654f3bf92a3d07d30d339f322ebd8d9e46"
+  },
+  "sauces/Peppercorn sauce": {
+    "asset": "assets/quizipedia/guide-photos/sauces.bin",
+    "author": "Tim Pierce from Berlin, MA, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steak_au_poivre.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 509044,
+    "size": 20626,
+    "sha256": "8951aa7dd295a3db828fbf198db009881b90e44426938183fcb0789e04b1b0c1"
+  },
+  "cakes/Castella": {
+    "asset": "assets/quizipedia/guide-photos/cakes.bin",
+    "author": "katorisi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castella,made_in_nagasaki-city,japan.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 555496,
+    "size": 28916,
+    "sha256": "28ece8c2d071420b9b57e6170a88340832f6157b86f0c5c6edc697e902f62694"
+  },
+  "cakes/Garash cake": {
+    "asset": "assets/quizipedia/guide-photos/cakes.bin",
+    "author": "Wiliamm at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Garash.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 584412,
+    "size": 22594,
+    "sha256": "79e0c3b19ce670754ab55f7286a01009a8dd70cc20061926286b6ecf113283a7"
+  },
+  "cakes/St. Honoré cake": {
+    "asset": "assets/quizipedia/guide-photos/cakes.bin",
+    "author": "Trougnouf",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Honor%C3%A9_cake_with_chocolate_(DSCF4539).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 607006,
+    "size": 30784,
+    "sha256": "96abd2fdf1e771dc44dd556ff50b812b51a525372ef8bcc325b0e551519fae53"
+  },
+  "cakes/Kladdkaka": {
+    "asset": "assets/quizipedia/guide-photos/cakes.bin",
+    "author": "Andreas Ivarsson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kladdkaka-med-vispgradde.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 637790,
+    "size": 25514,
+    "sha256": "ac079c74cf12ffa0297c69a2ee51351fb85c7427600bc402f2c91fd0209f52a9"
+  },
+  "cakes/Prinzregententorte": {
+    "asset": "assets/quizipedia/guide-photos/cakes.bin",
+    "author": "Sven",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prinzregententorte.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 663304,
+    "size": 43952,
+    "sha256": "818f96010420406672d6629e808b79045c0a68071aa000e5d4af10ce210c85bc"
+  },
+  "pastries/Gugelhupf": {
+    "asset": "assets/quizipedia/guide-photos/pastries.bin",
+    "author": "No machine-readable author provided. Vargenau assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kouglof.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 824902,
+    "size": 74318,
+    "sha256": "7fa4899377084857ebb765a253e46a209d81cfc123c2d1a0d784b25b892451d4"
+  },
+  "pastries/Mince pie": {
+    "asset": "assets/quizipedia/guide-photos/pastries.bin",
+    "author": "en:User:Jmb",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Mince_Pie.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 899220,
+    "size": 52792,
+    "sha256": "6fbb5364863d394053706bcffc149ac184d58e2a57b96f516dbfe9875027deb8"
+  },
+  "pastries/Eccles cake": {
+    "asset": "assets/quizipedia/guide-photos/pastries.bin",
+    "author": "Sean Whitton ( User:Xyrael )",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eccles_cake.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 952012,
+    "size": 67992,
+    "sha256": "350b51fb4e37e80208b1758f52744d9dfa95cfff2104072e876181558b91dd2d"
+  },
+  "pastries/Chelsea bun": {
+    "asset": "assets/quizipedia/guide-photos/pastries.bin",
+    "author": "bryan...",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tray_of_Chelsea_buns_in_Fitzbillies_Cambridge.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1020004,
+    "size": 53900,
+    "sha256": "27768217229fdf7e187fb8757951adaf7d774e07007a0ac413d9cbb1409a19c8"
+  },
+  "pastries/Hot cross bun": {
+    "asset": "assets/quizipedia/guide-photos/pastries.bin",
+    "author": "Tim Collins",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_cross_buns_for_Easter,_April_2006.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1073904,
+    "size": 31316,
+    "sha256": "d51aa5bc12aac5f958ae50511a2dc62339fc3ecceee7fa88b5e2bdc46ac29b7a"
+  },
+  "burgers/Teriyaki burger": {
+    "asset": "assets/quizipedia/guide-photos/burgers.bin",
+    "author": "Kyu3a",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burger_King_Teriyaki_Whopper.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 526928,
+    "size": 41666,
+    "sha256": "be2d8bd43287952bfc46dae52284689ccfa4429ece412e8df932b86dfa6af895"
+  },
+  "burgers/McRib": {
+    "asset": "assets/quizipedia/guide-photos/burgers.bin",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:McD-McRib.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 568594,
+    "size": 24324,
+    "sha256": "1ce9c9ef9e9d90b155e324e10ce9e34d0523e1b1a01836d134f411f234dbf780"
+  },
+  "burgers/Yumburger": {
+    "asset": "assets/quizipedia/guide-photos/burgers.bin",
+    "author": "TwentytwoAug",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheesy_Yumburger.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 592918,
+    "size": 21888,
+    "sha256": "9451b2ea84241b135de8e0df5e7f7fa880a0c2903b285d7150690613d68239ac"
+  },
+  "sandwiches/Bauru": {
+    "asset": "assets/quizipedia/guide-photos/sandwiches.bin",
+    "author": "Rodrigoalves11",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandu%C3%ADche_Bauru.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 624970,
+    "size": 24644,
+    "sha256": "b31622ac28076c1305e0dc0723388deb1b7ef503219f4f2bc8f3914435de7cf8"
+  },
+  "sandwiches/Gatsby": {
+    "asset": "assets/quizipedia/guide-photos/sandwiches.bin",
+    "author": "HelenOnline",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Root44_3_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 649614,
+    "size": 26772,
+    "sha256": "ed814e7406b6c697a6b0fc1d45d60f77923251ec34a8a16faf4d8503a381a035"
+  },
+  "sandwiches/Jibarito": {
+    "asset": "assets/quizipedia/guide-photos/sandwiches.bin",
+    "author": "Minah / Flickr user: rosidae ( https://www.flickr.com/photos/rosminah/ )",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jibarito.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 676386,
+    "size": 33814,
+    "sha256": "90a0ac82223128d64d1b302f0fcc03235fdaebae02d0214bb89187be45616b9b"
+  },
+  "sandwiches/Sándwich de miga": {
+    "asset": "assets/quizipedia/guide-photos/sandwiches.bin",
+    "author": "Jesús Gorriti",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandwiches_de_Miga.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 710200,
+    "size": 20594,
+    "sha256": "b862baf29f3feacb9ab82df60c02898dd67c2201f3759b501f5f92a74085c5b9"
+  },
+  "sandwiches/Torta ahogada": {
+    "asset": "assets/quizipedia/guide-photos/sandwiches.bin",
+    "author": "Felipe Rodrigo Hernandez Ruiz ( en:User:Ozopozo )",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ahogada.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 730794,
+    "size": 29298,
+    "sha256": "4b9e22422bb7a7da85c37ceb88d3a2100197df927d9d21e992f7ecc2f1d28600"
+  },
+  "dumplings/Shengjian mantou": {
+    "asset": "assets/quizipedia/guide-photos/dumplings.bin",
+    "author": "Brian Harrington Spier",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sheng_Jian_Bao_on_a_pan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 747694,
+    "size": 42744,
+    "sha256": "a793603552da3a8854dbe96cb103308861601e2ac36da94a52a6a5ee2c9059f5"
+  },
+  "dumplings/Fun guo": {
+    "asset": "assets/quizipedia/guide-photos/dumplings.bin",
+    "author": "stuart_spivack of Flickr",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chaozhoufenguo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 790438,
+    "size": 31216,
+    "sha256": "cc1c313f491425de83e0fdf9e751ada2d8b25e5885f56e2bdc8285b4a8a80e73"
+  },
+  "dumplings/Yomari": {
+    "asset": "assets/quizipedia/guide-photos/dumplings.bin",
+    "author": "Raunak Maskay",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yomari_double.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 821654,
+    "size": 67520,
+    "sha256": "303db07dc1f0537b022216e46e4615d9fe9d8fbb632e6dc94c63200a8cac82a0"
+  },
+  "dumplings/Dango": {
+    "asset": "assets/quizipedia/guide-photos/dumplings.bin",
+    "author": "denver935",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mitarashi_dango_by_denver935.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 889174,
+    "size": 10080,
+    "sha256": "b0f2f89394306aee07bbbbddb251821ba9ce18598244be61e5aa464f87148af0"
+  },
+  "bread/Youtiao": {
+    "asset": "assets/quizipedia/guide-photos/bread.bin",
+    "author": "Popo le Chien",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Youtiao.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 849726,
+    "size": 33404,
+    "sha256": "a4e8a2529b7c81fe06efc2d2098d8db917a5ffcfc2f45eaf06d8adcf83bb246c"
+  },
+  "bread/Bara brith": {
+    "asset": "assets/quizipedia/guide-photos/bread.bin",
+    "author": "zingyyellow...! from Wales Cymru UK",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bara_Brith_(3320696816).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 883130,
+    "size": 53234,
+    "sha256": "674fbea7fe2354329bc69c9e692a1c4a2b76f679514be47e597439e2f52b0966"
+  },
+  "bread/Sheermal": {
+    "asset": "assets/quizipedia/guide-photos/bread.bin",
+    "author": "Mkavani75",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sheermal_bread_made_in_Iran.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 936364,
+    "size": 52558,
+    "sha256": "60dcd99ff3ab82946edf1be614be15ad00c86f3ecd084c20b530dd8740dd7132"
+  },
+  "bread/Tunnbröd": {
+    "asset": "assets/quizipedia/guide-photos/bread.bin",
+    "author": "I, MikaelLindmark",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunnbr%C3%B6d-2007-07-14.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 988922,
+    "size": 60796,
+    "sha256": "f2ef69c531ec87219fc60481da7721436f4322833241a1700d90cc748c7a576b"
+  },
+  "worldDishes/Ramen": {
+    "asset": "assets/quizipedia/guide-photos/worldDishes.bin",
+    "author": "Quercus acuta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 812020,
+    "size": 56358,
+    "sha256": "13bc21281ab78020df3a460c7d592c91117fa15eb43791fd99392a3e35bd7ba3"
+  },
+  "worldDishes/Bulgogi": {
+    "asset": "assets/quizipedia/guide-photos/worldDishes.bin",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "source": "https://commons.wikimedia.org/wiki/File:Bulgogi_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "offset": 868378,
+    "size": 25352,
+    "sha256": "c96ea7c2bdcda4b5b19d0a6c91aa10b47119094b44cf94b4090e135d55ee0d70"
+  },
+  "worldDishes/Tagine": {
+    "asset": "assets/quizipedia/guide-photos/worldDishes.bin",
+    "author": "BBouchra00",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajine-marocain-un-plat-varie-et-sain_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 893730,
+    "size": 134384,
+    "sha256": "20bddc48ede887f61102248562cde5919b478daf72ef8f0afea8e5b9131b6e79"
+  },
+  "worldDishes/Ratatouille": {
+    "asset": "assets/quizipedia/guide-photos/worldDishes.bin",
+    "author": "Jack145945",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_home_cooked.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1028114,
+    "size": 91380,
+    "sha256": "646ebdbed8cd2a86e0d3e75a9df9d7bb10c3ce7c08f3c7c5f718310bd7473f92"
+  },
+  "insects/Atlas beetle": {
+    "asset": "assets/quizipedia/guide-photos/insects.bin",
+    "author": "MathKnight and Dr. Zachi Evenor",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Atlas_Beetle_-_Zachi_Evenor.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 592372,
+    "size": 19658,
+    "sha256": "80664759053e52bd975ff962bd8e6fc3c18d36153edbd7abb33f025c0357b550"
+  },
+  "insects/Rainbow stag beetle": {
+    "asset": "assets/quizipedia/guide-photos/insects.bin",
+    "author": "No machine-readable author provided. Kugamazog~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Phalacrognathus_muelleri_sjh.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 612030,
+    "size": 46612,
+    "sha256": "c52b33f80e71a40b4e7e3ed950ad3f0650c567278ed62d4d27e9f7ba7b1b4765"
+  },
+  "insects/Violin beetle": {
+    "asset": "assets/quizipedia/guide-photos/insects.bin",
+    "author": "Orbigny, Charles Dessalines d'",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mormolyce_phyllodes_crop.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 658642,
+    "size": 15584,
+    "sha256": "243e4fb7188e242ec010b3a99ed48eda895322cc50710d71dd9db08c776540e3"
+  },
+  "insects/European mole cricket": {
+    "asset": "assets/quizipedia/guide-photos/insects.bin",
+    "author": "Eszter Kovács",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Gryllotalpa_gryllotalpa_vorne-oben.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 674226,
+    "size": 25360,
+    "sha256": "6f3b244839b798f59980465ec61f3f36311318ed026975d554db070d24dfd693"
+  },
+  "insects/Tarantula hawk": {
+    "asset": "assets/quizipedia/guide-photos/insects.bin",
+    "author": "Xpda",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarantula_Hawk,_Southeastern_Colorado_P1270150b.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 699586,
+    "size": 35284,
+    "sha256": "ca75f9ef973dd0e025785832c7b7907df5111c170c52e0ac3dc6ea5de2299212"
+  },
+  "aquarium/Indian glassy fish": {
+    "asset": "assets/quizipedia/guide-photos/aquarium.bin",
+    "author": "opencage",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Parambassis_ranga_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 606962,
+    "size": 46498,
+    "sha256": "51e6d43e8b685314eff30900d81d156a747fd67f558450cd71f04ab91144276d"
+  },
+  "aquarium/Odessa barb": {
+    "asset": "assets/quizipedia/guide-photos/aquarium.bin",
+    "author": "Waitingonthetide",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puntius_Padamya.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 653460,
+    "size": 24576,
+    "sha256": "dca9b48f4468053be917015a0d484e8819e2c2010508793047ee39342021ba42"
+  },
+  "aquarium/Red phantom tetra": {
+    "asset": "assets/quizipedia/guide-photos/aquarium.bin",
+    "author": "Tsunamicarlos at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Megalamphodussweglesi01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 678036,
+    "size": 48992,
+    "sha256": "a14123c6a25ba769aecabbc98f68021a5b8772d11d203ad3f4430d745fd2ed70"
+  },
+  "aquarium/Penguin tetra": {
+    "asset": "assets/quizipedia/guide-photos/aquarium.bin",
+    "author": "Juan R. Lascorz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:03.Thayeria_boehlkei.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 727028,
+    "size": 18822,
+    "sha256": "e18da5a8ab36014e5c81f3103a30fdf275032aaf296f229bcf943b9e33894f0e"
+  },
+  "aquarium/Marbled hatchetfish": {
+    "asset": "assets/quizipedia/guide-photos/aquarium.bin",
+    "author": "SOK , Sven Kullander",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carnegiella_strigata_lateral_view.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 745850,
+    "size": 28102,
+    "sha256": "7f99d9f2d8e7545713c834d37b706c8891b94e9269c05372e2ba95502c4f6a1b"
+  },
+  "marine/Blue shark": {
+    "asset": "assets/quizipedia/guide-photos/marine.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_31.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 720470,
+    "size": 22300,
+    "sha256": "a376ac39bf441592d9f84e27bda577edbe8dc49883bcf3c3fcaa943429d12e51"
+  },
+  "marine/Blacktip reef shark": {
+    "asset": "assets/quizipedia/guide-photos/marine.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blacktip_reef_shark_(Carcharhinus_melanopterus)_Moorea.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 742770,
+    "size": 11342,
+    "sha256": "b45827ea4bc4b1570305b2354419c2cc1fa0d23720de682c36eb8a00c3ba2b63"
+  },
+  "marine/Spiny dogfish": {
+    "asset": "assets/quizipedia/guide-photos/marine.bin",
+    "author": "Doug Costa, NOAA/SBNMS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Squalus_acanthias_stellwagen.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 754112,
+    "size": 36150,
+    "sha256": "d50ba6a7e84d0b1aba79a88b785730834746bb32c9dbac5b4839dcd0f1c820f0"
+  },
+  "marine/Smalltooth sawfish": {
+    "asset": "assets/quizipedia/guide-photos/marine.bin",
+    "author": "D Ross Robertson",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pristis_pectinata_SI.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 790262,
+    "size": 40062,
+    "sha256": "04e98ffc5eabf34d5c93ea93023994877d65f33eb4eb78957a5c20c14a064392"
+  },
+  "marine/Bluespotted ribbontail ray": {
+    "asset": "assets/quizipedia/guide-photos/marine.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raya_de_arrecife_(Taeniura_lymma),_mar_Rojo,_Egipto,_2023_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 830324,
+    "size": 57960,
+    "sha256": "d807be8f78118d75eb126f04bf8b40032317c245b113bb7b8f79e0742ebb30d4"
+  },
+  "freshwater/Common roach": {
+    "asset": "assets/quizipedia/guide-photos/freshwater.bin",
+    "author": "Scardinius_erythropthalmus1_resize.jpg : Original uploader was Algirdas at lt.wikipedia derivative work: George Chernilevsky talk",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rutilus_rutilus_by_Algirdas_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 692856,
+    "size": 60624,
+    "sha256": "b62ad20525ef81c65c5e04aa57935a420fc40878030b04a790b4747c5eba24ec"
+  },
+  "freshwater/Crucian carp": {
+    "asset": "assets/quizipedia/guide-photos/freshwater.bin",
+    "author": "Viridiflavus",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CarassiusCarassius8.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 753480,
+    "size": 49034,
+    "sha256": "7e26a2640ae0d20ad9d57c4d067c741b8d1368641021c6d0f0dff08e07b86cd3"
+  },
+  "freshwater/European eel": {
+    "asset": "assets/quizipedia/guide-photos/freshwater.bin",
+    "author": "GerardM",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anguilla_anguilla.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 802514,
+    "size": 42702,
+    "sha256": "8af01f09418486b91d89f04fd878389f1ff4e5dcd74d2789917b03c68b31259d"
+  },
+  "freshwater/Brown trout": {
+    "asset": "assets/quizipedia/guide-photos/freshwater.bin",
+    "author": "USFWS Mountain Prairie",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Brown_Trout_(Salmo_trutta)_(53678765394).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 845216,
+    "size": 14398,
+    "sha256": "f887cf7c08957c1feb8ad78bb2307c34c549d71949121fc161c6351d0b841037"
+  },
+  "freshwater/Arctic char": {
+    "asset": "assets/quizipedia/guide-photos/freshwater.bin",
+    "author": "Alison Copeland",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salvelinus_alpinus_311639131.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 859614,
+    "size": 49128,
+    "sha256": "b740dc0026ec928c87a820066d28abd7a3e9b0c815249fa7829467ae1d65633a"
+  },
+  "conifers/Western red cedar": {
+    "asset": "assets/quizipedia/guide-photos/conifers.bin",
+    "author": "abdallahh from Montréal, Canada",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thuja_plicata_Vancouver.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1412756,
+    "size": 60908,
+    "sha256": "c70d55d05ae7755feb5b59390809981913b0b40055e145624675fef2a85bcade"
+  },
+  "conifers/Stone pine": {
+    "asset": "assets/quizipedia/guide-photos/conifers.bin",
+    "author": "Karora",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_pinea_Wellington_Botanic_Gardens.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1473664,
+    "size": 62370,
+    "sha256": "50ec157e5808bd2775dce9ed22079a8e87b4f1ef052b49d8455a9d448ddc7939"
+  },
+  "conifers/Mountain pine": {
+    "asset": "assets/quizipedia/guide-photos/conifers.bin",
+    "author": "Agnieszka Kwiecień, Nova",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_mugo_cone_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1536034,
+    "size": 61204,
+    "sha256": "3c9f457bc274fd5a96346b7ba3fbd24adf992461e2cbfaa6233a524ef9b96440"
+  },
+  "conifers/Maritime pine": {
+    "asset": "assets/quizipedia/guide-photos/conifers.bin",
+    "author": "jacilluch",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pino_resinero_(6344573367).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1597238,
+    "size": 49188,
+    "sha256": "ab0920eb1de15be5356dbe49bcfaf336c16d1b45abe6d76ac0134a20b592e9f0"
+  },
+  "conifers/Monterey pine": {
+    "asset": "assets/quizipedia/guide-photos/conifers.bin",
+    "author": "dalvenjah on Flickr",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_radiata_BigSur.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1646426,
+    "size": 91082,
+    "sha256": "0f49f77099dcf945e61ff1729aa0b5c9d9f1dfe6d1b91d16610f71f496f19215"
+  },
+  "flowers/English lavender": {
+    "asset": "assets/quizipedia/guide-photos/flowers.bin",
+    "author": "Andrew Butko",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_in_Sedovo_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 785710,
+    "size": 56144,
+    "sha256": "16628dfe641303f01b95911c7ae39f58d2c64d2ac33f75a294a625c8057757f4"
+  },
+  "flowers/Lily of the valley": {
+    "asset": "assets/quizipedia/guide-photos/flowers.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 841854,
+    "size": 10728,
+    "sha256": "9a30aa6690e497e66586fc887de6babbed1df9886d5f249486cefbce5e12a39f"
+  },
+  "flowers/Wood forget-me-not": {
+    "asset": "assets/quizipedia/guide-photos/flowers.bin",
+    "author": "Kev22",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Myosotis_sylvatica_03.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 852582,
+    "size": 16090,
+    "sha256": "64de65f665b965fb7fe242444da6e27b362b11bc70123ff60a569e9da00021b5"
+  },
+  "flowers/Cornflower": {
+    "asset": "assets/quizipedia/guide-photos/flowers.bin",
+    "author": "Orikrin1998",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Centaurea_cyanus_flower_001.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 868672,
+    "size": 26110,
+    "sha256": "b497bd12a9213a0ad20df49880b86f350ae58eb2767b87a075dfaf14461fe401"
+  },
+  "flowers/Common poppy": {
+    "asset": "assets/quizipedia/guide-photos/flowers.bin",
+    "author": "Kieran Roy Powell",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_Lincolnshire_2026.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 894782,
+    "size": 68752,
+    "sha256": "854aa918ba14429608434425fdc154444c2d8537a8bdbc7350c1ea003e263d04"
+  },
+  "greens/Corn salad": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Schwäbin (Wikimedia) License: CreativeCommons by-sa-3.0-de ( deed )",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Ackersalat02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 930498,
+    "size": 17198,
+    "sha256": "19171f8cc071f88711338cc3cd4ae7b9585b9736fafd275ceed68a6af70844f7"
+  },
+  "greens/Mustard greens": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Jim Conrad",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Curly_mustard_leaves.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 947696,
+    "size": 102590,
+    "sha256": "2656849fe249c226be15610e7f9d8574de2a1d81be0e070636b887d2a7ce37fa"
+  },
+  "greens/Borage": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Christian Orlandi",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Borago_officinalis_(2025).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1050286,
+    "size": 35618,
+    "sha256": "2a7e5c0b774e413591b690492681c196426fb9a797620dbe9ddc0b4ffde51f2d"
+  },
+  "greens/Dandelion": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "NY State IPM Program at Cornell University from New York, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_-_whole_plant,_flowers,_leaves_(18444031003).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1085904,
+    "size": 79832,
+    "sha256": "ef81676faab2c7bf62035d7c978fa962f25bab21765ef1dd9a5750ebff7cece3"
+  },
+  "greens/Ground elder": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Frank Vincentz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aegopodium_podagraria1_ies.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1165736,
+    "size": 31046,
+    "sha256": "d4a8d7eda20465da42219602a99f64322ceb2d50b884df00281687cac4de4148"
+  },
+  "greens/Chinese spinach": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Amaranthus_tricolor_in_a_flower_bed_near_Notre-Dame_cathedral_in_Paris3.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1196782,
+    "size": 84634,
+    "sha256": "5735431174e49dfc0b6dfd1fa1af59ffef113bd9fc8748bc79216799a9058125"
+  },
+  "greens/Mulukhiyah": {
+    "asset": "assets/quizipedia/guide-photos/greens.bin",
+    "author": "Prenn",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Corchorus_olitorius_(2).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1281416,
+    "size": 32044,
+    "sha256": "b1aac97062dc228cb1c175a5b02ae40a4b95cddb8229a56d312ce7f23f95c206"
+  },
+  "fruit/Citron": {
+    "asset": "assets/quizipedia/guide-photos/fruit.bin",
+    "author": "Foto: Johann Werfring",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinesische_Zedrat_Zitrone.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 839328,
+    "size": 49500,
+    "sha256": "48386aee2b4924d6c0f9271fb9f0d050c622041c302c770f401d23869ade20cc"
+  },
+  "fruit/Bergamot orange": {
+    "asset": "assets/quizipedia/guide-photos/fruit.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 888828,
+    "size": 15828,
+    "sha256": "6c2bf34e31598d2a3752b31ef89e3d06b368e9d1e76bf1008469823b759d01dc"
+  },
+  "fruit/Jujube": {
+    "asset": "assets/quizipedia/guide-photos/fruit.bin",
+    "author": "總統府",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:08.13_%E7%B8%BD%E7%B5%B1%E8%A8%AA%E8%A6%96%E3%80%8C%E8%8B%97%E6%A0%97%E7%B4%85%E6%A3%97%E5%9C%92%E3%80%8D_(28948110795).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 904656,
+    "size": 25566,
+    "sha256": "0b71e57848414f5f7785ee3a293a733a090bdac7556d4bb99a6a3de02c786550"
+  },
+  "fruit/Peach": {
+    "asset": "assets/quizipedia/guide-photos/fruit.bin",
+    "author": "Jack Dykinga, USDA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 930222,
+    "size": 27884,
+    "sha256": "e6e1fa2b4447359e379535f0e1a6420c7046f2273c39ad6f909d97ba7117292b"
+  },
+  "fruit/Plum": {
+    "asset": "assets/quizipedia/guide-photos/fruit.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 958106,
+    "size": 19758,
+    "sha256": "d3e526619b8d617c65ddfa263b7c5521697c16eb71e98c6d34f6ba957628d08c"
+  },
+  "apples/Jazz": {
+    "asset": "assets/quizipedia/guide-photos/apples.bin",
+    "author": "Augustus Binu",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scifresh_(Apple).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 621544,
+    "size": 9820,
+    "sha256": "82b62260f7f4c34464a33e16ddea9e9f32d83897059420d10793e4f651ac087e"
+  },
+  "apples/Envy": {
+    "asset": "assets/quizipedia/guide-photos/apples.bin",
+    "author": "Prosperosity",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Envy_apples_20250626_163333.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 631364,
+    "size": 67994,
+    "sha256": "27360e554941b175c3be2f3062f73ecec061f9f2b7c5fe6f16b190ee73f5482e"
+  },
+  "apples/Discovery": {
+    "asset": "assets/quizipedia/guide-photos/apples.bin",
+    "author": "Augustus Binu",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Discovery_(Apple).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 699358,
+    "size": 6032,
+    "sha256": "419e00a635164f91fe72a4a2452bc382d589c2ffefb17c4c44846099fb9981c1"
+  },
+  "apples/Golden Russet": {
+    "asset": "assets/quizipedia/guide-photos/apples.bin",
+    "author": "Artemas Ward",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Apples,_Illustration_from_The_Encyclopedia_of_Food_by_Artemas_Ward.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 705390,
+    "size": 49974,
+    "sha256": "ed10f07062d4a8e11908dcde33b5b6bc720f79bf0c7a12073b1c6f9a00cd1bbb"
+  },
+  "apples/SweeTango": {
+    "asset": "assets/quizipedia/guide-photos/apples.bin",
+    "author": "Stemilt Growers",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SweeTango_apples.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 755364,
+    "size": 35988,
+    "sha256": "9ef62af7b69a076da53b199515340eb24181f40ac21ba351208e4698618d5d29"
+  },
+  "cats/Cymric cat": {
+    "asset": "assets/quizipedia/guide-photos/cats.bin",
+    "author": "Desaix83, d'après le travail d'Heikki Siltala",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cymric_Fond_Blanc.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 621916,
+    "size": 27408,
+    "sha256": "fb8453886231382fa06fa421b9b32ff349905141407fe20edc06eba1bda1246e"
+  },
+  "cats/Himalayan cat": {
+    "asset": "assets/quizipedia/guide-photos/cats.bin",
+    "author": "Cindy See",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sonny_Bunny.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 649324,
+    "size": 21652,
+    "sha256": "f930b878531a7e149ce22e3a28b567d163b7b495b917824222883507659f601c"
+  },
+  "cats/Javanese cat": {
+    "asset": "assets/quizipedia/guide-photos/cats.bin",
+    "author": "Starjely ( talk )",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Javanesecats.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 670976,
+    "size": 26866,
+    "sha256": "307a03f53735cba9b1ebf2603ae7799ec09e633eb77af3b9d7e9fa19c462d15f"
+  },
+  "cats/Colorpoint Shorthair": {
+    "asset": "assets/quizipedia/guide-photos/cats.bin",
+    "author": "Larry Johnson",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Tortie_Pt_11636-140.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 697842,
+    "size": 15700,
+    "sha256": "2bd2f6afb4b65af61a98cbda8d57bece5af5ab3646ebde8d9af76854193229e1"
+  },
+  "dogs/Pyrenean Mountain Dog": {
+    "asset": "assets/quizipedia/guide-photos/dogs.bin",
+    "author": "HeartSpoon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Pyrenees_Mountain_Dog_2.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1136832,
+    "size": 38562,
+    "sha256": "67d43e1fdb0b61dbf7f6a62610880301f119b3586003aa6c729bd620e5618575"
+  },
+  "dogs/Kerry Blue Terrier": {
+    "asset": "assets/quizipedia/guide-photos/dogs.bin",
+    "author": "© Peter Kumpert (Kempten)",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Kerry_Blue_Terrier.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 1175394,
+    "size": 99764,
+    "sha256": "d8e93e3bc5aa7e664cd5c5f092dea64845f23d698a9eeb3e0465f2c5adde1f78"
+  },
+  "dogs/Bedlington Terrier": {
+    "asset": "assets/quizipedia/guide-photos/dogs.bin",
+    "author": "David Owsiany",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boutchie_apres_championnat_004.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1275158,
+    "size": 78184,
+    "sha256": "f6c110231398ce031f34c05d0be86a3e645c1d175a9cc5d5ab53e3cfa4ff80db"
+  },
+  "dogs/Giant Schnauzer": {
+    "asset": "assets/quizipedia/guide-photos/dogs.bin",
+    "author": "Petrucha",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nev_Lemar_Barbara1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1353342,
+    "size": 73854,
+    "sha256": "6308567983ddd4aee89572c14bb5fca25cc99f4cea0c7af624a4d30b6cb9f35f"
+  },
+  "dogs/Dogo Argentino": {
+    "asset": "assets/quizipedia/guide-photos/dogs.bin",
+    "author": "Ricardo Martins from Gent, Belgium",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Argentine_Dogo_(535032632)_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1427196,
+    "size": 86016,
+    "sha256": "c6110f8aa907446c207c36afc852ed8808bfd1fef8a8c7b326381a61a2eab798"
+  },
+  "birds/Eurasian golden oriole": {
+    "asset": "assets/quizipedia/guide-photos/birds.bin",
+    "author": "Apatura1955",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rigogolo-(Oriolus_oriolus)_Lazio,_isola_di_Ventotene_(LT)_19.4.2024_(cropped).png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 623820,
+    "size": 28214,
+    "sha256": "5ff8eebbca402000b24509babedfad031ce9f2a26f9a2dbc1839bc1359595804"
+  },
+  "birds/Eurasian nuthatch": {
+    "asset": "assets/quizipedia/guide-photos/birds.bin",
+    "author": "Isiwal/Wikimedia Commons/CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kleiber_Sitta_europaea-0447.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 652034,
+    "size": 17836,
+    "sha256": "2cec4a542c4f0fc89ab491f52a25ce3873c7157f9006764b93d54a7bdcbe843d"
+  },
+  "birds/Bohemian waxwing": {
+    "asset": "assets/quizipedia/guide-photos/birds.bin",
+    "author": "Tatiana Bulyonkova from Novosibirsk, Russia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus,_Novosibirsk_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 669870,
+    "size": 46632,
+    "sha256": "a3bed9cc6eb9ee3a22897af8b317ae7c19ea981b536ca209ca068badefa3b52d"
+  },
+  "birds/Common chaffinch": {
+    "asset": "assets/quizipedia/guide-photos/birds.bin",
+    "author": "caroline legg",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Male_Chaffinch_-_Fringilla_coelebs.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 716502,
+    "size": 34648,
+    "sha256": "90833ae9e35bf813c520297723f1e31352b22b7fe4242fa419653827063ccdd5"
+  },
+  "birds/Black woodpecker": {
+    "asset": "assets/quizipedia/guide-photos/birds.bin",
+    "author": "Dion Art",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_(Dryocopus_martius,_fem),_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 751150,
+    "size": 49106,
+    "sha256": "d369ce9423eba0981973362351b5c31707db7c109b589eb452887c325314e4fa"
+  },
+  "animals/Komodo dragon": {
+    "asset": "assets/quizipedia/guide-photos/animals.bin",
+    "author": "James Jolokia ( james1203 )",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 939580,
+    "size": 64348,
+    "sha256": "b00c31251e9e8d1a7825d9d20abeaf1e654c472319f60e73b6a0d13f01eb7ec6"
+  },
+  "animals/Emperor penguin": {
+    "asset": "assets/quizipedia/guide-photos/animals.bin",
+    "author": "Ian Duffy from UK",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1003928,
+    "size": 24326,
+    "sha256": "b7000c148527b5232d95c5ab0b3cc8fd3b3e377fc1eed242566f2259b3f2d0bf"
+  },
+  "animals/Atlantic puffin": {
+    "asset": "assets/quizipedia/guide-photos/animals.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1028254,
+    "size": 58206,
+    "sha256": "feb775553f5ce54915b542f8ba44cf041cf9318fc7dc0633309588e048f919f2"
+  },
+  "animals/Whale shark": {
+    "asset": "assets/quizipedia/guide-photos/animals.bin",
+    "author": "Abe Khao Lak",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Similan_Dive_Center_-_great_whale_shark.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1086460,
+    "size": 19310,
+    "sha256": "050ab52d566e29bb826fe1ae01d8ef9d074c253cdf78d712a777bc05abeb7a7e"
+  },
+  "rareAnimals/Sumatran orangutan": {
+    "asset": "assets/quizipedia/guide-photos/rareAnimals.bin",
+    "author": "Fiver, der Hellseher",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sumatra-Orang-Utan_im_Pongoland.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 711298,
+    "size": 90430,
+    "sha256": "affd310b334ac94b10baf6b7708060b69bf0ed65ca9c1286dd3e2142ec9332f2"
+  },
+  "rareAnimals/Northern hairy-nosed wombat": {
+    "asset": "assets/quizipedia/guide-photos/rareAnimals.bin",
+    "author": "Eva Hejda http://fotos.naturspot.de/",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Haarnasenwombat_(Lasiorhinus_krefftii).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 801728,
+    "size": 34468,
+    "sha256": "3396f06eda9d9d37eb079cceb6ee20edd15ccb217637fad3fa849747a47afc62"
+  },
+  "rareAnimals/Red ruffed lemur": {
+    "asset": "assets/quizipedia/guide-photos/rareAnimals.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_ruffed_lemur_(Varecia_rubra).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 836196,
+    "size": 70354,
+    "sha256": "4dc066a2b0590d2fd6c146c95c4ed6eb9138bb596299bbf3ccdfd213e00a6f25"
+  },
+  "rareAnimals/Arabian oryx": {
+    "asset": "assets/quizipedia/guide-photos/rareAnimals.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arabian_oryx_(oryx_leucoryx).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 906550,
+    "size": 28948,
+    "sha256": "592aba4561452b1c17a378688095044f92265821d0698d5205a2454702c556c7"
+  },
+  "rareAnimals/Crested ibis": {
+    "asset": "assets/quizipedia/guide-photos/rareAnimals.bin",
+    "author": "belvedere04",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nipponia_nippon_77371852.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 935498,
+    "size": 80118,
+    "sha256": "3f8ea2ea48cefd653004f36944dde5999fc5e6e4dc240a8af240c83ac9a6a094"
+  },
+  "plants/Silver wattle": {
+    "asset": "assets/quizipedia/guide-photos/plants.bin",
+    "author": "Eugene Zelenko ( talk · contribs )",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1034082,
+    "size": 95432,
+    "sha256": "06cc16c0aa2909af380008f49f13e273cd0bd73fabea4537b0baf1cad8d374fe"
+  },
+  "plants/Weeping willow": {
+    "asset": "assets/quizipedia/guide-photos/plants.bin",
+    "author": "Fab5669",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chenonceau_-_jardin_Russell-Page_(01).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1129514,
+    "size": 98756,
+    "sha256": "26769d58eb896621c0f4ade1c9eec249022c6a7495ab61bece526a0e631b20dd"
+  },
+  "plants/Southern magnolia": {
+    "asset": "assets/quizipedia/guide-photos/plants.bin",
+    "author": "Josep Renalias Lohen11",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magn%C3%B2lia_a_Verbania.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1228270,
+    "size": 16744,
+    "sha256": "13874a1312821674427cfede9cd034b228360b5fdfffc95208908b7d7ebc2a5a"
+  },
+  "plants/Banyan": {
+    "asset": "assets/quizipedia/guide-photos/plants.bin",
+    "author": "McKay Savage",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_banyan_tree_kol.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1245014,
+    "size": 85234,
+    "sha256": "4ed8a856df522551b48ac893efa6c1d4e5f3971dde8ff5ccbcf93768df4ca734"
+  },
+  "rarePlants/Spiral aloe": {
+    "asset": "assets/quizipedia/guide-photos/rarePlants.bin",
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloe_polyphylla_3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1078820,
+    "size": 121678,
+    "sha256": "fba2c7e4393ae7e7cdb21f699dfe86fcc7dbaa67dcd625ca5115699984b0514a"
+  },
+  "rarePlants/Nepenthes edwardsiana": {
+    "asset": "assets/quizipedia/guide-photos/rarePlants.bin",
+    "author": "Alastair Robinson at en.wikipedia",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nepenthes_edwardsiana_entire_ASR_052007_tambu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1200498,
+    "size": 73866,
+    "sha256": "2dc525187fbdd6ed7e40139518544a846fa45345fa246febdd337060143ce9e0"
+  },
+  "rarePlants/Spanish fir": {
+    "asset": "assets/quizipedia/guide-photos/rarePlants.bin",
+    "author": "JABerrocal",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abies_pinsapo,_joven,_en_la_Sierra_de_las_Nieves.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1274364,
+    "size": 72870,
+    "sha256": "91c6cf875bae2d77fb922044c7fef8175f57fe654932c76df82b27ce9885f32a"
+  },
+  "rarePlants/Sander's paphiopedilum": {
+    "asset": "assets/quizipedia/guide-photos/rarePlants.bin",
+    "author": "Naoki Takebayashi",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paphiopedilum_sanderianum_(flower).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1347234,
+    "size": 25194,
+    "sha256": "dc6eae733b6f0b05fe986d4d7daae74951a41eb407c21092e3e2bee9793684c7"
+  },
+  "rarePlants/Halfmens": {
+    "asset": "assets/quizipedia/guide-photos/rarePlants.bin",
+    "author": "possibly Robert Jacob Gordon",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pachypodium_namaquanum00.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1372428,
+    "size": 52902,
+    "sha256": "67fcf454135d63538aaacf6d122bd7ae6bf5572f9276ef491558af8d0c8def6c"
+  },
+  "beer/Pale lager": {
+    "asset": "assets/quizipedia/guide-photos/beer.bin",
+    "author": "Christian \" VisualBeo \" Horvat",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beer_wuerzburger_hofbraue.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 556376,
+    "size": 17760,
+    "sha256": "59b99b55ec2421c4e9760dfd26c0f67e6bb0fcb543dbcb287e81b38b3d8d189b"
+  },
+  "beer/Gruit": {
+    "asset": "assets/quizipedia/guide-photos/beer.bin",
+    "author": "Bernt Rostad from Oslo, Norway",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:13th_Century_Grut_Bier.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 574136,
+    "size": 56386,
+    "sha256": "3bb8463746acc2ab3ac056ac5049dfa0e535b7a5d93a2d8f1a95e6549a4a4fa3"
+  },
+  "beer/Malzbier": {
+    "asset": "assets/quizipedia/guide-photos/beer.bin",
+    "author": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Itaipava_Malzbier.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 630522,
+    "size": 24694,
+    "sha256": "7f1a9f96b4c270e95d4fea695633095afd8c1c005c2de5cf9be235773d1faf55"
+  },
+  "beer/Gotlandsdricka": {
+    "asset": "assets/quizipedia/guide-photos/beer.bin",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gotlandsdricka.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 655216,
+    "size": 40086,
+    "sha256": "23bc493edf3c1cb6aaa2a44f9978f1c3b6b582f380713d3000f56fd9a6a5b139"
+  },
+  "wine/Crémant d'Alsace": {
+    "asset": "assets/quizipedia/guide-photos/wine.bin",
+    "author": "Tomas er",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cr%C3%A9mant_d%27Alsace_Ziegler.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 965962,
+    "size": 28552,
+    "sha256": "755bd2f3c8f88a4a58ede2085f2bd8610b93adc21fad662cb3ffa85cd9ab0a69"
+  },
+  "wine/Vin jaune": {
+    "asset": "assets/quizipedia/guide-photos/wine.bin",
+    "author": "User:Arnaud 25",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vin_Jaune.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 994514,
+    "size": 39060,
+    "sha256": "e49a8ba95f498c8f3ae6b9ca99be52a03cfe517c4ce74f1c3dda4bd6c6fc374b"
+  },
+  "wine/Banyuls": {
+    "asset": "assets/quizipedia/guide-photos/wine.bin",
+    "author": "Slastic",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ampolles_de_Banyuls.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1033574,
+    "size": 29926,
+    "sha256": "4b8ae7215f2d441995e46edeb229e054cabc7251f38202b714c601c913d99357"
+  },
+  "wine/Orange wine": {
+    "asset": "assets/quizipedia/guide-photos/wine.bin",
+    "author": "Lantus ( talk )",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oranger_Wein.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1063500,
+    "size": 13162,
+    "sha256": "9fe74e504e8f27de76bd9c00649a70c94106e02e01cca9d9e4b06dce055decc8"
+  },
+  "grapes/Pinot gris": {
+    "asset": "assets/quizipedia/guide-photos/grapes.bin",
+    "author": "Reinhold Möller",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinot_Grigio-20201027-RM-114053.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 987470,
+    "size": 35414,
+    "sha256": "bb73294ead78d09ff7a6d0789e15331e71d032eaa94b3527e79e8c67afb3c5f2"
+  },
+  "grapes/Nero d'Avola": {
+    "asset": "assets/quizipedia/guide-photos/grapes.bin",
+    "author": "Fabio Ingrosso from Italy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grappolo_di_Nero_d%27Avola.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1022884,
+    "size": 18742,
+    "sha256": "cb3f7caa4e634b506717fc1cfc876cd9eb92cb280fb345e2af81d7bb884039a1"
+  },
+  "grapes/Corvina": {
+    "asset": "assets/quizipedia/guide-photos/grapes.bin",
+    "author": "Please note: This photo can be reproduced. Please quote the source as indicated below: Ursula Brühl, Julius Kühn-Institut (JKI) Bundesforschungsinstitut für Kulturpflanzen Institut für Rebenzüchtung Geilweilerhof - 76833 Siebeldingen - GERMANY",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VIVC2863_CORVINA_VERONESE_Cluster_in_the_field_19664.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1041626,
+    "size": 59630,
+    "sha256": "5b3ca332ab9d8adbc65fb1a21bf782859c947ae00db28ee0ba3a50af32d7bd8e"
+  },
+  "grapes/Touriga Nacional": {
+    "asset": "assets/quizipedia/guide-photos/grapes.bin",
+    "author": "Wines of Portugal",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Touriga_Nacional.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1101256,
+    "size": 11198,
+    "sha256": "c93c8bd7aa3116e303b243dc9f564b963feb3f4574769b28dbf8dee15b2a80d2"
+  },
+  "grapes/Marsanne": {
+    "asset": "assets/quizipedia/guide-photos/grapes.bin",
+    "author": "Tomas er",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cave_de_Tain_Crozes-Hermitage_Blanc_2008.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1112454,
+    "size": 14338,
+    "sha256": "3d32b434a3a0ff07b193cdf5d6eb2510869778712f4cab69f5c50037c40de9ed"
+  },
+  "whisky/The Glenlivet": {
+    "asset": "assets/quizipedia/guide-photos/whisky.bin",
+    "author": "CCFoodTravel.com",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Glenlivet_12,_15_and_18.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 559132,
+    "size": 40052,
+    "sha256": "b911e464336ad678e62678700ddd1ce823028e3d5aba78d7f644ab2e65092dab"
+  },
+  "whisky/Glenmorangie": {
+    "asset": "assets/quizipedia/guide-photos/whisky.bin",
+    "author": "Glenmorangie",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Casks_maturing_at_The_Glenmorangie_Distillery.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 599184,
+    "size": 58016,
+    "sha256": "df53979c8ba3f01cc62c8f2a7595baec90173c7c5a808dc59bc81e8983b1bd43"
+  },
+  "whisky/Woodford Reserve": {
+    "asset": "assets/quizipedia/guide-photos/whisky.bin",
+    "author": "Tamanoeconomico",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Woodford_Reserve_(3).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 657200,
+    "size": 59178,
+    "sha256": "5e1df1eeedbb483cbd46008f5785f91aa074904bac01d7b13787f2c29feaa315"
+  },
+  "whisky/Knob Creek": {
+    "asset": "assets/quizipedia/guide-photos/whisky.bin",
+    "author": "Craiglduncan",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Knob_Creek.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 716378,
+    "size": 28210,
+    "sha256": "caf7010fc2d71ac5bb7d16b0631b97a9bfd539e334ce398adeab63c21f94a610"
+  },
+  "whisky/Hibiki": {
+    "asset": "assets/quizipedia/guide-photos/whisky.bin",
+    "author": "ウィキ太郎 (Wiki Taro)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hibiki_the_premium_blended_whisky_from_Japanese_distiller_Suntory.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 744588,
+    "size": 67084,
+    "sha256": "ca320ea3fb3bbee1f27b80f901b4b5d3022ed93e12ac30b0487f1ee78662916c"
+  },
+  "fermented/Makgeolli": {
+    "asset": "assets/quizipedia/guide-photos/fermented.bin",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "source": "https://commons.wikimedia.org/wiki/File:Makgeolli_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "offset": 644660,
+    "size": 4400,
+    "sha256": "a4ebaaf98401f2b564b805c562ab900887a80bd6f2a85e66c86d66e1c4488e0f"
+  },
+  "fermented/Tepache": {
+    "asset": "assets/quizipedia/guide-photos/fermented.bin",
+    "author": "Thelmadatter",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TepacheStraw.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 649060,
+    "size": 21164,
+    "sha256": "b4c1867e2a5b1575b94f40d3f6cfacc1497980c76e97229a525677058834d49a"
+  },
+  "fermented/Doenjang": {
+    "asset": "assets/quizipedia/guide-photos/fermented.bin",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "source": "https://commons.wikimedia.org/wiki/File:Doenjang.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "offset": 670224,
+    "size": 22252,
+    "sha256": "b6cb03d20460b8d610ecf5db2a6ddaee7aad5d25e3060d02fe5ecbae3cd55342"
+  },
+  "fermented/Umeboshi": {
+    "asset": "assets/quizipedia/guide-photos/fermented.bin",
+    "author": "Haragayato",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Umeboshi2.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 692476,
+    "size": 27096,
+    "sha256": "1e2c25bc0cd726181ab13b7786dcedb3e37e41e4811d910a39bc954dc0820993"
+  },
+  "drinks/Calvados": {
+    "asset": "assets/quizipedia/guide-photos/drinks.bin",
+    "author": "Agne27",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VSOP_Calvados.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 588358,
+    "size": 69182,
+    "sha256": "b6659d0c0f3f8c996a01fcca8d9a023b92a252405e0f9b02f33b42cc79b874ce"
+  },
+  "drinks/Port wine": {
+    "asset": "assets/quizipedia/guide-photos/drinks.bin",
+    "author": "Jon Sullivan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_wine.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 657540,
+    "size": 53212,
+    "sha256": "29d5f5d71a169dd39b24a75bd905a1a0ec786d7cc6713e29982b8be16fc03456"
+  },
+  "drinks/Madeira wine": {
+    "asset": "assets/quizipedia/guide-photos/drinks.bin",
+    "author": "Origenes.Adamantius",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Madeira_Barbeito_Verdelho_Old_Reserva_-_Bottle_Glass.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 710752,
+    "size": 23350,
+    "sha256": "3111748d121c1d49a1097b5ae58b7b0bb9d6da5f1b11a14f9d49a6b59c10d082"
+  },
+  "drinks/Sambuca": {
+    "asset": "assets/quizipedia/guide-photos/drinks.bin",
+    "author": "Cmastantuono",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambuca_1l.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 734102,
+    "size": 13776,
+    "sha256": "43da5c46425597bd3657fef5868bafc2c333d048f560964b3c551572bde5410c"
+  },
+  "mixes/Painkiller": {
+    "asset": "assets/quizipedia/guide-photos/mixes.bin",
+    "author": "Aneil Lutchman",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pussers_Rum_Painkiller.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 405014,
+    "size": 47556,
+    "sha256": "e156eb139b8a546aa0739bced49a1904d973293c1b824598ca8c14c3dafc56aa"
+  },
+  "mixes/Gibson": {
+    "asset": "assets/quizipedia/guide-photos/mixes.bin",
+    "author": "SteveR-",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gibson_cocktail.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 452570,
+    "size": 59778,
+    "sha256": "796ded4272d3ab4b48a5585acede34a6c57579826af8ef5cbb2b371296185aca"
+  },
+  "mixes/Hemingway Special": {
+    "asset": "assets/quizipedia/guide-photos/mixes.bin",
+    "author": "Foto: Achim Schleuning",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Hemingway_Daiquiri.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 512348,
+    "size": 48860,
+    "sha256": "ace6193f972f0718d7222bc777dbc12e62c9a65b8de4faecd787a1b8ffe3e3ed"
+  },
+  "mixes/B-52": {
+    "asset": "assets/quizipedia/guide-photos/mixes.bin",
+    "author": "Morpheus1703 / de.wikipedia.org",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cocktail_B52.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 561208,
+    "size": 3028,
+    "sha256": "3bafc144dcc1422d20bcf8a3e9c114f864073e57b860b041ba867178fc270561"
+  },
+  "beverages/Amazake": {
+    "asset": "assets/quizipedia/guide-photos/beverages.bin",
+    "author": "emily_harbour_in_july",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazake_by_emily_harbour_in_july.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 532172,
+    "size": 34882,
+    "sha256": "cc9c65e7816a7b3d9ee3868848a35637b779ca5bb09ac8222caec0328cee997b"
+  },
+  "beverages/Jallab": {
+    "asset": "assets/quizipedia/guide-photos/beverages.bin",
+    "author": "Adam Jung",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jallab.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 567054,
+    "size": 15358,
+    "sha256": "dc587a9175901b9b3edb5cf8511b20bd2c0cfed68754e103a8424b5788fffa2b"
+  },
+  "beverages/Şalgam": {
+    "asset": "assets/quizipedia/guide-photos/beverages.bin",
+    "author": "Anatolianpride",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeni3.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 582412,
+    "size": 28720,
+    "sha256": "b2aef874504f4798c08f4ffec623d4fce78f99796ead91d5e455af596bcd3075"
+  },
+  "mocktails/Limonana": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Mervat",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lemon_%26_Mint.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 388130,
+    "size": 73518,
+    "sha256": "f378e540a7df543d8128d0135bab0640f8384e67d15dcc320aba3907bf3ac083"
+  },
+  "mocktails/Shikanji": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Kanikatwl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shikanji-_served_with_pomegranate,grated_apple_and_mint.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 461648,
+    "size": 15386,
+    "sha256": "950b2eaff08d1a78b702fa269298ea232877183149e0f14d7e0d6eccda037449"
+  },
+  "mocktails/Aam panna": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Miansari66",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Keri_Ka_Sharbat.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 477034,
+    "size": 21796,
+    "sha256": "920588bf3f3b87d2b3075621bca266420eaa6222cdbfb36069b43c5500a9c137"
+  },
+  "mocktails/Sekanjabin": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Rye-96",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sekanjebin_(drink).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 498830,
+    "size": 26534,
+    "sha256": "49ac712971ba0f231661bfab8db8470f977513d14d2188fa33c6ec2d59ee9483"
+  },
+  "mocktails/Soda gembira": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_soda_gembira_Fanta_air_soda.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 525364,
+    "size": 51086,
+    "sha256": "32516f4c1f7edca3ad0fb9d3fe11140296a59ad1340397219ffc2aeafb4c26b3"
+  },
+  "mocktails/Falooda": {
+    "asset": "assets/quizipedia/guide-photos/mocktails.bin",
+    "author": "Randhirreddy at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Faluda.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 576450,
+    "size": 27458,
+    "sha256": "da611c87a7dca4020ab9f2df3de711dda8a34b0c0af9fb6b6a1dc047b5c8845d"
+  },
+  "delicacies/Rillettes": {
+    "asset": "assets/quizipedia/guide-photos/delicacies.bin",
+    "author": "No machine-readable author provided. Vincnet assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rillettes.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 592340,
+    "size": 51402,
+    "sha256": "1cf0949a6784c2cf0d7b7accef7ad7fed4fc6b1b4efb054068244168f2cbd5a2"
+  },
+  "delicacies/Duck confit": {
+    "asset": "assets/quizipedia/guide-photos/delicacies.bin",
+    "author": "Roboppy at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Confitdecanard.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 643742,
+    "size": 38030,
+    "sha256": "4b838621015daa1a2428ec5f600537e77eb6f4d0a29f8fbee74e5234a56ad2e2"
+  },
+  "delicacies/Steak tartare": {
+    "asset": "assets/quizipedia/guide-photos/delicacies.bin",
+    "author": "insatiablemunch",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Classic_steak_tartare.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 681772,
+    "size": 34700,
+    "sha256": "3433e41c7d26d8274d0518206744f98cd5ca9c2dcab70fad919bee5f0b97d1ab"
+  },
+  "delicacies/Carpaccio": {
+    "asset": "assets/quizipedia/guide-photos/delicacies.bin",
+    "author": "MichalPL",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carpaccio_with_cheese_in_Warsaw.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 716472,
+    "size": 39942,
+    "sha256": "6564112fa0e742e6f946fab444cec13fa642a59f59124603f3498e5318dab030"
+  },
+  "cheese/Emmental": {
+    "asset": "assets/quizipedia/guide-photos/cheese.bin",
+    "author": "Manuel2",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Emmentaler_Premier_Cru.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 457870,
+    "size": 34122,
+    "sha256": "b42ff3794946d058c256d8a0ec31e5f8412977bdac8571c5e5b897cd8d83c776"
+  },
+  "cheese/Sbrinz": {
+    "asset": "assets/quizipedia/guide-photos/cheese.bin",
+    "author": "Ulled",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sbr_product_0020_bc.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 491992,
+    "size": 10572,
+    "sha256": "bcc0147fafdf1616f44adb004a4b90306b6ca925f3b726fb29e3d063644959ce"
+  },
+  "cheese/Caerphilly": {
+    "asset": "assets/quizipedia/guide-photos/cheese.bin",
+    "author": "Jon Sullivan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Caerphilly_cheese.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 502564,
+    "size": 21150,
+    "sha256": "d6eb0e821bcbb4071f74d02fb8b96e6f0d1085dc81edc2bd7c675c7949a057e2"
+  },
+  "cheese/Bleu d'Auvergne": {
+    "asset": "assets/quizipedia/guide-photos/cheese.bin",
+    "author": "PDPhoto.org",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bleu_d%27Auvergne_cheese.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 523714,
+    "size": 41438,
+    "sha256": "12ce54c9850ef312157409d395f7f2ef88a6024dedfd17c3209c620e2086af02"
+  },
+  "cheese/Kasseri": {
+    "asset": "assets/quizipedia/guide-photos/cheese.bin",
+    "author": "Catlemur",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kasseri_Leveti_AB.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 565152,
+    "size": 51606,
+    "sha256": "87aeead65ac05fe855baa2f582162a616d027cacb0ed15d79bb70aafd623b96e"
+  },
+  "sausage/Chistorra": {
+    "asset": "assets/quizipedia/guide-photos/sausage.bin",
+    "author": "Flickr user jlastras",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chistorra.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 682616,
+    "size": 27088,
+    "sha256": "ca6ab484bef7d7dfce8a446743fc243e6bd198b80fbfd6d024c443d591bef5e5"
+  },
+  "sausage/Longaniza": {
+    "asset": "assets/quizipedia/guide-photos/sausage.bin",
+    "author": "No machine-readable author provided. Ardo Beltz assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Longaniza.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 709704,
+    "size": 31212,
+    "sha256": "a47683914b21d1999645e17f2e6ba19f0d6d2cc3f4680a5b52be91770473e89c"
+  },
+  "sausage/Landjäger": {
+    "asset": "assets/quizipedia/guide-photos/sausage.bin",
+    "author": "MarkusHagenlocher",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Landj%C3%A4ger.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 740916,
+    "size": 37618,
+    "sha256": "b71be08cececddf2653cfb18dd861688acc0d5a1e36d8623ec4a75d530da7fd4"
+  },
+  "sausage/Kaszanka": {
+    "asset": "assets/quizipedia/guide-photos/sausage.bin",
+    "author": "Mariuszjbie",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaszanka.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 778534,
+    "size": 47384,
+    "sha256": "4620bb9f4b36148f4da59c614cd119ae2bdb9e96e02d287e67cd3b284f3b93a9"
+  },
+  "sausage/Pinkel": {
+    "asset": "assets/quizipedia/guide-photos/sausage.bin",
+    "author": "Pujanak",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Gruenkohl_mit_Pinkel.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 825918,
+    "size": 73804,
+    "sha256": "5c87e24c6559f1de851122e893ca6e36b4e6776f5f110c34ac1fdf45867cfc64"
+  },
+  "ham/Prosciutto cotto": {
+    "asset": "assets/quizipedia/guide-photos/ham.bin",
+    "author": "くろふね",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%83%97%E3%83%AD%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%83%E3%83%88%E3%81%AE%E3%83%94%E3%82%A2%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8A%EF%BC%88%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4%E4%B8%8B%E7%B7%8F%E4%B8%AD%E5%B1%B1%E5%BA%97%EF%BC%8920211018-P1250512.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 670466,
+    "size": 38742,
+    "sha256": "391c5387920783cbf0ad5d914105fc5e2be2136d79caef5a60e230c60f34bbca"
+  },
+  "ham/Presunto": {
+    "asset": "assets/quizipedia/guide-photos/ham.bin",
+    "author": "I, Carlos Botelho",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Presunto_de_Chaves.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 709208,
+    "size": 46484,
+    "sha256": "9b5d77175752177104a4322280f3c9075e4bf32af6a07f9015c67a19fc1d8857"
+  },
+  "ham/Kassler": {
+    "asset": "assets/quizipedia/guide-photos/ham.bin",
+    "author": "No machine-readable author provided. Achim Raschka assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kassler.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 755692,
+    "size": 46074,
+    "sha256": "317ffb80566744a3ce4ed0cdc61b2507d8056ed5a05c86fd3ec9aeb362942848"
+  },
+  "cured/Machaca": {
+    "asset": "assets/quizipedia/guide-photos/cured.bin",
+    "author": "Dale Cruse from San Francisco, CA, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Machaca_(32157311937).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 761348,
+    "size": 72950,
+    "sha256": "a712a8e302f0d484ca22a79ac64ea593098401d53cf2766bf060eae46476abc6"
+  },
+  "cured/Tocino": {
+    "asset": "assets/quizipedia/guide-photos/cured.bin",
+    "author": "Original uploaded by Kguirnela (Transfered by Diádoco )",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tocino.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 834298,
+    "size": 43546,
+    "sha256": "174fddd1f4345254672823e666c6f63e4a22752c9dff2be32dd3699433f1e254"
+  },
+  "cured/Khlea": {
+    "asset": "assets/quizipedia/guide-photos/cured.bin",
+    "author": "إيان",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%8A%D8%B6_%D8%A8%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%B9.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 877844,
+    "size": 79324,
+    "sha256": "1960036175ed8cb9591f2a94ea29caf9cdf06c0664aabcc9f297d4dd9a398129"
+  },
+  "steaks/Chuck steak": {
+    "asset": "assets/quizipedia/guide-photos/steaks.bin",
+    "author": "Hangsna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:H%C3%B6grev,_r%C3%A5.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 543688,
+    "size": 37460,
+    "sha256": "0e441af147b3c9bbb1d8c8633253d3a03e4344b09eb51efc4fef1ef640987444"
+  },
+  "steaks/Tafelspitz": {
+    "asset": "assets/quizipedia/guide-photos/steaks.bin",
+    "author": "RobertK",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tafelspitz.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 581148,
+    "size": 34348,
+    "sha256": "f40602153a684181f791bd20bdff604e69423a082574d2797c3ece9a151b6991"
+  },
+  "steaks/London broil": {
+    "asset": "assets/quizipedia/guide-photos/steaks.bin",
+    "author": "Jeremy Keith ( adactio@Flickr )",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:London_broil.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 615496,
+    "size": 58410,
+    "sha256": "f310148db69920e85fa294c92f163b50474791161519741669e6fbafcdf8d039"
+  },
+  "steaks/Matambre": {
+    "asset": "assets/quizipedia/guide-photos/steaks.bin",
+    "author": "Sbassi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matambrerelleno.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 673906,
+    "size": 62994,
+    "sha256": "2d85cf3253b0aaaa072a0b1a652e26b63e256ca76620d6b48b6f13da08408a95"
+  },
+  "beef/Tri-tip": {
+    "asset": "assets/quizipedia/guide-photos/beef.bin",
+    "author": "MCB at English Wikipedia",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tri-tip-MCB.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 459848,
+    "size": 67886,
+    "sha256": "1a734b566d2e763801997c56d67922158efc5a56414ac20c08a1ff209ce27da5"
+  },
+  "beef/Outside skirt": {
+    "asset": "assets/quizipedia/guide-photos/beef.bin",
+    "author": "Gatorfan252525",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_Grilled_Skirt_Steak_05-24-2021.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 527734,
+    "size": 71182,
+    "sha256": "b2c22f5d2ff10966f5b6b9c5abbac1f18d37073527685ec484f5fdf5ff15d537"
+  },
+  "beef/Suet": {
+    "asset": "assets/quizipedia/guide-photos/beef.bin",
+    "author": "FotoosvanRobin",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_suet-01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 598916,
+    "size": 48346,
+    "sha256": "58339e8636daee76ab5857ee3ccaccc2c55eae12ff96efa523ff2a7cf4996113"
+  },
+  "cuts/Foie gras": {
+    "asset": "assets/quizipedia/guide-photos/cuts.bin",
+    "author": "Charles Haynes from Bangalore, India",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Foie_gras_en_cocotte.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 570410,
+    "size": 32446,
+    "sha256": "f91751b831467b4b41e3335fdf8a515c7d872bf0c6d9fef03f8fe843c85993cb"
+  },
+  "cuts/Tail fat": {
+    "asset": "assets/quizipedia/guide-photos/cuts.bin",
+    "author": "Eaeeae",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuyruk.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 602856,
+    "size": 13148,
+    "sha256": "c7eec8689e8c890d304c54adb1151e8b3c91140a3040a63c7d43dd91bb111fb9"
+  },
+  "cuts/Poultry schmaltz": {
+    "asset": "assets/quizipedia/guide-photos/cuts.bin",
+    "author": "Rainer Zenz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gaenseschmalz-1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 616004,
+    "size": 15192,
+    "sha256": "5e051e40c12a17c8dd20bb3d7c680090507adea33e0a96aeec175af75fb2c13c"
+  },
+  "weather/Snow roller": {
+    "asset": "assets/quizipedia/guide-photos/weather.bin",
+    "author": "Perduejn",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_Roller_in_Rocky_Mountain_National_Park.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 364300,
+    "size": 48930,
+    "sha256": "7dc8c36838b881b15ae5017f64728d188b0c5368d7f7f10d431f2bb933ec965e"
+  },
+  "weather/Penitente": {
+    "asset": "assets/quizipedia/guide-photos/weather.bin",
+    "author": "Arvaki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Penitentes_Upper_Rio_Blanco_Argentine.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 413230,
+    "size": 22146,
+    "sha256": "96c8ef437f43e78be848a69cfc6fd17e10f263548b773e025f441315bbbe0883"
+  },
+  "weather/Sprite": {
+    "asset": "assets/quizipedia/guide-photos/weather.bin",
+    "author": "Matthew Dominick",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sprite_over_Southeast_Asia_from_ISS.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 435376,
+    "size": 23640,
+    "sha256": "a77e2b8b2af9c3b7f4d00e166ae4d28e6934ac5bd0842ea31ca18603a5a0b1d6"
+  },
+  "weather/Volcanic lightning": {
+    "asset": "assets/quizipedia/guide-photos/weather.bin",
+    "author": "Original image: Etrhamjr ( talk · contribs ), Retouching: Hike395 ( talk · contribs )",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taal_Lightning_Strike_During_Eruption_(retouched).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 459016,
+    "size": 14098,
+    "sha256": "2d1c9ba419c6be0c3cbb847a4be9513f0375e3d4744a2478764127c15614e398"
+  },
+  "weather/Fallstreak hole": {
+    "asset": "assets/quizipedia/guide-photos/weather.bin",
+    "author": "H. Raab ( User:Vesta )",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HolePunchCloud.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 473114,
+    "size": 26260,
+    "sha256": "b5f286ea975f8cd69909cae044df9793c82d14333f0c957ccc7f78dece23b980"
+  },
+  "hair/Ivy League": {
+    "asset": "assets/quizipedia/guide-photos/hair.bin",
+    "author": "Miguel Angel Azua Garcia",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MattDamonBU.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 528166,
+    "size": 14628,
+    "sha256": "e1a4b36ce989e7b47feafa10e1d3c9ed735524368c71fd1ab11d11117f05df9d"
+  },
+  "hair/Devilock": {
+    "asset": "assets/quizipedia/guide-photos/hair.bin",
+    "author": "Itsquitealright",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DevilockSteven.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 542794,
+    "size": 46024,
+    "sha256": "20110411a5a4e3fecef90d18867c2ec6aa63fcd82ac306be6027ede3edd61067"
+  },
+  "hair/High and tight": {
+    "asset": "assets/quizipedia/guide-photos/hair.bin",
+    "author": "Chrismillar",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Highandtight.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 588818,
+    "size": 20124,
+    "sha256": "991a838eaf7ffec4ef39b15c6a0afea9aeb2edb3d50e04c8d563b160f759f9e9"
+  },
+  "hair/Edgar cut": {
+    "asset": "assets/quizipedia/guide-photos/hair.bin",
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jairo_Martinez_in_2023.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 608942,
+    "size": 40972,
+    "sha256": "731e38e3ba1aea5e820cf59a511bb9ec62148071b30770027b8b5e298d7da761"
+  },
+  "branding/Porsche": {
+    "asset": "assets/quizipedia/guide-photos/branding.bin",
+    "author": "Gaspa / Francesco Gasparetti",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porsche_emblem_on_a_red_Porsche.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 227414,
+    "size": 14678,
+    "sha256": "b7ecb320bb36b94d295e3aaec8c7b77bd507d1fa6970f2228493dd7d0699e995",
+    "emblem": true
+  },
+  "branding/Prada": {
+    "asset": "assets/quizipedia/guide-photos/branding.bin",
+    "author": "Prada S.p.A.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 242092,
+    "size": 3386,
+    "sha256": "477abd88d3dd380b14bbda93669712a16d6f2276083abd43a93971264654297b",
+    "emblem": true
+  },
+  "branding/Burberry": {
+    "asset": "assets/quizipedia/guide-photos/branding.bin",
+    "author": "Burberry Group Plc.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Burberry_05.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 245478,
+    "size": 46378,
+    "sha256": "b704ba5b80028e26dd70a9a928bbce3ee6537b1702664bc2f644d1d412fbb53a",
+    "emblem": true
+  },
+  "branding/New Balance": {
+    "asset": "assets/quizipedia/guide-photos/branding.bin",
+    "author": "New Balance",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Balance_logo.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 291856,
+    "size": 14860,
+    "sha256": "707bafad6cbd103d24abebafec8ccecd96784774c16bba3264a1472b607cf9c2",
+    "emblem": true
+  },
+  "cars/GMC": {
+    "asset": "assets/quizipedia/guide-photos/cars.bin",
+    "author": "GM",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:GMC_logo_2010.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 104906,
+    "size": 2714,
+    "sha256": "72f2397349a5178045095c0f92e8c362c30081cf33e562a427823c79655367e2",
+    "emblem": true
+  },
+  "cars/Lucid": {
+    "asset": "assets/quizipedia/guide-photos/cars.bin",
+    "author": "Mr.choppers",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Lucid_Air_Grand_Touring_in_Zenith_Red,_front_left.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 107620,
+    "size": 40200,
+    "sha256": "a24921646f23d3ddc3a1fbcd5f487888b32f4c59861e126292d5ab3a15b5ae46"
+  },
+  "cars/Polestar": {
+    "asset": "assets/quizipedia/guide-photos/cars.bin",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Polestar_2,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0552).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 147820,
+    "size": 25798,
+    "sha256": "9f6797b27ad9d78715395998c4b1b25c210742e5dd584098bcf4c3e7c21ad6cd"
+  },
+  "cars/Geely": {
+    "asset": "assets/quizipedia/guide-photos/cars.bin",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Geely_Emgrand_EC7-RV,_front_8.5.18.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 173618,
+    "size": 39300,
+    "sha256": "245d09beacd06a08777aea3629bc9af6b5b9f4bf63e269641f43a23f3553095b"
+  },
+  "cars/Chery": {
+    "asset": "assets/quizipedia/guide-photos/cars.bin",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_Coupe_Concept_IMG_0926.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 212918,
+    "size": 31376,
+    "sha256": "950decff53329bb8399e7e7ec1df968bdd12001a8c9eb99077f3f428c18be556"
+  },
+  "landmarks/Rialto Bridge": {
+    "asset": "assets/quizipedia/guide-photos/landmarks.bin",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 678944,
+    "size": 52794,
+    "sha256": "32180dc861f9663e1fd9c2c9e7fd8435f04d1e7a154403ba802ef2004ae384eb"
+  },
+  "landmarks/Pont du Gard": {
+    "asset": "assets/quizipedia/guide-photos/landmarks.bin",
+    "author": "Benh LIEU SONG ( Flickr )",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 731738,
+    "size": 41326,
+    "sha256": "0d12068f02b3a8abf6acbec56424ef1d33770eb9b8f152068ed1eb28c802aef4"
+  },
+  "landmarks/Aqueduct of Segovia": {
+    "asset": "assets/quizipedia/guide-photos/landmarks.bin",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 773064,
+    "size": 62368,
+    "sha256": "65f73ab7f4460e58131515fdd8880f5d52132e4d32ad2d54475609266fd252f6"
+  },
+  "landmarks/Gateway Arch": {
+    "asset": "assets/quizipedia/guide-photos/landmarks.bin",
+    "author": "St_Louis_night_expblend.jpg : Daniel Schwen derivative work: ← fetch comms",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Louis_night_expblend_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 835432,
+    "size": 37130,
+    "sha256": "fcb0e735df503c0a50ab7dd87d78893c6cfd1adf506b194a8c859822b3a45cb0"
+  },
+  "landmarks/Château de Chambord": {
+    "asset": "assets/quizipedia/guide-photos/landmarks.bin",
+    "author": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Ch%C3%A2teau_de_Chambord_(view_from_the_southeast).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 872562,
+    "size": 70084,
+    "sha256": "b76ac9a6343fc83df35bb0d4f755b5bc4f42f05a862c467223c7d3c27d384197"
+  },
+  "flags/Saint Vincent and the Grenadines": {
+    "asset": "assets/quizipedia/guide-photos/flags.bin",
+    "author": "No machine-readable author provided. SKopp assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 90954,
+    "size": 3250,
+    "sha256": "d8ed3731899500c15118418303a6165d34aa559df80b40aa034156afb6a837e4",
+    "emblem": true
+  },
+  "flags/Saint Kitts and Nevis": {
+    "asset": "assets/quizipedia/guide-photos/flags.bin",
+    "author": "Edrice Lewis",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 94204,
+    "size": 9478,
+    "sha256": "6c02b8687a02133827f8eaaea34046bd098b016aad54e9fe185f55e7bd8a219e",
+    "emblem": true
+  },
+  "flags/Antigua and Barbuda": {
+    "asset": "assets/quizipedia/guide-photos/flags.bin",
+    "author": "Original: Sir Reginald Samuel Vector: David Benbennick",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 103682,
+    "size": 6502,
+    "sha256": "fb4063ef11b4e52f1bfac24f255cad4579842159367cc6c24b05d162067392db",
+    "emblem": true
+  },
+  "flags/Tuvalu": {
+    "asset": "assets/quizipedia/guide-photos/flags.bin",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tuvalu.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 110184,
+    "size": 9526,
+    "sha256": "da5f4a12584ea15b854d43e95013fd1a1b1fde22313440c34306fb4f3e6b5043",
+    "emblem": true
+  },
+  "flags/Marshall Islands": {
+    "asset": "assets/quizipedia/guide-photos/flags.bin",
+    "author": "No machine-readable author provided. SKopp assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 119710,
+    "size": 9990,
+    "sha256": "444486b58b732c1881b81099d3754f16f62bebf5bf5bb65c360af1f52f660edf",
+    "emblem": true
   }
 }
