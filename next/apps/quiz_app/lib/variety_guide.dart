@@ -37,6 +37,8 @@ class _GuidePhoto {
     required this.bytes,
     required this.ai,
     this.emblem = false,
+    this.caption,
+    this.captionEn,
     this.source,
     this.author,
     this.license,
@@ -54,7 +56,14 @@ class _GuidePhoto {
     if (bytes.isEmpty) {
       throw const FormatException('guide photo asset');
     }
-    if (ai) return _GuidePhoto(bytes: bytes, ai: true);
+    if (ai) {
+      return _GuidePhoto(
+        bytes: bytes,
+        ai: true,
+        caption: row['caption'] as String?,
+        captionEn: row['captionEn'] as String?,
+      );
+    }
     final source = row['source'];
     final author = row['author'];
     final license = row['license'];
@@ -71,6 +80,8 @@ class _GuidePhoto {
       bytes: bytes,
       ai: false,
       emblem: row['emblem'] == true,
+      caption: row['caption'] as String?,
+      captionEn: row['captionEn'] as String?,
       source: Uri.parse(source as String),
       author: author as String,
       license: license as String,
@@ -81,7 +92,7 @@ class _GuidePhoto {
   final Uint8List bytes;
   final bool ai, emblem;
   final Uri? source, licenseUrl;
-  final String? author, license;
+  final String? author, license, caption, captionEn;
 }
 
 bool _guideMatches(String slug, String term) =>
@@ -257,21 +268,28 @@ class _GuidePageState extends State<_GuidePage> {
         await bundle.loadString('assets/quizipedia/guide-photos.json'),
       ) as Map<String, dynamic>;
       final photos = <String, _GuidePhoto>{};
-      // One pack per collection keeps Light's update manifest below 2 MiB.
+      // New media ships separately, so Light can reuse older downloaded packs.
       final slug = widget.item.slug;
-      final path = 'assets/quizipedia/guide-photos/$slug.bin';
-      final pack = await bundle.load(path);
-      for (final entry in raw.entries) {
-        if (!entry.key.startsWith('$slug/')) continue;
-        try {
-          photos[entry.key] = _GuidePhoto.fromJson(
-            Map<String, dynamic>.from(entry.value as Map),
-            pack,
-          );
-        } catch (_) {
-          // A bad credit must not make unrelated, reviewed images disappear.
-        }
-      }
+      const dir = 'assets/quizipedia/guide-photos';
+      final packs = <String, Future<ByteData>>{};
+      final rows = raw.entries.where((row) => row.key.startsWith('$slug/'));
+      await Future.wait(
+        rows.map((entry) async {
+          try {
+            final row = Map<String, dynamic>.from(entry.value as Map);
+            final path = row['asset'] as String? ?? '$dir/$slug.bin';
+            if (path != '$dir/$slug.bin' &&
+                !RegExp(r'^assets/quizipedia/guide-photos/add-[0-9]+\.bin$')
+                    .hasMatch(path)) {
+              return;
+            }
+            final pack = await packs.putIfAbsent(path, () => bundle.load(path));
+            photos[entry.key] = _GuidePhoto.fromJson(row, pack);
+          } catch (_) {
+            // Other packs and articles remain available offline.
+          }
+        }),
+      );
       return photos;
     } catch (_) {
       return const {};
@@ -543,6 +561,11 @@ class _GuideImage extends StatelessWidget {
             ),
           ),
         ),
+        if ((ru ? photo.caption : photo.captionEn) case final caption?)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(caption, style: Theme.of(context).textTheme.bodySmall),
+          ),
         if (photo.ai)
           Padding(
             padding: const EdgeInsets.only(top: 4),

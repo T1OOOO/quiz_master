@@ -31,11 +31,22 @@ class _GuidePhotoAssets extends _DirectoryAssets {
       return Future.value(
         jsonEncode({
           'pilaf/Kashmiri pulao': {
+            'caption': 'Кашмирская подача',
+            'captionEn': 'Kashmiri presentation',
             'offset': 0,
             'size': base64Decode(_pixel).length,
             'ai': true,
           },
+          'pilaf/Unavailable': {
+            'asset': 'assets/quizipedia/guide-photos/add-99.bin',
+            'offset': 0,
+            'size': 1,
+            'ai': true,
+          },
           'pilaf/Havij polo': {
+            'asset': 'assets/quizipedia/guide-photos/add-01.bin',
+            'caption': 'Подача плова',
+            'captionEn': 'Pilaf presentation',
             'offset': 0,
             'size': base64Decode(_pixel).length,
             'source': 'https://commons.wikimedia.org/wiki/File:Test.webp',
@@ -57,7 +68,10 @@ class _GuidePhotoAssets extends _DirectoryAssets {
 
   @override
   Future<ByteData> load(String key) {
-    if (key == _photo) {
+    if (key == 'assets/quizipedia/guide-photos/add-99.bin') {
+      return Future.error(StateError('offline'));
+    }
+    if (key == _photo || key == 'assets/quizipedia/guide-photos/add-01.bin') {
       return Future.value(
         ByteData.sublistView(Uint8List.fromList(base64Decode(_pixel))),
       );
@@ -229,10 +243,12 @@ void main() {
       await tester.enterText(find.byType(TextField), 'Кашмирский');
       await tester.pumpAndSettle();
       expect(find.text('ИИ-иллюстрация'), findsOneWidget);
+      expect(find.text('Кашмирская подача'), findsOneWidget);
       expect(find.byType(Image), findsAtLeastNWidgets(1));
 
       await tester.enterText(find.byType(TextField), 'Хавидж');
       await tester.pumpAndSettle();
+      expect(find.text('Подача плова'), findsOneWidget);
       expect(find.textContaining('Example photographer'), findsOneWidget);
       expect(find.text('CC BY 4.0'), findsOneWidget);
       expect(tester.takeException(), isNull);

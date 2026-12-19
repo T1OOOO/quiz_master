@@ -56,13 +56,19 @@ def build():
             found[slug] = suffix, names
     photos = json.loads((APP / 'assets/quizipedia/guide-photos.json').read_text('utf8'))
     titles = {f'{slug}/{name}' for slug, (_, names) in found.items() for name in names[1::2]}
+    if titles != set(photos):
+        raise ValueError(f'Mismatched guide photos: {sorted(titles ^ set(photos))[:10]}')
     packs = {}
     ends = {}
     used = set()
     for key, photo in photos.items():
         asset = photo['asset']
         slug = key.split('/')[0]
-        if key not in titles or asset != f'assets/quizipedia/guide-photos/{slug}.bin':
+        if ('caption' in photo or 'captionEn' in photo) and not all(
+                isinstance(photo.get(f), str) and photo[f].strip() for f in ('caption', 'captionEn')):
+            raise ValueError(f'Incomplete bilingual caption: {key}')
+        if (asset != f'assets/quizipedia/guide-photos/{slug}.bin'
+                and not re.fullmatch(r'assets/quizipedia/guide-photos/add-[0-9]+\.bin', asset)):
             raise ValueError(f'Unexpected guide image: {key}')
         if asset not in packs:
             packs[asset] = (APP / asset).read_bytes()
