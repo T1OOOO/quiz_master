@@ -1266,9 +1266,20 @@ class _PictureTheory extends StatefulWidget {
 Iterable<String> _articleParagraphs(Set<String> paragraphs) sync* {
   final seen = <String>{};
   for (final paragraph in paragraphs) {
-    final parts = paragraph.split(' · ');
-    final body = parts.last.trim().split(RegExp(r'(?<=[.!?])\s+')).first;
-    if (body.isNotEmpty && seen.add(body)) yield paragraph;
+    final lines = <String>[];
+    for (final line in paragraph.split(RegExp(r'\n+'))) {
+      final text = line.trim();
+      if (text.isEmpty) continue;
+      final parts = text.split(' · ');
+      final fact = parts.last.trim();
+      if (fact.isNotEmpty && !seen.add(fact)) {
+        final label = parts.take(parts.length - 1).join(' · ').trim();
+        if (label.isNotEmpty && seen.add(label)) lines.add(label);
+        continue;
+      }
+      lines.add(text);
+    }
+    if (lines.isNotEmpty) yield lines.join('\n\n');
   }
 }
 

@@ -68,8 +68,8 @@ class _CutTrainerState extends State<_CutTrainer> {
       final item = _varietyItems.firstWhere(
         (candidate) => candidate.slug == slug,
       );
-      final rows = await _loadCards(bundle, item, widget.ru);
-      final en = widget.ru ? await _loadCards(bundle, item, false) : rows;
+      final rows = await _baseCards(bundle, item, widget.ru);
+      final en = widget.ru ? await _baseCards(bundle, item, false) : rows;
       for (final (index, row) in rows.indexed) {
         if (row.entry.asset?.isNotEmpty != true) continue;
         cards.add((row, item));
@@ -582,34 +582,32 @@ class _CutTrainerState extends State<_CutTrainer> {
     if (pair != null) await _showSpecimen(pair.$1, pair.$2);
   }
 
-  Future<void> _showSpecimen(_Specimen row, _VarietyItem item) =>
-      showModalBottomSheet<void>(
-        context: context,
-        useSafeArea: true,
-        isScrollControlled: true,
-        showDragHandle: true,
-        constraints: const BoxConstraints(maxWidth: 920),
-        builder: (_) => FractionallySizedBox(
-          heightFactor: .88,
-          child: SingleChildScrollView(
-            key: const Key('cut-detail'),
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AspectRatio(
-                  aspectRatio: 16 / 10,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: _SpecimenImage(row.entry, widget.ru, item.slug),
-                  ),
-                ),
-                _SpecimenStory(row, item, widget.ru),
-              ],
-            ),
+  Future<void> _showSpecimen(_Specimen row, _VarietyItem item) {
+    final details = _loadCards(DefaultAssetBundle.of(context), item, widget.ru);
+    return showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 920),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: .88,
+        child: SingleChildScrollView(
+          key: const Key('cut-detail'),
+          padding: const EdgeInsets.all(12),
+          child: FutureBuilder<List<_Specimen>>(
+            future: details,
+            builder: (_, snapshot) {
+              final enriched = snapshot.data
+                  ?.where((c) => c.entry.asset == row.entry.asset)
+                  .firstOrNull;
+              return _SpecimenStory(enriched ?? row, item, widget.ru);
+            },
           ),
         ),
-      );
+      ),
+    );
+  }
 
   Widget _cutButton(_CowRegion region, (String, String) cut) => FutureBuilder(
     future: _showcase,
