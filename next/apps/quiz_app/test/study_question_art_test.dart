@@ -24,12 +24,19 @@ void main() {
         read(file),
     ];
     final seen = <String>{};
+    final subjects = <String, String>{};
     for (final module in modules) {
       for (final row in module['questions']) {
         final id = row['id'] as String;
         expect(seen.add(id), isTrue, reason: id);
         final visual = images[id] as List?;
         expect(visual, isNotNull, reason: id);
+        final text = row['text'] as String;
+        expect(
+          subjects.putIfAbsent(jsonEncode(visual), () => text),
+          text,
+          reason: id,
+        );
         final kind = visual!.first;
         expect(
           const {
