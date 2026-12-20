@@ -67,6 +67,8 @@ void main() {
     expect(find.text('Nearby'), findsOneWidget);
     expect(find.text('Ancient Greek gods genealogy'), findsOneWidget);
     expect(find.text('Selected deity connections'), findsOneWidget);
+    await tester.tap(find.text('Nearby'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Cronus').first);
     await tester.pumpAndSettle();
     expect(find.text('Zeus'), findsWidgets);
@@ -94,9 +96,8 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('Nearby'), findsOneWidget);
-    await tester.tap(find.text('Whole tree'));
-    await tester.pump();
+    expect(find.text('Whole tree'), findsOneWidget);
+    expect(find.text('All · ${greekFamily.length}'), findsOneWidget);
     expect(find.byType(InteractiveViewer), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
     expect(find.text('Fit'), findsOneWidget);

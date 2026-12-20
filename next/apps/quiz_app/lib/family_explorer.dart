@@ -111,7 +111,9 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
   }
 
   bool _training = false;
-  bool _globalTree = false;
+  // The overview is the canonical starting point: it exposes every recorded
+  // branch. "Nearby" remains a quick inspection mode for one relationship.
+  bool _globalTree = true;
 
   @override
   void dispose() {
@@ -231,7 +233,10 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  void choose(String id) => setState(() => _selected = id);
+                  void choose(String id) => setState(() {
+                    if (!widget.royal) _search.clear();
+                    _selected = id;
+                  });
                   final diagram = _Diagram(
                     members: shown,
                     all: all,
@@ -617,7 +622,7 @@ class _FamilyForestState extends State<_FamilyForest> {
     super.dispose();
   }
 
-  void _center(Size view, {bool fit = false}) {
+  void _center(Size view, {bool fit = false, bool overview = false}) {
     final scene = _canvas.currentContext?.findRenderObject() as RenderBox?;
     final node = _target.currentContext?.findRenderObject() as RenderBox?;
     if (scene == null || (!fit && node == null)) return;
@@ -626,7 +631,7 @@ class _FamilyForestState extends State<_FamilyForest> {
         ? size.center(Offset.zero)
         : node!.localToGlobal(size.center(Offset.zero), ancestor: scene);
     final scale = math.min(
-      1.0,
+      overview ? (view.width / 1080).clamp(.44, .72) : 1.0,
       math.min(
         view.width / (size.width + 28),
         (view.height - 44).clamp(80.0, double.infinity) / (size.height + 16),
@@ -665,10 +670,11 @@ class _FamilyForestState extends State<_FamilyForest> {
         final wide = math.max(2440.0, constraints.maxWidth * 3);
         final size = constraints.biggest;
         if (_focused != focus || _viewport != size) {
+          final overview = _focused == null && matches.length == members.length;
           _focused = focus;
           _viewport = size;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _center(size);
+            if (mounted) _center(size, overview: overview);
           });
         }
         return Stack(
@@ -710,6 +716,74 @@ class _FamilyForestState extends State<_FamilyForest> {
                     ],
                   ),
                 ),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              left: 4,
+              child: FilledButton.tonalIcon(
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                ),
+                icon: const Icon(Icons.format_list_bulleted_rounded),
+                label: Text(
+                  ru ? 'Все · ${members.length}' : 'All · ${members.length}',
+                ),
+                onPressed: () async {
+                  final sorted = [...members]
+                    ..sort(
+                      (a, b) => (ru ? a.ru : a.en).compareTo(ru ? b.ru : b.en),
+                    );
+                  final chosen = await showModalBottomSheet<String>(
+                    context: context,
+                    showDragHandle: true,
+                    useSafeArea: true,
+                    isScrollControlled: true,
+                    builder: (sheet) => FractionallySizedBox(
+                      heightFactor: .78,
+                      child: Column(
+                        children: [
+                          Text(
+                            ru
+                                ? 'Персонажи и их родители'
+                                : 'People and their parents',
+                            style: Theme.of(sheet).textTheme.titleMedium,
+                          ),
+                          Expanded(
+                            child: Scrollbar(
+                              child: ListView.builder(
+                                itemCount: sorted.length,
+                                itemBuilder: (_, i) {
+                                  final person = sorted[i];
+                                  final parents = [
+                                    for (final id in person.parents)
+                                      if (byId[id] case final parent?)
+                                        ru ? parent.ru : parent.en,
+                                  ];
+                                  return ListTile(
+                                    selected: person.id == selected,
+                                    title: Text(ru ? person.ru : person.en),
+                                    subtitle: parents.isEmpty
+                                        ? null
+                                        : Text(parents.join(' · ')),
+                                    trailing: const Icon(
+                                      Icons.my_location_rounded,
+                                    ),
+                                    onTap: () =>
+                                        Navigator.pop(sheet, person.id),
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                  if (!mounted || chosen == null) return;
+                  onPick(chosen);
+                  if (chosen == focus) _center(size);
+                },
               ),
             ),
             Positioned(

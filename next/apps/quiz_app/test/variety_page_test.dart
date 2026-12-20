@@ -94,8 +94,13 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(choices, findsNWidgets(6));
-      await tester.ensureVisible(choices.first);
-      await tester.tap(choices.first);
+      // Leave space for the bottom navigation overlay on short screens.
+      await Scrollable.ensureVisible(
+        tester.element(choices.first),
+        alignment: .5,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(choices.first.hitTestable());
       await tester.pumpAndSettle();
       await tester.dragUntilVisible(
         find.text('Дальше'),

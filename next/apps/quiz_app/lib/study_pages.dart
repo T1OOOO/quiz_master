@@ -484,7 +484,7 @@ String _studyLibraryFolder(String category) => switch (category) {
   'Космонавты и астронавты' => 'Наука/Астрономия',
   'Физика' || 'Химия' || 'Геология' => 'Наука/$category',
   'Живопись' => 'Искусство/Живопись',
-  'География и страны' => 'География/Страны',
+  'География и страны' => 'География/Страны и флаги',
   _ => category,
 };
 
@@ -714,7 +714,13 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                             (
                               'Страны и флаги',
                               'Countries and flags',
-                              '/play/flags?read=1',
+                              '/play/fact-countries?read=1',
+                              Icons.public_outlined,
+                            ),
+                            (
+                              'Флаги: тренировка',
+                              'Flags: practice',
+                              '/play/flags?play=1',
                               Icons.flag_outlined,
                             ),
                             (
@@ -1309,40 +1315,6 @@ class StudyArticlePage extends ConsumerWidget {
 /// A lesson must prepare the learner for every question that follows it.
 /// Keep the full, source-backed answer guide in the same scrollable theory
 /// flow instead of hiding it behind another tab or after an attempt.
-// Mixed rounds keep the original bank identifier after the mix prefix.
-// Use a question photo first, then artwork from its subject, never a random
-// photograph of a different answer.
-String? _guideArt(StudyQuestion question) {
-  if (question.illustrationAsset != null) return question.illustrationAsset;
-  final id = question.id.replaceFirst(RegExp(r'^mix-[^-]+-'), '');
-  for (final subject in const [
-    'astronomy',
-    'biology',
-    'chemistry',
-    'physics',
-    'geology',
-    'ecology',
-  ]) {
-    if (id.startsWith('science-$subject-'))
-      return 'assets/quizipedia/lesson-$subject.webp';
-  }
-  if (id.startsWith('geography-') || id.startsWith('study-geography-')) {
-    return question.text.contains('широт')
-        ? 'assets/quizipedia/lesson-cat-coordinates.webp'
-        : 'assets/quizipedia/lesson-cat-map.webp';
-  }
-  for (final entry in homeChapterIndex.entries) {
-    if (!entry.key.startsWith('study/') || entry.value.isEmpty) continue;
-    final bank = entry.key.substring(6);
-    if (id.startsWith('$bank-') || id.startsWith('study-$bank-')) {
-      final asset = entry.value.first[5];
-      if (asset is String && asset.isNotEmpty)
-        return 'assets/quizipedia/$asset';
-    }
-  }
-  return null;
-}
-
 class _StudyPracticeGuide extends StatefulWidget {
   const _StudyPracticeGuide({required this.questions, required this.russian});
 
@@ -1428,14 +1400,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ),
-                        if (_guideArt(question) case final path?) ...[
-                          const SizedBox(width: 12),
-                          SizedBox(
-                            width: 94,
-                            height: 80,
-                            child: _ReadingImage(path: path, compact: true),
-                          ),
-                        ],
+                        _QuestionArt(question: question, compact: true),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -1479,9 +1444,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                               .titleLarge,
                                         ),
                                         const SizedBox(height: 16),
-                                        if (_guideArt(question)
-                                            case final path?)
-                                          _ReadingImage(path: path),
+                                        _QuestionArt(question: question),
                                         if (question.secondIllustrationAsset
                                             case final path?)
                                           _ReadingImage(path: path),

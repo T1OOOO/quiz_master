@@ -227,10 +227,10 @@ void main() {
       await tester.pumpAndSettle();
       final covers = <String>{};
       for (final id in [
-        'capitals-africa',
-        'capitals-europe',
         'flags-africa',
         'flags-europe',
+        'capitals-africa',
+        'capitals-europe',
       ]) {
         final tile = find.byKey(ValueKey('/quiz/prep-$id?round=0&play=1'));
         await tester.scrollUntilVisible(
@@ -250,7 +250,7 @@ void main() {
         covers.add((provider as AssetImage).assetName);
       }
       expect(covers, hasLength(4));
-      final flags = find.widgetWithText(ListTile, 'Флаги');
+      final flags = find.widgetWithText(ListTile, 'Страны и флаги');
       expect(tester.widget<ListTile>(flags).leading, isA<ClipRRect>());
       await tester.tap(flags);
       await tester.pumpAndSettle();
@@ -258,10 +258,6 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('toc-browse')));
       await tester.pumpAndSettle();
-      expect(
-        find.byKey(const ValueKey('/quiz/prep-capitals-africa?round=0&play=1')),
-        findsNothing,
-      );
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('/quiz/prep-flags-africa?round=0&play=1')),
         180,
@@ -276,6 +272,20 @@ void main() {
         find.byKey(const ValueKey('/quiz/prep-flags-africa?round=0&play=1')),
         findsOneWidget,
       );
+      final capitals = find.byKey(
+        const ValueKey('/quiz/prep-capitals-africa?round=0&play=1'),
+      );
+      await tester.scrollUntilVisible(
+        capitals,
+        180,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('play-home-География')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(capitals, findsOneWidget);
     },
   );
 
@@ -503,6 +513,13 @@ void main() {
           discoveryCatalogProvider.overrideWith(
             (_) async => [
               const CatalogPack(
+                'prep-capitals-world',
+                'Столицы мира',
+                'Города и столицы',
+                'География',
+                20,
+              ),
+              const CatalogPack(
                 'gastronomy-spices-and-ingredients',
                 'Специи и соусы',
                 'Ингредиенты',
@@ -585,6 +602,59 @@ void main() {
       find.byKey(const ValueKey('/series/play/flags?part=0')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('countries, flags and their guide share one geography section', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          discoveryCatalogProvider.overrideWith(
+            (_) async => [
+              const CatalogPack(
+                'prep-flags-world',
+                'Флаги мира',
+                'Флаги стран',
+                'География',
+                20,
+              ),
+            ],
+          ),
+          studyModulesProvider.overrideWith(
+            (_) async => [
+              const StudyModule(
+                id: 'geography-countries',
+                title: 'Страны',
+                description: 'Страны и их флаги',
+                category: 'География и страны',
+                readingMinutesEstimate: 1,
+                articleMarkdown: '',
+                objectives: [],
+                sourceQuizIds: [],
+                sources: [],
+                questions: [],
+              ),
+            ],
+          ),
+        ],
+        child: const QuizApp(initialLocation: '/quizipedia?topic=География'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Страны и флаги'), findsWidgets);
+    final flags = find.byKey(const ValueKey('country-filter/Флаги мира'));
+    expect(flags, findsOneWidget);
+    await tester.tap(flags);
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(flags).selected, isTrue);
+    expect(
+      find.byKey(const ValueKey('/atlas/map-preview?practice=find')),
+      findsNothing,
+    );
+    await tester.tap(flags);
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(flags).selected, isFalse);
   });
   testWidgets(
     'every shipped theme has unique art and announces its topic count',

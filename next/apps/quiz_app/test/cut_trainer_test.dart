@@ -72,6 +72,7 @@ void main() {
       await tester.tap(find.byKey(const Key('cut-region-rib')));
       await tester.pump();
       expect(find.text('Рибай'), findsOneWidget);
+      expect(find.text('3 · Рёберная часть'), findsOneWidget);
 
       final start = find.byKey(const Key('cut-trainer-start'));
       await tester.ensureVisible(start);
@@ -79,6 +80,7 @@ void main() {
       await tester.pump();
       expect(find.textContaining('Где находится'), findsOneWidget);
       expect(find.text('Голова и щёки'), findsNothing);
+      expect(find.textContaining('· Рёберная часть'), findsNothing);
       expect(find.text('Участок 1'), findsOneWidget);
       final wrongOption = find.byKey(const Key('cut-option-chuck'));
       await tester.ensureVisible(wrongOption);

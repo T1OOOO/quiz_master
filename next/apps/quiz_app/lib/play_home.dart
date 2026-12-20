@@ -93,7 +93,10 @@ const _pictureSections = {
   'Песни': ['songTitles', 'songPerformers', 'hits'],
   'Люди': ['presenters', 'notablePeople', 'childhoodPhotos'],
   'Живопись': ['paintings', 'painters'],
-  'Страны': ['flags', 'fact-countries'],
+  // Keep the complementary country and flag rounds together.  Previously
+  // they were separated between a generic "Countries" shelf, theory and the
+  // map, so a learner had to know their individual route to continue.
+  'Страны и флаги': ['flags', 'fact-countries'],
   'Достопримечательности': ['landmarks', 'fact-landmarks'],
   'Анатомия': [
     'organs',
@@ -276,11 +279,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   final _catalogScroll = ScrollController();
   final _search = TextEditingController();
   String _query = '';
+  String? _countryFilter;
   @override
   void didUpdateWidget(_PlayHome oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.topic != widget.topic || oldWidget.mode != widget.mode) {
       _branch = null;
+      _countryFilter = null;
       _tocSearch.clear();
     }
   }
@@ -657,6 +662,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       sectionByPath[path] = sectionByPath['$path/practice'] = switch (m.id) {
         'guinea-pigs' => 'Морские свинки',
         'nature' || 'nature-evolution' => 'Эволюция и природа',
+        'geography-countries' => 'Страны и флаги',
         _ => sports?.sections[m.id] ?? m.category,
       };
     }
@@ -665,7 +671,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     }
     for (final p in packs.value ?? const <CatalogPack>[]) {
       final id = playableQuizId(p.id);
-      final section = id.startsWith('cats-')
+      final section =
+          id.startsWith('prep-flags-') || id.startsWith('prep-capitals-')
+          ? 'Страны и флаги'
+          : id.startsWith('cats-')
           ? 'Кошки'
           : id.startsWith('dogs-')
           ? 'Собаки'
@@ -675,6 +684,22 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       sectionByPath[_quizLocation(id, null, null, play: true)] = section;
       sectionByPath['/quiz/${Uri.encodeComponent(id)}/prepare?read=1'] =
           section;
+    }
+    // Picture/fact rounds, packs and map exercises use different routes, but
+    // are one country-learning cluster in the catalogue.
+    for (final path in const [
+      '/play/flags',
+      '/play/flags?read=1',
+      '/play/flags?play=1',
+      '/play/fact-countries',
+      '/play/fact-countries?read=1',
+      '/study/geography-countries',
+      '/study/geography-countries/practice',
+      '/atlas/map-preview',
+      '/atlas/map-preview?practice=outline',
+      '/atlas/map-preview?practice=find',
+    ]) {
+      sectionByPath[path] = 'Страны и флаги';
     }
     for (final g in [...games, ...theoryResults]) {
       if (g.topic == 'Природа')
@@ -709,8 +734,11 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         selectedSection == null &&
         _query.trim().isEmpty &&
         sections.isNotEmpty;
-    String sectionName(String key) =>
-        ru ? key : _natureEnglish[key] ?? sports?.english[key] ?? key;
+    String sectionName(String key) => ru
+        ? key
+        : key == 'Страны и флаги'
+        ? 'Countries and flags'
+        : _natureEnglish[key] ?? sports?.english[key] ?? key;
     void setSection(String? value) {
       context.push(
         Uri(
@@ -740,6 +768,27 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     }
 
     final words = normalize(_query).trim().split(RegExp(r'\s+'));
+    final countryFilters =
+        current == 'География' &&
+            !theory &&
+            (selectedSection == null || selectedSection == 'Страны и флаги') &&
+            _query.trim().isEmpty
+        ? [
+            for (final title in [
+              t('Флаги мира', 'World flags'),
+              t('Столицы мира', 'World capitals'),
+              t('Страны на карте', 'Countries on the map'),
+              t('Страноведение', 'Country profiles'),
+            ])
+              if (topicItems.any(
+                (g) => leaves[g.path]?.any((l) => l.shelf == title) == true,
+              ))
+                title,
+          ]
+        : const <String>[];
+    final filter = countryFilters.contains(_countryFilter)
+        ? _countryFilter
+        : null;
     final results = overview
         ? const <_GameLink>[]
         : (theory
@@ -753,6 +802,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                           ]
                         : topicItems))
               .where((g) {
+                if (filter != null &&
+                    !(leaves[g.path]?.any((l) => l.shelf == filter) ?? false))
+                  return false;
                 if (current != null &&
                     selectedSection != null &&
                     sectionByPath[g.path] != selectedSection)
@@ -986,7 +1038,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             'География и страны' => 'coordinates',
             'Достопримечательности' => 'geo-landmarks',
             'Столицы' => 'geo-capitals-world',
-            'Страны' => 'globe',
+            'Страны' || 'Страны и флаги' => 'globe',
             'Флаги' => 'flags-world',
             _ => null,
           };
@@ -1740,6 +1792,24 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     if (!short || current != null) searchBox,
+                    if (countryFilters.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          for (final option in countryFilters)
+                            FilterChip(
+                              key: ValueKey('country-filter/$option'),
+                              label: Text(option),
+                              selected: option == filter,
+                              onSelected: (v) => setState(
+                                () => _countryFilter = v ? option : null,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                     if (!overview) const SizedBox(height: 12),
                     if (overview || (short && current == null)) ...[
                       SizedBox(height: short ? 4 : 8),

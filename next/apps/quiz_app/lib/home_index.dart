@@ -34,6 +34,19 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
       ),
     ];
   }
+  // Keep country exercises together on both the overview and topic grids.
+  final countryShelf = switch (key) {
+    'play/flags' => ru ? 'Флаги мира' : 'World flags',
+    'play/find' ||
+    'play/outline' => ru ? 'Страны на карте' : 'Countries on the map',
+    'study/geography-countries' ||
+    'play/fact-countries' => ru ? 'Страноведение' : 'Country profiles',
+    _ when key.startsWith('quiz/prep-flags-') =>
+      ru ? 'Флаги мира' : 'World flags',
+    _ when key.startsWith('quiz/prep-capitals-') =>
+      ru ? 'Столицы мира' : 'World capitals',
+    _ => null,
+  };
   final parts = index[key] as List?;
   if (parts == null || uri.queryParameters.containsKey('group')) return [];
   return [
@@ -51,7 +64,7 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
         subject: game.title,
         topic: game.topic,
         art: 'assets/quizipedia/${row[5]}',
-        shelf: ru ? row[6] as String : game.title,
+        shelf: countryShelf ?? (ru ? row[6] as String : game.title),
         count:
             kind == 'play' &&
                 PictureQuizPage.games(false).any((g) => g.id == id)
@@ -84,7 +97,20 @@ List<List<_Leaf>> _shelvesOfTen(List<_Leaf> rows) {
     (shelves[card.shelf] ??= []).add(card);
   }
   return [
-    for (final group in shelves.values)
+    for (final group in [
+      for (final title in const [
+        'Флаги мира',
+        'World flags',
+        'Столицы мира',
+        'World capitals',
+        'Страны на карте',
+        'Countries on the map',
+        'Страноведение',
+        'Country profiles',
+      ])
+        if (shelves.remove(title) case final cards?) cards,
+      ...shelves.values,
+    ])
       for (int i = 0; i < group.length; i += 10)
         group.sublist(i, min(i + 10, group.length)),
   ];

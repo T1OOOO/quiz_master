@@ -384,6 +384,9 @@ class _CutTrainerState extends State<_CutTrainer> {
     builder: (context, constraints) {
       final width = constraints.maxWidth.clamp(0.0, 680.0).toDouble();
       final height = width * .52;
+      final selectedRegion = _selected == null || _training
+          ? null
+          : _regions.firstWhere((region) => region.id == _selected);
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -502,6 +505,13 @@ class _CutTrainerState extends State<_CutTrainer> {
                             ),
                           );
                         }),
+                      if (selectedRegion != null)
+                        _selectedCutCallout(
+                          selectedRegion,
+                          width,
+                          height,
+                          scheme,
+                        ),
                     ],
                   ),
                 ),
@@ -576,6 +586,66 @@ class _CutTrainerState extends State<_CutTrainer> {
       size: Size(width, height),
       yaw: _yaw,
       pitch: _pitch,
+    );
+  }
+
+  /// A persistent visual answer for guide mode.  Selection may come from the
+  /// tree, a cut photo or the 3D surface, so the label is anchored through
+  /// the same projection as the highlighted mesh rather than a fixed panel.
+  Widget _selectedCutCallout(
+    _CowRegion region,
+    double width,
+    double height,
+    ColorScheme scheme,
+  ) {
+    final point = _projectRegion(region, width, height);
+    const calloutWidth = 166.0;
+    final left = (point.dx - calloutWidth / 2)
+        .clamp(4.0, max(4.0, width - calloutWidth - 4))
+        .toDouble();
+    final placeBelow = point.dy < height * .29;
+    final top = (placeBelow ? point.dy + 24 : point.dy - 58)
+        .clamp(2.0, max(2.0, height - 52))
+        .toDouble();
+    return Positioned(
+      left: left,
+      top: top,
+      width: calloutWidth,
+      child: IgnorePointer(
+        child: Semantics(
+          label: _t(
+            'Выбранная область: ${region.title(true)}',
+            'Selected area: ${region.title(false)}',
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer.withValues(alpha: .96),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: scheme.primary, width: 1.4),
+              boxShadow: [
+                BoxShadow(
+                  color: scheme.shadow.withValues(alpha: .20),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              child: Text(
+                '${_marker(region)} · ${region.title(widget.ru)}',
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: scheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
