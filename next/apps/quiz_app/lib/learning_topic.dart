@@ -58,9 +58,9 @@ class LearningTopicTabs extends StatelessWidget {
           Expanded(
             child: _LearningPanes(
               builders: [
+                theory,
                 if (ru && article != null)
                   (_) => TopicEssay(article!, page: true),
-                theory,
                 practice,
               ],
             ),
@@ -157,7 +157,7 @@ class LessonNavigation extends StatelessWidget {
               ),
               if (reference)
                 tab(
-                  ru ? 'Справочник' : 'Reference',
+                  ru ? 'Обзор' : 'Overview',
                   Icons.library_books_outlined,
                   'fact-reference',
                 ),

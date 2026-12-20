@@ -342,16 +342,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
           ),
           GoRoute(
             path: '/lesson/play/:id',
-            redirect: (context, state) =>
-                const {
-                      'find',
-                      'outline',
-                    }.contains(state.pathParameters['id']) &&
-                    Localizations.localeOf(context).languageCode == 'ru'
-                ? null
+            redirect: (_, state) =>
+                const {'find', 'outline'}.contains(state.pathParameters['id'])
+                ? '/atlas/map-preview'
                 : '/quizipedia',
-            builder: (_, state) =>
-                _AtlasEssayPage(id: state.pathParameters['id']!),
           ),
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(

@@ -12,9 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_media.dart';
-import 'fact_theory.dart';
 import 'family_explorer.dart';
-import 'topic_essay.dart';
 import 'fact_practice_models.dart';
 
 String _factMediaEntityId(StudyFact fact) {
@@ -368,10 +366,6 @@ class _FactPracticePageState extends State<FactPracticePage> {
     }
     final cards = groups.values.toList();
     final theme = Theme.of(context);
-    final lesson =
-        factTheoryLessons[_scope] ??
-        factTheoryLessons[visible.firstOrNull?.fact.scope] ??
-        factTheoryLessons.values.first;
     if (_page >= cards.length) _page = 0;
     final active = cards.isEmpty ? <FactQuestion>[] : cards[_page];
     final ordered = [...active];
@@ -402,50 +396,9 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(14, 8, 14, 78),
                 children: [
-                  ...[
-                    if (_scope != 'countries' &&
-                        _ru &&
-                        factTheoryLessons.containsKey(_scope))
-                      TopicEssay('play/fact-$_scope'),
-                    if (_scope == 'greek') ...[
-                      const SizedBox(height: 12),
-                      const FamilyExplorer(royal: false),
-                    ],
+                  if (_scope == 'greek') ...[
+                    const FamilyExplorer(royal: false),
                     const SizedBox(height: 12),
-                    if (_scope != 'countries')
-                      Card(
-                        color: theme.colorScheme.secondaryContainer,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _ru ? lesson.titleRu : lesson.titleEn,
-                                style: theme.textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(_ru ? lesson.ideaRu : lesson.ideaEn),
-                              const SizedBox(height: 12),
-                              Text(_ru ? lesson.exampleRu : lesson.exampleEn),
-                              const SizedBox(height: 12),
-                              Text(_ru ? lesson.promptRu : lesson.promptEn),
-                              TextButton.icon(
-                                onPressed: () => launchUrl(
-                                  Uri.parse(lesson.sourceUrl),
-                                  mode: LaunchMode.externalApplication,
-                                ),
-                                icon: const Icon(Icons.open_in_new, size: 16),
-                                label: Text(
-                                  _ru ? lesson.sourceRu : lesson.sourceEn,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                   ],
                   Row(
                     children: [

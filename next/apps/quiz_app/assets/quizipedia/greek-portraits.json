@@ -61,5 +61,50 @@
     "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
     "source_url": "https://commons.wikimedia.org/wiki/File:Hestia_drawing.png",
     "source": "Dr. Vollmers Wörterbuch der Mythologie aller Völker, 1874"
+  },
+  "perseus": {
+    "title": "Perseus Triumphant",
+    "artist": "Antonio Canova (1757-1822); photograph by Marie-Lan Nguyen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Perseus_Canova_Pio-Clementino_Inv969.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "Marble statue of Perseus holding Medusa head, Vatican Museums, circa 1800",
+    "license": "Public domain dedication",
+    "asset": "assets/quizipedia/greek-portraits.bin#390758,135156"
+  },
+  "medusa": {
+    "title": "Medusa",
+    "artist": "Oliver Herford (1863-1935)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Mythological_Zoo,_Medusa.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "source": "Illustration from The Mythological Zoo, 1912",
+    "license": "Public domain",
+    "asset": "assets/quizipedia/greek-portraits.bin#525914,87067"
+  },
+  "heracles": {
+    "title": "Heracles strangling the snakes",
+    "artist": "Berlin Painter; photograph by Marie-Lan Nguyen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Herakles_strangling_snakes_Louvre_G192.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "source": "Detail of Attic red-figure stamnos, c. 480-470 BCE, Louvre",
+    "license": "Public domain",
+    "asset": "assets/quizipedia/greek-portraits.bin#612981,192638"
+  },
+  "prometheus": {
+    "title": "Prometheus",
+    "artist": "Theodoor Rombouts (1597-1637)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Theodoor_Rombouts_-_Prometheus.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "Painting of Prometheus; faithful public-domain reproduction",
+    "license": "CC0 / Public domain",
+    "asset": "assets/quizipedia/greek-portraits.bin#805619,150489"
+  },
+  "dionysus": {
+    "title": "Dionysus sarcophagus",
+    "artist": "Roman sculptor; photograph by Haiduc",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dionysus_Sarcophagus.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "source": "Roman marble sarcophagus with Triumph of Dionysus, c. 260-270 CE, Metropolitan Museum of Art",
+    "license": "Public domain dedication",
+    "asset": "assets/quizipedia/greek-portraits.bin#956108,191824"
   }
 }

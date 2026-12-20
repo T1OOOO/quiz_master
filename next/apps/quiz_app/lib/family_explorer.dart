@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'family_data.dart';
@@ -14,6 +16,9 @@ const _greekPortraits = <String, String>{
   'apollo': 'assets/quizipedia/media-greek-apollo.jpg',
   'artemis': 'assets/quizipedia/media-greek-artemis.jpg',
 };
+const _treeNodeWidth = 112.0;
+const _treeNodeHeight = 112.0;
+const _treeGapY = 54.0;
 
 const _packedGreekPortraits = <String, _PackedGreekPortrait>{
   'hades': _PackedGreekPortrait(
@@ -60,6 +65,25 @@ const _packedGreekPortraits = <String, _PackedGreekPortrait>{
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hestia_drawing.png',
   ),
 };
+
+final _portraitMetadata = rootBundle
+    .loadString('assets/quizipedia/greek-portraits.json')
+    .then((text) {
+      final raw = jsonDecode(text) as Map<String, dynamic>;
+      return raw.map((id, value) {
+        final row = value as Map<String, dynamic>;
+        return MapEntry(
+          id,
+          _PackedGreekPortrait(
+            asset: row['asset'] as String,
+            artist: row['artist'] as String? ?? 'Unknown author',
+            license: row['license'] as String? ?? 'See source',
+            sourceUrl: row['source_url'] as String,
+          ),
+        );
+      });
+    })
+    .catchError((_) => <String, _PackedGreekPortrait>{});
 
 class _PackedGreekPortrait {
   const _PackedGreekPortrait({
@@ -111,7 +135,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
               .toList();
     FamilyMember? current;
     for (final member in all) {
-      if (member.id == _selected && shown.contains(member)) {
+      if (member.id == _selected) {
         current = member;
         break;
       }
@@ -167,7 +191,18 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
           else ...[
             TextField(
               controller: _search,
-              onChanged: (_) => setState(() {}),
+              onChanged: (value) => setState(() {
+                final query = value.trim().toLowerCase();
+                if (query.isEmpty) return;
+                final match = all
+                    .where(
+                      (member) =>
+                          member.ru.toLowerCase() == query ||
+                          member.en.toLowerCase() == query,
+                    )
+                    .firstOrNull;
+                if (match != null) _selected = match.id;
+              }),
               decoration: InputDecoration(
                 isDense: true,
                 prefixIcon: const Icon(Icons.search),
@@ -187,6 +222,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                     child: _Diagram(
                       members: shown,
                       all: all,
+                      tree: !widget.royal,
                       ru: ru,
                       selected: _selected,
                       onPick: (id) => setState(() => _selected = id),
@@ -217,17 +253,28 @@ class _Diagram extends StatelessWidget {
   const _Diagram({
     required this.members,
     required this.all,
+    required this.tree,
     required this.ru,
     required this.selected,
     required this.onPick,
   });
   final List<FamilyMember> members;
   final List<FamilyMember> all;
+  final bool tree;
   final bool ru;
   final String? selected;
   final ValueChanged<String> onPick;
   @override
   Widget build(BuildContext context) {
+    if (tree) {
+      return _FamilyTree(
+        members: all,
+        matches: members.map((member) => member.id).toSet(),
+        ru: ru,
+        selected: selected,
+        onPick: onPick,
+      );
+    }
     final groups = <String, List<FamilyMember>>{};
     for (final m in members) {
       (groups[m.group] ??= []).add(m);
@@ -286,6 +333,247 @@ class _Diagram extends StatelessWidget {
       ),
     );
   }
+}
+
+class _FamilyTree extends StatefulWidget {
+  const _FamilyTree({
+    required this.members,
+    required this.matches,
+    required this.ru,
+    required this.selected,
+    required this.onPick,
+  });
+  final List<FamilyMember> members;
+  final Set<String> matches;
+  final bool ru;
+  final String? selected;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<_FamilyTree> createState() => _FamilyTreeState();
+}
+
+class _FamilyTreeState extends State<_FamilyTree> {
+  final _transform = TransformationController();
+  static const _gapX = 22.0;
+  bool _fitted = false;
+  String? _pendingFocus = 'zeus';
+
+  @override
+  void didUpdateWidget(_FamilyTree oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected != widget.selected && widget.selected != null) {
+      _pendingFocus = widget.selected;
+    }
+  }
+
+  @override
+  void dispose() {
+    _transform.dispose();
+    super.dispose();
+  }
+
+  Map<String, int> _generations() {
+    final byId = {for (final member in widget.members) member.id: member};
+    final result = <String, int>{};
+    int level(FamilyMember member, Set<String> visiting) {
+      final cached = result[member.id];
+      if (cached != null) return cached;
+      if (!visiting.add(member.id)) return 0;
+      final parents = [
+        for (final id in member.parents)
+          if (byId[id] case final parent?) parent,
+      ];
+      final value = parents.isEmpty
+          ? 0
+          : parents.map((parent) => level(parent, visiting)).reduce(math.max) +
+                1;
+      visiting.remove(member.id);
+      result[member.id] = value;
+      return value;
+    }
+
+    for (final member in widget.members) {
+      level(member, <String>{});
+    }
+    return result;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final generations = _generations();
+    final rows = <int, List<FamilyMember>>{};
+    for (final member in widget.members) {
+      (rows[generations[member.id]!] ??= []).add(member);
+    }
+    for (final row in rows.values) {
+      row.sort((a, b) => a.parents.join('|').compareTo(b.parents.join('|')));
+    }
+    final widest = rows.values.map((row) => row.length).fold(1, math.max);
+    final width = 48 + widest * (_treeNodeWidth + _gapX);
+    final height = 52 + rows.length * (_treeNodeHeight + _treeGapY);
+    final positions = <String, Offset>{};
+    for (final entry in rows.entries) {
+      final rowWidth = entry.value.length * (_treeNodeWidth + _gapX) - _gapX;
+      final start = (width - rowWidth) / 2;
+      for (final (index, member) in entry.value.indexed) {
+        positions[member.id] = Offset(
+          start + index * (_treeNodeWidth + _gapX),
+          30 + entry.key * (_treeNodeHeight + _treeGapY),
+        );
+      }
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = math
+            .min(constraints.maxWidth / width, constraints.maxHeight / height)
+            .clamp(.28, .72);
+        void fit() {
+          _transform.value = Matrix4.identity()
+            ..translate((constraints.maxWidth - width * scale) / 2, 8)
+            ..scale(scale);
+        }
+
+        void focus(String id) {
+          final at = positions[id];
+          if (at == null) return fit();
+          const readable = .86;
+          _transform.value = Matrix4.identity()
+            ..translate(
+              constraints.maxWidth / 2 -
+                  (at.dx + _treeNodeWidth / 2) * readable,
+              constraints.maxHeight / 2 -
+                  (at.dy + _treeNodeHeight / 2) * readable,
+            )
+            ..scale(readable);
+        }
+
+        final target = _pendingFocus;
+        if (!_fitted || target != null) {
+          _fitted = true;
+          _pendingFocus = null;
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => target == null ? fit() : focus(target),
+          );
+        }
+        return Semantics(
+          label: widget.ru
+              ? 'Масштабируемое дерево родства. Проведите пальцем для перемещения, разведите пальцы для масштаба.'
+              : 'Zoomable family tree. Drag to pan and pinch to zoom.',
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: InteractiveViewer(
+                  transformationController: _transform,
+                  minScale: math.min(.28, scale),
+                  maxScale: 2.6,
+                  boundaryMargin: const EdgeInsets.all(280),
+                  constrained: false,
+                  child: SizedBox(
+                    width: width,
+                    height: height,
+                    child: Stack(
+                      children: [
+                        CustomPaint(
+                          size: Size(width, height),
+                          painter: _FamilyEdges(
+                            members: widget.members,
+                            positions: positions,
+                            selected: widget.selected,
+                          ),
+                        ),
+                        for (final member in widget.members)
+                          Positioned(
+                            left: positions[member.id]!.dx,
+                            top: positions[member.id]!.dy,
+                            child: Opacity(
+                              opacity:
+                                  widget.matches.isEmpty ||
+                                      widget.matches.contains(member.id) ||
+                                      member.id == widget.selected
+                                  ? 1
+                                  : .34,
+                              child: _PersonNode(
+                                member: member,
+                                ru: widget.ru,
+                                selected: member.id == widget.selected,
+                                onTap: () {
+                                  widget.onPick(member.id);
+                                  focus(member.id);
+                                },
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 4,
+                top: 4,
+                child: FilledButton.tonalIcon(
+                  onPressed: fit,
+                  icon: const Icon(Icons.fit_screen, size: 18),
+                  label: Text(widget.ru ? 'Вписать' : 'Fit'),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _FamilyEdges extends CustomPainter {
+  const _FamilyEdges({
+    required this.members,
+    required this.positions,
+    required this.selected,
+  });
+  final List<FamilyMember> members;
+  final Map<String, Offset> positions;
+  final String? selected;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final normal = Paint()
+      ..color = const Color(0xff76a7cf).withValues(alpha: .54)
+      ..strokeWidth = 1.6
+      ..style = PaintingStyle.stroke;
+    final active = Paint()
+      ..color = const Color(0xffffd166)
+      ..strokeWidth = 2.8
+      ..style = PaintingStyle.stroke;
+    for (final child in members) {
+      final childAt = positions[child.id];
+      if (childAt == null) continue;
+      for (final parentId in child.parents) {
+        final parentAt = positions[parentId];
+        if (parentAt == null) continue;
+        final from =
+            parentAt + const Offset(_treeNodeWidth / 2, _treeNodeHeight);
+        final to = childAt + const Offset(_treeNodeWidth / 2, 0);
+        final path = Path()
+          ..moveTo(from.dx, from.dy)
+          ..cubicTo(
+            from.dx,
+            from.dy + _treeGapY / 2,
+            to.dx,
+            to.dy - _treeGapY / 2,
+            to.dx,
+            to.dy,
+          );
+        final linked = child.id == selected || parentId == selected;
+        canvas.drawPath(path, linked ? active : normal);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FamilyEdges old) =>
+      old.selected != selected || old.positions != positions;
 }
 
 /// A focused branch makes the parent-child links visible without drawing a
@@ -451,20 +739,18 @@ class _PersonNode extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (_hasGreekPortrait(member.id))
-              _GreekPortraitImage(
-                id: member.id,
-                width: 42,
-                height: 42,
-                label: ru ? member.ru : member.en,
-              )
-            else
-              Icon(
+            _GreekPortraitImage(
+              id: member.id,
+              width: 42,
+              height: 42,
+              label: ru ? member.ru : member.en,
+              fallback: Icon(
                 member.parents.isEmpty
                     ? Icons.auto_awesome
                     : Icons.person_outline,
                 size: 17,
               ),
+            ),
             const SizedBox(height: 4),
             Text(
               ru ? member.ru : member.en,
@@ -495,9 +781,11 @@ class _GreekPortraitImage extends StatelessWidget {
     required this.height,
     required this.label,
     this.radius = 8,
+    this.fallback,
   });
   final String id, label;
   final double width, height, radius;
+  final Widget? fallback;
 
   @override
   Widget build(BuildContext context) {
@@ -514,17 +802,24 @@ class _GreekPortraitImage extends StatelessWidget {
         ),
       );
     }
-    final packed = _packedGreekPortraits[id]!;
-    return FutureBuilder<Uint8List>(
-      future: _PackedGreekPortraitReader.read(packed.asset),
+    return FutureBuilder<Uint8List?>(
+      future: _portraitMetadata.then((portraits) {
+        final packed = portraits[id] ?? _packedGreekPortraits[id];
+        return packed == null
+            ? null
+            : _PackedGreekPortraitReader.read(packed.asset);
+      }),
       builder: (_, snapshot) {
-        if (!snapshot.hasData) {
-          return SizedBox(width: width, height: height);
+        if (snapshot.connectionState != ConnectionState.done) {
+          return SizedBox(width: width, height: height, child: fallback);
+        }
+        if (!snapshot.hasData || snapshot.hasError) {
+          return fallback ?? const SizedBox.shrink();
         }
         return ClipRRect(
           borderRadius: BorderRadius.circular(radius),
           child: Image.memory(
-            snapshot.requireData,
+            snapshot.data!,
             width: width,
             height: height,
             fit: BoxFit.cover,
@@ -597,6 +892,14 @@ class _Details extends StatelessWidget {
         const SizedBox(height: 6),
         Text(ru ? member!.detailRu : member!.detailEn),
         const SizedBox(height: 12),
+        if (!royal)
+          _RelationshipGraph(
+            member: member!,
+            members: all,
+            ru: ru,
+            onPick: onPick,
+          ),
+        if (!royal) const SizedBox(height: 12),
         _Links(
           title: ru ? 'Родители в этой версии мифа' : 'Parents in this version',
           items: parents,

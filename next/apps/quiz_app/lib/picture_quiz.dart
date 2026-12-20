@@ -3,7 +3,6 @@ import 'quiz_emblem.dart';
 import 'package:quiz_app/quiz_outcome.dart';
 
 import 'team_profile.dart';
-import 'picture_readings.dart';
 import 'quiz_chapters.dart';
 
 import 'package:go_router/go_router.dart';
@@ -22,7 +21,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'animal_atlas.dart';
 import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
-import 'topic_essay.dart';
 import 'playable_counts.dart';
 
 part 'landmark_reader.dart';
@@ -394,18 +392,30 @@ Future<List<PictureEntry>> _entries(
   ];
 }
 
-/// Long editorial essays are useful context, but must not take over the top
-/// of a collection before a reader reaches the equally important cards.
-Widget _collapsedTopicEssay(String topic) => Card(
-  child: ExpansionTile(
-    key: Key('picture-essay-$topic'),
-    leading: const Icon(Icons.article_outlined),
-    title: const Text('Обзор темы'),
-    subtitle: const Text('Открыть большую статью и источники'),
-    childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-    children: [TopicEssay(topic)],
-  ),
-);
+/// Editorial additions keyed by the exact image used in a collection.
+/// Unlike a collection-wide introduction, each paragraph belongs to the
+/// specimen or object the learner is about to practise.
+Future<Map<String, List<String>>> _loadCollectionReading(
+  AssetBundle bundle,
+) async {
+  try {
+    final raw = await bundle.loadString(
+      'assets/quizipedia/collection-reading.json',
+    );
+    final data = jsonDecode(raw) as Map<String, dynamic>;
+    return {
+      for (final entry in data.entries)
+        if (entry.value is List)
+          entry.key: (entry.value as List).whereType<String>().toList(
+            growable: false,
+          ),
+    };
+  } catch (_) {
+    // A card keeps its own sourced fact when the optional editorial pack is
+    // unavailable, rather than substituting generic prose.
+    return const {};
+  }
+}
 
 Future<List<PictureEntry>> _originalEntries(
   AssetBundle bundle,
@@ -1255,13 +1265,13 @@ class _PictureTheory extends StatefulWidget {
 
 class _PictureTheoryState extends State<_PictureTheory> {
   String _flagQuery = '';
-  late Future<List<PictureEntry>> _deck;
+  late Future<(List<PictureEntry>, Map<String, List<String>>)> _deck;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final entries = widget.entries;
-    _deck = entries != null
+    final deck = entries != null
         ? Future.value(entries)
         : _entries(
             DefaultAssetBundle.of(context),
@@ -1277,10 +1287,22 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 )
                 .toList(),
           );
+    _deck =
+        Future.wait<Object>([
+          deck,
+          _loadCollectionReading(DefaultAssetBundle.of(context)),
+        ]).then(
+          (parts) => (
+            parts[0] as List<PictureEntry>,
+            parts[1] as Map<String, List<String>>,
+          ),
+        );
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<PictureEntry>>(
+  Widget build(
+    BuildContext context,
+  ) => FutureBuilder<(List<PictureEntry>, Map<String, List<String>>)>(
     future: _deck,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
@@ -1294,9 +1316,10 @@ class _PictureTheoryState extends State<_PictureTheory> {
       }
       if (!snapshot.hasData)
         return const Center(child: CircularProgressIndicator());
-      final entries = snapshot.data!.where((e) => e.parentKey == null).toList();
+      final (deck, editorial) = snapshot.data!;
+      final entries = deck.where((e) => e.parentKey == null).toList();
       final details = <String, List<PictureEntry>>{};
-      for (final e in snapshot.data!) {
+      for (final e in deck) {
         if (e.parentKey case final key?)
           details.putIfAbsent(key, () => []).add(e);
       }
@@ -1305,28 +1328,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
           entries.isNotEmpty) {
         return _LandmarkReader(entries: entries);
       }
-      final article = widget.ru ? pictureReadings[widget.topic.name] : null;
-      final introduction = article == null
-          ? const SizedBox.shrink()
-          : Card(
-              child: ExpansionTile(
-                leading: const Icon(Icons.menu_book_rounded),
-                title: Text(article.first),
-                expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                children: [
-                  for (final paragraph in article.skip(1))
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Text(
-                        paragraph,
-                        style: Theme.of(context).textTheme.bodyLarge
-                            ?.copyWith(height: 1.5),
-                      ),
-                    ),
-                ],
-              ),
-            );
       if (widget.topic == _PictureTopic.flags) {
         final flags = entries
             .where(
@@ -1390,13 +1391,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
             final columns = (box.maxWidth / 325).floor().clamp(1, 4);
             return CustomScrollView(
               slivers: [
-                if (widget.ru)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                      child: _collapsedTopicEssay('play/${widget.topic.name}'),
-                    ),
-                  ),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
@@ -1448,14 +1442,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 900),
-                      child: introduction,
-                    ),
-                  ),
-                ),
               ],
             );
           },
@@ -1467,20 +1453,6 @@ class _PictureTheoryState extends State<_PictureTheory> {
           vertical: 16,
         ),
         children: [
-          // Keep the introductory material in the same visual container as
-          // the collection cards.  A bare essay at the top looked detached
-          // from the rest of the theory (notably in “Rare plants”).
-          if (widget.ru) _collapsedTopicEssay('play/${widget.topic.name}'),
-          if (widget.ru && article != null) ...[
-            const SizedBox(height: 12),
-            Card(
-              child: ExpansionTile(
-                title: const Text("Дополнительное чтение"),
-                children: [introduction],
-              ),
-            ),
-          ],
-          if (widget.ru) const SizedBox(height: 12),
           for (final entry in entries) ...[
             Card(
               key: Key('picture-theory-${entry.questionKey}'),
@@ -1503,6 +1475,16 @@ class _PictureTheoryState extends State<_PictureTheory> {
                         Text(
                           entry.name,
                           style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          widget.ru
+                              ? 'Ответ: ${entry.name}'
+                              : 'Answer: ${entry.name}',
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                         ),
                         if (entry.locationLabel.isNotEmpty)
                           Text(
@@ -1574,6 +1556,10 @@ class _PictureTheoryState extends State<_PictureTheory> {
                               in details[entry.questionKey] ??
                                   const <PictureEntry>[])
                             extra.fact.trim(),
+                          for (final paragraph
+                              in editorial[entry.asset ?? ''] ??
+                                  const <String>[])
+                            paragraph.trim(),
                         })
                           if (text.isNotEmpty &&
                               text != entry.name &&

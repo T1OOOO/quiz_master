@@ -189,9 +189,6 @@ Widget? _directGame(
     );
   }
   if (read) {
-    if (Localizations.localeOf(context).languageCode == 'ru' &&
-        const {'elements', 'name-element', 'bones', 'organs'}.contains(id))
-      return _AtlasEssayPage(id: id);
     if (PictureQuizPage.games(false).any((game) => game.id == id)) {
       return PictureQuizPage.namedRound(context, id, group: group);
     }
@@ -2213,58 +2210,6 @@ class _TopicThumb extends StatelessWidget {
                     : Alignment.center,
                 errorBuilder: (_, _, _) => symbol(),
               ),
-      ),
-    );
-  }
-}
-
-class _AtlasEssayPage extends StatelessWidget {
-  const _AtlasEssayPage({required this.id});
-  final String id;
-  @override
-  Widget build(BuildContext context) {
-    final map = id == 'find' || id == 'outline';
-    final chemistry = id == 'elements' || id == 'name-element';
-    final title = homeChapterIndex['play/$id']?.first.first;
-    return Scaffold(
-      appBar: AppBar(title: Text(title is String ? title : 'Теория')),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Wrap(
-              alignment: WrapAlignment.center,
-              children: [
-                TextButton.icon(
-                  icon: const Icon(Icons.explore_outlined),
-                  label: Text(
-                    map
-                        ? 'Карта'
-                        : chemistry
-                        ? 'Таблица'
-                        : '3D-атлас',
-                  ),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => map
-                          ? const KnowledgeMapPage()
-                          : chemistry
-                          ? const PeriodicTablePage()
-                          : const OrganAtlasPage(startIn3D: true),
-                    ),
-                  ),
-                ),
-                FilledButton.icon(
-                  icon: const Icon(Icons.play_arrow),
-                  label: const Text('Практика'),
-                  onPressed: () => context.push(
-                    map ? '/atlas/map-preview?practice=$id' : '/play/$id',
-                  ),
-                ),
-              ],
-            ),
-            Expanded(child: TopicEssay('play/$id', page: true)),
-          ],
-        ),
       ),
     );
   }

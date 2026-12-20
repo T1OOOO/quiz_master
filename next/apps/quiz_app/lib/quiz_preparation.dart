@@ -805,15 +805,53 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
           Card(
             key: ValueKey(i),
             child: ExpansionTile(
+              initiallyExpanded: i == results.first.$1,
               title: Text(
                 '${i + 1}. ${article.question}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              subtitle:
-                  article.reading?['kind'] == 'geo' ||
-                      article.question.startsWith('Какой стране принадлежит')
-                  ? Text(article.reading?['title'] as String? ?? article.answer)
-                  : null,
+              subtitle: Text(
+                article.reading?['title'] as String? ?? article.answer,
+              ),
+              trailing: IconButton(
+                tooltip: ru ? 'Открыть статью' : 'Open article',
+                icon: const Icon(Icons.open_in_new_rounded),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => Scaffold(
+                      appBar: AppBar(
+                        title: Text(
+                          ru ? 'Вопрос ${i + 1}' : 'Question ${i + 1}',
+                        ),
+                      ),
+                      body: SafeArea(
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 820),
+                            child: ListView(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  child: Text(
+                                    article.question,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge,
+                                  ),
+                                ),
+                                _RoundAnswer(article),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               children: [_RoundAnswer(article)],
             ),
           ),
@@ -976,7 +1014,6 @@ class _RoundIndex extends StatelessWidget {
   final String id;
   @override
   Widget build(BuildContext context) {
-    final ru = Localizations.localeOf(context).languageCode == 'ru';
     return FutureBuilder<_QuizRoundMaterials>(
       future: loadQuizRoundMaterials(DefaultAssetBundle.of(context)),
       builder: (context, snapshot) {
@@ -984,26 +1021,9 @@ class _RoundIndex extends StatelessWidget {
             .where((r) => r.quizId == id)
             .toList();
         if (rounds == null || rounds.isEmpty) return const SizedBox.shrink();
-        return Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            for (final r in rounds)
-              FilledButton.tonalIcon(
-                icon: const Icon(Icons.menu_book_outlined),
-                label: Text(
-                  ru
-                      ? 'Статьи по вопросам · раунд ${r.round + 1} (${r.explanations.length})'
-                      : 'Question articles · round ${r.round + 1} (${r.explanations.length})',
-                ),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => QuizRoundMaterialsPage(material: r),
-                  ),
-                ),
-              ),
-          ],
-        );
+        return _QuestionArticles([
+          for (final round in rounds) ...round.explanations,
+        ]);
       },
     );
   }
@@ -1337,8 +1357,6 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                     builder: (context, constraints) => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (homeChapterIndex.containsKey('quiz/$quizId'))
-                          TopicEssay('quiz/$quizId'),
                         _RoundIndex(quizId),
                         if (quizId.startsWith('prep-flags-'))
                           FilledButton.tonalIcon(

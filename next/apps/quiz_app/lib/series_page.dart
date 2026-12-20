@@ -329,17 +329,9 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
               child: ListView(
                 padding: const EdgeInsets.all(18),
                 children: [
-                  if (ru && homeChapterIndex.containsKey('quiz/${widget.id}'))
-                    TopicEssay('quiz/${widget.id}')
-                  else
-                    for (final m in reading) ...[
-                      Text(
-                        plan.parts[m.round].name,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      _QuestionArticles(m.explanations),
-                      const Divider(height: 36),
-                    ],
+                  _QuestionArticles([
+                    for (final m in reading) ...m.explanations,
+                  ]),
                 ],
               ),
             ),
@@ -396,7 +388,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                                       : 'Read the full topic',
                                 ),
                                 onPressed: () {
-                                  if (fullArticle != null) {
+                                  if (reading.isEmpty && fullArticle != null) {
                                     context.push(fullArticle!);
                                   } else {
                                     setState(() => showReading = true);

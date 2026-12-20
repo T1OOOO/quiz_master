@@ -1201,17 +1201,6 @@ class StudyArticlePage extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                            if (Localizations.localeOf(context).languageCode ==
-                                    'ru' &&
-                                homeChapterIndex.containsKey(
-                                  'study/${module.id}',
-                                ))
-                              _StudyArticleCard(
-                                child: Center(
-                                  child: TopicEssay('study/${module.id}'),
-                                ),
-                              ),
-
                             if (practice.isNotEmpty)
                               _StudyPracticeGuide(
                                 questions: practice,
@@ -1353,7 +1342,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
     );
     return _StudyArticleCard(
       child: ExpansionTile(
-        initiallyExpanded: widget.questions.length <= 8,
+        initiallyExpanded: true,
         leading: const Icon(Icons.fact_check_outlined),
         title: Text(
           widget.russian
@@ -1386,27 +1375,89 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
               child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
             ),
           for (final question in visible)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Divider(height: 28),
-                  Text(
-                    question.text,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${widget.russian ? 'Ответ' : 'Answer'} · ${question.options[question.correctAnswer]}',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
+            Card(
+              key: ValueKey(question.id),
+              margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      question.text,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(question.explanation),
-                  _StudyExtraFact(question.additionalFact),
-                ],
+                    const SizedBox(height: 8),
+                    Text(
+                      '${widget.russian ? 'Ответ' : 'Answer'} · ${question.options[question.correctAnswer]}',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(question.explanation),
+                    _StudyExtraFact(question.additionalFact),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.open_in_new_rounded),
+                        label: Text(
+                          widget.russian ? 'Открыть статью' : 'Open article',
+                        ),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => Scaffold(
+                              appBar: AppBar(
+                                title: Text(
+                                  question.options[question.correctAnswer],
+                                ),
+                              ),
+                              body: SafeArea(
+                                child: Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 800,
+                                    ),
+                                    child: ListView(
+                                      padding: const EdgeInsets.all(20),
+                                      children: [
+                                        Text(
+                                          question.text,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleLarge,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        Text(
+                                          question.options[question
+                                              .correctAnswer],
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium,
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          question.explanation,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyLarge
+                                              ?.copyWith(height: 1.55),
+                                        ),
+                                        _StudyExtraFact(
+                                          question.additionalFact,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           const SizedBox(height: 16),
@@ -1559,11 +1610,9 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                 ],
               ),
               const SizedBox(height: 12),
-              if (ru && homeChapterIndex.containsKey('study/${module.id}'))
-                TopicEssay('study/${module.id}'),
-              article,
               if (module.questions.isNotEmpty)
                 _StudyPracticeGuide(questions: module.questions, russian: ru),
+              article,
             ],
           ),
         ),

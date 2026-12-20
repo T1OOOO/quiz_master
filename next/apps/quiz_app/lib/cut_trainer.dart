@@ -41,7 +41,9 @@ class _CutTrainerState extends State<_CutTrainer> {
   double _pitch = .08;
 
   int _step = 0;
+  int _galleryPage = 0;
   String? _answer;
+  Future<List<(_Specimen, _VarietyItem)>>? _showcase;
 
   @override
   void initState() {
@@ -49,6 +51,30 @@ class _CutTrainerState extends State<_CutTrainer> {
     _animal = widget.kind == 'pork'
         ? CutTrainerAnimal.pork
         : CutTrainerAnimal.beef;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _showcase ??= _loadShowcase(DefaultAssetBundle.of(context));
+  }
+
+  Future<List<(_Specimen, _VarietyItem)>> _loadShowcase(
+    AssetBundle bundle,
+  ) async {
+    final cards = <(_Specimen, _VarietyItem)>[];
+    for (final slug in ['beef', 'pork', 'steaks']) {
+      final item = _varietyItems.firstWhere(
+        (candidate) => candidate.slug == slug,
+      );
+      final rows = await _loadCards(bundle, item, widget.ru);
+      cards.addAll(
+        rows
+            .where((row) => row.entry.asset?.isNotEmpty ?? false)
+            .map((row) => (row, item)),
+      );
+    }
+    return cards;
   }
 
   List<_CowRegion> get _regions =>
@@ -69,6 +95,7 @@ class _CutTrainerState extends State<_CutTrainer> {
 
   void _switchAnimal(CutTrainerAnimal animal) => setState(() {
     _animal = animal;
+    _galleryPage = 0;
     _selected = null;
     _answer = null;
     _step = 0;
@@ -99,7 +126,7 @@ class _CutTrainerState extends State<_CutTrainer> {
           builder: (context, box) {
             final split =
                 box.maxWidth >= 640 &&
-                box.maxHeight < 460 &&
+                (box.maxHeight < 460 || (box.maxWidth >= 960 && !_training)) &&
                 (!_training || _step.isEven);
             final details = SingleChildScrollView(
               key: ValueKey((_training, _step)),
@@ -137,8 +164,6 @@ class _CutTrainerState extends State<_CutTrainer> {
   Widget _guide(ColorScheme scheme, bool split) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (!split) _cowMap(scheme),
-      const SizedBox(height: 10),
       Semantics(
         label: _t('Выбор животного', 'Animal selection'),
         child: SegmentedButton<CutTrainerAnimal>(
@@ -158,6 +183,11 @@ class _CutTrainerState extends State<_CutTrainer> {
           onSelectionChanged: (value) => _switchAnimal(value.first),
         ),
       ),
+      const SizedBox(height: 10),
+      _showcaseGallery(scheme),
+      const SizedBox(height: 16),
+      if (!split) _cowMap(scheme),
+      const SizedBox(height: 10),
       const SizedBox(height: 12),
       Text(
         _t(
@@ -171,13 +201,10 @@ class _CutTrainerState extends State<_CutTrainer> {
         runSpacing: 4,
         children: [
           for (final region in _regions)
-            ChoiceChip(
+            ActionChip(
               avatar: CircleAvatar(child: Text(_marker(region))),
               label: Text(region.title(widget.ru)),
-              showCheckmark: false,
-              selected:
-                  (_selected ?? (_isPork ? 'pork_neck' : 'rib')) == region.id,
-              onSelected: (_) => setState(() => _selected = region.id),
+              onPressed: () => setState(() => _selected = region.id),
             ),
         ],
       ),
@@ -241,6 +268,120 @@ class _CutTrainerState extends State<_CutTrainer> {
       ),
     ],
   );
+
+  Widget _showcaseGallery(ColorScheme scheme) =>
+      FutureBuilder<List<(_Specimen, _VarietyItem)>>(
+        future: _showcase,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const SizedBox(
+              height: 176,
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+          final cards = (snapshot.data ?? const <(_Specimen, _VarietyItem)>[])
+              .where((row) => (row.$2.slug == 'pork') == _isPork)
+              .toList();
+          if (cards.isEmpty) {
+            return Text(
+              _t('Фотографии пока загружаются.', 'Photographs are loading.'),
+            );
+          }
+          return LayoutBuilder(
+            builder: (context, box) {
+              final cols = box.maxWidth >= 620
+                  ? 4
+                  : box.maxWidth >= 410
+                  ? 3
+                  : 2;
+              final pages = (cards.length / cols).ceil();
+              final page = _galleryPage % pages;
+              final start = page * cols;
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _t('Отрубы на фото', 'Cuts in pictures'),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: _t('Назад', 'Previous'),
+                        onPressed: () =>
+                            setState(() => _galleryPage = (page - 1) % pages),
+                        icon: const Icon(Icons.chevron_left),
+                      ),
+                      Text('${page + 1} / $pages'),
+                      IconButton(
+                        tooltip: _t('Дальше', 'Next'),
+                        onPressed: () =>
+                            setState(() => _galleryPage = (page + 1) % pages),
+                        icon: const Icon(Icons.chevron_right),
+                      ),
+                    ],
+                  ),
+                  GridView.builder(
+                    key: const Key('cut-photo-gallery'),
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: min(cols, cards.length - start),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: cols,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      mainAxisExtent: 170,
+                    ),
+                    itemBuilder: (context, index) {
+                      final (card, item) = cards[start + index];
+                      return Semantics(
+                        button: true,
+                        label: '${card.entry.name}. ${item.title}',
+                        child: Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            key: Key('cut-photo-${item.slug}-${index + 1}'),
+                            onTap: () => _showSpecimen(card, item),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: _SpecimenImage(
+                                    card.entry,
+                                    widget.ru,
+                                    item.slug,
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    10,
+                                    7,
+                                    10,
+                                    8,
+                                  ),
+                                  child: Text(
+                                    card.entry.name,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      );
 
   Widget _cowMap(ColorScheme scheme) => LayoutBuilder(
     builder: (context, constraints) {
@@ -378,6 +519,35 @@ class _CutTrainerState extends State<_CutTrainer> {
                 ),
               ],
             ),
+            Container(
+              key: const Key('cut-map-legend'),
+              margin: const EdgeInsets.only(top: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHighest.withValues(alpha: .72),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.touch_app_outlined,
+                    size: 18,
+                    color: scheme.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      _t(
+                        'Цифры на схеме — части туши. Нажмите цифру или поверните модель, чтобы различить соседние отрубы.',
+                        'Numbers mark cut regions. Tap a number or rotate the model to distinguish neighbouring cuts.',
+                      ),
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       );
@@ -416,7 +586,13 @@ class _CutTrainerState extends State<_CutTrainer> {
           ? (await _loadCards(bundle, item, true))[index]
           : en[index];
       if (!mounted) return;
-      await showModalBottomSheet<void>(
+      await _showSpecimen(row, item);
+      return;
+    }
+  }
+
+  Future<void> _showSpecimen(_Specimen row, _VarietyItem item) =>
+      showModalBottomSheet<void>(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -427,13 +603,22 @@ class _CutTrainerState extends State<_CutTrainer> {
           child: SingleChildScrollView(
             key: const Key('cut-detail'),
             padding: const EdgeInsets.all(12),
-            child: _SpecimenStory(row, item, ru),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 10,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: _SpecimenImage(row.entry, widget.ru, item.slug),
+                  ),
+                ),
+                _SpecimenStory(row, item, widget.ru),
+              ],
+            ),
           ),
         ),
       );
-      return;
-    }
-  }
 
   Widget _cutButton(_CowRegion region, (String, String) cut) => ActionChip(
     avatar: const Icon(Icons.image_outlined, size: 17),

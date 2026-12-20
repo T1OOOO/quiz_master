@@ -39,7 +39,7 @@ void main() {
           greaterThanOrEqualTo(350),
           reason: '$id ${parts.first}',
         );
-        if (article == null) continue;
+        expect(article, isNotNull, reason: '$id ${parts.first}');
         covered.add(id);
         for (final field in ['title', 'body']) {
           expect((article[field] as String).trim(), isNotEmpty, reason: id);
