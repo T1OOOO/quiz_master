@@ -232,33 +232,76 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: _Diagram(
-                      members: shown,
-                      all: all,
-                      tree: !widget.royal,
-                      global: _globalTree,
-                      ru: ru,
-                      selected: _selected,
-                      onPick: (id) => setState(() => _selected = id),
-                    ),
-                  ),
-                  const VerticalDivider(width: 20),
-                  Expanded(
-                    flex: 2,
-                    child: _Details(
-                      member: current,
-                      all: all,
-                      ru: ru,
-                      royal: widget.royal,
-                      onPick: (id) => setState(() => _selected = id),
-                    ),
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  void choose(String id) => setState(() => _selected = id);
+                  final diagram = _Diagram(
+                    members: shown,
+                    all: all,
+                    tree: !widget.royal,
+                    global: _globalTree,
+                    ru: ru,
+                    selected: _selected,
+                    onPick: choose,
+                  );
+                  if (constraints.maxWidth < 680) {
+                    return Column(
+                      children: [
+                        Expanded(child: diagram),
+                        if (current case final FamilyMember person)
+                          FilledButton.tonalIcon(
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: Text(
+                              ru
+                                  ? 'О персонаже · ${person.ru}'
+                                  : 'Read about ${person.en}',
+                            ),
+                            onPressed: () => showModalBottomSheet<void>(
+                              context: context,
+                              isScrollControlled: true,
+                              useSafeArea: true,
+                              showDragHandle: true,
+                              builder: (sheet) => FractionallySizedBox(
+                                heightFactor: .86,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  child: _Details(
+                                    member: person,
+                                    all: all,
+                                    ru: ru,
+                                    royal: widget.royal,
+                                    onPick: (id) {
+                                      Navigator.pop(sheet);
+                                      choose(id);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(flex: 3, child: diagram),
+                      const VerticalDivider(width: 20),
+                      Expanded(
+                        flex: 2,
+                        child: _Details(
+                          member: current,
+                          all: all,
+                          ru: ru,
+                          royal: widget.royal,
+                          onPick: choose,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ],
@@ -382,129 +425,134 @@ class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final parents = widget.members
-        .where((item) => widget.member.parents.contains(item.id))
-        .toList();
-    final children = widget.members
-        .where((item) => item.parents.contains(widget.member.id))
-        .toList();
-    final perPage = ((MediaQuery.sizeOf(context).width - 32) / 120)
-        .floor()
-        .clamp(2, 6);
-    final pages = math.max(1, (children.length / perPage).ceil());
-    page = page.clamp(0, pages - 1);
-    final shownChildren = children.skip(page * perPage).take(perPage).toList();
-    Widget people(List<FamilyMember> people, {bool children = false}) =>
-        SizedBox(
-          height: 128,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _SiblingBracket(people.length, above: children),
-                ),
-              ),
-              Align(
-                alignment: children
-                    ? Alignment.bottomCenter
-                    : Alignment.topCenter,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (final person in people)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: _PersonNode(
-                            member: person,
-                            ru: widget.ru,
-                            selected: false,
-                            onTap: () => widget.onPick(person.id),
-                          ),
-                        ),
-                    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final parents = widget.members
+          .where((item) => widget.member.parents.contains(item.id))
+          .toList();
+      final children = widget.members
+          .where((item) => item.parents.contains(widget.member.id))
+          .toList();
+      final perPage = ((box.maxWidth - 16) / 120).floor().clamp(2, 6);
+      final pages = math.max(1, (children.length / perPage).ceil());
+      page = page.clamp(0, pages - 1);
+      final shownChildren = children
+          .skip(page * perPage)
+          .take(perPage)
+          .toList();
+      Widget people(List<FamilyMember> people, {bool children = false}) =>
+          SizedBox(
+            height: 128,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _SiblingBracket(people.length, above: children),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-    return Semantics(
-      label: widget.ru ? 'Ближайшие родственные связи' : 'Nearby family links',
-      child: ListView(
-        padding: const EdgeInsets.all(8),
-        children: [
-          Text(
-            widget.ru ? 'Родители' : 'Parents',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-          const SizedBox(height: 6),
-          if (parents.isEmpty)
-            Text(
-              widget.ru
-                  ? 'В этой версии мифа не указаны'
-                  : 'Not specified in this version',
-              textAlign: TextAlign.center,
-            )
-          else
-            people(parents),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 6),
-            child: Icon(Icons.south, size: 26),
-          ),
-          Center(
-            child: _PersonNode(
-              member: widget.member,
-              ru: widget.ru,
-              selected: true,
-              onTap: () => widget.onPick(widget.member.id),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 6),
-            child: Icon(Icons.south, size: 26),
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  widget.ru ? 'Дети' : 'Children',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-              ),
-              if (pages > 1) ...[
-                IconButton(
-                  tooltip: widget.ru ? 'Предыдущие' : 'Previous',
-                  onPressed: page == 0 ? null : () => setState(() => page--),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Text('${page + 1}/$pages · ${children.length}'),
-                IconButton(
-                  tooltip: widget.ru ? 'Следующие' : 'Next',
-                  onPressed: page == pages - 1
-                      ? null
-                      : () => setState(() => page++),
-                  icon: const Icon(Icons.chevron_right),
+                Align(
+                  alignment: children
+                      ? Alignment.bottomCenter
+                      : Alignment.topCenter,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final person in people)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: _PersonNode(
+                              member: person,
+                              ru: widget.ru,
+                              selected: false,
+                              onTap: () => widget.onPick(person.id),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
-            ],
-          ),
-          const SizedBox(height: 6),
-          if (shownChildren.isEmpty)
+            ),
+          );
+      return Semantics(
+        label: widget.ru
+            ? 'Ближайшие родственные связи'
+            : 'Nearby family links',
+        child: ListView(
+          padding: const EdgeInsets.all(8),
+          children: [
             Text(
-              widget.ru ? 'Нет в этой выборке' : 'None in this selection',
+              widget.ru ? 'Родители' : 'Parents',
               textAlign: TextAlign.center,
-            )
-          else
-            people(shownChildren, children: true),
-        ],
-      ),
-    );
-  }
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 6),
+            if (parents.isEmpty)
+              Text(
+                widget.ru
+                    ? 'В этой версии мифа не указаны'
+                    : 'Not specified in this version',
+                textAlign: TextAlign.center,
+              )
+            else
+              people(parents),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 6),
+              child: Icon(Icons.south, size: 26),
+            ),
+            Center(
+              child: _PersonNode(
+                member: widget.member,
+                ru: widget.ru,
+                selected: true,
+                onTap: () => widget.onPick(widget.member.id),
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 6),
+              child: Icon(Icons.south, size: 26),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.ru ? 'Дети' : 'Children',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                if (pages > 1) ...[
+                  IconButton(
+                    tooltip: widget.ru ? 'Предыдущие' : 'Previous',
+                    onPressed: page == 0 ? null : () => setState(() => page--),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Text('${page + 1}/$pages · ${children.length}'),
+                  IconButton(
+                    tooltip: widget.ru ? 'Следующие' : 'Next',
+                    onPressed: page == pages - 1
+                        ? null
+                        : () => setState(() => page++),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 6),
+            if (shownChildren.isEmpty)
+              Text(
+                widget.ru ? 'Нет в этой выборке' : 'None in this selection',
+                textAlign: TextAlign.center,
+              )
+            else
+              people(shownChildren, children: true),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 class _SiblingBracket extends CustomPainter {
@@ -519,11 +567,11 @@ class _SiblingBracket extends CustomPainter {
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
     final y = above ? 14.0 : 118.0;
-    final left = 18.0;
-    final right = size.width - 18;
+    final left = (size.width - 120 * (count - 1)) / 2;
+    final right = size.width - left;
     canvas.drawLine(Offset(left, y), Offset(right, y), paint);
     for (var index = 0; index < count; index++) {
-      final x = left + (right - left) * (index + .5) / count;
+      final x = left + 120 * index;
       canvas.drawLine(Offset(x, above ? 26 : 102), Offset(x, y), paint);
     }
     canvas.drawLine(

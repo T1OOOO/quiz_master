@@ -1267,7 +1267,7 @@ Iterable<String> _articleParagraphs(Set<String> paragraphs) sync* {
   final seen = <String>{};
   for (final paragraph in paragraphs) {
     final parts = paragraph.split(' · ');
-    final body = parts.last.trim();
+    final body = parts.last.trim().split(RegExp(r'(?<=[.!?])\s+')).first;
     if (body.isNotEmpty && seen.add(body)) yield paragraph;
   }
 }
