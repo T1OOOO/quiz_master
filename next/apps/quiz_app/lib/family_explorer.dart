@@ -16,9 +16,6 @@ const _greekPortraits = <String, String>{
   'apollo': 'assets/quizipedia/media-greek-apollo.jpg',
   'artemis': 'assets/quizipedia/media-greek-artemis.jpg',
 };
-const _treeNodeWidth = 112.0;
-const _treeNodeHeight = 112.0;
-const _treeGapY = 54.0;
 
 const _packedGreekPortraits = <String, _PackedGreekPortrait>{
   'hades': _PackedGreekPortrait(
@@ -586,7 +583,230 @@ class _SiblingBracket extends CustomPainter {
       oldDelegate.count != count || oldDelegate.above != above;
 }
 
-class _FamilyTree extends StatefulWidget {
+/// The overview intentionally repeats shared ancestors inside each branch.
+/// It trades a mathematically single DAG for independent, readable family
+/// clusters: no crossing lines and every person remains directly tappable.
+class _FamilyForest extends StatefulWidget {
+  const _FamilyForest({
+    required this.members,
+    required this.matches,
+    required this.ru,
+    required this.selected,
+    required this.onPick,
+  });
+  final List<FamilyMember> members;
+  final Set<String> matches;
+  final bool ru;
+  final String? selected;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<_FamilyForest> createState() => _FamilyForestState();
+}
+
+class _FamilyForestState extends State<_FamilyForest> {
+  final _transform = TransformationController();
+  final _canvas = GlobalKey();
+  final _target = GlobalKey();
+  String? _focused;
+  Size? _viewport;
+
+  @override
+  void dispose() {
+    _transform.dispose();
+    super.dispose();
+  }
+
+  void _center(Size view, {bool fit = false}) {
+    final scene = _canvas.currentContext?.findRenderObject() as RenderBox?;
+    final node = _target.currentContext?.findRenderObject() as RenderBox?;
+    if (scene == null || (!fit && node == null)) return;
+    final size = fit ? scene.size : node!.size;
+    final center = fit
+        ? size.center(Offset.zero)
+        : node!.localToGlobal(size.center(Offset.zero), ancestor: scene);
+    final scale = math.min(
+      1.0,
+      math.min(
+        view.width / (size.width + 28),
+        (view.height - 44).clamp(80.0, double.infinity) / (size.height + 16),
+      ),
+    );
+    _transform.value = Matrix4.identity()
+      ..setEntry(0, 0, scale)
+      ..setEntry(1, 1, scale)
+      ..setTranslationRaw(
+        view.width / 2 - center.dx * scale,
+        (view.height + 40) / 2 - center.dy * scale,
+        0,
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final members = widget.members;
+    final matches = widget.matches;
+    final selected = widget.selected;
+    final ru = widget.ru;
+    final onPick = widget.onPick;
+    final focus = matches.isNotEmpty && matches.length < members.length
+        ? matches.first
+        : selected ?? 'zeus';
+    final byId = {for (final member in members) member.id: member};
+    final branches = <String, List<FamilyMember>>{};
+    for (final member in members) {
+      final key = member.parents.isEmpty
+          ? 'root-${member.id}'
+          : member.parents.join('|');
+      (branches[key] ??= []).add(member);
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = math.max(2440.0, constraints.maxWidth * 3);
+        final size = constraints.biggest;
+        if (_focused != focus || _viewport != size) {
+          _focused = focus;
+          _viewport = size;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _center(size);
+          });
+        }
+        return Stack(
+          children: [
+            InteractiveViewer(
+              transformationController: _transform,
+              minScale: .01,
+              maxScale: 2.8,
+              boundaryMargin: const EdgeInsets.all(double.infinity),
+              constrained: false,
+              child: SizedBox(
+                key: _canvas,
+                width: wide,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 50, 18, 24),
+                  child: Wrap(
+                    spacing: 18,
+                    runSpacing: 18,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final entry in branches.entries)
+                        _ForestBranch(
+                          key: entry.value.any((m) => m.id == focus)
+                              ? _target
+                              : null,
+                          parents: [
+                            for (final id
+                                in entry.key.startsWith('root-')
+                                    ? const <String>[]
+                                    : entry.key.split('|'))
+                              if (byId[id] case final parent?) parent,
+                          ],
+                          children: entry.value,
+                          matches: matches,
+                          selected: selected,
+                          ru: ru,
+                          onPick: onPick,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: FilledButton.tonalIcon(
+                icon: const Icon(Icons.fit_screen),
+                onPressed: () => _center(size, fit: true),
+                label: Text(ru ? 'Вписать' : 'Fit'),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ForestBranch extends StatelessWidget {
+  const _ForestBranch({
+    super.key,
+    required this.parents,
+    required this.children,
+    required this.matches,
+    required this.selected,
+    required this.ru,
+    required this.onPick,
+  });
+  final List<FamilyMember> parents, children;
+  final Set<String> matches;
+  final String? selected;
+  final bool ru;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 390,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (parents.isNotEmpty) ...[
+              Text(ru ? 'Родители' : 'Parents'),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                children: [
+                  for (final member in parents)
+                    _PersonNode(
+                      member: member,
+                      ru: ru,
+                      compact: true,
+                      selected: member.id == selected,
+                      onTap: () => onPick(member.id),
+                    ),
+                ],
+              ),
+              const Icon(Icons.south, size: 22),
+            ],
+            if (parents.isNotEmpty) Text(ru ? 'Дети' : 'Children'),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final member in children)
+                  Opacity(
+                    opacity:
+                        matches.isEmpty ||
+                            matches.contains(member.id) ||
+                            member.id == selected
+                        ? 1
+                        : .35,
+                    child: _PersonNode(
+                      member: member,
+                      ru: ru,
+                      compact: true,
+                      selected: member.id == selected,
+                      onTap: () => onPick(member.id),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _FamilyTree extends StatelessWidget {
   const _FamilyTree({
     required this.members,
     required this.matches,
@@ -602,243 +822,26 @@ class _FamilyTree extends StatefulWidget {
   final ValueChanged<String> onPick;
 
   @override
-  State<_FamilyTree> createState() => _FamilyTreeState();
-}
-
-class _FamilyTreeState extends State<_FamilyTree> {
-  final _transform = TransformationController();
-  static const _gapX = 22.0;
-  bool _fitted = false;
-  String? _pendingFocus = 'zeus';
-
-  @override
-  void didUpdateWidget(_FamilyTree oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.selected != widget.selected && widget.selected != null) {
-      _pendingFocus = widget.selected;
-    }
-  }
-
-  @override
-  void dispose() {
-    _transform.dispose();
-    super.dispose();
-  }
-
-  Map<String, int> _generations() {
-    final byId = {for (final member in widget.members) member.id: member};
-    final result = <String, int>{};
-    int level(FamilyMember member, Set<String> visiting) {
-      final cached = result[member.id];
-      if (cached != null) return cached;
-      if (!visiting.add(member.id)) return 0;
-      final parents = [
-        for (final id in member.parents)
-          if (byId[id] case final parent?) parent,
-      ];
-      final value = parents.isEmpty
-          ? 0
-          : parents.map((parent) => level(parent, visiting)).reduce(math.max) +
-                1;
-      visiting.remove(member.id);
-      result[member.id] = value;
-      return value;
-    }
-
-    for (final member in widget.members) {
-      level(member, <String>{});
-    }
-    return result;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    if (!widget.global) {
-      final selected =
-          widget.members
-              .where((member) => member.id == widget.selected)
-              .firstOrNull ??
-          widget.members.firstWhere((member) => member.id == 'zeus');
-      return _LocalFamilyGraph(
-        member: selected,
-        members: widget.members,
-        ru: widget.ru,
-        onPick: widget.onPick,
+    if (global) {
+      return _FamilyForest(
+        members: members,
+        matches: matches,
+        ru: ru,
+        selected: selected,
+        onPick: onPick,
       );
     }
-    final generations = _generations();
-    final rows = <int, List<FamilyMember>>{};
-    for (final member in widget.members) {
-      (rows[generations[member.id]!] ??= []).add(member);
-    }
-    for (final row in rows.values) {
-      row.sort((a, b) => a.parents.join('|').compareTo(b.parents.join('|')));
-    }
-    final widest = rows.values.map((row) => row.length).fold(1, math.max);
-    final width = 48 + widest * (_treeNodeWidth + _gapX);
-    final height = 52 + rows.length * (_treeNodeHeight + _treeGapY);
-    final positions = <String, Offset>{};
-    for (final entry in rows.entries) {
-      final rowWidth = entry.value.length * (_treeNodeWidth + _gapX) - _gapX;
-      final start = (width - rowWidth) / 2;
-      for (final (index, member) in entry.value.indexed) {
-        positions[member.id] = Offset(
-          start + index * (_treeNodeWidth + _gapX),
-          30 + entry.key * (_treeNodeHeight + _treeGapY),
-        );
-      }
-    }
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final scale = math
-            .min(constraints.maxWidth / width, constraints.maxHeight / height)
-            .clamp(.28, .72);
-        void fit() {
-          _transform.value = Matrix4.identity()
-            ..translate((constraints.maxWidth - width * scale) / 2, 8)
-            ..scale(scale);
-        }
-
-        void focus(String id) {
-          final at = positions[id];
-          if (at == null) return fit();
-          const readable = .86;
-          _transform.value = Matrix4.identity()
-            ..translate(
-              constraints.maxWidth / 2 -
-                  (at.dx + _treeNodeWidth / 2) * readable,
-              constraints.maxHeight / 2 -
-                  (at.dy + _treeNodeHeight / 2) * readable,
-            )
-            ..scale(readable);
-        }
-
-        final target = _pendingFocus;
-        if (!_fitted || target != null) {
-          _fitted = true;
-          _pendingFocus = null;
-          WidgetsBinding.instance.addPostFrameCallback(
-            (_) => target == null ? fit() : focus(target),
-          );
-        }
-        return Semantics(
-          label: widget.ru
-              ? 'Масштабируемое дерево родства. Проведите пальцем для перемещения, разведите пальцы для масштаба.'
-              : 'Zoomable family tree. Drag to pan and pinch to zoom.',
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: InteractiveViewer(
-                  transformationController: _transform,
-                  minScale: math.min(.28, scale),
-                  maxScale: 2.6,
-                  boundaryMargin: const EdgeInsets.all(280),
-                  constrained: false,
-                  child: SizedBox(
-                    width: width,
-                    height: height,
-                    child: Stack(
-                      children: [
-                        CustomPaint(
-                          size: Size(width, height),
-                          painter: _FamilyEdges(
-                            members: widget.members,
-                            positions: positions,
-                            selected: widget.selected,
-                          ),
-                        ),
-                        for (final member in widget.members)
-                          Positioned(
-                            left: positions[member.id]!.dx,
-                            top: positions[member.id]!.dy,
-                            child: Opacity(
-                              opacity:
-                                  widget.matches.isEmpty ||
-                                      widget.matches.contains(member.id) ||
-                                      member.id == widget.selected
-                                  ? 1
-                                  : .34,
-                              child: _PersonNode(
-                                member: member,
-                                ru: widget.ru,
-                                selected: member.id == widget.selected,
-                                onTap: () {
-                                  widget.onPick(member.id);
-                                  focus(member.id);
-                                },
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 4,
-                top: 4,
-                child: FilledButton.tonalIcon(
-                  onPressed: fit,
-                  icon: const Icon(Icons.fit_screen, size: 18),
-                  label: Text(widget.ru ? 'Вписать' : 'Fit'),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    final focus =
+        members.where((m) => m.id == selected).firstOrNull ??
+        members.firstWhere((m) => m.id == 'zeus');
+    return _LocalFamilyGraph(
+      member: focus,
+      members: members,
+      ru: ru,
+      onPick: onPick,
     );
   }
-}
-
-class _FamilyEdges extends CustomPainter {
-  const _FamilyEdges({
-    required this.members,
-    required this.positions,
-    required this.selected,
-  });
-  final List<FamilyMember> members;
-  final Map<String, Offset> positions;
-  final String? selected;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final normal = Paint()
-      ..color = const Color(0xff76a7cf).withValues(alpha: .54)
-      ..strokeWidth = 1.6
-      ..style = PaintingStyle.stroke;
-    final active = Paint()
-      ..color = const Color(0xffffd166)
-      ..strokeWidth = 2.8
-      ..style = PaintingStyle.stroke;
-    for (final child in members) {
-      final childAt = positions[child.id];
-      if (childAt == null) continue;
-      for (final parentId in child.parents) {
-        final parentAt = positions[parentId];
-        if (parentAt == null) continue;
-        final from =
-            parentAt + const Offset(_treeNodeWidth / 2, _treeNodeHeight);
-        final to = childAt + const Offset(_treeNodeWidth / 2, 0);
-        final path = Path()
-          ..moveTo(from.dx, from.dy)
-          ..cubicTo(
-            from.dx,
-            from.dy + _treeGapY / 2,
-            to.dx,
-            to.dy - _treeGapY / 2,
-            to.dx,
-            to.dy,
-          );
-        final linked = child.id == selected || parentId == selected;
-        canvas.drawPath(path, linked ? active : normal);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_FamilyEdges old) =>
-      old.selected != selected || old.positions != positions;
 }
 
 /// A focused branch makes the parent-child links visible without drawing a

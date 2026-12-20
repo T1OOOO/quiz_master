@@ -60,4 +60,32 @@ void main() {
       hasLength(1),
     );
   });
+
+  test(
+    'groups non-bone 3D structures by left and right without changing ids',
+    () {
+      final groups = anatomyCatalogueGroups([
+        _structure(
+          'cartilage-left-auricular',
+          'Left auricular cartilage',
+          'Левый ушной хрящ',
+        ),
+        _structure(
+          'cartilage-right-auricular',
+          'Right auricular cartilage',
+          'Правый ушной хрящ',
+        ),
+      ]);
+
+      expect(groups, hasLength(1));
+      expect(groups.single.nameEn, 'Auricular cartilage');
+      expect(
+        groups.single.items.map((item) => item.id),
+        orderedEquals([
+          'cartilage-left-auricular',
+          'cartilage-right-auricular',
+        ]),
+      );
+    },
+  );
 }

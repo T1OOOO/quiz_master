@@ -57,17 +57,15 @@ List<AnatomyCatalogueGroup> anatomyCatalogueGroups(
 
   final byStem = <String, List<OrganStructure>>{};
   for (final item in remaining.values) {
-    final side = _sideAndStem(item.id);
+    final side = _sideAndStem(item);
     if (side == null) continue;
     byStem.putIfAbsent(side.$2, () => []).add(item);
   }
   for (final entry in byStem.entries) {
     final members = entry.value;
-    final sides = members.map((item) => _sideAndStem(item.id)!.$1).toSet();
+    final sides = members.map((item) => _sideAndStem(item)!.$1).toSet();
     if (!sides.contains('left') || !sides.contains('right')) continue;
-    members.sort(
-      (a, b) => _sideAndStem(a.id)!.$1.compareTo(_sideAndStem(b.id)!.$1),
-    );
+    members.sort((a, b) => _sideAndStem(a)!.$1.compareTo(_sideAndStem(b)!.$1));
     for (final member in members) {
       remaining.remove(member.id);
     }
@@ -98,15 +96,27 @@ List<AnatomyCatalogueGroup> anatomyCatalogueGroups(
 
 /// A short, unambiguous label inside a pair group.
 String anatomySideLabel(OrganStructure structure, {required bool russian}) {
-  final side = _sideAndStem(structure.id)?.$1;
+  final side = _sideAndStem(structure)?.$1;
   if (side == 'left') return russian ? 'Слева' : 'Left';
   if (side == 'right') return russian ? 'Справа' : 'Right';
   return russian ? structure.nameRu : structure.nameEn;
 }
 
-(String, String)? _sideAndStem(String id) {
-  final match = RegExp(r'^bone-(left|right)-(.+)$').firstMatch(id);
-  return match == null ? null : (match.group(1)!, match.group(2)!);
+/// Reads laterality from any atlas identifier, not just bone ids.  3D assets
+/// use prefixes such as `cartilage-left-*`, while some catalogue records use
+/// `left-*`; both must lead to the same parent entry and keep their original
+/// ids for the actual selection.
+(String, String)? _sideAndStem(OrganStructure structure) {
+  final idMatch = RegExp(r'^(.*?)(left|right)[-_](.+)$')
+      .firstMatch(structure.id);
+  if (idMatch != null) {
+    return (idMatch.group(2)!, '${idMatch.group(1)}${idMatch.group(3)}');
+  }
+  final nameMatch = RegExp(r'^(Left|Right) (.+)$').firstMatch(structure.nameEn);
+  if (nameMatch != null) {
+    return (nameMatch.group(1)!.toLowerCase(), 'name:${nameMatch.group(2)!}');
+  }
+  return null;
 }
 
 String _withoutSide(String name) => name

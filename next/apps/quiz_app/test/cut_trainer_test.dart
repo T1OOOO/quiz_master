@@ -4,6 +4,45 @@ import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
+  test('projected cut surfaces, not only badges, resolve by depth', () {
+    const size = Size(620, 322.4);
+    for (final (pork, id, yaw) in [
+      (false, 'rib', -.18),
+      (false, 'head', .52),
+      (false, 'round', -.63),
+      (true, 'pork_loin', .18),
+      (true, 'pork_ham', -.48),
+    ]) {
+      final point = cutTrainerProjectRegion(
+        id: id,
+        pork: pork,
+        size: size,
+        yaw: yaw,
+        pitch: .08,
+      );
+      expect(
+        cutTrainerRegionAt(
+          pork: pork,
+          size: size,
+          yaw: yaw,
+          pitch: .08,
+          point: point,
+        ),
+        id,
+      );
+    }
+    expect(
+      cutTrainerRegionAt(
+        pork: false,
+        size: size,
+        yaw: -.18,
+        pitch: .08,
+        point: Offset.zero,
+      ),
+      isNull,
+    );
+  });
+
   testWidgets(
     'unified cut trainer switches animal, rotates, and gives feedback',
     (tester) async {

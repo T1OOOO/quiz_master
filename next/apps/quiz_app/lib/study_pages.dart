@@ -1309,6 +1309,40 @@ class StudyArticlePage extends ConsumerWidget {
 /// A lesson must prepare the learner for every question that follows it.
 /// Keep the full, source-backed answer guide in the same scrollable theory
 /// flow instead of hiding it behind another tab or after an attempt.
+// Mixed rounds keep the original bank identifier after the mix prefix.
+// Use a question photo first, then artwork from its subject, never a random
+// photograph of a different answer.
+String? _guideArt(StudyQuestion question) {
+  if (question.illustrationAsset != null) return question.illustrationAsset;
+  final id = question.id.replaceFirst(RegExp(r'^mix-[^-]+-'), '');
+  for (final subject in const [
+    'astronomy',
+    'biology',
+    'chemistry',
+    'physics',
+    'geology',
+    'ecology',
+  ]) {
+    if (id.startsWith('science-$subject-'))
+      return 'assets/quizipedia/lesson-$subject.webp';
+  }
+  if (id.startsWith('geography-') || id.startsWith('study-geography-')) {
+    return question.text.contains('широт')
+        ? 'assets/quizipedia/lesson-cat-coordinates.webp'
+        : 'assets/quizipedia/lesson-cat-map.webp';
+  }
+  for (final entry in homeChapterIndex.entries) {
+    if (!entry.key.startsWith('study/') || entry.value.isEmpty) continue;
+    final bank = entry.key.substring(6);
+    if (id.startsWith('$bank-') || id.startsWith('study-$bank-')) {
+      final asset = entry.value.first[5];
+      if (asset is String && asset.isNotEmpty)
+        return 'assets/quizipedia/$asset';
+    }
+  }
+  return null;
+}
+
 class _StudyPracticeGuide extends StatefulWidget {
   const _StudyPracticeGuide({required this.questions, required this.russian});
 
@@ -1321,8 +1355,7 @@ class _StudyPracticeGuide extends StatefulWidget {
 
 class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
   final _search = TextEditingController();
-  int _page = 0;
-  static const _size = 4;
+
   @override
   void dispose() {
     _search.dispose();
@@ -1344,8 +1377,6 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
               ].join(' ').toLowerCase().contains(query),
         )
         .toList();
-    final pages = (visible.length / _size).ceil();
-    final page = pages == 0 ? 0 : _page % pages;
     return _StudyArticleCard(
       child: ExpansionTile(
         initiallyExpanded: true,
@@ -1365,7 +1396,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
               controller: _search,
-              onChanged: (_) => setState(() => _page = 0),
+              onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 labelText: widget.russian
@@ -1380,26 +1411,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
               padding: const EdgeInsets.all(16),
               child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
             ),
-          if (pages > 1)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  onPressed: () => setState(() => _page = (page - 1) % pages),
-                  tooltip: widget.russian ? 'Назад' : 'Previous',
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Text(
-                  '${page * _size + 1}–${min(visible.length, (page + 1) * _size)} / ${visible.length}',
-                ),
-                IconButton(
-                  onPressed: () => setState(() => _page = (page + 1) % pages),
-                  tooltip: widget.russian ? 'Дальше' : 'Next',
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            ),
-          for (final question in visible.skip(page * _size).take(_size))
+          for (final question in visible)
             Card(
               key: ValueKey(question.id),
               margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
@@ -1408,9 +1420,23 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      question.text,
-                      style: Theme.of(context).textTheme.titleMedium,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            question.text,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                        ),
+                        if (_guideArt(question) case final path?) ...[
+                          const SizedBox(width: 12),
+                          SizedBox(
+                            width: 94,
+                            height: 80,
+                            child: _ReadingImage(path: path, compact: true),
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -1453,6 +1479,13 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                               .titleLarge,
                                         ),
                                         const SizedBox(height: 16),
+                                        if (_guideArt(question)
+                                            case final path?)
+                                          _ReadingImage(path: path),
+                                        if (question.secondIllustrationAsset
+                                            case final path?)
+                                          _ReadingImage(path: path),
+                                        const SizedBox(height: 12),
                                         Text(
                                           question.options[question
                                               .correctAnswer],
@@ -1789,7 +1822,11 @@ class _StudyArticleContentState extends State<_StudyArticleContent> {
         uri.scheme == 'resource' &&
             (uri.path.startsWith('assets/study/') ||
                 uri.path.startsWith('assets/quizipedia/'))
-        ? _ReadingImage(path: uri.path, caption: alt)
+        ? _ReadingImage(
+            path: uri.path,
+            caption: alt,
+            compact: !widget.showContents,
+          )
         : const SizedBox.shrink(),
   );
 
@@ -2485,7 +2522,8 @@ Future<void> _openStudyUrl(String? value) async {
 }
 
 class _ReadingImage extends StatelessWidget {
-  const _ReadingImage({required this.path, this.caption});
+  const _ReadingImage({required this.path, this.caption, this.compact = false});
+  final bool compact;
   final String path;
   final String? caption;
 
@@ -2537,10 +2575,15 @@ class _ReadingImage extends StatelessWidget {
               ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxHeight: (MediaQuery.sizeOf(context).height * .52).clamp(
-                    210.0,
-                    460.0,
-                  ),
+                  maxHeight: compact
+                      ? (MediaQuery.sizeOf(context).height * .19).clamp(
+                          108.0,
+                          164.0,
+                        )
+                      : (MediaQuery.sizeOf(context).height * .52).clamp(
+                          210.0,
+                          460.0,
+                        ),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),

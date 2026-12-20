@@ -97,7 +97,6 @@ class _CutTrainerState extends State<_CutTrainer> {
 
   void _switchAnimal(CutTrainerAnimal animal) => setState(() {
     _animal = animal;
-    _galleryPage = 0;
     _selected = null;
     _answer = null;
     _step = 0;
@@ -185,9 +184,6 @@ class _CutTrainerState extends State<_CutTrainer> {
           onSelectionChanged: (value) => _switchAnimal(value.first),
         ),
       ),
-      const SizedBox(height: 10),
-      _showcaseGallery(scheme),
-      const SizedBox(height: 16),
       if (!split) _cowMap(scheme),
       const SizedBox(height: 10),
       const SizedBox(height: 12),
@@ -210,12 +206,11 @@ class _CutTrainerState extends State<_CutTrainer> {
             ),
         ],
       ),
-      _regionCard(
-        _regions.firstWhere(
-          (r) => r.id == (_selected ?? (_isPork ? 'pork_neck' : 'rib')),
+      if (_selected case final selected?)
+        _regionCard(
+          _regions.firstWhere((region) => region.id == selected),
+          scheme,
         ),
-        scheme,
-      ),
       Card(
         child: Column(
           children: [
@@ -271,7 +266,7 @@ class _CutTrainerState extends State<_CutTrainer> {
     ],
   );
 
-  Widget _showcaseGallery(ColorScheme scheme) =>
+  Widget showcaseGallery(ColorScheme scheme) =>
       FutureBuilder<List<(_Specimen, _VarietyItem)>>(
         future: _showcase,
         builder: (context, snapshot) {
@@ -404,6 +399,24 @@ class _CutTrainerState extends State<_CutTrainer> {
               ),
               child: GestureDetector(
                 key: const Key('cut-3d-model'),
+                onTapUp: (details) {
+                  if (_training && _answer != null) return;
+                  final region = cutTrainerRegionAt(
+                    pork: _isPork,
+                    size: Size(width, height),
+                    yaw: _yaw,
+                    pitch: _pitch,
+                    point: details.localPosition,
+                  );
+                  if (region == null) return;
+                  setState(() {
+                    if (_training) {
+                      _answer = region;
+                    } else {
+                      _selected = region;
+                    }
+                  });
+                },
                 onPanUpdate: (details) => setState(() {
                   _yaw += details.delta.dx / max(width, 1) * pi;
                   _pitch = (_pitch - details.delta.dy / max(height, 1) * .7)
@@ -557,16 +570,13 @@ class _CutTrainerState extends State<_CutTrainer> {
   );
 
   Offset _projectRegion(_CowRegion region, double width, double height) {
-    final z = switch (region.id) {
-      'tail' => 0.0,
-      'head' || 'pork_shank' => .074,
-      _ => .122,
-    };
-    return _CutView(
-      Size(width, height),
-      _yaw,
-      _pitch,
-    ).point(region.x, region.y, cos(_yaw) >= 0 ? z : -z).$1;
+    return cutTrainerProjectRegion(
+      id: region.id,
+      pork: _isPork,
+      size: Size(width, height),
+      yaw: _yaw,
+      pitch: _pitch,
+    );
   }
 
   String _target(String name) => switch (name) {
@@ -792,6 +802,86 @@ class _CutTrainerState extends State<_CutTrainer> {
       if (other.id != region.id) yield other.cuts.first;
     }
   }
+}
+
+/// Projects the centre of a commercial region onto the rotating animal.
+/// Exposed for the widget contract test and shared with marker placement.
+Offset cutTrainerProjectRegion({
+  required String id,
+  required bool pork,
+  required Size size,
+  required double yaw,
+  required double pitch,
+}) {
+  final regions = pork ? _porkRegions : _cowRegions;
+  final region = regions.firstWhere((item) => item.id == id);
+  return _cutRegionSurfacePoint(region, size, yaw, pitch).$1;
+}
+
+/// Resolves a tap against the projected *surface* rather than just a number
+/// badge. A candidate is accepted only inside its projected elliptical area;
+/// when two areas overlap, the nearest visible surface wins.
+String? cutTrainerRegionAt({
+  required bool pork,
+  required Size size,
+  required double yaw,
+  required double pitch,
+  required Offset point,
+}) {
+  if (size.isEmpty) return null;
+  final regions = pork ? _porkRegions : _cowRegions;
+  String? result;
+  var best = double.infinity;
+  for (final region in regions) {
+    final (centre, depth) = _cutRegionSurfacePoint(region, size, yaw, pitch);
+    final (rx, ry) = _cutRegionHitRadius(region, size);
+    final dx = (point.dx - centre.dx) / rx;
+    final dy = (point.dy - centre.dy) / ry;
+    final shapeDistance = dx * dx + dy * dy;
+    if (shapeDistance > 1) continue;
+    // A small depth term makes a nearer flank/shoulder win where the model
+    // overlaps after rotation, while preserving the semantic cut boundaries.
+    final score = shapeDistance - depth * .035;
+    if (score < best) {
+      best = score;
+      result = region.id;
+    }
+  }
+  return result;
+}
+
+(Offset, double) _cutRegionSurfacePoint(
+  _CowRegion region,
+  Size size,
+  double yaw,
+  double pitch,
+) {
+  final radius = switch (region.id) {
+    'tail' => 0.0,
+    'head' || 'pork_shank' => .074,
+    _ => .122,
+  };
+  return _CutView(
+    size,
+    yaw,
+    pitch,
+  ).point(region.x, region.y, cos(yaw) >= 0 ? radius : -radius);
+}
+
+(double, double) _cutRegionHitRadius(_CowRegion region, Size size) {
+  final scale = min(size.width, size.height / .52);
+  final wide = switch (region.id) {
+    'head' || 'tail' || 'pork_shank' => .075,
+    'round' || 'pork_ham' => .13,
+    'short_loin' || 'pork_loin' => .14,
+    _ => .115,
+  };
+  final tall = switch (region.id) {
+    'head' || 'pork_shank' => .13,
+    'brisket' || 'plate' || 'flank' || 'pork_belly' => .10,
+    _ => .115,
+  };
+  return (scale * wide, scale * tall);
 }
 
 class _CowRegion {
@@ -1037,12 +1127,11 @@ class _CutModelPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final view = _CutView(size, yaw, pitch);
     final parts = <(double, Path, Color)>[];
-    final base = Color.lerp(
-      scheme.primary,
-      scheme.surfaceContainerHighest,
-      .5,
-    )!;
-    final skin = pork ? const Color(0xffe99783) : const Color(0xffbb7145);
+    // Keep the cut tint readable but start from a coat, not an app-colour
+    // blob: brown cattle and a pale-pink pig remain recognisable before a
+    // learner has read any label.
+    final base = pork ? const Color(0xffd99684) : const Color(0xffb96f43);
+    final skin = pork ? const Color(0xfff0aa98) : const Color(0xffc77b4b);
     final dark = const Color(0xff283449);
     final cream = const Color(0xffffe6bd);
     final regions = pork ? _porkRegions : _cowRegions;
@@ -1165,6 +1254,18 @@ class _CutModelPainter extends CustomPainter {
         rings: 4,
       );
       volume(.086, .314, side * .07, .012, .021, .011, dark, rings: 4);
+      // Broad side ears make the silhouette read as a farm animal rather
+      // than a generic four-legged block at small phone sizes.
+      volume(
+        .142,
+        .286,
+        side * .115,
+        .040,
+        .024,
+        .056,
+        pork ? const Color(0xffe89a8d) : skin,
+        rings: 5,
+      );
       volume(.147, .20, side * .077, .031, pork ? .08 : .045, .046, skin);
       if (!pork) {
         volume(.116, .16, side * .044, .012, .063, .016, cream, rings: 5);
