@@ -466,28 +466,28 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
+    final module = _moduleWithMarkdown('A short lesson.', questionCount: 7);
     await _pumpStudyArticle(tester, module);
-    expect(find.text('Complete practice guide · 2'), findsOneWidget);
+    expect(find.text('Complete practice guide · 7'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (w) => w is Icon && w.semanticLabel == 'Related fact',
       ),
-      findsNWidgets(2),
+      findsNWidgets(7),
     );
-    expect(find.text('More context.'), findsNWidgets(2));
+    expect(find.text('More context.'), findsNWidgets(7));
     await tester.enterText(find.byType(TextField).first, 'unmatched');
     await tester.pumpAndSettle();
     expect(find.text('No matches'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, 'more context');
     await tester.pumpAndSettle();
-    expect(find.text('More context.'), findsNWidgets(2));
-    await tester.tap(find.text('Complete practice guide · 2'));
+    expect(find.text('More context.'), findsNWidgets(7));
+    await tester.tap(find.text('Complete practice guide · 7'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.byType(QuestionCard), findsOneWidget);
-    expect(find.text('1 / 2'), findsOneWidget);
+    expect(find.text('1 / 7'), findsOneWidget);
   });
 
   testWidgets('article loads an illustrated catalog photo', (tester) async {

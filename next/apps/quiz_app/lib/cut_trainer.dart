@@ -1098,7 +1098,6 @@ class _CutModelPainter extends CustomPainter {
   final double yaw;
   final double pitch;
 
-  @override
   List<(double, Path, Color, String)> faces(Size size) {
     final view = _CutView(size, yaw, pitch);
     final parts = <(double, Path, Color, String)>[];
@@ -1145,7 +1144,13 @@ class _CutModelPainter extends CustomPainter {
           final px = (a.$2 + b.$2 + c.$2 + d.$2) / 4;
           final py = (a.$3 + b.$3 + c.$3 + d.$3) / 4;
           final pz = (a.$4 + b.$4 + c.$4 + d.$4) / 4;
-          final nx = (px - x) / rx, ny = (py - y) / ry, nz = (pz - z) / rz;
+          // The ellipsoid gradient is a normal in the same coordinates
+          // as the projection, where height is measured in canvas widths.
+          final gx = (px - x) / (rx * rx);
+          final gy = (py - y) / (ry * ry) * size.width / size.height;
+          final gz = (pz - z) / (rz * rz);
+          final length = sqrt(gx * gx + gy * gy + gz * gz);
+          final nx = gx / length, ny = gy / length, nz = gz / length;
           final depth = nz * cos(yaw) - nx * sin(yaw);
           if (depth * cos(pitch) + ny * sin(pitch) < -.08) continue;
           var tint = color;
