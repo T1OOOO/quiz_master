@@ -818,9 +818,8 @@ Offset cutTrainerProjectRegion({
   return _cutRegionSurfacePoint(region, size, yaw, pitch).$1;
 }
 
-/// Resolves a tap against the projected *surface* rather than just a number
-/// badge. A candidate is accepted only inside its projected elliptical area;
-/// when two areas overlap, the nearest visible surface wins.
+/// Reuse the rendered faces in depth order, including the backs of the
+/// legs and the head when the animal has been rotated.
 String? cutTrainerRegionAt({
   required bool pork,
   required Size size,
@@ -829,25 +828,17 @@ String? cutTrainerRegionAt({
   required Offset point,
 }) {
   if (size.isEmpty) return null;
-  final regions = pork ? _porkRegions : _cowRegions;
-  String? result;
-  var best = double.infinity;
-  for (final region in regions) {
-    final (centre, depth) = _cutRegionSurfacePoint(region, size, yaw, pitch);
-    final (rx, ry) = _cutRegionHitRadius(region, size);
-    final dx = (point.dx - centre.dx) / rx;
-    final dy = (point.dy - centre.dy) / ry;
-    final shapeDistance = dx * dx + dy * dy;
-    if (shapeDistance > 1) continue;
-    // A small depth term makes a nearer flank/shoulder win where the model
-    // overlaps after rotation, while preserving the semantic cut boundaries.
-    final score = shapeDistance - depth * .035;
-    if (score < best) {
-      best = score;
-      result = region.id;
-    }
+  final model = _CutModelPainter(
+    selectedId: null,
+    scheme: const ColorScheme.dark(),
+    pork: pork,
+    yaw: yaw,
+    pitch: pitch,
+  );
+  for (final part in model.faces(size).reversed) {
+    if (part.$2.contains(point)) return part.$4;
   }
-  return result;
+  return null;
 }
 
 (Offset, double) _cutRegionSurfacePoint(
@@ -866,22 +857,6 @@ String? cutTrainerRegionAt({
     yaw,
     pitch,
   ).point(region.x, region.y, cos(yaw) >= 0 ? radius : -radius);
-}
-
-(double, double) _cutRegionHitRadius(_CowRegion region, Size size) {
-  final scale = min(size.width, size.height / .52);
-  final wide = switch (region.id) {
-    'head' || 'tail' || 'pork_shank' => .075,
-    'round' || 'pork_ham' => .13,
-    'short_loin' || 'pork_loin' => .14,
-    _ => .115,
-  };
-  final tall = switch (region.id) {
-    'head' || 'pork_shank' => .13,
-    'brisket' || 'plate' || 'flank' || 'pork_belly' => .10,
-    _ => .115,
-  };
-  return (scale * wide, scale * tall);
 }
 
 class _CowRegion {
@@ -908,7 +883,7 @@ const _cowRegions = <_CowRegion>[
     id: 'head',
     ru: 'Голова и щёки',
     en: 'Head and cheeks',
-    x: .10,
+    x: .138,
     y: .34,
     ruDescription: 'Щёки — мышцы головы, а не часть лопатки: они богаты коллагеном и хороши для долгого томления.',
     enDescription: 'Cheeks are working head muscles rather than shoulder meat; their collagen suits long braises.',
@@ -1124,14 +1099,14 @@ class _CutModelPainter extends CustomPainter {
   final double pitch;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  List<(double, Path, Color, String)> faces(Size size) {
     final view = _CutView(size, yaw, pitch);
-    final parts = <(double, Path, Color)>[];
+    final parts = <(double, Path, Color, String)>[];
     // Keep the cut tint readable but start from a coat, not an app-colour
     // blob: brown cattle and a pale-pink pig remain recognisable before a
     // learner has read any label.
-    final base = pork ? const Color(0xffd99684) : const Color(0xffb96f43);
-    final skin = pork ? const Color(0xfff0aa98) : const Color(0xffc77b4b);
+    final base = pork ? const Color(0xffd99684) : const Color(0xff54332a);
+    final skin = pork ? const Color(0xfff0aa98) : const Color(0xff794533);
     final dark = const Color(0xff283449);
     final cream = const Color(0xffffe6bd);
     final regions = pork ? _porkRegions : _cowRegions;
@@ -1174,19 +1149,30 @@ class _CutModelPainter extends CustomPainter {
           final depth = nz * cos(yaw) - nx * sin(yaw);
           if (depth * cos(pitch) + ny * sin(pitch) < -.08) continue;
           var tint = color;
-          if (cut) {
-            var closest = double.infinity;
-            for (final (index, r) in regions.indexed) {
-              final dx = px - r.x, dy = (py - r.y) * .52;
-              final distance = dx * dx + dy * dy;
-              if (distance < closest) {
-                closest = distance;
-                tint = selectedId == r.id
-                    ? const Color(0xffffbc4f)
-                    : Color.lerp(base, skin, .14 + .16 * (index % 4))!;
-              }
+          var closest = double.infinity;
+          var region = regions.first;
+          for (final r in regions) {
+            final dx = px - r.x, dy = (py - r.y) * .52;
+            final distance = dx * dx + dy * dy;
+            if (distance < closest) {
+              closest = distance;
+              region = r;
             }
           }
+          if (!pork && x >= .88 && rx < .02) region = regions.last;
+          if (cut && !pork) {
+            // Keep the patches fixed in model coordinates as the cow turns.
+            final edge =
+                px + .023 * sin(19 * py + 6 * pz) + .013 * sin(37 * py);
+            if ((edge > .346 && edge < .428) ||
+                (edge > .58 && edge < .704) ||
+                (py > .55 + .04 * sin(27 * px) && py < .68) ||
+                (px < .29 && py > .41)) {
+              tint = const Color(0xfff6ede2);
+            }
+          }
+          if (selectedId == region.id && color != dark)
+            tint = const Color(0xffffbc4f);
           final light =
               (-.32 * (nx * cos(yaw) + nz * sin(yaw)) - .65 * ny + .55 * depth)
                   .clamp(-1.0, 1.0);
@@ -1197,25 +1183,36 @@ class _CutModelPainter extends CustomPainter {
           )!;
           final face = Path()
             ..addPolygon([a.$1.$1, b.$1.$1, c.$1.$1, d.$1.$1], true);
-          parts.add((view.point(px, py, pz).$2, face, shaded));
+          parts.add((view.point(px, py, pz).$2, face, shaded, region.id));
         }
       }
     }
 
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(size.width * .52, size.height * .9),
-        width: size.width * (.30 + .51 * cos(yaw).abs()),
-        height: size.height * .095,
-      ),
-      Paint()..color = scheme.shadow.withValues(alpha: .18),
-    );
     for (final side in [-1.0, 1.0]) {
       for (final x in [.31, .813]) {
         final offset = x < .4 ? -.022 : .021;
-        volume(x, .596, side * .064, .065, .158, .055, base, cut: true);
-        volume(x + offset, .748, side * .064, .031, .125, .027, skin);
-        volume(x + offset - .008, .859, side * .064, .039, .036, .034, dark);
+        final foot = x + offset + side * (pork ? .019 : .054);
+        volume(
+          x + side * .022,
+          .55,
+          side * .064,
+          .062,
+          .166,
+          .055,
+          base,
+          cut: true,
+        );
+        volume(
+          (foot + x + side * .022) / 2,
+          .665,
+          side * .067,
+          .036,
+          .107,
+          .033,
+          skin,
+        );
+        volume(foot, .783, side * .067, .022, .119, .024, pork ? skin : cream);
+        volume(foot - .009, .899, side * .067, .032, .032, .032, dark);
       }
     }
     volume(
@@ -1232,10 +1229,37 @@ class _CutModelPainter extends CustomPainter {
     volume(.797, .424, 0, .127, .215, .126, base, cut: true, rings: 15);
     volume(.30, .389, 0, .135, .208, .123, base, cut: true, rings: 15);
     volume(.20, .349, 0, .111, .145, .090, skin, cut: true);
-    volume(.122, .342, 0, .087, pork ? .144 : .17, .079, skin, rings: 15);
+    volume(
+      .122,
+      pork ? .342 : .283,
+      0,
+      .079,
+      pork ? .144 : .16,
+      .079,
+      skin,
+      rings: 15,
+    );
+    if (!pork) {
+      volume(.08, .35, 0, .056, .128, .066, skin);
+      volume(.052, .30, 0, .018, .115, .022, cream);
+      volume(.72, .607, 0, .067, .082, .064, const Color(0xffde998e));
+      for (final x in [.69, .74]) {
+        for (final side in [-1.0, 1.0]) {
+          volume(
+            x,
+            .688,
+            side * .03,
+            .009,
+            .032,
+            .009,
+            const Color(0xffd68c80),
+          );
+        }
+      }
+    }
     volume(
       .072,
-      pork ? .401 : .463,
+      pork ? .401 : .435,
       0,
       .059,
       .074,
@@ -1245,7 +1269,7 @@ class _CutModelPainter extends CustomPainter {
     for (final side in [-1.0, 1.0]) {
       volume(
         .024,
-        pork ? .385 : .456,
+        pork ? .385 : .426,
         side * .032,
         .01,
         .018,
@@ -1253,12 +1277,31 @@ class _CutModelPainter extends CustomPainter {
         dark,
         rings: 4,
       );
-      volume(.086, .314, side * .07, .012, .021, .011, dark, rings: 4);
+      volume(
+        .082,
+        pork ? .314 : .227,
+        side * .071,
+        .013,
+        .025,
+        .013,
+        dark,
+        rings: 6,
+      );
+      volume(
+        .079,
+        pork ? .303 : .216,
+        side * .082,
+        .004,
+        .007,
+        .004,
+        Colors.white,
+        rings: 4,
+      );
       // Broad side ears make the silhouette read as a farm animal rather
       // than a generic four-legged block at small phone sizes.
       volume(
-        .142,
-        .286,
+        .166,
+        pork ? .286 : .181,
         side * .115,
         .040,
         .024,
@@ -1266,9 +1309,22 @@ class _CutModelPainter extends CustomPainter {
         pork ? const Color(0xffe89a8d) : skin,
         rings: 5,
       );
-      volume(.147, .20, side * .077, .031, pork ? .08 : .045, .046, skin);
+      if (pork) volume(.147, .20, side * .077, .031, .08, .046, skin);
       if (!pork) {
-        volume(.116, .16, side * .044, .012, .063, .016, cream, rings: 5);
+        for (var i = 0; i < 9; i++) {
+          final t = i / 8;
+          final radius = .017 - .014 * t;
+          volume(
+            .117 - .043 * t * t,
+            .15 - .096 * t,
+            side * (.053 + .042 * t),
+            radius,
+            .023,
+            radius,
+            cream,
+            rings: 5,
+          );
+        }
       }
     }
     for (var i = 0; i < 12; i++) {
@@ -1285,8 +1341,21 @@ class _CutModelPainter extends CustomPainter {
       );
     }
     parts.sort((a, b) => a.$1.compareTo(b.$1));
+    return parts;
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size.width * .52, size.height * .9),
+        width: size.width * (.30 + .51 * cos(yaw).abs()),
+        height: size.height * .095,
+      ),
+      Paint()..color = scheme.shadow.withValues(alpha: .18),
+    );
     final paint = Paint();
-    for (final (_, face, color) in parts) {
+    for (final (_, face, color, _) in faces(size)) {
       paint
         ..color = color
         ..style = PaintingStyle.stroke

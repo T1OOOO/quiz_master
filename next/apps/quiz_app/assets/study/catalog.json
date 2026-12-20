@@ -10379,12 +10379,12 @@
             "вращение Земли"
           ],
           "correct_answer": 1,
-          "explanation": "Правильный ответ: ветровая форма рельефа.",
+          "explanation": "Дюна — холм или гряда из песка, которую формирует ветер. Такие холмы встречаются и в пустынях, и на берегах морей. На фотографии видна Дюна 45 в Намибии.",
           "source_refs": [
             "primary"
           ],
           "additional_fact": "Дюна образуется, когда ветер переносит песок и откладывает его там, где скорость падает. Пологий склон ориентирован обычно навстречу ветру, а крутой подветренный склон служит местом осыпания.",
-          "illustration_asset": "assets/quizipedia/media-countries-sossusvlei-ancient-red-dunes.jpg"
+          "illustration_asset": "assets/quizipedia/study-dune-45.jpg"
         },
         {
           "id": "science-geology-045",
@@ -10499,6 +10499,11 @@
           "id": "lesson-art",
           "title": "Квизипедия · тематические иллюстрации созданы с помощью ИИ",
           "url": "https://quiz.kotopedia.org/assets/assets/quizipedia/lesson-art.json"
+        },
+        {
+          "id": "dune45-cc0",
+          "title": "Dune 45 Sossusvlei · Wikimedia Commons · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Dune_45_Sossusvlei.jpg"
         }
       ]
     },
@@ -98714,6 +98719,11 @@
           "id": "image-mix-world-1",
           "title": "Иллюстрация · Воллемия благородная — редкое хвойное дерево из национального парка Воллеми в Австралии.",
           "url": "https://commons.wikimedia.org/wiki/File:Wollemia_nobilis_(1).jpg"
+        },
+        {
+          "id": "dune45-cc0",
+          "title": "Dune 45 Sossusvlei · Wikimedia Commons · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Dune_45_Sossusvlei.jpg"
         }
       ],
       "questions": [
@@ -98745,12 +98755,12 @@
             "вращение Земли"
           ],
           "correct_answer": 1,
-          "explanation": "Правильный ответ: ветровая форма рельефа.",
+          "explanation": "Дюна — холм или гряда из песка, которую формирует ветер. Такие холмы встречаются и в пустынях, и на берегах морей. На фотографии видна Дюна 45 в Намибии.",
           "source_refs": [
             "science-geology-primary"
           ],
           "additional_fact": "Дюна образуется, когда ветер переносит песок и откладывает его там, где скорость падает. Пологий склон ориентирован обычно навстречу ветру, а крутой подветренный склон служит местом осыпания.",
-          "illustration_asset": "assets/quizipedia/media-countries-sossusvlei-ancient-red-dunes.jpg"
+          "illustration_asset": "assets/quizipedia/study-dune-45.jpg"
         },
         {
           "id": "mix-world-nature-extra-28",
