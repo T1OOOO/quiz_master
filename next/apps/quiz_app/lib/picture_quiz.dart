@@ -1263,6 +1263,15 @@ class _PictureTheory extends StatefulWidget {
   State<_PictureTheory> createState() => _PictureTheoryState();
 }
 
+Iterable<String> _articleParagraphs(Set<String> paragraphs) sync* {
+  final seen = <String>{};
+  for (final paragraph in paragraphs) {
+    final parts = paragraph.split(' · ');
+    final body = parts.last.trim();
+    if (body.isNotEmpty && seen.add(body)) yield paragraph;
+  }
+}
+
 class _PictureTheoryState extends State<_PictureTheory> {
   String _flagQuery = '';
   late Future<(List<PictureEntry>, Map<String, List<String>>)> _deck;
@@ -1287,16 +1296,13 @@ class _PictureTheoryState extends State<_PictureTheory> {
                 )
                 .toList(),
           );
-    _deck =
-        Future.wait<Object>([
-          deck,
-          _loadCollectionReading(DefaultAssetBundle.of(context)),
-        ]).then(
-          (parts) => (
-            parts[0] as List<PictureEntry>,
-            parts[1] as Map<String, List<String>>,
-          ),
-        );
+    final bundle = DefaultAssetBundle.of(context);
+    _deck = deck.then((items) async {
+      if (!items.any((e) => e.asset?.startsWith('assets/') ?? false)) {
+        return (items, const <String, List<String>>{});
+      }
+      return (items, await _loadCollectionReading(bundle));
+    });
   }
 
   @override
@@ -1476,16 +1482,12 @@ class _PictureTheoryState extends State<_PictureTheory> {
                           entry.name,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          widget.ru
-                              ? 'Ответ: ${entry.name}'
-                              : 'Answer: ${entry.name}',
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                        ),
+                        if (entry.prompt case final String prompt
+                            when prompt.isNotEmpty && prompt != entry.name)
+                          Text(
+                            prompt,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
                         if (entry.locationLabel.isNotEmpty)
                           Text(
                             entry.locationLabel,
@@ -1550,17 +1552,17 @@ class _PictureTheoryState extends State<_PictureTheory> {
                         ],
                         if (entry.tagId?.startsWith('sport-team-') == true)
                           TeamProfile(entry.tagId!),
-                        for (final text in {
+                        for (final text in _articleParagraphs({
                           entry.fact.trim(),
                           for (final extra
                               in details[entry.questionKey] ??
                                   const <PictureEntry>[])
                             extra.fact.trim(),
-                          for (final paragraph
-                              in editorial[entry.asset ?? ''] ??
-                                  const <String>[])
-                            paragraph.trim(),
-                        })
+                          editorial[entry.asset ?? '']
+                                  ?.elementAtOrNull(widget.ru ? 0 : 1)
+                                  ?.trim() ??
+                              '',
+                        }))
                           if (text.isNotEmpty &&
                               text != entry.name &&
                               text != '${entry.name}.')

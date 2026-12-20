@@ -44,6 +44,7 @@ class _CutTrainerState extends State<_CutTrainer> {
   int _galleryPage = 0;
   String? _answer;
   Future<List<(_Specimen, _VarietyItem)>>? _showcase;
+  final _pictures = <String, (_Specimen, _VarietyItem)>{};
 
   @override
   void initState() {
@@ -68,11 +69,12 @@ class _CutTrainerState extends State<_CutTrainer> {
         (candidate) => candidate.slug == slug,
       );
       final rows = await _loadCards(bundle, item, widget.ru);
-      cards.addAll(
-        rows
-            .where((row) => row.entry.asset?.isNotEmpty ?? false)
-            .map((row) => (row, item)),
-      );
+      final en = widget.ru ? await _loadCards(bundle, item, false) : rows;
+      for (final (index, row) in rows.indexed) {
+        if (row.entry.asset?.isNotEmpty != true) continue;
+        cards.add((row, item));
+        _pictures[en[index].entry.name] = (row, item);
+      }
     }
     return cards;
   }
@@ -567,28 +569,17 @@ class _CutTrainerState extends State<_CutTrainer> {
     ).point(region.x, region.y, cos(_yaw) >= 0 ? z : -z).$1;
   }
 
+  String _target(String name) => switch (name) {
+    'Pork ham' => 'Leg of pork',
+    'Pork shank' => 'Ham hock',
+    _ => name,
+  };
   Future<void> _showCut(_CowRegion region, (String, String) cut) async {
     setState(() => _selected = region.id);
-    final bundle = DefaultAssetBundle.of(context);
-    final pork = _isPork;
-    final ru = widget.ru;
-    final target = switch (cut.$2) {
-      'Pork ham' => 'Leg of pork',
-      'Pork shank' => 'Ham hock',
-      _ => cut.$2,
-    };
-    for (final slug in (pork ? ['pork'] : ['beef', 'steaks'])) {
-      final item = _varietyItems.firstWhere((e) => e.slug == slug);
-      final en = await _loadCards(bundle, item, false);
-      final index = en.indexWhere((c) => c.entry.name == target);
-      if (index < 0) continue;
-      final row = ru
-          ? (await _loadCards(bundle, item, true))[index]
-          : en[index];
-      if (!mounted) return;
-      await _showSpecimen(row, item);
-      return;
-    }
+    await _showcase;
+    if (!mounted) return;
+    final pair = _pictures[_target(cut.$2)];
+    if (pair != null) await _showSpecimen(pair.$1, pair.$2);
   }
 
   Future<void> _showSpecimen(_Specimen row, _VarietyItem item) =>
@@ -620,10 +611,40 @@ class _CutTrainerState extends State<_CutTrainer> {
         ),
       );
 
-  Widget _cutButton(_CowRegion region, (String, String) cut) => ActionChip(
-    avatar: const Icon(Icons.image_outlined, size: 17),
-    label: Text(widget.ru ? cut.$1 : cut.$2),
-    onPressed: () => _showCut(region, cut),
+  Widget _cutButton(_CowRegion region, (String, String) cut) => FutureBuilder(
+    future: _showcase,
+    builder: (context, snapshot) {
+      final pair = _pictures[_target(cut.$2)];
+      final name = widget.ru ? cut.$1 : cut.$2;
+      return SizedBox(
+        width: 122,
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => _showCut(region, cut),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 80,
+                  width: double.infinity,
+                  child: pair == null
+                      ? const Icon(Icons.image_outlined)
+                      : _SpecimenImage(pair.$1.entry, widget.ru, pair.$2.slug),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Text(
+                    name,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
   );
 
   Widget _regionCard(_CowRegion region, ColorScheme scheme) => Card(

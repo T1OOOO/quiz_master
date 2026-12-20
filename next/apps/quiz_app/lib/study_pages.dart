@@ -1135,6 +1135,14 @@ class StudyArticlePage extends ConsumerWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (practice.isNotEmpty)
+                              _StudyPracticeGuide(
+                                questions: practice,
+                                russian:
+                                    Localizations.localeOf(context)
+                                        .languageCode ==
+                                    'ru',
+                              ),
                             _StudyArticleCard(
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
@@ -1200,14 +1208,6 @@ class StudyArticlePage extends ConsumerWidget {
                                     ),
                                   ),
                                 ),
-                              ),
-                            if (practice.isNotEmpty)
-                              _StudyPracticeGuide(
-                                questions: practice,
-                                russian:
-                                    Localizations.localeOf(context)
-                                        .languageCode ==
-                                    'ru',
                               ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
@@ -1321,6 +1321,8 @@ class _StudyPracticeGuide extends StatefulWidget {
 
 class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
   final _search = TextEditingController();
+  int _page = 0;
+  static const _size = 4;
   @override
   void dispose() {
     _search.dispose();
@@ -1330,16 +1332,20 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
   @override
   Widget build(BuildContext context) {
     final query = _search.text.trim().toLowerCase();
-    final visible = widget.questions.where(
-      (question) =>
-          query.isEmpty ||
-          [
-            question.text,
-            question.explanation,
-            question.additionalFact ?? '',
-            question.options[question.correctAnswer],
-          ].join(' ').toLowerCase().contains(query),
-    );
+    final visible = widget.questions
+        .where(
+          (question) =>
+              query.isEmpty ||
+              [
+                question.text,
+                question.explanation,
+                question.additionalFact ?? '',
+                question.options[question.correctAnswer],
+              ].join(' ').toLowerCase().contains(query),
+        )
+        .toList();
+    final pages = (visible.length / _size).ceil();
+    final page = pages == 0 ? 0 : _page % pages;
     return _StudyArticleCard(
       child: ExpansionTile(
         initiallyExpanded: true,
@@ -1359,7 +1365,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
               controller: _search,
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) => setState(() => _page = 0),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 labelText: widget.russian
@@ -1374,7 +1380,26 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
               padding: const EdgeInsets.all(16),
               child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
             ),
-          for (final question in visible)
+          if (pages > 1)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: () => setState(() => _page = (page - 1) % pages),
+                  tooltip: widget.russian ? 'Назад' : 'Previous',
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text(
+                  '${page * _size + 1}–${min(visible.length, (page + 1) * _size)} / ${visible.length}',
+                ),
+                IconButton(
+                  onPressed: () => setState(() => _page = (page + 1) % pages),
+                  tooltip: widget.russian ? 'Дальше' : 'Next',
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ],
+            ),
+          for (final question in visible.skip(page * _size).take(_size))
             Card(
               key: ValueKey(question.id),
               margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),

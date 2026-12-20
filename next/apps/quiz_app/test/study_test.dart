@@ -442,8 +442,15 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -1600));
       await tester.pumpAndSettle();
       expect(find.text('A primary source'), findsNothing);
-      final sources = find.byType(ExpansionTile).last;
-      await tester.ensureVisible(sources);
+      final sources = find.widgetWithIcon(ExpansionTile, Icons.link).last;
+      for (var i = 0; i < 40 && sources.hitTestable().evaluate().isEmpty; i++) {
+        final delta = tester.getCenter(sources).dy - 270;
+        await tester.drag(
+          find.byType(ListView).first,
+          Offset(0, -delta.clamp(-430.0, 430.0)),
+        );
+        await tester.pumpAndSettle();
+      }
       await tester.tap(sources);
       await tester.pumpAndSettle();
       expect(find.widgetWithText(ListTile, 'A primary source'), findsOneWidget);
@@ -455,10 +462,19 @@ void main() {
   testWidgets('theory keeps a complete answer guide before practice', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1200, 1900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final module = _moduleWithMarkdown('A short lesson.', questionCount: 2);
     await _pumpStudyArticle(tester, module);
     expect(find.text('Complete practice guide · 2'), findsOneWidget);
-    expect(find.bySemanticsLabel('Related fact'), findsNWidgets(2));
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is Icon && w.semanticLabel == 'Related fact',
+      ),
+      findsNWidgets(2),
+    );
     expect(find.text('More context.'), findsNWidgets(2));
     await tester.enterText(find.byType(TextField).first, 'unmatched');
     await tester.pumpAndSettle();
@@ -548,8 +564,15 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -1500));
       await tester.pumpAndSettle();
       expect(find.text('A primary source'), findsNothing);
-      final sources = find.byType(ExpansionTile).last;
-      await tester.ensureVisible(sources);
+      final sources = find.widgetWithIcon(ExpansionTile, Icons.link).last;
+      for (var i = 0; i < 40 && sources.hitTestable().evaluate().isEmpty; i++) {
+        final delta = tester.getCenter(sources).dy - 270;
+        await tester.drag(
+          find.byType(ListView).first,
+          Offset(0, -delta.clamp(-430.0, 430.0)),
+        );
+        await tester.pumpAndSettle();
+      }
       await tester.tap(sources);
       await tester.pumpAndSettle();
       final source = find.ancestor(

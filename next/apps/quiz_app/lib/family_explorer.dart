@@ -114,6 +114,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
   }
 
   bool _training = false;
+  bool _globalTree = false;
 
   @override
   void dispose() {
@@ -189,6 +190,23 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
           if (_training && !widget.royal)
             Expanded(child: _DivinePractice(ru: ru))
           else ...[
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(
+                  value: false,
+                  label: Text(ru ? 'Ближайшие' : 'Nearby'),
+                ),
+                ButtonSegment(
+                  value: true,
+                  label: Text(ru ? 'Всё дерево' : 'Whole tree'),
+                ),
+              ],
+              selected: {_globalTree},
+              onSelectionChanged: (value) =>
+                  setState(() => _globalTree = value.first),
+              showSelectedIcon: false,
+            ),
+            const SizedBox(height: 8),
             TextField(
               controller: _search,
               onChanged: (value) => setState(() {
@@ -223,6 +241,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                       members: shown,
                       all: all,
                       tree: !widget.royal,
+                      global: _globalTree,
                       ru: ru,
                       selected: _selected,
                       onPick: (id) => setState(() => _selected = id),
@@ -254,6 +273,7 @@ class _Diagram extends StatelessWidget {
     required this.members,
     required this.all,
     required this.tree,
+    required this.global,
     required this.ru,
     required this.selected,
     required this.onPick,
@@ -261,6 +281,7 @@ class _Diagram extends StatelessWidget {
   final List<FamilyMember> members;
   final List<FamilyMember> all;
   final bool tree;
+  final bool global;
   final bool ru;
   final String? selected;
   final ValueChanged<String> onPick;
@@ -272,6 +293,7 @@ class _Diagram extends StatelessWidget {
         matches: members.map((member) => member.id).toSet(),
         ru: ru,
         selected: selected,
+        global: global,
         onPick: onPick,
       );
     }
@@ -335,17 +357,199 @@ class _Diagram extends StatelessWidget {
   }
 }
 
+class _LocalFamilyGraph extends StatefulWidget {
+  const _LocalFamilyGraph({
+    required this.member,
+    required this.members,
+    required this.ru,
+    required this.onPick,
+  });
+  final FamilyMember member;
+  final List<FamilyMember> members;
+  final bool ru;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<_LocalFamilyGraph> createState() => _LocalFamilyGraphState();
+}
+
+class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
+  int page = 0;
+  @override
+  void didUpdateWidget(_LocalFamilyGraph oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.member.id != widget.member.id) page = 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final parents = widget.members
+        .where((item) => widget.member.parents.contains(item.id))
+        .toList();
+    final children = widget.members
+        .where((item) => item.parents.contains(widget.member.id))
+        .toList();
+    final perPage = ((MediaQuery.sizeOf(context).width - 32) / 120)
+        .floor()
+        .clamp(2, 6);
+    final pages = math.max(1, (children.length / perPage).ceil());
+    page = page.clamp(0, pages - 1);
+    final shownChildren = children.skip(page * perPage).take(perPage).toList();
+    Widget people(List<FamilyMember> people, {bool children = false}) =>
+        SizedBox(
+          height: 128,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _SiblingBracket(people.length, above: children),
+                ),
+              ),
+              Align(
+                alignment: children
+                    ? Alignment.bottomCenter
+                    : Alignment.topCenter,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final person in people)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: _PersonNode(
+                            member: person,
+                            ru: widget.ru,
+                            selected: false,
+                            onTap: () => widget.onPick(person.id),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+    return Semantics(
+      label: widget.ru ? 'Ближайшие родственные связи' : 'Nearby family links',
+      child: ListView(
+        padding: const EdgeInsets.all(8),
+        children: [
+          Text(
+            widget.ru ? 'Родители' : 'Parents',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+          const SizedBox(height: 6),
+          if (parents.isEmpty)
+            Text(
+              widget.ru
+                  ? 'В этой версии мифа не указаны'
+                  : 'Not specified in this version',
+              textAlign: TextAlign.center,
+            )
+          else
+            people(parents),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 6),
+            child: Icon(Icons.south, size: 26),
+          ),
+          Center(
+            child: _PersonNode(
+              member: widget.member,
+              ru: widget.ru,
+              selected: true,
+              onTap: () => widget.onPick(widget.member.id),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 6),
+            child: Icon(Icons.south, size: 26),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.ru ? 'Дети' : 'Children',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+              if (pages > 1) ...[
+                IconButton(
+                  tooltip: widget.ru ? 'Предыдущие' : 'Previous',
+                  onPressed: page == 0 ? null : () => setState(() => page--),
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text('${page + 1}/$pages · ${children.length}'),
+                IconButton(
+                  tooltip: widget.ru ? 'Следующие' : 'Next',
+                  onPressed: page == pages - 1
+                      ? null
+                      : () => setState(() => page++),
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (shownChildren.isEmpty)
+            Text(
+              widget.ru ? 'Нет в этой выборке' : 'None in this selection',
+              textAlign: TextAlign.center,
+            )
+          else
+            people(shownChildren, children: true),
+        ],
+      ),
+    );
+  }
+}
+
+class _SiblingBracket extends CustomPainter {
+  const _SiblingBracket(this.count, {required this.above});
+  final int count;
+  final bool above;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (count == 0) return;
+    final paint = Paint()
+      ..color = const Color(0xff76a7cf)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    final y = above ? 14.0 : 118.0;
+    final left = 18.0;
+    final right = size.width - 18;
+    canvas.drawLine(Offset(left, y), Offset(right, y), paint);
+    for (var index = 0; index < count; index++) {
+      final x = left + (right - left) * (index + .5) / count;
+      canvas.drawLine(Offset(x, above ? 26 : 102), Offset(x, y), paint);
+    }
+    canvas.drawLine(
+      Offset(size.width / 2, y),
+      Offset(size.width / 2, above ? 0 : size.height),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SiblingBracket oldDelegate) =>
+      oldDelegate.count != count || oldDelegate.above != above;
+}
+
 class _FamilyTree extends StatefulWidget {
   const _FamilyTree({
     required this.members,
     required this.matches,
     required this.ru,
     required this.selected,
+    required this.global,
     required this.onPick,
   });
   final List<FamilyMember> members;
   final Set<String> matches;
-  final bool ru;
+  final bool ru, global;
   final String? selected;
   final ValueChanged<String> onPick;
 
@@ -401,6 +605,19 @@ class _FamilyTreeState extends State<_FamilyTree> {
 
   @override
   Widget build(BuildContext context) {
+    if (!widget.global) {
+      final selected =
+          widget.members
+              .where((member) => member.id == widget.selected)
+              .firstOrNull ??
+          widget.members.firstWhere((member) => member.id == 'zeus');
+      return _LocalFamilyGraph(
+        member: selected,
+        members: widget.members,
+        ru: widget.ru,
+        onPick: widget.onPick,
+      );
+    }
     final generations = _generations();
     final rows = <int, List<FamilyMember>>{};
     for (final member in widget.members) {

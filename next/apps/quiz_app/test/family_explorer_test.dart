@@ -64,7 +64,7 @@ void main() {
       ),
     );
     expect(find.byType(TextField), findsOneWidget);
-    expect(find.text('Chaos'), findsOneWidget);
+    expect(find.text('Nearby'), findsOneWidget);
     expect(find.text('Ancient Greek gods genealogy'), findsOneWidget);
     expect(find.text('Selected deity connections'), findsOneWidget);
     await tester.tap(find.text('Cronus').first);
@@ -93,6 +93,9 @@ void main() {
         home: const Scaffold(body: FamilyExplorer(royal: false)),
       ),
     );
+    await tester.pump();
+    expect(find.text('Nearby'), findsOneWidget);
+    await tester.tap(find.text('Whole tree'));
     await tester.pump();
     expect(find.byType(InteractiveViewer), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
