@@ -9,6 +9,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { labels, cardIds } from './structures.js';
 import { decks, drawRound, matches } from './practice.js';
+import { baseOf, buildTree, describeNode, filterTree, sentence, vesselsOf, walk } from './tree.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -39,7 +40,7 @@ if (!ru) {
   for (const [id, name] of Object.entries({
     'model-label': 'Body model', 'structure-label': 'Structure',
     'structure-name': '', 'focus': 'Close-up', 'isolate': 'Isolate',
-    'details': 'Details', 'credits': 'Sources and licenses',
+    'details': 'Details', 'credits': 'Sources and licenses', 'whole': 'Whole organ',
     'combine-label':'Combine', 'opacity-label': 'Skin opacity',
     'contents-button': 'Contents', 'contents-label': 'Contents',
     'contents-note': 'Choose a part to zoom to it',
@@ -74,6 +75,8 @@ for (const [color, intensity, position] of [
   light.position.set(...position);
   scene.add(light);
 }
+// Layer 1 is the off-screen studio in which contents pictures are taken.
+for (const light of scene.children) if (light.isLight) light.layers.enable(1);
 
 let renderer;
 try {
@@ -133,6 +136,12 @@ function initialize() {
   let catalog = new Map();
   let detail = {};
   let info;
+  // The contents tree (tree.js) of the visible layers and its lookups.
+  let tree = [];
+  const nodes = new Map();   // node key → node
+  const leafOf = new Map();  // mesh name → the structure it belongs to
+  const meshOf = new Map();  // mesh name → mesh
+  let current = null;        // the node described in the selection panel
   const loadNames = () => info ??= fetch('./detail.json').then(r => {
     if (!r.ok) throw Error('Structure names unavailable');
     return r.json();
@@ -317,6 +326,28 @@ function initialize() {
     field.replaceChildren(new Option(t('Структура', 'Structure'), ''), ...options);
     field.disabled = options.length === 0;
     if (selected) field.value = key(selected);
+    const items = [];
+    meshOf.clear();
+    for (const [layer, group] of groups) {
+      if (!group.visible || !active.has(layer)) continue;
+      group.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        const id = key(mesh);
+        meshOf.set(id, mesh);
+        items.push({ id, layer, en: detail[id]?.en ?? id, label: displayName(id), fine: Boolean(detail[id]) });
+      });
+    }
+    tree = buildTree(items, { ru, compare: sorter.compare, layerTitle: (layer) => layers[layer][0] });
+    nodes.clear();
+    leafOf.clear();
+    for (const node of walk(tree)) {
+      nodes.set(node.key, node);
+      if (!node.children.length) for (const id of node.ids) leafOf.set(id, node);
+    }
+    if (current) {
+      current = nodes.get(current.key) ?? null;
+      if (!current) select(null);
+    }
     updateContents();
   }
 
@@ -329,140 +360,144 @@ function initialize() {
     for (const button of document.querySelectorAll('[data-layer]')) {
       button.setAttribute('aria-pressed',String(active.has(button.dataset.layer)));
     }
-    const query = $('part-search').value.trim().toLowerCase().replaceAll('ё','е');
     if (practiceLayer) {
       list.replaceChildren();
       return;
     }
+    const query = $('part-search').value;
     const fragment = document.createDocumentFragment();
-    let count = 0;
-    // Keep the layer as the top-level section, then cluster related meshes.
-    function subgroup(layer, mesh) {
-      const id = key(mesh);
-      // BodyParts3D meshes are keyed by FJ numbers. Group their English
-      // anatomical names, independently of the display language.
-      const raw = (detail[id]?.en || id).toLowerCase();
-      const known = organ(mesh);
-      if (known) return t(known[1],known[2]);
-      if (layer === 'skeleton') {
-        if (/tooth|incisor|canine|molar/.test(raw)) return t('Зубы','Teeth');
-        if (/vertebra|atlas|axis|sacrum|coccyx|spine/.test(raw)) return t('Позвоночник','Spine');
-        if (/rib|sternum|manubrium|costal|xiphoid/.test(raw)) return t('Грудная клетка','Rib cage');
-        if (/thumb|finger|hand|carpal|capitate|trapez|hamate|pisiform|lunate|scaphoid|triquetr/.test(raw)) return t('Кисть','Hand');
-        if (/clavicle|scapula|forearm|humerus|radius|ulna/.test(raw)) return t('Плечевой пояс и рука','Shoulder girdle and arm');
-        if (/foot|tars|toe|talus|cuboid|calcaneus|cuneiform bone/.test(raw)) return t('Стопа', 'Foot');
-        if (/femur|tibia|fibula|patella|hip bone|leg/.test(raw)) return t('Таз и нога', 'Pelvis and leg');
-        // These are separate navigational branches.  The old combined label
-        // made it hard to start from “neck” and then find the larynx.
-        if (/larynx|thyroid cartilage|cricoid|arytenoid|epiglott/.test(raw)) return t('Гортань','Larynx');
-        if (/cartilage|hyoid|cervic/.test(raw)) return t('Шея','Neck');
-        if (/skull|cranium|mandible|face|orbit|nasal|ethmoid|frontal|lacrimal|maxilla|occipital|palatine|parietal|sphenoid|temporal|vomer|zygomatic/.test(raw)) return t('Череп и лицо', 'Skull and face');
-        return t('Другие структуры','Other structures');
-      }
-      if (layer==='organs') return t('Другие органы и их части','Other organs and parts');
-      if (layer === 'nerves') return t('Глазница','Orbit');
-      if (['muscles','arteries','veins','peripheral'].includes(layer)) {
-        if (/head of|caput/.test(raw) && /biceps|triceps/.test(raw)) return t('Верхняя конечность','Upper limb');
-        if (/brain|cerebr|carotid|jugular|face|facial|neck|cervic|masseter|temporalis|eye|tongue|lingual|labial|occipital|hyoid|nasal|auricular|ophthalm|orbital|retinal|mandibul|maxillar|mental |thyroid|scalene|crani|pterygoid/.test(raw)) return t('Голова и шея', 'Head and neck');
-        if (/arm|hand|wrist|finger|thumb|radial|ulnar|palmar|brachi|axill|carpi|pollicis|deltoid|cubital|cephalic vein|scapular/.test(raw)) return t('Верхняя конечность', 'Upper limb');
-        if (/leg|thigh|calf|foot|glute|femor|patell|tibi|fibul|popliteal|saphen|plantar|pedis|toe|halluc|vastus|soleus|gastrocnem|genicular|sciatic/.test(raw)) return t('Нижняя конечность', 'Lower limb');
-        if (/thorac|abdomin|costal|pectoral|hepatic|gastric|renal|pulmon|bronch|coronar|aorta|intercostal/.test(raw)) return t('Туловище','Trunk');
-        return t('Остальные структуры','Other structures');
-      }
-      return layers[layer][0];
-    }
-    for (const [layer, group] of groups) {
-      if (!group.visible || !active.has(layer)) continue;
-      const meshes = [];
-      group.traverse((mesh) => { if (mesh.isMesh && (subgroup(layer,mesh)+' '+displayName(key(mesh))+' '+(organ(mesh)?.slice(1,3).join(' ')||'')).toLowerCase().replaceAll('ё','е').includes(query)) meshes.push(mesh); });
-      if (!meshes.length) continue;
+    for (const { layer, nodes: branches } of filterTree(tree, query)) {
       const heading = document.createElement('div');
       heading.className = 'contents-group';
       heading.textContent = layers[layer][0];
-      fragment.append(heading);
-      const clusters = new Map();
-      for (const mesh of meshes) {
-        const name = subgroup(layer, mesh);
-        if (!clusters.has(name)) clusters.set(name, []);
-        clusters.get(name).push(mesh);
-      }
-      for (const [cluster, entries] of clusters) {
-        const branch = document.createElement('details');
-        branch.className = 'contents-branch';
-        branch.open = !!query || clusters.size === 1 || entries.includes(selected);
-        const heading = document.createElement('summary');
-        heading.textContent = cluster + ' · ' + entries.length;
-        branch.append(heading);
-        fragment.append(branch);
-        entries.sort((a, b) => sorter.compare(displayName(key(a)),displayName(key(b))));
-        // A left/right mesh pair is a real tree node, rather than two
-        // shortened duplicate buttons.  For example, «Плечевая кость» opens
-        // to «Левая» and «Правая»; screen readers keep the full name.
-        const sideOf = (label) => /(^|\s)(левая|левый|left)(\s|$)/i.test(label)
-          ? t('Левая','Left')
-          : /(^|\s)(правая|правый|right)(\s|$)/i.test(label)
-          ? t('Правая','Right') : null;
-        const baseOf = (label) => label
-          .replace(/^(левая|левый|правая|правый|left|right)\s+/i,'')
-          .replace(/\s+(левая|левый|правая|правый|left|right)$/i,'');
-        const pairs = new Map();
-        for (const mesh of entries) {
-          const label = displayName(key(mesh));
-          const base = sideOf(label) ? baseOf(label) : label;
-          if (!pairs.has(base)) pairs.set(base, []);
-          pairs.get(base).push(mesh);
-        }
-        for (const [base, pairedMeshes] of pairs) {
-          const isPair = pairedMeshes.length > 1 && pairedMeshes.some((mesh) => sideOf(displayName(key(mesh))));
-          let destination = branch;
-          if (isPair) {
-            const pair = document.createElement('details');
-            pair.className = 'contents-pair';
-            pair.open = pairedMeshes.includes(selected);
-            const pairHeading = document.createElement('summary');
-            pairHeading.textContent = `${base} · ${pairedMeshes.length}`;
-            pair.append(pairHeading);
-            branch.append(pair);
-            destination = pair;
-          }
-          for (const mesh of pairedMeshes) {
-            const item = document.createElement('button');
-            item.type = 'button';
-            item.className = 'contents-item';
-            const label = displayName(key(mesh));
-            item.setAttribute('aria-label',label);
-            item.textContent = isPair ? sideOf(label) : label
-              .replace(/грудной позвонок\s*№?\s*[TCL]?(\d+)/i,'T$1')
-              .replace(/шейный позвонок\s*№?\s*[TCL]?(\d+)/i,'C$1')
-              .replace(/поясничный позвонок\s*№?\s*[TCL]?(\d+)/i,'L$1');
-            item.dataset.structure = key(mesh);
-            item.setAttribute('aria-current', String(mesh === selected));
-            item.addEventListener('click', () => {
-              select(mesh);
-              focus();
-              if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) {
-                setContentsOpen(false);
-              }
-            });
-            destination.append(item);
-            count++;
-          }
-        }
-      }
+      fragment.append(heading, ...branches.map((node) => row(node, true)));
     }
-    if (!count) {
+    if (!fragment.childElementCount) {
       const empty = document.createElement('p');
       empty.className = 'contents-empty';
-      empty.textContent = query ? t('В этом слое совпадений нет', 'No matches in this layer') : t('Выберите слой тела, чтобы открыть оглавление.', 'Choose a body layer to browse its contents.');
+      empty.textContent = query.trim() ? t('В этом слое совпадений нет', 'No matches in this layer') : t('Выберите слой тела, чтобы открыть оглавление.', 'Choose a body layer to browse its contents.');
       fragment.append(empty);
     }
     list.replaceChildren(fragment);
+    syncContentsSelection();
+  }
+
+  // Every row selects: a structure highlights its mesh, a section such as
+  // «Бедренная кость» or «Кишечник» highlights everything below it. Branches
+  // are open from the start and selecting never rebuilds the list, so the
+  // tree stays expanded; only the reader folds a branch, by its marker.
+  function row(node, top) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.node = node.key;
+    const picture = document.createElement('span');
+    picture.className = 'contents-thumb';
+    const text = document.createElement('span');
+    button.append(picture, text);
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      selectNode(nodes.get(node.key));
+      if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) setContentsOpen(false);
+    });
+    thumbs.observe(button);
+    if (!node.children.length) {
+      button.className = 'contents-item';
+      button.setAttribute('aria-label', node.label);
+      text.textContent = node.title;
+      return button;
+    }
+    button.className = 'contents-node';
+    text.textContent = `${node.title} · ${node.size}`;
+    const branch = document.createElement('details');
+    branch.className = top ? 'contents-branch' : 'contents-pair';
+    branch.open = true;
+    const summary = document.createElement('summary');
+    summary.append(button);
+    branch.append(summary, ...node.children.map((child) => row(child, false)));
+    return branch;
+  }
+
+  // Row pictures are rendered from the model itself: the meshes of a node are
+  // drawn alone, from the front, when its row scrolls into view.
+  // ponytail: one cached 64px canvas per row (~16 KB); move to a shared
+  // sprite sheet if every layer is combined on a low-memory phone.
+  const pictures = new Map();
+  const waiting = new Set();
+  const thumbView = new Vector3(.20, .02, 1);
+  let drawing = false;
+  const thumbs = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      thumbs.unobserve(entry.target);
+      waiting.add(entry.target);
+    }
+    if (waiting.size && !drawing) { drawing = true; requestAnimationFrame(drawThumbs); }
+  }, { root: $('contents-list'), rootMargin: '240px' });
+  function drawThumbs() {
+    let budget = 10;
+    for (const button of waiting) {
+      waiting.delete(button);
+      const node = nodes.get(button.dataset.node);
+      if (!button.isConnected || !node) continue;
+      let picture = pictures.get(node.key);
+      if (!picture) {
+        const parts = node.ids.map((id) => meshOf.get(id)).filter(Boolean);
+        if (!parts.length) continue;
+        picture = snapshot(parts, 64, thumbView);
+        pictures.set(node.key, picture);
+        budget--;
+      }
+      button.firstChild.replaceChildren(picture);
+      if (!budget) break;
+    }
+    renderer.render(scene, camera);
+    drawing = waiting.size > 0;
+    if (drawing) requestAnimationFrame(drawThumbs);
+  }
+  // Draws `parts` alone, in their own colours, into a new square canvas using
+  // the existing WebGL context. The caller renders the atlas again afterwards.
+  function snapshot(parts, pixels, direction) {
+    const box = new Box3();
+    const hidden = [];
+    for (const mesh of parts) {
+      box.expandByObject(mesh);
+      if (!mesh.visible) { hidden.push(mesh); mesh.visible = true; }
+      mesh.layers.enable(1);
+      const material = mesh.material;
+      material.userData.originalColor ??= material.color.clone();
+      material.color.copy(material.userData.originalColor);
+      material.emissive.setRGB(0, 0, 0);
+    }
+    const lens = camera.clone();
+    lens.layers.set(1);
+    const center = box.getCenter(new Vector3());
+    const distance = Math.max(.004, box.getSize(new Vector3()).length()) * .6
+      / Math.sin(lens.fov * Math.PI / 360) / Math.min(1, lens.aspect);
+    lens.near = distance / 100;
+    lens.far = distance * 4;
+    lens.position.copy(direction).normalize().multiplyScalar(distance).add(center);
+    lens.lookAt(center);
+    lens.updateProjectionMatrix();
+    const picture = document.createElement('canvas');
+    picture.width = picture.height = pixels;
+    const edge = Math.min(canvas.width, canvas.height);
+    try {
+      renderer.render(scene, lens);
+      if (edge) picture.getContext('2d').drawImage(canvas, (canvas.width - edge) / 2, (canvas.height - edge) / 2, edge, edge, 0, 0, pixels, pixels);
+    } finally {
+      for (const mesh of parts) { mesh.layers.disable(1); paintHighlight(mesh); }
+      for (const mesh of hidden) mesh.visible = false;
+    }
+    return picture;
   }
 
   function syncContentsSelection() {
-    const picked = new Set(Array.from(whole,key));
-    for (const item of $('contents-list').querySelectorAll('.contents-item')) {
-      item.setAttribute('aria-current', String(picked.has(item.dataset.structure) || item.dataset.structure === (selected ? key(selected) : '')));
+    const picked = new Set(Array.from(whole, key));
+    if (selected) picked.add(key(selected));
+    for (const item of $('contents-list').querySelectorAll('[data-node]')) {
+      const node = nodes.get(item.dataset.node);
+      item.setAttribute('aria-current', String(Boolean(node) && (node === current
+        || (!node.children.length && node.ids.some((id) => picked.has(id))))));
     }
   }
 
@@ -471,75 +506,105 @@ function initialize() {
     $('contents-button').setAttribute('aria-expanded', String(open));
   }
 
-  // Group only structures in the corresponding model layer.
-  const organSets=[
-    [/ventricle|atrium|atrial|papillary muscle|valve|heart|chorda[e]? tendine/i,'Сердце','Cor','Перекачивает кровь через лёгкие и остальные органы.'],
-    [/hepatovenous|hepatic biliary|liver|hepatic duct/i,'Печень','Hepar','Перерабатывает питательные вещества и образует желчь.'],
-    [/pancrea/i,'Поджелудочная железа','Pancreas','Вырабатывает пищеварительные ферменты и гормоны.'],
-    [/lung|bronch/i,'Лёгкие и бронхи','Pulmones et bronchi','Бронхи проводят воздух к лёгким, где происходит газообмен.'],
-    [/kidney|renal/i,'Почки','Renes','Фильтруют кровь и регулируют баланс воды и солей.'],
-    [/stomach/i,'Желудок','Gaster','Перемешивает пищу и начинает переваривание белков.'],
-    [/ileum|jejunum|duodenum/i,'Тонкая кишка','Intestinum tenue','Здесь всасывается основная часть питательных веществ.'],
-    [/colon|caecum|rectum|appendix|taenia/i,'Толстая кишка','Intestinum crassum','Всасывает воду и участвует в формировании стула.'],
-    [/trachea/i,'Трахея','Trachea','Проводит воздух от гортани к бронхам.'],
-    [/spleen/i,'Селезёнка','Lien','Участвует в иммунном ответе и удалении старых эритроцитов.'],
-    [/esophagus/i,'Пищевод','Oesophagus','Волны мышечных сокращений продвигают пищу в желудок.'],
-    [/bladder(?!.*gall)/i,'Мочевой пузырь','Vesica urinaria','Накапливает мочу, поступающую из почек.'],
-  ];
-  const brainGroup=[null,'Головной мозг','Encephalon','Объединяет сенсорные сигналы и координирует движения.'];
-  function organ(mesh) {
-    const row=detail[key(mesh)];
-    if(row?.layer==='brain')return brainGroup;
-    if(row?.layer!=='organs'||/gallbladder/i.test(row.en))return null;
-    return organSets.find(g=>g[0].test(row.en));
-  }
+  // `whole` holds the other meshes highlighted with the selected one: the
+  // rest of a multi-mesh structure, or every member of a selected section.
   const whole=new Set();
   function clearWhole(){
     const prior=[...whole];whole.clear();
     for(const m of prior)paintHighlight(m);
   }
+  const organAbove = (node) => { while (node && !node.organ) node = node.parent; return node ?? null; };
+  // An isolated organ is shown in its own colours so that its parts read.
+  const studying = () => isolated && Boolean(current?.organ);
   $('whole').onclick=()=>{
-    if(!selected||practiceLayer)return;
-    if(whole.size){select(selected);return;}
-    const g=organ(selected);
-    if(!g)return;
-    if(isolated)isolate(false);
-    groups.get(detail[key(selected)].layer).traverse(m=>{
-      if(m.isMesh&&organ(m)===g){whole.add(m);paintHighlight(m);}
-    });
-    $('structure-name').textContent=ru?g[1]:g[2];
-    $('whole').textContent=t('К выбранной части','Selected part');
-    $('details').hidden=true;
-    focus();
+    const top = organAbove(current);
+    if (top && !practiceLayer) selectNode(top);
   };
-  function select(mesh) {
+  function select(mesh, node = mesh ? leafOf.get(key(mesh)) : null) {
     clearWhole();
     const previous = selected;
     if (isolated) isolate(false);
     selected = mesh;
+    current = mesh && !practiceLayer ? node ?? null : null;
     paintHighlight(previous);
     paintHighlight(selected);
+    for (const id of current?.ids ?? []) {
+      const part = meshOf.get(id);
+      if (part && part !== selected) { whole.add(part); paintHighlight(part); }
+    }
     $('selection').hidden = !selected || Boolean(practiceLayer);
     if (selected) {
+      showPanel();
       listSelection();
-      $('structure-name').textContent = displayName(key(selected));
-      const g=organ(selected);
-      $('structure-latin').textContent=g?(ru?g[1]+' · ':'')+g[2]:'';
-      $('structure-description').textContent=g&&ru?g[3]:'';
-      $('whole').hidden=!g||!['brain','organs'].includes(detail[key(selected)]?.layer)||['Gaster','Trachea','Lien','Oesophagus','Vesica urinaria'].includes(g[2]);
-      $('whole').textContent=t('Целиком','Whole');
-      $('details').hidden = !embedded || (!detail[key(selected)] && !cardIds[key(selected)]);
     }
     $('structures').value = selected ? key(selected) : '';
     syncContentsSelection();
     render();
   }
+  // Selects a contents row. An organ opens for study: the camera closes in
+  // and everything else is hidden until «Показать слои».
+  function selectNode(node) {
+    const first = node?.ids.map((id) => meshOf.get(id)).find(Boolean);
+    if (!first) return;
+    select(first, node);
+    focus();
+    if (node.organ) isolate(true);
+  }
+  const titleOf = (node) => node.children.length ? node.title : node.label;
+  function showPanel() {
+    const id = key(selected);
+    const section = Boolean(current?.children.length);
+    const top = organAbove(current);
+    $('structure-name').textContent = current ? titleOf(current) : displayName(id);
+    $('structure-latin').textContent = current?.spec ? current.spec.la
+      : top ? (ru ? top.spec.ru + ' · ' : '') + top.spec.la : '';
+    $('structure-description').textContent = ru && current ? describeNode(current).text : '';
+    $('whole').hidden = !top || top === current;
+    $('details').hidden = section || !embedded || (!detail[id] && !cardIds[id]);
+    // The structure of a section: what it consists of, and for an organ the
+    // arteries and veins that anatomical nomenclature names after it.
+    $('structure-parts').replaceChildren();
+    if (!section) return;
+    list(t('Состав', 'Parts'), current.children.map((child) => [child.title, () => selectNode(child)]));
+    for (const [layer, title] of [['arteries', layers.arteries[0]], ['veins', layers.veins[0]]]) {
+      const names = new Map();
+      for (const [vessel, row] of vesselsOf(current.spec, detail)) {
+        const name = sentence(baseOf(ru ? row.ru : row.en));
+        if (row.layer === layer && !names.has(name)) names.set(name, () => showVessel(vessel, layer));
+      }
+      list(title, [...names]);
+    }
+  }
+  function list(title, entries) {
+    if (!entries.length) return;
+    const section = document.createElement('div');
+    section.className = 'structure-list';
+    const heading = document.createElement('small');
+    heading.textContent = `${title} · ${entries.length}`;
+    section.append(heading);
+    for (const [name, action] of entries) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.addEventListener('click', action);
+      section.append(button);
+    }
+    $('structure-parts').append(section);
+  }
+  async function showVessel(id, layer) {
+    if (!active.has(layer)) {
+      $('combine').checked = true;
+      await setLayers([...active, layer]);
+    }
+    selectNode(leafOf.get(id));
+  }
   // Meshes receive separate materials on load, so a transient hover colour
   // cannot change a sibling structure or the source GLB. Keep the selected
   // answer stronger than hover feedback; click/drag state remains separate.
   function listSelection() {
-    const row = Array.from($('contents-list').querySelectorAll('.contents-item')).find(el=>el.dataset.structure===key(selected));
-    if(row) row.closest('details').open=true;
+    if (!current) return;
+    const row = Array.from($('contents-list').querySelectorAll('[data-node]')).find(el=>el.dataset.node===current.key);
+    for (let branch = row?.closest('details'); branch; branch = branch.parentElement.closest('details')) branch.open = true;
     row?.scrollIntoView({block:'nearest'});
   }
   function paintHighlight(mesh) {
@@ -553,7 +618,7 @@ function initialize() {
     const material = mesh.material;
     material.userData.originalColor ??= material.color.clone();
     material.color.copy(material.userData.originalColor);
-    if (mesh === selected || whole.has(mesh)) {
+    if ((mesh === selected || whole.has(mesh)) && !studying()) {
       material.color.set('#009c99');
       material.emissive.set('#00cec2');
       material.emissiveIntensity = .42;
@@ -568,12 +633,12 @@ function initialize() {
   }
   function showLabel() {
     const label=$('part-name');
-    const mesh=selected || hovered;
+    const mesh=(studying() && hovered) || selected || hovered;
     label.hidden=!mesh || Boolean(practiceLayer);
     if(label.hidden)return;
     const center=new Box3().setFromObject(mesh).getCenter(new Vector3()).project(camera);
     if(Math.abs(center.x)>1||Math.abs(center.y)>1||Math.abs(center.z)>1){label.hidden=true;return;}
-    label.textContent=displayName(key(mesh));
+    label.textContent=mesh===selected && current ? titleOf(current) : displayName(key(mesh));
     label.style.left=Math.max(6,Math.min(stage.clientWidth-label.offsetWidth-6,(center.x+1)*stage.clientWidth/2+18))+'px';
     label.style.top=Math.max(stage.offsetTop+6,Math.min(innerHeight-label.offsetHeight-10,stage.offsetTop+(1-center.y)*stage.clientHeight/2-40))+'px';
   }
@@ -604,6 +669,8 @@ function initialize() {
     $('isolate').setAttribute('aria-pressed', String(isolated));
     $('isolate').textContent = isolated
       ? t('Показать слои', 'Show layers') : t('Изолировать', 'Isolate');
+    paintHighlight(selected);
+    for (const part of whole) paintHighlight(part);
     render();
   }
   async function refresh() {
@@ -651,7 +718,7 @@ function initialize() {
       button.setAttribute('aria-pressed',String(active.has(button.dataset.layer)));
     }
     $('skin-control').hidden=!active.has('skin');
-    refresh();
+    return refresh();
   }
 
   function startPractice(layer) {
@@ -748,7 +815,7 @@ function initialize() {
     select(null);
     requests.clear();
     for (const group of groups.values()) dispose(group);
-    groups.clear();progress.clear();
+    groups.clear();progress.clear();pictures.clear();waiting.clear();
     updateChoices();
     reset();
   }
@@ -815,48 +882,13 @@ function initialize() {
     select(name ? body.getObjectByName(name) : null);
     if (selected) focus();
   });
-  function preview(mesh) {
-    // Draw one frame using the existing WebGL context, then restore the atlas.
-    const group=new Scene();
-    for (const light of scene.children) if(light.isLight) group.add(light.clone());
-    const part=mesh.clone();
-    mesh.updateWorldMatrix(true,false);
-    mesh.matrixWorld.decompose(part.position,part.quaternion,part.scale);
-    part.visible=true;
-    part.material=mesh.material.clone();
-    part.material.color.copy(mesh.material.userData.originalColor ?? mesh.material.color);
-    part.material.emissive.set(0);
-    part.material.opacity=1;
-    part.material.transparent=false;
-    part.material.depthTest=true;
-    group.add(part);
-    const box=new Box3().setFromObject(part);
-    const size=box.getSize(new Vector3());
-    const center=box.getCenter(new Vector3());
-    const lens=camera.clone();
-    const distance=Math.max(.004,size.length())*.6/Math.sin(lens.fov*Math.PI/360)/Math.min(1,lens.aspect);
-    lens.near=distance/100;
-    lens.far=distance*4;
-    lens.position.copy(camera.position).sub(controls.target).normalize().multiplyScalar(distance).add(center);
-    lens.lookAt(center);
-    lens.updateProjectionMatrix();
-    const pic=document.createElement('canvas');
-    pic.width=pic.height=384;
-    try{
-      renderer.render(group,lens);
-      const edge=Math.min(canvas.width,canvas.height);
-      pic.getContext('2d').drawImage(canvas,(canvas.width-edge)/2,(canvas.height-edge)/2,edge,edge,0,0,384,384);
-      return pic.toDataURL('image/png').split(',')[1];
-    } finally {
-      part.material.dispose();
-      renderer.render(scene,camera);
-    }
-  }
   $('details').addEventListener('click', () => {
     if (!selected || !embedded || practiceLayer) return;
     const id=key(selected);
     const info=detail[id];
-    const data={card:cardIds[id]??'',title:displayName(id),en:info?.en??'',layer:info?.layer??'',image:preview(selected)};
+    const image=snapshot([selected,...whole],384,camera.position.clone().sub(controls.target)).toDataURL('image/png').split(',')[1];
+    renderer.render(scene,camera);
+    const data={card:cardIds[id]??'',title:displayName(id),en:info?.en??'',layer:info?.layer??'',image};
     window.parent.postMessage('quiz-anatomy:'+JSON.stringify(data),location.origin);
   });
 

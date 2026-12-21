@@ -52,6 +52,7 @@ class _CutTrainerState extends State<_CutTrainer> {
     _animal = widget.kind == 'pork'
         ? CutTrainerAnimal.pork
         : CutTrainerAnimal.beef;
+    _selected = _regions.first.id;
   }
 
   @override
@@ -97,7 +98,7 @@ class _CutTrainerState extends State<_CutTrainer> {
 
   void _switchAnimal(CutTrainerAnimal animal) => setState(() {
     _animal = animal;
-    _selected = null;
+    _selected = _regions.first.id;
     _answer = null;
     _step = 0;
     _yaw = animal == CutTrainerAnimal.pork ? .18 : -.18;
@@ -153,7 +154,12 @@ class _CutTrainerState extends State<_CutTrainer> {
                     ),
                   ),
                 ),
-                Expanded(flex: 5, child: details),
+                // Pinned to the top so the contents do not jump when a cut
+                // with a longer details card is opened below them.
+                Expanded(
+                  flex: 5,
+                  child: Align(alignment: Alignment.topCenter, child: details),
+                ),
               ],
             );
           },
@@ -195,64 +201,23 @@ class _CutTrainerState extends State<_CutTrainer> {
       ),
       const SizedBox(height: 8),
       Wrap(
+        key: const Key('cut-contents'),
         spacing: 6,
         runSpacing: 4,
         children: [
           for (final region in _regions)
-            ActionChip(
+            ChoiceChip(
+              key: Key('cut-contents-${region.id}'),
               avatar: CircleAvatar(child: Text(_marker(region))),
               label: Text(region.title(widget.ru)),
-              onPressed: () => setState(() => _selected = region.id),
+              showCheckmark: false,
+              selected: _selected == region.id,
+              onSelected: (_) => setState(() => _selected = region.id),
             ),
         ],
       ),
-      if (_selected case final selected?)
-        _regionCard(
-          _regions.firstWhere((region) => region.id == selected),
-          scheme,
-        ),
-      Card(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  _t('Дерево частей', 'Cut tree'),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-            ),
-            for (final region in _regions)
-              ExpansionTile(
-                key: Key('cut-tree-${region.id}'),
-                leading: Icon(
-                  (_training ? _answer : _selected) == region.id
-                      ? Icons.radio_button_checked
-                      : Icons.account_tree_outlined,
-                ),
-                title: Text(region.title(widget.ru)),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: region.cuts
-                          .map((cut) => _cutButton(region, cut))
-                          .toList(),
-                    ),
-                  ),
-                ],
-                onExpansionChanged: (open) {
-                  if (open) setState(() => _selected = region.id);
-                },
-              ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 8),
+      _selectedCard(scheme),
       const SizedBox(height: 18),
       FilledButton.icon(
         key: const Key('cut-trainer-start'),
@@ -725,7 +690,16 @@ class _CutTrainerState extends State<_CutTrainer> {
     },
   );
 
+  Widget _selectedCard(ColorScheme scheme) => SizedBox(
+    width: double.infinity,
+    child: _regionCard(
+      _regions.firstWhere((region) => region.id == _selected),
+      scheme,
+    ),
+  );
+
   Widget _regionCard(_CowRegion region, ColorScheme scheme) => Card(
+    key: const Key('cut-details'),
     color: scheme.primaryContainer.withValues(alpha: .55),
     child: Padding(
       padding: const EdgeInsets.all(16),
@@ -906,7 +880,10 @@ String? cutTrainerRegionAt({
     pitch: pitch,
   );
   for (final part in model.faces(size).reversed) {
-    if (part.$2.contains(point)) return part.$4;
+    // Faces outside the taught regions (the pig's head) carry an empty id.
+    if ((Path()..addPolygon(part.$2, true)).contains(point)) {
+      return part.$4.isEmpty ? null : part.$4;
+    }
   }
   return null;
 }
@@ -953,8 +930,8 @@ const _cowRegions = <_CowRegion>[
     id: 'head',
     ru: 'Голова и щёки',
     en: 'Head and cheeks',
-    x: .138,
-    y: .34,
+    x: .10,
+    y: .33,
     ruDescription: 'Щёки — мышцы головы, а не часть лопатки: они богаты коллагеном и хороши для долгого томления.',
     enDescription: 'Cheeks are working head muscles rather than shoulder meat; their collagen suits long braises.',
     cuts: [('Говяжьи щёки', 'Beef cheek')],
@@ -1080,8 +1057,8 @@ const _cowRegions = <_CowRegion>[
     id: 'tail',
     ru: 'Хвост',
     en: 'Tail',
-    x: .97,
-    y: .30,
+    x: .936,
+    y: .45,
     ruDescription: 'Хвост — отдельная цепочка позвонков, не «стейковая» мышца; его используют для насыщенных бульонов и тушения.',
     enDescription: 'The tail is a separate chain of vertebrae, not a steak muscle; it is used for rich stocks and braises.',
     cuts: [('Бычий хвост', 'Oxtail')],
@@ -1093,8 +1070,8 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_neck',
     ru: 'Шея',
     en: 'Neck',
-    x: .22,
-    y: .30,
+    x: .21,
+    y: .36,
     ruDescription: 'Мраморная верхняя часть перед лопаткой.',
     enDescription: 'The marbled upper front.',
     cuts: [('Свиная шея', 'Pork neck')],
@@ -1104,7 +1081,7 @@ const _porkRegions = <_CowRegion>[
     ru: 'Лопатка',
     en: 'Shoulder',
     x: .32,
-    y: .48,
+    y: .56,
     ruDescription: 'Передняя рабочая часть для медленного приготовления.',
     enDescription: 'A hard-working front cut for slow cooking.',
     cuts: [('Свиная лопатка', 'Boston butt')],
@@ -1113,8 +1090,8 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_loin',
     ru: 'Корейка',
     en: 'Loin',
-    x: .54,
-    y: .28,
+    x: .55,
+    y: .32,
     ruDescription: 'Длинная спинная часть вдоль позвоночника.',
     enDescription: 'The long back cut.',
     cuts: [
@@ -1127,7 +1104,7 @@ const _porkRegions = <_CowRegion>[
     ru: 'Грудинка',
     en: 'Belly',
     x: .55,
-    y: .57,
+    y: .62,
     ruDescription: 'Нижняя жирная часть для грудинки и бекона.',
     enDescription: 'The rich lower cut.',
     cuts: [('Свиная грудинка', 'Pork belly')],
@@ -1136,8 +1113,8 @@ const _porkRegions = <_CowRegion>[
     id: 'pork_ham',
     ru: 'Окорок',
     en: 'Ham',
-    x: .78,
-    y: .40,
+    x: .80,
+    y: .44,
     ruDescription: 'Крупная задняя часть ноги.',
     enDescription: 'The large rear leg.',
     cuts: [('Свиной окорок', 'Pork ham')],
@@ -1147,7 +1124,7 @@ const _porkRegions = <_CowRegion>[
     ru: 'Рулька',
     en: 'Shank',
     x: .82,
-    y: .72,
+    y: .82,
     ruDescription: 'Нижняя часть ноги с костью и коллагеном.',
     enDescription: 'The collagen-rich lower leg.',
     cuts: [('Свиная рулька', 'Pork shank')],
@@ -1168,9 +1145,10 @@ class _CutModelPainter extends CustomPainter {
   final double yaw;
   final double pitch;
 
-  List<(double, Path, Color, String)> faces(Size size) {
+  /// Depth-sorted quads: depth, corner points, corner colours, region id.
+  List<(double, List<Offset>, List<Color>, String)> faces(Size size) {
     final view = _CutView(size, yaw, pitch);
-    final parts = <(double, Path, Color, String)>[];
+    final parts = <(double, List<Offset>, List<Color>, String)>[];
     // Keep the cut tint readable but start from a coat, not an app-colour
     // blob: brown cattle and a pale-pink pig remain recognisable before a
     // learner has read any label.
@@ -1182,6 +1160,10 @@ class _CutModelPainter extends CustomPainter {
 
     // Each closed ellipsoid is tessellated in model space. Sorting the
     // projected faces lets the closer shoulder hide the far leg as it turns.
+    // Colour and light are worked out per vertex and blended across a face,
+    // so coat patches and the selected cut have soft rims, not stair steps.
+    // [square] above 2 flattens the back and flanks into a barrel; [part]
+    // pins a limb to one region instead of the nearest region centre.
     void volume(
       double x,
       double y,
@@ -1192,62 +1174,83 @@ class _CutModelPainter extends CustomPainter {
       Color color, {
       bool cut = false,
       int rings = 10,
+      int? around,
+      double square = 2,
+      String? part,
     }) {
-      final steps = 2 * rings;
+      final steps = around ?? 2 * rings;
+      // Radial projection onto the superellipse keeps the faces evenly
+      // sized; with [square] at 2 it is the plain circle.
+      (double, double) arc(double angle) {
+        final c = cos(angle), s = sin(angle);
+        final n = pow(pow(c.abs(), square) + pow(s.abs(), square), 1 / square);
+        return (c / n, s / n);
+      }
+
+      double slope(double d, double r) =>
+          d.sign * pow(d.abs() / r, square - 1) / r;
+      double soft(double v) {
+        final t = (.5 + v / 2).clamp(0.0, 1.0);
+        return t * t * (3 - 2 * t);
+      }
+
       final grid = List.generate(rings + 1, (i) {
-        final lat = pi * (i / rings - .5);
+        final (ring, rise) = arc(pi * (i / rings - .5));
         return List.generate(steps, (j) {
-          final lon = j * pi * 2 / steps;
-          final px = x + rx * cos(lat) * cos(lon),
-              py = y + ry * sin(lat),
-              pz = z + rz * cos(lat) * sin(lon);
-          return (view.point(px, py, pz), px, py, pz);
-        });
-      });
-      for (var i = 0; i < rings; i++) {
-        for (var j = 0; j < steps; j++) {
-          final next = (j + 1) % steps;
-          final a = grid[i][j],
-              b = grid[i][next],
-              c = grid[i + 1][next],
-              d = grid[i + 1][j];
-          final px = (a.$2 + b.$2 + c.$2 + d.$2) / 4;
-          final py = (a.$3 + b.$3 + c.$3 + d.$3) / 4;
-          final pz = (a.$4 + b.$4 + c.$4 + d.$4) / 4;
-          // The ellipsoid gradient is a normal in the same coordinates
+          final (across, deep) = arc(j * pi * 2 / steps);
+          final px = x + rx * ring * across,
+              py = y + ry * rise,
+              pz = z + rz * ring * deep;
+          // The surface gradient is a normal in the same coordinates
           // as the projection, where height is measured in canvas widths.
-          final gx = (px - x) / (rx * rx);
-          final gy = (py - y) / (ry * ry) * size.width / size.height;
-          final gz = (pz - z) / (rz * rz);
+          final gx = slope(px - x, rx);
+          final gy = slope(py - y, ry) * size.width / size.height;
+          final gz = slope(pz - z, rz);
           final length = sqrt(gx * gx + gy * gy + gz * gz);
           final nx = gx / length, ny = gy / length, nz = gz / length;
           final depth = nz * cos(yaw) - nx * sin(yaw);
-          if (depth * cos(pitch) + ny * sin(pitch) < -.08) continue;
           var tint = color;
           var closest = double.infinity;
+          var chosen = double.infinity, rest = double.infinity;
           var region = regions.first;
           for (final r in regions) {
+            // The tail and the shanks are limbs, assigned through [part].
+            if (r.id == 'tail' || r.id == 'pork_shank') continue;
             final dx = px - r.x, dy = (py - r.y) * .52;
-            final distance = dx * dx + dy * dy;
+            final distance = sqrt(dx * dx + dy * dy);
             if (distance < closest) {
               closest = distance;
               region = r;
             }
-          }
-          if (!pork && x >= .88 && rx < .02) region = regions.last;
-          if (cut && !pork) {
-            // Keep the patches fixed in model coordinates as the cow turns.
-            final edge =
-                px + .023 * sin(19 * py + 6 * pz) + .013 * sin(37 * py);
-            if ((edge > .346 && edge < .428) ||
-                (edge > .58 && edge < .704) ||
-                (py > .55 + .04 * sin(27 * px) && py < .68) ||
-                (px < .29 && py > .41)) {
-              tint = const Color(0xfff6ede2);
+            if (r.id == selectedId) {
+              chosen = distance;
+            } else {
+              rest = min(rest, distance);
             }
           }
-          if (selectedId == region.id && color != dark)
-            tint = const Color(0xffffbc4f);
+          if (cut && !pork) {
+            // Keep the patches fixed in model coordinates as the cow turns;
+            // each is a signed distance, which gives the rim its fade.
+            final edge =
+                px + .023 * sin(19 * py + 6 * pz) + .013 * sin(37 * py);
+            final patch = [
+              min(edge - .346, .428 - edge),
+              min(edge - .58, .704 - edge),
+              py - .54 - .04 * sin(27 * px),
+              min(.29 - px, py - .41),
+            ].reduce(max);
+            tint = Color.lerp(
+              tint,
+              const Color(0xfff6ede2),
+              soft(patch / .012),
+            )!;
+          }
+          final glow = part == null
+              ? soft((rest - chosen) / .02)
+              : (part == selectedId ? 1.0 : 0.0);
+          if (color != dark) {
+            tint = Color.lerp(tint, const Color(0xffffbc4f), glow)!;
+          }
           final light =
               (-.32 * (nx * cos(yaw) + nz * sin(yaw)) - .65 * ny + .55 * depth)
                   .clamp(-1.0, 1.0);
@@ -1256,163 +1259,259 @@ class _CutModelPainter extends CustomPainter {
             light > 0 ? Colors.white : dark,
             light.abs() * (light > 0 ? .26 : .48),
           )!;
-          final face = Path()
-            ..addPolygon([a.$1.$1, b.$1.$1, c.$1.$1, d.$1.$1], true);
-          parts.add((view.point(px, py, pz).$2, face, shaded, region.id));
+          final (screen, far) = view.point(px, py, pz);
+          return (
+            screen,
+            far,
+            depth * cos(pitch) + ny * sin(pitch),
+            shaded,
+            part ?? region.id,
+          );
+        });
+      });
+      for (var i = 0; i < rings; i++) {
+        for (var j = 0; j < steps; j++) {
+          final next = (j + 1) % steps;
+          final corners = [
+            grid[i][j],
+            grid[i][next],
+            grid[i + 1][next],
+            grid[i + 1][j],
+          ];
+          // Skip faces that look away from the viewer.
+          if (corners.fold(0.0, (sum, c) => sum + c.$3) < -.32) continue;
+          parts.add((
+            corners.fold(0.0, (sum, c) => sum + c.$2) / 4,
+            [for (final c in corners) c.$1],
+            [for (final c in corners) c.$4],
+            corners.first.$5,
+          ));
         }
       }
     }
 
-    for (final side in [-1.0, 1.0]) {
-      for (final x in [.31, .813]) {
-        final offset = x < .4 ? -.022 : .021;
-        final foot = x + offset + side * (pork ? .019 : .054);
+    // A neck, leg, horn or tail: ellipsoids blended between two joints,
+    // each given as centre x, y, z and radii x, y, z.
+    void limb(
+      List<double> from,
+      List<double> to,
+      Color color, {
+      int count = 4,
+      int rings = 7,
+      bool cut = false,
+      String? part,
+    }) {
+      for (var i = 0; i < count; i++) {
+        final v = [
+          for (var k = 0; k < 6; k++)
+            from[k] + (to[k] - from[k]) * i / (count - 1),
+        ];
         volume(
-          x + side * .022,
-          .55,
-          side * .064,
-          .062,
-          .166,
-          .055,
+          v[0],
+          v[1],
+          v[2],
+          v[3],
+          v[4],
+          v[5],
+          color,
+          rings: rings,
+          cut: cut,
+          part: part,
+        );
+      }
+    }
+
+    if (pork) {
+      const pink = Color(0xffe89a8d);
+      // A long low barrel on short legs, a heavy head with no visible neck.
+      // Shoulders and hams bulge past the barrel so they meet it crisply.
+      volume(
+        .565,
+        .47,
+        0,
+        .31,
+        .25,
+        .14,
+        base,
+        rings: 28,
+        around: 96,
+        square: 2.25,
+      );
+      volume(.80, .49, 0, .13, .245, .155, base, rings: 28, around: 88);
+      volume(.31, .49, 0, .13, .24, .148, base, rings: 28, around: 88);
+      volume(.22, .47, 0, .10, .21, .12, skin, rings: 20, around: 56);
+      volume(.14, .455, 0, .085, .17, .10, skin, rings: 14, part: '');
+      volume(.065, .50, 0, .065, .08, .052, skin, part: '');
+      volume(.012, .505, 0, .012, .062, .042, pink, rings: 6, part: '');
+      for (final side in [-1.0, 1.0]) {
+        volume(.001, .50, side * .015, .004, .014, .007, dark, rings: 4);
+        volume(.09, .39, side * .072, .008, .016, .006, dark, rings: 4);
+        // Flat lop ears that hang forward above the eyes.
+        volume(.12, .325, side * .082, .058, .05, .016, pink, part: '');
+        final z = side * .085;
+        volume(.31, .70, z, .045, .10, .042, base);
+        volume(.305, .83, z, .027, .1, .027, skin, part: 'pork_shank');
+        volume(.295, .91, z, .026, .028, .026, dark, rings: 6);
+        volume(.80, .68, z, .055, .11, .045, base, part: 'pork_ham');
+        volume(.822, .83, z, .028, .1, .027, skin, part: 'pork_shank');
+        volume(.825, .91, z, .026, .028, .026, dark, rings: 6);
+      }
+      for (var i = 0; i < 12; i++) {
+        final turn = i / 11 * pi * 2.5;
+        volume(
+          .94 - .024 * cos(turn),
+          .36 - .045 * sin(turn),
+          .003 * (i - 5.5),
+          .01,
+          .022,
+          .011,
+          skin,
+          rings: 3,
+          part: 'pork_ham',
+        );
+      }
+    } else {
+      const pink = Color(0xffde998e);
+      // A deep flat-backed barrel wider than the shoulders and the square
+      // rump, a level neck and a long head that hangs from the poll to a
+      // broad muzzle.
+      volume(
+        .56,
+        .40,
+        0,
+        .29,
+        .215,
+        .125,
+        base,
+        cut: true,
+        rings: 28,
+        around: 96,
+        square: 2.6,
+      );
+      volume(
+        .80,
+        .405,
+        0,
+        .125,
+        .21,
+        .108,
+        base,
+        cut: true,
+        rings: 20,
+        around: 56,
+        square: 2.3,
+      );
+      volume(
+        .31,
+        .40,
+        0,
+        .125,
+        .215,
+        .10,
+        base,
+        cut: true,
+        rings: 20,
+        around: 56,
+      );
+      volume(.265, .53, 0, .07, .13, .075, base, cut: true);
+      limb(
+        [.25, .34, 0, .10, .17, .085],
+        [.16, .29, 0, .07, .125, .062],
+        skin,
+        count: 5,
+        rings: 10,
+        cut: true,
+      );
+      limb(
+        [.128, .25, 0, .062, .115, .066],
+        [.066, .41, 0, .046, .085, .055],
+        skin,
+        count: 7,
+        rings: 10,
+      );
+      volume(.05, .44, 0, .032, .055, .05, cream);
+      volume(.70, .615, 0, .06, .075, .058, pink);
+      for (final side in [-1.0, 1.0]) {
+        for (final x in [.68, .725]) {
+          volume(x, .69, side * .028, .009, .03, .009, pink, rings: 4);
+        }
+        volume(.024, .435, side * .022, .006, .012, .008, dark, rings: 4);
+        volume(.10, .285, side * .06, .011, .022, .008, dark, rings: 5);
+        volume(.165, .25, side * .105, .028, .035, .05, skin, rings: 5);
+        limb(
+          [.14, .175, side * .045, .016, .03, .016],
+          [.105, .105, side * .12, .005, .02, .005],
+          cream,
+          count: 8,
+          rings: 4,
+        );
+        var z = side * .07;
+        limb(
+          [.31, .60, z, .045, .12, .04],
+          [.305, .73, z, .027, .06, .027],
           base,
+          count: 3,
           cut: true,
         );
-        volume(
-          (foot + x + side * .022) / 2,
-          .665,
-          side * .067,
-          .036,
-          .107,
-          .033,
-          skin,
+        limb(
+          [.305, .74, z, .024, .05, .024],
+          [.30, .87, z, .018, .05, .019],
+          cream,
         );
-        volume(foot, .783, side * .067, .022, .119, .024, pork ? skin : cream);
-        volume(foot - .009, .899, side * .067, .032, .032, .032, dark);
+        volume(.296, .905, z, .027, .03, .026, dark, rings: 6);
+        z = side * .075;
+        volume(
+          .80,
+          .55,
+          z,
+          .075,
+          .16,
+          .05,
+          base,
+          cut: true,
+          rings: 14,
+          part: 'round',
+        );
+        limb(
+          [.805, .62, z, .045, .09, .038],
+          [.85, .745, z, .026, .05, .026],
+          base,
+          cut: true,
+          part: 'round',
+        );
+        limb(
+          [.85, .75, z, .024, .05, .024],
+          [.835, .87, z, .018, .05, .019],
+          cream,
+          part: 'round',
+        );
+        volume(.828, .905, z, .027, .03, .026, dark, rings: 6);
       }
-    }
-    volume(
-      .57,
-      .414,
-      0,
-      .35,
-      pork ? .239 : .227,
-      .133,
-      base,
-      cut: true,
-      rings: 25,
-    );
-    volume(.797, .424, 0, .127, .215, .126, base, cut: true, rings: 15);
-    volume(.30, .389, 0, .135, .208, .123, base, cut: true, rings: 15);
-    volume(.20, .349, 0, .111, .145, .090, skin, cut: true);
-    volume(
-      .122,
-      pork ? .342 : .283,
-      0,
-      .079,
-      pork ? .144 : .16,
-      .079,
-      skin,
-      rings: 15,
-    );
-    if (!pork) {
-      volume(.08, .35, 0, .056, .128, .066, skin);
-      volume(.052, .30, 0, .018, .115, .022, cream);
-      volume(.72, .607, 0, .067, .082, .064, const Color(0xffde998e));
-      for (final x in [.69, .74]) {
-        for (final side in [-1.0, 1.0]) {
-          volume(
-            x,
-            .688,
-            side * .03,
-            .009,
-            .032,
-            .009,
-            const Color(0xffd68c80),
-          );
-        }
-      }
-    }
-    volume(
-      .072,
-      pork ? .401 : .435,
-      0,
-      .059,
-      .074,
-      .072,
-      pork ? const Color(0xfff4a9a7) : cream,
-    );
-    for (final side in [-1.0, 1.0]) {
-      volume(
-        .024,
-        pork ? .385 : .426,
-        side * .032,
-        .01,
-        .018,
-        .012,
-        dark,
+      limb(
+        [.895, .23, 0, .014, .05, .013],
+        [.935, .36, 0, .011, .05, .011],
+        skin,
+        count: 7,
         rings: 4,
+        part: 'tail',
       );
-      volume(
-        .082,
-        pork ? .314 : .227,
-        side * .071,
-        .013,
-        .025,
-        .013,
-        dark,
-        rings: 6,
-      );
-      volume(
-        .079,
-        pork ? .303 : .216,
-        side * .082,
-        .004,
-        .007,
-        .004,
-        Colors.white,
+      limb(
+        [.937, .40, 0, .011, .05, .011],
+        [.94, .66, 0, .008, .05, .008],
+        skin,
+        count: 12,
         rings: 4,
+        part: 'tail',
       );
-      // Broad side ears make the silhouette read as a farm animal rather
-      // than a generic four-legged block at small phone sizes.
       volume(
-        .166,
-        pork ? .286 : .181,
-        side * .115,
-        .040,
-        .024,
-        .056,
-        pork ? const Color(0xffe89a8d) : skin,
-        rings: 5,
-      );
-      if (pork) volume(.147, .20, side * .077, .031, .08, .046, skin);
-      if (!pork) {
-        for (var i = 0; i < 9; i++) {
-          final t = i / 8;
-          final radius = .017 - .014 * t;
-          volume(
-            .117 - .043 * t * t,
-            .15 - .096 * t,
-            side * (.053 + .042 * t),
-            radius,
-            .023,
-            radius,
-            cream,
-            rings: 5,
-          );
-        }
-      }
-    }
-    for (var i = 0; i < 12; i++) {
-      final t = i / 11;
-      volume(
-        pork ? .928 - .028 * cos(t * pi * 2) : .88 + .066 * sin(t * pi * .62),
-        pork ? .311 - .058 * sin(t * pi * 2) : .314 + t * .34,
+        .94,
+        .71,
         0,
-        .011,
-        .027,
-        .012,
-        !pork && i > 9 ? dark : skin,
-        rings: 3,
+        .015,
+        .06,
+        .015,
+        const Color(0xff3a2a26),
+        part: 'tail',
       );
     }
     parts.sort((a, b) => a.$1.compareTo(b.$1));
@@ -1429,15 +1528,19 @@ class _CutModelPainter extends CustomPainter {
       ),
       Paint()..color = scheme.shadow.withValues(alpha: .18),
     );
-    final paint = Paint();
-    for (final (_, face, color, _) in faces(size)) {
-      paint
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = .85;
-      canvas.drawPath(face, paint);
-      canvas.drawPath(face, paint..style = PaintingStyle.fill);
+    final points = <Offset>[], colors = <Color>[];
+    for (final (_, corners, shades, _) in faces(size)) {
+      for (final k in const [0, 1, 2, 0, 2, 3]) {
+        points.add(corners[k]);
+        colors.add(shades[k]);
+      }
     }
+    // One batch of triangles; BlendMode.dst keeps the vertex colours.
+    canvas.drawVertices(
+      ui.Vertices(ui.VertexMode.triangles, points, colors: colors),
+      BlendMode.dst,
+      Paint(),
+    );
   }
 
   @override

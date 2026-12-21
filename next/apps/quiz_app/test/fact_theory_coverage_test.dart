@@ -91,6 +91,118 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Related facts'), findsWidgets);
-    expect(find.text('Origin: Region 0'), findsOneWidget);
+    expect(find.text('Origin: Region 0', findRichText: true), findsOneWidget);
+    // Each fact is its own card: subject and topic above the answer.
+    final card = find.byKey(const Key('fact-card-instrument-0-description'));
+    expect(card, findsOneWidget);
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.text('Instrument 0 · Description'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: card, matching: find.text('Description 0')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('What is listed under'), findsNothing);
+  });
+
+  testWidgets('country theory cards lay comparisons out as labelled chips', (
+    tester,
+  ) async {
+    StudyFact fact(
+      String code,
+      String name,
+      String path,
+      String field,
+      String value,
+    ) => StudyFact(
+      id: '$code-$path',
+      scope: 'countries',
+      entityId: path.endsWith('.relation')
+          ? '$code:${path.replaceAll('.', ':')}'
+          : code,
+      nameRu: name,
+      nameEn: name,
+      fieldPath: path,
+      fieldRu: field,
+      fieldEn: field,
+      valueRu: value,
+      valueEn: value,
+      sources: const [
+        FactSource(
+          url: 'https://example.test/factbook',
+          titleRu: 'Справочник',
+          titleEn: 'Factbook',
+        ),
+      ],
+    );
+    final facts = [
+      for (final (code, name, region, capital, resources) in [
+        (
+          'AD',
+          'Andorra',
+          'Europe',
+          'Andorra la Vella',
+          ['hydropower', 'iron', 'lead', 'timber'],
+        ),
+        // A second country supplies the wrong choices for practice.
+        ('JP', 'Japan', 'Asia', 'Tokyo', ['fish', 'coal', 'gold', 'copper']),
+      ]) ...[
+        fact(code, name, 'region', 'Region', region),
+        fact(code, name, 'capital', 'Capital', capital),
+        for (final item in resources) ...[
+          fact(code, name, 'links.resource.$item.name', 'Resource', item),
+          fact(
+            code,
+            name,
+            'links.resource.$item.relation',
+            'Link: $item',
+            'Natural resource of $item',
+          ),
+        ],
+      ],
+    ];
+    await tester.binding.setSurfaceSize(const Size(900, 3000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactPracticePage(scope: 'countries', facts: facts),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final card = find.byKey(
+      const Key('fact-card-AD-links.resource.hydropower.name'),
+    );
+    expect(card, findsOneWidget);
+    Finder inCard(Finder matching) =>
+        find.descendant(of: card, matching: matching);
+    expect(inCard(find.text('Andorra · Resource')), findsOneWidget);
+    expect(inCard(find.text('hydropower')), findsOneWidget);
+    expect(find.textContaining('Choose the matching answer'), findsNothing);
+    expect(inCard(find.text('Compare')), findsOneWidget);
+    expect(
+      inCard(find.text('iron — Natural resource of iron', findRichText: true)),
+      findsOneWidget,
+    );
+    // The region and capital lines stay labelled rows, not comparisons.
+    expect(
+      inCard(find.text('Andorra\nEurope', findRichText: true)),
+      findsOneWidget,
+    );
+    expect(
+      inCard(find.text('Capital\nAndorra la Vella', findRichText: true)),
+      findsOneWidget,
+    );
+    expect(inCard(find.text('Related facts')), findsOneWidget);
+    expect(
+      inCard(find.text('Capital: Andorra la Vella', findRichText: true)),
+      findsOneWidget,
+    );
+    expect(inCard(find.text('Answer source: Factbook')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

@@ -547,6 +547,136 @@ String _studyLibraryGroup(StudyModule module) {
   return sport.isEmpty ? module.category : sport;
 }
 
+final _studyExcerpts = Expando<String>();
+
+/// The first prose paragraph of an article, shown on its library card.
+/// Images, headings, tables, lists and caption-like bold lines are skipped.
+String _studyExcerpt(StudyModule module) => _studyExcerpts[module] ??= module
+    .articleMarkdown
+    .split('\n')
+    .map((line) => line.trim())
+    .where(
+      (line) =>
+          line.isNotEmpty &&
+          !RegExp(r'^(!\[|#|\||>|```|[-*+] |\d+[.)] )').hasMatch(line) &&
+          !RegExp(r'^\*\*[^*]+\*\*$').hasMatch(line),
+    )
+    .map(
+      (line) => line
+          .replaceAllMapped(
+            RegExp(r'!?\[([^\]]*)\]\([^)]*\)'),
+            (match) => match[1]!,
+          )
+          .replaceAll(RegExp(r'[*`]'), '')
+          .trim(),
+    )
+    .firstWhere((line) => line.isNotEmpty, orElse: () => '');
+
+/// A library card whose picture fills one side and whose text uses the rest:
+/// title, the catalogue tagline, the article's opening lines and reading time.
+class _StudyLibraryCard extends StatelessWidget {
+  const _StudyLibraryCard({
+    super.key,
+    required this.module,
+    required this.art,
+    required this.minutes,
+    required this.visitKey,
+    required this.onTap,
+  });
+  final StudyModule module;
+  final Widget art;
+  final String minutes, visitKey;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final excerpt = _studyExcerpt(module);
+    final excerptStyle = (theme.textTheme.bodySmall ?? const TextStyle())
+        .copyWith(height: 1.3, color: colors.onSurfaceVariant);
+    final excerptLine =
+        MediaQuery.textScalerOf(context).scale(excerptStyle.fontSize ?? 12) *
+        1.3;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: min(box.maxHeight, box.maxWidth * .4),
+                child: art,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 9, 10, 9),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        module.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          height: 1.14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      if (module.description.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(
+                            module.description,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: colors.primary,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, text) {
+                            final lines = (text.maxHeight / excerptLine)
+                                .floor();
+                            if (excerpt.isEmpty || lines < 1) {
+                              return const SizedBox.shrink();
+                            }
+                            return Text(
+                              excerpt,
+                              key: const Key('study-library-excerpt'),
+                              maxLines: lines,
+                              overflow: TextOverflow.ellipsis,
+                              style: excerptStyle,
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        minutes,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      _VisitLine(visitKey),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 ScrollbarThemeData _studyLibraryScrollbarTheme(BuildContext context) {
   final colors = Theme.of(context).colorScheme;
   return ScrollbarTheme.of(context).copyWith(
@@ -581,6 +711,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
   }
 
   late final _previewIndex = _loadPreviews();
+  final _thumbs = <String, Future<Uint8List>>{};
 
   Future<Map<String, dynamic>> _loadPreviews() async {
     try {
@@ -601,10 +732,14 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     Widget full() => Image.asset(
       path,
       cacheWidth: 248,
-      fit: BoxFit.contain,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
       errorBuilder: (_, _, _) => Image.asset(
         catThemeArtAsset(_studyLibraryFolder(m.category)),
-        fit: BoxFit.contain,
+        width: double.infinity,
+        height: double.infinity,
+        fit: BoxFit.cover,
         errorBuilder: (_, _, _) => fallback(),
       ),
       frameBuilder: (_, child, frame, _) => frame == null ? fallback() : child,
@@ -615,9 +750,27 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
       builder: (_, snapshot) {
         if (!snapshot.hasData) return fallback();
         if (snapshot.data![path] case [int offset, int size]) {
-          return _PackedPhoto(
-            'assets/quizipedia/study-thumbs.bin#$offset,$size',
-            fallback: full,
+          // The card's image fills its whole side, so the thumbnail is
+          // drawn here with a cover fit instead of the letterboxed
+          // [_PackedPhoto].
+          return FutureBuilder<Uint8List>(
+            future: _thumbs[path] ??= _PackedPhotoState.read(
+              'assets/quizipedia/study-thumbs.bin#$offset,$size',
+            ),
+            builder: (_, bytes) {
+              if (bytes.hasError) return full();
+              if (!bytes.hasData) return fallback();
+              return Image.memory(
+                bytes.requireData,
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => full(),
+                frameBuilder: (_, child, frame, _) =>
+                    frame == null ? fallback() : child,
+              );
+            },
           );
         }
         return full();
@@ -706,7 +859,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                   final cols = (width / (310 * scale.clamp(1, 1.6)))
                       .floor()
                       .clamp(1, 5);
-                  final height = 82 + 66 * scale;
+                  final height = 64 + 104 * scale;
                   final header = 34 + 26 * scale;
                   final offsets = <String, double>{};
                   final visual =
@@ -804,7 +957,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         header +
                         (groups[name]!.length / cols).ceil() * (height + 10);
                   }
-                  return _ContentsLayout(
+                  final layout = _ContentsLayout(
                     title: !showSideArticle || selected == null
                         ? l10n.studyContents
                         : (ru ? 'Статья' : 'Article'),
@@ -967,19 +1120,38 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 16,
                                           ),
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(
-                                              name,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontWeight: FontWeight.w800,
-                                                  ),
-                                              maxLines: 2,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                width: 4,
+                                                height: 20,
+                                                margin: const EdgeInsets.only(
+                                                  right: 10,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .primary,
+                                                  borderRadius:
+                                                      BorderRadius.circular(2),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Text(
+                                                  name,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .titleMedium
+                                                      ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                      ),
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -1021,26 +1193,15 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                               final m = groups[name]![index];
                                               final route =
                                                   '/study/${Uri.encodeComponent(m.id)}';
-                                              return _TopicTile(
+                                              return _StudyLibraryCard(
                                                 key: ValueKey(route),
-                                                title: m.title,
+                                                module: m,
                                                 visitKey: route,
-                                                art: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(14),
-                                                  child: _preview(m),
-                                                ),
-                                                details: Text(
-                                                  l10n.studyReadingMinutes(
-                                                    m.readingMinutesEstimate,
-                                                  ),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodySmall,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
+                                                art: _preview(m),
+                                                minutes: l10n
+                                                    .studyReadingMinutes(
+                                                      m.readingMinutesEstimate,
+                                                    ),
                                                 onTap: () {
                                                   if (showSideArticle) {
                                                     setState(() {
@@ -1068,6 +1229,23 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         ),
                       ],
                     ),
+                  );
+                  // The same painted backdrop as the topic shelves on the
+                  // home screen.
+                  return DecoratedBox(
+                    key: const Key('study-library-backdrop'),
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: const AssetImage(
+                          'assets/quizipedia/scene-studio.webp',
+                        ),
+                        fit: BoxFit.cover,
+                        opacity: Theme.of(context).brightness == Brightness.dark
+                            ? .26
+                            : .16,
+                      ),
+                    ),
+                    child: layout,
                   );
                 },
               );
@@ -1360,8 +1538,8 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
         ),
         subtitle: Text(
           widget.russian
-              ? 'Вопросы, верные ответы и объяснения'
-              : 'Questions, correct answers and explanations',
+              ? 'Факты и подробности к вопросам практики'
+              : 'Facts and details behind the practice questions',
         ),
         children: [
           Padding(
@@ -1392,27 +1570,70 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            question.text,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                        ),
-                        _QuestionArt(question: question, compact: true),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${widget.russian ? 'Ответ' : 'Answer'} · ${question.options[question.correctAnswer]}',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
+                    // The card states the fact: the subject first, then the
+                    // explanation and the extra detail. The practice question
+                    // is only a small reference line, and the picture takes a
+                    // third of a wide card or the full width of a narrow one.
+                    FutureBuilder<_StudyArtIndex>(
+                      future: _StudyArtIndex.instance,
+                      builder: (context, art) => LayoutBuilder(
+                        builder: (context, box) {
+                          final theme = Theme.of(context);
+                          final text = Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                question.options[question.correctAnswer],
+                                key: ValueKey(
+                                  'study-fact-heading-${question.id}',
+                                ),
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                question.explanation,
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  height: 1.45,
+                                ),
+                              ),
+                              _StudyExtraFact(question.additionalFact),
+                              const SizedBox(height: 8),
+                              Text(
+                                '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          );
+                          if (art.data?.rows[question.id] == null) return text;
+                          final picture = KeyedSubtree(
+                            key: ValueKey('study-fact-art-${question.id}'),
+                            child: _QuestionArt(question: question),
+                          );
+                          return box.maxWidth >= 560
+                              ? Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(flex: 2, child: text),
+                                    const SizedBox(width: 16),
+                                    Expanded(child: picture),
+                                  ],
+                                )
+                              : Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    picture,
+                                    const SizedBox(height: 12),
+                                    text,
+                                  ],
+                                );
+                        },
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(question.explanation),
-                    _StudyExtraFact(question.additionalFact),
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton.icon(
@@ -1437,13 +1658,6 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                     child: ListView(
                                       padding: const EdgeInsets.all(20),
                                       children: [
-                                        Text(
-                                          question.text,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleLarge,
-                                        ),
-                                        const SizedBox(height: 16),
                                         _QuestionArt(question: question),
                                         if (question.secondIllustrationAsset
                                             case final path?)
@@ -1466,6 +1680,13 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                         ),
                                         _StudyExtraFact(
                                           question.additionalFact,
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
                                         ),
                                       ],
                                     ),

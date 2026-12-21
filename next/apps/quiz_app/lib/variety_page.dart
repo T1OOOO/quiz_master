@@ -15,6 +15,11 @@ class _VarietyFeedback extends StatelessWidget {
 
 class VarietyPage extends StatefulWidget {
   const VarietyPage({super.key});
+
+  /// False until the covers of the first screen are in memory, so the first
+  /// visit shows a loading state instead of empty card frames.
+  @visibleForTesting
+  static bool coversReady = false;
   @override
   State<VarietyPage> createState() => _VarietyPageState();
 }
@@ -27,6 +32,35 @@ class _VarietyPageState extends State<VarietyPage> {
   int columns = 1;
   double rowStride = 1;
   final scroll = ScrollController();
+  bool _warming = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (VarietyPage.coversReady || _warming) return;
+    _warming = true;
+    Future.wait<void>([
+          for (final item
+              in _varietyItems
+                  .where((i) => i.section == _varietyItems.first.section)
+                  .take(8))
+            if (packedCollectionCover(item.id) case final packed?)
+              _PackedPhotoState.read(packed).then<void>((_) {}, onError: (_) {})
+            else if (!item.guideOnly)
+              precacheImage(
+                AssetImage(item.cover),
+                context,
+                onError: (_, _) {},
+              ),
+        ])
+        // A slow network must not hide the page: after the limit the cards
+        // show their own placeholders.
+        .timeout(const Duration(seconds: 4), onTimeout: () => const [])
+        .whenComplete(() {
+          VarietyPage.coversReady = true;
+          if (mounted) setState(() {});
+        });
+  }
+
   @override
   void dispose() {
     query.dispose();
@@ -123,21 +157,18 @@ class _VarietyPageState extends State<VarietyPage> {
                 ),
                 dense: true,
                 visualDensity: VisualDensity.compact,
+                // One fixed box for every kind of cover: a guide cover has
+                // no size of its own and would fill the whole leading slot.
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: item.guideOnly
-                      ? _GuideCollectionCover(item.slug, fallback: item.icon)
-                      : packedCollectionCover(item.id) != null
-                      ? SizedBox.square(
-                          dimension: 32,
-                          child: _PackedPhoto(packedCollectionCover(item.id)!),
-                        )
-                      : Image.asset(
-                          item.cover,
-                          width: 32,
-                          height: 32,
-                          cacheWidth: 72,
-                        ),
+                  child: SizedBox.square(
+                    dimension: 32,
+                    child: item.guideOnly
+                        ? _GuideCollectionCover(item.slug, fallback: item.icon)
+                        : packedCollectionCover(item.id) != null
+                        ? _PackedPhoto(packedCollectionCover(item.id)!)
+                        : Image.asset(item.cover, cacheWidth: 72),
+                  ),
                 ),
                 title: Text(item.label(ru)),
                 onTap: () {
@@ -150,16 +181,20 @@ class _VarietyPageState extends State<VarietyPage> {
         ],
       ],
     );
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: ru ? 'На главную' : 'Home',
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go('/quizipedia'),
-        ),
-        title: Text(ru ? 'Виды и подборки' : 'Collections'),
-        actions: [_RecipeMenu(ru), const _VarietyFeedback()],
+    final bar = AppBar(
+      leading: IconButton(
+        tooltip: ru ? 'На главную' : 'Home',
+        icon: const Icon(Icons.arrow_back),
+        onPressed: () => context.go('/quizipedia'),
       ),
+      title: Text(ru ? 'Виды и подборки' : 'Collections'),
+      actions: [_RecipeMenu(ru), const _VarietyFeedback()],
+    );
+    if (!VarietyPage.coversReady) {
+      return Scaffold(appBar: bar, body: const _QuizLoading());
+    }
+    return Scaffold(
+      appBar: bar,
       body: SafeArea(
         child: ContentsLayout(
           title: ru ? 'Оглавление' : 'Contents',
@@ -196,6 +231,11 @@ class _VarietyPageState extends State<VarietyPage> {
                         focusedSlug = null;
                       });
                   }
+                  final grouped = section == null && needle.isEmpty;
+                  List<_VarietyItem> inSection(String? s) => [
+                    for (final v in visible)
+                      if (s == null || v.section == s) v,
+                  ];
                   return CustomScrollView(
                     controller: scroll,
                     slivers: [
@@ -274,29 +314,56 @@ class _VarietyPageState extends State<VarietyPage> {
                             ),
                           ),
                         )
-                      else
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(14, 0, 14, 88),
-                          sliver: SliverGrid.builder(
-                            itemCount: visible.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: ((box.maxWidth - 16) / 293)
-                                      .floor()
-                                      .clamp(1, 4),
-                                  mainAxisSpacing: 14,
-                                  crossAxisSpacing: 14,
-                                  mainAxisExtent:
-                                      155 +
-                                      MediaQuery.textScalerOf(context)
-                                          .scale(210),
+                      else ...[
+                        // «Все» without a search is split by theme; a search
+                        // keeps one grid ordered by relevance.
+                        for (final s in grouped ? sections.skip(1) : [section])
+                          if (inSection(s) case final items
+                              when items.isNotEmpty) ...[
+                            if (grouped)
+                              SliverToBoxAdapter(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                    left: 6,
+                                    bottom: 6,
+                                  ),
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Semantics(
+                                      header: true,
+                                      child: TextButton.icon(
+                                        key: Key('variety-section-$s'),
+                                        onPressed: () => change(s),
+                                        icon: Icon(items.first.icon),
+                                        label: Text(
+                                          '${_sectionLabel(s, ru)}  ${items.length}',
+                                          style: theme.textTheme.titleLarge,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                            itemBuilder: (_, i) => _VarietyCard(
-                              item: visible[i],
-                              query: query.text,
+                              ),
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                              sliver: SliverGrid.builder(
+                                itemCount: items.length,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: columns,
+                                      mainAxisSpacing: 14,
+                                      crossAxisSpacing: 14,
+                                      mainAxisExtent: rowStride - 14,
+                                    ),
+                                itemBuilder: (_, i) => _VarietyCard(
+                                  item: items[i],
+                                  query: query.text,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                          ],
+                        const SliverToBoxAdapter(child: SizedBox(height: 74)),
+                      ],
                     ],
                   );
                 },

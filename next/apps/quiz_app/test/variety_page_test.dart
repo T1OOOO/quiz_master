@@ -269,6 +269,56 @@ void main() {
     expect(find.byIcon(Icons.support_agent), findsOneWidget);
   });
 
+  testWidgets('Index loads behind a loading state, then shows themed '
+      'sections and equal contents thumbnails', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1400, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    VarietyPage.coversReady = false;
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties'),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Загружаем материалы…'), findsOneWidget);
+    expect(find.byKey(const Key('varieties-search')), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('Загружаем материалы…'), findsNothing);
+    expect(find.byKey(const Key('varieties-search')), findsOneWidget);
+
+    final side = find.byKey(const Key('contents-side'));
+    await tester.scrollUntilVisible(
+      find.descendant(of: side, matching: find.text('Ягоды')),
+      200,
+      scrollable: find
+          .descendant(of: side, matching: find.byType(Scrollable))
+          .first,
+    );
+    final thumbs = find.descendant(of: side, matching: find.byType(ClipRRect));
+    expect(thumbs, findsAtLeastNWidgets(5));
+    for (final thumb in thumbs.evaluate()) {
+      expect(thumb.size, const Size.square(32));
+    }
+
+    final animals = find.byKey(const Key('variety-section-Животные'));
+    expect(animals, findsOneWidget);
+    expect(
+      tester.getTopLeft(animals).dy,
+      lessThan(tester.getTopLeft(find.byKey(const Key('variety-insects'))).dy),
+    );
+    await tester.tap(animals);
+    await tester.pumpAndSettle();
+    expect(animals, findsNothing);
+    expect(find.byKey(const Key('variety-insects')), findsOneWidget);
+    expect(find.byKey(const Key('variety-soups')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   test(
     'Every linked picture collection has readable cards and local media',
     () async {

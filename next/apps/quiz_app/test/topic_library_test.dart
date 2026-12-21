@@ -27,7 +27,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Текст статьи', findRichText: true), findsOneWidget);
-    expect(find.text('Отдельный вопрос 0?'), findsOneWidget);
+    expect(find.text('Вопрос: Отдельный вопрос 0?'), findsOneWidget);
     expect(find.text('Полный разбор практики · 1'), findsOneWidget);
   });
 
@@ -61,7 +61,7 @@ void main() {
     expect(find.text('Материал 0'), findsOneWidget);
     expect(find.byKey(const Key('study-back-to-library')), findsOneWidget);
     expect(find.byKey(const Key('study-next-article')), findsOneWidget);
-    expect(find.text('Отдельный вопрос 0?'), findsOneWidget);
+    expect(find.text('Вопрос: Отдельный вопрос 0?'), findsOneWidget);
     expect(find.text('Полный разбор практики · 1'), findsOneWidget);
     await tester.ensureVisible(find.text('Практика'));
     await tester.tap(find.text('Практика'));

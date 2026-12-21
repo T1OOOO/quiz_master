@@ -768,20 +768,64 @@ class QuizRoundMaterialsPage extends StatelessWidget {
 }
 
 class _QuestionArticles extends StatefulWidget {
-  const _QuestionArticles(this.articles);
+  const _QuestionArticles(this.articles, {this.sections = const {}});
   final List<_ReadingEntry> articles;
+
+  /// Round banners, keyed by the index of the round's first article.
+  final Map<int, Widget> sections;
   @override
   State<_QuestionArticles> createState() => _QuestionArticlesState();
 }
 
 class _QuestionArticlesState extends State<_QuestionArticles> {
   String query = '';
+
+  void _open(int i, _ReadingEntry article, bool ru) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (context) => Scaffold(
+            appBar: AppBar(
+              title: Text(ru ? 'Вопрос ${i + 1}' : 'Question ${i + 1}'),
+            ),
+            body: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 820),
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          article.question,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                      _RoundAnswer(article),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final theme = Theme.of(context);
     final results = widget.articles.indexed
         .where((r) => r.$2.search.contains(query))
         .toList();
+    // Template titles such as «Сюжет и музыка» repeat on every card of a
+    // quiz; such cards lead with the answer instead.
+    final titles = <String, int>{};
+    for (final article in widget.articles) {
+      if (article.reading?['title'] case final String title) {
+        titles[title] = (titles[title] ?? 0) + 1;
+      }
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -801,61 +845,147 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
           ),
         ),
         if (results.isEmpty) Text(ru ? 'Ничего не найдено' : 'No matches'),
-        for (final (i, article) in results)
-          Card(
-            key: ValueKey(i),
-            child: ExpansionTile(
-              initiallyExpanded: i == results.first.$1,
-              title: Text(
-                '${i + 1}. ${article.question}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              subtitle: Text(
-                article.reading?['title'] as String? ?? article.answer,
-              ),
-              trailing: IconButton(
-                tooltip: ru ? 'Открыть статью' : 'Open article',
-                icon: const Icon(Icons.open_in_new_rounded),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => Scaffold(
-                      appBar: AppBar(
-                        title: Text(
-                          ru ? 'Вопрос ${i + 1}' : 'Question ${i + 1}',
-                        ),
-                      ),
-                      body: SafeArea(
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 820),
-                            child: ListView(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                  child: Text(
-                                    article.question,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge,
-                                  ),
-                                ),
-                                _RoundAnswer(article),
-                              ],
-                            ),
-                          ),
-                        ),
+        // ponytail: every card is built up front (195 at most today); move
+        // the reader to slivers if a quiz grows far beyond that.
+        for (final (i, article) in results) ...[
+          if (query.isEmpty) ?widget.sections[i],
+          _card(theme, ru, i, article, titles),
+        ],
+      ],
+    );
+  }
+
+  Widget _card(
+    ThemeData theme,
+    bool ru,
+    int i,
+    _ReadingEntry article,
+    Map<String, int> titles,
+  ) {
+    final title = article.reading?['title'] as String?;
+    final lead = title != null && titles[title] == 1 ? title : article.answer;
+    return Card(
+      key: ValueKey(i),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 6, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (article.reading?['country'] case final String code)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 12),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image.asset(
+                        'assets/quizipedia/flag-${code.toLowerCase()}.png',
+                        key: Key('prepare-flag-$i'),
+                        width: 60,
+                        height: 40,
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
                       ),
                     ),
                   ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${i + 1}. $lead',
+                        key: Key('prepare-lead-$i'),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        article.question,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              children: [_RoundAnswer(article)],
+                IconButton(
+                  tooltip: ru ? 'Открыть статью' : 'Open article',
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  onPressed: () => _open(i, article, ru),
+                ),
+              ],
             ),
           ),
-      ],
+          _RoundAnswer(article, lead: lead),
+        ],
+      ),
+    );
+  }
+}
+
+/// Opens a round inside the question list with its chapter artwork.
+class _RoundBanner extends StatelessWidget {
+  const _RoundBanner(this.title, this.range, this.image);
+  final String title, range;
+  final String? image;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          children: [
+            if (image case final image?)
+              Positioned.fill(
+                child: Image.asset(
+                  image,
+                  fit: BoxFit.cover,
+                  cacheWidth: 900,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            Container(
+              width: double.infinity,
+              constraints: BoxConstraints(minHeight: image == null ? 0 : 168),
+              alignment: Alignment.bottomLeft,
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x33081425), Color(0xe6081425)],
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    range,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: Colors.white70,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -883,21 +1013,23 @@ class _ReadingEntry {
 }
 
 class _RoundAnswer extends StatelessWidget {
-  const _RoundAnswer(this.entry);
+  const _RoundAnswer(this.entry, {this.lead});
   final _ReadingEntry entry;
+
+  /// The heading the surrounding card already shows; it is not repeated.
+  final String? lead;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final read = entry.reading;
     Widget heading(String title) => Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 6),
       child: Text(
         title,
-        style: theme.textTheme.titleMedium?.copyWith(
-          color: theme.colorScheme.primary,
-        ),
+        style: theme.textTheme.titleMedium?.copyWith(color: colors.primary),
       ),
     );
     Widget body(String text) =>
@@ -908,21 +1040,91 @@ class _RoundAnswer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ...[
-              heading('Ответ: ${entry.answer}'),
-              if (entry.detail.isNotEmpty && read?['kind'] != 'questionArticle')
-                body(entry.detail),
+            if (entry.answer != lead)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.check_circle_outline,
+                          size: 20,
+                          color: colors.onPrimaryContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Ответ: ${entry.answer}',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: colors.onPrimaryContainer,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            if (entry.detail.isNotEmpty &&
+                read?['kind'] != 'questionArticle') ...[
+              const SizedBox(height: 12),
+              body(entry.detail),
             ],
             if (read != null) ...[
-              heading(read['title'] as String),
+              if (read['title'] != lead)
+                heading(read['title'] as String)
+              else
+                const SizedBox(height: 12),
               if (read['kind'] == 'accepted')
                 MarkdownBody(data: read['body'] as String)
               else
                 body(read['body'] as String),
-              if (read['fact'] case final String fact) ...[
-                heading(ru ? 'Дополнительный факт' : 'Additional fact'),
-                body(fact),
-              ],
+              if (read['fact'] case final String fact)
+                Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.lightbulb_outline,
+                                size: 18,
+                                color: colors.primary,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                ru ? 'Дополнительный факт' : 'Additional fact',
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: colors.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          body(fact),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               if (read['source'] case final String link)
                 Align(
                   alignment: Alignment.centerLeft,
@@ -1021,9 +1223,31 @@ class _RoundIndex extends StatelessWidget {
             .where((r) => r.quizId == id)
             .toList();
         if (rounds == null || rounds.isEmpty) return const SizedBox.shrink();
+        final ru = Localizations.localeOf(context).languageCode == 'ru';
+        final chapters = homeChapterIndex['quiz/$id'];
+        final sections = <int, Widget>{};
+        var first = 0;
+        for (final (n, round) in rounds.indexed) {
+          final last = first + round.explanations.length;
+          final chapter = chapters?.length == rounds.length
+              ? chapters![n]
+              : null;
+          final chapterTitle = chapter == null ? null : chapter[0] as String;
+          final title = ru
+              ? _roundHeadings[id]?.elementAtOrNull(round.round) ?? chapterTitle
+              : (rounds.length > 1 ? 'Part ${n + 1}' : null);
+          if (title != null) {
+            sections[first] = _RoundBanner(
+              title,
+              '${ru ? 'Вопросы' : 'Questions'} ${first + 1}–$last',
+              chapter == null ? null : 'assets/quizipedia/${chapter[5]}',
+            );
+          }
+          first = last;
+        }
         return _QuestionArticles([
           for (final round in rounds) ...round.explanations,
-        ]);
+        ], sections: sections);
       },
     );
   }
@@ -1358,6 +1582,14 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _RoundIndex(quizId),
+                        // Illustrated context around the questions; stays
+                        // empty for a quiz without a topic essay.
+                        // The ticker stays off so its endless loading bar
+                        // cannot keep the page animating.
+                        TickerMode(
+                          enabled: false,
+                          child: TopicEssay('quiz/$quizId'),
+                        ),
                         if (quizId.startsWith('prep-flags-'))
                           FilledButton.tonalIcon(
                             icon: const Icon(Icons.flag_outlined),

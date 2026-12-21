@@ -3,18 +3,117 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'family_data.dart';
+import 'family_graph_layout.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:url_launcher/url_launcher.dart';
 
-const _greekPortraits = <String, String>{
-  'zeus': 'assets/quizipedia/media-greek-zeus.jpg',
-  'hera': 'assets/quizipedia/media-greek-hera.jpg',
-  'poseidon': 'assets/quizipedia/media-greek-poseidon.jpg',
-  'athena': 'assets/quizipedia/media-greek-athena.jpg',
-  'apollo': 'assets/quizipedia/media-greek-apollo.jpg',
-  'artemis': 'assets/quizipedia/media-greek-artemis.jpg',
+// Photos shared with the belief atlas (scope `greek` in atlas_media.json).
+const _greekPortraits = <String, _PackedGreekPortrait>{
+  'zeus': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-zeus.jpg',
+    artist: 'Unknown artist',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Zeus_Otricoli_Pio-Clementino_Inv257.jpg',
+  ),
+  'hera': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-hera.jpg',
+    artist: 'Marie-Lan Nguyen',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hera_Campana_Louvre_Ma2283.jpg',
+  ),
+  'poseidon': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-poseidon.jpg',
+    artist: '—DerHexer (Talk)',
+    license: 'CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Statue_of_Poseidon_NAMA_235_(DerHexer),_part_2.JPG',
+  ),
+  'athena': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-athena.jpg',
+    artist: 'Jastrow',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mattei_Athena_Louvre_Ma530_n2.jpg',
+  ),
+  'apollo': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-apollo.jpg',
+    artist: 'Dennis G. Jarvis',
+    license: 'CC BY-SA 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Italy-3104_-_Apollo_(5378415112).jpg',
+  ),
+  'artemis': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-greek-artemis.jpg',
+    artist: 'Shonagon',
+    license: 'CC0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg',
+  ),
+  'asclepius': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-asclepius.jpg',
+    artist: 'Yair Haklai',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Asclepius-Rotunda_of_Altes_Museum.jpg',
+  ),
+  'chaos': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-chaos.jpg',
+    artist: 'Workshop of George Frederic Watts',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Assistants_and_George_Frederic_Watts_-_Chaos_-_Google_Art_Project.jpg',
+  ),
+  'gaia': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-gaia.png',
+    artist: 'Sglbl',
+    license: 'CC BY-SA 4.0',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Gaia_mosaic_antioch.png',
+  ),
+  'hecate': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-hecate.jpg',
+    artist: 'Zde',
+    license: 'CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Relief_triplicate_Hekate_marble,_Hadrian_clasicism,_Prague_Kinsky,_NM-H10_4742,_140995.jpg',
+  ),
+  'hephaestus': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-hephaestus.jpg',
+    artist: 'Foundry Painter (name vase)',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg',
+  ),
+  'hermes': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-hermes.jpg',
+    artist: 'Marie-Lan Nguyen (2009)',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hermes_Ingenui_Pio-Clementino_Inv544.jpg',
+  ),
+  'oceanus': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-oceanus.jpg',
+    artist: 'Sglbl',
+    license: 'CC BY 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Oceanus_Mosaic_from_Antioch.jpg',
+  ),
+  'pan': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-pan.jpg',
+    artist: 'PanandDaphnis.jpg · Wikimedia Commons',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:PanandDaphnis.jpg',
+  ),
+  'persephone': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-persephone.jpg',
+    artist: 'Zde',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Terracotta_votive_plaque_from_Eleusis,_450_BC,_NAMA,_190875.jpg',
+  ),
+  'rhea': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-rhea.png',
+    artist: 'Meyers Konversations-Lexikon, 1888',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rhea_MKL1888.png',
+  ),
+  'uranus': _PackedGreekPortrait(
+    asset: 'assets/quizipedia/media-belief-uranus.jpg',
+    artist: 'Miguel Hermoso Cuesta',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Altar_P%C3%A9rgamo_Urano_01.JPG',
+  ),
 };
 
 const _packedGreekPortraits = <String, _PackedGreekPortrait>{
@@ -111,8 +210,8 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
   }
 
   bool _training = false;
-  // The overview is the canonical starting point: it exposes every recorded
-  // branch. "Nearby" remains a quick inspection mode for one relationship.
+  // The overview is the canonical starting point: one graph of every
+  // figure. "Nearby" remains a quick inspection mode for one relationship.
   bool _globalTree = true;
 
   @override
@@ -588,11 +687,10 @@ class _SiblingBracket extends CustomPainter {
       oldDelegate.count != count || oldDelegate.above != above;
 }
 
-/// The overview intentionally repeats shared ancestors inside each branch.
-/// It trades a mathematically single DAG for independent, readable family
-/// clusters: no crossing lines and every person remains directly tappable.
-class _FamilyForest extends StatefulWidget {
-  const _FamilyForest({
+/// The whole family as one graph: every figure once, generations as rows,
+/// couples joined at a marker their shared children hang from.
+class _FamilyGraph extends StatefulWidget {
+  const _FamilyGraph({
     required this.members,
     required this.matches,
     required this.ru,
@@ -606,15 +704,22 @@ class _FamilyForest extends StatefulWidget {
   final ValueChanged<String> onPick;
 
   @override
-  State<_FamilyForest> createState() => _FamilyForestState();
+  State<_FamilyGraph> createState() => _FamilyGraphState();
 }
 
-class _FamilyForestState extends State<_FamilyForest> {
+class _FamilyGraphState extends State<_FamilyGraph> {
   final _transform = TransformationController();
-  final _canvas = GlobalKey();
-  final _target = GlobalKey();
+  late FamilyGraphLayout _layout = layoutFamilyGraph(widget.members);
   String? _focused;
   Size? _viewport;
+
+  @override
+  void didUpdateWidget(_FamilyGraph oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.members, widget.members)) {
+      _layout = layoutFamilyGraph(widget.members);
+    }
+  }
 
   @override
   void dispose() {
@@ -622,21 +727,19 @@ class _FamilyForestState extends State<_FamilyForest> {
     super.dispose();
   }
 
-  void _center(Size view, {bool fit = false, bool overview = false}) {
-    final scene = _canvas.currentContext?.findRenderObject() as RenderBox?;
-    final node = _target.currentContext?.findRenderObject() as RenderBox?;
-    if (scene == null || (!fit && node == null)) return;
-    final size = fit ? scene.size : node!.size;
-    final center = fit
-        ? size.center(Offset.zero)
-        : node!.localToGlobal(size.center(Offset.zero), ancestor: scene);
-    final scale = math.min(
-      overview ? (view.width / 1080).clamp(.44, .72) : 1.0,
-      math.min(
-        view.width / (size.width + 28),
-        (view.height - 44).clamp(80.0, double.infinity) / (size.height + 16),
-      ),
-    );
+  /// Centres on [id] at [scale], or fits the whole graph when [id] is null.
+  void _center(Size view, {String? id, double scale = 1}) {
+    final x = _layout.x[id], y = _layout.y[id];
+    if (id != null && (x == null || y == null)) return;
+    final center = id == null
+        ? Offset(_layout.width / 2, _layout.height / 2)
+        : Offset(x!, y! + _layout.nodeHeight / 2);
+    if (id == null) {
+      scale = math.min(
+        view.width / _layout.width,
+        (view.height - 44).clamp(80.0, double.infinity) / _layout.height,
+      );
+    }
     _transform.value = Matrix4.identity()
       ..setEntry(0, 0, scale)
       ..setEntry(1, 1, scale)
@@ -654,27 +757,31 @@ class _FamilyForestState extends State<_FamilyForest> {
     final selected = widget.selected;
     final ru = widget.ru;
     final onPick = widget.onPick;
+    final scheme = Theme.of(context).colorScheme;
+    final dark = scheme.brightness == Brightness.dark;
     final focus = matches.isNotEmpty && matches.length < members.length
         ? matches.first
-        : selected ?? 'zeus';
+        : selected ?? members.first.id;
     final byId = {for (final member in members) member.id: member};
-    final branches = <String, List<FamilyMember>>{};
-    for (final member in members) {
-      final key = member.parents.isEmpty
-          ? 'root-${member.id}'
-          : member.parents.join('|');
-      (branches[key] ??= []).add(member);
-    }
+    final related = _layout.related(selected);
+    final groups = [
+      ...{for (final member in members) member.group},
+    ];
     return LayoutBuilder(
       builder: (context, constraints) {
-        final wide = math.max(2440.0, constraints.maxWidth * 3);
         final size = constraints.biggest;
         if (_focused != focus || _viewport != size) {
-          final overview = _focused == null && matches.length == members.length;
+          final first = _focused == null;
           _focused = focus;
           _viewport = size;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _center(size, overview: overview);
+            if (!mounted) return;
+            // Keep the reader's zoom, but never land on unreadable labels.
+            _center(
+              size,
+              id: focus,
+              scale: first ? .85 : math.max(.85, _transform.value.entry(0, 0)),
+            );
           });
         }
         return Stack(
@@ -685,33 +792,50 @@ class _FamilyForestState extends State<_FamilyForest> {
               maxScale: 2.8,
               boundaryMargin: const EdgeInsets.all(double.infinity),
               constrained: false,
-              child: SizedBox(
-                key: _canvas,
-                width: wide,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 50, 18, 24),
-                  child: Wrap(
-                    spacing: 18,
-                    runSpacing: 18,
-                    alignment: WrapAlignment.center,
+              child: RepaintBoundary(
+                child: SizedBox(
+                  width: _layout.width,
+                  height: _layout.height,
+                  child: Stack(
                     children: [
-                      for (final entry in branches.entries)
-                        _ForestBranch(
-                          key: entry.value.any((m) => m.id == focus)
-                              ? _target
-                              : null,
-                          parents: [
-                            for (final id
-                                in entry.key.startsWith('root-')
-                                    ? const <String>[]
-                                    : entry.key.split('|'))
-                              if (byId[id] case final parent?) parent,
-                          ],
-                          children: entry.value,
-                          matches: matches,
-                          selected: selected,
-                          ru: ru,
-                          onPick: onPick,
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _FamilyEdges(
+                            _layout,
+                            selected,
+                            line: scheme.outline,
+                            union: scheme.tertiary,
+                            active: scheme.primary,
+                          ),
+                        ),
+                      ),
+                      for (final member in byId.values)
+                        Positioned(
+                          left: _layout.x[member.id]! - _layout.nodeWidth / 2,
+                          top: _layout.y[member.id]!,
+                          width: _layout.nodeWidth,
+                          height: _layout.nodeHeight,
+                          child: Opacity(
+                            opacity:
+                                matches.isEmpty ||
+                                    matches.contains(member.id) ||
+                                    member.id == selected
+                                ? 1
+                                : .45,
+                            child: _GraphNode(
+                              member: member,
+                              ru: ru,
+                              selected: member.id == selected,
+                              related: related.contains(member.id),
+                              tint: HSLColor.fromAHSL(
+                                1,
+                                groups.indexOf(member.group) * 47 % 360,
+                                .45,
+                                dark ? .32 : .8,
+                              ).toColor(),
+                              onTap: () => onPick(member.id),
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -782,7 +906,7 @@ class _FamilyForestState extends State<_FamilyForest> {
                   );
                   if (!mounted || chosen == null) return;
                   onPick(chosen);
-                  if (chosen == focus) _center(size);
+                  if (chosen == focus) _center(size, id: chosen);
                 },
               ),
             ),
@@ -791,8 +915,44 @@ class _FamilyForestState extends State<_FamilyForest> {
               right: 4,
               child: FilledButton.tonalIcon(
                 icon: const Icon(Icons.fit_screen),
-                onPressed: () => _center(size, fit: true),
+                onPressed: () => _center(size),
                 label: Text(ru ? 'Вписать' : 'Fit'),
+              ),
+            ),
+            Positioned(
+              left: 4,
+              bottom: 4,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: scheme.surface.withValues(alpha: .88),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.circle, size: 10, color: scheme.tertiary),
+                        Container(
+                          width: 18,
+                          height: 2.5,
+                          color: scheme.tertiary,
+                        ),
+                        Text(ru ? ' пара   ' : ' couple   '),
+                        Container(
+                          width: 18,
+                          height: 1.5,
+                          color: scheme.outline,
+                        ),
+                        Text(ru ? ' их дети' : ' their children'),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
@@ -802,82 +962,178 @@ class _FamilyForestState extends State<_FamilyForest> {
   }
 }
 
-class _ForestBranch extends StatelessWidget {
-  const _ForestBranch({
-    super.key,
-    required this.parents,
-    required this.children,
-    required this.matches,
-    required this.selected,
-    required this.ru,
-    required this.onPick,
+/// All edges in one pass: thin lines of descent, heavier coloured lines from
+/// each partner to the marker of their union, the selection's own on top.
+class _FamilyEdges extends CustomPainter {
+  const _FamilyEdges(
+    this.layout,
+    this.selected, {
+    required this.line,
+    required this.union,
+    required this.active,
   });
-  final List<FamilyMember> parents, children;
-  final Set<String> matches;
+  final FamilyGraphLayout layout;
   final String? selected;
-  final bool ru;
-  final ValueChanged<String> onPick;
+  final Color line, union, active;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 390,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (parents.isNotEmpty) ...[
-              Text(ru ? 'Родители' : 'Parents'),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 6,
-                children: [
-                  for (final member in parents)
-                    _PersonNode(
-                      member: member,
-                      ru: ru,
-                      compact: true,
-                      selected: member.id == selected,
-                      onTap: () => onPick(member.id),
-                    ),
-                ],
-              ),
-              const Icon(Icons.south, size: 22),
-            ],
-            if (parents.isNotEmpty) Text(ru ? 'Дети' : 'Children'),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 6,
-              runSpacing: 6,
+  void paint(Canvas canvas, Size size) {
+    final half = layout.nodeWidth / 2, tall = layout.nodeHeight;
+    Offset top(String id) => Offset(layout.x[id]!, layout.y[id]!);
+    Offset bottom(String id) => Offset(layout.x[id]!, layout.y[id]! + tall);
+    void curve(Path path, Offset a, Offset b) {
+      final mid = (a.dy + b.dy) / 2;
+      path
+        ..moveTo(a.dx, a.dy)
+        ..cubicTo(a.dx, mid, b.dx, mid, b.dx, b.dy);
+    }
+
+    final descent = Path(), couples = Path(), joints = Path();
+    final hot = Path(), hotJoints = Path();
+    for (final link in layout.links) {
+      // A parent lights up the whole family, a child only its own line.
+      final mine = link.parents.contains(selected);
+      final theirs = link.everyChild.contains(selected);
+      var from = bottom(link.parents.first);
+      if (link.union) {
+        from = Offset(link.jointX, link.jointY);
+        for (final parent in link.parents) {
+          curve(mine || theirs ? hot : couples, bottom(parent), from);
+        }
+        (mine || theirs ? hotJoints : joints).addOval(
+          Rect.fromCircle(center: from, radius: 5),
+        );
+      }
+      for (final child in link.children) {
+        curve(mine || child == selected ? hot : descent, from, top(child));
+      }
+      for (final column in link.columns) {
+        // Stacked siblings share a trunk on their left with a tick each.
+        final x = layout.x[column.first]! - half - 8;
+        final y = layout.y[column.first]! - 12;
+        double mid(String id) => layout.y[id]! + tall / 2;
+        void trunk(Path path, Iterable<String> ids) {
+          curve(path, from, Offset(x, y));
+          path.lineTo(x, mid(ids.last));
+          for (final id in ids) {
+            path
+              ..moveTo(x, mid(id))
+              ..lineTo(x + 8, mid(id));
+          }
+        }
+
+        trunk(mine ? hot : descent, column);
+        if (!mine && column.contains(selected)) trunk(hot, [selected!]);
+      }
+    }
+    Paint stroke(Color color, double width) => Paint()
+      ..color = color
+      ..strokeWidth = width
+      ..style = PaintingStyle.stroke;
+    canvas
+      ..drawPath(descent, stroke(line.withValues(alpha: .7), 1.4))
+      ..drawPath(couples, stroke(union.withValues(alpha: .85), 2.4))
+      ..drawPath(joints, Paint()..color = union)
+      ..drawPath(hot, stroke(active, 2.6))
+      ..drawPath(hotJoints, Paint()..color = active);
+  }
+
+  @override
+  bool shouldRepaint(_FamilyEdges oldDelegate) =>
+      oldDelegate.layout != layout ||
+      oldDelegate.selected != selected ||
+      oldDelegate.line != line ||
+      oldDelegate.union != union ||
+      oldDelegate.active != active;
+}
+
+class _GraphNode extends StatelessWidget {
+  const _GraphNode({
+    required this.member,
+    required this.ru,
+    required this.selected,
+    required this.related,
+    required this.tint,
+    required this.onTap,
+  });
+  final FamilyMember member;
+  final bool ru, selected, related;
+  final Color tint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final name = ru ? member.ru : member.en;
+    return Semantics(
+      button: true,
+      label: name,
+      child: Material(
+        color: selected
+            ? scheme.primaryContainer
+            : scheme.surfaceContainerHighest,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: selected || related ? scheme.primary : scheme.outlineVariant,
+            width: selected
+                ? 3
+                : related
+                ? 2
+                : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: Column(
               children: [
-                for (final member in children)
-                  Opacity(
-                    opacity:
-                        matches.isEmpty ||
-                            matches.contains(member.id) ||
-                            member.id == selected
-                        ? 1
-                        : .35,
-                    child: _PersonNode(
-                      member: member,
-                      ru: ru,
-                      compact: true,
-                      selected: member.id == selected,
-                      onTap: () => onPick(member.id),
+                _GreekPortraitImage(
+                  id: member.id,
+                  width: 54,
+                  height: 54,
+                  radius: 10,
+                  thumbnail: true,
+                  label: name,
+                  // No picture yet: a group-coloured initial, not a blank.
+                  fallback: Container(
+                    width: 54,
+                    height: 54,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: tint,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      name.characters.first,
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
+                ),
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: 13,
+                        height: 1.1,
+                        color: selected ? scheme.onPrimaryContainer : null,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _FamilyTree extends StatelessWidget {
@@ -898,7 +1154,7 @@ class _FamilyTree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (global) {
-      return _FamilyForest(
+      return _FamilyGraph(
         members: members,
         matches: matches,
         ru: ru,
@@ -1113,9 +1369,6 @@ class _PersonNode extends StatelessWidget {
   );
 }
 
-bool _hasGreekPortrait(String id) =>
-    _greekPortraits.containsKey(id) || _packedGreekPortraits.containsKey(id);
-
 class _GreekPortraitImage extends StatelessWidget {
   const _GreekPortraitImage({
     required this.id,
@@ -1123,20 +1376,26 @@ class _GreekPortraitImage extends StatelessWidget {
     required this.height,
     required this.label,
     this.radius = 8,
+    this.thumbnail = false,
     this.fallback,
   });
   final String id, label;
   final double width, height, radius;
+
+  /// Decode at node size: the graph shows every portrait at once.
+  final bool thumbnail;
   final Widget? fallback;
 
   @override
   Widget build(BuildContext context) {
+    final cacheWidth = thumbnail ? (width * 3).round() : null;
     final direct = _greekPortraits[id];
     if (direct != null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(radius),
         child: Image.asset(
-          direct,
+          direct.asset,
+          cacheWidth: cacheWidth,
           width: width,
           height: height,
           fit: BoxFit.cover,
@@ -1152,9 +1411,6 @@ class _GreekPortraitImage extends StatelessWidget {
             : _PackedGreekPortraitReader.read(packed.asset);
       }),
       builder: (_, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return SizedBox(width: width, height: height, child: fallback);
-        }
         if (!snapshot.hasData || snapshot.hasError) {
           return fallback ?? const SizedBox.shrink();
         }
@@ -1162,6 +1418,7 @@ class _GreekPortraitImage extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           child: Image.memory(
             snapshot.data!,
+            cacheWidth: cacheWidth,
             width: width,
             height: height,
             fit: BoxFit.cover,
@@ -1214,19 +1471,20 @@ class _Details extends StatelessWidget {
     }
     final children = all.where((m) => m.parents.contains(member!.id)).toList();
     final parents = all.where((m) => member!.parents.contains(m.id)).toList();
-    final hasPortrait = !royal && _hasGreekPortrait(member!.id);
-    final portraitCredit = royal ? null : _packedGreekPortraits[member!.id];
     return ListView(
       children: [
-        if (hasPortrait)
-          _GreekPortraitImage(
-            id: member!.id,
-            height: 156,
-            width: double.infinity,
-            label: ru ? member!.ru : member!.en,
-            radius: 16,
+        // Shrinks to nothing for a figure without a picture.
+        if (!royal)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _GreekPortraitImage(
+              id: member!.id,
+              height: 156,
+              width: double.infinity,
+              label: ru ? member!.ru : member!.en,
+              radius: 16,
+            ),
           ),
-        if (hasPortrait) const SizedBox(height: 10),
         Text(
           ru ? member!.ru : member!.en,
           style: Theme.of(context).textTheme.titleLarge,
@@ -1275,18 +1533,31 @@ class _Details extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (portraitCredit != null)
-          TextButton.icon(
-            onPressed: () => launchUrl(
-              Uri.parse(portraitCredit.sourceUrl),
-              mode: LaunchMode.externalApplication,
-            ),
-            icon: const Icon(Icons.photo_camera_outlined, size: 16),
-            label: Text(
-              '${ru ? 'Изображение' : 'Image'}: ${portraitCredit.artist} · ${portraitCredit.license}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+        if (!royal)
+          FutureBuilder(
+            future: _portraitMetadata,
+            builder: (_, packed) {
+              final credit =
+                  _greekPortraits[member!.id] ??
+                  packed.data?[member!.id] ??
+                  _packedGreekPortraits[member!.id];
+              if (credit == null) return const SizedBox.shrink();
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(credit.sourceUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.photo_camera_outlined, size: 16),
+                  label: Text(
+                    '${ru ? 'Изображение' : 'Image'}: ${credit.artist} · ${credit.license}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              );
+            },
           ),
         if (!royal)
           Padding(

@@ -5,7 +5,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { prune, unpartition } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
-import { build } from 'esbuild';
+import { bundleViewer } from './bundle.mjs';
 import { lungCredit, replaceLungModels } from './lungs.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -66,12 +66,4 @@ Quizipedia modifications: selected IS-A 4.0 OBJ structures, converted coordinate
   'Three.js\n' + threeLicense,
   'meshoptimizer\n' + meshoptLicense,
 ].join('\n\n'));
-await build({
-  entryPoints: [join(here, 'viewer.js')],
-  outfile: join(output, 'viewer.bundle.js'),
-  bundle: true,
-  minify: true,
-  legalComments: 'none',
-  format: 'esm',
-  target: ['chrome110', 'safari16'],
-});
+await bundleViewer();

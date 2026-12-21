@@ -574,84 +574,55 @@ class _FactPracticePageState extends State<FactPracticePage> {
                               (e.primaryVelocity ?? 0).abs() > 160)
                             move(e.primaryVelocity! < 0 ? 1 : -1);
                         },
-                        child: Card(
-                          margin: EdgeInsets.zero,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Padding(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Card(
+                              margin: EdgeInsets.zero,
+                              child: Padding(
                                 padding: const EdgeInsets.all(14),
                                 child: Row(
                                   children: [
-                                    AtlasMedia(
-                                      scope: f.scope,
-                                      entityId: _factMediaEntityId(f),
-                                      fieldPath: f.fieldPath,
-                                      compact: true,
-                                      thumbnailSize: 74,
-                                      hideWhenMissing: true,
-                                    ),
+                                    if (f.scope == 'countries')
+                                      _CountryBanner(
+                                        f.entityId.split(':').first,
+                                      )
+                                    else
+                                      AtlasMedia(
+                                        scope: f.scope,
+                                        entityId: f.entityId,
+                                        fieldPath: f.fieldPath,
+                                        compact: true,
+                                        thumbnailSize: 74,
+                                        hideWhenMissing: true,
+                                      ),
                                     const SizedBox(width: 12),
                                     Expanded(
-                                      child: Text(
-                                        _ru ? f.nameRu : f.nameEn,
-                                        style: theme.textTheme.headlineSmall,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            _ru ? f.nameRu : f.nameEn,
+                                            style:
+                                                theme.textTheme.headlineSmall,
+                                          ),
+                                          Text(
+                                            _t(
+                                              'Фактов: ${ordered.length}',
+                                              'Facts: ${ordered.length}',
+                                            ),
+                                            style: theme.textTheme.bodySmall,
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              for (final q in ordered) ...[
-                                const Divider(height: 1),
-                                ListTile(
-                                  titleAlignment: ListTileTitleAlignment.top,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 6,
-                                  ),
-                                  title: Text(
-                                    _prompt(q.fact),
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  subtitle: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        _ru ? q.fact.valueRu : q.fact.valueEn,
-                                        style: theme.textTheme.titleMedium
-                                            ?.copyWith(
-                                              color: theme.colorScheme.primary,
-                                            ),
-                                      ),
-                                      _theoryDetails(q),
-                                    ],
-                                  ),
-                                  trailing: IconButton(
-                                    key: Key('fact-open-${q.fact.id}'),
-                                    tooltip: _t(
-                                      'Проверить себя',
-                                      'Test yourself',
-                                    ),
-                                    onPressed: () => _start(
-                                      [q],
-                                      single: true,
-                                      continueWith: visible,
-                                    ),
-                                    icon: const Icon(
-                                      Icons.play_circle_outline_rounded,
-                                    ),
-                                  ),
-                                  onTap: () => _start(
-                                    [q],
-                                    single: true,
-                                    continueWith: visible,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
+                            ),
+                            for (final q in ordered) _theoryCard(q, visible),
+                          ],
                         ),
                       ),
                   ],
@@ -726,56 +697,209 @@ class _FactPracticePageState extends State<FactPracticePage> {
     );
   }
 
-  /// Shows the answer in its factual setting.  Practice and theory use the
-  /// same [FactQuestion], so every answer remains traceable to the source
-  /// fact and its sibling facts instead of relying on a generic topic intro.
-  Widget _theoryDetails(FactQuestion q) {
+  /// One fact as a card: subject and topic, the answer, its own picture when
+  /// the atlas has one, then the surrounding facts.  Practice and theory use
+  /// the same [FactQuestion], so every answer stays traceable to its source
+  /// fact and sibling facts.
+  Widget _theoryCard(FactQuestion q, List<FactQuestion> visible) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final f = q.fact;
+    final value = _ru ? f.valueRu : f.valueEn;
+    final name = _ru ? f.nameRu : f.nameEn;
+    final muted = theme.textTheme.labelMedium?.copyWith(
+      color: colors.onSurfaceVariant,
+    );
+    void open() => _start([q], single: true, continueWith: visible);
+    Widget label(String text) => Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 6),
+      child: Text(
+        text,
+        style: theme.textTheme.labelLarge?.copyWith(color: colors.primary),
+      ),
+    );
+    Widget chip(String title, String text, String separator) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: '$title$separator', style: muted),
+              TextSpan(
+                text: text,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    Widget chips(List<Widget> children) =>
+        Wrap(spacing: 8, runSpacing: 8, children: children);
+
+    final rows = <Widget>[];
+    final compare = <Widget>[];
+    if (f.scope == 'countries') {
+      // [CountryReadingIndex.explain] returns lines: «label — text» pairs,
+      // free sentences, and a comparison heading followed by its examples.
+      final lines = (_countries?.explain(f, _ru) ?? '').split('\n');
+      for (var i = 0; i < lines.length; i++) {
+        final line = lines[i];
+        if (line == 'Для сравнения' || line == 'Compare') {
+          // ponytail: the block has at most three examples and the region
+          // line «name — …» follows it; expose the list from the index if
+          // this ever misfiles a row.
+          while (compare.length < 3 &&
+              i + 1 < lines.length &&
+              lines[i + 1].contains(' — ') &&
+              !lines[i + 1].startsWith('$name — ')) {
+            final pair = lines[++i].split(' — ');
+            compare.add(chip(pair.first, pair.skip(1).join(' — '), ' — '));
+          }
+          continue;
+        }
+        final cut = line.indexOf(' — ');
+        rows.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: cut < 0
+                ? Text(
+                    line,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                  )
+                : Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '${line.substring(0, cut)}\n',
+                          style: muted,
+                        ),
+                        TextSpan(text: line.substring(cut + 3)),
+                      ],
+                    ),
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                  ),
+          ),
+        );
+      }
+    }
     final relatedFacts = q.contextFacts
-        .where((other) => other.entityId == q.fact.entityId)
+        .where((other) => other.entityId == f.entityId)
         .toList();
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (q.fact.scope == 'countries') _countryDetails(q.fact),
-          if (relatedFacts.isNotEmpty) ...[
-            Text(
-              _t('Связанные факты', 'Related facts'),
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            const SizedBox(height: 3),
-            for (final fact in relatedFacts)
+    final ownMedia = _factMediaEntityId(f);
+    return Card(
+      key: Key('fact-card-${f.id}'),
+      margin: const EdgeInsets.only(top: 10),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: open,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 6, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$name · ${_ru ? f.fieldRu : f.fieldEn}',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          value,
+                          style:
+                              (value.length > 90
+                                      ? theme.textTheme.titleMedium
+                                      : theme.textTheme.titleLarge)
+                                  ?.copyWith(
+                                    color: colors.primary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // The country header already shows the subject; a named
+                  // landmark, dish or river gets its own picture here.
+                  if (ownMedia != f.entityId)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: AtlasMedia(
+                        scope: f.scope,
+                        entityId: ownMedia,
+                        fieldPath: f.fieldPath,
+                        compact: true,
+                        thumbnailSize: 88,
+                        hideWhenMissing: true,
+                      ),
+                    ),
+                  IconButton(
+                    key: Key('fact-open-${f.id}'),
+                    tooltip: _t('Проверить себя', 'Test yourself'),
+                    onPressed: open,
+                    icon: const Icon(Icons.play_circle_outline_rounded),
+                  ),
+                ],
+              ),
               Padding(
-                padding: const EdgeInsets.only(top: 3),
-                child: Text(
-                  '${_ru ? fact.fieldRu : fact.fieldEn}: '
-                  '${_ru ? fact.valueRu : fact.valueEn}',
+                padding: const EdgeInsets.only(right: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ...rows,
+                    if (compare.isNotEmpty) ...[
+                      label(_t('Для сравнения', 'Compare')),
+                      chips(compare),
+                    ],
+                    if (relatedFacts.isNotEmpty) ...[
+                      label(_t('Связанные факты', 'Related facts')),
+                      chips([
+                        for (final fact in relatedFacts)
+                          chip(
+                            _ru ? fact.fieldRu : fact.fieldEn,
+                            _ru ? fact.valueRu : fact.valueEn,
+                            ': ',
+                          ),
+                      ]),
+                    ],
+                    if (f.sources.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      TextButton.icon(
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        onPressed: () => launchUrl(
+                          Uri.parse(f.sources.first.url),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        icon: const Icon(Icons.open_in_new, size: 15),
+                        label: Text(
+                          _t(
+                            'Источник ответа: ${f.sources.first.titleRu}',
+                            'Answer source: ${f.sources.first.titleEn}',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-          ],
-          if (q.fact.sources.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              onPressed: () => launchUrl(
-                Uri.parse(q.fact.sources.first.url),
-                mode: LaunchMode.externalApplication,
-              ),
-              icon: const Icon(Icons.open_in_new, size: 15),
-              label: Text(
-                _t(
-                  'Источник ответа: ${q.fact.sources.first.titleRu}',
-                  'Answer source: ${q.fact.sources.first.titleEn}',
-                ),
-              ),
-            ),
-          ],
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }

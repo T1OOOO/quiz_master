@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "bundle": "node bundle.mjs",
+    "test": "node tree.test.mjs"
   },
   "dependencies": {
     "@gltf-transform/core": "4.4.0",

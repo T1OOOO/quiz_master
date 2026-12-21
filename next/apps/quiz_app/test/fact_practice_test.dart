@@ -63,10 +63,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Country 0'), findsOneWidget);
     expect(find.text('Why Australia chose Canberra'), findsNothing);
-    expect(
-      find.textContaining('Country 0 · Which city is the capital?'),
-      findsOneWidget,
-    );
+    // Theory leads with the subject, topic and answer, never the question.
+    expect(find.text('Country 0 · Field 0'), findsOneWidget);
+    expect(find.textContaining('Which city is the capital?'), findsNothing);
+    expect(find.textContaining('Choose the matching answer'), findsNothing);
+    expect(find.byKey(const Key('fact-card-0.0')), findsOneWidget);
+    expect(find.byKey(const Key('fact-card-0.1')), findsOneWidget);
     expect(find.text('Country 1'), findsNothing);
     expect(find.text('Value 0.1'), findsOneWidget);
     await tester.tap(find.byTooltip('Next card'));
@@ -87,7 +89,8 @@ void main() {
         .firstWhere((s) => s.startsWith('Country ') && s.contains(' · '));
     await tester.tap(find.text('Theory'));
     await tester.pumpAndSettle();
-    expect(find.text(current), findsOneWidget);
+    // Theory reopens on the country of the question that was on screen.
+    expect(find.text(current.split(' · ').first), findsOneWidget);
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.textContaining('question 1 of 30'), findsOneWidget);

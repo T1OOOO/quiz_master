@@ -12,6 +12,27 @@ void main() {
       (false, 'round', -.63),
       (true, 'pork_loin', .18),
       (true, 'pork_ham', -.48),
+      // Every numbered marker sits on its own region in the opening view.
+      for (final id in [
+        'head',
+        'chuck',
+        'short_loin',
+        'sirloin',
+        'round',
+        'brisket',
+        'plate',
+        'flank',
+        'tail',
+      ])
+        (false, id, -.18),
+      for (final id in [
+        'pork_neck',
+        'pork_shoulder',
+        'pork_belly',
+        'pork_ham',
+        'pork_shank',
+      ])
+        (true, id, .18),
     ]) {
       final point = cutTrainerProjectRegion(
         id: id,
@@ -29,6 +50,7 @@ void main() {
           point: point,
         ),
         id,
+        reason: '$id at yaw $yaw',
       );
     }
     expect(
@@ -41,6 +63,71 @@ void main() {
       ),
       isNull,
     );
+  });
+
+  Widget app(String kind) => MaterialApp(
+    locale: const Locale('ru'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: ThemeData(useMaterial3: true),
+    home: buildCutTrainerForTest(kind: kind, ru: true),
+  );
+
+  testWidgets('pork opens on a selected cut with the beef details card', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app('pork'));
+    expect(find.byKey(const Key('cut-details')), findsOneWidget);
+    expect(find.text('1 · Шея'), findsOneWidget);
+    expect(find.text('Свиная шея'), findsOneWidget);
+
+    final loin = find.byKey(const Key('cut-contents-pork_loin'));
+    await tester.ensureVisible(loin);
+    await tester.tap(loin);
+    await tester.pump();
+    expect(find.text('3 · Корейка'), findsOneWidget);
+    expect(find.text('Свиная вырезка'), findsOneWidget);
+    expect(find.text('Свиная шея'), findsNothing);
+
+    // Switching animals keeps a cut open on either side.
+    await tester.ensureVisible(find.text('Говядина'));
+    await tester.tap(find.text('Говядина'));
+    await tester.pump();
+    expect(find.text('Говяжьи щёки'), findsOneWidget);
+    await tester.tap(find.text('Свинина'));
+    await tester.pump();
+    expect(find.byKey(const Key('cut-details')), findsOneWidget);
+    expect(find.text('Свиная шея'), findsOneWidget);
+  });
+
+  testWidgets('region names are listed once, not repeated in a tree', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app('beef'));
+    expect(find.text('Дерево частей'), findsNothing);
+    expect(find.byType(ExpansionTile), findsNothing);
+    final contents = find.byKey(const Key('cut-contents'));
+    // The open cut also titles its details card; every other name is unique.
+    expect(
+      find.descendant(of: contents, matching: find.text('Голова и щёки')),
+      findsOneWidget,
+    );
+    for (final name in [
+      'Шея и лопатка',
+      'Рёберная часть',
+      'Короткая поясница',
+      'Филейный край',
+      'Огузок и задняя нога',
+      'Грудинка',
+      'Покромка и диафрагма',
+      'Пашина',
+      'Хвост',
+    ]) {
+      expect(find.text(name), findsOneWidget, reason: name);
+    }
+    // Only the open cut shows its photographs.
+    expect(find.text('Говяжьи щёки'), findsOneWidget);
+    expect(find.text('Рибай'), findsNothing);
   });
 
   testWidgets(

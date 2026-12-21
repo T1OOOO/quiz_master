@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/family_data.dart';
 import 'package:quiz_app/family_explorer.dart';
+import 'package:quiz_app/family_graph_layout.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -106,5 +107,89 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Zeus');
     await tester.pump();
     expect(find.text('Zeus'), findsWidgets);
+  });
+  test('whole-family graph: each figure once, parents above, stable', () {
+    for (final family in [greekFamily, royalFamily]) {
+      final layout = layoutFamilyGraph(family);
+      final ids = [for (final member in family) member.id];
+      expect(layout.x.keys.toList()..sort(), [...ids]..sort());
+      expect(layout.y.keys.toSet(), ids.toSet());
+      for (final member in family) {
+        final links = layout.links.where(
+          (link) => link.everyChild.contains(member.id),
+        );
+        expect(links.length, member.parents.isEmpty ? 0 : 1, reason: member.id);
+        for (final parent in member.parents) {
+          expect(links.single.parents, contains(parent), reason: member.id);
+          expect(
+            layout.layer[parent]!,
+            lessThan(layout.layer[member.id]!),
+            reason: '$parent -> ${member.id}',
+          );
+          expect(
+            layout.y[parent]! + layout.nodeHeight,
+            lessThan(layout.y[member.id]!),
+            reason: '$parent -> ${member.id}',
+          );
+        }
+      }
+      for (final a in ids) {
+        expect(layout.x[a]! - layout.nodeWidth / 2, greaterThanOrEqualTo(0));
+        expect(
+          layout.x[a]! + layout.nodeWidth / 2,
+          lessThanOrEqualTo(layout.width),
+        );
+        expect(
+          layout.y[a]! + layout.nodeHeight,
+          lessThanOrEqualTo(layout.height),
+        );
+        for (final b in ids) {
+          if (a == b) continue;
+          expect(
+            (layout.x[a]! - layout.x[b]!).abs() >= layout.nodeWidth ||
+                (layout.y[a]! - layout.y[b]!).abs() >= layout.nodeHeight,
+            isTrue,
+            reason: '$a overlaps $b',
+          );
+        }
+      }
+      final again = layoutFamilyGraph([...family]);
+      expect(again.layer, layout.layer);
+      expect(again.x, layout.x);
+      expect(again.y, layout.y);
+    }
+    final greek = layoutFamilyGraph(greekFamily);
+    expect(greek.layer['gaia']!, lessThan(greek.layer['cronus']!));
+    expect(greek.layer['cronus']!, lessThan(greek.layer['zeus']!));
+    expect(greek.layer['zeus']!, lessThan(greek.layer['heracles']!));
+    expect(greek.related('zeus'), containsAll(['cronus', 'hera', 'athena']));
+    expect(greek.related('zeus'), isNot(contains('zeus')));
+  });
+  testWidgets('whole tree is one graph with every figure once', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(useMaterial3: false),
+        home: const Scaffold(body: FamilyExplorer(royal: false)),
+      ),
+    );
+    await tester.pump();
+    final graph = find.byType(InteractiveViewer);
+    Finder node(String name) =>
+        find.descendant(of: graph, matching: find.text(name));
+    for (final member in greekFamily) {
+      expect(node(member.en), findsOneWidget, reason: member.id);
+    }
+    // Portraits shipped as plain files are wired without waiting on a load.
+    expect(
+      find.descendant(of: graph, matching: find.byType(Image)),
+      findsAtLeastNWidgets(17),
+    );
+    await tester.tap(find.text('Fit'));
+    await tester.pump();
+    await tester.tap(node('Hera'));
+    await tester.pumpAndSettle();
+    final hera = greekFamily.firstWhere((member) => member.id == 'hera');
+    expect(find.text(hera.detailEn), findsOneWidget);
+    expect(node('Hera'), findsOneWidget);
   });
 }

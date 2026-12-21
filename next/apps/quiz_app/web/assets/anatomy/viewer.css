@@ -372,3 +372,23 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .contents-pair summary {padding:7px 8px;font-size:12px;color:#cce7ff;cursor:pointer;}
 .contents-pair[open] summary {background:rgba(43,81,116,.45);border-radius:8px;color:#fff;}
 .contents-pair .contents-item {margin-left:12px;width:calc(100% - 12px);}
+
+/* Contents rows carry a picture rendered from the model; a section heading is
+   itself a button, and only its marker folds the branch. */
+.contents-thumb {flex:none;width:32px;height:32px;border-radius:8px;background:rgba(190,209,233,.12);overflow:hidden;}
+.contents-thumb canvas {display:block;width:100%;height:100%;}
+.contents-item, .contents-node {display:flex;align-items:center;gap:8px;text-align:left;white-space:normal;line-height:1.2;}
+.contents-branch summary, .contents-pair summary {display:flex;align-items:center;gap:2px;padding:3px 4px;}
+.contents-branch summary::before, .contents-pair summary::before {content:'▸';flex:none;width:18px;text-align:center;color:#b5dfff;}
+.contents-branch[open] > summary::before, .contents-pair[open] > summary::before {content:'▾';}
+.contents-node {flex:1;min-width:0;min-height:36px;padding:4px 8px;border-color:transparent;background:transparent;color:inherit;font:inherit;}
+.contents-node[aria-current="true"] {background:#52e0ce;color:#042f36;}
+.selection .structure-description {max-width:52ch;}
+.structure-parts {flex-basis:100%;display:grid;gap:6px;}
+.structure-parts:empty {display:none;}
+.structure-list {display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-height:15dvh;overflow:auto;}
+.structure-list small {flex-basis:100%;font-weight:700;color:#bed1e9;}
+.structure-list button {min-height:30px;padding:.2rem .55rem;font-size:12px;font-weight:500;white-space:normal;text-align:left;}
+.contents-item span:last-child, .contents-node span:last-child {min-width:0;overflow-wrap:anywhere;}
+.contents-list {overflow-x:hidden;}
+.structure-parts {order:1;}

@@ -16,6 +16,66 @@ double _contrast(Color first, Color second) {
 }
 
 void main() {
+  testWidgets('theory fact picture is a third of a wide card, full width on a '
+      'narrow one', (tester) async {
+    // A real id from assets/study/question-art.json (a drawn diagram).
+    const id = 'science-physics-1';
+    final module = StudyModule(
+      id: moduleFixture.id,
+      title: moduleFixture.title,
+      description: moduleFixture.description,
+      category: moduleFixture.category,
+      readingMinutesEstimate: 1,
+      articleMarkdown: 'A short lesson.',
+      objectives: const [],
+      sourceQuizIds: const [],
+      sources: moduleFixture.sources,
+      questions: const [
+        StudyQuestion(
+          id: id,
+          text: 'Which force wins?',
+          options: ['Left', 'Right'],
+          correctAnswer: 1,
+          explanation: 'The larger force wins.',
+          sourceRefs: ['src'],
+        ),
+      ],
+    );
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.devicePixelRatio = 1;
+    final art = find.byKey(const ValueKey('study-fact-art-$id'));
+    final heading = find.byKey(const ValueKey('study-fact-heading-$id'));
+
+    tester.view.physicalSize = const Size(1200, 1900);
+    await _pumpStudyArticle(tester, module);
+    // The art index is a static future read from a large asset, which only
+    // loads in real time: give it that time. This test runs first so that
+    // the future belongs to this test's zone.
+    for (var i = 0; i < 100 && art.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(heading).data, 'Right');
+    final wide = tester.getSize(art).width;
+    final text = tester.getSize(heading).width;
+    expect(wide / (wide + text + 16), closeTo(1 / 3, .02));
+    expect(wide, greaterThan(220));
+    expect(
+      tester.getTopLeft(art).dx,
+      greaterThan(tester.getTopLeft(heading).dx),
+    );
+
+    tester.view.physicalSize = const Size(400, 1900);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(art).width, tester.getSize(heading).width);
+    expect(tester.getTopLeft(art).dy, lessThan(tester.getTopLeft(heading).dy));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'a reference starts with 25 questions drawn from its full topic',
     (tester) async {
@@ -63,6 +123,47 @@ void main() {
       expect(ascii.decode(bytes.sublist(offset + 8, offset + 12)), 'WEBP');
     }
     expect(index[path], isNotNull);
+  });
+
+  testWidgets('library card shows the article excerpt over a backdrop', (
+    tester,
+  ) async {
+    await _pump(tester, const StudyLibraryPage());
+    final card = find.byKey(const ValueKey('/study/history'));
+    // The first prose paragraph: the heading, image and table are skipped.
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: card,
+              matching: find.byKey(const Key('study-library-excerpt')),
+            ),
+          )
+          .data,
+      'A paragraph.',
+    );
+    expect(
+      find.descendant(of: card, matching: find.text('A short lesson')),
+      findsOneWidget,
+    );
+    // The picture fills the full height of the card's side.
+    expect(
+      tester
+          .getSize(
+            find.descendant(
+              of: card,
+              matching: find.byKey(
+                ValueKey(
+                  'study-preview/assets/quizipedia/${homeChapterIndex['study/history']!.first[5]}',
+                ),
+              ),
+            ),
+          )
+          .height,
+      tester.getSize(card).height,
+    );
+    expect(find.byKey(const Key('study-library-backdrop')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('library groups athletes by sport and exposes draggable rails', (
@@ -476,6 +577,19 @@ void main() {
       findsNWidgets(7),
     );
     expect(find.text('More context.'), findsNWidgets(7));
+    // Each card leads with the fact (the answer), not with the question.
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('study-fact-heading-q-00')))
+          .data,
+      'Choice C',
+    );
+    expect(find.text('Question 0: which choice is correct?'), findsNothing);
+    expect(
+      find.text('Question: Question 0: which choice is correct?'),
+      findsOneWidget,
+    );
+    expect(find.text('Reason from the source.'), findsNWidgets(7));
     await tester.enterText(find.byType(TextField).first, 'unmatched');
     await tester.pumpAndSettle();
     expect(find.text('No matches'), findsOneWidget);
