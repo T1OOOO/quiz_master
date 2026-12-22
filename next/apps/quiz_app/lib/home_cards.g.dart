@@ -5255,7 +5255,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "С какой страной связан этот человек?",
       "Connections",
-      2236,
+      6340,
       2,
       "links,president",
       "tile-food-13.webp",
