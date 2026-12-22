@@ -14,7 +14,7 @@ class _GuidePhoto extends StatelessWidget {
     return Semantics(
       button: true,
       label: caption,
-      hint: ru ? 'Увеличить' : 'Enlarge',
+      hint: ru ? 'Увеличить' : 'Enlarge'.tr,
       child: InkWell(
         onTap: () => showDialog<void>(
           context: context,

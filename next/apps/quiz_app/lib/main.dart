@@ -63,6 +63,7 @@ import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
+import 'ui_text.dart';
 
 part 'api_models.dart';
 part 'appearance.dart';
@@ -169,20 +170,23 @@ class _QuizAppState extends ConsumerState<QuizApp> {
       },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
-      builder: (_, child) => NotificationListener<OverscrollNotification>(
-        onNotification: (event) {
-          if (event.dragDetails != null &&
-              (!_lastBoundary.isRunning ||
-                  _lastBoundary.elapsedMilliseconds > 300)) {
-            _lastBoundary
-              ..reset()
-              ..start();
-            runtime.boundaryTick();
-          }
-          return false;
-        },
-        child: WebUpdateGate(child: child!),
-      ),
+      builder: (context, child) {
+        uiLanguage = Localizations.localeOf(context).languageCode;
+        return NotificationListener<OverscrollNotification>(
+          onNotification: (event) {
+            if (event.dragDetails != null &&
+                (!_lastBoundary.isRunning ||
+                    _lastBoundary.elapsedMilliseconds > 300)) {
+              _lastBoundary
+                ..reset()
+                ..start();
+              runtime.boundaryTick();
+            }
+            return false;
+          },
+          child: WebUpdateGate(child: child!),
+        );
+      },
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         // Answering flows remain scrollable, but their scroll indicators are
         // visual noise on both touch devices and desktop.
@@ -606,8 +610,8 @@ class _MainNavigation extends StatelessWidget {
     };
     final sections = [
       ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
-      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
-      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'),
+      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'.tr),
+      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'.tr),
     ];
     Widget navigationArt(String file, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .32),
@@ -676,22 +680,22 @@ class _MainNavigation extends StatelessWidget {
                           (
                             '/atlases/anatomy',
                             'home-anatomy.webp',
-                            ru ? 'Анатомия' : 'Anatomy',
+                            ru ? 'Анатомия' : 'Anatomy'.tr,
                           ),
                           (
                             '/play/greek-family',
                             'tree',
-                            ru ? 'Боги\nДревней Греции' : 'Greek gods',
+                            ru ? 'Боги\nДревней Греции' : 'Greek gods'.tr,
                           ),
                           (
                             '/varieties/beef?trainer=1',
                             'beef',
-                            ru ? 'Разделка' : 'Meat cuts',
+                            ru ? 'Разделка' : 'Meat cuts'.tr,
                           ),
                           (
                             '/atlases/elements',
                             'home-chemistry.webp',
-                            ru ? 'Элементы' : 'Elements',
+                            ru ? 'Элементы' : 'Elements'.tr,
                           ),
                         ])
                           TextButton(
@@ -949,6 +953,11 @@ class _QuestionCardState extends State<QuestionCard> {
   String? single;
   final multiple = <String>{};
   final text = TextEditingController();
+  // The selectable stem must not steal the first Tab stop from the answers.
+  final _stemFocus = FocusNode(
+    debugLabel: 'question stem',
+    skipTraversal: true,
+  );
   @override
   void initState() {
     super.initState();
@@ -967,6 +976,7 @@ class _QuestionCardState extends State<QuestionCard> {
   @override
   void dispose() {
     text.dispose();
+    _stemFocus.dispose();
     super.dispose();
   }
 
@@ -1064,6 +1074,7 @@ class _QuestionCardState extends State<QuestionCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SelectionArea(
+              focusNode: _stemFocus,
               child: MarkdownBody(
                 data: widget.question.stem,
                 imageBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -1146,11 +1157,11 @@ class _QuestionMedia extends StatelessWidget {
     final alt = media.alt?.trim();
     final russian = Localizations.localeOf(context).languageCode == 'ru';
     final label = alt == null || alt.isEmpty
-        ? (russian ? 'Изображение вопроса' : 'Question image')
+        ? (russian ? 'Изображение вопроса' : 'Question image'.tr)
         : alt;
     final unavailable = russian
         ? 'Изображение недоступно'
-        : 'Image unavailable';
+        : 'Image unavailable'.tr;
     return SizedBox(
       key: const Key('question-media'),
       height: 80,

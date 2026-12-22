@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 const _knowledgeAsset = 'assets/quizipedia/knowledge_atlas.json';
 
 String _required(Map<String, dynamic> row, String key) {
@@ -497,8 +499,9 @@ String dateLabel(int year, {int? endYear, bool approximate = false}) {
 }
 
 String dateLabelRu(int year, {int? endYear, bool approximate = false}) {
-  final mark = approximate ? 'около ' : '';
-  String one(int value) => value < 0 ? '${-value} до н. э.' : '$value';
+  final mark = approximate ? 'около ' : ''.tr;
+  String one(int value) =>
+      value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
   return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
 }
 

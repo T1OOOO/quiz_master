@@ -25,9 +25,9 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
       (
         path: game.path,
         title: game.title,
-        subject: ru ? 'Химия' : 'Chemistry',
+        subject: ru ? 'Химия' : 'Chemistry'.tr,
         topic: game.topic,
-        shelf: ru ? 'Периодическая таблица' : 'Periodic table',
+        shelf: ru ? 'Периодическая таблица' : 'Periodic table'.tr,
         art: 'assets/quizipedia/${everyday ? 'home' : 'lesson'}-chemistry.webp',
         count: everyday ? everydayElements.length : propertyElements.length,
         reading: '/play/$id?read=1',
@@ -36,15 +36,15 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
   }
   // Keep country exercises together on both the overview and topic grids.
   final countryShelf = switch (key) {
-    'play/flags' => ru ? 'Флаги мира' : 'World flags',
+    'play/flags' => ru ? 'Флаги мира' : 'World flags'.tr,
     'play/find' ||
-    'play/outline' => ru ? 'Страны на карте' : 'Countries on the map',
+    'play/outline' => ru ? 'Страны на карте' : 'Countries on the map'.tr,
     'study/geography-countries' ||
-    'play/fact-countries' => ru ? 'Страноведение' : 'Country profiles',
+    'play/fact-countries' => ru ? 'Страноведение' : 'Country profiles'.tr,
     _ when key.startsWith('quiz/prep-flags-') =>
-      ru ? 'Флаги мира' : 'World flags',
+      ru ? 'Флаги мира' : 'World flags'.tr,
     _ when key.startsWith('quiz/prep-capitals-') =>
-      ru ? 'Столицы мира' : 'World capitals',
+      ru ? 'Столицы мира' : 'World capitals'.tr,
     _ => null,
   };
   final parts = index[key] as List?;
@@ -60,7 +60,11 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
           'play' when id == 'organs' || id == 'bones' => game.path,
           _ => '/series/$kind/$id?part=$i',
         },
-        title: row[ru ? 0 : 1] == '' ? game.title : row[ru ? 0 : 1] as String,
+        title: row[ru ? 0 : 1] == ''
+            ? game.title
+            : ru
+            ? row[0] as String
+            : (row[1] as String).tr,
         subject: game.title,
         topic: game.topic,
         art: 'assets/quizipedia/${row[5]}',

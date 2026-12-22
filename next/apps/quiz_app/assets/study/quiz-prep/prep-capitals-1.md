@@ -1,6 +1,6 @@
 # Столицы. Почему известный город не всегда столица
 
-![Глобус, карта и компас](../geography-countries-hero.png)
+![Глобус, карта и компас](../geography-countries-hero.webp)
 
 12 марта 1913 года леди Денман произнесла имя новой столицы Австралии на холме, где закладывали её первые камни. Канберра уже получила имя, а федеральный парламент продолжал собираться в Мельбурне. На первое заседание в Канберре депутаты приехали в 1927 году. [Хронология парламента Австралии](https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Chronologies/2023-24/35thAnniversaryofParliamentHouse)
 

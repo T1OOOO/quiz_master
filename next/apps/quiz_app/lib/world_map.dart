@@ -9,9 +9,10 @@ import 'package:flutter/services.dart' show KeyUpEvent, LogicalKeyboardKey;
 
 import 'map_interaction.dart';
 import 'waterways_models.dart';
+import 'ui_text.dart';
 
 String _t(BuildContext context, String en, String ru) =>
-    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
 class QuizipediaPoint {
   const QuizipediaPoint(this.x, this.y);
@@ -1068,7 +1069,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                 : _t(context, 'Choose an answer below', 'Выберите ответ ниже'))
           : (Localizations.localeOf(context).languageCode == 'ru'
                 ? selected.nameRu
-                : selected.nameEn);
+                : selected.nameEn.tr);
       // The map can be compact even on a tall phone page.  Its own bounds,
       // not the outer MediaQuery, decide whether a four-button vertical rail
       // would be clipped.

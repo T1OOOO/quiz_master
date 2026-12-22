@@ -4029,7 +4029,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто обитает на суше?",
       "Land mammals",
-      24,
+      50,
       2,
       "",
       "media-thumb-animals-tiger.jpg",
@@ -4038,7 +4038,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Морские животные, рептилии и амфибии",
       "Marine animals, reptiles and amphibians",
-      14,
+      28,
       2,
       "",
       "media-thumb-animals-narwhal.jpg",
@@ -4407,7 +4407,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем отличаются пельмени разных стран?",
       "Europe and the Middle East",
-      54,
+      55,
       2,
       "",
       "cover-dumplings.webp",
@@ -4418,7 +4418,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Салаты с мясом, рыбой и фруктами",
       "Meat, fish and fruit salads",
-      30,
+      54,
       2,
       "",
       "quiz-salads-lyonnaise.webp",
@@ -4427,7 +4427,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай овощной салат по фото",
       "Vegetables, greens and grains",
-      30,
+      54,
       2,
       "",
       "quiz-salads-pipirrana.webp",
@@ -4603,7 +4603,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Редкие копытные по фотографии",
       "Rare hoofed mammals",
-      22,
+      50,
       3,
       "",
       "rare-animal-black_rhinoceros-thumb.webp",
@@ -4612,7 +4612,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Какие птицы исчезают в дикой природе?",
       "Cranes, seabirds and birds of prey",
-      30,
+      60,
       3,
       "",
       "rare-animal-white_naped_crane-thumb.webp",
@@ -4621,7 +4621,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Попугаи и птицы островов",
       "Parrots and island birds",
-      27,
+      54,
       3,
       "",
       "rare-animal-blue_throated_macaw-thumb.webp",
@@ -4630,7 +4630,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Приматы и животные Австралии",
       "Primates and Australian animals",
-      27,
+      54,
       3,
       "",
       "media-thumb-animals-mountain_gorilla.jpg",
@@ -4639,7 +4639,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Рептилии, амфибии и беспозвоночные",
       "Reptiles, amphibians and invertebrates",
-      31,
+      63,
       3,
       "",
       "rare-animal-bog_turtle-thumb.webp",
@@ -4648,7 +4648,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Хищники и другие редкие звери",
       "Predators and other rare mammals",
-      23,
+      50,
       3,
       "",
       "rare-animal-black_footed_ferret-thumb.webp",

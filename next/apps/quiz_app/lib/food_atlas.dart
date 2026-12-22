@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'food_atlas_models.dart';
+import 'ui_text.dart';
 
 const _foodPhotoOverrides = <String, _FoodPhoto>{
   // The shared atlas-media manifest predates the standalone Wikimedia image.
@@ -174,7 +175,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _name(FoodDish dish) => _ru ? dish.nameRu : dish.nameEn;
   String _categoryName(FoodDish dish) =>
       _ru ? dish.categoryRu : dish.categoryEn;

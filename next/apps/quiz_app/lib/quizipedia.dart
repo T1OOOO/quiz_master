@@ -35,6 +35,7 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
+import 'ui_text.dart';
 
 export 'world_map.dart';
 
@@ -442,7 +443,7 @@ Map<String, Offset> projectConstellation(
 String _t(BuildContext context, String en, String ru) =>
     Localizations.localeOf(context).languageCode == 'ru'
     ? russianLearningText(ru)
-    : en;
+    : en.tr;
 
 String _localized(
   BuildContext context,
@@ -1762,7 +1763,7 @@ class _LazyHistoryEventMapState extends State<_LazyHistoryEventMap> {
               if (selectableIds.contains(country.id))
                 country.id: Localizations.localeOf(context).languageCode == 'ru'
                     ? country.nameRu
-                    : country.nameEn,
+                    : country.nameEn.tr,
           },
           onSelect: (id) => widget.onCountrySelected(
             id != null && selectableIds.contains(id) ? id : null,

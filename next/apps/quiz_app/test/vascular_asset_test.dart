@@ -24,7 +24,7 @@ void main() {
       jsonDecode(await rootBundle.loadString(vascularAtlasAsset)),
     );
     expect(atlas.records, hasLength(15));
-    expect(facts, hasLength(45));
+    expect(facts, hasLength(60));
     expect(
       facts.map((fact) => fact.id).toSet(),
       vascularStudyFacts(
@@ -39,7 +39,7 @@ void main() {
     expect(neckIds, hasLength(1));
     final questions = buildFactQuestions(facts)
         .where((question) => neckIds.contains(question.fact.entityId));
-    expect(questions, hasLength(3));
+    expect(questions, hasLength(4));
     for (final question in buildFactQuestions(facts)) {
       expect(
         question.options.map((option) => option.textRu).toSet(),

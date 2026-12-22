@@ -89,7 +89,7 @@ class _CutTrainerState extends State<_CutTrainer> {
   bool get _isPork => _animal == CutTrainerAnimal.pork;
   _CowRegion get _question => _regions[(_step ~/ 2) % _regions.length];
 
-  String _t(String ru, String en) => widget.ru ? ru : en;
+  String _t(String ru, String en) => widget.ru ? ru : en.tr;
 
   void _next() => setState(() {
     _step++;
@@ -658,7 +658,7 @@ class _CutTrainerState extends State<_CutTrainer> {
     future: _showcase,
     builder: (context, snapshot) {
       final pair = _pictures[_target(cut.$2)];
-      final name = widget.ru ? cut.$1 : cut.$2;
+      final name = widget.ru ? cut.$1 : cut.$2.tr;
       return SizedBox(
         width: 122,
         child: Card(

@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'belief_atlas_models.dart';
 import 'map_interaction.dart';
+import 'ui_text.dart';
 
 /// Shared scene geometry keeps the buttons, edges, captions, and fit control
 /// on the same responsive layout.
@@ -135,7 +136,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _name(BeliefNode n) => _ru ? n.ru : n.en;
   String _v(String en, String ru) => _ru ? russianLearningText(ru) : en;
   List<BeliefNode> get _nodes =>
@@ -450,7 +451,7 @@ class _NodeList extends StatelessWidget {
       ? Text(
           Localizations.localeOf(c).languageCode == 'ru'
               ? 'Нет совпадений'
-              : 'No matches',
+              : 'No matches'.tr,
         )
       : Wrap(
           spacing: 8,
@@ -538,13 +539,15 @@ class _Graph extends StatelessWidget {
         return Semantics(
           label: russian
               ? 'Интерактивный граф связей. $edgeSummary'
-              : 'Interactive relationship graph. $edgeSummary',
+              : uiText('Interactive relationship graph. {0}', [edgeSummary]),
           child: ExcludeSemantics(
             child: MapInteraction(
               child: Semantics(
                 label: russian
                     ? 'Интерактивный граф связей. $edgeSummary'
-                    : 'Interactive relationship graph. $edgeSummary',
+                    : uiText('Interactive relationship graph. {0}', [
+                        edgeSummary,
+                      ]),
                 child: SizedBox(
                   height: 280,
                   child: ClipRRect(
@@ -943,7 +946,7 @@ class _BeliefQuizState extends State<_BeliefQuiz> {
   @override
   Widget build(BuildContext c) {
     final ru = widget.ru;
-    String t(String e, String r) => ru ? r : e;
+    String t(String e, String r) => ru ? r : e.tr;
     if (_i >= _round.length) {
       return Scaffold(
         appBar: AppBar(title: Text(t('Quiz result', 'Результат'))),

@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 const _brandAsset = 'assets/quizipedia/brands.json';
 
 String _brandRequired(Map<String, dynamic> row, String key) {
@@ -564,9 +566,9 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
   bool _checked = false, _retrying = false, _finished = false;
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _sectorName(Brand brand) => _ru ? brand.sectorRu : brand.sectorEn;
-  String _country(Brand brand) => _ru ? brand.countryRu : brand.countryEn;
+  String _country(Brand brand) => _ru ? brand.countryRu : brand.countryEn.tr;
   String _claim(String ru, String en) => _ru ? russianLearningText(ru) : en;
   String _factClaim(String ru, String en) =>
       _ru ? russianLearningText(ru.replaceAll('AWS', 'Эй-дабл-ю-эс')) : en;

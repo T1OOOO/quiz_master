@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'ui_text.dart';
+
 class ChronologyEntry {
   const ChronologyEntry({
     required this.id,
@@ -33,7 +35,7 @@ class _ChronologyPractice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final russian = Localizations.localeOf(context).languageCode == 'ru';
-    String text(String en, String ru) => russian ? ru : en;
+    String text(String en, String ru) => russian ? ru : en.tr;
     final answered = answer != null && answer!.isNotEmpty;
     final correct = answer == first.id;
     return Card(

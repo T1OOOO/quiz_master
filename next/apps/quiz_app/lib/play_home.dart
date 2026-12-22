@@ -170,7 +170,7 @@ Widget? _directGame(
           id == 'greek-family'
               ? (Localizations.localeOf(context).languageCode == 'ru'
                     ? 'Боги Древней Греции'
-                    : 'Ancient Greek gods')
+                    : 'Ancient Greek gods'.tr)
               : (Localizations.localeOf(context).languageCode == 'ru'
                     ? item.$3
                     : item.$4),
@@ -303,7 +303,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final strings = AppLocalizations.of(context)!;
-    String t(String russian, String english) => ru ? russian : english;
+    String t(String russian, String english) => ru ? russian : english.tr;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final packs = ref.watch(discoveryCatalogProvider);
@@ -347,7 +347,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           path: '/play/${item.id}',
           keywords: item.id == 'childhoodPhotos'
               ? 'в детстве и взрослыми знаменитости childhood'
-              : '',
+              : ''.tr,
           questionCount: playableQuestionCount(item.id),
         ),
       for (final (id, category, russian, english) in _specialGames)

@@ -183,11 +183,11 @@ class _VarietyPageState extends State<VarietyPage> {
     );
     final bar = AppBar(
       leading: IconButton(
-        tooltip: ru ? 'На главную' : 'Home',
+        tooltip: ru ? 'На главную' : 'Home'.tr,
         icon: const Icon(Icons.arrow_back),
         onPressed: () => context.go('/quizipedia'),
       ),
-      title: Text(ru ? 'Виды и подборки' : 'Collections'),
+      title: Text(ru ? 'Виды и подборки' : 'Collections'.tr),
       actions: [_RecipeMenu(ru), const _VarietyFeedback()],
     );
     if (!VarietyPage.coversReady) {
@@ -197,7 +197,7 @@ class _VarietyPageState extends State<VarietyPage> {
       appBar: bar,
       body: SafeArea(
         child: ContentsLayout(
-          title: ru ? 'Оглавление' : 'Contents',
+          title: ru ? 'Оглавление' : 'Contents'.tr,
           breakpoint: 890,
           onBack: back,
           entries: index,
@@ -259,11 +259,11 @@ class _VarietyPageState extends State<VarietyPage> {
                                   prefixIcon: const Icon(Icons.search),
                                   hintText: ru
                                       ? 'Подборка или название карточки'
-                                      : 'Find collections or cards',
+                                      : 'Find collections or cards'.tr,
                                   suffixIcon: query.text.isEmpty
                                       ? null
                                       : IconButton(
-                                          tooltip: ru ? 'Очистить' : 'Clear',
+                                          tooltip: ru ? 'Очистить' : 'Clear'.tr,
                                           icon: const Icon(Icons.close),
                                           onPressed: () {
                                             query.clear();
@@ -309,7 +309,7 @@ class _VarietyPageState extends State<VarietyPage> {
                               child: Text(
                                 ru
                                     ? 'Ничего не найдено · Сбросить фильтры'
-                                    : 'No results · Reset filters',
+                                    : 'No results · Reset filters'.tr,
                               ),
                             ),
                           ),
@@ -378,19 +378,20 @@ class _VarietyPageState extends State<VarietyPage> {
 
 String _sectionLabel(String? s, bool ru) => ru
     ? s ?? 'Все'
-    : const {
-            'Еда': 'Food',
-            'Напитки': 'Drinks',
-            'Мясо': 'Meat',
-            'Выпечка и десерты': 'Baking and desserts',
-            'Животные': 'Animals',
-            'Растения': 'Plants',
-            'Путешествия': 'Travel',
-            'Техника': 'Technology',
-            'Стиль': 'Style',
-            'Природа': 'Nature',
-          }[s] ??
-          'All';
+    : (const {
+                'Еда': 'Food',
+                'Напитки': 'Drinks',
+                'Мясо': 'Meat',
+                'Выпечка и десерты': 'Baking and desserts',
+                'Животные': 'Animals',
+                'Растения': 'Plants',
+                'Путешествия': 'Travel',
+                'Техника': 'Technology',
+                'Стиль': 'Style',
+                'Природа': 'Nature',
+              }[s] ??
+              'All')
+          .tr;
 
 class _VarietyCard extends StatelessWidget {
   const _VarietyCard({required this.item, required this.query});
@@ -523,7 +524,7 @@ class _VarietyCard extends StatelessWidget {
                           onPressed: () => _open(context, play: false),
                           icon: const Icon(Icons.menu_book_outlined, size: 18),
                           label: FittedBox(
-                            child: Text(ru ? 'Смотреть' : 'Browse'),
+                            child: Text(ru ? 'Смотреть' : 'Browse'.tr),
                           ),
                         ),
                       ),
@@ -533,7 +534,9 @@ class _VarietyCard extends StatelessWidget {
                           key: Key('variety-${item.slug}-train'),
                           onPressed: () => _open(context, play: true),
                           icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                          label: FittedBox(child: Text(ru ? 'Играть' : 'Play')),
+                          label: FittedBox(
+                            child: Text(ru ? 'Играть' : 'Play'.tr),
+                          ),
                         ),
                       ),
                     ],
@@ -605,7 +608,7 @@ class _VarietyItem {
 
   String get game =>
       guideOnly ? _guidePath(slug, play: true) : '/varieties/$slug?play=1';
-  String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
+  String label(bool ru) => ru ? title : (_titlesEn[id] ?? title).tr;
   String get slug => kind ?? id;
 
   String get cover => 'assets/quizipedia/collection-${coverId ?? id}.webp';

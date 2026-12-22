@@ -20,6 +20,7 @@ import 'waterways_page.dart';
 import 'country_religions.dart';
 import 'music_learning.dart';
 import 'country_labels_ru.dart';
+import 'ui_text.dart';
 
 const _factsAsset = 'assets/quizipedia/country_facts.json';
 
@@ -637,7 +638,8 @@ List<CountryChoiceExplanation> countryChoiceExplanations(
   required bool russian,
 }) {
   final factsById = {for (final fact in facts) fact.id: fact};
-  String countryName(CountryFact fact) => russian ? fact.nameRu : fact.nameEn;
+  String countryName(CountryFact fact) =>
+      russian ? fact.nameRu : fact.nameEn.tr;
   String valueName(String value) =>
       russian ? russianCountryLabel(value) : value;
   String relation(CountryAssociation row) =>
@@ -664,7 +666,10 @@ List<CountryChoiceExplanation> countryChoiceExplanations(
               option,
               russian
                   ? '${countryName(fact)} · в этом справочнике нет связи с объектом «$objectName»'
-                  : '${countryName(fact)} · this atlas does not list $objectName',
+                  : uiText('{0} · this atlas does not list {1}', [
+                      countryName(fact),
+                      objectName,
+                    ]),
             );
           }
           final objectName = russian ? row.nameRu : row.nameEn;
@@ -722,31 +727,34 @@ List<CountryChoiceExplanation> countryChoiceExplanations(
     'flag' =>
       russian
           ? '${countryName(fact)} · столица: ${valueName(fact.capital)}'
-          : '${countryName(fact)} · capital: ${fact.capital}',
+          : uiText('{0} · capital: {1}', [countryName(fact), fact.capital]),
     'capital' =>
       russian
           ? '${valueName(option)} · столица страны ${countryName(fact)}'
-          : '$option · capital of ${countryName(fact)}',
+          : uiText('{0} · capital of {1}', [option, countryName(fact)]),
     'language' =>
       russian
           ? '${valueName(option)} · официальный язык страны ${countryName(fact)}'
-          : '$option · official language of ${countryName(fact)}',
+          : uiText('{0} · official language of {1}', [
+              option,
+              countryName(fact),
+            ]),
     'currency' =>
       russian
           ? '${valueName(option)} · валюта страны ${countryName(fact)}'
-          : '$option · currency of ${countryName(fact)}',
+          : uiText('{0} · currency of {1}', [option, countryName(fact)]),
     'region' =>
       russian
           ? '${countryName(fact)} · регион: ${valueName(option)}'
-          : '${countryName(fact)} · region: $option',
+          : uiText('{0} · region: {1}', [countryName(fact), option]),
     'population' =>
       russian
           ? '${countryName(fact)} · категория численности: ${valueName(option)}'
-          : '${countryName(fact)} · population band: $option',
+          : uiText('{0} · population band: {1}', [countryName(fact), option]),
     'area' =>
       russian
           ? '${countryName(fact)} · категория площади: ${valueName(option)}'
-          : '${countryName(fact)} · area band: $option',
+          : uiText('{0} · area band: {1}', [countryName(fact), option]),
     _ => '',
   };
 
@@ -759,23 +767,38 @@ List<CountryChoiceExplanation> countryChoiceExplanations(
       'language' =>
         russian
             ? '${valueName(option)} · официальный язык в $count странах справочника'
-            : '$option · official language in $count countries in this atlas',
+            : uiText('{0} · official language in {1} countries in this atlas', [
+                option,
+                count,
+              ]),
       'currency' =>
         russian
             ? '${valueName(option)} · валюта в $count странах справочника'
-            : '$option · currency in $count countries in this atlas',
+            : uiText('{0} · currency in {1} countries in this atlas', [
+                option,
+                count,
+              ]),
       'region' =>
         russian
             ? '${valueName(option)} · регион $count стран справочника'
-            : '$option · region of $count countries in this atlas',
+            : uiText('{0} · region of {1} countries in this atlas', [
+                option,
+                count,
+              ]),
       'population' =>
         russian
             ? '${valueName(option)} · категория численности $count стран справочника'
-            : '$option · population band of $count countries in this atlas',
+            : uiText('{0} · population band of {1} countries in this atlas', [
+                option,
+                count,
+              ]),
       'area' =>
         russian
             ? '${valueName(option)} · категория площади $count стран справочника'
-            : '$option · area band of $count countries in this atlas',
+            : uiText('{0} · area band of {1} countries in this atlas', [
+                option,
+                count,
+              ]),
       _ => '',
     };
   }
@@ -1027,7 +1050,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? russianLearningText(ru) : en;
+  String _t(String en, String ru) => _ru ? russianLearningText(ru) : en.tr;
   String _display(String value) {
     if (!_ru) return value;
     final localized = russianCountryLabel(value);
@@ -1096,7 +1119,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
               year: _religions!.year,
             ) ??
             '',
-      'flag' => _ru ? fact.nameRu : fact.nameEn,
+      'flag' => _ru ? fact.nameRu : fact.nameEn.tr,
       'capital' => _display(fact.capital),
       'currency' => fact.currencies.map(_display).join(', '),
       'population' =>
@@ -1111,7 +1134,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
         (_associations[fact.id] ?? [])
             .where((r) => r.kind == activeLayer)
             .take(2)
-            .map((r) => _ru ? r.nameRu : r.nameEn)
+            .map((r) => _ru ? r.nameRu : r.nameEn.tr)
             .join(' · '),
     };
   }
@@ -1123,7 +1146,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
 
   String _mapLabel(CountryFact fact, {bool includeCountry = true}) {
     final values = <String>[
-      if (includeCountry) _ru ? fact.nameRu : fact.nameEn,
+      if (includeCountry) _ru ? fact.nameRu : fact.nameEn.tr,
     ];
     for (final layer in _activeLayers) {
       if (layer == 'flag' || layer == 'water') continue;
@@ -1235,7 +1258,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                         final fact = rows[index];
                         return ListTile(
                           leading: Text('${index + 1}'),
-                          title: Text(_ru ? fact.nameRu : fact.nameEn),
+                          title: Text(_ru ? fact.nameRu : fact.nameEn.tr),
                           subtitle: Text(
                             _sort == 'population'
                                 ? '${fact.population} · ${fact.populationYear} · ${_t('World Bank', 'Всемирный банк')}'
@@ -1361,8 +1384,8 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                       fact.nameRu.toLowerCase().contains(query) ||
                       fact.capital.toLowerCase().contains(query);
                 }).toList()..sort(
-                  (a, b) => (_ru ? a.nameRu : a.nameEn).compareTo(
-                    _ru ? b.nameRu : b.nameEn,
+                  (a, b) => (_ru ? a.nameRu : a.nameEn.tr).compareTo(
+                    _ru ? b.nameRu : b.nameEn.tr,
                   ),
                 );
             return SafeArea(
@@ -1399,7 +1422,9 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                               itemBuilder: (context, index) {
                                 final fact = rows[index];
                                 return ListTile(
-                                  title: Text(_ru ? fact.nameRu : fact.nameEn),
+                                  title: Text(
+                                    _ru ? fact.nameRu : fact.nameEn.tr,
+                                  ),
                                   subtitle: fact.capital.isEmpty
                                       ? null
                                       : Text(_display(fact.capital)),
@@ -2038,9 +2063,8 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                 Material(
                                   elevation: 2,
                                   borderRadius: BorderRadius.circular(8),
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.surface.withValues(alpha: .94),
+                                  color: Theme.of(context).colorScheme.surface
+                                      .withValues(alpha: .94),
                                   child: TextButton.icon(
                                     key: const Key('capital-points-retry'),
                                     onPressed: _loadCapitals,
@@ -2061,9 +2085,8 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                 Material(
                                   elevation: 2,
                                   borderRadius: BorderRadius.circular(8),
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.surface.withValues(alpha: .94),
+                                  color: Theme.of(context).colorScheme.surface
+                                      .withValues(alpha: .94),
                                   child: TextButton.icon(
                                     key: const Key('water-geometry-retry'),
                                     onPressed: _loadWater,
@@ -2218,9 +2241,8 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                                 constraints: BoxConstraints(
                                                   maxWidth: math.max(
                                                     120,
-                                                    MediaQuery.sizeOf(
-                                                          context,
-                                                        ).width -
+                                                    MediaQuery.sizeOf(context)
+                                                            .width -
                                                         72,
                                                   ),
                                                 ),
@@ -2274,9 +2296,8 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                           key: const Key('country-selected-details'),
                           elevation: 3,
                           borderRadius: BorderRadius.circular(12),
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surface.withValues(alpha: .95),
+                          color: Theme.of(context).colorScheme.surface
+                              .withValues(alpha: .95),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(12),
                             onTap: _fact == null || _sidePanel
@@ -2346,10 +2367,14 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                                   'Сведения пока не добавлены',
                                                 )
                                               : [
-                                                  _countryIntro(_fact!),
-                                                  if (_fact!.capital.isNotEmpty)
-                                                    _display(_fact!.capital),
-                                                ]
+                                                      _countryIntro(_fact!),
+                                                      if (_fact!
+                                                          .capital
+                                                          .isNotEmpty)
+                                                        _display(
+                                                          _fact!.capital,
+                                                        ),
+                                                    ]
                                                     .where(
                                                       (value) =>
                                                           value.isNotEmpty,
@@ -2359,9 +2384,9 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             fontSize: 11,
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onSurfaceVariant,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurfaceVariant,
                                           ),
                                         ),
                                       ],
@@ -2516,7 +2541,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
 
   String _answerExplanation(CountryQuestion question) {
     final fact = question.country;
-    final name = _ru ? fact.nameRu : fact.nameEn;
+    final name = _ru ? fact.nameRu : fact.nameEn.tr;
     final answer = _display(question.answer);
     if (question.association case final row?) {
       final object = _ru ? row.nameRu : row.nameEn;
@@ -2632,7 +2657,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
     final feature = widget.catalog.countries
         .where((c) => c.id == fact.id)
         .firstOrNull;
-    final name = _ru ? fact.nameRu : fact.nameEn;
+    final name = _ru ? fact.nameRu : fact.nameEn.tr;
     String field(String label, String value) => '$label: $value';
     return Container(
       key: const Key('map-details'),
@@ -2655,7 +2680,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
                       (f) => fact.neighbors.contains(f.id),
                     ))
                       ActionChip(
-                        label: Text(_ru ? neighbor.nameRu : neighbor.nameEn),
+                        label: Text(_ru ? neighbor.nameRu : neighbor.nameEn.tr),
                         avatar: const Icon(Icons.compare_arrows, size: 16),
                         onPressed: () => change(() {
                           _selectedWater = null;

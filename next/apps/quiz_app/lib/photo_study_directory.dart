@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ui_text.dart';
+
 class PhotoStudyDirectory extends StatefulWidget {
   const PhotoStudyDirectory({
     super.key,
@@ -61,7 +63,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
     void openPractice(WidgetBuilder builder) =>
         Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
     return Scaffold(
-      appBar: AppBar(title: Text(ru ? widget.title.$1 : widget.title.$2)),
+      appBar: AppBar(title: Text(ru ? widget.title.$1 : widget.title.$2.tr)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -79,7 +81,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                         label: Text(
                           ru
                               ? widget.practiceLabel.$1
-                              : widget.practiceLabel.$2,
+                              : widget.practiceLabel.$2.tr,
                         ),
                       ),
                     ),
@@ -93,11 +95,13 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                     decoration: InputDecoration(
                       isDense: true,
                       prefixIcon: const Icon(Icons.search),
-                      hintText: ru ? 'Поиск по подборке' : 'Search collection',
+                      hintText: ru
+                          ? 'Поиск по подборке'
+                          : 'Search collection'.tr,
                       suffixIcon: _controller.text.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: ru ? 'Очистить' : 'Clear',
+                              tooltip: ru ? 'Очистить' : 'Clear'.tr,
                               icon: const Icon(Icons.close),
                               onPressed: () {
                                 _controller.clear();
@@ -116,9 +120,9 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                         spacing: 6,
                         children: [
                           for (final (isAlcoholic, label) in [
-                            (null, ru ? 'Все' : 'All'),
-                            (true, ru ? 'С алкоголем' : 'Alcoholic'),
-                            (false, ru ? 'Без алкоголя' : 'Alcohol-free'),
+                            (null, ru ? 'Все' : 'All'.tr),
+                            (true, ru ? 'С алкоголем' : 'Alcoholic'.tr),
+                            (false, ru ? 'Без алкоголя' : 'Alcohol-free'.tr),
                           ])
                             ChoiceChip(
                               label: Text(label),
@@ -139,7 +143,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                           child: Text(
                             ru
                                 ? 'Подборка недоступна'
-                                : 'Collection unavailable',
+                                : 'Collection unavailable'.tr,
                           ),
                         );
                       }
@@ -157,7 +161,9 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                       }).toList();
                       if (visible.isEmpty) {
                         return Center(
-                          child: Text(ru ? 'Ничего не найдено' : 'No matches'),
+                          child: Text(
+                            ru ? 'Ничего не найдено' : 'No matches'.tr,
+                          ),
                         );
                       }
                       return ListView.builder(
@@ -170,7 +176,7 @@ class _PhotoStudyDirectoryState extends State<PhotoStudyDirectory> {
                               child: Text(
                                 ru
                                     ? 'Найдено: ${visible.length}'
-                                    : 'Found: ${visible.length}',
+                                    : uiText('Found: {0}', [visible.length]),
                               ),
                             );
                           }

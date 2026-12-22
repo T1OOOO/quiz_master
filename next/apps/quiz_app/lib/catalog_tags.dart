@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 typedef CatalogTag = ({String facet, String value});
 typedef CatalogQuestion = ({
   String id,
@@ -78,7 +80,7 @@ const _facets = {
   'city': ('Город', 'City'),
 };
 
-String _local((String, String) text, bool ru) => ru ? text.$1 : text.$2;
+String _local((String, String) text, bool ru) => ru ? text.$1 : text.$2.tr;
 
 const _valueLabels = {
   'club': ('Клуб', 'Club'),
@@ -237,10 +239,10 @@ class CatalogTagIndex {
         questions.add((
           id: entry.id,
           prompt: entry.tags['type']?.contains('person') == true
-              ? (ru ? 'Кто на фотографии?' : 'Who is in the photo?')
+              ? (ru ? 'Кто на фотографии?' : 'Who is in the photo?'.tr)
               : ru
               ? 'Что изображено на фото?'
-              : 'What is shown in the photo?',
+              : 'What is shown in the photo?'.tr,
           answer: entry.name,
           choices: [entry.name, ...names.take(5)]..shuffle(random),
           source: Uri.tryParse(entry.factSource ?? entry.source ?? ''),
@@ -397,7 +399,7 @@ class _CardTags extends StatelessWidget {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
-      title: Text(ru ? 'Теги' : 'Tags'),
+      title: Text(ru ? 'Теги' : 'Tags'.tr),
       subtitle: !preview
           ? null
           : Text(
@@ -481,7 +483,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
           content: Text(
             ru
                 ? 'Для этой комбинации мало данных для вопросов. Уберите один из фильтров.'
-                : 'Too few quiz facts for this selection. Remove a filter.',
+                : 'Too few quiz facts for this selection. Remove a filter.'.tr,
           ),
         ),
       );
@@ -495,7 +497,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Scaffold(
-      appBar: AppBar(title: Text(ru ? 'Квиз по тегам' : 'Quiz by tags')),
+      appBar: AppBar(title: Text(ru ? 'Квиз по тегам' : 'Quiz by tags'.tr)),
       body: FutureBuilder(
         future: CatalogTagIndex.load(DefaultAssetBundle.of(context)),
         builder: (context, snapshot) {
@@ -504,7 +506,9 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
             return Center(
               child: snapshot.hasError
                   ? Text(
-                      ru ? 'Не удалось загрузить теги' : 'Could not load tags',
+                      ru
+                          ? 'Не удалось загрузить теги'
+                          : 'Could not load tags'.tr,
                     )
                   : const CircularProgressIndicator(),
             );
@@ -530,7 +534,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                             initialValue: _collection,
                             isExpanded: true,
                             decoration: InputDecoration(
-                              labelText: ru ? 'Каталог' : 'Collection',
+                              labelText: ru ? 'Каталог' : 'Collection'.tr,
                             ),
                             items: [
                               for (final e in catalogCollections.entries)
@@ -551,7 +555,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                             children: [
                               OutlinedButton.icon(
                                 icon: const Icon(Icons.tune_rounded),
-                                label: Text(ru ? 'Фильтры' : 'Filters'),
+                                label: Text(ru ? 'Фильтры' : 'Filters'.tr),
                                 onPressed: () async {
                                   final filters =
                                       await showModalBottomSheet<
@@ -574,7 +578,9 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                               ),
                               FilledButton.icon(
                                 icon: const Icon(Icons.play_arrow_rounded),
-                                label: Text(ru ? 'Начать квиз' : 'Start quiz'),
+                                label: Text(
+                                  ru ? 'Начать квиз' : 'Start quiz'.tr,
+                                ),
                                 onPressed: matches.isEmpty || _starting
                                     ? null
                                     : () => _start(index, ru),
@@ -582,7 +588,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                               if (_selected.isNotEmpty)
                                 TextButton(
                                   onPressed: () => setState(_selected.clear),
-                                  child: Text(ru ? 'Сбросить' : 'Clear'),
+                                  child: Text(ru ? 'Сбросить' : 'Clear'.tr),
                                 ),
                             ],
                           ),
@@ -603,7 +609,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                             child: Text(
                               ru
                                   ? 'Карточек: ${matches.length}'
-                                  : '${matches.length} cards',
+                                  : uiText('{0} cards', [matches.length]),
                             ),
                           ),
                         ],
@@ -650,7 +656,7 @@ class _CatalogTagsPageState extends State<CatalogTagsPage> {
                                   case final Uri uri when uri.scheme == 'https')
                                 TextButton(
                                   onPressed: () => launchUrl(uri),
-                                  child: Text(ru ? 'Источник' : 'Source'),
+                                  child: Text(ru ? 'Источник' : 'Source'.tr),
                                 ),
                             ],
                           ),
@@ -734,7 +740,7 @@ class _TagFiltersState extends State<_TagFilters> {
                   _search = '';
                 }),
                 decoration: InputDecoration(
-                  labelText: ru ? 'Признак' : 'Property',
+                  labelText: ru ? 'Признак' : 'Property'.tr,
                 ),
               ),
               const SizedBox(height: 8),
@@ -742,7 +748,7 @@ class _TagFiltersState extends State<_TagFilters> {
                 key: ValueKey(_facet),
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search_rounded),
-                  hintText: ru ? 'Найти тег' : 'Find a tag',
+                  hintText: ru ? 'Найти тег' : 'Find a tag'.tr,
                 ),
                 onChanged: (query) =>
                     setState(() => _search = query.trim().toLowerCase()),
@@ -773,7 +779,7 @@ class _TagFiltersState extends State<_TagFilters> {
                 child: Text(
                   ru
                       ? 'Применить (${_draft.length})'
-                      : 'Apply (${_draft.length})',
+                      : uiText('Apply ({0})', [_draft.length]),
                 ),
               ),
             ],

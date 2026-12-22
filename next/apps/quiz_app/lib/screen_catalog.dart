@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'learning_topic.dart';
+import 'ui_text.dart';
 
 /// Illustrated, source-linked introductions to landmark films and performers.
 class ScreenCatalogPage extends StatelessWidget {
@@ -36,8 +37,8 @@ class ScreenCatalogPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final title = actors
-        ? (ru ? 'Актёры и роли' : 'Actors and roles')
-        : (ru ? 'Фильмы и афиши' : 'Films and posters');
+        ? (ru ? 'Актёры и роли' : 'Actors and roles'.tr)
+        : (ru ? 'Фильмы и афиши' : 'Films and posters'.tr);
     return LearningTopicPage(
       article: actors ? 'play/actors' : 'play/films',
       title: title,
@@ -115,7 +116,7 @@ class _CatalogState extends State<_Catalog> {
                 ? Text(
                     ru
                         ? 'Не удалось загрузить подборку'
-                        : 'Could not load this collection',
+                        : 'Could not load this collection'.tr,
                   )
                 : const CircularProgressIndicator(),
           );
@@ -132,7 +133,7 @@ class _CatalogState extends State<_Catalog> {
           children: [
             TextButton.icon(
               icon: const Icon(Icons.tune_rounded),
-              label: Text(ru ? 'Квиз по тегам' : 'Quiz by tags'),
+              label: Text(ru ? 'Квиз по тегам' : 'Quiz by tags'.tr),
               onPressed: () => context.push(
                 catalogTagsRoute(widget.actors ? 'actors' : 'films'),
               ),
@@ -147,7 +148,9 @@ class _CatalogState extends State<_Catalog> {
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search),
                   border: const OutlineInputBorder(),
-                  hintText: ru ? 'Поиск в подборке' : 'Search this collection',
+                  hintText: ru
+                      ? 'Поиск в подборке'
+                      : 'Search this collection'.tr,
                 ),
               ),
             ),
@@ -163,12 +166,16 @@ class _CatalogState extends State<_Catalog> {
                       value: _decade,
                       items: [
                         DropdownMenuItem(
-                          child: Text(ru ? 'Все десятилетия' : 'All decades'),
+                          child: Text(
+                            ru ? 'Все десятилетия' : 'All decades'.tr,
+                          ),
                         ),
                         for (final decade in decades)
                           DropdownMenuItem(
                             value: decade,
-                            child: Text(ru ? '$decade-е' : '${decade}s'),
+                            child: Text(
+                              ru ? '$decade-е' : uiText('{0}s', [decade]),
+                            ),
                           ),
                       ],
                       onChanged: (decade) => setState(() => _decade = decade),
@@ -176,7 +183,10 @@ class _CatalogState extends State<_Catalog> {
                   Text(
                     ru
                         ? '${visible.length} из ${entries.length}'
-                        : '${visible.length} of ${entries.length}',
+                        : uiText('{0} of {1}', [
+                            visible.length,
+                            entries.length,
+                          ]),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -184,7 +194,9 @@ class _CatalogState extends State<_Catalog> {
             ),
             Expanded(
               child: visible.isEmpty
-                  ? Center(child: Text(ru ? 'Ничего не найдено' : 'No results'))
+                  ? Center(
+                      child: Text(ru ? 'Ничего не найдено' : 'No results'.tr),
+                    )
                   : GridView.builder(
                       padding: const EdgeInsets.all(16),
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
@@ -309,11 +321,13 @@ class _EntryDetails extends StatelessWidget {
                           ),
                           child: Text(
                             entry.imageCredit ??
-                                (ru ? 'Источник изображения' : 'Image source'),
+                                (ru
+                                    ? 'Источник изображения'
+                                    : 'Image source'.tr),
                           ),
                         ),
                         if (entry.imageChanged)
-                          Text(ru ? 'Размер изменён' : 'Resized'),
+                          Text(ru ? 'Размер изменён' : 'Resized'.tr),
                         if (entry.imageLicense != null)
                           TextButton(
                             onPressed: entry.imageLicenseUrl == null
@@ -340,7 +354,7 @@ class _EntryDetails extends StatelessWidget {
                   if (entry.cast.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ru ? 'В ролях' : 'Cast',
+                      ru ? 'В ролях' : 'Cast'.tr,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     for (final actor in entry.cast) Text(actor),
@@ -355,7 +369,7 @@ class _EntryDetails extends StatelessWidget {
                   if (entry.awards.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ru ? 'Награды и признание' : 'Awards and recognition',
+                      ru ? 'Награды и признание' : 'Awards and recognition'.tr,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
@@ -364,7 +378,7 @@ class _EntryDetails extends StatelessWidget {
                   if (entry.facts.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ru ? 'За кадром' : 'Behind the scenes',
+                      ru ? 'За кадром' : 'Behind the scenes'.tr,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     for (final fact in entry.facts)
@@ -395,7 +409,7 @@ class _EntryDetails extends StatelessWidget {
                         mode: LaunchMode.externalApplication,
                       ),
                       icon: const Icon(Icons.open_in_new),
-                      label: Text(ru ? 'Открыть источник' : 'Open source'),
+                      label: Text(ru ? 'Открыть источник' : 'Open source'.tr),
                     ),
                   ],
                   const SizedBox(height: 24),
@@ -415,7 +429,7 @@ class _EntryDetails extends StatelessWidget {
                                 ),
                               ),
                         icon: const Icon(Icons.arrow_back),
-                        label: Text(ru ? 'Предыдущий' : 'Previous'),
+                        label: Text(ru ? 'Предыдущий' : 'Previous'.tr),
                       ),
                       Text('${index + 1} / ${entries.length}'),
                       OutlinedButton.icon(
@@ -431,7 +445,7 @@ class _EntryDetails extends StatelessWidget {
                                 ),
                               ),
                         icon: const Icon(Icons.arrow_forward),
-                        label: Text(ru ? 'Следующий' : 'Next'),
+                        label: Text(ru ? 'Следующий' : 'Next'.tr),
                       ),
                     ],
                   ),
@@ -524,7 +538,7 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                 ? Text(
                     ru
                         ? 'Не удалось загрузить подборку'
-                        : 'Could not load this collection',
+                        : 'Could not load this collection'.tr,
                   )
                 : const CircularProgressIndicator(),
           );
@@ -539,7 +553,9 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
         if (_index >= count) {
           return Center(
             child: Text(
-              ru ? 'Готово: $_score из $count' : 'Complete: $_score of $count',
+              ru
+                  ? 'Готово: $_score из $count'
+                  : uiText('Complete: {0} of {1}', [_score, count]),
             ),
           );
         }
@@ -568,7 +584,7 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
             Text(
               ru
                   ? 'Вопрос ${_index + 1} из $count'
-                  : 'Question ${_index + 1} of $count',
+                  : uiText('Question {0} of {1}', [_index + 1, count]),
             ),
             const SizedBox(height: 12),
             Text(
@@ -580,17 +596,19 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
               widget.actors
                   ? (ru
                         ? 'Какую роль сыграл этот артист?'
-                        : 'Which role did this performer play?')
-                  : (ru ? 'Кто снял этот фильм?' : 'Who directed this film?'),
+                        : 'Which role did this performer play?'.tr)
+                  : (ru
+                        ? 'Кто снял этот фильм?'
+                        : 'Who directed this film?'.tr),
             ),
             const SizedBox(height: 10),
             if (_answer != null) ...[
               Text(
                 _answer == answerKey
-                    ? (ru ? 'Верно' : 'Correct')
+                    ? (ru ? 'Верно' : 'Correct'.tr)
                     : (ru
                           ? 'Верный ответ: $answerKey'
-                          : 'Correct answer: $answerKey'),
+                          : uiText('Correct answer: {0}', [answerKey])),
               ),
               const SizedBox(height: 12),
               FilledButton(
@@ -598,7 +616,7 @@ class _ScreenPracticeState extends State<_ScreenPractice> {
                   _index++;
                   _answer = null;
                 }),
-                child: Text(ru ? 'Дальше' : 'Next'),
+                child: Text(ru ? 'Дальше' : 'Next'.tr),
               ),
             ],
             for (final answer in answers)
@@ -731,8 +749,8 @@ Future<List<QuizChapter>> screenChapters(
     return diff != 0 ? diff : a.title.compareTo(b.title);
   });
   final title = actors
-      ? (ru ? 'Актёры по году рождения' : 'Actors by birth year')
-      : (ru ? 'Фильмы по году выхода' : 'Films by release year');
+      ? (ru ? 'Актёры по году рождения' : 'Actors by birth year'.tr)
+      : (ru ? 'Фильмы по году выхода' : 'Films by release year'.tr);
   return [
     for (final rows in shortQuizGroups(entries))
       QuizChapter(

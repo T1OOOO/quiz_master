@@ -6,12 +6,14 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../ui_text.dart';
+
 Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
     showDialog<void>(
       context: context,
       builder: (dialogContext) => PointerInterceptor(
         child: AlertDialog(
-          title: Text(russian ? 'Границы на карте' : 'Map boundaries'),
+          title: Text(russian ? 'Границы на карте' : 'Map boundaries'.tr),
           scrollable: true,
           content: Text(
             russian
@@ -20,9 +22,10 @@ Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
                       'Пунктир в Крыму и на востоке Украины показывает приблизительные линии фактического контроля того периода. '
                       'Даты остальных слоёв могут отличаться.'
                 : 'Country boundaries are shown as of December 2021. '
-                      'The solid line between Russia and Ukraine marks the internationally recognized border. '
-                      'Dashed lines in Crimea and eastern Ukraine show approximate lines of control at the time. '
-                      'Other layers may use different dates.',
+                          'The solid line between Russia and Ukraine marks the internationally recognized border. '
+                          'Dashed lines in Crimea and eastern Ukraine show approximate lines of control at the time. '
+                          'Other layers may use different dates.'
+                      .tr,
           ),
           actions: [
             TextButton(
@@ -30,11 +33,11 @@ Future<void> showWorldBoundaryLegend(BuildContext context, bool russian) =>
                 Uri.parse('https://docs.un.org/A/RES/68/262'),
                 mode: LaunchMode.externalApplication,
               ),
-              child: Text(russian ? 'Резолюция ООН' : 'UN resolution'),
+              child: Text(russian ? 'Резолюция ООН' : 'UN resolution'.tr),
             ),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(russian ? 'Закрыть' : 'Close'),
+              child: Text(russian ? 'Закрыть' : 'Close'.tr),
             ),
           ],
         ),
@@ -65,16 +68,20 @@ class AtlasFeedbackScope extends InheritedWidget {
 }
 
 List<(String, String, IconData)> atlasWorldMenuEntries(bool russian) => [
-  ('search', russian ? 'Поиск' : 'Search', Icons.search_rounded),
-  ('countries', russian ? 'Страны' : 'Countries', Icons.flag_outlined),
+  ('search', russian ? 'Поиск' : 'Search'.tr, Icons.search_rounded),
+  ('countries', russian ? 'Страны' : 'Countries'.tr, Icons.flag_outlined),
   (
     'visible',
-    russian ? 'Страны на карте' : 'Visible countries',
+    russian ? 'Страны на карте' : 'Visible countries'.tr,
     Icons.crop_free_rounded,
   ),
-  ('places', russian ? 'Места' : 'Places', Icons.place_outlined),
-  ('practice', russian ? 'Тренировка' : 'Practice', Icons.school_outlined),
-  ('data', russian ? 'Данные на карте' : 'Map data', Icons.bar_chart_rounded),
+  ('places', russian ? 'Места' : 'Places'.tr, Icons.place_outlined),
+  ('practice', russian ? 'Тренировка' : 'Practice'.tr, Icons.school_outlined),
+  (
+    'data',
+    russian ? 'Данные на карте' : 'Map data'.tr,
+    Icons.bar_chart_rounded,
+  ),
 ];
 
 class AtlasHeader extends StatelessWidget {
@@ -138,10 +145,12 @@ class AtlasHeader extends StatelessWidget {
         final routeMotion = animate && history
             ? ModalRoute.of(context)?.animation
             : null;
-        final flat = russian ? '2D-карта' : '2D map';
-        final globeName = russian ? '3D-глобус' : '3D globe';
-        final world = russian ? 'Атлас мира' : 'World atlas';
-        final chronology = russian ? 'Исторический атлас' : 'Historical atlas';
+        final flat = russian ? '2D-карта' : '2D map'.tr;
+        final globeName = russian ? '3D-глобус' : '3D globe'.tr;
+        final world = russian ? 'Атлас мира' : 'World atlas'.tr;
+        final chronology = russian
+            ? 'Исторический атлас'
+            : 'Historical atlas'.tr;
         const ink = Color(0xfff3f8ff);
         const accent = Color(0xff87caff);
         Widget action(String tooltip, IconData icon, VoidCallback? callback) =>
@@ -260,8 +269,8 @@ class AtlasHeader extends StatelessWidget {
             children: [
               action(
                 onHome == null
-                    ? (russian ? 'Назад' : 'Back')
-                    : (russian ? 'На главную' : 'Home'),
+                    ? (russian ? 'Назад' : 'Back'.tr)
+                    : (russian ? 'На главную' : 'Home'.tr),
                 onHome == null ? Icons.arrow_back_rounded : Icons.home_outlined,
                 onHome ?? onBack,
               ),
@@ -276,14 +285,14 @@ class AtlasHeader extends StatelessWidget {
                   group(
                     [
                       option(
-                        russian ? 'Мир' : 'World',
+                        russian ? 'Мир' : 'World'.tr,
                         world,
                         !history,
                         modeWidth,
                         onAtlasSwitch,
                       ),
                       option(
-                        russian ? 'История' : 'History',
+                        russian ? 'История' : 'History'.tr,
                         chronology,
                         history,
                         modeWidth,
@@ -329,7 +338,7 @@ class AtlasHeader extends StatelessWidget {
                   ),
               if (onBoundaryLegend != null)
                 action(
-                  russian ? 'Границы на карте' : 'Map boundaries',
+                  russian ? 'Границы на карте' : 'Map boundaries'.tr,
                   Icons.info_outline,
                   onBoundaryLegend,
                 ),
@@ -398,7 +407,7 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
                 Expanded(
                   child: Text(
                     widget.title ??
-                        (widget.russian ? 'Слои карты' : 'Map layers'),
+                        (widget.russian ? 'Слои карты' : 'Map layers'.tr),
                     style: Theme.of(context).textTheme.titleSmall
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -407,7 +416,7 @@ class _AtlasLayerPanelState extends State<AtlasLayerPanel> {
                 IconButton(
                   tooltip:
                       widget.closeLabel ??
-                      (widget.russian ? 'Закрыть слои' : 'Close layers'),
+                      (widget.russian ? 'Закрыть слои' : 'Close layers'.tr),
                   onPressed: widget.onClose,
                   icon: const Icon(Icons.close),
                 ),
@@ -492,7 +501,7 @@ class AtlasCameraControls extends StatelessWidget {
       IconData icon,
       VoidCallback? action,
     ) => Tooltip(
-      message: russian ? ru : en,
+      message: russian ? ru : en.tr,
       excludeFromSemantics: true,
       positionDelegate: (c) {
         // Place the hint beside the rail so it cannot cover the next button.
@@ -513,7 +522,7 @@ class AtlasCameraControls extends StatelessWidget {
         child: IconButton(
           style: atlasToolButtonStyle(),
           onPressed: action,
-          icon: Icon(icon, size: 21, semanticLabel: russian ? ru : en),
+          icon: Icon(icon, size: 21, semanticLabel: russian ? ru : en.tr),
         ),
       ),
     );

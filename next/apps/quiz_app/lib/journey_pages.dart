@@ -412,7 +412,7 @@ class _QuestionStep extends ConsumerWidget {
                           Icons.chevron_left,
                           russian
                               ? 'Предыдущий вопрос без ответа'
-                              : 'Previous unanswered question',
+                              : 'Previous unanswered question'.tr,
                         ),
                         Flexible(child: navigator),
                         unansweredArrow(
@@ -420,7 +420,7 @@ class _QuestionStep extends ConsumerWidget {
                           Icons.chevron_right,
                           russian
                               ? 'Следующий вопрос без ответа'
-                              : 'Next unanswered question',
+                              : 'Next unanswered question'.tr,
                         ),
                       ],
                     );
@@ -434,7 +434,7 @@ class _QuestionStep extends ConsumerWidget {
                 key: const Key('mark-question-uncertain'),
                 tooltip: Localizations.localeOf(context).languageCode == 'ru'
                     ? 'Отметить: не уверен'
-                    : 'Mark for review',
+                    : 'Mark for review'.tr,
                 isSelected: journey.uncertainIndices.contains(journey.index),
                 onPressed: journey.submitting || journey.feedback != null
                     ? null
@@ -456,7 +456,7 @@ class _QuestionStep extends ConsumerWidget {
                 label: Text(
                   Localizations.localeOf(context).languageCode == 'ru'
                       ? 'Не уверен'
-                      : 'Mark for review',
+                      : 'Mark for review'.tr,
                 ),
               ),
           ],
@@ -623,7 +623,7 @@ class _QuestionNavigatorButton extends ConsumerWidget {
       button: true,
       selected: selected,
       label:
-          '${index + 1}: ${_questionProgressLabel(context, progress)}${marked ? ' · ${Localizations.localeOf(context).languageCode == 'ru' ? 'не уверен' : 'marked for review'}' : ''}',
+          '${index + 1}: ${_questionProgressLabel(context, progress)}${marked ? ' · ${Localizations.localeOf(context).languageCode == 'ru' ? 'не уверен' : 'marked for review'.tr}' : ''}',
       child: selected
           ? FilledButton.tonal(
               key: Key('question-nav-$index'),
@@ -681,14 +681,14 @@ Widget _questionProgressIcon(QuestionProgress progress) =>
 String _questionNavigatorLabel(BuildContext context) =>
     Localizations.localeOf(context).languageCode == 'ru'
     ? 'Навигация по вопросам'
-    : 'Question navigation';
+    : 'Question navigation'.tr;
 
 String _questionProgressLabel(BuildContext context, QuestionProgress progress) {
   final russian = Localizations.localeOf(context).languageCode == 'ru';
   return switch (progress) {
-    QuestionProgress.answered => russian ? 'отвечен' : 'answered',
-    QuestionProgress.uncertain => russian ? 'не уверен' : 'uncertain',
-    QuestionProgress.unanswered => russian ? 'без ответа' : 'unanswered',
+    QuestionProgress.answered => russian ? 'отвечен' : 'answered'.tr,
+    QuestionProgress.uncertain => russian ? 'не уверен' : 'uncertain'.tr,
+    QuestionProgress.unanswered => russian ? 'без ответа' : 'unanswered'.tr,
   };
 }
 
@@ -760,7 +760,7 @@ class _InlineFeedback extends StatelessWidget {
                 spacing: 4,
                 children: [
                   Text(
-                    ru ? 'Ваш ответ:' : 'Your answer:',
+                    ru ? 'Ваш ответ:' : 'Your answer:'.tr,
                     style: TextStyle(color: colors.onErrorContainer),
                   ),
                   Text(text, style: TextStyle(color: colors.onErrorContainer)),
@@ -778,7 +778,7 @@ class _InlineFeedback extends StatelessWidget {
                 if (!correct)
                   TextButton(
                     onPressed: dismiss,
-                    child: Text(ru ? 'К вопросу' : 'Review question'),
+                    child: Text(ru ? 'К вопросу' : 'Review question'.tr),
                   ),
               ],
             ),

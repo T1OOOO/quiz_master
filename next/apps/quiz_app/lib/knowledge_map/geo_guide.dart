@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'place_article.dart';
+import '../ui_text.dart';
 
 /// The atlas index is shared across viewport updates. Photographs are separate
 /// assets, loaded only for the selected feature.
@@ -114,7 +115,7 @@ class GuidePanel extends StatefulWidget {
 
 class _GuidePanelState extends State<GuidePanel> {
   int selected = 0;
-  String t(String en, String ru) => widget.ru ? ru : en;
+  String t(String en, String ru) => widget.ru ? ru : en.tr;
   String name(Map row) => row[widget.ru ? 'name_ru' : 'name_en'] as String;
   Widget link(String label, String value) {
     final uri = Uri.tryParse(value);

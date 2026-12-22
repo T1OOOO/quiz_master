@@ -190,10 +190,10 @@ class _GuideButton extends StatelessWidget {
               Expanded(
                 child: Text(
                   match
-                      ? (ru ? 'Найдено в справочнике' : 'Found in the guide')
+                      ? (ru ? 'Найдено в справочнике' : 'Found in the guide'.tr)
                       : (ru
                             ? 'Ещё в справочнике · $n'
-                            : 'More in the guide · $n'),
+                            : uiText('More in the guide · {0}', [n])),
                 ),
               ),
               const Icon(Icons.chevron_right_rounded),
@@ -349,7 +349,7 @@ class _GuidePageState extends State<_GuidePage> {
                       icon: const Icon(Icons.refresh),
                       onPressed: () =>
                           setState(() => cards = _load(lastBundle!, ru)),
-                      label: Text(ru ? 'Загрузить ещё раз' : 'Retry'),
+                      label: Text(ru ? 'Загрузить ещё раз' : 'Retry'.tr),
                     ),
                   );
                 }
@@ -387,7 +387,8 @@ class _GuidePageState extends State<_GuidePage> {
                         child: Text(
                           ru
                               ? 'По фото нельзя определить, безопасно ли есть гриб. Покажите находку специалисту.'
-                              : 'A photo cannot tell you if a mushroom is safe to eat. Have an expert identify it.',
+                              : 'A photo cannot tell you if a mushroom is safe to eat. Have an expert identify it.'
+                                    .tr,
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
@@ -402,15 +403,17 @@ class _GuidePageState extends State<_GuidePage> {
                             child: Text(
                               ru
                                   ? 'Всего · ${visible.length + original.length}'
-                                  : 'Total · ${visible.length + original.length}',
+                                  : uiText('Total · {0}', [
+                                      visible.length + original.length,
+                                    ]),
                               style: theme.textTheme.titleLarge,
                             ),
                           ),
                           IconButton(
                             key: const Key('guide-layout'),
                             tooltip: grid
-                                ? (ru ? 'Лента' : 'List')
-                                : (ru ? 'Плитка' : 'Grid'),
+                                ? (ru ? 'Лента' : 'List'.tr)
+                                : (ru ? 'Плитка' : 'Grid'.tr),
                             onPressed: () => setState(() => grid = !grid),
                             icon: Icon(
                               grid
@@ -422,7 +425,7 @@ class _GuidePageState extends State<_GuidePage> {
                             key: const Key('guide-practice'),
                             onPressed: () => setState(() => playing = true),
                             icon: const Icon(Icons.quiz_outlined, size: 18),
-                            label: Text(ru ? 'Угадать' : 'Practice'),
+                            label: Text(ru ? 'Угадать' : 'Practice'.tr),
                           ),
                         ],
                       ),
@@ -439,7 +442,9 @@ class _GuidePageState extends State<_GuidePage> {
                             borderRadius: BorderRadius.circular(16),
                           ),
                           prefixIcon: const Icon(Icons.search),
-                          hintText: ru ? 'Поиск по статьям' : 'Search articles',
+                          hintText: ru
+                              ? 'Поиск по статьям'
+                              : 'Search articles'.tr,
                           suffixIcon: query.text.isEmpty
                               ? null
                               : IconButton(
@@ -452,7 +457,7 @@ class _GuidePageState extends State<_GuidePage> {
                     if (visible.isEmpty && original.isEmpty)
                       Expanded(
                         child: Center(
-                          child: Text(ru ? 'Нет совпадений' : 'No matches'),
+                          child: Text(ru ? 'Нет совпадений' : 'No matches'.tr),
                         ),
                       )
                     else if (grid)
@@ -548,7 +553,7 @@ class _GuideArticle extends StatelessWidget {
                 icon: const Icon(Icons.open_in_new, size: 16),
                 onPressed: () => launchUrl(entry.url),
                 label: Text(
-                  '${ru ? 'Источник' : 'Source'} · ${entry.url.host.replaceFirst('www.', '')}',
+                  '${ru ? 'Источник' : 'Source'.tr} · ${entry.url.host.replaceFirst('www.', '')}',
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -605,7 +610,7 @@ class _GuideImage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              ru ? 'ИИ-иллюстрация' : 'AI illustration',
+              ru ? 'ИИ-иллюстрация' : 'AI illustration'.tr,
               style: Theme.of(context).textTheme.labelMedium
                   ?.copyWith(color: colors.onSurfaceVariant),
             ),
@@ -619,8 +624,8 @@ class _GuideImage extends StatelessWidget {
                 onPressed: () => launchUrl(photo.source!),
                 label: Text(
                   photo.emblem
-                      ? '${ru ? 'Эмблема' : 'Emblem'} · ${photo.author}'
-                      : '${ru ? 'Фото' : 'Photo'} · ${photo.author}',
+                      ? '${ru ? 'Эмблема' : 'Emblem'.tr} · ${photo.author}'
+                      : '${ru ? 'Фото' : 'Photo'.tr} · ${photo.author}',
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -681,7 +686,7 @@ class _GuidePracticeState extends State<_GuidePractice> {
             children: [
               Expanded(
                 child: Text(
-                  ru ? 'Угадайте по описанию' : 'Identify by description',
+                  ru ? 'Угадайте по описанию' : 'Identify by description'.tr,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
@@ -700,8 +705,10 @@ class _GuidePracticeState extends State<_GuidePractice> {
           else ...[
             Text(
               pick == entry.title
-                  ? (ru ? 'Верно!' : 'Correct!')
-                  : (ru ? 'Ответ: ${entry.title}' : 'Answer: ${entry.title}'),
+                  ? (ru ? 'Верно!' : 'Correct!'.tr)
+                  : (ru
+                        ? 'Ответ: ${entry.title}'
+                        : uiText('Answer: {0}', [entry.title])),
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 10),
@@ -714,8 +721,8 @@ class _GuidePracticeState extends State<_GuidePractice> {
                     }),
               child: Text(
                 step + 1 == pool.length
-                    ? (ru ? 'К статьям' : 'Back to guide')
-                    : (ru ? 'Дальше' : 'Next'),
+                    ? (ru ? 'К статьям' : 'Back to guide'.tr)
+                    : (ru ? 'Дальше' : 'Next'.tr),
               ),
             ),
             _GuideArticle(entry, ru),
@@ -909,7 +916,7 @@ class _GuideTilesState extends State<_GuideTiles> {
                                                     vertical: 3,
                                                   ),
                                               child: Text(
-                                                ru ? 'ИИ' : 'AI',
+                                                ru ? 'ИИ' : 'AI'.tr,
                                                 style: const TextStyle(
                                                   color: Colors.white,
                                                   fontSize: 11,

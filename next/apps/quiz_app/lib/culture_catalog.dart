@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'picture_quiz.dart';
+import 'ui_text.dart';
 
 class CultureCatalogPage extends StatefulWidget {
   const CultureCatalogPage({
@@ -108,16 +109,16 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                 ),
                 title: Text(switch ((widget.art, classical, mode)) {
                   (true, _, false) =>
-                    ru ? 'Угадай картину' : 'Name the artwork',
+                    ru ? 'Угадай картину' : 'Name the artwork'.tr,
                   (true, _, true) =>
-                    ru ? 'Угадай художника' : 'Name the artist',
+                    ru ? 'Угадай художника' : 'Name the artist'.tr,
                   (_, true, false) =>
-                    ru ? 'Угадай произведение' : 'Name the work',
+                    ru ? 'Угадай произведение' : 'Name the work'.tr,
                   (_, true, true) =>
-                    ru ? 'Угадай композитора' : 'Name the composer',
-                  (_, _, false) => ru ? 'Угадай песню' : 'Name the song',
+                    ru ? 'Угадай композитора' : 'Name the composer'.tr,
+                  (_, _, false) => ru ? 'Угадай песню' : 'Name the song'.tr,
                   (_, _, true) =>
-                    ru ? 'Угадай исполнителя' : 'Name the performer',
+                    ru ? 'Угадай исполнителя' : 'Name the performer'.tr,
                 }),
                 onTap: () => Navigator.pop(sheet, mode),
               ),
@@ -149,7 +150,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
           content: Text(
             ru
                 ? 'По этому запросу нет картин'
-                : 'No artworks match this search',
+                : 'No artworks match this search'.tr,
           ),
         ),
       );
@@ -201,7 +202,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
           .where((name) => matches(name.key) || matches(name.value.$1))
           .toList();
       return visible.isEmpty
-          ? Center(child: Text(ru ? 'Ничего не найдено' : 'No matches'))
+          ? Center(child: Text(ru ? 'Ничего не найдено' : 'No matches'.tr))
           : ListView.builder(
               itemCount: visible.length,
               itemBuilder: (_, i) {
@@ -212,7 +213,9 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                   subtitle: Text(
                     ru
                         ? 'Работ в подборке: ${artist.value.$2}'
-                        : 'Works in this selection: ${artist.value.$2}',
+                        : uiText('Works in this selection: {0}', [
+                            artist.value.$2,
+                          ]),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => setState(() {
@@ -230,7 +233,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
       );
     }).toList();
     if (visible.isEmpty) {
-      return Center(child: Text(ru ? 'Ничего не найдено' : 'No matches'));
+      return Center(child: Text(ru ? 'Ничего не найдено' : 'No matches'.tr));
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -238,7 +241,9 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 5, 16, 5),
           child: Text(
-            ru ? 'Найдено: ${visible.length}' : 'Found: ${visible.length}',
+            ru
+                ? 'Найдено: ${visible.length}'
+                : uiText('Found: {0}', [visible.length]),
           ),
         ),
         Expanded(
@@ -256,7 +261,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                 if (row['listens'] case final int n)
                   ru
                       ? '$n прослушиваний в ListenBrainz'
-                      : '$n ListenBrainz plays',
+                      : uiText('{0} ListenBrainz plays', [n]),
               ].where((v) => v.isNotEmpty).join(' · ');
               final thumbnail = row['image'] as String?;
               const artIcon = Icon(Icons.image_outlined);
@@ -306,31 +311,32 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
     final note = widget.art
         ? (ru
               ? 'Работы из открытого каталога National Gallery of Art'
-              : 'Artworks from the National Gallery of Art open catalogue')
+              : 'Artworks from the National Gallery of Art open catalogue'.tr)
         : switch (_section) {
             0 =>
               ru
                   ? 'Русскоязычная подборка · ссылки для поиска в MusicBrainz'
-                  : 'Russian-language selection · MusicBrainz search links',
+                  : 'Russian-language selection · MusicBrainz search links'.tr,
             1 =>
               ru
                   ? 'Популярные записи по данным ListenBrainz'
-                  : 'Popular recordings according to ListenBrainz',
+                  : 'Popular recordings according to ListenBrainz'.tr,
             3 =>
               ru
                   ? 'Фрагменты, доступные для прослушивания'
-                  : 'Excerpts available in the player',
+                  : 'Excerpts available in the player'.tr,
             _ =>
               ru
                   ? 'Произведения 23 композиторов из полного каталога Open Opus'
-                  : 'Works from the full Open Opus catalogues of 23 composers',
+                  : 'Works from the full Open Opus catalogues of 23 composers'
+                        .tr,
           };
     return Scaffold(
       appBar: AppBar(
         title: Text(
           widget.art
-              ? (ru ? 'Каталог живописи' : 'Art catalogue')
-              : (ru ? 'Музыкальный каталог' : 'Music catalogue'),
+              ? (ru ? 'Каталог живописи' : 'Art catalogue'.tr)
+              : (ru ? 'Музыкальный каталог' : 'Music catalogue'.tr),
         ),
         actions: [
           if (!widget.art || _section != 2)
@@ -341,7 +347,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                 return TextButton.icon(
                   onPressed: catalog != null ? () => _train(catalog, ru) : null,
                   icon: const Icon(Icons.quiz_outlined),
-                  label: Text(ru ? 'Тренировка' : 'Practice'),
+                  label: Text(ru ? 'Тренировка' : 'Practice'.tr),
                 );
               },
             ),
@@ -389,7 +395,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                       prefixIcon: const Icon(Icons.search),
                       hintText: ru
                           ? 'Поиск по каталогу'
-                          : 'Search the catalogue',
+                          : 'Search the catalogue'.tr,
                       border: const OutlineInputBorder(),
                     ),
                   ),
@@ -409,7 +415,9 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                       if (snapshot.hasError) {
                         return Center(
                           child: Text(
-                            ru ? 'Каталог недоступен' : 'Catalogue unavailable',
+                            ru
+                                ? 'Каталог недоступен'
+                                : 'Catalogue unavailable'.tr,
                           ),
                         );
                       }
@@ -478,12 +486,12 @@ class _CultureViewerState extends State<_CultureViewer> {
         title: Text('${_index + 1} / ${widget.rows.length}'),
         actions: [
           IconButton(
-            tooltip: ru ? 'Предыдущая карточка' : 'Previous card',
+            tooltip: ru ? 'Предыдущая карточка' : 'Previous card'.tr,
             onPressed: _index > 0 ? () => _move(-1) : null,
             icon: const Icon(Icons.chevron_left),
           ),
           IconButton(
-            tooltip: ru ? 'Следующая карточка' : 'Next card',
+            tooltip: ru ? 'Следующая карточка' : 'Next card'.tr,
             onPressed: _index < widget.rows.length - 1 ? () => _move(1) : null,
             icon: const Icon(Icons.chevron_right),
           ),
@@ -516,7 +524,7 @@ class _CultureViewerState extends State<_CultureViewer> {
                 Text(
                   ru
                       ? '$n прослушиваний в ListenBrainz'
-                      : '$n ListenBrainz plays',
+                      : uiText('{0} ListenBrainz plays', [n]),
                 ),
               if (image != null) ...[
                 const SizedBox(height: 8),
@@ -535,7 +543,9 @@ class _CultureViewerState extends State<_CultureViewer> {
                   [
                     row['credit'] as String,
                     row['license'] as String,
-                    ru ? "${row['seconds']} с" : "${row['seconds']} s",
+                    ru
+                        ? "${row['seconds']} с"
+                        : uiText('{0}s', [row['seconds']]),
                   ].where((text) => text.isNotEmpty).join(' · '),
                 ),
                 if (Uri.tryParse(row['license_url'] as String)
@@ -545,7 +555,9 @@ class _CultureViewerState extends State<_CultureViewer> {
                       license,
                       mode: LaunchMode.externalApplication,
                     ),
-                    child: Text(ru ? 'Условия использования' : 'Reuse terms'),
+                    child: Text(
+                      ru ? 'Условия использования' : 'Reuse terms'.tr,
+                    ),
                   ),
               ],
               if (target?.scheme == 'https') ...[
@@ -554,7 +566,7 @@ class _CultureViewerState extends State<_CultureViewer> {
                   onPressed: () =>
                       launchUrl(target!, mode: LaunchMode.externalApplication),
                   icon: const Icon(Icons.open_in_new),
-                  label: Text(ru ? 'Открыть источник' : 'Open source'),
+                  label: Text(ru ? 'Открыть источник' : 'Open source'.tr),
                 ),
               ],
             ],
@@ -569,7 +581,9 @@ class _CultureViewerState extends State<_CultureViewer> {
                       end: 8,
                       bottom: 8,
                       child: IconButton.filledTonal(
-                        tooltip: ru ? 'Увеличить репродукцию' : 'Zoom artwork',
+                        tooltip: ru
+                            ? 'Увеличить репродукцию'
+                            : 'Zoom artwork'.tr,
                         onPressed: () => showDialog<void>(
                           context: context,
                           builder: (dialog) => Dialog.fullscreen(

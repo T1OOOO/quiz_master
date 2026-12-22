@@ -735,7 +735,7 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                           ),
                         ),
                         icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text(ru ? 'Играть' : 'Play'),
+                        label: Text(ru ? 'Играть' : 'Play'.tr),
                       ),
                       if (preparation != null) ...[
                         const SizedBox(height: 14),
@@ -745,7 +745,9 @@ class QuizRoundMaterialsPage extends StatelessWidget {
                           ),
                           icon: const Icon(Icons.article_outlined),
                           label: Text(
-                            ru ? 'Открыть полную статью' : 'Open full article',
+                            ru
+                                ? 'Открыть полную статью'
+                                : 'Open full article'.tr,
                           ),
                         ),
                       ],
@@ -780,12 +782,14 @@ class _QuestionArticles extends StatefulWidget {
 class _QuestionArticlesState extends State<_QuestionArticles> {
   String query = '';
 
-  void _open(int i, _ReadingEntry article, bool ru) =>
-      Navigator.of(context).push(
+  void _open(int i, _ReadingEntry article, bool ru) => Navigator.of(context)
+      .push(
         MaterialPageRoute<void>(
           builder: (context) => Scaffold(
             appBar: AppBar(
-              title: Text(ru ? 'Вопрос ${i + 1}' : 'Question ${i + 1}'),
+              title: Text(
+                ru ? 'Вопрос ${i + 1}' : uiText('Question {0}', [i + 1]),
+              ),
             ),
             body: SafeArea(
               child: Center(
@@ -836,7 +840,7 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
               prefixIcon: const Icon(Icons.search),
               hintText: ru
                   ? 'Найти вопрос или ответ'
-                  : 'Search questions and answers',
+                  : 'Search questions and answers'.tr,
               suffixText: '${results.length} / ${widget.articles.length}',
             ),
             onChanged: (s) => setState(
@@ -844,7 +848,7 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
             ),
           ),
         ),
-        if (results.isEmpty) Text(ru ? 'Ничего не найдено' : 'No matches'),
+        if (results.isEmpty) Text(ru ? 'Ничего не найдено' : 'No matches'.tr),
         // ponytail: every card is built up front (195 at most today); move
         // the reader to slivers if a quiz grows far beyond that.
         for (final (i, article) in results) ...[
@@ -912,7 +916,7 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
                   ),
                 ),
                 IconButton(
-                  tooltip: ru ? 'Открыть статью' : 'Open article',
+                  tooltip: ru ? 'Открыть статью' : 'Open article'.tr,
                   icon: const Icon(Icons.open_in_new_rounded),
                   onPressed: () => _open(i, article, ru),
                 ),
@@ -1111,7 +1115,9 @@ class _RoundAnswer extends StatelessWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                ru ? 'Дополнительный факт' : 'Additional fact',
+                                ru
+                                    ? 'Дополнительный факт'
+                                    : 'Additional fact'.tr,
                                 style: theme.textTheme.labelLarge?.copyWith(
                                   color: colors.primary,
                                 ),
@@ -1130,7 +1136,7 @@ class _RoundAnswer extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     icon: const Icon(Icons.open_in_new, size: 16),
-                    label: Text(ru ? 'Источник' : 'Source'),
+                    label: Text(ru ? 'Источник' : 'Source'.tr),
                     onPressed: () => launchUrl(
                       Uri.parse(link),
                       mode: LaunchMode.externalApplication,
@@ -1139,7 +1145,7 @@ class _RoundAnswer extends StatelessWidget {
                 ),
             ],
             if (entry.related case final related?) ...[
-              heading(ru ? 'По этой теме' : 'Related question'),
+              heading(ru ? 'По этой теме' : 'Related question'.tr),
               Text(related[0], style: theme.textTheme.titleSmall),
               const SizedBox(height: 6),
               body(related[1]),
@@ -1176,7 +1182,7 @@ class _MoreAfterAnswer extends StatelessWidget {
             label: Text(
               Localizations.localeOf(context).languageCode == 'ru'
                   ? 'Подробнее по вопросу'
-                  : 'Read more (Russian)',
+                  : 'Read more (Russian)'.tr,
             ),
             onPressed: () {
               beforeOpen?.call();
@@ -1239,7 +1245,7 @@ class _RoundIndex extends StatelessWidget {
           if (title != null) {
             sections[first] = _RoundBanner(
               title,
-              '${ru ? 'Вопросы' : 'Questions'} ${first + 1}–$last',
+              '${ru ? 'Вопросы' : 'Questions'.tr} ${first + 1}–$last',
               chapter == null ? null : 'assets/quizipedia/${chapter[5]}',
             );
           }
@@ -1597,7 +1603,7 @@ class _QuizPreparationPageState extends ConsumerState<_QuizPreparationPage> {
                               Localizations.localeOf(context).languageCode ==
                                       'ru'
                                   ? 'Флаги стран · даты и символика'
-                                  : 'Country flags',
+                                  : 'Country flags'.tr,
                             ),
                             onPressed: () => context.push('/play/flags?read=1'),
                           ),

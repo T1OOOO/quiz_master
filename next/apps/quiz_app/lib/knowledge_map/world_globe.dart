@@ -8,6 +8,7 @@ import 'country_number_format.dart';
 import 'geography_lines.dart';
 import 'history_globe.dart';
 import 'history_relief.dart';
+import '../ui_text.dart';
 
 /// MapLibre Native currently offers only a flat projection. Use the atlas's
 /// orthographic renderer with modern outlines on those devices.
@@ -197,7 +198,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
                 alignment: Alignment.topLeft,
                 child: AtlasHeader(
                   russian: ru,
-                  title: ru ? 'Глобус мира' : 'World globe',
+                  title: ru ? 'Глобус мира' : 'World globe'.tr,
                   globe: true,
                   onBoundaryLegend: controlLines.isEmpty
                       ? null
@@ -216,7 +217,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
               bottom: 12,
               child: FloatingActionButton.small(
                 heroTag: null,
-                tooltip: ru ? 'Слои карты' : 'Map layers',
+                tooltip: ru ? 'Слои карты' : 'Map layers'.tr,
                 backgroundColor: const Color(0xfffff9e9),
                 foregroundColor: const Color(0xff725134),
                 onPressed: () => setState(() => layersOpen = !layersOpen),
@@ -256,7 +257,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
                         if (widget.loadMajorCities != null)
                           atlasLayerSwitch(
                             Icons.location_city_outlined,
-                            ru ? 'Крупные города' : 'Major cities',
+                            ru ? 'Крупные города' : 'Major cities'.tr,
                             showCities,
                             (value) {
                               setState(() {
@@ -269,7 +270,7 @@ class _WorldGlobeState extends State<WorldGlobe> {
                           ),
                         atlasLayerSwitch(
                           Icons.language_outlined,
-                          ru ? 'Географические линии' : 'Geographic lines',
+                          ru ? 'Географические линии' : 'Geographic lines'.tr,
                           showGeography,
                           (value) {
                             setState(() => showGeography = value);
@@ -297,13 +298,13 @@ class _WorldGlobeState extends State<WorldGlobe> {
                           [
                             widget.names[city['country_id']],
                             if (city['population_approx'] is num)
-                              '${ru ? 'Население' : 'Population'} '
+                              '${ru ? 'Население' : 'Population'.tr} '
                                   '${formatCountryNumber(city['population_approx'] as num, russian: ru)}',
                             'Natural Earth',
                           ].whereType<String>().join('\n'),
                         ),
                         trailing: IconButton(
-                          tooltip: ru ? 'Закрыть' : 'Close',
+                          tooltip: ru ? 'Закрыть' : 'Close'.tr,
                           onPressed: () => setState(() => selectedCity = null),
                           icon: const Icon(Icons.close),
                         ),

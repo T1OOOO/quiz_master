@@ -4,6 +4,7 @@ import 'body_atlas.dart';
 import 'fact_practice.dart';
 import 'organ_atlas.dart';
 import 'organ_atlas_3d.dart' show supportsAnatomy3D;
+import 'ui_text.dart';
 
 enum _AtlasLevel { body, systems, brain, structures, model }
 
@@ -34,7 +35,7 @@ class _HumanAtlasPageState extends State<HumanAtlasPage> {
   }
 
   String _t(String en, String ru) =>
-      Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+      Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
   String _label(_AtlasLevel level) => switch (level) {
     _AtlasLevel.body => _t('Whole body', 'Всё тело'),

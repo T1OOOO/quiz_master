@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'history_event_symbol.dart';
 import 'history_timeline.dart';
+import '../ui_text.dart';
 
 class HistoryEventIndex extends StatefulWidget {
   const HistoryEventIndex({
@@ -45,11 +46,11 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
     super.dispose();
   }
 
-  String t(String ru, String en) => widget.russian ? ru : en;
+  String t(String ru, String en) => widget.russian ? ru : en.tr;
   String get lang => widget.russian ? 'ru' : 'en';
   String kind(Map r) {
     final style = HistoryEventStyle.forKind(r['kind']);
-    return widget.russian ? style.ru : style.en;
+    return widget.russian ? style.ru : style.en.tr;
   }
 
   String place(Map r) => r['place_$lang'] ?? widget.countriesOf(r);

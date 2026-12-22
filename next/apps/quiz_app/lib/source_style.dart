@@ -46,7 +46,7 @@ class SourceScaffold extends ConsumerWidget {
                       title: Text(
                         Localizations.localeOf(context).languageCode == 'ru'
                             ? 'Квизипедия'
-                            : 'Quizipedia',
+                            : 'Quizipedia'.tr,
                       ),
                       onTap: () {
                         Navigator.pop(context);
@@ -151,7 +151,7 @@ class SourceScaffold extends ConsumerWidget {
                                           .languageCode ==
                                       'ru'
                                   ? 'Домой'
-                                  : 'Home',
+                                  : 'Home'.tr,
                               onPressed: () => context.go('/quizipedia'),
                               icon: Icon(
                                 Icons.home_outlined,

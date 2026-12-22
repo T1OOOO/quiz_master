@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:dio/dio.dart';
 
+import '../ui_text.dart';
+
 /// Only public gazetteer coordinates and water names are used. Never send
 /// device locations, quiz answers or account cookies to article providers.
 class PlaceArticle {
@@ -86,9 +88,12 @@ class PlaceArticle {
     if (title == null || title.isEmpty || title.contains('|')) return null;
     final kind = row['kind'];
     final titles = <String>{title};
-    if (kind == 'river') titles.add(ru ? '$title (река)' : '$title River');
-    if (kind == 'lake') titles.add(ru ? '$title (озеро)' : 'Lake $title');
-    if (kind == 'city') titles.add(ru ? '$title (город)' : '$title (city)');
+    if (kind == 'river')
+      titles.add(ru ? '$title (река)' : uiText('{0} River', [title]));
+    if (kind == 'lake')
+      titles.add(ru ? '$title (озеро)' : uiText('Lake {0}', [title]));
+    if (kind == 'city')
+      titles.add(ru ? '$title (город)' : uiText('{0} (city)', [title]));
     final pages = await _pages(lang, {
       'prop': 'pageimages|extracts|coordinates|info|pageprops',
       'inprop': 'url',

@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'atlas_media.dart';
 import 'family_explorer.dart';
 import 'fact_practice_models.dart';
+import 'ui_text.dart';
 
 String _factMediaEntityId(StudyFact fact) {
   if (fact.scope == 'countries' &&
@@ -59,7 +60,7 @@ class FactPracticeAction extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: Localizations.localeOf(context).languageCode == 'ru'
         ? 'Вопросы по всем фактам'
-        : 'Practise all facts',
+        : 'Practise all facts'.tr,
     icon: const Icon(Icons.fact_check_outlined),
     onPressed: () => Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -123,10 +124,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
   final _scroll = ScrollController(keepScrollOffset: false);
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String ru, String en) => _ru ? ru : en;
+  String _t(String ru, String en) => _ru ? ru : en.tr;
   String _section(String id) {
     final value = factPracticeSections[id];
-    return value == null ? id : (_ru ? value.$1 : value.$2);
+    return value == null ? id : (_ru ? value.$1 : value.$2.tr);
   }
 
   final _photos = <String, Map>{};
@@ -548,7 +549,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                             DropdownMenuItem(
                               value: entry.key,
                               child: Text(
-                                _ru ? entry.key : entry.value,
+                                _ru ? entry.key : entry.value.tr,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -995,7 +996,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                               backgroundColor: colors.primaryContainer,
                               foregroundColor: colors.onPrimaryContainer,
                               child: Text(
-                                (_ru ? 'АБВГ' : 'ABCD')[i],
+                                (_ru ? 'АБВГ' : 'ABCD'.tr)[i],
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -1411,7 +1412,7 @@ String _countryPrompt(StudyFact f, bool ru) {
     final item = field.substring(field.indexOf(':') + 1).trim();
     return ru
         ? 'Как связаны ${f.nameRu} и $item?'
-        : 'How are ${f.nameEn} and $item connected?';
+        : uiText('How are {0} and {1} connected?', [f.nameEn, item]);
   }
   final prompts = switch (f.fieldPath.split('.').first) {
     'waters' => (
@@ -1485,5 +1486,5 @@ String _countryPrompt(StudyFact f, bool ru) {
       ),
     },
   };
-  return '${ru ? f.nameRu : f.nameEn} · ${ru ? prompts.$1 : prompts.$2}';
+  return '${ru ? f.nameRu : f.nameEn} · ${ru ? prompts.$1 : prompts.$2.tr}';
 }

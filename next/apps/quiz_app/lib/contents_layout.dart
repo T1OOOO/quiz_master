@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ui_text.dart';
+
 class ContentsLayout extends StatefulWidget {
   const ContentsLayout({
     required this.title,
@@ -49,7 +51,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
       final colors = Theme.of(context).colorScheme;
       final label = Localizations.localeOf(context).languageCode == 'ru'
           ? 'Оглавление'
-          : 'Contents';
+          : 'Contents'.tr;
       Widget panel(VoidCallback close) => SafeArea(
         child: Column(
           children: [

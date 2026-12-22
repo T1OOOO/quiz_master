@@ -69,7 +69,7 @@ Future<void> showAppearanceSheet(
               title: Text(
                 language.languageCode == 'ru'
                     ? 'Скачать приложение'
-                    : 'Download app',
+                    : 'Download app'.tr,
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
@@ -83,6 +83,7 @@ Future<void> showAppearanceSheet(
                 title: Text(switch (locale.languageCode) {
                   'ru' => 'Русский',
                   'en' => 'English',
+                  'tr' => 'Türkçe',
                   _ => locale.toLanguageTag(),
                 }),
                 selected: locale == language,

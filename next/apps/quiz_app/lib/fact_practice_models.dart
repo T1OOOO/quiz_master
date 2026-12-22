@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import 'country_labels_ru.dart';
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 class FactSource {
   const FactSource({
@@ -44,12 +45,14 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
   final name = russian ? fact.nameRu : fact.nameEn;
   final field = russian ? fact.fieldRu : fact.fieldEn;
   if (fact.isBreedPhoto) {
-    return russian ? 'Какая порода на фото?' : 'Which breed is in the photo?';
+    return russian
+        ? 'Какая порода на фото?'
+        : 'Which breed is in the photo?'.tr;
   }
   if (fact.scope == 'animals') {
     return russian
         ? 'Чем примечателен вид «$name»?'
-        : 'Which trait is characteristic of “$name”?';
+        : uiText('Which trait is characteristic of “{0}”?', [name]);
   }
   if (fact.fieldPath.startsWith('former_names.') &&
       (fact.fieldPath.endsWith('.from_year') ||
@@ -1725,7 +1728,7 @@ String _normEn(StudyFact fact) => _normal(fact.valueEn);
 String _normal(String value, {bool russian = false}) => value
     .replaceAll('\u00a0', ' ')
     .toLowerCase()
-    .replaceAll(russian ? 'ё' : '\u0000', russian ? 'е' : '')
+    .replaceAll(russian ? 'ё' : '\u0000'.tr, russian ? 'е' : ''.tr)
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 int _hash(String value) {
@@ -1960,12 +1963,13 @@ String _linkKindEn(String value) =>
   int? endYear,
   bool approximate = false,
 }) {
-  String oneRu(int value) => value < 0 ? '${-value} до н. э.' : '$value';
+  String oneRu(int value) =>
+      value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
   String oneEn(int value) => value < 0 ? '${-value} BCE' : '$value';
   final suffixRu = endYear == null ? '' : '–${oneRu(endYear)}';
   final suffixEn = endYear == null ? '' : '–${oneEn(endYear)}';
   return (
-    '${approximate ? 'около ' : ''}${oneRu(year)}$suffixRu',
+    '${approximate ? 'около ' : ''.tr}${oneRu(year)}$suffixRu',
     '${approximate ? 'c. ' : ''}${oneEn(year)}$suffixEn',
   );
 }

@@ -13,6 +13,7 @@ import 'map_interaction.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'quizipedia.dart';
+import 'ui_text.dart';
 
 String starLabel(Map<String, dynamic> star, bool russian) {
   final russianName = star['name_ru'];
@@ -43,11 +44,13 @@ String constellationSkyGroupLabel(ConstellationSkyGroup group, bool russian) =>
       ConstellationSkyGroup.north =>
         russian
             ? 'Севернее небесного экватора'
-            : 'North of the celestial equator',
+            : 'North of the celestial equator'.tr,
       ConstellationSkyGroup.equatorial =>
-        russian ? 'У небесного экватора' : 'Near the celestial equator',
+        russian ? 'У небесного экватора' : 'Near the celestial equator'.tr,
       ConstellationSkyGroup.south =>
-        russian ? 'Южнее небесного экватора' : 'South of the celestial equator',
+        russian
+            ? 'Южнее небесного экватора'
+            : 'South of the celestial equator'.tr,
     };
 
 class ConstellationAtlasPage extends StatefulWidget {
@@ -97,7 +100,7 @@ class _ConstellationAtlasPageState extends State<ConstellationAtlasPage> {
   }
 
   bool get _russian => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _russian ? ru : en;
+  String _t(String en, String ru) => _russian ? ru : en.tr;
   String _name(Map<String, dynamic> row) =>
       row[_russian ? 'name_ru' : 'name_en'] as String;
   String _explanation(Map<String, dynamic> row) =>
@@ -587,12 +590,12 @@ class _PickerGroups extends StatelessWidget {
     child: ExpansionTile(
       key: const Key('constellation-picker-groups'),
       title: Text(
-        russian ? 'Группы на учебной схеме' : 'Learning-pattern groups',
+        russian ? 'Группы на учебной схеме' : 'Learning-pattern groups'.tr,
       ),
       subtitle: Text(
         russian
             ? 'По среднему склонению звёзд; не прогноз видимости.'
-            : 'Mean declination; not a visibility forecast.',
+            : 'Mean declination; not a visibility forecast.'.tr,
       ),
       children: [
         Padding(
@@ -604,7 +607,9 @@ class _PickerGroups extends StatelessWidget {
               ChoiceChip(
                 key: const Key('constellation-picker-group-all'),
                 label: Text(
-                  russian ? 'Все (${rows.length})' : 'All (${rows.length})',
+                  russian
+                      ? 'Все (${rows.length})'
+                      : uiText('All ({0})', [rows.length]),
                 ),
                 selected: selected == null,
                 onSelected: (_) => onSelected(null),
@@ -688,12 +693,12 @@ class _SkyControls extends StatelessWidget {
     children: [
       for (final control in [
         (
-          label: russian ? 'Подписи' : 'Labels',
+          label: russian ? 'Подписи' : 'Labels'.tr,
           selected: names,
           onSelected: onNamesChanged,
         ),
         (
-          label: russian ? 'Линии' : 'Lines',
+          label: russian ? 'Линии' : 'Lines'.tr,
           selected: lines,
           onSelected: onLinesChanged,
         ),
@@ -737,7 +742,8 @@ class _ConstellationCanvas extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     label: russian
         ? 'Схема созвездия. Масштабируйте двумя пальцами, перемещайте и увеличивайте двойным касанием.'
-        : 'Constellation star pattern. Pinch, pan, and double-tap to inspect.',
+        : 'Constellation star pattern. Pinch, pan, and double-tap to inspect.'
+              .tr,
     child: ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: DecoratedBox(
@@ -1020,21 +1026,21 @@ class _ZoomToolbar extends StatelessWidget {
     child: Row(
       children: [
         IconButton(
-          tooltip: russian ? 'Увеличить' : 'Zoom in',
+          tooltip: russian ? 'Увеличить' : 'Zoom in'.tr,
           icon: const Icon(Icons.add),
           onPressed: onZoomIn,
         ),
         IconButton(
-          tooltip: russian ? 'Уменьшить' : 'Zoom out',
+          tooltip: russian ? 'Уменьшить' : 'Zoom out'.tr,
           icon: const Icon(Icons.remove),
           onPressed: onZoomOut,
         ),
         Tooltip(
-          message: russian ? 'Сбросить вид' : 'Reset view',
+          message: russian ? 'Сбросить вид' : 'Reset view'.tr,
           child: TextButton.icon(
             onPressed: onReset,
             icon: const Icon(Icons.replay),
-            label: Text(russian ? 'Сбросить' : 'Reset'),
+            label: Text(russian ? 'Сбросить' : 'Reset'.tr),
           ),
         ),
       ],
@@ -1058,7 +1064,7 @@ class _StarList extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        russian ? 'Звёзды: доступный список' : 'Stars: accessible list',
+        russian ? 'Звёзды: доступный список' : 'Stars: accessible list'.tr,
         style: Theme.of(context).textTheme.titleSmall,
       ),
       const SizedBox(height: 4),
@@ -1119,17 +1125,17 @@ class _StarCard extends StatelessWidget {
         children: [
           for (final row in [
             (
-              russian ? 'Звёздная величина' : 'magnitude',
+              russian ? 'Звёздная величина' : 'magnitude'.tr,
               '${star['magnitude']}',
             ),
             (
               russian
                   ? 'Прямое восхождение · J2000'
-                  : 'right ascension · J2000',
-              '${star['ra_hours']} ${russian ? 'ч' : 'h'}',
+                  : 'right ascension · J2000'.tr,
+              '${star['ra_hours']} ${russian ? 'ч' : 'h'.tr}',
             ),
             (
-              russian ? 'Склонение · J2000' : 'declination · J2000',
+              russian ? 'Склонение · J2000' : 'declination · J2000'.tr,
               '${star['dec_degrees']}°',
             ),
           ])

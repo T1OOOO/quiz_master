@@ -5,6 +5,7 @@ import 'animal_atlas.dart';
 import 'brand_atlas.dart';
 import 'food_atlas.dart';
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 enum _Collection {
   brands('Brands', 'Бренды', Icons.storefront_outlined),
@@ -106,7 +107,9 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
         .split(' ')
         .where((term) => term.isNotEmpty);
     return Scaffold(
-      appBar: AppBar(title: Text(ru ? 'Поиск по атласам' : 'Search atlases')),
+      appBar: AppBar(
+        title: Text(ru ? 'Поиск по атласам' : 'Search atlases'.tr),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -129,7 +132,7 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
                             decoration: InputDecoration(
                               labelText: ru
                                   ? 'Название или ключевое слово'
-                                  : 'Name or keyword',
+                                  : 'Name or keyword'.tr,
                               prefixIcon: const Icon(Icons.search),
                             ),
                           ),
@@ -139,7 +142,7 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
                             runSpacing: 4,
                             children: [
                               ChoiceChip(
-                                label: Text(ru ? 'Все' : 'All'),
+                                label: Text(ru ? 'Все' : 'All'.tr),
                                 selected: _collection == null,
                                 onSelected: (_) =>
                                     setState(() => _collection = null),
@@ -165,7 +168,7 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
                       child: TextButton(
                         onPressed: () => setState(() => _index = _load()),
                         child: Text(
-                          ru ? 'Повторить загрузку' : 'Retry loading',
+                          ru ? 'Повторить загрузку' : 'Retry loading'.tr,
                         ),
                       ),
                     )
@@ -200,7 +203,7 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Text(ru ? 'Ничего не найдено' : 'No results'),
+          child: Text(ru ? 'Ничего не найдено' : 'No results'.tr),
         ),
       );
     }

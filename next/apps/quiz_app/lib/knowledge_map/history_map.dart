@@ -21,6 +21,7 @@ import 'history_timeline.dart';
 import 'history_period.dart';
 import 'history_event_index.dart';
 import 'history_relief.dart';
+import '../ui_text.dart';
 
 export 'history_period.dart' show historyPeriod;
 
@@ -184,8 +185,8 @@ class _HistoryMapState extends State<HistoryMap> {
   final packs = <int, Future<List<_Polity>>>{};
   ui.Image? relief;
   late final base = _loadBase();
-  String t(String ru, String en) => widget.russian ? ru : en;
-  String name(MapCountry c) => widget.russian ? c.nameRu : c.nameEn;
+  String t(String ru, String en) => widget.russian ? ru : en.tr;
+  String name(MapCountry c) => widget.russian ? c.nameRu : c.nameEn.tr;
   String polityName(String id) =>
       widget.russian ? (polityNames[id] as String? ?? id) : id;
   String get regionName {
@@ -233,12 +234,14 @@ class _HistoryMapState extends State<HistoryMap> {
           child: Text(
             widget.russian
                 ? 'События на этой территории'
-                : 'Events in this territory',
+                : 'Events in this territory'.tr,
           ),
         ),
         PopupMenuItem(
           value: 1,
-          child: Text(widget.russian ? 'Снять выделение' : 'Clear selection'),
+          child: Text(
+            widget.russian ? 'Снять выделение' : 'Clear selection'.tr,
+          ),
         ),
       ],
     );

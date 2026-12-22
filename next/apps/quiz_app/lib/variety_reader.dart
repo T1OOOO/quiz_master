@@ -93,11 +93,11 @@ List<_Specimen> _nativeCards(String kind, bool ru) {
     final info = _assetNotes[asset] ?? _notes[row.$1];
     return (
       entry: PictureEntry(
-        name: ru ? row.$1 : row.$2,
+        name: ru ? row.$1 : row.$2.tr,
         asset: asset,
         fact: ru ? row.$3 : _expandedEnglish[asset] ?? '',
         credit: asset.startsWith('assets/quizipedia/var-pack-25.bin#')
-            ? (ru ? 'Иллюстрация · ИИ' : 'AI illustration')
+            ? (ru ? 'Иллюстрация · ИИ' : 'AI illustration'.tr)
             : credit?.$2 ?? more?.$2 ?? '',
         source: credit?.$1 ?? more?.$1 ?? '',
         licenseUrl: more?.$4 ?? '',
@@ -480,7 +480,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
               appBar: AppBar(),
               body: Center(
                 child: Text(
-                  ru ? 'Выберите больше карточек' : 'Select more cards',
+                  ru ? 'Выберите больше карточек' : 'Select more cards'.tr,
                 ),
               ),
             );
@@ -501,8 +501,8 @@ class _VarietyReaderState extends State<_VarietyReader> {
         appBar: AppBar(
           leading: IconButton(
             tooltip: detail
-                ? (ru ? 'Все карточки' : 'All cards')
-                : (ru ? 'Подборки' : 'Collections'),
+                ? (ru ? 'Все карточки' : 'All cards'.tr)
+                : (ru ? 'Подборки' : 'Collections'.tr),
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
               if (sideIndex != null) {
@@ -536,7 +536,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                     )
                     .toString(),
               ),
-              child: Text(ru ? 'Играть' : 'Play'),
+              child: Text(ru ? 'Играть' : 'Play'.tr),
             ),
             const _VarietyFeedback(),
           ],
@@ -562,7 +562,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                               ru,
                             ),
                           ),
-                          child: Text(ru ? 'Загрузить ещё раз' : 'Retry'),
+                          child: Text(ru ? 'Загрузить ещё раз' : 'Retry'.tr),
                         ),
                       );
                     }
@@ -575,7 +575,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                     final groups = _collectionGroups(item.slug, all);
                     final indices = List<int>.generate(cards.length, (i) => i);
                     Widget layout(Widget body) => ContentsLayout(
-                      title: ru ? 'Оглавление' : 'Contents',
+                      title: ru ? 'Оглавление' : 'Contents'.tr,
                       breakpoint: 890,
                       bottomInset: detail ? 76 : 0,
                       onBack: () {
@@ -604,7 +604,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                         setState(() => sideIndex = null),
                                     icon: const Icon(Icons.arrow_back),
                                     label: Text(
-                                      ru ? 'К оглавлению' : 'Contents',
+                                      ru ? 'К оглавлению' : 'Contents'.tr,
                                     ),
                                   ),
                                 ),
@@ -670,13 +670,13 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                           prefixIcon: const Icon(Icons.search),
                                           hintText: ru
                                               ? 'Найти в подборке'
-                                              : 'Search cards',
+                                              : 'Search cards'.tr,
                                           suffixIcon: q.isEmpty
                                               ? null
                                               : IconButton(
                                                   tooltip: ru
                                                       ? 'Очистить'
-                                                      : 'Clear',
+                                                      : 'Clear'.tr,
                                                   icon: const Icon(Icons.close),
                                                   onPressed: () {
                                                     query.clear();
@@ -695,8 +695,8 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                       key: const Key('variety-layout'),
                                       label: Text(
                                         grid
-                                            ? (ru ? 'Лента' : 'Feed')
-                                            : (ru ? 'Сетка' : 'Grid'),
+                                            ? (ru ? 'Лента' : 'Feed'.tr)
+                                            : (ru ? 'Сетка' : 'Grid'.tr),
                                       ),
                                       onPressed: () {
                                         grid = !grid;
@@ -725,7 +725,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                     child: Row(
                                       children: [
                                         ChoiceChip(
-                                          label: Text(ru ? 'Все' : 'All'),
+                                          label: Text(ru ? 'Все' : 'All'.tr),
                                           selected: group.isEmpty,
                                           onSelected: (_) => setState(() {
                                             group = '';
@@ -760,7 +760,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                   label: Text(
                                     ru
                                         ? 'Карта отрубов и тренажёр'
-                                        : 'Cut map and trainer',
+                                        : 'Cut map and trainer'.tr,
                                   ),
                                   onPressed: () => Navigator.of(context).push(
                                     MaterialPageRoute<void>(
@@ -811,14 +811,16 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                     refresh();
                                   },
                                   child: Text(
-                                    ru ? 'Открыть статьи' : 'Open articles',
+                                    ru ? 'Открыть статьи' : 'Open articles'.tr,
                                   ),
                                 ),
                               if (cards.isEmpty)
                                 Expanded(
                                   child: Center(
                                     child: Text(
-                                      ru ? 'Ничего не найдено' : 'No matches',
+                                      ru
+                                          ? 'Ничего не найдено'
+                                          : 'No matches'.tr,
                                     ),
                                   ),
                                 )
@@ -1208,7 +1210,7 @@ class _SpecimenStory extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 14),
                 child: Text(
-                  ru ? 'Как отличить' : 'How to recognise it',
+                  ru ? 'Как отличить' : 'How to recognise it'.tr,
                   style: t.textTheme.titleMedium?.copyWith(
                     color: t.colorScheme.primary,
                   ),
@@ -1220,7 +1222,7 @@ class _SpecimenStory extends StatelessWidget {
           if (_recipeMethods[e.asset] case final recipe?) ...[
             const SizedBox(height: 16),
             Text(
-              ru ? 'Ингредиенты' : 'Ingredients',
+              ru ? 'Ингредиенты' : 'Ingredients'.tr,
               style: t.textTheme.titleMedium,
             ),
             const SizedBox(height: 6),
@@ -1230,11 +1232,11 @@ class _SpecimenStory extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              ru ? 'Как готовят' : 'Preparation',
+              ru ? 'Как готовят' : 'Preparation'.tr,
               style: t.textTheme.titleMedium,
             ),
             const SizedBox(height: 6),
-            Text(ru ? recipe.$1 : recipe.$2, style: t.textTheme.bodyLarge),
+            Text(ru ? recipe.$1 : recipe.$2.tr, style: t.textTheme.bodyLarge),
           ],
           if (card.where.isNotEmpty && card.where != e.fact) ...[
             const SizedBox(height: 18),
@@ -1285,7 +1287,7 @@ class _SpecimenStory extends StatelessWidget {
             TextButton.icon(
               onPressed: () => context.push('/study/$id'),
               icon: const Icon(Icons.menu_book_outlined),
-              label: Text(ru ? 'Открыть статью' : 'Read more'),
+              label: Text(ru ? 'Открыть статью' : 'Read more'.tr),
             ),
           if (e.credit.isNotEmpty)
             Padding(
@@ -1295,9 +1297,9 @@ class _SpecimenStory extends StatelessWidget {
           Wrap(
             children: [
               for (final pair in [
-                (e.factSource, ru ? 'Источник' : 'Source'),
-                (e.source, ru ? 'Иллюстрация' : 'Image'),
-                (e.licenseUrl, ru ? 'Лицензия' : 'Licence'),
+                (e.factSource, ru ? 'Источник' : 'Source'.tr),
+                (e.source, ru ? 'Иллюстрация' : 'Image'.tr),
+                (e.licenseUrl, ru ? 'Лицензия' : 'Licence'.tr),
                 if (const {'beef', 'pork', 'steaks'}.contains(item.slug))
                   (
                     Uri.https('commons.wikimedia.org', '/w/index.php', {
@@ -1305,7 +1307,7 @@ class _SpecimenStory extends StatelessWidget {
                       'type': 'image',
                       'search': e.name,
                     }).toString(),
-                    ru ? 'Другие фото' : 'More photos',
+                    ru ? 'Другие фото' : 'More photos'.tr,
                   ),
               ])
                 if (pair.$1.startsWith('https://') ||
@@ -1419,7 +1421,7 @@ class _CardPagerState extends State<_CardPager> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(
-                  tooltip: ru ? 'Предыдущая карточка' : 'Previous card',
+                  tooltip: ru ? 'Предыдущая карточка' : 'Previous card'.tr,
                   onPressed: index > 0 ? () => go(index - 1) : null,
                   icon: const Icon(Icons.arrow_back),
                 ),
@@ -1433,11 +1435,11 @@ class _CardPagerState extends State<_CardPager> {
                   },
                   icon: const Icon(Icons.grid_view),
                   label: Text(
-                    "${ru ? 'Все' : 'All'} · ${index + 1} / ${widget.cards.length}",
+                    "${ru ? 'Все' : 'All'.tr} · ${index + 1} / ${widget.cards.length}",
                   ),
                 ),
                 IconButton(
-                  tooltip: ru ? 'Следующая карточка' : 'Next card',
+                  tooltip: ru ? 'Следующая карточка' : 'Next card'.tr,
                   onPressed: index + 1 < widget.cards.length
                       ? () => go(index + 1)
                       : null,

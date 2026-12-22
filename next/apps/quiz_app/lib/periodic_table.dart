@@ -21,6 +21,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'map_interaction.dart';
 import 'periodic_elements.dart';
+import 'ui_text.dart';
 
 export 'periodic_elements.dart'
     show PeriodicElement, periodicElements, ElementColorMode;
@@ -35,7 +36,7 @@ const _gridColumns = 18.6, _gridRows = 10.1;
 enum PeriodicView { table, list }
 
 String _t(BuildContext context, String en, String ru) =>
-    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
 bool _isRussian(BuildContext context) =>
     Localizations.localeOf(context).languageCode == 'ru';
@@ -1678,8 +1679,8 @@ class _TablePainter extends CustomPainter {
     }
     // These cells are explicit wayfinding links to the detached f-block rows.
     for (final (row, number, name) in [
-      (5, '57–71', russian ? 'лантаноиды' : 'lanthanoids'),
-      (6, '89–103', russian ? 'актиноиды' : 'actinoids'),
+      (5, '57–71', russian ? 'лантаноиды' : 'lanthanoids'.tr),
+      (6, '89–103', russian ? 'актиноиды' : 'actinoids'.tr),
     ]) {
       final rect = g.cellRect(row, 2).deflate(cell * .08);
       final color = colorOf(elementByNumber(row == 5 ? 57 : 89));
@@ -2015,7 +2016,7 @@ class _ElementDetails extends StatelessWidget {
   final VoidCallback? onPrevious, onNext, onTrain;
 
   String _temperature(double? kelvin, {required bool russian}) {
-    if (kelvin == null) return russian ? 'нет данных' : 'no data';
+    if (kelvin == null) return russian ? 'нет данных' : 'no data'.tr;
     final k = kelvin == kelvin.roundToDouble()
         ? kelvin.toStringAsFixed(0)
         : kelvin.toStringAsFixed(2);
@@ -2030,7 +2031,7 @@ class _ElementDetails extends StatelessWidget {
     final e = element;
     final theme = Theme.of(context);
     final russian = _isRussian(context);
-    String t(String en, String ru) => russian ? ru : en;
+    String t(String en, String ru) => russian ? ru : en.tr;
     final stateLabel = switch (e.state) {
       MatterState.solid => t('solid', 'твёрдое'),
       MatterState.liquid => t('liquid', 'жидкое'),
@@ -2780,9 +2781,11 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
   String _describe(PeriodicElement e, {required bool russian}) {
     final name = russian ? e.nameRu : e.name;
     final group = e.group == null
-        ? (russian ? 'f-ряд' : 'f-block row')
-        : (russian ? 'группа ${e.group}' : 'group ${e.group}');
-    final period = russian ? 'период ${e.period}' : 'period ${e.period}';
+        ? (russian ? 'f-ряд' : 'f-block row'.tr)
+        : (russian ? 'группа ${e.group}' : uiText('group {0}', [e.group]));
+    final period = russian
+        ? 'период ${e.period}'
+        : uiText('period {0}', [e.period]);
     return '${e.symbol} — $name, № ${e.number}: ${familySingular(e.family, russian: russian)}, $period, $group.';
   }
 
@@ -2835,7 +2838,7 @@ class _ElementTrainingPageState extends State<ElementTrainingPage> {
             const SizedBox(height: 4),
             Text(
               clue != null
-                  ? (russian ? clue.$1 : clue.$2)
+                  ? (russian ? clue.$1 : clue.$2.tr)
                   : _mode == ElementTrainingMode.find
                   ? name
                   : _t(
