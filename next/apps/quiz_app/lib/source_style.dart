@@ -75,17 +75,10 @@ class SourceScaffold extends ConsumerWidget {
                         context.push('/session');
                       },
                     ),
-                    for (final locale in [
-                      const Locale('ru'),
-                      const Locale('en'),
-                    ])
+                    for (final locale in AppLocalizations.supportedLocales)
                       ListTile(
                         leading: const Icon(Icons.language),
-                        title: Text(
-                          locale.languageCode == 'ru'
-                              ? l10n.russian
-                              : l10n.english,
-                        ),
+                        title: Text(languageName(locale)),
                         onTap: () {
                           ref.read(localeProvider.notifier).select(locale);
                           Navigator.pop(context);

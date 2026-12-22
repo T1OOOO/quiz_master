@@ -51,6 +51,30 @@ void main() {
     );
   });
 
+  test('names are translated only as a whole', () {
+    expect('Republic of Korea'.trName, 'Republic of Korea');
+    uiLanguage = 'tr';
+    expect('Republic of Korea'.trName, 'Güney Kore');
+    expect('Round 3'.trName, 'Round 3');
+  });
+
+  test('every country in the catalogue has a Turkish name', () {
+    final catalog =
+        jsonDecode(File('assets/quizipedia/catalog.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final row in catalog['countries'] as List) {
+      expect(turkishText, contains(row['name_en']));
+    }
+  });
+
+  test('every interface language can be chosen by its own name', () {
+    expect(AppLocalizations.supportedLocales.map(languageName).toSet(), {
+      'Русский',
+      'English',
+      'Türkçe',
+    });
+  });
+
   testWidgets('Material controls support Turkish', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

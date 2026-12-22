@@ -837,6 +837,12 @@ class AppScaffold extends ConsumerWidget {
           icon: const Icon(Icons.translate),
         ),
         IconButton(
+          tooltip: languageName(const Locale('tr')),
+          onPressed: () =>
+              ref.read(localeProvider.notifier).select(const Locale('tr')),
+          icon: const Icon(Icons.g_translate),
+        ),
+        IconButton(
           tooltip: AppLocalizations.of(context)!.lightTheme,
           onPressed: () =>
               ref.read(themeModeProvider.notifier).select(ThemeMode.light),

@@ -278,7 +278,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
         ? null
         : AppBar(
             title: Text(
-              widget.title ??
+              widget.title?.tr ??
                   (widget.scope == 'all'
                       ? _t('Факты', 'Facts')
                       : _section(widget.scope)),
@@ -346,7 +346,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
         .where((q) => _scope == 'all' || q.fact.scope == _scope)
         .toList();
     final fields = <String, String>{
-      for (final q in scoped) q.fact.fieldRu: q.fact.fieldEn,
+      for (final q in scoped) q.fact.fieldRu: q.fact.fieldEn.tr,
     };
     final query = _query.toLowerCase().trim();
     final visible = scoped
@@ -604,7 +604,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            _ru ? f.nameRu : f.nameEn,
+                                            _ru ? f.nameRu : f.shownName,
                                             style:
                                                 theme.textTheme.headlineSmall,
                                           ),
@@ -706,8 +706,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final f = q.fact;
-    final value = _ru ? f.valueRu : f.valueEn;
-    final name = _ru ? f.nameRu : f.nameEn;
+    final value = _ru ? f.valueRu : f.shownValue;
+    final name = _ru ? f.nameRu : f.shownName;
     final muted = theme.textTheme.labelMedium?.copyWith(
       color: colors.onSurfaceVariant,
     );
@@ -811,7 +811,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '$name · ${_ru ? f.fieldRu : f.fieldEn}',
+                          '$name · ${_ru ? f.fieldRu : f.fieldEn.tr}',
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
@@ -868,8 +868,8 @@ class _FactPracticePageState extends State<FactPracticePage> {
                       chips([
                         for (final fact in relatedFacts)
                           chip(
-                            _ru ? fact.fieldRu : fact.fieldEn,
-                            _ru ? fact.valueRu : fact.valueEn,
+                            _ru ? fact.fieldRu : fact.fieldEn.tr,
+                            _ru ? fact.valueRu : fact.shownValue,
                             ': ',
                           ),
                       ]),
@@ -966,7 +966,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
           children: [
             Text(
               _checked
-                  ? (_ru ? f.nameRu : f.nameEn)
+                  ? (_ru ? f.nameRu : f.shownName)
                   : _t('Что на фотографии?', 'Which landmark is this?'),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -1005,7 +1005,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                _ru ? option.nameRu : option.nameEn,
+                                _ru ? option.nameRu : option.shownName,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -1031,7 +1031,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                           ? _t('Верно!', 'Correct!')
                           : _t(
                               'Ваш ответ — ${options.firstWhere((e) => e.id == _chosen).nameRu}',
-                              'You chose ${options.firstWhere((e) => e.id == _chosen).nameEn}',
+                              'You chose ${options.firstWhere((e) => e.id == _chosen).shownName}',
                             ),
                     ),
                   ),
@@ -1039,7 +1039,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
               ),
               const SizedBox(height: 10),
               Text(
-                _ru ? f.valueRu : f.valueEn,
+                _ru ? f.valueRu : f.shownValue,
                 style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
               ),
               for (final source in f.sources)
@@ -1200,7 +1200,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    _ru ? f.nameRu : f.nameEn,
+                    _ru ? f.nameRu : f.shownName,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                 ),
@@ -1237,7 +1237,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                   Text(
                     _t(
                       'Правильный ответ: ${answer.textRu}',
-                      'Correct answer: ${answer.textEn}',
+                      'Correct answer: ${answer.shownText}',
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -1257,10 +1257,10 @@ class _FactPracticePageState extends State<FactPracticePage> {
                   else
                     Text(
                       f.isBreedPhoto
-                          ? (_ru ? f.valueRu : f.valueEn)
+                          ? (_ru ? f.valueRu : f.shownValue)
                           : _t(
                               '${f.nameRu} · ${f.fieldRu}: ${f.valueRu}',
-                              '${f.nameEn} · ${f.fieldEn}: ${f.valueEn}',
+                              '${f.shownName} · ${f.fieldEn.tr}: ${f.shownValue}',
                             ),
                     ),
                   if (f.scope != "countries")
@@ -1268,7 +1268,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
-                          _ru ? contextFact.valueRu : contextFact.valueEn,
+                          _ru ? contextFact.valueRu : contextFact.shownValue,
                         ),
                       ),
                   ExpansionTile(
@@ -1286,15 +1286,15 @@ class _FactPracticePageState extends State<FactPracticePage> {
                         if (option.reference case final reference?)
                           ListTile(
                             contentPadding: EdgeInsets.zero,
-                            title: Text(_ru ? option.textRu : option.textEn),
+                            title: Text(_ru ? option.textRu : option.shownText),
                             subtitle: Text(
                               f.isBreedPhoto
                                   ? (_ru
                                         ? reference.valueRu
-                                        : reference.valueEn)
+                                        : reference.shownValue)
                                   : _t(
                                       '${reference.nameRu} · ${reference.fieldRu}',
-                                      '${reference.nameEn} · ${reference.fieldEn}',
+                                      '${reference.shownName} · ${reference.fieldEn.tr}',
                                     ),
                             ),
                             trailing: reference.sources.isEmpty
@@ -1363,7 +1363,7 @@ class _FactPracticePageState extends State<FactPracticePage> {
                     onPressed: _checked ? null : () => _answer(q, choice.id),
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: Text(_ru ? choice.textRu : choice.textEn),
+                      child: Text(_ru ? choice.textRu : choice.shownText),
                     ),
                   ),
                 ),
@@ -1407,12 +1407,12 @@ class _CountryBanner extends StatelessWidget {
 }
 
 String _countryPrompt(StudyFact f, bool ru) {
-  final field = ru ? f.fieldRu : f.fieldEn;
+  final field = ru ? f.fieldRu : f.fieldEn.tr;
   if (f.fieldPath.endsWith('.relation')) {
     final item = field.substring(field.indexOf(':') + 1).trim();
     return ru
         ? 'Как связаны ${f.nameRu} и $item?'
-        : uiText('How are {0} and {1} connected?', [f.nameEn, item]);
+        : uiText('How are {0} and {1} connected?', [f.shownName, item]);
   }
   final prompts = switch (f.fieldPath.split('.').first) {
     'waters' => (
@@ -1482,9 +1482,9 @@ String _countryPrompt(StudyFact f, bool ru) {
       ),
       _ => (
         'Выберите подходящий вариант. ${f.fieldRu}',
-        'Choose the matching answer. ${f.fieldEn}',
+        'Choose the matching answer. ${f.fieldEn.tr}',
       ),
     },
   };
-  return '${ru ? f.nameRu : f.nameEn} · ${ru ? prompts.$1 : prompts.$2.tr}';
+  return '${ru ? f.nameRu : f.shownName} · ${ru ? prompts.$1 : prompts.$2.tr}';
 }

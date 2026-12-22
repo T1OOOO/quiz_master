@@ -80,12 +80,7 @@ Future<void> showAppearanceSheet(
             for (final locale in AppLocalizations.supportedLocales)
               ListTile(
                 leading: const Icon(Icons.translate),
-                title: Text(switch (locale.languageCode) {
-                  'ru' => 'Русский',
-                  'en' => 'English',
-                  'tr' => 'Türkçe',
-                  _ => locale.toLanguageTag(),
-                }),
+                title: Text(languageName(locale)),
                 selected: locale == language,
                 trailing: locale == language ? const Icon(Icons.check) : null,
                 onTap: () => ref.read(localeProvider.notifier).select(locale),

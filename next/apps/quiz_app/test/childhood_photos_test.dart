@@ -175,8 +175,7 @@ void main() {
       await tester.ensureVisible(secondCorrect);
       await tester.pumpAndSettle();
       await tester.tap(secondCorrect);
-      // A correct answer moves on by itself after a short confirmation.
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
       expect(
         find.descendant(
           of: secondCorrect,
@@ -184,10 +183,8 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('Correct!'), findsOneWidget);
       expect(secondAdult, findsOneWidget);
-      await tester.pump(const Duration(seconds: 1));
-      await tester.pumpAndSettle();
-      expect(secondAdult, findsNothing);
     });
   }
 }

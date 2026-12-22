@@ -37,12 +37,16 @@ class StudyFact {
   final String fieldRu, fieldEn, valueRu, valueEn;
   final List<FactSource> sources;
 
+  /// Country facts are short names and numbers with known Turkish forms.
+  String get shownName => scope == 'countries' ? nameEn.trName : nameEn;
+  String get shownValue => scope == 'countries' ? valueEn.trName : valueEn;
+
   bool get isBreedPhoto =>
       scope == 'animals' && fieldPath.startsWith('breed.photo.');
 }
 
 String factQuestionPrompt(StudyFact fact, {required bool russian}) {
-  final name = russian ? fact.nameRu : fact.nameEn;
+  final name = russian ? fact.nameRu : fact.shownName;
   final field = russian ? fact.fieldRu : fact.fieldEn;
   if (fact.isBreedPhoto) {
     return russian
@@ -88,6 +92,9 @@ class FactChoice {
   });
   final String id, textRu, textEn;
   final StudyFact? reference;
+
+  String get shownText =>
+      reference?.scope == 'countries' ? textEn.trName : textEn;
 }
 
 class FactQuestion {

@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 String _atlasQuizLabel(BuildContext context, String en, String ru) =>
-    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
 class _LibraryTopic {
   const _LibraryTopic(

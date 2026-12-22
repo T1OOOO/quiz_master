@@ -760,7 +760,7 @@ Future<List<PictureEntry>> _originalEntries(
         for (final row in catalog['countries'] as List)
           if (flags[row['id']] case final String flag)
             PictureEntry(
-              name: local(row, 'name'),
+              name: ru ? local(row, 'name') : local(row, 'name').trName,
               flag: flag,
               fact: stories[row['id']] == null
                   ? ''
@@ -2104,6 +2104,7 @@ class _PictureRoundState extends State<_PictureRound> {
         answer.parentKey == null &&
         answer.audio == null &&
         answer.flag == null &&
+        answer.reveal == null &&
         !widget.topic.isTest) {
       final activeRound = _round;
       final activeIndex = _index;
@@ -2187,7 +2188,7 @@ class _PictureRoundState extends State<_PictureRound> {
           ? null
           : AppBar(
               title: Text(
-                widget.title ?? (ru ? widget.topic.ru : widget.topic.en),
+                widget.title ?? (ru ? widget.topic.ru : widget.topic.en.tr),
               ),
               actions: [
                 if (switch (widget.topic) {
@@ -2763,6 +2764,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                     answer.audio != null ||
                                     answer.flag != null ||
                                     answer.parentKey != null ||
+                                    answer.reveal != null ||
                                     widget.topic.isTest)) ...[
                               Text(
                                 key: answer.flag != null && reveal == null
@@ -3306,7 +3308,9 @@ Future<List<QuizChapter>> pictureChapters(
     for (final country in catalog['countries']) {
       final row = byCode[country['id']];
       if (row == null) continue;
-      final name = country[ru ? 'name_ru' : 'name_en'] as String;
+      final name = ru
+          ? country['name_ru'] as String
+          : (country['name_en'] as String).trName;
       sections[name] = switch ((row['region'], row['subregion'])) {
         ('Europe', 'Northern Europe' || 'Western Europe' || 'Eastern Europe') =>
           (

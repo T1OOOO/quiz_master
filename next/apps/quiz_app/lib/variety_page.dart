@@ -503,7 +503,7 @@ class _VarietyCard extends StatelessWidget {
                   Text(
                     ru
                         ? item.description
-                        : 'Browse the gallery or start a quiz',
+                        : 'Browse the gallery or start a quiz'.tr,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
