@@ -695,7 +695,7 @@ String _questionProgressLabel(BuildContext context, QuestionProgress progress) {
 String _feedbackLabel(BuildContext context, bool correct) =>
     Localizations.localeOf(context).languageCode == 'ru'
     ? (correct ? 'Верно' : 'Неверно')
-    : (correct ? 'Correct' : 'Incorrect');
+    : (correct ? 'Correct' : 'Incorrect').tr;
 
 String? _submittedAnswerText(JourneyState journey) {
   final answer =

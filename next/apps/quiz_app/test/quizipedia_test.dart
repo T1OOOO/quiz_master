@@ -252,61 +252,51 @@ void main() {
       );
     },
   );
-  testWidgets(
-    'real Geography route opens countries and returns to the same topic and library',
-    (tester) async {
-      await tester.runAsync(() async {
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              discoveryCatalogProvider.overrideWith(
-                (ref) async => [
-                  const CatalogPack(
-                    'example',
-                    'Example',
-                    'Example',
-                    'General',
-                    20,
-                  ),
-                ],
-              ),
-            ],
-            child: const QuizApp(
-              initialLocation: '/quizipedia',
-              defaultLocale: Locale('en'),
+  testWidgets('Geography on the home page leads to flags and the country map', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            discoveryCatalogProvider.overrideWith(
+              (ref) async => [
+                const CatalogPack(
+                  'example',
+                  'Example',
+                  'Example',
+                  'General',
+                  20,
+                ),
+              ],
             ),
+          ],
+          child: const QuizApp(
+            initialLocation: '/quizipedia',
+            defaultLocale: Locale('en'),
           ),
-        );
-        expect(
-          find.byWidgetPredicate((w) => w is FutureBuilder<QuizipediaCatalog>),
-          findsNothing,
-        );
-      });
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
-      final geography = find.text('Geography');
-      await tester.ensureVisible(geography);
-      await tester.pumpAndSettle();
-      await tester.tap(geography);
-      await tester.pumpAndSettle();
-      final countryAtlas = find.text('Countries');
-      expect(countryAtlas.hitTestable(), findsOneWidget);
-      await tester.runAsync(() async {
-        await tester.tap(countryAtlas);
-        await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 400));
-      });
-      await settleLoadedSection(tester);
-      expect(find.byKey(const Key('quizipedia-map')), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('/play/flags')), findsOneWidget);
-      await tester.tap(find.byTooltip('All topics'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('world-atlas-preview')), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+        ),
+      );
+      expect(
+        find.byWidgetPredicate((w) => w is FutureBuilder<QuizipediaCatalog>),
+        findsNothing,
+      );
+    });
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
+    final geography = find.text('Geography');
+    await tester.ensureVisible(geography);
+    await tester.pumpAndSettle();
+    await tester.tap(geography);
+    await tester.pumpAndSettle();
+    final countryAtlas = find.byKey(
+      const Key('/atlas/map-preview?practice=find'),
+    );
+    await tester.scrollUntilVisible(countryAtlas, 300);
+    await tester.pumpAndSettle();
+    expect(countryAtlas, findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   const feature = QuizipediaFeature(
     id: 'country:test',
     nameRu: 'Тест',

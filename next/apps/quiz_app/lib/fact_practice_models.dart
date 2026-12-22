@@ -209,28 +209,32 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
   final vascularSources = _sourceMap(vascular);
   for (final row in _rows(vascular['organs'])) {
     final references = _refs(vascularSources, _strings(row['source_ids']));
-    for (final (path, label, ru, en) in [
+    for (final (path, label, labelEn, ru, en) in [
       (
         'name_la',
         'Латинское название',
+        'Latin name',
         _text(row, 'name_la'),
         _text(row, 'name_la'),
       ),
       (
         'position',
         'Расположение',
+        'Position',
         _text(row, 'position_ru'),
         _text(row, 'position_en'),
       ),
       (
         'function',
         'Роль',
+        'Role',
         _text(row, 'function_ru'),
         _text(row, 'function_en'),
       ),
       (
         'fact',
         'Факт',
+        'Fact',
         _text(_rows(row['facts']).first, 'text_ru'),
         _text(_rows(row['facts']).first, 'text_en'),
       ),
@@ -243,7 +247,7 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
         _text(row, 'name_en'),
         path,
         label,
-        label,
+        labelEn,
         ru,
         en,
         references,

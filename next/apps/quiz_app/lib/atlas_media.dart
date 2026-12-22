@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 bool _textSheet(Object? path) =>
     path is String &&
@@ -202,7 +203,7 @@ class AtlasMedia extends StatelessWidget {
       final rawTitle = (row['atlas_title_ru'] ?? row['atlas_title']) as String?;
       final atlasTitle = rawTitle?.trim().isNotEmpty == true
           ? rawTitle!.trim()
-          : 'Визуальный атлас';
+          : localText(context, 'Визуальный атлас', 'Visual atlas');
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -212,11 +213,15 @@ class AtlasMedia extends StatelessWidget {
             children: [
               TextButton.icon(
                 icon: const Icon(Icons.info_outline, size: 16),
-                label: const Text('Изображение и автор'),
+                label: Text(
+                  localText(context, 'Изображение и автор', 'Image and author'),
+                ),
                 onPressed: () => showDialog<void>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
-                    title: const Text('Об изображении'),
+                    title: Text(
+                      localText(context, 'Об изображении', 'About the image'),
+                    ),
                     content: SingleChildScrollView(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -227,11 +232,23 @@ class AtlasMedia extends StatelessWidget {
                           ),
                           TextButton(
                             onPressed: () => _open(row['source_url']),
-                            child: const Text('Источник изображения'),
+                            child: Text(
+                              localText(
+                                context,
+                                'Источник изображения',
+                                'Image source',
+                              ),
+                            ),
                           ),
                           TextButton(
                             onPressed: () => _open(row['license_url']),
-                            child: const Text('Условия использования'),
+                            child: Text(
+                              localText(
+                                context,
+                                'Условия использования',
+                                'Terms of use',
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -239,7 +256,7 @@ class AtlasMedia extends StatelessWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(dialogContext),
-                        child: const Text('Закрыть'),
+                        child: Text(localText(context, 'Закрыть', 'Close')),
                       ),
                     ],
                   ),
@@ -248,7 +265,9 @@ class AtlasMedia extends StatelessWidget {
               if (atlasAsset != null)
                 TextButton.icon(
                   icon: const Icon(Icons.grid_view_outlined, size: 16),
-                  label: const Text('Визуальный атлас'),
+                  label: Text(
+                    localText(context, 'Визуальный атлас', 'Visual atlas'),
+                  ),
                   onPressed: () => showDialog<void>(
                     context: context,
                     builder: (dialogContext) => AlertDialog(
@@ -270,7 +289,7 @@ class AtlasMedia extends StatelessWidget {
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(dialogContext),
-                          child: const Text('Закрыть'),
+                          child: Text(localText(context, 'Закрыть', 'Close')),
                         ),
                       ],
                     ),

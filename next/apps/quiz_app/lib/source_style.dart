@@ -347,7 +347,7 @@ class SourceFolderCard extends StatelessWidget {
       fontWeight: FontWeight.w600,
     );
     final titleText = Text(
-      title,
+      categoryLabel(context, title),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: titleStyle,

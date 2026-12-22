@@ -86,11 +86,15 @@ class FoodDishMedia extends StatelessWidget {
         ClipRRect(borderRadius: BorderRadius.circular(8), child: image),
         TextButton.icon(
           icon: const Icon(Icons.info_outline, size: 16),
-          label: const Text('Изображение и автор'),
+          label: Text(
+            localText(context, 'Изображение и автор', 'Image and author'),
+          ),
           onPressed: () => showDialog<void>(
             context: context,
             builder: (dialogContext) => AlertDialog(
-              title: const Text('Об изображении'),
+              title: Text(
+                localText(context, 'Об изображении', 'About the image'),
+              ),
               content: Text('${photo.attribution}\n${photo.license}'),
               actions: [
                 TextButton(
@@ -98,18 +102,22 @@ class FoodDishMedia extends StatelessWidget {
                     Uri.parse(photo.sourceUrl),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('Источник изображения'),
+                  child: Text(
+                    localText(context, 'Источник изображения', 'Image source'),
+                  ),
                 ),
                 TextButton(
                   onPressed: () => launchUrl(
                     Uri.parse(photo.licenseUrl),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('Условия использования'),
+                  child: Text(
+                    localText(context, 'Условия использования', 'Terms of use'),
+                  ),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Закрыть'),
+                  child: Text(localText(context, 'Закрыть', 'Close')),
                 ),
               ],
             ),
@@ -372,7 +380,10 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
                 ),
               ),
               IconButton(
-                tooltip: _t('Close detail', 'Закрыть'),
+                tooltip: _t(
+                  'Close detail',
+                  localText(context, 'Закрыть', 'Close'),
+                ),
                 onPressed: () => setState(() => _selected = null),
                 icon: const Icon(Icons.close),
               ),

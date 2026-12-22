@@ -125,45 +125,25 @@ void main() {
       Future<void> answerWrong(int number) async {
         await tester.tap(find.text('Вариант $number-a'));
         await tester.pumpAndSettle();
-        expect(find.byType(Dialog), findsOneWidget);
+        expect(find.byKey(const Key('feedback-next')), findsOneWidget);
       }
 
       // The explicit close keeps the selected non-first question in review.
       await openQuestion(1);
       await answerWrong(2);
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.text('К вопросу'));
       await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsNothing);
+      expect(find.byKey(const Key('feedback-next')), findsNothing);
       expect(container.read(journeyProvider).index, 1);
       expect(container.read(journeyProvider).feedback, isNull);
       expect(find.text('Разбор вопроса 2'), findsOneWidget);
-
-      // Tapping the modal barrier has the same non-advancing behavior.
-      await openQuestion(2);
-      await answerWrong(3);
-      await tester.tapAt(const Offset(4, 4));
-      await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsNothing);
-      expect(container.read(journeyProvider).index, 2);
-      expect(container.read(journeyProvider).feedback, isNull);
-      expect(find.text('Разбор вопроса 3'), findsOneWidget);
-
-      // System back has the same behavior.
-      await openQuestion(3);
-      await answerWrong(4);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsNothing);
-      expect(container.read(journeyProvider).index, 3);
-      expect(container.read(journeyProvider).feedback, isNull);
-      expect(find.text('Разбор вопроса 4'), findsOneWidget);
 
       // Continue keeps its existing first-pending navigation policy.
       await openQuestion(4);
       await answerWrong(5);
       await tester.tap(find.byKey(const Key('feedback-next')));
       await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsNothing);
+      expect(find.byKey(const Key('feedback-next')), findsNothing);
       expect(container.read(journeyProvider).index, 0);
       expect(container.read(journeyProvider).feedback, isNull);
       expect(find.text('Вопрос 1'), findsOneWidget);

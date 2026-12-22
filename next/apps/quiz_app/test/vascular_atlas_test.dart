@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/vascular_atlas.dart';
 
@@ -15,14 +16,17 @@ Map<String, dynamic> _record(
   'id': id,
   'name_ru': name,
   'name_en': id,
+  'name_la': id,
   'vascular_class': vesselClass,
   'circuits': [circuit],
   'region': region,
   'position_ru': 'Расположение $name',
+  'position_en': 'Position of $id',
   'function_ru': 'Роль $name',
+  'function_en': 'Role of $id',
   'source_ids': ['openstax'],
   'facts': [
-    {'text_ru': 'Факт $name'},
+    {'text_ru': 'Факт $name', 'text_en': 'Fact about $id'},
   ],
 };
 
@@ -104,17 +108,18 @@ class _Bundle extends CachingAssetBundle {
 }
 
 void main() {
-  test('three source-linked study fields are generated per vessel', () {
+  test('four source-linked study fields are generated per vessel', () {
     final atlas = VascularAtlas.fromJson(_fixture);
     final facts = vascularStudyFacts(atlas.records, atlas.sources);
-    expect(facts, hasLength(18));
+    expect(facts, hasLength(24));
     expect(facts.map((fact) => fact.fieldPath).toSet(), {
+      'name_la',
       'position',
       'function',
       'fact',
     });
     expect(facts.map((fact) => fact.nameRu).toSet(), hasLength(6));
-    expect(facts.first.id, 'vascular:aorta:position');
+    expect(facts.first.id, 'vascular:aorta:name_la');
     expect(
       facts.every((fact) => fact.sources.single.url.startsWith('https://')),
       isTrue,
@@ -150,7 +155,12 @@ void main() {
     await tester.pumpWidget(
       DefaultAssetBundle(
         bundle: bundle,
-        child: MaterialApp(home: VascularAtlasPage(bundle: bundle)),
+        child: MaterialApp(
+          locale: const Locale('ru'),
+          supportedLocales: const [Locale('ru'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: VascularAtlasPage(bundle: bundle),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -183,7 +193,12 @@ void main() {
     await tester.pumpWidget(
       DefaultAssetBundle(
         bundle: bundle,
-        child: MaterialApp(home: VascularAtlasPage(bundle: bundle)),
+        child: MaterialApp(
+          locale: const Locale('ru'),
+          supportedLocales: const [Locale('ru'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: VascularAtlasPage(bundle: bundle),
+        ),
       ),
     );
     await tester.pumpAndSettle();

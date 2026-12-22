@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/animal_atlas.dart';
 import 'package:quiz_app/atlas_media.dart';
@@ -55,6 +56,9 @@ Widget _app({
   return DefaultAssetBundle(
     bundle: bundle,
     child: MaterialApp(
+      locale: const Locale('ru'),
+      supportedLocales: const [Locale('ru'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context)
             .copyWith(textScaler: TextScaler.linear(textScale)),
@@ -178,11 +182,14 @@ void main() {
     ]);
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ru'),
+        supportedLocales: const [Locale('ru'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: FactPracticePage(scope: 'animals', facts: facts),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Search and filters'));
+    await tester.tap(find.byTooltip('Поиск и фильтры'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Ликой');
     await tester.pumpAndSettle();
@@ -191,7 +198,7 @@ void main() {
     await tester.tap(target);
     await tester.pumpAndSettle();
 
-    expect(find.text('Which breed is in the photo?'), findsOneWidget);
+    expect(find.text('Какая порода на фото?'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -239,7 +246,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(breeds: BreedAtlas.cats));
     await tester.pumpAndSettle();
-    final practice = find.text('Practice');
+    final practice = find.text('Практика');
     expect(practice.hitTestable(), findsOneWidget);
     expect(
       tester.getTopLeft(practice).dy,
@@ -255,14 +262,14 @@ void main() {
     await tester.pumpWidget(_app(breeds: BreedAtlas.dogs));
     await tester.pumpAndSettle();
 
-    expect(find.text('Theory'), findsOneWidget);
-    expect(find.text('Practice'), findsOneWidget);
+    expect(find.text('Теория'), findsOneWidget);
+    expect(find.text('Практика'), findsOneWidget);
     // Theory lists the same individually photographed breed records that the
     // practice deck will ask about; it must not start as a four-photo collage.
     expect(find.byKey(const Key('animal-beagle')), findsOneWidget);
     expect(find.byKey(const Key('animal-poodle')), findsOneWidget);
 
-    await tester.tap(find.text('Practice'));
+    await tester.tap(find.text('Практика'));
     await tester.pumpAndSettle();
     expect(find.byType(FactPracticePage), findsOneWidget);
   });
@@ -283,7 +290,7 @@ void main() {
     );
     expect(tester.getSize(image).width, greaterThanOrEqualTo(96));
     expect(tester.widget<AtlasMedia>(image).preferFullAsset, isTrue);
-    expect(find.text('Practice').hitTestable(), findsOneWidget);
+    expect(find.text('Практика').hitTestable(), findsOneWidget);
   });
 
   testWidgets('wide animal cards fit two lines of each label at large text', (

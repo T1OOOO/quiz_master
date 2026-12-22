@@ -8,6 +8,11 @@ import 'package:quiz_app/quizipedia.dart';
 Future<void> _startSkyTraining(WidgetTester tester, AssetBundle bundle) async {
   await tester.pumpWidget(MaterialApp(home: QuizipediaPage(bundle: bundle)));
   await tester.pumpAndSettle();
+  final space = find.text('Nature and space');
+  await tester.ensureVisible(space);
+  await tester.pumpAndSettle();
+  await tester.tap(space);
+  await tester.pumpAndSettle();
   final sky = find.text('J2000 constellation atlas');
   await tester.scrollUntilVisible(sky, 200);
   await tester.tap(sky);

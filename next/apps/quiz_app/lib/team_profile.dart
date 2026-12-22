@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 final _profiles = rootBundle
     .loadString('assets/quizipedia/team_profiles.json')
     .then((text) => jsonDecode(text) as Map<String, dynamic>);
@@ -73,13 +75,23 @@ class TeamProfile extends StatelessWidget {
               detail(Icons.pets_rounded, row['label'], row['symbol']),
               detail(
                 Icons.emoji_events_outlined,
-                'В истории команды',
+                localText(
+                  context,
+                  'В истории команды',
+                  "From the team's history",
+                ),
                 row['highlight'],
               ),
               TextButton.icon(
                 onPressed: () => launchUrl(Uri.parse(row['source'])),
                 icon: const Icon(Icons.open_in_new, size: 16),
-                label: const Text('Подробнее о команде'),
+                label: Text(
+                  localText(
+                    context,
+                    'Подробнее о команде',
+                    'More about the team',
+                  ),
+                ),
               ),
             ],
           ),

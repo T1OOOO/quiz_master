@@ -43,16 +43,12 @@ class _QuestionArt extends StatelessWidget {
       if (index == null || item == null) return const SizedBox.shrink();
       final ru = Localizations.localeOf(context).languageCode == 'ru';
       Widget frame(Widget child) => Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: 500,
-                  maxHeight: 312,
-                ),
-                child: child,
-              ),
-            );
-      if (item.first == 'photo')
-        return frame(_ReadingImage(path: item[1]));
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 500, maxHeight: 312),
+          child: child,
+        ),
+      );
+      if (item.first == 'photo') return frame(_ReadingImage(path: item[1]));
       final focus = item.first == 'focus';
       final scene = item.first == 'scene' || focus;
       Widget diagram() => ClipRRect(

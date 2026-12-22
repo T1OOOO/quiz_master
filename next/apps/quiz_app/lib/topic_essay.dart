@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'essay_pack.dart';
+import 'ui_text.dart';
 
 class TopicEssay extends StatelessWidget {
   const TopicEssay(this.topic, {super.key, this.fallback, this.page = false});
@@ -28,7 +29,11 @@ class TopicEssay extends StatelessWidget {
           return fallback ??
               Center(
                 child: Text(
-                  'Не удалось загрузить статью. Откройте тему ещё раз.',
+                  localText(
+                    context,
+                    'Не удалось загрузить статью. Откройте тему ещё раз.',
+                    'The article could not load. Open the topic again.',
+                  ),
                 ),
               );
         if (!snapshot.hasData) return const LinearProgressIndicator();
@@ -53,7 +58,11 @@ class TopicEssay extends StatelessWidget {
             Semantics(
               button: true,
               label: d['caption'],
-              hint: 'Увеличить иллюстрацию',
+              hint: localText(
+                context,
+                'Увеличить иллюстрацию',
+                'Enlarge illustration',
+              ),
               child: InkWell(
                 onTap: () => showDialog<void>(
                   context: context,
@@ -136,9 +145,16 @@ class TopicEssay extends StatelessWidget {
             if (d['photo'] != null || d['licenseUrl'] != null)
               Wrap(
                 children: [
-                  if (d['photo'] != null) link('Иллюстрация', d['photo']),
+                  if (d['photo'] != null)
+                    link(
+                      localText(context, 'Иллюстрация', 'Illustration'),
+                      d['photo'],
+                    ),
                   if (d['licenseUrl'] != null)
-                    link('Лицензия', d['licenseUrl']),
+                    link(
+                      localText(context, 'Лицензия', 'Licence'),
+                      d['licenseUrl'],
+                    ),
                 ],
               ),
           ];
@@ -188,7 +204,10 @@ class TopicEssay extends StatelessWidget {
                       }),
                   ],
                   const Divider(height: 26),
-                  Text('Источники', style: theme.textTheme.titleMedium),
+                  Text(
+                    localText(context, 'Источники', 'Sources'),
+                    style: theme.textTheme.titleMedium,
+                  ),
                   for (final url in sources)
                     Align(
                       alignment: Alignment.centerLeft,

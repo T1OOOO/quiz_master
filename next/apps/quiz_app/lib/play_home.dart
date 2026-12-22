@@ -489,31 +489,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final difference = rank(a).compareTo(rank(b));
         return difference == 0 ? a.compareTo(b) : difference;
       });
-    String label(String topic) => ru
-        ? topic
-        : const {
-                'География': 'Geography',
-                'Природа': 'Nature',
-                'Кино': 'Cinema',
-                'Музыка': 'Music',
-                'История': 'History',
-                'Люди': 'People',
-                'Гастрономия': 'Food and drink',
-                'Искусство': 'Art',
-                'Биология': 'Biology',
-                'Спорт': 'Sport',
-                'Наука': 'Science',
-                'Техника': 'Technology',
-                'Мифология': 'Mythology',
-                'Литература': 'Literature',
-                'Игры': 'Games',
-                'Новый Год': 'New Year',
-                'Филология': 'Philology',
-                'Подготовка': 'Preparation',
-                'Психология': 'Psychology',
-                'Филии': 'Philias',
-              }[topic] ??
-              topic;
+    String label(String topic) => categoryLabel(context, topic);
     final overview = current == null && _query.trim().isEmpty;
     final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
