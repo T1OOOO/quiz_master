@@ -21445,35 +21445,15 @@
     "size": 31914,
     "sha256": "b8d9a1c0ce2744d6bcee3d89d3a5feec9693e7439ee607c6035cdf044e9a4eb1"
   },
-  "beef/Bone marrow": {
-    "asset": "assets/quizipedia/guide-photos/add-182.bin",
-    "author": "Прикли",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Roast_Bone_Marrow.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "offset": 129502,
-    "size": 73358,
-    "sha256": "72d2a7e8e4d96dd3f6d2cc3517744d6464e31f524adff2725c2bb8f42bc911b4"
-  },
   "beef/Corned beef": {
     "asset": "assets/quizipedia/guide-photos/add-182.bin",
     "author": "BrokenSphere",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Cooked_corned_beef.JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 202860,
+    "offset": 129502,
     "size": 68586,
     "sha256": "2e48f78495d4f23566059316e02683298c08896a0a19f8e9b956d74dda2adc9b"
-  },
-  "beef/Tripe": {
-    "asset": "assets/quizipedia/guide-photos/add-182.bin",
-    "author": "Lucarelli",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Trippa.jpg",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 271446,
-    "size": 27180,
-    "sha256": "234f69a3d7e809dc157c656280250a8e1fc1fac7bc4c7f4ae8fb2abb2130bda9"
   },
   "berries/Crowberry": {
     "asset": "assets/quizipedia/guide-photos/add-182.bin",
@@ -21481,7 +21461,7 @@
     "license": "CC BY-SA 3.0 de",
     "source": "https://commons.wikimedia.org/wiki/File:Empetrum_nigrum_by_Maseltov_2.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-    "offset": 298626,
+    "offset": 198088,
     "size": 46180,
     "sha256": "855d9502899152bade6e6441dfd9f0ce7ba5f9f1ca3001fc9319ee97555c4986"
   },
@@ -21491,7 +21471,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:MiracleBerry.jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 344806,
+    "offset": 244268,
     "size": 32024,
     "sha256": "1f19b6c9e3ded344755459a5902b3a76e696e7e09abe9790e8defb399488c9d8"
   },
@@ -21501,7 +21481,7 @@
     "license": "CC BY-SA 2.0 kr",
     "source": "https://commons.wikimedia.org/wiki/File:Boricha_(barley_tea).jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
-    "offset": 376830,
+    "offset": 276292,
     "size": 34392,
     "sha256": "4097b4f87d18b2c6174d30ec795c67bd5108b01d0992bac53c278b10b063fd73"
   },
@@ -21511,7 +21491,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Genmaicha.JPG",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 411222,
+    "offset": 310684,
     "size": 33742,
     "sha256": "a299169429b7735da4338a54a8196d1f60eacff487b25da92c5a5c109d33c562"
   },
@@ -21521,7 +21501,7 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Glass_of_sugarcane_juice.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "offset": 444964,
+    "offset": 344426,
     "size": 22370,
     "sha256": "d93412894bb8a71a4dd90440d6511a2fd9b34910ace4015444ff84f1b54206e1"
   },
@@ -21531,7 +21511,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ben_W_Bell_Soda_Bread_Farl_05_June_2007.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 467334,
+    "offset": 366796,
     "size": 36662,
     "sha256": "3c6cd62d2fce66ce7a90261a0931d729d619db54f8e83b23ef2b6cc3cf187736"
   },
@@ -21541,7 +21521,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:MOS_rice_burger_(cropped).JPG",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 503996,
+    "offset": 403458,
     "size": 42392,
     "sha256": "e88cdfcfb83f5a7c4260c7d9341da4328cc635bdaffb6dd38dc75d9b66cc5f2c"
   },
@@ -21551,7 +21531,7 @@
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pimm%27s_Cup.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "offset": 546388,
+    "offset": 445850,
     "size": 36454,
     "sha256": "1c78e9cf9300255c30934fddcf1c1825aa135be1d11924a68b202747d741b793"
   },
@@ -21561,7 +21541,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bottarga_from_Preveza_Greece.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 582842,
+    "offset": 482304,
     "size": 55144,
     "sha256": "73fd4546073b6a7495e086922b2b1a97e4587eed9e5c2d8ab6b01264575e8a51"
   },
@@ -21571,7 +21551,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Laxr%C3%A4tter.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 637986,
+    "offset": 537448,
     "size": 50432,
     "sha256": "a8f8d1fa4e337ec807c34d1c522b045699c769604cec6e503f9b44c40f4d9560"
   },
@@ -21581,7 +21561,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Katsuobushi_02.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 688418,
+    "offset": 587880,
     "size": 31294,
     "sha256": "1cbd337468eae6cf399891ea04220c5535deec513b36c5fb656dfbd3954ecc62"
   },
@@ -21591,7 +21571,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Drying_Stockfish_Lofoten_2009_2.JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 719712,
+    "offset": 619174,
     "size": 108112,
     "sha256": "9548de2a5f7ec5c1d35cea1186243d3faed4487cb6616b6932f2b1ec19058091"
   },
@@ -21601,7 +21581,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Boza.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 827824,
+    "offset": 727286,
     "size": 52664,
     "sha256": "564aff1aef3f9e48de3dfab34a3f591edd826fa07099991a485645d3fcad25b4"
   },
@@ -21611,7 +21591,7 @@
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Horchata_de_chufa_2.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "offset": 880488,
+    "offset": 779950,
     "size": 25734,
     "sha256": "cf1e0d4de038ea2f4a36ab5fd1f74942c0e4d8fe78ec2751b32a80616455e7f2"
   },
@@ -21621,7 +21601,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Salep_drink.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 906222,
+    "offset": 805684,
     "size": 34956,
     "sha256": "0158bb07a4e8ce4d9dc0bdb97ada32a504ddcf90cd58a49b84b384bcd7fb0c5b"
   },
@@ -21631,7 +21611,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B1%D0%B8%D1%82%D0%B5%D0%BD%D1%8C_(%D0%B7%D0%B1%D0%B8%D1%82%D0%B5%D0%BD%D1%8C)_%D1%80%D0%B6%D0%B0%D0%BD%D0%BE%D0%B9.JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 941178,
+    "offset": 840640,
     "size": 18576,
     "sha256": "5ea8295611bb42f2e622e0647cf82e52661d3131b9bfac3fd5b975333408a6ea"
   },
@@ -21765,23 +21745,13 @@
     "size": 36652,
     "sha256": "dfbe3c3e11956de4f35a719462fa02b1f037e1b8e5bbf288639726e8744a312e"
   },
-  "insects/Mole cricket": {
-    "asset": "assets/quizipedia/guide-photos/add-183.bin",
-    "author": "Bouke ten Cate",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Veenmol_-_European_mole_cricket_-_Gryllotalpa_gryllotalpa.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "offset": 654330,
-    "size": 16044,
-    "sha256": "662a930ac250e09064bfd806bee7dcb5d3cbc0c0e14b178b0b7a2d031e217d4e"
-  },
   "landmarks/Chand Baori": {
     "asset": "assets/quizipedia/guide-photos/add-183.bin",
     "author": "Chainwit.",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_(July_2022).jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "offset": 670374,
+    "offset": 654330,
     "size": 58702,
     "sha256": "0094cac0ef086321e7c17cc3d6cf982d1fece8848d0bd5d6a23045143a40550b"
   },
@@ -21791,7 +21761,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City_9910_Nevit.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 729076,
+    "offset": 713032,
     "size": 25222,
     "sha256": "eff6f71c6fd591b58c4471b05d867d4920ffc7aeefaebd7608f6c6d267740def"
   },
@@ -21801,19 +21771,9 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 754298,
+    "offset": 738254,
     "size": 81758,
     "sha256": "62bc11ea039baa3ef546cff6e791b6fd654af78f2b557d65cf5065f747dafc05"
-  },
-  "landmarks/Lalibela": {
-    "asset": "assets/quizipedia/guide-photos/add-183.bin",
-    "author": "Sailko",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "offset": 836056,
-    "size": 95544,
-    "sha256": "1ef154d8d0cadd079f508c1478bad43bfe4b769e047b408ef8520824cf198e2c"
   },
   "landmarks/Mount Nemrut": {
     "asset": "assets/quizipedia/guide-photos/add-183.bin",
@@ -21821,7 +21781,7 @@
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mount_Nemrut_-_East_Terrace_(4961323529).jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "offset": 931600,
+    "offset": 820012,
     "size": 71544,
     "sha256": "773d94d07d81e9ea7303e45ad14c4da8996e66d15a508d7de5fdf48ae2f46625"
   },
