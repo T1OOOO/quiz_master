@@ -132,10 +132,7 @@ class SourceScaffold extends ConsumerWidget {
                                   ).toString(),
                                 );
                               },
-                              icon: Icon(
-                                Icons.arrow_back,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                              icon: const BackGlyph(),
                             ),
                             IconButton(
                               key: const Key('nav-home'),

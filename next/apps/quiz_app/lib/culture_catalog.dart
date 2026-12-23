@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'picture_quiz.dart';
+import 'quiz_theme.dart';
 import 'ui_text.dart';
 
 class CultureCatalogPage extends StatefulWidget {
@@ -381,7 +382,7 @@ class _CultureCatalogPageState extends State<CultureCatalogPage> {
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => _chooseSection(1),
-                      icon: const Icon(Icons.arrow_back),
+                      icon: const BackGlyph(),
                       label: Text(artist),
                     ),
                   ),

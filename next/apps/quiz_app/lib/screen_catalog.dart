@@ -1,18 +1,15 @@
-import 'package:quiz_app/quiz_outcome.dart';
-
-import 'quiz_chapters.dart';
-
-import 'package:go_router/go_router.dart';
-
-import 'catalog_tags.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:quiz_app/quiz_outcome.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'catalog_tags.dart';
 import 'learning_topic.dart';
+import 'quiz_chapters.dart';
+import 'quiz_theme.dart';
 import 'ui_text.dart';
 
 /// Illustrated, source-linked introductions to landmark films and performers.
@@ -428,7 +425,7 @@ class _EntryDetails extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                        icon: const Icon(Icons.arrow_back),
+                        icon: const BackGlyph(),
                         label: Text(ru ? 'Предыдущий' : 'Previous'.tr),
                       ),
                       Text('${index + 1} / ${entries.length}'),

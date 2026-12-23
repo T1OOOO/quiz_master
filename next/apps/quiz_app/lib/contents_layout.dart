@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'quiz_theme.dart';
 import 'ui_text.dart';
 
 class ContentsLayout extends StatefulWidget {
@@ -128,7 +129,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
                       onPressed: wide
                           ? (widget.onBack ?? () => context.pop())
                           : close,
-                      icon: const Icon(Icons.arrow_back_rounded),
+                      icon: const BackGlyph(icon: Icons.arrow_back_rounded),
                       label: Text(
                         MaterialLocalizations.of(context).backButtonTooltip,
                       ),

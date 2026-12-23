@@ -471,7 +471,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       ..sort((a, b) {
         const order = [
           'Миксы',
-          'География',
           'Природа',
           'Кино',
           'Музыка',
@@ -484,8 +483,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           'Наука',
           'Техника',
         ];
-        int rank(String key) =>
-            order.contains(key) ? order.indexOf(key) : order.length;
+        // Countries, flags and capitals form one large family of rounds; it
+        // closes the list so the general topics are met first.
+        int rank(String key) => key == 'География'
+            ? order.length + 1
+            : order.contains(key)
+            ? order.indexOf(key)
+            : order.length;
         final difference = rank(a).compareTo(rank(b));
         return difference == 0 ? a.compareTo(b) : difference;
       });
@@ -845,7 +849,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             t('Мир вокруг нас', 'Our world'),
             Icons.public_rounded,
-            const ['Миксы', 'География', 'Природа', 'История'],
+            const ['Миксы', 'Природа', 'История'],
           ),
           (
             t('Наука и техника', 'Science and technology'),
@@ -867,12 +871,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ),
         ];
         final other = categories
-            .where((topic) => !shelves.any((entry) => entry.$3.contains(topic)))
+            .where(
+              (topic) =>
+                  topic != 'География' &&
+                  !shelves.any((entry) => entry.$3.contains(topic)),
+            )
             .toList();
         shelves.add((
           t('Люди и увлечения', 'People and interests'),
           Icons.interests_outlined,
           other,
+        ));
+        shelves.add((
+          t('Страны, флаги и карты', 'Countries, flags and maps'),
+          Icons.flag_outlined,
+          const ['География'],
         ));
         String scene(IconData icon) =>
             'assets/quizipedia/scene-${icon == Icons.palette_outlined
@@ -1729,7 +1742,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           IconButton(
                             tooltip: strings.uiAllTopics,
-                            icon: const Icon(Icons.arrow_back_rounded),
+                            icon: const BackGlyph(
+                              icon: Icons.arrow_back_rounded,
+                            ),
                             onPressed: () => context.canPop()
                                 ? context.pop()
                                 : context.go('/quizipedia'),

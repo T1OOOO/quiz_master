@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../quiz_theme.dart';
+import '../ui_text.dart';
 import 'history_event_symbol.dart';
 import 'history_timeline.dart';
-import '../ui_text.dart';
 
 class HistoryEventIndex extends StatefulWidget {
   const HistoryEventIndex({
@@ -99,7 +100,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                 color: ink,
                 tooltip: t('К списку событий', 'Back to events'),
                 onPressed: () => widget.onRead(null),
-                icon: const Icon(Icons.arrow_back),
+                icon: const BackGlyph(),
               ),
             const SizedBox(width: 12),
             Expanded(

@@ -104,7 +104,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('catalogue-contents')),
-          matching: find.text('География'),
+          matching: find.text('Природа'),
         ),
         findsOneWidget,
       );
@@ -159,7 +159,7 @@ void main() {
           expect(
             find.descendant(
               of: find.byKey(const Key('catalogue-contents')),
-              matching: find.text('География'),
+              matching: find.text('Природа'),
             ),
             findsOneWidget,
           );
@@ -431,7 +431,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final name in ['География', 'Миксы']) {
+    for (final name in ['Природа', 'Миксы']) {
       expect(
         find
             .descendant(
@@ -484,6 +484,17 @@ void main() {
       final topic = find.descendant(
         of: find.byKey(const Key('catalogue-contents')),
         matching: find.text('География'),
+      );
+      // Countries and flags close the contents, below the general topics.
+      await tester.scrollUntilVisible(
+        topic,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('catalogue-contents')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.ensureVisible(topic);
       await tester.tap(topic);

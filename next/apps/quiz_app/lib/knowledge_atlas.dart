@@ -1,12 +1,6 @@
 /// A small, source-linked atlas for unranked history and culture practice.
 library;
 
-import 'fact_practice.dart';
-import 'chronology_timeline.dart';
-import 'atlas_media.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
@@ -14,6 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'atlas_media.dart';
+import 'chronology_timeline.dart';
+import 'fact_practice.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
 import 'ui_text.dart';
 
 const _knowledgeAsset = 'assets/quizipedia/knowledge_atlas.json';
@@ -1070,7 +1069,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                   onPressed: index > 0
                       ? () => onSelectEvent(visible[index - 1])
                       : null,
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const BackGlyph(),
                 ),
                 IconButton(
                   tooltip: _text('Next event', 'Следующее событие'),

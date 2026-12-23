@@ -1,11 +1,6 @@
 /// Sourced local music reference and finite, unranked visual practice.
 library;
 
-import 'atlas_media.dart';
-import 'fact_practice.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
@@ -13,6 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'atlas_media.dart';
+import 'fact_practice.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
 import 'ui_text.dart';
 
 const musicCategories = <String, (String, String)>{
@@ -545,7 +544,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
       leading: _practice
           ? IconButton(
               tooltip: _t('Back to reference', 'К справочнику'),
-              icon: const Icon(Icons.arrow_back),
+              icon: const BackGlyph(),
               onPressed: () => setState(() => _practice = false),
             )
           : null,
@@ -631,7 +630,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
           _query = '';
           _category = 'all';
         }),
-        icon: const Icon(Icons.arrow_back),
+        icon: const BackGlyph(),
         label: Text(_t('All music topics', 'Все темы музыки')),
       ),
       const SizedBox(height: 8),

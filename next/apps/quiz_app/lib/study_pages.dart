@@ -1898,7 +1898,7 @@ class _StudyArticleNavigation extends StatelessWidget {
                     },
                   ).toString(),
                 ),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const BackGlyph(icon: Icons.arrow_back_rounded),
           label: Text(_atlasQuizLabel(context, 'Back', 'Назад')),
         ),
       ),

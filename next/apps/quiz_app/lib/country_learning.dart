@@ -2,11 +2,6 @@
 /// source-labelled asset and creates no question for fields that are absent.
 library;
 
-import 'atlas_media.dart';
-import 'fact_practice.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -14,13 +9,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'atlas_media.dart';
+import 'country_labels_ru.dart';
+import 'country_religions.dart';
+import 'fact_practice.dart';
+import 'music_learning.dart';
+import 'quiz_theme.dart';
 import 'quizipedia.dart';
+import 'russian_learning_text.dart';
+import 'ui_text.dart';
 import 'waterways_models.dart';
 import 'waterways_page.dart';
-import 'country_religions.dart';
-import 'music_learning.dart';
-import 'country_labels_ru.dart';
-import 'ui_text.dart';
 
 const _factsAsset = 'assets/quizipedia/country_facts.json';
 
@@ -2866,7 +2865,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
           leading: IconButton(
             tooltip: _t('Back to atlas', 'Вернуться к атласу'),
             onPressed: () => setState(() => _practice = false),
-            icon: const Icon(Icons.arrow_back),
+            icon: const BackGlyph(),
           ),
         ),
         body: SingleChildScrollView(
@@ -2901,7 +2900,7 @@ class _CountryAtlasPageState extends State<CountryAtlasPage> {
         leading: IconButton(
           tooltip: _t('Back to atlas', 'Вернуться к атласу'),
           onPressed: () => setState(() => _practice = false),
-          icon: const Icon(Icons.arrow_back),
+          icon: const BackGlyph(),
         ),
         title: Text(
           _t(

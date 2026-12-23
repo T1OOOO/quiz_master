@@ -1,22 +1,21 @@
 library;
 
-import 'atlas_media.dart';
-import 'fact_practice.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'anatomy_practice.dart';
 import 'anatomy_hierarchy.dart';
-import 'organ_atlas_models.dart';
-import 'organ_atlas_3d.dart';
-import 'map_interaction.dart';
+import 'anatomy_practice.dart';
 import 'anatomy_scene.dart';
+import 'atlas_media.dart';
+import 'fact_practice.dart';
+import 'map_interaction.dart';
+import 'organ_atlas_3d.dart';
+import 'organ_atlas_models.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
 import 'ui_text.dart';
 
 Future<OrganAtlas> loadOrganAtlas([AssetBundle? bundle]) async {
@@ -491,7 +490,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => setState(() => _training = false),
-                icon: const Icon(Icons.arrow_back),
+                icon: const BackGlyph(),
                 label: Text(_t('Back to atlas', 'Вернуться в атлас')),
               ),
             ),

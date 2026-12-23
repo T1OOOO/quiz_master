@@ -285,6 +285,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Quizipedia'), findsOneWidget);
     final geography = find.text('Geography');
+    // Countries and flags close the list of topics.
+    await tester.scrollUntilVisible(
+      geography,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('catalogue-contents')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      maxScrolls: 200,
+    );
     await tester.ensureVisible(geography);
     await tester.pumpAndSettle();
     await tester.tap(geography);

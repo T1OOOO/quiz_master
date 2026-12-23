@@ -503,7 +503,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
             tooltip: detail
                 ? (ru ? 'Все карточки' : 'All cards'.tr)
                 : (ru ? 'Подборки' : 'Collections'.tr),
-            icon: const Icon(Icons.arrow_back),
+            icon: const BackGlyph(),
             onPressed: () {
               if (sideIndex != null) {
                 setState(() => sideIndex = null);
@@ -602,7 +602,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                     key: const Key('close-side-card'),
                                     onPressed: () =>
                                         setState(() => sideIndex = null),
-                                    icon: const Icon(Icons.arrow_back),
+                                    icon: const BackGlyph(),
                                     label: Text(
                                       ru ? 'К оглавлению' : 'Contents'.tr,
                                     ),
@@ -864,14 +864,17 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                       ),
                                                       SizedBox(
                                                         height:
-                                                            22 +
+                                                            18 +
                                                             MediaQuery.textScalerOf(
                                                               context,
-                                                            ).scale(112),
+                                                            ).scale(78),
                                                         child: Padding(
                                                           padding:
-                                                              const EdgeInsets.all(
+                                                              const EdgeInsets.fromLTRB(
                                                                 10,
+                                                                8,
+                                                                10,
+                                                                8,
                                                               ),
                                                           child: Column(
                                                             crossAxisAlignment:
@@ -897,7 +900,7 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                                                     card,
                                                                     ru,
                                                                   ),
-                                                                  maxLines: 4,
+                                                                  maxLines: 2,
                                                                   overflow:
                                                                       TextOverflow
                                                                           .ellipsis,
@@ -985,11 +988,11 @@ class _VarietyReaderState extends State<_VarietyReader> {
                                             236.0,
                                             (b.maxWidth - 12) / cols - 12,
                                           ) +
-                                          22 +
+                                          18 +
                                           MediaQuery.textScalerOf(context)
                                               .scale(40) +
                                           MediaQuery.textScalerOf(context)
-                                              .scale(72) +
+                                              .scale(38) +
                                           4;
                                       rowStride = extent + 12;
                                       return GridView.builder(

@@ -184,7 +184,7 @@ class _VarietyPageState extends State<VarietyPage> {
     final bar = AppBar(
       leading: IconButton(
         tooltip: ru ? 'На главную' : 'Home'.tr,
-        icon: const Icon(Icons.arrow_back),
+        icon: const BackGlyph(),
         onPressed: () => context.go('/quizipedia'),
       ),
       title: Text(ru ? 'Виды и подборки' : 'Collections'.tr),

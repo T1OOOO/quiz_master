@@ -3,22 +3,22 @@ import 'package:flutter/material.dart';
 ThemeData quizTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   Color tone(int light, int night) => Color(dark ? night : light);
-  // The night palette follows Kotopedia: warm orange actions and cream text
+  // The night palette follows Kotopedia: golden actions and cream text
   // on deep blue panels with a visible rim.
-  final primary = tone(0xff105e98, 0xffffa94d);
+  final primary = tone(0xff105e98, 0xffffc857);
   final colors =
       ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
         primary: primary,
-        secondary: tone(0xff3d6187, 0xffffcf8a),
-        onSecondary: tone(0xffffffff, 0xff2b1600),
+        secondary: tone(0xff3d6187, 0xffffe0a0),
+        onSecondary: tone(0xffffffff, 0xff2a1c00),
         tertiary: tone(0xff276738, 0xff7fd9a8),
         onTertiary: tone(0xffffffff, 0xff06301d),
         tertiaryContainer: tone(0xffdcf3df, 0xff17493a),
         onTertiaryContainer: tone(0xff143c23, 0xffc9f5dd),
-        onPrimary: tone(0xffffffff, 0xff2b1600),
-        primaryContainer: tone(0xffd4eaff, 0xff7a3d0c),
-        onPrimaryContainer: tone(0xff103c64, 0xffffe6c7),
-        secondaryContainer: tone(0xffd9ecff, 0xff8a4a12),
+        onPrimary: tone(0xffffffff, 0xff2a1c00),
+        primaryContainer: tone(0xffd4eaff, 0xff5c4410),
+        onPrimaryContainer: tone(0xff103c64, 0xffffeab8),
+        secondaryContainer: tone(0xffd9ecff, 0xff6b5012),
         onSecondaryContainer: tone(0xff133e65, 0xfffff0d9),
         surface: tone(0xfff1f6fc, 0xff0f1d33),
         surfaceContainerLowest: tone(0xffffffff, 0xff0b1627),
@@ -135,6 +135,9 @@ ThemeData quizTheme(Brightness brightness) {
       indicatorColor: dark ? colors.primary : colors.secondaryContainer,
       labelType: NavigationRailLabelType.all,
     ),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const BackGlyph(),
+    ),
     tabBarTheme: TabBarThemeData(
       indicatorSize: TabBarIndicatorSize.tab,
       dividerColor: Colors.transparent,
@@ -183,4 +186,32 @@ ThemeData quizTheme(Brightness brightness) {
       ),
     ),
   );
+}
+
+/// The way back, drawn as a rimmed disc so it reads as a button at a glance.
+class BackGlyph extends StatelessWidget {
+  const BackGlyph({super.key, this.icon = Icons.arrow_back});
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SizedBox.square(
+      dimension: 24,
+      child: OverflowBox(
+        maxWidth: 36,
+        maxHeight: 36,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: colors.primary.withValues(alpha: .16),
+            border: Border.all(color: colors.primary, width: 1.6),
+          ),
+          child: SizedBox.square(
+            dimension: 36,
+            child: Icon(icon, size: 21, color: colors.primary),
+          ),
+        ),
+      ),
+    );
+  }
 }
