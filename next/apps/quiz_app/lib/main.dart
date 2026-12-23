@@ -791,20 +791,44 @@ class _MainNavigation extends StatelessWidget {
       body: body,
       bottomNavigationBar: inAtlases || map
           ? null
-          : NavigationBar(
-              height: 63,
-              indicatorShape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(13),
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(10, 0, 10, 6),
+              child: Builder(
+                builder: (context) {
+                  final colors = Theme.of(context).colorScheme;
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: colors.outlineVariant,
+                        width: 1.6,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(28),
+                      child: MediaQuery.removePadding(
+                        context: context,
+                        removeBottom: true,
+                        child: NavigationBar(
+                          height: 58,
+                          backgroundColor: Colors.transparent,
+                          indicatorShape: const StadiumBorder(),
+                          selectedIndex: selected ?? 0,
+                          onDestinationSelected: select,
+                          destinations: [
+                            for (final (_, art, label) in sections)
+                              NavigationDestination(
+                                icon: navigationArt(art, 30),
+                                label: label,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
-              selectedIndex: selected ?? 0,
-              onDestinationSelected: select,
-              destinations: [
-                for (final (_, art, label) in sections)
-                  NavigationDestination(
-                    icon: navigationArt(art, 30),
-                    label: label,
-                  ),
-              ],
             ),
     );
   }
