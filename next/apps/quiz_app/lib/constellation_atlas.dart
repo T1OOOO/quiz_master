@@ -880,6 +880,7 @@ List<_StarLabel> _layoutStarLabels(
           text: TextSpan(
             text: starLabel(star, russian),
             style: TextStyle(
+              fontFamily: 'Nunito',
               color: selected
                   ? const Color(0xffb6dcff)
                   : const Color(0xffd9efff),

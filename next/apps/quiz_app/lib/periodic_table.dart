@@ -1577,7 +1577,12 @@ class _TablePainter extends CustomPainter {
       () => TextPainter(
         text: TextSpan(
           text: text,
-          style: TextStyle(fontSize: size, color: color, fontWeight: weight),
+          style: TextStyle(
+            fontFamily: 'Nunito',
+            fontSize: size,
+            color: color,
+            fontWeight: weight,
+          ),
         ),
         textDirection: TextDirection.ltr,
         maxLines: 1,

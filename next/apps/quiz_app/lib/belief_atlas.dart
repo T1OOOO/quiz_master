@@ -93,6 +93,9 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   void initState() {
     super.initState();
     _section = widget.initialSection == 'religions' ? 'religions' : 'greek';
+    // Twelve traditions with few links: a neighbourhood view would open on
+    // two nodes, so this section starts with the whole graph.
+    _full = _section == 'religions';
     _search.addListener(() => setState(() {}));
     _load();
   }
@@ -258,7 +261,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                         _selected = a.nodes
                             .firstWhere((n) => n.section == section)
                             .id;
-                        _full = false;
+                        _full = section == 'religions';
                       });
                       _scheduleInitialFit();
                     },
@@ -311,7 +314,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                             first.any((node) => node.id == 'zeus')
                         ? 'zeus'
                         : (first.isEmpty ? '' : first.first.id);
-                    _full = false;
+                    _full = _section == 'religions';
                   });
                   _scheduleInitialFit();
                 },
@@ -735,6 +738,7 @@ class _EdgePainter extends CustomPainter {
         text: TextSpan(
           text: russian ? e.ru : e.en,
           style: TextStyle(
+            fontFamily: 'Nunito',
             fontSize: geometry.narrow ? 14 : 10,
             color: labelColor,
             backgroundColor: labelBackground,

@@ -182,7 +182,10 @@ class AtlasHeader extends StatelessWidget {
                 style: TextButton.styleFrom(
                   foregroundColor: ink,
                   disabledForegroundColor: active ? accent : ink,
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                  // Derive from the theme: a bare TextStyle drops the bundled
+                  // font and the label waits for a downloaded fallback.
+                  textStyle: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(7),
                   ),

@@ -90,7 +90,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
           );
     final header = Material(
       color: paper,
-      textStyle: const TextStyle(color: ink),
+      textStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ink),
       child: IconTheme(
         data: const IconThemeData(color: ink),
         child: Row(

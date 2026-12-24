@@ -24,6 +24,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:maplibre_gl/maplibre_gl.dart'
+    show MapLibreJsSource, MapLibreMap;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -111,6 +113,14 @@ part 'feedback_admin.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runtime.reportBuild(const String.fromEnvironment('QM_BUILD_ID'));
+  if (kIsWeb) {
+    // The map engine ships with the app: the atlas must not depend on a
+    // third-party CDN being reachable.
+    MapLibreMap.webLibrarySource = MapLibreJsSource.urls(
+      scriptUrl: Uri.base.resolve('maplibre/maplibre-gl.mjs').toString(),
+      styleUrl: Uri.base.resolve('maplibre/maplibre-gl.css').toString(),
+    );
+  }
   SharedPreferences? prefs;
   try {
     prefs = await SharedPreferences.getInstance().timeout(
@@ -745,13 +755,17 @@ class _MainNavigation extends StatelessWidget {
                                       Icons.account_tree_rounded,
                                       size: 30,
                                     ),
-                                    'pork' => const Text(
-                                      '🐖',
-                                      style: TextStyle(fontSize: 25),
+                                    'pork' => const Icon(
+                                      // An emoji needs a downloaded colour font and
+                                      // shows an empty box until it arrives.
+                                      Icons.set_meal_outlined,
+                                      size: 30,
                                     ),
-                                    'beef' => const Text(
-                                      '🐂',
-                                      style: TextStyle(fontSize: 25),
+                                    'beef' => const Icon(
+                                      // An emoji needs a downloaded colour font and
+                                      // shows an empty box until it arrives.
+                                      Icons.set_meal_outlined,
+                                      size: 30,
                                     ),
                                     _ => navigationArt(art, 32),
                                   },

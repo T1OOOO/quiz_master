@@ -571,6 +571,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               text: TextSpan(
                 text: widget.capitalLabels[id],
                 style: const TextStyle(
+                  fontFamily: 'Nunito',
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -951,7 +952,11 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           final textPainter = TextPainter(
             text: TextSpan(
               text: selectedCapitalLabel,
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             textDirection: Directionality.of(context),
             textScaler: MediaQuery.textScalerOf(context),
@@ -1749,6 +1754,7 @@ class _MapPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
+            fontFamily: 'Nunito',
             color: dark ? Colors.white : const Color(0xff102a43),
             fontSize: 10 / sceneScale,
             fontWeight: id == selected ? FontWeight.w700 : FontWeight.w600,
@@ -1861,6 +1867,7 @@ class _MapPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
+            fontFamily: 'Nunito',
             fontSize: 12 / sceneScale,
             fontWeight: FontWeight.bold,
           ),
@@ -1941,6 +1948,7 @@ void paintMapLabel(
     text: TextSpan(
       text: text,
       style: TextStyle(
+        fontFamily: 'Nunito',
         color: foreground,
         fontSize: 12,
         fontWeight: FontWeight.bold,

@@ -217,6 +217,7 @@ class _QuestionDiagram extends CustomPainter {
         text: TextSpan(
           text: label,
           style: TextStyle(
+            fontFamily: 'Nunito',
             color: color,
             fontSize: font,
             fontWeight: FontWeight.w700,

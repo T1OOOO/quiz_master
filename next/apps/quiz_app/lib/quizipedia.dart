@@ -23,6 +23,7 @@ import 'topic_collections.dart';
 import 'country_learning.dart';
 import 'country_labels_ru.dart';
 import 'map_interaction.dart';
+import 'quiz_theme.dart' show BackGlyph;
 import 'world_map.dart';
 import 'constellation_atlas.dart';
 import 'knowledge_atlas.dart';
@@ -1512,6 +1513,17 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           backgroundColor: background,
           appBar: AppBar(
             automaticallyImplyLeading: false,
+            // The atlas hub is a pushed page without the bottom bar, so it
+            // needs its own way back.
+            leading: widget.simpleHome && widget.onExit != null
+                ? IconButton(
+                    key: const Key('atlases-back'),
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
+                    onPressed: widget.onExit,
+                    icon: const BackGlyph(),
+                  )
+                : null,
             centerTitle: false,
             backgroundColor: background,
             scrolledUnderElevation: 0,
