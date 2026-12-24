@@ -34,6 +34,28 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
       ),
     ];
   }
+  // An illustrated collection is one card: its round draws on every entry.
+  if (kind == 'varieties') {
+    final item = _varietyItems.where((i) => i.game == game.path).firstOrNull;
+    if (item == null) return [];
+    final section = ru
+        ? item.section
+        : (_varietySectionEnglish[item.section] ?? item.section).tr;
+    return [
+      (
+        path: game.path,
+        title: game.title,
+        subject: section,
+        topic: game.topic,
+        art: item.cover,
+        shelf: section,
+        count: game.questionCount,
+        reading: item.guideOnly
+            ? _guidePath(item.slug)
+            : '/varieties/${item.slug}',
+      ),
+    ];
+  }
   // Keep country exercises together on both the overview and topic grids.
   final countryShelf = switch (key) {
     'play/flags' => ru ? 'Флаги мира' : 'World flags'.tr,

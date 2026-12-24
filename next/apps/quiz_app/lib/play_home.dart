@@ -135,6 +135,26 @@ const _specialGames = [
   ('bones', 'Биология', 'Найди кости', 'Find the bones'),
 ];
 
+String? _varietyTopic(String section) => switch (section) {
+  'Животные' || 'Растения' || 'Природа' => 'Природа',
+  'Еда' || 'Мясо' || 'Напитки' || 'Выпечка и десерты' => 'Гастрономия',
+  'Техника' => 'Техника',
+  'Стиль' => 'Люди',
+  _ => null,
+};
+
+const _varietySectionEnglish = {
+  'Животные': 'Animals',
+  'Растения': 'Plants',
+  'Природа': 'Nature',
+  'Еда': 'Food',
+  'Мясо': 'Meat',
+  'Напитки': 'Drinks',
+  'Выпечка и десерты': 'Baking and desserts',
+  'Техника': 'Technology',
+  'Стиль': 'Style',
+};
+
 bool _validGameId(String id) =>
     _specialGames.any((g) => g.$1 == id) ||
     PictureQuizPage.games(false).any((g) => g.id == id) ||
@@ -370,6 +390,18 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           keywords: '',
           questionCount: playableQuestionCount('fact-${entry.key}'),
         ),
+      // Every illustrated collection has its own round; listing them here
+      // keeps the catalogue from being dominated by a few large families.
+      for (final item in _varietyItems)
+        if (item.kind != null || item.guideOnly)
+          if (_varietyTopic(item.section) case final topic?)
+            (
+              title: item.label(ru),
+              topic: topic,
+              path: item.game,
+              keywords: '${item.title} ${item.description}',
+              questionCount: int.parse(item.countLabel(ru)),
+            ),
       for (final (mode, russian, english) in [
         ('find', 'Найди страну на карте', 'Find a country on the map'),
         ('outline', 'Угадай страну по контуру', 'Name the outlined country'),
@@ -636,6 +668,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         for (final id in e.value) '/play/$id?read=1': e.key,
       ...groupSections,
       for (final e in groupSections.entries) '${e.key}&read=1': e.value,
+      for (final item in _varietyItems)
+        if (item.kind != null || item.guideOnly) item.game: item.section,
     };
     for (final m in modules.value ?? const <StudyModule>[]) {
       final path = '/study/${Uri.encodeComponent(m.id)}';
@@ -718,7 +752,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ? key
         : key == 'Страны и флаги'
         ? 'Countries and flags'
-        : _natureEnglish[key] ?? sports?.english[key] ?? key;
+        : _natureEnglish[key] ??
+              sports?.english[key] ??
+              _varietySectionEnglish[key]?.tr ??
+              key;
     void setSection(String? value) {
       context.push(
         Uri(
@@ -1350,7 +1387,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       child: Text(
                         card.path.endsWith('-family')
                             ? t('Интерактивная схема', 'Interactive tree')
-                            : card.path.startsWith('/play/fact-')
+                            : card.path.startsWith('/play/fact-') ||
+                                  card.path.startsWith('/varieties/')
                             ? t(
                                 'В базе · ${card.count}',
                                 'Bank · ${card.count}',
