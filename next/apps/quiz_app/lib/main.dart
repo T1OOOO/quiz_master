@@ -117,7 +117,7 @@ Future<void> main() async {
     // The map engine ships with the app: the atlas must not depend on a
     // third-party CDN being reachable.
     MapLibreMap.webLibrarySource = MapLibreJsSource.urls(
-      scriptUrl: Uri.base.resolve('maplibre/maplibre-gl.mjs').toString(),
+      scriptUrl: Uri.base.resolve('maplibre/maplibre-gl.js').toString(),
       styleUrl: Uri.base.resolve('maplibre/maplibre-gl.css').toString(),
     );
   }
