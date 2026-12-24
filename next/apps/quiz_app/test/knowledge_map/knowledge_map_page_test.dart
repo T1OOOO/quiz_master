@@ -478,7 +478,7 @@ void main() {
     expect(find.text('Find on the map'), findsOneWidget);
     expect(find.text('Identify the outline'), findsOneWidget);
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → name'),
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map › name'),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(OutlinedButton, 'France'));
@@ -1175,7 +1175,7 @@ void main() {
     await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → name'),
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map › name'),
     );
     await tester.pumpAndSettle();
     expect(find.text('Which country is outlined?'), findsOneWidget);
@@ -1206,7 +1206,7 @@ void main() {
     await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<int>, 'Flag → map'),
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Flag › map'),
     );
     await tester.pumpAndSettle();
     select('FR');
@@ -1215,7 +1215,7 @@ void main() {
     await tester.tap(find.byTooltip('Practice mode'));
     await tester.pumpAndSettle();
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map → flag'),
+      find.widgetWithText(CheckedPopupMenuItem<int>, 'Map › flag'),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byType(OutlinedButton).last);

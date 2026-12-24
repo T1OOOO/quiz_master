@@ -529,7 +529,7 @@ class _Graph extends StatelessWidget {
     final edgeSummary = edgeRows
         .map(
           (e) =>
-              '${name(nodes.firstWhere((n) => n.id == e.from))} → ${name(nodes.firstWhere((n) => n.id == e.to))}: ${russian ? e.ru : e.en}; ${russian ? e.scopeRu : e.scopeEn}',
+              '${name(nodes.firstWhere((n) => n.id == e.from))} › ${name(nodes.firstWhere((n) => n.id == e.to))}: ${russian ? e.ru : e.en}; ${russian ? e.scopeRu : e.scopeEn}',
         )
         .join('. ');
     return LayoutBuilder(
@@ -834,7 +834,7 @@ class _Detail extends StatelessWidget {
           thumbnailSize: 44,
         ),
         title: Text(
-          description ?? '${name(edge.from)} → ${name(edge.to)}',
+          description ?? '${name(edge.from)} › ${name(edge.to)}',
           style: Theme.of(c).textTheme.titleSmall,
         ),
         subtitle: Column(

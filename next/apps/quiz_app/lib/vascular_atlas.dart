@@ -523,8 +523,8 @@ class _RouteDiagram extends StatelessWidget {
               color: Colors.blue,
               label: localText(
                 context,
-                'Системные вены → правое сердце',
-                'Systemic veins → right heart',
+                'Системные вены › правое сердце',
+                'Systemic veins › right heart',
               ),
               onTap: () => onNode('vein', 'systemic'),
             ),
@@ -533,8 +533,8 @@ class _RouteDiagram extends StatelessWidget {
               color: Colors.blue,
               label: localText(
                 context,
-                'Лёгочный ствол → лёгочные артерии',
-                'Pulmonary trunk → pulmonary arteries',
+                'Лёгочный ствол › лёгочные артерии',
+                'Pulmonary trunk › pulmonary arteries',
               ),
               onTap: () => onNode('artery', 'pulmonary'),
             ),
@@ -543,8 +543,8 @@ class _RouteDiagram extends StatelessWidget {
               color: Colors.red,
               label: localText(
                 context,
-                'Лёгочные вены → левое сердце',
-                'Pulmonary veins → left heart',
+                'Лёгочные вены › левое сердце',
+                'Pulmonary veins › left heart',
               ),
               onTap: () => onNode('vein', 'pulmonary'),
             ),
@@ -553,8 +553,8 @@ class _RouteDiagram extends StatelessWidget {
               color: Colors.red,
               label: localText(
                 context,
-                'Аорта → крупные артерии',
-                'Aorta → large arteries',
+                'Аорта › крупные артерии',
+                'Aorta › large arteries',
               ),
               onTap: () => onNode('artery', 'systemic'),
             ),

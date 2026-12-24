@@ -55,10 +55,10 @@ class AtlasPracticePanel extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final solved = answer != null && answer == target?.id;
     final modes = [
-      tr('Name → map', 'Название → карта'),
-      tr('Flag → map', 'Флаг → карта'),
-      tr('Map → name', 'Карта → название'),
-      tr('Map → flag', 'Карта → флаг'),
+      tr('Name › map', 'Название › карта'),
+      tr('Flag › map', 'Флаг › карта'),
+      tr('Map › name', 'Карта › название'),
+      tr('Map › flag', 'Карта › флаг'),
     ];
     final subject = target;
 
