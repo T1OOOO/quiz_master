@@ -2149,6 +2149,35 @@ Widget _chapterCover(_Leaf card) {
   final field = uri.queryParameters['fields'] ?? uri.queryParameters['part'];
   final custom = _geographyCovers['$id/$field'];
   if (custom != null) return _PackedPhoto(custom);
+  if (parts.firstOrNull == 'varieties') {
+    final item = _varietyItems.where((i) => i.game == card.path).firstOrNull;
+    if (item != null) {
+      // Collections without drawn cover art show their first credited photo.
+      return Image.asset(
+        item.cover,
+        cacheWidth: 288,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        // Photos are fitted whole; a 4:3 frame enlarged by a third fills the
+        // square tile like the drawn covers do.
+        errorBuilder: (_, _, _) => item.guideOnly
+            ? ClipRect(
+                child: Transform.scale(
+                  scale: 1.34,
+                  child: _GuideCollectionCover(item.slug, fallback: item.icon),
+                ),
+              )
+            : packedCollectionCover(item.id) != null
+            ? ClipRect(
+                child: Transform.scale(
+                  scale: 1.34,
+                  child: _PackedPhoto(packedCollectionCover(item.id)!),
+                ),
+              )
+            : _categoryCat(card.topic, card.path, card.title),
+      );
+    }
+  }
   final asset = _chapterCoverAsset(card);
   // The travel shelf uses a few older square illustrations.  Giving them a
   // small, solid frame prevents the subject at the edge of the illustration
