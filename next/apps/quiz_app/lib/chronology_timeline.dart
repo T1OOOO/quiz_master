@@ -259,6 +259,12 @@ class _ChronologyTimelineState extends State<ChronologyTimeline> {
       fontWeight: FontWeight.bold,
     );
     final entryWidth = _entryWidth(context);
+    // Slightly smaller than body text so long words fit a narrow column
+    // without breaking in the middle.
+    final titleStyle = textStyle.copyWith(
+      fontSize: (textStyle.fontSize ?? 14) * .86,
+      height: 1.2,
+    );
     double heightOf(String text, TextStyle style, {int? maxLines}) {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
@@ -277,7 +283,7 @@ class _ChronologyTimelineState extends State<ChronologyTimeline> {
     double titleHeight = 0;
     for (final entry in entries) {
       final date = heightOf(entry.date, dateStyle);
-      final title = heightOf(entry.title, textStyle, maxLines: 3);
+      final title = heightOf(entry.title, titleStyle, maxLines: 3);
       if (date > dateHeight) dateHeight = date;
       if (title > titleHeight) titleHeight = title;
     }
@@ -457,6 +463,7 @@ class _ChronologyTimelineState extends State<ChronologyTimeline> {
                               padding: const EdgeInsets.all(8),
                               child: Text(
                                 entry.title,
+                                style: titleStyle,
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,

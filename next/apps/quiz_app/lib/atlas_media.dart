@@ -48,11 +48,15 @@ class AtlasMedia extends StatelessWidget {
     this.preferFullAsset = false,
     this.hideWhenMissing = false,
     this.imageOnly = false,
+    this.placeholder,
   });
   final String scope, entityId;
   final String? fieldPath;
   final bool compact, preferFullAsset, hideWhenMissing, imageOnly;
   final double thumbnailSize;
+
+  /// Shown in a compact slot when the entry has no picture.
+  final Widget? placeholder;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
     if (data == null) return null;
@@ -164,7 +168,7 @@ class AtlasMedia extends StatelessWidget {
       Widget fallback() => compact && !hideWhenMissing
           ? SizedBox.square(
               dimension: thumbnailSize,
-              child: const Icon(Icons.image_outlined),
+              child: placeholder ?? const Icon(Icons.image_outlined),
             )
           : const SizedBox.shrink();
       if (row == null) return fallback();

@@ -313,7 +313,23 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
         if (_view == PeriodicView.table) ...[
           _mobileGrid(context),
           const SizedBox(height: 8),
-          if (_selected != null) _selectedStrip(context),
+          if (_selected != null) ...[
+            _selectedStrip(context),
+            if (_isRussian(context)) _selectedStory(context),
+          ] else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+              child: Text(
+                _t(
+                  context,
+                  'Tap an element to read about it. Pinch or use the buttons to zoom.',
+                  'Нажмите на элемент, чтобы прочитать о нём. Таблицу можно приблизить.',
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          const SizedBox(height: 10),
+          _inlineLegend(context),
         ] else
           _elementList(context, scrollable: false),
       ],
@@ -706,6 +722,103 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
           ],
         ),
       ],
+    );
+  }
+
+  /// The colour key under the phone table: it explains the colours without
+  /// opening the filter sheet, and a tap keeps only that group.
+  Widget _inlineLegend(BuildContext context) {
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    return Wrap(
+      key: const Key('inline-legend'),
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final (key, label) in legendEntries(
+          _mode,
+          russian: _isRussian(context),
+        ))
+          Material(
+            color: _filterKey == key
+                ? theme.colorScheme.secondaryContainer
+                : theme.colorScheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(20),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: Key('inline-legend-$key'),
+              onTap: () =>
+                  setState(() => _filterKey = _filterKey == key ? null : key),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 34),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: legendColor(key, _mode, brightness),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 7),
+                      Flexible(
+                        child: Text(label, style: theme.textTheme.labelMedium),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// A few lines about the chosen element right under the table; the full
+  /// article opens on tap.
+  Widget _selectedStory(BuildContext context) {
+    final e = elementByNumber(_selected!);
+    final theme = Theme.of(context);
+    final text =
+        elementStoriesRu[e.number]?.firstOrNull ??
+        heavyStoriesRu[e.number]?.firstOrNull ??
+        extraElementFacts[e.number];
+    if (text == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Card(
+        key: const Key('selected-story'),
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _openSheet(e),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  text,
+                  maxLines: 5,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Читать полностью',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 

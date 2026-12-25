@@ -621,16 +621,6 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _build(KnowledgeAtlas atlas) => SafeArea(
     child: Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Text(
-            _text(
-              'Local practice · sources open in the browser',
-              'Локальная тренировка · источники открываются в браузере',
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
         Expanded(
           child: switch (widget.section) {
             'history' => _history(atlas),

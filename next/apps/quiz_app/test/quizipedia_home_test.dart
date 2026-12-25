@@ -312,6 +312,34 @@ void main() {
     }
   });
 
+  testWidgets('editorial home lists every atlas as a tile', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    for (final id in [
+      'body',
+      'sky',
+      'history',
+      'landmarks',
+      'food',
+      'brands',
+      'religions',
+      'greek',
+      'people',
+    ]) {
+      final tile = find.byKey(Key('home-$id-atlas'));
+      expect(tile, findsOneWidget, reason: id);
+      await Scrollable.ensureVisible(tester.element(tile), alignment: .5);
+      await tester.pumpAndSettle();
+      expect(tile.hitTestable(), findsOneWidget, reason: id);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('editorial home gives access to the full topic catalogue', (
     tester,
   ) async {
