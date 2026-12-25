@@ -28194,5 +28194,1875 @@
     "offset": 583432,
     "size": 22354,
     "sha256": "f0bd657169d4c74c2744d3a9a3103e473ac136ad389de5204928a7673876b5e5"
+  },
+  "devices/Anemometer": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "photographer: Archival Photograph by Mr. Sean Linehan, NOS, NGS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Wea00920.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 12430,
+    "sha256": "533606d88fc74afcf11884a59115c7449e4bbef6e0f5cef5c2833ecaee2ad230"
+  },
+  "devices/Armillary sphere": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "physical object: Jost Bürgi, Antonius EisenhoitPhotograph: Chris Bainbridge",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Armillary_sphere_with_astronomical_clock.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 12430,
+    "size": 43642,
+    "sha256": "6a7df66bc495098b8998caeecc4bf40a026eac4565840f83180f3b0bc420d3aa"
+  },
+  "devices/Astrolabe": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Khalili Collections",
+    "license": "CC BY-SA 3.0 igo",
+    "source": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_sci_0430_back.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "offset": 56072,
+    "size": 36026,
+    "sha256": "a77a62064ad71505ae59ff3a43cfb757ff2316b2ffe8faba82ea7f513a7fee85"
+  },
+  "devices/Balance scale": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Photographie personnelle User:Poussin jean",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Balance_%C3%A0_tabac_1850.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 92098,
+    "size": 22316,
+    "sha256": "d0cd2826916b37e7e8edca295ba75c986ba5b20d49e3ba57c056bd2269ca93a8"
+  },
+  "devices/Bunsen burner": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Amfeli",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mechero_Bunsen.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 114414,
+    "size": 18910,
+    "sha256": "823f4914ffbc47a26f61c08549742e7e5b20e1ff42c3e14284e1ff0ff296adab"
+  },
+  "devices/Centrifuge": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Magnus Manske",
+    "license": "CC BY 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tabletop_centrifuge.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/1.0",
+    "offset": 133324,
+    "size": 23874,
+    "sha256": "ec35dbf882431a172488b222e625a295281ac9f708f421e2e50b3f5f5505ee43"
+  },
+  "devices/Chronometer": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "User:Ktr101",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frodsham_chronometer_mechanism.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 157198,
+    "size": 43416,
+    "sha256": "8560a3b35880c951d75d1c36731bbc41038011d70189301cae5a2208875dfaa1"
+  },
+  "devices/Cloud chamber": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Rolf Kickuth",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CTRwilsonCloudChamberCavendishLab2013-08-29-17-09-40.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 200614,
+    "size": 23786,
+    "sha256": "2edb296d8390af39136ee9e545e9d37084e1930c732a09b1706885b10edad4bc"
+  },
+  "devices/Crookes radiometer": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "The original uploader was Timeline at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crookes_radiometer.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 224400,
+    "size": 12590,
+    "sha256": "9d6239f57f5ed763ebb2d09026ca732586510d1e28b7c764c0693ff57b2c0642"
+  },
+  "devices/Electron microscope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Alice im Miniland",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TITAN.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 236990,
+    "size": 16252,
+    "sha256": "fbb4a75c3eb488e66896297c0ce882344763332a39501cc07d67d4e0cbc63aec"
+  },
+  "devices/Erlenmeyer flask": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Pilarbini",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:250_mL_Erlenmeyer_flask.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 253242,
+    "size": 17118,
+    "sha256": "8d05f128a0d411a635913c324b2bf166668c50f421f8d728f2115ede46da4654"
+  },
+  "devices/Foucault pendulum": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Rémih",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_Pendule_de_Foucault2.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 270360,
+    "size": 63426,
+    "sha256": "71eb724cbef45024e9c2a47163499028877537dd4e1f9a335525fc6e9683f14e"
+  },
+  "devices/Geiger counter": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Boffy b",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Geiger_counter.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 333786,
+    "size": 51628,
+    "sha256": "8a76a89331a0f4b825dbc8d211e76cfb9e79ce9946e11b72fa364afafa4e364a"
+  },
+  "devices/Gyroscope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Lucas Vieira",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_Gyroscope.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 385414,
+    "size": 16504,
+    "sha256": "56966a242f1ea7262474bb7c7707687bd3d30b12c41ed61dac0fc1746bfa0e79"
+  },
+  "devices/Hygrometer": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Daniel FR at de.wikipedia.org",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Haar-Hygrometer.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 401918,
+    "size": 11420,
+    "sha256": "92a979a9fe0b92708fd63ee6c959de4354ca13fdc20dc6919d3d8fb142952d36"
+  },
+  "devices/Magdeburg hemispheres": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Gaspar Schott",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Magdeburg.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 413338,
+    "size": 115478,
+    "sha256": "4ae1a21d26651c2ae7885d1a480bbb58d50335bba41893025926982f0a109c7e"
+  },
+  "devices/Orrery": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Kaptain Kobold",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orrery_small.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 528816,
+    "size": 48080,
+    "sha256": "ed44574c64eb66966b6631d65758c09ef37ec0b653c35d4a5bcef7070e1c0c9c"
+  },
+  "devices/Oscilloscope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Pittigrilli",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tektronix_Oscilloscope_475A.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 576896,
+    "size": 32154,
+    "sha256": "a9ffaf9c4d6a5d20f00d3a22dde080c14bb7f51ecd132fc6be902d2b67ade15f"
+  },
+  "devices/Petri dish": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Ufficio Comunicazione, Azienda Ospedaliera SS. Antonio e Biagio e Cesare Arrigo, Alessandria and Biblioteca Biomedica Ce",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antonio_e_Biagio_e_Cesare_Arrigo_Petri_dish.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 609050,
+    "size": 22214,
+    "sha256": "32550b3bb96717b7ccbc07a665fc5e3303ebed05a44212dbedf67d77d1103cda"
+  },
+  "devices/Prism": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Kelvinsong",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dispersive_prism.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 631264,
+    "size": 11890,
+    "sha256": "48702dbdcbff3ee445865242d5ae2da758ffc95edb20ed37cdbb62a487dacfba"
+  },
+  "devices/Radio telescope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "division, CSIRO",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 643154,
+    "size": 56574,
+    "sha256": "726ea3de06cc05f4167b382ccc5db96ac6fc573e26ec6c1c9572dc8b90e0ff7a"
+  },
+  "devices/Slide rule": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "ArnoldReinhold",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Sliderule.PickettN902T.agr.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 699728,
+    "size": 47342,
+    "sha256": "cb917eadb1b3ac8accb3ca7af12f08287ac3c7e7dab6eca8eb38d45b2239c166"
+  },
+  "devices/Stethoscope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "this version: Sonarpulse. origenal:Huji",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 747070,
+    "size": 11536,
+    "sha256": "2d398cc875899a45282c6fad6c779f690e442e35fd656dcdef54adef2ad88bbb"
+  },
+  "devices/Sundial": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Wilson44691",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MootHallSundial.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 758606,
+    "size": 66234,
+    "sha256": "e5554a029f8a12ddfe34c67c9156e6eff8531f8ec0e89c8c131d205530be84c5"
+  },
+  "devices/Telescope": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Bori64",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zeiss2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 824840,
+    "size": 25652,
+    "sha256": "4db161fc79fe2d87b8bbee725aa9a91139eed1d19ef28f292ebd5313ae123877"
+  },
+  "devices/Theodolite": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "en:User:Rolypolyman - Photo taken and uploaded by contributor.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SovietTheodolite.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 850492,
+    "size": 47230,
+    "sha256": "969eb0c9c7983a5c9f697e513f93278c76c7a0bfc51ad3e8cef05fec697d6207"
+  },
+  "devices/Thermometer": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Anonimski",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercury_Thermometer.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 897722,
+    "size": 18760,
+    "sha256": "375f2b291409874016a67a0028b560e7eae7e64bef79d4fbe63e34b5d8549d03"
+  },
+  "devices/Tuning fork": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "No machine-readable author provided. Flapdragon assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:TuningFork659Hz.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 916482,
+    "size": 41020,
+    "sha256": "ece4a71bf2b21be0799fbc49c0bdae15c3a9c4b6c72cab16bb91d5f0fba8166e"
+  },
+  "devices/Van de Graaff generator": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Walber",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bendgenratoro-kun.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 957502,
+    "size": 9986,
+    "sha256": "27f774a14ce6d5624de55757569e4071e7f3efe37483d93ca2c320623c4bee98"
+  },
+  "devices/Weather vane": {
+    "asset": "assets/quizipedia/guide-photos/devices.bin",
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wind_vane_05643.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 967488,
+    "size": 15152,
+    "sha256": "0375b5922f7439921cdd5d17b922b4ddf2e1c1a44b97170f2b3e90a446a589d5"
+  },
+  "inventions/Abacus": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Pearson Scott Foresman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Abacus_(PSF).png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 55014,
+    "sha256": "7991982baffd332614a48c27edf9a0ec1df49d48d0f5417a0c92982000f16eb8"
+  },
+  "inventions/Ballpoint pen": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Trounce",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:03-BICcristal2008-03-26.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 55014,
+    "size": 6474,
+    "sha256": "3f232114db753a56322bb08f31e96a973172668f1bc66155063ffb7b3934b40f"
+  },
+  "inventions/Bicycle": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "齐健 from Peking, People's Republic of China",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 61488,
+    "size": 35732,
+    "sha256": "9b864326e9aaccb95b9ee287bde86bd8fb04d842fb4f0b1b66ed34b990f841e2"
+  },
+  "inventions/Camera obscura": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Pitchayawat",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%87%E0%B8%B2%E0%B8%AA%E0%B8%B0%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 97220,
+    "size": 49568,
+    "sha256": "e2f5aa721e4d486d03814fae17ea2a6854d0d584962c6a4a1008f80f4ef17acb"
+  },
+  "inventions/Cinematograph": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Victorgrigas",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Institut_Lumi%C3%A8re_-_CINEMATOGRAPHE_Camera.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 146788,
+    "size": 17060,
+    "sha256": "947129cace660d2306f0e48dc7c82bf6e7f83c231c5596f6d618f2950e070578"
+  },
+  "inventions/Compass": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 163848,
+    "size": 24300,
+    "sha256": "b656603a48cbb5a43bb2e214dec8131f2b85ce156cff52968fc3037aff57f0ff"
+  },
+  "inventions/Difference engine": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "User:geni",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 188148,
+    "size": 47662,
+    "sha256": "8b65679c26b33474177fba86de8cfb417fe8e9534d16470247acf7d15f76f880"
+  },
+  "inventions/Diving bell": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Davidhv22",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Campana_h%C3%BAmeda.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 235810,
+    "size": 54036,
+    "sha256": "dd5d44a0efe6065e0c12f6df17450ced49b4784a4bf008f8919a44a8deab0068"
+  },
+  "inventions/Elevator": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Another Believer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spalding_Building,_Portland,_Oregon_(2012)_-_15.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 289846,
+    "size": 17992,
+    "sha256": "5bb3f3c87121d015c68e0dc3101a5c4e3a2814109bee773ce84ec7930b941a36"
+  },
+  "inventions/Enigma machine": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Alessandro Nassiri",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 307838,
+    "size": 43250,
+    "sha256": "49fa141d2b30a441544a7f033740eb0b95b34727fed15c1ea2ce9e9b84efd494"
+  },
+  "inventions/Incandescent light bulb": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "KMJ, alpha masking by Edokter",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 351088,
+    "size": 11234,
+    "sha256": "f1d9701551c829569f41970d0f9759c3087dcb47569ab865d12f4930939db268"
+  },
+  "inventions/Integrated circuit": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Zephyris",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:EPROM_Microchip_SuperMacro.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 362322,
+    "size": 35366,
+    "sha256": "a30d12946eac8b7ade3f3c4a991867d9772627fdb429ce535e5cc8cb24becf45"
+  },
+  "inventions/Laser": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "ESO/A. Ghizzi Panizza (www.albertoghizzipanizza.com)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guiding_the_Milky_Way_(potw2222a).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 397688,
+    "size": 64108,
+    "sha256": "f29314803717cfa97b4b71dd0d52061c91db3e5e634e3c50f908776e8999446a"
+  },
+  "inventions/Mechanical clock": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Christoph Braun",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 461796,
+    "size": 45808,
+    "sha256": "44a86416e92e0d061779eb1b705654d3d40c4f1e5b01a2f0774329a6290af510"
+  },
+  "inventions/Parachute": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Capt Raymond Geoffroy",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bangladesh_Air_Force_(BAF)_paratroopers_jump_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_Bangladesh_during_exercise_Cope_South_14_Nov._10,_2013_131110-F-SI013-240.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 507604,
+    "size": 31496,
+    "sha256": "9e7a7fbf1ae3b464af1209ab55155623c3a3a3100be8795ec61b1cbe7d1ee56d"
+  },
+  "inventions/Pascal's calculator": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Pascaline-CnAM_823-1-IMG_1506-black.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "offset": 539100,
+    "size": 29910,
+    "sha256": "a9759355e09db0da628ffee91683eb460197c16a2d30feab6d2f6c3a6e2daed8"
+  },
+  "inventions/Penny-farthing": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:15-mile_Penny_Farthing_Race,_Harvard_University_Cycling_Association_in_1887.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 569010,
+    "size": 58216,
+    "sha256": "9601c8bdab9680aa0fc7f80f8ed7bc46eb25d7e39f808463669bfa964bdab88b"
+  },
+  "inventions/Phonograph": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Levin C. Handy (per http://hdl.loc.gov/loc.pnp/cwpbh.04326)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Edison_and_phonograph_edit1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 627226,
+    "size": 23232,
+    "sha256": "ad8fb6d62896ceecbcbaad8bec0a05b6584cc1faa28b5ffa1b9ae412e35f5a17"
+  },
+  "inventions/Printing press": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "International Printing Museum",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_press.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 650458,
+    "size": 21400,
+    "sha256": "656bffb332829ca2a67eb73bdf75d740067789c388f940d1c1de62a9d3e78306"
+  },
+  "inventions/Refrigerator": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 671858,
+    "size": 19976,
+    "sha256": "676e2e1872c28a8a98d3d20fb25a71f692e56d17634d7697d126b0cc92cfd824"
+  },
+  "inventions/Safety pin": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Haragayato",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Safety_Pin.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 691834,
+    "size": 14298,
+    "sha256": "f83e04611bc03eca849a49f569d016e5744d2d2dc08b0c140ca11d9007408b57"
+  },
+  "inventions/Sewing machine": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sewingmachine1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 706132,
+    "size": 36378,
+    "sha256": "01d438a1a5383bede35e330cdbb81aea430486cbc79da92d1a82ae27c1327fb2"
+  },
+  "inventions/Spinning jenny": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Markus Schweiß",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinning_jenny.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 742510,
+    "size": 41814,
+    "sha256": "d35d88f8248c2fb90cb860ab6161e102316291861522de01807381b84c1321e1"
+  },
+  "inventions/Telegraph": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Geni",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cooke_and_Wheatstone_electric_telegraph.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 784324,
+    "size": 45690,
+    "sha256": "ff0be7099be40f64c654a3e1d69199d07888640b5bf2b3be4358940af93b0db6"
+  },
+  "inventions/Telephone": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Berthold Werner",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 830014,
+    "size": 29046,
+    "sha256": "d45bd580e4cc6b75e945d0c80c92a17b818fc65212b11b925921665c7ac14d18"
+  },
+  "inventions/Television": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Klaus Nahr from Germany",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Kommunikation_-_Depot_Heusenstamm_-_Technik_12_-_Flickr_-_KlausNahr.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 859060,
+    "size": 50518,
+    "sha256": "dc086a58eea7b0f7eee3256d0e3e906f8ba5ab1752f058f4fbd940b266c48a7b"
+  },
+  "inventions/Transistor": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Ulfbastel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Transbauformen.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 909578,
+    "size": 24088,
+    "sha256": "8d82d635cca92f31bd2b018cf5972b278eecb278a3f7d01546c0c6fe5048a928"
+  },
+  "inventions/Typewriter": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "GodeNehler",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MEK_II-371.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 933666,
+    "size": 51394,
+    "sha256": "f543199017c868826a65a6c012fa98cef1535d7dc8d0408c1a93c6db132940e8"
+  },
+  "inventions/Vacuum tube": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Stefan Riepl (Quark48)",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Elektronenroehren-auswahl.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 985060,
+    "size": 27660,
+    "sha256": "ba925c6e4423492fe52fd1bbc89f105fb3b28bc3cda5db5f8055e57a386cd3bd"
+  },
+  "inventions/Windmill": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Cnyborg",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DK_Fanoe_Windmill01.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1012720,
+    "size": 33760,
+    "sha256": "122e1b5083c6260092e456888d20280182b591c29359a2beffcc167137d13074"
+  },
+  "inventions/Zipper": {
+    "asset": "assets/quizipedia/guide-photos/inventions.bin",
+    "author": "Woodbine9",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coil_plastic_and_metal_zippers.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1046480,
+    "size": 131788,
+    "sha256": "5d15cf5deba480ac56a71f4fc748ec80b1abb749f9a609762b976d9f399c9a18"
+  },
+  "myths/Baba Yaga": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Богатов Николай Алексеевич",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 111268,
+    "sha256": "cccf73e2d06ba92d48f8ec057eee46bbaedbbf76cf3d92e6130d72ea66178ce4"
+  },
+  "myths/Centaur": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Creator:Painter of London B 31",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Terracotta_lekythos_(oil_flask)_with_centaur_battling_a_warrior_MET_DP161810.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 111268,
+    "size": 28016,
+    "sha256": "6d9f5e06300890a2595740f6e2809745b1adbc7cabdf5c025fbe9f604d131ce7"
+  },
+  "myths/Cerberus": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Eagle Painter",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Herakles_Kerberos_Eurystheus_Louvre_E701.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 139284,
+    "size": 51840,
+    "sha256": "527d11ab7e0dd99da46f50086163485882da3072090e5495895d281c7e685a6a"
+  },
+  "myths/Chimera": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Lampas Group",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chimera_Apulia_Louvre_K362.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 191124,
+    "size": 91822,
+    "sha256": "422dd3fb4d7158c11765696aa2846816b608eec28c3e2a5e3712232f5d5e4380"
+  },
+  "myths/Chinese dragon": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "沃德利成書畫院",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Azure_Dragon.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 282946,
+    "size": 45350,
+    "sha256": "3f07e08d75225c38999c82cc6386eca5a9ac3bab450b77ca47ae2db6457757f8"
+  },
+  "myths/Dragon": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Jan Baegert",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Catherine,_St_George_and_the_Dragon_(M%C3%A4staren_fr%C3%A5n_Kappenberg)_-_Nationalmuseum_-_18337_(brightened),_draken.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 328296,
+    "size": 27184,
+    "sha256": "9f405329df3cca07ae375bfa21d21048bf20ddb3dead1005594df8993992ff7f"
+  },
+  "myths/Firebird": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Ivan Bilibin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Firebird.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 355480,
+    "size": 59542,
+    "sha256": "7e297ebc564482b1b01d53541e91b35420faddd19745f9a3f683c1a8908eb5c6"
+  },
+  "myths/Garuda": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Hyougushi / Hideyuki KAMON from National Museum in Delhi, India",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garuda_by_Hyougushi_in_Delhi.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 415022,
+    "size": 37842,
+    "sha256": "dfb1704f81f3b21d229be72081b5070be7a5ab98dc9f218684cc15419ac00635"
+  },
+  "myths/Golem": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Mikoláš Aleš",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Golem_%E2%80%93_Mikol%C3%A1%C5%A1_Ale%C5%A1_(Star%C3%A9_pov%C4%9Bsti_%C4%8Desk%C3%A9).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 452864,
+    "size": 87046,
+    "sha256": "100536a7975d410b79d677ba88b3bac82e3d85a8a18d8f9b06ce90c6346d6a8e"
+  },
+  "myths/Hydra": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Wolfgang Sauber (User:Xenophon). Image renamed from Image:Herakles gegen Hydra.jpg",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lernaean_Hydra_Getty_Villa_83.AE.346.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 539910,
+    "size": 49552,
+    "sha256": "084fbfd2cfbe29d2cde610ddcbcf1397ab119913dc403fa7b41077f3ec28060d"
+  },
+  "myths/Jörmungandr": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Louis Moe",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ragnarok_-_Louis_Moe_(17006)_-_cropped_(cropped).png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 589462,
+    "size": 111078,
+    "sha256": "6adc640eaf41e0eb64d40292d224566f1008d80a07db2a0f0a88387ea4d08efa"
+  },
+  "myths/Kappa": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "竜斎閑人正澄 (Japanese)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyoka_Hyaku-Monogatari_Kappa.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 700540,
+    "size": 69236,
+    "sha256": "6ebbd0a009dc6f8afb570a256dd6c30e3f9aa8fc8e3d3dc3362fc0ad0f2de93c"
+  },
+  "myths/Kitsune": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Yoshitoshi",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 769776,
+    "size": 42786,
+    "sha256": "d9fb7fdb1cd1dee608702411b4a8c392e1d8ed18b6655e7d135b7432f4629b7f"
+  },
+  "myths/Kraken": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Pierre Denys de Montfort (1766–1820) / Étienne Claude Voysard (1746–1812.)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_Poulpe_Colossal.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 812562,
+    "size": 104058,
+    "sha256": "97a0fe787855f6c0e36be2002e873af11ed09bfa374b6e3ce66267881aaf8bbc"
+  },
+  "myths/Manticore": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Jan Jonston",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Martigora_ca_1652_(21203315).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 916620,
+    "size": 62846,
+    "sha256": "d8dc762bc0c4faec2750a52d81388a81e25754017f1be7787369b80ef647cbbd"
+  },
+  "myths/Medusa": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "user:shakko",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gorgona_pushkin.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 979466,
+    "size": 53242,
+    "sha256": "855a443da76ec80933b9f18c84207e9a8d6d17fcb25a0f03a8257dbaac039213"
+  },
+  "myths/Mermaid": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "John William Waterhouse",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_A_Mermaid.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1032708,
+    "size": 51788,
+    "sha256": "813354c3ff4912a619c167485fe96b5d812334d4b5767b1f89f2de01934ac2ff"
+  },
+  "myths/Minotaur": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Painter of London E 4",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tondo_Minotaur_London_E4_MAN.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1084496,
+    "size": 67978,
+    "sha256": "7154f6ebea908734457dee30d56f324e18583c79372ee0587308ff014fbdea11"
+  },
+  "myths/Pegasus": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "The J. Paul Getty Museum, Villa Collection, Malibu, California Digital image courtesy of the Getty's Open Content Progra",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lakonian_Black-Figure_Kylix;_detached_fragments.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1152474,
+    "size": 45226,
+    "sha256": "f3972858abda151dc3b2e2cb7583b5c55aa6d37ee3c6c0925e85202d5805842d"
+  },
+  "myths/Qilin": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "BrokenSphere",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Qilin-shaped_incense_burner_1_CAC.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1197700,
+    "size": 53340,
+    "sha256": "b658b05a72454be93daf4ac1f8e9fb2a8778991b1a878137e8d68f0f7ebdba85"
+  },
+  "myths/Quetzalcoatl": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Quetzalc%C3%B3atl_como_la_serpiente_emplumada_y_el_dios_del_viento_Eh%C3%A9catl,_en_el_folio_19.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1251040,
+    "size": 88700,
+    "sha256": "3df816b7afbe88cde08fc31e7719c1b6f789c02db4ac832d46a9cca1b7b37fcc"
+  },
+  "myths/Roc": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Charles Maurice Detmold (1883-1908)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Edward_Julius_Detmold49.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1339740,
+    "size": 88092,
+    "sha256": "8c00b65c9cf06e1df0437ea2b301a7ef02e7129eb0c762b17eb76835acd3623d"
+  },
+  "myths/Satyr": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Epiktetos (signed)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Satyros_Cdm_Paris_DeRidder509.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1427832,
+    "size": 24170,
+    "sha256": "f023f14e99526030cdb241d0f330e848d6488f7c016f1d0d886b4f822c5cd463"
+  },
+  "myths/Siren": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "No machine-readable author provided. Marsyas assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:NAMA_Sir%C3%A8ne.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1452002,
+    "size": 13300,
+    "sha256": "9f9416a921af23d341060ce2c2d54c3910d7f9fee0ad4841c12ddcbef066aaf9"
+  },
+  "myths/Tengu": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Utagawa Kunisada (歌川国貞)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Amaterasu_cave_wide.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1465302,
+    "size": 80638,
+    "sha256": "2ab4db8c564388c236219794d8e2b927075ad17407ad396075635e21790a0e42"
+  },
+  "myths/Thunderbird": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Dr Haggis",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thunderbird_on_Totem_Pole.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1545940,
+    "size": 23170,
+    "sha256": "bcda12e270fe99bc0908a2f04350c703fad90f5293a958310426dcf83756fbc7"
+  },
+  "myths/Troll": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "John Bauer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Bauer_1915.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1569110,
+    "size": 129854,
+    "sha256": "04c0cbb12efdd55e3fe3ed89d4fbea10abea5e682384e82746274edf730ac5e4"
+  },
+  "myths/Unicorn": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Conrad Gessner",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Oftheunicorn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1698964,
+    "size": 43246,
+    "sha256": "f51954b16790831ea562e864da2b9b0179b0dc8557ff39cd93942dd0995b5186"
+  },
+  "myths/Werewolf": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Mont Sudbury",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:WeirdTalesv36n2pg038_The_Werewolf_Howls.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1742210,
+    "size": 163702,
+    "sha256": "aff913db1db851e8d94a5a66f602f3d7d9215dd35e21f6088e29faf8227d3f44"
+  },
+  "myths/Zmey Gorynych": {
+    "asset": "assets/quizipedia/guide-photos/myths.bin",
+    "author": "Ivan Bilibin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ivan_Bilibin_065.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1905912,
+    "size": 72244,
+    "sha256": "c8a2c166c73ca70a1855351748c28d548efe008766c546a0c389f912cc5441f1"
+  },
+  "sculptures/Angel of the North": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "saw2th",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Angel_of_the_North_2010.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 0,
+    "size": 22506,
+    "sha256": "f033723f8feaa8a22b11bf5fa629fc32645983fb0595bb6f128f2ea5bc14d891"
+  },
+  "sculptures/Apollo Belvedere": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_del_Belvedere.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 22506,
+    "size": 25746,
+    "sha256": "f3573b84bf809e638f352cf99474394e0aa077c9803e9369091031da84444977"
+  },
+  "sculptures/Apollo and Daphne": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Architas",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 48252,
+    "size": 36272,
+    "sha256": "b3e18850423bb26a6792afe5453fdc38c1840c0aceb25ae1886a47a149ea5b80"
+  },
+  "sculptures/Bronze Horseman": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bronze_Horseman.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 84524,
+    "size": 50924,
+    "sha256": "3e9347b31d72c028e8b453be2a3de09ffdfaa5cfeafd5de3cfb3277423409c63"
+  },
+  "sculptures/Bust of Nefertiti": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Philip Pikart",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 135448,
+    "size": 24006,
+    "sha256": "0f8f72a21a6d69d60016f47aa349161fe5b206f55183232cf1008a4ede507ac0"
+  },
+  "sculptures/Christ the Redeemer": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 159454,
+    "size": 72626,
+    "sha256": "ab919dad01cc0eb3f0a1acfcce79631002c7eccac9908da0220982e67425b7a6"
+  },
+  "sculptures/David": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Jörg Bittner Unna",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU004.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 232080,
+    "size": 17820,
+    "sha256": "0a8e80f85976b12ffb5e6930bcef4aa84b756adc4fdfaf839ea002d2691e1a16"
+  },
+  "sculptures/Discobolus": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "No machine-readable author provided. MatthiasKabel assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Roman_bronze_copy_of_Myron%E2%80%99s_Discobolos,_2nd_century_CE_(Glyptothek_Munich).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 249900,
+    "size": 11642,
+    "sha256": "a8aac12254a8d96d88b120d8a69aeab94537cfebce37abd39a160c774ee85ea9"
+  },
+  "sculptures/Dying Gaul": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "antmoose",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dying_gaul.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 261542,
+    "size": 43288,
+    "sha256": "265997f9882d8ddba5e33b5c3d448bada4ba9675b516692018b17316767de87b"
+  },
+  "sculptures/Ecstasy of Saint Teresa": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ecstasy_of_St._Teresa_HDR.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 304830,
+    "size": 80138,
+    "sha256": "52421f2455e4180e7f243ff56c194d6cf05306e9854f305c81087f79506d8bb8"
+  },
+  "sculptures/Equestrian Statue of Marcus Aurelius": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Merulana",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Marcus_Aurelius_(Rome).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 384968,
+    "size": 27386,
+    "sha256": "54767034c483be0f3a767d762abb1d44260839f80b0dce4a132f2c1e60593faf"
+  },
+  "sculptures/Great Buddha of Kamakura": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Templo_K%C5%8Dtoku-in,_Kamakura_-_2026_-_05.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 412354,
+    "size": 64918,
+    "sha256": "26bf7e6833ccd8666a36c8469b676fd564d41cc940f86ed4617abc1b3d6ba90c"
+  },
+  "sculptures/Great Sphinx of Giza": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Hesham Ebaid",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 477272,
+    "size": 35154,
+    "sha256": "f3267859c6fa97dd3d55eaca585acd2e5bfa89ba53fa0a30030df435aeace3c2"
+  },
+  "sculptures/Lamassu": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "MohammadHuzam",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iraqi_Museum.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 512426,
+    "size": 44282,
+    "sha256": "6524b707005f4d7d31d25f3115d2b9a188df582d53fb79eff92596459831a773"
+  },
+  "sculptures/Laocoön and His Sons": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 556708,
+    "size": 35116,
+    "sha256": "01506cd36738bba4729821bcaa2547ec1cababaa099edd9d1eb2fa9848e17485"
+  },
+  "sculptures/Lion of Lucerne": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Gürkan Sengün",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lion_Monument.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 591824,
+    "size": 60604,
+    "sha256": "37fc4a7020cbc343ef218a7eabe016d6fe1ea6c09d2aab47cb5fd9860d30eda6"
+  },
+  "sculptures/Maman": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "John Talbot",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_spider_strikes_again!.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 652428,
+    "size": 63016,
+    "sha256": "7457b6286fb9e2044063d71c61a5ecf3b69d305f5979568720e6645d96c3d5db"
+  },
+  "sculptures/Manneken Pis": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Bruxelles_Manneken_Pis.jpg: Myrabella derivative work: Myrabella (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bruxelles_Manneken_Pis_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 715444,
+    "size": 61632,
+    "sha256": "4e88cc005a86db3cf1acc85d80c320fc313fa6edae62f0c1af3465ff9c7583a4"
+  },
+  "sculptures/Mask of Tutankhamun": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Roland Unger",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 777076,
+    "size": 60434,
+    "sha256": "a2f903b3620934dc6fbc94f50e0aca8ccefe66d1e43bb500d80a5e412c947200"
+  },
+  "sculptures/Moai": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Ian Sewell",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:AhuTongariki.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 837510,
+    "size": 47102,
+    "sha256": "d2be9691cebc73386024f657a8d781196dc70fe3cbc4d708b5427c1f47d5a697"
+  },
+  "sculptures/Mount Rushmore": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 884612,
+    "size": 75666,
+    "sha256": "f861a7358121e8f6e4a42748cad607eae5651974ee0b04b95d8da70eea9a2ff8"
+  },
+  "sculptures/Olmec colossal heads": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Marshall Astor (Life on the Edge)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Lorenzo_Monument_4_crop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 960278,
+    "size": 49856,
+    "sha256": "674351f46259b6bcb52fa13f961c81869b37e04ef7d5d9ae22cf2b296f88b3de"
+  },
+  "sculptures/Perseus with the Head of Medusa": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Morio",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Perseus_(Benvenuto_Cellini)_2013_February.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1010134,
+    "size": 31274,
+    "sha256": "1c67650d3120f156d30d16a228845cc0075f07c476f793a83e94f5bdeeeb248e"
+  },
+  "sculptures/Pietà": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "original file by Stanislav Traykov",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Pieta_de_Michelangelo_-_Vaticano.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1041408,
+    "size": 53668,
+    "sha256": "7a47f37d64c8924d598f125aa2fc66e2a22e674ef5cabddf7562e329b2962b35"
+  },
+  "sculptures/Statue of Liberty": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "AskALotl",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1095076,
+    "size": 13818,
+    "sha256": "48e3b38cd662685f25a1033cb0287dc2a2b3d5d6292d4dfec6819fb70e8593d5"
+  },
+  "sculptures/Terracotta Army": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1108894,
+    "size": 62422,
+    "sha256": "e1e53ea86672af09295a4e641444fac8e17453b70b4ba7993c8b80f62e6dd76d"
+  },
+  "sculptures/The Burghers of Calais": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Romainberth",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_bourgeois_calais_rodin.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1171316,
+    "size": 101104,
+    "sha256": "c3d4cf86fdef6aff3699b774d92696536dd1eddbde1acc167815a1a94a6a4fa4"
+  },
+  "sculptures/The Kiss": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Tylwyth Eldar",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rodin_-_Le_Baiser_06.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1272420,
+    "size": 30768,
+    "sha256": "4b0085c2e00b116420b63565fb284c04d41ab22588b474b9eddcc2f6e7bda241"
+  },
+  "sculptures/The Thinker": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Kaisching",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1303188,
+    "size": 43786,
+    "sha256": "e28d9bfbb9321249083222adc9b72e1dd64fa5984be7d0f49317dc1ad2f1193d"
+  },
+  "sculptures/Venus de Milo": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_views_of_the_Venus_de_Milo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1346974,
+    "size": 47344,
+    "sha256": "c53a6c3213e58bedd2dc5b2f004f765cb7d7e4b048091b87e013dc815554da48"
+  },
+  "sculptures/Winged Victory of Samothrace": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Shonagon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1394318,
+    "size": 30296,
+    "sha256": "04960acd1658efae045b0b705e6008beaa8d16a29cdcacd3e078350242bc821a"
+  },
+  "sculptures/Worker and Kolkhoz Woman": {
+    "asset": "assets/quizipedia/guide-photos/sculptures.bin",
+    "author": "Willem van de Poll",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ouvrier_kolkhosienne_2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1424614,
+    "size": 33964,
+    "sha256": "f1aa84f1ebeaa7b71313746f9c5b8bf1e039c3b68c5870c550bf642b11861bf4"
+  },
+  "sports/Archery": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "derivative work: Saibo (Δ) Image-ArcheryGermanyEarly1980s-OriginalScan.jpg: RX-Guru",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ArcheryGermanyEarly1980s-2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 0,
+    "size": 45804,
+    "sha256": "07f23d19f600b2a678407d0d776185294926d9807378c091d4a8a3980aeb828d"
+  },
+  "sports/Badminton": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Peter",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympics_2012_Mixed_Doubles_Final.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 45804,
+    "size": 49496,
+    "sha256": "2c534a1cd67c2bfc1ac654e14b7f933a9a33baa24dc0e521abcba29caeb62ada"
+  },
+  "sports/Bandy": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Arild Vågen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kareby_IS-AIK,_13_mars_2015_32.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 95300,
+    "size": 53260,
+    "sha256": "14c50ec352cc47906d20f15e0188a1f22be42326944ebd8361dfdfa2c7b4d967"
+  },
+  "sports/Baseball": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Scinsvche",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_World_Baseball_Classic_-_Italy_vs_Japan.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 148560,
+    "size": 65510,
+    "sha256": "c45b7749873ccc8c81febe893daaff404a0f623b995cfc0c63bc9af7fa2962de"
+  },
+  "sports/Bobsleigh": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "M. Smelter",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Two-man_bobsleigh,_2014_winter_Olympics,_Jamaica.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 214070,
+    "size": 29318,
+    "sha256": "1a384f8b2a1f20db83c64004885acf0f6165cd84aef907f6a5f997b9f9e47f73"
+  },
+  "sports/Capoeira": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Johann Moritz Rugendas",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rugendasroda.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 243388,
+    "size": 84996,
+    "sha256": "799f723215831eadf9f6537808806477ef3d9c9175c7d4d5be8b8f47afbb3d7d"
+  },
+  "sports/Cricket": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Prescott Pym on Flickr",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pollock_to_Hussey.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 328384,
+    "size": 26514,
+    "sha256": "d3610228f6ff0fadd7d868535dec0faaad01206fc87b8a5d7c672d66356fa1d0"
+  },
+  "sports/Curling": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Glenlarson",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Curling,_overall_view_of_the_Tim_Hortons_Brier_venue_-_Edmonton,_Canada.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 354898,
+    "size": 72398,
+    "sha256": "e2a60cb442252192a54ae55d54abd688f443b9ce8b3a7281aa938228f99ace3d"
+  },
+  "sports/Dressage": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Fotoimage",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Marlies_van_Baalen_with_%22Kigali%22.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 427296,
+    "size": 66206,
+    "sha256": "00d5e76a9b4d67d81c12ce55d8315cc43d8451a442588a942c2071ac21be43ca"
+  },
+  "sports/Fencing": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Marie-Lan Nguyen",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Final_Trophee_Monal_2012_n08.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 493502,
+    "size": 21650,
+    "sha256": "fbc30c4dfef3ea265cf0a6d58c1a4a2c2a1a9b9865aa45abbfe195313a5b121d"
+  },
+  "sports/Golf": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Lilrizz",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golfer_swing.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 515152,
+    "size": 74358,
+    "sha256": "fc2c5039b4d93652278aad855f98f0b24cdd298f26440279983142d73d037035"
+  },
+  "sports/Gorodki": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Municipal Archives of Trondheim from Trondheim, Norway",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gorodkispillere_(1935).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 589510,
+    "size": 33826,
+    "sha256": "ed69a84649580699b767cca263c788344410a7bc8c814f7a1c866d9826a9cac0"
+  },
+  "sports/Hammer throw": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Daltoro",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3A9A0218.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 623336,
+    "size": 108330,
+    "sha256": "418bfb5bd564aea369fb8cb28c20e973f7d93d3bfac2ef59e1d9b89632832fc9"
+  },
+  "sports/Hurling": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Seaninryan",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:David_Collins_and_Eoin_Kelly_(Tipperary).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 731666,
+    "size": 51682,
+    "sha256": "5c02825281eccc03b07276feb08d012e8c995574a47843cc9d7cca0c4dc0904b"
+  },
+  "sports/Javelin throw": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "TRJavelin",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_R%C3%B6hler_2011.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 783348,
+    "size": 34094,
+    "sha256": "8b0fcf0c37c2eaf81ee65eb726fa3aa5c6403c6ee7375826c9f1341d73fcf420"
+  },
+  "sports/Judo": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "published by ベースボール・マガジン社",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jigoro_Kano_and_Kyuzo_Mifune_(restoration).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 817442,
+    "size": 66166,
+    "sha256": "cb546f6f8341906c7da4d143d52fab1f972adac2478929647f7b6f40faa4f2a5"
+  },
+  "sports/Kabaddi": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Amir Hosseini",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iran_men%27s_national_kabaddi_team_13970602000432636707284535394012_98208.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 883608,
+    "size": 42290,
+    "sha256": "a9a2b9a41aef933991ab8afcb3cc14150df5540feb3aa063f9910f3952db0dd6"
+  },
+  "sports/Kendo": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "江戸村のとくぞう",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_All_Japan_Kendo_Championship_Tetsuhiko_Murakami4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 925898,
+    "size": 34738,
+    "sha256": "32c1de7d0e2d72ac82a60f9f5be7a3428eeb459afc59211a4ea15d1ae6dd1c2c"
+  },
+  "sports/Lacrosse": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "(User:Wgreaves)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:UNC_Lacrosse.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 960636,
+    "size": 67272,
+    "sha256": "b500dbd4724f5a0d22be087dbf5a6fac2eb922240a2356f5e87770ac1a99aa51"
+  },
+  "sports/Luge": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "The U.S. Army",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mortensen_and_Griffall.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1027908,
+    "size": 28578,
+    "sha256": "aaf0742adb6c9af4d79f691a939e6e8b63bb906e8634045eb81893f141ea25d8"
+  },
+  "sports/Polo": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Andreas Polo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varsity_Polo_2013.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1056486,
+    "size": 46920,
+    "sha256": "53a3df691ab7d25b9801690238b32a90be143be985e593fe1b710cdae8d76c66"
+  },
+  "sports/Rhythmic gymnastics": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Miriam Jeske",
+    "license": "CC BY 3.0 br",
+    "source": "https://commons.wikimedia.org/wiki/File:Brazil_Group_2016_Olympics_Test_Event_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "offset": 1103406,
+    "size": 35250,
+    "sha256": "b9a8244786da16d1a34d9b5c6a51b8a511312c0ce642c4c7bdd36129b0fb9461"
+  },
+  "sports/Rock climbing": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Crystal",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crack_climbing_in_Indian_Creek,_Utah.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1138656,
+    "size": 21032,
+    "sha256": "e29ce5197398c6e2ccf707f8a99c8998e4c961b3793b3e5d5f5f33fb10b3b992"
+  },
+  "sports/Rugby union": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Caroline Léna Becker",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Women%27s_Six_Nations_Championship_-_France_Italy_(51).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1159688,
+    "size": 53400,
+    "sha256": "877d892490cea312bc35fb6842b92a620fb979c5c211c8a551a485825c533cb0"
+  },
+  "sports/Sepak takraw": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Republic of Korea from Seoul, Republic of Korea",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Incheon_AsianGames_Sepaktakraw_09_(15291705581).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1213088,
+    "size": 62046,
+    "sha256": "1485d8af35ab92b0b575af7b9cfe688a84cbd859420fe38340f1b99b20a9a6b8"
+  },
+  "sports/Skateboarding": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Vlwisconsin (talk)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:BackSmithGrind.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1275134,
+    "size": 12300,
+    "sha256": "2dbccd7df2157012da3c04b3fe285e79c5a9f2e15173ebf74917c26edb5bf676"
+  },
+  "sports/Skeleton": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "jonwick04",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9part_de_skeleton_Amy_Williams.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1287434,
+    "size": 33082,
+    "sha256": "0bcb89681b1edb6e6ea55bc0836aca87e3a68ffdb44a2332b1abc3d7359d3c80"
+  },
+  "sports/Ski jumping": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Taxiarchos228",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:FIS_Ski_Weltcup_Titisee-Neustadt_2016_-_Peter_Prevc1.jpg",
+    "licenseUrl": "https://artlibre.org/licence/lal/en",
+    "offset": 1320516,
+    "size": 22578,
+    "sha256": "9800a0c64e9f5eb878793002df46369234adad971225dd4c28cd601397f977e2"
+  },
+  "sports/Snowboarding": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Ripley119",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snowboarding.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1343094,
+    "size": 42690,
+    "sha256": "2c3c331169602816980e2e9539495437ca3409f266f5158f45aa58e0c6fe571b"
+  },
+  "sports/Speed skating": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "McSmit",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paulien_van_Deutekom_(08-12-2007).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1385784,
+    "size": 40176,
+    "sha256": "31c631a6350d22345a4f6c675e81170807ca07f021a0652605da73c1b9b4bf07"
+  },
+  "sports/Sumo": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Eckhard Pecher User:Arcimboldo",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asashoryu_fight_Jan08.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1425960,
+    "size": 39654,
+    "sha256": "8f3ec34e272502ae4bce570ffe29aee4a648002628755c47f9078b52bdee6cd0"
+  },
+  "sports/Surfing": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Shalom Jacobovitz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mavericks_Surf_Contest_2010b.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1465614,
+    "size": 38030,
+    "sha256": "aff09e1ffce59516ca5270f99f25a2f1ca2bbe2b8e5461216ebb08d45bf71e9c"
+  },
+  "sports/Synchronized swimming": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Rafael Brais/brasil2016.gov.br",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Synchronized_swimming_at_the_2016_Summer_Olympics_-Presentation_of_the_Brazilian_team_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1503644,
+    "size": 67746,
+    "sha256": "bc46dd67738a739535d850eb0b1e4cc0653872792dc9478f394211fdbd1de50b"
+  },
+  "sports/Table tennis": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Pierre-Yves Beaudouin",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1571390,
+    "size": 46972,
+    "sha256": "16b1b57b2a9dbaeab721348c01d727ad0097fc9a4f1ca6bb335dedade8573339"
+  },
+  "sports/Water polo": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "Massimo Finizio",
+    "license": "CC BY-SA 2.0 it",
+    "source": "https://commons.wikimedia.org/wiki/File:WaterPolo.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/it/deed.en",
+    "offset": 1618362,
+    "size": 89278,
+    "sha256": "88be93cb4230a864d5ca536666b3a32bc69d609b3076b50e38f982520ed0fb1f"
+  },
+  "sports/Windsurfing": {
+    "asset": "assets/quizipedia/guide-photos/sports.bin",
+    "author": "EncMstr",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hood_river_windsurfers_20060701_0759.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1707640,
+    "size": 71538,
+    "sha256": "db37b7ff265b11596cf6bfa849299928c1f04c21aa88f4bd70f188247967e71a"
+  },
+  "trains/Bernina railway": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Kabelleger / David Gubler (http://www.bahnbilder.ch)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RhB_ABe_4-4_III_mit_Bernina-Express_am_Lago_Bianco.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 54078,
+    "sha256": "198fc6619c987a6b49420616faebea49289f5150f9364ffe461c7064a0ddf474"
+  },
+  "trains/Big Boy": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Association of American Railroads (railroad trade association)/photo by Union Pacific Railroad.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Union_Pacific_Big_Boy_4000_1941.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 54078,
+    "size": 64100,
+    "sha256": "50ff5e66fe5ad2cfc85aa4f83c8ce49a225264178b06b45ba1d7b40ad7ecc7dc"
+  },
+  "trains/Blue Train": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Shine 2010 auf flickr.com",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Train_passes_through_the_Karoo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 118178,
+    "size": 31018,
+    "sha256": "9472d8efa187b8891d2235f077105851734d37c7abad3875f0048331e157d2af"
+  },
+  "trains/Cable car": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Pi.1415926535",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cable_car_19_on_Hyde_Street,_July_2023.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 149196,
+    "size": 76534,
+    "sha256": "548a5b7d4b374a4f735668dc950e7536047aef7164ed7be6b34bf1c8e4f24a22"
+  },
+  "trains/Diesel locomotive": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Andrey Kurmelyov",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%9C%D0%AD3-2908,_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0,_%D0%94%D0%BD%D0%B5%D0%BF%D1%80%D0%BE%D0%BF%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,_%D0%BF%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%BD_%D0%92%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_-_%D0%94%D0%BD%D0%B5%D0%BF%D1%80%D0%BE%D0%BF%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA-%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9_(Trainpix_138895).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 225730,
+    "size": 87950,
+    "sha256": "20cf4384c014a9c73ba101534e1cd0e43a5c0255dca94478c987a4eadf050a04"
+  },
+  "trains/Electric locomotive": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Andrey Kurmelyov",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%A17-308,_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0,_%D0%94%D0%BD%D0%B5%D0%BF%D1%80%D0%BE%D0%BF%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%BD%D0%B5%D0%BF%D1%80%D0%BE%D0%BF%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA_(Trainpix_93161).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 313680,
+    "size": 62632,
+    "sha256": "99a184014778aaa09b942c16fa2620348a67d8c79883e3d3a105371a633175cd"
+  },
+  "trains/Elektrichka": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Изотов Д.М.",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Id_er9-30.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 376312,
+    "size": 65250,
+    "sha256": "01df1a19cad1a3de03dd0179cbdeda8d329b07bfec71237ccfb4dc4cb4d7b662"
+  },
+  "trains/Eurostar": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Florian Pépellin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croisement_Thalys-Eurostar_Neige_en_Savoie_(f%C3%A9vrier_2023).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 441562,
+    "size": 84474,
+    "sha256": "c0c5fd3f5c7ff86fa38c029f76eef25cb8a158e08148f09be70a79a84b317d60"
+  },
+  "trains/Flying Scotsman": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:LNER_Class_A3_No._4472_Flying_Scotsman.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 526036,
+    "size": 38128,
+    "sha256": "25f24d0eddf35643a841cd54f2dce31eba58890703ca562e41a9d5b2e0deb9ef"
+  },
+  "trains/Funicular": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "AlixSaz",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baku_Funicular.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 564164,
+    "size": 77902,
+    "sha256": "f6f8a31090b7101d504b93a82b146d51c99f3983f3bde056c33e9f4ae5aa81c3"
+  },
+  "trains/Glacier Express": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:CH_Landwasser_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 642066,
+    "size": 92078,
+    "sha256": "330d1ecc2082516d0d1e433ebafca3cf511f637b14da616bc5a409968d7f3e56"
+  },
+  "trains/Handcar": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "NOAA John Hayford Album.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Theb0741_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 734144,
+    "size": 56574,
+    "sha256": "8896f28d35ec51e80c017433b108ea0273a6b688a413f14977177d4dbcbab603"
+  },
+  "trains/ICE": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Sebastian Terfloth User:Sese_Ingolstadt",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ICE_3_Oberhaider-Wald-Tunnel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 790718,
+    "size": 89232,
+    "sha256": "0d9fe0aa3c9283a37ff5abeed55f1e1a8e50af112b378d33eb2d0f073ad6d41a"
+  },
+  "trains/Maglev": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Saruno Hirobano",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:L0-950.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 879950,
+    "size": 62638,
+    "sha256": "392a8453fdceaae0b58cdc968275899179a1897656a20a7793fe45ed20bbff0d"
+  },
+  "trains/Mallard": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "PTG Dudva",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Number_4468_Mallard_in_York.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 942588,
+    "size": 59326,
+    "sha256": "bf75ed49a361ad431ee2fc1ba1afaa189f65b530313ddd477eb64ccc2768c585"
+  },
+  "trains/Monorail": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Baycrest",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Chongqing_Rail_Transit_Line_3_Monorail_Train_near_Xuetangwan_Station.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 1001914,
+    "size": 57284,
+    "sha256": "8ed36e9e2801d4dba6e2aa17327924a85ce58414b0de2550a9a66652b82408de"
+  },
+  "trains/Orient Express": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Tman11S",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orient_Express_Spoorwegmuseum.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1059198,
+    "size": 54394,
+    "sha256": "732495035ec3fc4faff17f91623befc529eb1ba7a1061669112f7b9311b2a094"
+  },
+  "trains/Qinghai–Tibet railway": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Jan Reurink",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Qingzang_railway_Train_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1113592,
+    "size": 72512,
+    "sha256": "0828bf418d1b112610200de74a91d1bfbd8a398723ff6324bebf6fec7676bdd3"
+  },
+  "trains/Rack railway": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Maria Feofilova",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pilatus_railway_train_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1186104,
+    "size": 126550,
+    "sha256": "4273d55d66142b0039ec819ee821f07efc837cb62773398c5fd27a390bee2151"
+  },
+  "trains/Sapsan": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Sergey Korovkin 84",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%92%D0%A12-02.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1312654,
+    "size": 78184,
+    "sha256": "ff4835252b3f54f17de325521b7e0370b7ece25e503fec71bc322650b291918c"
+  },
+  "trains/Semaphore signal": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "David Ingham from Bury, Lancashire, England",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castleton_East_Junction_signal_box_59_signal_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1390838,
+    "size": 39592,
+    "sha256": "23436dfb32dbe8402b03b4d3c4472407bfd54b509a165878847b3f9375d0276d"
+  },
+  "trains/Shanghai maglev": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "User Alex Needham (own photography) on en.wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:A_maglev_train_coming_out,_Pudong_International_Airport,_Shanghai.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1430430,
+    "size": 54086,
+    "sha256": "2c02f6c01f1084b45fb8ed4b706a985864ebe0eff28b7e1ca091eae5cd4d1b91"
+  },
+  "trains/The Ghan": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Tomoyn",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Journey_Beyond_Rail_Ghan_passenger_train.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1484516,
+    "size": 54494,
+    "sha256": "f4d3e2722915d2ea04c5a2f1d24ebde26d5a32b00ed280a1c93fce7c7132ba8e"
+  },
+  "trains/Tom Thumb": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "E. T. Kenney",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_thumb_peter_coopers_iron_horse_6092027.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1539010,
+    "size": 51868,
+    "sha256": "0df92bbedef17c8a2f113329d35d49776799a2f7d3a2dcb790df1659f608066c"
+  },
+  "trains/Tram": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "ŠJů (cs:ŠJů)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muzeum_MHD,_tramvaje_T3_8084_a_6149,_zep%C5%99edu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1590878,
+    "size": 64374,
+    "sha256": "6729354b2d49a47beadd3ea48ab48c1b0c582f3a5b59e9e3e78b524fc3aafca1"
+  },
+  "trains/Trans-Siberian Railway": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Sorovas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VL_85-022_container_train.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1655252,
+    "size": 81584,
+    "sha256": "0406b08d50e067d5831a643da3fbc0e07de25bdb69f552d2b2ab485136c382b2"
+  },
+  "trains/Trolleybus": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:S5A-0062_at_Wusong_Rd,_Tanggu_Rd_(20251029065137).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1736836,
+    "size": 84930,
+    "sha256": "83190f136084780c93474fa09d0e32e0fbdc965f4a40815b06f404b3cde49dd0"
+  },
+  "trains/Turntable": {
+    "asset": "assets/quizipedia/guide-photos/trains.bin",
+    "author": "Dan Crow",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wagon_turntable.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1821766,
+    "size": 99418,
+    "sha256": "9f718dc4b4d6b29fff43f9946d885f48266bbf583a5bbcd828f9919adae87c54"
   }
 }
