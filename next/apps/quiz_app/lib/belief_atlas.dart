@@ -288,11 +288,6 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                _t('Explore · local unranked', 'Изучение · без рейтинга'),
-                style: Theme.of(c).textTheme.labelLarge,
-              ),
-              const SizedBox(height: 8),
               SegmentedButton<String>(
                 segments: [
                   ButtonSegment(

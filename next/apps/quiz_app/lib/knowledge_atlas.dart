@@ -950,6 +950,18 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                 scope: 'people',
                 entityId: person.id,
                 compact: true,
+                placeholder: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Center(
+                    child: Text(
+                      _personName(person).characters.first.toUpperCase(),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ),
               ),
               title: Text(_personName(person)),
               subtitle: Text(

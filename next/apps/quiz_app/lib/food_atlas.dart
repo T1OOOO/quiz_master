@@ -144,6 +144,7 @@ class FoodAtlasPage extends StatefulWidget {
 class _FoodAtlasPageState extends State<FoodAtlasPage> {
   late Future<FoodAtlas> _future = loadFoodAtlas(widget.bundle);
   String _query = '', _category = '';
+  bool _noteOpen = false;
   bool _ascending = true,
       _training = false,
       _checked = false,
@@ -188,6 +189,14 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
   String _categoryName(FoodDish dish) =>
       _ru ? dish.categoryRu : dish.categoryEn;
   String _region(FoodDish dish) => _ru ? dish.regionRu : dish.regionEn;
+
+  /// Country and region, without saying the same name twice.
+  String _place(FoodDish dish) {
+    final country = _claim(dish.countryRu, dish.countryEn);
+    final region = _region(dish);
+    return region.isEmpty || region == country ? country : '$country · $region';
+  }
+
   String _claim(String ru, String en) => _ru ? russianLearningText(ru) : en;
 
   void _retry() => setState(() {
@@ -284,14 +293,14 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
         );
     return Scaffold(
       appBar: AppBar(
-        title: Text(_t('Food atlas', 'Атлас блюд')),
+        title: Text(_t('World cuisines', 'Кухни мира')),
         actions: [
           FactPracticeAction(scope: 'food', bundle: widget.bundle),
-          TextButton.icon(
+          IconButton(
             key: const Key('food-train'),
+            tooltip: _t('Practice', 'Тренировка'),
             onPressed: atlas.dishes.length >= 10 ? () => _start(atlas) : null,
             icon: const Icon(Icons.quiz_outlined),
-            label: Text(_t('Practice', 'Тренировка')),
           ),
         ],
       ),
@@ -301,7 +310,28 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
           controller: _browseScroll,
           padding: const EdgeInsets.all(16),
           children: [
-            Text(_claim(atlas.coverageNoteRu, atlas.coverageNoteEn)),
+            InkWell(
+              key: const Key('food-coverage-note'),
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => setState(() => _noteOpen = !_noteOpen),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      _claim(atlas.coverageNoteRu, atlas.coverageNoteEn),
+                      maxLines: _noteOpen ? null : 1,
+                      overflow: _noteOpen ? null : TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  Icon(
+                    _noteOpen ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 12),
             TextField(
               key: const Key('food-search'),
@@ -350,7 +380,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
                   leading: FoodDishMedia(dishId: dish.id, compact: true),
                   title: Text(_name(dish)),
                   subtitle: Text(
-                    '${_claim(dish.countryRu, dish.countryEn)} · ${_region(dish)}\n${_claim(dish.summaryRu, dish.summaryEn)}',
+                    '${_place(dish)}\n${_claim(dish.summaryRu, dish.summaryEn)}',
                   ),
                   isThreeLine: true,
                   onTap: () => _select(dish),
@@ -389,7 +419,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
               ),
             ],
           ),
-          Text('${_claim(dish.countryRu, dish.countryEn)} · ${_region(dish)}'),
+          Text('${_place(dish)}'),
           const SizedBox(height: 8),
           Text(_claim(dish.classicNoteRu, dish.classicNoteEn)),
           _heading(_t('Classic ingredients', 'Классические ингредиенты')),

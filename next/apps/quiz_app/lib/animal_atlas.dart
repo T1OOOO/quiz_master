@@ -570,8 +570,14 @@ class _AnimalsPageState extends State<AnimalsPage> {
   Widget _animalCard(AnimalRecord animal, {bool wide = false}) {
     final key = Key('animal-${animal.id}');
     final name = _animalName(context, animal);
+    // In Russian the one-line fact says more than "breed · cats", which is
+    // the same on every row of a breed list.
     final detail =
-        '${_label(context, animal.kindRu)} · ${_label(context, animal.groupRu)}';
+        widget.breeds != null &&
+            Localizations.localeOf(context).languageCode == 'ru' &&
+            animal.factRu.isNotEmpty
+        ? animal.factRu
+        : '${_label(context, animal.kindRu)} · ${_label(context, animal.groupRu)}';
     final image = AtlasMedia(
       scope: 'animals',
       entityId: animal.id,
@@ -590,7 +596,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
           ),
           leading: image,
           title: Text(name),
-          subtitle: Text(detail),
+          subtitle: Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_right),
           onTap: open,
         ),
