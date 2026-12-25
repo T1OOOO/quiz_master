@@ -26434,5 +26434,1765 @@
     "offset": 1162612,
     "size": 9346,
     "sha256": "4d494025f46b730660257188543e9fe306a6b89960215546a3a93a2d57918e56"
+  },
+  "aircraft/Airbus A320": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Pedro Aragão",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 16180,
+    "sha256": "e722a650f7cf3a6b3bd3ae9b1bd3c3d7f783ede04b763ec34f8f27cca3c6d574"
+  },
+  "aircraft/Airbus A380": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Maarten Visser from Capelle aan den IJssel, Nederland",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 16180,
+    "size": 18792,
+    "sha256": "03a4f8afa2458f13439bb06d6b3f9ba2d2c543dde1764d9d6fe5f4473c88f137"
+  },
+  "aircraft/Airbus Beluga": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "MarcelX42",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_(DSC09656).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 34972,
+    "size": 15250,
+    "sha256": "8655d526bdc4b2143865d8104d4d62bb54e0b937e489ebc0a6b51f10c2ef96aa"
+  },
+  "aircraft/Antonov An-2": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Artem Katranzhi",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antonov_An-2_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 50222,
+    "size": 19074,
+    "sha256": "c5c8ddd9ea53c9495f95ae2068ffb7efac608d81407b2f887feae9fe7abc326a"
+  },
+  "aircraft/Antonov An-225 Mriya": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Myroslav Kaplun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_(EDDP-LEJ).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 69296,
+    "size": 15602,
+    "sha256": "b537d8604268a7f65f4038fedda0b41c199304c565e5a56dd64220d40448711d"
+  },
+  "aircraft/Autogyro": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Airwolfhound from Hertfordshire, UK",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AutoGyro_Calidus_-_Shuttleworth_Season_Premiere_2016_(26422815634).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 84898,
+    "size": 11844,
+    "sha256": "b9f6fc1830a66a7fe609213d567d34b285a41f22604e0fd45ddd69e324f11212"
+  },
+  "aircraft/Bell Boeing V-22 Osprey": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "FOX 52",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MV-22_mcas_Miramar_2014.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 96742,
+    "size": 14528,
+    "sha256": "752d8d62b318d8e13986b2e634784cd2bef39d9e8f6018a3df06abbc1b0edbb4"
+  },
+  "aircraft/Bell X-1": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bell_X-1_46-062_(in_flight).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 111270,
+    "size": 35308,
+    "sha256": "6f935544c9b78da7cfe5a307bbb7c01b7cdeea04aa2ce75cc9544ed811feb81f"
+  },
+  "aircraft/Blériot XI": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "J.Klank",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bleriot_XI_Thulin_A_1910_a.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 146578,
+    "size": 21774,
+    "sha256": "b17a63aa825f19941779ffac23101a5d9abcf6174fd7253a1dc8411465d3d482"
+  },
+  "aircraft/Boeing 747": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Iberia Airlines",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B-747_Iberia.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 168352,
+    "size": 24106,
+    "sha256": "beb89e6aeacc953acfa06703c9c2e8a1d30ce517f6b3c5de80b0f07482a30048"
+  },
+  "aircraft/Concorde": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Eduard Marmet",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 192458,
+    "size": 8022,
+    "sha256": "007e97cfd8eb8a4e244242f50705976bbc4a10f966b18b2201696877f4b47038"
+  },
+  "aircraft/Douglas DC-3": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Towpilot",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-3,_SE-CFP.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 200480,
+    "size": 49032,
+    "sha256": "1e0cf1e8bc4cfcc59b07d25a9814959054943c008850a9a49918f8fd8cdd4775"
+  },
+  "aircraft/Ekranoplan": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Ekranoplan_A-90_Orlyonok.jpg: Sergey Rodovnichenko from Moscow, Russia derivative work: F l a n k e r (talk)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ekranoplan_A-90_Orlyonok_-_edit.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 249512,
+    "size": 31548,
+    "sha256": "2bd0d3dadc29da317740e18035e141bd288b1356906009357000c7e1705ac00b"
+  },
+  "aircraft/Glider": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "AlfvanBeem",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:PH-1274_Rolladen-Schneider_LS-4b.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 281060,
+    "size": 8986,
+    "sha256": "c07f48775d46e16703cbe0008a753538f3d31ff51cd8844335424c55db259aff"
+  },
+  "aircraft/Hang glider": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Audrey from USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hang_gliding_hyner.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 290046,
+    "size": 18704,
+    "sha256": "d2e70b3b2ce5813b044b49444e202ac138e6ff6b53f5ef0f768e062bd1589342"
+  },
+  "aircraft/Hindenburg": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "U.S. Department of the Navy. Bureau of Aeronautics. Naval Aircraft Factory, Philadelphia, Pennsylvania (USA).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hindenburg_at_lakehurst.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 308750,
+    "size": 35678,
+    "sha256": "6cee6e141b36c74c9bf85c4bf0d122fc55e7aa3a762bc40975da95506302c8ae"
+  },
+  "aircraft/Hot air balloon": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Kropsoq",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006_Ojiya_balloon_festival_011.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 344428,
+    "size": 19522,
+    "sha256": "490684ec5efa0be7cc08558c231b39637b4dccae80d00a85ce33c3abd43e17d1"
+  },
+  "aircraft/Hughes H-4 Hercules": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "SDASM Archives",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:H-4_Hercules_2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 363950,
+    "size": 55142,
+    "sha256": "776ff3eb7f44b34ec0ed375cfb4ecd78d343033056866f891d09fc4db2db0154"
+  },
+  "aircraft/Ilyushin Il-76": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Ministry of Defence (Russia)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Il-76MD-90A_RF-78653.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 419092,
+    "size": 9018,
+    "sha256": "88095b7bbf3a8b4f5dea038f862fe59044c45eb1e273eedec881147fcfffd7c1"
+  },
+  "aircraft/Junkers Ju 52": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Bernd K",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ju-Air_Junkers_Ju-52_in_flight_over_Austria.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 428110,
+    "size": 57898,
+    "sha256": "67a11603f3cd1480fe99351858b0cde8e5cded17b450c3990b3312949efdc34b"
+  },
+  "aircraft/Lockheed SR-71 Blackbird": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "USAF / Judson Brohmer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 486008,
+    "size": 77270,
+    "sha256": "cc9cb733d24f64554fb00dec8f6fa016f076cd8453db4c6d7eab2b24c3246c27"
+  },
+  "aircraft/Mil Mi-26": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MAKS_Airshow_2013_(Ramenskoye_Airport,_Russia)_(cropped)).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 563278,
+    "size": 18806,
+    "sha256": "199df3819ed9a8db0d68dc4718c25f316428255f6e2f5a8e50b35513d4ffa70f"
+  },
+  "aircraft/Mil Mi-8": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Igor Dvurekov",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mil_Mi-8P,_Baltic_Airlines_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 582084,
+    "size": 21770,
+    "sha256": "2fbe0201ffa5e153e54ea9c7639d8112c0a6679ac99aa445d74c4e007162b042"
+  },
+  "aircraft/Paraglider": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paragliding_1350361.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 603854,
+    "size": 25452,
+    "sha256": "46d48d68b8d1126eef9d86568d599f9279371d27d160e7c4e8164712a0cd8740"
+  },
+  "aircraft/Sikorsky Ilya Muromets": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%BE%D0%BB%D0%B5%D1%82_%22%D0%98%D0%BB%D1%8C%D1%8F_%D0%9C%D1%83%D1%80%D0%BE%D0%BC%D0%B5%D1%86%22.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 629306,
+    "size": 36758,
+    "sha256": "0309495e31f7066b8ce3edc9058764c5a2503b58677802543a65c3c96a1f1236"
+  },
+  "aircraft/Solar Impulse": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Brussels Airport",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SolarImpulse_HB-SIA_landing_Brussels_Airport_3-crop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 666064,
+    "size": 28238,
+    "sha256": "cbf2fd81110d5b7205603e45e8efb3bee523c28690b263ff9fba444cb3ab1e45"
+  },
+  "aircraft/Spirit of St. Louis": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Ad Meskens, zie ook:vliegtuigen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spirit_Of_St_Louis2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 694302,
+    "size": 26522,
+    "sha256": "afe10ddbad925f43da60bdd932cfdce631b1f08ecbd76e459bbd1ed24eab5ebb"
+  },
+  "aircraft/Supermarine Spitfire": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Airwolfhound",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spitfire_-_Season_Premiere_Airshow_2018_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 720824,
+    "size": 15670,
+    "sha256": "9be9c9a7319031c24b4a4cd4e365bfc70f0bea7b948f190885e3dbc0e6713910"
+  },
+  "aircraft/Tupolev Tu-104": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "Lars Söderström",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-104A_at_Arlanda,_July_1972.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 736494,
+    "size": 20874,
+    "sha256": "cd067b9165c20e96d061f716905b6f2702412a4d4942e45de0df35354c83d496"
+  },
+  "aircraft/Tupolev Tu-144": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "clipperarctic",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tupolev_TU-144_(6060104119).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 757368,
+    "size": 13516,
+    "sha256": "80714146a5e699cae49fedc34ab2c66300c505b583f0029350d7252fdefd8eba"
+  },
+  "aircraft/Wright Flyer": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "John T. Daniels",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 770884,
+    "size": 21254,
+    "sha256": "6025193c20486da012ec37105baa37db815afdd116b72728a37a302f68de2ca3"
+  },
+  "aircraft/Zeppelin NT": {
+    "asset": "assets/quizipedia/guide-photos/aircraft.bin",
+    "author": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zeppellin_NT_amk.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 792138,
+    "size": 8402,
+    "sha256": "28df3f6d1a80aa89de9170724a560b0c157e62086cdd53cd6d6989a6e5019543"
+  },
+  "paintings/A Sunday Afternoon on the Island of La Grande Jatte": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Georges Seurat",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 89564,
+    "sha256": "d046f9b178bb7ff6a7a8b2a9388760e35debe742ac357455971eaecfcd3ca654"
+  },
+  "paintings/American Gothic": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Grant Wood",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_(1930).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 89564,
+    "size": 39616,
+    "sha256": "5cbbfe7a75a24717288557c6891c77ab22afa9a8465e058db42e978422b19279"
+  },
+  "paintings/Barge Haulers on the Volga": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Ilya Repin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilia_Efimovich_Repin_(1844-1930)_-_Volga_Boatmen_(1870-1873).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 129180,
+    "size": 32390,
+    "sha256": "6163852dff8672ebe104d9c2751b86c785b81489f41dcf45de1ffe2d08fabb34"
+  },
+  "paintings/Girl with Peaches": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Valentin Serov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Walentin_Alexandrowitsch_Serow_Girl_with_Peaches.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 161570,
+    "size": 81726,
+    "sha256": "b3dc9aeb6bbec563100755146aad7c1a3c88b172fbaf6cfc8f562e2152ad62a9"
+  },
+  "paintings/Girl with a Pearl Earring": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Johannes Vermeer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 243296,
+    "size": 46752,
+    "sha256": "4cf04385d6d394b95554e7ea493042913c40b35ec2ee7ae9938a5051e5be14d1"
+  },
+  "paintings/Impression, Sunrise": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Claude Monet",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 290048,
+    "size": 35872,
+    "sha256": "0422ab77a562c23c3874825966cab87fe6a4845b41010076f096fa2d7fc04428"
+  },
+  "paintings/Lady with an Ermine": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Leonardo da Vinci",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_(adjusted_levels).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 325920,
+    "size": 19280,
+    "sha256": "575e224fe2fd7fb72ecc06e52c72f63c6b95b9e1421f9e8c309962a4d7eb63e3"
+  },
+  "paintings/Las Meninas": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Diego Velázquez",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 345200,
+    "size": 31374,
+    "sha256": "2ff27e49795869e3003fab2dc526964be0b7e89c6a159f31262aa14714120151"
+  },
+  "paintings/Liberty Leading the People": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Eugène Delacroix",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 376574,
+    "size": 59410,
+    "sha256": "b9d916103dabd3ff379304630a359934f4f5c81c998791980229bf80f2a45c40"
+  },
+  "paintings/Luncheon of the Boating Party": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Pierre-Auguste Renoir",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 435984,
+    "size": 70076,
+    "sha256": "4f39ad4df93ec83d6dc1a2714373442a1dc714fa34fda33ecf5476b31d5c8c02"
+  },
+  "paintings/Mona Lisa": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Leonardo da Vinci",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 506060,
+    "size": 45198,
+    "sha256": "d706003ecb914de05f83f7e2d2984fa81d77e2edb1ef839af9d3b6c5bc40f7aa"
+  },
+  "paintings/Morning in a Pine Forest": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Ivan Shishkin / Konstantin Savitsky",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Utro_v_sosnovom_lesu.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 551258,
+    "size": 93760,
+    "sha256": "d31a5c5ce0c82bc6945c7b5d6e92beee808877000e48b7efc9d08e7d30e9f461"
+  },
+  "paintings/Sunflowers": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Vincent van Gogh",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_127.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 645018,
+    "size": 64454,
+    "sha256": "673ff355a5b510b31b7251700ea39b85ab7c046a65ac81e3b67c4414a8c5158a"
+  },
+  "paintings/The Ambassadors": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Hans Holbein the Younger",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 709472,
+    "size": 73804,
+    "sha256": "5dae6104eb87686b38e2089c78583451e8cd79818f8a7a0fe2d987ebcb6d8ef1"
+  },
+  "paintings/The Arnolfini Portrait": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Jan van Eyck",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Arnolfini_portrait_(1434).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 783276,
+    "size": 29686,
+    "sha256": "7c51495d76ff857c85fb1125cf7a4f9a38cfc12661c90997a93122c1ccea7ac5"
+  },
+  "paintings/The Birth of Venus": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Sandro Botticelli",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 812962,
+    "size": 71722,
+    "sha256": "aeeeb4e5fbca7fc9b67e1975f4642c48570177ff770afca0251bcf5b421b8e43"
+  },
+  "paintings/The Creation of Adam": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Michelangelo",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 884684,
+    "size": 35470,
+    "sha256": "9b682370fca3b7b952ecb25729003f879336c419a9089f9837f6f402418688a2"
+  },
+  "paintings/The Fighting Temeraire": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "J. M. W. Turner",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 920154,
+    "size": 23522,
+    "sha256": "556a7309808bfa7e101b92087a9eded8bac88c07d1e102c45c36761bf3c66012"
+  },
+  "paintings/The Garden of Earthly Delights": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Hieronymus Bosch",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Garden_of_earthly_delights.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 943676,
+    "size": 81882,
+    "sha256": "fcee6c9cdb42bdb0a884d1acc0c463ddb389296cc4ac5611c7c2a9262d0865e7"
+  },
+  "paintings/The Great Wave off Kanagawa": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Katsushika Hokusai",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1025558,
+    "size": 78094,
+    "sha256": "334d13d7e43e2a6b7edc8da7184f6dc4267aa7a6dcc46acd3f5e0a7c805addcc"
+  },
+  "paintings/The Hay Wain": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "John Constable",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821)_-_National_Gallery.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1103652,
+    "size": 72370,
+    "sha256": "bd7e7f0af2487caba3e3ca537b0caff183987b71751743c88a28d573fd81683e"
+  },
+  "paintings/The Hunters in the Snow": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Pieter Bruegel the Elder",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1176022,
+    "size": 85500,
+    "sha256": "fd79ca5dd21562dd13acf679f809f938a394b861164d7b194818c71f605aebcc"
+  },
+  "paintings/The Kiss": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Gustav Klimt",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1261522,
+    "size": 128186,
+    "sha256": "485614df685f1f4a7f8ffbed1538748d45bf3b6ce3f7f71d8077dec522137acd"
+  },
+  "paintings/The Last Day of Pompeii": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Karl Bryullov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Karl_Brullov_-_The_Last_Day_of_Pompeii_-_Google_Art_Project.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1389708,
+    "size": 51736,
+    "sha256": "3f5bd0fcde257141b8bdb7457f792faf80e609e02ecefb411c04560bc92b4839"
+  },
+  "paintings/The Last Supper": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Leonardo da Vinci",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1441444,
+    "size": 41010,
+    "sha256": "1c4e3eedd3fb50584989174f0488929953124d3339ce69bcc10803833780565c"
+  },
+  "paintings/The Milkmaid": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Johannes Vermeer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1482454,
+    "size": 27374,
+    "sha256": "298af7b5e1a77cde6f8ceaa5a9e46bb2c9bb411d10af36139d84ca5bb7aecbec"
+  },
+  "paintings/The Night Watch": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Rembrandt",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1509828,
+    "size": 48204,
+    "sha256": "a84fda595e998aa8a465d73ce56b1dc24a16e1e3028712c28c72e6ba17f89fbb"
+  },
+  "paintings/The Ninth Wave": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Hovhannes Aivazovsky (1817 - 1900) – painter (Russian) Born in Rossiiskaya imperiya, Feodosia. Died in Rossiiskaya imper",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1558032,
+    "size": 18098,
+    "sha256": "a9cf7c4c98dca3b049030e2fa7c7fe3e748bf7b0c1cd8748bfbeb7590c9ebaaa"
+  },
+  "paintings/The Raft of the Medusa": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Théodore Géricault",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1576130,
+    "size": 63324,
+    "sha256": "436292ba5b616463c9b03e75200860b089b2ca1646fd370fa951a96caa0cf592"
+  },
+  "paintings/The Rooks Have Come Back": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Alexei Savrasov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1639454,
+    "size": 103256,
+    "sha256": "1c0358c1a637ef28bd0a39030bb4de89fafd7c3cc39f9413635748f67eed426f"
+  },
+  "paintings/The School of Athens": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Raphael",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1742710,
+    "size": 88574,
+    "sha256": "06c40d70866577cd7b2603735c97cde2baaea1ae13f969f59cd24b70feb181f2"
+  },
+  "paintings/The Scream": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Edvard Munch",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1831284,
+    "size": 49238,
+    "sha256": "9b69b49fda2e384d59a6b751bbe1c83d956ac299e31d4c3a3e58be44bcec6921"
+  },
+  "paintings/The Starry Night": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Vincent van Gogh",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1880522,
+    "size": 128336,
+    "sha256": "852357366832d4303ea3200cc7599f857f3112c3666d937a7a00460300227039"
+  },
+  "paintings/The Tower of Babel": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Pieter Bruegel the Elder",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 2008858,
+    "size": 83892,
+    "sha256": "9f57095cd6b557f823a4318a55fe7a043ea230feae3d520058fc9fe0c052d5f8"
+  },
+  "paintings/The Unknown Woman": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Ivan Kramskoi",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kramskoy_Portrait_of_a_Woman.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 2092750,
+    "size": 26970,
+    "sha256": "c09ded9c96cd02b75abd4390832a080be7668774e7d204fd67c3bb0b53076ab7"
+  },
+  "paintings/Wanderer above the Sea of Fog": {
+    "asset": "assets/quizipedia/guide-photos/paintings.bin",
+    "author": "Caspar David Friedrich",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 2119720,
+    "size": 30204,
+    "sha256": "054b68577ba8052e040a4c46059e9d39c409aacaa233410f8c24fe5efba519f5"
+  },
+  "ships/Aurora": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Никонико962",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%B9%D1%81%D0%B5%D1%80_1-%D0%B3%D0%BE_%D1%80%D0%B0%D0%BD%D0%B3%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%84%D0%BB%D0%BE%D1%82%D0%B0_%C2%AB%D0%90%D0%B2%D1%80%D0%BE%D1%80%D0%B0%C2%BB_%D0%B2_%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5_2022_04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 55468,
+    "sha256": "78efe00b198af2a433e920114f556ec0183f5d03fc90b87d5137b49a9bb6b684"
+  },
+  "ships/Bathyscaphe Trieste": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 55468,
+    "size": 18384,
+    "sha256": "1b9ee2f8300ed4b7a592d6728e149c98048288325db4578e980eeceaf27806ee"
+  },
+  "ships/Calypso": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "René Beauchamp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Calypso%22_-_Montreal,_1980.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 73852,
+    "size": 77794,
+    "sha256": "ffbafb174d6385006d7b6c3b68f84faaec900e2fd7e01edc8499367e051ff1ed"
+  },
+  "ships/Caravel": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Miguel Ángel \"fotógrafo\"",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:LaPinta.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 151646,
+    "size": 36216,
+    "sha256": "9009b89ababedc606775345a9b211bf34e34fa27db1e37989f7d9d70b32ec0ac"
+  },
+  "ships/Catamaran": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "No machine-readable author provided. Jupiter405 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bladef16-1up.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 187862,
+    "size": 14062,
+    "sha256": "cc102ce53f9697362de26a0968b8f22dfab471dd4b660ef77150ad22b4120bf5"
+  },
+  "ships/Clipper": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Allan C. Green",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Taeping_(clipper,_1863)_-_SLV_H91.325-1033.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 201924,
+    "size": 31566,
+    "sha256": "375f1a43d59fcd5e98a0ad27c8a5a83a841a1c226dec077a6604183ea0479948"
+  },
+  "ships/Container ship": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "kees torn",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MAERSK_MC_KINNEY_M%C3%96LLER_%26_MARSEILLE_MAERSK_(48694054418).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 233490,
+    "size": 45020,
+    "sha256": "3bb275cd199cca63bf8e5a8e6a66f5ace04f3c2dc45d52f142ef3d9a4af88f1e"
+  },
+  "ships/Cutty Sark": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Ethan Doyle White",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 278510,
+    "size": 40804,
+    "sha256": "b35f60d440454c211ecd4bf94b7eaae1c6c3f016815d294c36830bd8b281b307"
+  },
+  "ships/Fram": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "UnknownUnknown , Archival Photograph by Mr. Steve Nicklas, NOS, NGS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Amundsen-Fram.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 319314,
+    "size": 24804,
+    "sha256": "15767b558e799d12634b2322fb37627c719f673dfeb490d204e9424aba6eb832"
+  },
+  "ships/Galleon": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Desconhecido",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Padre_Eterno_em_gravura_de_1683.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 344118,
+    "size": 74290,
+    "sha256": "600f89c54755ea8b3f488ce5d64124dd405bb74f6bc0e0c89ee9dd943080459d"
+  },
+  "ships/Gondola": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Njsmith3",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gondola_Ride.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 418408,
+    "size": 20040,
+    "sha256": "3eb7f4ad5b2dec1624bd18bfcb72c4f86442c2782a628e81201a42d89bcb0451"
+  },
+  "ships/HMS Victory": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "User:Cimosteve (modified by MARC912374)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:HMSVictoryPortsmouthEngland_(version_2).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 438448,
+    "size": 46612,
+    "sha256": "05eb14eaa8d900540a3be72dce8d3505e52a76e1636f51e1ecb7c398f453223e"
+  },
+  "ships/Hovercraft": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Thomas Philipp",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Formel1_hovercraft.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 485060,
+    "size": 61884,
+    "sha256": "d2f3557b9ab482cc3cad1d322564ced5278e83cea6fdedf34d6cadabda7fde67"
+  },
+  "ships/Icebreaker": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "U.S. Department of Defense Current Photos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:120106-G-IA651-272_(6668116881).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 546944,
+    "size": 87132,
+    "sha256": "92d38267ecaab3bdfd4dd90aadb754eaade7db86097d0acf601f7cac4d512dd0"
+  },
+  "ships/Junk": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Lai Afong",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Guangzhou,_Chinese_Boats_by_Lai_Afong,_c%D0%B0_1880.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 634076,
+    "size": 39012,
+    "sha256": "8c580d0093eef7926a13f4bb72f2f7c294df98bf469c9733b14274eeecc4a2b7"
+  },
+  "ships/Kayak": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Simon KB",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Abubakar_Durrani_with_Kayak_paddlers_Pakistan_in_snow_training_2012_(Hanna_Lake).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 673088,
+    "size": 22974,
+    "sha256": "3e61026b7fc4f06f2695e0cf8583ea9b13dbb80ec35f46c3783e106c29103f82"
+  },
+  "ships/Kon-Tiki": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kon-Tiki,_Kon-Tiki_Museum,_2019_(02).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 696062,
+    "size": 58772,
+    "sha256": "54158c7e50d21292692c7c7aef2f135e759e31285725268155884408a79b47a4"
+  },
+  "ships/Kruzenshtern": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Żeglarz",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%83%D0%B7%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_Radich.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 754834,
+    "size": 49454,
+    "sha256": "db802d95ca019c3c2d820a2ef581b71639b5f2601c53cedc13c10156a3c75e08"
+  },
+  "ships/Lenin": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Insider",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%B2_%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D0%B5_2013.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 804288,
+    "size": 28108,
+    "sha256": "b25421faa95de4b2f9247666fc05f064a5a0e3c76c5c2c907b1a932262eaa8dd"
+  },
+  "ships/Lightvessel": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "The original uploader was Jll at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightship_Finngrundet.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 832396,
+    "size": 46574,
+    "sha256": "8347cb09cd48609819c6fc4f0811ff73178058d63be7cf8a4783b982aa502332"
+  },
+  "ships/Longship": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "No machine-readable author provided. Ningyou assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Viking_longship.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 878970,
+    "size": 18418,
+    "sha256": "2bca0cfb2933c08db0ddef23e413b27ea1e5b82f765bd2f4f06859f22d827e6e"
+  },
+  "ships/Mayflower": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Copyrighted_and_Published_by_A_S_Burbank,_The_Mayflower_at_Sea_(NBY_21340).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 897388,
+    "size": 28418,
+    "sha256": "28da474285c216306c06f114026dcf8336fead24fd9bef9d1bc130bd8bb931a6"
+  },
+  "ships/Outrigger canoe": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Phillip Beale (photograph)Yusi Avianto Pareanom (book)Publisher: Kementerian Kebudayaan dan Pariwisata (Ministry of Cult",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Samudra_Raksa_dari_depan,_dengan_layar_terkembang_seperti_sayap_angsa.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 925806,
+    "size": 22250,
+    "sha256": "4ea61155be0fbe8d2dc1ed9776e9530c1a8e40d990f7b15008e7f2cbf1d5fa05"
+  },
+  "ships/Paddle steamer": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:SteamboatBenCampbellb.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 948056,
+    "size": 26886,
+    "sha256": "3c678f1bac6b18248313e6c48484098b4eac7e5317ab9b53b816e585ef5640af"
+  },
+  "ships/Queen Mary 2": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Oceanhistory46",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Qm2_portboston_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 974942,
+    "size": 37834,
+    "sha256": "5a53959604ece63074b0300af9f1cdc0bf68699a16de3e857f10e27d0ffe36fa"
+  },
+  "ships/Santa María": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Possibly by Edward H. Hart.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolumbus-Santa-Maria.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1012776,
+    "size": 49862,
+    "sha256": "64419523f312959d508e59e7cd374582d08ba8d7c0815a4d8bde2567d18b7b44"
+  },
+  "ships/Sedov": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Christian Ferrer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sedov_(ship,_1921),_S%C3%A8te,_H%C3%A9rault_07.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1062638,
+    "size": 38324,
+    "sha256": "51135c9b7ef3c271645506390b333b4cf81fa96ba00e317eb1fd4f3fecc775fc"
+  },
+  "ships/Titanic": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "Francis Godolphin Osbourne Stuart",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1100962,
+    "size": 21876,
+    "sha256": "1694f6602eaacc7b046fa13ff8e51fdee9b5b15e5f76281f4f92ccc3d328d35b"
+  },
+  "ships/Trawler": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "skagman",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trawler_Skagen_harbour.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1122838,
+    "size": 20606,
+    "sha256": "f22618316b4c0d2844a19b4b7a1d949da89be4709ad516d72f9e164994d6281c"
+  },
+  "ships/USS Constitution": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "(U.S. Navy photo by Seaman Matthew R. Fairchild/Released) 140704-N-OG138-866",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1143444,
+    "size": 45504,
+    "sha256": "240783c933f29f964891097a7d108f2c747c0074f21bd870768eeb45e5058b85"
+  },
+  "ships/Vasa": {
+    "asset": "assets/quizipedia/guide-photos/ships.bin",
+    "author": "JavierKohen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Vasa_from_the_Bow.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1188948,
+    "size": 64650,
+    "sha256": "faa864461d4e500a448ffd69dee1206e9ddfbf2ca356ec0fc196f40e0ec8a90f"
+  },
+  "solar/Arrokoth": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/JHUAPL/SwRI/Roman Tkachenko",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Reworked_composite_image_of_Arrokoth.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 11426,
+    "sha256": "031dbd06dd308da424cd9f7b04ae155a7ff3dd257f36d23eaa39aa51454d7381"
+  },
+  "solar/Bennu": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/Goddard/University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx_(square).png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 11426,
+    "size": 63870,
+    "sha256": "fc880636cdddff27c05ab7d31c094ed822a6c4e72e7ba348cc28314812d38533"
+  },
+  "solar/Callisto": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "zelario12",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Callisto_VGR2_C2060635_OGB.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 75296,
+    "size": 33838,
+    "sha256": "61728b06b1a2c0b2893d04abb7de95ad6be8a07cffe87cc50ed4b0f9860ce4f4"
+  },
+  "solar/Ceres": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Justin Cowart",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 109134,
+    "size": 24302,
+    "sha256": "6ee82a300a0e434cc476d1fbc73746d3b6a9ed8d3f440f19caefeede5eff83f3"
+  },
+  "solar/Charon": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 133436,
+    "size": 21506,
+    "sha256": "f2ac2ba9b4b3e45e201c9776c870d06f22ba14ac64b213fc4a417acb14ac44e5"
+  },
+  "solar/Comet Churyumov–Gerasimenko": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_67P_True_color.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 154942,
+    "size": 55384,
+    "sha256": "9749563c4f0c2db5b291839ab2ef9b2a12117b5e552b10ca9cb49376b74bc9b7"
+  },
+  "solar/Deimos": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/JPL/University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA-Deimos-MarsMoon-20090221.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 210326,
+    "size": 7890,
+    "sha256": "2330cc66bef76b69f23ad8710fbeea41dd325891f3f711e3bfee38d0d3964847"
+  },
+  "solar/Enceladus": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 218216,
+    "size": 31402,
+    "sha256": "60ec1a8a0c2f2e57b64a102bd2a8d901e07e1cb4c6b7b493bb99ed3870cecf6e"
+  },
+  "solar/Europa": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 249618,
+    "size": 37750,
+    "sha256": "c273d4de2b334484861f3e913410eab2bb0d125d281877a376aaaf819196e039"
+  },
+  "solar/Ganymede": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 287368,
+    "size": 32908,
+    "sha256": "2053b07884cde601c9303a52ef96db8c615a80615ded4e431c631c368191dc00"
+  },
+  "solar/Great Red Spot": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Kevin Gill from Los Angeles, CA, United States",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jupiter_-_Great_Red_Spot_-_PJ7-60_61_62_-_Balanced_(49803032983).png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 320276,
+    "size": 13600,
+    "sha256": "f8ff47c13d0c1f1bc9f749056a7e0214137ab37810063571db22f719aa9bf4c4"
+  },
+  "solar/Halley's Comet": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/W. Liller",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 333876,
+    "size": 97964,
+    "sha256": "48aae41e85488713a50577a122cd59e3b77e3e9ac4c1bd13660590dc7dcf0b76"
+  },
+  "solar/Hyperion": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL / SSI / Gordan Ugarkovic",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyperion_true.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 431840,
+    "size": 35134,
+    "sha256": "c35b00e7c1445650a470a2c1b90e719ff2b77d42d673ecb921dfca3ed3a6d72e"
+  },
+  "solar/Iapetus": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Anonymsiy",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Iapetus_as_seen_by_Cassini_True_Color.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 466974,
+    "size": 63298,
+    "sha256": "90777f72564603417ff89238eb98b5e1f0ac6ab92dda204919b97c5b09566988"
+  },
+  "solar/Io": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_natural_color.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 530272,
+    "size": 22440,
+    "sha256": "da279d7be9666182bce7b2a37ab80040ced91d52650020fbfb0e1b3e3b1947a4"
+  },
+  "solar/Jupiter": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/STSCI (S.T.A.R.S)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 552712,
+    "size": 15646,
+    "sha256": "8352a5d1142162548355c04fc2a1a4143f4faa4f7c05b8e4a4bcbbcda97963d9"
+  },
+  "solar/Mars": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Kevin Gill from Los Angeles, CA, United States",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 568358,
+    "size": 11266,
+    "sha256": "038f8941d6063a09013a5c4c2f2c759fd2caa58f013ef25c5d0a30c48bdad503"
+  },
+  "solar/Mercury": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 579624,
+    "size": 31136,
+    "sha256": "bb4babc7514cea32337db44d680456be6918f5ce044494b13e2b40b5e9580840"
+  },
+  "solar/Mimas": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL / Space Science Institute",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mimas_Masked.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 610760,
+    "size": 40342,
+    "sha256": "07a06ca4ef212471594daf89199fc74ab1bb4ca96db34cb7486489bd04169a90"
+  },
+  "solar/Miranda": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "zelario12",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Miranda_mosaic_in_color_-_Voyager_2.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 651102,
+    "size": 27754,
+    "sha256": "3f2ba607a00b614bf5b14d673a2eec017efd2170d25a880f865a34be10d91643"
+  },
+  "solar/Moon": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Gregory H. Revera",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 678856,
+    "size": 55614,
+    "sha256": "34808c1a0079f9ffa3d9d0357a64608c2df7461105cf166585a5ce4c7ac98f73"
+  },
+  "solar/Neptune": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / Voyager 2 / PDS / OPUS / Ardenau4",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 734470,
+    "size": 4884,
+    "sha256": "60a50d72552dc9ade5afc60859a9708b234b6e5e6f1e9708fd5b5199cc20fd29"
+  },
+  "solar/Olympus Mons": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "ESA/DLR/FUBerlin/AndreaLuck",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympus_Mons_-_ESA_Mars_Express_-_Flickr_-_Andrea_Luck.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 739354,
+    "size": 18584,
+    "sha256": "ac52a71b6e3577e73a9c857d1e4e2762b48dd276abfe062868b4928aef722ff7"
+  },
+  "solar/Phobos": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL-Caltech / University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 757938,
+    "size": 29420,
+    "sha256": "cab08545a0c968da11d5fb0425b45dc86488571213d251e798a39a2f8865b790"
+  },
+  "solar/Pluto": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 787358,
+    "size": 38594,
+    "sha256": "87e67436f2ec194d153c8aaacc1b6254a47d57fe89adc5351bac43ae58d3c50b"
+  },
+  "solar/Rings of Saturn": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL-Caltech / Space Science Institute",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 825952,
+    "size": 8444,
+    "sha256": "8a102d02b70933b64bc3a4ba8b7cfd8c00d015b6b49d520fa00d8eea17d8ff55"
+  },
+  "solar/Saturn": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 834396,
+    "size": 5372,
+    "sha256": "40f90bcb2aaddf9e97f075fc2a99af3f671e9396116087dac2aa2956a5f04d59"
+  },
+  "solar/Sun": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Matúš Motlo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 839768,
+    "size": 28450,
+    "sha256": "baccafcb2df2373f7f2c6d7f1438e86e41d132375124bd7347d53838fdbbfdcd"
+  },
+  "solar/Titan": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/JPL-Caltech/SSI/Kevin M. Gill",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color_by_Kevin_M._Gill.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 868218,
+    "size": 5000,
+    "sha256": "397b28353e459e0f0632153ecc6cc7ccc1fbb3631b78c3c2d717f5650d63692a"
+  },
+  "solar/Triton": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Michael T. Bland, U.S. Geological Survey (USGS)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triton-usgs23-with-frame.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 873218,
+    "size": 15796,
+    "sha256": "90072fbf61bfb4b33ad0c7d45497da095d3b6a3744c6c2e487f529b29a11ef74"
+  },
+  "solar/Uranus": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Ardenau4",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uranus_Voyager2_color_calibrated.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 889014,
+    "size": 4286,
+    "sha256": "7fdc750e443fd3eeaa14142df285f8584bfc66681c9f777f920e179470daccea"
+  },
+  "solar/Valles Marineris": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA/USGS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:PlanetMars-VallesMarineris-VikingOrbiter-1980.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 893300,
+    "size": 33114,
+    "sha256": "478d85f43b9906064d0bfadf1f755af58f0c520407c021c170d2404c24b5003d"
+  },
+  "solar/Venus": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "Geobica",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Venus_Mariner_10_true_color.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 926414,
+    "size": 5700,
+    "sha256": "678a419fad8ed158bdcc6f7041fe30aec1b89f0542e0b8dba77569ed0d1f89cc"
+  },
+  "solar/Vesta": {
+    "asset": "assets/quizipedia/guide-photos/solar.bin",
+    "author": "NASA / JPL / MPS / DLR / IDA / Björn Jónsson",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vesta_in_natural_color.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 932114,
+    "size": 34746,
+    "sha256": "239908ba8ec958cde144f2217d1dc6e04a372717c3322fb1a6740b583ff53d61"
+  },
+  "tools/Anvil": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Andrey Butko",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2011-09-17._%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_286.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 27908,
+    "sha256": "512a875809e3284fff1a5e78925a0e241996585b03dfffa5f1c50eb936a58c53"
+  },
+  "tools/Awl": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "The original uploader was Dominique grassigli at French Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:7alenebott.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 27908,
+    "size": 21650,
+    "sha256": "cc96e479aa578e4660ff66e88da63357f6d1c82a3d208e7ea1c1d444db8ebbfb"
+  },
+  "tools/Axe": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "タクナワン",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Felling_axe.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 49558,
+    "size": 70544,
+    "sha256": "d6d7bb45a77e7594187a04da62f3c3c0b6b44d2c99ced9504ad7d3b0888b0bfb"
+  },
+  "tools/Brace": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "M_H.DE",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bohrwinde_und_Schraubendreherklinge.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 120102,
+    "size": 158498,
+    "sha256": "82b6652f11ad5d39a9c4322195f5f6aed516cb7040162785d9a97fb54be29ec4"
+  },
+  "tools/Calipers": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Simon A. Eugster",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caliper_detail_view.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 278600,
+    "size": 12212,
+    "sha256": "4f45bdfff4c428ca57052c2a614b4dec42c727eda16e090f4ae9ed60814dfe63"
+  },
+  "tools/Chisel": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Bullenwächter",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neolithic_chisels_4100-2700_BC.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 290812,
+    "size": 19862,
+    "sha256": "6ce3bcda49d08896c9f4081b73af0b96e9b64ef2eb065f97747d7e2a78173fb2"
+  },
+  "tools/Clamp": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Luigi Zanasi",
+    "license": "CC BY-SA 2.0 ca",
+    "source": "https://commons.wikimedia.org/wiki/File:Clamps.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/ca/deed.en",
+    "offset": 310674,
+    "size": 55164,
+    "sha256": "25c9ea163dedad257764e63708e507b31ef62f737b8d833389aa1eaaec7a6adf"
+  },
+  "tools/Crowbar": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Juha Kämäräinen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Crowbar_without_haft.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 365838,
+    "size": 68802,
+    "sha256": "71b8ce58537e02f0682e7ba31f9bd0d8fe42764612b521e077ece93839127e21"
+  },
+  "tools/File": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Blind cyclist",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:File_(tool).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 434640,
+    "size": 66644,
+    "sha256": "d501e45dfae987aa592c9b5b86aece6c2241b79dc147cf54c6eb33cbd06b6910"
+  },
+  "tools/Hammer": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnum_25116_claw_hammer_(cropped,_dust_removed).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 501284,
+    "size": 7606,
+    "sha256": "545835393ef0999c20e0650a3fa300877e8a67bd6826c48a8ca53662b29da605"
+  },
+  "tools/Hand saw": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Mnemosine",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pily_platnice.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 508890,
+    "size": 46610,
+    "sha256": "58323dccf20fecddd966ff83f5495a8d298ddbec40cc11fd55ec44164ed7690e"
+  },
+  "tools/Loom": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "G-Lignum",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Loom_2,_Lesbos_(Skala_Sykamias).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 555500,
+    "size": 66428,
+    "sha256": "f26123c2f00f74118dc22c59345f66711b5cad8632c2a3a1d8416ee3c26b304f"
+  },
+  "tools/Mallet": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "MartinMerinsky",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubber_mallets.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 621928,
+    "size": 12570,
+    "sha256": "e1e3c6c4a1ec2e3ec2153448a767c6e69062aad45e604cd03cfc1b9c0762c1d5"
+  },
+  "tools/Pickaxe": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Hyena~commonswiki",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pickaxe.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 634498,
+    "size": 118046,
+    "sha256": "24c9f923630d1e5abcf123271a6c24786e999c30ef640d319a81b21362197100"
+  },
+  "tools/Plane": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Jameslwoodward",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JackPlane3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 752544,
+    "size": 17084,
+    "sha256": "c665f5aa5dae655ea850d2b2a8983bbe3c1d07af131dbd32cdee7615a0abb1d2"
+  },
+  "tools/Plumb bob": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Jim Thomas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plumb_bob.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 769628,
+    "size": 11028,
+    "sha256": "285be770ef80dad085116d2202187b668a92f1ba9b8f63ba759094146ef048d3"
+  },
+  "tools/Potter's wheel": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Oliver Kurmis",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C3%B6pferscheibe.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 780656,
+    "size": 46968,
+    "sha256": "45b95c7eee549a86dc9bed8149b134fd8a60b62d9a6632ebbf1ddb2e97eed225"
+  },
+  "tools/Pruning shears": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "KoS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Secateur_ouvert.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 827624,
+    "size": 122730,
+    "sha256": "9f30ab32acc73d3badfb309cd7c567a0f93904890fe844a5d8dbd327a9b1939e"
+  },
+  "tools/Rake": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Stephencdickson",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_rake_made_from_turned_pear_tree_wood,_made_1560,_Rustkammer_Museum,_Dresden.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 950354,
+    "size": 12818,
+    "sha256": "ff8df286081cd6c13199373f6cca1398c35b93a4b80f68c2fed16fa1cb91d004"
+  },
+  "tools/Screwdriver": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Fcb981 at English Wikipedia",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Screw_Driver_display.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 963172,
+    "size": 7032,
+    "sha256": "b6b7def366a020817586ef85bd8d8091091ce21ad7812872abe93f771a90887b"
+  },
+  "tools/Scythe": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Elf",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Scythe_user.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 970204,
+    "size": 28212,
+    "sha256": "51b1a8d5de39a2ea90def38863af3cbf8dc8d1d89338b657cf95f1d10fe2097f"
+  },
+  "tools/Sewing needle": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_depiction_of_needle.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 998416,
+    "size": 19270,
+    "sha256": "4b050a4c97d79a39c0847cb0b79e828a82db4e1e78a49a7b7d898ef403ef08c0"
+  },
+  "tools/Shovel": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "SvenPek",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skovl.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1017686,
+    "size": 5816,
+    "sha256": "c64ecdcf6e8be70a320ea3fb99209127795bc235356fe1d268067b4476a78177"
+  },
+  "tools/Sickle": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Krish Dulal",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hasiya_krish.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1023502,
+    "size": 37318,
+    "sha256": "0a869f537dc52e148f925c6fd948e252edba91848d96ffce1387bc2a9d830294"
+  },
+  "tools/Spinning wheel": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Detroit Publishing Co.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Elderlyspinnera.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1060820,
+    "size": 64266,
+    "sha256": "8e2980b9cd893c45796f7c45280cb6bf8c756305a70de99619496c4062ea7a9a"
+  },
+  "tools/Spirit level": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "aTarom",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:DetalleNivelDeBurbuja.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1125086,
+    "size": 13390,
+    "sha256": "e6197703d59ddcf2482f48a244e8e55588a14fb739727c35440c92a5f44110f2"
+  },
+  "tools/Tape measure": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Klein Tools",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tape_Measure_25%27_Klein_Tools.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1138476,
+    "size": 13644,
+    "sha256": "cdd8b3569341c2cc5e04ca054c6cc6ee4ae3025d2566738fb71bb3319160450d"
+  },
+  "tools/Thimble": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Pavel Krok",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Fingerhut.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 1152120,
+    "size": 18768,
+    "sha256": "c59a7e09939265342bb557c67ad47cb7087cc81399e560389046de658847a86a"
+  },
+  "tools/Trowel": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Mike Lupinacci",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Masons_trowel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1170888,
+    "size": 17920,
+    "sha256": "5b588e953285e653c44213e62a2e6255508d2a69c0228662f5fb062d94dcf862"
+  },
+  "tools/Vise": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "No machine-readable author provided. Ssire assumed (based on copyright claims).",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vajco.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1188808,
+    "size": 28500,
+    "sha256": "736e421fafe830ce0c9d8b7ea725661aaebea49c74dd3574141a559b9cd2cfd2"
+  },
+  "tools/Wrench": {
+    "asset": "assets/quizipedia/guide-photos/tools.bin",
+    "author": "Lucasbosch",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1217308,
+    "size": 21040,
+    "sha256": "242dd4f6dfbd8ca0494940e8d7b8c8cb4d82c67622c68b489e40e74830ea46e1"
+  },
+  "writing/Arabic script": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Serg!o",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Arabic-script.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 15254,
+    "sha256": "d55ac5c4a7b4f9f1aef64c7b8e232dcbd11798772d3a0ec51f59e9924bca7ad8"
+  },
+  "writing/Braille": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Stefan Malmesjö",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reading_Braille.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 15254,
+    "size": 11842,
+    "sha256": "b3ccaf7c3ec7a8a1d1769b7d4963cd6911001f2e30eeec6fddefc3901c7e31da"
+  },
+  "writing/Cuneiform": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Xerxes_Cuneiform_Van.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 27096,
+    "size": 144254,
+    "sha256": "31b857c3a88f15f555be90e21624b7ca0ff2d6417bc558c2251fd78669f6643f"
+  },
+  "writing/Georgian scripts": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Emperor of Emperors",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kartuli,_Georgian_scripts.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 171350,
+    "size": 15042,
+    "sha256": "8b33ca265b8213a2c7c49e13002f312de7fcc416a6bd562008804954ed0b059a"
+  },
+  "writing/Linear B": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Sharon Mollerus",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NAMA_Linear_B_tablet_of_Pylos.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 186392,
+    "size": 42556,
+    "sha256": "fdeafde089c397a955b2d2961ae30ac452cf43818d4818ac746a191f91c33e0b"
+  },
+  "writing/Maya script": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "User:Kwamikagami",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Palenque_glyphs-edit1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 228948,
+    "size": 58444,
+    "sha256": "4447b64542519c58f05f2b8192c9a8c3af2fe366be7bdf32d67f33f7736a9061"
+  },
+  "writing/Morse code": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Hp.Baumeler",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morsetaste.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 287392,
+    "size": 40092,
+    "sha256": "00d09aec34f9b50e2b0c2255fb6b85231efe6fd9b47044ff8f635d3a88fe2e74"
+  },
+  "writing/Ogham": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Jaqian",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ogham_Stone_Rathass_Church_Tralee_Kerry.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 327484,
+    "size": 53006,
+    "sha256": "33dcf63dc64cd8e1ce6669f9fd478acb28247d49757f8662b87a56c0a2dadabe"
+  },
+  "writing/Phaistos Disc": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Gleb Simonov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Phaistos_Disc_%E2%80%94_Side_A.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 380490,
+    "size": 37608,
+    "sha256": "2b1537f7228d4309c2e7c012b66b5b90f91e5625fdff7531ed37d4880f0461e3"
+  },
+  "writing/Rosetta Stone": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 418098,
+    "size": 85144,
+    "sha256": "634d65c1264bf35a98523db8988ead6129b4381dc3f0a4174f1c07e77243d930"
+  },
+  "writing/Runes": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Template:Asztalos Gyula",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:CodexRunicus.jpeg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 503242,
+    "size": 80190,
+    "sha256": "0b8344458ac2302419320d3deef1cfb4f33ac808f3d948763a46d9965f9b75e5"
+  },
+  "writing/Tifinagh": {
+    "asset": "assets/quizipedia/guide-photos/writing.bin",
+    "author": "Alicroche",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kidal.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 583432,
+    "size": 22354,
+    "sha256": "f0bd657169d4c74c2744d3a9a3103e473ac136ad389de5204928a7673876b5e5"
   }
 }

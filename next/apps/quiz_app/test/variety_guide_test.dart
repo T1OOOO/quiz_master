@@ -131,6 +131,12 @@ void main() {
             'spacecraft',
             'instruments',
             'games',
+            'paintings',
+            'writing',
+            'solar',
+            'aircraft',
+            'ships',
+            'tools',
           }.contains(row.key)) {
             expect(names[row.key], isNot(contains(ru)));
             expect(englishNames[row.key], isNot(contains(en)));
@@ -216,6 +222,12 @@ void main() {
     'spacecraft',
     'instruments',
     'games',
+    'paintings',
+    'writing',
+    'solar',
+    'aircraft',
+    'ships',
+    'tools',
   ]) {
     testWidgets('$slug opens its guide and starts six-choice practice', (
       tester,
