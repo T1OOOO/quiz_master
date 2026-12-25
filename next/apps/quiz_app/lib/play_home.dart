@@ -141,6 +141,7 @@ String? _varietyTopic(String section) => switch (section) {
   'Техника' => 'Техника',
   'Стиль' => 'Люди',
   'Культура и досуг' => 'Искусство',
+  'Люди' => 'Люди',
   _ => null,
 };
 
@@ -155,6 +156,7 @@ const _varietySectionEnglish = {
   'Техника': 'Technology',
   'Стиль': 'Style',
   'Культура и досуг': 'Culture and leisure',
+  'Люди': 'People',
 };
 
 bool _validGameId(String id) =>

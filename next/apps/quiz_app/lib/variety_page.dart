@@ -390,6 +390,7 @@ String _sectionLabel(String? s, bool ru) => ru
                 'Стиль': 'Style',
                 'Природа': 'Nature',
                 'Культура и досуг': 'Culture and leisure',
+                'Люди': 'People',
               }[s] ??
               'All')
           .tr;
@@ -1084,6 +1085,48 @@ const _varietyItems = <_VarietyItem>[
     description: 'Чем измеряют, наблюдают и ставят опыты',
     section: 'Техника',
     icon: Icons.science_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'scientists',
+    title: 'Учёные',
+    description: 'Кто открыл законы природы и изменил науку',
+    section: 'Люди',
+    icon: Icons.biotech_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'composers',
+    title: 'Композиторы',
+    description: 'Авторы симфоний, опер и балетов',
+    section: 'Люди',
+    icon: Icons.music_note_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'writers',
+    title: 'Писатели и поэты',
+    description: 'Классики мировой и русской литературы',
+    section: 'Люди',
+    icon: Icons.menu_book_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'explorers',
+    title: 'Путешественники и первооткрыватели',
+    description: 'Мореплаватели, полярники и космонавты',
+    section: 'Люди',
+    icon: Icons.explore_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'bridges',
+    title: 'Мосты',
+    description: 'Каменные арки, висячие гиганты и разводные мосты',
+    section: 'Техника',
+    icon: Icons.architecture_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'clothing',
+    title: 'Традиционная одежда',
+    description: 'Костюмы, обувь и головные уборы народов мира',
+    section: 'Стиль',
+    icon: Icons.checkroom_outlined,
   ),
   _VarietyItem.guide(
     id: 'berries',
