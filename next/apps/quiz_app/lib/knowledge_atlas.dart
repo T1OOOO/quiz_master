@@ -1052,7 +1052,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   ) {
     final index = visible.indexOf(event);
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -1120,7 +1126,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _workCard(KnowledgeAtlas atlas, AtlasWork work) {
     final people = {for (final person in atlas.people) person.id: person};
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -1182,7 +1194,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _personCard(KnowledgeAtlas atlas, AtlasPerson person) {
     final works = {for (final work in atlas.works) work.id: work};
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
