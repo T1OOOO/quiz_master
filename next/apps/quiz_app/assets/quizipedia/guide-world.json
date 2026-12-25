@@ -2640,5 +2640,659 @@
       "english": "The flag of Gibraltar shows a red castle with three towers on white, and a golden key hangs beneath it over a red band. Queen Isabella of Castile granted these arms to the town in 1502, since the fortress on the Rock could open or close the way into the Mediterranean. Among British Overseas Territories it is a rare case, for the flag does not include the Union Jack. On public holidays people fly the two flags side by side.",
       "source": "https://en.wikipedia.org/wiki/Flag_of_Gibraltar"
     }
+  ],
+  "spacecraft": [
+    {
+      "ru": "Лунный модуль «Аполлона»",
+      "en": "Apollo Lunar Module",
+      "text": "Этот угловатый паукообразный корабль мог летать только в безвоздушном пространстве, поэтому обтекаемая форма ему не требовалась. Два астронавта отделялись на нём от основного корабля на окололунной орбите и спускались на поверхность. Взлётная ступень стартовала обратно, используя посадочную как пусковой стол. В 1969 году «Орёл» доставил Армстронга и Олдрина в Море Спокойствия, а на «Аполлоне-13» такой модуль стал спасательной шлюпкой.",
+      "english": "This angular, spidery craft could fly only in the vacuum of space, so it had no need to be streamlined. Two astronauts left the main ship in it while orbiting the Moon and descended to the surface. The upper stage then took off again, using the lower one as its launch pad. In 1969 the module named Eagle brought Armstrong and Aldrin to the Sea of Tranquillity, and on Apollo 13 one of these craft served as a lifeboat.",
+      "source": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module",
+      "clue": "Паукообразный корабль, доставлявший астронавтов с орбиты на Луну.",
+      "clueEn": "A spidery craft that took astronauts from orbit down to the Moon."
+    },
+    {
+      "ru": "Ариан-5",
+      "en": "Ariane 5",
+      "text": "Тяжёлая европейская ракета стартовала с космодрома Куру во Французской Гвиане, недалеко от экватора. Первый пуск в 1996 году закончился взрывом из-за ошибки в программе, зато позже носитель заслужил репутацию очень надёжного: с 2003 по 2017 год у него было 82 успеха подряд. Он часто выводил сразу по два спутника связи, отправил в путь зонд «Розетта» и телескоп «Джеймс Уэбб». На смену ему пришла новая модель, впервые полетевшая в 2024 году.",
+      "english": "This heavy European rocket lifted off from Kourou in French Guiana, close to the equator. Its first launch in 1996 ended in an explosion caused by a software error, but it later earned a name for great reliability, with 82 successes in a row from 2003 to 2017. It often carried two communications satellites at once and sent off the Rosetta probe and the James Webb telescope. A new model that first flew in 2024 has taken its place.",
+      "source": "https://en.wikipedia.org/wiki/Ariane_5",
+      "clue": "Европейская тяжёлая ракета, стартовавшая из Французской Гвианы.",
+      "clueEn": "A European heavy rocket that lifted off from French Guiana."
+    },
+    {
+      "ru": "Буран",
+      "en": "Buran",
+      "text": "Советский крылатый орбитальный корабль совершил свой единственный полёт 15 ноября 1988 года, причём без экипажа. На орбиту его вывела сверхтяжёлая ракета «Энергия». Сделав два витка вокруг Земли, он сам зашёл на посадку и приземлился на полосу Байконура, несмотря на сильный боковой ветер. Внешне корабль напоминал американский шаттл, но не имел собственных маршевых двигателей для взлёта. В 2002 году его раздавила рухнувшая крыша ангара.",
+      "english": "The Soviet winged orbiter made its one and only flight on 15 November 1988, with no crew on board. The super-heavy Energia rocket carried it up. After two trips around the Earth it brought itself in and touched down on the runway at Baikonur despite a strong crosswind. It looked much like the American Space Shuttle but had no main engines of its own for the ascent. In 2002 it was crushed when the roof of its hangar collapsed.",
+      "source": "https://en.wikipedia.org/wiki/Buran_(spacecraft)",
+      "clue": "Крылатый советский корабль, слетавший один раз и севший без пилота.",
+      "clueEn": "A Soviet winged spaceship that flew once and landed with no pilot."
+    },
+    {
+      "ru": "Кассини — Гюйгенс",
+      "en": "Cassini–Huygens",
+      "text": "Совместная миссия США, Европы и Италии стартовала в 1997 году и через семь лет достигла Сатурна. Орбитальный аппарат тринадцать лет изучал планету, кольца и спутники и обнаружил фонтаны водяного пара и льда на Энцеладе. В январе 2005 года посадочный зонд опустился на Титан, где нашлись русла и округлые ледяные камни. В сентябре 2017 года, когда топливо кончалось, станцию намеренно направили в атмосферу Сатурна.",
+      "english": "This joint mission of the United States, Europe and Italy set off in 1997 and reached Saturn seven years later. The orbiter spent thirteen years studying the planet, its rings and moons and discovered jets of water vapour and ice on Enceladus. In January 2005 its lander touched down on Titan, revealing drainage channels and rounded stones of ice. In September 2017, with fuel running low, the craft was deliberately steered into Saturn's atmosphere.",
+      "source": "https://en.wikipedia.org/wiki/Cassini–Huygens",
+      "clue": "Тандем из орбитального разведчика Сатурна и зонда, севшего на Титан.",
+      "clueEn": "A Saturn orbiter that carried a lander down to the moon Titan."
+    },
+    {
+      "ru": "Кьюриосити",
+      "en": "Curiosity",
+      "text": "Марсоход размером с легковой автомобиль сел в кратере Гейла в августе 2012 года. На поверхность его бережно опустил на тросах «небесный кран», реактивная платформа, которая затем улетела в сторону. Энергию даёт радиоизотопный генератор, поэтому ему не нужны солнечные панели, которые могла бы засыпать пыль. Он бурит породу, изучает её в бортовой лаборатории и нашёл следы древнего озера, где условия подходили для микробов. Миссию на два года давно продлили.",
+      "english": "A rover the size of a car landed in Gale crater in August 2012. A sky crane, a rocket-powered platform, gently lowered it to the ground on cables and then flew off to one side. It draws power from a radioisotope generator, so it needs no solar panels that dust could cover. It drills into rock, studies the samples in an onboard laboratory and has found traces of an ancient lake that could have supported microbes. Its two-year mission was extended long ago.",
+      "source": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+      "clue": "Колёсная лаборатория, спущенная на Марс на тросах в кратер Гейла.",
+      "clueEn": "A wheeled laboratory lowered on cables into a crater on Mars."
+    },
+    {
+      "ru": "Энергия",
+      "en": "Energia",
+      "text": "Эта сверхтяжёлая советская ракета могла поднять на низкую орбиту около ста тонн. Вокруг центрального блока на водороде и кислороде крепились четыре боковых ускорителя на керосине с мощными двигателями РД-170. Груз размещали не сверху, а сбоку. Летала она всего дважды: в 1987 году с тяжёлым аппаратом «Полюс», который так и не вышел на орбиту, и в 1988 году с крылатым кораблём «Буран». После распада СССР программу свернули.",
+      "english": "This super-heavy Soviet rocket could lift about a hundred tonnes into low orbit. Around a central core burning hydrogen and oxygen sat four strap-on boosters that ran on kerosene and used powerful RD-170 engines. The payload rode on the side instead of on top. It flew only twice: in 1987 with the heavy Polyus spacecraft, which never reached orbit, and in 1988 with the winged Buran orbiter. The programme was wound down after the Soviet Union broke up.",
+      "source": "https://en.wikipedia.org/wiki/Energia_(rocket)",
+      "clue": "Сверхтяжёлая ракета, которая вывела в полёт советский крылатый корабль.",
+      "clueEn": "The super-heavy rocket that lifted the Soviet winged orbiter into space."
+    },
+    {
+      "ru": "Галилео",
+      "en": "Galileo",
+      "text": "Американский зонд, названный в честь итальянского астронома, стартовал в 1989 году с борта шаттла «Атлантис». Главная антенна так и не раскрылась полностью, и учёным пришлось передавать снимки через слабую запасную. В 1995 году аппарат первым вышел на орбиту вокруг Юпитера и сбросил зонд в его атмосферу. Он нашёл признаки океана подо льдом Европы и наблюдал извержения на Ио. В 2003 году станцию направили в Юпитер, где она сгорела.",
+      "english": "This American probe, named after an Italian astronomer, left from the shuttle Atlantis in 1989. Its main antenna never fully opened, so scientists had to send pictures home through a weak backup one. In 1995 it became the first craft to orbit Jupiter and dropped a probe into the planet's atmosphere. It found signs of an ocean under the ice of Europa and watched volcanoes erupting on Io. In 2003 it was steered into Jupiter, where it burned up.",
+      "source": "https://en.wikipedia.org/wiki/Galileo_(spacecraft)",
+      "clue": "Первый искусственный спутник Юпитера с заевшей главной антенной.",
+      "clueEn": "The first craft to orbit Jupiter, despite a jammed main antenna."
+    },
+    {
+      "ru": "Хаббл",
+      "en": "Hubble Space Telescope",
+      "text": "Эту обсерваторию вывел на околоземную орбиту шаттл «Дискавери» в 1990 году. Первые снимки разочаровали: главное зеркало диаметром 2,4 метра оказалось отшлифовано с ошибкой. В 1993 году астронавты установили корректирующую оптику, и картинка стала поразительно чёткой. Всего к телескопу летали пять ремонтных экспедиций. Выше атмосферы он видит в ультрафиолетовом, видимом и ближнем инфракрасном свете и помог уточнить скорость расширения Вселенной.",
+      "english": "The space shuttle Discovery carried this observatory into low Earth orbit in 1990. Its first images were a letdown, because the 2.4-metre main mirror had been ground to the wrong shape. In 1993 astronauts fitted corrective optics, and the pictures became strikingly sharp. Five servicing missions visited the telescope in all. Above the atmosphere it sees in ultraviolet, visible and near-infrared light and has helped pin down how fast the universe is expanding.",
+      "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "clue": "Орбитальная обсерватория, которой после запуска пришлось исправлять зрение.",
+      "clueEn": "An orbiting observatory whose eyesight had to be corrected after launch."
+    },
+    {
+      "ru": "Международная космическая станция",
+      "en": "International Space Station",
+      "text": "Крупнейший пилотируемый объект в космосе собирали на орбите по модулям начиная с 1998 года. В проекте участвуют Россия, США, Европа, Япония и Канада. С ноября 2000 года на борту постоянно живут люди и проводят опыты в невесомости. Станция летит на высоте около 400 километров и делает виток примерно за полтора часа, так что экипаж встречает по шестнадцать рассветов в сутки. Ясным вечером её видно с Земли невооружённым глазом.",
+      "english": "The largest crewed object in space has been assembled in orbit module by module since 1998. Russia, the United States, Europe, Japan and Canada take part in the project. People have lived aboard without a break since November 2000, running experiments in weightlessness. It flies about 400 kilometres up and circles the Earth in roughly an hour and a half, so the crew sees sixteen sunrises a day. On a clear evening it can be spotted with the naked eye.",
+      "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "clue": "Общий дом пяти космических агентств, где видят 16 рассветов в сутки.",
+      "clueEn": "A shared orbital home of five agencies with sixteen sunrises a day."
+    },
+    {
+      "ru": "Джеймс Уэбб",
+      "en": "James Webb Space Telescope",
+      "text": "Крупнейший из космических телескопов стартовал на ракете «Ариан-5» 25 декабря 2021 года. Его зеркало диаметром 6,5 метра сложено из восемнадцати позолоченных шестиугольников и раскрылось уже в полёте. Пятислойный экран размером с теннисный корт заслоняет приборы от тепла Солнца и Земли. Обсерватория работает примерно в полутора миллионах километров от нас и в инфракрасном свете различает очень далёкие галактики ранней Вселенной.",
+      "english": "The largest of all space telescopes lifted off on an Ariane 5 rocket on 25 December 2021. Its 6.5-metre mirror is made of eighteen gold-coated hexagons and unfolded during the flight. A five-layer shield the size of a tennis court screens the instruments from the heat of the Sun and Earth. The observatory works about one and a half million kilometres from us, and in infrared light it picks out very distant galaxies of the early universe.",
+      "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "clue": "Обсерватория с золотым зеркалом из шестиугольников и огромным экраном.",
+      "clueEn": "An observatory with a golden honeycomb mirror and a huge sunshield."
+    },
+    {
+      "ru": "Юнона",
+      "en": "Juno",
+      "text": "Космический аппарат НАСА стартовал в 2011 году и в июле 2016-го вышел на полярную орбиту вокруг Юпитера. Три огромных крыла солнечных батарей дают ему энергию там, где солнечного света очень мало. Хрупкую электронику от жёсткой радиации защищает титановый сейф. Зонд изучает недра, магнитное поле и полярные сияния планеты и снимает скопления вихрей у полюсов. На борту летят три фигурки LEGO, одна из них изображает Галилея.",
+      "english": "This NASA spacecraft launched in 2011 and entered a polar orbit around Jupiter in July 2016. Three huge wings of solar panels power it in a place where sunlight is very faint. A titanium vault shields its delicate electronics from fierce radiation. The probe studies the planet's interior, magnetic field and auroras and photographs the clusters of cyclones at its poles. On board ride three LEGO figurines, one of them portraying Galileo.",
+      "source": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "clue": "Разведчик с тремя крыльями-батареями над полюсами Юпитера.",
+      "clueEn": "A three-winged solar-powered explorer looping over Jupiter's poles."
+    },
+    {
+      "ru": "Кеплер",
+      "en": "Kepler Space Telescope",
+      "text": "Обсерватория НАСА, запущенная в 2009 году, искала планеты у других звёзд по крошечным провалам в их блеске, когда планета проходит перед диском звезды. Для этого она непрерывно следила более чем за сотней тысяч светил в одном участке неба. Когда отказала часть системы ориентации, инженеры придумали новый режим, помогавший удерживаться давлением солнечного света. Телескоп открыл больше двух тысяч экзопланет и в 2018 году остался без топлива.",
+      "english": "Launched by NASA in 2009, this observatory hunted for planets around other stars by watching for tiny dips in brightness as a planet crossed in front. To do so it stared without a break at more than a hundred thousand stars in one patch of sky. When part of its pointing system failed, engineers devised a new mode that used the pressure of sunlight to help hold it steady. It found over two thousand exoplanets and ran out of fuel in 2018.",
+      "source": "https://en.wikipedia.org/wiki/Kepler_space_telescope",
+      "clue": "Охотник за экзопланетами, ловивший мгновения, когда тускнеют чужие звёзды.",
+      "clueEn": "A planet hunter that watched distant stars for tiny dips in light."
+    },
+    {
+      "ru": "Луна-9",
+      "en": "Luna 9",
+      "text": "В первых числах февраля 1966 года этот советский аппарат впервые в истории мягко прилунился в Океане Бурь. Перед самой посадкой от него отделилась шарообразная капсула, которая затем раскрыла лепестки, как цветок, чтобы встать ровно и выставить антенны. Телекамера передала на Землю первые панорамы лунной поверхности с камнями и мелкими кратерами. Заодно стало ясно, что грунт выдерживает вес аппаратов и они не утонут в толще пыли.",
+      "english": "In early February 1966 this Soviet craft made the first soft landing on the Moon in history, in the Ocean of Storms. Just before touchdown it released a ball-shaped capsule, which then opened petals like a flower to stand level and expose its antennas. A television camera sent back the first panoramas of the lunar surface, with its stones and small craters. It also made clear that the ground could bear the weight of a craft, which would not sink into deep dust.",
+      "source": "https://en.wikipedia.org/wiki/Luna_9",
+      "clue": "Первая мягкая посадка на Луну и первые снимки с её поверхности.",
+      "clueEn": "The first soft landing on the Moon and the first views from its ground."
+    },
+    {
+      "ru": "Луноход-1",
+      "en": "Lunokhod 1",
+      "text": "Первый в истории планетоход прибыл на Луну в ноябре 1970 года на борту станции «Луна-17» и съехал в Море Дождей. Похожий на ванну на восьми колёсах, он управлялся по радио операторами с Земли. Днём откинутая крышка с солнечной батареей заряжала аккумуляторы, а на долгую ночь закрывалась, сберегая тепло. Аппарат проработал около одиннадцати месяцев и прошёл более десяти километров. Его лазерным отражателем пользуются до сих пор.",
+      "english": "The first rover ever to drive on another world reached the Moon in November 1970 aboard Luna 17 and rolled down into the Sea of Rains. Looking like a bathtub on eight wheels, it was steered by radio by operators on Earth. By day its open lid with a solar panel charged the batteries, and for the long night it closed to keep the warmth in. It worked for about eleven months and covered over ten kilometres. Its laser reflector is still in use.",
+      "source": "https://en.wikipedia.org/wiki/Lunokhod_1",
+      "clue": "Восьмиколёсный советский робот, первым проехавший по Луне.",
+      "clueEn": "An eight-wheeled Soviet robot that was the first to drive on the Moon."
+    },
+    {
+      "ru": "Мир",
+      "en": "Mir",
+      "text": "Первая в истории модульная орбитальная станция росла по частям: базовый блок запустили в 1986 году, а последний модуль пристыковали в 1996-м. Космонавты и астронавты из разных стран ставили здесь опыты по биологии, физике и астрономии и учились подолгу жить в невесомости. Врач Валерий Поляков провёл на борту 437 суток подряд, и этот рекорд одного полёта держится до сих пор. В 2001 году станцию свели с орбиты над Тихим океаном.",
+      "english": "The first modular space station grew piece by piece: the core block was launched in 1986 and the last module was docked in 1996. Cosmonauts and astronauts from many countries ran experiments in biology, physics and astronomy there and learned how to live in weightlessness for long stretches. The doctor Valeri Polyakov spent 437 days in a row on board, still the record for a single flight. In 2001 the station was brought down over the Pacific Ocean.",
+      "source": "https://en.wikipedia.org/wiki/Mir",
+      "clue": "Первый орбитальный дом из модулей, служивший людям пятнадцать лет.",
+      "clueEn": "The first orbiting home built from modules, in service for fifteen years."
+    },
+    {
+      "ru": "Н-1",
+      "en": "N1",
+      "text": "Советскую сверхтяжёлую ракету строили для полёта человека на Луну в ответ на американскую «Сатурн-5». Её высокий конический корпус внизу расширялся, а на первой ступени стояли сразу тридцать двигателей. Управлять такой связкой было очень трудно: все четыре пуска с 1969 по 1972 год закончились авариями. Второй из них в июле 1969 года завершился мощным взрывом, разрушившим стартовый комплекс. Долгие годы о программе почти не говорили.",
+      "english": "The Soviet super-heavy rocket was built to send a person to the Moon, in answer to the American Saturn V. Its tall tapering body widened towards the base, and the first stage carried no fewer than thirty engines. Keeping such a cluster under control proved very hard: all four launches between 1969 and 1972 ended in failure. The second, in July 1969, finished in a huge explosion that wrecked the launch complex. For years little was said about the programme.",
+      "source": "https://en.wikipedia.org/wiki/N1_(rocket)",
+      "clue": "Советская лунная ракета с тридцатью двигателями, так и не достигшая орбиты.",
+      "clueEn": "A Soviet Moon rocket with thirty engines that never reached orbit."
+    },
+    {
+      "ru": "Новые горизонты",
+      "en": "New Horizons",
+      "text": "Зонд размером примерно с рояль стартовал в январе 2006 года с такой скоростью, что уже через год добрался до Юпитера и получил там гравитационный разгон. В июле 2015 года он впервые пролетел мимо Плутона и показал ледяные горы и огромную светлую область в форме сердца. В первый день 2019 года аппарат миновал далёкое тело Аррокот, похожее на снеговика. На борту летит часть праха Клайда Томбо, открывшего Плутон.",
+      "english": "A probe about the size of a grand piano left in January 2006 so fast that it reached Jupiter only a year later and got a gravity boost there. In July 2015 it made the first flyby of Pluto and revealed mountains of ice and a vast pale region shaped like a heart. On New Year's Day 2019 it passed Arrokoth, a distant body that looks rather like a snowman. It carries some of the ashes of Clyde Tombaugh, the discoverer of Pluto.",
+      "source": "https://en.wikipedia.org/wiki/New_Horizons",
+      "clue": "Аппарат, впервые показавший вблизи «сердце» на Плутоне.",
+      "clueEn": "The probe that first showed the heart on Pluto from close range."
+    },
+    {
+      "ru": "Паркер",
+      "en": "Parker Solar Probe",
+      "text": "Запущенный в 2018 году аппарат НАСА подлетает к Солнцу ближе любого рукотворного объекта и проходит сквозь его корону. Приборы прячутся за щитом из углеродного композита, раскалённая сторона которого выдерживает жар свыше тысячи градусов. Многократные пролёты мимо Венеры постепенно сжимали орбиту, и в 2024 году зонд разогнался примерно до 191 километра в секунду. Он назван в честь физика Юджина Паркера, который сам видел этот старт.",
+      "english": "Launched in 2018, this NASA spacecraft flies closer to the Sun than any human-made object and passes through its corona. The instruments hide behind a carbon composite shield whose hot face withstands more than a thousand degrees. Repeated passes by Venus gradually tightened its orbit, and in 2024 it reached a speed of about 191 kilometres per second. It is named after the physicist Eugene Parker, who watched the launch in person.",
+      "source": "https://en.wikipedia.org/wiki/Parker_Solar_Probe",
+      "clue": "Самый быстрый рукотворный объект, ныряющий в корону Солнца.",
+      "clueEn": "The fastest human-made object, diving through the Sun's corona."
+    },
+    {
+      "ru": "Пионер-10",
+      "en": "Pioneer 10",
+      "text": "Запущенный в 1972 году американский зонд первым пересёк пояс астероидов и в декабре 1973 года первым пролетел вблизи Юпитера. Он вращался вокруг оси большой антенны, сохраняя устойчивость, а электричество получал от радиоизотопных генераторов. На борту закреплена позолоченная табличка с фигурами мужчины и женщины и схемой, показывающей, откуда аппарат прилетел. Связь с ним прервалась в 2003 году, а он летит дальше в сторону Альдебарана.",
+      "english": "Launched in 1972, this American probe was the first to cross the asteroid belt and, in December 1973, the first to fly past Jupiter. It kept itself steady by spinning around the axis of its large dish antenna and drew electricity from radioisotope generators. Bolted to it is a gold-plated plaque showing a man, a woman and a diagram of where the craft came from. Contact was lost in 2003, and it is still coasting on in the direction of Aldebaran.",
+      "source": "https://en.wikipedia.org/wiki/Pioneer_10",
+      "clue": "Первый разведчик у Юпитера с рисунком людей на табличке.",
+      "clueEn": "The first visitor to Jupiter, bearing a plaque with a man and a woman."
+    },
+    {
+      "ru": "Протон",
+      "en": "Proton",
+      "text": "Тяжёлая ракета-носитель впервые стартовала в 1965 году и стала одной из рабочих лошадок советской, а затем российской космонавтики. Она выводила модули станций «Мир» и МКС, межпланетные аппараты и спутники связи. Её легко узнать по шести цилиндрам вокруг нижней ступени: это топливные баки с двигателями, а не отделяемые ускорители. Топливо самовоспламеняется при контакте компонентов и очень ядовито. К старту её везут лёжа по железной дороге.",
+      "english": "This heavy launch vehicle first flew in 1965 and became one of the workhorses of Soviet and later Russian spaceflight. It has lifted modules of the Mir station and the ISS, interplanetary probes and communications satellites. You can tell it by the six cylinders around the lowest stage: they are fuel tanks with engines, not boosters that drop away. Its propellants ignite on contact and are highly toxic. It travels to the launch pad lying flat on a railway.",
+      "source": "https://en.wikipedia.org/wiki/Proton_(rocket_family)",
+      "clue": "Российская тяжёлая ракета с шестью баками вокруг нижней ступени.",
+      "clueEn": "A Russian heavy rocket with six tanks ringed around its first stage."
+    },
+    {
+      "ru": "Розетта",
+      "en": "Rosetta",
+      "text": "Европейский зонд стартовал в 2004 году и после десяти лет пути, облетев по дороге Землю, Марс и два астероида, догнал комету Чурюмова-Герасименко. В ноябре 2014 года от него отделился модуль «Филы» и впервые совершил мягкую посадку на комету, хотя несколько раз подпрыгнул и оказался в тени. Сама станция два года следила, как ядро оживает вблизи Солнца. Имя она получила в честь камня, помогшего прочесть египетские иероглифы.",
+      "english": "This European probe set off in 2004 and after ten years on the road, passing Earth, Mars and two asteroids on the way, caught up with comet Churyumov-Gerasimenko. In November 2014 its Philae lander made the first soft landing on a comet, although it bounced several times and ended up in shadow. The orbiter spent two years watching the nucleus come to life as it neared the Sun. It is named after the stone that helped decipher Egyptian hieroglyphs.",
+      "source": "https://en.wikipedia.org/wiki/Rosetta_(spacecraft)",
+      "clue": "Европейский зонд, высадивший первый модуль на ядро кометы.",
+      "clueEn": "The European probe that put the first lander on the nucleus of a comet."
+    },
+    {
+      "ru": "Сатурн-5",
+      "en": "Saturn V",
+      "text": "Трёхступенчатый гигант высотой около 110 метров создавался в США ради полётов на Луну. С 1967 по 1973 год стартовали тринадцать таких ракет, все с космодрома на побережье Флориды, и одна из них в 1969 году отправила в путь экипаж «Аполлона-11». Пять двигателей первой ступени ревели так, что в нескольких километрах от площадки дрожали здания. Последняя из летавших вывела на орбиту первую американскую станцию «Скайлэб».",
+      "english": "This three-stage giant, about 110 metres tall, was built in the United States to take people to the Moon. Thirteen of them lifted off between 1967 and 1973, all from the Florida coast, and one sent the Apollo 11 crew on their way in 1969. The five engines of the first stage roared so loudly that buildings shook several kilometres from the pad. The last one to fly placed Skylab, the first American space station, into orbit.",
+      "source": "https://en.wikipedia.org/wiki/Saturn_V",
+      "clue": "Огромная американская ракета, отправлявшая экипажи к Луне.",
+      "clueEn": "The giant American rocket that sent crews on their way to the Moon."
+    },
+    {
+      "ru": "Скайлэб",
+      "en": "Skylab",
+      "text": "Первую американскую орбитальную станцию переделали из третьей ступени лунной ракеты и запустили в мае 1973 года. При старте она потеряла защитный экран и одну солнечную панель, так что первому экипажу пришлось раскрывать самодельный солнцезащитный тент. Три экипажа по три астронавта вели наблюдения за Солнцем и Землёй и ставили сотни опытов. В 1979 году станция вошла в атмосферу, и её обломки рассыпались над Индийским океаном и Австралией.",
+      "english": "America's first space station was converted from the third stage of a Moon rocket and launched in May 1973. It lost a protective shield and one solar panel on the way up, so the first crew had to deploy a makeshift sunshade. Three teams of three astronauts observed the Sun and the Earth and carried out hundreds of experiments. In 1979 the station fell back into the atmosphere, scattering debris over the Indian Ocean and Australia.",
+      "source": "https://en.wikipedia.org/wiki/Skylab",
+      "clue": "Первая станция США, чьи обломки упали на Австралию.",
+      "clueEn": "The first US outpost in orbit, whose debris rained down on Australia."
+    },
+    {
+      "ru": "Соджорнер",
+      "en": "Sojourner",
+      "text": "Маленький шестиколёсный ровер, не крупнее микроволновой печи, прибыл на Марс 4 июля 1997 года вместе с посадочной станцией Mars Pathfinder. Он стал первым колёсным аппаратом, работавшим на другой планете. Ровер неторопливо объезжал камни с шутливыми прозвищами и определял их состав. Рассчитывали на неделю работы, а он продержался почти три месяца. Имя в честь правозащитницы Соджорнер Трут выбрали по итогам школьного конкурса сочинений.",
+      "english": "A small six-wheeled rover, no bigger than a microwave oven, reached Mars on 4 July 1997 with the Mars Pathfinder lander. It was the first wheeled vehicle to work on another planet. It trundled around rocks that had been given playful nicknames and measured what they were made of. It was expected to last a week but kept going for nearly three months. Its name honours the activist Sojourner Truth and was chosen through a school essay contest.",
+      "source": "https://en.wikipedia.org/wiki/Sojourner_(rover)",
+      "clue": "Крошечный шестиколёсный первопроходец красной планеты 1997 года.",
+      "clueEn": "A tiny six-wheeled pioneer that roamed the red planet in 1997."
+    },
+    {
+      "ru": "Союз",
+      "en": "Soyuz",
+      "text": "Корабли этой серии возят людей на орбиту с 1960-х годов и не раз меняли начинку, сохраняя узнаваемый облик. Они состоят из трёх частей: круглого бытового отсека, спускаемого аппарата в форме фары и приборного отсека с двигателем и солнечными батареями. Внутри помещаются до трёх человек. На Землю возвращается только средняя часть: она опускается на парашюте в казахстанской степи, а перед самым касанием включаются двигатели мягкой посадки.",
+      "english": "Ships of this series have carried people to orbit since the 1960s, changing their insides many times while keeping a familiar shape. They have three parts: a rounded orbital module, a headlight-shaped descent capsule and a service module with the engine and solar panels. Up to three people fit inside. Only the middle part returns to Earth, floating down under a parachute onto the Kazakh steppe, where small rockets fire just before touchdown to soften the landing.",
+      "source": "https://en.wikipedia.org/wiki/Soyuz_(spacecraft)",
+      "clue": "Трёхместный корабль-долгожитель, садящийся на парашюте в степи.",
+      "clueEn": "A long-serving three-seat spaceship that parachutes onto the steppe."
+    },
+    {
+      "ru": "Спейс шаттл",
+      "en": "Space Shuttle",
+      "text": "Американский крылатый корабль взлетал вертикально, как ракета, а возвращался на полосу планером, без тяги. С 1981 по 2011 год состоялось 135 полётов на пяти орбитальных машинах: «Колумбия», «Челленджер», «Дискавери», «Атлантис» и «Индевор». В просторном грузовом отсеке на орбиту доставляли спутники, телескоп «Хаббл» и модули Международной космической станции. «Челленджер» и «Колумбия» разрушились в катастрофах, унёсших жизни экипажей.",
+      "english": "This winged American spacecraft took off vertically like a rocket and returned to a runway as an unpowered glider. Between 1981 and 2011 there were 135 flights by five orbiters: Columbia, Challenger, Discovery, Atlantis and Endeavour. Its roomy cargo bay carried satellites, the Hubble telescope and modules of the International Space Station into orbit. Two of the vehicles, Challenger and Columbia, were lost together with their crews.",
+      "source": "https://en.wikipedia.org/wiki/Space_Shuttle",
+      "clue": "Крылатый корабль США, садившийся на полосу как планер.",
+      "clueEn": "A winged American spaceship that landed on a runway like a glider."
+    },
+    {
+      "ru": "Starship",
+      "en": "SpaceX Starship",
+      "text": "Двухступенчатая система компании SpaceX задумана как полностью многоразовая и превосходит по грузоподъёмности все прежние ракеты. Ускоритель Super Heavy и сам корабль сделаны из нержавеющей стали, а двигатели Raptor работают на жидком метане и кислороде. Испытательные пуски идут с 2023 года из Техаса. В 2024 году вернувшийся ускоритель впервые поймали гигантскими «руками» стартовой башни, и эти кадры обошли все новости.",
+      "english": "SpaceX designed this two-stage system to be fully reusable, and it can carry more than any rocket before it. Both the Super Heavy booster and the spacecraft itself are built of stainless steel, and their Raptor engines burn liquid methane and oxygen. Test flights have been leaving from Texas since 2023. In 2024 a returning booster was caught for the first time by the giant arms of the launch tower, and the footage made news around the world.",
+      "source": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+      "clue": "Стальная многоразовая ракета, ускоритель которой ловит стартовая башня.",
+      "clueEn": "A reusable steel rocket whose booster is caught by its launch tower."
+    },
+    {
+      "ru": "Спутник-1",
+      "en": "Sputnik 1",
+      "text": "Блестящий металлический шар диаметром 58 сантиметров с четырьмя длинными антеннами открыл космическую эру 4 октября 1957 года. Советский аппарат облетал Землю примерно за полтора часа и передавал простые сигналы «бип-бип», которые ловили радиолюбители по всему свету. Батареи проработали около трёх недель, а в январе 1958 года шар вошёл в плотные слои атмосферы и сгорел. Русское слово из его названия вошло во многие языки без перевода.",
+      "english": "A shiny metal sphere 58 centimetres across with four long antennas opened the Space Age on 4 October 1957. The Soviet craft circled the Earth in about an hour and a half and sent out simple beeps that radio amateurs picked up all over the globe. Its batteries lasted about three weeks, and in January 1958 the sphere plunged into the dense atmosphere and burned up. The Russian word in its name passed into many languages untranslated.",
+      "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "clue": "Блестящий шар с антеннами, с сигналов которого началась космическая эра.",
+      "clueEn": "A shiny ball with antennas whose beeps opened the Space Age."
+    },
+    {
+      "ru": "Тяньгун",
+      "en": "Tiangong",
+      "text": "Название китайской орбитальной станции переводится как «Небесный дворец». Её базовый модуль запустили в 2021 году, а к концу 2022-го добавили два лабораторных, так что получилась конструкция в форме буквы Т. Экипажи из трёх человек прибывают на кораблях «Шэньчжоу» и живут на борту около полугода, а припасы доставляют грузовики «Тяньчжоу». При смене экипажей внутри временно работают шесть человек. Здесь изучают материалы, биологию и физику.",
+      "english": "The name of China's space station means \"Heavenly Palace\". Its core module was launched in 2021, and two laboratory modules joined it by the end of 2022, forming a T shape. Crews of three arrive aboard Shenzhou spacecraft and live on board for about six months, while Tianzhou cargo ships bring supplies. During handovers six people work inside for a short time. The research there covers materials, biology and physics in weightlessness.",
+      "source": "https://en.wikipedia.org/wiki/Tiangong_space_station",
+      "clue": "Китайский орбитальный дом в форме буквы Т для экипажей из трёх.",
+      "clueEn": "China's T-shaped home in orbit, staffed by crews of three."
+    },
+    {
+      "ru": "Венера-7",
+      "en": "Venera 7",
+      "text": "Советская межпланетная станция стартовала в августе 1970 года и 15 декабря достигла поверхности соседней планеты. Это была первая успешная мягкая посадка на другую планету и первая передача данных оттуда. Спуск прошёл жёстче расчётного: парашют подвёл, и аппарат, по-видимому, завалился набок. Всё же слабый сигнал шёл ещё около двадцати минут. Прочный корпус строили в расчёте на чудовищное давление и жар, при котором плавится свинец.",
+      "english": "This Soviet interplanetary craft set off in August 1970 and reached the surface of Venus on 15 December. It was the first successful soft landing on another planet and the first transmission of data from one. The descent was rougher than planned: the parachute failed, and the craft apparently tipped onto its side. Even so, a faint signal kept coming for some twenty minutes. Its sturdy hull was built for huge pressure and heat that melts lead.",
+      "source": "https://en.wikipedia.org/wiki/Venera_7",
+      "clue": "Первый аппарат, передавший сигнал с поверхности другой планеты.",
+      "clueEn": "The first craft to send a signal from the surface of another planet."
+    },
+    {
+      "ru": "Вояджер-1",
+      "en": "Voyager 1",
+      "text": "Этот аппарат отправился в путь в сентябре 1977 года, пролетел мимо Юпитера и Сатурна и близко рассмотрел Титан. В 1990 году он обернулся и снял Землю, ставшую на кадре крошечной бледно-голубой точкой. В 2012 году зонд первым из рукотворных объектов вышел в межзвёздное пространство и сейчас он дальше от нас, чем любое другое творение человека. На борту у него позолоченная пластинка со звуками и изображениями Земли для тех, кто, возможно, когда-нибудь его найдёт.",
+      "english": "This probe set off in September 1977, flew past Jupiter and Saturn and took a close look at Titan. In 1990 it turned around and photographed Earth, which appears in the frame as a tiny pale blue dot. In 2012 it became the first human-made object to enter interstellar space, and it is now farther from us than any other. On board is a gold-plated record with sounds and pictures of Earth for anyone who might one day find it.",
+      "source": "https://en.wikipedia.org/wiki/Voyager_1",
+      "clue": "Самый далёкий рукотворный объект с золотой пластинкой на борту.",
+      "clueEn": "The most distant human-made object, carrying a golden record."
+    }
+  ],
+  "instruments": [
+    {
+      "ru": "Аккордеон",
+      "en": "Accordion",
+      "text": "Между двумя половинами корпуса растянуты мехи: музыкант то разводит их, то сжимает, и воздух заставляет петь металлические язычки. Правая рука играет мелодию на клавишах или кнопках, левая нажимает кнопки басов и готовых аккордов, так что один человек заменяет маленький ансамбль. Венский мастер Кирилл Демиан в 1829 году запатентовал инструмент с таким названием. Он звучит в польках, танго, французских вальсах и народных песнях.",
+      "english": "A bellows stretches between two boxes: the player draws it out and squeezes it, and the moving air makes metal reeds sing. The right hand plays the melody on keys or buttons, while the left presses buttons for bass notes and ready-made chords, so one person can stand in for a small band. The Viennese maker Cyrill Demian patented an instrument under this name in 1829. It is heard in polkas, tangos, French waltzes and folk songs.",
+      "source": "https://en.wikipedia.org/wiki/Accordion",
+      "clue": "Переносной инструмент с мехами, клавишами и кнопками басов.",
+      "clueEn": "A portable squeezebox with a melody keyboard and bass buttons."
+    },
+    {
+      "ru": "Альпийский рог",
+      "en": "Alphorn",
+      "text": "Прямая деревянная труба длиной три-четыре метра заканчивается загнутым вверх раструбом, который во время игры лежит на земле. Отверстий и вентилей нет: все ноты берут только губами, поэтому доступны лишь звуки натурального ряда. Раньше его вырезали из целого ствола сосны, теперь чаще делают разборным из ели. Пастухи в Альпах сзывали им коров и подавали сигналы через долины, а сегодня это один из символов Швейцарии.",
+      "english": "A straight wooden tube three to four metres long ends in an upturned bell that rests on the ground during play. It has no holes or valves: every note comes from the lips alone, so only the tones of the natural harmonic series are available. It was once carved from a single pine trunk, while today it is usually made of spruce in detachable sections. Alpine herders used it to call cows and signal across valleys, and it is now a symbol of Switzerland.",
+      "source": "https://en.wikipedia.org/wiki/Alphorn",
+      "clue": "Очень длинная деревянная труба горных пастухов с раструбом на земле.",
+      "clueEn": "A very long wooden horn of mountain herders, its bell resting on the ground."
+    },
+    {
+      "ru": "Волынка",
+      "en": "Bagpipes",
+      "text": "Музыкант наполняет воздухом кожаный или синтетический мешок и прижимает его локтем, так что язычковые трубки звучат без пауз даже во время вдоха. На одной трубке с отверстиями играют мелодию, а басовые бурдоны тянут неизменный гул. Самая известная разновидность связана с Шотландией и её военными оркестрами, но такие инструменты издавна знали по всей Европе, в Северной Африке, Западной Азии и на севере Южной Азии.",
+      "english": "The player fills a bag with air and squeezes it under the arm, so the reed pipes keep sounding even while they take a breath. One pipe with finger holes carries the tune, while bass drones hold an unchanging hum beneath it. The best-known kind belongs to Scotland and its military pipe bands, but instruments of this family have long been played across Europe, in North Africa, West Asia and the northern parts of South Asia.",
+      "source": "https://en.wikipedia.org/wiki/Bagpipes",
+      "clue": "Духовой инструмент с мешком воздуха и непрерывно гудящими трубками.",
+      "clueEn": "A wind instrument with an air reservoir and steadily droning pipes."
+    },
+    {
+      "ru": "Балалайка",
+      "en": "Balalaika",
+      "text": "Треугольный деревянный корпус, гриф с ладами и всего три струны: этот русский инструмент трудно спутать с другим. Две струны обычно настроены одинаково, а третья на кварту выше. Звук быстро угасает, поэтому мелодию часто ведут частым бряцанием пальцем по струнам. В конце XIX века Василий Андреев усовершенствовал народный образец, создал целое семейство размеров вплоть до огромного контрабаса и вывел инструмент на концертную сцену.",
+      "english": "A triangular wooden body, a fretted neck and just three strings make this Russian instrument hard to mistake for any other. Two strings are usually tuned alike and the third a fourth higher. Notes die away quickly, so players often sustain a melody by strumming rapidly with a finger. In the late nineteenth century Vasily Andreyev refined the village model, created a whole family of sizes up to a huge double bass and brought it to the concert stage.",
+      "source": "https://en.wikipedia.org/wiki/Balalaika",
+      "clue": "Русский щипковый инструмент с треугольным корпусом и тремя струнами.",
+      "clueEn": "A Russian plucked instrument with a triangular body and three strings."
+    },
+    {
+      "ru": "Виолончель",
+      "en": "Cello",
+      "text": "Этот смычковый инструмент держат между коленями, опирая на пол металлическим шпилем. Четыре толстые струны дают тёплый, глубокий голос, который часто сравнивают с человеческим. В оркестре он ведёт басовую линию и поёт широкие мелодии, а в струнном квартете служит опорой всему ансамблю. Шесть сюит Баха для него без сопровождения долго считали упражнениями, пока Пабло Казальс не сделал их знаменитыми концертными произведениями.",
+      "english": "This bowed instrument is held between the knees and rests on the floor on a metal spike. Its four thick strings give a warm, deep voice often compared to the human one. In the orchestra it carries the bass line and sings broad melodies, and in a string quartet it supports the whole ensemble. Bach's six suites for it without accompaniment were long regarded as mere exercises, until Pablo Casals turned them into celebrated concert works.",
+      "source": "https://en.wikipedia.org/wiki/Cello",
+      "clue": "Крупный смычковый инструмент, который ставят на шпиль между коленями.",
+      "clueEn": "A large bowed instrument resting on a spike between the player's knees."
+    },
+    {
+      "ru": "Диджериду",
+      "en": "Didgeridoo",
+      "text": "Это длинная деревянная труба, в которую музыкант дует вибрирующими губами, извлекая низкий непрерывный звук с переливами и ритмичными толчками. Чтобы гудение не прерывалось, применяют круговое дыхание: выдыхают запас воздуха из щёк и одновременно вдыхают носом. Традиционно для него берут ствол эвкалипта, сердцевину которого выели термиты. Его придумали аборигены Северной Австралии не менее тысячи лет назад, а теперь на нём играют во всём мире.",
+      "english": "This is a long wooden tube into which the player buzzes their lips, drawing out a deep, unbroken drone full of shifting tones and rhythmic pulses. To keep it going, they use circular breathing, pushing out air stored in the cheeks while drawing breath through the nose. Traditionally it is made from a eucalyptus trunk hollowed out by termites. Aboriginal peoples of northern Australia developed it at least a thousand years ago, and it is now played worldwide.",
+      "source": "https://en.wikipedia.org/wiki/Didgeridoo",
+      "clue": "Длинная труба аборигенов, гудящая без перерыва на вдох.",
+      "clueEn": "A long Aboriginal wooden pipe that drones without pausing for breath."
+    },
+    {
+      "ru": "Джембе",
+      "en": "Djembe",
+      "text": "Корпус в форме кубка вырезают из цельного куска твёрдого дерева, а козью кожу сверху натягивают системой верёвок. Играют голыми руками, меняя место и способ удара: получаются гулкий бас, открытый тон и резкий щелчок. Благодаря этому один музыкант может звучать как целый ансамбль и перекрывать шум праздника. Инструмент родом из Западной Африки, где он сопровождает танцы и обряды, а сегодня есть в кружках по всему миру.",
+      "english": "A goblet-shaped shell is carved from a single block of hardwood, and a goatskin head is stretched over it with a system of ropes. It is played with bare hands, and changing the place and style of each stroke yields a booming bass, an open tone and a sharp slap. This lets one drummer sound like a whole group and cut through the noise of a celebration. It comes from West Africa, where it drives dances and ceremonies, and is now played worldwide.",
+      "source": "https://en.wikipedia.org/wiki/Djembe",
+      "clue": "Барабан в форме кубка с верёвочной натяжкой, играют голыми руками.",
+      "clueEn": "A rope-tuned goblet drum of West Africa played with bare hands."
+    },
+    {
+      "ru": "Домра",
+      "en": "Domra",
+      "text": "Круглый, чуть выпуклый корпус, длинный гриф с ладами и три или четыре металлические струны: на этом русском инструменте играют медиатором, выводя мелодию частым тремоло. В XVI и XVII веках он был спутником скоморохов, а потом почти исчез из быта. В конце XIX века Василий Андреев с мастерами воссоздал его для своего оркестра. Сегодня этот звонкий голос ведёт главные темы в оркестрах русских народных инструментов.",
+      "english": "A round, gently domed body, a long fretted neck and three or four metal strings: this Russian instrument is played with a pick, drawing out melodies with rapid tremolo. In the sixteenth and seventeenth centuries it was a companion of the skomorokhs, travelling entertainers, and then nearly vanished from daily life. In the late nineteenth century Vasily Andreyev and his craftsmen recreated it for his orchestra, where its bright voice often leads the tune.",
+      "source": "https://en.wikipedia.org/wiki/Domra",
+      "clue": "Русская лютня с круглым корпусом, на которой играют медиатором.",
+      "clueEn": "A Russian long-necked lute with a round body, played with a pick."
+    },
+    {
+      "ru": "Эрху",
+      "en": "Erhu",
+      "text": "У этой китайской скрипки всего две струны, тонкий длинный гриф и маленький резонатор, обтянутый змеиной кожей. Конский волос смычка пропущен между струнами, поэтому смычок нельзя отделить, не сняв струну. Грифа, к которому прижимают струны, по сути нет: пальцы прижимают их на весу, легко делая скольжения и вибрато. Голос получается выразительный и певучий; он звучит и в оркестрах народных инструментов, и в поп-музыке.",
+      "english": "This Chinese fiddle has just two strings, a slender neck and a small soundbox covered with snakeskin. The horsehair of the bow passes between the strings, so the bow cannot be removed without unstringing the instrument. There is no fingerboard to press against: the fingers stop the strings in mid-air, which makes slides and vibrato come easily. The voice is expressive and songlike, heard in Chinese orchestras, small ensembles and pop music alike.",
+      "source": "https://en.wikipedia.org/wiki/Erhu",
+      "clue": "Китайская двухструнная скрипка со смычком, продетым между струнами.",
+      "clueEn": "A Chinese two-string fiddle with its bow threaded between the strings."
+    },
+    {
+      "ru": "Флейта",
+      "en": "Flute",
+      "text": "Звук здесь рождается без всякой трости: струя воздуха рассекается о край отверстия и заставляет дрожать столб воздуха в трубке. Современную оркестровую разновидность держат горизонтально, а высоту меняют клапанами, устройство которых разработал в XIX веке Теобальд Бём. Делают её обычно из металла, хотя она относится к деревянным духовым. Костяным предкам этого инструмента из пещер Германии более тридцати пяти тысяч лет.",
+      "english": "No reed is needed here: a stream of air splits against the edge of an opening and sets the column of air inside the tube vibrating. The modern orchestral version is held sideways, and pitch is changed with keys whose system Theobald Boehm developed in the nineteenth century. It is usually made of metal, yet still counts as a woodwind. Bone ancestors of this instrument found in caves in Germany are more than thirty-five thousand years old.",
+      "source": "https://en.wikipedia.org/wiki/Flute",
+      "clue": "Духовой инструмент, где воздух рассекается о край отверстия.",
+      "clueEn": "A wind instrument sounded by blowing across the edge of a hole."
+    },
+    {
+      "ru": "Стеклянная гармоника",
+      "en": "Glass Harmonica",
+      "text": "Стеклянные чаши разного размера насажены одна в другую на общую ось, которую музыкант вращает педалью, касаясь краёв влажными пальцами. Получается нежный, призрачный звук, способный долго тянуться, словно пение бокалов, только с аккордами и быстрыми пассажами. В 1761 году этот инструмент придумал Бенджамин Франклин. Для него писал Моцарт, а позже мода прошла: тихий голос стекла терялся в больших залах.",
+      "english": "Glass bowls of graded sizes are nested along a single spindle, which the player turns with a pedal while touching the rims with moist fingers. The result is a delicate, ghostly tone that can be held for a long time, like singing wine glasses but with chords and quick runs. Benjamin Franklin invented the instrument in 1761. Mozart wrote music for it, but the fashion later faded, as the quiet voice of the glass was lost in large halls.",
+      "source": "https://en.wikipedia.org/wiki/Glass_harmonica",
+      "clue": "Вращающиеся стеклянные чаши, поющие от прикосновения влажных пальцев.",
+      "clueEn": "Spinning glass bowls that sing at the touch of moistened fingers."
+    },
+    {
+      "ru": "Клавесин",
+      "en": "Harpsichord",
+      "text": "Внешне он похож на узкий рояль, но струны здесь не бьют молоточками, а щиплют: при нажатии клавиши деревянный толкачик с маленьким пёрышком цепляет струну. Звук выходит яркий, звенящий, а сила его почти не зависит от удара по клавише. Нередко у инструмента две клавиатуры. В эпоху барокко для него писали Бах, Скарлатти и Куперен, затем его вытеснило фортепиано, а в XX веке интерес к нему вернулся.",
+      "english": "It looks like a slender grand piano, but its strings are plucked, not hammered: pressing a key raises a thin wooden jack whose tiny quill catches the string. The sound is bright and silvery, and its loudness hardly depends on how hard the key is struck. Many instruments have two keyboards. Bach, Scarlatti and Couperin wrote for it in the Baroque era, then the piano pushed it aside, and the twentieth century brought it back into favour.",
+      "source": "https://en.wikipedia.org/wiki/Harpsichord",
+      "clue": "Клавишный инструмент эпохи барокко, где струны щиплют пёрышками.",
+      "clueEn": "A Baroque keyboard instrument whose strings are plucked by little quills."
+    },
+    {
+      "ru": "Кора",
+      "en": "Kora",
+      "text": "У этого западноафриканского инструмента большой корпус из половины тыквы-калебасы, обтянутой кожей, длинный гриф и обычно 21 струна. Струны идут двумя рядами, и музыкант, держа инструмент перед собой, щиплет их пальцами обеих рук. Звучание напоминает одновременно арфу и лютню. Издавна на нём играют гриоты, наследственные сказители и музыканты, сопровождая песни о предках и правителях. Мировую известность ему принёс, в частности, Тумани Диабате.",
+      "english": "This West African instrument has a large body made from half a calabash gourd covered with hide, a long neck and usually 21 strings. The strings run in two rows, and the player holds the instrument facing them, plucking with the fingers of both hands. The sound recalls both a harp and a lute. It has long been played by griots, hereditary storytellers and musicians, who accompany songs about ancestors and rulers. Toumani Diabaté helped make it known worldwide.",
+      "source": "https://en.wikipedia.org/wiki/Kora_(instrument)",
+      "clue": "Струнный инструмент гриотов с корпусом из тыквы и двумя рядами струн.",
+      "clueEn": "A griots' stringed instrument with a gourd body and two rows of strings."
+    },
+    {
+      "ru": "Кото",
+      "en": "Koto",
+      "text": "Длинный, почти в человеческий рост корпус из павловнии лежит горизонтально, а над ним натянуто обычно тринадцать струн. Под каждой стоит своя подвижная подставка: передвигая их, музыкант меняет строй. Играют плектрами, надетыми на три пальца правой руки, а левой прижимают струны за подставками, изгибая звук. Инструмент пришёл из Китая, звучал при дворе, а позже и в обычных домах. Сегодня считается национальным инструментом Японии.",
+      "english": "A long paulownia-wood body, nearly as long as a person is tall, lies flat with usually thirteen strings stretched above it. Each string has its own movable bridge, and shifting the bridges changes the tuning. The player uses picks worn on three fingers of the right hand, while the left presses the strings beyond the bridges to bend the notes. The instrument came from China, was played at court and later in ordinary homes, and is now regarded as Japan's national instrument.",
+      "source": "https://en.wikipedia.org/wiki/Koto_(instrument)",
+      "clue": "Японская длинная цитра с подвижной подставкой под каждой струной.",
+      "clueEn": "A long Japanese zither with a movable bridge under every string."
+    },
+    {
+      "ru": "Маримба",
+      "en": "Marimba",
+      "text": "Ряды деревянных брусков расположены как клавиши фортепиано, а под каждым висит труба-резонатор, усиливающая звук. По брускам бьют мягкими колотушками, часто держа по две в каждой руке, чтобы брать аккорды. Голос получается низкий, тёплый и округлый, ниже, чем у ксилофона. Корни инструмента уходят в Африку, а расцвёл он в Центральной Америке и на юге Мексики; в Гватемале он стал национальным символом. Звучит он и в современной академической музыке.",
+      "english": "Rows of wooden bars are laid out like a piano keyboard, each with a resonator pipe hanging below to strengthen the sound. The player strikes them with soft mallets, often holding two in each hand to sound chords. The voice is warm, round and deep, reaching lower than the xylophone. The instrument has African roots but flourished in Central America and southern Mexico, and in Guatemala it became a national symbol. It also appears in modern concert music.",
+      "source": "https://en.wikipedia.org/wiki/Marimba",
+      "clue": "Деревянные бруски с трубами-резонаторами, по которым бьют колотушками.",
+      "clueEn": "Wooden bars over resonating tubes, struck with soft mallets."
+    },
+    {
+      "ru": "Гобой",
+      "en": "Oboe",
+      "text": "Тонкая тёмная трубка с коническим каналом, небольшим раструбом и множеством металлических клапанов, а сверху двойная трость из двух пластинок тростника. Музыкант вдувает воздух в узкую щель между ними, и получается яркий, чуть носовой, проникающий голос. Современный инструмент вырос из французских образцов XVII века. Его тембр так хорошо слышен и устойчив, что именно по нему перед концертом настраивается весь оркестр.",
+      "english": "A slim dark tube with a conical bore, a small flared bell and a mass of metal keys, topped by a double reed made of two slivers of cane. The player forces air through the narrow gap between them, producing a bright, slightly nasal and penetrating voice. The modern instrument grew out of French models of the seventeenth century. Its tone is so clear and steady that the whole orchestra tunes to it before a concert begins.",
+      "source": "https://en.wikipedia.org/wiki/Oboe",
+      "clue": "Деревянный духовой с двойной тростью, по нему настраивается оркестр.",
+      "clueEn": "A double-reed woodwind that gives the orchestra its tuning note."
+    },
+    {
+      "ru": "Волны Мартено",
+      "en": "Ondes Martenot",
+      "text": "Один из первых электронных инструментов изобрёл француз Морис Мартено в 1928 году. Играть можно на клавиатуре, слегка покачивая клавиши для вибрато, или водить кольцом на проволоке, получая плавные скольжения, похожие на завывание ветра или пение. Громкостью и тембром управляют из выдвижного ящичка под левой рукой. Мессиан отвёл ему яркую партию в «Турангалила-симфонии», а позже его использовали в кино и рок-музыке.",
+      "english": "One of the earliest electronic instruments was invented by the Frenchman Maurice Martenot in 1928. It can be played on a keyboard, rocking the keys for vibrato, or with a ring on a wire that produces smooth glides like a wailing wind or a singing voice. Loudness and tone colour are controlled from a drawer under the left hand. Messiaen gave it a vivid part in his Turangalîla-Symphonie, and it later found its way into film scores and rock music.",
+      "source": "https://en.wikipedia.org/wiki/Ondes_Martenot",
+      "clue": "Французский электронный инструмент с клавиатурой и кольцом на проволоке.",
+      "clueEn": "A French electronic instrument with a keyboard and a ring on a wire."
+    },
+    {
+      "ru": "Уд",
+      "en": "Oud",
+      "text": "Грушевидный корпус из тонких деревянных полосок, короткий гриф без ладов и отогнутая назад головка с колками отличают эту ближневосточную лютню. Обычно у неё одиннадцать струн в шести рядах, по которым играют длинным тонким плектром. Отсутствие ладов позволяет брать тонкие интервалы арабской, турецкой и персидской музыки. Именно от этого инструмента произошла европейская лютня, унаследовав даже название.",
+      "english": "A pear-shaped body built from thin wooden ribs, a short fretless neck and a pegbox bent sharply back mark out this Middle Eastern lute. It usually has eleven strings in six courses, played with a long, thin plectrum. Having no frets lets the musician sound the fine intervals of Arab, Turkish and Persian music. The European lute descends from this instrument and even takes its name from it. It remains a favourite for both solo improvisation and song.",
+      "source": "https://en.wikipedia.org/wiki/Oud",
+      "clue": "Грушевидная лютня без ладов с отогнутой назад головкой грифа.",
+      "clueEn": "A fretless pear-shaped lute with a sharply bent-back pegbox."
+    },
+    {
+      "ru": "Орган",
+      "en": "Pipe Organ",
+      "text": "Воздух под давлением поступает в сотни и даже тысячи труб, а музыкант управляет ими с нескольких клавиатур, в том числе ножной. Переключатели-регистры включают ряды труб с разным тембром, так что один человек располагает красками целого оркестра. Самые большие трубы гудят так низко, что это чувствуется телом. Предок инструмента, водяной орган гидравлос, появился в Александрии ещё в III веке до нашей эры.",
+      "english": "Pressurised air is fed into hundreds or even thousands of pipes, which the player controls from several keyboards and a pedalboard worked by the feet. Stops bring in ranks of pipes with different tone colours, giving one person the palette of an entire orchestra. The largest pipes rumble so low that you feel them in your body. Its ancestor, a water-powered organ called the hydraulis, appeared in Alexandria as early as the third century BC.",
+      "source": "https://en.wikipedia.org/wiki/Pipe_organ",
+      "clue": "Огромный клавишный инструмент с трубами, частый в соборах.",
+      "clueEn": "A vast keyboard instrument with ranks of pipes, often found in cathedrals."
+    },
+    {
+      "ru": "Саксофон",
+      "en": "Saxophone",
+      "text": "Изогнутый латунный корпус с широким раструбом выглядит как медный духовой, но инструмент относят к деревянным: звук в нём рождает одинарная трость на мундштуке. Клапаны с кожаными подушечками открывают и закрывают отверстия. Бельгийский мастер Адольф Сакс запатентовал его в 1846 году и создал несколько размеров, от высоких до басовых. Сначала он прижился в военных оркестрах, а позже стал одним из символов джаза и гостем поп-музыки.",
+      "english": "Its curved brass body and wide bell make it look like a brass instrument, but it counts as a woodwind because a single reed on the mouthpiece creates the sound. Keys fitted with leather pads open and close the holes. The Belgian maker Adolphe Sax patented it in 1846 and built it in several sizes, from high to bass. It first found a home in military bands and later became one of the great symbols of jazz, as well as a regular in pop music.",
+      "source": "https://en.wikipedia.org/wiki/Saxophone",
+      "clue": "Изогнутый металлический инструмент с одной тростью, любимец джаза.",
+      "clueEn": "A curved metal single-reed instrument that became a star of jazz."
+    },
+    {
+      "ru": "Сямисэн",
+      "en": "Shamisen",
+      "text": "Квадратный, обтянутый кожей корпус, длинный гриф без ладов и три струны: по ним ударяют большим плектром бати, похожим на лопатку, часто задевая и мембрану. Оттого звук получается резкий, с характерным щелчком и жужжанием. Инструмент происходит от китайского саньсяня и попал в Японию через острова Рюкю в XVI веке. Он сопровождает театр кабуки и кукольный бунраку, а в стиле Цугару превращается в виртуозный сольный инструмент.",
+      "english": "A square, skin-covered body, a long fretless neck and three strings, struck with a large spatula-shaped plectrum called a bachi that often hits the skin as well. The result is a sharp sound with a distinctive snap and buzz. The instrument descends from the Chinese sanxian and reached Japan through the Ryukyu Islands in the sixteenth century. It accompanies kabuki theatre and bunraku puppet plays, and in the Tsugaru style becomes a virtuoso solo voice.",
+      "source": "https://en.wikipedia.org/wiki/Shamisen",
+      "clue": "Японская трёхструнная лютня, по которой бьют широким плектром.",
+      "clueEn": "A Japanese three-string lute struck with a broad wedge-shaped plectrum."
+    },
+    {
+      "ru": "Ситар",
+      "en": "Sitar",
+      "text": "Длинный широкий гриф с изогнутыми подвижными ладами и округлый корпус из тыквы делают этот инструмент узнаваемым с первого взгляда. Музыкант щиплет основные струны проволочным плектром, надетым на палец, а под ними сами отзываются резонирующие струны, создавая мерцающий шлейф звука. Это один из главных голосов классической музыки Северной Индии. На Западе он прославился благодаря Рави Шанкару, а Джордж Харрисон ввёл его в песни The Beatles.",
+      "english": "A long, broad neck with arched movable frets and a rounded gourd body make this instrument recognisable at a glance. The player plucks the main strings with a wire pick worn on a finger, while sympathetic strings underneath ring by themselves, leaving a shimmering trail of sound. It is one of the leading voices of North Indian classical music. Ravi Shankar made it famous in the West, and George Harrison brought it into songs by the Beatles.",
+      "source": "https://en.wikipedia.org/wiki/Sitar",
+      "clue": "Индийский щипковый инструмент с длинным грифом и отзвуком скрытых струн.",
+      "clueEn": "An Indian plucked lute with a long neck and a shimmer of hidden strings."
+    },
+    {
+      "ru": "Стальной барабан",
+      "en": "Steelpan",
+      "text": "Этот инструмент делают из стальной бочки: дно выколачивают в чашу и отбивают на нём отдельные участки, каждый из которых звучит своей нотой. Бьют по ним палочками с резиновыми наконечниками, и получается звонкий, переливчатый, по-тропически солнечный звук. Он возник на Тринидаде в 1930-1940-х годах из традиций карнавальной ударной музыки. В 1992 году его объявили национальным инструментом Тринидада и Тобаго, где соревнуются большие стилбенды.",
+      "english": "This instrument is made from a steel drum: the end is hammered into a bowl and shaped into separate patches, each sounding its own note. Players strike them with rubber-tipped sticks, drawing out a ringing, shimmering sound with a sunny tropical character. It developed in Trinidad in the 1930s and 1940s out of the percussion traditions of Carnival. In 1992 it was declared the national instrument of Trinidad and Tobago, where large steel bands compete.",
+      "source": "https://en.wikipedia.org/wiki/Steelpan",
+      "clue": "Звонкая мелодичная чаша, выкованная из днища металлической бочки.",
+      "clueEn": "A ringing tuned bowl hammered out of the end of an oil barrel."
+    },
+    {
+      "ru": "Терменвокс",
+      "en": "Theremin",
+      "text": "На этом инструменте играют, не прикасаясь к нему: руки движутся в воздухе возле двух металлических антенн. Одна рука задаёт высоту звука, другая громкость, и получается певучий, скользящий голос, похожий то на скрипку, то на сопрано. Его создал русский изобретатель Лев Термен и в 1928 году запатентовал в США. Электронный тембр полюбили композиторы кино, особенно там, где нужно что-то таинственное или инопланетное.",
+      "english": "This instrument is played without being touched: the hands move through the air near two metal antennas. One hand sets the pitch and the other the volume, producing a gliding, singing voice that can recall a violin or a soprano. The Russian inventor Leon Theremin created it and patented it in the United States in 1928. Film composers took to its electronic tone, especially for scenes that needed something mysterious or otherworldly.",
+      "source": "https://en.wikipedia.org/wiki/Theremin",
+      "clue": "Электроинструмент, на котором играют, водя руками в воздухе у антенн.",
+      "clueEn": "An electronic instrument played by waving the hands near its antennas."
+    },
+    {
+      "ru": "Труба",
+      "en": "Trumpet",
+      "text": "Свёрнутая в петлю латунная трубка с чашеобразным мундштуком и раструбом звучит от вибрации губ музыканта. Три вентиля меняют длину пути воздуха и дают все ноты, хотя появились они лишь в первой половине XIX века. До этого инструмент служил в основном для сигналов в бою, на охоте и при дворе. Две древние трубы, одну из них серебряную, нашли в гробнице Тутанхамона. Сегодня она блистает и в симфонии, и в джазе.",
+      "english": "A looped brass tube with a cup-shaped mouthpiece and a flared bell is sounded by the buzzing of the player's lips. Three valves change the length of the air path to give every note, though they appeared only in the early nineteenth century. Before that the instrument mainly gave signals in battle, hunting and court ceremony. Two ancient trumpets, one of them silver, were found in Tutankhamun's tomb. Today it shines in symphonies and jazz alike.",
+      "source": "https://en.wikipedia.org/wiki/Trumpet",
+      "clue": "Звонкий медный инструмент с тремя вентилями и чашеобразным мундштуком.",
+      "clueEn": "A bright brass instrument with three valves and a cup-shaped mouthpiece."
+    },
+    {
+      "ru": "Скрипка",
+      "en": "Violin",
+      "text": "Четыре струны, настроенные по квинтам, изящный деревянный корпус с двумя прорезями в форме буквы f и смычок с конским волосом: это самый высокий по звучанию инструмент своего семейства в оркестре. Играют на нём стоя или сидя, прижимая подбородком к плечу. Свой классический облик он получил в Северной Италии в XVI веке. Инструменты кремонских мастеров Амати, Страдивари и Гварнери до сих пор считаются эталоном, а народные музыканты по всему свету играют на таких инструментах.",
+      "english": "Four strings tuned in fifths, a graceful wooden body with two f-shaped openings and a bow strung with horsehair: this is the highest-voiced member of its family in the orchestra. It is played standing or sitting, held between chin and shoulder. It took on its classic form in northern Italy in the sixteenth century. Instruments by the Cremona makers Amati, Stradivari and Guarneri are still regarded as a benchmark, and folk fiddlers play violins all over the world.",
+      "source": "https://en.wikipedia.org/wiki/Violin",
+      "clue": "Маленький смычковый инструмент, который прижимают подбородком к плечу.",
+      "clueEn": "A small bowed instrument held between the chin and the shoulder."
+    }
+  ],
+  "games": [
+    {
+      "ru": "Нарды",
+      "en": "Backgammon",
+      "text": "Двое бросают кости и ведут по пятнадцать шашек по 24 вытянутым треугольным пунктам навстречу друг другу. Удача выбирает числа, а мастерство решает, как ими распорядиться: можно бежать домой, запирать соперника или бить одинокие шашки. Побеждает тот, кто первым выведет всё своё войско с доски. Игры этого семейства известны уже по меньшей мере 1600 лет, а нынешняя западная разновидность впервые упоминается в Англии XVII века.",
+      "english": "Two players roll dice and drive fifteen checkers each in opposite directions across 24 long triangular points. Luck picks the numbers, but skill decides how to use them: you can race for home, block the opponent or hit a lone checker. The winner is whoever first bears all of their pieces off the board. Games of this family have been known for at least 1,600 years, while the modern Western form is first recorded in 17th century England.",
+      "source": "https://en.wikipedia.org/wiki/Backgammon",
+      "clue": "Две армии шашек бегут навстречу по треугольникам, а путь задают кости.",
+      "clueEn": "Two sets of checkers race head-on along triangles as dice set the pace."
+    },
+    {
+      "ru": "Шашки",
+      "en": "Checkers",
+      "text": "Одинаковые круглые фишки двигаются по тёмным клеткам вперёд по диагонали и бьют противника, перепрыгивая через него. Если есть возможность взять чужую фишку, это нужно сделать обязательно, и на этом строятся хитрые комбинации с жертвами. Добравшись до дальнего края доски, простая фишка становится дамкой и получает новую свободу. Игра выросла из старинного алькерка. В русском и английском вариантах доска имеет размер 8 на 8, а в международном на ней сто клеток.",
+      "english": "Identical round pieces advance diagonally over the dark squares and capture by jumping across an opponent. Taking is compulsory whenever possible, and clever sacrificial combinations are built on that rule. A man that reaches the far edge of the board is crowned a king and gains new freedom. The game grew out of the old board game alquerque. The Russian and English versions use a board of 8 by 8, while the international one has a hundred squares.",
+      "source": "https://en.wikipedia.org/wiki/Checkers",
+      "clue": "Круглые фишки ходят по диагонали и бьют, перепрыгивая друг через друга.",
+      "clueEn": "Round pieces move diagonally and capture by leaping over one another."
+    },
+    {
+      "ru": "Шахматы",
+      "en": "Chess",
+      "text": "Два соперника расставляют на доске из 64 клеток по шестнадцать фигур и по очереди делают ходы. У каждой фигуры свой характер: конь прыгает буквой «Г», слон скользит по диагоналям, а пешка идёт только вперёд. Цель партии состоит в том, чтобы поставить мат чужому королю, то есть напасть на него так, чтобы спастись было невозможно. Свою родословную игра ведёт от индийской чатуранги, а пешка, дошедшая до последней горизонтали, может стать даже ферзём.",
+      "english": "Two opponents line up sixteen pieces each on a board of 64 squares and take turns moving. Every piece has its own character: the knight jumps in an L shape, the bishop glides along diagonals, and the pawn only marches forward. The goal is to checkmate the enemy king, attacking it so that no escape is left. The game's roots go back to the Indian chaturanga, and a pawn that reaches the far end of the board can even turn into a queen.",
+      "source": "https://en.wikipedia.org/wiki/Chess",
+      "clue": "Битва двух армий на 64 клетках, где всё решает участь монарха.",
+      "clueEn": "A battle of two armies on 64 squares where one monarch's fate decides."
+    },
+    {
+      "ru": "Домино",
+      "en": "Dominoes",
+      "text": "Прямоугольные костяшки разделены чертой на две половинки, и на каждой нанесены точки или оставлено пустое поле. Обычно игроки по очереди приставляют их друг к другу совпадающими числами, стараясь раньше соперников избавиться от всех своих костяшек. В привычном европейском наборе 28 костяшек, от «пусто-пусто» до «шесть-шесть». Считается, что предки игры появились в Китае, а в Италии и Франции она стала модной в XVIII веке. Из костяшек строят и длинные цепочки, падающие волной.",
+      "english": "Rectangular tiles are split by a line into two halves, each marked with dots or left blank. Players usually take turns joining them end to end by matching numbers, trying to empty their hand before anyone else. The familiar European set has 28 tiles, from the double blank to the double six. The game's ancestors are thought to come from China, and it became fashionable in Italy and France in the 18th century. The tiles also make long chains that topple in a wave.",
+      "source": "https://en.wikipedia.org/wiki/Dominoes",
+      "clue": "Прямоугольные плитки с точками приставляют друг к другу по числам.",
+      "clueEn": "Dotted rectangular tiles are joined end to end by matching their numbers."
+    },
+    {
+      "ru": "Го",
+      "en": "Go",
+      "text": "Игроки по очереди выставляют чёрные и белые камни на пересечения линий, стараясь огородить как можно больше территории. Камни и группы камней без свободных соседних пунктов снимаются с доски. Правила умещаются в несколько строк, но вариантов партии неизмеримо больше, чем в шахматах. Игру придумали в Китае более 2500 лет назад, и сегодня она особенно любима в Восточной Азии. Лишь в 2016 году программа AlphaGo одолела Ли Седоля, одного из лучших игроков.",
+      "english": "Players take turns placing black and white stones on the intersections of a grid, trying to fence off as much territory as possible. Stones and groups left with no free neighbouring points are removed from the board. The rules fit into a few lines, yet the possible games vastly outnumber those of chess. Invented in China over 2,500 years ago, it remains especially loved in East Asia. Only in 2016 did the AlphaGo program defeat Lee Sedol, a top player.",
+      "source": "https://en.wikipedia.org/wiki/Go_(game)",
+      "clue": "Чёрные и белые камни на пересечениях линий спорят за территорию.",
+      "clueEn": "Black and white stones on a grid of lines compete to fence off territory."
+    },
+    {
+      "ru": "Пазл",
+      "en": "Jigsaw Puzzle",
+      "text": "Картинку разрезают на множество фигурных кусочков с выступами и впадинами, а собирающий возвращает каждый на место, ориентируясь на цвета и форму. Многие начинают с ровных краёв, чтобы получить рамку. Считается, что коммерческую жизнь этой забаве дал лондонский картограф Джон Спилсбери около 1760 года: он наклеивал карты на дерево и разрезал по границам стран, чтобы дети учили географию. Сегодня бывают наборы на тысячи деталей.",
+      "english": "A picture is cut into many shaped pieces with knobs and hollows, and the solver returns each one to its place by following colours and outlines. Many people start with the straight edges to form a frame. The London mapmaker John Spilsbury is credited with putting the pastime on sale around 1760: he mounted maps on wood and cut them along national borders so that children could learn geography. Today some sets run to thousands of pieces.",
+      "source": "https://en.wikipedia.org/wiki/Jigsaw_puzzle",
+      "clue": "Картинка, разрезанная на фигурные кусочки, которые нужно собрать.",
+      "clueEn": "A picture cut into interlocking pieces that must be fitted back together."
+    },
+    {
+      "ru": "Маджонг",
+      "en": "Mahjong",
+      "text": "За столом обычно сидят четверо, а перед ними высятся стенки из костяшек с бамбуками, кружками, иероглифами, ветрами и драконами. Игрок берёт костяшку, сбрасывает лишнюю и постепенно составляет на руке выигрышные комбинации, иногда перехватывая чужой сброс. Стук костяшек при перемешивании давно стал приметой китайских дворов. Игра сложилась в Китае в XIX веке, а в 1920-х вызвала настоящее увлечение в США.",
+      "english": "Usually four people sit around the table behind walls of tiles marked with bamboos, circles, characters, winds and dragons. Each player draws a tile, discards an unwanted one and gradually builds winning sets, sometimes claiming another player's discard. The clatter of tiles being shuffled has long been a familiar sound of Chinese courtyards. The game took shape in China in the 19th century and became a real craze in the United States in the 1920s.",
+      "source": "https://en.wikipedia.org/wiki/Mahjong",
+      "clue": "Четыре игрока строят стены из костяшек с бамбуками и драконами.",
+      "clueEn": "Four players build walls of tiles decorated with bamboos and dragons."
+    },
+    {
+      "ru": "Манкала",
+      "en": "Mancala",
+      "text": "Под этим названием объединяют целое семейство игр, где по рядам лунок раскладывают семена, бобы или камешки. Игрок берёт всё из одной лунки и сеет по одному в следующие, а удачно окончив ход, забирает добычу. Доской может служить резное дерево или просто ямки, вырытые в земле. Такие игры особенно распространены в Африке и Азии, а известны они уже больше тысячи лет. Само слово восходит к арабскому глаголу со значением «перемещать».",
+      "english": "This name covers a whole family of games in which seeds, beans or pebbles are spread along rows of pits. A player scoops up the contents of one hollow, sows them one by one into the next ones and, after a well-judged finish, collects the spoils. The board may be carved wood or simply holes dug in the ground. These games are especially common in Africa and Asia and have been known for more than a thousand years. The word comes from an Arabic verb meaning to move.",
+      "source": "https://en.wikipedia.org/wiki/Mancala",
+      "clue": "Семена сеют по одному в ряды лунок и собирают урожай соперника.",
+      "clueEn": "Seeds are sown one by one into rows of pits to harvest the rival's share."
+    },
+    {
+      "ru": "Реверси",
+      "en": "Reversi",
+      "text": "На поле 8 на 8 игроки выкладывают круглые фишки, светлые с одной стороны и тёмные с другой. Если ряд чужих фишек оказался зажат между двумя своими, он переворачивается и меняет цвет. Из-за этого перевес может рухнуть за несколько последних ходов, а самыми ценными клетками становятся углы: занятую там фишку уже не перевернуть. Игру придумали в Англии в 1883 году, а в начале 1970-х в Японии появился вариант под названием «Отелло».",
+      "english": "On an 8 by 8 board, players lay down round discs that are light on one side and dark on the other. When a line of enemy discs is trapped between two of your own, it flips and changes colour. A big lead can therefore collapse in the last few moves, and the corners are the most precious squares, since a disc placed there can never be turned over. The game was invented in England in 1883, and a variant called Othello appeared in Japan in the early 1970s.",
+      "source": "https://en.wikipedia.org/wiki/Reversi",
+      "clue": "Двухцветные кружки переворачиваются, когда их зажимают с двух сторон.",
+      "clueEn": "Two-coloured discs flip over when trapped between the opponent's pieces."
+    },
+    {
+      "ru": "Кубик Рубика",
+      "en": "Rubik's Cube",
+      "text": "Шесть разноцветных граней этой головоломки состоят из маленьких квадратов, и каждый слой свободно вращается. Достаточно нескольких поворотов, чтобы цвета перемешались, а вернуть их на место без системы очень трудно. Венгерский архитектор Эрнё Рубик придумал её в 1974 году и сам не сразу сумел собрать. Возможных положений больше 43 квинтиллионов, но лучшие спидкуберы справляются за считаные секунды. Продано уже около 500 миллионов штук.",
+      "english": "The six coloured faces of this puzzle are made of small squares, and every layer turns freely. A few twists are enough to scramble the colours, but restoring them without a method is very hard. The Hungarian architect Ernő Rubik invented it in 1974 and did not manage to solve it straight away himself. There are more than 43 quintillion possible positions, yet the best speedsolvers finish in mere seconds. About 500 million have been sold.",
+      "source": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+      "clue": "Разноцветная головоломка с вращающимися слоями из Венгрии.",
+      "clueEn": "A colourful Hungarian puzzle whose layers twist until every face matches."
+    },
+    {
+      "ru": "Скрэббл",
+      "en": "Scrabble",
+      "text": "Участники достают из мешочка фишки с буквами и выкладывают из них слова на поле 15 на 15, пересекая уже стоящие, как в кроссворде. Редкие буквы приносят больше очков, а цветные клетки умножают счёт за букву или целое слово. Американский архитектор Альфред Баттс придумал игру в 1931 году, изучив, как часто буквы встречаются в газетах. В России похожая игра известна под названием «Эрудит», а по английской версии проводят чемпионаты мира.",
+      "english": "Players draw letter tiles from a bag and build words on a 15 by 15 board, crossing those already there as in a crossword. Rare letters are worth more points, and coloured squares multiply the value of a letter or a whole word. The American architect Alfred Butts invented the game in 1931 after studying how often letters appear in newspapers. A similar game is known in Russia as Erudit, and world championships are held for the English version.",
+      "source": "https://en.wikipedia.org/wiki/Scrabble",
+      "clue": "Из фишек с буквами на поле складывают пересекающиеся слова за очки.",
+      "clueEn": "Letter tiles are laid as crossing words on a grid to score points."
+    },
+    {
+      "ru": "Сенет",
+      "en": "Senet",
+      "text": "Доска этой древнеегипетской игры состояла из тридцати клеток в три ряда по десять. Два игрока передвигали по ней фишки, а ходы определяли бросками палочек или косточек. Точные правила до нас не дошли, и современные варианты остаются реконструкциями. Изображения игры известны примерно с 2620 года до нашей эры, а несколько наборов нашли в гробнице Тутанхамона. Со временем партию стали связывать с путешествием души в загробный мир.",
+      "english": "The board of this ancient Egyptian game had thirty squares arranged in three rows of ten. Two players moved their pieces along it, with throws of sticks or knucklebones deciding how far. The exact rules have not survived, so modern versions are only reconstructions. Depictions of the game date from around 2620 BCE, and several sets were found in the tomb of Tutankhamun. In time, play came to be linked with the journey of the soul through the afterlife.",
+      "source": "https://en.wikipedia.org/wiki/Senet",
+      "clue": "Игра из гробниц фараонов на доске из тридцати клеток.",
+      "clueEn": "A game found in pharaohs' tombs, played on a board of thirty squares."
+    },
+    {
+      "ru": "Сёги",
+      "en": "Shogi",
+      "text": "В японских шахматах на доске 9 на 9 клеток с каждой стороны сражаются двадцать фигур. Все они одного цвета и похожи на заострённые дощечки с иероглифами: кому принадлежит фигура, видно по направлению острия. Главная особенность в том, что взятую фигуру можно позже выставить на доску уже за себя. Из-за этого атаки не угасают и к концу партии, а ничьи случаются редко. Название переводится как «игра генералов».",
+      "english": "In Japanese chess, twenty pieces on each side fight across a board of 9 by 9 squares. They are all the same colour and look like pointed wooden tiles bearing characters, so ownership is shown by which way the point faces. The most striking rule is that a captured piece can later be dropped back onto the board to fight for its captor. Attacks therefore stay sharp to the very end, and draws are rare. The name means the game of generals.",
+      "source": "https://en.wikipedia.org/wiki/Shogi",
+      "clue": "Японская стратегия, где взятая фигура может вернуться за другую сторону.",
+      "clueEn": "A Japanese strategy game where captured pieces can switch sides and return."
+    },
+    {
+      "ru": "Змеи и лестницы",
+      "en": "Snakes and Ladders",
+      "text": "Фишки шагают по пронумерованным клеткам на столько шагов, сколько выпало на кубике, и стремятся первыми добраться до верха поля. Попав к подножию лестницы, игрок взлетает вверх, а наступив на голову змеи, соскальзывает к её хвосту. Умения здесь не нужно, поэтому дети и взрослые играют на равных. Игра родилась в древней Индии под названием «мокша патам» и учила, что добродетели возвышают, а пороки тянут вниз. В 1890-х она попала в Британию.",
+      "english": "Tokens advance over numbered squares according to the roll of a die, each player hoping to reach the top of the board first. Landing at the foot of a ladder sends you soaring upward, while stepping on a snake's head slides you down to its tail. No skill is required, so children and adults compete as equals. Born in ancient India as Moksha Patam, the game taught that virtues lift a person up and vices drag them down. It reached Britain in the 1890s.",
+      "source": "https://en.wikipedia.org/wiki/Snakes_and_ladders",
+      "clue": "Бросок кубика то поднимает фишку вверх, то отправляет вниз по хвосту.",
+      "clueEn": "A die roll can send you climbing upward or slithering back down the board."
+    },
+    {
+      "ru": "Танграм",
+      "en": "Tangram",
+      "text": "Квадрат разрезан на семь частей: пять треугольников, маленький квадрат и параллелограмм. Из них складывают силуэты кошек, лодок, бегущих людей и сотни других фигур, причём нужно использовать все детали и не накладывать их друг на друга. Сложить фигуру по одному лишь контуру порой на удивление непросто. Головоломку придумали в Китае, вероятно, в конце XVIII века, а торговые корабли вскоре привезли её в Америку и Европу, где она вошла в моду.",
+      "english": "A square is cut into seven pieces: five triangles, a small square and a parallelogram. They are arranged into silhouettes of cats, boats, running people and hundreds of other shapes, using every piece without any overlap. Working from the outline alone can be surprisingly tricky. The puzzle was invented in China, probably in the late 18th century, and trading ships soon carried it to America and Europe, where it became a fashion.",
+      "source": "https://en.wikipedia.org/wiki/Tangram",
+      "clue": "Квадрат из семи кусочков, из которых складывают силуэты.",
+      "clueEn": "A square cut into seven flat pieces that form countless silhouettes."
+    }
   ]
 }

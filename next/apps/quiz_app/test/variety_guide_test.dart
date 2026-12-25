@@ -126,6 +126,11 @@ void main() {
             'berries',
             'mushrooms',
             'herbs',
+            'minerals',
+            'dinosaurs',
+            'spacecraft',
+            'instruments',
+            'games',
           }.contains(row.key)) {
             expect(names[row.key], isNot(contains(ru)));
             expect(englishNames[row.key], isNot(contains(en)));
@@ -200,7 +205,18 @@ void main() {
     },
   );
 
-  for (final slug in ['nuts', 'vegetables', 'berries', 'mushrooms', 'herbs']) {
+  for (final slug in [
+    'nuts',
+    'vegetables',
+    'berries',
+    'mushrooms',
+    'herbs',
+    'minerals',
+    'dinosaurs',
+    'spacecraft',
+    'instruments',
+    'games',
+  ]) {
     testWidgets('$slug opens its guide and starts six-choice practice', (
       tester,
     ) async {
@@ -214,11 +230,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-practice')), findsOneWidget);
-      final entries =
-          jsonDecode(
-                File('assets/quizipedia/guide-nature.json').readAsStringSync(),
+      final entries = [
+        for (final file in ['guide-nature.json', 'guide-world.json'])
+          ...?(jsonDecode(
+                File('assets/quizipedia/$file').readAsStringSync(),
               )[slug]
-              as List;
+              as List?),
+      ];
       expect(find.text('Всего · ${entries.length}'), findsOneWidget);
       await tester.tap(find.byKey(const Key('guide-practice')));
       await tester.pumpAndSettle();

@@ -25104,5 +25104,1335 @@
     "offset": 162598,
     "size": 90182,
     "sha256": "bfa0a1af2ce974b57c9551ec3d3743beaecab7f90bc7dccd43e6c8251df185ad"
+  },
+  "dinosaurs/Allosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "The_Wookies",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Allosaurus_White_Background.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 0,
+    "size": 32634,
+    "sha256": "00cabc5b7ad9108e98b1c87e3672f177d92a70903cb25189813743d4aba7a085"
+  },
+  "dinosaurs/Ammonite": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Llez (H. Zell).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pleuroceras_solare,_Little_Switzerland,_Bavaria,_Germany.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 32634,
+    "size": 70080,
+    "sha256": "1116092bbce9240e68d69ffa146ad064ad9342eaa5e5f496fede07a4963e5f61"
+  },
+  "dinosaurs/Ankylosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Tim Evanson",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 102714,
+    "size": 82790,
+    "sha256": "778d0a1e48f59ae5c304c50fab4471807ef3ae39d41bcbcf970f7c558b1baeab"
+  },
+  "dinosaurs/Anomalocaris": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Chris Woodrich",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anomalocaris_canadensis_(TMP_2023.003.0003),_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 185504,
+    "size": 62172,
+    "sha256": "bb21b15131249996bc3b1eaeb31b634598f9c6269252257386b453d32abffd01"
+  },
+  "dinosaurs/Archaeopteryx": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "H. Raab (User: Vesta)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_(Berlin_specimen).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 247676,
+    "size": 62758,
+    "sha256": "52041906b313a93fb049c8f148f61e1defc21d36a2e3bf98cdb17ebb25879c50"
+  },
+  "dinosaurs/Argentinosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "William Irvin Sellers, Lee Margetts, Rodolfo Aníbal Coria, Phillip Lars Manning",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_skeleton,_PLoS_ONE.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 310434,
+    "size": 45858,
+    "sha256": "f7cb0d54fcf8b88f34f9c4800c090428d877df18b2d907caa37521b8692f43ff"
+  },
+  "dinosaurs/Brachiosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Matt Wedel",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 356292,
+    "size": 16566,
+    "sha256": "72bb33c43aef2914d00ec86153482ac9f12d00f0f2c6f4e02d4dec3aefa4cc55"
+  },
+  "dinosaurs/Carnotaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Carnotaurus, Chlupáč Museum, Prague-2.jpg: Czech Wikipedia user Packa derivative work: Hic et nunc",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carnotaurus,_Chlup%C3%A1%C4%8D_Museum,_Prague-2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 372858,
+    "size": 58916,
+    "sha256": "4a4a2d2ea2d737e0e231713ef0f17066952aec5a907ceb29d5b213f33d00c5fc"
+  },
+  "dinosaurs/Deinonychus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "AbstractionBlue",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deinonychus_cast.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 431774,
+    "size": 15812,
+    "sha256": "d2da757613477baa005453f0ca62277c64ab2931a71c487411d243ffbb12ebd4"
+  },
+  "dinosaurs/Dimetrodon": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dimetrodon_incisivum_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 447586,
+    "size": 21952,
+    "sha256": "fd55c45eda0e3966148a75dc7fecec290d9a5f3e0b84631e4c8753c80f04976d"
+  },
+  "dinosaurs/Diplodocus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "ScottRobertAnselmo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 469538,
+    "size": 61252,
+    "sha256": "b9b76605014075882648c17a1378a5c665f83adab202a6ce8a32bf2ad6da9b1c"
+  },
+  "dinosaurs/Dunkleosteus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunkleosteus_terrelli_(fossil_fish)_(Cleveland_Shale_Member,_Ohio_Shale,_Upper_Devonian;_Rocky_River_Valley,_Cleveland,_Ohio,_USA)_21_(34001200911).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 530790,
+    "size": 97842,
+    "sha256": "fb0b36bb22461edfade27fcbc72dc35256776874d94fde6f6d535c10381e2e01"
+  },
+  "dinosaurs/Ichthyosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Gary Todd",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ichthyosaurus_communis_in_London.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 628632,
+    "size": 31288,
+    "sha256": "76fe519ae98633a3120ed4d3d74598bd878036741d144bd2a11af197ecf65d87"
+  },
+  "dinosaurs/Iguanodon": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Ben2",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iguanodon_de_Bernissart_IRSNB_01.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 659920,
+    "size": 92532,
+    "sha256": "f662c2e27ec0064e2d614855d5b19416666b6f3c22d9cc9f63866a394ec93951"
+  },
+  "dinosaurs/Megalodon": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "JJonahJackalope",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Megalodon_jaw,_Tellus_Science_Museum.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 752452,
+    "size": 27606,
+    "sha256": "539a195357ced317eb8b86b7cbef6b874f5e1d4b85cfd3a569febbef184a3e69"
+  },
+  "dinosaurs/Meganeura": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Gaëlle Doitteau &amp; Sandra DAILLIE",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meganeura_monyi_MNHN_R51142_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 780058,
+    "size": 32812,
+    "sha256": "9d3a5ccd27279cbcb55454eeb6f945912f04ac014410f9be3fae564ffdbe573c"
+  },
+  "dinosaurs/Megatherium": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "en:User:Ballista",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Megatherium_americanum_Skeleton_NHM.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 812870,
+    "size": 77918,
+    "sha256": "398b1c0e7c5d0663a56192cf77d833dcfd13f42bc73f5224c01278ab7d0fc643"
+  },
+  "dinosaurs/Mosasaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Ghedoghedo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mosasaurus_hoffmannii_-_skeleton.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 890788,
+    "size": 52792,
+    "sha256": "30574b522549ef944d027a9356d26c504e26fea9290b77065884a164f9674e6b"
+  },
+  "dinosaurs/Pachycephalosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "IJReid",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_ROM.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 943580,
+    "size": 36984,
+    "sha256": "3aadfb61bec9e3f715fcb3031fc2410123d6002e8d28f06c49ae06932d3f9bad"
+  },
+  "dinosaurs/Paraceratherium": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "MikSed",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BB%D0%B5%D0%BE%D0%BD%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%9E%D1%80%D0%BB%D0%BE%D0%B2%D0%B0_(20221008151051).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 980564,
+    "size": 76868,
+    "sha256": "b88248238dd17990a4fe67cda84c87eba1cce793fa17547c94f7e04ea7ba5cf2"
+  },
+  "dinosaurs/Parasaurolophus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Zissoudisctrucker",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FMNH_Parasaurolophus_fossil.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1057432,
+    "size": 69924,
+    "sha256": "4fcb2d8dad8e56fea2fd71b02acf915186d834cbd2fd354b8bc24689755df17f"
+  },
+  "dinosaurs/Plesiosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "the paleobear",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plesiosaurus_dolichodeirus_NHM.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1127356,
+    "size": 32520,
+    "sha256": "ec11c59bb58ea54cbd4a8aa6a9c15a063876193d018cbc5392a5b19b00ce646e"
+  },
+  "dinosaurs/Pteranodon": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Matt Martyniuk",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pteranodon_amnh_martyniuk.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1159876,
+    "size": 27330,
+    "sha256": "93814a9ba010a58f12bf66540848aa591e96e54996f78315323e672d9790fd07"
+  },
+  "dinosaurs/Quetzalcoatlus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Ghedoghedo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_northropi.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1187206,
+    "size": 30858,
+    "sha256": "9a554b78ea658d3d629ec5490316ea8b2e4fec09d9ad2fe40a602854deae5d44"
+  },
+  "dinosaurs/Smilodon": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "JJonahJackalope",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Smilodon_populator_fossil,_Tellus_Science_Museum_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1218064,
+    "size": 58168,
+    "sha256": "73147756e8e25e540f1e60badff80a9b3fee543a56f4ef473521e5ad84fd2c8e"
+  },
+  "dinosaurs/Spinosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "3blindMies",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1276232,
+    "size": 15578,
+    "sha256": "23c2095d9b4b8f37cbf9c275287bebac1e083ef9188f2451576eb40d59cdbafe"
+  },
+  "dinosaurs/Stegosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Susannah Maidment et al. &amp; Natural History Museum, London",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1291810,
+    "size": 23394,
+    "sha256": "4af8ebe69df11566b6e5647b3e8d87f438ca3291e76f0b3dc7a6ef0530e1136e"
+  },
+  "dinosaurs/Therizinosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Yuya Tamai from Gifu, Japan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_arms.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1315204,
+    "size": 36582,
+    "sha256": "9ee0ba04c23fac7801285f326a05acf3362436e0340df860b2acc72f92a7c531"
+  },
+  "dinosaurs/Triceratops": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "IJReid",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1351786,
+    "size": 67788,
+    "sha256": "79ac063dd5248174ad9eea1a0b6bdca6d2993422ba7e89fee533a3f7aa013829"
+  },
+  "dinosaurs/Trilobite": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "PaleoNeolitic (montage creator)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trilobita_Diversity.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1419574,
+    "size": 54280,
+    "sha256": "3bd8ab6f36b970745e9ef9af5aca2d96cd778d3eff004a95e478878642e4356d"
+  },
+  "dinosaurs/Tyrannosaurus": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "ScottRobertAnselmo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1473854,
+    "size": 72378,
+    "sha256": "8e074ac71cb62738a47f21405ee02e6b030ce2ff8297079985d28787b422be8c"
+  },
+  "dinosaurs/Velociraptor": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Eduard Solà Vázquez",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1546232,
+    "size": 21682,
+    "sha256": "cc308f94b63f15394f396f6cd36517e5153067c7cf4fe02f39640498045b98d4"
+  },
+  "dinosaurs/Woolly Mammoth": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Lou.gruber",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Siegsdorfer_Mammut.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1567914,
+    "size": 55514,
+    "sha256": "a46e56832f9801e5d7e1db8d8090059024805579d86bef1a3cbc5e182fd96d13"
+  },
+  "dinosaurs/Woolly Rhinoceros": {
+    "asset": "assets/quizipedia/guide-photos/dinosaurs.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coelodonta_antiquitatis_.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1623428,
+    "size": 16646,
+    "sha256": "676b308efb7577944378f33a8b79eaf1fa563bc02a2696ceb4134864bfc2c83a"
+  },
+  "games/Backgammon": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Ptkfgs",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Backgammon_lg.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 21624,
+    "sha256": "161e958b3bbb8d4836dc5f84578b673d71325532f23df022ae855d9c234a6a35"
+  },
+  "games/Checkers": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Jud McCranie",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CheckersStandard.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 21624,
+    "size": 21128,
+    "sha256": "fe735738a485c9b4c8c8f3020e207b8db0a5b5e75cd4261412c7dc41fdcfaa83"
+  },
+  "games/Chess": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Alan Light",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChessSet.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 42752,
+    "size": 24322,
+    "sha256": "2af0095f9c6a8b6588ff07fb0823db26f3dc36ca76859940cf0080f125863531"
+  },
+  "games/Dominoes": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dominospiel.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 67074,
+    "size": 37942,
+    "sha256": "0697745a1b2fdab76ffbbe023c9a3b8124af2e3a88c8a16ba15199b3b06f02dc"
+  },
+  "games/Go": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Goban1",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:FloorGoban.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 105016,
+    "size": 53236,
+    "sha256": "f43b6ad088a8339b1bd78b1861b588ab14374270c8f1053ada0448a3dbcc479b"
+  },
+  "games/Jigsaw Puzzle": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Scouten",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_01_by_Scouten.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 158252,
+    "size": 26682,
+    "sha256": "335b92166c27a6ba9c29958ddf7b48d68c9309cfd60befcc96c0e59f65feb315"
+  },
+  "games/Mahjong": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "yui*",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mahjong_game.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 184934,
+    "size": 18146,
+    "sha256": "8f90754d63d2002801c6637a7a69f448287d686140c7df0123f47a20478ab878"
+  },
+  "games/Mancala": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "MozMozJ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yao_People_Playing_%22Bawo%22.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 203080,
+    "size": 55582,
+    "sha256": "8b2d3ed6b9b31a0d1b2e156c161e61b735fdc872a6c0ab9aaea5efbc43ba810e"
+  },
+  "games/Reversi": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Neuhaus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Othello_Spielbrett.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 258662,
+    "size": 29796,
+    "sha256": "c7cd3adbb2d5b14790e0432da89d873535f0359970eb480ae2803531f9cfb0cc"
+  },
+  "games/Rubik's Cube": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Mike Gonzalez (TheCoffee)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_solved.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 288458,
+    "size": 20766,
+    "sha256": "119499d29fb9383426da8add3f799644e8ee68a0b86e95c51bf5cf22aa9456a9"
+  },
+  "games/Scrabble": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "thebarrowboy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scrabble_game_in_progress.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 309224,
+    "size": 31926,
+    "sha256": "f8a10051b9a42c8d0ce8632203d82aa7f4e81f821c57cc32514be4993ca6bab1"
+  },
+  "games/Senet": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Charles Edwin Wilbour Fund",
+    "license": "No restrictions",
+    "source": "https://commons.wikimedia.org/wiki/File:Gaming_Board_Inscribed_for_Amenhotep_III_with_Separate_Sliding_Drawer,_ca._1390-1353_B.C.E.,49.56a-b.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 341150,
+    "size": 38858,
+    "sha256": "d409db07472d30e5b2747eeec704a164d5ad02176f9877a007a0c0eb8c2cba05"
+  },
+  "games/Shogi": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Oliver Orschiedt",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shogi_board_pieces_and_komadai.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 380008,
+    "size": 27706,
+    "sha256": "17bf7d1e27569c9e61fb534be473d5f8ad312251b9941dae4837503a15c6b9f6"
+  },
+  "games/Snakes and Ladders": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Jain Miniature",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Snakes_and_Ladders.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 407714,
+    "size": 105642,
+    "sha256": "7522c8631fcc273289dbfe3c2868a9e1b153da21734336d1be3b89b9fb7f2e1f"
+  },
+  "games/Tangram": {
+    "asset": "assets/quizipedia/guide-photos/games.bin",
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tangram_set_00.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 513356,
+    "size": 56964,
+    "sha256": "a62d4fbe4b8f1e7beab4b875ca825fffdbd5eead034a97d6168e362e926b6ca0"
+  },
+  "instruments/Accordion": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Necz0r",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 54930,
+    "sha256": "8b15c93a5078195eb5d05986e5dd54cd243832288357e7f747eb2a5b4dfac4c0"
+  },
+  "instruments/Alphorn": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Harald Fritz",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Musikinstrumenten-Museum_Berlin_-_Alphorn_in_Fis_-_1108187.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 54930,
+    "size": 4940,
+    "sha256": "dd561761741ecd86bc57dee2db181477aca8d9fa6099bc3217fb69225f9e8ba0"
+  },
+  "instruments/Bagpipes": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Lucas Kendall",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scotland_Independence_March,_28_March_2026_(32).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 59870,
+    "size": 69282,
+    "sha256": "6973ff270d5f01667a71e0e37888cc3b933d2be8c64ffd4e2c95846ebc332219"
+  },
+  "instruments/Balalaika": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "User:MaGz96",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3_string_prim_balalaika.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 129152,
+    "size": 8902,
+    "sha256": "58f49aa3e636e7e5af7ac843ff0df3b1f7e7b32cf154b0d5a3ca4ce4566c6e77"
+  },
+  "instruments/Cello": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Georg Feitscher",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cello_front_side.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 138054,
+    "size": 12608,
+    "sha256": "d75628c6b1f941232d74fa6fd1843ba5c3726b777f1b0645526f86c797b0465d"
+  },
+  "instruments/Didgeridoo": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Hmarin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Australiandidgeridoos.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 150662,
+    "size": 19992,
+    "sha256": "0149e339872b82171121cc300a8ec80a6d5a239a6164e7e5346f1096dce72029"
+  },
+  "instruments/Djembe": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Djembe Art",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lenke_djembe_from_Mali.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 170654,
+    "size": 38276,
+    "sha256": "46c5ee25af88cca4db1a85c88331b737b268d66e638d5f7a739cb7ed86f65575"
+  },
+  "instruments/Domra": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "ПростоУчастник",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D1%80%D0%B0_%D1%8D%D0%BA%D1%81%D0%BF._%D1%86%D0%B5%D1%85%D0%B0_%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B8_%D0%9B%D1%83%D0%BD%D0%B0%D1%87%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE,_1970-%D0%B5.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 208930,
+    "size": 78064,
+    "sha256": "c885561e4a8ab35466d80087054c0e5d7a129fc51c97ab7e4b2a72e129b6b390"
+  },
+  "instruments/Erhu": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Erhu_in_the_Mets.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 286994,
+    "size": 8400,
+    "sha256": "28c04e78f59780607f49966e7d56dc42dddb97cdb086addf7656bfbea1785c5a"
+  },
+  "instruments/Flute": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Photos by Yasuhiko Sano, Nov 2005, Buffet Crampon and Yamaha; Editing + Collage Gisbert König",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Shinobue_and_other_flutes-3.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 295394,
+    "size": 19878,
+    "sha256": "a4f3a358fea845e094bdabb25cf80cc2ccd3af41e10a0cac3a9fadc3edd05f7b"
+  },
+  "instruments/Glass Harmonica": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "George Grove (editor)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Page_674_(A_Dictionary_of_Music_and_Musicians-Volume_1).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 315272,
+    "size": 51454,
+    "sha256": "7dbbe0bf78d64f2425387a3b0c602520612829db8503b9d07e4c6b501f1783d0"
+  },
+  "instruments/Harpsichord": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Gérard Janot",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ClavecinRuckers%26Taskin.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 366726,
+    "size": 35246,
+    "sha256": "a7e94b889538284df2d55a808365e91d8202db10b761b7bc7b32acf512f5b944"
+  },
+  "instruments/Kora": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "KannanShanmugamstudio,Main Road,Kollam",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kora_DSC_0355.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 401972,
+    "size": 18784,
+    "sha256": "4b095775f37e7b45d288c69b20af310e12563ee53842dc2e9e376336d707f7a3"
+  },
+  "instruments/Koto": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Original uploader and author was Smgregory at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Japanese_Koto.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 420756,
+    "size": 30418,
+    "sha256": "0325cc3f07b85887221fb2cb2b3ff47365ec4188f8230579a4118fd4964d1cd1"
+  },
+  "instruments/Marimba": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Marimbaone",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marimba_One_4000_Series.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 451174,
+    "size": 20066,
+    "sha256": "c2b609c734e60d8566798463f23828eec6b3f9178a204b21078f839b764f0229"
+  },
+  "instruments/Oboe": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 471240,
+    "size": 17980,
+    "sha256": "995f45829f040217ff900bc81751692f3aef5c35b9ec9bb52d8916fa55c74326"
+  },
+  "instruments/Ondes Martenot": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "30rKs56MaE at Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ondes_martenot.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 489220,
+    "size": 17480,
+    "sha256": "f9ad0cc1fadff9c6e53ba1fd872a00ebdc9ffa6872e2c7544e5319006c25f4ab"
+  },
+  "instruments/Oud": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Creator:Manol (Emmanuel Venios)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%AAd_MET_DP340079.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 506700,
+    "size": 18942,
+    "sha256": "cd3a77d5f8a87d18ff4b540768b6ef1398316d294151a6487269a2d5f551a96d"
+  },
+  "instruments/Pipe Organ": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Ermell",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neunkirchen_am_Brand_Kirche_Orgel-20210411-RM-155230.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 525642,
+    "size": 67186,
+    "sha256": "8144e0d52eeeb049c509a18547a03d2d2554bc846ec21ed7d39d155a4e5142de"
+  },
+  "instruments/Saxophone": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Jonathanischoice",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eight_saxophone_sizes_smaller.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 592828,
+    "size": 26408,
+    "sha256": "0a6b33f4f00e797031046b012d275ee46575d87af07296e3d3a363abb1d00a22"
+  },
+  "instruments/Shamisen": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Unknown Artist, Unknown School",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Geisha_with_Shamisen_c1870s,.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 619236,
+    "size": 35548,
+    "sha256": "1c33dfc667431f65a964471777a6516052c296cbae42685c4914448980e9df77"
+  },
+  "instruments/Sitar": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "unknown, MET museum",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sitar,_late_19th_Century.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 654784,
+    "size": 11126,
+    "sha256": "8a2ccd685e98d65762221bd3cffce1391661e6e38fa38e7734632801b5488274"
+  },
+  "instruments/Steelpan": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Kip1234",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steelpan_Instruments_at_Trinidad_and_Tobago_Carnival.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 665910,
+    "size": 66760,
+    "sha256": "a939d3578ac1ec72a1ac959b4a0d893b167d214d4acdbda647dde2fd8beb6cd5"
+  },
+  "instruments/Theremin": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Hutschi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Etherwave_Theremin_Kit.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 732670,
+    "size": 27968,
+    "sha256": "fd4c54aacf92e2dd70c7076fda0502a218e4b958650a669b27796999852ba90f"
+  },
+  "instruments/Trumpet": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 760638,
+    "size": 12160,
+    "sha256": "12410b361dd209eac4794eab6e82b9169a80e75e4e13afac7e732bc170ad8fd0"
+  },
+  "instruments/Violin": {
+    "asset": "assets/quizipedia/guide-photos/instruments.bin",
+    "author": "Just plain Bill",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Violin_VL100.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 772798,
+    "size": 17426,
+    "sha256": "e1b8e18d2e7e7a22f4f72176360d30c8a107886fd705658ce6b6fb20b2bd27c1"
+  },
+  "minerals/Agate": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malawi_Agate_(Malawi,_southeastern_Africa)_(32734668126).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 0,
+    "size": 33454,
+    "sha256": "7bcebf30209c550fd5b7de41bf69d50249abe823b304999fbe95e2cf2ac951ff"
+  },
+  "minerals/Amber": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Anders L. Damgaard - www.amber-inclusions.dk - Baltic-amber-beetle",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 33454,
+    "size": 25614,
+    "sha256": "15bee634a8253f7adde99a5e5070215a144b658791d984e1afdb7c19067c6a9e"
+  },
+  "minerals/Amethyst": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Gonzalo Devia",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amatista_Laye_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 59068,
+    "size": 55396,
+    "sha256": "51c6a7fb2c72122f5ee60f2db59646c90fd8d7b263129bc7abd827a59adce137"
+  },
+  "minerals/Basalt": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Basalt_12_(48674276333).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 114464,
+    "size": 87332,
+    "sha256": "54d745a1ec33ea144270cd89848bc863ce2773d400496fa19690143da3c2c140"
+  },
+  "minerals/Cinnabar": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnabarit_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 201796,
+    "size": 45784,
+    "sha256": "5ad41b731b8b37d5e8d83bbb16fb7b75211b7310c24fcca3ec2fe395f3e3d1a3"
+  },
+  "minerals/Emerald": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Géry PARENT",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A9ryl_var._%C3%A9meraude_sur_gangue_(Muzo_Mine_Boyaca_-_Colombie)_2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 247580,
+    "size": 40048,
+    "sha256": "08aa7d1856cda25259b8f8a1a022962b614723e33012868a5d7346c0bfa06f0f"
+  },
+  "minerals/Fluorite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "CarlesMillan",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3192M-fluorite1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 287628,
+    "size": 44250,
+    "sha256": "a5a7c471a30fdf4850abbb76e076084618b077ff7466d0716cf7e7e137634508"
+  },
+  "minerals/Galena": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galena_-_Huallanca,_Bologesi,_Ancash,_Peru.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 331878,
+    "size": 47074,
+    "sha256": "91b660eb71e0faa32ebdd4a377b27c8cabd0d4f783607d860cdcb25733896e2d"
+  },
+  "minerals/Garnet": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Moha112100",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garnet_Andradite20.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 378952,
+    "size": 48280,
+    "sha256": "e5320e5c131b5b1bb7fba3400d4d85a49be17a8982dd55fa188c6013e74653f4"
+  },
+  "minerals/Granite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "The stone gate",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 427232,
+    "size": 83358,
+    "sha256": "8d872693a38934e9455f4c20423d1bfe50f2aa0fe06190f5747651743195db01"
+  },
+  "minerals/Graphite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Robert M. Lavinsky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 510590,
+    "size": 69714,
+    "sha256": "bbeca6ff61c2a750742d72b058cb43ea2954806311ac6d6ae3430fe22ae52f05"
+  },
+  "minerals/Gypsum": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gypse_Caresse.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 580304,
+    "size": 62628,
+    "sha256": "afebb3e6829edc20910735b9a0c1a8d0073e41f2b6c581f2bec7714885278902"
+  },
+  "minerals/Halite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Lech Darski",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Halit_(NaCl)_-_Kopalnia_soli_Wieliczka,_Polska.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 642932,
+    "size": 34922,
+    "sha256": "0deeabc1bef94210920d7272cd705b7eb1008063665dafd75dc7dd2711089c54"
+  },
+  "minerals/Hematite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Wikipedia Loves Art participant \"Assignment_Houston_One\"",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Hematite.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 677854,
+    "size": 27766,
+    "sha256": "15b39cbb43b2c88f1b8528e5805ed0f9438b5b50d41fb66a6a9cdc2a9ec1359e"
+  },
+  "minerals/Labradorite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Parent Géry",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Labradorite_polie_3(Madagascar).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 705620,
+    "size": 55920,
+    "sha256": "a3e4bd827183ecfeb57c1ea1f939de95d7f59c62159f46e7b647c7400af63aa6"
+  },
+  "minerals/Lapis Lazuli": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Hannes Grobe",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Lapis-lazuli_hg.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 761540,
+    "size": 95204,
+    "sha256": "8307d3ef6f8f531b11c67ef0ce8038394d42b450514d62caeed3b788341df8a8"
+  },
+  "minerals/Malachite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malachite,_Zaire.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 856744,
+    "size": 42058,
+    "sha256": "f9243773de66245f1712ec77ca61c4932c533e22117f49d6bb786577af033335"
+  },
+  "minerals/Obsidian": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Ji-Elle It feels nice and warm It feels like a love storm",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lipari-Obsidienne_(5).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 898802,
+    "size": 32734,
+    "sha256": "73a2cebdcb4451cf566892bc3bfd3b7fc543fb83695873bd8b9a317d39455ff3"
+  },
+  "minerals/Pyrite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrite_-_Huanzala_mine,_Huallanca,_Bolognesi,_Ancash,_Peru.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 931536,
+    "size": 30658,
+    "sha256": "c5538b0adeb2258ca20ae0cde78abcee97013ca9467c3291248f5c7995f44c99"
+  },
+  "minerals/Quartz": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 962194,
+    "size": 30740,
+    "sha256": "a849acc2c5f9b05df4a265eb3e9bc75159a10f93835d7acd3f20b458a1964c9e"
+  },
+  "minerals/Rhodonite": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "CarlesMillan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:8224M-rhodonite3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 992934,
+    "size": 60142,
+    "sha256": "4984f44f5fe8ac896b4546dde96259378b77da51872e81f06c3f527e31ffe28a"
+  },
+  "minerals/Ruby": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Robert M. Lavinsky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Corundum-215330.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1053076,
+    "size": 23878,
+    "sha256": "d530e4eb7c06c0595386a643c61411adc3b75dcaa8880672b63048f94f016dc8"
+  },
+  "minerals/Sapphire": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Chip Clark, Smithsonian staff",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Logan_Sapphire_10956420_cropped.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1076954,
+    "size": 35944,
+    "sha256": "0d5826fdfa27a098f2c88b23a7730a3fc6d05289f1a727a4028e9abb7eea148d"
+  },
+  "minerals/Sulfur": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potos%C3%AD,_Bolivia.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1112898,
+    "size": 43138,
+    "sha256": "1dfc846ec3f4ef763d6d27b401c73e78562178d83a57fc3697cc6ec61c5a657d"
+  },
+  "minerals/Topaz": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Parent Géry",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Topaze,_quartz_fum%C3%A9_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1156036,
+    "size": 38524,
+    "sha256": "a4651779d93e383115e5eb3e9ce44374eeeb5f9fec786e563fe4e4d9e75a7fd6"
+  },
+  "minerals/Tourmaline": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Robert M. Lavinsky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tourmaline-121240.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1194560,
+    "size": 52480,
+    "sha256": "989c7174a9f2ed2eb79e34b5559d2cf5c0e5e2e495da2107c0115251c9946d54"
+  },
+  "minerals/Turquoise": {
+    "asset": "assets/quizipedia/guide-photos/minerals.bin",
+    "author": "Robert M. Lavinsky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turquoise-40031.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1247040,
+    "size": 59078,
+    "sha256": "6dafda5acb3b6cd15e1f3c436c1c6efad5d53183d0cb0fa9584eb584fa8c1bb2"
+  },
+  "spacecraft/Apollo Lunar Module": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_14_Lunar_Module_(LM)_on_the_moon.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 75460,
+    "sha256": "b298f6b91fcc9b4c9cae4f54087951059135eb8fe53a78d72254ff92f679a2a1"
+  },
+  "spacecraft/Ariane 5": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Chris Gunn",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_(51773093465).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 75460,
+    "size": 48276,
+    "sha256": "8dc0322c186b0c7a93156cfc37af3a9edc252b0348776f1bff2c724e3e4477d2"
+  },
+  "spacecraft/Buran": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "MASTER SGT. DAVE CASEY",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_(cropped).JPEG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 123736,
+    "size": 20314,
+    "sha256": "d105294443216bb767a713ca113d6bb179bcc9a271079a270943225197f9704a"
+  },
+  "spacecraft/Cassini–Huygens": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA/JPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassini_Saturn_Orbit_Insertion.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 144050,
+    "size": 27536,
+    "sha256": "d5d217af30b0208ea0f60a64e9223bcb0e7204160926704cdf265096333b07c6"
+  },
+  "spacecraft/Curiosity": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 171586,
+    "size": 65058,
+    "sha256": "5db9c5ce0fabf997c9e30a7da4b428d3d59b9a50cdfc837987b10f81a4938376"
+  },
+  "spacecraft/Energia": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Galopujacyjez, Liquidhype777",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Energia_Render_3_corrected.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 236644,
+    "size": 14606,
+    "sha256": "19209c48614f8eb4e666fdd2f1a2aa7d8f284338eb54fb6bab7f2618198a6fd3"
+  },
+  "spacecraft/Galileo": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Artwork_Galileo-Io-Jupiter.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 251250,
+    "size": 33596,
+    "sha256": "0b9171a6094a11b4f39f70905d1e2feb598aa57f676d0660c3e078d7736c9310"
+  },
+  "spacecraft/Hubble Space Telescope": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 284846,
+    "size": 25202,
+    "sha256": "77f71bc32791e5e8ea7ae8f065984ddbece0180d5c4cca48a72d7cf8ffc6daba"
+  },
+  "spacecraft/International Space Station": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 310048,
+    "size": 26500,
+    "sha256": "6c177ac2cc10f0dff207a116d89930928fa1d9ce3a66eda3e508f51fd36c2d66"
+  },
+  "spacecraft/James Webb Space Telescope": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_3.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 336548,
+    "size": 25084,
+    "sha256": "c94983cf3e4620bbe05311215d92a643cc7ce2a3825e92f1b4d46a488a73200e"
+  },
+  "spacecraft/Juno": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "National Aeronautics and Space Administration (NASA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Juno_spacecraft_model_1.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 361632,
+    "size": 16688,
+    "sha256": "947e480902b9739841a30d6b2fac6f9946920bcf0779e7f3b62443c3c2ac6788"
+  },
+  "spacecraft/Kepler Space Telescope": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kepler_Space_Telescope_spacecraft_model_2.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 378320,
+    "size": 35576,
+    "sha256": "9bb28639edc17566a9fc5d34f43f72246accf81f986300bb5fde4090c0b10c57"
+  },
+  "spacecraft/Luna 9": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Pline",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Luna_9_Musee_du_Bourget_P1010505.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 413896,
+    "size": 28030,
+    "sha256": "b4cf2f8782fd18700d6f5a67d82a3bddd814d3d2c78c956ec443cfb5ddf6f9fb"
+  },
+  "spacecraft/Lunokhod 1": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 441926,
+    "size": 47568,
+    "sha256": "354441d72f55367956d820a5d451471ae40a5d65afba02bf562b7db7e8e83299"
+  },
+  "spacecraft/Mir": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 489494,
+    "size": 33776,
+    "sha256": "ecd8038a2e927bbdc5aade6e3df65d1c2d445b98f87e2c3a2599747630e9a29d"
+  },
+  "spacecraft/N1": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "National Reconnaissance Office",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:N1_1M1_mockup_on_the_launch_pad_at_the_Baikonur_Cosmodrome_in_late_1967.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 523270,
+    "size": 51314,
+    "sha256": "ad25e7a4488325507ba43bb98d5936a115fb4b9795764c0415cc5645ff330532"
+  },
+  "spacecraft/New Horizons": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Encounter_01_lg.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 574584,
+    "size": 40768,
+    "sha256": "f424a9425548cc002d1970da53d1aefd8b8e8b773ffca6fb29c0f4c6dd52630c"
+  },
+  "spacecraft/Parker Solar Probe": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA/Johns Hopkins APL/Steve Gribben",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Parker_Solar_Probe.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 615352,
+    "size": 36060,
+    "sha256": "55de160255c48674a98ef8e8ec838d2f2683c6e66e5903252dba86a8b51c9b47"
+  },
+  "spacecraft/Pioneer 10": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA on The Commons",
+    "license": "No restrictions",
+    "source": "https://commons.wikimedia.org/wiki/File:Pioneer_10_(18427352949).jpg",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "offset": 651412,
+    "size": 47964,
+    "sha256": "0fd936b6071550d09e3e1b7b92ae017b6e5f153bb9dc93d9151d4aa425aa027b"
+  },
+  "spacecraft/Proton": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Proton_Zvezda_crop.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 699376,
+    "size": 12572,
+    "sha256": "179bc1c6e2d5ed14201777a4afea9bf154818c57fa4a603ae9076198e9edc3d8"
+  },
+  "spacecraft/Rosetta": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "ESA/ATG medialab",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosetta_spacecraft_model.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 711948,
+    "size": 9510,
+    "sha256": "0c4fe9d18f92de055f69cd167d7f7539cb3150a28bb1d6345305c5d433438fb3"
+  },
+  "spacecraft/Saturn V": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 721458,
+    "size": 31068,
+    "sha256": "af4ddc571acb34d77290859066bae3c96640262ff5c7a1320f1a4627a9579dd1"
+  },
+  "spacecraft/Skylab": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA (Crew of Skylab 4)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Skylab_(SL-4).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 752526,
+    "size": 132074,
+    "sha256": "e0e82ec1a59480478a308c8e21761e91787b516d8f2fc5a1efd57b2b10400aef"
+  },
+  "spacecraft/Sojourner": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sojourner_on_Mars_PIA01122.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 884600,
+    "size": 57448,
+    "sha256": "f7b5b6c8c360b2e04869f0b493530daa4d332c31241000f4f393b72f44635cdc"
+  },
+  "spacecraft/Soyuz": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "CactiStaccingCrane",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Soyuz_MS.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 942048,
+    "size": 14956,
+    "sha256": "e25101444e7d22bf2143effafe610d5a02632a9595c89e7f596a3322aa84e63c"
+  },
+  "spacecraft/Space Shuttle": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "NASA; edited by jjron (tilt corrected)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:STS120LaunchHiRes-edit1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 957004,
+    "size": 32334,
+    "sha256": "52b45833b5778489000aa634cca88e4859450024aed0eabf608d335686b90d9e"
+  },
+  "spacecraft/SpaceX Starship": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Steve Jurvetson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_ignition_during_IFT-5.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 989338,
+    "size": 21528,
+    "sha256": "90b2dc16555a5b5208ac805b3fbd3b6d9ce28bc33f684217b9e1aaab0b79f22c"
+  },
+  "spacecraft/Sputnik 1": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Andrey Butko",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1010866,
+    "size": 17592,
+    "sha256": "a7eb1098b5fb86db2781fd96c8e0819e1912493b191e8df14351cb34827fb017"
+  },
+  "spacecraft/Tiangong": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Tiangong_Space_Station.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1028458,
+    "size": 113728,
+    "sha256": "6c9abfe0ce8f064235983b6f992cf39a321adb929fab601d4b8a6a01d28779cb"
+  },
+  "spacecraft/Venera 7": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "Emerezhko",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Venera-7_spuskaemiy_apparat.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1142186,
+    "size": 20426,
+    "sha256": "1b3eaf175f689c66882413cec8139d38319e296c3401e14907731c3f691c4b79"
+  },
+  "spacecraft/Voyager 1": {
+    "asset": "assets/quizipedia/guide-photos/spacecraft.bin",
+    "author": "National Aeronautics and Space Administration (NASA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft_model.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1162612,
+    "size": 9346,
+    "sha256": "4d494025f46b730660257188543e9fe306a6b89960215546a3a93a2d57918e56"
   }
 }

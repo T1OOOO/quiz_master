@@ -6603,5 +6603,558 @@
       "clue": "Лесная трава со звёздчатыми мутовками, пахнущая сеном, когда подвянет.",
       "clueEn": "A woodland herb with starry leaf whorls that smells of hay when wilted."
     }
+  ],
+  "minerals": [
+    {
+      "ru": "Агат",
+      "en": "Agate",
+      "text": "Полосатый халцедон словно нарисован тонкой кистью: слои белого, серого, голубого, рыжего и коричневого чередуются кольцами или ровными лентами. Он растёт в пустотах вулканических пород, куда просачиваются растворы кремнезёма и слой за слоем откладывают вещество. В середине нередко остаётся полость с прозрачными кристаллами кварца. Из камня резали камеи и печати, а благодаря вязкости и твёрдости из него до сих пор делают лабораторные ступки.",
+      "english": "This banded chalcedony looks as if painted with a fine brush, with layers of white, grey, blue, rust and brown alternating in rings or straight ribbons. It grows in cavities of volcanic rock, where silica-rich solutions seep in and deposit material layer by layer. The centre often remains hollow and lined with clear quartz crystals. People have carved it into cameos and seals, and its toughness and hardness still make it useful for laboratory mortars.",
+      "source": "https://en.wikipedia.org/wiki/Agate",
+      "clue": "Полосатый халцедон с разноцветными кольцами на срезе.",
+      "clueEn": "A banded chalcedony that shows coloured rings when sliced."
+    },
+    {
+      "ru": "Янтарь",
+      "en": "Amber",
+      "text": "Этот тёплый лёгкий камень когда-то был липкой смолой деревьев, которая за миллионы лет окаменела в земле. Цвет у него медовый, оранжевый или бурый, а внутри иногда застыли комары, муравьи, листья и даже перья, сохранившиеся в мельчайших подробностях. Его обрабатывают со времён неолита, а на берег Балтики куски до сих пор выбрасывает море после штормов. Потёртый о шерсть, он притягивает пушинки, и от его греческого названия произошло слово «электричество».",
+      "english": "This warm, light gem was once sticky tree resin that hardened in the ground over millions of years. It is honey, orange or brown, and some pieces hold gnats, ants, leaves and even feathers preserved in the finest detail. People have worked it since the Neolithic, and the Baltic Sea still washes lumps ashore after storms. Rubbed with wool it attracts bits of fluff, and its Greek name gave us the word electricity.",
+      "source": "https://en.wikipedia.org/wiki/Amber",
+      "clue": "Окаменевшая смола, в которой порой застывают древние насекомые.",
+      "clueEn": "Fossil tree resin that sometimes holds insects from long ago."
+    },
+    {
+      "ru": "Аметист",
+      "en": "Amethyst",
+      "text": "Фиолетовая разновидность кварца бывает от бледно-сиреневой до густо-пурпурной. Кристаллы часто растут щётками на стенках пустот в вулканических породах, и крупная расколотая жеода похожа на пещеру, выложенную лиловыми остриями. Древние греки верили, что камень оберегает от опьянения, и вырезали из него чаши, а его название означает «непьяный». Сегодня его гранят для колец, серёг и бус, а долгое время он ценился наравне с рубином и изумрудом.",
+      "english": "This violet variety of quartz ranges from pale lilac to deep purple. Its crystals often grow as dense carpets lining cavities in volcanic rock, and a large split geode looks like a cave paved with purple points. The ancient Greeks believed the stone guarded against drunkenness and carved cups from it, and its name means not drunk. Today it is cut for rings, earrings and beads, and for a long time it was valued alongside ruby and emerald.",
+      "source": "https://en.wikipedia.org/wiki/Amethyst",
+      "clue": "Фиолетовый кварц, которым часто выстланы изнутри жеоды.",
+      "clueEn": "Purple quartz that often lines the inside of hollow geodes."
+    },
+    {
+      "ru": "Базальт",
+      "en": "Basalt",
+      "text": "Тёмная мелкозернистая порода возникает, когда жидкая лава, богатая железом и магнием, быстро остывает на поверхности или под водой. Ею сложено дно океанов, на неё приходится и большая часть вулканических пород. Остывая и сжимаясь, поток может растрескаться на ровные шестигранные столбы, как на Дороге гигантов в Северной Ирландии. Породу дробят на щебень и плавят в тонкие волокна. Тёмные равнины на Луне, видимые с Земли, тоже сложены ею.",
+      "english": "This dark fine-grained rock forms when runny lava rich in iron and magnesium cools quickly at the surface or under water. It makes up the ocean floor and most of the volcanic rock on our planet. As a flow cools and shrinks it may crack into regular six-sided columns, as at the Giant's Causeway in Northern Ireland. The rock is crushed into road stone and melted into fine fibres. The dark plains of the Moon seen from Earth are made of it too.",
+      "source": "https://en.wikipedia.org/wiki/Basalt",
+      "clue": "Тёмная лавовая порода, способная трескаться на ровные столбы.",
+      "clueEn": "A dark lava rock that can crack into six-sided columns."
+    },
+    {
+      "ru": "Киноварь",
+      "en": "Cinnabar",
+      "text": "Ярко-алый или кирпично-красный сульфид ртути веками оставался главным сырьём для получения этого жидкого металла. Растёртый в порошок, он давал роскошную алую краску вермильон: ею расписывали фрески в Помпеях, китайские лаковые изделия и заглавные буквы в древних рукописях. Минерал мягкий и очень плотный, он заполняет жилы вблизи вулканов и щелочных горячих источников. Крупнейшее в мире месторождение веками разрабатывали в испанском Альмадене.",
+      "english": "This bright scarlet to brick red mercury sulphide was for centuries the main raw material for obtaining that liquid metal. Ground to powder it gave the splendid pigment vermilion, used on the frescoes of Pompeii, on Chinese lacquerware and for initial letters in old manuscripts. The mineral is soft and very dense and fills veins near volcanoes and alkaline hot springs. The world's largest deposit was mined for centuries at Almaden in Spain.",
+      "source": "https://en.wikipedia.org/wiki/Cinnabar",
+      "clue": "Алый минерал, главная руда ртути и источник красной краски.",
+      "clueEn": "A scarlet mineral that is the main ore of mercury."
+    },
+    {
+      "ru": "Изумруд",
+      "en": "Emerald",
+      "text": "Густо-зелёный берилл получает свой цвет от примесей хрома, а иногда ванадия. Внутри почти каждого природного камня видны трещинки и включения, которые ювелиры поэтично называют садом. Из-за них он довольно хрупок, поэтому ему часто придают прямоугольную ступенчатую огранку со срезанными углами. Лучшие экземпляры добывают в Колумбии, где их ценили ещё до прихода испанцев. Клеопатра, как принято считать, особенно любила эти камни из египетских копей.",
+      "english": "This rich green beryl owes its colour to traces of chromium and sometimes vanadium. Almost every natural stone contains tiny fissures and inclusions that jewellers poetically call a garden. They make it rather fragile, so it is often given a rectangular step cut with trimmed corners. The finest specimens come from Colombia, where they were treasured before the Spanish arrived. Cleopatra is said to have been especially fond of these stones from Egyptian mines.",
+      "source": "https://en.wikipedia.org/wiki/Emerald",
+      "clue": "Зелёный берилл с внутренним узором, который называют садом.",
+      "clueEn": "A green beryl whose inner flaws jewellers call a garden."
+    },
+    {
+      "ru": "Флюорит",
+      "en": "Fluorite",
+      "text": "Фторид кальция растёт ровными кубами и восьмигранниками, окрашенными в фиолетовый, зелёный, жёлтый или голубой цвет, а иногда в одном кристалле видны разноцветные зоны. Чистый минерал бесцветен и служит эталоном четвёртой ступени шкалы Мооса. Многие образцы под ультрафиолетом светятся синим, и само слово «флуоресценция» образовано от названия этого камня. Металлурги добавляют его в плавку, чтобы шлак стал жиже, а оптики делают из чистых кристаллов линзы.",
+      "english": "Calcium fluoride grows as neat cubes and octahedra in purple, green, yellow or blue, and one crystal may show zones of several colours. The pure mineral is colourless and marks step four on the Mohs scale of hardness. Many specimens glow blue under ultraviolet light, and the very word fluorescence was coined from the name of this stone. Steelmakers add it to the melt to make slag run more freely, and opticians grind lenses from pure crystals.",
+      "source": "https://en.wikipedia.org/wiki/Fluorite",
+      "clue": "Минерал, давший имя свечению веществ под ультрафиолетом.",
+      "clueEn": "The mineral that gave its name to glowing under ultraviolet."
+    },
+    {
+      "ru": "Галенит",
+      "en": "Galena",
+      "text": "Свинцово-серые кубики с сильным металлическим блеском кажутся неожиданно тяжёлыми для своего размера. Это сульфид свинца, главная руда этого металла, а нередко ещё и важный источник серебра. Минерал легко раскалывается по трём взаимно перпендикулярным направлениям на ровные ступенчатые обломки. Рядом с ним в жилах часто растут сфалерит, кальцит и флюорит. В первых радиоприёмниках кристалл с касающейся его тонкой проволочкой служил детектором сигнала.",
+      "english": "Lead grey cubes with a strong metallic shine feel surprisingly heavy for their size. This is lead sulphide, the chief ore of that metal and often an important source of silver as well. The mineral cleaves readily in three directions at right angles, breaking into neat stepped pieces. Sphalerite, calcite and fluorite often grow beside it in veins. In early radio sets a crystal of it touched by a fine wire served to detect the signal.",
+      "source": "https://en.wikipedia.org/wiki/Galena",
+      "clue": "Тяжёлые серые кубики, из которых выплавляют свинец.",
+      "clueEn": "Heavy grey cubes that serve as the main ore of lead."
+    },
+    {
+      "ru": "Гранат",
+      "en": "Garnet",
+      "text": "Под этим именем объединяют группу силикатов, которые растут округлыми многогранниками, похожими на зёрна одноимённого плода. Чаще всего вспоминают тёмно-красные камни, но встречаются также оранжевые, жёлтые, ярко-зелёные и почти чёрные разновидности. Люди носят их с бронзового века, а твёрдая крошка идёт на абразивы для шлифовки и резки. Много таких кристаллов образуется в метаморфических породах, и по их составу геологи судят о давлении и температуре в недрах.",
+      "english": "The name covers a group of silicates that grow as rounded many-sided crystals resembling pomegranate seeds. Dark red stones come to mind first, but there are also orange, yellow, vivid green and almost black kinds. People have worn them since the Bronze Age, and their hard grit is used as an abrasive for grinding and cutting. Many such crystals form in metamorphic rock, and their makeup helps geologists judge the pressure and heat deep underground.",
+      "source": "https://en.wikipedia.org/wiki/Garnet",
+      "clue": "Группа минералов, чьи красные кристаллы похожи на зёрна сочного плода.",
+      "clueEn": "A mineral group whose red crystals recall the seeds of a juicy fruit."
+    },
+    {
+      "ru": "Гранит",
+      "en": "Granite",
+      "text": "Эта крупнозернистая порода сложена в основном из полевого шпата, кварца и слюды, поэтому на сколе хорошо видны розовые или белые зёрна, серые стеклянные крупинки и тёмные блёстки. Она рождается из магмы, медленно остывающей глубоко под землёй, и со временем обнажается целыми горными массивами. Прочный камень идёт на набережные, ступени, бордюры и памятники. Постамент Медного всадника в Петербурге сделан из огромной гранитной глыбы, названной Гром-камнем.",
+      "english": "This coarse-grained rock is made mostly of feldspar, quartz and mica, so a broken surface shows pink or white grains, glassy grey specks and dark glints. It is born from magma cooling slowly deep underground and in time is exposed as entire mountain massifs. The durable stone is used for embankments, steps, kerbs and monuments. The base of the Bronze Horseman statue in Saint Petersburg was made from an enormous boulder of it called the Thunder Stone.",
+      "source": "https://en.wikipedia.org/wiki/Granite",
+      "clue": "Зернистая порода из полевого шпата, кварца и слюды.",
+      "clueEn": "A speckled rock made of feldspar, quartz and mica."
+    },
+    {
+      "ru": "Графит",
+      "en": "Graphite",
+      "text": "Чёрно-серый жирный на ощупь минерал оставляет след на бумаге и пачкает пальцы. Он состоит из чистого углерода, атомы которого уложены в плоские слои, легко скользящие друг по другу. Благодаря этому его используют как смазку и в грифелях карандашей. Он хорошо проводит ток и выдерживает сильный жар, поэтому нужен для тиглей, электродов и аккумуляторов. Отдельный слой толщиной в один атом называют графеном, и за опыты с ним присудили Нобелевскую премию.",
+      "english": "This greasy grey-black mineral marks paper and smudges the fingers. It is pure carbon whose atoms are arranged in flat layers that slide easily over one another. That is why it serves as a lubricant and as the lead in pencils. It conducts electricity well and withstands fierce heat, so it is needed for crucibles, electrodes and batteries. A single layer one atom thick is called graphene, and experiments with it won a Nobel Prize.",
+      "source": "https://en.wikipedia.org/wiki/Graphite",
+      "clue": "Мягкий чёрный углерод, которым пишет простой карандаш.",
+      "clueEn": "Soft black carbon that lets an ordinary pencil write."
+    },
+    {
+      "ru": "Гипс",
+      "en": "Gypsum",
+      "text": "Этот мягкий сульфат кальция можно поцарапать ногтем, и на шкале Мооса он занимает вторую ступень. Он выпадает из испаряющейся морской воды толстыми пластами, а его прозрачную разновидность называют селенитом. В мексиканской пещере Найка такие кристаллы выросли больше чем на десять метров в длину. Мелкозернистый алебастр с древности идёт на скульптуру и сосуды, а после обжига и помола минерал превращается в порошок для штукатурки, лепнины и гипсокартона.",
+      "english": "This soft calcium sulphate can be scratched with a fingernail and holds step two on the Mohs scale. It settles out of evaporating seawater in thick beds, and its clear form is known as selenite. In the Naica cave in Mexico such crystals have grown more than ten metres long. Fine-grained alabaster has been used for sculpture and vessels since ancient times, and once heated and ground the mineral becomes a powder for plaster, mouldings and drywall.",
+      "source": "https://en.wikipedia.org/wiki/Gypsum",
+      "clue": "Мягкий минерал, из которого делают штукатурку и алебастр.",
+      "clueEn": "A soft mineral used to make plaster and alabaster."
+    },
+    {
+      "ru": "Галит",
+      "en": "Halite",
+      "text": "Природная каменная соль образует прозрачные или белые кубики, а примеси и особенности строения окрашивают их в розовый, оранжевый, серый или даже синий цвет. Пласты появляются там, где когда-то испарялись моря и солёные озёра, и лежат рядом с другими осадочными солями. Под давлением соль медленно течёт и поднимается огромными куполами, возле которых часто находят нефть. В польской Величке горняки за века вырезали в ней залы и целую часовню.",
+      "english": "Natural rock salt forms clear or white cubes, while impurities and quirks of structure tint them pink, orange, grey or even blue. Beds appear where seas and salt lakes once evaporated, and they lie alongside other sedimentary salts. Under pressure the salt flows slowly and rises in huge domes, beside which oil is often found. At Wieliczka in Poland miners spent centuries carving halls and a whole chapel out of it.",
+      "source": "https://en.wikipedia.org/wiki/Halite",
+      "clue": "Кубические кристаллы, которые мы знаем по вкусу на кухне.",
+      "clueEn": "Cube-shaped crystals whose taste we all know from the kitchen."
+    },
+    {
+      "ru": "Гематит",
+      "en": "Hematite",
+      "text": "Этот оксид железа бывает чёрным, стальным или красно-бурым, но всегда оставляет вишнёво-красную черту на неглазурованном фарфоре. Название происходит от греческого слова «кровь». Порошок служил людям краской ещё в каменном веке, его следы находят в наскальных рисунках и погребениях, а сегодня это одна из главных железных руд. Плотные блестящие куски полируют в бусины. Мелкие частицы этого минерала придают красноватый оттенок поверхности Марса.",
+      "english": "This iron oxide may be black, steel grey or reddish brown, yet it always leaves a cherry red streak on unglazed porcelain. Its name comes from the Greek word for blood. People used the powder as paint as early as the Stone Age, and traces appear in rock art and burials, while today it is one of the chief iron ores. Dense shiny pieces are polished into beads. Fine grains of this mineral help give the surface of Mars its reddish tint.",
+      "source": "https://en.wikipedia.org/wiki/Hematite",
+      "clue": "Железная руда стального цвета, оставляющая красную черту.",
+      "clueEn": "A steel grey iron ore that leaves a blood red streak."
+    },
+    {
+      "ru": "Лабрадорит",
+      "en": "Labradorite",
+      "text": "На первый взгляд это невзрачный тёмно-серый камень, но стоит повернуть его к свету, как внутри вспыхивают синие, зелёные и золотистые отблески. Такая игра цвета возникает из-за тончайших слоёв внутри кристалла, на которых отражается свет. Минерал относится к полевым шпатам и получил название по полуострову Лабрадор в Канаде, где его впервые описали. Из него делают кабошоны и бусины, а породы с такими переливами идут на облицовку зданий.",
+      "english": "At first glance it is a dull dark grey stone, but tilt it towards the light and flashes of blue, green and gold light up inside. The play of colour comes from very thin layers within the crystal that reflect light. The mineral is a feldspar and takes its name from the Labrador peninsula in Canada, where it was first identified. It is cut into cabochons and beads, and rock with this shimmer is used to face buildings.",
+      "source": "https://en.wikipedia.org/wiki/Labradorite",
+      "clue": "Тёмный полевой шпат, который при повороте вспыхивает синим.",
+      "clueEn": "A dark feldspar that flashes blue and green as you turn it."
+    },
+    {
+      "ru": "Лазурит",
+      "en": "Lapis Lazuli",
+      "text": "Тёмно-синий камень с золотистыми крапинками напоминает ночное небо, усыпанное звёздами. Это не один минерал, а порода: синеву ей даёт одноимённый минерал, блёстки оставляет пирит, а белые пятна кальцит. В горах афганского Бадахшана его добывают уже много тысяч лет, и оттуда камень расходился до Месопотамии и Египта. В Европе из растёртого камня готовили ультрамарин, краску дороже многих других, которой часто писали одежды Богоматери.",
+      "english": "This deep blue stone flecked with gold looks like a night sky full of stars. It is a rock rather than a single mineral: lazurite supplies the blue, pyrite leaves the glitter and calcite makes the white patches. It has been mined in the mountains of Badakhshan in Afghanistan for many thousands of years and travelled from there to Mesopotamia and Egypt. In Europe the ground stone became ultramarine, a costly paint often used for the Virgin's robes.",
+      "source": "https://en.wikipedia.org/wiki/Lapis_lazuli",
+      "clue": "Синяя порода с золотыми искрами, из которой делали ультрамарин.",
+      "clueEn": "A blue rock with golden flecks once ground into ultramarine."
+    },
+    {
+      "ru": "Малахит",
+      "en": "Malachite",
+      "text": "Яркий медный минерал узнают по зелёным полосам и кольцам, которые расходятся по камню, как годовые слои на спиле дерева. Крупные кристаллы у него редкость: обычно он растёт натёками и гроздьями из плотных округлых почек в трещинах и пустотах горных пород. Из камня режут шкатулки, вазы и украшения, а тонкими пластинками облицовывают столешницы и колонны. Уральским малахитом отделан знаменитый Малахитовый зал Эрмитажа.",
+      "english": "This bright copper mineral is known by its green bands and rings, which spread across the stone like growth layers in a sawn log. Large crystals are rare: it usually grows as crusts and clusters of dense rounded knobs in cracks and cavities of rock. Craftsmen carve it into boxes, vases and jewellery, and cover tabletops and columns with thin slices. Malachite from the Urals decorates the famous Malachite Room of the Hermitage.",
+      "source": "https://en.wikipedia.org/wiki/Malachite",
+      "clue": "Непрозрачный зелёный камень с волнистыми полосами и кольцами.",
+      "clueEn": "An opaque green stone patterned with wavy bands and rings."
+    },
+    {
+      "ru": "Обсидиан",
+      "en": "Obsidian",
+      "text": "Когда вязкая лава остывает так быстро, что кристаллы не успевают вырасти, получается природное стекло. Обычно оно чёрное и блестящее, а при ударе даёт плавные раковистые сколы с бритвенно острыми краями. Люди каменного века делали из него ножи, скребки и наконечники стрел и меняли ценный материал далеко от вулканов. Ацтеки вставляли острые пластинки в деревянные мечи, а ещё полировали камень до состояния зеркала.",
+      "english": "When sticky lava cools so fast that crystals have no time to grow, the result is a natural glass. It is usually black and glossy, and a blow breaks it into smooth curved flakes with razor-sharp edges. Stone Age people shaped it into knives, scrapers and arrowheads and traded the prized material far from any volcano. The Aztecs set sharp blades of it into wooden swords and also polished the stone until it worked as a mirror.",
+      "source": "https://en.wikipedia.org/wiki/Obsidian",
+      "clue": "Чёрное природное стекло, рождённое быстро остывшей лавой.",
+      "clueEn": "A black natural glass born from lava that cooled very quickly."
+    },
+    {
+      "ru": "Пирит",
+      "en": "Pyrite",
+      "text": "Латунно-жёлтые кубики с металлическим блеском выглядят так, будто их специально отшлифовали, хотя такими они выросли сами. Из-за сходства с золотом этот сульфид железа прозвали «золотом дураков», и он не раз обманывал неопытных старателей. Встречается он в кварцевых жилах, осадочных породах и угле, а иногда замещает остатки древних организмов, и тогда находят золотистые аммониты. Название происходит от греческого слова «огонь»: при ударе камень даёт искры.",
+      "english": "Brassy yellow cubes with a metallic shine look as if someone had polished them, yet they grow that way on their own. Its likeness to gold earned this iron sulphide the nickname fool's gold, and it has often misled inexperienced prospectors. It turns up in quartz veins, sedimentary rock and coal, and sometimes replaces the remains of ancient life, producing golden ammonites. The name comes from the Greek word for fire, because the stone gives off sparks when struck.",
+      "source": "https://en.wikipedia.org/wiki/Pyrite",
+      "clue": "Блестящий жёлтый минерал, который часто принимают за золото.",
+      "clueEn": "A shiny brassy mineral that is often mistaken for gold."
+    },
+    {
+      "ru": "Кварц",
+      "en": "Quartz",
+      "text": "Этот твёрдый минерал из кремния и кислорода встречается почти повсюду: в граните, песке и бесчисленных жилах горных пород. Чистые кристаллы прозрачны, как лёд, и имеют форму шестигранных призм с острыми вершинами, а примеси и природное облучение придают им фиолетовый, дымчатый, розовый или жёлтый цвет. Из песка, богатого этими зёрнами, варят стекло. Тонкая пластинка такого кристалла колеблется под током с очень постоянной частотой и задаёт ход миллионам часов.",
+      "english": "This hard mineral of silicon and oxygen is found almost everywhere: in granite, in sand and in countless veins through rock. Pure crystals are as clear as ice and form six-sided prisms with pointed tips, while impurities and natural radiation turn them violet, smoky, pink or yellow. Sand made of its grains is melted into glass. A thin sliver of such a crystal vibrates under an electric current at a very steady rate and keeps time in millions of watches.",
+      "source": "https://en.wikipedia.org/wiki/Quartz",
+      "clue": "Очень распространённый кристалл в виде шестигранной призмы.",
+      "clueEn": "A very common crystal shaped like a six-sided prism."
+    },
+    {
+      "ru": "Родонит",
+      "en": "Rhodonite",
+      "text": "Розовый марганцевый силикат часто расчерчен чёрными прожилками и пятнами, которые оставляют окислы марганца. Название он получил от греческого слова «роза» и на Урале известен под старинным именем орлец. Обычно это плотные зернистые массы, а прозрачные кристаллы встречаются редко. Из камня режут вазы, шкатулки и украшения, им отделывают интерьеры: розовые вставки из него можно увидеть на колоннах станции «Маяковская» в Москве.",
+      "english": "This pink manganese silicate is often marked with black veins and patches left by manganese oxides. Its name comes from the Greek word for rose, and in the Urals it is known by the old name orlets. It usually occurs as compact grainy masses, while clear crystals are rare. The stone is carved into vases, boxes and jewellery and used to decorate interiors: pink inlays of it can be seen on the columns of Mayakovskaya station in Moscow.",
+      "source": "https://en.wikipedia.org/wiki/Rhodonite",
+      "clue": "Розовый марганцевый камень, расчерченный чёрными прожилками.",
+      "clueEn": "A rose pink manganese stone streaked with black veins."
+    },
+    {
+      "ru": "Рубин",
+      "en": "Ruby",
+      "text": "Красная разновидность корунда, цвет которой колеблется от розоватого до кроваво-красного, а название происходит от латинского слова «красный». Окраску ему дают примеси хрома, а по твёрдости он уступает из обычных драгоценных камней лишь алмазу, поэтому хорошо носится веками. Знаменитые камни издавна добывают в Мьянме. Искусственные кристаллы научились выращивать ещё в XIX веке, их ставят в механизмы часов, а первый лазер в 1960 году работал именно на таком стержне.",
+      "english": "A red variety of corundum, ranging from pinkish to blood red, it takes its name from the Latin word for red. Traces of chromium give it the colour, and among common gemstones only diamond is harder, so it wears well for centuries. Celebrated stones have long been mined in Myanmar. Synthetic crystals were already being grown in the 19th century and serve as bearings in watches, and the first laser, built in 1960, used a rod of this material.",
+      "source": "https://en.wikipedia.org/wiki/Ruby",
+      "clue": "Красный драгоценный корунд, соперничающий с алмазом в цене.",
+      "clueEn": "A red precious corundum that can rival diamond in price."
+    },
+    {
+      "ru": "Сапфир",
+      "en": "Sapphire",
+      "text": "Чаще всего этот драгоценный корунд представляют васильково-синим, но он бывает жёлтым, зелёным, оранжевым и фиолетовым, а красные камни уже называют рубинами. Синий цвет создают примеси железа и титана. Некоторые экземпляры показывают на поверхности шестилучевую звезду, если огранить их гладким куполом. Благодаря высокой твёрдости прозрачные искусственные кристаллы идут на стёкла дорогих часов. Один из знаменитых синих камней украшает кольцо принцессы Дианы.",
+      "english": "This precious corundum is usually pictured as cornflower blue, yet it also comes in yellow, green, orange and purple, while red stones are called rubies instead. Traces of iron and titanium create the blue. Some specimens show a six-rayed star on the surface when cut as a smooth dome. Because the material is so hard, clear synthetic crystals are used as the glass of expensive watches. One famous blue stone sits in Princess Diana's ring.",
+      "source": "https://en.wikipedia.org/wiki/Sapphire",
+      "clue": "Драгоценный корунд, который ценят прежде всего за глубокий синий цвет.",
+      "clueEn": "A precious corundum prized above all for its deep blue colour."
+    },
+    {
+      "ru": "Сера",
+      "en": "Sulfur",
+      "text": "Самородный элемент образует лимонно-жёлтые кристаллы и корки, особенно заметные у вулканических жерл, где он оседает прямо из горячих газов. Он мягкий, хрупкий и легко плавится, а горит голубоватым пламенем с удушливым запахом. Ещё в древности его дымом окуривали помещения. Его используют при производстве пороха, спичек, резины и серной кислоты. На яванском вулкане Иджен рабочие выносят жёлтые глыбы из кратера в корзинах.",
+      "english": "This native element forms lemon yellow crystals and crusts, most striking around volcanic vents where it settles straight out of hot gases. It is soft, brittle and melts easily, and it burns with a bluish flame and a choking smell. Since ancient times its fumes have been used to fumigate rooms. It goes into gunpowder, matches, rubber and sulphuric acid. At the Ijen volcano in Java workers carry yellow blocks out of the crater in baskets.",
+      "source": "https://en.wikipedia.org/wiki/Sulfur",
+      "clue": "Жёлтое вещество вулканов, горящее голубым пламенем.",
+      "clueEn": "A yellow volcanic substance that burns with a blue flame."
+    },
+    {
+      "ru": "Топаз",
+      "en": "Topaz",
+      "text": "Прозрачный силикат алюминия с фтором в чистом виде бесцветен, а примеси делают его голубоватым, жёлтым или золотисто-коричневым. Ярко-синие камни из ювелирных витрин обычно получают из бесцветных с помощью облучения и нагрева. В шкале Мооса минерал служит эталоном твёрдости под номером восемь. Кристаллы вырастают в гранитных пегматитах и иногда достигают огромных размеров. Знаменитые золотисто-розовые образцы добывают в Бразилии и находили на Урале.",
+      "english": "This transparent aluminium silicate with fluorine is colourless when pure, while impurities make it pale blue, yellow or golden brown. The vivid blue stones in jewellers' windows are usually colourless ones changed by radiation and heat. On the Mohs scale the mineral is the reference point for hardness eight. Its crystals grow in granite pegmatites and sometimes reach a huge size. Famous golden pink specimens are mined in Brazil and have been found in the Urals.",
+      "source": "https://en.wikipedia.org/wiki/Topaz",
+      "clue": "Эталон восьмой ступени на шкале твёрдости минералов.",
+      "clueEn": "The mineral that marks step eight on the Mohs hardness scale."
+    },
+    {
+      "ru": "Турмалин",
+      "en": "Tourmaline",
+      "text": "Это целое семейство силикатов с бором, и по разнообразию окраски с ним мало кто сравнится: есть чёрные, зелёные, синие, розовые и бесцветные камни. Иногда один кристалл меняет цвет по длине, а срез с розовой серединой и зелёной каймой называют арбузным. Вытянутые призмы покрыты продольной штриховкой и в сечении напоминают округлый треугольник. При нагревании на концах кристалла возникают электрические заряды, и он начинает притягивать пепел и пылинки.",
+      "english": "This is a whole family of boron silicates, and few minerals match its range of colour, with black, green, blue, pink and colourless stones. Sometimes a single crystal changes shade along its length, and a slice with a pink core and green rim is called watermelon. The long prisms are grooved lengthwise and have a rounded triangular cross-section. When heated, the ends of a crystal develop electric charges and begin to attract ash and specks of dust.",
+      "source": "https://en.wikipedia.org/wiki/Tourmaline",
+      "clue": "Многоцветный минерал, один из срезов которого похож на арбуз.",
+      "clueEn": "A many-coloured mineral whose slices can look like watermelon."
+    },
+    {
+      "ru": "Бирюза",
+      "en": "Turquoise",
+      "text": "Непрозрачный камень небесно-голубого или зеленоватого цвета часто пронизан тонкой паутинкой тёмных прожилок. Это водный фосфат меди и алюминия, который образуется в засушливых краях, где растворы медленно просачиваются сквозь породы. Его ценят уже тысячи лет: им украшали вещи, найденные в гробницах египетских фараонов. Эталоном качества считают ярко-голубые камни из окрестностей иранского Нишапура. На рынке много подделок и крашеных заменителей.",
+      "english": "This opaque stone of sky blue or greenish colour is often laced with a fine web of dark veins. It is a hydrated phosphate of copper and aluminium that forms in dry regions where solutions seep slowly through rock. People have treasured it for thousands of years, and it adorned objects placed in the tombs of Egyptian pharaohs. Bright blue stones from the area around Nishapur in Iran set the standard of quality. The market is full of imitations and dyed substitutes.",
+      "source": "https://en.wikipedia.org/wiki/Turquoise",
+      "clue": "Голубовато-зелёный камень, нередко с паутинкой тёмных прожилок.",
+      "clueEn": "A sky blue stone often crossed by a web of dark veins."
+    }
+  ],
+  "dinosaurs": [
+    {
+      "ru": "Аллозавр",
+      "en": "Allosaurus",
+      "text": "Задолго до тираннозавра этот двуногий охотник был одним из главных хищников юрского периода. Крупная голова с острыми зазубренными зубами, небольшие рожки над глазами и сильные трёхпалые передние лапы делали его опасным противником. Жил он 156-143 миллиона лет назад. Больше всего костей найдено в формации Моррисон в США, есть находки и в Португалии. Описал его в 1877 году Отниел Марш, назвав «иным ящером».",
+      "english": "Long before Tyrannosaurus, this two-legged hunter was one of the chief predators of the Jurassic. A large head with sharp serrated teeth, small horns above the eyes and strong three-fingered forelimbs made it a dangerous opponent. It lived 156 to 143 million years ago. Most of its bones come from the Morrison Formation in the United States, with further finds in Portugal. Othniel Marsh described it in 1877 and called it the different lizard.",
+      "source": "https://en.wikipedia.org/wiki/Allosaurus",
+      "clue": "Юрский двуногий хищник с рожками над глазами и трёхпалыми лапами.",
+      "clueEn": "A Jurassic two-legged hunter with small brow horns and three-fingered hands."
+    },
+    {
+      "ru": "Аммониты",
+      "en": "Ammonite",
+      "text": "Спирально закрученные раковины этих вымерших головоногих похожи на бараний рог и названы в честь египетского бога Амона. Внутри раковина разделена перегородками на камеры, а животное жило в последней из них. Хотя внешне они напоминают наутилусов, их родство ближе к осьминогам и кальмарам. Появились они в девоне и исчезли около 66 миллионов лет назад. Они быстро менялись и широко расселялись, поэтому по ним определяют возраст пород.",
+      "english": "The coiled shells of these extinct cephalopods resemble a ram's horn and are named after the Egyptian god Amun. Inside, partitions divide the shell into chambers, and the animal lived in the last one. Though they look like nautiluses, they were more closely related to octopuses and squid. They appeared in the Devonian and disappeared around 66 million years ago. Because they changed quickly and were widespread, geologists use them to date rocks.",
+      "source": "https://en.wikipedia.org/wiki/Ammonoidea",
+      "clue": "Вымершие головоногие в спиральных раковинах, похожих на бараний рог.",
+      "clueEn": "Extinct cephalopods in coiled shells that resemble a ram's curling horn."
+    },
+    {
+      "ru": "Анкилозавр",
+      "en": "Ankylosaurus",
+      "text": "Спину этого растительноядного динозавра покрывали костяные пластины, словно броня, а хвост заканчивался тяжёлой костяной булавой. Низкое широкое тело держалось на четырёх коротких ногах. Он жил на западе Северной Америки в самом конце мелового периода, примерно 70-66 миллионов лет назад. Название ему в 1908 году дал палеонтолог Барнум Браун, и переводится оно как «сросшийся ящер». Полного скелета пока не нашли: вид известен по немногим экземплярам.",
+      "english": "Bony plates covered the back of this plant eater like armour, and its tail ended in a heavy bony club. Its low, wide body rested on four short legs. It lived in western North America at the very end of the Cretaceous, about 70 to 66 million years ago. The palaeontologist Barnum Brown named it in 1908, and the name means fused lizard. No complete skeleton has ever been found, and the species is known from only a handful of specimens.",
+      "source": "https://en.wikipedia.org/wiki/Ankylosaurus",
+      "clue": "Бронированный растительноядный динозавр с тяжёлой булавой на конце хвоста.",
+      "clueEn": "An armoured plant-eating dinosaur with a heavy club at the end of its tail."
+    },
+    {
+      "ru": "Аномалокарис",
+      "en": "Anomalocaris",
+      "text": "Этот хищник кембрийских морей выглядел так странно, что части его тела сначала приняли за разных животных. Спереди у него были два членистых хватательных отростка, по бокам тянулись плавательные лопасти, а на голове сидели крупные сложные глаза с множеством линз. Рот напоминал кольцо из пластинок. Дальний родственник членистоногих, он известен по сланцам Бёрджес в Канаде, а также по находкам в Австралии, Китае и США.",
+      "english": "This hunter of the Cambrian seas looked so strange that parts of its body were first taken for different animals. In front it had two jointed grasping appendages, swimming flaps ran along its sides, and its head bore large compound eyes packed with lenses. The mouth looked like a ring of plates. An early relative of arthropods, it is known from the Burgess Shale in Canada, as well as from finds in Australia, China and the United States.",
+      "source": "https://en.wikipedia.org/wiki/Anomalocaris",
+      "clue": "Странный кембрийский хищник с хватательными отростками и большими глазами.",
+      "clueEn": "A bizarre Cambrian hunter with grasping front limbs and large compound eyes."
+    },
+    {
+      "ru": "Археоптерикс",
+      "en": "Archaeopteryx",
+      "text": "Это существо величиной с ворону соединяло черты птицы и динозавра: перья и широкие крылья соседствовали с зубами в клюве, когтями на крыльях и длинным костистым хвостом. Оно жило около 150 миллионов лет назад на территории нынешней южной Германии, когда Европа была россыпью островов в тёплом море. Отпечатки перьев сохранил мелкозернистый известняк, и долгое время это создание считали древнейшей из птиц.",
+      "english": "This crow-sized creature combined the traits of a bird and a dinosaur: feathers and broad wings went together with toothed jaws, clawed fingers and a long bony tail. It lived about 150 million years ago in what is now southern Germany, when Europe was a scattering of islands in a warm sea. Its remains, preserved in fine-grained limestone with impressions of the plumage, were long regarded as those of the oldest known bird.",
+      "source": "https://en.wikipedia.org/wiki/Archaeopteryx",
+      "clue": "Пернатое существо юрского периода с зубами, когтями и костистым хвостом.",
+      "clueEn": "A Jurassic feathered creature with teeth, wing claws and a long bony tail."
+    },
+    {
+      "ru": "Аргентинозавр",
+      "en": "Argentinosaurus",
+      "text": "Одно из самых крупных сухопутных животных в истории известно лишь по части скелета, и всё же размеры его поражают: длину оценивают в 30-35 метров. Это был растительноядный титанозавр с длинной шеей и мощными ногами-колоннами, живший в меловом периоде на территории нынешней Аргентины. Первую кость в 1987 году нашёл фермер на своём участке. Раскопки под руководством Хосе Бонапарта принесли крупные позвонки и часть крестца.",
+      "english": "One of the largest land animals that ever lived is known from only part of a skeleton, yet its size is still astonishing, with length estimates of 30 to 35 metres. It was a plant-eating titanosaur with a long neck and massive pillar-like legs that lived in the Cretaceous in what is now Argentina. A farmer found the first bone on his land in 1987. Excavations led by José Bonaparte then recovered huge back vertebrae and part of the sacrum.",
+      "source": "https://en.wikipedia.org/wiki/Argentinosaurus",
+      "clue": "Южноамериканский титанозавр, один из крупнейших наземных животных в истории.",
+      "clueEn": "A South American titanosaur, among the largest animals ever to walk on land."
+    },
+    {
+      "ru": "Брахиозавр",
+      "en": "Brachiosaurus",
+      "text": "Передние ноги у этого исполина были длиннее задних, поэтому спина круто спускалась к хвосту, а шея поднималась высоко, как у жирафа. Длину животного оценивают в 18-22 метра, а череп у него был сравнительно небольшим. Жил он в конце юрского периода в Северной Америке и питался растениями. Описал его в 1903 году Элмер Риггс по костям из долины реки Колорадо. Название значит «плечевой ящер» и напоминает об этих конечностях.",
+      "english": "The front legs of this colossus were longer than its hind legs, so its back sloped down to the tail while its neck rose high, rather like a giraffe's. It is estimated to have been 18 to 22 metres long, with a fairly small skull. It lived in North America in the Late Jurassic and ate plants. Elmer Riggs described it in 1903 from bones found in the Colorado River valley. Its name means arm lizard, a nod to those long front limbs.",
+      "source": "https://en.wikipedia.org/wiki/Brachiosaurus",
+      "clue": "Исполинский растительноядный ящер, у которого передние ноги длиннее задних.",
+      "clueEn": "A colossal plant-eating dinosaur whose front legs were longer than its hind ones."
+    },
+    {
+      "ru": "Карнотавр",
+      "en": "Carnotaurus",
+      "text": "Над глазами этого южноамериканского хищника торчали два толстых рога, за что он и получил имя «плотоядный бык». Морда у него была короткой и высокой, а передние лапы совсем крошечными, ещё меньше, чем у тираннозавра. Длинные ноги позволяли ему быстро бегать. Единственный хорошо сохранившийся скелет нашли в 1984 году в аргентинской провинции Чубут, уцелели даже отпечатки чешуйчатой кожи. Жил он в конце мелового периода.",
+      "english": "Two thick horns stuck out above the eyes of this South American predator, earning it the name meat-eating bull. It had a short, deep snout and truly tiny arms, even more reduced than those of Tyrannosaurus. Long legs allowed it to run fast. A single well-preserved skeleton was found in 1984 in Chubut Province, Argentina, and even impressions of its scaly skin survived with it. It lived near the end of the Cretaceous.",
+      "source": "https://en.wikipedia.org/wiki/Carnotaurus",
+      "clue": "Южноамериканский хищник с бычьими рогами над глазами и крохотными лапами.",
+      "clueEn": "A South American predator with bull-like horns and remarkably tiny arms."
+    },
+    {
+      "ru": "Дейноних",
+      "en": "Deinonychus",
+      "text": "На втором пальце каждой задней ноги сидел большой серповидный коготь, за который этот хищник и получил имя «страшный коготь». Лёгкий, подвижный, с длинным жёстким хвостом, он достигал примерно трёх с половиной метров в длину и жил в Северной Америке более 100 миллионов лет назад. Изучение его скелета Джоном Остромом в 1960-х годах перевернуло представления о динозаврах: их перестали считать неповоротливыми и заспорили о теплокровности.",
+      "english": "A large sickle-shaped claw on the second toe of each foot gave this predator its name, meaning terrible claw. Light and agile, with a long stiffened tail, it reached about three and a half metres in length and lived in North America more than 100 million years ago. John Ostrom's study of its skeleton in the 1960s overturned ideas about dinosaurs: they were no longer seen as sluggish giants, and the debate over warm blood flared up.",
+      "source": "https://en.wikipedia.org/wiki/Deinonychus",
+      "clue": "Проворный хищник, чьё изучение изменило взгляд на динозавров как на увальней.",
+      "clueEn": "An agile predator whose study ended the image of dinosaurs as sluggish brutes."
+    },
+    {
+      "ru": "Диметродон",
+      "en": "Dimetrodon",
+      "text": "Огромный парус из вытянутых отростков позвонков возвышался над спиной этого хищника. Его часто принимают за динозавра, но он жил за десятки миллионов лет до них, в пермском периоде, и по родству ближе к млекопитающим. Ходил он на четырёх ногах, а в челюстях сидели крупные зубы разного размера, что и отражает название. Больше всего останков найдено в красноцветных породах Техаса и Оклахомы, есть находки и в Германии.",
+      "english": "A huge sail made of elongated spines of the backbone rose above the back of this predator. It is often taken for a dinosaur, yet it lived tens of millions of years before them, in the Permian, and was more closely related to mammals. It walked on four legs, and its jaws held large teeth of different sizes, which the name reflects. Most remains come from the Red Beds of Texas and Oklahoma, with further finds in Germany.",
+      "source": "https://en.wikipedia.org/wiki/Dimetrodon",
+      "clue": "Пермский хищник с парусом на спине, живший задолго до динозавров.",
+      "clueEn": "A sail-backed predator of the Permian that lived long before the dinosaurs."
+    },
+    {
+      "ru": "Диплодок",
+      "en": "Diplodocus",
+      "text": "Очень длинная шея и ещё более длинный, похожий на хлыст хвост делали этого растительноядного ящера одним из самых вытянутых динозавров. Тело опиралось на четыре колонноподобные ноги, а голова по сравнению с ним казалась крохотной. Жил он в конце юрского периода на территории нынешнего запада США. Имя «двойная балка» Отниел Чарлз Марш дал ему в 1878 году из-за необычных раздвоенных косточек на нижней стороне хвоста.",
+      "english": "A very long neck and an even longer, whip-like tail made this plant eater one of the most elongated dinosaurs. Its body stood on four pillar-like legs, and its head looked tiny in comparison. It lived at the end of the Jurassic in what is now the western United States. Othniel Charles Marsh named it double beam in 1878 after the unusual forked bones on the underside of its tail, which were then thought to be unique.",
+      "source": "https://en.wikipedia.org/wiki/Diplodocus",
+      "clue": "Длинношеий юрский великан с хвостом, похожим на огромный хлыст.",
+      "clueEn": "A long-necked Jurassic giant with a tail like an enormous whip."
+    },
+    {
+      "ru": "Дунклеостей",
+      "en": "Dunkleosteus",
+      "text": "Голову и переднюю часть тела этой древней рыбы покрывали толстые костные пластины, а вместо зубов у неё были острые края самих челюстных костей, работавшие как ножницы. Она жила в открытом море в позднем девоне, 382-358 миллионов лет назад, и стала одним из первых крупных хищников среди позвоночных. Окаменелости находят в США, Канаде, Марокко, Польше, Бельгии, России и Латвии. Лучше всего сохраняется именно панцирь.",
+      "english": "Thick bony plates covered the head and front of the body of this ancient fish, and instead of teeth it had sharp edges on the jaw bones themselves that worked like shears. It lived in open water in the Late Devonian, 382 to 358 million years ago, and was one of the first large apex predators among vertebrates. Fossils turn up in the United States, Canada, Morocco, Poland, Belgium, Russia and Latvia. The armour is what survives best.",
+      "source": "https://en.wikipedia.org/wiki/Dunkleosteus",
+      "clue": "Панцирная рыба девона с челюстями, резавшими добычу, как ножницы.",
+      "clueEn": "An armoured Devonian fish whose bladed jaws sliced prey like shears."
+    },
+    {
+      "ru": "Ихтиозавр",
+      "en": "Ichthyosaurus",
+      "text": "Обтекаемым телом, спинным плавником и хвостом полумесяцем это морское пресмыкающееся напоминало дельфина, хотя родства между ними нет. Узкие челюсти были усеяны острыми зубами, а крупные глаза помогали высматривать рыбу и головоногих. Дышал ихтиозавр воздухом и рождал живых детёнышей прямо в воде. Жил он в морях Европы в ранней юре. Название переводится как «рыбоящер», а сам род дал имя целому отряду.",
+      "english": "With its streamlined body, back fin and crescent-shaped tail, this marine reptile resembled a dolphin, although the two are not related. Its narrow jaws were lined with sharp teeth, and large eyes helped it spot fish and squid-like prey. It breathed air and gave birth to live young in the water. It lived in the seas of Europe in the Early Jurassic. The name means fish lizard, and the genus gave its name to a whole order of reptiles.",
+      "source": "https://en.wikipedia.org/wiki/Ichthyosaurus",
+      "clue": "Юрское морское пресмыкающееся, очертаниями поразительно похожее на дельфина.",
+      "clueEn": "A Jurassic sea reptile shaped remarkably like a modern dolphin."
+    },
+    {
+      "ru": "Игуанодон",
+      "en": "Iguanodon",
+      "text": "Большой палец на передней лапе у этого растительноядного динозавра был крепким острым шипом, которым он, вероятно, защищался. Крупный и грузный, он достигал 9-11 метров в длину и жил в Европе в раннем мелу, около 130-120 миллионов лет назад. Название, означающее «зуб игуаны», он получил в 1825 году, одним из первых среди динозавров. Поначалу шип по ошибке помещали ему на нос, словно рог.",
+      "english": "The thumb on each front limb of this plant eater was a stout sharp spike that it probably used in defence. Large and heavily built, it reached 9 to 11 metres in length and lived in Europe in the Early Cretaceous, about 130 to 120 million years ago. It was named iguana tooth in 1825, making it one of the first dinosaurs ever described. At first the spike was mistakenly placed on its nose, like the horn of a rhinoceros.",
+      "source": "https://en.wikipedia.org/wiki/Iguanodon",
+      "clue": "Крупный растительноядный динозавр с острым шипом вместо большого пальца.",
+      "clueEn": "A big plant-eating dinosaur with a sharp spike where its thumb should be."
+    },
+    {
+      "ru": "Мегалодон",
+      "en": "Megalodon",
+      "text": "Огромную акулу, жившую примерно от 23 до 3,6 миллиона лет назад, знают главным образом по зубам: треугольные, зазубренные, они бывают размером с ладонь. Хрящевой скелет почти не сохраняется, поэтому точный облик и длина животного остаются предметом споров. Судя по следам зубов на костях, она нападала на китов. Долгое время её считали близкой родственницей белой акулы, а теперь относят к отдельному вымершему семейству.",
+      "english": "This enormous shark, which lived from about 23 to 3.6 million years ago, is known mainly from its teeth, triangular, serrated and sometimes as big as a hand. A cartilage skeleton rarely survives, so its exact appearance and length are still debated. Bite marks on bones show that it attacked whales. It was long considered a close relative of the great white shark but is now placed in a separate extinct family, the Otodontidae.",
+      "source": "https://en.wikipedia.org/wiki/Megalodon",
+      "clue": "Вымершая исполинская акула, известная в основном по зубам величиной с ладонь.",
+      "clueEn": "An extinct monster shark known mostly from teeth as large as a hand."
+    },
+    {
+      "ru": "Меганевра",
+      "en": "Meganeura",
+      "text": "Это насекомое, похожее на стрекозу, поражает размерами: размах его крыльев достигал примерно 70 сантиметров. Оно жило около 300 миллионов лет назад, в конце каменноугольного периода, и охотилось в воздухе над заболоченными лесами. Возможно, такой рост был связан с высоким содержанием кислорода в атмосфере, хотя учёные об этом спорят. Первые отпечатки нашли в 1880 году в угленосных слоях Коммантри во Франции.",
+      "english": "This insect resembling a dragonfly astonishes with its size, for its wingspan reached about 70 centimetres. It lived about 300 million years ago, at the end of the Carboniferous, and hunted on the wing above swampy forests. Such dimensions may have been linked to the high level of oxygen in the atmosphere, although scientists debate this. The first impressions were found in 1880 in the coal measures of Commentry in France.",
+      "source": "https://en.wikipedia.org/wiki/Meganeura",
+      "clue": "Гигантское подобие стрекозы: размах крыльев с человеческую руку.",
+      "clueEn": "A giant dragonfly-like insect with wings as wide as an arm is long."
+    },
+    {
+      "ru": "Мегатерий",
+      "en": "Megatherium",
+      "text": "Этот наземный ленивец был ростом со слона и уж точно не висел на ветках. Поднимаясь на задние лапы и опираясь на толстый хвост, он мог дотягиваться до листьев высоко на деревьях и пригибать ветви огромными когтями. Жил он в Южной Америке и вымер в конце ледникового периода. Первый скелет нашли в 1787 году на берегу реки Лухан в Аргентине и отправили в Испанию, где им заинтересовался Жорж Кювье.",
+      "english": "This ground sloth was as large as an elephant and certainly did not hang from branches. Rearing up on its hind legs and propping itself on its thick tail, it could reach leaves high in the trees and pull boughs down with its huge claws. It lived in South America and died out at the end of the Ice Age. The first skeleton was found in 1787 on the bank of the Luján River in Argentina and shipped to Spain, where it caught Georges Cuvier's attention.",
+      "source": "https://en.wikipedia.org/wiki/Megatherium",
+      "clue": "Наземный родич ленивцев размером со слона, встававший на задние лапы.",
+      "clueEn": "An elephant-sized ground-dwelling sloth that reared up to browse."
+    },
+    {
+      "ru": "Мозазавр",
+      "en": "Mosasaurus",
+      "text": "Огромный морской хищник позднего мела был не динозавром, а родичем ящериц, приспособившимся к жизни в воде. У него было длинное тело, конечности-ласты, мощный хвост и челюсти с крупными коническими зубами. Черепа, найденные в меловой каменоломне у нидерландского Маастрихта в конце XVIII века, поначалу принимали за крокодильи или китовые. Название означает «ящер с реки Маас», а Жорж Кювье распознал в нём гигантскую ящерицу.",
+      "english": "This huge marine predator of the Late Cretaceous was not a dinosaur but a relative of lizards that had taken to life in the water. It had a long body, flipper-like limbs, a powerful tail and jaws with large conical teeth. Skulls found in a chalk quarry near Maastricht in the late eighteenth century were at first taken for crocodiles or whales. The name means lizard of the Meuse, and Georges Cuvier recognised it as a gigantic marine lizard.",
+      "source": "https://en.wikipedia.org/wiki/Mosasaurus",
+      "clue": "Морской гигант позднего мела, череп которого нашли в каменоломне у Маастрихта.",
+      "clueEn": "A giant Cretaceous sea reptile whose skull turned up in a Dutch chalk quarry."
+    },
+    {
+      "ru": "Пахицефалозавр",
+      "en": "Pachycephalosaurus",
+      "text": "Череп этого динозавра увенчан высоким костяным куполом толщиной до 22 сантиметров, окружённым шишками и тупыми шипами. Учёные спорят, зачем нужна была такая «каска»: возможно, соперники бодались ею, а возможно, она служила украшением. Двуногий ящер длиной около четырёх с половиной метров жил на западе Северной Америки в самом конце мелового периода. Он известен главным образом по одному черепу и обломкам очень толстых черепных сводов.",
+      "english": "The skull of this dinosaur was topped by a high bony dome up to 22 centimetres thick, ringed with knobs and blunt spikes. Scientists argue about the purpose of such a helmet: rivals may have butted each other with it, or it may have been for display. The two-legged animal, about four and a half metres long, lived in western North America at the very end of the Cretaceous. It is known mainly from one skull and fragments of very thick skull roofs.",
+      "source": "https://en.wikipedia.org/wiki/Pachycephalosaurus",
+      "clue": "Двуногий ящер с толстым костяным куполом на голове, окружённым шипами.",
+      "clueEn": "A two-legged dinosaur with a thick bony dome ringed by knobs and spikes."
+    },
+    {
+      "ru": "Парацератерий",
+      "en": "Paraceratherium",
+      "text": "Безрогий родич носорогов был одним из крупнейших наземных млекопитающих всех времён. Высокие ноги и длинная шея позволяли ему объедать кроны деревьев, куда не доставали другие звери, а подвижная верхняя губа, вероятно, помогала захватывать ветки. Жил он в олигоцене, 34-23 миллиона лет назад, на просторах Евразии от Китая до Балкан. Первые кости нашли на территории нынешнего Пакистана. Полных скелетов нет, так что размеры оценивают по частям.",
+      "english": "This hornless relative of rhinoceroses was one of the largest land mammals of all time. Long legs and a long neck let it browse treetops that other animals could not reach, and a mobile upper lip probably helped it grasp branches. It lived in the Oligocene, 34 to 23 million years ago, across Eurasia from China to the Balkans. The first bones were found in what is now Pakistan. No complete skeleton is known, so its size is estimated from parts.",
+      "source": "https://en.wikipedia.org/wiki/Paraceratherium",
+      "clue": "Безрогий гигантский родич носорогов, объедавший верхушки деревьев.",
+      "clueEn": "A hornless giant relative of rhinos that browsed the treetops."
+    },
+    {
+      "ru": "Паразауролоф",
+      "en": "Parasaurolophus",
+      "text": "Голову этого утконосого динозавра украшал длинный полый гребень, загнутый назад. Внутри него проходили носовые ходы, и, по мнению учёных, через эту «трубу» животное могло издавать низкие звуки и переговариваться с сородичами. Крупный растительноядный ящер длиной более девяти метров ходил и на двух, и на четырёх ногах. Он жил на западе Северной Америки около 76-73 миллионов лет назад, в позднем меловом периоде.",
+      "english": "A long hollow crest sweeping backwards crowned the head of this duck-billed dinosaur. The nasal passages ran through it, and scientists think the animal could use this pipe to produce deep calls and communicate with others of its kind. This large plant eater, more than nine metres long, could walk on two legs or on all four. It lived in western North America about 76 to 73 million years ago, in the Late Cretaceous.",
+      "source": "https://en.wikipedia.org/wiki/Parasaurolophus",
+      "clue": "Утконосый динозавр с длинным полым гребнем, загнутым назад.",
+      "clueEn": "A duck-billed dinosaur with a long hollow crest sweeping back from its head."
+    },
+    {
+      "ru": "Плезиозавр",
+      "en": "Plesiosaurus",
+      "text": "Маленькая голова на длинной тонкой шее, широкое туловище, короткий хвост и четыре ласта: так выглядел этот морской ящер ранней юры. Длиной около трёх с половиной метров, он плавал, взмахивая удлинёнными конечностями, и ловил рыбу острыми зубами. Почти полные скелеты найдены в Англии, в отложениях лейаса. Одну из первых знаменитых находок сделала в начале XIX века Мэри Эннинг на побережье Дорсета.",
+      "english": "A small head on a long slender neck, a broad body, a short tail and four flippers: such was this sea reptile of the Early Jurassic. About three and a half metres long, it swam by beating its elongated paddles and seized fish with sharp teeth. Nearly complete skeletons have been found in the Lias rocks of England. The fossil collector Mary Anning made one of the first famous finds on the Dorset coast in the early nineteenth century.",
+      "source": "https://en.wikipedia.org/wiki/Plesiosaurus",
+      "clue": "Морской ящер с крохотной головой, длинной шеей и четырьмя ластами.",
+      "clueEn": "A sea reptile with a tiny head, a long neck and four paddle-like flippers."
+    },
+    {
+      "ru": "Птеранодон",
+      "en": "Pteranodon",
+      "text": "Крылья этого летающего ящера в размахе превышали шесть метров, а длинный клюв был начисто лишён зубов, что отражено в самом названии. Затылок у многих особей украшал вытянутый гребень. Он парил над мелководным морем, разделявшим Северную Америку в позднем меловом периоде, и ловил рыбу. Динозавром он не был: это птерозавр. Учёным известно около 1200 экземпляров, больше, чем для любого другого птерозавра.",
+      "english": "The wingspan of this flying reptile could exceed six metres, and its long beak had no teeth at all, a fact recorded in its name. Many individuals carried a long crest on the back of the head. It soared over the shallow sea that divided North America in the Late Cretaceous and caught fish. Strictly speaking it was not a dinosaur but a pterosaur. About 1,200 specimens are known to science, more than for any other pterosaur.",
+      "source": "https://en.wikipedia.org/wiki/Pteranodon",
+      "clue": "Беззубый летающий ящер с гребнем на затылке, ловивший рыбу над морем.",
+      "clueEn": "A toothless flying reptile with a head crest that fished an ancient inland sea."
+    },
+    {
+      "ru": "Кетцалькоатль",
+      "en": "Quetzalcoatlus",
+      "text": "Размах крыльев этого птерозавра сравним с размахом крыльев небольшого самолёта, а на земле он был высотой примерно с жирафа. У него были длинная шея и огромный беззубый клюв. Сложив крылья, он ходил на четырёх конечностях и, вероятно, подбирал добычу с земли. Жил в конце мелового периода, кости найдены в Техасе в 1971 году. Имя дано в честь пернатого змея ацтеков, а название вида чтит авиаконструктора Джека Нортропа.",
+      "english": "The wingspan of this pterosaur rivalled that of a small aeroplane, and on the ground it stood about as tall as a giraffe. It had a long neck and a huge toothless beak. With its wings folded it walked on all fours and probably picked prey off the ground. It lived at the end of the Cretaceous, and its bones were found in Texas in 1971. The name honours the Aztec feathered serpent, while the species name pays tribute to aircraft designer Jack Northrop.",
+      "source": "https://en.wikipedia.org/wiki/Quetzalcoatlus",
+      "clue": "Гигантский птерозавр, стоявший на земле вровень с жирафом.",
+      "clueEn": "A giant pterosaur that stood about as tall as a giraffe on the ground."
+    },
+    {
+      "ru": "Смилодон",
+      "en": "Smilodon",
+      "text": "Клыки этой вымершей кошки выступали из пасти, как изогнутые кинжалы, и достигали почти трети метра вместе с корнями. Коренастое тело с очень сильными передними лапами говорит о том, что она нападала из засады и сначала прижимала добычу к земле. Её часто зовут саблезубым тигром, хотя тиграм она не близкая родня. Жила она в обеих Америках, а множество костей извлекли из асфальтовых ям Ла-Брея в Лос-Анджелесе.",
+      "english": "The canines of this extinct cat jutted from its mouth like curved daggers and reached nearly a third of a metre including the roots. A stocky body with very powerful forelimbs suggests that it ambushed prey and pinned it down before biting. It is often called the sabre-toothed tiger, although it was no close relative of tigers. It lived in both Americas, and many of its bones have been recovered from the La Brea tar pits in Los Angeles.",
+      "source": "https://en.wikipedia.org/wiki/Smilodon",
+      "clue": "Коренастая вымершая кошка с клыками, похожими на изогнутые кинжалы.",
+      "clueEn": "A stocky extinct cat with fangs like curved daggers."
+    },
+    {
+      "ru": "Спинозавр",
+      "en": "Spinosaurus",
+      "text": "Высокий «парус» из длинных отростков позвонков и узкая, как у крокодила, морда выделяют этого хищника среди других крупных динозавров. Конические зубы хорошо подходили для ловли рыбы, и значительную часть жизни он проводил у воды. Обитал он в Северной Африке примерно 100-94 миллиона лет назад. Первые кости, найденные в Египте в 1912 году и описанные Эрнстом Штромером, погибли во Вторую мировую войну.",
+      "english": "A tall sail formed by long spines of the backbone and a narrow, crocodile-like snout set this predator apart from other large dinosaurs. Its conical teeth were well suited to catching fish, and it spent much of its life near water. It lived in North Africa about 100 to 94 million years ago. The first bones, found in Egypt in 1912 and described by the German palaeontologist Ernst Stromer, were destroyed during the Second World War.",
+      "source": "https://en.wikipedia.org/wiki/Spinosaurus",
+      "clue": "Крупный хищник с парусом на спине и узкой мордой, как у крокодила.",
+      "clueEn": "A large predator with a sail on its back and a crocodile-like snout."
+    },
+    {
+      "ru": "Стегозавр",
+      "en": "Stegosaurus",
+      "text": "Вдоль спины этого растительноядного динозавра стояли два ряда крупных пластин в форме воздушного змея, а на хвосте торчали длинные шипы. Голова у него была маленькой, а передние ноги заметно короче задних. Он жил в конце юрского периода, 155-145 миллионов лет назад, рядом с диплодоком и хищным аллозавром, который мог на него нападать. Останки находят на западе США и в Португалии. Название переводится как «крытый ящер».",
+      "english": "Two rows of large kite-shaped plates stood along the back of this plant eater, and long spikes bristled from its tail. It had a small head and front legs much shorter than its hind legs. It lived in the Late Jurassic, 155 to 145 million years ago, alongside Diplodocus and the predator Allosaurus, which may have attacked it. Its remains are found in the western United States and in Portugal. The name means roof lizard.",
+      "source": "https://en.wikipedia.org/wiki/Stegosaurus",
+      "clue": "Ящер с высокими пластинами вдоль спины и длинными шипами на хвосте.",
+      "clueEn": "A dinosaur with tall plates along its back and long spikes on its tail."
+    },
+    {
+      "ru": "Теризинозавр",
+      "en": "Therizinosaurus",
+      "text": "Когти этого гиганта на передних лапах были огромными и изогнутыми, словно косы, отсюда и название «ящер-коса». Несмотря на грозный вид, он, по всей видимости, питался растениями и мог подтягивать когтями ветки. У него была длинная шея, маленькая голова и тяжёлое туловище, а длина достигала 9-10 метров. Жил он в конце мелового периода в Азии. Первые останки нашла монгольская экспедиция в пустыне Гоби в 1948 году.",
+      "english": "The claws on the forelimbs of this giant were enormous and curved like scythes, which is why its name means scythe lizard. Despite its fearsome look it was apparently a plant eater that could have used the claws to pull branches closer. It had a long neck, a small head and a heavy body, reaching 9 to 10 metres in length. It lived in Asia at the end of the Cretaceous. A Mongolian expedition found the first remains in the Gobi Desert in 1948.",
+      "source": "https://en.wikipedia.org/wiki/Therizinosaurus",
+      "clue": "Азиатский великан с длиннейшими когтями, похожими на косы.",
+      "clueEn": "An Asian giant armed with extremely long claws shaped like scythes."
+    },
+    {
+      "ru": "Трицератопс",
+      "en": "Triceratops",
+      "text": "Три рога и широкий костяной воротник сделали этого растительноядного гиганта одним из самых узнаваемых динозавров. Он ходил на четырёх крепких ногах и внешне напоминал носорога, только достигал восьми-девяти метров в длину. Жил он на западе нынешней Северной Америки в самом конце мелового периода, 69-66 миллионов лет назад. Трицератопс стал одним из последних нептичьих динозавров и застал массовое вымирание, положившее конец их эпохе.",
+      "english": "Three horns and a broad bony frill make this plant-eating giant one of the most recognisable of all dinosaurs. It walked on four sturdy legs and looked somewhat like a rhinoceros, only it grew to eight or nine metres long. It lived in what is now western North America at the very end of the Cretaceous, 69 to 66 million years ago. It was among the last non-avian dinosaurs and survived right up to the mass extinction that ended their age.",
+      "source": "https://en.wikipedia.org/wiki/Triceratops",
+      "clue": "Растительноядный великан с костяным воротником и тремя рогами на голове.",
+      "clueEn": "A giant plant eater with a bony frill and three horns on its head."
+    },
+    {
+      "ru": "Трилобит",
+      "en": "Trilobite",
+      "text": "Панцирь этих морских членистоногих делится вдоль на три части: выпуклую середину и две боковые. Он был пропитан кальцитом и потому хорошо сохранялся, так что окаменелости находят по всему миру. Многие умели сворачиваться в шарик, как мокрицы, а их глаза состояли из кристаллических линз. Они населяли океаны почти 270 миллионов лет и исчезли в конце пермского периода. Описано более 22 тысяч видов.",
+      "english": "The shell of these marine arthropods is divided lengthwise into three parts, a raised middle and two sides. It was hardened with calcite and so preserved well, which is why their fossils are found all over the world. Many could roll into a ball like woodlice, and their eyes had lenses made of crystal. They lived in the oceans for almost 270 million years and vanished at the end of the Permian. More than 22,000 species have been described.",
+      "source": "https://en.wikipedia.org/wiki/Trilobite",
+      "clue": "Древние морские членистоногие с панцирем из трёх продольных частей.",
+      "clueEn": "Ancient sea arthropods whose shells were divided into three lengthwise parts."
+    },
+    {
+      "ru": "Тираннозавр",
+      "en": "Tyrannosaurus",
+      "text": "Этот крупный двуногий хищник охотился на западе нынешней Северной Америки, который тогда был отдельным островным континентом Ларамидией. Он отличался массивным черепом, мощными челюстями и крошечными по сравнению с телом передними лапами с двумя пальцами. Жил он в конце мелового периода, до самого вымирания нептичьих динозавров 66 миллионов лет назад. Его самый известный вид называется rex, то есть «царь», и изучен лучше большинства хищных динозавров.",
+      "english": "This large two-legged predator hunted in what is now western North America, then a separate island continent called Laramidia. It had a massive skull, powerful jaws and forelimbs that were tiny for its body, each ending in two fingers. It lived at the close of the Cretaceous, right up to the extinction of the non-avian dinosaurs 66 million years ago. Its most famous species is named rex, meaning king, and is better known from fossils than most predatory dinosaurs.",
+      "source": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+      "clue": "Двуногий хищник с огромной головой и крошечными двупалыми передними лапами.",
+      "clueEn": "A two-legged hunter with a huge head and tiny two-fingered arms."
+    },
+    {
+      "ru": "Велоцираптор",
+      "en": "Velociraptor",
+      "text": "В кино этот хищник ростом с человека, а на самом деле он был небольшим, примерно с индейку, и покрыт перьями. На каждой задней ноге он держал приподнятым крупный изогнутый коготь, а длинный жёсткий хвост помогал удерживать равновесие. Жил он в Азии в конце мелового периода, 75-71 миллион лет назад. Его кости находят в Монголии и Китае, а название, данное в 1924 году, переводится как «быстрый вор».",
+      "english": "Films show this hunter as tall as a person, but in reality it was small, about the size of a turkey, and covered in feathers. On each foot it held a large curved claw raised off the ground, and a long stiff tail helped it keep its balance. It lived in Asia in the Late Cretaceous, 75 to 71 million years ago. Its bones are found in Mongolia and China, and its name, given in 1924, means swift thief.",
+      "source": "https://en.wikipedia.org/wiki/Velociraptor",
+      "clue": "Небольшой пернатый хищник Азии с серповидным когтем на каждой ноге.",
+      "clueEn": "A small feathered Asian hunter with a sickle claw on each foot."
+    },
+    {
+      "ru": "Шерстистый мамонт",
+      "en": "Woolly Mammoth",
+      "text": "Густая бурая шерсть, толстый слой жира, маленькие уши и длинные изогнутые бивни помогали этому родичу слонов выживать в холодных степях ледникового периода. Ближайший из ныне живущих родственников у него азиатский слон. Древние люди охотились на него и изображали на стенах пещер. В вечной мерзлоте Сибири находят целые туши с кожей и волосами, а последние популяции уцелели на острове Врангеля почти до 4000 лет назад.",
+      "english": "Thick brown hair, a deep layer of fat, small ears and long curved tusks helped this cousin of elephants survive on the cold steppes of the Ice Age. Its closest living relative is the Asian elephant. Early people hunted it and painted it on cave walls. Whole carcasses with skin and hair are found in the Siberian permafrost, and the last populations held out on Wrangel Island until about 4,000 years ago.",
+      "source": "https://en.wikipedia.org/wiki/Woolly_mammoth",
+      "clue": "Косматый родич слонов с изогнутыми бивнями из ледникового периода.",
+      "clueEn": "A shaggy Ice Age relative of elephants with long curving tusks."
+    },
+    {
+      "ru": "Шерстистый носорог",
+      "en": "Woolly Rhinoceros",
+      "text": "Длинная густая шерсть и мощный горб на загривке позволяли этому зверю переносить суровые морозы мамонтовых степей. Ростом он был примерно с современного белого носорога, а на морде носил два рога, причём передний вырастал особенно длинным и уплощённым. Пасся он в основном на травах северной Евразии. Его рисовали на стенах пещер, а в вечной мерзлоте Сибири находят мумифицированные туши. Вымер он в конце ледникового периода.",
+      "english": "Long thick hair and a massive hump over the shoulders let this beast endure the harsh frosts of the mammoth steppe. It was about the size of the modern white rhinoceros and carried two horns on its snout, the front one especially long and flattened. It grazed mainly on the grasses of northern Eurasia. People drew it on cave walls, and mummified carcasses are found in the Siberian permafrost. It died out at the end of the Ice Age.",
+      "source": "https://en.wikipedia.org/wiki/Woolly_rhinoceros",
+      "clue": "Косматый двурогий зверь мамонтовых степей с горбом на загривке.",
+      "clueEn": "A shaggy two-horned beast of the Ice Age steppe with a humped back."
+    }
   ]
 }

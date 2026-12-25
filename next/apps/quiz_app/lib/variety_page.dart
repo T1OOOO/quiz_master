@@ -389,6 +389,7 @@ String _sectionLabel(String? s, bool ru) => ru
                 'Техника': 'Technology',
                 'Стиль': 'Style',
                 'Природа': 'Nature',
+                'Культура и досуг': 'Culture and leisure',
               }[s] ??
               'All')
           .tr;
@@ -963,6 +964,42 @@ const _varietyItems = <_VarietyItem>[
     description: "Сравните кожуру и мякоть плодов",
     section: 'Растения',
     icon: Icons.collections_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'minerals',
+    title: 'Минералы и самоцветы',
+    description: 'Цвет, блеск, происхождение и применение камней',
+    section: 'Природа',
+    icon: Icons.diamond_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'dinosaurs',
+    title: 'Динозавры и древние животные',
+    description: 'Ящеры, морские рептилии и звери ледникового периода',
+    section: 'Животные',
+    icon: Icons.pets_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'spacecraft',
+    title: 'Космические аппараты',
+    description: 'Спутники, зонды, ракеты, телескопы и станции',
+    section: 'Техника',
+    icon: Icons.rocket_launch_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'instruments',
+    title: 'Музыкальные инструменты',
+    description:
+        'Струнные, духовые, ударные и электронные: как устроены и звучат',
+    section: 'Культура и досуг',
+    icon: Icons.piano_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'games',
+    title: 'Настольные игры',
+    description: 'Древние и современные игры на доске и головоломки',
+    section: 'Культура и досуг',
+    icon: Icons.casino_outlined,
   ),
   _VarietyItem.guide(
     id: 'berries',
