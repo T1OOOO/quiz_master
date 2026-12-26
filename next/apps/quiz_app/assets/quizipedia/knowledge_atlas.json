@@ -8387,6 +8387,738 @@
       "fact_ru": "Сигнал в шутку прозвали LGM-1, то есть «маленькие зелёные человечки».",
       "fact_en": "The signal was jokingly labelled LGM-1, short for \"little green men\".",
       "source_url": "https://en.wikipedia.org/wiki/Pulsar"
+    },
+    {
+      "id": "vinland_voyage",
+      "type": "journey",
+      "year": 1000,
+      "title_ru": "Плавание в Винланд",
+      "title_en": "Voyage to Vinland",
+      "creator_ids": [
+        "leif_erikson"
+      ],
+      "cast": [],
+      "summary_ru": "Норманны из Гренландии вышли в западные моря и нашли неизвестную землю, где росли дикий виноград и клёны.",
+      "summary_en": "Norse sailors from Greenland headed west across the sea and found an unknown land with wild grapes and maples.",
+      "fact_ru": "На Ньюфаундленде нашли норманнскую стоянку, и годичные кольца деревьев показали, что там рубили лес в 1021 году.",
+      "fact_en": "A Norse site was found on Newfoundland, where tree rings show that wood was being cut there in 1021.",
+      "source_url": "https://en.wikipedia.org/wiki/Leif_Erikson",
+      "approximate": true
+    },
+    {
+      "id": "marco_polo_journey",
+      "type": "journey",
+      "year": 1271,
+      "title_ru": "Путешествие в Китай",
+      "title_en": "Journey to China",
+      "creator_ids": [
+        "marco_polo"
+      ],
+      "cast": [],
+      "summary_ru": "Молодой венецианец с отцом и дядей прошёл через Азию ко двору великого хана и вернулся домой лишь спустя 24 года.",
+      "summary_en": "A young Venetian crossed Asia with his father and uncle to the Great Khan's court and came home only 24 years later.",
+      "fact_ru": "Рассказ об этих странствиях записал в генуэзской тюрьме сосед по заключению, сочинитель романов Рустичелло.",
+      "fact_en": "The story of these wanderings was written down in a Genoese prison by a fellow inmate, the romance writer Rustichello.",
+      "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "end_year": 1295
+    },
+    {
+      "id": "ibn_battuta_travels",
+      "type": "journey",
+      "year": 1325,
+      "title_ru": "Странствия по Африке и Азии",
+      "title_en": "Travels across Africa and Asia",
+      "creator_ids": [
+        "ibn_battuta"
+      ],
+      "cast": [],
+      "summary_ru": "Паломничество в Мекку, начатое в 21 год, переросло в десятилетия дорог по мусульманскому миру и далеко за его пределами.",
+      "summary_en": "A pilgrimage to Mecca begun at the age of 21 grew into decades on the road through the Muslim world and far beyond.",
+      "fact_ru": "Воспоминания о пути по приказу марокканского султана были продиктованы литератору Ибн Джузайю.",
+      "fact_en": "On the orders of the Moroccan sultan, the memories of the road were dictated to the writer Ibn Juzayy.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+      "end_year": 1354
+    },
+    {
+      "id": "ming_treasure_voyages",
+      "type": "journey",
+      "year": 1405,
+      "title_ru": "Плавания флота сокровищ",
+      "title_en": "Ming treasure voyages",
+      "creator_ids": [
+        "zheng_he"
+      ],
+      "cast": [],
+      "summary_ru": "Семь больших походов китайских кораблей по южным морям и Индийскому океану, до Индии и Персидского залива.",
+      "summary_en": "Seven great expeditions of Chinese ships across the southern seas and the Indian Ocean, reaching India and the Persian Gulf.",
+      "fact_ru": "Ко двору императора привезли жирафа, и в нём увидели мифического зверя цилиня, знак благоволения Неба.",
+      "fact_en": "A giraffe brought to the imperial court was taken for the mythical qilin, a sign of Heaven's favour.",
+      "source_url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+      "end_year": 1433
+    },
+    {
+      "id": "cape_of_good_hope_voyage",
+      "type": "journey",
+      "year": 1487,
+      "title_ru": "Плавание вокруг мыса Доброй Надежды",
+      "title_en": "Voyage around the Cape of Good Hope",
+      "creator_ids": [
+        "dias"
+      ],
+      "cast": [],
+      "summary_ru": "Португальская флотилия прошла вдоль западного берега Африки, после долгих дней в открытом океане обогнула юг материка.",
+      "summary_en": "A Portuguese flotilla sailed down the west coast of Africa and, after many days on the open ocean, rounded the continent's south.",
+      "fact_ru": "По преданию, открытый выступ суши сначала назвали мысом Бурь, а нынешнее имя ему дал король Жуан II.",
+      "fact_en": "Tradition says the headland was first called the Cape of Storms, and King John II gave it its present name.",
+      "source_url": "https://en.wikipedia.org/wiki/Bartolomeu_Dias",
+      "end_year": 1488
+    },
+    {
+      "id": "columbus_first_voyage",
+      "type": "journey",
+      "year": 1492,
+      "title_ru": "Первое плавание через Атлантику",
+      "title_en": "First voyage across the Atlantic",
+      "creator_ids": [
+        "columbus"
+      ],
+      "cast": [],
+      "summary_ru": "Три корабля вышли из испанского порта Палос на запад в поисках пути в Азию и достигли островов у берегов Америки.",
+      "summary_en": "Three ships left the Spanish port of Palos heading west for Asia and reached islands off the Americas.",
+      "fact_ru": "Землю первым заметил матрос Родриго де Триана, а флагман «Санта-Мария» на Рождество сел на мель и был брошен.",
+      "fact_en": "Sailor Rodrigo de Triana was first to sight land, and the flagship Santa María ran aground at Christmas and was abandoned.",
+      "source_url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
+      "end_year": 1493
+    },
+    {
+      "id": "sea_route_to_india",
+      "type": "journey",
+      "year": 1497,
+      "title_ru": "Морской путь в Индию",
+      "title_en": "Sea route to India",
+      "creator_ids": [
+        "vasco_da_gama"
+      ],
+      "cast": [],
+      "summary_ru": "Четыре корабля из Лиссабона обогнули Африку и впервые соединили Европу с индийским побережьем по воде.",
+      "summary_en": "Four ships from Lisbon rounded Africa and for the first time linked Europe with the Indian coast by sea.",
+      "fact_ru": "В Каликуте командующий преклонил колени перед статуей, приняв индуистскую богиню Парвати за Деву Марию.",
+      "fact_en": "In Calicut the commander knelt before a statue, mistaking the Hindu goddess Parvati for the Virgin Mary.",
+      "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+      "end_year": 1499
+    },
+    {
+      "id": "journey_beyond_three_seas",
+      "type": "journey",
+      "year": 1468,
+      "title_ru": "«Хождение за три моря»",
+      "title_en": "A Journey Beyond the Three Seas",
+      "creator_ids": [
+        "nikitin"
+      ],
+      "cast": [],
+      "summary_ru": "Записки тверского купца о дороге по Волге через Персию в Индию и обратно, об обычаях, торговле и тоске по родной вере.",
+      "summary_en": "A Tver merchant's notes on travelling down the Volga and through Persia to India and back, on customs, trade and longing for his faith.",
+      "fact_ru": "Рукопись заканчивается мусульманскими молитвами, записанными на тюркском и ломаном арабском.",
+      "fact_en": "The manuscript ends with Muslim prayers written in Turkic and broken Arabic.",
+      "source_url": "https://en.wikipedia.org/wiki/A_Journey_Beyond_the_Three_Seas",
+      "end_year": 1474,
+      "approximate": true
+    },
+    {
+      "id": "piri_reis_map",
+      "type": "journey",
+      "year": 1513,
+      "title_ru": "Карта мира 1513 года",
+      "title_en": "Piri Reis map",
+      "creator_ids": [
+        "piri_reis"
+      ],
+      "cast": [],
+      "summary_ru": "Сохранившаяся треть большого чертежа показывает Атлантический океан с берегами Европы, Африки и Южной Америки.",
+      "summary_en": "The surviving third of a large chart shows the Atlantic with the coasts of Europe, Africa and South America.",
+      "fact_ru": "Нарисована на пергаменте из кожи газели и использует утраченный чертёж Колумба. Фрагмент нашли в 1929 году во дворце Топкапы.",
+      "fact_en": "Drawn on gazelle-skin parchment, it draws on a lost chart by Columbus. The fragment turned up in Topkapı Palace in 1929.",
+      "source_url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+    },
+    {
+      "id": "first_circumnavigation",
+      "type": "journey",
+      "year": 1519,
+      "title_ru": "Первое кругосветное плавание",
+      "title_en": "First circumnavigation of the Earth",
+      "creator_ids": [
+        "magellan"
+      ],
+      "cast": [],
+      "summary_ru": "Пять испанских кораблей отправились на запад, прошли проливом в Тихий океан, а домой вернулся лишь один из них.",
+      "summary_en": "Five Spanish ships set out westward and passed through a strait into the Pacific, but only one of them made it home.",
+      "fact_ru": "Уцелевшие обнаружили, что их календарь отстал на сутки, хотя записи в пути велись тщательно.",
+      "fact_en": "The survivors found that their calendar was a day behind, although they had kept careful records.",
+      "source_url": "https://en.wikipedia.org/wiki/Magellan_expedition",
+      "end_year": 1522
+    },
+    {
+      "id": "seyahatname",
+      "type": "journey",
+      "year": 1630,
+      "title_ru": "«Сейяхатнаме»",
+      "title_en": "Seyahatname",
+      "creator_ids": [
+        "evliya_celebi"
+      ],
+      "cast": [],
+      "summary_ru": "Десять томов о десятилетиях дорог: Стамбул, Анатолия, Балканы, Кавказ, Ближний Восток и Египет.",
+      "summary_en": "Ten volumes on decades of travel through Istanbul, Anatolia, the Balkans, the Caucasus, the Middle East and Egypt.",
+      "fact_ru": "Автор нередко предпочитал легенду строгому факту, а порой сочинял анекдоты ради смеха.",
+      "fact_en": "The author often preferred legend to strict fact and sometimes made up anecdotes for comic effect.",
+      "source_url": "https://en.wikipedia.org/wiki/Seyahatname",
+      "end_year": 1671
+    },
+    {
+      "id": "tasman_voyage",
+      "type": "journey",
+      "year": 1642,
+      "title_ru": "Плавание к Тасмании и Новой Зеландии",
+      "title_en": "Voyage to Tasmania and New Zealand",
+      "creator_ids": [
+        "tasman"
+      ],
+      "cast": [],
+      "summary_ru": "Два корабля из Батавии исследовали неизвестные южные воды, открыли для европейцев новые острова и дошли до Тонга и Фиджи.",
+      "summary_en": "Two ships from Batavia explored unknown southern waters, found islands new to Europeans and went on to Tonga and Fiji.",
+      "fact_ru": "Первый найденный остров командир назвал Вандименовой землёй в честь генерал-губернатора Антони ван Димена.",
+      "fact_en": "The commander named the first island he found Van Diemen's Land after Governor-General Antonio van Diemen.",
+      "source_url": "https://en.wikipedia.org/wiki/Abel_Tasman",
+      "end_year": 1643
+    },
+    {
+      "id": "bering_strait_voyage",
+      "type": "journey",
+      "year": 1648,
+      "title_ru": "Плавание через Берингов пролив",
+      "title_en": "Voyage through the Bering Strait",
+      "creator_ids": [
+        "dezhnev"
+      ],
+      "cast": [],
+      "summary_ru": "Флотилия кочей вышла из Колымы в Ледовитый океан и обогнула крайний восток Азии, добравшись до Тихого.",
+      "summary_en": "A fleet of koch boats left the Kolyma for the Arctic Ocean and rounded Asia's far east into the Pacific.",
+      "fact_ru": "Донесения об этом походе пролежали в якутском архиве, пока в 1736 году их не нашёл историк Миллер.",
+      "fact_en": "Reports of this expedition lay in the Yakutsk archives until the historian Müller found them in 1736.",
+      "source_url": "https://en.wikipedia.org/wiki/Semyon_Dezhnev"
+    },
+    {
+      "id": "great_northern_expedition",
+      "type": "journey",
+      "year": 1733,
+      "title_ru": "Великая Северная экспедиция",
+      "title_en": "Great Northern Expedition",
+      "creator_ids": [
+        "bering"
+      ],
+      "cast": [],
+      "summary_ru": "Грандиозное государственное предприятие: картографы нанесли на карту арктический берег Сибири и открыли путь к Аляске.",
+      "summary_en": "A huge state enterprise that mapped Siberia's Arctic coast and brought Europeans to Alaska and the Aleutians.",
+      "fact_ru": "Натуралист Стеллер описал множество неизвестных животных и растений, в том числе огромную морскую корову.",
+      "fact_en": "The naturalist Steller described many unknown animals and plants, including a giant sea cow.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Northern_Expedition",
+      "end_year": 1743,
+      "approximate": true
+    },
+    {
+      "id": "cook_first_voyage",
+      "type": "journey",
+      "year": 1768,
+      "title_ru": "Первое плавание по Тихому океану",
+      "title_en": "First Pacific voyage",
+      "creator_ids": [
+        "cook"
+      ],
+      "cast": [],
+      "summary_ru": "Экспедиция на «Индеворе» наблюдала на Таити прохождение Венеры по диску Солнца, затем обследовала Новую Зеландию.",
+      "summary_en": "An expedition aboard HMS Endeavour watched the transit of Venus from Tahiti and then explored New Zealand.",
+      "fact_ru": "Чтобы матросы ели квашеную капусту, её сначала подавали офицерам: после этого команда сама захотела того же.",
+      "fact_en": "To get the sailors to eat sauerkraut, it was first served to the officers, after which the men wanted it too.",
+      "source_url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook",
+      "end_year": 1771
+    },
+    {
+      "id": "baret_circumnavigation",
+      "type": "journey",
+      "year": 1766,
+      "title_ru": "Кругосветное плавание с Бугенвилем",
+      "title_en": "Round-the-world voyage with Bougainville",
+      "creator_ids": [
+        "baret"
+      ],
+      "cast": [],
+      "summary_ru": "Помощница натуралиста Коммерсона поднялась на борт французской экспедиции под видом слуги-мужчины и обошла земной шар.",
+      "summary_en": "Assistant to the naturalist Commerson, she boarded a French expedition as a male servant and went around the globe.",
+      "fact_ru": "Участница отправилась в путь под мужским именем Жан и вернулась во Францию лишь спустя годы, вероятно в 1775-м.",
+      "fact_en": "She set out under the man's name Jean and got back to France only years later, probably in 1775.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeanne_Baret",
+      "end_year": 1775
+    },
+    {
+      "id": "humboldt_american_expedition",
+      "type": "journey",
+      "year": 1799,
+      "title_ru": "Экспедиция в Южную Америку",
+      "title_en": "Expedition to South America",
+      "creator_ids": [
+        "humboldt"
+      ],
+      "cast": [],
+      "summary_ru": "Немецкий натуралист и французский ботаник Бонплан годами изучали природу испанских колоний Нового Света.",
+      "summary_en": "A German naturalist and the French botanist Bonpland spent years studying the nature of Spain's New World colonies.",
+      "fact_ru": "Изучая электрических угрей, оба исследователя получили болезненные удары, а на Чимборасо поднялись до 5878 метров.",
+      "fact_en": "While studying electric eels both explorers received painful shocks, and on Chimborazo they climbed to 5,878 metres.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_von_Humboldt",
+      "end_year": 1804
+    },
+    {
+      "id": "lewis_and_clark_expedition",
+      "type": "journey",
+      "year": 1804,
+      "title_ru": "Поход через Америку к Тихому океану",
+      "title_en": "Overland expedition to the Pacific",
+      "creator_ids": [
+        "lewis_clark"
+      ],
+      "cast": [],
+      "summary_ru": "Отряд военных и добровольцев прошёл по неизведанному для США западу до океана и описал более 200 видов растений и животных.",
+      "summary_en": "A party of soldiers and volunteers crossed the West to the ocean and described more than 200 plant and animal species.",
+      "fact_ru": "Из животных весь путь проделал только ньюфаундленд по кличке Симен.",
+      "fact_en": "The only animal to complete the whole trip was a Newfoundland dog named Seaman.",
+      "source_url": "https://en.wikipedia.org/wiki/Lewis_and_Clark_Expedition",
+      "end_year": 1806
+    },
+    {
+      "id": "russian_antarctic_expedition",
+      "type": "journey",
+      "year": 1819,
+      "title_ru": "Первая русская антарктическая экспедиция",
+      "title_en": "First Russian Antarctic Expedition",
+      "creator_ids": [
+        "bellingshausen"
+      ],
+      "cast": [],
+      "summary_ru": "Шлюпы «Восток» и «Мирный» ушли далеко на юг; моряки открыли и назвали 29 островов.",
+      "summary_en": "The sloops Vostok and Mirny sailed far south, and their crews discovered and named 29 islands.",
+      "fact_ru": "Командир однажды велел заварить чай на воде из растопленного айсберга, не предупредив офицеров, и всем понравилось.",
+      "fact_en": "The commander once had tea brewed from melted iceberg ice without telling his officers, and everyone liked it.",
+      "source_url": "https://en.wikipedia.org/wiki/First_Russian_Antarctic_Expedition",
+      "end_year": 1821
+    },
+    {
+      "id": "first_russian_circumnavigation",
+      "type": "journey",
+      "year": 1803,
+      "title_ru": "Первое русское кругосветное плавание",
+      "title_en": "First Russian circumnavigation",
+      "creator_ids": [
+        "krusenstern"
+      ],
+      "cast": [],
+      "summary_ru": "Шлюпы «Надежда» и «Нева» обошли земной шар, а по пути доставили посольство в Японию.",
+      "summary_en": "The sloops Nadezhda and Neva went around the globe, carrying an embassy to Japan along the way.",
+      "fact_ru": "На борту держали живность, включая корову с телёнком, а японцы так и не пустили русского посланника в страну.",
+      "fact_en": "Livestock aboard included a cow with its calf, and the Japanese never let the Russian envoy into their country.",
+      "source_url": "https://en.wikipedia.org/wiki/First_Russian_circumnavigation",
+      "end_year": 1806
+    },
+    {
+      "id": "victoria_falls_exploration",
+      "type": "journey",
+      "year": 1855,
+      "title_ru": "Открытие водопада Виктория",
+      "title_en": "Sighting of Victoria Falls",
+      "creator_ids": [
+        "livingstone"
+      ],
+      "cast": [],
+      "summary_ru": "Во время перехода по югу Африки европеец впервые увидел, как Замбези обрушивается с огромного уступа, и назвал это место в честь королевы.",
+      "summary_en": "While crossing southern Africa, a European saw a huge cataract on the Zambezi for the first time and named it after the British queen.",
+      "fact_ru": "Местное название Моси-оа-Тунья означает «гремящий дым», и им пользуются до сих пор.",
+      "fact_en": "The local name Mosi-oa-Tunya means \"the smoke that thunders\" and is still in common use.",
+      "source_url": "https://en.wikipedia.org/wiki/Victoria_Falls"
+    },
+    {
+      "id": "przhevalsky_first_central_asian_expedition",
+      "type": "journey",
+      "year": 1870,
+      "title_ru": "Первая экспедиция в Центральную Азию",
+      "title_en": "First Central Asian expedition",
+      "creator_ids": [
+        "przhevalsky"
+      ],
+      "cast": [],
+      "summary_ru": "Из Кяхты путь пролёг через пустыню Гоби в Пекин, к верховьям Янцзы и дальше в Тибет.",
+      "summary_en": "Setting out from Kyakhta, the party crossed the Gobi to Beijing, explored the upper Yangtze and pushed on into Tibet.",
+      "fact_ru": "Из похода привезли около 5000 растений, 1000 птиц и 3000 видов насекомых.",
+      "fact_en": "The journey brought back some 5,000 plants, 1,000 birds and 3,000 insect species.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikolay_Przhevalsky",
+      "end_year": 1873
+    },
+    {
+      "id": "miklouho_maclay_new_guinea",
+      "type": "journey",
+      "year": 1871,
+      "title_ru": "Жизнь на Новой Гвинее",
+      "title_en": "Life in New Guinea",
+      "creator_ids": [
+        "miklouho_maclay"
+      ],
+      "cast": [],
+      "summary_ru": "Учёный поселился на северо-востоке большого тропического острова и изучал быт и обычаи людей, почти не знавших европейцев.",
+      "summary_en": "A scientist settled in the north-east of a large tropical island to study the life and customs of people who had barely met Europeans.",
+      "fact_ru": "Лев Толстой писал исследователю, что тот первым на опыте доказал: человек везде человек.",
+      "fact_en": "Leo Tolstoy wrote to the researcher that he had been the first to prove by experience that man is man everywhere.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicholas_Miklouho-Maclay"
+    },
+    {
+      "id": "nansen_fram_expedition",
+      "type": "journey",
+      "year": 1893,
+      "title_ru": "Дрейф на «Фраме» к Северному полюсу",
+      "title_en": "Nansen's Fram expedition",
+      "creator_ids": [
+        "nansen"
+      ],
+      "cast": [],
+      "summary_ru": "Судно намеренно вморозили в арктические льды, чтобы течение пронесло его через макушку планеты, а потом двое пошли дальше на собаках.",
+      "summary_en": "A ship was deliberately frozen into Arctic ice so the current would carry it across the top of the world; two men then pushed on with dog sledges.",
+      "fact_ru": "Замысел подсказали обломки американского судна «Жаннетта», которые через три года нашлись у берегов Гренландии.",
+      "fact_en": "The idea came from relics of the American vessel Jeannette that turned up off Greenland three years after she sank.",
+      "source_url": "https://en.wikipedia.org/wiki/Nansen's_Fram_expedition",
+      "end_year": 1896
+    },
+    {
+      "id": "nellie_bly_around_the_world",
+      "type": "journey",
+      "year": 1889,
+      "title_ru": "Кругосветное путешествие за 72 дня",
+      "title_en": "Around the world in 72 days",
+      "creator_ids": [
+        "nellie_bly"
+      ],
+      "cast": [],
+      "summary_ru": "Репортёрша газеты New York World обогнула земной шар на пароходах и поездах, чтобы побить рекорд Филеаса Фогга из романа Жюля Верна.",
+      "summary_en": "A New York World reporter circled the globe by steamer and train to beat Phileas Fogg, the hero of Jules Verne's novel.",
+      "fact_ru": "По дороге путешественница заехала в Амьен к Жюлю Верну, а в Сингапуре купила обезьянку.",
+      "fact_en": "On the way the traveller called on Jules Verne in Amiens and bought a monkey in Singapore.",
+      "source_url": "https://en.wikipedia.org/wiki/Around_the_World_in_Seventy-Two_Days",
+      "end_year": 1890
+    },
+    {
+      "id": "amundsen_south_pole",
+      "type": "journey",
+      "year": 1911,
+      "title_ru": "Поход к Южному полюсу",
+      "title_en": "Amundsen's South Pole expedition",
+      "creator_ids": [
+        "amundsen"
+      ],
+      "cast": [],
+      "summary_ru": "Пять норвежцев на лыжах и с собачьими упряжками поднялись на антарктическое плато и первыми добрались до самой южной точки Земли.",
+      "summary_en": "Five Norwegians with skis and sled dogs climbed onto the Antarctic plateau and were the first to stand at the bottom of the globe.",
+      "fact_ru": "Команда думала, что идёт в Арктику: настоящую цель ей раскрыли только у Мадейры.",
+      "fact_en": "The crew believed they were bound for the Arctic and learned the real destination only at Madeira.",
+      "source_url": "https://en.wikipedia.org/wiki/Amundsen's_South_Pole_expedition",
+      "end_year": 1912
+    },
+    {
+      "id": "terra_nova_expedition",
+      "type": "journey",
+      "year": 1910,
+      "title_ru": "Экспедиция на «Терра Нове»",
+      "title_en": "Terra Nova Expedition",
+      "creator_ids": [
+        "scott"
+      ],
+      "cast": [],
+      "summary_ru": "Британцы дошли до Южного полюса в январе 1912 года и увидели, что норвежцы их опередили. Все пятеро погибли на обратном пути.",
+      "summary_en": "A British party reached the South Pole in January 1912 to find the Norwegians had got there first. All five died on the way back.",
+      "fact_ru": "Рядом с погибшими нашли окаменелости дерева глоссоптерис: они показали, что на ледяном материке когда-то росли леса.",
+      "fact_en": "Fossils of the Glossopteris tree found with the dead showed that the icy continent was once forested.",
+      "source_url": "https://en.wikipedia.org/wiki/Terra_Nova_Expedition",
+      "end_year": 1913
+    },
+    {
+      "id": "imperial_trans_antarctic_expedition",
+      "type": "journey",
+      "year": 1914,
+      "title_ru": "Попытка пересечь Антарктиду по суше",
+      "title_en": "Imperial Trans-Antarctic Expedition",
+      "creator_ids": [
+        "shackleton"
+      ],
+      "cast": [],
+      "summary_ru": "Корабль раздавили льды моря Уэдделла, и переход через материк обернулся борьбой за жизнь: лагеря на льдинах и плавание на шлюпках.",
+      "summary_en": "Ice crushed the ship in the Weddell Sea, turning a planned continental crossing into a fight for survival on floes and in lifeboats.",
+      "fact_ru": "Шестеро прошли в открытой шлюпке 1300 км до Южной Георгии, а обломки затонувшего судна нашли лишь в 2022 году.",
+      "fact_en": "Six men sailed an open boat 1,300 km to South Georgia, and the wreck of the lost ship was found only in 2022.",
+      "source_url": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition",
+      "end_year": 1917
+    },
+    {
+      "id": "bell_hail_journey",
+      "type": "journey",
+      "year": 1913,
+      "title_ru": "Путешествие по Аравии в Хаиль",
+      "title_en": "Arabian journey to Ha'il",
+      "creator_ids": [
+        "bell"
+      ],
+      "cast": [],
+      "summary_ru": "Караванный путь около 2900 км из Дамаска в город в глубине полуострова, оттуда в Багдад и обратно.",
+      "summary_en": "A caravan ride of some 1,800 miles from Damascus to a town deep in the desert peninsula, on to Baghdad and back again.",
+      "fact_ru": "В городе, охваченном борьбой за власть, гостью одиннадцать дней держали под стражей.",
+      "fact_en": "In a city torn by struggles for power, the visitor was held prisoner for eleven days.",
+      "source_url": "https://en.wikipedia.org/wiki/Gertrude_Bell",
+      "end_year": 1914
+    },
+    {
+      "id": "david_neel_journey_to_lhasa",
+      "type": "journey",
+      "year": 1924,
+      "title_ru": "Тайное путешествие в Лхасу",
+      "title_en": "Journey to Lhasa",
+      "creator_ids": [
+        "david_neel"
+      ],
+      "cast": [],
+      "summary_ru": "Француженка под видом нищенки пробралась вместе с молодым ламой в столицу Тибета, куда иностранцев не пускали.",
+      "summary_en": "Disguised as a beggar, a Frenchwoman slipped with a young lama into the capital of Tibet, which was closed to foreigners.",
+      "fact_ru": "Под лохмотьями были спрятаны компас, пистолет и кошелёк на случай выкупа, а фотоаппарат брать не рискнули.",
+      "fact_en": "Hidden under the rags were a compass, a pistol and ransom money, while a camera was judged too risky to carry.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandra_David-N%C3%A9el"
+    },
+    {
+      "id": "spirit_of_st_louis_flight",
+      "type": "journey",
+      "year": 1927,
+      "title_ru": "Одиночный перелёт из Нью-Йорка в Париж",
+      "title_en": "Spirit of St. Louis flight",
+      "creator_ids": [
+        "lindbergh"
+      ],
+      "cast": [],
+      "summary_ru": "Лётчик за 33 с половиной часа пересёк океан на одномоторном самолёте, не сделав ни одной посадки, и получил приз Ортейга.",
+      "summary_en": "A lone pilot crossed the ocean nonstop in a single-engine plane in 33 and a half hours, winning the Orteig Prize.",
+      "fact_ru": "Баки разместили перед кабиной, поэтому переднего стекла у самолёта не было и смотреть можно было через боковые окна.",
+      "fact_en": "Fuel tanks sat in front of the cockpit, so the plane had no windshield and the pilot had only side windows to see through.",
+      "source_url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"
+    },
+    {
+      "id": "earhart_solo_transatlantic_flight",
+      "type": "journey",
+      "year": 1932,
+      "title_ru": "Одиночный перелёт женщины через Атлантику",
+      "title_en": "Solo transatlantic flight",
+      "creator_ids": [
+        "earhart"
+      ],
+      "cast": [],
+      "summary_ru": "Вылетев из Харбор-Грейса на Ньюфаундленде, лётчица одна пересекла океан без посадок, несмотря на ветер, лёд и неполадки.",
+      "summary_en": "Taking off from Harbour Grace in Newfoundland, a woman flew the ocean alone and nonstop despite winds, ice and mechanical trouble.",
+      "fact_ru": "Вместо Парижа самолёт сел на пастбище в Северной Ирландии. Работнику фермы гостья сообщила, что прилетела из Америки.",
+      "fact_en": "Instead of Paris the plane came down in a pasture in Northern Ireland, where the pilot told a farm hand she had come from America.",
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Earhart"
+    },
+    {
+      "id": "chkalov_transpolar_flight",
+      "type": "journey",
+      "year": 1937,
+      "title_ru": "Перелёт из Москвы в США через Северный полюс",
+      "title_en": "Transpolar flight from Moscow to the USA",
+      "creator_ids": [
+        "chkalov"
+      ],
+      "cast": [],
+      "summary_ru": "Самолёт АНТ-25 за 63 часа проложил воздушный путь из Европы к тихоокеанскому побережью Америки над вершиной планеты.",
+      "summary_en": "An ANT-25 flew for 63 hours over the top of the world, pioneering an air route linking Europe with America's Pacific coast.",
+      "fact_ru": "Конечной точкой стал Ванкувер в американском штате Вашингтон, где в 1975 году лётчикам поставили памятник.",
+      "fact_en": "The journey ended at Vancouver in the US state of Washington, where a monument to it was dedicated in 1975.",
+      "source_url": "https://en.wikipedia.org/wiki/Valery_Chkalov"
+    },
+    {
+      "id": "north_pole_1",
+      "type": "journey",
+      "year": 1937,
+      "title_ru": "Первая дрейфующая станция «Северный полюс»",
+      "title_en": "North Pole-1 drifting station",
+      "creator_ids": [
+        "papanin"
+      ],
+      "cast": [],
+      "summary_ru": "Четыре человека высадились с самолёта на льдину у макушки планеты и вели научные наблюдения, пока её несло по океану.",
+      "summary_en": "Four people were landed by plane on an ice floe at the top of the world and made scientific observations as it carried them across the ocean.",
+      "fact_ru": "Льдина прошла около 2850 км, и в феврале 1938 года людей сняли с неё ледоколы у восточного берега Гренландии.",
+      "fact_en": "The floe travelled some 2,850 km before icebreakers took the men off near the east coast of Greenland in February 1938.",
+      "source_url": "https://en.wikipedia.org/wiki/North_Pole-1",
+      "end_year": 1938
+    },
+    {
+      "id": "kon_tiki_expedition",
+      "type": "journey",
+      "year": 1947,
+      "title_ru": "Плавание на «Кон-Тики»",
+      "title_en": "Kon-Tiki expedition",
+      "creator_ids": [
+        "heyerdahl"
+      ],
+      "cast": [],
+      "summary_ru": "На бальсовом плоту шестеро прошли от Перу до Полинезии, чтобы доказать возможность такого пути в древности. Саму гипотезу о заселении наука отвергает.",
+      "summary_en": "Six people sailed a balsa raft from Peru to Polynesia to show the voyage was possible in antiquity; science rejects the settlement theory behind it.",
+      "fact_ru": "Через 101 день всё кончилось на рифе атолла Рароиа, а документальный фильм об этой истории получил «Оскара».",
+      "fact_en": "The voyage lasted 101 days and ended on a reef at Raroia atoll, and a documentary about it won an Academy Award.",
+      "source_url": "https://en.wikipedia.org/wiki/Kon-Tiki_expedition"
+    },
+    {
+      "id": "everest_first_ascent",
+      "type": "journey",
+      "year": 1953,
+      "title_ru": "Первое восхождение на Эверест",
+      "title_en": "First ascent of Everest",
+      "creator_ids": [
+        "hillary"
+      ],
+      "cast": [],
+      "summary_ru": "Новозеландец и шерпа из британской экспедиции под руководством Джона Ханта поднялись на высочайшую вершину мира.",
+      "summary_en": "A New Zealander and a Sherpa from John Hunt's British expedition climbed to the top of the world's highest mountain.",
+      "fact_ru": "На вершине один оставил в дар шоколад, а другой крестик, полученный от руководителя экспедиции.",
+      "fact_en": "At the summit one man left chocolates as an offering and the other a cross given to him by the expedition leader.",
+      "source_url": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition"
+    },
+    {
+      "id": "swiss_everest_expedition_1952",
+      "type": "journey",
+      "year": 1952,
+      "title_ru": "Швейцарская попытка восхождения на Эверест",
+      "title_en": "1952 Swiss Mount Everest expedition",
+      "creator_ids": [
+        "tenzing"
+      ],
+      "cast": [],
+      "summary_ru": "Шерпа и альпинист из Женевы Раймон Ламбер по юго-восточному гребню поднялись на 8595 м, установив рекорд высоты, но вершины не достигли.",
+      "summary_en": "A Sherpa and Raymond Lambert, a climber from Geneva, reached 8,595 m on the southeast ridge, an altitude record, but fell short of the summit.",
+      "fact_ru": "Ночь у вершины двое провели без спальных мешков и примуса, растапливая снег над свечой.",
+      "fact_en": "The pair spent a night near the top with no sleeping bags or stove, melting snow over a candle.",
+      "source_url": "https://en.wikipedia.org/wiki/1952_Swiss_Mount_Everest_expedition"
+    },
+    {
+      "id": "aqua_lung_dives",
+      "type": "journey",
+      "year": 1943,
+      "title_ru": "Первые погружения с аквалангом",
+      "title_en": "First Aqua-Lung dives",
+      "creator_ids": [
+        "cousteau"
+      ],
+      "cast": [],
+      "summary_ru": "Новый дыхательный прибор с баллонами сжатого воздуха позволил человеку свободно плавать под водой и долго там оставаться.",
+      "summary_en": "A new breathing set with compressed-air cylinders let a diver swim freely underwater and stay down for long periods.",
+      "fact_ru": "Ключевой клапан инженер Эмиль Ганьян переделал из устройства для газогенераторов, нужных из-за нехватки топлива в оккупации.",
+      "fact_en": "Engineer Émile Gagnan had adapted the key valve for gas generators, a response to fuel shortages under German occupation.",
+      "source_url": "https://en.wikipedia.org/wiki/Aqua-Lung"
+    },
+    {
+      "id": "trieste_challenger_deep_dive",
+      "type": "journey",
+      "year": 1960,
+      "title_ru": "Погружение «Триеста» на дно Марианской впадины",
+      "title_en": "Trieste dive into the Challenger Deep",
+      "creator_ids": [
+        "piccard"
+      ],
+      "cast": [],
+      "summary_ru": "Батискаф с двумя людьми на борту впервые достиг самой глубокой известной точки Мирового океана, около 10 900 метров.",
+      "summary_en": "A bathyscaphe carried two men to the lowest known point on the sea floor, about 10,900 metres down, for the first time.",
+      "fact_ru": "На пути вниз, после отметки 9000 метров, треснуло одно из наружных окон, и весь аппарат содрогнулся.",
+      "fact_en": "On the way down, past 9,000 metres, one of the outer window panes cracked and shook the whole vessel.",
+      "source_url": "https://en.wikipedia.org/wiki/Trieste_(bathyscaphe)"
+    },
+    {
+      "id": "vostok_1",
+      "type": "journey",
+      "year": 1961,
+      "title_ru": "Первый полёт человека в космос",
+      "title_en": "Vostok 1",
+      "creator_ids": [
+        "gagarin"
+      ],
+      "cast": [],
+      "summary_ru": "Космонавт за 108 минут от старта до посадки сделал один виток вокруг Земли.",
+      "summary_en": "A cosmonaut made a single orbit of the Earth in a flight lasting 108 minutes from launch to landing.",
+      "fact_ru": "Ручное управление заблокировали, а код на случай аварии положили на борту в конверт, хотя пилоту заранее сообщили его и так.",
+      "fact_en": "The manual controls were locked and the unlock code sealed in an envelope on board, though the pilot had been told it anyway.",
+      "source_url": "https://en.wikipedia.org/wiki/Vostok_1"
+    },
+    {
+      "id": "vostok_6",
+      "type": "journey",
+      "year": 1963,
+      "title_ru": "Первый полёт женщины в космос",
+      "title_en": "Vostok 6",
+      "creator_ids": [
+        "tereshkova"
+      ],
+      "cast": [],
+      "summary_ru": "Бывшая ткачиха одна провела почти трое суток на орбите и 48 раз облетела Землю.",
+      "summary_en": "A former mill worker spent almost three days alone in orbit and circled the Earth 48 times.",
+      "fact_ru": "В эфире космонавтка отзывалась на позывной «Чайка», и позже так назвали астероид.",
+      "fact_en": "The call sign on this flight was Chaika, \"seagull\", a name later given to an asteroid.",
+      "source_url": "https://en.wikipedia.org/wiki/Vostok_6"
+    },
+    {
+      "id": "voskhod_2",
+      "type": "journey",
+      "year": 1965,
+      "title_ru": "Первый выход человека в открытый космос",
+      "title_en": "Voskhod 2",
+      "creator_ids": [
+        "leonov"
+      ],
+      "cast": [],
+      "summary_ru": "Из двухместного корабля через надувной шлюз космонавт выбрался наружу и провёл там 12 минут на привязи.",
+      "summary_en": "Leaving a two-seat spacecraft through an inflatable airlock, a cosmonaut spent 12 minutes outside on a tether.",
+      "fact_ru": "Скафандр раздулся так, что вернуться в шлюз не получалось, пока давление не стравили ниже безопасного предела.",
+      "fact_en": "The spacesuit ballooned so much that re-entry was impossible until its pressure was bled below safety limits.",
+      "source_url": "https://en.wikipedia.org/wiki/Voskhod_2"
+    },
+    {
+      "id": "apollo_11",
+      "type": "journey",
+      "year": 1969,
+      "title_ru": "Первая высадка людей на Луну",
+      "title_en": "Apollo 11",
+      "creator_ids": [
+        "armstrong"
+      ],
+      "cast": [],
+      "summary_ru": "Двое астронавтов посадили лунный модуль в Море Спокойствия и вышли на поверхность, пока третий ждал их на орбите.",
+      "summary_en": "Two astronauts set a lunar module down in the Sea of Tranquility and walked outside while a third waited in orbit.",
+      "fact_ru": "Командир взял с собой кусочки дерева и ткани от самолёта братьев Райт, летавшего в 1903 году.",
+      "fact_en": "The commander carried pieces of wood and fabric from the aeroplane the Wright brothers flew in 1903.",
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_11"
+    },
+    {
+      "id": "tabei_everest_1975",
+      "type": "journey",
+      "year": 1975,
+      "title_ru": "Первое восхождение женщины на Эверест",
+      "title_en": "First ascent of Everest by a woman",
+      "creator_ids": [
+        "tabei"
+      ],
+      "cast": [],
+      "summary_ru": "Японка вместе с проводником-шерпом Ангом Церингом достигла высочайшей вершины мира 16 мая.",
+      "summary_en": "On 16 May a climber from Japan and her Sherpa guide Ang Tsering reached the top of the world's highest mountain.",
+      "fact_ru": "За двенадцать дней до успеха лагерь на высоте 6300 метров накрыла лавина.",
+      "fact_en": "Twelve days before the success, an avalanche struck the team's camp at 6,300 metres.",
+      "source_url": "https://en.wikipedia.org/wiki/Junko_Tabei"
     }
   ],
   "people": [
@@ -15931,6 +16663,1326 @@
         }
       ],
       "facts_url": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell"
+    },
+    {
+      "id": "leif_erikson",
+      "name_ru": "Лейф Эрикссон",
+      "name_en": "Leif Erikson",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 970",
+      "bio_ru": "Скандинавский мореход, сын Эрика Рыжего, выросший в Гренландии. Считается первым европейцем, дошедшим до Америки.",
+      "bio_en": "Norse seafarer, son of Erik the Red, raised in Greenland and regarded as the first European to reach America.",
+      "source_url": "https://en.wikipedia.org/wiki/Leif_Erikson",
+      "credit_work_ids": [
+        "vinland_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "За спасение исландцев, потерпевших крушение, мореход получил прозвище «Счастливый».",
+          "text_en": "Rescuing shipwrecked Icelanders earned this seafarer the nickname \"the Lucky\"."
+        },
+        {
+          "text_ru": "Первую статую этого мореплавателя открыли в Бостоне в 1887 году.",
+          "text_en": "The first statue of this seafarer was unveiled in Boston in 1887."
+        },
+        {
+          "text_ru": "Конгресс США в 1964 году просил президента объявить 9 октября днём памяти этого морехода.",
+          "text_en": "In 1964 the US Congress asked the president to proclaim 9 October a day in this seafarer's honour."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Leif_Erikson"
+    },
+    {
+      "id": "marco_polo",
+      "name_ru": "Марко Поло",
+      "name_en": "Marco Polo",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1254",
+      "bio_ru": "Венецианский купец и путешественник. Много лет провёл в Азии и при дворе Хубилая, а потом рассказал об этом в книге.",
+      "bio_en": "Venetian merchant and traveller who spent many years in Asia at the court of Kublai Khan and later described it in a book.",
+      "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "credit_work_ids": [
+        "marco_polo_journey"
+      ],
+      "facts": [
+        {
+          "text_ru": "Во время войны Венеции с Генуей он попал в плен и вышел на свободу в 1299 году.",
+          "text_en": "Captured during Venice's war with Genoa, he was released in 1299."
+        },
+        {
+          "text_ru": "Вернувшись из дальних краёв, купец в 1300 году женился на венецианке Донате Бадоэр.",
+          "text_en": "In 1300 the merchant married a Venetian woman, Donata Badoèr."
+        },
+        {
+          "text_ru": "Путешественника похоронили в венецианской церкви Сан-Лоренцо.",
+          "text_en": "The traveller was buried in the church of San Lorenzo in Venice."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Marco_Polo"
+    },
+    {
+      "id": "ibn_battuta",
+      "name_ru": "Ибн Баттута",
+      "name_en": "Ibn Battuta",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1304",
+      "bio_ru": "Путешественник и учёный-законовед из Танжера. Около тридцати лет провёл в пути по Африке, Азии и Пиренейскому полуострову.",
+      "bio_en": "Traveller and legal scholar from Tangier who spent about thirty years on the road in Africa, Asia and the Iberian Peninsula.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+      "credit_work_ids": [
+        "ibn_battuta_travels"
+      ],
+      "facts": [
+        {
+          "text_ru": "Уроженец Танжера получил от султана Дели должность кади, то есть мусульманского судьи.",
+          "text_en": "This native of Tangier was appointed a qadi, a Muslim judge, by the Sultan of Delhi."
+        },
+        {
+          "text_ru": "На Мальдивах учёный занял пост главного судьи и женился на женщине из правящей семьи.",
+          "text_en": "In the Maldives the scholar became chief judge and married into the ruling family."
+        },
+        {
+          "text_ru": "Делийский правитель поручил ему посольство в Китай, но до цели оно не добралось.",
+          "text_en": "The ruler of Delhi put him in charge of an embassy to China that never got there."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ibn_Battuta"
+    },
+    {
+      "id": "zheng_he",
+      "name_ru": "Чжэн Хэ",
+      "name_en": "Zheng He",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1371",
+      "bio_ru": "Китайский флотоводец эпохи Мин из мусульманской семьи в Юньнани. Придворный евнух, возглавивший огромные морские экспедиции.",
+      "bio_en": "Chinese admiral of the Ming era, born to a Muslim family in Yunnan, a court eunuch who led vast maritime expeditions.",
+      "source_url": "https://en.wikipedia.org/wiki/Zheng_He",
+      "credit_work_ids": [
+        "ming_treasure_voyages"
+      ],
+      "facts": [
+        {
+          "text_ru": "При рождении будущий флотоводец носил имя Ма Хэ, а новую фамилию получил от императора.",
+          "text_en": "Born Ma He, the future admiral received a new surname from the emperor."
+        },
+        {
+          "text_ru": "В 1381 году, ещё мальчиком, он попал в плен к минским войскам в Юньнани.",
+          "text_en": "In 1381, while still a boy, he was captured by Ming troops in Yunnan."
+        },
+        {
+          "text_ru": "Его гробница в Нанкине пуста: считается, что флотоводца похоронили в море.",
+          "text_en": "His tomb in Nanjing is empty, as the admiral is believed to have been buried at sea."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Zheng_He"
+    },
+    {
+      "id": "dias",
+      "name_ru": "Бартоломеу Диаш",
+      "name_en": "Bartolomeu Dias",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1450",
+      "bio_ru": "Португальский мореплаватель. Первым из европейцев обогнул южную оконечность Африки и открыл путь в Индийский океан.",
+      "bio_en": "Portuguese navigator, the first European to round the southern tip of Africa, opening the way to the Indian Ocean.",
+      "source_url": "https://en.wikipedia.org/wiki/Bartolomeu_Dias",
+      "credit_work_ids": [
+        "cape_of_good_hope_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1481 году моряк участвовал в экспедиции, строившей крепость Сан-Жоржи-да-Мина.",
+          "text_en": "In 1481 the sailor joined the expedition that built the fortress of São Jorge da Mina."
+        },
+        {
+          "text_ru": "Внук этого мореплавателя по имени Паулу стал первым губернатором португальской Анголы.",
+          "text_en": "This navigator's grandson Paulo became the first governor of Portuguese Angola."
+        },
+        {
+          "text_ru": "Мореплаватель погиб в 1500 году, когда буря потопила его корабль у юга Африки.",
+          "text_en": "The navigator died in 1500 when a storm sank his ship off southern Africa."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Bartolomeu_Dias"
+    },
+    {
+      "id": "columbus",
+      "name_ru": "Христофор Колумб",
+      "name_en": "Christopher Columbus",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1451",
+      "bio_ru": "Мореплаватель из Генуи на службе у испанской короны. Его плавания через Атлантику связали Европу с Америкой.",
+      "bio_en": "Genoese navigator in the service of the Spanish Crown whose Atlantic voyages linked Europe with the Americas.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Columbus",
+      "credit_work_ids": [
+        "columbus_first_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец будущего мореплавателя, Доменико, зарабатывал на жизнь тем, что ткал шерсть.",
+          "text_en": "The future navigator's father, Domenico, made his living as a wool weaver."
+        },
+        {
+          "text_ru": "По собственным словам этого генуэзца, впервые в море он вышел уже в 14 лет.",
+          "text_en": "By this Genoese sailor's own account, he first went to sea at the age of 14."
+        },
+        {
+          "text_ru": "Застряв на Ямайке, он предсказал лунное затмение 1504 года и тем добился, чтобы местные жители снабжали его людей едой.",
+          "text_en": "Stranded on Jamaica, he predicted a 1504 lunar eclipse and so persuaded the islanders to keep feeding his men."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Christopher_Columbus"
+    },
+    {
+      "id": "vasco_da_gama",
+      "name_ru": "Васко да Гама",
+      "name_en": "Vasco da Gama",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1460",
+      "bio_ru": "Португальский мореплаватель из Синиша. Первым из европейцев дошёл морем до Индии и позже стал её вице-королём.",
+      "bio_en": "Portuguese navigator from Sines, the first European to reach India by sea, who later became its viceroy.",
+      "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+      "credit_work_ids": [
+        "sea_route_to_india"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1519 году мореплаватель получил титул первого графа Видигейры.",
+          "text_en": "In 1519 the navigator was made the first Count of Vidigueira."
+        },
+        {
+          "text_ru": "Во время подводного землетрясения 1524 года он, по рассказам, успокаивал команду словами, что само море трепещет перед ними.",
+          "text_en": "During an undersea earthquake in 1524 he reportedly told his crew that even the sea trembled before them."
+        },
+        {
+          "text_ru": "Примерно через три месяца после прибытия в Индию вице-королём он умер от малярии в Кочине.",
+          "text_en": "About three months after arriving in India as viceroy, he died of malaria in Cochin."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+    },
+    {
+      "id": "nikitin",
+      "name_ru": "Афанасий Никитин",
+      "name_en": "Afanasy Nikitin",
+      "roles": [
+        "explorer"
+      ],
+      "born": "XV век",
+      "bio_ru": "Купец из Твери, один из первых русских путешественников в Индию, оставивший подробные записки о своей дороге.",
+      "bio_en": "Merchant from Tver, one of the first Russians to travel to India, who left detailed notes about his journey.",
+      "source_url": "https://en.wikipedia.org/wiki/Afanasy_Nikitin",
+      "credit_work_ids": [
+        "journey_beyond_three_seas"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1955 году на берегу Волги в Твери ему поставили бронзовый памятник.",
+          "text_en": "In 1955 a bronze monument to him was erected on the bank of the Volga in Tver."
+        },
+        {
+          "text_ru": "Купец умер весной 1475 года неподалёку от Смоленска, так и не добравшись домой.",
+          "text_en": "The merchant died near Smolensk in spring 1475 without reaching home."
+        },
+        {
+          "text_ru": "В индийском Ревданде в память о тверском купце стоит чёрный обелиск.",
+          "text_en": "A black obelisk at Revdanda in India commemorates the merchant from Tver."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Afanasy_Nikitin"
+    },
+    {
+      "id": "piri_reis",
+      "name_ru": "Пири-реис",
+      "name_en": "Piri Reis",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1470",
+      "bio_ru": "Османский адмирал и картограф, вероятно родом из Галлиполи. Составил морские карты и подробный лоцман Средиземного моря.",
+      "bio_en": "Ottoman admiral and cartographer, probably from Gallipoli, who drew sea charts and a detailed pilot book of the Mediterranean.",
+      "source_url": "https://en.wikipedia.org/wiki/Piri_Reis",
+      "credit_work_ids": [
+        "piri_reis_map"
+      ],
+      "facts": [
+        {
+          "text_ru": "В морское дело его ввёл дядя, знаменитый корсар по имени Кемаль.",
+          "text_en": "His uncle, a noted corsair named Kemal, introduced him to life at sea."
+        },
+        {
+          "text_ru": "Составленное им руководство для моряков «Китаб-и бахрие» сохранилось более чем в 40 списках.",
+          "text_en": "More than 40 copies survive of his guide for sailors, the Kitab-ı Bahriye."
+        },
+        {
+          "text_ru": "После неудачной осады Ормуза адмирала обвинили во взятке и в 1553 году обезглавили в Каире.",
+          "text_en": "Accused of taking a bribe after a failed siege of Hormuz, the admiral was beheaded in Cairo in 1553."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Piri_Reis"
+    },
+    {
+      "id": "magellan",
+      "name_ru": "Фернан Магеллан",
+      "name_en": "Ferdinand Magellan",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1480",
+      "bio_ru": "Португальский мореплаватель на службе Испании. Возглавил поход, завершившийся первым обходом вокруг Земли.",
+      "bio_en": "Portuguese navigator in Spanish service who led the expedition that became the first to sail around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Ferdinand_Magellan",
+      "credit_work_ids": [
+        "first_circumnavigation"
+      ],
+      "facts": [
+        {
+          "text_ru": "В юности будущий капитан служил пажом королевы Элеоноры, супруги Жуана II.",
+          "text_en": "As a boy the future captain served as a page to Queen Eleanor, wife of John II."
+        },
+        {
+          "text_ru": "Ранение в ногу под марокканским Аземмуром в 1513 году оставило его хромым на всю жизнь.",
+          "text_en": "A wound received in Morocco in 1513 left him with a permanent limp."
+        },
+        {
+          "text_ru": "Капитан погиб в 1521 году в битве при Мактане на Филиппинах.",
+          "text_en": "The captain was killed in 1521 at the Battle of Mactan in the Philippines."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ferdinand_Magellan"
+    },
+    {
+      "id": "evliya_celebi",
+      "name_ru": "Эвлия Челеби",
+      "name_en": "Evliya Çelebi",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1611",
+      "bio_ru": "Османский путешественник из Стамбула. Более сорока лет ездил по империи и соседним странам и описал увиденное.",
+      "bio_en": "Ottoman traveller from Istanbul who spent over forty years journeying through the empire and its neighbours and writing about them.",
+      "source_url": "https://en.wikipedia.org/wiki/Evliya_%C3%87elebi",
+      "credit_work_ids": [
+        "seyahatname"
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец путешественника был ювелиром и служил при османском дворе.",
+          "text_en": "The traveller's father was a jeweller who worked for the Ottoman court."
+        },
+        {
+          "text_ru": "Он уверял, что в 1663 году встретил в Роттердаме коренных американцев.",
+          "text_en": "He claimed to have met Native Americans in Rotterdam in 1663."
+        },
+        {
+          "text_ru": "В Баку его удивила нефть, которая сама выходила из земли, а торговцы собирали её черпаками.",
+          "text_en": "In Baku he marvelled at oil bubbling out of the ground, which merchants collected with ladles."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Evliya_%C3%87elebi"
+    },
+    {
+      "id": "tasman",
+      "name_ru": "Абел Тасман",
+      "name_en": "Abel Tasman",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1603",
+      "bio_ru": "Нидерландский мореплаватель на службе Ост-Индской компании. Первым из европейцев достиг Тасмании и Новой Зеландии.",
+      "bio_en": "Dutch seafarer of the East India Company, the first European to reach Tasmania and New Zealand.",
+      "source_url": "https://en.wikipedia.org/wiki/Abel_Tasman",
+      "credit_work_ids": [
+        "tasman_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "Не получив образования, будущий капитан учился навигации прямо на службе.",
+          "text_en": "With no formal education, the future captain learned navigation on the job."
+        },
+        {
+          "text_ru": "В 1644 году мореплавателя назначили членом Совета юстиции в Батавии.",
+          "text_en": "In 1644 the seafarer was appointed to the Council of Justice in Batavia."
+        },
+        {
+          "text_ru": "По завещанию он оставил 25 гульденов беднякам деревни Лютьегаст.",
+          "text_en": "His will left 25 guilders to the poor of the village of Lutjegast."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Abel_Tasman"
+    },
+    {
+      "id": "dezhnev",
+      "name_ru": "Семён Дежнёв",
+      "name_en": "Semyon Dezhnev",
+      "roles": [
+        "explorer"
+      ],
+      "born": "около 1605",
+      "bio_ru": "Русский землепроходец из поморов. Прошёл морем между Азией и Америкой и основал Анадырский острог.",
+      "bio_en": "Russian explorer of Pomor origin who sailed between Asia and America and founded the Anadyr fort.",
+      "source_url": "https://en.wikipedia.org/wiki/Semyon_Dezhnev",
+      "credit_work_ids": [
+        "bering_strait_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "На Анадыре землепроходец нашёл лежбище моржей и накопил больше двух тонн моржовой кости.",
+          "text_en": "On the Anadyr the explorer found a walrus rookery and amassed over two tons of ivory."
+        },
+        {
+          "text_ru": "Имя этого землепроходца носят кратер на Марсе и ледокол, построенный в 1971 году.",
+          "text_en": "A crater on Mars and an icebreaker of 1971 bear this explorer's name."
+        },
+        {
+          "text_ru": "Свои дни этот помор окончил далеко от Арктики, в Москве, в начале 1670-х годов.",
+          "text_en": "The Pomor explorer ended his days far from the Arctic, dying in Moscow in the early 1670s."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Semyon_Dezhnev"
+    },
+    {
+      "id": "bering",
+      "name_ru": "Витус Беринг",
+      "name_en": "Vitus Bering",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1681",
+      "bio_ru": "Датчанин из Хорсенса на русской службе. Командовал экспедициями на северо-восток Азии и к берегам Аляски.",
+      "bio_en": "Dane from Horsens in Russian service who commanded expeditions to north-eastern Asia and the coast of Alaska.",
+      "source_url": "https://en.wikipedia.org/wiki/Vitus_Bering",
+      "credit_work_ids": [
+        "great_northern_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "Уроженец датского Хорсенса в 15 лет нанялся на корабль простым юнгой.",
+          "text_en": "The native of the Danish port of Horsens signed on as a ship's boy at 15."
+        },
+        {
+          "text_ru": "В 1704 году датчанин поступил на быстро растущий военный флот Петра I.",
+          "text_en": "In 1704 the Dane enlisted in Peter the Great's rapidly expanding navy."
+        },
+        {
+          "text_ru": "Могилу мореплавателя в 1991 году нашла российско-датская экспедиция.",
+          "text_en": "A Russian-Danish expedition found the navigator's grave in 1991."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Vitus_Bering"
+    },
+    {
+      "id": "cook",
+      "name_ru": "Джеймс Кук",
+      "name_en": "James Cook",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1728",
+      "bio_ru": "Британский мореплаватель и картограф из Йоркшира. Совершил три большие экспедиции по Тихому океану.",
+      "bio_en": "British navigator and cartographer from Yorkshire who led three great expeditions across the Pacific.",
+      "source_url": "https://en.wikipedia.org/wiki/James_Cook",
+      "credit_work_ids": [
+        "cook_first_voyage"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 16 лет будущий капитан служил учеником в бакалейной и галантерейной лавке.",
+          "text_en": "At 16 the future captain was a shop boy for a grocer and haberdasher."
+        },
+        {
+          "text_ru": "Во время Семилетней войны он снимал на карту подходы к реке Святого Лаврентия.",
+          "text_en": "During the Seven Years' War he charted the approaches to the St Lawrence River."
+        },
+        {
+          "text_ru": "За статью о способах предотвращать цингу капитан получил медаль Копли.",
+          "text_en": "A paper on preventing scurvy won the captain the Copley Medal."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/James_Cook"
+    },
+    {
+      "id": "baret",
+      "name_ru": "Жанна Баре",
+      "name_en": "Jeanne Baret",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1740",
+      "bio_ru": "Француженка из Бургундии, ботаник. Первой из женщин обошла вокруг света, переодевшись мужчиной.",
+      "bio_en": "French botanist from Burgundy, the first woman to circumnavigate the globe, having done so disguised as a man.",
+      "source_url": "https://en.wikipedia.org/wiki/Jeanne_Baret",
+      "credit_work_ids": [
+        "baret_circumnavigation"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1785 году морское министерство назначило ей пенсию в 200 ливров в год.",
+          "text_en": "In 1785 the Ministry of Marine granted her a pension of 200 livres a year."
+        },
+        {
+          "text_ru": "В её честь назван один из видов паслёна, а также растения из родов Polyscias и Acalypha.",
+          "text_en": "A species of nightshade and plants of the genera Polyscias and Acalypha are named in her honour."
+        },
+        {
+          "text_ru": "В 2018 году имя этой француженки получила горная цепь на Плутоне.",
+          "text_en": "In 2018 a mountain range on Pluto was named after this Frenchwoman."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jeanne_Baret"
+    },
+    {
+      "id": "humboldt",
+      "name_ru": "Александр фон Гумбольдт",
+      "name_en": "Alexander von Humboldt",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1769",
+      "bio_ru": "Немецкий натуралист из Берлина. Исследовал природу Латинской Америки и свёл знания о мире в труде «Космос».",
+      "bio_en": "German naturalist from Berlin who studied the nature of Latin America and gathered knowledge of the world in his work Cosmos.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_von_Humboldt",
+      "credit_work_ids": [
+        "humboldt_american_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "Начинал он горным инспектором и в первый же год добился резкого роста добычи золотой руды.",
+          "text_en": "He began as a mining inspector and sharply raised gold ore output in his first year."
+        },
+        {
+          "text_ru": "Президент Томас Джефферсон пригласил натуралиста в Белый дом.",
+          "text_en": "President Thomas Jefferson invited the naturalist to the White House."
+        },
+        {
+          "text_ru": "Свой многотомный труд учёный назвал греческим словом, означающим мироздание.",
+          "text_en": "The scholar titled his multivolume work with a Greek word for the ordered universe."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexander_von_Humboldt"
+    },
+    {
+      "id": "lewis_clark",
+      "name_ru": "Мериуэзер Льюис",
+      "name_en": "Meriwether Lewis",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1774",
+      "bio_ru": "Американский офицер из Виргинии, секретарь Томаса Джефферсона. Вместе с Уильямом Кларком пересёк континент.",
+      "bio_en": "American army officer from Virginia and secretary to Thomas Jefferson who crossed the continent with William Clark.",
+      "source_url": "https://en.wikipedia.org/wiki/Meriwether_Lewis",
+      "credit_work_ids": [
+        "lewis_and_clark_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "До 13 лет будущий исследователь нигде не учился, зато стал умелым охотником.",
+          "text_en": "The future explorer had no formal schooling until 13 but became a skilled hunter."
+        },
+        {
+          "text_ru": "В 1807 году Джефферсон назначил его губернатором территории Луизиана.",
+          "text_en": "In 1807 Jefferson appointed him governor of the Louisiana Territory."
+        },
+        {
+          "text_ru": "В честь этого американца названы один из видов дятла и горный хребет в нынешнем парке Глейшер.",
+          "text_en": "A species of woodpecker and a mountain range in Glacier National Park honour this American."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Meriwether_Lewis"
+    },
+    {
+      "id": "bellingshausen",
+      "name_ru": "Фаддей Беллинсгаузен",
+      "name_en": "Fabian Gottlieb von Bellingshausen",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1778",
+      "bio_ru": "Русский мореплаватель, родившийся на острове Сааремаа. Командовал экспедицией в высокие южные широты.",
+      "bio_en": "Russian navigator born on the island of Saaremaa who commanded an expedition into the far southern latitudes.",
+      "source_url": "https://en.wikipedia.org/wiki/Fabian_Gottlieb_von_Bellingshausen",
+      "credit_work_ids": [
+        "russian_antarctic_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "Уроженец Сааремаа поступил кадетом в русский флот, когда ему было всего десять лет.",
+          "text_en": "The islander from Saaremaa entered the Russian navy as a cadet when he was only ten."
+        },
+        {
+          "text_ru": "Молодым офицером моряк обошёл вокруг света на корабле «Надежда».",
+          "text_en": "As a young officer the sailor went around the world aboard the Nadezhda."
+        },
+        {
+          "text_ru": "В 1839 году мореплавателя назначили военным губернатором Кронштадта.",
+          "text_en": "In 1839 the navigator became military governor of Kronstadt."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fabian_Gottlieb_von_Bellingshausen"
+    },
+    {
+      "id": "krusenstern",
+      "name_ru": "Иван Крузенштерн",
+      "name_en": "Adam Johann von Krusenstern",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1770",
+      "bio_ru": "Русский адмирал из остзейских немцев, родившийся в Эстляндии. Руководил первым русским плаванием вокруг света.",
+      "bio_en": "Russian admiral of Baltic German stock, born in Estonia, who led Russia's first voyage around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Adam_Johann_von_Krusenstern",
+      "credit_work_ids": [
+        "first_russian_circumnavigation"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1793–1799 годах моряк служил в британском флоте и побывал в Америке, Индии и Китае.",
+          "text_en": "From 1793 to 1799 the sailor served in the British navy, visiting America, India and China."
+        },
+        {
+          "text_ru": "Среди научных трудов адмирала есть атлас Тихого океана, изданный в Петербурге в 1827 году.",
+          "text_en": "In 1827 he published an atlas of the Pacific in St Petersburg."
+        },
+        {
+          "text_ru": "Моряк умер в купленной им эстонской усадьбе Кильтси, а похоронен в Домском соборе Таллина.",
+          "text_en": "He died at Kiltsi, an Estonian manor he had bought, and was buried in Tallinn Cathedral."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Adam_Johann_von_Krusenstern"
+    },
+    {
+      "id": "livingstone",
+      "name_ru": "Давид Ливингстон",
+      "name_en": "David Livingstone",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1813",
+      "bio_ru": "Шотландский врач и миссионер из Блантайра. Исследовал внутреннюю Африку, боролся против работорговли и искал истоки Нила.",
+      "bio_en": "Scottish doctor and missionary from Blantyre who explored the African interior, opposed the slave trade and sought the source of the Nile.",
+      "source_url": "https://en.wikipedia.org/wiki/David_Livingstone",
+      "credit_work_ids": [
+        "victoria_falls_exploration"
+      ],
+      "facts": [
+        {
+          "text_ru": "С десяти лет он работал на хлопковой фабрике, связывая оборвавшиеся нити на прядильных машинах.",
+          "text_en": "From the age of ten he worked in a cotton mill, tying broken threads on the spinning machines."
+        },
+        {
+          "text_ru": "Близ деревни Маботса на него напал лев и раздробил ему левую руку.",
+          "text_en": "Near the village of Mabotsa a lion attacked him and crushed his left arm."
+        },
+        {
+          "text_ru": "Его сердце спутники похоронили в Африке под деревом, а тело понесли к побережью.",
+          "text_en": "His companions buried his heart under a tree in Africa and carried his body to the coast."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/David_Livingstone"
+    },
+    {
+      "id": "przhevalsky",
+      "name_ru": "Николай Пржевальский",
+      "name_en": "Nikolay Przhevalsky",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1839",
+      "bio_ru": "Русский географ из Смоленской губернии. Прошёл неизвестные европейцам районы Центральной Азии и описал новые виды животных.",
+      "bio_en": "Russian geographer from Smolensk Governorate who crossed parts of Central Asia unknown to Westerners and described new animal species.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikolay_Przhevalsky",
+      "credit_work_ids": [
+        "przhevalsky_first_central_asian_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1864 году он начал преподавать географию в военном училище в Варшаве.",
+          "text_en": "In 1864 he began teaching geography at a military school in Warsaw."
+        },
+        {
+          "text_ru": "Его именем названа дикая лошадь из Центральной Азии, которую он описал для европейской науки.",
+          "text_en": "A wild horse of Central Asia that he described for European science bears his name."
+        },
+        {
+          "text_ru": "Путешественник умер в Караколе на берегу Иссык-Куля незадолго до начала пятой экспедиции.",
+          "text_en": "The traveller died at Karakol on Issyk-Kul shortly before his fifth expedition was to begin."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nikolay_Przhevalsky"
+    },
+    {
+      "id": "miklouho_maclay",
+      "name_ru": "Николай Миклухо-Маклай",
+      "name_en": "Nicholas Miklouho-Maclay",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1846",
+      "bio_ru": "Русский этнограф, антрополог и биолог. Жил среди жителей Новой Гвинеи и доказывал, что все расы принадлежат к одному виду.",
+      "bio_en": "Russian ethnologist, anthropologist and biologist who lived among the people of New Guinea and argued that all races belong to one species.",
+      "source_url": "https://en.wikipedia.org/wiki/Nicholas_Miklouho-Maclay",
+      "credit_work_ids": [
+        "miklouho_maclay_new_guinea"
+      ],
+      "facts": [
+        {
+          "text_ru": "Он родился в рабочем посёлке в Новгородской губернии, где отец строил железную дорогу из Петербурга в Москву.",
+          "text_en": "He was born in a workers' camp in Novgorod Governorate, where his father was building the St Petersburg–Moscow railway."
+        },
+        {
+          "text_ru": "На Канарских островах в 1866 году молодой зоолог открыл новый вид губки и назвал его в честь коренных жителей, гуанчей.",
+          "text_en": "In the Canary Islands in 1866 the young zoologist found a new sponge and named it in honour of the native Guanches."
+        },
+        {
+          "text_ru": "В Сиднее он добился создания первой в Австралии морской биологической станции.",
+          "text_en": "In Sydney he got Australia's first marine biological research station established."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nicholas_Miklouho-Maclay"
+    },
+    {
+      "id": "nansen",
+      "name_ru": "Фритьоф Нансен",
+      "name_en": "Fridtjof Nansen",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1861",
+      "bio_ru": "Норвежский полярный исследователь, учёный и дипломат. Первым пересёк Гренландию, позже помогал беженцам и получил Нобелевскую премию мира.",
+      "bio_en": "Norwegian polar explorer, scientist and diplomat who led the first crossing of Greenland's interior and won the Nobel Peace Prize.",
+      "source_url": "https://en.wikipedia.org/wiki/Fridtjof_Nansen",
+      "credit_work_ids": [
+        "nansen_fram_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 18 лет он побил мировой рекорд в беге на коньках на одну милю.",
+          "text_en": "At the age of 18 he broke the world record for the one-mile skating race."
+        },
+        {
+          "text_ru": "Докторскую степень ему принесло исследование нервной системы низших морских животных.",
+          "text_en": "His research on the nervous system of lower marine creatures earned him a doctorate."
+        },
+        {
+          "text_ru": "Придуманный им паспорт для людей без гражданства признали более 50 стран.",
+          "text_en": "A passport for stateless people that he introduced was recognised by more than 50 countries."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fridtjof_Nansen"
+    },
+    {
+      "id": "nellie_bly",
+      "name_ru": "Нелли Блай",
+      "name_en": "Nellie Bly",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1864",
+      "bio_ru": "Американская журналистка из Пенсильвании. Прославилась репортажем из психиатрической лечебницы и кругосветным путешествием.",
+      "bio_en": "American journalist from Pennsylvania, famed for an undercover exposé of a mental asylum and a record trip around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Nellie_Bly",
+      "credit_work_ids": [
+        "nellie_bly_around_the_world"
+      ],
+      "facts": [
+        {
+          "text_ru": "Свой псевдоним журналистка позаимствовала из популярной песни Стивена Фостера.",
+          "text_en": "She took her pen name from a popular song by Stephen Foster."
+        },
+        {
+          "text_ru": "Ради репортажа журналистка притворилась безумной и десять дней провела в лечебнице на острове Блэкуэлла.",
+          "text_en": "For a story the journalist feigned insanity and spent ten days in an asylum on Blackwell's Island."
+        },
+        {
+          "text_ru": "Позднее она получила патенты на новый молочный бидон и складируемый мусорный бак.",
+          "text_en": "She later received patents for a novel milk can and a stacking garbage can."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nellie_Bly"
+    },
+    {
+      "id": "amundsen",
+      "name_ru": "Руаль Амундсен",
+      "name_en": "Roald Amundsen",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1872",
+      "bio_ru": "Норвежский полярный исследователь. Первым прошёл Северо-Западным проходом и достиг Южного полюса.",
+      "bio_en": "Norwegian polar explorer who led the first expedition through the Northwest Passage and the first to reach the South Pole.",
+      "source_url": "https://en.wikipedia.org/wiki/Roald_Amundsen",
+      "credit_work_ids": [
+        "amundsen_south_pole"
+      ],
+      "facts": [
+        {
+          "text_ru": "Мать хотела видеть его врачом, но после её смерти юноша бросил университет и ушёл в море.",
+          "text_en": "His mother wanted him to be a doctor, but after her death he left university for a life at sea."
+        },
+        {
+          "text_ru": "У инуитов-нетсиликов он научился ездить на собаках и одеваться в шкуры.",
+          "text_en": "From the Netsilik Inuit he learned to travel with sled dogs and to dress in animal skins."
+        },
+        {
+          "text_ru": "Путешественник пропал в 1928 году в Арктике, когда летел на помощь экипажу дирижабля «Италия».",
+          "text_en": "The explorer vanished in the Arctic in 1928 while flying to rescue the airship Italia."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+    },
+    {
+      "id": "scott",
+      "name_ru": "Роберт Фолкон Скотт",
+      "name_en": "Robert Falcon Scott",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1868",
+      "bio_ru": "Офицер британского флота и полярный исследователь. Возглавил две антарктические экспедиции и погиб, возвращаясь с Южного полюса.",
+      "bio_en": "British naval officer and explorer who led two Antarctic expeditions and died on the way back from the South Pole.",
+      "source_url": "https://en.wikipedia.org/wiki/Robert_Falcon_Scott",
+      "credit_work_ids": [
+        "terra_nova_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "Службу на флоте он начал в 1881 году тринадцатилетним кадетом.",
+          "text_en": "He began his career in the Royal Navy in 1881 as a 13-year-old cadet."
+        },
+        {
+          "text_ru": "Во время первой своей антарктической экспедиции он открыл полярное плато, на котором лежит Южный полюс.",
+          "text_en": "On his first Antarctic expedition he discovered the plateau on which the South Pole lies."
+        },
+        {
+          "text_ru": "Его сын Питер стал одним из основателей Всемирного фонда дикой природы.",
+          "text_en": "His son Peter went on to found the World Wide Fund for Nature."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Robert_Falcon_Scott"
+    },
+    {
+      "id": "shackleton",
+      "name_ru": "Эрнест Шеклтон",
+      "name_en": "Ernest Shackleton",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1874",
+      "bio_ru": "Англо-ирландский исследователь Антарктики из графства Килдэр. Возглавил три британские экспедиции на ледяной континент.",
+      "bio_en": "Anglo-Irish Antarctic explorer from County Kildare who led three British expeditions to the icy continent.",
+      "source_url": "https://en.wikipedia.org/wiki/Ernest_Shackleton",
+      "credit_work_ids": [
+        "imperial_trans_antarctic_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "В шестнадцать лет ему позволили оставить школу, и он ушёл служить в море.",
+          "text_en": "At sixteen he was allowed to leave school and begin a life at sea."
+        },
+        {
+          "text_ru": "В 1909 году его отряд дошёл до 88°23′ южной широты, не добравшись до полюса около 180 км.",
+          "text_en": "In 1909 his party reached 88°23′ S, stopping about 180 km short of the pole."
+        },
+        {
+          "text_ru": "По просьбе жены путешественника похоронили на острове Южная Георгия.",
+          "text_en": "At his wife's request the explorer was buried on the island of South Georgia."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ernest_Shackleton"
+    },
+    {
+      "id": "bell",
+      "name_ru": "Гертруда Белл",
+      "name_en": "Gertrude Bell",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1868",
+      "bio_ru": "Английская путешественница, археолог и политический деятель. Исследовала Ближний Восток и влияла на создание государства Ирак.",
+      "bio_en": "English traveller, archaeologist and political officer who explored the Middle East and helped shape the state of Iraq.",
+      "source_url": "https://en.wikipedia.org/wiki/Gertrude_Bell",
+      "credit_work_ids": [
+        "bell_hail_journey"
+      ],
+      "facts": [
+        {
+          "text_ru": "В Оксфорде она первой из женщин получила диплом с отличием по современной истории, потратив всего два года.",
+          "text_en": "At Oxford she was the first woman to take a first in Modern History, and did it in only two years."
+        },
+        {
+          "text_ru": "Одну из вершин Бернских Альп назвали в честь этой альпинистки.",
+          "text_en": "A peak in the Bernese Alps was named after this mountaineer."
+        },
+        {
+          "text_ru": "Она основала Иракский музей, чтобы показывать археологические сокровища страны.",
+          "text_en": "She founded the Iraq Museum to display the country's archaeological treasures."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Gertrude_Bell"
+    },
+    {
+      "id": "david_neel",
+      "name_ru": "Александра Давид-Неэль",
+      "name_en": "Alexandra David-Néel",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1868",
+      "bio_ru": "Французская путешественница, буддистка и писательница. Прославилась тем, что проникла в Лхасу, закрытую для иностранцев.",
+      "bio_en": "French explorer, Buddhist and writer famed for reaching Lhasa at a time when it was closed to foreigners.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexandra_David-N%C3%A9el",
+      "credit_work_ids": [
+        "david_neel_journey_to_lhasa"
+      ],
+      "facts": [
+        {
+          "text_ru": "Под сценическим именем Мириаль она пела ведущие партии в оперном театре Ханоя.",
+          "text_en": "Under the stage name Myrial she was first singer at the Hanoi Opera House."
+        },
+        {
+          "text_ru": "В пятнадцать лет она сбежала с отдыха в Остенде и добралась до голландского порта, чтобы уплыть в Англию.",
+          "text_en": "At fifteen she ran away from a holiday in Ostend to a Dutch port, hoping to sail to England."
+        },
+        {
+          "text_ru": "Она подолгу жила в пещерном скиту на севере Сиккима, выше 4000 метров.",
+          "text_en": "She lived in a cave hermitage in northern Sikkim more than 4,000 metres above sea level."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexandra_David-N%C3%A9el"
+    },
+    {
+      "id": "lindbergh",
+      "name_ru": "Чарлз Линдберг",
+      "name_en": "Charles Lindbergh",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1902",
+      "bio_ru": "Американский лётчик, изобретатель и писатель. Прославился первым одиночным перелётом через Атлантику из Нью-Йорка в Париж.",
+      "bio_en": "American aviator, inventor and author who won fame with the first solo flight across the Atlantic, from New York to Paris.",
+      "source_url": "https://en.wikipedia.org/wiki/Charles_Lindbergh",
+      "credit_work_ids": [
+        "spirit_of_st_louis_flight"
+      ],
+      "facts": [
+        {
+          "text_ru": "В молодости он кочевал по американским штатам с воздушными представлениями, ходил по крылу и прыгал с парашютом.",
+          "text_en": "As a young barnstormer he toured American states as a wing walker and parachutist."
+        },
+        {
+          "text_ru": "Вместе с французским хирургом Алексисом Каррелем он работал над первым перфузионным насосом.",
+          "text_en": "With the French surgeon Alexis Carrel he worked on the first perfusion pump."
+        },
+        {
+          "text_ru": "В поздние годы он получил Пулитцеровскую премию за книгу и помогал создавать национальные парки в США.",
+          "text_en": "Later in life he won a Pulitzer Prize as an author and helped establish national parks in the U.S."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Charles_Lindbergh"
+    },
+    {
+      "id": "earhart",
+      "name_ru": "Амелия Эрхарт",
+      "name_en": "Amelia Earhart",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1897",
+      "bio_ru": "Американская лётчица из Канзаса, первой из женщин в одиночку перелетевшая Атлантику. Пропала над Тихим океаном в 1937 году.",
+      "bio_en": "American aviator from Kansas, the first woman to fly solo nonstop across the Atlantic. She vanished over the Pacific in 1937.",
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+      "credit_work_ids": [
+        "earhart_solo_transatlantic_flight"
+      ],
+      "facts": [
+        {
+          "text_ru": "Впервые она увидела самолёт в десять лет на ярмарке штата Айова.",
+          "text_en": "She first saw an aircraft at the age of ten at the Iowa State Fair."
+        },
+        {
+          "text_ru": "В 1931 году на автожире она поднялась на 5613 метров и установила мировой рекорд высоты.",
+          "text_en": "In 1931 she set a world altitude record of 5,613 metres in an autogyro."
+        },
+        {
+          "text_ru": "Она помогла создать объединение женщин-пилотов «Девяносто девять» и стала его первым президентом.",
+          "text_en": "She helped found the Ninety-Nines, an organization of women pilots, and became its first president."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Amelia_Earhart"
+    },
+    {
+      "id": "chkalov",
+      "name_ru": "Валерий Чкалов",
+      "name_en": "Valery Chkalov",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1904",
+      "bio_ru": "Советский лётчик-испытатель родом с Волги, Герой Советского Союза. Прославился сверхдальними перелётами.",
+      "bio_en": "Soviet test pilot from the Volga region and Hero of the Soviet Union, famous for his ultra-long-distance flights.",
+      "source_url": "https://en.wikipedia.org/wiki/Valery_Chkalov",
+      "credit_work_ids": [
+        "chkalov_transpolar_flight"
+      ],
+      "facts": [
+        {
+          "text_ru": "До авиации сын корабельного котельщика работал кочегаром на речной землечерпалке.",
+          "text_en": "Before aviation this son of a shipyard boiler-maker worked as a stoker on a river dredger."
+        },
+        {
+          "text_ru": "Среди трюков этого лётчика были 250 мёртвых петель за 45 минут.",
+          "text_en": "The pilot's feats included 250 loop-the-loops in 45 minutes."
+        },
+        {
+          "text_ru": "Он погиб в 1938 году при первом испытательном полёте опытного истребителя И-180.",
+          "text_en": "He was killed in 1938 on the maiden test flight of the I-180 fighter prototype."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Valery_Chkalov"
+    },
+    {
+      "id": "papanin",
+      "name_ru": "Иван Папанин",
+      "name_en": "Ivan Papanin",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1894",
+      "bio_ru": "Советский полярный исследователь из Севастополя, контр-адмирал. Руководил первой в мире дрейфующей станцией в Арктике.",
+      "bio_en": "Soviet polar explorer from Sevastopol and counter admiral who led the world's first crewed drifting station in the Arctic.",
+      "source_url": "https://en.wikipedia.org/wiki/Ivan_Papanin",
+      "credit_work_ids": [
+        "north_pole_1"
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий полярник родился в семье моряка и в 1914 году был призван на флот.",
+          "text_en": "The future polar explorer was born to a sailor's family and was conscripted into the navy in 1914."
+        },
+        {
+          "text_ru": "В 1934–1935 годах он командовал полярной станцией на мысе Челюскин.",
+          "text_en": "In 1934–1935 he commanded a polar station on Cape Chelyuskin."
+        },
+        {
+          "text_ru": "Его именем названы гора в Антарктиде и подводная гора в Тихом океане.",
+          "text_en": "A mountain in Antarctica and an underwater mountain in the Pacific bear his name."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ivan_Papanin"
+    },
+    {
+      "id": "heyerdahl",
+      "name_ru": "Тур Хейердал",
+      "name_en": "Thor Heyerdahl",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1914",
+      "bio_ru": "Норвежский путешественник и этнограф с зоологическим образованием. Плавал на плотах и лодках, проверяя идеи о древних контактах.",
+      "bio_en": "Norwegian adventurer and ethnographer trained in zoology who sailed rafts and reed boats to test ideas about ancient contacts.",
+      "source_url": "https://en.wikipedia.org/wiki/Thor_Heyerdahl",
+      "credit_work_ids": [
+        "kon_tiki_expedition"
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1937 году он с женой поселился на тихоокеанском острове Фату-Хива.",
+          "text_en": "In 1937 he and his wife went to live on the Pacific island of Fatu Hiva."
+        },
+        {
+          "text_ru": "Во время Второй мировой войны он служил в войсках Свободной Норвегии в Финнмарке.",
+          "text_en": "During the Second World War he served with the Free Norwegian Forces in Finnmark."
+        },
+        {
+          "text_ru": "В 1970 году на лодке из папируса он дошёл от западного побережья Африки до Барбадоса.",
+          "text_en": "In 1970 he sailed a papyrus reed boat from the west coast of Africa to Barbados."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Thor_Heyerdahl"
+    },
+    {
+      "id": "hillary",
+      "name_ru": "Эдмунд Хиллари",
+      "name_en": "Edmund Hillary",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1919",
+      "bio_ru": "Новозеландский альпинист и филантроп. Вместе с Тенцингом Норгеем стал одним из первых достоверно покоривших Эверест.",
+      "bio_en": "New Zealand mountaineer and philanthropist, one of the first two climbers confirmed to have reached the summit of Everest.",
+      "source_url": "https://en.wikipedia.org/wiki/Edmund_Hillary",
+      "credit_work_ids": [
+        "everest_first_ascent"
+      ],
+      "facts": [
+        {
+          "text_ru": "До своей всемирной славы он летом разводил пчёл, а зимой ходил в горы.",
+          "text_en": "Before he was famous he kept bees in summer and concentrated on climbing in winter."
+        },
+        {
+          "text_ru": "Во Вторую мировую войну альпинист служил штурманом на летающих лодках «Каталина».",
+          "text_en": "In the Second World War the mountaineer served as a navigator on Catalina flying boats."
+        },
+        {
+          "text_ru": "Основанный им фонд помогал строить в Непале школы и больницы для шерпов.",
+          "text_en": "A trust he established helped build schools and hospitals for the Sherpa people of Nepal."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Edmund_Hillary"
+    },
+    {
+      "id": "tenzing",
+      "name_ru": "Тенцинг Норгей",
+      "name_en": "Tenzing Norgay",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1914",
+      "bio_ru": "Шерпский альпинист из Непала и Индии. В 1953 году вместе с Эдмундом Хиллари первым достоверно поднялся на Эверест.",
+      "bio_en": "Sherpa mountaineer of Nepal and India who in 1953, with Edmund Hillary, made the first confirmed ascent of Everest.",
+      "source_url": "https://en.wikipedia.org/wiki/Tenzing_Norgay",
+      "credit_work_ids": [
+        "swiss_everest_expedition_1952"
+      ],
+      "facts": [
+        {
+          "text_ru": "Впервые он попал в эверестскую экспедицию в 20 лет, когда её набирал Эрик Шиптон в 1935 году.",
+          "text_en": "He joined his first Everest expedition at 20, when Eric Shipton was assembling one in 1935."
+        },
+        {
+          "text_ru": "Точной даты своего рождения альпинист не знал и после 1953 года стал праздновать его 29 мая.",
+          "text_en": "The climber did not know his exact birth date and after 1953 chose to celebrate it on 29 May."
+        },
+        {
+          "text_ru": "В 1954 году он стал первым директором полевой подготовки в Гималайском институте альпинизма в Дарджилинге.",
+          "text_en": "In 1954 he became the first Director of Field Training at the Himalayan Mountaineering Institute in Darjeeling."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Tenzing_Norgay"
+    },
+    {
+      "id": "cousteau",
+      "name_ru": "Жак-Ив Кусто",
+      "name_en": "Jacques Cousteau",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1910",
+      "bio_ru": "Французский морской офицер, океанограф и кинорежиссёр. Один из создателей акваланга и автор подводных фильмов.",
+      "bio_en": "French naval officer, oceanographer and filmmaker who co-invented the Aqua-Lung and made underwater documentaries.",
+      "source_url": "https://en.wikipedia.org/wiki/Jacques_Cousteau",
+      "credit_work_ids": [
+        "aqua_lung_dives"
+      ],
+      "facts": [
+        {
+          "text_ru": "Карьеру морского лётчика прервала автокатастрофа, в которой он сломал обе руки.",
+          "text_en": "A car accident that broke both his arms cut short his career in naval aviation."
+        },
+        {
+          "text_ru": "Своё знаменитое судно «Калипсо» исследователь арендовал за символический франк в год.",
+          "text_en": "The explorer leased his famous ship Calypso for a symbolic one franc a year."
+        },
+        {
+          "text_ru": "В 1988 году океанографа избрали членом Французской академии.",
+          "text_en": "In 1988 the oceanographer was elected to the Académie française."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jacques_Cousteau"
+    },
+    {
+      "id": "piccard",
+      "name_ru": "Жак Пикар",
+      "name_en": "Jacques Piccard",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1922",
+      "bio_ru": "Швейцарский океанограф и инженер, строивший подводные аппараты. Одним из первых двух людей достиг дна Марианской впадины.",
+      "bio_en": "Swiss oceanographer and engineer who built submersibles and was one of the first two people to reach the bottom of the Mariana Trench.",
+      "source_url": "https://en.wikipedia.org/wiki/Jacques_Piccard",
+      "credit_work_ids": [
+        "trieste_challenger_deep_dive"
+      ],
+      "facts": [
+        {
+          "text_ru": "Он родился в Брюсселе, а его отец Огюст ставил рекорды высоты на воздушном шаре.",
+          "text_en": "He was born in Brussels, and his father Auguste set altitude records in a balloon."
+        },
+        {
+          "text_ru": "Прежде чем всерьёз заняться глубинами, будущий океанограф преподавал экономику в Женевском университете.",
+          "text_en": "Before devoting himself to the depths, the future oceanographer taught economics at the University of Geneva."
+        },
+        {
+          "text_ru": "В 1969 году его подводный аппарат с экипажем из шести человек больше четырёх недель дрейфовал в Гольфстриме.",
+          "text_en": "In 1969 his submersible drifted in the Gulf Stream for more than four weeks with a crew of six."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jacques_Piccard"
+    },
+    {
+      "id": "gagarin",
+      "name_ru": "Юрий Гагарин",
+      "name_en": "Yuri Gagarin",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1934",
+      "bio_ru": "Советский лётчик и космонавт из деревни Клушино. Первым из людей полетел в космос.",
+      "bio_en": "Soviet pilot and cosmonaut from the village of Klushino, the first human to travel into space.",
+      "source_url": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+      "credit_work_ids": [
+        "vostok_1"
+      ],
+      "facts": [
+        {
+          "text_ru": "В юности он работал литейщиком на сталелитейном заводе в Люберцах.",
+          "text_en": "In his youth he was a foundryman at a steel plant in Lyubertsy."
+        },
+        {
+          "text_ru": "Космонавт увлекался спортом и играл в хоккей на месте вратаря.",
+          "text_en": "The cosmonaut was a keen sportsman and played ice hockey as a goalkeeper."
+        },
+        {
+          "text_ru": "Позже он стал заместителем по подготовке в центре, который теперь носит его имя.",
+          "text_en": "He later became deputy training director of the centre that now bears his name."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+    },
+    {
+      "id": "tereshkova",
+      "name_ru": "Валентина Терешкова",
+      "name_en": "Valentina Tereshkova",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1937",
+      "bio_ru": "Советский космонавт, инженер и политик. Первая женщина в космосе.",
+      "bio_en": "Soviet cosmonaut, engineer and politician who became the first woman in space.",
+      "source_url": "https://en.wikipedia.org/wiki/Valentina_Tereshkova",
+      "credit_work_ids": [
+        "vostok_6"
+      ],
+      "facts": [
+        {
+          "text_ru": "Прежде чем попасть в отряд космонавтов, она работала на текстильной фабрике.",
+          "text_en": "Before joining the cosmonaut corps she worked at a textile mill."
+        },
+        {
+          "text_ru": "Первый прыжок с парашютом она сделала в 22 года и скрывала своё увлечение от семьи.",
+          "text_en": "She made her first parachute jump at 22 and kept the hobby secret from her family."
+        },
+        {
+          "text_ru": "В отставку из ВВС она вышла в 1997 году в звании генерал-майора.",
+          "text_en": "She retired from the Air Force in 1997 with the rank of major general."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Valentina_Tereshkova"
+    },
+    {
+      "id": "leonov",
+      "name_ru": "Алексей Леонов",
+      "name_en": "Alexei Leonov",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1934",
+      "bio_ru": "Советский космонавт, лётчик и художник из Сибири. Первым из людей вышел в открытый космос.",
+      "bio_en": "Soviet cosmonaut, pilot and artist from Siberia who was the first person to walk in space.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexei_Leonov",
+      "credit_work_ids": [
+        "voskhod_2"
+      ],
+      "facts": [
+        {
+          "text_ru": "В детстве он разрисовывал печи цветами, чтобы помочь семье прокормиться.",
+          "text_en": "As a boy he painted flowers on stoves to earn more food for his family."
+        },
+        {
+          "text_ru": "В 1975 году он командовал советским кораблём, который состыковался на орбите с американским «Аполлоном».",
+          "text_en": "In 1975 he commanded the Soviet craft that docked in orbit with an American Apollo."
+        },
+        {
+          "text_ru": "Писатель Артур Кларк посвятил роман «2010: Одиссея Два» этому космонавту и академику Сахарову.",
+          "text_en": "Arthur C. Clarke dedicated the novel 2010: Odyssey Two to this cosmonaut and Andrei Sakharov."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexei_Leonov"
+    },
+    {
+      "id": "armstrong",
+      "name_ru": "Нил Армстронг",
+      "name_en": "Neil Armstrong",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1930",
+      "bio_ru": "Американский астронавт, лётчик-испытатель и инженер из Огайо. Первым из людей ступил на Луну.",
+      "bio_en": "American astronaut, test pilot and engineer from Ohio who became the first person to walk on the Moon.",
+      "source_url": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+      "credit_work_ids": [
+        "apollo_11"
+      ],
+      "facts": [
+        {
+          "text_ru": "Ученическое свидетельство пилота он получил в день 16-летия, ещё не имея водительских прав.",
+          "text_en": "He earned a student flight certificate on his 16th birthday, before he had a driver's license."
+        },
+        {
+          "text_ru": "Во время Корейской войны морской лётчик выполнил 78 боевых вылетов.",
+          "text_en": "As a naval aviator in the Korean War he flew a total of 78 missions."
+        },
+        {
+          "text_ru": "Уйдя из НАСА, астронавт преподавал аэрокосмическую инженерию в Университете Цинциннати.",
+          "text_en": "After leaving NASA the astronaut taught aerospace engineering at the University of Cincinnati."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Neil_Armstrong"
+    },
+    {
+      "id": "tabei",
+      "name_ru": "Дзюнко Табэи",
+      "name_en": "Junko Tabei",
+      "roles": [
+        "explorer"
+      ],
+      "born": "1939",
+      "bio_ru": "Японская альпинистка, писательница и учитель из Фукусимы. Первой из женщин покорила Эверест и Семь вершин.",
+      "bio_en": "Japanese mountaineer, author and teacher from Fukushima, the first woman to climb Everest and the Seven Summits.",
+      "source_url": "https://en.wikipedia.org/wiki/Junko_Tabei",
+      "credit_work_ids": [
+        "tabei_everest_1975"
+      ],
+      "facts": [
+        {
+          "text_ru": "Её считали слабым ребёнком, но уже в десять лет она поднялась на гору Насу.",
+          "text_en": "She was considered a frail child, yet at ten she climbed Mount Nasu."
+        },
+        {
+          "text_ru": "В 1969 году она основала женский альпинистский клуб, первый такого рода в Японии.",
+          "text_en": "In 1969 she founded a women's mountaineering club, the first of its kind in Japan."
+        },
+        {
+          "text_ru": "В более поздние годы альпинистка занималась уборкой мусора, оставленного восходителями на Эвересте.",
+          "text_en": "In later years the climber organised projects to clean up rubbish left by climbers on Everest."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Junko_Tabei"
     }
   ]
 }

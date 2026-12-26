@@ -455,10 +455,12 @@ class KnowledgeAtlas {
         result.add(
           KnowledgeQuestion(
             kind: KnowledgeQuestionKind.creator,
-            promptRu: work.type == 'discovery'
-                ? 'Чьё это достижение: ${_quotedRuWorkTitle(work.titleRu)}?'
+            promptRu: const {'discovery', 'journey'}.contains(work.type)
+                ? 'С чьим именем связано: ${_quotedRuWorkTitle(work.titleRu)}?'
                 : 'Кто создал произведение ${_quotedRuWorkTitle(work.titleRu)}?',
-            promptEn: 'Who created “${work.titleEn}”?',
+            promptEn: work.type == 'journey'
+                ? 'Whose journey is this: “${work.titleEn}”?'
+                : 'Who created “${work.titleEn}”?',
             answer: creator.nameEn,
             options: [creator.nameEn, ...distractors],
             explanationRu:
@@ -652,7 +654,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   String get _title => switch (widget.section) {
     'history' => _text('Human history', 'История человечества'),
-    'people' => _text('People of culture', 'Люди культуры'),
+    'people' => _text('Famous people', 'Знаменитые люди'),
     _ => _text('Culture atlas', 'Атлас культуры'),
   };
 
@@ -909,6 +911,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
       'music',
       'art',
       'discovery',
+      'journey',
     ];
     final works = atlas.works
         .where((work) => _type == null || work.type == _type)
@@ -986,6 +989,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                         'play' => Icons.theater_comedy_outlined,
                         'art' => Icons.palette_outlined,
                         'discovery' => Icons.lightbulb_outline,
+                        'journey' => Icons.sailing_outlined,
                         _ => Icons.music_note_outlined,
                       }),
                     ),
@@ -1039,6 +1043,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             'author',
             'artist',
             'scientist',
+            'explorer',
             'composer',
             'director',
             'actor',
@@ -1694,6 +1699,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'play' => _text('Plays', 'Пьесы'),
     'art' => _text('Art', 'Искусство'),
     'discovery' => _text('Discoveries', 'Открытия'),
+    'journey' => _text('Journeys', 'Путешествия'),
     _ => _text('Music', 'Музыка'),
   };
   String _born(AtlasPerson person) =>
@@ -1704,6 +1710,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'composer' => _text('Composers', 'Композиторы'),
     'artist' => _text('Artists', 'Художники'),
     'scientist' => _text('Scientists', 'Учёные'),
+    'explorer' => _text('Explorers', 'Путешественники'),
     _ => _text('Writers', 'Писатели'),
   };
   String _roleLabel(String role) => switch (role) {
@@ -1712,6 +1719,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'composer' => _text('composer', 'композитор'),
     'artist' => _text('artist', 'художник'),
     'scientist' => _text('scientist', 'учёный'),
+    'explorer' => _text('explorer', 'путешественник'),
     _ => _text('author', 'автор'),
   };
 

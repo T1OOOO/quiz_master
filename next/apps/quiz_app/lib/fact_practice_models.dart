@@ -87,6 +87,9 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
     final path = fact.fieldPath;
     // The field reads «Роль: Хамфри Богарт».
     final actor = field.split(': ').last;
+    if (russian && fact.scope == 'people' && path.startsWith('facts.')) {
+      return '$name: какой факт об этом человеке верен?';
+    }
     if (path == 'born') {
       return russian
           ? '$name: когда родился этот человек?'
@@ -126,11 +129,13 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
           when fact.fieldPath.startsWith('facts.') ||
               fact.fieldPath.startsWith('fact.') =>
         'Какой факт относится к $title?',
-      _ when fact.fieldPath.startsWith('creators.creators_discovery') =>
+      _
+          when fact.fieldPath.startsWith('creators.creators_discovery') ||
+              fact.fieldPath.startsWith('creators.creators_journey') =>
         'С чьим именем связано: $title?',
       _ when fact.fieldPath.startsWith('creators.') => 'Кто создал $title?',
       _ when fact.fieldPath.startsWith('credit_work_ids.') =>
-        '$name: какая из этих работ связана с этим именем?',
+        '$name: что связано с этим именем?',
       _ when fact.fieldPath.startsWith('bio.') => '$name: кто это?',
       _ when fact.fieldPath.startsWith('summary.') =>
         'Какое описание подходит к $title?',
@@ -148,6 +153,10 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
     'year' => uiText('When did “{0}” happen?', [name]),
     'description' ||
     'summary' => uiText('Which description fits “{0}”?', [name]),
+    _ when fact.fieldPath.startsWith('creators.creators_journey') => uiText(
+      'Whose journey is this: “{0}”?',
+      [name],
+    ),
     _ when fact.fieldPath.startsWith('creators.') => uiText(
       'Who created “{0}”?',
       [name],
@@ -1409,6 +1418,7 @@ String bornInEnglish(String born) => born
     .replaceFirst('около VIII века', 'c. 8th century')
     .replaceFirst('IV–V века', '4th–5th century')
     .replaceFirst('970-х', '970s')
+    .replaceFirst('XV век', '15th century')
     .replaceFirst('около ', 'c. ')
     .replaceFirst('до н. э.', 'BCE');
 
@@ -2148,16 +2158,19 @@ String _workTypeRu(String value) =>
       'film': 'Фильм',
       'art': 'Живопись или скульптура',
       'discovery': 'Открытие или научный труд',
+      'journey': 'Путешествие или экспедиция',
     }[value] ??
     value;
 String _workTypeEn(String value) => switch (value) {
   'art' => 'Painting or sculpture',
   'discovery' => 'Discovery or scientific work',
+  'journey' => 'Journey or expedition',
   _ => '${value[0].toUpperCase()}${value.substring(1)}',
 };
 String _roleEn(String value) => switch (value) {
   'artist' => 'Painter or sculptor',
   'scientist' => 'Scientist or inventor',
+  'explorer' => 'Traveller or explorer',
   _ => '${value[0].toUpperCase()}${value.substring(1)}',
 };
 String _roleRu(String value) =>
@@ -2168,6 +2181,7 @@ String _roleRu(String value) =>
       'actor': 'Актёр',
       'artist': 'Художник или скульптор',
       'scientist': 'Учёный или изобретатель',
+      'explorer': 'Путешественник или первооткрыватель',
     }[value] ??
     value;
 String _relationLabelRu(String asset, Map<String, dynamic> item) =>

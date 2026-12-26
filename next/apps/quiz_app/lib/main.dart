@@ -216,6 +216,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
   final contentNavigator = GlobalKey<NavigatorState>();
   return GoRouter(
     initialLocation: initialLocation,
+    errorBuilder: (_, _) => const _MissingPage(),
     routes: [
       ShellRoute(
         builder: (context, state, child) => _MainNavigation(
@@ -566,6 +567,52 @@ GoRouter createRouter({String initialLocation = '/'}) {
       ),
     ],
   );
+}
+
+/// Shown for an address the app does not know, such as an outdated link.
+class _MissingPage extends StatelessWidget {
+  const _MissingPage();
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return Theme(
+      data: quizTheme(Brightness.dark),
+      child: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.explore_off_outlined, size: 56),
+                  const SizedBox(height: 12),
+                  Text(
+                    ru ? 'Такой страницы нет' : 'There is no such page'.tr,
+                    textAlign: TextAlign.center,
+                    style: quizTheme(Brightness.dark).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    ru
+                        ? 'Возможно, ссылка устарела или в адресе опечатка.'
+                        : 'The link may be old or the address mistyped.'.tr,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    key: const Key('missing-page-home'),
+                    onPressed: () => context.go('/quizipedia'),
+                    child: Text(ru ? 'К темам' : 'To the topics'.tr),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _MainNavigation extends StatelessWidget {

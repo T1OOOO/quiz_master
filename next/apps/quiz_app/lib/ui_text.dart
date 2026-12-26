@@ -2286,6 +2286,17 @@ const turkishText = <String, String>{
   'What is “{0}”?': '“{0}” nedir?',
   'Which era does “{0}” belong to?': '“{0}” hangi döneme ait?',
   '“{0}”: whom does {1} play?': '“{0}”: {1} kimi oynuyor?',
+  'Whose journey is this: “{0}”?': 'Bu kimin yolculuğu: “{0}”?',
+  'Journey or expedition': 'Yolculuk veya keşif gezisi',
+  'Traveller or explorer': 'Gezgin veya kâşif',
+  'Journeys': 'Yolculuklar',
+  'explorer': 'kâşif',
+  'Famous people': 'Ünlü kişiler',
+  'Works and discoveries': 'Eserler ve keşifler',
+  'There is no such page': 'Böyle bir sayfa yok',
+  'The link may be old or the address mistyped.':
+      'Bağlantı eski veya adres yanlış olabilir.',
+  'To the topics': 'Konulara git',
   'Which trait is characteristic of “{0}”?':
       '“{0}” için hangi özellik tipiktir?',
   'Whiskey': 'Viski',

@@ -5505,7 +5505,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда жил этот человек?",
       "Biographies",
-      498,
+      586,
       2,
       "bio,born",
       "tile-life-31.webp",
@@ -5514,7 +5514,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем прославился этот человек?",
       "Works",
-      547,
+      631,
       2,
       "credit_work_ids,roles",
       "tile-life-32.webp",
@@ -5523,7 +5523,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем удивляет биография этого человека?",
       "Life stories",
-      747,
+      879,
       2,
       "facts",
       "tile-life-32.webp",
@@ -5534,7 +5534,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто участвовал в создании произведения?",
       "Creators and cast",
-      296,
+      336,
       2,
       "creators,cast",
       "tile-movies-3.webp",
@@ -5543,7 +5543,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда появилось произведение?",
       "Types and dates",
-      612,
+      700,
       2,
       "date,type",
       "tile-culture-20.webp",
@@ -5552,7 +5552,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "О чём рассказывает это произведение?",
       "Plots and facts",
-      550,
+      626,
       2,
       "summary,fact",
       "tile-culture-20.webp",
