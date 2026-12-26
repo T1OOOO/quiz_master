@@ -15,13 +15,13 @@ class TeamProfile extends StatelessWidget {
   final String id;
   @override
   Widget build(BuildContext context) {
-    if (Localizations.localeOf(context).languageCode != 'ru')
-      return const SizedBox.shrink();
+    final russian = Localizations.localeOf(context).languageCode == 'ru';
     return FutureBuilder(
       future: _profiles,
       builder: (context, snapshot) {
         final row = snapshot.data?[id] as Map<String, dynamic>?;
         if (row == null) return const SizedBox.shrink();
+        String text(String field) => row[russian ? field : '${field}_en'];
         final theme = Theme.of(context);
         final code = row['flag'];
         final flag = code == 'eng' || code == 'sct'
@@ -66,13 +66,13 @@ class TeamProfile extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      row['title'],
+                      text('title'),
                       style: theme.textTheme.titleMedium,
                     ),
                   ),
                 ],
               ),
-              detail(Icons.pets_rounded, row['label'], row['symbol']),
+              detail(Icons.pets_rounded, text('label'), text('symbol')),
               detail(
                 Icons.emoji_events_outlined,
                 localText(
@@ -80,7 +80,7 @@ class TeamProfile extends StatelessWidget {
                   'В истории команды',
                   "From the team's history",
                 ),
-                row['highlight'],
+                text('highlight'),
               ),
               TextButton.icon(
                 onPressed: () => launchUrl(Uri.parse(row['source'])),

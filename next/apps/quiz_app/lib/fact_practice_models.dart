@@ -270,12 +270,14 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
       'animals',
       _text(animal, 'id'),
       _text(animal, 'name_ru'),
-      _text(animal, 'wiki_title'),
+      animal['name_en'] as String? ?? _text(animal, 'wiki_title'),
       breed ? animalBreedPhotoPath(_text(animal, 'group_ru')) : 'animal.trait',
       breed ? 'Порода по фото' : 'Характерная особенность',
       breed ? 'Identify the breed' : 'Characteristic trait',
       _text(animal, 'fact_ru'),
-      _text(animal, 'fact_ru'),
+      _textOr(animal, 'fact_en').isEmpty
+          ? _text(animal, 'fact_ru')
+          : _text(animal, 'fact_en'),
       _urlSource(_text(animal, 'source_url'), 'Источник', 'Source'),
     );
   }

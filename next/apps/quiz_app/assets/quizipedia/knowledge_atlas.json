@@ -3397,6 +3397,89 @@
       "end_year": -700
     },
     {
+      "id": "antigone",
+      "type": "play",
+      "year": -441,
+      "approximate": true,
+      "title_ru": "«Антигона»",
+      "title_en": "Antigone",
+      "creator_ids": [
+        "sophocles"
+      ],
+      "cast": [],
+      "summary_ru": "Девушка вопреки запрету царя Креонта хоронит мятежного брата, потому что ставит законы богов выше приказа власти.",
+      "summary_en": "A young woman defies King Creon's ban and buries her rebel brother, putting the laws of the gods above the orders of the state.",
+      "fact_ru": "Трагедию Софокла переделывали много раз: версия Жана Ануя, сыгранная в оккупированном Париже, звучала как разговор о сопротивлении.",
+      "fact_en": "Sophocles' tragedy has been reworked many times: Jean Anouilh's version, staged in occupied Paris, was heard as a play about resistance.",
+      "source_url": "https://en.wikipedia.org/wiki/Antigone_(Sophocles_play)"
+    },
+    {
+      "id": "medea",
+      "type": "play",
+      "year": -431,
+      "title_ru": "«Медея»",
+      "title_en": "Medea",
+      "creator_ids": [
+        "euripides"
+      ],
+      "cast": [],
+      "summary_ru": "Брошенная мужем чужестранка мстит Ясону: губит его новую невесту и не щадит даже собственных сыновей.",
+      "summary_en": "A foreign woman abandoned by Jason takes revenge on him, killing his new bride and not sparing even her own sons.",
+      "fact_ru": "На состязаниях в Афинах Еврипид получил с этой трагедией лишь третье, последнее место, а сегодня она из самых играемых античных пьес.",
+      "fact_en": "At the Athens contest Euripides came third and last with this tragedy, yet today it is one of the most often staged ancient plays.",
+      "source_url": "https://en.wikipedia.org/wiki/Medea_(play)"
+    },
+    {
+      "id": "oedipus",
+      "type": "play",
+      "year": -429,
+      "approximate": true,
+      "title_ru": "«Царь Эдип»",
+      "title_en": "Oedipus Rex",
+      "creator_ids": [
+        "sophocles"
+      ],
+      "cast": [],
+      "summary_ru": "Правитель Фив ищет убийцу прежнего властителя, чтобы спасти город от мора, и шаг за шагом понимает, что ищет самого себя.",
+      "summary_en": "The ruler of Thebes hunts his predecessor's killer to end a plague and step by step discovers that he is looking for himself.",
+      "fact_ru": "Аристотель считал эту трагедию Софокла образцовой, а Фрейд дал имя её героя знаменитому психологическому комплексу.",
+      "fact_en": "Aristotle treated this tragedy by Sophocles as a model, and Freud later named a well-known psychological complex after its hero.",
+      "source_url": "https://en.wikipedia.org/wiki/Oedipus_Rex"
+    },
+    {
+      "id": "lysistrata",
+      "type": "play",
+      "year": -411,
+      "title_ru": "«Лисистрата»",
+      "title_en": "Lysistrata",
+      "creator_ids": [
+        "aristophanes"
+      ],
+      "cast": [],
+      "summary_ru": "Женщины Греции, устав от войны, договариваются отказывать мужьям в близости, пока те не заключат мир, и захватывают Акрополь.",
+      "summary_en": "Greek women, sick of war, agree to refuse their husbands sex until peace is made, and they seize the Acropolis.",
+      "fact_ru": "Аристофан ставил комедию в разгар Пелопоннесской войны, а в 2003 году её читали по всему миру в знак протеста против войны в Ираке.",
+      "fact_en": "Aristophanes staged it in the thick of the Peloponnesian War, and in 2003 it was read around the world in protest against war in Iraq.",
+      "source_url": "https://en.wikipedia.org/wiki/Lysistrata"
+    },
+    {
+      "id": "shakuntala",
+      "type": "play",
+      "year": 400,
+      "approximate": true,
+      "title_ru": "«Шакунтала»",
+      "title_en": "Shakuntala",
+      "creator_ids": [
+        "kalidasa"
+      ],
+      "cast": [],
+      "summary_ru": "Царь влюбляется в девушку из лесной обители, но из-за проклятия забывает её, пока не находится потерянный перстень.",
+      "summary_en": "A king falls in love with a girl at a forest hermitage, but a curse makes him forget her until a lost ring turns up.",
+      "fact_ru": "Переводом этой драмы Калидасы восхищался Гёте, а в 1914 году ею открылся московский Камерный театр Таирова.",
+      "fact_en": "Goethe admired a translation of this drama by Kalidasa, and in 1914 Alexander Tairov opened his Chamber Theatre in Moscow with it.",
+      "source_url": "https://en.wikipedia.org/wiki/Abhijnanashakuntalam"
+    },
+    {
       "id": "tale_of_genji",
       "type": "book",
       "year": 1000,
@@ -3431,6 +3514,40 @@
       "source_url": "https://www.bl.uk/collection-items/dantes-divine-comedy",
       "approximate": true,
       "end_year": 1321
+    },
+    {
+      "id": "romeo_juliet",
+      "type": "play",
+      "year": 1595,
+      "approximate": true,
+      "title_ru": "«Ромео и Джульетта»",
+      "title_en": "Romeo and Juliet",
+      "creator_ids": [
+        "shakespeare"
+      ],
+      "cast": [],
+      "summary_ru": "Двое юных влюблённых из враждующих веронских семей тайно венчаются, но роковая цепь случайностей приводит обоих к гибели.",
+      "summary_en": "Two young lovers from feuding Verona families marry in secret, but a fatal chain of mishaps leads them both to their deaths.",
+      "fact_ru": "Самый известный эпизод этой пьесы зовут сценой на балконе, хотя слово «балкон» у Шекспира ни разу не встречается.",
+      "fact_en": "Its best known moment is called the balcony scene, although Shakespeare's text never once uses the word balcony.",
+      "source_url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+    },
+    {
+      "id": "midsummer",
+      "type": "play",
+      "year": 1596,
+      "approximate": true,
+      "title_ru": "«Сон в летнюю ночь»",
+      "title_en": "A Midsummer Night's Dream",
+      "creator_ids": [
+        "shakespeare"
+      ],
+      "cast": [],
+      "summary_ru": "В афинском лесу эльфы путают влюблённые пары волшебным цветком, а царица фей влюбляется в ткача с ослиной головой.",
+      "summary_en": "In a wood near Athens a magic flower muddles young couples, and the fairy queen falls for a weaver with a donkey's head.",
+      "fact_ru": "Семнадцатилетний Мендельсон написал к этой комедии Шекспира увертюру, а позже добавил знаменитый «Свадебный марш».",
+      "fact_en": "At seventeen Mendelssohn wrote an overture for this Shakespeare comedy, and years later he added the famous Wedding March.",
+      "source_url": "https://en.wikipedia.org/wiki/A_Midsummer_Night's_Dream"
     },
     {
       "id": "hamlet",
@@ -3484,6 +3601,137 @@
       "approximate": true
     },
     {
+      "id": "king_lear",
+      "type": "play",
+      "year": 1606,
+      "approximate": true,
+      "title_ru": "«Король Лир»",
+      "title_en": "King Lear",
+      "creator_ids": [
+        "shakespeare"
+      ],
+      "cast": [],
+      "summary_ru": "Старый правитель делит страну между дочерьми, поверив льстивым речам, изгоняет самую честную и в бурю остаётся без крова.",
+      "summary_en": "An old ruler divides his realm among his daughters, banishes the honest one, trusts the flatterers and ends up out in a tempest.",
+      "fact_ru": "Почти полтора века в Англии трагедию Шекспира играли в переделке Наума Тейта со счастливым концом: Корделия оставалась жива.",
+      "fact_en": "For about a century and a half English theatres preferred Nahum Tate's rewrite of Shakespeare's tragedy, in which Cordelia survives.",
+      "source_url": "https://en.wikipedia.org/wiki/King_Lear"
+    },
+    {
+      "id": "orfeo",
+      "type": "opera",
+      "year": 1607,
+      "title_ru": "«Орфей»",
+      "title_en": "L'Orfeo",
+      "creator_ids": [
+        "monteverdi"
+      ],
+      "cast": [],
+      "summary_ru": "Певец спускается в царство мёртвых за женой и своим пением смягчает стражей, но оборачивается на обратном пути и теряет её снова.",
+      "summary_en": "A singer goes down to the land of the dead for his wife, softens its guardians with song, then looks back and loses her again.",
+      "fact_ru": "Монтеверди написал эту вещь для карнавала при дворе в Мантуе. Это одна из самых ранних опер, которые до сих пор регулярно ставят.",
+      "fact_en": "Monteverdi wrote it for carnival season at the court of Mantua. It is among the earliest operas still regularly staged today.",
+      "source_url": "https://en.wikipedia.org/wiki/L'Orfeo"
+    },
+    {
+      "id": "tartuffe",
+      "type": "play",
+      "year": 1664,
+      "title_ru": "«Тартюф»",
+      "title_en": "Tartuffe",
+      "creator_ids": [
+        "moliere"
+      ],
+      "cast": [],
+      "summary_ru": "Лицемерный святоша втирается в доверие к хозяину дома Оргону, метит в мужья его дочери и заодно соблазняет жену.",
+      "summary_en": "A pious hypocrite worms his way into Orgon's household, is promised the daughter and tries to seduce the wife as well.",
+      "fact_ru": "Комедию Мольера запретили после первых же показов, и лишь в 1669 году король Людовик Четырнадцатый разрешил играть её публично.",
+      "fact_en": "Molière's comedy was banned after its first showing, and only in 1669 did Louis XIV allow it to be performed in public.",
+      "source_url": "https://en.wikipedia.org/wiki/Tartuffe"
+    },
+    {
+      "id": "phedre",
+      "type": "play",
+      "year": 1677,
+      "title_ru": "«Федра»",
+      "title_en": "Phèdre",
+      "creator_ids": [
+        "racine"
+      ],
+      "cast": [],
+      "summary_ru": "Жена афинского царя Тесея мучается запретной страстью к пасынку Ипполиту, и ложное обвинение губит их обоих.",
+      "summary_en": "The wife of Theseus is tormented by a forbidden passion for her stepson Hippolytus, and a false accusation destroys them both.",
+      "fact_ru": "После этой трагедии и интриг вокруг неё Расин на двенадцать лет оставил театр и стал королевским историографом.",
+      "fact_en": "After this tragedy and the intrigues around it, Racine left the theatre for twelve years and became a royal historian.",
+      "source_url": "https://en.wikipedia.org/wiki/Ph%C3%A8dre"
+    },
+    {
+      "id": "dido_aeneas",
+      "type": "opera",
+      "year": 1689,
+      "approximate": true,
+      "title_ru": "«Дидона и Эней»",
+      "title_en": "Dido and Aeneas",
+      "creator_ids": [
+        "purcell"
+      ],
+      "cast": [],
+      "summary_ru": "Царица Карфагена влюбляется в троянского скитальца, но козни ведьм гонят его в море, и она умирает от горя.",
+      "summary_en": "The queen of Carthage falls for a Trojan wanderer, but scheming witches send him back to sea and she dies of grief.",
+      "fact_ru": "Самое раннее известное исполнение прошло в пансионе для девочек в Челси. Предсмертный плач героини часто звучит отдельно.",
+      "fact_en": "The earliest known performance took place at a girls' boarding school in Chelsea. The heroine's dying lament is often sung on its own.",
+      "source_url": "https://en.wikipedia.org/wiki/Dido_and_Aeneas"
+    },
+    {
+      "id": "brandenburg",
+      "type": "music",
+      "year": 1721,
+      "title_ru": "Бранденбургские концерты",
+      "title_en": "Brandenburg Concertos",
+      "creator_ids": [
+        "bach"
+      ],
+      "cast": [],
+      "summary_ru": "Шесть оркестровых сочинений, каждое со своим набором солирующих инструментов: от высокой трубы и скрипки до одних только низких струнных.",
+      "summary_en": "Six orchestral works, each with its own mix of solo instruments, ranging from a high trumpet to a band of low strings alone.",
+      "fact_ru": "Бах преподнёс рукопись маркграфу, чьи музыканты, по всей видимости, так её и не сыграли. Нынешнее название появилось гораздо позже.",
+      "fact_en": "Bach presented the score to a margrave whose players apparently never performed it. The familiar name was given much later.",
+      "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Concertos"
+    },
+    {
+      "id": "four_seasons",
+      "type": "music",
+      "year": 1725,
+      "title_ru": "«Времена года»",
+      "title_en": "The Four Seasons",
+      "creator_ids": [
+        "vivaldi"
+      ],
+      "cast": [],
+      "summary_ru": "Четыре скрипичных концерта, где слышны пение птиц, летняя гроза, сельские пляски, охота и стук зубов от мороза.",
+      "summary_en": "Four violin concertos in which you hear birdsong, a summer storm, peasant dancing, a hunt and teeth chattering with cold.",
+      "fact_ru": "К каждому из этих концертов Вивальди приложил сонет, и строки из него прямо в нотах объясняют, что именно изображает музыка.",
+      "fact_en": "Vivaldi attached a sonnet to each concerto, and lines from it in the score explain exactly what the music is depicting.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+    },
+    {
+      "id": "st_matthew",
+      "type": "oratorio",
+      "year": 1727,
+      "approximate": true,
+      "title_ru": "«Страсти по Матфею»",
+      "title_en": "St Matthew Passion",
+      "creator_ids": [
+        "bach"
+      ],
+      "cast": [],
+      "summary_ru": "Евангельский рассказ о предательстве, суде и распятии Христа для солистов, двух хоров и двух оркестров.",
+      "summary_en": "The Gospel story of the betrayal, trial and crucifixion of Christ, told by soloists, two choirs and two orchestras.",
+      "fact_ru": "После смерти Баха сочинение надолго выпало из концертной жизни, пока двадцатилетний Мендельсон не исполнил его в Берлине.",
+      "fact_en": "The work largely dropped out of sight after Bach's death until the twenty-year-old Mendelssohn revived it in Berlin.",
+      "source_url": "https://en.wikipedia.org/wiki/St_Matthew_Passion"
+    },
+    {
       "id": "messiah",
       "type": "oratorio",
       "year": 1741,
@@ -3498,6 +3746,23 @@
       "fact_ru": "Это оратория, а не опера; премьера состоялась в Дублине.",
       "fact_en": "It is an oratorio rather than an opera; its premiere was in Dublin.",
       "source_url": "https://www.gfhandel.org/handel/works/messiah"
+    },
+    {
+      "id": "two_masters",
+      "type": "play",
+      "year": 1746,
+      "approximate": true,
+      "title_ru": "«Слуга двух господ»",
+      "title_en": "The Servant of Two Masters",
+      "creator_ids": [
+        "goldoni"
+      ],
+      "cast": [],
+      "summary_ru": "Вечно голодный плут Труффальдино нанимается сразу к двум хозяевам и изо всех сил старается, чтобы они об этом не узнали.",
+      "summary_en": "The ever hungry rogue Truffaldino takes jobs with two employers at once and scrambles to keep each from finding out.",
+      "fact_ru": "Постановка Джорджо Стрелера в миланском «Пикколо-театро» по этой комедии Гольдони с 1947 года объехала весь мир и держится в репертуаре.",
+      "fact_en": "Giorgio Strehler's production of this Goldoni comedy for Milan's Piccolo Teatro has toured the world ever since 1947.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Servant_of_Two_Masters"
     },
     {
       "id": "werther",
@@ -3516,6 +3781,54 @@
       "source_url": "https://www.goethe.de/ins/in/en/cul/mag/22091006.html"
     },
     {
+      "id": "robbers",
+      "type": "play",
+      "year": 1782,
+      "title_ru": "«Разбойники»",
+      "title_en": "The Robbers",
+      "creator_ids": [
+        "schiller"
+      ],
+      "cast": [],
+      "summary_ru": "Карл Моор, оклеветанный коварным братом, становится атаманом лесной шайки и мечтает силой восстановить справедливость.",
+      "summary_en": "Karl Moor, slandered by his scheming brother, becomes the chief of an outlaw band and dreams of restoring justice by force.",
+      "fact_ru": "Молодой военный врач Шиллер без разрешения герцога ездил смотреть свою пьесу в Мангейм, попал под арест и вскоре бежал.",
+      "fact_en": "Schiller, a young army doctor, slipped off to Mannheim to see his play without the duke's permission, was arrested and soon fled.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Robbers"
+    },
+    {
+      "id": "figaro",
+      "type": "opera",
+      "year": 1786,
+      "title_ru": "«Свадьба Фигаро»",
+      "title_en": "The Marriage of Figaro",
+      "creator_ids": [
+        "mozart"
+      ],
+      "cast": [],
+      "summary_ru": "За один безумный день слуга и его невеста перехитрят графа, который сам не прочь приударить за девушкой.",
+      "summary_en": "Over one crazy day a valet and his bride-to-be outwit their master, a count who has his own designs on the girl.",
+      "fact_ru": "Пьесу Бомарше в Вене играть запрещали, но либреттист да Понте убрал самые острые политические места, и император разрешил оперу.",
+      "fact_en": "Beaumarchais's play was banned from the Vienna stage, but the librettist Da Ponte cut the sharpest politics and the emperor allowed the opera.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Marriage_of_Figaro"
+    },
+    {
+      "id": "don_giovanni",
+      "type": "opera",
+      "year": 1787,
+      "title_ru": "«Дон Жуан»",
+      "title_en": "Don Giovanni",
+      "creator_ids": [
+        "mozart"
+      ],
+      "cast": [],
+      "summary_ru": "Распутный дворянин соблазняет женщин и убивает отца одной из них, а потом на ужин к нему является каменная статуя убитого.",
+      "summary_en": "A reckless nobleman seduces women and kills the father of one of them, until the dead man's stone statue comes to supper.",
+      "fact_ru": "Премьера прошла в Праге. Рассказывают, что увертюру Моцарт дописал в последнюю ночь, и музыканты играли её почти с листа.",
+      "fact_en": "It premiered in Prague. The story goes that Mozart finished the overture the night before, and the players nearly sight-read it.",
+      "source_url": "https://en.wikipedia.org/wiki/Don_Giovanni"
+    },
+    {
       "id": "dream_red_chamber",
       "type": "book",
       "year": 1791,
@@ -3530,6 +3843,102 @@
       "fact_ru": "Цао Сюэцинь успел завершить не менее 80 глав; полный текст из 120 глав напечатали в 1791 году Чэн Вэйюань и Гао Э, почти через 30 лет после смерти автора.",
       "fact_en": "Cao Xueqin completed at least 80 chapters; the full 120-chapter text was printed in 1791 by Cheng Weiyuan and Gao E, almost 30 years after his death.",
       "source_url": "https://www.britannica.com/topic/Dream-of-the-Red-Chamber"
+    },
+    {
+      "id": "magic_flute",
+      "type": "opera",
+      "year": 1791,
+      "title_ru": "«Волшебная флейта»",
+      "title_en": "The Magic Flute",
+      "creator_ids": [
+        "mozart"
+      ],
+      "cast": [],
+      "summary_ru": "Принц и птицелов отправляются спасать дочь Царицы ночи и проходят испытания в храме мудреца Зарастро.",
+      "summary_en": "A prince and a bird-catcher set out to rescue the daughter of the Queen of the Night and face trials in the temple of the sage Sarastro.",
+      "fact_ru": "Либреттист и хозяин театра Шиканедер сам пел Папагено на премьере. Моцарт умер через два с небольшим месяца после неё.",
+      "fact_en": "Schikaneder, the librettist and theatre manager, sang Papageno at the premiere. Mozart died a little over two months later.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Magic_Flute"
+    },
+    {
+      "id": "mozart_requiem",
+      "type": "music",
+      "year": 1791,
+      "title_ru": "Реквием Моцарта",
+      "title_en": "Mozart's Requiem",
+      "creator_ids": [
+        "mozart"
+      ],
+      "cast": [],
+      "summary_ru": "Заупокойная месса для хора, четырёх солистов и оркестра, с грозной частью «День гнева» и скорбной «Слёзной».",
+      "summary_en": "A mass for the dead for choir, four soloists and orchestra, with a fierce \"Dies irae\" and a grieving \"Lacrimosa\".",
+      "fact_ru": "Заказ поступил тайно от графа Вальзегга, любившего выдавать чужое за своё. Моцарт умер, не закончив, и работу завершил Зюсмайр.",
+      "fact_en": "It was secretly ordered by Count Walsegg, who liked to pass off others' music as his. Mozart died first, and Süssmayr finished it.",
+      "source_url": "https://en.wikipedia.org/wiki/Requiem_(Mozart)"
+    },
+    {
+      "id": "creation",
+      "type": "oratorio",
+      "year": 1798,
+      "title_ru": "«Сотворение мира»",
+      "title_en": "The Creation",
+      "creator_ids": [
+        "haydn"
+      ],
+      "cast": [],
+      "summary_ru": "От хаоса и первого света до Адама и Евы в раю: три архангела и хор рассказывают о шести днях из Книги Бытия.",
+      "summary_en": "From chaos and the first light to Adam and Eve in Eden: three archangels and a choir narrate the six days of Genesis.",
+      "fact_ru": "Одним из последних выходов старого Гайдна на публику стало исполнение этой оратории в Вене, где его торжественно чествовали.",
+      "fact_en": "One of the aged Haydn's last public appearances was at a Vienna performance of this oratorio, where he was warmly honoured.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Creation_(Haydn)"
+    },
+    {
+      "id": "moonlight",
+      "type": "music",
+      "year": 1801,
+      "title_ru": "Лунная соната",
+      "title_en": "Moonlight Sonata",
+      "creator_ids": [
+        "beethoven"
+      ],
+      "cast": [],
+      "summary_ru": "Фортепианное сочинение, которое начинается тихими мерными триолями в медленном темпе, а заканчивается бурным стремительным финалом.",
+      "summary_en": "A piano work that opens with hushed, slow, steady triplets and ends in a stormy, headlong finale.",
+      "fact_ru": "Прозвище придумал не Бетховен: поэт Рельштаб сравнил первую часть с ночным светом над Фирвальдштетским озером.",
+      "fact_en": "The nickname is not Beethoven's: the poet Rellstab likened the first movement to night light shimmering on Lake Lucerne.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano_Sonata_No._14_(Beethoven)"
+    },
+    {
+      "id": "beethoven5",
+      "type": "music",
+      "year": 1808,
+      "title_ru": "Пятая симфония Бетховена",
+      "title_en": "Beethoven's Fifth Symphony",
+      "creator_ids": [
+        "beethoven"
+      ],
+      "cast": [],
+      "summary_ru": "Всё вырастает из стука в четыре ноты, три коротких и долгую, а мрачный до минор в финале сменяется ликующим мажором.",
+      "summary_en": "Everything grows from a four-note knock, three short and one long, and dark C minor gives way to a blazing major finale.",
+      "fact_ru": "Во время Второй мировой Би-би-си использовала начальный мотив как позывные: в азбуке Морзе такой ритм означает букву V, победу.",
+      "fact_en": "In the Second World War the BBC used the opening motif as a signal: in Morse code that rhythm is the letter V, for victory.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)"
+    },
+    {
+      "id": "faust",
+      "type": "play",
+      "year": 1808,
+      "title_ru": "«Фауст»",
+      "title_en": "Faust",
+      "creator_ids": [
+        "goethe"
+      ],
+      "cast": [],
+      "summary_ru": "Учёный, разочарованный в науке, заключает договор с Мефистофелем, обретает молодость и губит доверчивую Гретхен.",
+      "summary_en": "A scholar weary of learning makes a pact with Mephistopheles, regains his youth and brings ruin on the trusting Gretchen.",
+      "fact_ru": "Гёте возвращался к этому сюжету около шестидесяти лет и закончил вторую часть незадолго до смерти.",
+      "fact_en": "Goethe kept returning to this story for about sixty years and finished the second part shortly before he died.",
+      "source_url": "https://en.wikipedia.org/wiki/Faust,_Part_One"
     },
     {
       "id": "pride",
@@ -3548,6 +3957,22 @@
       "source_url": "https://www.bl.uk/collection-items/pride-and-prejudice"
     },
     {
+      "id": "barber_seville",
+      "type": "opera",
+      "year": 1816,
+      "title_ru": "«Севильский цирюльник»",
+      "title_en": "The Barber of Seville",
+      "creator_ids": [
+        "rossini"
+      ],
+      "cast": [],
+      "summary_ru": "Находчивый мастер на все руки помогает графу увести юную Розину из-под носа старого опекуна, который сам хочет на ней жениться.",
+      "summary_en": "A resourceful jack of all trades helps a count win young Rosina from under the nose of her old guardian, who wants to marry her himself.",
+      "fact_ru": "Премьера в Риме с треском провалилась из-за шума и происшествий на сцене, но уже на следующем спектакле публика пришла в восторг.",
+      "fact_en": "The Rome premiere was a noisy fiasco full of stage mishaps, yet the audience was won over as soon as the next performance.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Barber_of_Seville"
+    },
+    {
       "id": "frankenstein",
       "type": "book",
       "year": 1818,
@@ -3562,6 +3987,22 @@
       "fact_ru": "Первое издание вышло анонимно.",
       "fact_en": "The first edition appeared anonymously.",
       "source_url": "https://www.bl.uk/collection-items/frankenstein-or-the-modern-prometheus"
+    },
+    {
+      "id": "unfinished",
+      "type": "music",
+      "year": 1822,
+      "title_ru": "Неоконченная симфония",
+      "title_en": "Unfinished Symphony",
+      "creator_ids": [
+        "schubert"
+      ],
+      "cast": [],
+      "summary_ru": "Всего две части в си миноре: тихая тема в низких струнных, тревожные всплески и одна из самых известных мелодий виолончелей.",
+      "summary_en": "Just two movements in B minor: a murmur in the low strings, anxious outbursts and a much loved melody for the cellos.",
+      "fact_ru": "Шуберт написал эти части и отложил работу, хотя прожил ещё несколько лет. Впервые их сыграли в Вене лишь в 1865 году.",
+      "fact_en": "Schubert wrote these movements and set the work aside though he lived for years more. They were first played in Vienna only in 1865.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._8_(Schubert)"
     },
     {
       "id": "beethoven9",
@@ -3580,6 +4021,54 @@
       "source_url": "https://www.wienerphilharmoniker.at/en/orchestra/philharmonic-archive/"
     },
     {
+      "id": "woe_from_wit",
+      "type": "play",
+      "year": 1824,
+      "title_ru": "«Горе от ума»",
+      "title_en": "Woe from Wit",
+      "creator_ids": [
+        "griboyedov"
+      ],
+      "cast": [],
+      "summary_ru": "Чацкий возвращается в Москву к любимой Софье, высмеивает местное общество, и оно объявляет его сумасшедшим.",
+      "summary_en": "Chatsky returns to Moscow and the girl he loves, mocks high society and ends up being declared insane by it.",
+      "fact_ru": "Комедию Грибоедова долго не пускали в печать и на сцену, она ходила в списках, а множество строк стали пословицами.",
+      "fact_en": "Censors long kept Griboyedov's comedy out of print and off the stage, so it passed around in handwritten copies, and many of its lines became proverbs.",
+      "source_url": "https://en.wikipedia.org/wiki/Woe_from_Wit"
+    },
+    {
+      "id": "fantastique",
+      "type": "music",
+      "year": 1830,
+      "title_ru": "Фантастическая симфония",
+      "title_en": "Symphonie fantastique",
+      "creator_ids": [
+        "berlioz"
+      ],
+      "cast": [],
+      "summary_ru": "Пять частей о художнике, одержимом возлюбленной: грёзы, бал, поле, шествие на казнь, шабаш ведьм. Её образ везде выражает одна тема.",
+      "summary_en": "Five movements about an artist obsessed with a woman: reveries, a ball, the fields, a march to the scaffold, a witches' sabbath. One theme stands for her.",
+      "fact_ru": "Берлиоза вдохновила страсть к ирландской актрисе Гарриет Смитсон. Через несколько лет она всё же стала его женой, но брак не удался.",
+      "fact_en": "Berlioz was fired by his passion for the Irish actress Harriet Smithson. A few years later she did marry him, but the match failed.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphonie_fantastique"
+    },
+    {
+      "id": "norma",
+      "type": "opera",
+      "year": 1831,
+      "title_ru": "«Норма»",
+      "title_en": "Norma",
+      "creator_ids": [
+        "bellini"
+      ],
+      "cast": [],
+      "summary_ru": "Жрица друидов тайно родила двоих детей от римского наместника, а узнав об измене, в конце сама восходит на костёр.",
+      "summary_en": "A Druid priestess has secretly borne two children to a Roman proconsul; betrayed by him, she finally walks into the pyre herself.",
+      "fact_ru": "Обращённую к луне молитву из первого действия знают даже те, кто не ходит в оперу. Премьеру же в «Ла Скала» приняли прохладно.",
+      "fact_en": "The first-act prayer \"Casta diva\" is known even to people who never go to the opera. Yet the La Scala premiere got a cool reception.",
+      "source_url": "https://en.wikipedia.org/wiki/Norma_(opera)"
+    },
+    {
       "id": "eugene_onegin",
       "type": "book",
       "year": 1833,
@@ -3596,6 +4085,70 @@
       "source_url": "https://www.poetryfoundation.org/poets/alexander-pushkin"
     },
     {
+      "id": "life_for_tsar",
+      "type": "opera",
+      "year": 1836,
+      "title_ru": "«Жизнь за царя»",
+      "title_en": "A Life for the Tsar",
+      "creator_ids": [
+        "glinka"
+      ],
+      "cast": [],
+      "summary_ru": "Костромской крестьянин Иван Сусанин заводит польский отряд в лесную глушь и гибнет, чтобы спасти юного Романова, только что избранного на престол.",
+      "summary_en": "A Russian peasant, Ivan Susanin, leads a Polish detachment deep into the forest and dies to save the newly chosen young Romanov ruler.",
+      "fact_ru": "В советское время эту оперу Глинки ставили с новым либретто под названием «Иван Сусанин», убрав из текста монархические мотивы.",
+      "fact_en": "In Soviet times Glinka's opera was staged with a new libretto as \"Ivan Susanin\", with the monarchist themes written out.",
+      "source_url": "https://en.wikipedia.org/wiki/A_Life_for_the_Tsar"
+    },
+    {
+      "id": "inspector_general",
+      "type": "play",
+      "year": 1836,
+      "title_ru": "«Ревизор»",
+      "title_en": "The Government Inspector",
+      "creator_ids": [
+        "gogol"
+      ],
+      "cast": [],
+      "summary_ru": "Чиновники уездного городка принимают пустого петербургского щёголя Хлестакова за важную особу и наперебой дают ему взятки.",
+      "summary_en": "Officials in a provincial town mistake Khlestakov, an empty-headed young man from Petersburg, for an important official and bribe him.",
+      "fact_ru": "Сюжет Гоголю подсказал Пушкин, а финальная немая сцена, где все застывают на месте, стала театральной классикой.",
+      "fact_en": "Pushkin gave Gogol the idea for the plot, and the closing mute scene, with everyone frozen in place, is a theatre classic.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Government_Inspector"
+    },
+    {
+      "id": "raindrop",
+      "type": "music",
+      "year": 1839,
+      "title_ru": "Прелюдии Шопена",
+      "title_en": "Chopin's Preludes",
+      "creator_ids": [
+        "chopin"
+      ],
+      "cast": [],
+      "summary_ru": "Двадцать четыре короткие фортепианные пьесы во всех мажорных и минорных тональностях, от нескольких строк до маленькой драмы.",
+      "summary_en": "Twenty-four short piano pieces in every major and minor key, some only a few lines long, others small dramas.",
+      "fact_ru": "Шопен заканчивал цикл на Майорке, в монастыре в Вальдемосе. Одну из пьес за настойчиво повторяющуюся ноту прозвали «Капли дождя».",
+      "fact_en": "Chopin finished the set on Majorca, in a monastery at Valldemossa. One piece, with its insistent repeated note, is called \"Raindrop\".",
+      "source_url": "https://en.wikipedia.org/wiki/Preludes_(Chopin)"
+    },
+    {
+      "id": "giselle",
+      "type": "ballet",
+      "year": 1841,
+      "title_ru": "«Жизель»",
+      "title_en": "Giselle",
+      "creator_ids": [
+        "adam"
+      ],
+      "cast": [],
+      "summary_ru": "Крестьянка сходит с ума и умирает, узнав об обмане возлюбленного, а после смерти спасает его от мстительных призраков-вилис.",
+      "summary_en": "A peasant girl goes mad and dies on learning her lover deceived her, then saves him from the vengeful spirits called wilis.",
+      "fact_ru": "Одним из авторов сюжета был поэт Теофиль Готье, а на парижской премьере главную партию танцевала Карлотта Гризи.",
+      "fact_en": "The poet Théophile Gautier co-wrote the scenario, and Carlotta Grisi danced the lead at the Paris premiere.",
+      "source_url": "https://en.wikipedia.org/wiki/Giselle"
+    },
+    {
       "id": "dead_souls",
       "type": "book",
       "year": 1842,
@@ -3610,6 +4163,22 @@
       "fact_ru": "Гоголь сжёг рукопись второго тома в феврале 1852 года, за считаные дни до смерти.",
       "fact_en": "Gogol burned the manuscript of the second volume in February 1852, only days before his death.",
       "source_url": "https://www.britannica.com/biography/Nikolay-Gogol/Creative-decline"
+    },
+    {
+      "id": "ruslan_ludmila",
+      "type": "opera",
+      "year": 1842,
+      "title_ru": "«Руслан и Людмила»",
+      "title_en": "Ruslan and Ludmila",
+      "creator_ids": [
+        "glinka"
+      ],
+      "cast": [],
+      "summary_ru": "Колдун похищает княжну прямо со свадебного пира, и три витязя пускаются на поиски. По поэме Пушкина.",
+      "summary_en": "A sorcerer snatches a princess from her own wedding feast and three knights ride off to find her. Based on a poem by Pushkin.",
+      "fact_ru": "Увертюру играют так стремительно, что она стала испытанием для оркестров. А для злого Черномора Глинка применил целотонную гамму.",
+      "fact_en": "The overture goes at such a pace that it is a test for any orchestra. For the villain Chernomor, Glinka used a whole-tone scale.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruslan_and_Lyudmila_(opera)"
     },
     {
       "id": "christmas_carol",
@@ -3661,6 +4230,22 @@
       "source_url": "https://www.britannica.com/topic/Jane-Eyre-novel-by-Bronte"
     },
     {
+      "id": "hungarian_rhapsody",
+      "type": "music",
+      "year": 1847,
+      "title_ru": "Венгерская рапсодия № 2",
+      "title_en": "Hungarian Rhapsody No. 2",
+      "creator_ids": [
+        "liszt"
+      ],
+      "cast": [],
+      "summary_ru": "Фортепианная пьеса в духе чардаша: тяжёлое мрачное вступление сменяется всё более бешеной и блестящей пляской.",
+      "summary_en": "A piano showpiece in the manner of a csardas: a heavy, brooding opening gives way to an ever wilder, glittering dance.",
+      "fact_ru": "Эту музыку Листа обожают мультипликаторы: под неё играют и Том из «Тома и Джерри», и кролик Багз Банни.",
+      "fact_en": "Cartoon makers love this Liszt piece: both Tom of \"Tom and Jerry\" and Bugs Bunny have performed it at the piano.",
+      "source_url": "https://en.wikipedia.org/wiki/Hungarian_Rhapsody_No._2"
+    },
+    {
       "id": "moby_dick",
       "type": "book",
       "year": 1851,
@@ -3675,6 +4260,54 @@
       "fact_ru": "В Лондоне книга вышла 18 октября 1851 года под названием «The Whale», почти на месяц раньше нью-йоркского издания от 14 ноября.",
       "fact_en": "In London the book appeared on 18 October 1851 as The Whale, almost a month before the New York edition of 14 November.",
       "source_url": "https://www.melville.org/hmmoby.htm"
+    },
+    {
+      "id": "rigoletto",
+      "type": "opera",
+      "year": 1851,
+      "title_ru": "«Риголетто»",
+      "title_en": "Rigoletto",
+      "creator_ids": [
+        "verdi"
+      ],
+      "cast": [],
+      "summary_ru": "Горбатый придворный шут прячет дочь от света, а его месть распутному герцогу оборачивается её гибелью.",
+      "summary_en": "A hunchbacked court jester hides his daughter from the world, and his revenge on a rakish duke ends up costing her life.",
+      "fact_ru": "Верди держал песенку герцога «Сердце красавицы склонно к измене» в секрете почти до премьеры, чтобы её не запели на улицах Венеции раньше времени.",
+      "fact_en": "Verdi kept the duke's song \"La donna è mobile\" under wraps until close to the premiere so Venice would not be humming it too early.",
+      "source_url": "https://en.wikipedia.org/wiki/Rigoletto"
+    },
+    {
+      "id": "traviata",
+      "type": "opera",
+      "year": 1853,
+      "title_ru": "«Травиата»",
+      "title_en": "La traviata",
+      "creator_ids": [
+        "verdi"
+      ],
+      "cast": [],
+      "summary_ru": "Парижская куртизанка бросает прежнюю жизнь ради любви, уступает просьбе отца возлюбленного и умирает от чахотки.",
+      "summary_en": "A Paris courtesan gives up her old life for love, yields to the pleas of her lover's father and dies of consumption.",
+      "fact_ru": "Венецианская премьера в «Ла Фениче» провалилась, но через год с небольшим переработанную оперу в том же городе приняли с восторгом.",
+      "fact_en": "The premiere at La Fenice in Venice flopped, but a little over a year later a revised version triumphed at another theatre there.",
+      "source_url": "https://en.wikipedia.org/wiki/La_traviata"
+    },
+    {
+      "id": "storm_play",
+      "type": "play",
+      "year": 1859,
+      "title_ru": "«Гроза»",
+      "title_en": "The Storm",
+      "creator_ids": [
+        "ostrovsky"
+      ],
+      "cast": [],
+      "summary_ru": "Катерина задыхается в доме властной свекрови в волжском городке, влюбляется в Бориса, кается и бросается в реку.",
+      "summary_en": "In a town on the Volga, Katerina suffocates under a tyrannical mother-in-law, falls in love with Boris, confesses and drowns herself.",
+      "fact_ru": "Добролюбов назвал героиню Островского «лучом света в тёмном царстве», а Яначек написал по пьесе оперу «Катя Кабанова».",
+      "fact_en": "The critic Dobrolyubov called Ostrovsky's heroine a ray of light in a dark kingdom, and Janáček turned the play into Káťa Kabanová.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Storm_(Ostrovsky)"
     },
     {
       "id": "les_miserables",
@@ -3693,6 +4326,22 @@
       "source_url": "https://essentiels.bnf.fr/fr/article/760a35cd-c477-41c1-9301-20e27a69871f-miserables"
     },
     {
+      "id": "tristan",
+      "type": "opera",
+      "year": 1865,
+      "title_ru": "«Тристан и Изольда»",
+      "title_en": "Tristan und Isolde",
+      "creator_ids": [
+        "wagner"
+      ],
+      "cast": [],
+      "summary_ru": "Рыцарь везёт невесту своему королю, но любовный напиток связывает их самих, и соединяет этих двоих только смерть.",
+      "summary_en": "A knight escorts a bride to his king, but a love potion binds the two of them instead, and only death can unite them.",
+      "fact_ru": "Первый же аккорд вступления, не получающий привычного разрешения, музыковеды обсуждают до сих пор и называют по имени героя.",
+      "fact_en": "The very first chord of the prelude, which refuses to resolve as expected, is still debated and is named after the hero.",
+      "source_url": "https://en.wikipedia.org/wiki/Tristan_und_Isolde"
+    },
+    {
       "id": "crime_punishment",
       "type": "book",
       "year": 1866,
@@ -3707,6 +4356,22 @@
       "fact_ru": "Роман печатался в журнале «Русский вестник» в течение 1866 года; в том же году Достоевский, чтобы выполнить договор с издателем Стелловским, за 26 дней продиктовал «Игрока».",
       "fact_en": "The novel ran in The Russian Messenger during 1866; that same year, to meet a contract with the publisher Stellovsky, Dostoevsky dictated The Gambler in 26 days.",
       "source_url": "https://www.britannica.com/topic/Crime-and-Punishment-novel"
+    },
+    {
+      "id": "blue_danube",
+      "type": "music",
+      "year": 1867,
+      "title_ru": "«На прекрасном голубом Дунае»",
+      "title_en": "The Blue Danube",
+      "creator_ids": [
+        "johann_strauss"
+      ],
+      "cast": [],
+      "summary_ru": "Венский вальс с тихим мерцающим вступлением, из которого постепенно вырастает плавная кружащаяся мелодия.",
+      "summary_en": "A Viennese waltz with a soft, shimmering introduction out of which a smooth, swirling melody gradually rises.",
+      "fact_ru": "Сначала Штраус написал его для мужского хора. Много позже Кубрик пустил эту музыку под полёт кораблей в «Космической одиссее».",
+      "fact_en": "Strauss first wrote it for a male choir. Much later Kubrick set his spacecraft gliding to it in \"2001: A Space Odyssey\".",
+      "source_url": "https://en.wikipedia.org/wiki/The_Blue_Danube"
     },
     {
       "id": "war_peace",
@@ -3725,6 +4390,102 @@
       "source_url": "https://www.loc.gov/item/07011014/"
     },
     {
+      "id": "don_quixote_ballet",
+      "type": "ballet",
+      "year": 1869,
+      "title_ru": "«Дон Кихот» (балет)",
+      "title_en": "Don Quixote (ballet)",
+      "creator_ids": [
+        "minkus"
+      ],
+      "cast": [],
+      "summary_ru": "Бойкая Китри и цирюльник Базиль добиваются свадьбы вопреки воле её отца, а странствующий рыцарь им помогает.",
+      "summary_en": "Lively Kitri and the barber Basilio fight to marry against her father's wishes, with help from a wandering knight.",
+      "fact_ru": "Петипа поставил этот балет на музыку Минкуса в московском Большом театре. Свадебное па-де-де часто танцуют отдельно.",
+      "fact_en": "Petipa staged this ballet to music by Minkus at the Bolshoi in Moscow. Its wedding pas de deux is often danced on its own.",
+      "source_url": "https://en.wikipedia.org/wiki/Don_Quixote_(ballet)"
+    },
+    {
+      "id": "valkyrie",
+      "type": "opera",
+      "year": 1870,
+      "title_ru": "«Валькирия»",
+      "title_en": "Die Walküre",
+      "creator_ids": [
+        "wagner"
+      ],
+      "cast": [],
+      "summary_ru": "Брат и сестра, разлучённые в детстве, влюбляются друг в друга, а дочь Вотана нарушает приказ отца, чтобы их защитить.",
+      "summary_en": "A brother and sister parted in childhood fall in love, and Wotan's daughter defies her father's order to protect them.",
+      "fact_ru": "«Полёт валькирий» из третьего действия знаком многим по фильму «Апокалипсис сегодня», где под эту музыку атакуют вертолёты.",
+      "fact_en": "The Ride of the Valkyries from Act Three is known to many from \"Apocalypse Now\", where helicopters attack to its strains.",
+      "source_url": "https://en.wikipedia.org/wiki/Die_Walk%C3%BCre"
+    },
+    {
+      "id": "coppelia",
+      "type": "ballet",
+      "year": 1870,
+      "title_ru": "«Коппелия»",
+      "title_en": "Coppélia",
+      "creator_ids": [
+        "delibes"
+      ],
+      "cast": [],
+      "summary_ru": "Юноша засматривается на девушку в окне мастерской, а она оказывается механической куклой; невеста пробирается внутрь и подменяет её.",
+      "summary_en": "A young man is smitten with a girl in a workshop window who turns out to be a mechanical doll; his fiancée sneaks in and takes her place.",
+      "fact_ru": "Первая исполнительница роли Сванильды, Джузеппина Боццакки, умерла в тот же год в осаждённом Париже в день своего семнадцатилетия.",
+      "fact_en": "Giuseppina Bozzacchi, the first Swanilda, died that same year in besieged Paris on her seventeenth birthday.",
+      "source_url": "https://en.wikipedia.org/wiki/Copp%C3%A9lia"
+    },
+    {
+      "id": "aida",
+      "type": "opera",
+      "year": 1871,
+      "title_ru": "«Аида»",
+      "title_en": "Aida",
+      "creator_ids": [
+        "verdi"
+      ],
+      "cast": [],
+      "summary_ru": "Эфиопская царевна в египетском плену любит полководца Радамеса, и оба в конце оказываются замурованы в подземелье.",
+      "summary_en": "An Ethiopian princess held captive in Egypt loves the commander Radames, and the two end up sealed alive in a vault.",
+      "fact_ru": "Оперу заказали для Каира, но премьеру пришлось отложить: декорации застряли в Париже, осаждённом во время франко-прусской войны.",
+      "fact_en": "Cairo commissioned it, but the premiere was delayed because the sets were stuck in Paris, besieged in the Franco-Prussian War.",
+      "source_url": "https://en.wikipedia.org/wiki/Aida"
+    },
+    {
+      "id": "boris_godunov",
+      "type": "opera",
+      "year": 1874,
+      "title_ru": "«Борис Годунов»",
+      "title_en": "Boris Godunov",
+      "creator_ids": [
+        "mussorgsky"
+      ],
+      "cast": [],
+      "summary_ru": "Царя мучает вина за смерть царевича Дмитрия, а тем временем беглый монах выдаёт себя за убитого и идёт на Москву.",
+      "summary_en": "A tsar is haunted by guilt over the death of Prince Dmitry while a runaway monk poses as the dead boy and marches on Moscow.",
+      "fact_ru": "Первую редакцию театр отверг, в частности из-за отсутствия большой женской роли, и Мусоргский добавил польский акт с Мариной Мнишек.",
+      "fact_en": "The theatre rejected the first version, partly for lacking a major female role, so Mussorgsky added a Polish act with Marina Mniszech.",
+      "source_url": "https://en.wikipedia.org/wiki/Boris_Godunov_(opera)"
+    },
+    {
+      "id": "pictures",
+      "type": "music",
+      "year": 1874,
+      "title_ru": "«Картинки с выставки»",
+      "title_en": "Pictures at an Exhibition",
+      "creator_ids": [
+        "mussorgsky"
+      ],
+      "cast": [],
+      "summary_ru": "Прогулка по залам вернисажа: гном, старый замок, балет птенцов, избушка на курьих ножках и торжественные богатырские ворота.",
+      "summary_en": "A stroll through a gallery: a gnome, an old castle, chicks dancing in their shells, a witch's hut on hen's legs and a grand city gate.",
+      "fact_ru": "Мусоргский написал этот фортепианный цикл в память о друге, художнике Гартмане, а самой известной стала оркестровка Равеля.",
+      "fact_en": "Mussorgsky wrote this piano cycle in memory of his artist friend Viktor Hartmann, but Ravel's later orchestration became the best known.",
+      "source_url": "https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition"
+    },
+    {
       "id": "carmen",
       "type": "opera",
       "year": 1875,
@@ -3739,6 +4500,54 @@
       "fact_ru": "Премьера в Париже получила прохладный приём.",
       "fact_en": "Its Paris premiere received a cool reception.",
       "source_url": "https://www.opera-comique.com/fr/actualites/carmen-150-ans-d-histoire-a-l-opera-comique"
+    },
+    {
+      "id": "moldau",
+      "type": "music",
+      "year": 1875,
+      "title_ru": "«Влтава»",
+      "title_en": "The Moldau",
+      "creator_ids": [
+        "smetana"
+      ],
+      "cast": [],
+      "summary_ru": "Два ручейка сливаются в большую реку, и она течёт мимо лесной охоты, сельской свадьбы, русалок и порогов к самой Праге.",
+      "summary_en": "Two little springs merge into a great river that flows past a forest hunt, a village wedding, water nymphs and rapids on to Prague.",
+      "fact_ru": "Это часть цикла «Моя родина». Сметана писал эту поэму, уже полностью оглохнув, и слышал всю эту воду только внутренним слухом.",
+      "fact_en": "It belongs to the cycle My Homeland. Smetana wrote it after going completely deaf, so he heard all that water only in his head.",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%A1_vlast"
+    },
+    {
+      "id": "piano_concerto_1",
+      "type": "music",
+      "year": 1875,
+      "title_ru": "Первый фортепианный концерт Чайковского",
+      "title_en": "Tchaikovsky's First Piano Concerto",
+      "creator_ids": [
+        "tchaikovsky"
+      ],
+      "cast": [],
+      "summary_ru": "Валторны бросают властный клич, солист отвечает мощными аккордами, а дальше идут широкие мелодии и огненный финал с плясовой темой.",
+      "summary_en": "Horns call out boldly, the soloist answers with huge crashing chords, then come broad melodies and a fiery, dancing finale.",
+      "fact_ru": "Николай Рубинштейн сначала разнёс это сочинение Чайковского в пух и прах, а премьера прошла в Бостоне, солировал Ганс фон Бюлов.",
+      "fact_en": "Nikolai Rubinstein at first tore Tchaikovsky's work to pieces, and it was premiered in Boston with Hans von Bülow as the soloist.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Tchaikovsky)"
+    },
+    {
+      "id": "peer_gynt",
+      "type": "music",
+      "year": 1876,
+      "title_ru": "«Пер Гюнт»",
+      "title_en": "Peer Gynt",
+      "creator_ids": [
+        "grieg"
+      ],
+      "cast": [],
+      "summary_ru": "Музыка к драме о норвежском фантазёре и бродяге: светлое утро, смерть матери героя, танец Анитры и пляска троллей.",
+      "summary_en": "Music for a drama about a Norwegian dreamer and drifter: a bright morning, his mother's death, Anitra's dance and a rush of trolls.",
+      "fact_ru": "Григ писал её по просьбе Ибсена, а номер «В пещере горного короля» с его нарастающим темпом знают даже те, кто не слышал о пьесе.",
+      "fact_en": "Grieg wrote it at Ibsen's request, and In the Hall of the Mountain King, ever speeding up, is known even to people who never saw the play.",
+      "source_url": "https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg)"
     },
     {
       "id": "swan_lake",
@@ -3757,6 +4566,22 @@
       "source_url": "https://www.mariinsky.ru/about/exhibitions/petipa200/swan_lake/"
     },
     {
+      "id": "bayadere",
+      "type": "ballet",
+      "year": 1877,
+      "title_ru": "«Баядерка»",
+      "title_en": "La Bayadère",
+      "creator_ids": [
+        "minkus"
+      ],
+      "cast": [],
+      "summary_ru": "Индийская храмовая танцовщица и воин любят друг друга, но его женят на дочери раджи, а ей подносят корзину со змеёй.",
+      "summary_en": "An Indian temple dancer and a warrior are in love, but he is matched with a rajah's daughter and she is handed a basket hiding a snake.",
+      "fact_ru": "Картина «Тени», где танцовщицы в белом одна за другой спускаются по склону, повторяя одно движение, часто идёт отдельно.",
+      "fact_en": "The Kingdom of the Shades, where dancers in white file down a slope repeating one step, is often performed on its own.",
+      "source_url": "https://en.wikipedia.org/wiki/La_Bayad%C3%A8re"
+    },
+    {
       "id": "anna_karenina",
       "type": "book",
       "year": 1878,
@@ -3771,6 +4596,38 @@
       "fact_ru": "Роман сначала печатался частями в журнале.",
       "fact_en": "The novel first appeared in serial form in a journal.",
       "source_url": "https://www.loc.gov/item/06013207/"
+    },
+    {
+      "id": "onegin_opera",
+      "type": "opera",
+      "year": 1879,
+      "title_ru": "«Евгений Онегин» (опера)",
+      "title_en": "Eugene Onegin (opera)",
+      "creator_ids": [
+        "tchaikovsky"
+      ],
+      "cast": [],
+      "summary_ru": "Деревенская барышня пишет письмо столичному гостю и получает отповедь, а годы спустя уже он напрасно молит её о любви.",
+      "summary_en": "A country girl writes to a visitor from the capital and is lectured for it; years later it is he who begs for her love in vain.",
+      "fact_ru": "Чайковский назвал своё сочинение лирическими сценами, а первыми его исполнили в Москве студенты консерватории на сцене Малого театра.",
+      "fact_en": "Tchaikovsky called the work lyrical scenes, and it was first performed by Moscow Conservatory students at the Maly Theatre.",
+      "source_url": "https://en.wikipedia.org/wiki/Eugene_Onegin_(opera)"
+    },
+    {
+      "id": "dolls_house",
+      "type": "play",
+      "year": 1879,
+      "title_ru": "«Кукольный дом»",
+      "title_en": "A Doll's House",
+      "creator_ids": [
+        "ibsen"
+      ],
+      "cast": [],
+      "summary_ru": "Нора тайно заняла деньги, чтобы спасти мужа, а когда всё раскрылось, поняла, что была для него игрушкой, и ушла.",
+      "summary_en": "Nora secretly borrowed money to save her husband, and when the truth comes out she sees she has been his plaything and leaves him.",
+      "fact_ru": "Финал с уходом героини вызвал скандал, а когда немецкая актриса отказалась так играть, Ибсен сам написал для неё примирительную концовку.",
+      "fact_en": "The final door slam caused a scandal, and when a German actress refused to play it, Ibsen wrote her a conciliatory ending himself.",
+      "source_url": "https://en.wikipedia.org/wiki/A_Doll's_House"
     },
     {
       "id": "huck_finn",
@@ -3789,6 +4646,22 @@
       "source_url": "https://www.marktwainproject.org/writings/huck-finn/editorial_matter/back_matter/huck-finn-edition-introduction/"
     },
     {
+      "id": "carnival_animals",
+      "type": "music",
+      "year": 1886,
+      "title_ru": "«Карнавал животных»",
+      "title_en": "The Carnival of the Animals",
+      "creator_ids": [
+        "saint_saens"
+      ],
+      "cast": [],
+      "summary_ru": "Шутливая сюита: рычит лев, кудахчут куры, топает слон, прыгают кенгуру, мерцает аквариум и плывёт по воде лебедь.",
+      "summary_en": "A playful suite: a lion roars, hens cluck, an elephant lumbers, kangaroos hop, an aquarium shimmers and a swan glides by.",
+      "fact_ru": "Сен-Санс считал это шуткой для друзей и запретил издавать при своей жизни всё, кроме «Лебедя».",
+      "fact_en": "Saint-Saëns saw it as a joke for friends and banned publication during his lifetime of everything except The Swan.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Carnival_of_the_Animals"
+    },
+    {
       "id": "sherlock",
       "type": "book",
       "year": 1887,
@@ -3803,6 +4676,22 @@
       "fact_ru": "Это первое опубликованное появление Холмса и Ватсона.",
       "fact_en": "It is the first published appearance of Holmes and Watson.",
       "source_url": "https://www.bl.uk/collection-items/a-study-in-scarlet"
+    },
+    {
+      "id": "scheherazade",
+      "type": "music",
+      "year": 1888,
+      "title_ru": "«Шехеразада»",
+      "title_en": "Scheherazade",
+      "creator_ids": [
+        "rimsky_korsakov"
+      ],
+      "cast": [],
+      "summary_ru": "Оркестровые картины по арабским сказкам: море и корабль Синдбада, царевич-календер, любовь царевича и царевны, праздник в Багдаде.",
+      "summary_en": "Orchestral scenes from the Arabian Nights: the sea and Sinbad's ship, a wandering prince, a tender romance and a festival in Baghdad.",
+      "fact_ru": "Римский-Корсаков в юности служил морским офицером и знал океан, а голос рассказчицы в этой сюите поручил солирующей скрипке.",
+      "fact_en": "Rimsky-Korsakov had served as a naval officer and knew the ocean. In this suite he gave the voice of the storyteller to a solo violin.",
+      "source_url": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)"
     },
     {
       "id": "dorian_gray",
@@ -3821,6 +4710,230 @@
       "source_url": "https://www.britannica.com/topic/The-Picture-of-Dorian-Gray-novel-by-Wilde"
     },
     {
+      "id": "cavalleria",
+      "type": "opera",
+      "year": 1890,
+      "title_ru": "«Сельская честь»",
+      "title_en": "Cavalleria rusticana",
+      "creator_ids": [
+        "mascagni"
+      ],
+      "cast": [],
+      "summary_ru": "В пасхальное утро на Сицилии брошенная девушка выдаёт неверного возлюбленного мужу соперницы, и дело кончается поединком.",
+      "summary_en": "On Easter morning in Sicily a jilted girl tells her rival's husband about the affair, and it all ends in a knife duel.",
+      "fact_ru": "Эта одноактная опера принесла молодому Масканьи победу в конкурсе издателя Сонцоньо и мгновенную известность.",
+      "fact_en": "This one-act opera won the young Mascagni a competition run by the publisher Sonzogno and made him famous overnight.",
+      "source_url": "https://en.wikipedia.org/wiki/Cavalleria_rusticana"
+    },
+    {
+      "id": "prince_igor",
+      "type": "opera",
+      "year": 1890,
+      "title_ru": "«Князь Игорь»",
+      "title_en": "Prince Igor",
+      "creator_ids": [
+        "borodin"
+      ],
+      "cast": [],
+      "summary_ru": "Русский полководец идёт в поход на половцев, попадает в плен к хану Кончаку и бежит домой, где его ждёт Ярославна.",
+      "summary_en": "A Russian leader marches against the Polovtsians, is captured by Khan Konchak and escapes home to his waiting wife Yaroslavna.",
+      "fact_ru": "Бородин, химик по основной профессии, писал оперу много лет и не закончил. Завершили её Римский-Корсаков и Глазунов.",
+      "fact_en": "Borodin, a chemist by profession, worked on it for many years and left it unfinished. Rimsky-Korsakov and Glazunov completed it.",
+      "source_url": "https://en.wikipedia.org/wiki/Prince_Igor"
+    },
+    {
+      "id": "sleeping_beauty",
+      "type": "ballet",
+      "year": 1890,
+      "title_ru": "«Спящая красавица»",
+      "title_en": "The Sleeping Beauty",
+      "creator_ids": [
+        "tchaikovsky"
+      ],
+      "cast": [],
+      "summary_ru": "Обиженная фея Карабос проклинает принцессу, та укалывается веретеном, и лишь поцелуй принца спустя сто лет будит весь двор.",
+      "summary_en": "A slighted fairy curses a princess, who pricks her finger on a spindle, and only a prince's kiss a century later wakes the court.",
+      "fact_ru": "Петипа заранее расписал Чайковскому номера вплоть до темпа и числа тактов. «Адажио с розами» считается испытанием для балерины.",
+      "fact_en": "Petipa gave Tchaikovsky a plan down to tempos and bar counts. The Rose Adagio is a famous test of a ballerina's balance.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Sleeping_Beauty_(ballet)"
+    },
+    {
+      "id": "pagliacci",
+      "type": "opera",
+      "year": 1892,
+      "title_ru": "«Паяцы»",
+      "title_en": "Pagliacci",
+      "creator_ids": [
+        "leoncavallo"
+      ],
+      "cast": [],
+      "summary_ru": "Ревнивый актёр бродячей труппы прямо во время представления забывает об игре и убивает жену и её любовника.",
+      "summary_en": "A jealous actor in a travelling troupe stops playing his part mid-show and kills his wife and her lover for real.",
+      "fact_ru": "Ариозо Канио «Смейся, паяц» прославили записи Карузо. Эту короткую оперу Леонкавалло часто дают в один вечер с «Сельской честью».",
+      "fact_en": "Caruso's records made Canio's arioso \"Vesti la giubba\" famous. Leoncavallo's short opera is often paired with \"Cavalleria rusticana\".",
+      "source_url": "https://en.wikipedia.org/wiki/Pagliacci"
+    },
+    {
+      "id": "nutcracker",
+      "type": "ballet",
+      "year": 1892,
+      "title_ru": "«Щелкунчик»",
+      "title_en": "The Nutcracker",
+      "creator_ids": [
+        "tchaikovsky"
+      ],
+      "cast": [],
+      "summary_ru": "Под Рождество девочка спасает подаренную куклу от мышиного войска, и та, став принцем, ведёт её в царство сладостей.",
+      "summary_en": "At Christmas a girl saves her new toy from an army of mice, and it turns into a prince who takes her to a land of sweets.",
+      "fact_ru": "Для танца феи Драже Чайковский тайком выписал из Парижа новинку, челесту, чтобы другие композиторы не опередили его.",
+      "fact_en": "For the Sugar Plum Fairy, Tchaikovsky quietly ordered a novelty from Paris, the celesta, so no rival composer would use it first.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Nutcracker"
+    },
+    {
+      "id": "new_world",
+      "type": "music",
+      "year": 1893,
+      "title_ru": "Симфония «Из Нового Света»",
+      "title_en": "New World Symphony",
+      "creator_ids": [
+        "dvorak"
+      ],
+      "cast": [],
+      "summary_ru": "Большое оркестровое сочинение чеха, тоскующего за океаном: задумчивое соло английского рожка и грозная тема медных в финале.",
+      "summary_en": "A large orchestral work by a homesick Czech across the ocean, with a wistful cor anglais solo and a mighty brass theme in the finale.",
+      "fact_ru": "Дворжак написал эту симфонию, когда руководил консерваторией в Нью-Йорке, а первое исполнение в Карнеги-холле закончилось овацией.",
+      "fact_en": "Dvořák wrote it while heading a conservatory in New York, and its first performance at Carnegie Hall ended in an ovation.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k)"
+    },
+    {
+      "id": "earnest",
+      "type": "play",
+      "year": 1895,
+      "title_ru": "«Как важно быть серьёзным»",
+      "title_en": "The Importance of Being Earnest",
+      "creator_ids": [
+        "wilde"
+      ],
+      "cast": [],
+      "summary_ru": "Два молодых джентльмена выдумывают себе другую жизнь и имя Эрнест, а тайна младенца в саквояже всё распутывает.",
+      "summary_en": "Two young gentlemen invent double lives and both pose as a man called Ernest, until the secret of a baby in a handbag sorts it all out.",
+      "fact_ru": "Премьера комедии Уайльда в Лондоне имела огромный успех, но через несколько месяцев из-за суда над автором её сняли.",
+      "fact_en": "Wilde's comedy was a huge success at its London premiere, but within months the scandal of his trials took it off the stage.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Importance_of_Being_Earnest"
+    },
+    {
+      "id": "boheme",
+      "type": "opera",
+      "year": 1896,
+      "title_ru": "«Богема»",
+      "title_en": "La bohème",
+      "creator_ids": [
+        "puccini"
+      ],
+      "cast": [],
+      "summary_ru": "Нищие поэт, художник и их друзья мёрзнут в парижской мансарде, а поэт влюбляется в больную швею Мими.",
+      "summary_en": "A penniless poet, a painter and their friends freeze in a Paris garret, and the poet falls for Mimi, a sickly seamstress.",
+      "fact_ru": "Премьерой в Турине дирижировал молодой Артуро Тосканини, а спустя полвека он же записал эту оперу Пуччини для радио.",
+      "fact_en": "The young Arturo Toscanini conducted the premiere in Turin, and half a century later he recorded Puccini's opera for radio.",
+      "source_url": "https://en.wikipedia.org/wiki/La_boh%C3%A8me"
+    },
+    {
+      "id": "zarathustra",
+      "type": "music",
+      "year": 1896,
+      "title_ru": "«Так говорил Заратустра»",
+      "title_en": "Also sprach Zarathustra",
+      "creator_ids": [
+        "richard_strauss"
+      ],
+      "cast": [],
+      "summary_ru": "Симфоническая поэма по книге Ницше: начинается низким гулом, потом трубы изображают восход солнца, и оркестр взрывается под удары литавр.",
+      "summary_en": "A tone poem after Nietzsche's book: a deep rumble, then trumpets paint a sunrise and the full orchestra bursts out over pounding timpani.",
+      "fact_ru": "Вступление этой поэмы Рихарда Штрауса стало всемирно известным после фильма Стэнли Кубрика «2001 год: Космическая одиссея».",
+      "fact_en": "The opening of this work by Richard Strauss became famous around the world after Stanley Kubrick used it in 2001: A Space Odyssey.",
+      "source_url": "https://en.wikipedia.org/wiki/Also_sprach_Zarathustra"
+    },
+    {
+      "id": "seagull",
+      "type": "play",
+      "year": 1896,
+      "title_ru": "«Чайка»",
+      "title_en": "The Seagull",
+      "creator_ids": [
+        "chekhov"
+      ],
+      "cast": [],
+      "summary_ru": "Молодой писатель Треплев любит Нину, мечтающую о сцене, а она увлекается известным литератором Тригориным.",
+      "summary_en": "A young writer, Treplev, loves Nina, who longs to act, but she falls for the established novelist Trigorin.",
+      "fact_ru": "В Александринском театре пьеса Чехова провалилась, а через два года триумфально прошла в МХТ, и эта птица стала эмблемой театра.",
+      "fact_en": "Chekhov's play flopped in Petersburg, but two years later it triumphed at the Moscow Art Theatre, which took the bird as its emblem.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Seagull"
+    },
+    {
+      "id": "cyrano",
+      "type": "play",
+      "year": 1897,
+      "title_ru": "«Сирано де Бержерак»",
+      "title_en": "Cyrano de Bergerac",
+      "creator_ids": [
+        "rostand"
+      ],
+      "cast": [],
+      "summary_ru": "Поэт и дуэлянт с огромным носом любит Роксану и помогает красивому сопернику, сочиняя за него пылкие признания.",
+      "summary_en": "A poet and swordsman with an enormous nose loves Roxane, yet writes passionate words for his handsome rival to woo her with.",
+      "fact_ru": "У героя Ростана был реальный прототип, французский писатель семнадцатого века, а премьера в Париже обернулась бурным триумфом.",
+      "fact_en": "Rostand's hero is based on a real French writer of the seventeenth century, and the Paris premiere was a wild triumph.",
+      "source_url": "https://en.wikipedia.org/wiki/Cyrano_de_Bergerac_(play)"
+    },
+    {
+      "id": "finlandia",
+      "type": "music",
+      "year": 1899,
+      "title_ru": "«Финляндия»",
+      "title_en": "Finlandia",
+      "creator_ids": [
+        "sibelius"
+      ],
+      "cast": [],
+      "summary_ru": "Симфоническая поэма о народе под чужой властью: грозные возгласы медных, борьба и спокойный, похожий на гимн напев.",
+      "summary_en": "A tone poem about a nation under foreign rule: menacing brass, a struggle and then a calm tune that sounds like a hymn.",
+      "fact_ru": "Сибелиус написал эту поэму когда Российская империя усиливала давление на его родину, а напев из середины с добавленными позже словами стал неофициальным вторым гимном страны.",
+      "fact_en": "Sibelius wrote it when the Russian Empire was tightening its grip, and its central tune, later given words, became an unofficial second anthem.",
+      "source_url": "https://en.wikipedia.org/wiki/Finlandia"
+    },
+    {
+      "id": "tosca",
+      "type": "opera",
+      "year": 1900,
+      "title_ru": "«Тоска»",
+      "title_en": "Tosca",
+      "creator_ids": [
+        "puccini"
+      ],
+      "cast": [],
+      "summary_ru": "Певица убивает шефа римской полиции, чтобы спасти любимого художника, но расстрел, обещанный холостым, оказывается настоящим.",
+      "summary_en": "A singer kills the chief of the Roman police to save her painter lover, but the supposedly fake firing squad proves real.",
+      "fact_ru": "Места всех трёх действий настоящие: церковь Сант-Андреа-делла-Валле, палаццо Фарнезе и замок Святого Ангела в Риме.",
+      "fact_en": "All three acts are set in real places in Rome: Sant'Andrea della Valle, Palazzo Farnese and Castel Sant'Angelo.",
+      "source_url": "https://en.wikipedia.org/wiki/Tosca"
+    },
+    {
+      "id": "tsar_saltan",
+      "type": "opera",
+      "year": 1900,
+      "title_ru": "«Сказка о царе Салтане»",
+      "title_en": "The Tale of Tsar Saltan",
+      "creator_ids": [
+        "rimsky_korsakov"
+      ],
+      "cast": [],
+      "summary_ru": "Оклеветанную царицу с младенцем бросают в море в бочке, а выросший Гвидон спасает девушку-лебедя и находит счастье.",
+      "summary_en": "A slandered queen and her baby are cast to sea in a barrel; grown up, Prince Gvidon rescues a swan maiden and finds happiness.",
+      "fact_ru": "Именно отсюда знаменитый «Полёт шмеля»: в шмеля превращается Гвидон, чтобы тайком навестить отца. Римский-Корсаков писал по Пушкину.",
+      "fact_en": "This is the source of \"Flight of the Bumblebee\": Gvidon turns into one to visit his father unseen. Rimsky-Korsakov worked from Pushkin.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Tale_of_Tsar_Saltan_(opera)"
+    },
+    {
       "id": "buddenbrooks",
       "type": "book",
       "year": 1901,
@@ -3835,6 +4948,182 @@
       "fact_ru": "Манн начал роман в Риме; к 1929 году, когда ему присудили Нобелевскую премию «главным образом» за эту книгу, в обращении было свыше миллиона её экземпляров.",
       "fact_en": "Mann began the novel in Rome; by 1929, when it was cited as the main reason for his Nobel Prize, over a million copies were in circulation.",
       "source_url": "https://www.nobelprize.org/prizes/literature/1929/mann/biographical/"
+    },
+    {
+      "id": "rach2",
+      "type": "music",
+      "year": 1901,
+      "title_ru": "Второй фортепианный концерт Рахманинова",
+      "title_en": "Rachmaninoff's Second Piano Concerto",
+      "creator_ids": [
+        "rachmaninoff"
+      ],
+      "cast": [],
+      "summary_ru": "Сочинение для солиста с оркестром: начинается мерными колокольными аккордами, а затем разливается широкая, тоскующая русская мелодия.",
+      "summary_en": "A work for soloist and orchestra that opens with tolling, bell-like chords and then pours out a broad, yearning Russian melody.",
+      "fact_ru": "Рахманинов вышел с этой музыкой из тяжёлого творческого кризиса и посвятил её врачу Николаю Далю, который ему помог.",
+      "fact_en": "With this music Rachmaninoff emerged from a severe creative crisis, and he dedicated it to Dr Nikolai Dahl, who had helped him.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Rachmaninoff)"
+    },
+    {
+      "id": "three_sisters",
+      "type": "play",
+      "year": 1901,
+      "title_ru": "«Три сестры»",
+      "title_en": "Three Sisters",
+      "creator_ids": [
+        "chekhov"
+      ],
+      "cast": [],
+      "summary_ru": "Ольга, Маша и Ирина Прозоровы томятся в губернском городе и всё мечтают вернуться в Москву, но так и остаются.",
+      "summary_en": "Olga, Masha and Irina Prozorov languish in a provincial town, always dreaming of going back to Moscow, and never do.",
+      "fact_ru": "Чехов писал пьесу для артистов МХТ; Машу играла Ольга Книппер, которая в год премьеры стала его женой.",
+      "fact_en": "Chekhov wrote it for the Moscow Art Theatre company; Olga Knipper, who played Masha, married him the year it opened.",
+      "source_url": "https://en.wikipedia.org/wiki/Three_Sisters_(play)"
+    },
+    {
+      "id": "lower_depths",
+      "type": "play",
+      "year": 1902,
+      "title_ru": "«На дне»",
+      "title_en": "The Lower Depths",
+      "creator_ids": [
+        "gorky"
+      ],
+      "cast": [],
+      "summary_ru": "Обитатели ночлежки, вор, спившийся актёр, шулер и другие, спорят о правде после прихода странника Луки.",
+      "summary_en": "In a grim doss-house a thief, a drunken actor, a card sharp and others argue about truth after a wanderer named Luka arrives.",
+      "fact_ru": "Перед премьерой в МХТ артисты ходили на Хитров рынок изучать босяков, а фраза Горького «Человек — это звучит гордо!» стала крылатой.",
+      "fact_en": "Before the Art Theatre premiere the actors visited the Khitrov slum, and Gorky's line that the word Man has a proud ring became famous.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Lower_Depths"
+    },
+    {
+      "id": "butterfly",
+      "type": "opera",
+      "year": 1904,
+      "title_ru": "«Мадам Баттерфляй»",
+      "title_en": "Madama Butterfly",
+      "creator_ids": [
+        "puccini"
+      ],
+      "cast": [],
+      "summary_ru": "Юная гейша из Нагасаки выходит за американского офицера, три года ждёт его возвращения и узнаёт, что у него другая жена.",
+      "summary_en": "A young geisha in Nagasaki marries an American officer, waits three years for him and learns that he has another wife.",
+      "fact_ru": "Премьера в «Ла Скала» обернулась провалом. Пуччини переделал оперу, и уже через несколько месяцев в Брешии её ждал успех.",
+      "fact_en": "The La Scala premiere was a disaster. Puccini reworked the opera, and a few months later it succeeded in Brescia.",
+      "source_url": "https://en.wikipedia.org/wiki/Madama_Butterfly"
+    },
+    {
+      "id": "cherry_orchard",
+      "type": "play",
+      "year": 1904,
+      "title_ru": "«Вишнёвый сад»",
+      "title_en": "The Cherry Orchard",
+      "creator_ids": [
+        "chekhov"
+      ],
+      "cast": [],
+      "summary_ru": "Раневская возвращается из Парижа в разорённое имение, которое продают за долги, а покупает его сын бывшего крепостного Лопахин.",
+      "summary_en": "Ranevskaya comes home from Paris to an estate about to be sold for debts, and the buyer is Lopakhin, the son of a former serf.",
+      "fact_ru": "Чехов называл свою последнюю пьесу комедией и спорил со Станиславским, который видел в ней драму. Премьера пришлась на день рождения автора.",
+      "fact_en": "Chekhov called his last play a comedy and disagreed with Stanislavsky, who saw a drama. It opened on the writer's birthday.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Cherry_Orchard"
+    },
+    {
+      "id": "salome",
+      "type": "opera",
+      "year": 1905,
+      "title_ru": "«Саломея»",
+      "title_en": "Salome",
+      "creator_ids": [
+        "richard_strauss"
+      ],
+      "cast": [],
+      "summary_ru": "Падчерица царя Ирода танцует для него и требует в награду голову пророка Иоканаана. По пьесе Оскара Уайльда.",
+      "summary_en": "King Herod's stepdaughter dances for him and demands the head of the prophet Jochanaan as her reward. From Oscar Wilde's play.",
+      "fact_ru": "В Вене цензура не допустила оперу на сцену, хотя за неё хлопотал Малер. А в Нью-Йорке её сняли после первого же спектакля.",
+      "fact_en": "Vienna's censors kept it off the stage despite Mahler's efforts, and in New York it was pulled after its first performance.",
+      "source_url": "https://en.wikipedia.org/wiki/Salome_(opera)"
+    },
+    {
+      "id": "clair_de_lune",
+      "type": "music",
+      "year": 1905,
+      "title_ru": "«Лунный свет»",
+      "title_en": "Clair de lune",
+      "creator_ids": [
+        "debussy"
+      ],
+      "cast": [],
+      "summary_ru": "Тихая фортепианная пьеса: мягкие переливы, свободное дыхание ритма и мелодия, которая словно мерцает в ночном саду.",
+      "summary_en": "A quiet piano piece with soft rippling figures, a freely breathing rhythm and a melody that seems to shimmer over a night garden.",
+      "fact_ru": "Это третья часть «Бергамасской сюиты» Дебюсси, а название навеяно стихотворением Поля Верлена.",
+      "fact_en": "It is the third movement of Debussy's Suite bergamasque, and its name comes from a poem by Paul Verlaine.",
+      "source_url": "https://en.wikipedia.org/wiki/Suite_bergamasque"
+    },
+    {
+      "id": "firebird",
+      "type": "ballet",
+      "year": 1910,
+      "title_ru": "«Жар-птица»",
+      "title_en": "The Firebird",
+      "creator_ids": [
+        "stravinsky"
+      ],
+      "cast": [],
+      "summary_ru": "Иван-царевич получает волшебное перо и с его помощью одолевает Кощея Бессмертного и освобождает пленённых царевен.",
+      "summary_en": "Prince Ivan is given an enchanted feather and uses it to defeat the deathless sorcerer Kashchei and free the captive princesses.",
+      "fact_ru": "Дягилев заказал музыку для «Русских сезонов» в Париже почти неизвестному Стравинскому, и после премьеры тот проснулся знаменитым.",
+      "fact_en": "Diaghilev gave the score for his Paris season to the little-known Stravinsky, who became famous as soon as it premiered.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Firebird"
+    },
+    {
+      "id": "petrushka",
+      "type": "ballet",
+      "year": 1911,
+      "title_ru": "«Петрушка»",
+      "title_en": "Petrushka",
+      "creator_ids": [
+        "stravinsky"
+      ],
+      "cast": [],
+      "summary_ru": "На масленичной ярмарке оживают куклы балаганного фокусника: несчастный влюблённый, балерина и свирепый Арап.",
+      "summary_en": "At a Shrovetide fair a showman's puppets come alive: a lovesick clown, a ballerina and a fierce Moor.",
+      "fact_ru": "Заглавную партию на парижской премьере танцевал Вацлав Нижинский, а музыка выросла из концертной пьесы для фортепиано с оркестром.",
+      "fact_en": "Vaslav Nijinsky danced the title role at the Paris premiere, and the music grew out of a concert piece for piano and orchestra.",
+      "source_url": "https://en.wikipedia.org/wiki/Petrushka_(ballet)"
+    },
+    {
+      "id": "rite_of_spring",
+      "type": "ballet",
+      "year": 1913,
+      "title_ru": "«Весна священная»",
+      "title_en": "The Rite of Spring",
+      "creator_ids": [
+        "stravinsky"
+      ],
+      "cast": [],
+      "summary_ru": "Картины языческой Руси: племя пробуждает землю обрядами и выбирает девушку, которая должна танцевать до смерти.",
+      "summary_en": "Scenes from pagan Russia: a tribe wakes the earth with rituals and chooses a girl who must dance herself to death.",
+      "fact_ru": "Премьера в Театре Елисейских Полей обернулась скандалом: публика шумела так, что танцоры едва слышали оркестр.",
+      "fact_en": "The premiere at the Théâtre des Champs-Élysées caused an uproar so loud that the dancers could barely hear the orchestra.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Rite_of_Spring"
+    },
+    {
+      "id": "pygmalion",
+      "type": "play",
+      "year": 1913,
+      "title_ru": "«Пигмалион»",
+      "title_en": "Pygmalion",
+      "creator_ids": [
+        "shaw"
+      ],
+      "cast": [],
+      "summary_ru": "Профессор Хиггинс на пари учит цветочницу Элизу говорить как герцогиню и не замечает, что у неё есть гордость и чувства.",
+      "summary_en": "Professor Higgins bets he can teach Eliza, a flower seller, to talk like a duchess, forgetting that she has pride and feelings.",
+      "fact_ru": "За сценарий фильма по этой пьесе Шоу получил «Оскар» и стал первым, кто имел и эту награду, и Нобелевскую премию.",
+      "fact_en": "Shaw won an Oscar for the screenplay of the film version, becoming the first person to hold both that award and a Nobel Prize.",
+      "source_url": "https://en.wikipedia.org/wiki/Pygmalion_(play)"
     },
     {
       "id": "kokoro",
@@ -3869,6 +5158,38 @@
       "source_url": "https://www.britannica.com/topic/The-Metamorphosis"
     },
     {
+      "id": "planets",
+      "type": "music",
+      "year": 1918,
+      "title_ru": "«Планеты»",
+      "title_en": "The Planets",
+      "creator_ids": [
+        "holst"
+      ],
+      "cast": [],
+      "summary_ru": "Семичастная оркестровая сюита: воинственный марш Марса, безмятежная Венера, весёлый Юпитер и тающий вдали Нептун.",
+      "summary_en": "An orchestral suite in seven movements: a warlike march for Mars, serene Venus, jolly Jupiter and Neptune fading into the distance.",
+      "fact_ru": "Холст увлекался астрологией, поэтому Земли здесь нет, а в конце за сценой поёт женский хор без слов, постепенно затихая.",
+      "fact_en": "Holst was interested in astrology, so Earth is left out, and at the end a wordless women's choir offstage slowly fades to silence.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Planets"
+    },
+    {
+      "id": "six_characters",
+      "type": "play",
+      "year": 1921,
+      "title_ru": "«Шесть персонажей в поисках автора»",
+      "title_en": "Six Characters in Search of an Author",
+      "creator_ids": [
+        "pirandello"
+      ],
+      "cast": [],
+      "summary_ru": "Во время репетиции в театр вторгается странная семья, придуманная и брошенная писателем, и требует сыграть свою драму.",
+      "summary_en": "A rehearsal is interrupted by a strange family, invented and then abandoned by a writer, who demand that their drama be staged.",
+      "fact_ru": "На премьере пьесы Пиранделло в Риме часть зала кричала «В сумасшедший дом!», но вскоре она прославила его на весь мир.",
+      "fact_en": "At the Rome premiere of Pirandello's play some spectators shouted \"Madhouse!\", yet it soon made him famous around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Six_Characters_in_Search_of_an_Author"
+    },
+    {
       "id": "ulysses",
       "type": "book",
       "year": 1922,
@@ -3899,6 +5220,22 @@
       "fact_ru": "Замысел возник у Манна, когда он дописывал «Смерть в Венеции», а работу прервала война; роман вышел в ноябре 1924 года.",
       "fact_en": "Mann conceived it while finishing Death in Venice, and the war interrupted the work; the novel appeared in November 1924.",
       "source_url": "https://www.nobelprize.org/prizes/literature/1929/mann/biographical/"
+    },
+    {
+      "id": "rhapsody_blue",
+      "type": "music",
+      "year": 1924,
+      "title_ru": "«Рапсодия в стиле блюз»",
+      "title_en": "Rhapsody in Blue",
+      "creator_ids": [
+        "gershwin"
+      ],
+      "cast": [],
+      "summary_ru": "Сочинение для фортепиано с оркестром, где джаз встречается с классикой: всё начинается с лихого взлёта кларнета.",
+      "summary_en": "A piece for piano and orchestra where jazz meets the classical concert hall, starting with a wild upward slide on the clarinet.",
+      "fact_ru": "Гершвин написал эту рапсодию всего за несколько недель для оркестра Пола Уайтмена и сам сыграл сольную партию на премьере в Нью-Йорке.",
+      "fact_en": "Gershwin wrote it in just a few weeks for Paul Whiteman's band and played the solo part himself at the New York premiere.",
+      "source_url": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue"
     },
     {
       "id": "battleship_potemkin",
@@ -3933,6 +5270,22 @@
       "source_url": "https://rbsc.blogs.princeton.edu/2013/05/17/original-art-for-the-great-gatsby-dust-jacket-on-display/"
     },
     {
+      "id": "turandot",
+      "type": "opera",
+      "year": 1926,
+      "title_ru": "«Турандот»",
+      "title_en": "Turandot",
+      "creator_ids": [
+        "puccini"
+      ],
+      "cast": [],
+      "summary_ru": "Китайская принцесса казнит женихов, не разгадавших три загадки, пока неизвестный принц не находит все ответы.",
+      "summary_en": "A Chinese princess executes suitors who fail her three riddles, until an unknown prince answers every one.",
+      "fact_ru": "Пуччини не успел дописать финал, это сделал Франко Альфано. На премьере Тосканини остановил спектакль там, где кончалась музыка автора.",
+      "fact_en": "Puccini died before finishing the finale, and Franco Alfano completed it. At the premiere Toscanini stopped where Puccini had left off.",
+      "source_url": "https://en.wikipedia.org/wiki/Turandot"
+    },
+    {
       "id": "metropolis_film",
       "type": "film",
       "year": 1927,
@@ -3947,6 +5300,22 @@
       "fact_ru": "Это первый фильм, внесённый в реестр ЮНЕСКО «Память мира» (2001).",
       "fact_en": "It was the first film inscribed in the UNESCO Memory of the World Register (2001).",
       "source_url": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)"
+    },
+    {
+      "id": "bolero",
+      "type": "ballet",
+      "year": 1928,
+      "title_ru": "«Болеро»",
+      "title_en": "Boléro",
+      "creator_ids": [
+        "ravel"
+      ],
+      "cast": [],
+      "summary_ru": "Одна и та же мелодия под неизменную дробь малого барабана повторяется снова и снова, переходя от инструмента к инструменту и нарастая.",
+      "summary_en": "One tune over an unchanging snare drum rhythm comes round again and again, passing between instruments and growing louder.",
+      "fact_ru": "Равель написал эту музыку по заказу танцовщицы Иды Рубинштейн и сам удивлялся, что пьеса без развития стала так популярна.",
+      "fact_en": "Ravel wrote it for the dancer Ida Rubinstein and was himself surprised that a piece with no development became so popular.",
+      "source_url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro"
     },
     {
       "id": "m_1931",
@@ -3965,6 +5334,22 @@
       "source_url": "https://en.wikipedia.org/wiki/M_(1931_film)"
     },
     {
+      "id": "porgy_bess",
+      "type": "opera",
+      "year": 1935,
+      "title_ru": "«Порги и Бесс»",
+      "title_en": "Porgy and Bess",
+      "creator_ids": [
+        "gershwin"
+      ],
+      "cast": [],
+      "summary_ru": "В бедном негритянском квартале Чарлстона калека-нищий пытается спасти любимую женщину от буяна и торговца наркотиками.",
+      "summary_en": "In a poor Black neighbourhood of Charleston, a disabled beggar tries to save the woman he loves from a brute and a drug dealer.",
+      "fact_ru": "Колыбельная Клары «Летняя пора» отсюда живёт своей жизнью в тысячах версий. Гершвин настаивал, чтобы главные партии пели чернокожие артисты.",
+      "fact_en": "The lullaby \"Summertime\" from this work lives on in thousands of versions. Gershwin insisted that Black singers take the main roles.",
+      "source_url": "https://en.wikipedia.org/wiki/Porgy_and_Bess"
+    },
+    {
       "id": "modern_times",
       "type": "film",
       "year": 1936,
@@ -3981,6 +5366,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Modern_Times_(film)"
     },
     {
+      "id": "peter_wolf",
+      "type": "music",
+      "year": 1936,
+      "title_ru": "«Петя и волк»",
+      "title_en": "Peter and the Wolf",
+      "creator_ids": [
+        "prokofiev"
+      ],
+      "cast": [],
+      "summary_ru": "Музыкальная сказка с чтецом: мальчик, птичка, утка, кот и дедушка встречаются с серым хищником, и у каждого свой инструмент.",
+      "summary_en": "A musical tale with a narrator: a boy, a bird, a duck, a cat and grandfather face a grey predator, and each has its own instrument.",
+      "fact_ru": "Прокофьев написал эту сказку по заказу Наталии Сац для Центрального детского театра, чтобы знакомить ребят с инструментами оркестра.",
+      "fact_en": "Prokofiev wrote it for Natalia Sats and her children's theatre in Moscow to introduce young listeners to the instruments.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf"
+    },
+    {
       "id": "hobbit",
       "type": "book",
       "year": 1937,
@@ -3995,6 +5396,38 @@
       "fact_ru": "Издатель Стэнли Анвин поручил оценить рукопись своему десятилетнему сыну Рейнеру, и его восторженный отзыв решил дело; книга вышла 21 сентября 1937 года.",
       "fact_en": "The publisher Stanley Unwin had his ten-year-old son Rayner report on the manuscript, and his enthusiasm decided the matter; the book appeared on 21 September 1937.",
       "source_url": "https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/"
+    },
+    {
+      "id": "carmina_burana",
+      "type": "music",
+      "year": 1937,
+      "title_ru": "«Кармина Бурана»",
+      "title_en": "Carmina Burana",
+      "creator_ids": [
+        "orff"
+      ],
+      "cast": [],
+      "summary_ru": "Мощная кантата на средневековые стихи о весне, вине, любви и изменчивой судьбе, с огромным хором и ударными.",
+      "summary_en": "A powerful cantata on medieval poems about spring, drinking, love and fickle fate, with a huge choir and lots of percussion.",
+      "fact_ru": "Карл Орф взял тексты из рукописи, найденной в баварском монастыре, а хор «О Фортуна» постоянно звучит в кино и рекламе.",
+      "fact_en": "Carl Orff took the words from a manuscript found in a Bavarian monastery, and its chorus O Fortuna turns up constantly in films and adverts.",
+      "source_url": "https://en.wikipedia.org/wiki/Carmina_Burana_(Orff)"
+    },
+    {
+      "id": "romeo_ballet",
+      "type": "ballet",
+      "year": 1938,
+      "title_ru": "«Ромео и Джульетта» (балет)",
+      "title_en": "Romeo and Juliet (ballet)",
+      "creator_ids": [
+        "prokofiev"
+      ],
+      "cast": [],
+      "summary_ru": "Двое юных влюблённых из враждующих веронских семей тайно венчаются, но череда роковых случайностей губит обоих.",
+      "summary_en": "Two young lovers from feuding Verona families marry in secret, and a chain of fatal mishaps destroys them both.",
+      "fact_ru": "Сначала Прокофьев задумал счастливый конец. Мировая премьера прошла в Брно, а в Ленинграде Джульетту потом танцевала Галина Уланова.",
+      "fact_en": "Prokofiev first planned a happy ending. The world premiere was in Brno, and Galina Ulanova later danced Juliet in Leningrad.",
+      "source_url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet_(Prokofiev)"
     },
     {
       "id": "wizard",
@@ -4073,6 +5506,22 @@
       "source_url": "https://www.loc.gov/static/programs/national-film-preservation-board/documents/kane.pdf"
     },
     {
+      "id": "mother_courage",
+      "type": "play",
+      "year": 1941,
+      "title_ru": "«Мамаша Кураж и её дети»",
+      "title_en": "Mother Courage and Her Children",
+      "creator_ids": [
+        "brecht"
+      ],
+      "cast": [],
+      "summary_ru": "Маркитантка тащит свой фургон по дорогам Тридцатилетней войны, надеется на ней нажиться и теряет сыновей и дочь.",
+      "summary_en": "A canteen woman hauls her wagon through the Thirty Years' War, hoping to profit from it, and loses both her sons and her daughter.",
+      "fact_ru": "Пьесу Брехта впервые сыграли в Цюрихе, а в берлинской постановке прославился беззвучный крик героини в исполнении Елены Вайгель.",
+      "fact_en": "Brecht's play was first staged in Zurich, and in the Berlin production Helene Weigel's silent scream as the heroine became famous.",
+      "source_url": "https://en.wikipedia.org/wiki/Mother_Courage_and_Her_Children"
+    },
+    {
       "id": "casablanca",
       "type": "film",
       "year": 1942,
@@ -4114,6 +5563,22 @@
       "fact_ru": "Роман принёс Камю прорыв после дебюта 1937 года, но писатель отвергал ярлык «экзистенциалист», приклеившийся к нему из-за дружбы с Сартром.",
       "fact_en": "The novel was Camus's breakthrough after his 1937 debut, yet he rejected the \"existentialist\" label that his friendship with Sartre earned him.",
       "source_url": "https://www.nobelprize.org/prizes/literature/1957/camus/facts/"
+    },
+    {
+      "id": "leningrad",
+      "type": "music",
+      "year": 1942,
+      "title_ru": "Ленинградская симфония",
+      "title_en": "Leningrad Symphony",
+      "creator_ids": [
+        "shostakovich"
+      ],
+      "cast": [],
+      "summary_ru": "Огромное оркестровое полотно военных лет: в первой части под дробь барабана растёт и растёт тупой марш нашествия.",
+      "summary_en": "A vast wartime orchestral work: in the first movement a mindless invasion march swells on and on over a tapping side drum.",
+      "fact_ru": "В августе 1942-го её исполнили в блокадном городе: истощённые музыканты под управлением Элиасберга играли Шостаковича, а концерт передавали по радио и через громкоговорители.",
+      "fact_en": "In August 1942 starving musicians under Karl Eliasberg played Shostakovich's work in the besieged city, and radio and loudspeakers carried it.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._7_(Shostakovich)"
     },
     {
       "id": "little_prince",
@@ -4164,6 +5629,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1957/camus/biographical/"
     },
     {
+      "id": "streetcar",
+      "type": "play",
+      "year": 1947,
+      "title_ru": "«Трамвай «Желание»»",
+      "title_en": "A Streetcar Named Desire",
+      "creator_ids": [
+        "tennessee_williams"
+      ],
+      "cast": [],
+      "summary_ru": "Увядающая красавица Бланш приезжает к сестре в Новый Орлеан и сталкивается с её грубым мужем Стэнли, который её ломает.",
+      "summary_en": "The fading Southern belle Blanche moves in with her sister in New Orleans and clashes with the brutal Stanley, who breaks her.",
+      "fact_ru": "Пьеса принесла Теннесси Уильямсу Пулитцеровскую премию, а Марлону Брандо роль Стэнли открыла путь к большой славе.",
+      "fact_en": "The play won Tennessee Williams a Pulitzer Prize, and the role of Stanley launched Marlon Brando to fame.",
+      "source_url": "https://en.wikipedia.org/wiki/A_Streetcar_Named_Desire"
+    },
+    {
       "id": "1984",
       "type": "book",
       "year": 1949,
@@ -4178,6 +5659,38 @@
       "fact_ru": "Роман породил множество устойчивых политических выражений.",
       "fact_en": "The novel gave rise to many enduring political expressions.",
       "source_url": "https://www.bl.uk/collection-items/nineteen-eighty-four"
+    },
+    {
+      "id": "death_salesman",
+      "type": "play",
+      "year": 1949,
+      "title_ru": "«Смерть коммивояжёра»",
+      "title_en": "Death of a Salesman",
+      "creator_ids": [
+        "arthur_miller"
+      ],
+      "cast": [],
+      "summary_ru": "Стареющий Вилли Ломан теряет работу, ссорится с сыном Бифом и цепляется за мечту об успехе, которая его обманула.",
+      "summary_en": "Ageing Willy Loman loses his job, quarrels with his son Biff and clings to a dream of success that has let him down.",
+      "fact_ru": "Артур Миллер написал первый акт меньше чем за сутки в домике, который сам построил, а пьеса получила Пулитцеровскую премию.",
+      "fact_en": "Arthur Miller wrote the first act in less than a day in a cabin he had built himself, and the play won a Pulitzer Prize.",
+      "source_url": "https://en.wikipedia.org/wiki/Death_of_a_Salesman"
+    },
+    {
+      "id": "bald_soprano",
+      "type": "play",
+      "year": 1950,
+      "title_ru": "«Лысая певица»",
+      "title_en": "The Bald Soprano",
+      "creator_ids": [
+        "ionesco"
+      ],
+      "cast": [],
+      "summary_ru": "Две английские пары, Смиты и Мартины, ведут бессмысленные разговоры, часы бьют как попало, а слова в конце рассыпаются.",
+      "summary_en": "Two English couples, the Smiths and the Martins, trade nonsense while the clock strikes at random and language finally falls apart.",
+      "fact_ru": "Ионеско вдохновил учебник английского с его нелепыми фразами; в парижском театре «Юшетт» эту пьесу играют с 1957 года.",
+      "fact_en": "Ionesco was inspired by the absurd phrases in an English textbook; the Théâtre de la Huchette in Paris has played it since 1957.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Bald_Soprano"
     },
     {
       "id": "old_man_sea",
@@ -4299,6 +5812,38 @@
       "end_year": 1957
     },
     {
+      "id": "spartacus",
+      "type": "ballet",
+      "year": 1956,
+      "title_ru": "«Спартак»",
+      "title_en": "Spartacus",
+      "creator_ids": [
+        "khachaturian"
+      ],
+      "cast": [],
+      "summary_ru": "Фракиец, ставший гладиатором, поднимает восстание рабов против Рима, сражается с Крассом и гибнет в неравном бою.",
+      "summary_en": "A Thracian forced to be a gladiator leads a slave revolt against Rome, takes on Crassus and falls in an unequal battle.",
+      "fact_ru": "Адажио героя и Фригии из этого балета Хачатуряна стало заставкой британского телесериала «Линия Онедина» о моряках.",
+      "fact_en": "The adagio of the hero and Phrygia from Khachaturian's ballet became the theme of the British seafaring series \"The Onedin Line\".",
+      "source_url": "https://en.wikipedia.org/wiki/Spartacus_(ballet)"
+    },
+    {
+      "id": "my_fair_lady",
+      "type": "music",
+      "year": 1956,
+      "title_ru": "«Моя прекрасная леди»",
+      "title_en": "My Fair Lady",
+      "creator_ids": [
+        "loewe"
+      ],
+      "cast": [],
+      "summary_ru": "Мюзикл о профессоре фонетики, который на пари берётся сделать из уличной цветочницы настоящую светскую даму.",
+      "summary_en": "A musical in which a professor of phonetics bets that he can pass off a Cockney flower girl as a high society lady.",
+      "fact_ru": "Фредерик Лоу и Алан Лернер переделали пьесу Бернарда Шоу; на Бродвее героиню играла Джули Эндрюс, а в кино Одри Хепбёрн.",
+      "fact_en": "Frederick Loewe and Alan Lerner adapted a play by Bernard Shaw; Julie Andrews starred on Broadway and Audrey Hepburn in the film.",
+      "source_url": "https://en.wikipedia.org/wiki/My_Fair_Lady"
+    },
+    {
       "id": "doctor_zhivago",
       "type": "book",
       "year": 1957,
@@ -4345,6 +5890,22 @@
       "fact_ru": "Фильм получил Специальный приз жюри на Каннском фестивале 1957 года.",
       "fact_en": "The film won the Special Jury Prize at the 1957 Cannes Film Festival.",
       "source_url": "https://en.wikipedia.org/wiki/The_Seventh_Seal"
+    },
+    {
+      "id": "west_side_story",
+      "type": "music",
+      "year": 1957,
+      "title_ru": "«Вестсайдская история»",
+      "title_en": "West Side Story",
+      "creator_ids": [
+        "bernstein"
+      ],
+      "cast": [],
+      "summary_ru": "Мюзикл о двух молодёжных бандах Нью-Йорка и о любви парня и девушки из враждующих лагерей, которая кончается гибелью.",
+      "summary_en": "A musical about two New York street gangs and a boy and girl from opposite sides whose love ends in bloodshed.",
+      "fact_ru": "Бернстайн, либреттист Артур Лорентс и молодой поэт Стивен Сондхайм перенесли сюжет Шекспира в современный город, а экранизация получила 10 «Оскаров».",
+      "fact_en": "Bernstein, writer Arthur Laurents and the young lyricist Stephen Sondheim moved Shakespeare's plot to a modern city, and the film version won ten Oscars.",
+      "source_url": "https://en.wikipedia.org/wiki/West_Side_Story"
     },
     {
       "id": "ashes_and_diamonds_film",
@@ -4695,6 +6256,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Stalker_(1979_film)"
     },
     {
+      "id": "les_mis_musical",
+      "type": "music",
+      "year": 1980,
+      "title_ru": "«Отверженные» (мюзикл)",
+      "title_en": "Les Misérables (musical)",
+      "creator_ids": [
+        "schonberg"
+      ],
+      "cast": [],
+      "summary_ru": "Мюзикл по роману Гюго: бывший каторжник Жан Вальжан начинает новую жизнь, а инспектор Жавер годами идёт по его следу.",
+      "summary_en": "A musical from Victor Hugo's novel: the ex-convict Jean Valjean builds a new life while Inspector Javert hunts him for years.",
+      "fact_ru": "Шёнберг и Бублиль сначала показали его в Париже, а лондонская версия 1985 года, холодно встреченная критикой, идёт до сих пор.",
+      "fact_en": "Schönberg and Boublil first staged it in Paris, and the 1985 London version, coolly received by critics, is still running.",
+      "source_url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables_(musical)"
+    },
+    {
       "id": "man_of_iron",
       "type": "film",
       "year": 1981,
@@ -4709,6 +6286,22 @@
       "fact_ru": "Фильм получил «Золотую пальмовую ветвь» Каннского фестиваля 1981 года.",
       "fact_en": "The film won the Palme d'Or at the 1981 Cannes Film Festival.",
       "source_url": "https://en.wikipedia.org/wiki/Andrzej_Wajda"
+    },
+    {
+      "id": "cats_musical",
+      "type": "music",
+      "year": 1981,
+      "title_ru": "«Кошки»",
+      "title_en": "Cats",
+      "creator_ids": [
+        "lloyd_webber"
+      ],
+      "cast": [],
+      "summary_ru": "Мюзикл, где хвостатые обитатели свалки ночью по очереди рассказывают о себе, чтобы один из них получил новую жизнь.",
+      "summary_en": "A musical in which furry creatures gather at a junkyard by night and introduce themselves so that one may be chosen for a new life.",
+      "fact_ru": "Уэббер положил на музыку стихи Томаса Элиота, а песня «Память», которую поёт увядшая Гризабелла, стала отдельным хитом.",
+      "fact_en": "Lloyd Webber set poems by T. S. Eliot to music, and Memory, sung by the faded Grizabella, became a hit in its own right.",
+      "source_url": "https://en.wikipedia.org/wiki/Cats_(musical)"
     },
     {
       "id": "fanny_and_alexander",
@@ -4741,6 +6334,22 @@
       "fact_ru": "Фильм получил «Золотую пальмовую ветвь» Каннского фестиваля 1985 года — первую из двух у Кустурицы.",
       "fact_en": "The film won the 1985 Cannes Palme d'Or, the first of Kusturica's two.",
       "source_url": "https://en.wikipedia.org/wiki/Emir_Kusturica"
+    },
+    {
+      "id": "phantom",
+      "type": "music",
+      "year": 1986,
+      "title_ru": "«Призрак Оперы»",
+      "title_en": "The Phantom of the Opera",
+      "creator_ids": [
+        "lloyd_webber"
+      ],
+      "cast": [],
+      "summary_ru": "Мюзикл о таинственном человеке в маске, который живёт в подземельях парижского театра и влюблён в молодую солистку Кристину.",
+      "summary_en": "A musical about a mysterious masked man who lives beneath a Paris theatre and is obsessed with a young singer named Christine.",
+      "fact_ru": "Мюзикл Уэббера по роману Гастона Леру шёл на Бродвее с 1988 по 2023 год и стал там рекордсменом по долголетию.",
+      "fact_en": "Lloyd Webber's show, based on Gaston Leroux's novel, ran on Broadway from 1988 to 2023, longer than any other production there.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(1986_musical)"
     },
     {
       "id": "beloved",
@@ -5157,7 +6766,10 @@
       "source_url": "https://www.folger.edu/explore/shakespeares-life/",
       "credit_work_ids": [
         "hamlet",
-        "macbeth"
+        "macbeth",
+        "romeo_juliet",
+        "midsummer",
+        "king_lear"
       ]
     },
     {
@@ -5217,7 +6829,9 @@
       "bio_en": "Composer linking Viennese Classicism and Romanticism.",
       "source_url": "https://www.beethoven.de/en/beethoven",
       "credit_work_ids": [
-        "beethoven9"
+        "beethoven9",
+        "moonlight",
+        "beethoven5"
       ]
     },
     {
@@ -5278,7 +6892,11 @@
       "bio_en": "Russian composer who wrote music for famous ballets.",
       "source_url": "https://en.tchaikovsky-research.net/pages/Chronology",
       "credit_work_ids": [
-        "swan_lake"
+        "swan_lake",
+        "onegin_opera",
+        "sleeping_beauty",
+        "nutcracker",
+        "piano_concerto_1"
       ]
     },
     {
@@ -6150,7 +7768,8 @@
       "bio_en": "German poet, dramatist and thinker, author of The Sorrows of Young Werther.",
       "source_url": "https://www.britannica.com/biography/Johann-Wolfgang-von-Goethe",
       "credit_work_ids": [
-        "werther"
+        "werther",
+        "faust"
       ]
     },
     {
@@ -6195,7 +7814,8 @@
       "bio_en": "Russian writer of Ukrainian origin, author of Dead Souls and The Government Inspector.",
       "source_url": "https://www.britannica.com/biography/Nikolay-Gogol",
       "credit_work_ids": [
-        "dead_souls"
+        "dead_souls",
+        "inspector_general"
       ]
     },
     {
@@ -6315,7 +7935,8 @@
       "bio_en": "Irish writer and playwright, author of the novel The Picture of Dorian Gray.",
       "source_url": "https://www.poetryfoundation.org/poets/oscar-wilde",
       "credit_work_ids": [
-        "dorian_gray"
+        "dorian_gray",
+        "earnest"
       ]
     },
     {
@@ -6574,6 +8195,1004 @@
       "source_url": "https://www.britannica.com/biography/Haruki-Murakami",
       "credit_work_ids": [
         "norwegian_wood"
+      ]
+    },
+    {
+      "id": "monteverdi",
+      "name_ru": "Клаудио Монтеверди",
+      "name_en": "Claudio Monteverdi",
+      "roles": [
+        "composer"
+      ],
+      "born": "1567",
+      "bio_ru": "Итальянец из Кремоны, один из первых великих мастеров оперы. Служил герцогу Мантуи, а потом 30 лет руководил музыкой собора Сан-Марко в Венеции.",
+      "bio_en": "An Italian from Cremona and one of the first great opera composers. He served the duke of Mantua, then spent 30 years in charge of music at St Mark's in Venice.",
+      "source_url": "https://en.wikipedia.org/wiki/Claudio_Monteverdi",
+      "credit_work_ids": [
+        "orfeo"
+      ]
+    },
+    {
+      "id": "purcell",
+      "name_ru": "Генри Пёрселл",
+      "name_en": "Henry Purcell",
+      "roles": [
+        "composer"
+      ],
+      "born": "1659",
+      "bio_ru": "Англичанин из Лондона, органист Вестминстерского аббатства и придворный композитор. Прожил всего 36 лет и похоронен в аббатстве рядом с органом.",
+      "bio_en": "A Londoner who was organist of Westminster Abbey and wrote for the royal court. He lived only 36 years and is buried in the abbey near the organ.",
+      "source_url": "https://en.wikipedia.org/wiki/Henry_Purcell",
+      "credit_work_ids": [
+        "dido_aeneas"
+      ]
+    },
+    {
+      "id": "mozart",
+      "name_ru": "Вольфганг Амадей Моцарт",
+      "name_en": "Wolfgang Amadeus Mozart",
+      "roles": [
+        "composer"
+      ],
+      "born": "1756",
+      "bio_ru": "Австриец из Зальцбурга, автор опер, симфоний и концертов. Сочинял уже в пять лет, а ребёнком объездил пол-Европы, играя перед монархами.",
+      "bio_en": "An Austrian from Salzburg who wrote operas, symphonies and concertos. He was composing at five and toured much of Europe as a child, playing for royalty.",
+      "source_url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "credit_work_ids": [
+        "figaro",
+        "don_giovanni",
+        "magic_flute",
+        "mozart_requiem"
+      ]
+    },
+    {
+      "id": "rossini",
+      "name_ru": "Джоаккино Россини",
+      "name_en": "Gioachino Rossini",
+      "roles": [
+        "composer"
+      ],
+      "born": "1792",
+      "bio_ru": "Итальянец из Пезаро, мастер комической оперы. К 37 годам написал почти 40 опер, потом оставил театр и прославился в Париже ещё и как гурман.",
+      "bio_en": "An Italian from Pesaro and a master of comic opera. He wrote nearly 40 operas by age 37, then left the theatre and became known in Paris as a great gourmet.",
+      "source_url": "https://en.wikipedia.org/wiki/Gioachino_Rossini",
+      "credit_work_ids": [
+        "barber_seville"
+      ]
+    },
+    {
+      "id": "bellini",
+      "name_ru": "Винченцо Беллини",
+      "name_en": "Vincenzo Bellini",
+      "roles": [
+        "composer"
+      ],
+      "born": "1801",
+      "bio_ru": "Сицилиец из Катании, мастер бельканто с длинными плавными мелодиями. Умер под Парижем в 33 года; в родном городе его именем назван оперный театр.",
+      "bio_en": "A Sicilian from Catania, famous for long, flowing bel canto melodies. He died near Paris at 33, and the opera house in his home city now bears his name.",
+      "source_url": "https://en.wikipedia.org/wiki/Vincenzo_Bellini",
+      "credit_work_ids": [
+        "norma"
+      ]
+    },
+    {
+      "id": "glinka",
+      "name_ru": "Михаил Глинка",
+      "name_en": "Mikhail Glinka",
+      "roles": [
+        "composer"
+      ],
+      "born": "1804",
+      "bio_ru": "Уроженец Смоленской губернии, которого называют отцом русской классической музыки. Учился в Италии и Берлине, а в Испании записывал народные напевы.",
+      "bio_en": "Born in the Smolensk region, he is often called the father of Russian classical music. He studied in Italy and Berlin and collected folk tunes in Spain.",
+      "source_url": "https://en.wikipedia.org/wiki/Mikhail_Glinka",
+      "credit_work_ids": [
+        "life_for_tsar",
+        "ruslan_ludmila"
+      ]
+    },
+    {
+      "id": "verdi",
+      "name_ru": "Джузеппе Верди",
+      "name_en": "Giuseppe Verdi",
+      "roles": [
+        "composer"
+      ],
+      "born": "1813",
+      "bio_ru": "Итальянец из деревни близ Буссето, главный оперный автор своей страны. Его хор пленных евреев из «Набукко» итальянцы поют почти как второй гимн.",
+      "bio_en": "Born in a village near Busseto, he became Italy's leading opera composer. Italians treat his chorus of Hebrew slaves from Nabucco almost as a second anthem.",
+      "source_url": "https://en.wikipedia.org/wiki/Giuseppe_Verdi",
+      "credit_work_ids": [
+        "rigoletto",
+        "traviata",
+        "aida"
+      ]
+    },
+    {
+      "id": "wagner",
+      "name_ru": "Рихард Вагнер",
+      "name_en": "Richard Wagner",
+      "roles": [
+        "composer"
+      ],
+      "born": "1813",
+      "bio_ru": "Немец из Лейпцига, сам писал либретто своих музыкальных драм. Для своей тетралогии о кольце нибелунга построил в Байройте особый театр.",
+      "bio_en": "A German from Leipzig who wrote the words for his own music dramas. He had a special theatre built in Bayreuth to stage his four-part Ring cycle.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Wagner",
+      "credit_work_ids": [
+        "tristan",
+        "valkyrie"
+      ]
+    },
+    {
+      "id": "mussorgsky",
+      "name_ru": "Модест Мусоргский",
+      "name_en": "Modest Mussorgsky",
+      "roles": [
+        "composer"
+      ],
+      "born": "1839",
+      "bio_ru": "Русский композитор из Псковской губернии, член «Могучей кучки». Бывший гвардейский офицер, он долго служил чиновником и сочинял в свободное время.",
+      "bio_en": "A Russian from the Pskov region and a member of the Mighty Five. A former Guards officer, he worked for years as a civil servant and composed in his spare time.",
+      "source_url": "https://en.wikipedia.org/wiki/Modest_Mussorgsky",
+      "credit_work_ids": [
+        "boris_godunov",
+        "pictures"
+      ]
+    },
+    {
+      "id": "mascagni",
+      "name_ru": "Пьетро Масканьи",
+      "name_en": "Pietro Mascagni",
+      "roles": [
+        "composer"
+      ],
+      "born": "1863",
+      "bio_ru": "Итальянец из Ливорно, сын пекаря. Прославился за одну ночь, когда его одноактная опера победила в конкурсе издателя Сонцоньо и покорила Рим.",
+      "bio_en": "An Italian from Livorno and a baker's son. He became famous overnight when his one-act opera won a publisher's competition and triumphed in Rome.",
+      "source_url": "https://en.wikipedia.org/wiki/Pietro_Mascagni",
+      "credit_work_ids": [
+        "cavalleria"
+      ]
+    },
+    {
+      "id": "borodin",
+      "name_ru": "Александр Бородин",
+      "name_en": "Alexander Borodin",
+      "roles": [
+        "composer"
+      ],
+      "born": "1833",
+      "bio_ru": "Петербуржец, композитор «Могучей кучки» и профессор химии. Музыку писал урывками между лабораторией и лекциями, так что главную оперу не закончил.",
+      "bio_en": "A St Petersburg chemistry professor and one of the Mighty Five. He composed in gaps between lab work and lectures, and left his main opera unfinished.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Borodin",
+      "credit_work_ids": [
+        "prince_igor"
+      ]
+    },
+    {
+      "id": "leoncavallo",
+      "name_ru": "Руджеро Леонкавалло",
+      "name_en": "Ruggero Leoncavallo",
+      "roles": [
+        "composer"
+      ],
+      "born": "1857",
+      "bio_ru": "Итальянец из Неаполя, сам писавший себе либретто. Сюжет о ревнивом паяце, по его словам, взят из дела, которое разбирал его отец, судья.",
+      "bio_en": "An Italian from Naples who wrote his own librettos. He said his story of a jealous clown came from a case that his father had handled as a judge.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruggero_Leoncavallo",
+      "credit_work_ids": [
+        "pagliacci"
+      ]
+    },
+    {
+      "id": "puccini",
+      "name_ru": "Джакомо Пуччини",
+      "name_en": "Giacomo Puccini",
+      "roles": [
+        "composer"
+      ],
+      "born": "1858",
+      "bio_ru": "Итальянец из Лукки, потомок нескольких поколений церковных музыкантов. Обожал охоту и быстрые автомобили, а свою последнюю оперу не успел закончить.",
+      "bio_en": "An Italian from Lucca, born into generations of church musicians. He loved hunting and fast cars, and died before he could finish his last opera.",
+      "source_url": "https://en.wikipedia.org/wiki/Giacomo_Puccini",
+      "credit_work_ids": [
+        "boheme",
+        "tosca",
+        "butterfly",
+        "turandot"
+      ]
+    },
+    {
+      "id": "rimsky_korsakov",
+      "name_ru": "Николай Римский-Корсаков",
+      "name_en": "Nikolai Rimsky-Korsakov",
+      "roles": [
+        "composer"
+      ],
+      "born": "1844",
+      "bio_ru": "Русский композитор из Тихвина, мастер оркестровки и сказочных опер. В молодости был морским офицером и совершил почти трёхлетнее плавание.",
+      "bio_en": "A Russian from Tikhvin, known for brilliant orchestration and fairy-tale operas. As a young naval officer he spent almost three years on a voyage abroad.",
+      "source_url": "https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov",
+      "credit_work_ids": [
+        "tsar_saltan",
+        "scheherazade"
+      ]
+    },
+    {
+      "id": "richard_strauss",
+      "name_ru": "Рихард Штраус",
+      "name_en": "Richard Strauss",
+      "roles": [
+        "composer"
+      ],
+      "born": "1864",
+      "bio_ru": "Немец из Мюнхена, автор симфонических поэм и опер, прославленный дирижёр. Его отец был первым валторнистом мюнхенской придворной оперы.",
+      "bio_en": "A German from Munich who wrote tone poems and operas and was a noted conductor. His father was the principal horn player of the Munich court opera.",
+      "source_url": "https://en.wikipedia.org/wiki/Richard_Strauss",
+      "credit_work_ids": [
+        "salome",
+        "zarathustra"
+      ]
+    },
+    {
+      "id": "gershwin",
+      "name_ru": "Джордж Гершвин",
+      "name_en": "George Gershwin",
+      "roles": [
+        "composer"
+      ],
+      "born": "1898",
+      "bio_ru": "Американец из Бруклина, соединивший джаз с академической музыкой. Начинал в 15 лет пианистом, который наигрывал покупателям новые песни в нотной фирме.",
+      "bio_en": "An American from Brooklyn who blended jazz with concert music. At 15 he got a job playing new songs on the piano to sell sheet music for a publisher.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Gershwin",
+      "credit_work_ids": [
+        "porgy_bess",
+        "rhapsody_blue"
+      ]
+    },
+    {
+      "id": "adam",
+      "name_ru": "Адольф Адан",
+      "name_en": "Adolphe Adam",
+      "roles": [
+        "composer"
+      ],
+      "born": "1803",
+      "bio_ru": "Парижанин, автор балетов и комических опер. Ему принадлежит и знаменитый рождественский гимн «О святая ночь», который поют по всему миру.",
+      "bio_en": "A Parisian who wrote ballets and comic operas. He also composed the Christmas carol O Holy Night, which is now sung all over the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Adolphe_Adam",
+      "credit_work_ids": [
+        "giselle"
+      ]
+    },
+    {
+      "id": "minkus",
+      "name_ru": "Людвиг Минкус",
+      "name_en": "Ludwig Minkus",
+      "roles": [
+        "composer"
+      ],
+      "born": "1826",
+      "bio_ru": "Австриец из Вены, много лет служивший в России и писавший музыку для балетов Мариуса Петипа. Его «тени» в белых пачках знает каждый балетоман.",
+      "bio_en": "A Viennese composer who worked in Russia for many years, writing for the choreographer Marius Petipa. Ballet fans know his white-clad procession of Shades.",
+      "source_url": "https://en.wikipedia.org/wiki/Ludwig_Minkus",
+      "credit_work_ids": [
+        "don_quixote_ballet",
+        "bayadere"
+      ]
+    },
+    {
+      "id": "delibes",
+      "name_ru": "Лео Делиб",
+      "name_en": "Léo Delibes",
+      "roles": [
+        "composer"
+      ],
+      "born": "1836",
+      "bio_ru": "Француз, автор изящной балетной и оперной музыки. Работал хормейстером в театре, а его «дуэт цветов» из оперы «Лакме» часто звучит в рекламе.",
+      "bio_en": "A Frenchman known for graceful ballet and opera music. He worked as a chorus master, and his Flower Duet from Lakmé turns up often in advertising.",
+      "source_url": "https://en.wikipedia.org/wiki/L%C3%A9o_Delibes",
+      "credit_work_ids": [
+        "coppelia"
+      ]
+    },
+    {
+      "id": "stravinsky",
+      "name_ru": "Игорь Стравинский",
+      "name_en": "Igor Stravinsky",
+      "roles": [
+        "composer"
+      ],
+      "born": "1882",
+      "bio_ru": "Уроженец Ораниенбаума, живший потом в Швейцарии, Франции и США. Прославился балетами для дягилевских «Русских сезонов», один из них вызвал скандал.",
+      "bio_en": "Born in Oranienbaum near St Petersburg, he later lived in Switzerland, France and the US. Ballets for Diaghilev made him famous, and one of them caused a near riot.",
+      "source_url": "https://en.wikipedia.org/wiki/Igor_Stravinsky",
+      "credit_work_ids": [
+        "firebird",
+        "petrushka",
+        "rite_of_spring"
+      ]
+    },
+    {
+      "id": "ravel",
+      "name_ru": "Морис Равель",
+      "name_en": "Maurice Ravel",
+      "roles": [
+        "composer"
+      ],
+      "born": "1875",
+      "bio_ru": "Француз из баскского городка Сибур, мастер оркестровых красок. В Первую мировую, несмотря на хрупкое здоровье, служил водителем грузовика.",
+      "bio_en": "A Frenchman from the Basque town of Ciboure and a master of orchestral colour. Despite frail health, he served as a truck driver in the First World War.",
+      "source_url": "https://en.wikipedia.org/wiki/Maurice_Ravel",
+      "credit_work_ids": [
+        "bolero"
+      ]
+    },
+    {
+      "id": "prokofiev",
+      "name_ru": "Сергей Прокофьев",
+      "name_en": "Sergei Prokofiev",
+      "roles": [
+        "composer"
+      ],
+      "born": "1891",
+      "bio_ru": "Русский композитор и пианист из села Сонцовка на Донбассе. Первую оперу сочинил в девять лет, долго жил за границей и вернулся в СССР в 1930-х.",
+      "bio_en": "A Russian composer and pianist from the village of Sontsovka in Donbas. He wrote his first opera at nine, lived abroad for years and returned in the 1930s.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergei_Prokofiev",
+      "credit_work_ids": [
+        "romeo_ballet",
+        "peter_wolf"
+      ]
+    },
+    {
+      "id": "khachaturian",
+      "name_ru": "Арам Хачатурян",
+      "name_en": "Aram Khachaturian",
+      "roles": [
+        "composer"
+      ],
+      "born": "1903",
+      "bio_ru": "Армянский советский композитор, родившийся в Тифлисе. Серьёзно учиться музыке начал только в 19 лет, а его «Танец с саблями» знает весь мир.",
+      "bio_en": "A Soviet Armenian composer born in Tbilisi. He only began studying music seriously at 19, yet his Sabre Dance is now known around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Aram_Khachaturian",
+      "credit_work_ids": [
+        "spartacus"
+      ]
+    },
+    {
+      "id": "bach",
+      "name_ru": "Иоганн Себастьян Бах",
+      "name_en": "Johann Sebastian Bach",
+      "roles": [
+        "composer"
+      ],
+      "born": "1685",
+      "bio_ru": "Немец из Эйзенаха, органист и кантор церкви Святого Фомы в Лейпциге. Был отцом двадцати детей, и несколько сыновей тоже стали композиторами.",
+      "bio_en": "A German from Eisenach, an organist who became cantor of St Thomas in Leipzig. He fathered twenty children, and several of his sons became composers too.",
+      "source_url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+      "credit_work_ids": [
+        "st_matthew",
+        "brandenburg"
+      ]
+    },
+    {
+      "id": "haydn",
+      "name_ru": "Йозеф Гайдн",
+      "name_en": "Joseph Haydn",
+      "roles": [
+        "composer"
+      ],
+      "born": "1732",
+      "bio_ru": "Австриец из деревни Рорау, почти 30 лет служивший князьям Эстерхази. Его называют отцом симфонии и квартета: симфоний он написал больше ста.",
+      "bio_en": "An Austrian from the village of Rohrau who served the Esterházy princes for nearly 30 years. He wrote over a hundred symphonies and shaped the string quartet.",
+      "source_url": "https://en.wikipedia.org/wiki/Joseph_Haydn",
+      "credit_work_ids": [
+        "creation"
+      ]
+    },
+    {
+      "id": "vivaldi",
+      "name_ru": "Антонио Вивальди",
+      "name_en": "Antonio Vivaldi",
+      "roles": [
+        "composer"
+      ],
+      "born": "1678",
+      "bio_ru": "Венецианский скрипач и священник, прозванный за цвет волос «рыжим попом». Много лет учил музыке девочек в приюте Пьета и писал для них концерты.",
+      "bio_en": "A Venetian violinist and priest, nicknamed the Red Priest for his hair. For years he taught girls at the Pietà orphanage and wrote concertos for them.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonio_Vivaldi",
+      "credit_work_ids": [
+        "four_seasons"
+      ]
+    },
+    {
+      "id": "schubert",
+      "name_ru": "Франц Шуберт",
+      "name_en": "Franz Schubert",
+      "roles": [
+        "composer"
+      ],
+      "born": "1797",
+      "bio_ru": "Австриец из Вены, автор более 600 песен. Умер в 31 год, а друзья устраивали в его честь домашние музыкальные вечера, «шубертиады».",
+      "bio_en": "A Viennese composer of more than 600 songs. He died at 31, and his friends used to hold musical evenings around him that were called Schubertiads.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Schubert",
+      "credit_work_ids": [
+        "unfinished"
+      ]
+    },
+    {
+      "id": "berlioz",
+      "name_ru": "Гектор Берлиоз",
+      "name_en": "Hector Berlioz",
+      "roles": [
+        "composer"
+      ],
+      "born": "1803",
+      "bio_ru": "Француз, которого отец отправил учиться медицине, а он выбрал музыку. Обожал огромные оркестры и написал знаменитый трактат об инструментовке.",
+      "bio_en": "A Frenchman sent to study medicine who chose music instead. He loved huge orchestras and wrote a famous treatise on how to use instruments.",
+      "source_url": "https://en.wikipedia.org/wiki/Hector_Berlioz",
+      "credit_work_ids": [
+        "fantastique"
+      ]
+    },
+    {
+      "id": "chopin",
+      "name_ru": "Фредерик Шопен",
+      "name_en": "Frédéric Chopin",
+      "roles": [
+        "composer"
+      ],
+      "born": "1810",
+      "bio_ru": "Поляк из Желязовой-Воли, пианист, живший в Париже и писавший почти только для фортепиано. Его сердце по завещанию увезли в Варшаву.",
+      "bio_en": "A Pole from Żelazowa Wola who lived in Paris and wrote almost entirely for the piano. At his wish, his heart was taken back to Warsaw.",
+      "source_url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin",
+      "credit_work_ids": [
+        "raindrop"
+      ]
+    },
+    {
+      "id": "liszt",
+      "name_ru": "Ференц Лист",
+      "name_en": "Franz Liszt",
+      "roles": [
+        "composer"
+      ],
+      "born": "1811",
+      "bio_ru": "Венгерский пианист-виртуоз и композитор, уроженец села Райдинг. Одним из первых давал сольные фортепианные концерты, а восторг его публики прозвали листоманией.",
+      "bio_en": "A Hungarian piano virtuoso born in the village of Raiding. He pioneered the solo piano recital, and his fans went so wild that people called it Lisztomania.",
+      "source_url": "https://en.wikipedia.org/wiki/Franz_Liszt",
+      "credit_work_ids": [
+        "hungarian_rhapsody"
+      ]
+    },
+    {
+      "id": "johann_strauss",
+      "name_ru": "Иоганн Штраус (сын)",
+      "name_en": "Johann Strauss II",
+      "roles": [
+        "composer"
+      ],
+      "born": "1825",
+      "bio_ru": "Венец, прозванный «королём вальса», автор оперетты «Летучая мышь». Отец не хотел, чтобы сын стал музыкантом, но тот создал свой оркестр и затмил его.",
+      "bio_en": "A Viennese known as the Waltz King, who also wrote Die Fledermaus. His father did not want him to be a musician, but he formed an orchestra and outshone him.",
+      "source_url": "https://en.wikipedia.org/wiki/Johann_Strauss_II",
+      "credit_work_ids": [
+        "blue_danube"
+      ]
+    },
+    {
+      "id": "smetana",
+      "name_ru": "Бедржих Сметана",
+      "name_en": "Bedřich Smetana",
+      "roles": [
+        "composer"
+      ],
+      "born": "1824",
+      "bio_ru": "Чех из Литомышля, основоположник национальной оперы. Полностью оглох в 50 лет, но продолжал сочинять и написал цикл симфонических поэм о родине.",
+      "bio_en": "A Czech from Litomyšl who founded his nation's opera tradition. He went completely deaf at 50 but kept composing, including a cycle about his homeland.",
+      "source_url": "https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana",
+      "credit_work_ids": [
+        "moldau"
+      ]
+    },
+    {
+      "id": "grieg",
+      "name_ru": "Эдвард Григ",
+      "name_en": "Edvard Grieg",
+      "roles": [
+        "composer"
+      ],
+      "born": "1843",
+      "bio_ru": "Норвежец из Бергена, пианист, черпавший вдохновение в народной музыке. Его дом Тролльхауген с маленькой хижиной для сочинения стал музеем.",
+      "bio_en": "A Norwegian pianist from Bergen who drew on folk music. His home, Troldhaugen, with its tiny composing hut by the water, is now a museum.",
+      "source_url": "https://en.wikipedia.org/wiki/Edvard_Grieg",
+      "credit_work_ids": [
+        "peer_gynt"
+      ]
+    },
+    {
+      "id": "saint_saens",
+      "name_ru": "Камиль Сен-Санс",
+      "name_en": "Camille Saint-Saëns",
+      "roles": [
+        "composer"
+      ],
+      "born": "1835",
+      "bio_ru": "Парижанин, органист, пианист и композитор, вундеркинд с детства. Увлекался астрономией и одним из первых известных композиторов написал музыку для кино.",
+      "bio_en": "A Parisian organist, pianist and former child prodigy. He enjoyed astronomy and was one of the first well-known composers to write music for a film.",
+      "source_url": "https://en.wikipedia.org/wiki/Camille_Saint-Sa%C3%ABns",
+      "credit_work_ids": [
+        "carnival_animals"
+      ]
+    },
+    {
+      "id": "dvorak",
+      "name_ru": "Антонин Дворжак",
+      "name_en": "Antonín Dvořák",
+      "roles": [
+        "composer"
+      ],
+      "born": "1841",
+      "bio_ru": "Чех из деревни под Прагой, сын мясника. Несколько лет руководил консерваторией в Нью-Йорке и всю жизнь обожал паровозы.",
+      "bio_en": "A Czech butcher's son from a village near Prague. He spent several years running a music conservatory in New York and was a lifelong train enthusiast.",
+      "source_url": "https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
+      "credit_work_ids": [
+        "new_world"
+      ]
+    },
+    {
+      "id": "sibelius",
+      "name_ru": "Ян Сибелиус",
+      "name_en": "Jean Sibelius",
+      "roles": [
+        "composer"
+      ],
+      "born": "1865",
+      "bio_ru": "Главный композитор Финляндии, родившийся в городе Хямеэнлинна. Последние тридцать лет жизни почти ничего не публиковал, а Восьмую симфонию, по всей видимости, сжёг.",
+      "bio_en": "Finland's great national composer, born in Hämeenlinna. He published almost nothing in his last thirty years and apparently burned his Eighth Symphony.",
+      "source_url": "https://en.wikipedia.org/wiki/Jean_Sibelius",
+      "credit_work_ids": [
+        "finlandia"
+      ]
+    },
+    {
+      "id": "rachmaninoff",
+      "name_ru": "Сергей Рахманинов",
+      "name_en": "Sergei Rachmaninoff",
+      "roles": [
+        "composer"
+      ],
+      "born": "1873",
+      "bio_ru": "Русский пианист, композитор и дирижёр из Новгородской губернии. После 1917 года уехал и жил в основном в США. Его огромные руки вошли в легенду.",
+      "bio_en": "A Russian pianist, composer and conductor from the Novgorod region. He left after 1917 and lived mostly in the US. His huge hands were famous.",
+      "source_url": "https://en.wikipedia.org/wiki/Sergei_Rachmaninoff",
+      "credit_work_ids": [
+        "rach2"
+      ]
+    },
+    {
+      "id": "debussy",
+      "name_ru": "Клод Дебюсси",
+      "name_en": "Claude Debussy",
+      "roles": [
+        "composer"
+      ],
+      "born": "1862",
+      "bio_ru": "Француз из Сен-Жермен-ан-Ле, чью музыку связывают с импрессионизмом, хотя сам он этого слова не любил. Был очарован яванским гамеланом.",
+      "bio_en": "A Frenchman from Saint-Germain-en-Laye, linked with Impressionism though he disliked the label. Hearing a Javanese gamelan in Paris fascinated him.",
+      "source_url": "https://en.wikipedia.org/wiki/Claude_Debussy",
+      "credit_work_ids": [
+        "clair_de_lune"
+      ]
+    },
+    {
+      "id": "holst",
+      "name_ru": "Густав Холст",
+      "name_en": "Gustav Holst",
+      "roles": [
+        "composer"
+      ],
+      "born": "1874",
+      "bio_ru": "Англичанин из Челтнема, тромбонист и многолетний учитель музыки в школе для девочек. Увлекался астрологией и даже изучал санскрит.",
+      "bio_en": "An Englishman from Cheltenham, a trombonist who taught for years at a girls' school. He was keen on astrology and even studied Sanskrit.",
+      "source_url": "https://en.wikipedia.org/wiki/Gustav_Holst",
+      "credit_work_ids": [
+        "planets"
+      ]
+    },
+    {
+      "id": "orff",
+      "name_ru": "Карл Орф",
+      "name_en": "Carl Orff",
+      "roles": [
+        "composer"
+      ],
+      "born": "1895",
+      "bio_ru": "Немец из Мюнхена, композитор и педагог. Придумал свою систему музыкального воспитания, где дети играют на ксилофонах, барабанах и других простых инструментах.",
+      "bio_en": "A German composer and teacher from Munich. He created a method of music education in which children play xylophones, drums and other simple instruments.",
+      "source_url": "https://en.wikipedia.org/wiki/Carl_Orff",
+      "credit_work_ids": [
+        "carmina_burana"
+      ]
+    },
+    {
+      "id": "shostakovich",
+      "name_ru": "Дмитрий Шостакович",
+      "name_en": "Dmitri Shostakovich",
+      "roles": [
+        "composer"
+      ],
+      "born": "1906",
+      "bio_ru": "Петербуржец, пианист и композитор, переживший жёсткую травлю властей. В юности подрабатывал тапёром в кинотеатрах и страстно болел за футбол.",
+      "bio_en": "A pianist and composer from St Petersburg who survived harsh official attacks. As a youth he played piano for silent films, and he was a keen football fan.",
+      "source_url": "https://en.wikipedia.org/wiki/Dmitri_Shostakovich",
+      "credit_work_ids": [
+        "leningrad"
+      ]
+    },
+    {
+      "id": "loewe",
+      "name_ru": "Фредерик Лоу",
+      "name_en": "Frederick Loewe",
+      "roles": [
+        "composer"
+      ],
+      "born": "1901",
+      "bio_ru": "Родился в Берлине в семье австрийцев, переехал в США и писал бродвейские хиты с либреттистом Аланом Лернером. До успеха, по его словам, даже боксировал.",
+      "bio_en": "Born in Berlin to Austrian parents, he moved to the US and wrote Broadway hits with lyricist Alan Jay Lerner. Before success, he said, he even tried boxing.",
+      "source_url": "https://en.wikipedia.org/wiki/Frederick_Loewe",
+      "credit_work_ids": [
+        "my_fair_lady"
+      ]
+    },
+    {
+      "id": "bernstein",
+      "name_ru": "Леонард Бернстайн",
+      "name_en": "Leonard Bernstein",
+      "roles": [
+        "composer"
+      ],
+      "born": "1918",
+      "bio_ru": "Американец из Массачусетса, дирижёр, композитор и просветитель. Прославился в 25 лет, когда без репетиции заменил заболевшего маэстро во главе Нью-Йоркского филармонического оркестра.",
+      "bio_en": "An American from Massachusetts, a conductor, composer and teacher. He made his name at 25 by stepping in without rehearsal to lead the New York Philharmonic.",
+      "source_url": "https://en.wikipedia.org/wiki/Leonard_Bernstein",
+      "credit_work_ids": [
+        "west_side_story"
+      ]
+    },
+    {
+      "id": "schonberg",
+      "name_ru": "Клод-Мишель Шёнберг",
+      "name_en": "Claude-Michel Schönberg",
+      "roles": [
+        "composer"
+      ],
+      "born": "1944",
+      "bio_ru": "Француз из Ванна, из венгерской семьи. Начинал как автор и продюсер эстрадных песен, а затем вместе с Аленом Бублилем создал всемирно известные мюзиклы.",
+      "bio_en": "A Frenchman from Vannes, born to Hungarian parents. He started out writing and producing pop songs, then created world-famous musicals with Alain Boublil.",
+      "source_url": "https://en.wikipedia.org/wiki/Claude-Michel_Sch%C3%B6nberg",
+      "credit_work_ids": [
+        "les_mis_musical"
+      ]
+    },
+    {
+      "id": "lloyd_webber",
+      "name_ru": "Эндрю Ллойд Уэббер",
+      "name_en": "Andrew Lloyd Webber",
+      "roles": [
+        "composer"
+      ],
+      "born": "1948",
+      "bio_ru": "Англичанин из Лондона, автор мюзиклов, среди которых «Эвита» и «Иисус Христос — суперзвезда». Королева посвятила его в рыцари, он стал и пэром.",
+      "bio_en": "A Londoner whose musicals include Evita and Jesus Christ Superstar. He was knighted by the Queen and later made a life peer in the House of Lords.",
+      "source_url": "https://en.wikipedia.org/wiki/Andrew_Lloyd_Webber",
+      "credit_work_ids": [
+        "cats_musical",
+        "phantom"
+      ]
+    },
+    {
+      "id": "sophocles",
+      "name_ru": "Софокл",
+      "name_en": "Sophocles",
+      "roles": [
+        "author"
+      ],
+      "born": "около 496 до н. э.",
+      "bio_ru": "Афинский трагик из Колона, написавший более ста пьес, из которых целиком дошли семь. Вывел на сцену третьего актёра и бывал стратегом.",
+      "bio_en": "An Athenian tragedian from Colonus who wrote over a hundred plays, of which seven survive complete. He added a third actor and also served as a general.",
+      "source_url": "https://en.wikipedia.org/wiki/Sophocles",
+      "credit_work_ids": [
+        "antigone",
+        "oedipus"
+      ]
+    },
+    {
+      "id": "euripides",
+      "name_ru": "Еврипид",
+      "name_en": "Euripides",
+      "roles": [
+        "author"
+      ],
+      "born": "около 480 до н. э.",
+      "bio_ru": "Младший из трёх великих афинских трагиков, любивший сильные женские характеры. При жизни побеждал редко, а последние годы провёл в Македонии.",
+      "bio_en": "The youngest of the three great Athenian tragedians, known for powerful female characters. He rarely won prizes in his lifetime and ended his days in Macedon.",
+      "source_url": "https://en.wikipedia.org/wiki/Euripides",
+      "credit_work_ids": [
+        "medea"
+      ]
+    },
+    {
+      "id": "aristophanes",
+      "name_ru": "Аристофан",
+      "name_en": "Aristophanes",
+      "roles": [
+        "author"
+      ],
+      "born": "около 446 до н. э.",
+      "bio_ru": "Афинский комедиограф, высмеивавший политиков, судей и философов. В «Облаках» он потешался над Сократом, а уцелели одиннадцать его комедий.",
+      "bio_en": "An Athenian comic playwright who mocked politicians, jurors and thinkers. He made fun of Socrates in The Clouds, and eleven of his comedies survive.",
+      "source_url": "https://en.wikipedia.org/wiki/Aristophanes",
+      "credit_work_ids": [
+        "lysistrata"
+      ]
+    },
+    {
+      "id": "kalidasa",
+      "name_ru": "Калидаса",
+      "name_en": "Kalidasa",
+      "roles": [
+        "author"
+      ],
+      "born": "IV–V века",
+      "bio_ru": "Древнеиндийский поэт и драматург, писавший на санскрите. О жизни его почти ничего не известно; по легенде, он был простаком, которого одарила богиня.",
+      "bio_en": "An ancient Indian poet and playwright who wrote in Sanskrit. Little is known of his life; legend says he was a simpleton until a goddess gave him wisdom.",
+      "source_url": "https://en.wikipedia.org/wiki/Kalidasa",
+      "credit_work_ids": [
+        "shakuntala"
+      ]
+    },
+    {
+      "id": "moliere",
+      "name_ru": "Мольер",
+      "name_en": "Molière",
+      "roles": [
+        "author"
+      ],
+      "born": "1622",
+      "bio_ru": "Парижанин, актёр, глава труппы и автор комедий, любимец короля-солнца. Ему стало плохо на сцене, когда он играл мнимого больного, и вскоре он умер.",
+      "bio_en": "A Parisian actor, troupe leader and comic playwright favoured by Louis XIV. He was taken ill on stage while playing a hypochondriac and died hours later.",
+      "source_url": "https://en.wikipedia.org/wiki/Moli%C3%A8re",
+      "credit_work_ids": [
+        "tartuffe"
+      ]
+    },
+    {
+      "id": "racine",
+      "name_ru": "Жан Расин",
+      "name_en": "Jean Racine",
+      "roles": [
+        "author"
+      ],
+      "born": "1639",
+      "bio_ru": "Французский трагик из Ла-Ферте-Милона, воспитанный в строгом Пор-Рояле. На вершине славы оставил театр и стал придворным историографом короля.",
+      "bio_en": "A French tragedian from La Ferté-Milon, educated at strict Port-Royal. At the height of his fame he left the theatre to become the king's historian.",
+      "source_url": "https://en.wikipedia.org/wiki/Jean_Racine",
+      "credit_work_ids": [
+        "phedre"
+      ]
+    },
+    {
+      "id": "goldoni",
+      "name_ru": "Карло Гольдони",
+      "name_en": "Carlo Goldoni",
+      "roles": [
+        "author"
+      ],
+      "born": "1707",
+      "bio_ru": "Венецианец, адвокат по образованию, обновивший комедию дель арте: вместо импровизации писал полный текст. Последние годы провёл во Франции.",
+      "bio_en": "A Venetian trained as a lawyer who reformed commedia dell'arte by writing full scripts in place of improvisation. He spent his last decades in France.",
+      "source_url": "https://en.wikipedia.org/wiki/Carlo_Goldoni",
+      "credit_work_ids": [
+        "two_masters"
+      ]
+    },
+    {
+      "id": "schiller",
+      "name_ru": "Фридрих Шиллер",
+      "name_en": "Friedrich Schiller",
+      "roles": [
+        "author"
+      ],
+      "born": "1759",
+      "bio_ru": "Немецкий поэт и драматург из Марбаха, друг Гёте, по образованию военный врач. Его ода «К радости» звучит в финале Девятой симфонии Бетховена.",
+      "bio_en": "A German poet and playwright from Marbach, a friend of Goethe trained as an army doctor. His Ode to Joy is sung in the finale of Beethoven's Ninth.",
+      "source_url": "https://en.wikipedia.org/wiki/Friedrich_Schiller",
+      "credit_work_ids": [
+        "robbers"
+      ]
+    },
+    {
+      "id": "griboyedov",
+      "name_ru": "Александр Грибоедов",
+      "name_en": "Alexander Griboyedov",
+      "roles": [
+        "author"
+      ],
+      "born": "1795",
+      "bio_ru": "Москвич, дипломат, знавший несколько языков и сочинивший два известных вальса. Погиб в Тегеране, когда толпа напала на русское посольство.",
+      "bio_en": "A Moscow-born diplomat who spoke several languages and wrote two well-known waltzes. He was killed in Tehran when a mob stormed the Russian mission.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Griboyedov",
+      "credit_work_ids": [
+        "woe_from_wit"
+      ]
+    },
+    {
+      "id": "ostrovsky",
+      "name_ru": "Александр Островский",
+      "name_en": "Alexander Ostrovsky",
+      "roles": [
+        "author"
+      ],
+      "born": "1823",
+      "bio_ru": "Москвич из Замоскворечья, изображавший купцов и чиновников; служил в суде. Написал около полусотни пьес, а его памятник стоит у Малого театра.",
+      "bio_en": "A Muscovite who once clerked in the courts and wrote about merchants and officials. He left nearly fifty plays, and his statue sits outside the Maly Theatre.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Ostrovsky",
+      "credit_work_ids": [
+        "storm_play"
+      ]
+    },
+    {
+      "id": "ibsen",
+      "name_ru": "Генрик Ибсен",
+      "name_en": "Henrik Ibsen",
+      "roles": [
+        "author"
+      ],
+      "born": "1828",
+      "bio_ru": "Норвежец из Шиена, один из создателей новой социальной драмы. В юности был учеником аптекаря, а потом 27 лет жил в основном в Италии и Германии.",
+      "bio_en": "A Norwegian from Skien and a founder of modern drama. He began as a pharmacist's apprentice and later lived for 27 years mostly in Italy and Germany.",
+      "source_url": "https://en.wikipedia.org/wiki/Henrik_Ibsen",
+      "credit_work_ids": [
+        "dolls_house"
+      ]
+    },
+    {
+      "id": "chekhov",
+      "name_ru": "Антон Чехов",
+      "name_en": "Anton Chekhov",
+      "roles": [
+        "author"
+      ],
+      "born": "1860",
+      "bio_ru": "Писатель и врач из Таганрога. Называл медицину законной женой, а литературу любовницей, и в 1890 году поехал на Сахалин изучать жизнь каторжников.",
+      "bio_en": "A doctor and writer from Taganrog. He called medicine his lawful wife and literature his mistress, and travelled to Sakhalin to study its penal colony.",
+      "source_url": "https://en.wikipedia.org/wiki/Anton_Chekhov",
+      "credit_work_ids": [
+        "seagull",
+        "three_sisters",
+        "cherry_orchard"
+      ]
+    },
+    {
+      "id": "rostand",
+      "name_ru": "Эдмон Ростан",
+      "name_en": "Edmond Rostand",
+      "roles": [
+        "author"
+      ],
+      "born": "1868",
+      "bio_ru": "Французский поэт и драматург из Марселя, писавший пьесы в стихах. В 33 года был избран во Французскую академию, что для неё необычно рано.",
+      "bio_en": "A French poet and playwright from Marseille who wrote verse dramas. At 33 he was elected to the Académie française, unusually young for that body.",
+      "source_url": "https://en.wikipedia.org/wiki/Edmond_Rostand",
+      "credit_work_ids": [
+        "cyrano"
+      ]
+    },
+    {
+      "id": "gorky",
+      "name_ru": "Максим Горький",
+      "name_en": "Maxim Gorky",
+      "roles": [
+        "author"
+      ],
+      "born": "1868",
+      "bio_ru": "Писатель из Нижнего Новгорода, рано осиротевший и исходивший пешком пол-России. Взял псевдоним, говорящий о горькой жизни; его город потом переименовали.",
+      "bio_en": "A writer from Nizhny Novgorod, orphaned young, who tramped across much of Russia. His pen name means bitter, and his home city was renamed after it.",
+      "source_url": "https://en.wikipedia.org/wiki/Maxim_Gorky",
+      "credit_work_ids": [
+        "lower_depths"
+      ]
+    },
+    {
+      "id": "shaw",
+      "name_ru": "Бернард Шоу",
+      "name_en": "George Bernard Shaw",
+      "roles": [
+        "author"
+      ],
+      "born": "1856",
+      "bio_ru": "Ирландец из Дублина, драматург, критик и острослов, вегетарианец. Получил и Нобелевскую премию по литературе, и «Оскар» за сценарий.",
+      "bio_en": "A Dubliner, playwright, critic, wit and vegetarian. He is one of very few people to have won both a Nobel Prize in Literature and an Oscar.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Bernard_Shaw",
+      "credit_work_ids": [
+        "pygmalion"
+      ]
+    },
+    {
+      "id": "pirandello",
+      "name_ru": "Луиджи Пиранделло",
+      "name_en": "Luigi Pirandello",
+      "roles": [
+        "author"
+      ],
+      "born": "1867",
+      "bio_ru": "Сицилиец из-под Агридженто, писатель и драматург, игравший с границей между маской и лицом. Получил Нобелевскую премию по литературе в 1934 году.",
+      "bio_en": "A Sicilian from near Agrigento whose plays blur the line between mask and face. He won the Nobel Prize in Literature in 1934.",
+      "source_url": "https://en.wikipedia.org/wiki/Luigi_Pirandello",
+      "credit_work_ids": [
+        "six_characters"
+      ]
+    },
+    {
+      "id": "brecht",
+      "name_ru": "Бертольт Брехт",
+      "name_en": "Bertolt Brecht",
+      "roles": [
+        "author"
+      ],
+      "born": "1898",
+      "bio_ru": "Немец из Аугсбурга, создатель эпического театра с эффектом очуждения. Бежал от нацистов, а после войны основал в Восточном Берлине «Берлинер ансамбль».",
+      "bio_en": "A German from Augsburg who developed epic theatre and its distancing effect. He fled the Nazis and after the war founded the Berliner Ensemble in East Berlin.",
+      "source_url": "https://en.wikipedia.org/wiki/Bertolt_Brecht",
+      "credit_work_ids": [
+        "mother_courage"
+      ]
+    },
+    {
+      "id": "tennessee_williams",
+      "name_ru": "Теннесси Уильямс",
+      "name_en": "Tennessee Williams",
+      "roles": [
+        "author"
+      ],
+      "born": "1911",
+      "bio_ru": "Американец из Миссисипи, певец хрупких героев Юга. Настоящее имя писателя Томас Ланир Уильямс. Он дважды получил Пулитцеровскую премию.",
+      "bio_en": "An American from Mississippi who wrote about fragile Southern souls. Born Thomas Lanier Williams, he took the pen name Tennessee and won two Pulitzer Prizes.",
+      "source_url": "https://en.wikipedia.org/wiki/Tennessee_Williams",
+      "credit_work_ids": [
+        "streetcar"
+      ]
+    },
+    {
+      "id": "arthur_miller",
+      "name_ru": "Артур Миллер",
+      "name_en": "Arthur Miller",
+      "roles": [
+        "author"
+      ],
+      "born": "1915",
+      "bio_ru": "Американский драматург из Нью-Йорка, писавший о совести и крахе мечты. Отказался называть имена комиссии Конгресса и был мужем Мэрилин Монро.",
+      "bio_en": "A New York playwright who wrote about conscience and broken dreams. He refused to name names to a congressional committee and was married to Marilyn Monroe.",
+      "source_url": "https://en.wikipedia.org/wiki/Arthur_Miller",
+      "credit_work_ids": [
+        "death_salesman"
+      ]
+    },
+    {
+      "id": "ionesco",
+      "name_ru": "Эжен Ионеско",
+      "name_en": "Eugène Ionesco",
+      "roles": [
+        "author"
+      ],
+      "born": "1909",
+      "bio_ru": "Французский драматург румынского происхождения, мастер театра абсурда. Первую пьесу подсказал ему самоучитель английского с нелепыми фразами.",
+      "bio_en": "A Romanian-born French playwright and a master of the Theatre of the Absurd. An English phrasebook full of silly sentences inspired his first play.",
+      "source_url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Ionesco",
+      "credit_work_ids": [
+        "bald_soprano"
       ]
     }
   ]

@@ -357,6 +357,6 @@ void main() {
 
     expect(find.byKey(const Key('animal-details')), findsOneWidget);
     expect(find.text('Факт бигля'), findsOneWidget);
-    expect(find.text('Источник факта'), findsOneWidget);
+    expect(find.text('Подробнее о животном'), findsOneWidget);
   });
 }

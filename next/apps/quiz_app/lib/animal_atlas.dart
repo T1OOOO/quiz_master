@@ -24,11 +24,19 @@ class AnimalRecord {
     required this.kindRu,
     required this.factRu,
     required this.sourceUrl,
+    this.commonEn,
+    this.factEn = '',
     this.highlightsRu = const [],
+    this.highlightsEn = const [],
   });
 
   final String id, nameRu, wikiTitle, groupRu, kindRu, factRu, sourceUrl;
-  final List<String> highlightsRu;
+  final String factEn;
+
+  /// Everyday English name when the Wikipedia title is Latin or bracketed.
+  final String? commonEn;
+  String get nameEn => commonEn ?? wikiTitle;
+  final List<String> highlightsRu, highlightsEn;
 
   bool get isRare => kindRu == 'Редкий вид';
 
@@ -38,13 +46,10 @@ class AnimalRecord {
     if (source?.scheme != 'https' || source!.host.isEmpty) {
       throw const FormatException('Animal source URL must use HTTPS');
     }
-    final rawHighlights = json['highlights_ru'];
-    final highlightsRu = rawHighlights is List
-        ? [
-            for (final item in rawHighlights)
-              if (item is String && item.trim().isNotEmpty) item.trim(),
-          ]
-        : const <String>[];
+    List<String> highlights(String field) => [
+      for (final item in json[field] as List? ?? const [])
+        if (item is String && item.trim().isNotEmpty) item.trim(),
+    ];
     return AnimalRecord(
       id: _requiredAnimalString(json, 'id'),
       nameRu: _requiredAnimalString(json, 'name_ru'),
@@ -53,7 +58,10 @@ class AnimalRecord {
       kindRu: _requiredAnimalString(json, 'kind_ru'),
       factRu: _requiredAnimalString(json, 'fact_ru'),
       sourceUrl: sourceUrl,
-      highlightsRu: List.unmodifiable(highlightsRu),
+      commonEn: json['name_en'] as String?,
+      factEn: json['fact_en'] as String? ?? '',
+      highlightsRu: highlights('highlights_ru'),
+      highlightsEn: highlights('highlights_en'),
     );
   }
 }
@@ -93,7 +101,7 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
       scope: 'animals',
       entityId: animal.id,
       nameRu: animal.nameRu,
-      nameEn: animal.wikiTitle,
+      nameEn: animal.nameEn,
       fieldPath: animal.kindRu == 'Порода'
           ? animalBreedPhotoPath(animal.groupRu)
           : 'animal.trait',
@@ -104,7 +112,7 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
           ? 'Identify the breed'
           : 'Characteristic trait',
       valueRu: animal.factRu,
-      valueEn: animal.factRu,
+      valueEn: animal.factEn.isEmpty ? animal.factRu : animal.factEn,
       sources: [
         FactSource(
           titleRu: 'Источник',
@@ -139,7 +147,18 @@ String _label(BuildContext context, String ru) =>
     localText(context, ru, _animalLabelsEn[ru] ?? ru);
 
 String _animalName(BuildContext context, AnimalRecord animal) =>
-    localText(context, animal.nameRu, animal.wikiTitle);
+    localText(context, animal.nameRu, animal.nameEn);
+
+bool _russian(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'ru';
+
+String _animalFact(BuildContext context, AnimalRecord animal) =>
+    _russian(context) || animal.factEn.isEmpty ? animal.factRu : animal.factEn;
+
+List<String> _animalHighlights(BuildContext context, AnimalRecord animal) =>
+    _russian(context) || animal.highlightsEn.isEmpty
+    ? animal.highlightsRu
+    : animal.highlightsEn;
 
 enum BreedAtlas {
   cats('Кошки', 'Породы кошек'),
@@ -277,9 +296,9 @@ class _AnimalsPageState extends State<AnimalsPage> {
           final visible = <String, List<AnimalRecord>>{};
           for (final animal in group ?? animals) {
             if (query.isEmpty ||
-                '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
-                  query,
-                )) {
+                '${animal.nameRu} ${animal.nameEn} ${animal.wikiTitle}'
+                    .toLowerCase()
+                    .contains(query)) {
               (visible[animal.groupRu] ??= []).add(animal);
             }
           }
@@ -570,13 +589,11 @@ class _AnimalsPageState extends State<AnimalsPage> {
   Widget _animalCard(AnimalRecord animal, {bool wide = false}) {
     final key = Key('animal-${animal.id}');
     final name = _animalName(context, animal);
-    // In Russian the one-line fact says more than "breed · cats", which is
-    // the same on every row of a breed list.
-    final detail =
-        widget.breeds != null &&
-            Localizations.localeOf(context).languageCode == 'ru' &&
-            animal.factRu.isNotEmpty
-        ? animal.factRu
+    // The one-line fact says more than "breed · cats", which is the same on
+    // every row of a breed list.
+    final fact = _animalFact(context, animal);
+    final detail = widget.breeds != null && fact.isNotEmpty
+        ? fact
         : '${_label(context, animal.kindRu)} · ${_label(context, animal.groupRu)}';
     final image = AtlasMedia(
       scope: 'animals',
@@ -723,8 +740,8 @@ class _AnimalDetails extends StatelessWidget {
             const SizedBox(height: 12),
             AtlasMedia(scope: 'animals', entityId: animal.id),
             const SizedBox(height: 12),
-            Text(animal.factRu),
-            if (animal.highlightsRu.isNotEmpty) ...[
+            Text(_animalFact(context, animal)),
+            if (_animalHighlights(context, animal).isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
                 localText(
@@ -735,7 +752,7 @@ class _AnimalDetails extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 6),
-              for (final highlight in animal.highlightsRu)
+              for (final highlight in _animalHighlights(context, animal))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text('• $highlight'),
@@ -745,7 +762,11 @@ class _AnimalDetails extends StatelessWidget {
               onPressed: () => _open(animal.sourceUrl),
               icon: const Icon(Icons.open_in_new),
               label: Text(
-                localText(context, 'Источник факта', 'Source of the fact'),
+                localText(
+                  context,
+                  'Подробнее о животном',
+                  'More about the animal',
+                ),
               ),
             ),
           ],

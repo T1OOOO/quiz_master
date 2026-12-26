@@ -75,7 +75,9 @@ class _AtlasSearchPageState extends State<AtlasSearchPage> {
                 ? _Collection.dogs
                 : _Collection.rare,
             title: animal.nameRu,
-            terms: _normalize('${animal.nameRu} ${animal.wikiTitle}'),
+            terms: _normalize(
+              '${animal.nameRu} ${animal.nameEn} ${animal.wikiTitle}',
+            ),
             page: AnimalsPage(
               bundle: bundle,
               breeds: animal.groupRu == BreedAtlas.cats.group

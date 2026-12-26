@@ -5,6 +5,7 @@
 library;
 
 import 'element_stories.dart';
+import 'element_stories_en.dart';
 import 'element_photos.dart';
 import 'heavy_stories.dart';
 
@@ -40,6 +41,15 @@ String _t(BuildContext context, String en, String ru) =>
 
 bool _isRussian(BuildContext context) =>
     Localizations.localeOf(context).languageCode == 'ru';
+
+List<String> _elementStory(BuildContext context, int number) =>
+    _isRussian(context)
+    ? [
+        ...?elementStoriesRu[number],
+        ...?heavyStoriesRu[number],
+        ?extraElementFacts[number],
+      ]
+    : elementStoriesEn[number] ?? const [];
 
 /// Cell colour for a legend key in the given mode.
 Color legendColor(String key, ElementColorMode mode, Brightness brightness) {
@@ -315,7 +325,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
           const SizedBox(height: 8),
           if (_selected != null) ...[
             _selectedStrip(context),
-            if (_isRussian(context)) _selectedStory(context),
+            _selectedStory(context),
           ] else
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
@@ -783,10 +793,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
   Widget _selectedStory(BuildContext context) {
     final e = elementByNumber(_selected!);
     final theme = Theme.of(context);
-    final text =
-        elementStoriesRu[e.number]?.firstOrNull ??
-        heavyStoriesRu[e.number]?.firstOrNull ??
-        extraElementFacts[e.number];
+    final text = _elementStory(context, e.number).firstOrNull;
     if (text == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 8),
@@ -809,7 +816,7 @@ class _PeriodicTablePageState extends State<PeriodicTablePage> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Читать полностью',
+                  _t(context, 'Read in full', 'Читать полностью'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.primary,
                   ),
@@ -2300,8 +2307,11 @@ class _ElementDetails extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        if (russian) ...[
-          Text('Что интересно', style: theme.textTheme.titleMedium),
+        ...[
+          Text(
+            t('Worth knowing', 'Что интересно'),
+            style: theme.textTheme.titleMedium,
+          ),
           if (elementPhotos[e.number] case final photo?)
             Padding(
               padding: const EdgeInsets.only(top: 10),
@@ -2314,7 +2324,7 @@ class _ElementDetails extends StatelessWidget {
                       context: context,
                       builder: (dialog) => AlertDialog(
                         scrollable: true,
-                        title: Text(e.nameRu),
+                        title: Text(russian ? e.nameRu : e.name),
                         content: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -2324,12 +2334,14 @@ class _ElementDetails extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             SelectableText(
-                              '${photo.$1}\nМасштабировано в WebP. Лицензия оригинала сохранена.',
+                              '${photo.$1}\n${t('Scaled to WebP. The original license is kept.', 'Масштабировано в WebP. Лицензия оригинала сохранена.')}',
                               style: theme.textTheme.bodySmall,
                             ),
                             TextButton(
                               onPressed: () => launchUrl(Uri.parse(photo.$2)),
-                              child: const Text('Оригинал изображения'),
+                              child: Text(
+                                t('Original image', 'Оригинал изображения'),
+                              ),
                             ),
                           ],
                         ),
@@ -2349,7 +2361,7 @@ class _ElementDetails extends StatelessWidget {
                           height: 152,
                           child: Image.asset(
                             'assets/quizipedia/element-photo-${e.number}.webp',
-                            semanticLabel: e.nameRu,
+                            semanticLabel: russian ? e.nameRu : e.name,
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -2359,8 +2371,8 @@ class _ElementDetails extends StatelessWidget {
                             padding: const EdgeInsets.all(5),
                             child: Text(
                               e.number >= 84 && e.number <= 87
-                                  ? 'Иллюстрация ⓘ'
-                                  : 'Источник ⓘ',
+                                  ? '${t('Illustration', 'Иллюстрация')} ⓘ'
+                                  : '${t('Source', 'Источник')} ⓘ',
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
@@ -2374,11 +2386,7 @@ class _ElementDetails extends StatelessWidget {
                 ),
               ),
             ),
-          for (final text in [
-            ...?elementStoriesRu[e.number],
-            ...?heavyStoriesRu[e.number],
-            extraElementFacts[e.number]!,
-          ])
+          for (final text in _elementStory(context, e.number))
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(

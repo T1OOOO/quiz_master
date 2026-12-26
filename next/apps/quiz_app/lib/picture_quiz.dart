@@ -749,7 +749,8 @@ Future<List<PictureEntry>> _originalEntries(
   if (topic == _PictureTopic.flags || topic == _PictureTopic.landmarks) {
     final catalog = await read('catalog') as Map;
     if (topic == _PictureTopic.flags) {
-      final stories = ru ? await read('flag_stories') as Map : const {};
+      final stories = await read('flag_stories') as Map;
+      final suffix = ru ? '' : '_en';
       final flags = (await read('country_flag_images') as Map)['flags'] as Map;
       final countries =
           (await read('country_facts') as Map)['countries'] as List;
@@ -764,7 +765,7 @@ Future<List<PictureEntry>> _originalEntries(
               flag: flag,
               fact: stories[row['id']] == null
                   ? ''
-                  : "${stories[row['id']]['date']}\n${stories[row['id']]['meaning']}",
+                  : "${stories[row['id']]['date$suffix']}\n${stories[row['id']]['meaning$suffix']}",
               factSource:
                   stories[row['id']]?['sources']?.first as String? ?? '',
               region: factsById[row['id']]?['region'] as String? ?? '',
@@ -879,7 +880,7 @@ Future<List<PictureEntry>> _originalEntries(
         if (media[animal.id] case final Map photo)
           fromMedia(
             photo,
-            ru ? animal.nameRu : animal.wikiTitle,
+            ru ? animal.nameRu : animal.nameEn,
             ru ? animal.factRu : '',
             group: topic == _PictureTopic.rareAnimals ? animal.groupRu : '',
           ),
@@ -1345,9 +1346,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
         if (e.parentKey case final key?)
           details.putIfAbsent(key, () => []).add(e);
       }
-      if (widget.ru &&
-          widget.topic == _PictureTopic.landmarks &&
-          entries.isNotEmpty) {
+      if (widget.topic == _PictureTopic.landmarks && entries.isNotEmpty) {
         return _LandmarkReader(entries: entries);
       }
       if (widget.topic == _PictureTopic.flags) {

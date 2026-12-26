@@ -127,8 +127,12 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                       children: [
                         Expanded(
                           child: TextField(
-                            decoration: const InputDecoration(
-                              hintText: 'Место, город или страна',
+                            decoration: InputDecoration(
+                              hintText: localText(
+                                context,
+                                'Место, город или страна',
+                                'Place, city or country',
+                              ),
                               prefixIcon: Icon(Icons.search),
                             ),
                             onChanged: (s) => update(
@@ -140,7 +144,7 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Закрыть',
+                          tooltip: localText(context, 'Закрыть', 'Close'),
                           onPressed: () => Navigator.pop(ctx),
                           icon: const Icon(Icons.close),
                         ),
@@ -149,7 +153,15 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                   ),
                   Expanded(
                     child: matches.isEmpty
-                        ? const Center(child: Text('Мест не найдено'))
+                        ? Center(
+                            child: Text(
+                              localText(
+                                context,
+                                'Мест не найдено',
+                                'No places found',
+                              ),
+                            ),
+                          )
                         : ListView.builder(
                             itemCount: matches.length,
                             itemBuilder: (context, i) {
@@ -189,6 +201,7 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
   Widget build(BuildContext context) {
     final total = widget.entries.length;
     final e = widget.entries[index];
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
     final theme = Theme.of(context);
     return Center(
       child: ConstrainedBox(
@@ -198,7 +211,11 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
             Row(
               children: [
                 IconButton(
-                  tooltip: 'Предыдущее место',
+                  tooltip: localText(
+                    context,
+                    'Предыдущее место',
+                    'Previous place',
+                  ),
                   onPressed: index > 0 ? () => setState(() => index--) : null,
                   icon: const Icon(Icons.chevron_left),
                 ),
@@ -206,11 +223,13 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                   child: FilledButton.tonalIcon(
                     onPressed: pick,
                     icon: const Icon(Icons.list_alt_rounded, size: 19),
-                    label: Text('Все места  ·  ${index + 1} / $total'),
+                    label: Text(
+                      '${localText(context, 'Все места', 'All places')}  ·  ${index + 1} / $total',
+                    ),
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Следующее место',
+                  tooltip: localText(context, 'Следующее место', 'Next place'),
                   onPressed: index + 1 < total
                       ? () => setState(() => index++)
                       : null,
@@ -227,7 +246,9 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                   final record = snapshot.data?[e.asset] as Map?;
                   final photo = record?['image'] as Map?;
                   final paragraphs =
-                      (record?['text'] as List?)?.cast<String>() ?? [e.fact];
+                      (record?[ru ? 'text' : 'text_en'] as List?)
+                          ?.cast<String>() ??
+                      [e.fact];
                   Widget block(String path, String caption, String paragraph) {
                     final picture = _GuidePhoto(path: path, caption: caption);
                     final prose = Text(
@@ -279,7 +300,7 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                       ),
                       Text(
                         e.locationLabel.isEmpty
-                            ? (record?['location'] ?? '')
+                            ? (record?[ru ? 'location' : 'location_en'] ?? '')
                             : e.locationLabel,
                         style: theme.textTheme.titleMedium?.copyWith(
                           color: theme.colorScheme.primary,
@@ -291,7 +312,7 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                       if (photo != null)
                         block(
                           photo['path'],
-                          photo['caption'],
+                          photo[ru ? 'caption' : 'caption_en'],
                           paragraphs.skip(1).join('\n\n'),
                         )
                       else
@@ -304,17 +325,28 @@ class _LandmarkReaderState extends State<_LandmarkReader> {
                           ),
                       const Divider(height: 32),
                       for (final (label, url) in [
-                        ('Подробнее о месте', e.factSource),
+                        (
+                          localText(
+                            context,
+                            'Подробнее о месте',
+                            'More about the place',
+                          ),
+                          e.factSource,
+                        ),
                         (e.credit, e.source),
                         if (photo != null)
                           (
-                            '${photo["credit"]} · ${photo["license"]} · уменьшено',
+                            '${photo["credit"]} · ${photo["license"]} · ${localText(context, 'уменьшено', 'scaled down')}',
                             photo['source'] as String,
                           ),
                         if (photo != null &&
                             (photo['licenseUrl'] as String).isNotEmpty)
                           (
-                            'Лицензия иллюстрации',
+                            localText(
+                              context,
+                              'Лицензия иллюстрации',
+                              'Illustration license',
+                            ),
                             photo['licenseUrl'] as String,
                           ),
                       ])
