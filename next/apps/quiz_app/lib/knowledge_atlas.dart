@@ -494,14 +494,17 @@ class KnowledgeAtlas {
 String dateLabel(int year, {int? endYear, bool approximate = false}) {
   final mark = approximate ? '≈ ' : '';
   String one(int value) => value < 0 ? '${-value} BCE' : '$value';
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  // Both ends BCE: name the era once, "9600–8200 BCE".
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String dateLabelRu(int year, {int? endYear, bool approximate = false}) {
   final mark = approximate ? 'около ' : ''.tr;
   String one(int value) =>
       value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String _quotedRuWorkTitle(String title) =>
@@ -751,27 +754,50 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     );
   }
 
+  /// Events in order, with each era named once above its own group.
   List<Widget> _historyEventRows(
     KnowledgeAtlas atlas,
     List<AtlasEvent> events,
-  ) => events
-      .map(
-        (event) => Card(
-          child: ListTile(
-            key: Key('knowledge-event-${event.id}'),
-            leading: _yearPill(
+  ) => [
+    for (final (index, event) in events.indexed) ...[
+      if (index == 0 || events[index - 1].era != event.era)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+          child: Text(
+            _eraLabel(event.era),
+            key: Key('knowledge-era-${event.era}'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+      Card(
+        child: ListTile(
+          key: Key('knowledge-event-${event.id}'),
+          leading: AtlasMedia(
+            scope: 'history',
+            entityId: event.id,
+            compact: true,
+            placeholder: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Center(child: Icon(Icons.history_edu)),
+            ),
+          ),
+          title: Text(_eventName(event)),
+          subtitle: Text(
+            _date(
               event.year,
               endYear: event.endYear,
               approximate: event.approximate,
             ),
-            title: Text(_eventName(event)),
-            subtitle: Text(_eraLabel(event.era)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showEvent(atlas, event, events),
           ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showEvent(atlas, event, events),
         ),
-      )
-      .toList(growable: false);
+      ),
+    ],
+  ];
 
   Widget _historyMapView(
     KnowledgeAtlas atlas,
