@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_facts.dart';
+import 'fact_practice_models.dart' show bornInEnglish, namedAfter;
 import 'atlas_media.dart';
 import 'chronology_timeline.dart';
 import 'fact_practice.dart';
@@ -422,19 +423,41 @@ class KnowledgeAtlas {
       );
     }
     final peopleById = {for (final person in people) person.id: person};
+    final yearOf = {for (final work in works) work.id: work.year};
+    final firstWork = {
+      for (final person in people)
+        if (person.creditWorkIds.isNotEmpty)
+          person.id: person.creditWorkIds.map((id) => yearOf[id]!).reduce(min),
+    };
     for (final work in works) {
       final creator = peopleById[work.creatorIds.first]!;
-      final distractors = people
-          .where((person) => !work.creatorIds.contains(person.id))
-          .take(5)
-          .map((person) => person.nameEn)
-          .toList();
-      if (distractors.length == 5) {
+      // Wrong answers share the craft and lived as close to the work as
+      // possible; the title must not name its author.
+      final peers =
+          people
+              .where((person) => !work.creatorIds.contains(person.id))
+              .where((person) => person.roles.any(creator.roles.contains))
+              .where((person) => person.creditWorkIds.isNotEmpty)
+              .toList()
+            ..sort(
+              (a, b) => (firstWork[a.id]! - work.year).abs().compareTo(
+                (firstWork[b.id]! - work.year).abs(),
+              ),
+            );
+      final distractors =
+          (peers.take(12).toList()..shuffle(Random(work.titleEn.hashCode)))
+              .take(5)
+              .map((person) => person.nameEn)
+              .toList();
+      if (distractors.length == 5 &&
+          !namedAfter(creator.nameRu, work.titleRu) &&
+          !namedAfter(creator.nameEn, work.titleEn)) {
         result.add(
           KnowledgeQuestion(
             kind: KnowledgeQuestionKind.creator,
-            promptRu:
-                'Кто создал произведение ${_quotedRuWorkTitle(work.titleRu)}?',
+            promptRu: work.type == 'discovery'
+                ? 'Чьё это достижение: ${_quotedRuWorkTitle(work.titleRu)}?'
+                : 'Кто создал произведение ${_quotedRuWorkTitle(work.titleRu)}?',
             promptEn: 'Who created “${work.titleEn}”?',
             answer: creator.nameEn,
             options: [creator.nameEn, ...distractors],
@@ -542,7 +565,13 @@ class KnowledgeAtlasPage extends StatefulWidget {
 
 class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   late Future<KnowledgeAtlas> _future = _load();
-  String? _era, _type, _query, _selectedEvent, _selectedWork, _selectedPerson;
+  String? _era,
+      _type,
+      _role,
+      _query,
+      _selectedEvent,
+      _selectedWork,
+      _selectedPerson;
   String? _historyMapCountryId;
   bool _historyMap = false;
   List<KnowledgeQuestion>? _questions;
@@ -878,6 +907,8 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
       'ballet',
       'play',
       'music',
+      'art',
+      'discovery',
     ];
     final works = atlas.works
         .where((work) => _type == null || work.type == _type)
@@ -896,23 +927,20 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
       children: [
         _quizButton(atlas, workIds: works.map((work) => work.id).toSet()),
         _search(),
-        Wrap(
-          spacing: 6,
-          children: [
-            ChoiceChip(
-              label: Text(_text('Everything', 'Всё')),
-              selected: _type == null,
-              onSelected: (_) => setState(() => _type = null),
+        _chipRow([
+          ChoiceChip(
+            label: Text(_text('Everything', 'Всё')),
+            selected: _type == null,
+            onSelected: (_) => setState(() => _type = null),
+          ),
+          ...types.map(
+            (type) => ChoiceChip(
+              label: Text(_typeLabel(type)),
+              selected: _type == type,
+              onSelected: (_) => setState(() => _type = type),
             ),
-            ...types.map(
-              (type) => ChoiceChip(
-                label: Text(_typeLabel(type)),
-                selected: _type == type,
-                onSelected: (_) => setState(() => _type = type),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ]),
         const SizedBox(height: 12),
         ChronologyTimeline(
           entries: works
@@ -956,6 +984,8 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                         'film' => Icons.movie_outlined,
                         'book' => Icons.menu_book_outlined,
                         'play' => Icons.theater_comedy_outlined,
+                        'art' => Icons.palette_outlined,
+                        'discovery' => Icons.lightbulb_outline,
                         _ => Icons.music_note_outlined,
                       }),
                     ),
@@ -975,11 +1005,19 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     );
   }
 
+  // One scrolling row keeps the list itself on the first screen.
+  Widget _chipRow(List<Widget> chips) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(spacing: 6, children: chips),
+  );
+
   Widget _people(KnowledgeAtlas atlas) {
     final people = atlas.people
+        .where((person) => _role == null || person.roles.contains(_role))
         .where(
           (person) => _match(
-            '${person.nameRu} ${person.nameEn} ${person.roles.join(' ')}',
+            '${person.nameRu} ${person.nameEn} ${person.roles.join(' ')} '
+            '${person.roles.map(_roleLabel).join(' ')}',
             _query,
           ),
         )
@@ -995,6 +1033,26 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           personIds: people.map((person) => person.id).toSet(),
         ),
         _search(),
+        _chipRow([
+          for (final role in <String?>[
+            null,
+            'author',
+            'artist',
+            'scientist',
+            'composer',
+            'director',
+            'actor',
+          ])
+            ChoiceChip(
+              key: Key('knowledge-role-${role ?? 'all'}'),
+              label: Text(
+                role == null ? _text('Everything', 'Всё') : _craftLabel(role),
+              ),
+              selected: _role == role,
+              onSelected: (_) => setState(() => _role = role),
+            ),
+        ]),
+        const SizedBox(height: 8),
         if (selected != null) _personCard(atlas, selected),
         ...people.map(
           (person) => Card(
@@ -1019,7 +1077,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
               ),
               title: Text(_personName(person)),
               subtitle: Text(
-                '${person.born} · ${person.roles.map(_roleLabel).join(', ')}',
+                '${_born(person)} · ${person.roles.map(_roleLabel).join(', ')}',
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showPerson(atlas, person),
@@ -1265,7 +1323,9 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
               _personName(person),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            Text('${person.born} · ${person.roles.map(_roleLabel).join(', ')}'),
+            Text(
+              '${_born(person)} · ${person.roles.map(_roleLabel).join(', ')}',
+            ),
             const SizedBox(height: 8),
             Text(_ru ? russianLearningText(person.bioRu) : person.bioEn),
             if (person.factsRu.isNotEmpty) ...[
@@ -1632,12 +1692,26 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'oratorio' => _text('Oratorio', 'Оратория'),
     'ballet' => _text('Ballet', 'Балет'),
     'play' => _text('Plays', 'Пьесы'),
+    'art' => _text('Art', 'Искусство'),
+    'discovery' => _text('Discoveries', 'Открытия'),
     _ => _text('Music', 'Музыка'),
+  };
+  String _born(AtlasPerson person) =>
+      _ru ? person.born : bornInEnglish(person.born);
+  String _craftLabel(String role) => switch (role) {
+    'actor' => _text('Actors', 'Актёры'),
+    'director' => _text('Directors', 'Режиссёры'),
+    'composer' => _text('Composers', 'Композиторы'),
+    'artist' => _text('Artists', 'Художники'),
+    'scientist' => _text('Scientists', 'Учёные'),
+    _ => _text('Writers', 'Писатели'),
   };
   String _roleLabel(String role) => switch (role) {
     'actor' => _text('actor', 'актёр'),
     'director' => _text('director', 'режиссёр'),
     'composer' => _text('composer', 'композитор'),
+    'artist' => _text('artist', 'художник'),
+    'scientist' => _text('scientist', 'учёный'),
     _ => _text('author', 'автор'),
   };
 

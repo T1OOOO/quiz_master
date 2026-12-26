@@ -51,7 +51,7 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
   final name = russian ? fact.nameRu : fact.shownName;
   final field = russian ? fact.fieldRu : fact.fieldEn;
   // Titles such as «Царь Эдип» bring their own quotes.
-  final title = name.contains('«') ? name : '«$name»';
+  final title = name.contains('«') || fact.scope == 'people' ? name : '«$name»';
   if (fact.isBreedPhoto) {
     return russian
         ? 'Какая порода на фото?'
@@ -83,6 +83,39 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
         ? 'В каком созвездии светит звезда «$name»?'
         : uiText('Which constellation holds the star “{0}”?', [name]);
   }
+  if (const {'people', 'works', 'history'}.contains(fact.scope)) {
+    final path = fact.fieldPath;
+    // The field reads «Роль: Хамфри Богарт».
+    final actor = field.split(': ').last;
+    if (path == 'born') {
+      return russian
+          ? '$name: когда родился этот человек?'
+          : uiText('When was {0} born?', [name]);
+    }
+    if (path.startsWith('roles.')) {
+      return russian
+          ? '$name: чем занимался этот человек?'
+          : uiText('What was {0} known as?', [name]);
+    }
+    if (path == 'date') {
+      return russian
+          ? '$title: когда это было?'
+          : uiText('“{0}”: when was it?', [name]);
+    }
+    if (path == 'type') {
+      return russian ? 'Что такое $title?' : uiText('What is “{0}”?', [name]);
+    }
+    if (path == 'era') {
+      return russian
+          ? 'К какой эпохе относится $title?'
+          : uiText('Which era does “{0}” belong to?', [name]);
+    }
+    if (path.startsWith('cast.')) {
+      return russian
+          ? '$title: кого играет $actor?'
+          : uiText('“{0}”: whom does {1} play?', [name, actor]);
+    }
+  }
   if (russian) {
     return switch (fact.fieldPath) {
       'capital' => 'Какой город указан как столица страны $title?',
@@ -93,6 +126,12 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
           when fact.fieldPath.startsWith('facts.') ||
               fact.fieldPath.startsWith('fact.') =>
         'Какой факт относится к $title?',
+      _ when fact.fieldPath.startsWith('creators.creators_discovery') =>
+        'С чьим именем связано: $title?',
+      _ when fact.fieldPath.startsWith('creators.') => 'Кто создал $title?',
+      _ when fact.fieldPath.startsWith('credit_work_ids.') =>
+        '$name: какая из этих работ связана с этим именем?',
+      _ when fact.fieldPath.startsWith('bio.') => '$name: кто это?',
       _ when fact.fieldPath.startsWith('summary.') =>
         'Какое описание подходит к $title?',
       _ when fact.fieldPath.startsWith('what.') =>
@@ -109,6 +148,15 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
     'year' => uiText('When did “{0}” happen?', [name]),
     'description' ||
     'summary' => uiText('Which description fits “{0}”?', [name]),
+    _ when fact.fieldPath.startsWith('creators.') => uiText(
+      'Who created “{0}”?',
+      [name],
+    ),
+    _ when fact.fieldPath.startsWith('credit_work_ids.') => uiText(
+      'Which work is linked with {0}?',
+      [name],
+    ),
+    _ when fact.fieldPath.startsWith('bio.') => uiText('Who was {0}?', [name]),
     _ when fact.fieldPath.startsWith('summary.') => uiText(
       'Which description fits “{0}”?',
       [name],
@@ -580,8 +628,9 @@ void _storyFacts(
   String scope,
   Map<String, dynamic> row,
   String nameRu,
-  String nameEn,
-) {
+  String nameEn, [
+  String path = 'facts',
+]) {
   final sources = _urlSource(
     _textOr(row, 'facts_url'),
     'Википедия: $nameRu (на английском)',
@@ -594,7 +643,7 @@ void _storyFacts(
       _text(row, 'id'),
       nameRu,
       nameEn,
-      'facts.$n',
+      '$path.$n',
       'Интересный факт',
       'Interesting fact',
       _text(fact, 'text_ru'),
@@ -1341,6 +1390,28 @@ bool _givesNameAway(String name, String text) {
       .any((w) => lower.contains(w.substring(0, max(5, w.length - 2))));
 }
 
+/// Whether a title already carries the person's name, as «Закон Архимеда» does.
+bool namedAfter(String person, String title) {
+  final words = RegExp(r'[\p{L}]{3,}', unicode: true);
+  final inTitle = words
+      .allMatches(title.toLowerCase())
+      .map((m) => m[0]!)
+      .toList();
+  return words
+      .allMatches(person.toLowerCase())
+      .map((m) => m[0]!)
+      .map((w) => w.length > 4 ? w.substring(0, w.length - 1) : w)
+      .any((stem) => inTitle.any((w) => w.startsWith(stem)));
+}
+
+/// Birth dates are stored in Russian: «около 1267», «287 до н. э.».
+String bornInEnglish(String born) => born
+    .replaceFirst('около VIII века', 'c. 8th century')
+    .replaceFirst('IV–V века', '4th–5th century')
+    .replaceFirst('970-х', '970s')
+    .replaceFirst('около ', 'c. ')
+    .replaceFirst('до н. э.', 'BCE');
+
 String _eraEn(String value) => switch (value) {
   'prehistory' => 'Prehistory',
   'ancient' => 'Ancient world',
@@ -1477,7 +1548,7 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
       'Тип',
       'Type',
       _workTypeRu(type),
-      type,
+      _workTypeEn(type),
     );
     final shelf = const {'ballet', 'oratorio'}.contains(type) ? 'opera' : type;
     for (final (field, labelRu, labelEn) in [
@@ -1504,13 +1575,16 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
     for (final creator in _strings(row['creator_ids']).indexed) {
       final person = peopleById[creator.$2];
       if (person == null) continue;
+      if (namedAfter(person.$1, nameRu) || namedAfter(person.$2, nameEn)) {
+        continue;
+      }
       sourceAdd(
         'works',
         row,
         id,
         nameRu,
         nameEn,
-        'creators.${creator.$1}',
+        'creators.creators_$shelf.${creator.$1}',
         'Создатель',
         'Creator',
         person.$1,
@@ -1537,7 +1611,9 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
   for (final row in _rows(data['people'])) {
     final id = _text(row, 'id');
     final nameRu = _text(row, 'name_ru'), nameEn = _text(row, 'name_en');
-    _storyFacts(out, 'people', row, nameRu, nameEn);
+    // Painters compete with painters: «Художник…» among scientists is no riddle.
+    final craft = _strings(row['roles']).first;
+    _storyFacts(out, 'people', row, nameRu, nameEn, 'facts.facts_$craft');
     sourceAdd(
       'people',
       row,
@@ -1548,7 +1624,7 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
       'Год рождения',
       'Born',
       _textOr(row, 'born'),
-      _textOr(row, 'born'),
+      bornInEnglish(_textOr(row, 'born')),
     );
     sourceAdd(
       'people',
@@ -1556,7 +1632,7 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
       id,
       nameRu,
       nameEn,
-      'bio',
+      'bio.bio_$craft',
       'Биография',
       'Biography',
       _textOr(row, 'bio_ru'),
@@ -1573,19 +1649,22 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
         'Роль',
         'Role',
         _roleRu(role.$2),
-        role.$2,
+        _roleEn(role.$2),
       );
     }
     for (final work in _strings(row['credit_work_ids']).indexed) {
       final resolved = worksById[work.$2];
       if (resolved == null) continue;
+      if (namedAfter(nameRu, resolved.$1) || namedAfter(nameEn, resolved.$2)) {
+        continue;
+      }
       sourceAdd(
         'people',
         row,
         id,
         nameRu,
         nameEn,
-        'credit_work_ids.${work.$1}',
+        'credit_work_ids.works_$craft.${work.$1}',
         'Участие в произведении',
         'Work credit',
         resolved.$1,
@@ -1879,7 +1958,11 @@ String _valueKind(StudyFact fact) {
   if (fact.fieldPath.startsWith('facts.')) return 'prose';
   final family = _family(fact.fieldPath);
   if (family == 'former_names.name') return 'historical_name';
-  final leaf = family.split('.').last;
+  final parts = family.split('.');
+  // «bio.bio_artist» is still a biography.
+  final leaf = parts.length == 2 && parts[1].startsWith('${parts[0]}_')
+      ? parts[0]
+      : parts.last;
   if (leaf == 'relation') return 'relation';
   if (const {
     'date',
@@ -2063,14 +2146,28 @@ String _workTypeRu(String value) =>
       'opera': 'Опера',
       'ballet': 'Балет',
       'film': 'Фильм',
+      'art': 'Живопись или скульптура',
+      'discovery': 'Открытие или научный труд',
     }[value] ??
     value;
+String _workTypeEn(String value) => switch (value) {
+  'art' => 'Painting or sculpture',
+  'discovery' => 'Discovery or scientific work',
+  _ => '${value[0].toUpperCase()}${value.substring(1)}',
+};
+String _roleEn(String value) => switch (value) {
+  'artist' => 'Painter or sculptor',
+  'scientist' => 'Scientist or inventor',
+  _ => '${value[0].toUpperCase()}${value.substring(1)}',
+};
 String _roleRu(String value) =>
     const {
       'author': 'Автор',
       'composer': 'Композитор',
       'director': 'Режиссёр',
       'actor': 'Актёр',
+      'artist': 'Художник или скульптор',
+      'scientist': 'Учёный или изобретатель',
     }[value] ??
     value;
 String _relationLabelRu(String asset, Map<String, dynamic> item) =>
