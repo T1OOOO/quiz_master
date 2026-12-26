@@ -392,3 +392,15 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .contents-item span:last-child, .contents-node span:last-child {min-width:0;overflow-wrap:anywhere;}
 .contents-list {overflow-x:hidden;}
 .structure-parts {order:1;}
+/* The closed contents drawer sits beyond the right edge. A hidden-overflow box
+   can still be scrolled by focus or scrollIntoView, which slid the whole atlas
+   sideways on phones; clip instead and take the closed drawer out of reach. */
+html,body{overflow-x:clip}
+.atlas{overflow:clip}
+@media(max-width:760px),(max-height:460px){
+ /* An absolutely placed grid child is sized by its grid area; column 2 does
+    not exist here, which left the drawer only as wide as its padding. */
+ .contents{grid-column:auto;grid-row:auto;transition:transform .2s ease,visibility 0s .2s}
+ .contents:not([data-open="true"]){visibility:hidden}
+ .contents[data-open="true"]{visibility:visible;transition:transform .2s ease}
+}

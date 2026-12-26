@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'topic_essay.dart';
+import 'ui_text.dart';
 
 class LearningTopicPage extends StatelessWidget {
   const LearningTopicPage({
@@ -151,18 +152,18 @@ class LessonNavigation extends StatelessWidget {
             dividerColor: colors.outlineVariant.withValues(alpha: .38),
             tabs: [
               tab(
-                ru ? 'Теория' : 'Theory',
+                ru ? 'Теория' : 'Theory'.tr,
                 Icons.menu_book_rounded,
                 'fact-lesson',
               ),
               if (reference)
                 tab(
-                  ru ? 'Обзор' : 'Overview',
+                  ru ? 'Обзор' : 'Overview'.tr,
                   Icons.library_books_outlined,
                   'fact-reference',
                 ),
               tab(
-                ru ? 'Практика' : 'Practice',
+                ru ? 'Практика' : 'Practice'.tr,
                 Icons.quiz_outlined,
                 'fact-practice',
               ),

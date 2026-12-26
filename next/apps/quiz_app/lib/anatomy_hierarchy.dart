@@ -1,4 +1,5 @@
 import 'organ_atlas_models.dart';
+import 'ui_text.dart';
 
 /// A presentation-only tree for the anatomy catalogue.
 ///
@@ -97,8 +98,8 @@ List<AnatomyCatalogueGroup> anatomyCatalogueGroups(
 /// A short, unambiguous label inside a pair group.
 String anatomySideLabel(OrganStructure structure, {required bool russian}) {
   final side = _sideAndStem(structure)?.$1;
-  if (side == 'left') return russian ? 'Слева' : 'Left';
-  if (side == 'right') return russian ? 'Справа' : 'Right';
+  if (side == 'left') return russian ? 'Слева' : 'Left'.tr;
+  if (side == 'right') return russian ? 'Справа' : 'Right'.tr;
   return russian ? structure.nameRu : structure.nameEn;
 }
 

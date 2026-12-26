@@ -108,7 +108,7 @@
       "name_en": "Chaos",
       "group_ru": "Первобытные силы",
       "group_en": "Primordial powers",
-      "summary_ru": "В «Теогонии» Гесиода Хаос появляется первым.",
+      "summary_ru": "По «Теогонии» Гесиода, первым появляется Хаос.",
       "summary_en": "In Hesiod’s Theogony, Chaos comes to be first.",
       "domains_ru": [
         "первоначало"
@@ -120,14 +120,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "«Теогония» 116 начинает космогонию с Хаоса.",
+          "text_ru": "С Хаоса начинается рассказ о происхождении мира: «Теогония», стих 116.",
           "text_en": "Theogony 116 begins the cosmogony with Chaos.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Это формулировка Гесиода, а не универсальная схема всех греческих авторов.",
+      "variant_note_ru": "Так рассказывает Гесиод. У других греческих авторов картина может быть иной.",
       "variant_note_en": "This is Hesiod’s formulation, not a universal scheme for every Greek author.",
       "source_ids": [
         "hesiod_theogony"
@@ -140,7 +140,7 @@
       "name_en": "Gaia",
       "group_ru": "Первобытные силы",
       "group_en": "Primordial powers",
-      "summary_ru": "У Гесиода Земля следует за Хаосом и рождает Небо.",
+      "summary_ru": "У Гесиода вслед за Хаосом появляется Земля. Она рождает Небо.",
       "summary_en": "In Hesiod, Earth follows Chaos and bears Heaven.",
       "domains_ru": [
         "земля"
@@ -152,14 +152,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "«Теогония» 126–132 называет Гею матерью Урана и титанов.",
+          "text_ru": "В «Теогонии» (стихи 126–132) Гея названа матерью Урана и титанов.",
           "text_en": "Theogony 126–132 names Gaia as mother of Uranus and the Titans.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Родственные связи здесь следуют версии «Теогонии».",
+      "variant_note_ru": "Родство здесь показано по версии «Теогонии».",
       "variant_note_en": "Family links here follow the Theogony version.",
       "source_ids": [
         "hesiod_theogony"
@@ -172,7 +172,7 @@
       "name_en": "Uranus",
       "group_ru": "Первобытные силы",
       "group_en": "Primordial powers",
-      "summary_ru": "У Гесиода Уран — звёздное Небо, рождённое Геей.",
+      "summary_ru": "У Гесиода это звёздное Небо, рождённое Геей.",
       "summary_en": "In Hesiod, Uranus is the starry Heaven born by Gaia.",
       "domains_ru": [
         "небо"
@@ -184,7 +184,7 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "В «Теогонии» Гея рождает Урана как равного себе, чтобы он покрывал её со всех сторон.",
+          "text_ru": "По «Теогонии», Гея рождает Урана равным себе, чтобы он покрывал её со всех сторон.",
           "text_en": "In the Theogony Gaia bears Uranus as her equal, to cover her on every side.",
           "source_ids": [
             "hesiod_theogony"
@@ -204,7 +204,7 @@
       "name_en": "Cronus",
       "group_ru": "Титаны",
       "group_en": "Titans",
-      "summary_ru": "В «Теогонии» Кронос — сын Геи и Урана и отец нескольких олимпийских богов.",
+      "summary_ru": "По «Теогонии», он сын Геи и Урана и отец нескольких олимпийских богов.",
       "summary_en": "In the Theogony, Cronus is a child of Gaia and Uranus and father of several Olympian gods.",
       "domains_ru": [
         "титан"
@@ -223,7 +223,7 @@
           ]
         }
       ],
-      "variant_note_ru": "Не отождествляется здесь с Хроносом (временем).",
+      "variant_note_ru": "Здесь его не отождествляют с Хроносом, то есть временем.",
       "variant_note_en": "He is not identified here with Chronos (time).",
       "source_ids": [
         "hesiod_theogony"
@@ -236,7 +236,7 @@
       "name_en": "Rhea",
       "group_ru": "Титаны",
       "group_en": "Titans",
-      "summary_ru": "В «Теогонии» Рея — титан и мать детей Кроноса, приведённых на графе.",
+      "summary_ru": "В «Теогонии» Рея принадлежит к титанам. Она мать детей Кроноса, показанных на схеме.",
       "summary_en": "In the Theogony, Rhea is a Titan and mother of Cronus’s children shown in this graph.",
       "domains_ru": [
         "титан"
@@ -255,7 +255,7 @@
           ]
         }
       ],
-      "variant_note_ru": "Граф показывает только текстово подтверждённые связи версии Гесиода.",
+      "variant_note_ru": "Схема показывает только те связи, что подтверждены текстом Гесиода.",
       "variant_note_en": "The graph shows only text-supported links in Hesiod’s version.",
       "source_ids": [
         "hesiod_theogony"
@@ -268,7 +268,7 @@
       "name_en": "Oceanus",
       "group_ru": "Титаны",
       "group_en": "Titans",
-      "summary_ru": "В «Теогонии» Океан — титан, связанный с реками и водами.",
+      "summary_ru": "В «Теогонии» это титан, связанный с реками и водами.",
       "summary_en": "In the Theogony, Oceanus is a Titan connected with rivers and waters.",
       "domains_ru": [
         "реки",
@@ -282,14 +282,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "«Теогония» называет Океана среди детей Геи и Урана; далее от него и Тефии происходят реки.",
+          "text_ru": "«Теогония» называет Океана среди детей Геи и Урана. Позже от него и Тефии рождаются реки.",
           "text_en": "Theogony names Oceanus among Gaia and Uranus’s children; later rivers descend from him and Tethys.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Описание относится к космологии «Теогонии».",
+      "variant_note_ru": "Это описание относится к картине мира «Теогонии».",
       "variant_note_en": "The description belongs to the Theogony’s cosmology.",
       "source_ids": [
         "hesiod_theogony"
@@ -302,7 +302,7 @@
       "name_en": "Zeus",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "В музейном обзоре Метрополитен-музея Зевс назван богом неба и отцом богов.",
+      "summary_ru": "Бог неба и отец богов.",
       "summary_en": "The Met overview calls Zeus sky god and father of the gods.",
       "domains_ru": [
         "небо"
@@ -320,14 +320,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Метрополитен-музей связывает Зевса с дубом и быком.",
+          "text_ru": "С Зевсом связывают дуб и быка.",
           "text_en": "The Met associates Zeus with the oak and ox.",
           "source_ids": [
             "met_greek_gods"
           ]
         }
       ],
-      "variant_note_ru": "Его происхождение на графе следует «Теогонии»; функции и атрибуты — музейному обзору.",
+      "variant_note_ru": "Происхождение на схеме дано по «Теогонии», а функции и атрибуты по обзору Метрополитен-музея.",
       "variant_note_en": "His ancestry in the graph follows the Theogony; functions and attributes follow the museum overview.",
       "source_ids": [
         "hesiod_theogony",
@@ -341,7 +341,7 @@
       "name_en": "Hera",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "В Гомеровом гимне 12 Гера названа сестрой и женой Зевса.",
+      "summary_ru": "В двенадцатом гомеровском гимне Гера названа сестрой и женой Зевса.",
       "summary_en": "Homeric Hymn 12 calls Hera sister and wife of Zeus.",
       "domains_ru": [
         "царица богов"
@@ -357,14 +357,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Метрополитен-музей отмечает, что Геру часто изображали в высокой короне — полосе.",
+          "text_ru": "Геру часто изображали в высокой короне, которую называют полосом.",
           "text_en": "The Met notes that Hera is often depicted wearing a tall crown, a polos.",
           "source_ids": [
             "met_greek_gods"
           ]
         }
       ],
-      "variant_note_ru": "Супружеская связь с Зевсом указана по Гомерову гимну 12.",
+      "variant_note_ru": "О браке с Зевсом говорится в двенадцатом гомеровском гимне.",
       "variant_note_en": "The marriage link with Zeus is stated in Homeric Hymn 12.",
       "source_ids": [
         "homeric_hymns",
@@ -378,7 +378,7 @@
       "name_en": "Poseidon",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Посейдона владыкой моря.",
+      "summary_ru": "Владыка моря.",
       "summary_en": "The Met calls Poseidon ruler of the sea.",
       "domains_ru": [
         "море"
@@ -390,14 +390,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 22 обращается к Посейдону как к богу моря.",
+          "text_ru": "Двадцать второй гомеровский гимн обращается к Посейдону как к богу моря.",
           "text_en": "Homeric Hymn 22 addresses Poseidon as god of the sea.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Его родство с Кроносом и Реей показано по «Теогонии».",
+      "variant_note_ru": "Родство с Кроносом и Реей показано по «Теогонии».",
       "variant_note_en": "His kinship with Cronus and Rhea is shown from the Theogony.",
       "source_ids": [
         "hesiod_theogony",
@@ -412,7 +412,7 @@
       "name_en": "Hades",
       "group_ru": "Подземные боги",
       "group_en": "Underworld gods",
-      "summary_ru": "Метрополитен-музей называет Аида владыкой подземного мира.",
+      "summary_ru": "Владыка подземного мира.",
       "summary_en": "The Met calls Hades ruler of the Underworld.",
       "domains_ru": [
         "подземный мир"
@@ -424,14 +424,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "В Гомеровом гимне 2 к Деметре Аид увозит Персефону; связь на графе дана с этой оговоркой текста.",
+          "text_ru": "Во втором гомеровском гимне, к Деметре, Аид увозит Персефону. Связь на схеме дана с этой оговоркой.",
           "text_en": "In Homeric Hymn 2 to Demeter, Hades takes Persephone; the graph link is qualified by that text.",
           "source_ids": [
             "homeric_hymns_1_3"
           ]
         }
       ],
-      "variant_note_ru": "Супружеская связь с Персефоной не сглаживает сюжет похищения в Гомеровом гимне 2.",
+      "variant_note_ru": "Брак с Персефоной не отменяет того, что во втором гомеровском гимне Аид её похищает.",
       "variant_note_en": "The marriage link with Persephone does not erase the abduction plot in Homeric Hymn 2.",
       "source_ids": [
         "homeric_hymns_1_3",
@@ -445,7 +445,7 @@
       "name_en": "Demeter",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Гомеровы гимны называют Деметру и её дочь Персефону.",
+      "summary_ru": "Гомеровские гимны называют Деметру и её дочь Персефону.",
       "summary_en": "The Homeric Hymns name Demeter and her daughter Persephone.",
       "domains_ru": [
         "земледелие",
@@ -459,14 +459,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Гимн 13 к Деметре прямо называет Персефону её дочерью.",
+          "text_ru": "Тринадцатый гимн, к Деметре, прямо называет Персефону её дочерью.",
           "text_en": "Hymn 13 to Demeter explicitly calls Persephone her daughter.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Связь с Персефоной подтверждена гимном; происхождение Персефоны на графе дополнено «Теогонией».",
+      "variant_note_ru": "Связь с Персефоной взята из гимна. Происхождение Персефоны на схеме дополнено по «Теогонии».",
       "variant_note_en": "The link to Persephone is stated by the hymn; Persephone’s parentage in the graph is supplemented by the Theogony.",
       "source_ids": [
         "homeric_hymns",
@@ -480,7 +480,7 @@
       "name_en": "Persephone",
       "group_ru": "Подземные боги",
       "group_en": "Underworld gods",
-      "summary_ru": "Персефона названа дочерью Деметры в Гомеровом гимне 13.",
+      "summary_ru": "В тринадцатом гомеровском гимне она названа дочерью Деметры.",
       "summary_en": "Persephone is called Demeter’s daughter in Homeric Hymn 13.",
       "domains_ru": [
         "подземный мир"
@@ -492,14 +492,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "В «Теогонии» 912 Персефона названа дочерью Зевса и Деметры.",
+          "text_ru": "«Теогония» (стих 912) называет Персефону дочерью Зевса и Деметры.",
           "text_en": "Theogony 912 names Persephone as daughter of Zeus and Demeter.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Сюжет Гомеровa гимна 2 описывает похищение Аидом; не следует читать ребро как нейтральную романтическую историю.",
+      "variant_note_ru": "Второй гомеровский гимн рассказывает, как Аид похитил Персефону. Их связь на схеме не стоит читать как простую историю любви.",
       "variant_note_en": "Homeric Hymn 2 narrates abduction by Hades; the edge should not be read as a neutral romance.",
       "source_ids": [
         "homeric_hymns_1_3",
@@ -513,7 +513,7 @@
       "name_en": "Hestia",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Гомеров гимн 5 описывает Гестию как девственную богиню с местом в середине дома.",
+      "summary_ru": "В пятом гомеровском гимне это богиня-дева, чьё место в середине дома.",
       "summary_en": "Homeric Hymn 5 describes Hestia as a maiden goddess with a place in the middle of the house.",
       "domains_ru": [
         "очаг",
@@ -527,14 +527,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Гимн 5 говорит, что Посейдон и Аполлон искали её руки, но она отказалась и осталась девой.",
+          "text_ru": "По пятому гимну, руки Гестии добивались Посейдон и Аполлон. Она отказала и осталась девой.",
           "text_en": "Hymn 5 says Poseidon and Apollo sought her hand, but she refused and remained a maiden.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Этот факт относится к версии Гомеровa гимна 5.",
+      "variant_note_ru": "Так рассказано в пятом гомеровском гимне.",
       "variant_note_en": "This fact belongs to the version in Homeric Hymn 5.",
       "source_ids": [
         "homeric_hymns",
@@ -548,7 +548,7 @@
       "name_en": "Athena",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей описывает Афину как покровительницу Афин, ткачества и плотницкого дела.",
+      "summary_ru": "Покровительница Афин, ткачества и плотницкого дела.",
       "summary_en": "The Met describes Athena as patron of Athens, weaving, and carpentry.",
       "domains_ru": [
         "война",
@@ -576,14 +576,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 28 называет Афину хранительницей города и связывает её с делами войны.",
+          "text_ru": "Двадцать восьмой гомеровский гимн называет Афину хранительницей города и связывает её с войной.",
           "text_en": "Homeric Hymn 28 calls Athena guardian of the city and connects her with war.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Карточка не выводит родство Афины: цель — не превращать спорные варианты в единственную схему.",
+      "variant_note_ru": "Родители Афины здесь не показаны, чтобы не сводить разные версии к одной схеме.",
       "variant_note_en": "The card does not draw Athena’s parentage: it avoids turning variant accounts into one scheme.",
       "source_ids": [
         "met_greek_gods",
@@ -597,7 +597,7 @@
       "name_en": "Apollo",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Аполлона богом музыки и прорицания.",
+      "summary_ru": "Бог музыки и прорицания.",
       "summary_en": "The Met calls Apollo god of music and prophecy.",
       "domains_ru": [
         "музыка",
@@ -615,14 +615,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Метрополитен-музей связывает Аполлона с кифарой и Дельфами.",
+          "text_ru": "С Аполлоном связывают кифару и Дельфы.",
           "text_en": "The Met associates Apollo with the kithara and Delphi.",
           "source_ids": [
             "met_greek_gods"
           ]
         }
       ],
-      "variant_note_ru": "Гимн 9 называет Артемиду сестрой Аполлона; это единственная семейная формулировка, используемая для карточки.",
+      "variant_note_ru": "Девятый гимн называет Артемиду сестрой Аполлона. Других сведений о его семье карточка не использует.",
       "variant_note_en": "Hymn 9 calls Artemis Apollo’s sister; that is the only family formulation used for this card.",
       "source_ids": [
         "met_greek_gods",
@@ -636,7 +636,7 @@
       "name_en": "Artemis",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Артемиду покровительницей охоты.",
+      "summary_ru": "Покровительница охоты.",
       "summary_en": "The Met calls Artemis patroness of hunting.",
       "domains_ru": [
         "охота"
@@ -654,14 +654,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 9 называет Артемиду сестрой Аполлона и любительницей стрел.",
+          "text_ru": "Девятый гомеровский гимн называет Артемиду сестрой Аполлона и любительницей стрел.",
           "text_en": "Homeric Hymn 9 calls Artemis Apollo’s sister and delighting in arrows.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Связь с Аполлоном основана на Гомеровом гимне 9.",
+      "variant_note_ru": "Связь с Аполлоном дана по девятому гомеровскому гимну.",
       "variant_note_en": "The connection with Apollo is based on Homeric Hymn 9.",
       "source_ids": [
         "met_greek_gods",
@@ -675,7 +675,7 @@
       "name_en": "Ares",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Ареса богом войны.",
+      "summary_ru": "Бог войны.",
       "summary_en": "The Met calls Ares god of war.",
       "domains_ru": [
         "война"
@@ -695,14 +695,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 8 обращается к Аресу как к золотоверхому, щитоносному и копьеносному богу.",
+          "text_ru": "Восьмой гомеровский гимн обращается к Аресу: он в золотом шлеме, со щитом и могучим копьём.",
           "text_en": "Homeric Hymn 8 addresses Ares as golden-helmeted, shield-bearing, and spear-mighty.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Здесь не приводится происхождение Ареса, потому что граф приоритизирует явно подтверждённые ребра.",
+      "variant_note_ru": "Происхождение Ареса не указано: схема в первую очередь показывает прямо подтверждённые связи.",
       "variant_note_en": "Ares’s parentage is not supplied here because the graph prioritizes explicitly supported edges.",
       "source_ids": [
         "met_greek_gods",
@@ -716,7 +716,7 @@
       "name_en": "Aphrodite",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Афродиту богиней любви.",
+      "summary_ru": "Богиня любви.",
       "summary_en": "The Met calls Aphrodite goddess of love.",
       "domains_ru": [
         "любовь"
@@ -728,14 +728,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "В «Теогонии» 188–206 Афродита возникает из морской пены после оскопления Урана.",
+          "text_ru": "В «Теогонии» (стихи 188–206) Афродита рождается из морской пены после оскопления Урана.",
           "text_en": "In Theogony 188–206 Aphrodite emerges from sea foam after Uranus’s castration.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Это версия Гесиода; другие древние генеалогии существуют. Поэтому граф не рисует единственное родительское ребро Афродиты.",
+      "variant_note_ru": "Это версия Гесиода, есть и другие древние родословные. Поэтому на схеме нет единственной родительской линии.",
       "variant_note_en": "This is Hesiod’s version; other ancient genealogies exist. The graph therefore draws no single parental edge for Aphrodite.",
       "source_ids": [
         "hesiod_theogony",
@@ -749,7 +749,7 @@
       "name_en": "Hephaestus",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Гефеста богом обработки металла.",
+      "summary_ru": "Бог обработки металла.",
       "summary_en": "The Met calls Hephaestus god of metalworking.",
       "domains_ru": [
         "обработка металла"
@@ -761,14 +761,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 20 называет Гефеста прославленным мастером.",
+          "text_ru": "Двадцатый гомеровский гимн называет Гефеста прославленным мастером.",
           "text_en": "Homeric Hymn 20 calls Hephaestus a famed craftsman.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Происхождение Гефеста различается в древних источниках; эта карточка не утверждает единственного родителя и не строит супружеское ребро с Афродитой.",
+      "variant_note_ru": "Древние авторы расходятся в том, чей он сын. Карточка не называет единственного родителя и не связывает его браком с Афродитой.",
       "variant_note_en": "Hephaestus’s parentage differs among ancient sources; this card asserts no sole parent and draws no spousal edge to Aphrodite.",
       "source_ids": [
         "met_greek_gods",
@@ -783,7 +783,7 @@
       "name_en": "Hermes",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей называет Гермеса вестником богов.",
+      "summary_ru": "Вестник богов.",
       "summary_en": "The Met calls Hermes messenger of the gods.",
       "domains_ru": [
         "вестник"
@@ -801,14 +801,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 18 называет Гермеса вестником бессмертных богов.",
+          "text_ru": "Восемнадцатый гомеровский гимн называет Гермеса вестником бессмертных богов.",
           "text_en": "Homeric Hymn 18 calls Hermes messenger of the deathless gods.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Гимн 18 называет его сыном Зевса и Майи, но Майя не включена в эту ограниченную выборку.",
+      "variant_note_ru": "По восемнадцатому гимну, он сын Зевса и Майи. Майя не вошла в эту ограниченную подборку.",
       "variant_note_en": "Hymn 18 names him son of Zeus and Maia, but Maia is outside this bounded selection.",
       "source_ids": [
         "met_greek_gods",
@@ -822,7 +822,7 @@
       "name_en": "Dionysus",
       "group_ru": "Олимпийские боги",
       "group_en": "Olympian gods",
-      "summary_ru": "Метрополитен-музей связывает Диониса с вином и театром.",
+      "summary_ru": "Бог, которого связывают с вином и театром.",
       "summary_en": "The Met associates Dionysus with wine and theater.",
       "domains_ru": [
         "вино",
@@ -842,14 +842,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гомеров гимн 7 описывает лозу и плющ на корабле как знаки Диониса.",
+          "text_ru": "В седьмом гомеровском гимне лоза и плющ на корабле выступают знаками Диониса.",
           "text_en": "Homeric Hymn 7 describes vine and ivy on the ship as signs of Dionysus.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Гимн 7 называет его сыном Зевса и Семелы; Семела вне этой выборки.",
+      "variant_note_ru": "По седьмому гимну, он сын Зевса и Семелы. Семела в эту подборку не вошла.",
       "variant_note_en": "Hymn 7 names him son of Zeus and Semele; Semele is outside this selection.",
       "source_ids": [
         "met_greek_gods",
@@ -863,7 +863,7 @@
       "name_en": "Judaism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Гарвардский Pluralism Project описывает иудаизм как многослойную религиозную, культурную и историческую традицию еврейского народа.",
+      "summary_ru": "Многослойная религиозная, культурная и историческая традиция еврейского народа.",
       "summary_en": "Harvard’s Pluralism Project describes Judaism as a layered religious, cultural, and historical tradition of Jewish people.",
       "domains_ru": [
         "Тора",
@@ -879,14 +879,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Источник предлагает понимать отношения Бога, Торы и народа Израиля как взаимосвязанные точки отсчёта, а не как один исчерпывающий признак.",
+          "text_ru": "Бог, Тора и народ Израиля связаны друг с другом. Ни одна из этих опор по отдельности не исчерпывает традицию.",
           "text_en": "The source presents God, Torah, and the people Israel as interdependent reference points, rather than one exhaustive marker.",
           "source_ids": [
             "pluralism_judaism"
           ]
         }
       ],
-      "variant_note_ru": "Описание не сводит разнообразные еврейские общины к единой позиции.",
+      "variant_note_ru": "Еврейские общины разнообразны, и описание не сводит их к одной позиции.",
       "variant_note_en": "The description does not reduce diverse Jewish communities to one position.",
       "source_ids": [
         "pluralism_judaism"
@@ -899,7 +899,7 @@
       "name_en": "Christianity",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Plurаlism Project описывает христианские традиции, восходящие к жизни Иисуса, и отмечает крупные ветви современного христианства.",
+      "summary_ru": "Христианские традиции возводят свои учения к жизни Иисуса. В современном христианстве есть несколько крупных ветвей.",
       "summary_en": "The Pluralism Project describes Christian traditions tracing teachings to Jesus’s life and notes major contemporary branches.",
       "domains_ru": [
         "Новый Завет",
@@ -913,14 +913,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Источник называет католическую, православные и протестантские традиции тремя крупными ветвями современного христианства.",
+          "text_ru": "Три крупные ветви современного христианства: католическая, православные и протестантские традиции.",
           "text_en": "The source names Catholic, Orthodox, and Protestant traditions as three major branches of contemporary Christianity.",
           "source_ids": [
             "pluralism_christianity"
           ]
         }
       ],
-      "variant_note_ru": "Фраза о крупных ветвях не исчерпывает христианское разнообразие.",
+      "variant_note_ru": "Крупные ветви не исчерпывают всего разнообразия христианства.",
       "variant_note_en": "The phrase about major branches does not exhaust Christian diversity.",
       "source_ids": [
         "pluralism_christianity"
@@ -933,7 +933,7 @@
       "name_en": "Islam",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Коран 2:177 связывает праведность с верой, молитвой, милостыней, исполнением обещаний и стойкостью.",
+      "summary_ru": "Коран (2:177) связывает праведность с верой, молитвой, милостыней, верностью обязательствам и стойкостью.",
       "summary_en": "Qur'an 2:177 associates righteousness with belief, prayer, alms, keeping commitments, and steadfastness.",
       "domains_ru": [
         "Коран",
@@ -949,14 +949,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "В переводе Корана 2:177 прямо упомянуты установление молитвы и уплата милостыни.",
+          "text_ru": "В переводе аята 2:177 прямо говорится о совершении молитвы и выплате обязательной милостыни.",
           "text_en": "The translation of Qur'an 2:177 explicitly mentions establishing prayer and giving alms-tax.",
           "source_ids": [
             "quran_2_177"
           ]
         }
       ],
-      "variant_note_ru": "Один аят не заменяет обзор разнообразных мусульманских школ и практик.",
+      "variant_note_ru": "Один аят не заменяет рассказа о разных мусульманских школах и практиках.",
       "variant_note_en": "One verse does not replace an overview of diverse Muslim schools and practices.",
       "source_ids": [
         "quran_2_177"
@@ -969,7 +969,7 @@
       "name_en": "Hinduism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Plurаlism Project называет Веды ключевыми текстами индуистской традиции и отмечает их устную передачу.",
+      "summary_ru": "Веды называют ключевыми текстами индуистских традиций. Их передавали устно.",
       "summary_en": "The Pluralism Project calls the Vedas key texts of Hindu traditions and notes their oral transmission.",
       "domains_ru": [
         "Веды",
@@ -985,14 +985,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Источник различает четыре Веды: Риг-, Сама-, Яджур- и Атхарва-веду.",
+          "text_ru": "Различают четыре Веды: Ригведу, Самаведу, Яджурведу и Атхарваведу.",
           "text_en": "The source distinguishes four Vedas: Rig, Sama, Yajur, and Atharva.",
           "source_ids": [
             "pluralism_hindu_veda"
           ]
         }
       ],
-      "variant_note_ru": "Текст не сводит индуистские традиции к одному канону или практике.",
+      "variant_note_ru": "Индуистские традиции не сводятся к одному канону или одной практике.",
       "variant_note_en": "The text does not reduce Hindu traditions to one canon or practice.",
       "source_ids": [
         "pluralism_hindu_veda"
@@ -1005,7 +1005,7 @@
       "name_en": "Buddhism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Plurаlism Project связывает учение Будды с Дхармой, Срединным путём, Четырьмя благородными истинами и Восьмеричным путём.",
+      "summary_ru": "С учением Будды связаны Дхарма, Срединный путь, Четыре благородные истины и Восьмеричный путь.",
       "summary_en": "The Pluralism Project connects the Buddha’s teaching with Dharma, the Middle Way, the Four Noble Truths, and the Eightfold Path.",
       "domains_ru": [
         "Дхарма",
@@ -1021,14 +1021,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Источник отмечает традиции тхеравады, махаяны и ваджраяны в навигации своего обзора.",
+          "text_ru": "В разделах обзора Pluralism Project отмечены традиции тхеравады, махаяны и ваджраяны.",
           "text_en": "The source’s overview navigation notes Theravada, Mahayana, and Vajrayana traditions.",
           "source_ids": [
             "pluralism_buddhist_dharma"
           ]
         }
       ],
-      "variant_note_ru": "Термины приведены как учебные ориентиры, не как единственное описание всех буддийских традиций.",
+      "variant_note_ru": "Это учебные ориентиры. Они не описывают все буддийские традиции целиком.",
       "variant_note_en": "These terms are teaching signposts, not a single description of all Buddhist traditions.",
       "source_ids": [
         "pluralism_buddhist_dharma"
@@ -1041,7 +1041,7 @@
       "name_en": "Sikhism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Sikh Coalition описывает традицию, связанную с Гуру Нанаком, десятью гуру и центральной ролью Гуру Грантх Сахиба.",
+      "summary_ru": "Традиция, связанная с Гуру Нанаком и десятью гуру. Центральное место в ней занимает Гуру Грантх Сахиб.",
       "summary_en": "The Sikh Coalition describes a tradition associated with Guru Nanak, ten Gurus, and the central role of the Guru Granth Sahib.",
       "domains_ru": [
         "Гуру Грантх Сахиб",
@@ -1057,14 +1057,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Источник называет Гуру Грантх Сахиб высшим авторитетом в сикхской традиции и центральным элементом богослужебного пространства.",
+          "text_ru": "Гуру Грантх Сахиб считается высшим авторитетом у сикхов и занимает центральное место в пространстве богослужения.",
           "text_en": "The source calls the Guru Granth Sahib the ultimate authority in Sikh tradition and a centerpiece of worship space.",
           "source_ids": [
             "sikh_coalition_history"
           ]
         }
       ],
-      "variant_note_ru": "Упоминание пяти предметов веры относится у источника к посвящённым сикхам и не описывает каждого сикха.",
+      "variant_note_ru": "Пять предметов веры, о которых говорит Sikh Coalition, относятся к посвящённым сикхам, а не к каждому сикху.",
       "variant_note_en": "The source’s mention of five articles of faith concerns initiated Sikhs and does not describe every Sikh.",
       "source_ids": [
         "sikh_coalition_history"
@@ -1077,7 +1077,7 @@
       "name_en": "Jainism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Jainpedia описывает джайнскую цель освобождения души от кармы через учения джинов и практики.",
+      "summary_ru": "Цель джайнов: освободить душу от кармы. Путь к этому лежит через учения джин и практику.",
       "summary_en": "Jainpedia describes the Jain goal of freeing the soul from karma through teachings of the Jinas and practice.",
       "domains_ru": [
         "ахимса",
@@ -1093,14 +1093,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Jainpedia связывает ахимсу (ненасилие) с представлением о взаимосвязанности жизни и с джайнскими практиками.",
+          "text_ru": "Ахимса, то есть ненасилие, связана с представлением о взаимосвязи всего живого и с джайнскими практиками.",
           "text_en": "Jainpedia links ahimsa (non-violence) to the interconnection of life and Jain practices.",
           "source_ids": [
             "jainpedia_beliefs"
           ]
         }
       ],
-      "variant_note_ru": "Источник различает практики мирян и монашествующих; карточка не стирает это различие.",
+      "variant_note_ru": "Практики мирян и монашествующих различаются, и карточка сохраняет это различие.",
       "variant_note_en": "The source distinguishes lay and mendicant practices; this card does not erase that distinction.",
       "source_ids": [
         "jainpedia_beliefs"
@@ -1113,7 +1113,7 @@
       "name_en": "Bahá’í Faith",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Официальный сайт бахаи представляет учение Бахауллы и темы верований и практики общин.",
+      "summary_ru": "Официальный сайт бахаи рассказывает об учении Бахауллы, о верованиях и о жизни общин.",
       "summary_en": "The official Bahá’í site presents Bahá’u’lláh’s teachings and topics of belief and community practice.",
       "domains_ru": [
         "писания Бахауллы",
@@ -1129,14 +1129,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Официальный сайт называет онлайн-библиотеку бахаи авторитетным источником писаний бахаи.",
+          "text_ru": "Свою онлайн-библиотеку (Bahá’í Reference Library) официальный сайт называет авторитетным источником писаний бахаи.",
           "text_en": "The official site calls the Bahá’í Reference Library an authoritative online source of Bahá’í writings.",
           "source_ids": [
             "bahai_official"
           ]
         }
       ],
-      "variant_note_ru": "Связи с другими традициями ниже передают самоописание официального сайта бахаи, а не историческую генеалогию религий.",
+      "variant_note_ru": "Связи ниже показывают, как официальный сайт бахаи описывает свою веру. Это не историческая родословная религий.",
       "variant_note_en": "The links below convey the official Bahá’í site’s self-description, not a historical genealogy of religions.",
       "source_ids": [
         "bahai_official"
@@ -1149,7 +1149,7 @@
       "name_en": "Shinto",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Jinja Honcho описывает синто как практику уважения и благодарности к ками; дзиндзя — священные места их почитания.",
+      "summary_ru": "По описанию Jinja Honcho, в основе синто уважение и благодарность к ками. Их почитают в священных местах, дзиндзя.",
       "summary_en": "Jinja Honcho describes Shinto as respect and gratitude toward kami; jinja are sacred places where they are venerated.",
       "domains_ru": [
         "ками",
@@ -1165,14 +1165,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Jinja Honcho говорит, что у синто нет основателя, догмата и доктрины, и называет мацури собраниями в честь ками.",
+          "text_ru": "Как говорит Jinja Honcho, у синто нет основателя, догматов и доктрины. Мацури там называют собраниями в честь ками.",
           "text_en": "Jinja Honcho says Shinto has no founder, dogma, or doctrine, and calls matsuri gatherings to honor kami.",
           "source_ids": [
             "jinja_honcho_shinto"
           ]
         }
       ],
-      "variant_note_ru": "Карточка описывает представление Jinja Honcho и не приписывает всем японцам одинаковую религиозную идентичность.",
+      "variant_note_ru": "Карточка передаёт взгляд Jinja Honcho и не приписывает всем японцам одну религиозную идентичность.",
       "variant_note_en": "The card reports Jinja Honcho’s presentation and does not assign one religious identity to all Japanese people.",
       "source_ids": [
         "jinja_honcho_shinto"
@@ -1185,7 +1185,7 @@
       "name_en": "Daoism",
       "group_ru": "Религиозно-философская традиция",
       "group_en": "Religious and philosophical tradition",
-      "summary_ru": "Даосизм связан с понятием дао — Пути; к его основным текстам относятся «Дао дэ цзин» и «Чжуан-цзы».",
+      "summary_ru": "В центре даосизма стоит дао, или Путь. Среди основных текстов: «Дао дэ цзин» и «Чжуан-цзы».",
       "summary_en": "Daoism centres on the dao, or Way; its foundational texts include the Daodejing and Zhuangzi.",
       "domains_ru": [
         "дао",
@@ -1201,14 +1201,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Традиция приписывает «Дао дэ цзин» Лао-цзы; точные сроки составления текста спорны.",
+          "text_ru": "Традиция считает автором «Дао дэ цзин» Лао-цзы. Когда именно составили текст, остаётся предметом споров.",
           "text_en": "Tradition attributes the Daodejing to Laozi; its exact compilation dates are disputed.",
           "source_ids": [
             "harvard_daoism"
           ]
         }
       ],
-      "variant_note_ru": "Краткая учебная карточка; практики и толкования внутри традиции различаются.",
+      "variant_note_ru": "Краткая учебная карточка. Внутри традиции практики и толкования различаются.",
       "variant_note_en": "A brief learning card; practices and interpretations vary within the tradition.",
       "source_ids": [
         "harvard_daoism"
@@ -1221,7 +1221,7 @@
       "name_en": "Confucianism",
       "group_ru": "Этическая и религиозно-философская традиция",
       "group_en": "Ethical, religious and philosophical tradition",
-      "summary_ru": "Важную роль в конфуцианской традиции играет Четверокнижие: «Лунь юй», «Мэн-цзы», «Да сюэ» и «Чжун юн».",
+      "summary_ru": "Важную роль в конфуцианстве играет Четверокнижие: «Лунь юй», «Мэн-цзы», «Да сюэ» и «Чжун юн».",
       "summary_en": "The Four Books play a central role in the Confucian tradition: the Analects, Mencius, Great Learning and Doctrine of the Mean.",
       "domains_ru": [
         "Четверокнижие",
@@ -1237,14 +1237,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Чжу Си объединил эти тексты в Четверокнижие в XII веке.",
+          "text_ru": "В XII веке Чжу Си объединил эти тексты в Четверокнижие.",
           "text_en": "Zhu Xi grouped these texts as the Four Books in the twelfth century.",
           "source_ids": [
             "harvard_four_books"
           ]
         }
       ],
-      "variant_note_ru": "Краткая учебная карточка; практики и толкования внутри традиции различаются.",
+      "variant_note_ru": "Краткая учебная карточка. Внутри традиции практики и толкования различаются.",
       "variant_note_en": "A brief learning card; practices and interpretations vary within the tradition.",
       "source_ids": [
         "harvard_four_books"
@@ -1257,7 +1257,7 @@
       "name_en": "Zoroastrianism",
       "group_ru": "Религиозная традиция",
       "group_en": "Religious tradition",
-      "summary_ru": "Зороастрийская традиция связана с Заратуштрой; Ахура Мазда — имя божества, переводимое как «Господь мудрости».",
+      "summary_ru": "Эту традицию связывают с Заратуштрой. Имя Ахура Мазда означает «Господь мудрости».",
       "summary_en": "The Zoroastrian tradition is associated with Zarathushtra; Ahura Mazda means Lord of Wisdom.",
       "domains_ru": [
         "Заратуштра",
@@ -1273,14 +1273,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "FEZANA описывает Гаты как 17 песнопений Заратуштры.",
+          "text_ru": "Гаты, по описанию FEZANA, это семнадцать гимнов Заратуштры.",
           "text_en": "FEZANA describes the Gathas as seventeen hymns by Zarathushtra.",
           "source_ids": [
             "fezana_glance"
           ]
         }
       ],
-      "variant_note_ru": "Краткая учебная карточка; практики и толкования внутри традиции различаются.",
+      "variant_note_ru": "Краткая учебная карточка. Внутри традиции практики и толкования различаются.",
       "variant_note_en": "A brief learning card; practices and interpretations vary within the tradition.",
       "source_ids": [
         "fezana_glance"
@@ -1293,7 +1293,7 @@
       "name_en": "Asclepius",
       "group_ru": "Другие божества",
       "group_en": "Other deities",
-      "summary_ru": "В гомеровском гимне XVI Асклепий — сын Аполлона и целитель болезней.",
+      "summary_ru": "В XVI гомеровском гимне он сын Аполлона и целитель болезней.",
       "summary_en": "In Homeric Hymn XVI, Asclepius is Apollo’s son and a healer of sicknesses.",
       "domains_ru": [
         "исцеление"
@@ -1305,14 +1305,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "Гимн XVI называет его матерью Корониду, дочь Флегия.",
+          "text_ru": "XVI гимн называет матерью Асклепия Корониду, дочь Флегия.",
           "text_en": "Hymn XVI names his mother as Coronis, daughter of Phlegyas.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Характеристика и родство приведены по указанному античному тексту.",
+      "variant_note_ru": "Черты и родство даны по указанному античному тексту.",
       "variant_note_en": "Attributes and relationships follow the cited ancient text.",
       "source_ids": [
         "homeric_hymns"
@@ -1325,7 +1325,7 @@
       "name_en": "Pan",
       "group_ru": "Другие божества",
       "group_en": "Other deities",
-      "summary_ru": "В гомеровском гимне XIX Пан — сын Гермеса и бог пастухов.",
+      "summary_ru": "В XIX гомеровском гимне это сын Гермеса, бог пастухов.",
       "summary_en": "In Homeric Hymn XIX, Pan is Hermes’s son and the shepherd-god.",
       "domains_ru": [
         "пастухи",
@@ -1347,14 +1347,14 @@
       ],
       "facts": [
         {
-          "text_ru": "Гимн XIX описывает Пана с козлиными ногами и двумя рогами; по вечерам он играет на тростниковой свирели.",
+          "text_ru": "В XIX гимне у Пана козлиные ноги и два рога, а по вечерам он играет на тростниковой свирели.",
           "text_en": "Hymn XIX describes goat feet and two horns; in the evening he plays reed pipes.",
           "source_ids": [
             "homeric_hymns"
           ]
         }
       ],
-      "variant_note_ru": "Характеристика и родство приведены по указанному античному тексту.",
+      "variant_note_ru": "Черты и родство даны по указанному античному тексту.",
       "variant_note_en": "Attributes and relationships follow the cited ancient text.",
       "source_ids": [
         "homeric_hymns"
@@ -1367,7 +1367,7 @@
       "name_en": "Hecate",
       "group_ru": "Другие божества",
       "group_en": "Other deities",
-      "summary_ru": "В «Теогонии» Гесиода Зевс почитает Гекату и сохраняет её долю почестей на земле, море и небе.",
+      "summary_ru": "В «Теогонии» Гесиода Зевс чтит Гекату и сохраняет за ней долю почестей на земле, море и небе.",
       "summary_en": "In Hesiod’s Theogony, Zeus honours Hecate and preserves her share of honours on earth, sea and heaven.",
       "domains_ru": [
         "земля",
@@ -1383,14 +1383,14 @@
       "symbols_en": [],
       "facts": [
         {
-          "text_ru": "«Теогония» 404–410 называет её родителями Астерию и Перса.",
+          "text_ru": "«Теогония» (стихи 404–410) называет родителями Гекаты Астерию и Перса.",
           "text_en": "Theogony 404–410 names her parents as Asteria and Perses.",
           "source_ids": [
             "hesiod_theogony"
           ]
         }
       ],
-      "variant_note_ru": "Характеристика и родство приведены по указанному античному тексту.",
+      "variant_note_ru": "Черты и родство даны по указанному античному тексту.",
       "variant_note_en": "Attributes and relationships follow the cited ancient text.",
       "source_ids": [
         "hesiod_theogony"
@@ -1416,7 +1416,7 @@
       "to_id": "cronus",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония»: Кронос среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Кронос среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Cronus is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1428,7 +1428,7 @@
       "to_id": "cronus",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония»: Кронос среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Кронос среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Cronus is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1440,7 +1440,7 @@
       "to_id": "rhea",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония»: Рея среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Рея среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Rhea is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1452,7 +1452,7 @@
       "to_id": "rhea",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония»: Рея среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Рея среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Rhea is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1464,7 +1464,7 @@
       "to_id": "oceanus",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония»: Океан среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Океан среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Oceanus is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1476,7 +1476,7 @@
       "to_id": "oceanus",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония»: Океан среди титанов Геи и Урана.",
+      "scope_ru": "«Теогония» Гесиода: Океан среди титанов, детей Геи и Урана.",
       "scope_en": "Hesiod, Theogony: Oceanus is among Gaia and Uranus’s Titans.",
       "source_ids": [
         "hesiod_theogony"
@@ -1488,7 +1488,7 @@
       "to_id": "zeus",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1500,7 +1500,7 @@
       "to_id": "zeus",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1512,7 +1512,7 @@
       "to_id": "hera",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1524,7 +1524,7 @@
       "to_id": "hera",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1536,7 +1536,7 @@
       "to_id": "poseidon",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1548,7 +1548,7 @@
       "to_id": "poseidon",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1560,7 +1560,7 @@
       "to_id": "hades",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1572,7 +1572,7 @@
       "to_id": "hades",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1584,7 +1584,7 @@
       "to_id": "demeter",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1596,7 +1596,7 @@
       "to_id": "demeter",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1608,7 +1608,7 @@
       "to_id": "hestia",
       "label_ru": "Отец",
       "label_en": "Father",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1620,7 +1620,7 @@
       "to_id": "hestia",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония», версия о детях Кроноса и Реи.",
+      "scope_ru": "«Теогония» Гесиода: рассказ о детях Кроноса и Реи.",
       "scope_en": "Hesiod, Theogony, version of the children of Cronus and Rhea.",
       "source_ids": [
         "hesiod_theogony"
@@ -1632,7 +1632,7 @@
       "to_id": "hera",
       "label_ru": "Супруг",
       "label_en": "Spouse",
-      "scope_ru": "Гомеров гимн 12 называет Геру сестрой и женой Зевса.",
+      "scope_ru": "Гомеровский гимн 12 называет Геру сестрой и женой Зевса.",
       "scope_en": "Homeric Hymn 12 calls Hera Zeus’s sister and wife.",
       "source_ids": [
         "homeric_hymns"
@@ -1644,7 +1644,7 @@
       "to_id": "zeus",
       "label_ru": "Супруга",
       "label_en": "Spouse",
-      "scope_ru": "Гомеров гимн 12 называет Геру сестрой и женой Зевса.",
+      "scope_ru": "Гомеровский гимн 12 называет Геру сестрой и женой Зевса.",
       "scope_en": "Homeric Hymn 12 calls Hera Zeus’s sister and wife.",
       "source_ids": [
         "homeric_hymns"
@@ -1668,7 +1668,7 @@
       "to_id": "persephone",
       "label_ru": "Мать",
       "label_en": "Mother",
-      "scope_ru": "Гесиод, «Теогония» 912; также Гомеров гимн 13 к Деметре.",
+      "scope_ru": "Гесиод, «Теогония» 912; также Гомеровский гимн 13 к Деметре.",
       "scope_en": "Hesiod, Theogony 912; also Homeric Hymn 13 to Demeter.",
       "source_ids": [
         "hesiod_theogony",
@@ -1681,8 +1681,8 @@
       "to_id": "persephone",
       "label_ru": "Супруг",
       "label_en": "Spouse",
-      "scope_ru": "Гомеров гимн 2: сюжет похищения Персефоны Аидом; ярлык не отменяет этого контекста.",
-      "scope_en": "Homeric Hymn 2: Hades’ abduction of Persephone; the label does not remove that context.",
+      "scope_ru": "Второй гомеровский гимн: Аид похищает Персефону.",
+      "scope_en": "Homeric Hymn 2: Hades abducts Persephone.",
       "source_ids": [
         "homeric_hymns_1_3"
       ]
@@ -1693,8 +1693,8 @@
       "to_id": "hades",
       "label_ru": "Супруга",
       "label_en": "Spouse",
-      "scope_ru": "Гомеров гимн 2: сюжет похищения Персефоны Аидом; ярлык не отменяет этого контекста.",
-      "scope_en": "Homeric Hymn 2: Hades’ abduction of Persephone; the label does not remove that context.",
+      "scope_ru": "Второй гомеровский гимн: Аид похищает Персефону.",
+      "scope_en": "Homeric Hymn 2: Hades abducts Persephone.",
       "source_ids": [
         "homeric_hymns_1_3"
       ]
@@ -1705,7 +1705,7 @@
       "to_id": "artemis",
       "label_ru": "Сестра",
       "label_en": "Sister",
-      "scope_ru": "Гомеров гимн 9 называет Артемиду сестрой Аполлона.",
+      "scope_ru": "Гомеровский гимн 9 называет Артемиду сестрой Аполлона.",
       "scope_en": "Homeric Hymn 9 calls Artemis sister of Apollo.",
       "source_ids": [
         "homeric_hymns"
@@ -1717,7 +1717,7 @@
       "to_id": "apollo",
       "label_ru": "Брат",
       "label_en": "Brother",
-      "scope_ru": "Гомеров гимн 9 называет Артемиду сестрой Аполлона.",
+      "scope_ru": "Гомеровский гимн 9 называет Артемиду сестрой Аполлона.",
       "scope_en": "Homeric Hymn 9 calls Artemis sister of Apollo.",
       "source_ids": [
         "homeric_hymns"
@@ -1729,8 +1729,8 @@
       "to_id": "judaism",
       "label_ru": "Признаёт Авраама среди посланников (учение бахаи)",
       "label_en": "Recognizes Abraham among Messengers (Bahá’í teaching)",
-      "scope_ru": "Самоописание официального сайта бахаи; это не генеалогическое ребро.",
-      "scope_en": "Official Bahá’í self-description; this is not a genealogical edge.",
+      "scope_ru": "Так об этом говорит официальный сайт бахаи. Связь показывает взгляд веры бахаи, а не родство религий.",
+      "scope_en": "As the official Bahá’í site puts it. The link shows the Bahá’í view, not descent between religions.",
       "source_ids": [
         "bahai_official"
       ]
@@ -1741,8 +1741,8 @@
       "to_id": "christianity",
       "label_ru": "Признаёт Иисуса среди посланников (учение бахаи)",
       "label_en": "Recognizes Jesus among Messengers (Bahá’í teaching)",
-      "scope_ru": "Самоописание официального сайта бахаи; это не генеалогическое ребро.",
-      "scope_en": "Official Bahá’í self-description; this is not a genealogical edge.",
+      "scope_ru": "Так об этом говорит официальный сайт бахаи. Связь показывает взгляд веры бахаи, а не родство религий.",
+      "scope_en": "As the official Bahá’í site puts it. The link shows the Bahá’í view, not descent between religions.",
       "source_ids": [
         "bahai_official"
       ]
@@ -1753,8 +1753,8 @@
       "to_id": "islam",
       "label_ru": "Признаёт Мухаммада среди посланников (учение бахаи)",
       "label_en": "Recognizes Muhammad among Messengers (Bahá’í teaching)",
-      "scope_ru": "Самоописание официального сайта бахаи; это не генеалогическое ребро.",
-      "scope_en": "Official Bahá’í self-description; this is not a genealogical edge.",
+      "scope_ru": "Так об этом говорит официальный сайт бахаи. Связь показывает взгляд веры бахаи, а не родство религий.",
+      "scope_en": "As the official Bahá’í site puts it. The link shows the Bahá’í view, not descent between religions.",
       "source_ids": [
         "bahai_official"
       ]
@@ -1765,8 +1765,8 @@
       "to_id": "hinduism",
       "label_ru": "Признаёт Кришну среди посланников (учение бахаи)",
       "label_en": "Recognizes Krishna among Messengers (Bahá’í teaching)",
-      "scope_ru": "Самоописание официального сайта бахаи; это не генеалогическое ребро.",
-      "scope_en": "Official Bahá’í self-description; this is not a genealogical edge.",
+      "scope_ru": "Так об этом говорит официальный сайт бахаи. Связь показывает взгляд веры бахаи, а не родство религий.",
+      "scope_en": "As the official Bahá’í site puts it. The link shows the Bahá’í view, not descent between religions.",
       "source_ids": [
         "bahai_official"
       ]
@@ -1777,8 +1777,8 @@
       "to_id": "buddhism",
       "label_ru": "Признаёт Будду среди посланников (учение бахаи)",
       "label_en": "Recognizes the Buddha among Messengers (Bahá’í teaching)",
-      "scope_ru": "Самоописание официального сайта бахаи; это не генеалогическое ребро.",
-      "scope_en": "Official Bahá’í self-description; this is not a genealogical edge.",
+      "scope_ru": "Так об этом говорит официальный сайт бахаи. Связь показывает взгляд веры бахаи, а не родство религий.",
+      "scope_en": "As the official Bahá’í site puts it. The link shows the Bahá’í view, not descent between religions.",
       "source_ids": [
         "bahai_official"
       ]
@@ -1790,7 +1790,7 @@
       "label_ru": "Отец",
       "label_en": "Father",
       "scope_ru": "Гомеровский гимн XVI.",
-      "scope_en": "Гомеровский гимн XVI.",
+      "scope_en": "Homeric Hymn 16.",
       "source_ids": [
         "homeric_hymns"
       ]
@@ -1802,7 +1802,7 @@
       "label_ru": "Отец",
       "label_en": "Father",
       "scope_ru": "Гомеровский гимн XIX.",
-      "scope_en": "Гомеровский гимн XIX.",
+      "scope_en": "Homeric Hymn 19.",
       "source_ids": [
         "homeric_hymns"
       ]
@@ -1814,7 +1814,7 @@
       "label_ru": "Почитает",
       "label_en": "Honours",
       "scope_ru": "Гесиод, «Теогония» 410–452.",
-      "scope_en": "Гесиод, «Теогония» 410–452.",
+      "scope_en": "Hesiod, Theogony 410–452.",
       "source_ids": [
         "hesiod_theogony"
       ]
@@ -1824,7 +1824,7 @@
     {
       "id": "greek_q_01_sea",
       "section": "greek",
-      "stem_ru": "По Гомерову гимну 22, кто назван богом моря?",
+      "stem_ru": "Кого гомеровский гимн 22 называет богом моря?",
       "stem_en": "According to Homeric Hymn 22, who is called god of the sea?",
       "option_ids": [
         "poseidon",
@@ -1835,7 +1835,7 @@
         "zeus"
       ],
       "correct_id": "poseidon",
-      "explanation_ru": "Гимн 22 обращается к Посейдону как к богу моря.",
+      "explanation_ru": "Гимн 22 обращён к Посейдону, богу моря.",
       "explanation_en": "Hymn 22 addresses Poseidon as god of the sea.",
       "source_ids": [
         "homeric_hymns"
@@ -1844,7 +1844,7 @@
     {
       "id": "greek_q_02_kithara",
       "section": "greek",
-      "stem_ru": "В обзоре Метрополитен-музея с кифарой связан какой бог?",
+      "stem_ru": "С каким богом связана кифара?",
       "stem_en": "Which god is associated with the kithara in the Met overview?",
       "option_ids": [
         "hermes",
@@ -1855,7 +1855,7 @@
         "hephaestus"
       ],
       "correct_id": "apollo",
-      "explanation_ru": "Метрополитен-музей связывает кифару с Аполлоном.",
+      "explanation_ru": "Кифара считается инструментом Аполлона, бога музыки.",
       "explanation_en": "The Met associates the kithara with Apollo.",
       "source_ids": [
         "met_greek_gods"
@@ -1864,7 +1864,7 @@
     {
       "id": "greek_q_03_owl",
       "section": "greek",
-      "stem_ru": "По обзору Метрополитен-музея, чьими священными знаками названы сова и олива?",
+      "stem_ru": "Чьими священными знаками были сова и олива?",
       "stem_en": "According to the Met overview, whose sacred signs are the owl and olive?",
       "option_ids": [
         "demeter",
@@ -1875,7 +1875,7 @@
         "artemis"
       ],
       "correct_id": "athena",
-      "explanation_ru": "Метрополитен-музей называет сову и оливу священными для Афины.",
+      "explanation_ru": "Сова и олива посвящены Афине.",
       "explanation_en": "The Met names the owl and olive as sacred to Athena.",
       "source_ids": [
         "met_greek_gods"
@@ -1884,7 +1884,7 @@
     {
       "id": "greek_q_04_messenger",
       "section": "greek",
-      "stem_ru": "Кого Метрополитен-музей называет вестником богов с крылатыми сандалиями и керикионом?",
+      "stem_ru": "Кто из богов был вестником и носил крылатые сандалии и жезл-керикион?",
       "stem_en": "Whom does the Met call the messenger god with winged sandals and a kerykeion?",
       "option_ids": [
         "hades",
@@ -1895,7 +1895,7 @@
         "hermes"
       ],
       "correct_id": "hermes",
-      "explanation_ru": "В музейном обзоре эти атрибуты даны Гермесу.",
+      "explanation_ru": "Крылатые сандалии и керикион принадлежат Гермесу, вестнику богов.",
       "explanation_en": "The museum overview gives those attributes to Hermes.",
       "source_ids": [
         "met_greek_gods"
@@ -1904,7 +1904,7 @@
     {
       "id": "greek_q_05_artemis",
       "section": "greek",
-      "stem_ru": "Какая богиня в Гомеровом гимне 9 названа сестрой Аполлона, любящей стрелы?",
+      "stem_ru": "Какую богиню, любящую стрелы, гомеровский гимн 9 называет сестрой Аполлона?",
       "stem_en": "Who is called Apollo’s sister, delighting in arrows, in Homeric Hymn 9?",
       "option_ids": [
         "athena",
@@ -1924,7 +1924,7 @@
     {
       "id": "greek_q_06_chaos",
       "section": "greek",
-      "stem_ru": "Кто появляется первым в космогонии «Теогонии» Гесиода, строка 116?",
+      "stem_ru": "Кто появляется первым в «Теогонии» Гесиода?",
       "stem_en": "Who comes to be first in Hesiod’s Theogony 116 cosmogony?",
       "option_ids": [
         "chaos",
@@ -1935,7 +1935,7 @@
         "uranus"
       ],
       "correct_id": "chaos",
-      "explanation_ru": "Строка 116 «Теогонии» начинает с Хаоса.",
+      "explanation_ru": "Рассказ о происхождении мира начинается с Хаоса: «Теогония», строка 116.",
       "explanation_en": "Theogony line 116 begins with Chaos.",
       "source_ids": [
         "hesiod_theogony"
@@ -1944,7 +1944,7 @@
     {
       "id": "greek_q_07_aphrodite_hesiod",
       "section": "greek",
-      "stem_ru": "В версии Гесиода («Теогония» 188–206) кто возникает из морской пены после оскопления Урана?",
+      "stem_ru": "Кто, по Гесиоду, рождается из морской пены после оскопления Урана?",
       "stem_en": "In Hesiod’s version (Theogony 188–206), who emerges from sea foam after Uranus’s castration?",
       "option_ids": [
         "demeter",
@@ -1955,7 +1955,7 @@
         "hera"
       ],
       "correct_id": "aphrodite",
-      "explanation_ru": "Это именно версия Гесиода о появлении Афродиты; карточка не делает её единственной генеалогией во всех источниках.",
+      "explanation_ru": "Так «Теогония» рассказывает о рождении Афродиты. У других авторов её родословная иная.",
       "explanation_en": "This is Hesiod’s version of Aphrodite’s emergence; the card does not make it the only genealogy in all sources.",
       "source_ids": [
         "hesiod_theogony"
@@ -1964,7 +1964,7 @@
     {
       "id": "greek_q_08_hera_hymn",
       "section": "greek",
-      "stem_ru": "Кого Гомеров гимн 12 называет одновременно сестрой и женой Зевса?",
+      "stem_ru": "Кого гомеровский гимн 12 называет и сестрой, и женой Зевса?",
       "stem_en": "Whom does Homeric Hymn 12 call both sister and wife of Zeus?",
       "option_ids": [
         "aphrodite",
@@ -1975,7 +1975,7 @@
         "hestia"
       ],
       "correct_id": "hera",
-      "explanation_ru": "Гомеров гимн 12 прямо говорит это о Гере.",
+      "explanation_ru": "В гимне 12 это сказано о Гере.",
       "explanation_en": "Homeric Hymn 12 states this directly about Hera.",
       "source_ids": [
         "homeric_hymns"
@@ -1984,7 +1984,7 @@
     {
       "id": "greek_q_09_persephone",
       "section": "greek",
-      "stem_ru": "В Гомеровом гимне 13 к Деметре кто назван её дочерью?",
+      "stem_ru": "Кто назван дочерью Деметры в гомеровском гимне 13?",
       "stem_en": "Who is called Demeter’s daughter in Homeric Hymn 13 to Demeter?",
       "option_ids": [
         "athena",
@@ -1995,7 +1995,7 @@
         "hades"
       ],
       "correct_id": "persephone",
-      "explanation_ru": "Гимн 13 называет Деметру и её дочь Персефону.",
+      "explanation_ru": "Гимн 13 воспевает Деметру и её дочь Персефону.",
       "explanation_en": "Hymn 13 names Demeter and her daughter Persephone.",
       "source_ids": [
         "homeric_hymns"
@@ -2004,7 +2004,7 @@
     {
       "id": "greek_q_10_metalworking",
       "section": "greek",
-      "stem_ru": "Кого Метрополитен-музей называет богом обработки металла?",
+      "stem_ru": "Кто был богом обработки металла?",
       "stem_en": "Whom does the Met call the god of metalworking?",
       "option_ids": [
         "poseidon",
@@ -2015,7 +2015,7 @@
         "ares"
       ],
       "correct_id": "hephaestus",
-      "explanation_ru": "Метрополитен-музей называет Гефеста богом обработки металла.",
+      "explanation_ru": "Кузнечным делом и обработкой металла ведал Гефест.",
       "explanation_en": "The Met calls Hephaestus god of metalworking.",
       "source_ids": [
         "met_greek_gods"
@@ -2024,7 +2024,7 @@
     {
       "id": "greek_q_11_dionysus",
       "section": "greek",
-      "stem_ru": "Какого бога Метрополитен-музей связывает с вином и театром?",
+      "stem_ru": "Какого бога связывают с вином и театром?",
       "stem_en": "Which god does the Met associate with wine and theater?",
       "option_ids": [
         "hera",
@@ -2035,7 +2035,7 @@
         "dionysus"
       ],
       "correct_id": "dionysus",
-      "explanation_ru": "В музейном обзоре Дионис назван богом вина и театра.",
+      "explanation_ru": "Вино и театр связаны с Дионисом.",
       "explanation_en": "The museum overview names Dionysus god of wine and theater.",
       "source_ids": [
         "met_greek_gods"
@@ -2044,7 +2044,7 @@
     {
       "id": "religion_q_01_torah",
       "section": "religions",
-      "stem_ru": "Какая традиция в обзоре Harvard Pluralism Project описывается через взаимосвязанные точки отсчёта: Бог, Тора и народ Израиля?",
+      "stem_ru": "В какой традиции тесно связаны Бог, Тора и народ Израиля?",
       "stem_en": "Which tradition does the Harvard Pluralism Project describe through the interdependent reference points God, Torah, and the people Israel?",
       "option_ids": [
         "judaism",
@@ -2055,7 +2055,7 @@
         "bahai_faith"
       ],
       "correct_id": "judaism",
-      "explanation_ru": "Источник применяет эту триаду к иудаизму.",
+      "explanation_ru": "Эти три опоры связаны друг с другом в иудаизме.",
       "explanation_en": "The source applies this triad to Judaism.",
       "source_ids": [
         "pluralism_judaism"
@@ -2064,7 +2064,7 @@
     {
       "id": "religion_q_02_christian_branches",
       "section": "religions",
-      "stem_ru": "К какой традиции источник относит крупные ветви: католическую, православные церкви и протестантские традиции?",
+      "stem_ru": "К какой традиции относятся католическая, православные и протестантские ветви?",
       "stem_en": "To which tradition does the source assign the major branches Catholic, Orthodox churches, and Protestant traditions?",
       "option_ids": [
         "shinto",
@@ -2075,7 +2075,7 @@
         "jainism"
       ],
       "correct_id": "christianity",
-      "explanation_ru": "Plurаlism Project называет их крупными ветвями современного христианства.",
+      "explanation_ru": "Это крупные ветви современного христианства.",
       "explanation_en": "The Pluralism Project names them major branches of contemporary Christianity.",
       "source_ids": [
         "pluralism_christianity"
@@ -2084,7 +2084,7 @@
     {
       "id": "religion_q_03_quran",
       "section": "religions",
-      "stem_ru": "В Коране 2:177 прямо упомянуты установление молитвы и закят. К какой традиции относится этот текст?",
+      "stem_ru": "Аят 2:177 говорит о совершении молитвы и выплате закята. К какой традиции относится этот текст?",
       "stem_en": "Qur'an 2:177 explicitly mentions establishing prayer and alms. To which tradition does this text belong?",
       "option_ids": [
         "shinto",
@@ -2095,7 +2095,7 @@
         "hinduism"
       ],
       "correct_id": "islam",
-      "explanation_ru": "Это аят Корана; он используется здесь только для этого конкретного текстового утверждения.",
+      "explanation_ru": "Это аят Корана, священной книги ислама.",
       "explanation_en": "This is a Qur'anic verse; it is used here only for this specific textual claim.",
       "source_ids": [
         "quran_2_177"
@@ -2104,7 +2104,7 @@
     {
       "id": "religion_q_04_vedas",
       "section": "religions",
-      "stem_ru": "В какой традиции источник выделяет четыре Веды: Риг-, Сама-, Яджур- и Атхарва-веду?",
+      "stem_ru": "В какой традиции почитают четыре Веды: Ригведу, Самаведу, Яджурведу и Атхарваведу?",
       "stem_en": "In which tradition does the source distinguish the four Vedas—Rig, Sama, Yajur, and Atharva?",
       "option_ids": [
         "islam",
@@ -2115,7 +2115,7 @@
         "hinduism"
       ],
       "correct_id": "hinduism",
-      "explanation_ru": "Источник описывает Веды как ключевые тексты индуистской традиции.",
+      "explanation_ru": "Веды относятся к ключевым текстам индуистских традиций.",
       "explanation_en": "The source describes the Vedas as key texts of Hindu traditions.",
       "source_ids": [
         "pluralism_hindu_veda"
@@ -2124,7 +2124,7 @@
     {
       "id": "religion_q_05_dharma",
       "section": "religions",
-      "stem_ru": "Какая традиция в источнике связана со Срединным путём, Четырьмя благородными истинами и Восьмеричным путём?",
+      "stem_ru": "С какой традицией связаны Срединный путь, Четыре благородные истины и Восьмеричный путь?",
       "stem_en": "Which tradition is associated in the source with the Middle Way, Four Noble Truths, and Eightfold Path?",
       "option_ids": [
         "christianity",
@@ -2135,7 +2135,7 @@
         "judaism"
       ],
       "correct_id": "buddhism",
-      "explanation_ru": "Plurаlism Project называет эти учения частью Дхармы в буддийском контексте.",
+      "explanation_ru": "Эти учения входят в Дхарму, учение Будды.",
       "explanation_en": "The Pluralism Project names these teachings as part of Dharma in the Buddhist context.",
       "source_ids": [
         "pluralism_buddhist_dharma"
@@ -2144,7 +2144,7 @@
     {
       "id": "religion_q_06_granth",
       "section": "religions",
-      "stem_ru": "В какой традиции Гуру Грантх Сахиб назван высшим авторитетом и центром богослужебного пространства?",
+      "stem_ru": "В какой традиции высшим авторитетом считается Гуру Грантх Сахиб?",
       "stem_en": "In which tradition is the Guru Granth Sahib called the ultimate authority and a centerpiece of worship space?",
       "option_ids": [
         "hinduism",
@@ -2155,7 +2155,7 @@
         "sikhism"
       ],
       "correct_id": "sikhism",
-      "explanation_ru": "Sikh Coalition сообщает это о сикхской традиции.",
+      "explanation_ru": "Гуру Грантх Сахиб занимает центральное место в сикхизме и в пространстве богослужения.",
       "explanation_en": "The Sikh Coalition reports this of Sikh tradition.",
       "source_ids": [
         "sikh_coalition_history"
@@ -2164,7 +2164,7 @@
     {
       "id": "religion_q_07_ahimsa",
       "section": "religions",
-      "stem_ru": "В какой традиции Jainpedia связывает ахимсу (ненасилие) с представлением о взаимосвязанности жизни?",
+      "stem_ru": "Какая традиция связывает ахимсу, ненасилие, с представлением о взаимосвязи всего живого?",
       "stem_en": "In which tradition does Jainpedia link ahimsa (non-violence) with the interconnection of life?",
       "option_ids": [
         "buddhism",
@@ -2175,7 +2175,7 @@
         "hinduism"
       ],
       "correct_id": "jainism",
-      "explanation_ru": "Jainpedia связывает ахимсу с джайнскими убеждениями и практиками.",
+      "explanation_ru": "Так понимают ахимсу в джайнизме.",
       "explanation_en": "Jainpedia connects ahimsa with Jain beliefs and practices.",
       "source_ids": [
         "jainpedia_beliefs"
@@ -2184,7 +2184,7 @@
     {
       "id": "religion_q_08_shinto",
       "section": "religions",
-      "stem_ru": "Какая традиция, по Jinja Honcho, не имеет основателя, догмата и доктрины и включает почитание ками в дзиндзя?",
+      "stem_ru": "У какой традиции, по описанию Jinja Honcho, нет основателя и догматов, а ками почитают в святилищах дзиндзя?",
       "stem_en": "Which tradition, according to Jinja Honcho, has no founder, dogma, or doctrine and includes veneration of kami at jinja?",
       "option_ids": [
         "shinto",
@@ -2195,7 +2195,7 @@
         "buddhism"
       ],
       "correct_id": "shinto",
-      "explanation_ru": "Jinja Honcho описывает так синто и его отношение к ками и дзиндзя.",
+      "explanation_ru": "Так Jinja Honcho описывает синто.",
       "explanation_en": "Jinja Honcho describes Shinto this way in relation to kami and jinja.",
       "source_ids": [
         "jinja_honcho_shinto"
@@ -2204,7 +2204,7 @@
     {
       "id": "religion_q_09_bahai_library",
       "section": "religions",
-      "stem_ru": "Какая традиция на своём официальном сайте называет Bahá’í Reference Library авторитетным онлайн-источником своих писаний?",
+      "stem_ru": "Какая традиция ведёт онлайн-библиотеку своих писаний под названием Bahá’í Reference Library?",
       "stem_en": "Which tradition calls the Bahá’í Reference Library an authoritative online source of its writings on its official site?",
       "option_ids": [
         "shinto",
@@ -2215,7 +2215,7 @@
         "hinduism"
       ],
       "correct_id": "bahai_faith",
-      "explanation_ru": "Так её описывает официальный сайт всемирной общины бахаи.",
+      "explanation_ru": "Это библиотека писаний веры бахаи.",
       "explanation_en": "That is how the official site of the worldwide Bahá’í community describes it.",
       "source_ids": [
         "bahai_official"

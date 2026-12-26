@@ -378,7 +378,7 @@ void main() {
           isTrue,
         );
         final image = await tester.runAsync(
-          () => rootBundle.load('assets/study/${module.id}-hero.png'),
+          () => rootBundle.load('assets/study/${module.id}-hero.webp'),
         );
         expect(image!.lengthInBytes, greaterThan(0));
       }

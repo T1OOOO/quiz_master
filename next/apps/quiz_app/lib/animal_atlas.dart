@@ -11,6 +11,7 @@ import 'atlas_media.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
 import 'learning_topic.dart';
+import 'ui_text.dart';
 
 const _animalsAsset = 'assets/quizipedia/animals.json';
 
@@ -23,11 +24,19 @@ class AnimalRecord {
     required this.kindRu,
     required this.factRu,
     required this.sourceUrl,
+    this.commonEn,
+    this.factEn = '',
     this.highlightsRu = const [],
+    this.highlightsEn = const [],
   });
 
   final String id, nameRu, wikiTitle, groupRu, kindRu, factRu, sourceUrl;
-  final List<String> highlightsRu;
+  final String factEn;
+
+  /// Everyday English name when the Wikipedia title is Latin or bracketed.
+  final String? commonEn;
+  String get nameEn => commonEn ?? wikiTitle;
+  final List<String> highlightsRu, highlightsEn;
 
   bool get isRare => kindRu == 'Редкий вид';
 
@@ -37,13 +46,10 @@ class AnimalRecord {
     if (source?.scheme != 'https' || source!.host.isEmpty) {
       throw const FormatException('Animal source URL must use HTTPS');
     }
-    final rawHighlights = json['highlights_ru'];
-    final highlightsRu = rawHighlights is List
-        ? [
-            for (final item in rawHighlights)
-              if (item is String && item.trim().isNotEmpty) item.trim(),
-          ]
-        : const <String>[];
+    List<String> highlights(String field) => [
+      for (final item in json[field] as List? ?? const [])
+        if (item is String && item.trim().isNotEmpty) item.trim(),
+    ];
     return AnimalRecord(
       id: _requiredAnimalString(json, 'id'),
       nameRu: _requiredAnimalString(json, 'name_ru'),
@@ -52,7 +58,10 @@ class AnimalRecord {
       kindRu: _requiredAnimalString(json, 'kind_ru'),
       factRu: _requiredAnimalString(json, 'fact_ru'),
       sourceUrl: sourceUrl,
-      highlightsRu: List.unmodifiable(highlightsRu),
+      commonEn: json['name_en'] as String?,
+      factEn: json['fact_en'] as String? ?? '',
+      highlightsRu: highlights('highlights_ru'),
+      highlightsEn: highlights('highlights_en'),
     );
   }
 }
@@ -92,7 +101,7 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
       scope: 'animals',
       entityId: animal.id,
       nameRu: animal.nameRu,
-      nameEn: animal.wikiTitle,
+      nameEn: animal.nameEn,
       fieldPath: animal.kindRu == 'Порода'
           ? animalBreedPhotoPath(animal.groupRu)
           : 'animal.trait',
@@ -103,7 +112,7 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
           ? 'Identify the breed'
           : 'Characteristic trait',
       valueRu: animal.factRu,
-      valueEn: animal.factRu,
+      valueEn: animal.factEn.isEmpty ? animal.factRu : animal.factEn,
       sources: [
         FactSource(
           titleRu: 'Источник',
@@ -113,6 +122,43 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
       ],
     ),
 ];
+
+/// English for the catalogue's own Russian group and kind labels.
+const _animalLabelsEn = {
+  'Дикие млекопитающие': 'Wild mammals',
+  'Птицы': 'Birds',
+  'Рыбы': 'Fish',
+  'Собаки': 'Dogs',
+  'Кошки': 'Cats',
+  'Насекомые': 'Insects',
+  'Редкие и экзотические животные': 'Rare and exotic animals',
+  'Рептилии': 'Reptiles',
+  'Амфибии': 'Amphibians',
+  'Беспозвоночные': 'Invertebrates',
+  'Редкий вид': 'Rare species',
+  'Вид': 'Species',
+  'Порода': 'Breed',
+  'Животные': 'Animals',
+  'Породы кошек': 'Cat breeds',
+  'Породы собак': 'Dog breeds',
+};
+
+String _label(BuildContext context, String ru) =>
+    localText(context, ru, _animalLabelsEn[ru] ?? ru);
+
+String _animalName(BuildContext context, AnimalRecord animal) =>
+    localText(context, animal.nameRu, animal.nameEn);
+
+bool _russian(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'ru';
+
+String _animalFact(BuildContext context, AnimalRecord animal) =>
+    _russian(context) || animal.factEn.isEmpty ? animal.factRu : animal.factEn;
+
+List<String> _animalHighlights(BuildContext context, AnimalRecord animal) =>
+    _russian(context) || animal.highlightsEn.isEmpty
+    ? animal.highlightsRu
+    : animal.highlightsEn;
 
 enum BreedAtlas {
   cats('Кошки', 'Породы кошек'),
@@ -179,7 +225,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
     // covers search/deep links that construct AnimalsPage directly.
     if (widget.breeds case final breeds? when !widget.embedded) {
       return LearningTopicPage(
-        title: breeds.title,
+        title: _label(context, breeds.title),
         theory: (_) => AnimalsPage(
           bundle: widget.bundle,
           breeds: breeds,
@@ -195,14 +241,18 @@ class _AnimalsPageState extends State<AnimalsPage> {
           : AppBar(
               title: Text(
                 widget.rareOnly
-                    ? 'Редкие животные'
-                    : widget.breeds?.title ?? 'Животные',
+                    ? localText(context, 'Редкие животные', 'Rare animals')
+                    : _label(context, widget.breeds?.title ?? 'Животные'),
               ),
               actions: [
                 if (widget.photoPractice case final practice?
                     when !widget.embedded)
                   IconButton(
-                    tooltip: 'Угадай по фото',
+                    tooltip: localText(
+                      context,
+                      'Угадай по фото',
+                      'Identify by photo',
+                    ),
                     icon: const Icon(Icons.quiz_outlined),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -217,7 +267,13 @@ class _AnimalsPageState extends State<AnimalsPage> {
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(
-              child: Text('Не удалось загрузить каталог животных.'),
+              child: Text(
+                localText(
+                  context,
+                  'Не удалось загрузить каталог животных.',
+                  'The animal catalogue could not load.',
+                ),
+              ),
             );
           }
           if (!snapshot.hasData) {
@@ -240,9 +296,9 @@ class _AnimalsPageState extends State<AnimalsPage> {
           final visible = <String, List<AnimalRecord>>{};
           for (final animal in group ?? animals) {
             if (query.isEmpty ||
-                '${animal.nameRu} ${animal.wikiTitle}'.toLowerCase().contains(
-                  query,
-                )) {
+                '${animal.nameRu} ${animal.nameEn} ${animal.wikiTitle}'
+                    .toLowerCase()
+                    .contains(query)) {
               (visible[animal.groupRu] ??= []).add(animal);
             }
           }
@@ -283,8 +339,12 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                         key: const Key('animal-topic'),
                                         initialValue: _group ?? '',
                                         isExpanded: true,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Тема',
+                                        decoration: InputDecoration(
+                                          labelText: localText(
+                                            context,
+                                            'Тема',
+                                            'Topic',
+                                          ),
                                           prefixIcon: Icon(
                                             Icons.category_outlined,
                                           ),
@@ -294,7 +354,11 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                             key: const Key('animal-group-all'),
                                             value: '',
                                             child: Text(
-                                              'Все (${animals.length})',
+                                              localText(
+                                                context,
+                                                'Все (${animals.length})',
+                                                'All (${animals.length})',
+                                              ),
                                             ),
                                           ),
                                           for (final name in groupNames)
@@ -302,7 +366,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                               key: Key('animal-group-$name'),
                                               value: name,
                                               child: Text(
-                                                '$name (${groups[name]!.length})',
+                                                '${_label(context, name)} (${groups[name]!.length})',
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -321,7 +385,11 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                       alignment:
                                           AlignmentDirectional.centerStart,
                                       child: Tooltip(
-                                        message: 'Тренировка по фактам',
+                                        message: localText(
+                                          context,
+                                          'Тренировка по фактам',
+                                          'Fact practice',
+                                        ),
                                         child: FilledButton.icon(
                                           onPressed: () => Navigator.of(context)
                                               .push(
@@ -344,8 +412,16 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                           icon: const Icon(Icons.quiz_outlined),
                                           label: Text(
                                             group == null
-                                                ? 'Тренировка'
-                                                : 'Тренировка по теме',
+                                                ? localText(
+                                                    context,
+                                                    'Тренировка',
+                                                    'Practice',
+                                                  )
+                                                : localText(
+                                                    context,
+                                                    'Тренировка по теме',
+                                                    'Topic practice',
+                                                  ),
                                           ),
                                         ),
                                       ),
@@ -357,8 +433,16 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                     onChanged: (_) => setState(() {}),
                                     decoration: InputDecoration(
                                       labelText: widget.breeds == null
-                                          ? 'Найти животное'
-                                          : 'Найти породу',
+                                          ? localText(
+                                              context,
+                                              'Найти животное',
+                                              'Find an animal',
+                                            )
+                                          : localText(
+                                              context,
+                                              'Найти породу',
+                                              'Find a breed',
+                                            ),
                                       prefixIcon: const Icon(Icons.search),
                                     ),
                                   ),
@@ -387,11 +471,15 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                                   compact: true,
                                                   thumbnailSize: 52,
                                                 ),
-                                                title: Text(name),
+                                                title: Text(
+                                                  _label(context, name),
+                                                ),
                                                 subtitle: Text(
-                                                  'В подборке: ' +
-                                                      groups[name]!.length
-                                                          .toString(),
+                                                  localText(
+                                                    context,
+                                                    'В подборке: ${groups[name]!.length}',
+                                                    'In this collection: ${groups[name]!.length}',
+                                                  ),
                                                 ),
                                                 trailing: const Icon(
                                                   Icons.chevron_right_rounded,
@@ -406,19 +494,27 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                     ),
                                   if (!showGroups)
                                     Text(
-                                      'Найдено: $visibleCount',
+                                      localText(
+                                        context,
+                                        'Найдено: $visibleCount',
+                                        'Found: $visibleCount',
+                                      ),
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleSmall,
                                     ),
                                   const SizedBox(height: 8),
                                   if (visible.isEmpty)
-                                    const Padding(
-                                      padding: EdgeInsets.symmetric(
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
                                         vertical: 20,
                                       ),
                                       child: Text(
-                                        'По вашему запросу ничего не найдено.',
+                                        localText(
+                                          context,
+                                          'По вашему запросу ничего не найдено.',
+                                          'Nothing found.',
+                                        ),
                                       ),
                                     ),
                                 ],
@@ -440,7 +536,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
                                       key: Key('animal-heading-${section.key}'),
                                       header: true,
                                       child: Text(
-                                        section.key,
+                                        _label(context, section.key),
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleMedium,
@@ -492,8 +588,13 @@ class _AnimalsPageState extends State<AnimalsPage> {
 
   Widget _animalCard(AnimalRecord animal, {bool wide = false}) {
     final key = Key('animal-${animal.id}');
-    final name = animal.nameRu;
-    final detail = '${animal.kindRu} · ${animal.groupRu}';
+    final name = _animalName(context, animal);
+    // The one-line fact says more than "breed · cats", which is the same on
+    // every row of a breed list.
+    final fact = _animalFact(context, animal);
+    final detail = widget.breeds != null && fact.isNotEmpty
+        ? fact
+        : '${_label(context, animal.kindRu)} · ${_label(context, animal.groupRu)}';
     final image = AtlasMedia(
       scope: 'animals',
       entityId: animal.id,
@@ -512,7 +613,7 @@ class _AnimalsPageState extends State<AnimalsPage> {
           ),
           leading: image,
           title: Text(name),
-          subtitle: Text(detail),
+          subtitle: Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_right),
           onTap: open,
         ),
@@ -576,7 +677,15 @@ class _BreedPractice extends StatelessWidget {
     future: loadAnimals(bundle ?? DefaultAssetBundle.of(context)),
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return const Center(child: Text('Не удалось загрузить породы.'));
+        return Center(
+          child: Text(
+            localText(
+              context,
+              'Не удалось загрузить породы.',
+              'The breeds could not load.',
+            ),
+          ),
+        );
       }
       if (!snapshot.hasData) {
         return const Center(child: CircularProgressIndicator());
@@ -614,30 +723,36 @@ class _AnimalDetails extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    animal.nameRu,
+                    _animalName(context, animal),
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Закрыть',
+                  tooltip: localText(context, 'Закрыть', 'Close'),
                   onPressed: onClose,
                   icon: const Icon(Icons.close),
                 ),
               ],
             ),
-            Text('${animal.kindRu} · ${animal.groupRu}'),
+            Text(
+              '${_label(context, animal.kindRu)} · ${_label(context, animal.groupRu)}',
+            ),
             const SizedBox(height: 12),
             AtlasMedia(scope: 'animals', entityId: animal.id),
             const SizedBox(height: 12),
-            Text(animal.factRu),
-            if (animal.highlightsRu.isNotEmpty) ...[
+            Text(_animalFact(context, animal)),
+            if (_animalHighlights(context, animal).isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                'Интересные и известные факты',
+                localText(
+                  context,
+                  'Интересные и известные факты',
+                  'Interesting facts',
+                ),
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 6),
-              for (final highlight in animal.highlightsRu)
+              for (final highlight in _animalHighlights(context, animal))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text('• $highlight'),
@@ -646,7 +761,13 @@ class _AnimalDetails extends StatelessWidget {
             TextButton.icon(
               onPressed: () => _open(animal.sourceUrl),
               icon: const Icon(Icons.open_in_new),
-              label: const Text('Источник факта'),
+              label: Text(
+                localText(
+                  context,
+                  'Подробнее о животном',
+                  'More about the animal',
+                ),
+              ),
             ),
           ],
         ),

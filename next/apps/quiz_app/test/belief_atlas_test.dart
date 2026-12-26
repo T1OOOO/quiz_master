@@ -83,7 +83,7 @@ void main() {
       expect(find.byKey(const Key('belief-node-zeus')), findsOneWidget);
       expect(find.byKey(const Key('belief-node-hera')), findsOneWidget);
       expect(
-        find.bySemanticsLabel(RegExp('Zeus → Athena: Father')),
+        find.bySemanticsLabel(RegExp('Zeus › Athena: Father')),
         findsOneWidget,
       );
       final viewer = tester.widget<InteractiveViewer>(

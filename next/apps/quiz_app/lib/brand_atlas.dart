@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 const _brandAsset = 'assets/quizipedia/brands.json';
 
 String _brandRequired(Map<String, dynamic> row, String key) {
@@ -553,7 +555,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
   final _scroll = ScrollController();
   final _practiceScroll = ScrollController();
   String _query = '', _sort = 'name';
-  bool _ascending = true, _practice = false;
+  bool _ascending = true, _practice = false, _noteOpen = false;
   late String? _selectedBrand = widget.initialBrand;
   String? _sector, _selectedOwner, _chosen;
   BrandQuestionKind? _topic;
@@ -564,9 +566,9 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
   bool _checked = false, _retrying = false, _finished = false;
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _sectorName(Brand brand) => _ru ? brand.sectorRu : brand.sectorEn;
-  String _country(Brand brand) => _ru ? brand.countryRu : brand.countryEn;
+  String _country(Brand brand) => _ru ? brand.countryRu : brand.countryEn.tr;
   String _claim(String ru, String en) => _ru ? russianLearningText(ru) : en;
   String _factClaim(String ru, String en) =>
       _ru ? russianLearningText(ru.replaceAll('AWS', 'Эй-дабл-ю-эс')) : en;
@@ -714,18 +716,32 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
         key: const Key('brand-scroll'),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 32),
         children: [
-          Text(
-            _t(
-              'Source-linked reference · local unranked practice',
-              'Справочник с источниками · локальная тренировка без рейтинга',
+          InkWell(
+            key: const Key('brand-coverage-note'),
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => setState(() => _noteOpen = !_noteOpen),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      atlas.coverageNoteRu.isEmpty
+                          ? atlas.coverageNoteEn
+                          : _claim(atlas.coverageNoteRu, atlas.coverageNoteEn),
+                      maxLines: _noteOpen ? null : 1,
+                      overflow: _noteOpen ? null : TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  Icon(
+                    _noteOpen ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                  ),
+                ],
+              ),
             ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            atlas.coverageNoteRu.isEmpty
-                ? atlas.coverageNoteEn
-                : _claim(atlas.coverageNoteRu, atlas.coverageNoteEn),
           ),
           const SizedBox(height: 12),
           if (owner != null) _ownerCard(atlas, owner),
@@ -743,23 +759,28 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
             ),
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              ChoiceChip(
-                label: Text(_t('All sectors', 'Все отрасли')),
-                selected: _sector == null,
-                onSelected: (_) => setState(() => _sector = null),
-              ),
-              ...sectors.map(
-                (value) => ChoiceChip(
-                  label: Text(value),
-                  selected: _sector == value,
-                  onSelected: (_) => setState(() => _sector = value),
+          SingleChildScrollView(
+            key: const Key('brand-sectors'),
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                ChoiceChip(
+                  label: Text(_t('All sectors', 'Все отрасли')),
+                  selected: _sector == null,
+                  onSelected: (_) => setState(() => _sector = null),
                 ),
-              ),
-            ],
+                ...sectors.map(
+                  (value) => Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: ChoiceChip(
+                      label: Text(value),
+                      selected: _sector == value,
+                      onSelected: (_) => setState(() => _sector = value),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -874,7 +895,14 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            _t('${matches.length} brands', '${matches.length} брендов'),
+            _t(
+              matches.length == 1 ? '1 brand' : '${matches.length} brands',
+              '${matches.length} ${switch (matches.length) {
+                final n when n % 10 == 1 && n % 100 != 11 => 'бренд',
+                final n when n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) => 'бренда',
+                _ => 'брендов',
+              }}',
+            ),
             style: Theme.of(context).textTheme.titleSmall,
           ),
           ...matches.map(
@@ -885,10 +913,22 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                   scope: 'brands',
                   entityId: brand.id,
                   compact: true,
+                  placeholder: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: Text(
+                        _displayName(brand.name).characters.first.toUpperCase(),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                  ),
                 ),
                 title: Text(_displayName(brand.name)),
                 subtitle: Text(
-                  '${_displayName(atlas.ownerFor(brand).name)}\n${_sectorName(brand)} · ${_country(brand)}${brand.foundedYear == null ? '' : ' · ${brand.foundedYear}'}',
+                  '${_displayName(atlas.ownerFor(brand).name) == _displayName(brand.name) ? '' : '${_displayName(atlas.ownerFor(brand).name)}\n'}${brand.foundedYear == null ? '' : '${brand.foundedYear} · '}${_country(brand)} · ${_sectorName(brand)}',
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _showBrand(brand.id),
@@ -976,6 +1016,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             if (brand.facts.isNotEmpty)
               _sourcedSection(
@@ -987,6 +1028,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             if (brand.logoHistory.isNotEmpty)
               _sourcedSection(
@@ -1001,6 +1043,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             _sourceButtons(atlas, brand.sourceIds),
           ],
@@ -1009,13 +1052,18 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
     );
   }
 
-  String _yearRange(int? start, int? end) =>
-      start == null && end == null ? '' : ' (${start ?? '?'}–${end ?? '…'})';
+  String _yearRange(int? start, int? end) => start == null && end == null
+      ? ''
+      : start == end
+      ? ' ($start)'
+      : ' (${start ?? '?'}–${end ?? '…'})';
   Widget _sourcedSection(
     BrandAtlas atlas,
     String title,
-    Iterable<_SourcedText> rows,
-  ) => Padding(
+    Iterable<_SourcedText> rows, {
+    // Sources the card already lists at its foot.
+    List<String> listed = const [],
+  }) => Padding(
     padding: const EdgeInsets.only(top: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1028,7 +1076,10 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('• ${item.text}'),
-                _sourceButtons(atlas, item.sourceIds),
+                _sourceButtons(atlas, [
+                  for (final id in item.sourceIds)
+                    if (!listed.contains(id)) id,
+                ]),
               ],
             ),
           ),

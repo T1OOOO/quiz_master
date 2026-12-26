@@ -1,22 +1,22 @@
 library;
 
-import 'atlas_media.dart';
-import 'fact_practice.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'anatomy_practice.dart';
 import 'anatomy_hierarchy.dart';
-import 'organ_atlas_models.dart';
-import 'organ_atlas_3d.dart';
-import 'map_interaction.dart';
+import 'anatomy_practice.dart';
 import 'anatomy_scene.dart';
+import 'atlas_media.dart';
+import 'fact_practice.dart';
+import 'map_interaction.dart';
+import 'organ_atlas_3d.dart';
+import 'organ_atlas_models.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 Future<OrganAtlas> loadOrganAtlas([AssetBundle? bundle]) async {
   final raw = await (bundle ?? rootBundle).loadString(organAtlasAsset);
@@ -98,7 +98,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _name(OrganStructure item) => _ru ? item.nameRu : item.nameEn;
   String _v(String en, String ru) => _ru ? russianLearningText(ru) : en;
   void _reset() => setState(() => _camera.value = Matrix4.identity());
@@ -490,7 +490,7 @@ class _OrganAtlasPageState extends State<OrganAtlasPage> {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => setState(() => _training = false),
-                icon: const Icon(Icons.arrow_back),
+                icon: const BackGlyph(),
                 label: Text(_t('Back to atlas', 'Вернуться в атлас')),
               ),
             ),
@@ -1323,7 +1323,7 @@ class _Filters extends StatelessWidget {
           label: Text(
             Localizations.localeOf(context).languageCode == 'ru'
                 ? 'Все'
-                : 'All',
+                : 'All'.tr,
           ),
           selected: selected.isEmpty,
           onSelected: (_) => onChanged(''),
@@ -1474,7 +1474,7 @@ class _BodyMapState extends State<_BodyMap> {
         Text(
           ru
               ? 'Нажмите на орган на схеме или выберите его название.'
-              : 'Tap an organ on the diagram or choose its name.',
+              : 'Tap an organ on the diagram or choose its name.'.tr,
         ),
         const SizedBox(height: 8),
         SizedBox(
@@ -1493,7 +1493,7 @@ class _BodyMapState extends State<_BodyMap> {
                 return Semantics(
                   label: ru
                       ? 'Схема органов: вид спереди'
-                      : 'Anterior organ overview',
+                      : 'Anterior organ overview'.tr,
                   child: ExcludeSemantics(
                     child: MapInteraction(
                       child: InteractiveViewer(
@@ -1538,7 +1538,7 @@ class _BodyMapState extends State<_BodyMap> {
                                     fit: BoxFit.contain,
                                     semanticLabel: ru
                                         ? 'Схема органов: вид спереди'
-                                        : 'Anterior organ overview',
+                                        : 'Anterior organ overview'.tr,
                                   ),
                                 ),
                                 for (var i = 0; i < targets.length; i++)
@@ -1604,7 +1604,7 @@ class _BodyMapState extends State<_BodyMap> {
           child: Text(
             ru
                 ? 'Пронумерованные структуры (${targets.length})'
-                : 'Numbered structures (${targets.length})',
+                : uiText('Numbered structures ({0})', [targets.length]),
             style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
@@ -1625,7 +1625,9 @@ class _BodyMapState extends State<_BodyMap> {
           Text(
             ru
                 ? '${widget.name(widget.selected!)}: расположение и функции — в карточке ниже.'
-                : '${widget.name(widget.selected!)}: see the card for location and function.',
+                : uiText('{0}: see the card for location and function.', [
+                    widget.name(widget.selected!),
+                  ]),
           ),
       ],
     );

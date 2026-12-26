@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/main.dart';
 
 void main() {
-  testWidgets('reselecting Quizzes clears the current folder and difficulty', (
+  testWidgets('all categories leaves the folder and keeps the difficulty', (
     tester,
   ) async {
     await _pumpDiscovery(
@@ -12,21 +12,15 @@ void main() {
       '/library?folder=%D0%9C%D0%B8%D1%84%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F&difficulty=easy',
     );
     expect(find.byKey(const Key('catalog-root')), findsOneWidget);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Topics'),
-      ),
-    );
+    bool easy() => tester
+        .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Easy'))
+        .selected;
+    expect(easy(), isTrue);
+    await tester.tap(find.byKey(const Key('catalog-root')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('catalog-root')), findsNothing);
-    expect(
-      find
-          .widgetWithText(FilterChip, 'Easy')
-          .evaluate()
-          .every((e) => !(e.widget as FilterChip).selected),
-      isTrue,
-    );
+    expect(find.byKey(const Key('folder-Мифология')), findsOneWidget);
+    expect(easy(), isTrue);
   });
   test('category cover resolver uses topic art and a stable fallback', () {
     expect(
@@ -87,8 +81,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         for (final root in roots) {
+          // A category with one folder opens that folder directly.
+          final key = root == 'Гастрономия' ? 'Test' : root;
           expect(
-            tester.getBottomRight(find.byKey(Key('folder-$root'))).dy,
+            tester.getBottomRight(find.byKey(Key('folder-$key'))).dy,
             lessThanOrEqualTo(height),
             reason: '$root is below the viewport',
           );
@@ -173,7 +169,7 @@ void main() {
       ),
       findsNothing,
     );
-    expect(find.text('105 quizzes · 4520 questions'), findsOneWidget);
+    expect(find.text('105 quizzes · 6270 questions'), findsOneWidget);
     expect(find.text('Display name'), findsNothing);
     expect(
       find.descendant(

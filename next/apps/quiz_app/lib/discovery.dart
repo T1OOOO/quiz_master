@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 String _atlasQuizLabel(BuildContext context, String en, String ru) =>
-    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
 class _LibraryTopic {
   const _LibraryTopic(
@@ -603,7 +603,9 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                     widget.difficulty,
                                   ),
                                 ),
-                                child: Text(segments[i]),
+                                child: Text(
+                                  categoryLabel(context, segments[i]),
+                                ),
                               ),
                             ],
                           ],
@@ -625,8 +627,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                 ? 1
                                 : constraints.maxWidth < 600 * scale
                                 ? 2
-                                : viewport.height < 620 &&
-                                      constraints.maxWidth >= 880
+                                : constraints.maxWidth >= 880
                                 ? 5
                                 : 4;
                             final width =
@@ -640,7 +641,7 @@ class _DiscoveryPageState extends ConsumerState<DiscoveryPage> {
                                   SizedBox(
                                     width: width,
                                     height:
-                                        (compact ? 88.0 : 116.0) *
+                                        (compact ? 82.0 : 116.0) *
                                         scale.clamp(1.0, double.infinity),
                                     child: SourceFolderCard(
                                       title: folder.split('/').last,

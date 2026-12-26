@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'belief_atlas_models.dart';
 import 'map_interaction.dart';
+import 'ui_text.dart';
 
 /// Shared scene geometry keeps the buttons, edges, captions, and fit control
 /// on the same responsive layout.
@@ -92,6 +93,9 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   void initState() {
     super.initState();
     _section = widget.initialSection == 'religions' ? 'religions' : 'greek';
+    // Twelve traditions with few links: a neighbourhood view would open on
+    // two nodes, so this section starts with the whole graph.
+    _full = _section == 'religions';
     _search.addListener(() => setState(() {}));
     _load();
   }
@@ -135,7 +139,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _name(BeliefNode n) => _ru ? n.ru : n.en;
   String _v(String en, String ru) => _ru ? russianLearningText(ru) : en;
   List<BeliefNode> get _nodes =>
@@ -257,7 +261,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                         _selected = a.nodes
                             .firstWhere((n) => n.section == section)
                             .id;
-                        _full = false;
+                        _full = section == 'religions';
                       });
                       _scheduleInitialFit();
                     },
@@ -284,11 +288,6 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                _t('Explore · local unranked', 'Изучение · без рейтинга'),
-                style: Theme.of(c).textTheme.labelLarge,
-              ),
-              const SizedBox(height: 8),
               SegmentedButton<String>(
                 segments: [
                   ButtonSegment(
@@ -310,7 +309,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                             first.any((node) => node.id == 'zeus')
                         ? 'zeus'
                         : (first.isEmpty ? '' : first.first.id);
-                    _full = false;
+                    _full = _section == 'religions';
                   });
                   _scheduleInitialFit();
                 },
@@ -366,7 +365,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                     label: Text(_t('Reset', 'Сбросить')),
                   ),
                   FilterChip(
-                    label: Text(_t('Full graph', 'Весь граф')),
+                    label: Text(_t('Full graph', 'Вся схема')),
                     selected: _full,
                     onSelected: (v) => setState(() => _full = v),
                   ),
@@ -375,14 +374,14 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
               Text(
                 _t(
                   'Pinch to zoom and drag the graph. Choosing a node never changes your view.',
-                  'Масштабируйте щипком и перетаскивайте граф. Выбор узла не меняет вид.',
+                  'Схему можно двигать и приближать двумя пальцами.',
                 ),
                 style: Theme.of(c).textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
               _Detail(node: _node, atlas: a, ru: _ru, onTap: _choose),
               Text(
-                _t('Accessible list', 'Доступный список'),
+                _t('Everyone in the atlas', 'Все в атласе'),
                 style: Theme.of(c).textTheme.titleMedium,
               ),
               _NodeList(
@@ -450,7 +449,7 @@ class _NodeList extends StatelessWidget {
       ? Text(
           Localizations.localeOf(c).languageCode == 'ru'
               ? 'Нет совпадений'
-              : 'No matches',
+              : 'No matches'.tr,
         )
       : Wrap(
           spacing: 8,
@@ -525,7 +524,7 @@ class _Graph extends StatelessWidget {
     final edgeSummary = edgeRows
         .map(
           (e) =>
-              '${name(nodes.firstWhere((n) => n.id == e.from))} → ${name(nodes.firstWhere((n) => n.id == e.to))}: ${russian ? e.ru : e.en}; ${russian ? e.scopeRu : e.scopeEn}',
+              '${name(nodes.firstWhere((n) => n.id == e.from))} › ${name(nodes.firstWhere((n) => n.id == e.to))}: ${russian ? e.ru : e.en}; ${russian ? e.scopeRu : e.scopeEn}',
         )
         .join('. ');
     return LayoutBuilder(
@@ -538,13 +537,15 @@ class _Graph extends StatelessWidget {
         return Semantics(
           label: russian
               ? 'Интерактивный граф связей. $edgeSummary'
-              : 'Interactive relationship graph. $edgeSummary',
+              : uiText('Interactive relationship graph. {0}', [edgeSummary]),
           child: ExcludeSemantics(
             child: MapInteraction(
               child: Semantics(
                 label: russian
                     ? 'Интерактивный граф связей. $edgeSummary'
-                    : 'Interactive relationship graph. $edgeSummary',
+                    : uiText('Interactive relationship graph. {0}', [
+                        edgeSummary,
+                      ]),
                 child: SizedBox(
                   height: 280,
                   child: ClipRRect(
@@ -732,6 +733,7 @@ class _EdgePainter extends CustomPainter {
         text: TextSpan(
           text: russian ? e.ru : e.en,
           style: TextStyle(
+            fontFamily: 'Nunito',
             fontSize: geometry.narrow ? 14 : 10,
             color: labelColor,
             backgroundColor: labelBackground,
@@ -827,7 +829,7 @@ class _Detail extends StatelessWidget {
           thumbnailSize: 44,
         ),
         title: Text(
-          description ?? '${name(edge.from)} → ${name(edge.to)}',
+          description ?? '${name(edge.from)} › ${name(edge.to)}',
           style: Theme.of(c).textTheme.titleSmall,
         ),
         subtitle: Column(
@@ -872,7 +874,7 @@ class _Detail extends StatelessWidget {
             Text(v(node.summaryEn, node.summaryRu)),
             if (v(node.domainsEn, node.domainsRu).isNotEmpty)
               Text(
-                '${v('Roles / domains', 'Роли / области')}: ${v(node.domainsEn, node.domainsRu)}',
+                '${v('Known for', 'Главное')}: ${v(node.domainsEn, node.domainsRu)}',
               ),
             if (v(node.symbolsEn, node.symbolsRu).isNotEmpty)
               Text(
@@ -884,9 +886,7 @@ class _Detail extends StatelessWidget {
                 child: Text('• ${v(f.en, f.ru)}'),
               ),
             if (v(node.noteEn, node.noteRu).isNotEmpty)
-              Text(
-                '${v('Version note', 'Примечание о версии')}: ${v(node.noteEn, node.noteRu)}',
-              ),
+              Text('${v('Note', 'Уточнение')}: ${v(node.noteEn, node.noteRu)}'),
             if (relations.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
@@ -943,7 +943,7 @@ class _BeliefQuizState extends State<_BeliefQuiz> {
   @override
   Widget build(BuildContext c) {
     final ru = widget.ru;
-    String t(String e, String r) => ru ? r : e;
+    String t(String e, String r) => ru ? r : e.tr;
     if (_i >= _round.length) {
       return Scaffold(
         appBar: AppBar(title: Text(t('Quiz result', 'Результат'))),

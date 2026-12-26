@@ -7,7 +7,7 @@
     const atlasEngine = document.createElement('link');
     atlasEngine.rel = 'modulepreload';
     // Keep this URL in sync with the web map engine loader.
-    atlasEngine.href = 'https://unpkg.com/maplibre-gl@6.4.1/dist/maplibre-gl.mjs';
+    atlasEngine.href = 'maplibre/maplibre-gl.js';
     document.head.append(atlasEngine);
   }
   const startup = document.getElementById('app-startup');

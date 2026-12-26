@@ -1,17 +1,18 @@
 /// Sourced local music reference and finite, unranked visual practice.
 library;
 
-import 'atlas_media.dart';
-import 'fact_practice.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'atlas_media.dart';
+import 'fact_practice.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 const musicCategories = <String, (String, String)>{
   'all': ('All topics', 'Все темы'),
@@ -299,7 +300,7 @@ class _MusicNotationState extends State<_MusicNotation> {
           child: Text(
             Localizations.localeOf(context).languageCode == 'ru'
                 ? 'Повторить загрузку нотных знаков'
-                : 'Retry music notation',
+                : 'Retry music notation'.tr,
           ),
         );
       }
@@ -410,7 +411,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
   final List<MusicQuestion> _missed = [];
   Map<String, List<String>> _options = {};
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   @override
   void initState() {
     super.initState();
@@ -543,7 +544,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
       leading: _practice
           ? IconButton(
               tooltip: _t('Back to reference', 'К справочнику'),
-              icon: const Icon(Icons.arrow_back),
+              icon: const BackGlyph(),
               onPressed: () => setState(() => _practice = false),
             )
           : null,
@@ -591,7 +592,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
         Card(
           child: ListTile(
             key: Key('music-topic-${topic.key}'),
-            title: Text(_ru ? topic.value.$2 : topic.value.$1),
+            title: Text(_ru ? topic.value.$2 : topic.value.$1.tr),
             subtitle: Text(
               _t(
                 '${_catalog!.entries.values.where((entry) => entry.category == topic.key).length} cards',
@@ -629,7 +630,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
           _query = '';
           _category = 'all';
         }),
-        icon: const Icon(Icons.arrow_back),
+        icon: const BackGlyph(),
         label: Text(_t('All music topics', 'Все темы музыки')),
       ),
       const SizedBox(height: 8),
@@ -672,7 +673,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
           for (final c in musicCategories.entries)
             DropdownMenuItem(
               value: c.key,
-              child: Text(_ru ? c.value.$2 : c.value.$1),
+              child: Text(_ru ? c.value.$2 : c.value.$1.tr),
             ),
         ],
         onChanged: (value) => setState(() => _category = value ?? 'all'),

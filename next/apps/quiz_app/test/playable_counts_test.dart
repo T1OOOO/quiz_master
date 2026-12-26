@@ -75,13 +75,16 @@ void main() {
       counts['find'] = counts['outline'] = countries
           .intersection(outlines)
           .length;
-      final decks = await File('tool/anatomy_web/practice.js').readAsString();
+      // The detailed atlas has its own decks after these default ones.
+      final decks = (await File(
+        'tool/anatomy_web/practice.js',
+      ).readAsString()).split('export const detailedDecks').first;
       for (final (key, layer) in [
         ('organs', 'organs'),
         ('bones', 'skeleton'),
       ]) {
         final block = decks.split('$layer: [').last.split('\n  ],').first;
-        counts[key] = RegExp(r"\['[a-z_]+',").allMatches(block).length;
+        counts[key] = RegExp(r"\n    \['").allMatches(block).length;
       }
       return counts;
     });

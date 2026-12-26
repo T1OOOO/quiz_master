@@ -69,7 +69,7 @@ Future<void> showAppearanceSheet(
               title: Text(
                 language.languageCode == 'ru'
                     ? 'Скачать приложение'
-                    : 'Download app',
+                    : 'Download app'.tr,
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
@@ -80,11 +80,7 @@ Future<void> showAppearanceSheet(
             for (final locale in AppLocalizations.supportedLocales)
               ListTile(
                 leading: const Icon(Icons.translate),
-                title: Text(switch (locale.languageCode) {
-                  'ru' => 'Русский',
-                  'en' => 'English',
-                  _ => locale.toLanguageTag(),
-                }),
+                title: Text(languageName(locale)),
                 selected: locale == language,
                 trailing: locale == language ? const Icon(Icons.check) : null,
                 onTap: () => ref.read(localeProvider.notifier).select(locale),

@@ -67,7 +67,7 @@ class _OriginLine extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              ru ? 'Происхождение · $place' : 'Origin · $place',
+              ru ? 'Происхождение · $place' : uiText('Origin · {0}', [place]),
               style: Theme.of(context).textTheme.labelLarge
                   ?.copyWith(color: Theme.of(context).colorScheme.primary),
             ),
@@ -110,7 +110,7 @@ class _RecipeMenu extends StatelessWidget {
   final bool ru;
   @override
   Widget build(BuildContext context) => PopupMenuButton<_VarietyItem>(
-    tooltip: ru ? 'Квизы по составу' : 'Ingredient quizzes',
+    tooltip: ru ? 'Квизы по составу' : 'Ingredient quizzes'.tr,
     icon: const Icon(Icons.restaurant_menu),
     itemBuilder: (_) => [
       for (final item in _varietyItems)

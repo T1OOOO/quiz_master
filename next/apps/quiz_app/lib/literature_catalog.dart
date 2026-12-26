@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 const _asset = 'assets/quizipedia/literature_catalog.json';
 
 String _normalize(String value) => value.toLowerCase().replaceAll('ё', 'е');
@@ -41,11 +43,11 @@ class _LiteratureCatalogPageState extends State<LiteratureCatalogPage> {
       child: Scaffold(
         appBar: AppBar(
           leading: onBack == null ? null : BackButton(onPressed: onBack),
-          title: Text(ru ? 'Литература' : 'Literature'),
+          title: Text(ru ? 'Литература' : 'Literature'.tr),
           bottom: TabBar(
             tabs: [
-              Tab(text: ru ? 'Произведения' : 'Works'),
-              Tab(text: ru ? 'Авторы' : 'Authors'),
+              Tab(text: ru ? 'Произведения' : 'Works'.tr),
+              Tab(text: ru ? 'Авторы' : 'Authors'.tr),
             ],
           ),
         ),
@@ -60,7 +62,9 @@ class _LiteratureCatalogPageState extends State<LiteratureCatalogPage> {
                   if (snapshot.hasError) {
                     return Center(
                       child: Text(
-                        ru ? 'Подборка недоступна' : 'Collection unavailable',
+                        ru
+                            ? 'Подборка недоступна'
+                            : 'Collection unavailable'.tr,
                       ),
                     );
                   }
@@ -92,7 +96,7 @@ class _LiteratureCatalogPageState extends State<LiteratureCatalogPage> {
                             border: const OutlineInputBorder(),
                             hintText: ru
                                 ? 'Поиск по названию или автору'
-                                : 'Search by title or author',
+                                : 'Search by title or author'.tr,
                           ),
                         ),
                       ),
@@ -156,7 +160,7 @@ class _EntryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (count == 0) {
-      return Center(child: Text(ru ? 'Ничего не найдено' : 'No results'));
+      return Center(child: Text(ru ? 'Ничего не найдено' : 'No results'.tr));
     }
     return ListView.builder(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -165,7 +169,9 @@ class _EntryList extends StatelessWidget {
       itemBuilder: (context, index) => index == 0
           ? Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              child: Text(ru ? '$count из $total' : '$count of $total'),
+              child: Text(
+                ru ? '$count из $total' : uiText('{0} of {1}', [count, total]),
+              ),
             )
           : Card(child: tile(context, index - 1)),
     );
@@ -290,7 +296,7 @@ class _LiteraryDetails extends StatelessWidget {
                   onPressed: () =>
                       launchUrl(source, mode: LaunchMode.externalApplication),
                   icon: const Icon(Icons.open_in_new),
-                  label: Text(ru ? 'Открыть источник' : 'Open source'),
+                  label: Text(ru ? 'Открыть источник' : 'Open source'.tr),
                 ),
               ),
             ],

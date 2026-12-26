@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import 'country_labels_ru.dart';
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 class FactSource {
   const FactSource({
@@ -36,20 +37,26 @@ class StudyFact {
   final String fieldRu, fieldEn, valueRu, valueEn;
   final List<FactSource> sources;
 
+  /// Country facts are short names and numbers with known Turkish forms.
+  String get shownName => scope == 'countries' ? nameEn.trName : nameEn;
+  String get shownValue => scope == 'countries' ? valueEn.trName : valueEn;
+
   bool get isBreedPhoto =>
       scope == 'animals' && fieldPath.startsWith('breed.photo.');
 }
 
 String factQuestionPrompt(StudyFact fact, {required bool russian}) {
-  final name = russian ? fact.nameRu : fact.nameEn;
+  final name = russian ? fact.nameRu : fact.shownName;
   final field = russian ? fact.fieldRu : fact.fieldEn;
   if (fact.isBreedPhoto) {
-    return russian ? 'Какая порода на фото?' : 'Which breed is in the photo?';
+    return russian
+        ? 'Какая порода на фото?'
+        : 'Which breed is in the photo?'.tr;
   }
   if (fact.scope == 'animals') {
     return russian
         ? 'Чем примечателен вид «$name»?'
-        : 'Which trait is characteristic of “$name”?';
+        : uiText('Which trait is characteristic of “{0}”?', [name]);
   }
   if (fact.fieldPath.startsWith('former_names.') &&
       (fact.fieldPath.endsWith('.from_year') ||
@@ -85,6 +92,9 @@ class FactChoice {
   });
   final String id, textRu, textEn;
   final StudyFact? reference;
+
+  String get shownText =>
+      reference?.scope == 'countries' ? textEn.trName : textEn;
 }
 
 class FactQuestion {
@@ -206,28 +216,32 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
   final vascularSources = _sourceMap(vascular);
   for (final row in _rows(vascular['organs'])) {
     final references = _refs(vascularSources, _strings(row['source_ids']));
-    for (final (path, label, ru, en) in [
+    for (final (path, label, labelEn, ru, en) in [
       (
         'name_la',
         'Латинское название',
+        'Latin name',
         _text(row, 'name_la'),
         _text(row, 'name_la'),
       ),
       (
         'position',
         'Расположение',
+        'Position',
         _text(row, 'position_ru'),
         _text(row, 'position_en'),
       ),
       (
         'function',
         'Роль',
+        'Role',
         _text(row, 'function_ru'),
         _text(row, 'function_en'),
       ),
       (
         'fact',
         'Факт',
+        'Fact',
         _text(_rows(row['facts']).first, 'text_ru'),
         _text(_rows(row['facts']).first, 'text_en'),
       ),
@@ -240,7 +254,7 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
         _text(row, 'name_en'),
         path,
         label,
-        label,
+        labelEn,
         ru,
         en,
         references,
@@ -256,12 +270,14 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
       'animals',
       _text(animal, 'id'),
       _text(animal, 'name_ru'),
-      _text(animal, 'wiki_title'),
+      animal['name_en'] as String? ?? _text(animal, 'wiki_title'),
       breed ? animalBreedPhotoPath(_text(animal, 'group_ru')) : 'animal.trait',
       breed ? 'Порода по фото' : 'Характерная особенность',
       breed ? 'Identify the breed' : 'Characteristic trait',
       _text(animal, 'fact_ru'),
-      _text(animal, 'fact_ru'),
+      _textOr(animal, 'fact_en').isEmpty
+          ? _text(animal, 'fact_ru')
+          : _text(animal, 'fact_en'),
       _urlSource(_text(animal, 'source_url'), 'Источник', 'Source'),
     );
   }
@@ -1725,7 +1741,7 @@ String _normEn(StudyFact fact) => _normal(fact.valueEn);
 String _normal(String value, {bool russian = false}) => value
     .replaceAll('\u00a0', ' ')
     .toLowerCase()
-    .replaceAll(russian ? 'ё' : '\u0000', russian ? 'е' : '')
+    .replaceAll(russian ? 'ё' : '\u0000'.tr, russian ? 'е' : ''.tr)
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 int _hash(String value) {
@@ -1960,12 +1976,13 @@ String _linkKindEn(String value) =>
   int? endYear,
   bool approximate = false,
 }) {
-  String oneRu(int value) => value < 0 ? '${-value} до н. э.' : '$value';
+  String oneRu(int value) =>
+      value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
   String oneEn(int value) => value < 0 ? '${-value} BCE' : '$value';
   final suffixRu = endYear == null ? '' : '–${oneRu(endYear)}';
   final suffixEn = endYear == null ? '' : '–${oneEn(endYear)}';
   return (
-    '${approximate ? 'около ' : ''}${oneRu(year)}$suffixRu',
+    '${approximate ? 'около ' : ''.tr}${oneRu(year)}$suffixRu',
     '${approximate ? 'c. ' : ''}${oneEn(year)}$suffixEn',
   );
 }

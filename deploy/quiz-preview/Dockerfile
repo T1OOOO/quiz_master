@@ -6,6 +6,9 @@ COPY next /app/next
 COPY quizzes /app/quizzes
 COPY metadata /app/metadata
 COPY web /usr/share/nginx/html
+# A release-wide validator: its digest changes whenever any published file changes.
+RUN cd /usr/share/nginx/html && digest=$(find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-32) \
+  && printf 'set $quiz_etag '"'"'W/"%s"'"'"';\n' "$digest" > /etc/nginx/quiz-release.conf && nginx -t
 WORKDIR /app
 USER 10001:10001
 EXPOSE 8080

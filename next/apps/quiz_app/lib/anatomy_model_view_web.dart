@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
 import 'anatomy_practice.dart';
+import 'ui_text.dart';
 
 const supportsAnatomy3D = true;
 const _messagePrefix = 'quiz-anatomy:';
@@ -77,7 +78,7 @@ class _AnatomyModelViewState extends State<AnatomyModelView> {
       _frame = frame
         ..title = widget.language == 'ru'
             ? 'Атлас человека в 3D'
-            : '3D human atlas'
+            : '3D human atlas'.tr
         // Resolve against the app's <base href>, so hosted sub-paths work too.
         ..src = viewerUrl
             .replace(

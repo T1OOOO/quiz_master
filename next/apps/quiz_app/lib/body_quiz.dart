@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'body_atlas.dart';
 import 'organ_atlas.dart';
 import 'organ_atlas_models.dart';
+import 'ui_text.dart';
 
 class BodyQuizPage extends StatefulWidget {
   const BodyQuizPage({
@@ -43,7 +44,7 @@ class _BodyQuizPageState extends State<BodyQuizPage> {
   String? _answer;
 
   String _t(String en, String ru) =>
-      Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+      Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
   @override
   void dispose() {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'history_period.dart' show historyCenturyNumerals, historySteps;
 import 'history_event_symbol.dart'
     show historyEventCategoryLabel, historyEventCategoryKeys;
+import '../ui_text.dart';
 
 String historyEventDate(Map r) =>
     r['start'] == r['end'] ? '${r['start']}' : '${r['start']}–${r['end']}';
@@ -37,7 +38,7 @@ class HistoryTimeline extends StatelessWidget {
   final ValueChanged<int> onYear, onCentury, onStep;
   final VoidCallback openCalendar, pickCountry, openEvents;
   final ValueChanged<String>? onCategory;
-  String t(String ru, String en) => russian ? ru : en;
+  String t(String ru, String en) => russian ? ru : en.tr;
 
   @override
   Widget build(BuildContext context) {

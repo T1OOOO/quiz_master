@@ -183,11 +183,11 @@ class _VarietyPageState extends State<VarietyPage> {
     );
     final bar = AppBar(
       leading: IconButton(
-        tooltip: ru ? 'На главную' : 'Home',
-        icon: const Icon(Icons.arrow_back),
+        tooltip: ru ? 'На главную' : 'Home'.tr,
+        icon: const BackGlyph(),
         onPressed: () => context.go('/quizipedia'),
       ),
-      title: Text(ru ? 'Виды и подборки' : 'Collections'),
+      title: Text(ru ? 'Виды и подборки' : 'Collections'.tr),
       actions: [_RecipeMenu(ru), const _VarietyFeedback()],
     );
     if (!VarietyPage.coversReady) {
@@ -197,7 +197,7 @@ class _VarietyPageState extends State<VarietyPage> {
       appBar: bar,
       body: SafeArea(
         child: ContentsLayout(
-          title: ru ? 'Оглавление' : 'Contents',
+          title: ru ? 'Оглавление' : 'Contents'.tr,
           breakpoint: 890,
           onBack: back,
           entries: index,
@@ -259,11 +259,11 @@ class _VarietyPageState extends State<VarietyPage> {
                                   prefixIcon: const Icon(Icons.search),
                                   hintText: ru
                                       ? 'Подборка или название карточки'
-                                      : 'Find collections or cards',
+                                      : 'Find collections or cards'.tr,
                                   suffixIcon: query.text.isEmpty
                                       ? null
                                       : IconButton(
-                                          tooltip: ru ? 'Очистить' : 'Clear',
+                                          tooltip: ru ? 'Очистить' : 'Clear'.tr,
                                           icon: const Icon(Icons.close),
                                           onPressed: () {
                                             query.clear();
@@ -309,7 +309,7 @@ class _VarietyPageState extends State<VarietyPage> {
                               child: Text(
                                 ru
                                     ? 'Ничего не найдено · Сбросить фильтры'
-                                    : 'No results · Reset filters',
+                                    : 'No results · Reset filters'.tr,
                               ),
                             ),
                           ),
@@ -378,19 +378,22 @@ class _VarietyPageState extends State<VarietyPage> {
 
 String _sectionLabel(String? s, bool ru) => ru
     ? s ?? 'Все'
-    : const {
-            'Еда': 'Food',
-            'Напитки': 'Drinks',
-            'Мясо': 'Meat',
-            'Выпечка и десерты': 'Baking and desserts',
-            'Животные': 'Animals',
-            'Растения': 'Plants',
-            'Путешествия': 'Travel',
-            'Техника': 'Technology',
-            'Стиль': 'Style',
-            'Природа': 'Nature',
-          }[s] ??
-          'All';
+    : (const {
+                'Еда': 'Food',
+                'Напитки': 'Drinks',
+                'Мясо': 'Meat',
+                'Выпечка и десерты': 'Baking and desserts',
+                'Животные': 'Animals',
+                'Растения': 'Plants',
+                'Путешествия': 'Travel',
+                'Техника': 'Technology',
+                'Стиль': 'Style',
+                'Природа': 'Nature',
+                'Культура и досуг': 'Culture and leisure',
+                'Люди': 'People',
+              }[s] ??
+              'All')
+          .tr;
 
 class _VarietyCard extends StatelessWidget {
   const _VarietyCard({required this.item, required this.query});
@@ -502,7 +505,7 @@ class _VarietyCard extends StatelessWidget {
                   Text(
                     ru
                         ? item.description
-                        : 'Browse the gallery or start a quiz',
+                        : 'Browse the gallery or start a quiz'.tr,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -523,7 +526,7 @@ class _VarietyCard extends StatelessWidget {
                           onPressed: () => _open(context, play: false),
                           icon: const Icon(Icons.menu_book_outlined, size: 18),
                           label: FittedBox(
-                            child: Text(ru ? 'Смотреть' : 'Browse'),
+                            child: Text(ru ? 'Смотреть' : 'Browse'.tr),
                           ),
                         ),
                       ),
@@ -533,7 +536,9 @@ class _VarietyCard extends StatelessWidget {
                           key: Key('variety-${item.slug}-train'),
                           onPressed: () => _open(context, play: true),
                           icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                          label: FittedBox(child: Text(ru ? 'Играть' : 'Play')),
+                          label: FittedBox(
+                            child: Text(ru ? 'Играть' : 'Play'.tr),
+                          ),
                         ),
                       ),
                     ],
@@ -605,7 +610,7 @@ class _VarietyItem {
 
   String get game =>
       guideOnly ? _guidePath(slug, play: true) : '/varieties/$slug?play=1';
-  String label(bool ru) => ru ? title : _titlesEn[id] ?? title;
+  String label(bool ru) => ru ? title : (_titlesEn[id] ?? title).tr;
   String get slug => kind ?? id;
 
   String get cover => 'assets/quizipedia/collection-${coverId ?? id}.webp';
@@ -962,6 +967,210 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.guide(
+    id: 'minerals',
+    title: 'Минералы и самоцветы',
+    description: 'Цвет, блеск, происхождение и применение камней',
+    section: 'Природа',
+    icon: Icons.diamond_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'dinosaurs',
+    title: 'Динозавры и древние животные',
+    description: 'Ящеры, морские рептилии и звери ледникового периода',
+    section: 'Животные',
+    icon: Icons.pets_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'spacecraft',
+    title: 'Космические аппараты',
+    description: 'Спутники, зонды, ракеты, телескопы и станции',
+    section: 'Техника',
+    icon: Icons.rocket_launch_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'instruments',
+    title: 'Музыкальные инструменты',
+    description:
+        'Струнные, духовые, ударные и электронные: как устроены и звучат',
+    section: 'Культура и досуг',
+    icon: Icons.piano_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'games',
+    title: 'Настольные игры',
+    description: 'Древние и современные игры на доске и головоломки',
+    section: 'Культура и досуг',
+    icon: Icons.casino_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'paintings',
+    title: 'Знаменитые картины',
+    description: 'Шедевры живописи: сюжет, автор и где их увидеть',
+    section: 'Культура и досуг',
+    icon: Icons.palette_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'writing',
+    title: 'Письменности мира',
+    description: 'Алфавиты, иероглифы и другие способы записи',
+    section: 'Культура и досуг',
+    icon: Icons.translate_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'solar',
+    title: 'Солнечная система',
+    description: 'Планеты, спутники, кометы и астероиды',
+    section: 'Природа',
+    icon: Icons.public_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'aircraft',
+    title: 'Самолёты и вертолёты',
+    description: 'Лайнеры, рекордсмены, дирижабли и планёры',
+    section: 'Техника',
+    icon: Icons.flight_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'ships',
+    title: 'Корабли и суда',
+    description: 'Парусники, пароходы, ледоколы и лодки',
+    section: 'Техника',
+    icon: Icons.sailing_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'tools',
+    title: 'Ручные инструменты',
+    description: 'Чем пилят, строгают, измеряют и куют',
+    section: 'Техника',
+    icon: Icons.handyman_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'sculptures',
+    title: 'Скульптуры и монументы',
+    description: 'Античные статуи, памятники и колоссы со всего мира',
+    section: 'Культура и досуг',
+    icon: Icons.account_balance_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'myths',
+    title: 'Мифические существа',
+    description: 'Драконы, грифоны, жар-птицы и другие герои легенд',
+    section: 'Культура и досуг',
+    icon: Icons.auto_awesome_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'sports',
+    title: 'Виды спорта',
+    description: 'От кёрлинга до сумо: правила, снаряды и история',
+    section: 'Культура и досуг',
+    icon: Icons.sports_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'inventions',
+    title: 'Изобретения',
+    description: 'Машины и вещи, которые изменили повседневную жизнь',
+    section: 'Техника',
+    icon: Icons.lightbulb_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'trains',
+    title: 'Поезда и рельсовый транспорт',
+    description: 'Паровозы, экспрессы, метро и горные дороги',
+    section: 'Техника',
+    icon: Icons.train_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'devices',
+    title: 'Научные приборы',
+    description: 'Чем измеряют, наблюдают и ставят опыты',
+    section: 'Техника',
+    icon: Icons.science_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'scientists',
+    title: 'Учёные',
+    description: 'Кто открыл законы природы и изменил науку',
+    section: 'Люди',
+    icon: Icons.biotech_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'composers',
+    title: 'Композиторы',
+    description: 'Авторы симфоний, опер и балетов',
+    section: 'Люди',
+    icon: Icons.music_note_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'writers',
+    title: 'Писатели и поэты',
+    description: 'Классики мировой и русской литературы',
+    section: 'Люди',
+    icon: Icons.menu_book_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'explorers',
+    title: 'Путешественники и первооткрыватели',
+    description: 'Мореплаватели, полярники и космонавты',
+    section: 'Люди',
+    icon: Icons.explore_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'bridges',
+    title: 'Мосты',
+    description: 'Каменные арки, висячие гиганты и разводные мосты',
+    section: 'Техника',
+    icon: Icons.architecture_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'clothing',
+    title: 'Традиционная одежда',
+    description: 'Костюмы, обувь и головные уборы народов мира',
+    section: 'Стиль',
+    icon: Icons.checkroom_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'trees',
+    title: 'Деревья',
+    description: 'Дубы, баобабы, сакура и другие деревья планеты',
+    section: 'Растения',
+    icon: Icons.park_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'butterflies',
+    title: 'Бабочки',
+    description: 'Дневные красавицы и ночные мотыльки',
+    section: 'Животные',
+    icon: Icons.emoji_nature_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'mountains',
+    title: 'Горы и вулканы',
+    description: 'Высочайшие вершины и огнедышащие горы',
+    section: 'Природа',
+    icon: Icons.terrain_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'galaxies',
+    title: 'Галактики и туманности',
+    description: 'Звёзды, скопления и далёкие миры',
+    section: 'Природа',
+    icon: Icons.auto_awesome_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'castles',
+    title: 'Замки и дворцы',
+    description: 'Крепости, замки и дворцы разных эпох',
+    section: 'Культура и досуг',
+    icon: Icons.castle_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'dances',
+    title: 'Танцы',
+    description: 'Бальные, народные и уличные танцы',
+    section: 'Культура и досуг',
+    icon: Icons.nightlife_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'berries',
     title: 'Ягоды',
     description: 'Садовые и лесные ягоды, строение плодов и вкус',
@@ -1100,7 +1309,7 @@ const _varietyItems = <_VarietyItem>[
     title: 'Птицы',
     description: 'Пернатые обитатели разных континентов.',
     section: 'Животные',
-    icon: Icons.flutter_dash_outlined,
+    icon: Icons.emoji_nature_outlined,
   ),
   _VarietyItem.play(
     id: 'animals',

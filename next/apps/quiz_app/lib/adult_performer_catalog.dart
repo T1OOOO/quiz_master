@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'photo_study_directory.dart';
+import 'ui_text.dart';
 
 class AdultPerformerCatalog extends StatelessWidget {
   const AdultPerformerCatalog({super.key});
@@ -66,12 +67,12 @@ class PhotoStudyDetail extends StatelessWidget {
                 const SizedBox(height: 10),
                 Wrap(
                   children: [
-                    _link(ru ? sourceLabel.$1 : sourceLabel.$2, 'source'),
+                    _link(ru ? sourceLabel.$1 : sourceLabel.$2.tr, 'source'),
                     _link(entry['credit'] as String, 'photo_source'),
                     _link(entry['license'] as String, 'license_url'),
                   ],
                 ),
-                Text(ru ? 'Размер снимка изменён' : 'Photo resized'),
+                Text(ru ? 'Размер снимка изменён' : 'Photo resized'.tr),
               ],
             ),
           ),

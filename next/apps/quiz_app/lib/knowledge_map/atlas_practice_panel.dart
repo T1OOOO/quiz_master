@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'map_state.dart';
+import '../ui_text.dart';
 
 class AtlasPracticePanel extends StatelessWidget {
   const AtlasPracticePanel({
@@ -44,8 +45,9 @@ class AtlasPracticePanel extends StatelessWidget {
   final ValueChanged<String> onAnswer;
   final VoidCallback onHint, onNext, onClose;
 
-  String tr(String en, String ru) => russian ? ru : en;
-  String name(MapCountry country) => russian ? country.nameRu : country.nameEn;
+  String tr(String en, String ru) => russian ? ru : en.tr;
+  String name(MapCountry country) =>
+      russian ? country.nameRu : country.nameEn.tr;
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +55,10 @@ class AtlasPracticePanel extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final solved = answer != null && answer == target?.id;
     final modes = [
-      tr('Name → map', 'Название → карта'),
-      tr('Flag → map', 'Флаг → карта'),
-      tr('Map → name', 'Карта → название'),
-      tr('Map → flag', 'Карта → флаг'),
+      tr('Name › map', 'Название › карта'),
+      tr('Flag › map', 'Флаг › карта'),
+      tr('Map › name', 'Карта › название'),
+      tr('Map › flag', 'Карта › флаг'),
     ];
     final subject = target;
 

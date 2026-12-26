@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'anatomy_model_view.dart';
 import 'anatomy_practice.dart';
 import 'organ_atlas_models.dart';
+import 'ui_text.dart';
 
 export 'anatomy_model_view.dart' show supportsAnatomy3D;
 
@@ -48,7 +49,7 @@ class OrganAtlas3D extends StatelessWidget {
     if (embedded) return model;
     return Scaffold(
       appBar: AppBar(
-        title: Text(ru ? 'Атлас человека' : 'Human atlas'),
+        title: Text(ru ? 'Атлас человека' : 'Human atlas'.tr),
         actions: [TextButton(onPressed: onDiagrams, child: const Text('2D'))],
       ),
       body: SafeArea(top: false, child: model),

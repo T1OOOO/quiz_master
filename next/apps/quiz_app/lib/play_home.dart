@@ -135,6 +135,30 @@ const _specialGames = [
   ('bones', 'Биология', 'Найди кости', 'Find the bones'),
 ];
 
+String? _varietyTopic(String section) => switch (section) {
+  'Животные' || 'Растения' || 'Природа' => 'Природа',
+  'Еда' || 'Мясо' || 'Напитки' || 'Выпечка и десерты' => 'Гастрономия',
+  'Техника' => 'Техника',
+  'Стиль' => 'Люди',
+  'Культура и досуг' => 'Искусство',
+  'Люди' => 'Люди',
+  _ => null,
+};
+
+const _varietySectionEnglish = {
+  'Животные': 'Animals',
+  'Растения': 'Plants',
+  'Природа': 'Nature',
+  'Еда': 'Food',
+  'Мясо': 'Meat',
+  'Напитки': 'Drinks',
+  'Выпечка и десерты': 'Baking and desserts',
+  'Техника': 'Technology',
+  'Стиль': 'Style',
+  'Культура и досуг': 'Culture and leisure',
+  'Люди': 'People',
+};
+
 bool _validGameId(String id) =>
     _specialGames.any((g) => g.$1 == id) ||
     PictureQuizPage.games(false).any((g) => g.id == id) ||
@@ -170,7 +194,7 @@ Widget? _directGame(
           id == 'greek-family'
               ? (Localizations.localeOf(context).languageCode == 'ru'
                     ? 'Боги Древней Греции'
-                    : 'Ancient Greek gods')
+                    : 'Ancient Greek gods'.tr)
               : (Localizations.localeOf(context).languageCode == 'ru'
                     ? item.$3
                     : item.$4),
@@ -303,7 +327,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final strings = AppLocalizations.of(context)!;
-    String t(String russian, String english) => ru ? russian : english;
+    String t(String russian, String english) => ru ? russian : english.tr;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final packs = ref.watch(discoveryCatalogProvider);
@@ -347,7 +371,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           path: '/play/${item.id}',
           keywords: item.id == 'childhoodPhotos'
               ? 'в детстве и взрослыми знаменитости childhood'
-              : '',
+              : ''.tr,
           questionCount: playableQuestionCount(item.id),
         ),
       for (final (id, category, russian, english) in _specialGames)
@@ -370,6 +394,18 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           keywords: '',
           questionCount: playableQuestionCount('fact-${entry.key}'),
         ),
+      // Every illustrated collection has its own round; listing them here
+      // keeps the catalogue from being dominated by a few large families.
+      for (final item in _varietyItems)
+        if (item.kind != null || item.guideOnly)
+          if (_varietyTopic(item.section) case final topic?)
+            (
+              title: item.label(ru),
+              topic: topic,
+              path: item.game,
+              keywords: '${item.title} ${item.description}',
+              questionCount: int.parse(item.countLabel(ru)),
+            ),
       for (final (mode, russian, english) in [
         ('find', 'Найди страну на карте', 'Find a country on the map'),
         ('outline', 'Угадай страну по контуру', 'Name the outlined country'),
@@ -471,7 +507,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       ..sort((a, b) {
         const order = [
           'Миксы',
-          'География',
           'Природа',
           'Кино',
           'Музыка',
@@ -484,36 +519,17 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           'Наука',
           'Техника',
         ];
-        int rank(String key) =>
-            order.contains(key) ? order.indexOf(key) : order.length;
+        // Countries, flags and capitals form one large family of rounds; it
+        // closes the list so the general topics are met first.
+        int rank(String key) => key == 'География'
+            ? order.length + 1
+            : order.contains(key)
+            ? order.indexOf(key)
+            : order.length;
         final difference = rank(a).compareTo(rank(b));
         return difference == 0 ? a.compareTo(b) : difference;
       });
-    String label(String topic) => ru
-        ? topic
-        : const {
-                'География': 'Geography',
-                'Природа': 'Nature',
-                'Кино': 'Cinema',
-                'Музыка': 'Music',
-                'История': 'History',
-                'Люди': 'People',
-                'Гастрономия': 'Food and drink',
-                'Искусство': 'Art',
-                'Биология': 'Biology',
-                'Спорт': 'Sport',
-                'Наука': 'Science',
-                'Техника': 'Technology',
-                'Мифология': 'Mythology',
-                'Литература': 'Literature',
-                'Игры': 'Games',
-                'Новый Год': 'New Year',
-                'Филология': 'Philology',
-                'Подготовка': 'Preparation',
-                'Психология': 'Psychology',
-                'Филии': 'Philias',
-              }[topic] ??
-              topic;
+    String label(String topic) => categoryLabel(context, topic);
     final overview = current == null && _query.trim().isEmpty;
     final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
@@ -656,6 +672,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         for (final id in e.value) '/play/$id?read=1': e.key,
       ...groupSections,
       for (final e in groupSections.entries) '${e.key}&read=1': e.value,
+      for (final item in _varietyItems)
+        if (item.kind != null || item.guideOnly) item.game: item.section,
     };
     for (final m in modules.value ?? const <StudyModule>[]) {
       final path = '/study/${Uri.encodeComponent(m.id)}';
@@ -738,7 +756,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ? key
         : key == 'Страны и флаги'
         ? 'Countries and flags'
-        : _natureEnglish[key] ?? sports?.english[key] ?? key;
+        : _natureEnglish[key] ??
+              sports?.english[key] ??
+              _varietySectionEnglish[key]?.tr ??
+              key;
     void setSection(String? value) {
       context.push(
         Uri(
@@ -869,7 +890,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             t('Мир вокруг нас', 'Our world'),
             Icons.public_rounded,
-            const ['Миксы', 'География', 'Природа', 'История'],
+            const ['Миксы', 'Природа', 'История'],
           ),
           (
             t('Наука и техника', 'Science and technology'),
@@ -891,12 +912,21 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ),
         ];
         final other = categories
-            .where((topic) => !shelves.any((entry) => entry.$3.contains(topic)))
+            .where(
+              (topic) =>
+                  topic != 'География' &&
+                  !shelves.any((entry) => entry.$3.contains(topic)),
+            )
             .toList();
         shelves.add((
           t('Люди и увлечения', 'People and interests'),
           Icons.interests_outlined,
           other,
+        ));
+        shelves.add((
+          t('Страны, флаги и карты', 'Countries, flags and maps'),
+          Icons.flag_outlined,
+          const ['География'],
         ));
         String scene(IconData icon) =>
             'assets/quizipedia/scene-${icon == Icons.palette_outlined
@@ -1361,7 +1391,8 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                       child: Text(
                         card.path.endsWith('-family')
                             ? t('Интерактивная схема', 'Interactive tree')
-                            : card.path.startsWith('/play/fact-')
+                            : card.path.startsWith('/play/fact-') ||
+                                  card.path.startsWith('/varieties/')
                             ? t(
                                 'В базе · ${card.count}',
                                 'Bank · ${card.count}',
@@ -1753,7 +1784,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                         children: [
                           IconButton(
                             tooltip: strings.uiAllTopics,
-                            icon: const Icon(Icons.arrow_back_rounded),
+                            icon: const BackGlyph(
+                              icon: Icons.arrow_back_rounded,
+                            ),
                             onPressed: () => context.canPop()
                                 ? context.pop()
                                 : context.go('/quizipedia'),
@@ -2120,6 +2153,35 @@ Widget _chapterCover(_Leaf card) {
   final field = uri.queryParameters['fields'] ?? uri.queryParameters['part'];
   final custom = _geographyCovers['$id/$field'];
   if (custom != null) return _PackedPhoto(custom);
+  if (parts.firstOrNull == 'varieties') {
+    final item = _varietyItems.where((i) => i.game == card.path).firstOrNull;
+    if (item != null) {
+      // Collections without drawn cover art show their first credited photo.
+      return Image.asset(
+        item.cover,
+        cacheWidth: 288,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        // Photos are fitted whole; a 4:3 frame enlarged by a third fills the
+        // square tile like the drawn covers do.
+        errorBuilder: (_, _, _) => item.guideOnly
+            ? ClipRect(
+                child: Transform.scale(
+                  scale: 1.34,
+                  child: _GuideCollectionCover(item.slug, fallback: item.icon),
+                ),
+              )
+            : packedCollectionCover(item.id) != null
+            ? ClipRect(
+                child: Transform.scale(
+                  scale: 1.34,
+                  child: _PackedPhoto(packedCollectionCover(item.id)!),
+                ),
+              )
+            : _categoryCat(card.topic, card.path, card.title),
+      );
+    }
+  }
   final asset = _chapterCoverAsset(card);
   // The travel shelf uses a few older square illustrations.  Giving them a
   // small, solid frame prevents the subject at the edge of the illustration

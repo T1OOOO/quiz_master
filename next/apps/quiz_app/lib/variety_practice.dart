@@ -1585,13 +1585,13 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
               children: [
                 if (done) ...[
                   Text(
-                    ru ? 'Результат' : 'Result',
+                    ru ? 'Результат' : 'Result'.tr,
                     style: t.textTheme.headlineMedium,
                   ),
                   Text('$score / $step', style: t.textTheme.displaySmall),
                   FilledButton(
                     onPressed: reset,
-                    child: Text(ru ? 'Ещё раз' : 'Again'),
+                    child: Text(ru ? 'Ещё раз' : 'Again'.tr),
                   ),
                 ] else ...[
                   LinearProgressIndicator(value: (step + 1) / limit),
@@ -1606,10 +1606,10 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                           : images
                           ? (ru
                                 ? 'Где «${label(current)}»?'
-                                : 'Find ${label(current)}')
+                                : uiText('Find {0}', [label(current)]))
                           : (ru
                                 ? 'Как это называется?'
-                                : 'What is this called?'),
+                                : 'What is this called?'.tr),
                       textAlign: TextAlign.center,
                       style: t.textTheme.titleLarge,
                     ),
@@ -1686,8 +1686,8 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                     const SizedBox(height: 12),
                     Text(
                       (answer == current
-                              ? (ru ? 'Верно! ' : 'Correct! ')
-                              : (ru ? 'Ответ: ' : 'Answer: ')) +
+                              ? (ru ? 'Верно! ' : 'Correct! '.tr)
+                              : (ru ? 'Ответ: ' : 'Answer: '.tr)) +
                           label(current),
                       style: t.textTheme.titleMedium,
                     ),
@@ -1709,8 +1709,8 @@ class _VarietyPracticeState extends ConsumerState<VarietyPractice> {
                             },
                             child: Text(
                               step == limit - 1
-                                  ? (ru ? 'Итог' : 'Results')
-                                  : (ru ? 'Дальше' : 'Next'),
+                                  ? (ru ? 'Итог' : 'Results'.tr)
+                                  : (ru ? 'Дальше' : 'Next'.tr),
                             ),
                           ),
                         ),

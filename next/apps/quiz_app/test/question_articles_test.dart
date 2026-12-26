@@ -100,6 +100,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(paused, isTrue);
       expect(find.byType(QuestionArticleReader), findsOneWidget);
+      final sources = find.text('Sources and further reading');
+      await tester.ensureVisible(sources);
+      await tester.pumpAndSettle();
+      await tester.tap(sources);
+      await tester.pumpAndSettle();
       expect(find.text('История'), findsOneWidget);
       expect(find.text('Париж'), findsOneWidget);
       expect(

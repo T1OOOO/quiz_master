@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../ui_text.dart';
+
 // Bundled reference points have const nested properties. Keep source data intact.
 Map<String, dynamic> categorizedLandmark(Map<String, dynamic> feature) {
   final properties = feature['properties'] as Map;
@@ -105,7 +107,7 @@ class _LandmarksBrowserState extends State<LandmarksBrowser> {
     final features = widget.features;
     final category = widget.category;
     final russian = widget.russian;
-    String tr(String en, String ru) => russian ? ru : en;
+    String tr(String en, String ru) => russian ? ru : en.tr;
     final categories = [
       ('all', tr('All places', 'Все места')),
       ('new_wonders', tr('New wonders', 'Новые чудеса')),

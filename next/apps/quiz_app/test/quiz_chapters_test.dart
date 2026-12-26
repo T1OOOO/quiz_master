@@ -61,8 +61,8 @@ void main() {
           expect(
             rounds.map((r) => r.count).toList()..sort(),
             ru
-                ? (id == 'pasta' ? [50, 56] : [54, 57])
-                : (id == 'pasta' ? [25, 28] : [26, 26]),
+                ? (id == 'pasta' ? [50, 56] : [55, 57])
+                : (id == 'pasta' ? [25, 28] : [26, 27]),
           );
           expect(rounds.map((r) => r.name).toSet(), hasLength(2));
           for (final r in rounds) {
@@ -135,6 +135,9 @@ void main() {
           everyElement(
             id == 'actors' || id == 'films'
                 ? inInclusiveRange(20, 30)
+                // Marine and land animals stay separate, so one is smaller.
+                : id == 'animals'
+                ? greaterThanOrEqualTo(28)
                 : greaterThanOrEqualTo(50),
           ),
           reason: id,
@@ -164,7 +167,7 @@ void main() {
           expect(parts.every((c) => c.read != null), isTrue);
         }
         if (id == 'rareAnimals')
-          expect(parts.map((c) => c.name).toSet(), hasLength(8));
+          expect(parts.map((c) => c.name).toSet(), hasLength(6));
         for (final p in parts) {
           expect(p.name.trim(), isNotEmpty, reason: id);
           expect(p.level, inInclusiveRange(1, 4));

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../ui_text.dart';
+
 (int, int) historyPeriod(int year, int length) =>
     (year, (year + length - 1).clamp(year, 2000));
 
@@ -19,7 +21,7 @@ Future<PeriodChoice?> showHistoryPeriodMenu(
   HistoryPeriodMenu picker,
 ) => showHistoryMenu<PeriodChoice>(
   anchor,
-  label: picker.russian ? 'Выбор периода' : 'Choose period',
+  label: picker.russian ? 'Выбор периода' : 'Choose period'.tr,
   child: picker,
 );
 
@@ -106,7 +108,7 @@ class _HistoryPeriodMenuState extends State<HistoryPeriodMenu> {
       to = '${historyPeriod(widget.year, widget.step).$2}';
   String exact = '';
   bool editedRange = false;
-  String t(String ru, String en) => widget.russian ? ru : en;
+  String t(String ru, String en) => widget.russian ? ru : en.tr;
   String span(int a, int b) => a == b ? '$a' : '$a–$b';
   int count(int a, int b) =>
       widget.events.where((r) => historyEventOverlaps(r, a, b)).length;

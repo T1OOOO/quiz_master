@@ -24,6 +24,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:maplibre_gl/maplibre_gl.dart'
+    show MapLibreJsSource, MapLibreMap;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -63,6 +65,8 @@ import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
+import 'category_labels.dart';
+import 'ui_text.dart';
 
 part 'api_models.dart';
 part 'appearance.dart';
@@ -109,6 +113,14 @@ part 'feedback_admin.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runtime.reportBuild(const String.fromEnvironment('QM_BUILD_ID'));
+  if (kIsWeb) {
+    // The map engine ships with the app: the atlas must not depend on a
+    // third-party CDN being reachable.
+    MapLibreMap.webLibrarySource = MapLibreJsSource.urls(
+      scriptUrl: Uri.base.resolve('maplibre/maplibre-gl.js').toString(),
+      styleUrl: Uri.base.resolve('maplibre/maplibre-gl.css').toString(),
+    );
+  }
   SharedPreferences? prefs;
   try {
     prefs = await SharedPreferences.getInstance().timeout(
@@ -169,20 +181,23 @@ class _QuizAppState extends ConsumerState<QuizApp> {
       },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
-      builder: (_, child) => NotificationListener<OverscrollNotification>(
-        onNotification: (event) {
-          if (event.dragDetails != null &&
-              (!_lastBoundary.isRunning ||
-                  _lastBoundary.elapsedMilliseconds > 300)) {
-            _lastBoundary
-              ..reset()
-              ..start();
-            runtime.boundaryTick();
-          }
-          return false;
-        },
-        child: WebUpdateGate(child: child!),
-      ),
+      builder: (context, child) {
+        uiLanguage = Localizations.localeOf(context).languageCode;
+        return NotificationListener<OverscrollNotification>(
+          onNotification: (event) {
+            if (event.dragDetails != null &&
+                (!_lastBoundary.isRunning ||
+                    _lastBoundary.elapsedMilliseconds > 300)) {
+              _lastBoundary
+                ..reset()
+                ..start();
+              runtime.boundaryTick();
+            }
+            return false;
+          },
+          child: WebUpdateGate(child: child!),
+        );
+      },
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         // Answering flows remain scrollable, but their scroll indicators are
         // visual noise on both touch devices and desktop.
@@ -606,8 +621,8 @@ class _MainNavigation extends StatelessWidget {
     };
     final sections = [
       ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
-      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
-      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'),
+      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'.tr),
+      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'.tr),
     ];
     Widget navigationArt(String file, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .32),
@@ -676,22 +691,22 @@ class _MainNavigation extends StatelessWidget {
                           (
                             '/atlases/anatomy',
                             'home-anatomy.webp',
-                            ru ? 'Анатомия' : 'Anatomy',
+                            ru ? 'Анатомия' : 'Anatomy'.tr,
                           ),
                           (
                             '/play/greek-family',
                             'tree',
-                            ru ? 'Боги\nДревней Греции' : 'Greek gods',
+                            ru ? 'Боги\nДревней Греции' : 'Greek gods'.tr,
                           ),
                           (
                             '/varieties/beef?trainer=1',
                             'beef',
-                            ru ? 'Разделка' : 'Meat cuts',
+                            ru ? 'Разделка' : 'Meat cuts'.tr,
                           ),
                           (
                             '/atlases/elements',
                             'home-chemistry.webp',
-                            ru ? 'Элементы' : 'Elements',
+                            ru ? 'Элементы' : 'Elements'.tr,
                           ),
                         ])
                           TextButton(
@@ -740,13 +755,17 @@ class _MainNavigation extends StatelessWidget {
                                       Icons.account_tree_rounded,
                                       size: 30,
                                     ),
-                                    'pork' => const Text(
-                                      '🐖',
-                                      style: TextStyle(fontSize: 25),
+                                    'pork' => const Icon(
+                                      // An emoji needs a downloaded colour font and
+                                      // shows an empty box until it arrives.
+                                      Icons.set_meal_outlined,
+                                      size: 30,
                                     ),
-                                    'beef' => const Text(
-                                      '🐂',
-                                      style: TextStyle(fontSize: 25),
+                                    'beef' => const Icon(
+                                      // An emoji needs a downloaded colour font and
+                                      // shows an empty box until it arrives.
+                                      Icons.set_meal_outlined,
+                                      size: 30,
                                     ),
                                     _ => navigationArt(art, 32),
                                   },
@@ -786,20 +805,44 @@ class _MainNavigation extends StatelessWidget {
       body: body,
       bottomNavigationBar: inAtlases || map
           ? null
-          : NavigationBar(
-              height: 63,
-              indicatorShape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(13),
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(10, 0, 10, 6),
+              child: Builder(
+                builder: (context) {
+                  final colors = Theme.of(context).colorScheme;
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: colors.outlineVariant,
+                        width: 1.6,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(28),
+                      child: MediaQuery.removePadding(
+                        context: context,
+                        removeBottom: true,
+                        child: NavigationBar(
+                          height: 58,
+                          backgroundColor: Colors.transparent,
+                          indicatorShape: const StadiumBorder(),
+                          selectedIndex: selected ?? 0,
+                          onDestinationSelected: select,
+                          destinations: [
+                            for (final (_, art, label) in sections)
+                              NavigationDestination(
+                                icon: navigationArt(art, 30),
+                                label: label,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
-              selectedIndex: selected ?? 0,
-              onDestinationSelected: select,
-              destinations: [
-                for (final (_, art, label) in sections)
-                  NavigationDestination(
-                    icon: navigationArt(art, 30),
-                    label: label,
-                  ),
-              ],
             ),
     );
   }
@@ -830,6 +873,12 @@ class AppScaffold extends ConsumerWidget {
           onPressed: () =>
               ref.read(localeProvider.notifier).select(const Locale('ru')),
           icon: const Icon(Icons.translate),
+        ),
+        IconButton(
+          tooltip: languageName(const Locale('tr')),
+          onPressed: () =>
+              ref.read(localeProvider.notifier).select(const Locale('tr')),
+          icon: const Icon(Icons.g_translate),
         ),
         IconButton(
           tooltip: AppLocalizations.of(context)!.lightTheme,
@@ -949,6 +998,11 @@ class _QuestionCardState extends State<QuestionCard> {
   String? single;
   final multiple = <String>{};
   final text = TextEditingController();
+  // The selectable stem must not steal the first Tab stop from the answers.
+  final _stemFocus = FocusNode(
+    debugLabel: 'question stem',
+    skipTraversal: true,
+  );
   @override
   void initState() {
     super.initState();
@@ -967,6 +1021,7 @@ class _QuestionCardState extends State<QuestionCard> {
   @override
   void dispose() {
     text.dispose();
+    _stemFocus.dispose();
     super.dispose();
   }
 
@@ -1064,6 +1119,7 @@ class _QuestionCardState extends State<QuestionCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SelectionArea(
+              focusNode: _stemFocus,
               child: MarkdownBody(
                 data: widget.question.stem,
                 imageBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -1146,11 +1202,11 @@ class _QuestionMedia extends StatelessWidget {
     final alt = media.alt?.trim();
     final russian = Localizations.localeOf(context).languageCode == 'ru';
     final label = alt == null || alt.isEmpty
-        ? (russian ? 'Изображение вопроса' : 'Question image')
+        ? (russian ? 'Изображение вопроса' : 'Question image'.tr)
         : alt;
     final unavailable = russian
         ? 'Изображение недоступно'
-        : 'Image unavailable';
+        : 'Image unavailable'.tr;
     return SizedBox(
       key: const Key('question-media'),
       height: 80,

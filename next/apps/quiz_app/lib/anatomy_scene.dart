@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 class AnatomySceneMarker {
   const AnatomySceneMarker({
@@ -324,7 +325,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
                         child: Text(
                           _isRussian(context)
                               ? 'Источник изображения'
-                              : 'Image source',
+                              : 'Image source'.tr,
                         ),
                       ),
                       if (widget.credit.license.contains('2.5'))
@@ -338,7 +339,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
                           child: Text(
                             _isRussian(context)
                                 ? 'Условия использования'
-                                : 'License terms',
+                                : 'License terms'.tr,
                           ),
                         ),
                     ],
@@ -347,7 +348,7 @@ class _AnatomySceneState extends State<AnatomyScene> {
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: Text(_isRussian(context) ? 'Закрыть' : 'Close'),
+                    child: Text(_isRussian(context) ? 'Закрыть' : 'Close'.tr),
                   ),
                 ],
               ),

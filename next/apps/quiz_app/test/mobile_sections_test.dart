@@ -15,7 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   testWidgets(
-    'global feedback has a reserved footer outside learning content',
+    'global feedback stays in the title bar outside learning content',
     (tester) async {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1;
@@ -33,12 +33,12 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 250));
       });
       await tester.pumpAndSettle();
-      final content = find.byType(QuizipediaPage);
-      final feedback = find.byTooltip('Отправить отзыв');
-      expect(
-        tester.getRect(content).bottom,
-        lessThanOrEqualTo(tester.getRect(feedback).top),
-      );
+      // The home button sits in the title bar, clear of the cards below it.
+      final feedback = tester.getRect(find.byTooltip('Отправить отзыв'));
+      final title = tester.getRect(find.byType(AppBar).first);
+      expect(feedback.top, greaterThanOrEqualTo(title.top));
+      expect(feedback.bottom, lessThanOrEqualTo(title.bottom));
+      expect(feedback.shortestSide, greaterThanOrEqualTo(40));
     },
   );
   final pages = <String, Widget Function()>{
@@ -84,8 +84,10 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(tester.takeException(), isNull);
       for (var i = 0; i < 3; i++) {
-        final scroll = find.byType(Scrollable).hitTestable().first;
-        await tester.drag(scroll, const Offset(0, -350));
+        final scrolls = find.byType(Scrollable).hitTestable();
+        // The body diagram fills the phone screen and needs no scrolling.
+        if (scrolls.evaluate().isEmpty) break;
+        await tester.drag(scrolls.first, const Offset(0, -350));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }

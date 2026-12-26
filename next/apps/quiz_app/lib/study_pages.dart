@@ -505,7 +505,7 @@ String _studyCover(StudyModule module) {
     'nature',
     'nature-evolution',
   }.contains(module.id)) {
-    return 'assets/study/${module.id}-hero.png';
+    return 'assets/study/${module.id}-hero.webp';
   }
   return _studyIllustration(module) ??
       switch (module.category) {
@@ -535,9 +535,9 @@ String _studyCover(StudyModule module) {
 String _referenceKind(String category, bool ru) => switch (category) {
   'Известные спортсмены' ||
   'Политические деятели прошлого' ||
-  'Космонавты и астронавты' => ru ? 'Биография' : 'Biography',
-  'Команды и клубы' => ru ? 'Профиль команды' : 'Team profile',
-  _ => ru ? 'Статья' : 'Article',
+  'Космонавты и астронавты' => ru ? 'Биография' : 'Biography'.tr,
+  'Команды и клубы' => ru ? 'Профиль команды' : 'Team profile'.tr,
+  _ => ru ? 'Статья' : 'Article'.tr,
 };
 
 String _studyLibraryGroup(StudyModule module) {
@@ -960,7 +960,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                   final layout = _ContentsLayout(
                     title: !showSideArticle || selected == null
                         ? l10n.studyContents
-                        : (ru ? 'Статья' : 'Article'),
+                        : (ru ? 'Статья' : 'Article'.tr),
                     breakpoint: 1000,
                     showContentsLabel: true,
                     onShowContents: () =>
@@ -988,7 +988,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               ListTile(
                                 dense: true,
                                 leading: Icon(item.$4, size: 18),
-                                title: Text(ru ? item.$1 : item.$2),
+                                title: Text(ru ? item.$1 : item.$2.tr),
                                 onTap: () {
                                   close();
                                   context.push(item.$3);
@@ -1042,7 +1042,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               );
                             },
                             decoration: InputDecoration(
-                              hintText: ru ? 'Найти статью' : 'Find an article',
+                              hintText: ru
+                                  ? 'Найти статью'
+                                  : 'Find an article'.tr,
                               prefixIcon: const Icon(Icons.search),
                               filled: true,
                               border: OutlineInputBorder(
@@ -1095,7 +1097,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                                   context.push(item.$3),
                                               icon: Icon(item.$4),
                                               label: Text(
-                                                ru ? item.$1 : item.$2,
+                                                ru ? item.$1 : item.$2.tr,
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -1360,7 +1362,7 @@ class StudyArticlePage extends ConsumerWidget {
                                         const SizedBox(height: 6),
                                       ],
                                       Text(
-                                        '${Localizations.localeOf(context).languageCode == "ru" ? "Практика" : "Practice"} · $count',
+                                        '${Localizations.localeOf(context).languageCode == "ru" ? "Практика" : "Practice".tr} · $count',
                                         style: Theme.of(context)
                                             .textTheme
                                             .labelLarge
@@ -1534,12 +1536,14 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
         title: Text(
           widget.russian
               ? 'Полный разбор практики · ${widget.questions.length}'
-              : 'Complete practice guide · ${widget.questions.length}',
+              : uiText('Complete practice guide · {0}', [
+                  widget.questions.length,
+                ]),
         ),
         subtitle: Text(
           widget.russian
               ? 'Факты и подробности к вопросам практики'
-              : 'Facts and details behind the practice questions',
+              : 'Facts and details behind the practice questions'.tr,
         ),
         children: [
           Padding(
@@ -1551,7 +1555,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                 prefixIcon: const Icon(Icons.search),
                 labelText: widget.russian
                     ? 'Найти в разборе'
-                    : 'Search the guide',
+                    : 'Search the guide'.tr,
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -1559,7 +1563,9 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
           if (visible.isEmpty)
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
+              child: Text(
+                widget.russian ? 'Ничего не найдено' : 'No matches'.tr,
+              ),
             ),
           for (final question in visible)
             Card(
@@ -1601,7 +1607,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                               _StudyExtraFact(question.additionalFact),
                               const SizedBox(height: 8),
                               Text(
-                                '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
+                                '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
@@ -1639,7 +1645,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                       child: TextButton.icon(
                         icon: const Icon(Icons.open_in_new_rounded),
                         label: Text(
-                          widget.russian ? 'Открыть статью' : 'Open article',
+                          widget.russian ? 'Открыть статью' : 'Open article'.tr,
                         ),
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
@@ -1683,7 +1689,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                         ),
                                         const SizedBox(height: 8),
                                         Text(
-                                          '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
+                                          '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall,
@@ -1735,7 +1741,7 @@ class _StudyExtraFact extends StatelessWidget {
             color: accent,
             semanticLabel: Localizations.localeOf(context).languageCode == 'ru'
                 ? 'Дополнительный факт'
-                : 'Related fact',
+                : 'Related fact'.tr,
           ),
           const SizedBox(width: 8),
           Expanded(child: Text(fact, style: theme.textTheme.bodyMedium)),
@@ -1838,7 +1844,9 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                     key: const Key('study-library-open-page'),
                     onPressed: () => context.push(route),
                     icon: const Icon(Icons.open_in_new_rounded),
-                    label: Text(ru ? 'Открыть целиком' : 'Open full article'),
+                    label: Text(
+                      ru ? 'Открыть целиком' : 'Open full article'.tr,
+                    ),
                   ),
                   if (module.questions.isNotEmpty ||
                       module.review.isNotEmpty ||
@@ -1847,7 +1855,7 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                       key: const Key('study-library-open-practice'),
                       onPressed: () => context.push('$route/practice'),
                       icon: const Icon(Icons.quiz_outlined),
-                      label: Text(ru ? 'Практика' : 'Practice'),
+                      label: Text(ru ? 'Практика' : 'Practice'.tr),
                     ),
                 ],
               ),
@@ -1890,7 +1898,7 @@ class _StudyArticleNavigation extends StatelessWidget {
                     },
                   ).toString(),
                 ),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const BackGlyph(icon: Icons.arrow_back_rounded),
           label: Text(_atlasQuizLabel(context, 'Back', 'Назад')),
         ),
       ),
@@ -2721,7 +2729,7 @@ class _ReadingImage extends StatelessWidget {
         children: [
           Semantics(
             button: true,
-            label: ru ? 'Увеличить изображение' : 'Enlarge image',
+            label: ru ? 'Увеличить изображение' : 'Enlarge image'.tr,
             child: GestureDetector(
               onTap: () => showDialog<void>(
                 context: context,

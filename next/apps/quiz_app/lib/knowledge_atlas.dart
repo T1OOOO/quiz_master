@@ -1,18 +1,19 @@
 /// A small, source-linked atlas for unranked history and culture practice.
 library;
 
-import 'fact_practice.dart';
-import 'chronology_timeline.dart';
-import 'atlas_media.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'atlas_media.dart';
+import 'chronology_timeline.dart';
+import 'fact_practice.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 const _knowledgeAsset = 'assets/quizipedia/knowledge_atlas.json';
 
@@ -493,13 +494,17 @@ class KnowledgeAtlas {
 String dateLabel(int year, {int? endYear, bool approximate = false}) {
   final mark = approximate ? '≈ ' : '';
   String one(int value) => value < 0 ? '${-value} BCE' : '$value';
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  // Both ends BCE: name the era once, "9600–8200 BCE".
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String dateLabelRu(int year, {int? endYear, bool approximate = false}) {
-  final mark = approximate ? 'около ' : '';
-  String one(int value) => value < 0 ? '${-value} до н. э.' : '$value';
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  final mark = approximate ? 'около ' : ''.tr;
+  String one(int value) =>
+      value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String _quotedRuWorkTitle(String title) =>
@@ -619,16 +624,6 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _build(KnowledgeAtlas atlas) => SafeArea(
     child: Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Text(
-            _text(
-              'Local practice · sources open in the browser',
-              'Локальная тренировка · источники открываются в браузере',
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
         Expanded(
           child: switch (widget.section) {
             'history' => _history(atlas),
@@ -759,27 +754,50 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     );
   }
 
+  /// Events in order, with each era named once above its own group.
   List<Widget> _historyEventRows(
     KnowledgeAtlas atlas,
     List<AtlasEvent> events,
-  ) => events
-      .map(
-        (event) => Card(
-          child: ListTile(
-            key: Key('knowledge-event-${event.id}'),
-            leading: _yearPill(
+  ) => [
+    for (final (index, event) in events.indexed) ...[
+      if (index == 0 || events[index - 1].era != event.era)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+          child: Text(
+            _eraLabel(event.era),
+            key: Key('knowledge-era-${event.era}'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+      Card(
+        child: ListTile(
+          key: Key('knowledge-event-${event.id}'),
+          leading: AtlasMedia(
+            scope: 'history',
+            entityId: event.id,
+            compact: true,
+            placeholder: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Center(child: Icon(Icons.history_edu)),
+            ),
+          ),
+          title: Text(_eventName(event)),
+          subtitle: Text(
+            _date(
               event.year,
               endYear: event.endYear,
               approximate: event.approximate,
             ),
-            title: Text(_eventName(event)),
-            subtitle: Text(_eraLabel(event.era)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showEvent(atlas, event, events),
           ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showEvent(atlas, event, events),
         ),
-      )
-      .toList(growable: false);
+      ),
+    ],
+  ];
 
   Widget _historyMapView(
     KnowledgeAtlas atlas,
@@ -913,13 +931,35 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           (work) => Card(
             child: ListTile(
               key: Key('knowledge-work-${work.id}'),
-              leading: _yearPill(
-                work.year,
-                endYear: work.endYear,
-                approximate: work.approximate,
+              leading: AtlasMedia(
+                scope: 'works',
+                entityId: work.id,
+                compact: true,
+                // Many covers are not free to use: show the author instead.
+                placeholder: AtlasMedia(
+                  scope: 'people',
+                  entityId: work.creatorIds.first,
+                  compact: true,
+                  placeholder: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: Icon(switch (work.type) {
+                        'film' => Icons.movie_outlined,
+                        'book' => Icons.menu_book_outlined,
+                        'play' => Icons.theater_comedy_outlined,
+                        _ => Icons.music_note_outlined,
+                      }),
+                    ),
+                  ),
+                ),
               ),
               title: Text(_workName(work)),
-              subtitle: Text(_typeLabel(work.type)),
+              subtitle: Text(
+                '${_date(work.year, endYear: work.endYear, approximate: work.approximate)} · ${_typeLabel(work.type)}',
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showWork(atlas, work),
             ),
@@ -958,6 +998,18 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                 scope: 'people',
                 entityId: person.id,
                 compact: true,
+                placeholder: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Center(
+                    child: Text(
+                      _personName(person).characters.first.toUpperCase(),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ),
               ),
               title: Text(_personName(person)),
               subtitle: Text(
@@ -1048,7 +1100,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   ) {
     final index = visible.indexOf(event);
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -1067,7 +1125,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                   onPressed: index > 0
                       ? () => onSelectEvent(visible[index - 1])
                       : null,
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const BackGlyph(),
                 ),
                 IconButton(
                   tooltip: _text('Next event', 'Следующее событие'),
@@ -1116,7 +1174,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _workCard(KnowledgeAtlas atlas, AtlasWork work) {
     final people = {for (final person in atlas.people) person.id: person};
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -1178,7 +1242,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   Widget _personCard(KnowledgeAtlas atlas, AtlasPerson person) {
     final works = {for (final work in atlas.works) work.id: work};
     return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -1288,15 +1358,6 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     icon: const Icon(Icons.open_in_new, size: 16),
     label: Text(_text('Source', 'Источник')),
   );
-  Widget _yearPill(int year, {int? endYear, bool approximate = false}) =>
-      SizedBox(
-        width: 62,
-        child: Text(
-          _date(year, endYear: endYear, approximate: approximate),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.labelSmall,
-        ),
-      );
   bool _match(String value, String? query) =>
       query == null ||
       query.trim().isEmpty ||
