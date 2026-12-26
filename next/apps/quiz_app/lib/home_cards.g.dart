@@ -4112,9 +4112,18 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   ],
   "play/landmarks": [
     [
+      "Узнай дворец или замок по фото",
+      "Palaces, castles and theatres",
+      53,
+      1,
+      "",
+      "thumb-landmark-bran-castle.webp",
+      "Архитектура мира",
+    ],
+    [
       "Узнай памятник древности по фото",
       "Ancient sites and sacred places",
-      58,
+      81,
       1,
       "",
       "tile-pet-50.webp",
@@ -4122,8 +4131,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "В каком городе это построили?",
-      "Bridges, towers and palaces",
-      52,
+      "Bridges, towers and monuments",
+      61,
       1,
       "",
       "preview-eiffel.webp",
@@ -5500,7 +5509,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В какой стране находится памятник?",
       "Cities and countries",
-      92,
+      268,
       2,
       "country,city",
       "lesson-cat-geo-landmarks.webp",
@@ -5509,7 +5518,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай достопримечательность по фото",
       "Name the landmark",
-      46,
+      134,
       2,
       "explanation",
       "tile-places-27.webp",

@@ -274,6 +274,8 @@ Future<List<_Specimen>> _baseCards(
       (v) =>
           v.parentKey == null &&
           (item.slug != 'cars' || _hasMark(v.asset)) &&
+          // These places already have a guide card in the same collection.
+          !(v.asset ?? '').startsWith('assets/quizipedia/landmark-') &&
           !_excludedAssets.contains('${item.slug}|${v.asset}'),
     ))
       (

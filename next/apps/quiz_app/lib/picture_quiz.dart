@@ -779,10 +779,14 @@ Future<List<PictureEntry>> _originalEntries(
     final credits = {
       for (final row in catalog['credits'] as List) row['id']: row,
     };
+    final extra = await extraPhotos();
+    // A few places have a second photograph of their own; show each place once.
+    final repeated = {for (final entry in extra) entry.name};
     final landmarkRows = (catalog['landmarks'] as List).cast<Map>();
     return [
       for (final row in landmarkRows)
-        if (credits[row['credit_id']] is Map)
+        if (credits[row['credit_id']] is Map &&
+            !repeated.contains(local(row, 'name')))
           PictureEntry(
             name: local(row, 'name'),
             tagId:
@@ -808,7 +812,7 @@ Future<List<PictureEntry>> _originalEntries(
             credit:
                 '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
           ),
-      ...await extraPhotos(),
+      ...extra,
     ];
   }
 

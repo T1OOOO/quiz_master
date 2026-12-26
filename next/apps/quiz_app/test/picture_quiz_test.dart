@@ -53,6 +53,13 @@ void main() {
         greaterThan(50),
         reason: item.key,
       );
+      final english = item.value['text_en'] as List;
+      expect(english, hasLength(2), reason: item.key);
+      // Places taken from the collections come with one photograph.
+      if ((item.key as String).startsWith('assets/quizipedia/landmark-')) {
+        expect(File(item.key).existsSync(), isTrue, reason: item.key);
+        continue;
+      }
       final image = item.value['image'] as Map;
       final path = image['path'] as String;
       expect(path, isNot(item.key));

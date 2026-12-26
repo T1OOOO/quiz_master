@@ -21,11 +21,8 @@ void main() {
         row['country_iso2'] = france ? 'FR' : 'AU';
         row['country_name_ru'] = france ? 'Франция' : 'Австралия';
         row['country_name_en'] = france ? 'France' : 'Australia';
-        row['tag_ids'] = [
-          'domain:geography',
-          'skill:recognition',
-          'topic:architecture',
-        ];
+        row['kind_ru'] = 'Дворцы и замки';
+        row['kind_en'] = 'Palaces and castles';
       }
       await tester.pumpWidget(
         MaterialApp(
@@ -39,7 +36,7 @@ void main() {
       await tester.tap(find.text('Фотографии достопримечательностей'));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(ChoiceChip, 'Франция'), findsOneWidget);
-      expect(find.widgetWithText(ChoiceChip, 'Архитектура'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'Дворцы и замки'), findsOneWidget);
       await tester.tap(find.byKey(const Key('landmark-country-FR')));
       await tester.pumpAndSettle();
       expect(

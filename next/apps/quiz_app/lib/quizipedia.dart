@@ -2657,17 +2657,8 @@ class _QuizGameState extends State<_QuizGame> {
 
   Widget _landmarkCatalogPage() {
     String normal(String value) => value.toLowerCase().replaceAll('ё', 'е');
-    String topicOf(Map<String, dynamic> row) {
-      final tags = row['tag_ids'];
-      if (tags is List) {
-        final topic = tags
-            .whereType<String>()
-            .where((tag) => tag.startsWith('topic:'))
-            .firstOrNull;
-        return topic?.substring('topic:'.length) ?? '';
-      }
-      return tags is Map ? tags['topic'] as String? ?? '' : '';
-    }
+    String topicOf(Map<String, dynamic> row) =>
+        row['kind_en'] is String ? _localized(context, row, 'kind') : '';
 
     final topics =
         _targets
@@ -2757,11 +2748,7 @@ class _QuizGameState extends State<_QuizGame> {
                       padding: const EdgeInsetsDirectional.only(start: 6),
                       child: ChoiceChip(
                         key: Key('landmark-topic-$topic'),
-                        label: Text(
-                          topic == 'architecture'
-                              ? _t(context, 'Architecture', 'Архитектура')
-                              : russianLearningText(topic),
-                        ),
+                        label: Text(topic),
                         selected: _landmarkTopic == topic,
                         onSelected: (_) =>
                             setState(() => _landmarkTopic = topic),
