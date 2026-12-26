@@ -16,35 +16,108 @@ import 'belief_atlas_models.dart';
 import 'map_interaction.dart';
 import 'ui_text.dart';
 
+/// The chosen figure with its links, a generation to a row: parents above,
+/// partners and rivals beside it, children below.
+(List<BeliefNode>, List<int>) beliefFamily(
+  List<BeliefNode> nodes,
+  List<BeliefEdge> edges,
+  String selected,
+  int perRow,
+) {
+  const parent = {'Father', 'Mother', 'Parent', 'Origins', 'Grandfather'};
+  final focus = nodes.firstWhere((n) => n.id == selected);
+  final above = <BeliefNode>[], beside = <BeliefNode>[], below = <BeliefNode>[];
+  for (final node in nodes) {
+    if (node.id == selected) continue;
+    final links = edges.where(
+      (e) =>
+          (e.from == node.id && e.to == selected) ||
+          (e.to == node.id && e.from == selected),
+    );
+    if (links.isEmpty) continue;
+    final kin = links.where((e) => parent.contains(e.en));
+    (kin.isEmpty
+            ? beside
+            : kin.first.to == selected
+            ? above
+            : below)
+        .add(node);
+  }
+  final near = min(beside.length, perRow - 1);
+  final middle = [
+    ...beside.take(near ~/ 2),
+    focus,
+    ...beside.skip(near ~/ 2).take(near - near ~/ 2),
+  ];
+  final order = <BeliefNode>[], sizes = <int>[];
+  void add(List<BeliefNode> group) {
+    // Spread a long generation evenly: 4 + 3 rather than 5 + 2.
+    final rows = (group.length / perRow).ceil();
+    var left = group;
+    for (var i = rows; i > 0; i--) {
+      final n = (left.length / i).ceil();
+      order.addAll(left.take(n));
+      sizes.add(n);
+      left = left.skip(n).toList();
+    }
+  }
+
+  add(above);
+  add(middle);
+  add([...beside.skip(near), ...below]);
+  return (order, sizes);
+}
+
 /// Shared scene geometry keeps the buttons, edges, captions, and fit control
 /// on the same responsive layout.
 class BeliefGraphGeometry {
-  BeliefGraphGeometry({required double viewportWidth, required this.count})
-    : narrow = false,
-      sceneWidth = max(320.0, viewportWidth),
-      columns = 3,
-      nodeWidth = min(140.0, max(92.0, (max(320.0, viewportWidth) - 64) / 3));
+  BeliefGraphGeometry({
+    required double viewportWidth,
+    required this.count,
+    List<int>? rows,
+  }) : narrow = false,
+       sceneWidth = max(320.0, viewportWidth),
+       rowSizes =
+           rows ??
+           [for (var left = max(1, count); left > 0; left -= 3) min(3, left)] {
+    columns = max(3, rowSizes.reduce(max));
+    nodeWidth = min(
+      140.0,
+      max(
+        columns > 3 ? 72.0 : 92.0,
+        (sceneWidth - 32 - gap * (columns - 1)) / columns,
+      ),
+    );
+  }
 
   final bool narrow;
-  final int count, columns;
-  final double sceneWidth, nodeWidth;
+  final int count;
+  final List<int> rowSizes;
+  late final int columns;
+  final double sceneWidth;
+  late final double nodeWidth;
   static const nodeHeight = 56.0;
-  int get rows => max(1, (count / columns).ceil());
+  double get gap => columns > 3 ? 8 : 16;
   double get rowStep => 82;
   double get topInset => 16;
-  double get sceneHeight =>
-      max(280.0, topInset + (rows - 1) * rowStep + nodeHeight + topInset);
+  double get sceneHeight => max(
+    200.0,
+    topInset + (rowSizes.length - 1) * rowStep + nodeHeight + topInset,
+  );
+
+  /// Tall families get a taller window instead of smaller names.
+  double get viewportHeight => sceneHeight.clamp(200.0, 420.0);
 
   Rect nodeRect(int index) {
-    final column = index % columns;
+    var row = 0, column = index;
+    while (row < rowSizes.length - 1 && column >= rowSizes[row]) {
+      column -= rowSizes[row++];
+    }
+    final size = rowSizes[row];
     final left =
-        (sceneWidth - 3 * nodeWidth - 32) / 2 + column * (nodeWidth + 16);
-    return Rect.fromLTWH(
-      left,
-      topInset + (index ~/ columns) * rowStep,
-      nodeWidth,
-      nodeHeight,
-    );
+        (sceneWidth - size * nodeWidth - (size - 1) * gap) / 2 +
+        column * (nodeWidth + gap);
+    return Rect.fromLTWH(left, topInset + row * rowStep, nodeWidth, nodeHeight);
   }
 
   Rect edgeCaptionRect(int fromIndex, int toIndex, Size labelSize) {
@@ -88,11 +161,13 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
   String _section = 'greek', _selected = '';
   // An overview is useful before a learner chooses a node.  Camera changes
   // after that point are always deliberate: drag, pinch, zoom, fit or reset.
-  bool _full = false, _loading = true, _fitQueued = false;
+  bool _full = false, _loading = true, _fitQueued = false, _moved = false;
   @override
   void initState() {
     super.initState();
-    _section = widget.initialSection == 'religions' ? 'religions' : 'greek';
+    _section = beliefSections.containsKey(widget.initialSection)
+        ? widget.initialSection
+        : 'greek';
     // Twelve traditions with few links: a neighbourhood view would open on
     // two nodes, so this section starts with the whole graph.
     _full = _section == 'religions';
@@ -110,12 +185,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
       if (mounted) {
         setState(() {
           _atlas = a;
-          final sectionNodes = a.nodes.where((n) => n.section == _section);
-          _selected =
-              _section == 'greek' &&
-                  sectionNodes.any((node) => node.id == 'zeus')
-              ? 'zeus'
-              : (sectionNodes.isEmpty ? '' : sectionNodes.first.id);
+          _selected = _opening(a, _section);
           _error = null;
           _loading = false;
         });
@@ -130,6 +200,30 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
       }
     }
   }
+
+  static const _heads = {'greek': 'zeus', 'norse': 'odin', 'egypt': 'osiris'};
+
+  /// The card a section opens with: its best known figure when it has one.
+  String _opening(BeliefAtlas a, String section) {
+    final nodes = a.nodes.where((n) => n.section == section);
+    if (nodes.isEmpty) return '';
+    return nodes
+        .firstWhere((n) => n.id == _heads[section], orElse: () => nodes.first)
+        .id;
+  }
+
+  void _showSection(String section) {
+    setState(() {
+      _section = section;
+      _selected = _opening(_atlas!, section);
+      _full = section == 'religions';
+      _search.clear();
+    });
+    _scheduleInitialFit();
+  }
+
+  String _sectionName(String section) =>
+      _t(beliefSections[section]!.$1, beliefSections[section]!.$2);
 
   @override
   void dispose() {
@@ -152,18 +246,24 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
             _nodes.any((n) => n.id == e.to),
       )
       .toList();
-  int get _shownCount => _full
-      ? _nodes.length
-      : _nodes
-            .where(
-              (n) =>
-                  n.id == _selected ||
-                  _edges.any((e) => e.from == _selected && e.to == n.id) ||
-                  _edges.any((e) => e.to == _selected && e.from == n.id),
-            )
-            .length;
+  (List<BeliefNode>, List<int>) get _layout {
+    final perRow = MediaQuery.sizeOf(context).width < 350 ? 3 : 4;
+    if (!_full) return beliefFamily(_nodes, _edges, _selected, perRow);
+    final nodes = _nodes;
+    return (
+      nodes,
+      [
+        for (var left = nodes.length; left > 0; left -= perRow)
+          min(perRow, left),
+      ],
+    );
+  }
+
   void _choose(String id) {
     setState(() => _selected = id);
+    // A new neighbourhood is a new picture, so show all of it.
+    // A camera the learner has moved stays where they put it.
+    if (!_full && !_moved) _scheduleInitialFit();
   }
 
   void _scheduleInitialFit() {
@@ -183,21 +283,35 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
       ..scaleByDouble(f, f, 1, 1)
       ..translateByDouble(-scene.dx, -scene.dy, 0, 1);
     if (m.entry(0, 0) >= .05 && m.entry(0, 0) <= 5) {
-      setState(() => _transform.value = m);
+      setState(() {
+        _transform.value = m;
+        _moved = true;
+      });
     }
   }
 
   void _fit() {
-    final viewportWidth = MediaQuery.sizeOf(context).width - 32;
+    if (_nodes.isEmpty) return;
+    _moved = false;
+    final viewportWidth = max(288.0, MediaQuery.sizeOf(context).width - 32);
+    final (shown, rows) = _layout;
     final geometry = BeliefGraphGeometry(
       viewportWidth: viewportWidth,
-      count: _shownCount,
+      count: shown.length,
+      rows: rows,
     );
     final scale = min(
       viewportWidth / geometry.sceneWidth,
-      280 / geometry.sceneHeight,
+      geometry.viewportHeight / geometry.sceneHeight,
     ).clamp(.05, 1.0);
-    final matrix = Matrix4.identity()..scaleByDouble(scale, scale, 1, 1);
+    final matrix = Matrix4.identity()
+      ..translateByDouble(
+        (viewportWidth - geometry.sceneWidth * scale) / 2,
+        0,
+        0,
+        1,
+      )
+      ..scaleByDouble(scale, scale, 1, 1);
     setState(() => _transform.value = matrix);
   }
 
@@ -251,25 +365,12 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                   'В этом разделе пока нет записей.',
                 ),
               ),
-              for (final section in ['greek', 'religions'])
+              for (final section in beliefSections.keys)
                 if (section != _section &&
                     a.nodes.any((n) => n.section == section))
                   TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _section = section;
-                        _selected = a.nodes
-                            .firstWhere((n) => n.section == section)
-                            .id;
-                        _full = section == 'religions';
-                      });
-                      _scheduleInitialFit();
-                    },
-                    child: Text(
-                      section == 'greek'
-                          ? _t('Greek gods', 'Греческие боги')
-                          : _t('Religions', 'Религии'),
-                    ),
+                    onPressed: () => _showSection(section),
+                    child: Text(_sectionName(section)),
                   ),
             ],
           ),
@@ -288,31 +389,22 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SegmentedButton<String>(
-                segments: [
-                  ButtonSegment(
-                    value: 'greek',
-                    label: Text(_t('Greek gods', 'Греческие боги')),
-                  ),
-                  ButtonSegment(
-                    value: 'religions',
-                    label: Text(_t('Religions', 'Религии')),
-                  ),
-                ],
-                selected: {_section},
-                onSelectionChanged: (v) {
-                  setState(() {
-                    _section = v.first;
-                    final first = a.nodes.where((n) => n.section == _section);
-                    _selected =
-                        _section == 'greek' &&
-                            first.any((node) => node.id == 'zeus')
-                        ? 'zeus'
-                        : (first.isEmpty ? '' : first.first.id);
-                    _full = _section == 'religions';
-                  });
-                  _scheduleInitialFit();
-                },
+              SingleChildScrollView(
+                key: const Key('belief-sections'),
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    for (final section in beliefSections.keys)
+                      if (section == _section ||
+                          a.nodes.any((n) => n.section == section))
+                        ChoiceChip(
+                          label: Text(_sectionName(section)),
+                          selected: section == _section,
+                          onSelected: (_) => _showSection(section),
+                        ),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -331,16 +423,20 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
               _Graph(
                 controller: _transform,
                 nodes: _nodes,
+                shown: _layout.$1,
+                rows: _layout.$2,
                 edges: _edges,
                 selected: _selected,
                 full: _full,
                 name: _name,
                 russian: _ru,
                 onTap: _choose,
+                onMove: () => _moved = true,
               ),
               Wrap(
                 spacing: 4,
                 runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   IconButton(
                     tooltip: _t('Zoom in', 'Увеличить'),
@@ -352,28 +448,25 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                     onPressed: () => _zoom(1 / 1.3),
                     icon: const Icon(Icons.remove),
                   ),
-                  TextButton.icon(
+                  IconButton(
                     key: const Key('belief-fit'),
+                    tooltip: _t('Fit', 'Вписать'),
                     onPressed: _fit,
                     icon: const Icon(Icons.fit_screen),
-                    label: Text(_t('Fit', 'Вписать')),
-                  ),
-                  TextButton.icon(
-                    onPressed: () =>
-                        setState(() => _transform.value = Matrix4.identity()),
-                    icon: const Icon(Icons.replay),
-                    label: Text(_t('Reset', 'Сбросить')),
                   ),
                   FilterChip(
                     label: Text(_t('Full graph', 'Вся схема')),
                     selected: _full,
-                    onSelected: (v) => setState(() => _full = v),
+                    onSelected: (v) {
+                      setState(() => _full = v);
+                      _scheduleInitialFit();
+                    },
                   ),
                 ],
               ),
               Text(
                 _t(
-                  'Pinch to zoom and drag the graph. Choosing a node never changes your view.',
+                  'Pinch to zoom and drag the graph.',
                   'Схему можно двигать и приближать двумя пальцами.',
                 ),
                 style: Theme.of(c).textTheme.bodySmall,
@@ -397,8 +490,6 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                 onTap: _choose,
               ),
               const SizedBox(height: 12),
-
-              const SizedBox(height: 12),
               if (a.round(_section).isEmpty)
                 Text(
                   _t(
@@ -416,9 +507,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                     ),
                   ),
                   icon: const Icon(Icons.play_arrow),
-                  label: Text(
-                    _t('Start local quiz', 'Начать локальную викторину'),
-                  ),
+                  label: Text(_t('Start quiz', 'Начать викторину')),
                 ),
               const SizedBox(height: 8),
               Text(
@@ -474,15 +563,20 @@ class _Graph extends StatelessWidget {
   const _Graph({
     required this.controller,
     required this.nodes,
+    required this.shown,
+    required this.rows,
     required this.edges,
     required this.selected,
     required this.full,
     required this.name,
     required this.russian,
     required this.onTap,
+    required this.onMove,
   });
+  final VoidCallback onMove;
   final TransformationController controller;
-  final List<BeliefNode> nodes;
+  final List<BeliefNode> nodes, shown;
+  final List<int> rows;
   final List<BeliefEdge> edges;
   final String selected;
   final bool full;
@@ -491,28 +585,6 @@ class _Graph extends StatelessWidget {
   final ValueChanged<String> onTap;
   @override
   Widget build(BuildContext c) {
-    final shown = full
-        ? nodes
-        : nodes
-              .where(
-                (n) =>
-                    n.id == selected ||
-                    edges.any(
-                      (e) =>
-                          (e.from == selected && e.to == n.id) ||
-                          (e.to == selected && e.from == n.id),
-                    ),
-              )
-              .toList();
-    if (!shown.any((n) => n.id == selected)) {
-      shown.add(nodes.firstWhere((n) => n.id == selected));
-    }
-    // Put the focal node in the middle, with its neighbours around it.
-    if (!full && shown.length >= 4) {
-      final focus = shown.firstWhere((n) => n.id == selected);
-      shown.remove(focus);
-      shown.insert(min(4, shown.length), focus);
-    }
     final edgeRows = edges
         .where(
           (e) =>
@@ -532,6 +604,7 @@ class _Graph extends StatelessWidget {
         final geometry = BeliefGraphGeometry(
           viewportWidth: constraints.maxWidth,
           count: shown.length,
+          rows: rows,
         );
         // Keep raw touch coordinates on Web; named accessible controls are below.
         return Semantics(
@@ -547,7 +620,7 @@ class _Graph extends StatelessWidget {
                         edgeSummary,
                       ]),
                 child: SizedBox(
-                  height: 280,
+                  height: geometry.viewportHeight,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: DecoratedBox(
@@ -560,6 +633,7 @@ class _Graph extends StatelessWidget {
                       child: InteractiveViewer(
                         key: const Key('belief-graph'),
                         transformationController: controller,
+                        onInteractionUpdate: (_) => onMove(),
                         minScale: .05,
                         maxScale: 5,
                         constrained: false,
@@ -606,14 +680,17 @@ class _Graph extends StatelessWidget {
                                         ),
                                         foregroundColor: shown[i].id == selected
                                             ? Theme.of(c).colorScheme.onPrimary
-                                            : Theme.of(c)
-                                                  .colorScheme
-                                                  .onSecondaryContainer,
+                                            : Theme.of(c).colorScheme.onSurface,
                                         backgroundColor: shown[i].id == selected
                                             ? Theme.of(c).colorScheme.primary
                                             : Theme.of(c)
                                                   .colorScheme
-                                                  .secondaryContainer,
+                                                  .surfaceContainerHighest,
+                                        side: BorderSide(
+                                          color: Theme.of(c)
+                                              .colorScheme
+                                              .outlineVariant,
+                                        ),
                                       ),
                                       child: Column(
                                         mainAxisAlignment:
@@ -624,6 +701,10 @@ class _Graph extends StatelessWidget {
                                             entityId: shown[i].id,
                                             compact: true,
                                             thumbnailSize: 26,
+                                            placeholder: _initial(
+                                              c,
+                                              name(shown[i]),
+                                            ),
                                           ),
                                           Flexible(
                                             child: FittedBox(
@@ -657,6 +738,20 @@ class _Graph extends StatelessWidget {
     );
   }
 }
+
+/// Stands in for a figure without a photograph.
+Widget _initial(BuildContext context, String name) => CircleAvatar(
+  backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+  child: FittedBox(
+    child: Padding(
+      padding: const EdgeInsets.all(4),
+      child: Text(
+        name.characters.first,
+        style: TextStyle(color: Theme.of(context).colorScheme.primary),
+      ),
+    ),
+  ),
+);
 
 /// Ends the arrow outside the destination button, so it remains visible.
 Offset beliefArrowTip(Rect target, Offset from) {
@@ -787,38 +882,26 @@ class _Detail extends StatelessWidget {
     Widget relation(BeliefEdge edge) {
       final other = edge.from == node.id ? edge.to : edge.from;
       final label = v(edge.en, edge.ru);
-      const genitive = {
-        'apollo': 'Аполлона',
-        'cronus': 'Кроноса',
-        'artemis': 'Артемиды',
-        'hera': 'Геры',
-        'persephone': 'Персефоны',
-        'demeter': 'Деметры',
-        'hestia': 'Гестии',
-        'oceanus': 'Океана',
-        'poseidon': 'Посейдона',
-        'rhea': 'Реи',
-        'zeus': 'Зевса',
-        'uranus': 'Урана',
-        'hades': 'Аида',
-        'pan': 'Пана',
-        'asclepius': 'Асклепия',
+      const kinship = {
+        'Mother',
+        'Parent',
+        'Father',
+        'Wife',
+        'Husband',
+        'Spouse',
+        'Brother',
+        'Sister',
       };
-      final target = genitive[edge.to];
+      final target = byId[edge.to]!.genitiveRu;
       final description = ru && edge.from == 'zeus' && edge.to == 'hecate'
           ? 'Зевс почитает Гекату'
-          : ru &&
-                target != null &&
-                const {
-                  'Мать',
-                  'Отец',
-                  'Супруга',
-                  'Супруг',
-                  'Брат',
-                  'Сестра',
-                }.contains(label)
-          ? '${name(edge.from)} — ${label.toLowerCase()} $target'
-          : null;
+          : !kinship.contains(edge.en)
+          ? null
+          : !ru
+          ? '${name(edge.from)}, ${edge.en.toLowerCase()} of ${name(edge.to)}'
+          : target.isEmpty
+          ? null
+          : '${name(edge.from)} — ${label.toLowerCase()} $target';
       return ListTile(
         key: ValueKey('relation-${edge.from}-${edge.to}'),
         contentPadding: EdgeInsets.zero,
@@ -827,6 +910,7 @@ class _Detail extends StatelessWidget {
           entityId: other,
           compact: true,
           thumbnailSize: 44,
+          placeholder: _initial(c, name(other)),
         ),
         title: Text(
           description ?? '${name(edge.from)} › ${name(edge.to)}',
@@ -895,7 +979,10 @@ class _Detail extends StatelessWidget {
               ),
               for (final edge in relations) relation(edge),
             ],
-            for (final id in node.sourceIds)
+            for (final id in {
+              ...node.sourceIds,
+              for (final fact in node.facts) ...fact.sourceIds,
+            })
               TextButton.icon(
                 onPressed: () => launchUrl(
                   Uri.parse(atlas.sources.firstWhere((s) => s.id == id).url),

@@ -37,6 +37,8 @@ const factPracticeSections = <String, (String, String)>{
   'music': ('Музыка', 'Music'),
   'organs': ('Органы и железы', 'Organs and glands'),
   'greek': ('Древнегреческие боги', 'Greek gods'),
+  'norse': ('Скандинавские боги', 'Norse gods'),
+  'egypt': ('Боги Древнего Египта', 'Egyptian gods'),
   'religions': ('Религии и традиции', 'Religions and traditions'),
   'food': ('Блюда', 'Food'),
   'brands': ('Бренды', 'Brands'),

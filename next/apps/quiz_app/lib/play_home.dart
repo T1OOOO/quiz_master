@@ -173,7 +173,7 @@ String _factTopic(String scope) => switch (scope) {
   'music' => 'Музыка',
   'works' => 'Искусство',
   'people' => 'Люди',
-  'greek' => 'Мифология',
+  'greek' || 'norse' || 'egypt' => 'Мифология',
   'brands' => 'Техника',
   _ => 'История',
 };

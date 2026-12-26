@@ -247,9 +247,16 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.drag(
-        find.byKey(const Key('brand-scroll')),
-        const Offset(0, -350),
+      // The controls above the button take fewer rows than they used to.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('brand-train')),
+        120,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('brand-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('brand-train')));

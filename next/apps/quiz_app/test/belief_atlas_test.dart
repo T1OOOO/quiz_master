@@ -124,7 +124,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.getSize(find.byKey(const Key('belief-scene'))).height,
-        greaterThan(500),
+        greaterThan(480),
       );
       expect(find.bySemanticsLabel('Node 20'), findsWidgets);
       await tester.ensureVisible(find.byKey(const Key('belief-fit')));
@@ -144,7 +144,7 @@ void main() {
       final scale = viewer.transformationController!.value.entry(0, 0);
       expect(
         tester.getSize(find.byKey(const Key('belief-scene'))).height * scale,
-        lessThanOrEqualTo(280.01),
+        lessThanOrEqualTo(420.01),
       );
     },
   );

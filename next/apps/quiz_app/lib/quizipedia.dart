@@ -815,7 +815,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 ),
                 cover(
                   'home-greek-atlas',
-                  _t(context, 'Greek gods', 'Боги Греции'),
+                  _t(context, 'Gods of the ancients', 'Боги древности'),
                   'preview-mythology-greece-cover.webp',
                   atlasWidth,
                   atlasHeight,
@@ -1321,7 +1321,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       builder: (_) => switch (section) {
         'brands' => BrandAtlasPage(bundle: widget.bundle),
         'food' => FoodAtlasPage(bundle: widget.bundle),
-        'greek' || 'religions' => BeliefAtlasPage(
+        'greek' || 'norse' || 'egypt' || 'religions' => BeliefAtlasPage(
           bundle: widget.bundle,
           initialSection: section,
         ),
@@ -1422,6 +1422,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           'brands',
           'food',
           'greek',
+          'norse',
+          'egypt',
           'religions',
         ])
           if (subject == null ||
@@ -1435,7 +1437,10 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'people' => subject == 'Люди',
                 'brands' => subject == 'Техника',
                 'food' => subject == 'Гастрономия',
-                'greek' || 'religions' => subject == 'Мифология',
+                'greek' ||
+                'norse' ||
+                'egypt' ||
+                'religions' => subject == 'Мифология',
                 _ => false,
               })
             _themeCard(
@@ -1445,7 +1450,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'culture' => Icons.theaters,
                 'brands' => Icons.business,
                 'food' => Icons.restaurant_menu,
-                'greek' => Icons.account_tree,
+                'greek' || 'norse' || 'egypt' => Icons.account_tree,
                 'religions' => Icons.public,
                 _ => Icons.people,
               },
@@ -1457,6 +1462,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'food' => 'assets/quizipedia/preview-food.webp',
                 'greek' =>
                   'assets/quizipedia/preview-mythology-greece-cover.webp',
+                'norse' => 'assets/quizipedia/preview-norse.webp',
+                'egypt' => 'assets/quizipedia/preview-egypt.webp',
                 'religions' => 'assets/quizipedia/preview-cat-mythology.webp',
                 _ => null,
               },
@@ -1477,6 +1484,8 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   'Бренды и компании',
                 ),
                 'greek' => _t(context, 'Greek gods', 'Древнегреческие боги'),
+                'norse' => _t(context, 'Norse gods', 'Скандинавские боги'),
+                'egypt' => _t(context, 'Egyptian gods', 'Боги Египта'),
                 'religions' => _t(
                   context,
                   'Religions and traditions',

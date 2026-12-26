@@ -1,6 +1,8 @@
 /// Source-linked, local fact practice data. This keeps the atlas assets canonical.
 library;
 
+import 'brand_names.g.dart';
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -150,7 +152,7 @@ Future<List<StudyFact>> loadStudyFacts(
     'animals' => {'animals.json'},
     'vascular' => {'vascular_atlas.json'},
     'organs' => {'organ_atlas.json'},
-    'greek' || 'religions' => {'belief_atlas.json'},
+    'greek' || 'norse' || 'egypt' || 'religions' => {'belief_atlas.json'},
     'food' => {'food_atlas.json'},
     'brands' => {'brands.json'},
     'history' || 'works' || 'people' => {'knowledge_atlas.json'},
@@ -1161,7 +1163,7 @@ void _brandFacts(List<StudyFact> out, Map<String, dynamic> data) {
         'Основатель',
         'Founder',
         russianLearningText(founder.$2),
-        founder.$2,
+        brandFounderNames[founder.$2] ?? founder.$2,
       );
     }
     for (final item in _rows(row['former_names']).indexed) {

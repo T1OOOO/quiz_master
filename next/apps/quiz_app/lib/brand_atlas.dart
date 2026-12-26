@@ -3,6 +3,7 @@ library;
 
 import 'fact_practice.dart';
 import 'atlas_media.dart';
+import 'brand_names.g.dart';
 
 import 'russian_learning_text.dart';
 
@@ -379,11 +380,20 @@ class BrandAtlas {
 
   List<BrandQuestion> questionsFor({int seed = 0}) {
     final result = <BrandQuestion>[];
+    // Wrong answers differ from question to question: always offering the first
+    // names of the list would give the right one away.
     List<String>? choices(String answer, Iterable<String> candidates) {
       final others = candidates.where((item) => item != answer).toSet().toList()
         ..sort();
       final count = brands.length >= 6 ? 5 : 3;
       if (others.length < count) return null;
+      final year = int.tryParse(answer);
+      if (year != null) {
+        int distance(String value) => (int.parse(value) - year).abs();
+        others.sort((a, b) => distance(a).compareTo(distance(b)));
+        others.removeRange(min(count + 3, others.length), others.length);
+      }
+      others.shuffle(Random(seed ^ answer.hashCode ^ result.length));
       return [answer, ...others.take(count)];
     }
 
@@ -477,7 +487,7 @@ class BrandAtlas {
               explanationRu:
                   '$founder указан среди основателей «${brand.name}».',
               explanationEn:
-                  '$founder is listed among the founders of “${brand.name}”.',
+                  '${brandFounderNames[founder] ?? founder} is listed among the founders of “${brand.name}”.',
               sourceIds: brand.sourceIds,
             ),
           );
@@ -572,7 +582,14 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
   String _claim(String ru, String en) => _ru ? russianLearningText(ru) : en;
   String _factClaim(String ru, String en) =>
       _ru ? russianLearningText(ru.replaceAll('AWS', 'Эй-дабл-ю-эс')) : en;
-  String _displayName(String value) => _ru ? russianLearningText(value) : value;
+  String _displayName(String value) =>
+      _ru ? russianLearningText(value) : brandFounderNames[value] ?? value;
+  String _orderName((String, bool) order) => switch (order) {
+    ('name', true) => _t('A–Z', 'А–Я'),
+    ('name', false) => _t('Z–A', 'Я–А'),
+    (_, true) => _t('Oldest first', 'Сначала старые'),
+    _ => _t('Newest first', 'Сначала новые'),
+  };
   String _topicName(BrandQuestionKind? value) => switch (value) {
     null => _t('Mixed topics', 'Все темы'),
     BrandQuestionKind.owner => _t('Owners', 'Владельцы'),
@@ -690,7 +707,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
     final sectors = atlas.brands.map(_sectorName).toSet().toList()..sort();
     final matches = atlas.brands.where((brand) {
       final haystack =
-          '${brand.name} ${brand.sectorRu} ${brand.sectorEn} ${brand.countryRu} ${brand.countryEn} ${brand.founders.join(' ')} ${brand.formerNames.map((item) => item.name).join(' ')} ${atlas.ownerFor(brand).name} ${_displayName(brand.name)} ${_displayName(atlas.ownerFor(brand).name)} ${brand.formerNames.map((item) => _displayName(item.name)).join(' ')}'
+          '${brand.name} ${brand.sectorRu} ${brand.sectorEn} ${brand.countryRu} ${brand.countryEn} ${brand.founders.join(' ')} ${brand.founders.map(_displayName).join(' ')} ${brand.formerNames.map((item) => item.name).join(' ')} ${atlas.ownerFor(brand).name} ${_displayName(brand.name)} ${_displayName(atlas.ownerFor(brand).name)} ${brand.formerNames.map((item) => _displayName(item.name)).join(' ')}'
               .toLowerCase();
       return (_sector == null || _sector == _sectorName(brand)) &&
           haystack.contains(_query.toLowerCase());
@@ -764,6 +781,37 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
+                PopupMenuButton<(String, bool)>(
+                  key: const Key('brand-sort'),
+                  tooltip: _t('Sort', 'Сортировка'),
+                  initialValue: (_sort, _ascending),
+                  itemBuilder: (_) => [
+                    for (final order in const [
+                      ('name', true),
+                      ('name', false),
+                      ('year', true),
+                      ('year', false),
+                    ])
+                      PopupMenuItem(
+                        value: order,
+                        child: Text(_orderName(order)),
+                      ),
+                  ],
+                  onSelected: (value) => setState(() {
+                    _sort = value.$1;
+                    _ascending = value.$2;
+                  }),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 12, 10, 12),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.swap_vert, size: 20),
+                        const SizedBox(width: 4),
+                        Text(_orderName((_sort, _ascending))),
+                      ],
+                    ),
+                  ),
+                ),
                 ChoiceChip(
                   label: Text(_t('All sectors', 'Все отрасли')),
                   selected: _sector == null,
@@ -785,48 +833,8 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              PopupMenuButton<String>(
-                tooltip: _t('Sort', 'Сортировка'),
-                initialValue: _sort,
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'name',
-                    child: Text(_t('Name', 'Название')),
-                  ),
-                  PopupMenuItem(
-                    value: 'year',
-                    child: Text(_t('Founded', 'Год основания')),
-                  ),
-                ],
-                onSelected: (value) => setState(() => _sort = value),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          _sort == 'name'
-                              ? _t('Name', 'Название')
-                              : _t('Founded', 'Год основания'),
-                        ),
-                      ),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
-                  ),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => setState(() => _ascending = !_ascending),
-                icon: Icon(
-                  _ascending ? Icons.arrow_upward : Icons.arrow_downward,
-                ),
-                label: Text(_t('Order', 'Порядок')),
-              ),
               PopupMenuButton<String>(
                 tooltip: _t('Training topic', 'Тема тренировки'),
                 initialValue: _topic?.name ?? 'all',
@@ -984,7 +992,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
             ),
             if (brand.founders.isNotEmpty)
               Text(
-                '${_t('Founders', 'Основатели')}: ${brand.founders.join(', ')}',
+                '${_t('Founders', 'Основатели')}: ${brand.founders.map(_displayName).join(', ')}',
               ),
             const SizedBox(height: 8),
             Text(
@@ -1237,7 +1245,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
               (brand) => [
                 _BrandOptionDetail(
                   '«${brand.name}»: $option указан среди основателей.',
-                  '“${brand.name}”: $option is listed among the founders.',
+                  '“${brand.name}”: ${_displayName(option)} is listed among the founders.',
                   brand.sourceIds,
                 ),
                 ...brand.facts.map(

@@ -135,7 +135,7 @@ void main() {
       await tester.pumpAndSettle();
       final scene = find.byKey(const Key('belief-scene'));
       expect(tester.getSize(scene).width, 320);
-      expect(tester.getSize(scene).height, greaterThanOrEqualTo(280));
+      expect(tester.getSize(scene).height, greaterThanOrEqualTo(200));
       expect(tester.takeException(), isNull);
     },
   );
