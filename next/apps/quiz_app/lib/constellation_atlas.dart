@@ -1,6 +1,7 @@
 /// A touch-first explorer for the fixed J2000 constellation patterns.
 library;
 
+import 'atlas_facts.dart';
 import 'atlas_media.dart';
 import 'fact_practice.dart';
 
@@ -1212,6 +1213,11 @@ class _SkyStory extends StatelessWidget {
                 Text(title, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 2),
                 Text(text),
+              ],
+              if (atlasFacts(row, russian: russian) case final facts
+                  when facts.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                AtlasFactList(facts),
               ],
             ],
           ),

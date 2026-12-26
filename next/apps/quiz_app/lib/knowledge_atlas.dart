@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'atlas_facts.dart';
 import 'atlas_media.dart';
 import 'chronology_timeline.dart';
 import 'fact_practice.dart';
@@ -208,7 +209,10 @@ class AtlasPerson {
     required this.bioEn,
     required this.sourceUrl,
     required this.creditWorkIds,
+    this.factsRu = const [],
+    this.factsEn = const [],
   });
+  final List<String> factsRu, factsEn;
   final String id, nameRu, nameEn, born, bioRu, bioEn, sourceUrl;
   final List<String> roles, creditWorkIds;
   factory AtlasPerson.fromJson(Map<String, dynamic> row) {
@@ -236,6 +240,8 @@ class AtlasPerson {
       bioEn: _required(row, 'bio_en'),
       sourceUrl: source,
       creditWorkIds: List.unmodifiable(credits.cast<String>()),
+      factsRu: atlasFacts(row, russian: true),
+      factsEn: atlasFacts(row, russian: false),
     );
   }
 }
@@ -1262,6 +1268,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             Text('${person.born} · ${person.roles.map(_roleLabel).join(', ')}'),
             const SizedBox(height: 8),
             Text(_ru ? russianLearningText(person.bioRu) : person.bioEn),
+            if (person.factsRu.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              AtlasFactList(_ru ? person.factsRu : person.factsEn),
+            ],
             const SizedBox(height: 8),
             Text(
               _text('Works and participation', 'Произведения и участие'),

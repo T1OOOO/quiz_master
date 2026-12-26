@@ -27,6 +27,7 @@ import 'quiz_theme.dart' show BackGlyph;
 import 'world_map.dart';
 import 'constellation_atlas.dart';
 import 'knowledge_atlas.dart';
+import 'atlas_facts.dart';
 import 'atlas_search.dart';
 import 'brand_atlas.dart';
 import 'food_atlas.dart';
@@ -3077,9 +3078,22 @@ class _QuizGameState extends State<_QuizGame> {
   Widget _exploreControls() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      // Paging stays right under the photo, however long the text below is.
+      if (widget.module == _Module.landmarks) ...[
+        _landmarkControls(),
+        const SizedBox(height: 8),
+      ],
       Text(_name(_currentId), style: Theme.of(context).textTheme.titleMedium),
       const SizedBox(height: 8),
       Text(_localized(context, _current, 'explanation')),
+      if (atlasFacts(
+            _current,
+            russian: Localizations.localeOf(context).languageCode == 'ru',
+          )
+          case final facts when facts.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        AtlasFactList(facts),
+      ],
       _articleLink(),
       if (widget.module == _Module.landmarks)
         Text(
@@ -3091,8 +3105,6 @@ class _QuizGameState extends State<_QuizGame> {
         ),
       const SizedBox(height: 8),
       if (widget.module == _Module.landmarks) ...[
-        _landmarkControls(),
-        const SizedBox(height: 8),
         FilledButton.icon(
           key: const Key('landmark-photo-training'),
           onPressed: () => Navigator.of(context).push(

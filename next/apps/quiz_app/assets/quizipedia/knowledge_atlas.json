@@ -6005,7 +6005,7 @@
       "cast": [],
       "summary_ru": "Скаут Финч вспоминает, как её отец-адвокат защищает чернокожего, ложно обвинённого в Алабаме.",
       "summary_en": "Scout Finch recalls how her lawyer father defends a Black man falsely accused in Alabama.",
-      "fact_ru": "Рукопись «Go Set a Watchman», законченную в 1957 году, редактор Тэй Хоффф посоветовала переписать глазами маленькой Скаут; так родилась эта книга, а «Watchman» вышла лишь в 2015-м.",
+      "fact_ru": "Рукопись «Go Set a Watchman», законченную в 1957 году, редактор Тэй Хохофф посоветовала переписать глазами маленькой Скаут; так родилась эта книга, а «Watchman» вышла лишь в 2015-м.",
       "fact_en": "Editor Tay Hohoff advised Lee to rework her 1957 manuscript Go Set a Watchman through young Scout's eyes; that produced this book, while Watchman appeared only in 2015.",
       "source_url": "https://www.britannica.com/topic/To-Kill-a-Mockingbird"
     },
@@ -6736,7 +6736,22 @@
       "source_url": "https://www.britannica.com/biography/Homer-Greek-poet",
       "credit_work_ids": [
         "odyssey"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Легенда рассказывает, что поэт не смог разгадать загадку рыбаков: что поймали, то выбросили, а чего не поймали, то несём с собой. Речь шла о вшах.",
+          "text_en": "Legend says the poet failed to solve a fishermen's riddle: what we caught we left behind, what we did not catch we carry. The answer was lice."
+        },
+        {
+          "text_ru": "Американцы Милмэн Пэрри и Альберт Лорд, изучив балканских сказителей, предположили, что поэмы этого автора выросли из устной импровизации.",
+          "text_en": "After studying Balkan bards, Milman Parry and Albert Lord proposed that this author's poems grew out of improvised oral performance."
+        },
+        {
+          "text_ru": "Где родился этот поэт, спорили ещё в древности: Пиндар называл Хиос и Смирну, историк Эфор указывал на Киму, а Филохор на Аргос.",
+          "text_en": "The ancients already argued over this poet's birthplace: Pindar named Chios and Smyrna, the historian Ephorus chose Cyme, and Philochorus Argos."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Homer"
     },
     {
       "id": "dante",
@@ -6751,7 +6766,22 @@
       "source_url": "https://www.britannica.com/biography/Dante",
       "credit_work_ids": [
         "divine_comedy"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Поэт вступил в цех врачей и аптекарей: без этого во Флоренции нельзя было занять должность. К тому же аптекари тогда торговали и книгами.",
+          "text_en": "To hold public office in Florence, the poet joined the Physicians' and Apothecaries' Guild. Apothecaries of the day also sold books."
+        },
+        {
+          "text_ru": "Свою главную поэму он называл просто «Комедией». Эпитет «Божественная» добавил позже Джованни Боккаччо.",
+          "text_en": "He called his great poem simply the “Comedìa”. The word “Divine” was added to the title later, by Giovanni Boccaccio."
+        },
+        {
+          "text_ru": "В 1829 году Флоренция построила ему гробницу в базилике Санта-Кроче, но она пустует: прах поэта остался в Равенне.",
+          "text_en": "Florence built a tomb for the poet in Santa Croce in 1829, but it has stayed empty: his remains never left Ravenna."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Dante_Alighieri"
     },
     {
       "id": "shakespeare",
@@ -6770,7 +6800,22 @@
         "romeo_juliet",
         "midsummer",
         "king_lear"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1592 году драматург Роберт Грин обозвал этого новичка лондонской сцены «вороной-выскочкой», украшенной чужими перьями.",
+          "text_en": "In 1592 the playwright Robert Greene mocked this newcomer to the London stage as “an upstart Crow, beautified with our feathers”."
+        },
+        {
+          "text_ru": "Театр «Глобус», совладельцем труппы которого был этот автор, сгорел в 1613 году: пушка на спектакле подожгла соломенную крышу.",
+          "text_en": "The Globe, home of the company this author part-owned, burned down in 1613 when a stage cannon set its thatched roof on fire."
+        },
+        {
+          "text_ru": "Два актёра из его труппы, Джон Хеминг и Генри Конделл, в 1623 году выпустили посмертное собрание 36 его пьес.",
+          "text_en": "In 1623 two fellow actors, John Heminges and Henry Condell, published a posthumous collection of 36 of this writer’s plays."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/William_Shakespeare"
     },
     {
       "id": "cervantes",
@@ -6785,7 +6830,22 @@
       "source_url": "https://www.cervantes.es/bibliotecas_documentacion_espanol/biografias/alcala_henares_miguel_cervantes.htm",
       "credit_work_ids": [
         "don_quixote"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1587 году будущий романист стал в Севилье государственным закупщиком и добывал пшеницу и оливковое масло для Непобедимой армады.",
+          "text_en": "In 1587 the future novelist became a government purchasing agent in Seville, procuring wheat and oil for the Spanish Armada."
+        },
+        {
+          "text_ru": "Попав в плен к корсарам в 1575 году, писатель провёл в Алжире пять лет: на выкуп брата денег хватило, а на его собственный нет.",
+          "text_en": "Seized by corsairs in 1575, the writer spent five years in Algiers: his family could ransom his brother but not him."
+        },
+        {
+          "text_ru": "Пока писатель готовил вторую часть своей главной книги, в 1614 году вышло чужое, никем не разрешённое продолжение.",
+          "text_en": "While the writer was still preparing the second part of his masterpiece, someone else's unauthorised sequel came out in 1614."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Miguel_de_Cervantes"
     },
     {
       "id": "handel",
@@ -6800,7 +6860,22 @@
       "source_url": "https://www.gfhandel.org/handel/biography",
       "credit_work_ids": [
         "messiah"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1704 году в Гамбурге композитор чуть не погиб на дуэли с Иоганном Маттезоном: шпагу противника отвела большая пуговица.",
+          "text_en": "In a 1704 quarrel in Hamburg, Johann Mattheson nearly killed the young composer, but a large button turned the sword aside."
+        },
+        {
+          "text_ru": "Свою самую знаменитую ораторию он написал в Лондоне за три с небольшим недели, с 22 августа по 14 сентября 1741 года.",
+          "text_en": "He wrote his most famous oratorio in London in little more than three weeks, between 22 August and 14 September 1741."
+        },
+        {
+          "text_ru": "Композитор поддерживал лондонский приют для брошенных детей: давал благотворительные концерты и завещал приюту копию партитуры «Мессии».",
+          "text_en": "The composer supported London's Foundling Hospital with benefit concerts and left the children's home a copy of the Messiah score in his will."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/George_Frideric_Handel"
     },
     {
       "id": "austen",
@@ -6815,7 +6890,22 @@
       "source_url": "https://janeaustensociety.org.uk/jane-austen/biography/",
       "credit_work_ids": [
         "pride"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1797 году отец предложил издателю первый вариант её будущего знаменитого романа, и тот отказал с обратной почтой.",
+          "text_en": "In 1797 her father offered a publisher the first draft of what became her most famous novel, and it was declined by return of post."
+        },
+        {
+          "text_ru": "Первая опубликованная книга этой писательницы вышла в 1811 году без имени на обложке: автором значилась некая «Леди».",
+          "text_en": "This novelist’s first published book appeared in 1811 without her name: it was credited simply “By a Lady”."
+        },
+        {
+          "text_ru": "Библиотекарь принца-регента намекнул, что ей стоит посвятить принцу роман «Эмма». Принца она не одобряла, но отказать вряд ли могла.",
+          "text_en": "The Prince Regent’s librarian hinted that she should dedicate “Emma” to the prince. She disapproved of him but could scarcely refuse."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jane_Austen"
     },
     {
       "id": "beethoven",
@@ -6832,7 +6922,22 @@
         "beethoven9",
         "moonlight",
         "beethoven5"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Около 1789 года будущий композитор подрабатывал альтистом в придворном оркестре Бонна и так познакомился с операми Моцарта и Глюка.",
+          "text_en": "Around 1789 the future composer earned extra money playing viola in the Bonn court orchestra, getting to know operas by Mozart and Gluck."
+        },
+        {
+          "text_ru": "Свою Третью симфонию композитор сначала назвал «Бонапарт», а когда Наполеон объявил себя императором, выскоблил это имя.",
+          "text_en": "The composer first called his Third Symphony “Bonaparte”, then scratched the name out after Napoleon declared himself emperor."
+        },
+        {
+          "text_ru": "Умножать этот композитор толком не умел: по рассказу Черни, вместо 16 × 7 он складывал столбиком шестнадцать семёрок.",
+          "text_en": "This composer could not really multiply: according to Czerny, instead of working out 16 × 7 he added up a column of sixteen sevens."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
     },
     {
       "id": "shelley",
@@ -6847,7 +6952,22 @@
       "source_url": "https://english.web.ox.ac.uk/ten-minute-book-club/shelley-frankenstein",
       "credit_work_ids": [
         "frankenstein"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Замысел её главного романа родился в 1816 году на вилле лорда Байрона под Женевой, где компания договорилась, что каждый сочинит историю о призраках.",
+          "text_en": "Her most famous novel began in 1816 at Lord Byron's villa near Geneva, where the company agreed that each would write a ghost story."
+        },
+        {
+          "text_ru": "Первое издание её знаменитого романа вышло без имени автора, и многие рецензенты решили, что его написал муж писательницы, поэт Перси.",
+          "text_en": "Her famous novel first appeared anonymously, and many reviewers assumed that her husband, the poet Percy, had written it."
+        },
+        {
+          "text_ru": "Писательница подготовила издание стихов покойного мужа и вернула в поэму «Королева Маб» радикальные строки, которые издатель хотел убрать.",
+          "text_en": "Editing her late husband's poetry, she restored radical passages of “Queen Mab” that the publisher had wanted to leave out."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mary_Shelley"
     },
     {
       "id": "bizet",
@@ -6862,7 +6982,22 @@
       "source_url": "https://www.opera-comique.com/fr/georges-bizet-1838-1875",
       "credit_work_ids": [
         "carmen"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Этого музыканта приняли в Парижскую консерваторию в 1848 году, за две недели до его десятого дня рождения.",
+          "text_en": "This musician was admitted to the Paris Conservatoire in 1848, two weeks before his tenth birthday."
+        },
+        {
+          "text_ru": "Однажды на званом ужине он с листа сыграл труднейшую пьесу Листа, и тот назвал молодого француза, пожалуй, самым смелым и блестящим из трёх пианистов, способных на такое.",
+          "text_en": "At a dinner party he sight-read a fiendish Liszt piece, and Liszt called the young man perhaps the boldest and most brilliant of the three pianists able to play it."
+        },
+        {
+          "text_ru": "Ради заработка он сделал фортепианные переложения сотен опер и других сочинений.",
+          "text_en": "To earn a living he made piano transcriptions of hundreds of operas and other works."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Georges_Bizet"
     },
     {
       "id": "tolstoy",
@@ -6878,7 +7013,22 @@
       "credit_work_ids": [
         "anna_karenina",
         "war_peace"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В Казанском университете будущий писатель изучал восточные языки и право, а преподаватели считали, что учиться он и не может, и не хочет.",
+          "text_en": "At Kazan University the future writer studied oriental languages and law, and teachers found him both unable and unwilling to learn."
+        },
+        {
+          "text_ru": "В 1851 году, наделав крупных карточных долгов, будущий писатель уехал со старшим братом на Кавказ и пошёл в армию.",
+          "text_en": "In 1851, having run up heavy gambling debts, the future writer left for the Caucasus with his older brother and joined the army."
+        },
+        {
+          "text_ru": "После отмены крепостного права писатель открыл 13 школ для крестьянских детей и описал их принципы в отдельном очерке.",
+          "text_en": "After the serfs were freed, the writer founded 13 schools for peasant children and described their principles in an essay."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Leo_Tolstoy"
     },
     {
       "id": "tchaikovsky",
@@ -6897,7 +7047,22 @@
         "sleeping_beauty",
         "nutcracker",
         "piano_concerto_1"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До музыки композитор окончил Императорское училище правоведения в Петербурге и три года служил чиновником в Министерстве юстиции.",
+          "text_en": "Before turning to music, the composer graduated from the Imperial School of Jurisprudence and spent three years as a clerk at the Ministry of Justice."
+        },
+        {
+          "text_ru": "Надежда фон Мекк, вдова железнодорожного магната, 13 лет поддерживала композитора деньгами, причём они договорились никогда не встречаться.",
+          "text_en": "Nadezhda von Meck, a railway magnate's widow, funded the composer for 13 years, and the two agreed never to meet."
+        },
+        {
+          "text_ru": "В 1891 году на первом концерте нью-йоркского Карнеги-холла этот русский композитор сам дирижировал своим «Коронационным маршем».",
+          "text_en": "In 1891 the Russian composer conducted his own Coronation March at the inaugural concert of New York's Carnegie Hall."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Pyotr_Ilyich_Tchaikovsky"
     },
     {
       "id": "doyle",
@@ -6912,7 +7077,22 @@
       "source_url": "https://www.ed.ac.uk/about/people/plaques/doyle",
       "credit_work_ids": [
         "sherlock"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1880 году, ещё студентом-медиком, этот писатель служил судовым врачом на гренландском китобойном судне «Хоуп».",
+          "text_en": "In 1880, while still a medical student, this writer served as ship’s doctor on the Greenland whaler Hope."
+        },
+        {
+          "text_ru": "Свою первую повесть о сыщике он написал за три недели и продал все права на неё за 25 фунтов.",
+          "text_en": "He wrote his first detective novel in three weeks and sold all the rights to it for £25."
+        },
+        {
+          "text_ru": "В письме Джозефу Беллу, своему университетскому преподавателю, он признал, что именно ему обязан образом великого сыщика.",
+          "text_en": "In a letter to Joseph Bell, his former university teacher, he wrote that it was certainly to Bell that he owed his great detective."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Arthur_Conan_Doyle"
     },
     {
       "id": "fleming",
@@ -6927,7 +7107,22 @@
       "source_url": "https://www.loc.gov/item/nr92020022/",
       "credit_work_ids": [
         "wizard"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До кино этот режиссёр чинил автомобили. Так он познакомился с Алланом Дуоном, который взял механика помощником оператора.",
+          "text_en": "Before films this director worked as a car mechanic. That is how he met Allan Dwan, who hired him as a camera assistant."
+        },
+        {
+          "text_ru": "В Первую мировую будущий режиссёр служил в армейской фотослужбе и был главным фотографом президента Вильсона в Версале.",
+          "text_en": "In the First World War the future director served as an army photographer and was chief photographer for President Wilson at Versailles."
+        },
+        {
+          "text_ru": "С 1918 года этот голливудец руководил военной школой кинематографии при Колумбийском университете, где учился и Льюис Майлстоун.",
+          "text_en": "From 1918 this Hollywood man headed a military cinematography school at Columbia University, whose participants included Lewis Milestone."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Victor_Fleming"
     },
     {
       "id": "garland",
@@ -6942,7 +7137,22 @@
       "source_url": "https://www.loc.gov/item/nr93017042/",
       "credit_work_ids": [
         "wizard"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Актриса впервые вышла на сцену в два года: она присоединилась к старшим сёстрам в кинотеатре, который принадлежал их отцу.",
+          "text_en": "The actress first performed at the age of two, joining her older sisters on the stage of their father's movie theater."
+        },
+        {
+          "text_ru": "Единственный «Оскар» она получила на церемонии 1939 года, и это была не обычная статуэтка за роль, а специальная молодёжная награда.",
+          "text_en": "Her only Oscar, presented at the 1939 ceremony, was not a regular acting award but a special Academy Juvenile Award."
+        },
+        {
+          "text_ru": "Благодаря записи концерта в Карнеги-холле 1961 года певица стала первой женщиной, получившей «Грэмми» за альбом года.",
+          "text_en": "The live recording of her 1961 Carnegie Hall concert made her the first woman to win the Grammy for Album of the Year."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Judy_Garland"
     },
     {
       "id": "welles",
@@ -6958,7 +7168,22 @@
       "source_url": "https://www.loc.gov/item/nr92038706/",
       "credit_work_ids": [
         "citizen_kane"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1931 году этот американец дебютировал на сцене дублинского театра «Гейт», сразу получив главную роль в спектакле «Еврей Зюсс».",
+          "text_en": "In 1931 this American made his stage debut at Dublin’s Gate Theatre, going straight into a leading role in “Jew Süss”."
+        },
+        {
+          "text_ru": "Студия RKO дала ему редкостный по тем временам контракт: право на окончательный монтаж фильма.",
+          "text_en": "RKO gave him an unprecedented contract that included final cut over his film."
+        },
+        {
+          "text_ru": "В 1937–1938 годах голосом этого режиссёра говорил таинственный герой радиосериала «Тень».",
+          "text_en": "In 1937–1938 this director was the radio voice of the mysterious crime fighter The Shadow."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Orson_Welles"
     },
     {
       "id": "curtiz",
@@ -6973,7 +7198,22 @@
       "source_url": "https://catalog.afi.com/Person/10430-Michael-Curtiz",
       "credit_work_ids": [
         "casablanca"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1912 году будущий голливудский режиссёр выступал на Олимпиаде в Стокгольме за сборную Венгрии по фехтованию.",
+          "text_en": "In 1912 the future Hollywood director competed at the Stockholm Olympics on Hungary's fencing team."
+        },
+        {
+          "text_ru": "Однажды этот режиссёр попросил на площадке пуделя, и декоратор принёс собачку. С венгерским акцентом имелась в виду лужа, puddle.",
+          "text_en": "The director once asked for a “poodle” on set and was brought a small dog. With his Hungarian accent, he had meant a puddle."
+        },
+        {
+          "text_ru": "Этот постановщик не обедал: считал, что еда мешает работе и нагоняет усталость, а на обедающих актёров смотрел свысока.",
+          "text_en": "This director skipped lunch, believing it got in the way of work and made people tired, and he was dismissive of actors who ate it."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Michael_Curtiz"
     },
     {
       "id": "bogart",
@@ -6988,7 +7228,22 @@
       "source_url": "https://www.loc.gov/item/nr92001458/",
       "credit_work_ids": [
         "casablanca"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До славы актёр подрабатывал тем, что играл в шахматы со всеми желающими в залах игровых автоматов, по доллару за партию.",
+          "text_en": "Before he was famous, the actor made extra money playing chess against all comers in arcades for a dollar a match."
+        },
+        {
+          "text_ru": "Во время съёмок он играл в шахматы по переписке с американскими военными, и ФБР перехватывало письма, принимая запись ходов за шифр.",
+          "text_en": "While filming, he played correspondence chess with servicemen, and the FBI intercepted letters, fearing the notation was a secret code."
+        },
+        {
+          "text_ru": "Актёр назвал дочь Лесли Говард в честь коллеги, который отказался сниматься в «Окаменевшем лесе», если главного бандита сыграет кто-то другой.",
+          "text_en": "The actor named his daughter after Leslie Howard, who had refused to film “The Petrified Forest” unless he played the gangster Duke Mantee."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Humphrey_Bogart"
     },
     {
       "id": "bergman",
@@ -7003,7 +7258,22 @@
       "source_url": "https://www.loc.gov/item/nr93015383/",
       "credit_work_ids": [
         "casablanca"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первой киноработой этой актрисы стала массовка в шведском фильме 1932 года; по её словам, она словно ступала по святой земле.",
+          "text_en": "This actress’s first film work was as an extra in a 1932 Swedish picture; she described it as walking on holy ground."
+        },
+        {
+          "text_ru": "В 1949 году она сама написала Роберто Росселлини с предложением поработать вместе, и так получила роль в фильме «Стромболи».",
+          "text_en": "In 1949 she wrote to Roberto Rossellini herself, proposing they make a film together, which led to her role in “Stromboli”."
+        },
+        {
+          "text_ru": "Она играла на пяти языках: шведском, немецком, английском, итальянском и французском.",
+          "text_en": "She acted in five languages: Swedish, German, English, Italian and French."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ingrid_Bergman"
     },
     {
       "id": "orwell",
@@ -7018,7 +7288,22 @@
       "source_url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/biography/",
       "credit_work_ids": [
         "1984"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Своё имя для обложки писатель составил из имени святого покровителя Англии и названия реки в Суффолке.",
+          "text_en": "The writer built his pen name from England's patron saint and a river in Suffolk."
+        },
+        {
+          "text_ru": "В деревне Уоллингтон писатель завёл коз, петуха по кличке Генри Форд и щенка пуделя по кличке Маркс.",
+          "text_en": "The writer kept goats, a cockerel he named Henry Ford and a poodle puppy he named Marx."
+        },
+        {
+          "text_ru": "С 1922 года будущий писатель служил в имперской полиции Бирмы и, по собственным словам, разрывался из-за ненависти к империи, которой служил.",
+          "text_en": "From 1922 the future writer served in the police in Burma, later saying he was stuck in his hatred of the empire he served."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/George_Orwell"
     },
     {
       "id": "beckett",
@@ -7033,7 +7318,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1969/beckett/facts/",
       "credit_work_ids": [
         "waiting"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Этот писатель хорошо играл в крикет и остался единственным нобелевским лауреатом по литературе, выступавшим в матчах первого класса.",
+          "text_en": "A fine cricketer, this writer is the only Nobel literature laureate to have played first-class cricket."
+        },
+        {
+          "text_ru": "В годы оккупации Франции писатель был связным в Сопротивлении, а позже пренебрежительно называл эту работу «бойскаутскими играми».",
+          "text_en": "He worked as a courier for the French Resistance during the occupation, and later dismissed it as “boy scout stuff”."
+        },
+        {
+          "text_ru": "Он перешёл на французский язык отчасти потому, что на нём, по его словам, легче писать «без стиля».",
+          "text_en": "He switched to writing in French partly because, as he put it, it was easier to write “without style” in that language."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Samuel_Beckett"
     },
     {
       "id": "kurosawa",
@@ -7048,7 +7348,22 @@
       "source_url": "https://www.bfi.org.uk/film/01391b07-5940-5d02-aa47-1158142f2b64/seven-samurai",
       "credit_work_ids": [
         "seven_samurai"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий режиссёр собирался стать художником, а в кино попал по объявлению: в 1935 году студия искала помощников режиссёра и просила прислать сочинение о пороках японских фильмов.",
+          "text_en": "He meant to be a painter, but in 1935 answered a studio ad for assistant directors that asked applicants for an essay on the flaws of Japanese films."
+        },
+        {
+          "text_ru": "Старший брат этого кинематографиста был бэнси: в токийских кинотеатрах он вживую озвучивал рассказом немые зарубежные фильмы.",
+          "text_en": "This filmmaker’s elder brother was a benshi, a live narrator of silent foreign films in Tokyo cinemas."
+        },
+        {
+          "text_ru": "Для фильма «Кагэмуся» он сам нарисовал раскадровки, а потом выставлял эти рисунки, рекламируя картину.",
+          "text_en": "For “Kagemusha” he drew his own storyboards and later exhibited the artwork to promote the film."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Akira_Kurosawa"
     },
     {
       "id": "mifune",
@@ -7063,7 +7378,22 @@
       "source_url": "https://www.bfi.org.uk/film/01391b07-5940-5d02-aa47-1158142f2b64/seven-samurai",
       "credit_work_ids": [
         "seven_samurai"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Актёр родился в Китае, работал в фотоателье отца, а на войне служил в подразделении аэрофотосъёмки.",
+          "text_en": "The actor was born in China, worked in his father's photo studio and served in an aerial photography unit during the war."
+        },
+        {
+          "text_ru": "Готовясь к ролям у Куросавы в «Расёмоне» и других картинах, этот актёр, как рассказывают, изучал кадры со львами на воле.",
+          "text_en": "Preparing for Kurosawa films such as Rashomon, this actor reportedly studied footage of lions in the wild."
+        },
+        {
+          "text_ru": "Куросава писал, что там, где обычному японскому актёру нужно три метра плёнки, чтобы передать впечатление, этому хватало одного.",
+          "text_en": "Kurosawa wrote that where an ordinary Japanese actor needed ten feet of film to get an impression across, this one needed only three."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Toshiro_Mifune"
     },
     {
       "id": "pasternak",
@@ -7078,7 +7408,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1958/pasternak/facts/",
       "credit_work_ids": [
         "doctor_zhivago"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий писатель мечтал о музыке и под влиянием Скрябина недолго учился в Московской консерватории.",
+          "text_en": "The future writer once dreamed of music and, inspired by Scriabin, studied briefly at the Moscow Conservatory."
+        },
+        {
+          "text_ru": "В Марбургском университете он изучал философию у неокантианца Германа Когена; тот советовал ему писать диссертацию, но молодой человек отказался.",
+          "text_en": "He studied philosophy at Marburg under the neo-Kantian Hermann Cohen, who urged him to take a doctorate, but he chose not to."
+        },
+        {
+          "text_ru": "Передавая рукопись романа для итальянского издателя Фельтринелли, писатель сказал, что приглашает посмотреть, как его поведут на расстрел.",
+          "text_en": "Handing over his novel for the Italian publisher Feltrinelli, he said: “You are hereby invited to watch me face the firing squad.”"
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Boris_Pasternak"
     },
     {
       "id": "hitchcock",
@@ -7093,7 +7438,22 @@
       "source_url": "https://www.loc.gov/item/nr92001349/",
       "credit_work_ids": [
         "psycho"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До кино будущий режиссёр служил техническим клерком в телеграфно-кабельной компании Henley за 15 шиллингов в неделю.",
+          "text_en": "Before films he worked as a technical clerk at the Henley Telegraph and Cable Company for 15 shillings a week."
+        },
+        {
+          "text_ru": "В кинематограф он пришёл в 1919 году художником титров для немых лент.",
+          "text_en": "He entered the film industry in 1919 as a designer of title cards for silent pictures."
+        },
+        {
+          "text_ru": "Предмет, за которым гоняются герои и который двигает сюжет, в его фильмах называли «макгаффином»; слово придумал его сценарист Энгус Макфейл.",
+          "text_en": "The object everyone chases to drive the plot of his films was called the “MacGuffin”, a term coined by his screenwriter Angus MacPhail."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alfred_Hitchcock"
     },
     {
       "id": "perkins",
@@ -7108,7 +7468,22 @@
       "source_url": "https://catalog.afi.com/Person/118954-Anthony-Perkins",
       "credit_work_ids": [
         "psycho"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1957 и 1958 годах актёр под именем Тони выпустил три альбома поп-музыки и несколько синглов.",
+          "text_en": "In 1957 and 1958 the actor released three pop albums and several singles under the name Tony."
+        },
+        {
+          "text_ru": "Вместе со Стивеном Сондхаймом актёр написал детективный фильм «Последняя из Шейлы», получивший премию имени Эдгара По.",
+          "text_en": "Together with Stephen Sondheim the actor co-wrote the mystery film The Last of Sheila, which won an Edgar Allan Poe Award."
+        },
+        {
+          "text_ru": "Отец актёра Осгуд тоже играл на сцене, а сын в 1954 году заменил Джона Керра в главной роли бродвейского спектакля «Чай и симпатия».",
+          "text_en": "The actor’s father Osgood was also an actor, and in 1954 the son replaced John Kerr as the male lead in Tea and Sympathy on Broadway."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Anthony_Perkins"
     },
     {
       "id": "marquez",
@@ -7123,7 +7498,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1982/marquez/facts/",
       "credit_work_ids": [
         "one_hundred"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Замысел главного романа сложился у писателя в машине по дороге в Акапулько: он развернулся, повёз семью домой и сел работать.",
+          "text_en": "The solution to his greatest novel came to him while driving to Acapulco: he turned the car around, took his family home and started writing."
+        },
+        {
+          "text_ru": "Пока он полтора года писал свой самый известный роман, жена брала еду в долг у мясника и булочника.",
+          "text_en": "While he spent 18 months writing his best-known novel, his wife got food on credit from the butcher and the baker."
+        },
+        {
+          "text_ru": "Работая репортёром, он по рассказам выжившего матроса выяснил, что беда на военном корабле случилась из-за плохо закреплённой контрабанды.",
+          "text_en": "As a reporter he used a surviving sailor's account to show that badly stowed contraband had caused a disaster aboard a navy ship."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez"
     },
     {
       "id": "coppola",
@@ -7138,7 +7528,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/1973",
       "credit_work_ids": [
         "godfather"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1962 году этого студента киношколы взял в помощники Роджер Корман, известный мастер малобюджетного кино.",
+          "text_en": "In 1962 the low-budget master Roger Corman hired this film student as his assistant."
+        },
+        {
+          "text_ru": "Его сценарий «Паттона» сначала отложили, но исполнитель главной роли Джордж К. Скотт настоял именно на этой версии.",
+          "text_en": "His script for “Patton” was set aside at first, until the star George C. Scott insisted on that very version."
+        },
+        {
+          "text_ru": "Роман Марио Пьюзо он сперва назвал довольно дешёвым чтивом и от экранизации отказался, а потом согласился, в том числе из-за денег.",
+          "text_en": "He first called Mario Puzo’s novel pretty cheap stuff and turned down the job, then accepted it, partly for the money."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Francis_Ford_Coppola"
     },
     {
       "id": "brando",
@@ -7153,7 +7558,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/1973",
       "credit_work_ids": [
         "godfather"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Ещё в начале карьеры актёр стал читать реплики со шпаргалок вместо того, чтобы учить роль наизусть.",
+          "text_en": "Early in his career the actor began relying on cue cards instead of memorising his lines."
+        },
+        {
+          "text_ru": "Из военной академии будущего актёра решили исключить, хотя товарищи считали наказание слишком суровым и заступались за него.",
+          "text_en": "The faculty of his military academy voted to expel the future actor, although fellow students thought this too harsh and backed him."
+        },
+        {
+          "text_ru": "Получив «Оскар» за гангстерскую роль, актёр отказался от него и отправил вместо себя на церемонию Сачин Литлфезер.",
+          "text_en": "The actor declined the Oscar for his gangster role and sent Sacheen Littlefeather to the ceremony in his place."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Marlon_Brando"
     },
     {
       "id": "pacino",
@@ -7168,7 +7588,22 @@
       "source_url": "https://catalog.afi.com/Person/3675-Al-Pacino",
       "credit_work_ids": [
         "godfather"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Чтобы прокормиться, будущий актёр работал курьером, уборщиком посуды, дворником, телефонистом, билетёром и почтовым служащим.",
+          "text_en": "To support himself, the future actor worked as a messenger, busboy, janitor, switchboard operator, usher and postal clerk."
+        },
+        {
+          "text_ru": "В студии Герберта Бергхофа он учился бесплатно, а взамен убирал коридоры и танцевальные классы.",
+          "text_en": "At HB Studio he took classes for free in exchange for cleaning the hallways and dance studios."
+        },
+        {
+          "text_ru": "Коппола выбрал этого малоизвестного тогда актёра на роль, обойдя Николсона, Редфорда и Битти, хотя руководство студии хотело звезду.",
+          "text_en": "Coppola picked the then little-known actor over Nicholson, Redford and Beatty, although studio executives wanted a bigger name."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Al_Pacino"
     },
     {
       "id": "lucas",
@@ -7183,7 +7618,22 @@
       "source_url": "https://www.loc.gov/item/n2002131479/",
       "credit_work_ids": [
         "star_wars"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В юности он мечтал стать гонщиком, но в 1962 году попал в тяжёлую аварию: ремень безопасности лопнул, водителя выбросило из машины, и это спасло ему жизнь.",
+          "text_en": "As a teenager he wanted to race cars, until a 1962 crash in which his seat belt snapped and threw him clear, saving his life."
+        },
+        {
+          "text_ru": "Режиссёр хотел экранизировать любимый с детства сериал «Флэш Гордон», но не получил прав и придумал собственную космическую сагу.",
+          "text_en": "He wanted to adapt his childhood favourite serial “Flash Gordon”, but could not get the rights and invented his own space adventure instead."
+        },
+        {
+          "text_ru": "Вместо повышенного гонорара он выторговал у студии права на лицензионные товары и продолжения своего фильма.",
+          "text_en": "Instead of asking for a bigger fee, he negotiated control of the merchandising and sequel rights to his film."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/George_Lucas"
     },
     {
       "id": "hamill",
@@ -7198,7 +7648,22 @@
       "source_url": "https://www.loc.gov/item/n2007062741/",
       "credit_work_ids": [
         "star_wars"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "С 1992 года актёр озвучивает Джокера, начав с мультсериала про Бэтмена, и эта работа стала самой известной среди его голосовых ролей.",
+          "text_en": "From 1992, starting with the animated Batman series, the actor voiced the Joker, his best-known voice role."
+        },
+        {
+          "text_ru": "До космической саги молодой актёр снимался в мыльной опере «Главный госпиталь».",
+          "text_en": "Before the space saga, the young actor had a recurring role in the soap opera General Hospital."
+        },
+        {
+          "text_ru": "Чтобы отойти от образа джедая, актёр играл в театре, в том числе в спектаклях «Человек-слон» и «Амадей».",
+          "text_en": "To distance himself from his Jedi image, the actor took stage roles, including in The Elephant Man and Amadeus."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mark_Hamill"
     },
     {
       "id": "fisher",
@@ -7213,7 +7678,22 @@
       "source_url": "https://www.loc.gov/item/no2017062420/",
       "credit_work_ids": [
         "star_wars"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Актриса полтора года училась в лондонской Центральной школе речи и драмы.",
+          "text_en": "The actress spent 18 months studying at London's Central School of Speech and Drama."
+        },
+        {
+          "text_ru": "Она много лет была востребованным «сценарным доктором» и без упоминания в титрах дорабатывала чужие голливудские сценарии.",
+          "text_en": "For years she was one of Hollywood's sought-after script doctors, polishing other people's screenplays without screen credit."
+        },
+        {
+          "text_ru": "Её первый роман «Открытки с края бездны», во многом автобиографический, рассказывал о зависимости и отношениях с матерью и стал бестселлером.",
+          "text_en": "Her debut novel, “Postcards from the Edge”, drew on her own addiction and her relationship with her mother and became a bestseller."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Carrie_Fisher"
     },
     {
       "id": "morrison",
@@ -7228,7 +7708,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1993/morrison/facts/",
       "credit_work_ids": [
         "beloved"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Одна растя двоих детей, она вставала каждый день в четыре утра, чтобы писать свой первый роман.",
+          "text_en": "Raising two children on her own, she got up at four every morning to write her first novel."
+        },
+        {
+          "text_ru": "Её привычное имя выросло из крестильного: в 12 лет будущая писательница стала католичкой и взяла имя Антоний.",
+          "text_en": "Her familiar first name grew out of a baptismal one: at twelve she became a Catholic and took the name Anthony."
+        },
+        {
+          "text_ru": "Историю Маргарет Гарнер, порабощённой женщины, вдохновившую её знаменитый роман, писательница нашла, составляя сборник «Чёрная книга».",
+          "text_en": "She came across the story of Margaret Garner, the enslaved woman who inspired her famous novel, while compiling “The Black Book”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Toni_Morrison"
     },
     {
       "id": "miyazaki",
@@ -7243,7 +7738,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/2003",
       "credit_work_ids": [
         "spirited"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Режиссёр окончил университет Гакусюин по политологии и экономике, а на студию Toei пришёл в 1963 году рисовать промежуточные кадры.",
+          "text_en": "The director took a degree in political science and economics at Gakushuin, then joined Toei in 1963 as an in-between artist."
+        },
+        {
+          "text_ru": "Семейная фирма, где работал отец режиссёра, во время войны выпускала рули для истребителей.",
+          "text_en": "The family company where the director's father worked made rudders for fighter planes during the war."
+        },
+        {
+          "text_ru": "Придумать фильм для десятилетних девочек режиссёра подтолкнули дочери друзей, отдыхавшие с его семьёй в горном домике.",
+          "text_en": "Friends' daughters who stayed with his family at a mountain cabin inspired the director to make a film for ten-year-old girls."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Hayao_Miyazaki"
     },
     {
       "id": "jackson",
@@ -7258,7 +7768,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/2004",
       "credit_work_ids": [
         "lotr"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 16 лет будущий режиссёр бросил школу и около семи лет работал фотогравёром в веллингтонской газете, копя на киноаппаратуру.",
+          "text_en": "The future director left school at 16 and spent about seven years as a newspaper photo-engraver in Wellington, saving for film equipment."
+        },
+        {
+          "text_ru": "Его дебютная комедия ужасов «В плохом вкусе» снималась в основном по выходным и несколько лет, а потом попала в Канны.",
+          "text_en": "His debut splatter comedy, “Bad Taste”, was shot mostly on weekends over several years and went on to premiere at Cannes."
+        },
+        {
+          "text_ru": "Режиссёр собрал больше сорока летающих военных самолётов эпохи Первой мировой войны.",
+          "text_en": "The director has amassed a collection of more than 40 airworthy warplanes of the First World War era."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Peter_Jackson"
     },
     {
       "id": "wood",
@@ -7273,7 +7798,22 @@
       "source_url": "https://catalog.afi.com/Person/41212-Elijah-Wood",
       "credit_work_ids": [
         "lotr"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Чтобы получить роль хоббита, он прислал видеопробу, где в костюме Фродо читал отрывки из книги.",
+          "text_en": "To land a hobbit role, he sent in an audition tape of himself dressed as Frodo, reading lines from the book."
+        },
+        {
+          "text_ru": "Кинодебют этого актёра состоялся в восемь лет: в фильме «Назад в будущее 2» он сыграл мальчишку из 2015 года.",
+          "text_en": "This actor made his film debut at eight, playing a boy from the year 2015 in “Back to the Future Part II”."
+        },
+        {
+          "text_ru": "Актёр выступает и как диджей: вместе с другом Заком Коуи он гастролирует дуэтом по разным странам.",
+          "text_en": "The actor also works as a DJ, touring internationally in a duo with his friend Zach Cowie."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Elijah_Wood"
     },
     {
       "id": "bong",
@@ -7288,7 +7828,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/2020",
       "credit_work_ids": [
         "parasite"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий режиссёр изучал социологию в университете Ёнсе и там вместе со студентами соседних вузов основал киноклуб «Жёлтая дверь».",
+          "text_en": "The future director studied sociology at Yonsei University and co-founded a film club called Yellow Door with students from nearby schools."
+        },
+        {
+          "text_ru": "Дед режиссёра по матери, Пак Тхэ Вон, был писателем, а отец занимался графическим дизайном и преподавал искусство.",
+          "text_en": "The director's maternal grandfather, Park Taewon, was an author, and his father was a graphic designer and art professor."
+        },
+        {
+          "text_ru": "Режиссёр называет японского мангаку Наоки Урасаву величайшим рассказчиком нашего времени и признаёт его влияние.",
+          "text_en": "The director has called manga artist Naoki Urasawa the greatest storyteller of our time and cites him as an influence."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Bong_Joon-ho"
     },
     {
       "id": "song",
@@ -7303,7 +7858,22 @@
       "source_url": "https://www.oscars.org/oscars/ceremonies/2020",
       "credit_work_ids": [
         "parasite"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1991 году будущий актёр приехал в Сеул и пришёл в театр «Ёну», готовый работать там хоть уборщиком.",
+          "text_en": "In 1991 the future actor moved to Seoul and approached the Yeonwoo theatre company, offering to help even as a cleaner."
+        },
+        {
+          "text_ru": "Его первой работой в кино стала роль статиста в фильме Хон Сан-су «День, когда свинья упала в колодец».",
+          "text_en": "His first film job was a part as an extra in Hong Sang-soo's “The Day a Pig Fell into the Well”."
+        },
+        {
+          "text_ru": "За роль в фильме «Посредник» он получил в Каннах приз лучшему актёру, чего до него не добивался ни один кореец.",
+          "text_en": "His role in “Broker” won him Best Actor at Cannes, making him the first Korean to receive that prize."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Song_Kang-ho"
     },
     {
       "id": "miranda",
@@ -7319,7 +7889,22 @@
       "source_url": "https://www.loc.gov/item/2022630104/",
       "credit_work_ids": [
         "hamilton"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первый черновик мюзикла «На высотах» он написал в 1999 году, будучи второкурсником Уэслианского университета.",
+          "text_en": "He wrote the first draft of “In the Heights” in 1999, as a sophomore at Wesleyan University."
+        },
+        {
+          "text_ru": "В 2008 году он взял с собой в отпуск биографию Александра Гамильтона, написанную Роном Черноу, и увидел в ней будущий спектакль.",
+          "text_en": "On holiday in 2008 he read Ron Chernow’s biography of Alexander Hamilton, which inspired his next show."
+        },
+        {
+          "text_ru": "В 2003 году этот автор стал одним из основателей труппы Freestyle Love Supreme, импровизирующей в жанре хип-хоп.",
+          "text_en": "In 2003 this writer co-founded Freestyle Love Supreme, a hip-hop improv group."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Lin-Manuel_Miranda"
     },
     {
       "id": "kubrick",
@@ -7335,7 +7920,22 @@
       "credit_work_ids": [
         "space_odyssey_2001",
         "clockwork_orange_film"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В молодости этот режиссёр подрабатывал шахматами: играл на четвертаки в парке Вашингтон-сквер и клубах Манхэттена.",
+          "text_en": "As a young man this director earned extra money playing chess for quarters in Washington Square Park and Manhattan clubs."
+        },
+        {
+          "text_ru": "Ради съёмок при свечах в «Барри Линдоне» режиссёр использовал особый светосильный объектив Zeiss, первоначально созданный для НАСА.",
+          "text_en": "To shoot by candlelight in Barry Lyndon, the director used a special fast Zeiss lens originally developed for NASA."
+        },
+        {
+          "text_ru": "Первый фильм режиссёра, 16-минутную документальную ленту о боксёре Уолтере Картье, он снял во многом на собственные деньги.",
+          "text_en": "The director's first film, a 16-minute documentary about boxer Walter Cartier, was largely paid for out of his own pocket."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Stanley_Kubrick"
     },
     {
       "id": "spielberg",
@@ -7350,7 +7950,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Steven_Spielberg",
       "credit_work_ids": [
         "jaws_film"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Мальчиком он снял девятиминутный вестерн на 8-миллиметровую плёнку, чтобы получить бойскаутский значок по фотографии.",
+          "text_en": "As a boy he made a nine-minute 8 mm Western to earn a Boy Scout merit badge in photography."
+        },
+        {
+          "text_ru": "Юношей он познакомился с заведующим студийной библиотекой «Юниверсал», получил пропуск на три дня и провёл там всё лето неофициальным учеником.",
+          "text_en": "As a youth he got a three-day pass from Universal's studio librarian and ended up spending the summer there as an unofficial apprentice."
+        },
+        {
+          "text_ru": "Свой ранний фильм «Дуэль», где грузовик-цистерна преследует коммивояжёра, режиссёр описывал как «Годзиллу против Бэмби».",
+          "text_en": "The director described his early film “Duel”, in which a tanker truck hounds a salesman, as “Godzilla vs. Bambi”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Steven_Spielberg"
     },
     {
       "id": "scorsese",
@@ -7366,7 +7981,22 @@
       "credit_work_ids": [
         "taxi_driver",
         "the_departed"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий режиссёр собирался стать священником и поступил в подготовительную семинарию, но не продержался там дольше года.",
+          "text_en": "This director first wanted to be a priest and entered a preparatory seminary, but lasted only one year."
+        },
+        {
+          "text_ru": "Он был ассистентом режиссёра и одним из монтажёров документального фильма о фестивале в Вудстоке.",
+          "text_en": "He served as assistant director and one of the editors on the documentary about the Woodstock festival."
+        },
+        {
+          "text_ru": "Ради спасения и реставрации старых фильмов он в 1990 году основал организацию The Film Foundation.",
+          "text_en": "To save and restore old movies, he founded The Film Foundation in 1990."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Martin_Scorsese"
     },
     {
       "id": "tarkovsky",
@@ -7382,7 +8012,22 @@
       "credit_work_ids": [
         "solaris_film",
         "stalker_film"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До кинематографа будущий режиссёр изучал арабский язык в Институте востоковедения, но курс не окончил.",
+          "text_en": "Before cinema, the future director studied Arabic at the Oriental Institute in Moscow but did not finish the course."
+        },
+        {
+          "text_ru": "Решение заняться кино будущий режиссёр принял во время годичной экспедиции на реку Курейку в Красноярском крае.",
+          "text_en": "The future director decided to study film during a year-long expedition to the Kureyka River in Krasnoyarsk Krai."
+        },
+        {
+          "text_ru": "Отцом этого режиссёра был поэт и переводчик Арсений Александрович, ушедший из семьи, когда сыну было около трёх лет.",
+          "text_en": "This director's father was the poet and translator Arseny, who left the family when his son was about three."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Andrei_Tarkovsky"
     },
     {
       "id": "eisenstein",
@@ -7397,7 +8042,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Sergei_Eisenstein",
       "credit_work_ids": [
         "battleship_potemkin"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "По примеру отца он учился на инженера-строителя в Петрограде, но в 1918 году бросил институт и вступил в Красную армию.",
+          "text_en": "Following his father's profession, he trained as a civil engineer in Petrograd, but left in 1918 to join the Red Army."
+        },
+        {
+          "text_ru": "Служа в Минске, будущий режиссёр увлёкся театром кабуки, взялся за японский и выучил около 300 иероглифов.",
+          "text_en": "Posted to Minsk, the future director discovered kabuki, took up Japanese and learned about 300 kanji."
+        },
+        {
+          "text_ru": "Прежде чем снимать кино, он работал в театре Пролеткульта и оформлял спектакли для Всеволода Мейерхольда.",
+          "text_en": "Before making films he worked in the Proletkult theatre and did design work for Vsevolod Meyerhold."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Sergei_Eisenstein"
     },
     {
       "id": "ingmar_bergman",
@@ -7413,7 +8073,22 @@
       "credit_work_ids": [
         "seventh_seal",
         "fanny_and_alexander"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В девять лет будущий режиссёр выменял набор оловянных солдатиков на волшебный фонарь.",
+          "text_en": "At nine the future director traded a set of tin soldiers for a magic lantern."
+        },
+        {
+          "text_ru": "Мальчиком он устраивал кукольные спектакли по пьесам Стриндберга, сам мастерил декорации и свет и говорил за всех персонажей.",
+          "text_en": "As a boy he staged Strindberg plays with puppets, building the sets and lights and speaking all the parts himself."
+        },
+        {
+          "text_ru": "Построение кадра он доверял оператору Свену Нюквисту и лишь коротко обсуждал с ним настроение сцены утром перед съёмкой.",
+          "text_en": "He left shot composition to cinematographer Sven Nykvist, only briefly discussing the mood on the morning of the shoot."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ingmar_Bergman"
     },
     {
       "id": "fellini",
@@ -7429,7 +8104,22 @@
       "credit_work_ids": [
         "la_dolce_vita",
         "eight_and_a_half"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "После освобождения Рима будущий режиссёр открыл с приятелем лавочку и зарабатывал карикатурами на американских солдат.",
+          "text_en": "After the liberation of Rome, the future director ran a shop with a friend, making a living by drawing caricatures of American soldiers."
+        },
+        {
+          "text_ru": "От фамилии фотографа Папараццо из фильма этого режиссёра пошло слово «папарацци».",
+          "text_en": "The word “paparazzi” comes from Paparazzo, a photographer in one of this director's films."
+        },
+        {
+          "text_ru": "Ещё в 1938 году будущий режиссёр напечатал во Флоренции свою первую карикатуру, а потом вёл колонку в юмористическом журнале Marc'Aurelio.",
+          "text_en": "In 1938 the future director had his first cartoon printed in Florence, and later wrote a column for the humour magazine Marc'Aurelio."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Federico_Fellini"
     },
     {
       "id": "truffaut",
@@ -7444,7 +8134,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
       "credit_work_ids": [
         "four_hundred_blows"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В молодости он пытался дезертировать из армии и попал в военную тюрьму, откуда его вызволил критик Андре Базен.",
+          "text_en": "As a young man he tried to desert from the army and landed in military prison, until the critic André Bazin got him released."
+        },
+        {
+          "text_ru": "За злые рецензии его прозвали «могильщиком французского кино» и не пригласили в Канны, а уже в 1959 году он получил там приз за режиссуру.",
+          "text_en": "His harsh reviews earned him a ban from Cannes in 1958; a year later he won the festival's Best Director award."
+        },
+        {
+          "text_ru": "Французский режиссёр сыграл учёного Клода Лакомба в фильме Спилберга «Близкие контакты третьей степени».",
+          "text_en": "The French director played the scientist Claude Lacombe in Spielberg's “Close Encounters of the Third Kind”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut"
     },
     {
       "id": "ray",
@@ -7459,7 +8164,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Satyajit_Ray",
       "credit_work_ids": [
         "pather_panchali_film"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До кино он работал художником в британском рекламном агентстве D.J. Keymer в Калькутте.",
+          "text_en": "Before making films he worked as a visualiser at the British advertising agency D.J. Keymer in Calcutta."
+        },
+        {
+          "text_ru": "В 1950 году в Лондоне он посмотрел «Похитителей велосипедов» и вышел из зала с твёрдым решением стать режиссёром.",
+          "text_en": "In London in 1950 he saw “Bicycle Thieves” and walked out of the theatre determined to become a filmmaker."
+        },
+        {
+          "text_ru": "Этот кинематографист придумывал и шрифты: один из них, названный в его честь, победил на международном конкурсе 1971 года.",
+          "text_en": "This filmmaker also designed typefaces; one bearing his name won an international competition in 1971."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Satyajit_Ray"
     },
     {
       "id": "wong",
@@ -7474,7 +8194,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Wong_Kar-wai",
       "credit_work_ids": [
         "in_the_mood_for_love"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Режиссёр учился графическому дизайну в Гонконгском политехническом, а потом прошёл курсы телесети TVB и писал сценарии сериалов.",
+          "text_en": "The director studied graphic design at Hong Kong Polytechnic, then trained at the TVB network and wrote for soap operas."
+        },
+        {
+          "text_ru": "Снимать по готовому сценарию режиссёру скучно: он начинает работу без него и полагается на чутьё и импровизацию.",
+          "text_en": "This director finds filming from a finished script boring, and starts shooting without one, relying on instinct and improvisation."
+        },
+        {
+          "text_ru": "Ребёнком режиссёр переехал из Шанхая в Гонконг и, по его словам, чувствовал себя одиноко в незнакомом городе.",
+          "text_en": "The director moved from Shanghai to Hong Kong as a child and has said he felt isolated in the unfamiliar city."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Wong_Kar-wai"
     },
     {
       "id": "zhang",
@@ -7489,7 +8224,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Zhang_Yimou",
       "credit_work_ids": [
         "hero_2002"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До кино будущий режиссёр три года работал в деревне и семь лет на хлопкоткацкой фабрике в городе Сяньяне.",
+          "text_en": "Before cinema, the future director spent three years as a farm labourer and seven at a cotton textile mill in Xianyang."
+        },
+        {
+          "text_ru": "Чтобы купить свой первый фотоаппарат, он сдавал кровь за деньги.",
+          "text_en": "To buy his very first camera, the young man sold his own blood."
+        },
+        {
+          "text_ru": "В Пекинскую киноакадемию его сначала не приняли: на операторский факультет брали до 22 лет, а ему было уже 28.",
+          "text_en": "The Beijing Film Academy first turned him down: at 28 he was well over the cinematography department's age limit of 22."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Zhang_Yimou"
     },
     {
       "id": "ozu",
@@ -7504,7 +8254,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Yasujir%C5%8D_Ozu",
       "credit_work_ids": [
         "tokyo_story"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Работая с постоянным соавтором Кого Нодой, он измерял продвижение сценария числом выпитых бутылок сакэ.",
+          "text_en": "Working with his regular co-writer Kogo Noda, he measured progress on a script by the number of sake bottles they had emptied."
+        },
+        {
+          "text_ru": "До кино будущий режиссёр некоторое время замещал учителя в школе префектуры Миэ.",
+          "text_en": "Before entering cinema he spent a spell as a substitute teacher at a school in Mie prefecture."
+        },
+        {
+          "text_ru": "На его могиле в храме Энгаку-дзи нет имени, только иероглиф «му», то есть «ничто».",
+          "text_en": "His grave at the Engaku-ji temple bears no name, only the character “mu”, meaning nothingness."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Yasujir%C5%8D_Ozu"
     },
     {
       "id": "tarantino",
@@ -7519,7 +8284,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Quentin_Tarantino",
       "credit_work_ids": [
         "pulp_fiction"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Пять лет будущий режиссёр проработал в видеопрокате Video Archives и говорил, что вместо киношколы просто ходил в кино.",
+          "text_en": "The future director spent five years at the Video Archives rental store and has said he did not go to film school, he went to films."
+        },
+        {
+          "text_ru": "Сыграв двойника Элвиса в сериале «Золотые девочки», будущий режиссёр на эти деньги держался, пока готовил свой дебют.",
+          "text_en": "His fee for playing an Elvis impersonator on The Golden Girls helped the future director get by while preparing his debut."
+        },
+        {
+          "text_ru": "Фильм «День рождения моего лучшего друга» режиссёр так и не закончил, но часть диалогов из него попала в «Настоящую любовь».",
+          "text_en": "The director never finished My Best Friend's Birthday, but some of its dialogue ended up in True Romance."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Quentin_Tarantino"
     },
     {
       "id": "nolan",
@@ -7535,7 +8315,22 @@
       "credit_work_ids": [
         "inception",
         "oppenheimer_film"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий режиссёр изучал английскую литературу в Университетском колледже Лондона, выбрав его ради монтажной и кинокамер.",
+          "text_en": "The future director studied English literature at University College London, choosing it for its editing suite and film cameras."
+        },
+        {
+          "text_ru": "Свой первый полнометражный фильм «Преследование» он снимал по выходным целый год, в основном с друзьями и примерно за три тысячи фунтов.",
+          "text_en": "He shot his debut feature, “Following”, on weekends over a year, mostly with friends and for about £3,000."
+        },
+        {
+          "text_ru": "У этого режиссёра нет ни смартфона, ни электронной почты, а сценарии актёрам он предпочитает приносить лично.",
+          "text_en": "This director has no smartphone or email address and prefers to deliver scripts to actors by hand."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Christopher_Nolan"
     },
     {
       "id": "lynch",
@@ -7550,7 +8345,22 @@
       "source_url": "https://en.wikipedia.org/wiki/David_Lynch",
       "credit_work_ids": [
         "mulholland_drive"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В кино его привело желание увидеть, как его картины задвигаются: сначала он учился живописи.",
+          "text_en": "A painter by training, he turned to film because he wished to see his paintings move."
+        },
+        {
+          "text_ru": "Пока снимался «Голова-ластик», режиссёр добывал деньги, разнося по подписчикам газету The Wall Street Journal.",
+          "text_en": "While making “Eraserhead”, the director earned money on a paper route delivering The Wall Street Journal."
+        },
+        {
+          "text_ru": "Фильм «Малхолланд Драйв» вырос из двухчасового пилота, который он снял для задуманного телесериала.",
+          "text_en": "“Mulholland Drive” grew out of a two-hour pilot he shot for a planned television series."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/David_Lynch"
     },
     {
       "id": "chaplin",
@@ -7567,7 +8377,22 @@
       "credit_work_ids": [
         "modern_times",
         "great_dictator"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Ребёнком этот комик выступал в мюзик-холлах с труппой «Восемь ланкаширских парней», танцевавшей чечётку в деревянных башмаках.",
+          "text_en": "As a child this comedian toured the music halls with the Eight Lancashire Lads, a clog-dancing troupe."
+        },
+        {
+          "text_ru": "Придумывая костюм своего героя, артист хотел, чтобы всё спорило друг с другом: широкие штаны и тесный пиджак, маленькая шляпа и большие башмаки.",
+          "text_en": "Designing his character's costume, the performer wanted everything to clash: baggy pants and tight coat, small hat and large shoes."
+        },
+        {
+          "text_ru": "Фред Карно поначалу сомневался в этом артисте: щуплый угрюмый юнец казался слишком застенчивым для сцены.",
+          "text_en": "Fred Karno at first doubted this performer, a puny, sullen youngster who looked too shy to do any good in the theatre."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Charlie_Chaplin"
     },
     {
       "id": "lang",
@@ -7583,7 +8408,22 @@
       "credit_work_ids": [
         "metropolis_film",
         "m_1931"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В Вене будущий режиссёр начинал учиться на инженера-строителя, но затем перешёл к изучению искусства.",
+          "text_en": "In Vienna the future director began by studying civil engineering and then switched to art."
+        },
+        {
+          "text_ru": "На фронте Первой мировой он был четырежды ранен и потерял зрение на правый глаз.",
+          "text_en": "Serving in the First World War, he was wounded four times and lost the sight of his right eye."
+        },
+        {
+          "text_ru": "По его рассказу, Геббельс предложил ему возглавить студию УФА, и в тот же вечер он бежал в Париж. Историки в этом сомневаются.",
+          "text_en": "By his own account, Goebbels offered him the top job at UFA and he fled to Paris that evening, a story historians doubt."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fritz_Lang"
     },
     {
       "id": "wajda",
@@ -7599,7 +8439,22 @@
       "credit_work_ids": [
         "ashes_and_diamonds_film",
         "man_of_iron"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1942 году, во время немецкой оккупации, будущий режиссёр вступил в подпольную Армию Крайову.",
+          "text_en": "In 1942, during the German occupation, the future director joined the underground Home Army."
+        },
+        {
+          "text_ru": "Прежде чем заняться кино, он учился на живописца в краковской Академии изящных искусств.",
+          "text_en": "Before turning to cinema he studied painting at the Academy of Fine Arts in Kraków."
+        },
+        {
+          "text_ru": "По его инициативе в Кракове в 1994 году открылся центр японского искусства и техники.",
+          "text_en": "In 1994 he founded a centre of Japanese art and technology in Kraków."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Andrzej_Wajda"
     },
     {
       "id": "almodovar",
@@ -7614,7 +8469,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Pedro_Almod%C3%B3var",
       "credit_work_ids": [
         "all_about_my_mother"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий режиссёр 12 лет служил в испанской телефонной компании и с первой зарплаты купил камеру «Супер-8».",
+          "text_en": "The future director spent 12 years working for Spain's telephone company and bought a Super-8 camera with his first paycheck."
+        },
+        {
+          "text_ru": "Франко закрыл Национальную киношколу в Мадриде, и этому режиссёру пришлось учиться ремеслу самостоятельно.",
+          "text_en": "Franco closed the National School of Cinema in Madrid, so this director had to teach himself the craft."
+        },
+        {
+          "text_ru": "В 1986 году режиссёр вместе с младшим братом Агустином основал собственную студию El Deseo.",
+          "text_en": "In 1986 the director founded his own production company, El Deseo, with his younger brother Agustín."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Pedro_Almod%C3%B3var"
     },
     {
       "id": "villeneuve",
@@ -7630,7 +8500,22 @@
       "credit_work_ids": [
         "arrival_film",
         "dune_2021"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Путь в кино будущему режиссёру открыла победа в молодёжном конкурсе La Course Europe-Asie канала «Радио-Канада».",
+          "text_en": "An early break for the future director came when he won La Course Europe-Asie, a youth filmmaking contest run by Radio-Canada."
+        },
+        {
+          "text_ru": "После картины «Водоворот» он сделал долгий перерыв и вернулся в 2009 году с чёрно-белым «Политехом».",
+          "text_en": "After “Maelström” he stepped away from features for years, returning in 2009 with the black-and-white “Polytechnique”."
+        },
+        {
+          "text_ru": "До того как заняться кино в Квебекском университете в Монреале, он изучал естественные науки в колледже Труа-Ривьера.",
+          "text_en": "Before studying film at the University of Quebec in Montreal, he studied science at a college in Trois-Rivières."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Denis_Villeneuve"
     },
     {
       "id": "del_toro",
@@ -7646,7 +8531,22 @@
       "credit_work_ids": [
         "pans_labyrinth",
         "shape_of_water"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Грим и спецэффекты будущий режиссёр изучал у знаменитого мастера Дика Смита.",
+          "text_en": "The future director studied special effects and make-up with the artist Dick Smith."
+        },
+        {
+          "text_ru": "Десять лет он проработал гримёром спецэффектов и основал собственную компанию Necropia.",
+          "text_en": "He spent ten years as a special-effects make-up designer and formed his own company, Necropia."
+        },
+        {
+          "text_ru": "Для своих книг, постеров и рабочих реликвий этому кинематографисту понадобились целых два отдельных дома.",
+          "text_en": "This filmmaker owns two whole houses devoted to his books, poster art and work memorabilia."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Guillermo_del_Toro"
     },
     {
       "id": "kieslowski",
@@ -7661,7 +8561,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski",
       "credit_work_ids": [
         "three_colours_red"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 16 лет будущий режиссёр поступил в училище пожарных, но через три месяца бросил его.",
+          "text_en": "At sixteen the future director entered a firefighters' training school but dropped out after three months."
+        },
+        {
+          "text_ru": "В киношколу Лодзи этого поляка дважды не принимали, и поступил он только с третьей попытки.",
+          "text_en": "The Łódź Film School turned this Pole down twice before admitting him on the third attempt."
+        },
+        {
+          "text_ru": "После каннской премьеры своей последней картины в 1994 году режиссёр объявил, что уходит из кино.",
+          "text_en": "After the Cannes premiere of his last film in 1994, the director announced that he was retiring from filmmaking."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski"
     },
     {
       "id": "kusturica",
@@ -7677,7 +8592,22 @@
       "credit_work_ids": [
         "when_father_away",
         "underground_1995"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Режиссёр учился кино в Праге и в 1978 году окончил знаменитую школу ФАМУ.",
+          "text_en": "The director studied filmmaking in Prague, graduating from the FAMU film school in 1978."
+        },
+        {
+          "text_ru": "Деревню Дрвенград, построенную для съёмок фильма «Жизнь как чудо», он потом сделал своим домом и местом кинофестиваля.",
+          "text_en": "He built a wooden village, Drvengrad, for his film “Life Is a Miracle”, then made it his home and the site of a film festival."
+        },
+        {
+          "text_ru": "Он и сам снимается у других: в фильме Патриса Леконта «Вдова с острова Сен-Пьер» сыграл приговорённого преступника.",
+          "text_en": "He also acts for other directors, playing a convict in Patrice Leconte's “The Widow of St. Pierre”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Emir_Kusturica"
     },
     {
       "id": "mikhalkov",
@@ -7693,7 +8623,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Nikita_Mikhalkov",
       "credit_work_ids": [
         "burnt_by_the_sun"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец этого режиссёра писал детские стихи и тексты государственных гимнов.",
+          "text_en": "This director’s father wrote children’s literature and lyrics for national anthems."
+        },
+        {
+          "text_ru": "Ещё студентом он сыграл в фильме Георгия Данелии «Я шагаю по Москве».",
+          "text_en": "While still a student, he appeared in Georgiy Daneliya’s film “Walking the Streets of Moscow”."
+        },
+        {
+          "text_ru": "Режиссуру он изучал во ВГИКе у Михаила Ромма, а до этого учился в театральном училище имени Щукина.",
+          "text_en": "He studied directing under Mikhail Romm at VGIK, after training at the Shchukin theatre school."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nikita_Mikhalkov"
     },
     {
       "id": "leone",
@@ -7709,7 +8654,22 @@
       "credit_work_ids": [
         "good_bad_ugly",
         "once_upon_west"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "С будущим соавтором, композитором Эннио Морриконе, этот режиссёр учился в одном классе начальной школы.",
+          "text_en": "This director was a third-grade classmate of his future collaborator, the composer Ennio Morricone."
+        },
+        {
+          "text_ru": "Свой путь в кино этот итальянец начинал ассистентом Витторио Де Сики на «Похитителях велосипедов», а позже работал на «Бен-Гуре».",
+          "text_en": "This Italian started out as an assistant to Vittorio De Sica on Bicycle Thieves and later worked on Ben-Hur."
+        },
+        {
+          "text_ru": "Этот постановщик имел обыкновение снимать сцены под звучащую музыку своего композитора.",
+          "text_en": "This filmmaker had the habit of shooting scenes while his composer's music was playing."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Sergio_Leone"
     },
     {
       "id": "wes_anderson",
@@ -7724,7 +8684,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Wes_Anderson",
       "credit_work_ids": [
         "grand_budapest"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В детстве он снимал немые фильмы на отцовскую камеру с братьями и друзьями, хотя сначала хотел стать писателем.",
+          "text_en": "As a child he shot silent films on his father's camera with his brothers and friends, though his first ambition was to write."
+        },
+        {
+          "text_ru": "В Техасском университете он изучал философию и подрабатывал киномехаником.",
+          "text_en": "At the University of Texas he majored in philosophy and worked part-time as a film projectionist."
+        },
+        {
+          "text_ru": "Его первый полнометражный фильм «Бутылочная ракета» вырос из короткометражки, снятой вместе с Оуэном Уилсоном, его соседом по комнате, и Люком Уилсоном.",
+          "text_en": "His first feature, “Bottle Rocket”, grew out of a short he made with his roommate Owen Wilson and Owen's brother Luke."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Wes_Anderson"
     },
     {
       "id": "kalatozov",
@@ -7739,7 +8714,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Mikhail_Kalatozov",
       "credit_work_ids": [
         "cranes_flying"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Он изучал экономику и сменил несколько профессий, а в кино начинал актёром и оператором.",
+          "text_en": "He studied economics and tried many trades, then started in cinema as an actor and later a cameraman."
+        },
+        {
+          "text_ru": "Во время Второй мировой войны этот кинематографист служил атташе по культуре при советском посольстве в США.",
+          "text_en": "During the Second World War this filmmaker served as cultural attaché at the Soviet embassy in the United States."
+        },
+        {
+          "text_ru": "Его фильм «Я — Куба» заново открыли в 1990-е годы и показали Мартину Скорсезе и Фрэнсису Форду Копполе.",
+          "text_en": "His film “I Am Cuba” was rediscovered in the 1990s and shown to Martin Scorsese and Francis Ford Coppola."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mikhail_Kalatozov"
     },
     {
       "id": "murasaki",
@@ -7754,7 +8744,22 @@
       "source_url": "https://www.nippon.com/en/articles/-/13137",
       "credit_work_ids": [
         "tale_of_genji"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец этой писательницы, учёный, сокрушался, что она не родилась мужчиной: китайский она схватывала, слушая уроки брата.",
+          "text_en": "This writer's scholar father lamented that she was not born a man, as she picked up Chinese by listening to her brother's lessons."
+        },
+        {
+          "text_ru": "Служа при дворе, писательница тайком, когда рядом никого не было, учила императрицу Сёси китайскому языку.",
+          "text_en": "At court the writer secretly taught Empress Shōshi Chinese, choosing moments when no one else was around."
+        },
+        {
+          "text_ru": "Придворная дама, невзлюбившая писательницу, дразнила её за учёность прозвищем «Госпожа из хроник».",
+          "text_en": "A lady-in-waiting who disliked this writer mocked her learning with the nickname “Lady of the Chronicles”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Murasaki_Shikibu"
     },
     {
       "id": "goethe",
@@ -7770,7 +8775,22 @@
       "credit_work_ids": [
         "werther",
         "faust"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Получив юридическое образование, поэт открыл во Франкфурте адвокатскую практику, но уже первые дела вёл так напористо, что получил выговор.",
+          "text_en": "Trained in law, the poet opened a practice in Frankfurt and was soon reprimanded for handling his first cases too aggressively."
+        },
+        {
+          "text_ru": "При веймарском дворе этот поэт заседал в тайном совете, руководил военной комиссией и одно время ведал казной герцогства.",
+          "text_en": "At the Weimar court this poet sat on the privy council, headed the War Commission and for a time ran the duchy's exchequer."
+        },
+        {
+          "text_ru": "Вторую часть своей главной трагедии он завершил в 1832 году, и напечатали её уже после смерти автора.",
+          "text_en": "He completed the second part of his great tragedy in 1832, and it was published only after his death."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
     },
     {
       "id": "cao_xueqin",
@@ -7785,7 +8805,22 @@
       "source_url": "https://www.britannica.com/biography/Cao-Zhan",
       "credit_work_ids": [
         "dream_red_chamber"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Три поколения предков этого романиста ведали императорскими ткацкими мастерскими, пока в 1727 году имущество семьи не конфисковали.",
+          "text_en": "Three generations of this novelist’s family ran the imperial textile works, until their property was confiscated in 1727."
+        },
+        {
+          "text_ru": "В поздние годы он бедно жил в деревне к западу от Пекина и кормился продажей своих картин.",
+          "text_en": "In his later years he lived in poverty west of Beijing and got by selling his paintings."
+        },
+        {
+          "text_ru": "Часть его рукописи пропала: друзья или родственники брали страницы почитать.",
+          "text_en": "Some pages of his manuscript were lost after friends or relatives borrowed them."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Cao_Xueqin"
     },
     {
       "id": "pushkin",
@@ -7800,7 +8835,22 @@
       "source_url": "https://www.poetryfoundation.org/poets/alexander-pushkin",
       "credit_work_ids": [
         "eugene_onegin"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Поэт учился в самом первом выпуске Царскосельского лицея и окончил его в 1817 году.",
+          "text_en": "The poet belonged to the first graduating class of the Imperial Lyceum at Tsarskoye Selo, finishing in 1817."
+        },
+        {
+          "text_ru": "Прадед поэта по рождению африканец: мальчиком его похитили, увезли в Константинополь, а потом отдали Петру I.",
+          "text_en": "The poet's great-grandfather was an African boy kidnapped, taken to Constantinople and later given to Peter the Great."
+        },
+        {
+          "text_ru": "С 1824 по 1826 год поэт жил в ссылке в материнском имении Михайловское под Псковом.",
+          "text_en": "From 1824 to 1826 the poet lived in exile at his mother's estate of Mikhailovskoye near Pskov."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexander_Pushkin"
     },
     {
       "id": "gogol",
@@ -7816,7 +8866,22 @@
       "credit_work_ids": [
         "dead_souls",
         "inspector_general"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первую поэму «Ганц Кюхельгартен» он издал за свой счёт под псевдонимом В. Алов, а после насмешек критиков скупил и уничтожил тираж.",
+          "text_en": "He paid to publish his first poem under the pen name V. Alov; after critics mocked it, he bought up the copies and destroyed them."
+        },
+        {
+          "text_ru": "В 1834 году писатель стал профессором средневековой истории в Петербургском университете, не имея для этого подготовки, и вскоре ушёл.",
+          "text_en": "In 1834 the writer became a professor of medieval history in St. Petersburg with no qualifications for it, and soon resigned."
+        },
+        {
+          "text_ru": "Незадолго до смерти писатель сжёг рукописи, среди которых была большая часть второго тома его знаменитой поэмы.",
+          "text_en": "Shortly before his death the writer burned manuscripts that included most of the second part of his great novel."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nikolai_Gogol"
     },
     {
       "id": "dickens",
@@ -7831,7 +8896,22 @@
       "source_url": "https://dickensmuseum.com/collections/christmas-1/charles-dickens",
       "credit_work_ids": [
         "christmas_carol"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Свой псевдоним «Боз» он взял из домашнего прозвища младшего брата: «Мозес», сказанное с насморком, превратилось в «Бозес».",
+          "text_en": "His pen name “Boz” came from his youngest brother’s nickname: “Moses”, said with a head cold, became “Boses”."
+        },
+        {
+          "text_ru": "Выучив стенографию, будущий романист почти четыре года записывал судебные разбирательства.",
+          "text_en": "Having taught himself shorthand, the future novelist spent nearly four years reporting legal proceedings."
+        },
+        {
+          "text_ru": "У этого писателя жил говорящий ворон Грип, которого он вывел в романе «Барнеби Радж».",
+          "text_en": "This writer kept a talking pet raven called Grip and put it into his novel “Barnaby Rudge”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Charles_Dickens"
     },
     {
       "id": "dumas",
@@ -7846,7 +8926,22 @@
       "source_url": "https://gallica.bnf.fr/selections/fr/html/le-comte-de-monte-cristo-en-feuilleton",
       "credit_work_ids": [
         "monte_cristo"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Писатель работал со множеством помощников. Самый известный из них, Огюст Маке, судился за признание и добился денег, но не имени на обложке.",
+          "text_en": "The writer used many collaborators. The best known, Auguste Maquet, sued for recognition and won more money but no by-line."
+        },
+        {
+          "text_ru": "Среди книг романиста есть «Большой кулинарный словарь», вышедший уже после смерти автора, в 1873 году.",
+          "text_en": "Among the novelist's books is a Great Dictionary of Cuisine, published posthumously in 1873."
+        },
+        {
+          "text_ru": "Подружившись с Гарибальди, писатель в 1861 году основал в Италии газету в поддержку объединения страны.",
+          "text_en": "Having befriended Garibaldi, the writer founded a newspaper in 1861 to support Italian unification."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexandre_Dumas"
     },
     {
       "id": "charlotte_bronte",
@@ -7861,7 +8956,22 @@
       "source_url": "https://bronte.org.uk/about-the-brontes/the-lives-of-the-brontes",
       "credit_work_ids": [
         "jane_eyre"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В детстве она вместе с братом Брэнуэллом сочиняла крошечные книжки и журналы о выдуманной стране Стеклянного города.",
+          "text_en": "As a child she and her brother Branwell made tiny books and magazines about an imaginary world called Glass Town."
+        },
+        {
+          "text_ru": "Поэт-лауреат Роберт Саути ответил молодой писательнице, что литература не может и не должна быть делом жизни женщины.",
+          "text_en": "The Poet Laureate Robert Southey told the young writer that literature “cannot be the business of a woman's life, and it ought not to be”."
+        },
+        {
+          "text_ru": "Её первой книгой стал сборник стихов, изданный вместе с сёстрами под мужскими псевдонимами. Продали всего два экземпляра.",
+          "text_en": "Her first book, a volume of poems published with her sisters under pen names, sold only two copies."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Charlotte_Bront%C3%AB"
     },
     {
       "id": "melville",
@@ -7876,7 +8986,22 @@
       "source_url": "https://www.melville.org/hmmoby.htm",
       "credit_work_ids": [
         "moby_dick"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1842 году этот моряк с товарищем сбежал с китобойного судна на острове Нуку-Хива в Маркизском архипелаге.",
+          "text_en": "In 1842 this sailor and a shipmate jumped ship from a whaler at Nuku Hiva in the Marquesas."
+        },
+        {
+          "text_ru": "Рукопись повести «Билли Бадд» хранилась в семейной хлебнице, пока в 1919 году внучка не передала её исследователю.",
+          "text_en": "The manuscript of “Billy Budd” stayed in a family breadbox until 1919, when his granddaughter gave it to a scholar."
+        },
+        {
+          "text_ru": "Свой самый знаменитый роман он посвятил Натаниелю Готорну в знак восхищения его гением.",
+          "text_en": "He dedicated his most famous novel to Nathaniel Hawthorne, in token of admiration for his genius."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Herman_Melville"
     },
     {
       "id": "hugo",
@@ -7891,7 +9016,22 @@
       "source_url": "https://www.britannica.com/biography/Victor-Hugo",
       "credit_work_ids": [
         "les_miserables"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Кроме книг, этот писатель оставил после себя более четырёх тысяч рисунков.",
+          "text_en": "Besides his books, this writer produced more than four thousand drawings."
+        },
+        {
+          "text_ru": "В 15 лет будущий писатель получил похвальный отзыв Французской академии, и академики не поверили, что автор так юн.",
+          "text_en": "At fifteen the future writer won an honourable mention from the Académie Française, whose members refused to believe his age."
+        },
+        {
+          "text_ru": "По легенде, скорее всего выдуманной, писатель спросил издателя о продажах телеграммой из одного знака «?» и получил в ответ «!».",
+          "text_en": "A probably apocryphal story says the writer asked his publisher about sales by telegraphing “?” and received the reply “!”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Victor_Hugo"
     },
     {
       "id": "dostoevsky",
@@ -7906,7 +9046,22 @@
       "source_url": "https://www.britannica.com/biography/Fyodor-Dostoyevsky",
       "credit_work_ids": [
         "crime_punishment"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первой законченной литературной работой будущего романиста стал перевод «Евгении Гранде» Бальзака.",
+          "text_en": "The future novelist's first completed literary work was a translation of Balzac's “Eugénie Grandet”."
+        },
+        {
+          "text_ru": "В 1849 году писателя вывели на расстрел на Семёновском плацу, но в последний момент привезли письмо царя о замене казни.",
+          "text_en": "In 1849 the writer faced a firing squad in St. Petersburg until a last-moment letter from the tsar commuted the sentence."
+        },
+        {
+          "text_ru": "Роман «Игрок» он за 26 дней продиктовал двадцатилетней стенографистке Анне Сниткиной, на которой вскоре женился.",
+          "text_en": "In 26 days he dictated “The Gambler” to a 20-year-old stenographer, Anna Snitkina, whom he married a few months later."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fyodor_Dostoevsky"
     },
     {
       "id": "twain",
@@ -7921,7 +9076,22 @@
       "source_url": "https://www.britannica.com/biography/Mark-Twain",
       "credit_work_ids": [
         "huck_finn"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Псевдоним этого юмориста пришёл с реки: так лоцманы выкрикивали отметку глубины, безопасной для парохода.",
+          "text_en": "This humorist’s pen name came from the river: it was the leadsman’s cry marking a safe depth for a steamboat."
+        },
+        {
+          "text_ru": "Самым прибыльным из трёх его патентов оказался самоклеящийся альбом для вырезок.",
+          "text_en": "The most profitable of his three patents was a self-pasting scrapbook."
+        },
+        {
+          "text_ru": "В 1874 году свояченица устроила ему сюрприз: восьмиугольную беседку в стороне от дома, где он мог писать.",
+          "text_en": "In 1874 his sister-in-law surprised him with an octagonal gazebo, set apart from the house, to write in."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mark_Twain"
     },
     {
       "id": "wilde",
@@ -7937,7 +9107,22 @@
       "credit_work_ids": [
         "dorian_gray",
         "earnest"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1878 году будущий писатель получил в Оксфорде Ньюдигейтскую премию за поэму «Равенна», навеянную поездкой в этот город.",
+          "text_en": "In 1878 the future writer won Oxford's Newdigate Prize for “Ravenna”, a poem inspired by his visit to that city."
+        },
+        {
+          "text_ru": "Лекционное турне писателя по Америке в 1882 году планировали на четыре месяца, а из-за успеха оно растянулось почти на год.",
+          "text_en": "The writer's 1882 American lecture tour was planned for four months but proved so lucrative that it lasted almost a year."
+        },
+        {
+          "text_ru": "Свою «Саломею» драматург быстро написал по-французски, а лорд-камергер не разрешил ставить её из-за библейских персонажей.",
+          "text_en": "The playwright dashed off Salomé in French, and the Lord Chamberlain refused it a licence because it showed biblical characters."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Oscar_Wilde"
     },
     {
       "id": "mann",
@@ -7953,7 +9138,22 @@
       "credit_work_ids": [
         "buddenbrooks",
         "magic_mountain"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Прежде чем целиком уйти в литературу, будущий нобелевский лауреат служил в Южногерманском обществе страхования от пожаров.",
+          "text_en": "Before turning fully to literature, the future Nobel laureate worked at the South German Fire Insurance Company."
+        },
+        {
+          "text_ru": "Замысел романа о туберкулёзном санатории появился после того, как писатель несколько недель навещал жену в Давосе в 1912 году.",
+          "text_en": "His sanatorium novel was inspired by a few weeks spent visiting his wife at a sanatorium in Davos in 1912."
+        },
+        {
+          "text_ru": "Во время Второй мировой войны писатель обращался к немцам по Би-би-си с антинацистскими речами.",
+          "text_en": "During the Second World War the writer addressed Germans in anti-Nazi broadcasts on the BBC."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Thomas_Mann"
     },
     {
       "id": "soseki",
@@ -7968,7 +9168,22 @@
       "source_url": "https://www.ndl.go.jp/portrait/e/datas/307",
       "credit_work_ids": [
         "kokoro"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Два года учёбы в Лондоне этот писатель называл самым несчастным временем своей жизни.",
+          "text_en": "This writer called the two years he spent studying in London the most miserable time of his life."
+        },
+        {
+          "text_ru": "В 1907 году он оставил университетские должности ради жалованья в газете «Асахи», чтобы писать для неё романы с продолжением.",
+          "text_en": "In 1907 he quit his university posts for a salary from the Asahi newspaper to write serialised novels for it."
+        },
+        {
+          "text_ru": "Его повествование от лица кота началось с одной главы для журнала «Хототогису» и после успеха разрослось в роман.",
+          "text_en": "His tale narrated by a cat began as a single chapter in the magazine Hototogisu and grew into a novel after its success."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Natsume_S%C5%8Dseki"
     },
     {
       "id": "kafka",
@@ -7983,7 +9198,22 @@
       "source_url": "https://www.britannica.com/biography/Franz-Kafka",
       "credit_work_ids": [
         "metamorphosis"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Доктор права, писатель служил в страховании и разбирал дела о компенсациях рабочим за травмы на производстве.",
+          "text_en": "A Doctor of Law, the writer worked in insurance, assessing compensation claims from injured industrial workers."
+        },
+        {
+          "text_ru": "Макс Брод, душеприказчик писателя, не выполнил его волю и не стал уничтожать оставшиеся рукописи.",
+          "text_en": "Max Brod, the writer's literary executor, ignored his wish to have the surviving manuscripts destroyed."
+        },
+        {
+          "text_ru": "Рассказ «Приговор» этот писатель сочинил в едином порыве за одну сентябрьскую ночь 1912 года.",
+          "text_en": "The writer composed the story “The Judgment” in a single creative burst on one September night in 1912."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Franz_Kafka"
     },
     {
       "id": "joyce",
@@ -7998,7 +9228,22 @@
       "source_url": "https://www.britannica.com/biography/James-Joyce",
       "credit_work_ids": [
         "ulysses"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1904 году будущий писатель взял третье место на ирландском певческом конкурсе, хотя отказался петь с листа.",
+          "text_en": "In 1904 the future novelist won third prize at an Irish singing competition despite refusing to sight-read a piece."
+        },
+        {
+          "text_ru": "В 1909 году писатель открыл в Дублине первый в Ирландии кинотеатр «Вольта», который после его отъезда быстро прогорел.",
+          "text_en": "In 1909 the writer launched Ireland's first cinema, the Volta, in Dublin; it collapsed after he left."
+        },
+        {
+          "text_ru": "Переехав в Триест, он зарабатывал на жизнь преподаванием английского в школе Берлица.",
+          "text_en": "After moving to Trieste, he made a living teaching English at a Berlitz school."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/James_Joyce"
     },
     {
       "id": "fitzgerald",
@@ -8013,7 +9258,22 @@
       "source_url": "https://library.princeton.edu/visit/exhibitions/living-forever-archive-great-gatsby",
       "credit_work_ids": [
         "great_gatsby"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Писателя назвали в честь дальнего родственника, автора слов американского гимна.",
+          "text_en": "This writer was named after a distant cousin, the man who wrote the words of “The Star-Spangled Banner”."
+        },
+        {
+          "text_ru": "До литературного успеха он тянул в Нью-Йорке лямку в рекламном деле и терпеть не мог эту службу.",
+          "text_en": "Before his literary breakthrough he had an advertising job in New York, which he detested."
+        },
+        {
+          "text_ru": "Один из своих романов он сначала назвал «Тримальхион», по имени героя из латинского «Сатирикона».",
+          "text_en": "One of his novels was first titled “Trimalchio”, after a character in the Latin “Satyricon”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/F._Scott_Fitzgerald"
     },
     {
       "id": "tolkien",
@@ -8028,7 +9288,22 @@
       "source_url": "https://www.tolkiensociety.org/discover/biography/",
       "credit_work_ids": [
         "hobbit"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первой гражданской работой писателя после войны стал Оксфордский словарь английского языка, где он занимался словами на букву W.",
+          "text_en": "The writer's first civilian job was at the Oxford English Dictionary, working on words beginning with W."
+        },
+        {
+          "text_ru": "Ещё в юности этот филолог придумывал собственные языки, и один из них назывался наффарин.",
+          "text_en": "As a youngster this philologist was already inventing languages, one of which he called Naffarin."
+        },
+        {
+          "text_ru": "Двадцать лет, с 1925 по 1945 год, писатель занимал в Оксфорде кафедру англосаксонского языка.",
+          "text_en": "For twenty years, from 1925 to 1945, the writer held Oxford's chair of Anglo-Saxon."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/J._R._R._Tolkien"
     },
     {
       "id": "hemingway",
@@ -8044,7 +9319,22 @@
       "credit_work_ids": [
         "old_man_sea",
         "for_whom_bell_tolls"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В газете «Канзас-Сити стар» начинающий репортёр усвоил правила стиля: короткие фразы, короткие первые абзацы, энергичный язык.",
+          "text_en": "As a cub reporter on the Kansas City Star he absorbed its style rules: short sentences, short first paragraphs, vigorous English."
+        },
+        {
+          "text_ru": "В 1922 году на Лионском вокзале в Париже жена писателя лишилась чемодана почти со всеми его ранними рукописями.",
+          "text_en": "In 1922 his wife lost a suitcase at the Gare de Lyon in Paris that held nearly all of the writer's early fiction."
+        },
+        {
+          "text_ru": "В Первую мировую он добровольцем служил в Италии в автоколонне американского Красного Креста и был ранен миномётным огнём.",
+          "text_en": "In the First World War he volunteered with the American Red Cross Motor Corps in Italy and was wounded by mortar fire."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ernest_Hemingway"
     },
     {
       "id": "camus",
@@ -8060,7 +9350,22 @@
       "credit_work_ids": [
         "stranger",
         "plague"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В юности он стоял в воротах молодёжной футбольной команды Алжирского университетского клуба.",
+          "text_en": "As a youth he kept goal for the junior football team of a university sports club in Algiers."
+        },
+        {
+          "text_ru": "Учитель начальной школы Луи Жермен подготовил бедного мальчика к экзамену на стипендию, и тот был благодарен ему всю жизнь.",
+          "text_en": "His schoolteacher Louis Germain coached him for a scholarship exam, and he stayed grateful all his life."
+        },
+        {
+          "text_ru": "На деньги Нобелевской премии этот писатель поставил в Париже собственную инсценировку «Бесов» Достоевского.",
+          "text_en": "With his Nobel Prize money this writer staged his own adaptation of Dostoevsky’s “Demons” in Paris."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Albert_Camus"
     },
     {
       "id": "saint_exupery",
@@ -8075,7 +9380,22 @@
       "source_url": "https://www.britannica.com/biography/Antoine-de-Saint-Exupery",
       "credit_work_ids": [
         "little_prince"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий писатель около 15 месяцев вольнослушателем изучал архитектуру в Школе изящных искусств, но диплома не получил.",
+          "text_en": "The future writer audited architecture classes at the École des Beaux-Arts for about 15 months but left without a degree."
+        },
+        {
+          "text_ru": "Писатель руководил промежуточным аэродромом почтовой авиалинии в Кап-Джуби, на юге Марокко.",
+          "text_en": "The writer ran a mail airline's stopover airfield at Cape Juby in southern Morocco."
+        },
+        {
+          "text_ru": "В 1935 году писатель пытался установить рекорд перелёта из Парижа в Сайгон и выжил после аварии в Ливийской пустыне.",
+          "text_en": "In 1935, attempting a record flight from Paris to Saigon, the writer survived a crash in the Libyan Desert."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry"
     },
     {
       "id": "borges",
@@ -8090,7 +9410,22 @@
       "source_url": "https://www.britannica.com/biography/Jorge-Luis-Borges",
       "credit_work_ids": [
         "ficciones"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В десять лет будущий писатель перевёл на испанский «Счастливого принца» Уайльда, а знакомые решили, что это работа его отца.",
+          "text_en": "At about ten he translated Oscar Wilde's “The Happy Prince” into Spanish, and family friends assumed his father had done it."
+        },
+        {
+          "text_ru": "При Пероне писателя перевели из библиотеки на должность инспектора по птице и кроликам на городском рынке, и он тут же уволился.",
+          "text_en": "Under Perón the writer was “promoted” from his library job to inspector of poultry and rabbits at a market, and promptly resigned."
+        },
+        {
+          "text_ru": "Вместе с Адольфо Биой Касаресом он сочинял пародийные детективы под общим псевдонимом Бустос Домек.",
+          "text_en": "With Adolfo Bioy Casares he wrote parody detective stories under the shared pen name H. Bustos Domecq."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jorge_Luis_Borges"
     },
     {
       "id": "bradbury",
@@ -8105,7 +9440,22 @@
       "source_url": "https://www.britannica.com/biography/Ray-Bradbury",
       "credit_work_ids": [
         "fahrenheit_451"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Свой самый известный роман он печатал в библиотеке на прокатной машинке, платя десять центов за полчаса; всего ушло 9 долларов 80 центов.",
+          "text_en": "He typed his most famous novel in a library on a rented typewriter at ten cents a half-hour, spending $9.80 in all."
+        },
+        {
+          "text_ru": "Толчком к сочинительству он считал встречу в 1932 году с ярмарочным артистом по прозвищу мистер Электрико.",
+          "text_en": "He traced his urge to write to a 1932 encounter with a carnival performer called Mr. Electrico."
+        },
+        {
+          "text_ru": "После школы этот фантаст не пошёл в колледж, а продавал газеты на углу улицы; воспитали его, по его словам, библиотеки.",
+          "text_en": "Instead of college this author sold newspapers on a street corner; libraries, he said, raised him."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ray_Bradbury"
     },
     {
       "id": "mahfouz",
@@ -8120,7 +9470,22 @@
       "source_url": "https://www.nobelprize.org/prizes/literature/1988/mahfouz/facts/",
       "credit_work_ids": [
         "cairo_trilogy"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий писатель изучал философию в Каирском университете и получил диплом в 1934 году.",
+          "text_en": "The future writer studied philosophy at Cairo University and graduated in 1934."
+        },
+        {
+          "text_ru": "Романист десятилетиями совмещал литературу с государственной службой и вышел в отставку только в 1971 году.",
+          "text_en": "For decades the novelist combined writing with a civil service job, retiring only in 1971."
+        },
+        {
+          "text_ru": "В 1950-х писатель, сам сочинявший киносценарии, занимал пост директора по цензуре в управлении искусств.",
+          "text_en": "In the 1950s the writer, himself a screenwriter, served as Director of Censorship at the Bureau of Arts."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Naguib_Mahfouz"
     },
     {
       "id": "achebe",
@@ -8135,7 +9500,22 @@
       "source_url": "https://www.poetryfoundation.org/poets/chinua-achebe",
       "credit_work_ids": [
         "things_fall_apart"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В университете Ибадана он начинал как медик, но бросил медицину ради английской литературы, истории и богословия и лишился стипендии.",
+          "text_en": "At Ibadan he began in medicine, then switched to English, history and theology, losing his scholarship as a result."
+        },
+        {
+          "text_ru": "Единственный рукописный экземпляр первого романа он отправил в Лондон машинистам, и рукопись вызволяла его начальница, приехав туда лично.",
+          "text_en": "He sent the only handwritten copy of his first novel to a London typing firm, and his boss had to visit in person to get it typed."
+        },
+        {
+          "text_ru": "Писатель стал главным редактором серии «African Writers Series», знакомившей читателей с прозой африканских авторов.",
+          "text_en": "The writer became General Editor of Heinemann's African Writers Series, which brought African fiction to readers."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Chinua_Achebe"
     },
     {
       "id": "harper_lee",
@@ -8150,7 +9530,22 @@
       "source_url": "https://www.pbs.org/newshour/arts/harper-lee-author-of-american-classic-to-kill-a-mockingbird-dead-at-89",
       "credit_work_ids": [
         "mockingbird"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Друзья подарили ей на Рождество годовое жалованье, чтобы она бросила службу на год и писала что захочет.",
+          "text_en": "Friends gave her a year’s wages as a Christmas present so she could take a year off and write whatever she pleased."
+        },
+        {
+          "text_ru": "Однажды в отчаянии она выбросила рукопись из окна прямо в снег и в слезах позвонила редактору.",
+          "text_en": "Once, in despair, she threw her manuscript out of the window into the snow and called her editor in tears."
+        },
+        {
+          "text_ru": "Друг её детства Трумен Капоте стал прообразом мальчика Дилла в её романе.",
+          "text_en": "Her childhood friend Truman Capote was the inspiration for the boy Dill in her novel."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Harper_Lee"
     },
     {
       "id": "lem",
@@ -8165,7 +9560,22 @@
       "source_url": "https://english.lem.pl/works/novels/solaris",
       "credit_work_ids": [
         "solaris"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Во время немецкой оккупации будущий фантаст зарабатывал на жизнь автомехаником и сварщиком.",
+          "text_en": "During the German occupation the future science fiction writer earned his living as a car mechanic and welder."
+        },
+        {
+          "text_ru": "Изучая медицину, писатель нарочно не стал сдавать выпускные экзамены, чтобы не попасть в военные врачи.",
+          "text_en": "A medical student, the writer deliberately skipped his final exams to avoid a career as an army doctor."
+        },
+        {
+          "text_ru": "Филип Дик заподозрил, что под фамилией этого фантаста скрывается целый комитет авторов, и написал об этом в ФБР.",
+          "text_en": "Philip K. Dick suspected that this author's name hid a whole committee of writers, and said so in a letter to the FBI."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem"
     },
     {
       "id": "bulgakov",
@@ -8180,7 +9590,22 @@
       "source_url": "https://www.britannica.com/biography/Mikhail-Bulgakov",
       "credit_work_ids": [
         "master_margarita"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Писатель был врачом по первой профессии и в 1918 году принимал частных пациентов в своём доме на Андреевском спуске в Киеве.",
+          "text_en": "A doctor by training, the writer ran a private practice in 1918 from his home on Andriyivskyy Descent in Kyiv."
+        },
+        {
+          "text_ru": "В апреле 1930 года ему позвонил сам Сталин, а уже в мае писатель получил место режиссёра в Художественном театре.",
+          "text_en": "In April 1930 Stalin telephoned him in person, and by May the writer had a director's job at the Moscow Art Theatre."
+        },
+        {
+          "text_ru": "Черновик своего главного романа он сжёг в 1930 году, а потом восстанавливал текст по памяти.",
+          "text_en": "He burned a draft of his greatest novel in 1930 and later had to rewrite it from memory."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mikhail_Bulgakov"
     },
     {
       "id": "murakami",
@@ -8195,7 +9620,22 @@
       "source_url": "https://www.britannica.com/biography/Haruki-Murakami",
       "credit_work_ids": [
         "norwegian_wood"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "До писательства он держал в Токио кофейню и джаз-бар «Питер Кэт».",
+          "text_en": "Before becoming a writer he ran a coffee house and jazz bar in Tokyo called Peter Cat."
+        },
+        {
+          "text_ru": "Мысль, что он может написать роман, пришла к нему прямо на бейсбольном матче.",
+          "text_en": "The realisation that he could write a novel came to him while he was watching a baseball game."
+        },
+        {
+          "text_ru": "Этот прозаик перевёл на японский многие произведения Фицджеральда, а также книги Карвера и Капоте.",
+          "text_en": "This novelist has translated many works by Fitzgerald into Japanese, as well as books by Carver and Capote."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Haruki_Murakami"
     },
     {
       "id": "monteverdi",
@@ -8210,7 +9650,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Claudio_Monteverdi",
       "credit_work_ids": [
         "orfeo"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первое издание сочинений этого композитора вышло в Венеции в 1582 году, когда ему было всего пятнадцать.",
+          "text_en": "The composer's first publication was issued in Venice in 1582, when he was only fifteen."
+        },
+        {
+          "text_ru": "Судя по письмам 1620-х годов, композитор увлекался алхимией: пробовал получить золото и заказывал особые сосуды на Мурано.",
+          "text_en": "Letters from the 1620s show the composer dabbling in alchemy, trying to make gold and ordering special vessels from Murano."
+        },
+        {
+          "text_ru": "На склоне лет, в 1632 году, композитор принял священнический сан.",
+          "text_en": "Late in life, in 1632, the composer was ordained as a priest."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Claudio_Monteverdi"
     },
     {
       "id": "purcell",
@@ -8225,7 +9680,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Henry_Purcell",
       "credit_work_ids": [
         "dido_aeneas"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Когда в 1673 году у юного певчего Королевской капеллы сломался голос, его взяли помощником к хранителю королевских духовых инструментов.",
+          "text_en": "When the young Chapel Royal chorister's voice broke in 1673, he became assistant to the keeper of the king's wind instruments."
+        },
+        {
+          "text_ru": "Ещё школьником композитор получил работу переписчика в Вестминстерском аббатстве.",
+          "text_en": "While still a schoolboy, the composer was taken on as a copyist at Westminster Abbey."
+        },
+        {
+          "text_ru": "Музыка, которую он сочинил для похорон королевы Марии, в 1695 году прозвучала и на его собственных.",
+          "text_en": "Music he had written for Queen Mary's funeral was performed again in 1695 at his own."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Henry_Purcell"
     },
     {
       "id": "mozart",
@@ -8243,7 +9713,22 @@
         "don_giovanni",
         "magic_flute",
         "mozart_requiem"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "По письму отца, подросток записал по памяти «Мизерере» Аллегри, которое ревностно оберегал Ватикан; детали этой истории оспариваются.",
+          "text_en": "His father wrote that the boy copied out Allegri’s closely guarded Vatican “Miserere” from memory, though details of the story are disputed."
+        },
+        {
+          "text_ru": "В Вене композитор купил бильярдный стол примерно за 300 флоринов.",
+          "text_en": "In Vienna the composer bought a billiard table for about 300 florins."
+        },
+        {
+          "text_ru": "В 1784 году он вступил в масонскую ложу, и масонство оставалось для него важным до конца жизни.",
+          "text_en": "In 1784 he joined a Masonic lodge, and Freemasonry mattered to him for the rest of his life."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
     },
     {
       "id": "rossini",
@@ -8258,7 +9743,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Gioachino_Rossini",
       "credit_work_ids": [
         "barber_seville"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Увертюра, известная сегодня по комедии о цирюльнике, перекочевала туда из другой оперы этого композитора, «Аврелиан в Пальмире».",
+          "text_en": "The overture now known from his barber comedy was moved there from this composer's earlier opera Aureliano in Palmira."
+        },
+        {
+          "text_ru": "Для субботних вечеров в Париже композитор сочинил больше 150 пьес и называл их «грехами старости».",
+          "text_en": "For his Saturday gatherings in Paris the composer wrote over 150 pieces, which he called his “sins of old age”."
+        },
+        {
+          "text_ru": "Музыку к своей «Золушке» в 1817 году композитор написал чуть более чем за три недели.",
+          "text_en": "In 1817 the composer had just over three weeks to write the music for La Cenerentola before its premiere."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Gioachino_Rossini"
     },
     {
       "id": "bellini",
@@ -8273,7 +9773,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Vincenzo_Bellini",
       "credit_work_ids": [
         "norma"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Учиться в Неаполь юный композитор отправился на деньги родной Катании: городские власти назначили ему четырёхлетнее содержание.",
+          "text_en": "His home town of Catania paid for the young composer's studies in Naples with a four-year grant."
+        },
+        {
+          "text_ru": "Премьеру своей самой знаменитой оперы в Ла Скала в 1831 году он сам назвал в письме «торжественным провалом».",
+          "text_en": "On the night his most famous opera opened at La Scala in 1831, he wrote to a friend: “Fiasco! Solemn fiasco!”"
+        },
+        {
+          "text_ru": "Композитор на редкость держался одного либреттиста: с Феличе Романи он сделал подряд целую серию опер.",
+          "text_en": "Unusually for his time, the composer stayed loyal to one librettist, Felice Romani, for opera after opera."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Vincenzo_Bellini"
     },
     {
       "id": "glinka",
@@ -8289,7 +9804,22 @@
       "credit_work_ids": [
         "life_for_tsar",
         "ruslan_ludmila"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Подростком этот музыкант взял три урока фортепиано у Джона Филда, ирландца, прославившегося ноктюрнами.",
+          "text_en": "As a teenager this musician had three piano lessons from John Field, the Irish composer famed for nocturnes."
+        },
+        {
+          "text_ru": "В молодости он числился помощником секретаря в управлении путей сообщения, а жил музыкальным дилетантом.",
+          "text_en": "As a young man he held a post as assistant secretary in the highways department while living as a musical amateur."
+        },
+        {
+          "text_ru": "Его первая опера должна была называться «Иван Сусанин», но новое название предложил сам Николай I.",
+          "text_en": "His first opera was to be called “Ivan Susanin”, until Tsar Nicholas I himself suggested a new title."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Mikhail_Glinka"
     },
     {
       "id": "verdi",
@@ -8306,7 +9836,22 @@
         "rigoletto",
         "traviata",
         "aida"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущего классика не приняли в Миланскую консерваторию, и он брал частные уроки у Винченцо Лавиньи.",
+          "text_en": "The Milan Conservatory turned the future master down, so he took private lessons with Vincenzo Lavigna."
+        },
+        {
+          "text_ru": "Чтобы хит «Сердце красавицы» не разошёлся по городу до премьеры, композитор не включал его в оркестровые репетиции.",
+          "text_en": "To keep “La donna è mobile” from leaking before the premiere, the composer left it out of the orchestral rehearsals."
+        },
+        {
+          "text_ru": "Композитор задумал, построил и обеспечил средствами дом для престарелых музыкантов в Милане.",
+          "text_en": "The composer planned, built and endowed a rest home for retired musicians in Milan."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Giuseppe_Verdi"
     },
     {
       "id": "wagner",
@@ -8322,7 +9867,22 @@
       "credit_work_ids": [
         "tristan",
         "valkyrie"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1839 году композитор с женой бежали из Риги от кредиторов, и бурное плавание в Лондон подсказало ему «Летучего голландца».",
+          "text_en": "Fleeing creditors in Riga in 1839, the composer endured a stormy sea voyage that inspired “The Flying Dutchman”."
+        },
+        {
+          "text_ru": "За участие в Дрезденском восстании 1849 года он был объявлен в розыск и двенадцать лет провёл в изгнании.",
+          "text_en": "Wanted for his part in the 1849 Dresden uprising, he spent the next twelve years in exile from Germany."
+        },
+        {
+          "text_ru": "Восемнадцатилетний баварский король Людвиг II, взойдя на трон, пригласил композитора в Мюнхен и расплатился с его долгами.",
+          "text_en": "Ludwig II, Bavaria's 18-year-old new king, brought the composer to Munich and settled his heavy debts."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Richard_Wagner"
     },
     {
       "id": "mussorgsky",
@@ -8338,7 +9898,22 @@
       "credit_work_ids": [
         "boris_godunov",
         "pictures"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первую редакцию его главной оперы театр отверг в 1871 году, как считают, из-за отсутствия крупной женской партии.",
+          "text_en": "The first version of his great opera was rejected in 1871, reportedly because it had no prima donna role."
+        },
+        {
+          "text_ru": "Знаменитый фортепианный цикл этот композитор написал в память о друге, архитекторе Викторе Гартмане.",
+          "text_en": "This composer wrote his famous piano cycle in memory of a friend, the architect Viktor Hartmann."
+        },
+        {
+          "text_ru": "Переделывая свою большую оперу, он некоторое время делил квартиру с Римским-Корсаковым.",
+          "text_en": "While revising his great opera he shared rooms for a time with Rimsky-Korsakov."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Modest_Mussorgsky"
     },
     {
       "id": "mascagni",
@@ -8353,7 +9928,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Pietro_Mascagni",
       "credit_work_ids": [
         "cavalleria"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Композитор поступил в Миланскую консерваторию в 1882 году, но уехал из Милана, так и не окончив учёбу.",
+          "text_en": "The composer entered the Milan Conservatory in 1882 but left the city without completing his studies."
+        },
+        {
+          "text_ru": "До громкого успеха этот музыкант колесил с опереточными труппами в качестве дирижёра.",
+          "text_en": "Before his breakthrough this musician toured as a conductor with operetta companies."
+        },
+        {
+          "text_ru": "Перед тем как прославиться, композитор руководил филармонией в городке Чериньола и давал уроки фортепиано.",
+          "text_en": "Before fame the composer was music master of the philharmonic society in the town of Cerignola and gave piano lessons."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Pietro_Mascagni"
     },
     {
       "id": "borodin",
@@ -8368,7 +9958,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Borodin",
       "credit_work_ids": [
         "prince_igor"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Этот композитор как химик разделяет с Шарлем Вюрцем честь открытия альдольной реакции.",
+          "text_en": "As a chemist, this composer shares credit with Charles Adolphe Wurtz for discovering the aldol reaction."
+        },
+        {
+          "text_ru": "В 1872 году он основал в Петербурге медицинские курсы для женщин.",
+          "text_en": "In 1872 he established medical courses for women in St. Petersburg."
+        },
+        {
+          "text_ru": "В 1954 году ему посмертно присудили бродвейскую премию «Тони» за мюзикл «Кисмет», построенный на его мелодиях.",
+          "text_en": "In 1954 he was posthumously awarded a Tony for “Kismet”, a Broadway musical built from his melodies."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexander_Borodin"
     },
     {
       "id": "leoncavallo",
@@ -8383,7 +9988,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Ruggero_Leoncavallo",
       "credit_work_ids": [
         "pagliacci"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В молодости он уехал в Египет и стал там личным музыкантом Махмуда Хамди-паши.",
+          "text_en": "As a young man he went to Egypt and became private musician to Mahmud Hamdi Pasha."
+        },
+        {
+          "text_ru": "Песню «Mattinata» он написал для граммофонной компании в расчёте на голос Карузо и сам аккомпанировал певцу на записи 1904 года.",
+          "text_en": "He wrote “Mattinata” for the Gramophone Company with Caruso’s voice in mind and played the piano on the 1904 recording."
+        },
+        {
+          "text_ru": "Его «Богему» затмила одноимённая по сюжету опера Пуччини, давнего соперника.",
+          "text_en": "His “La bohème” was outshone by the opera on the same subject by Puccini, his longtime rival."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ruggero_Leoncavallo"
     },
     {
       "id": "puccini",
@@ -8401,7 +10021,22 @@
         "tosca",
         "butterfly",
         "turandot"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В консерватории этот композитор делил комнату с Пьетро Масканьи и жил почти так же бедно, как герои его будущей «Богемы».",
+          "text_en": "As a student this composer shared a room with Pietro Mascagni and was nearly as poor as the heroes of his later La bohème."
+        },
+        {
+          "text_ru": "Первую оперу композитора, «Виллисы», сняли с конкурса издательства Сонцоньо из-за неразборчивой рукописи.",
+          "text_en": "The composer's first opera, Le Villi, was disqualified from the Sonzogno competition because the manuscript was illegible."
+        },
+        {
+          "text_ru": "Среди учителей этого композитора в Милане был Амилькаре Понкьелли, автор оперы «Джоконда».",
+          "text_en": "Among this composer's teachers in Milan was Amilcare Ponchielli, the composer of La Gioconda."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Giacomo_Puccini"
     },
     {
       "id": "rimsky_korsakov",
@@ -8417,7 +10052,22 @@
       "credit_work_ids": [
         "tsar_saltan",
         "scheherazade"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1871 году его позвали преподавать композицию в консерваторию, хотя он ещё не умел гармонизовать простой хорал и усиленно доучивался.",
+          "text_en": "In 1871 he was made a conservatory professor though he could not yet harmonise a chorale, and had to study hard to keep ahead."
+        },
+        {
+          "text_ru": "С 1873 по 1884 год композитор занимал специально созданную должность инспектора военно-морских оркестров.",
+          "text_en": "From 1873 to 1884 the composer held a specially created civilian post as inspector of naval bands."
+        },
+        {
+          "text_ru": "Свой учебник оркестровки с сотнями примеров из собственных сочинений он не успел закончить, это сделал зять Максимилиан Штейнберг.",
+          "text_en": "His orchestration treatise, full of examples from his own works, was completed after him by his son-in-law Maximilian Steinberg."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov"
     },
     {
       "id": "richard_strauss",
@@ -8433,7 +10083,22 @@
       "credit_work_ids": [
         "salome",
         "zarathustra"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Считается, что виллу в Гармиш-Партенкирхене композитор построил целиком на доходы от оперы «Саломея».",
+          "text_en": "The composer is reputed to have paid for his house in Garmisch-Partenkirchen entirely from the earnings of “Salome”."
+        },
+        {
+          "text_ru": "Своим главным наставником в дирижировании он считал Ганса фон Бюлова, при котором был помощником в Майнингене.",
+          "text_en": "He regarded Hans von Bülow, whom he assisted at Meiningen, as his greatest conducting mentor."
+        },
+        {
+          "text_ru": "С «Электры» началось его многолетнее сотрудничество с поэтом Гуго фон Гофмансталем, писавшим ему либретто.",
+          "text_en": "“Elektra” began his long partnership with the poet Hugo von Hofmannsthal as his librettist."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Richard_Strauss"
     },
     {
       "id": "gershwin",
@@ -8449,7 +10114,22 @@
       "credit_work_ids": [
         "porgy_bess",
         "rhapsody_blue"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Пианино родители купили для старшего брата Айры, а играть на нём стал младший, будущий композитор.",
+          "text_en": "The family piano was bought for his older brother Ira, but it was the future composer who took to playing it."
+        },
+        {
+          "text_ru": "Когда Равель узнал, сколько зарабатывает этот американец, он будто бы сказал: «Это вам надо давать мне уроки».",
+          "text_en": "On learning how much this American earned, Ravel reportedly said: “You should give me lessons.”"
+        },
+        {
+          "text_ru": "Певец Эл Джолсон услышал на вечеринке песню «Swanee» в исполнении молодого автора и включил её в своё шоу.",
+          "text_en": "Al Jolson heard the young songwriter play “Swanee” at a party and decided to sing it in one of his shows."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/George_Gershwin"
     },
     {
       "id": "adam",
@@ -8464,7 +10144,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Adolphe_Adam",
       "credit_work_ids": [
         "giselle"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец, профессор Консерватории, не хотел, чтобы сын стал музыкантом, и юноша начинал в театральном оркестре без жалованья, играя на треугольнике.",
+          "text_en": "His father, a Conservatoire professor, opposed a musical career, and the young man started out playing triangle in a theatre orchestra unpaid."
+        },
+        {
+          "text_ru": "В 1847 году композитор открыл собственный оперный театр, который через несколько месяцев закрылся и разорил его.",
+          "text_en": "In 1847 the composer opened his own opera house; it closed within months and left him financially ruined."
+        },
+        {
+          "text_ru": "Он преподавал композицию в Парижской консерватории, и среди его учеников был Лео Делиб.",
+          "text_en": "He taught composition at the Paris Conservatoire, where his pupils included Léo Delibes."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Adolphe_Adam"
     },
     {
       "id": "minkus",
@@ -8480,7 +10175,22 @@
       "credit_work_ids": [
         "don_quixote_ballet",
         "bayadere"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Переехав в 1853 году в Петербург, он стал дирижёром крепостного оркестра князя Николая Юсупова.",
+          "text_en": "On moving to St Petersburg in 1853 he became conductor of Prince Nikolai Yusupov’s serf orchestra."
+        },
+        {
+          "text_ru": "Музыку балета «Ручей» этот композитор сочинял вдвоём с Лео Делибом.",
+          "text_en": "This composer wrote the ballet “La Source” jointly with Léo Delibes."
+        },
+        {
+          "text_ru": "С 1856 по 1861 год он был первой скрипкой и концертмейстером оркестра Большого театра в Москве.",
+          "text_en": "From 1856 to 1861 he was concertmaster of the Bolshoi Theatre orchestra in Moscow."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Ludwig_Minkus"
     },
     {
       "id": "delibes",
@@ -8495,7 +10205,22 @@
       "source_url": "https://en.wikipedia.org/wiki/L%C3%A9o_Delibes",
       "credit_work_ids": [
         "coppelia"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Мальчиком этот композитор пел в хоре церкви Мадлен и участвовал в премьере «Пророка» Мейербера.",
+          "text_en": "As a boy this composer sang in the choir of La Madeleine and took part in the premiere of Meyerbeer's Le prophète."
+        },
+        {
+          "text_ru": "Над балетом «Ручей» композитор работал пополам с Людвигом Минкусом: каждый написал по два действия.",
+          "text_en": "The composer shared the ballet La Source with Ludwig Minkus, each of them writing two acts."
+        },
+        {
+          "text_ru": "До 1871 года будущий автор балетов не оставлял должности церковного органиста.",
+          "text_en": "Until 1871 the future ballet composer kept working as a church organist."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/L%C3%A9o_Delibes"
     },
     {
       "id": "stravinsky",
@@ -8512,7 +10237,22 @@
         "firebird",
         "petrushka",
         "rite_of_spring"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Родители видели в нём юриста, и он поступил на юридический факультет Петербургского университета, где, по собственным словам, учился плохо.",
+          "text_en": "His parents wanted a lawyer, and he duly enrolled to study law in St. Petersburg, where by his own account he was “a bad student”."
+        },
+        {
+          "text_ru": "Для цирка Барнума и Бейли композитор написал польку, под которую должны были танцевать слоны.",
+          "text_en": "For the Barnum and Bailey circus the composer wrote a polka to be danced by elephants."
+        },
+        {
+          "text_ru": "Замысел балета «Пульчинелла» подсказало представление комедии дель арте в Неаполе, а оформил постановку Пикассо.",
+          "text_en": "A commedia dell'arte show in Naples inspired his ballet “Pulcinella”, which was staged with designs by Picasso."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Igor_Stravinsky"
     },
     {
       "id": "ravel",
@@ -8527,7 +10267,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Maurice_Ravel",
       "credit_work_ids": [
         "bolero"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Когда Гершвин попросился к нему в ученики, он отказал: побоялся, что тот начнёт писать плохую музыку в манере учителя и потеряет свою.",
+          "text_en": "When Gershwin asked him for lessons he refused, fearing Gershwin would end up writing bad imitations of him and lose his own gift."
+        },
+        {
+          "text_ru": "В 1905 году его отсеяли уже в первом туре конкурса на Римскую премию, и разразился национальный скандал.",
+          "text_en": "In 1905 his elimination in the first round of the Prix de Rome set off a national scandal."
+        },
+        {
+          "text_ru": "Он входил в кружок «Апаши»: так друзья-художники и музыканты называли себя, считая отверженными в искусстве.",
+          "text_en": "He belonged to Les Apaches, “the hooligans”, a circle of friends who saw themselves as artistic outcasts."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Maurice_Ravel"
     },
     {
       "id": "prokofiev",
@@ -8543,7 +10298,22 @@
       "credit_work_ids": [
         "romeo_ballet",
         "peter_wolf"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Страстный шахматист, в 1914 году композитор победил самого Капабланку в сеансе одновременной игры.",
+          "text_en": "A keen chess player, in 1914 the composer beat Capablanca himself in a simultaneous exhibition."
+        },
+        {
+          "text_ru": "На консерваторском состязании пианистов композитор сыграл собственный Первый концерт и выиграл приз, рояль.",
+          "text_en": "At a conservatory piano contest the composer played his own First Concerto and won the prize, a grand piano."
+        },
+        {
+          "text_ru": "Для фильма Эйзенштейна «Александр Невский» композитор написал музыку, а потом переделал большую её часть в кантату.",
+          "text_en": "The composer scored Eisenstein's Alexander Nevsky and then reworked much of the music into a cantata."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Sergei_Prokofiev"
     },
     {
       "id": "khachaturian",
@@ -8558,7 +10328,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Aram_Khachaturian",
       "credit_work_ids": [
         "spartacus"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Поступив в 1922 году в училище Гнесиных, будущий композитор одновременно изучал биологию в Московском университете.",
+          "text_en": "When he entered the Gnessin Institute in 1922, the future composer was also studying biology at Moscow State University."
+        },
+        {
+          "text_ru": "В Гнесинском училище он начинал как виолончелист, а композиции учился уже в консерватории у Николая Мясковского.",
+          "text_en": "At the Gnessin Institute he began as a cellist; he later studied composition at the Conservatory under Nikolai Myaskovsky."
+        },
+        {
+          "text_ru": "Он написал музыку примерно к 25 фильмам, включая «Пэпо» 1935 года, первую армянскую звуковую картину.",
+          "text_en": "He scored about 25 films, among them “Pepo” of 1935, the first Armenian sound film."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Aram_Khachaturian"
     },
     {
       "id": "bach",
@@ -8574,7 +10359,22 @@
       "credit_work_ids": [
         "st_matthew",
         "brandenburg"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Чтобы послушать органиста Букстехуде в Любеке, молодой музыкант прошёл, как рассказывают, сотни километров пешком.",
+          "text_en": "To hear the organist Buxtehude in Lübeck, the young musician reportedly walked hundreds of kilometres."
+        },
+        {
+          "text_ru": "В 1717 году он так настойчиво требовал отставки в Веймаре, что почти на месяц угодил под арест.",
+          "text_en": "In 1717 he pressed so stubbornly for dismissal from his Weimar post that he was locked up for almost a month."
+        },
+        {
+          "text_ru": "Этого музыканта приглашали проверять органы, а в 1703 году он дал первый концерт на новом инструменте в Арнштадте.",
+          "text_en": "He was called on to test organs, and in 1703 gave the inaugural recital on a new instrument in Arnstadt."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach"
     },
     {
       "id": "haydn",
@@ -8589,7 +10389,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Joseph_Haydn",
       "credit_work_ids": [
         "creation"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Юного певчего выгнали из венского хора после того, как он отрезал косичку другому мальчику. Сначала шутника высекли.",
+          "text_en": "The young chorister was caned and thrown out of the Vienna choir after snipping off another boy's pigtail."
+        },
+        {
+          "text_ru": "Оказавшись на улице, будущий композитор пел серенады, а потом служил камердинером и аккомпаниатором у Николы Порпоры.",
+          "text_en": "Out on the streets, the future composer played serenades and later became valet and accompanist to Nicola Porpora."
+        },
+        {
+          "text_ru": "Вскоре после похорон череп композитора похитили френологи, и с остальными останками его соединили только в 1954 году.",
+          "text_en": "Phrenologists stole the composer's skull soon after his burial, and it was reunited with his remains only in 1954."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Joseph_Haydn"
     },
     {
       "id": "vivaldi",
@@ -8604,7 +10419,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Antonio_Vivaldi",
       "credit_work_ids": [
         "four_seasons"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Скрипке будущего композитора учил отец, который до того, как стать профессиональным музыкантом, работал цирюльником.",
+          "text_en": "The composer learned the violin from his father, a barber who went on to become a professional violinist."
+        },
+        {
+          "text_ru": "По должности в венецианском приюте от него с 1716 года требовалось сочинять по два новых концерта в месяц.",
+          "text_en": "From 1716 his post at a Venetian orphanage required him to compose two new concertos every month."
+        },
+        {
+          "text_ru": "В 1920-х годах в пьемонтском монастыре обнаружили четырнадцать переплетённых томов рукописей этого венецианца.",
+          "text_en": "In the 1920s fourteen bound volumes of this Venetian's manuscripts turned up in a monastery in Piedmont."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Antonio_Vivaldi"
     },
     {
       "id": "schubert",
@@ -8619,7 +10449,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Franz_Schubert",
       "credit_work_ids": [
         "unfinished"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Мальчиком он попал в венскую императорскую семинарию по стипендии для певчих, а композиции учился у Сальери.",
+          "text_en": "As a boy he won a choral scholarship to Vienna’s Imperial Seminary, and he studied composition with Salieri."
+        },
+        {
+          "text_ru": "В 1814 году юный композитор пошёл работать в школу отца учить самых младших.",
+          "text_en": "In 1814 the young composer went to work at his father’s school, teaching the youngest pupils."
+        },
+        {
+          "text_ru": "На похоронах Бетховена в 1827 году этот венец шёл среди факелоносцев.",
+          "text_en": "At Beethoven’s funeral in 1827 this Viennese composer was one of the torchbearers."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Franz_Schubert"
     },
     {
       "id": "berlioz",
@@ -8634,7 +10479,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Hector_Berlioz",
       "credit_work_ids": [
         "fantastique"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Этот композитор никогда не учился игре на фортепиано и считал, что это спасло его от тирании клавиатурных привычек.",
+          "text_en": "This composer never studied the piano and believed it saved him from the tyranny of keyboard habits."
+        },
+        {
+          "text_ru": "Главную музыкальную премию Франции, Римскую, этот композитор взял только с четвёртой попытки, в 1830 году.",
+          "text_en": "The composer needed four attempts to win France's top music award, the Prix de Rome, succeeding in 1830."
+        },
+        {
+          "text_ru": "Актриса Гарриет Смитсон вдохновила композитора на первый большой успех, где её образ стал навязчивой темой.",
+          "text_en": "The actress Harriet Smithson inspired the composer's first great success, in which her image became a recurring theme."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Hector_Berlioz"
     },
     {
       "id": "chopin",
@@ -8649,7 +10509,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin",
       "credit_work_ids": [
         "raindrop"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Два полонеза, соль минор и си-бемоль мажор, будущий композитор сочинил в 1817 году, когда ему было семь лет.",
+          "text_en": "In 1817, at the age of seven, the future composer wrote two polonaises, in G minor and B-flat major."
+        },
+        {
+          "text_ru": "Своей громкой славы пианист добился, выступив за всю жизнь перед публикой немногим более тридцати раз.",
+          "text_en": "This pianist won his towering reputation with little more than thirty public appearances in his whole life."
+        },
+        {
+          "text_ru": "Зимой на Майорке он ждал присланное из Парижа пианино Плейеля и на нём завершил свой цикл прелюдий.",
+          "text_en": "One winter on Majorca he finished his set of preludes on a small Pleyel piano shipped over from Paris."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin"
     },
     {
       "id": "liszt",
@@ -8664,7 +10539,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Franz_Liszt",
       "credit_work_ids": [
         "hungarian_rhapsody"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Карл Черни, поражённый прослушиванием мальчика, полтора года учил его бесплатно.",
+          "text_en": "Carl Czerny was so impressed by the boy’s audition that he taught him free of charge for eighteen months."
+        },
+        {
+          "text_ru": "Услышав в 1832 году Паганини, молодой пианист решил стать на своём инструменте таким же виртуозом.",
+          "text_en": "After hearing Paganini in 1832, the young pianist resolved to become as great a virtuoso on his own instrument."
+        },
+        {
+          "text_ru": "В 1865 году прославленный виртуоз принял четыре малых церковных чина, и его стали называть аббатом.",
+          "text_en": "In 1865 the celebrated virtuoso received the four minor orders of the Church and came to be called Abbé."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Franz_Liszt"
     },
     {
       "id": "johann_strauss",
@@ -8679,7 +10569,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Johann_Strauss_II",
       "credit_work_ids": [
         "blue_danube"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец прочил сына в банкиры, и тот тайком учился скрипке у первого скрипача отцовского оркестра.",
+          "text_en": "His father wanted him to be a banker, so the boy secretly took violin lessons from the leader of his father's orchestra."
+        },
+        {
+          "text_ru": "С 1856 года композитор выступал в Павловске под Петербургом и до 1865 года возвращался в Россию каждый год.",
+          "text_en": "From 1856 the composer played at Pavlovsk near St Petersburg, returning to Russia every year until 1865."
+        },
+        {
+          "text_ru": "Когда жена композитора попросила у Брамса автограф на веер, тот записал такты знаменитого вальса и приписал: «Увы, не Брамса».",
+          "text_en": "Asked by the composer's wife to sign her fan, Brahms wrote bars of a famous waltz and added: “Unfortunately, NOT by Brahms.”"
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Johann_Strauss_II"
     },
     {
       "id": "smetana",
@@ -8694,7 +10599,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana",
       "credit_work_ids": [
         "moldau"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Воспитанный на немецком языке, композитор уже взрослым засел за чешскую грамматику и заставлял себя каждый день писать и говорить по-чешски.",
+          "text_en": "Raised speaking German, the composer studied Czech grammar as an adult and made himself write and speak the language daily."
+        },
+        {
+          "text_ru": "Не найдя признания в Праге, он в 1856 году уехал в шведский Гётеборг, где открыл музыкальную школу и руководил хоровым обществом.",
+          "text_en": "Feeling unrecognised in Prague, he left in 1856 for Gothenburg, where he opened a music school and led a choral society."
+        },
+        {
+          "text_ru": "Его первая опера «Бранденбуржцы в Чехии» победила в конкурсе, объявленном графом Яном Гаррахом.",
+          "text_en": "His first opera, “The Brandenburgers in Bohemia”, won a competition sponsored by Count Jan von Harrach."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Bed%C5%99ich_Smetana"
     },
     {
       "id": "grieg",
@@ -8709,7 +10629,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Edvard_Grieg",
       "credit_work_ids": [
         "peer_gynt"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Скрипач Уле Булль разглядел талант в 15-летнем мальчике и уговорил родителей отправить его учиться в Лейпциг.",
+          "text_en": "The violinist Ole Bull spotted the 15-year-old’s talent and persuaded his parents to send him to study in Leipzig."
+        },
+        {
+          "text_ru": "О своей музыке «В пещере горного короля» автор писал другу, что буквально не может её слушать.",
+          "text_en": "Of his own “In the Hall of the Mountain King” he wrote to a friend that he literally could not bear to hear it."
+        },
+        {
+          "text_ru": "Об учёбе в консерватории он потом говорил, что вышел из неё таким же глупым, каким поступил.",
+          "text_en": "He later wrote that he left the conservatory just as stupid as he had entered it."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Edvard_Grieg"
     },
     {
       "id": "saint_saens",
@@ -8724,7 +10659,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Camille_Saint-Sa%C3%ABns",
       "credit_work_ids": [
         "carnival_animals"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Услышав, как этот музыкант играет на органе церкви Мадлен, Лист назвал его величайшим органистом мира.",
+          "text_en": "Hearing this musician at the organ of La Madeleine, Liszt declared him the greatest organist in the world."
+        },
+        {
+          "text_ru": "Опасаясь за репутацию серьёзного автора, композитор запретил при жизни исполнять свою шуточную сюиту о зверях.",
+          "text_en": "Fearing for his serious reputation, the composer banned performances of his comic animal suite during his lifetime."
+        },
+        {
+          "text_ru": "Неутомимый путешественник, с 1870-х годов композитор совершил 179 поездок в 27 стран.",
+          "text_en": "A tireless traveller, from the 1870s on the composer made 179 trips to 27 countries."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Camille_Saint-Sa%C3%ABns"
     },
     {
       "id": "dvorak",
@@ -8739,7 +10689,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
       "credit_work_ids": [
         "new_world"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "С 1862 года будущий композитор играл на альте в оркестре пражского Временного театра.",
+          "text_en": "From 1862 the future composer played viola in the orchestra of Prague's Provisional Theatre."
+        },
+        {
+          "text_ru": "Брамс порекомендовал его своему издателю Зимроку, и тот заказал молодому чеху «Славянские танцы».",
+          "text_en": "Brahms recommended him to his publisher Simrock, who then commissioned the “Slavonic Dances” from the young Czech."
+        },
+        {
+          "text_ru": "Лето 1893 года он провёл в чешском посёлке Спиллвилл в Айове, где написал струнный квартет, прозванный «Американским».",
+          "text_en": "He spent the summer of 1893 in the Czech settlement of Spillville, Iowa, where he wrote his “American” String Quartet."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k"
     },
     {
       "id": "sibelius",
@@ -8754,7 +10719,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Jean_Sibelius",
       "credit_work_ids": [
         "finlandia"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Французскую форму своего имени этот музыкант взял с визитной карточки покойного дяди-моряка.",
+          "text_en": "This musician took the French form of his first name from the business card of his late seafaring uncle."
+        },
+        {
+          "text_ru": "В молодости он страстно мечтал стать знаменитым скрипачом, но признал, что начал учиться слишком поздно.",
+          "text_en": "He longed to be a celebrated violinist at any price, but admitted he had begun training too late."
+        },
+        {
+          "text_ru": "Самая известная его мелодия родилась в 1899 году в музыке к живым картинам в поддержку закрытой властями газеты.",
+          "text_en": "His best-known tune began in 1899 as music for staged tableaux supporting a newspaper the authorities had suspended."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jean_Sibelius"
     },
     {
       "id": "rachmaninoff",
@@ -8769,7 +10749,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Sergei_Rachmaninoff",
       "credit_work_ids": [
         "rach2"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Название своей швейцарской виллы, Сенар, композитор сложил из первых двух букв своего имени и имени жены.",
+          "text_en": "The composer named his Swiss villa Senar using the first two letters of his own name and of his wife's."
+        },
+        {
+          "text_ru": "На вилле у Люцернского озера одним из любимых занятий композитора было гонять на моторной лодке.",
+          "text_en": "At his villa the composer counted driving a motorboat on Lake Lucerne among his favourite pastimes."
+        },
+        {
+          "text_ru": "В Париже композитор основал издательство «ТАИР», назвав его по именам дочерей, Татьяны и Ирины.",
+          "text_en": "The composer founded a Paris publishing house, TAIR, named after his daughters Tatiana and Irina."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Sergei_Rachmaninoff"
     },
     {
       "id": "debussy",
@@ -8784,7 +10779,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Claude_Debussy",
       "credit_work_ids": [
         "clair_de_lune"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Юного пианиста на несколько летних сезонов взяла в свой дом Надежда фон Мекк, покровительница Чайковского.",
+          "text_en": "As a young pianist he spent several summers in the household of Nadezhda von Meck, Tchaikovsky's patroness."
+        },
+        {
+          "text_ru": "В 1901 году композитор писал музыкальную критику под псевдонимом «господин Крош».",
+          "text_en": "In 1901 the composer wrote music criticism under the pen name “Monsieur Croche”."
+        },
+        {
+          "text_ru": "В Парижскую консерваторию его приняли в десять лет, и проучился он там одиннадцать.",
+          "text_en": "He was admitted to the Paris Conservatoire at the age of ten and stayed there for eleven years."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Claude_Debussy"
     },
     {
       "id": "holst",
@@ -8799,7 +10809,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Gustav_Holst",
       "credit_work_ids": [
         "planets"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 1918 году он убрал из фамилии приставку «фон»: для работы с войсками она звучала слишком по-немецки.",
+          "text_en": "In 1918 he dropped the “von” from his surname, which looked too German for his war work with the troops."
+        },
+        {
+          "text_ru": "В новом музыкальном крыле школы, где он преподавал, для него устроили звуконепроницаемую комнату для спокойной работы.",
+          "text_en": "The new music wing of the school where he taught gave him a soundproof room to work in undisturbed."
+        },
+        {
+          "text_ru": "В финале его знаменитой оркестровой сюиты постепенно удаляется и затихает женский хор, поющий без слов.",
+          "text_en": "His famous orchestral suite ends with a wordless female chorus gradually receding into silence."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Gustav_Holst"
     },
     {
       "id": "orff",
@@ -8814,7 +10839,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Carl_Orff",
       "credit_work_ids": [
         "carmina_burana"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В юности будущий композитор сочинял песни и музыку для кукольных спектаклей.",
+          "text_en": "In his youth the future composer wrote songs and music for puppet plays."
+        },
+        {
+          "text_ru": "Вместе с Доротеей Гюнтер композитор основал в Мюнхене школу гимнастики, музыки и танца.",
+          "text_en": "Together with Dorothee Günther the composer founded a school of gymnastics, music and dance in Munich."
+        },
+        {
+          "text_ru": "Композитор любил рассказывать, что после главного успеха велел издателю пустить прежние сочинения в макулатуру. Историки в этом сомневаются.",
+          "text_en": "The composer liked to say that after his great success he told his publisher to pulp his earlier works, a story historians question."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Carl_Orff"
     },
     {
       "id": "shostakovich",
@@ -8829,7 +10869,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Dmitri_Shostakovich",
       "credit_work_ids": [
         "leningrad"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первую симфонию, написанную в качестве дипломной работы, в 1926 году исполнил в Ленинграде оркестр под управлением Николая Малько.",
+          "text_en": "His First Symphony, a graduation piece, was premiered in Leningrad in 1926 under the conductor Nikolai Malko."
+        },
+        {
+          "text_ru": "Композитор имел квалификацию футбольного судьи и регулярно ходил на матчи ленинградского «Зенита».",
+          "text_en": "The composer was a qualified football referee and a regular at the matches of Zenit Leningrad."
+        },
+        {
+          "text_ru": "После разгромного постановления 1948 года он писал музыку для кино, чтобы было чем платить за квартиру.",
+          "text_en": "After the official denunciation of 1948 the composer turned to film scores “to pay the rent”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Dmitri_Shostakovich"
     },
     {
       "id": "loewe",
@@ -8844,7 +10899,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Frederick_Loewe",
       "credit_work_ids": [
         "my_fair_lady"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В 13 лет он выступил солистом с Берлинским филармоническим оркестром, став самым юным пианистом в этой роли.",
+          "text_en": "At 13 he became the youngest piano soloist ever to appear with the Berlin Philharmonic."
+        },
+        {
+          "text_ru": "В Нью-Йорке будущий автор мюзиклов играл в немецких клубах и озвучивал на фортепиано немые фильмы.",
+          "text_en": "In New York the future show composer played in German clubs and accompanied silent films on the piano."
+        },
+        {
+          "text_ru": "Своего главного соавтора Лернера он встретил в 1942 году в театральном клубе «Ламбс».",
+          "text_en": "He met Alan Jay Lerner, his great collaborator, in 1942 at the Lambs, a theatrical club."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Frederick_Loewe"
     },
     {
       "id": "bernstein",
@@ -8859,7 +10929,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Leonard_Bernstein",
       "credit_work_ids": [
         "west_side_story"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Интерес к музыке вспыхнул у будущего дирижёра в десять лет, когда тётя Клара отдала семье своё пианино.",
+          "text_en": "The future conductor was ten when his Aunt Clara left her upright piano at the family home and he asked for lessons."
+        },
+        {
+          "text_ru": "В начале карьеры этот музыкант записывал ноты джаза и эстрады и подписывался псевдонимом Ленни Амбер.",
+          "text_en": "Early on this musician transcribed jazz and pop tunes and published under the pseudonym Lenny Amber."
+        },
+        {
+          "text_ru": "На Рождество 1989 года этот дирижёр исполнил в Берлине Девятую симфонию Бетховена в честь падения Стены.",
+          "text_en": "On Christmas Day 1989 this conductor led Beethoven's Ninth in Berlin to celebrate the fall of the Wall."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Leonard_Bernstein"
     },
     {
       "id": "schonberg",
@@ -8874,7 +10959,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Claude-Michel_Sch%C3%B6nberg",
       "credit_work_ids": [
         "les_mis_musical"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец будущего композитора чинил органы, а мать настраивала фортепиано.",
+          "text_en": "The future composer's father repaired organs and his mother tuned pianos."
+        },
+        {
+          "text_ru": "В 1974 году его песня Le Premier Pas стала во Франции хитом номер один и разошлась миллионным тиражом.",
+          "text_en": "In 1974 his song “Le Premier Pas” topped the French charts and sold over a million copies."
+        },
+        {
+          "text_ru": "В 1973 году в написанной им по большей части рок-опере о Французской революции он сам сыграл Людовика XVI.",
+          "text_en": "In a 1973 rock opera about the French Revolution, mostly his own music, he also played King Louis XVI on stage."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Claude-Michel_Sch%C3%B6nberg"
     },
     {
       "id": "lloyd_webber",
@@ -8890,7 +10990,22 @@
       "credit_work_ids": [
         "cats_musical",
         "phantom"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Мальчиком он устраивал с братом и тётей спектакли в игрушечном театре, который сам построил.",
+          "text_en": "As a boy he staged shows with his brother and aunt in a toy theatre he had built himself."
+        },
+        {
+          "text_ru": "Мюзикл про Иосифа и разноцветный плащ начался в 1967 году с заказа школьного учителя музыки для хора учеников.",
+          "text_en": "His show about Joseph and the coat of many colours began in 1967 as a music teacher’s commission for a school choir."
+        },
+        {
+          "text_ru": "Вместе с братом-виолончелистом Джулианом он записал «Вариации» на тему 24-го каприса Паганини.",
+          "text_en": "With his cellist brother Julian he made “Variations”, based on Paganini’s 24th Caprice."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Andrew_Lloyd_Webber"
     },
     {
       "id": "sophocles",
@@ -8906,7 +11021,22 @@
       "credit_work_ids": [
         "antigone",
         "oedipus"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первую победу на Дионисиях драматург одержал в 468 году до н. э., обойдя самого Эсхила.",
+          "text_en": "The dramatist won his first prize at the Dionysia in 468 BC, beating the great Aeschylus."
+        },
+        {
+          "text_ru": "Юношей будущему трагику доверили вести хор, певший пеан в честь победы над персами при Саламине.",
+          "text_en": "As a youth the future tragedian was chosen to lead the paean celebrating the victory over the Persians at Salamis."
+        },
+        {
+          "text_ru": "По преданию, сыновья пытались признать старого драматурга недееспособным, а он выиграл суд, прочитав отрывок из «Эдипа в Колоне».",
+          "text_en": "Tradition says his sons tried to have the old playwright declared incompetent, and he won by reading from Oedipus at Colonus."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Sophocles"
     },
     {
       "id": "euripides",
@@ -8921,7 +11051,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Euripides",
       "credit_work_ids": [
         "medea"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "По преданию, которое считают поздним, драматург уединялся для работы в пещере на острове Саламин.",
+          "text_en": "According to a late tradition, the playwright made himself a home in a cave on Salamis."
+        },
+        {
+          "text_ru": "Аристофан высмеивал этого трагика за умствования и выводил персонажем по меньшей мере в трёх своих пьесах.",
+          "text_en": "Aristophanes mocked the tragedian's intellectualism and made him a character in at least three comedies."
+        },
+        {
+          "text_ru": "Плутарх рассказывает, что после провала похода на Сицилию некоторых афинских пленных отпускали за то, что они учили победителей его стихам.",
+          "text_en": "Plutarch says that after the Sicilian disaster some Athenian captives were freed for teaching their captors his verses."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Euripides"
     },
     {
       "id": "aristophanes",
@@ -8936,7 +11081,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Aristophanes",
       "credit_work_ids": [
         "lysistrata"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первая комедия этого афинянина, «Пирующие», заняла второе место на Дионисиях 427 года до н. э. и до нас не дошла.",
+          "text_en": "This Athenian’s first comedy, “The Banqueters”, took second prize at the Dionysia of 427 BC and is now lost."
+        },
+        {
+          "text_ru": "Комедию «Лягушки» ждала редкая честь: её поставили повторно на следующем празднике.",
+          "text_en": "His comedy “Frogs” earned the rare distinction of a repeat performance at a later festival."
+        },
+        {
+          "text_ru": "Политик Клеон обвинил его пьесу в клевете на город и, возможно, подал на автора в суд.",
+          "text_en": "The politician Cleon denounced one of his plays as slander against the city and may have prosecuted him."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Aristophanes"
     },
     {
       "id": "kalidasa",
@@ -8951,7 +11111,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Kalidasa",
       "credit_work_ids": [
         "shakuntala"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Ряд древних и средневековых книг называет этого автора придворным поэтом царя Викрамадитьи, но был ли такой царь, учёные спорят.",
+          "text_en": "Several old books call this author a court poet of King Vikramaditya, though scholars debate whether that king ever existed."
+        },
+        {
+          "text_ru": "В его знаменитой поэме изгнанный дух-якша просит облако передать весточку возлюбленной.",
+          "text_en": "In a famous poem by this author, a yaksha asks a cloud to carry a message to his beloved."
+        },
+        {
+          "text_ru": "Гёте так восхитился пьесой этого древнего автора, что посвятил ей восторженные стихи.",
+          "text_en": "Goethe so admired a play by this ancient author that he wrote verses in its praise."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Kalidasa"
     },
     {
       "id": "moliere",
@@ -8966,7 +11141,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Moli%C3%A8re",
       "credit_work_ids": [
         "tartuffe"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец купил должность королевского обойщика и камердинера, и в 1641 году её принял будущий комедиограф Жан-Батист Поклен.",
+          "text_en": "His father had bought the post of royal upholsterer and valet, which the future playwright, born Poquelin, took over in 1641."
+        },
+        {
+          "text_ru": "Его первая труппа, «Блистательный театр», обанкротилась в 1645 году, и из-за долгов актёр попал в тюрьму.",
+          "text_en": "His first company, the Illustre Théâtre, went bankrupt in 1645, and its debts landed him briefly in prison."
+        },
+        {
+          "text_ru": "После краха первой труппы в Париже он около двенадцати лет колесил с гастролями по французской провинции.",
+          "text_en": "After his first Paris venture collapsed, he toured the French provinces for about twelve years."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Moli%C3%A8re"
     },
     {
       "id": "racine",
@@ -8981,7 +11171,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Jean_Racine",
       "credit_work_ids": [
         "phedre"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "К четырём годам будущий драматург потерял обоих родителей и рос у бабушки и деда.",
+          "text_en": "Orphaned by the age of four, the future playwright was brought up by his grandparents."
+        },
+        {
+          "text_ru": "Мольер не смог простить ему того, что свою пьесу об Александре Македонском он отдал соперничающей труппе.",
+          "text_en": "Molière never forgave him for letting a rival company stage his play about Alexander the Great."
+        },
+        {
+          "text_ru": "Свои поздние библейские трагедии «Эсфирь» и «Гофолия» он написал для воспитанниц школы в Сен-Сире.",
+          "text_en": "He wrote his late biblical tragedies “Esther” and “Athalie” for the girls of the school at Saint-Cyr."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Jean_Racine"
     },
     {
       "id": "goldoni",
@@ -8996,7 +11201,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Carlo_Goldoni",
       "credit_work_ids": [
         "two_masters"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отданный в Римини учиться философии, будущий драматург вскоре сбежал и вернулся в Венецию.",
+          "text_en": "Sent to study philosophy in Rimini, the future playwright soon ran away back to Venice."
+        },
+        {
+          "text_ru": "Главным противником драматурга был писатель Гоцци, обвинявший его в том, что он лишил итальянский театр поэзии и фантазии.",
+          "text_en": "The playwright's great critic, the writer Gozzi, accused him of depriving Italian theatre of poetry and imagination."
+        },
+        {
+          "text_ru": "Пенсию, которой драматурга лишила революция, французский Конвент решил вернуть на следующий день после его смерти.",
+          "text_en": "The Revolution stripped the playwright of his royal pension, and the Convention voted to restore it the day after he died."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Carlo_Goldoni"
     },
     {
       "id": "schiller",
@@ -9011,7 +11231,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Friedrich_Schiller",
       "credit_work_ids": [
         "robbers"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В военной академии герцога Карла Евгения будущий драматург сначала изучал право, а потом перешёл на медицину.",
+          "text_en": "At Duke Karl Eugen's military academy the future playwright first studied law and then switched to medicine."
+        },
+        {
+          "text_ru": "Ради премьеры своей первой пьесы в Мангейме он самовольно покинул полк, за что получил 14 суток ареста и запрет печататься.",
+          "text_en": "Leaving his regiment without permission to see his first play staged in Mannheim cost him 14 days' arrest and a ban on publishing."
+        },
+        {
+          "text_ru": "В 1789 году поэт стал профессором истории и философии Йенского университета.",
+          "text_en": "In 1789 the poet was appointed professor of history and philosophy at the University of Jena."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Friedrich_Schiller"
     },
     {
       "id": "griboyedov",
@@ -9026,7 +11261,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Griboyedov",
       "credit_work_ids": [
         "woe_from_wit"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий дипломат получил в Московском университете степень по словесности и поступил в докторантуру.",
+          "text_en": "The future diplomat took a master’s degree in philology at Moscow University and went on to doctoral study."
+        },
+        {
+          "text_ru": "Цензура не пропустила его главную комедию, и она расходилась в рукописных копиях; напечатанной автор её так и не увидел.",
+          "text_en": "Censors rejected his great comedy, which circulated in handwritten copies; he never saw it published."
+        },
+        {
+          "text_ru": "Он побывал и гусаром, а выйдя из полка, в 1818 году получил место секретаря русской миссии в Персии.",
+          "text_en": "After a spell in a hussar regiment, he was appointed secretary of the Russian legation in Persia in 1818."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexander_Griboyedov"
     },
     {
       "id": "ostrovsky",
@@ -9041,7 +11291,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Alexander_Ostrovsky",
       "credit_work_ids": [
         "storm_play"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Провалив экзамен по римскому праву, будущий драматург ушёл из Московского университета и стал канцеляристом в суде.",
+          "text_en": "After failing Roman law, the future playwright left Moscow University and took a clerk's job at a court."
+        },
+        {
+          "text_ru": "После запрета комедии «Свои люди, сочтёмся» тайная полиция взяла драматурга под надзор.",
+          "text_en": "When his comedy It's a Family Affair was banned, the secret police put the playwright under surveillance."
+        },
+        {
+          "text_ru": "В 1856 году писатель проехал от истоков Волги до Нижнего Новгорода и составил словарик речных торговых терминов.",
+          "text_en": "In 1856 the writer travelled from the source of the Volga to Nizhny Novgorod and compiled a glossary of river trade terms."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Alexander_Ostrovsky"
     },
     {
       "id": "ibsen",
@@ -9056,7 +11321,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Henrik_Ibsen",
       "credit_work_ids": [
         "dolls_house"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Его первая пьеса «Катилина» вышла под псевдонимом Брюньольф Бьярме и тогда не была поставлена.",
+          "text_en": "His first play, “Catiline”, appeared under the pen name Brynjolf Bjarme and was not performed."
+        },
+        {
+          "text_ru": "Прообразом героини его самой известной драмы послужила знакомая писательница Лаура Килер, тайно взявшая заём ради лечения мужа.",
+          "text_en": "The heroine of his best-known drama was modelled on his friend Laura Kieler, who took an illicit loan to pay for her husband's treatment."
+        },
+        {
+          "text_ru": "Для немецкой премьеры драматургу пришлось самому переписать финал, и эту версию он называл «варварским надругательством».",
+          "text_en": "For a German premiere he had to write an alternative ending himself, which he later called a “barbaric outrage”."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Henrik_Ibsen"
     },
     {
       "id": "chekhov",
@@ -9073,7 +11353,22 @@
         "seagull",
         "three_sisters",
         "cherry_orchard"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Ранние юмористические рассказы он подписывал псевдонимами, один из них звучал как «Человек без селезёнки».",
+          "text_en": "He signed early comic sketches with pen names, one of them being “Man Without Spleen”."
+        },
+        {
+          "text_ru": "Провал первой постановки «Чайки» в Петербурге в 1896 году так задел автора, что он решил порвать с театром.",
+          "text_en": "The Saint Petersburg premiere of “The Seagull” in 1896 was such a fiasco that its author renounced the theatre."
+        },
+        {
+          "text_ru": "Ещё студентом он взял на себя всю семью: ежедневно писал юморески, чтобы кормить родных и платить за учёбу.",
+          "text_en": "While a student he took charge of the whole family, writing comic sketches daily to support them and pay his tuition."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Anton_Chekhov"
     },
     {
       "id": "rostand",
@@ -9088,7 +11383,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Edmond_Rostand",
       "credit_work_ids": [
         "cyrano"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Дебют драматурга, одноактная комедия «Красная перчатка» 1888 года, прошёл почти незамеченным.",
+          "text_en": "The playwright's debut, the one-act comedy Le Gant rouge of 1888, went largely unnoticed."
+        },
+        {
+          "text_ru": "Для Сары Бернар драматург написал «Орлёнка», стихотворную драму в шести действиях.",
+          "text_en": "For Sarah Bernhardt the playwright wrote L'Aiglon, a verse drama in six acts."
+        },
+        {
+          "text_ru": "Самая знаменитая героическая комедия этого автора шла после премьеры более 300 вечеров подряд.",
+          "text_en": "This author's most famous heroic comedy ran for more than 300 consecutive nights after its premiere."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Edmond_Rostand"
     },
     {
       "id": "gorky",
@@ -9103,7 +11413,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Maxim_Gorky",
       "credit_work_ids": [
         "lower_depths"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первый рассказ писателя, «Макар Чудра», напечатала в 1892 году тифлисская газета «Кавказ».",
+          "text_en": "The writer's first story, “Makar Chudra”, was published in 1892 by the Tiflis newspaper Kavkaz."
+        },
+        {
+          "text_ru": "В 1902 году его избрали почётным академиком, но Николай II велел отменить выбор, и Чехов с Короленко в знак протеста вышли из академии.",
+          "text_en": "Nicholas II had his 1902 election to the Academy annulled, and Chekhov and Korolenko resigned in protest."
+        },
+        {
+          "text_ru": "С 1906 по 1913 год писатель жил на итальянском острове Капри.",
+          "text_en": "From 1906 to 1913 the writer lived on the Italian island of Capri."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Maxim_Gorky"
     },
     {
       "id": "shaw",
@@ -9118,7 +11443,22 @@
       "source_url": "https://en.wikipedia.org/wiki/George_Bernard_Shaw",
       "credit_work_ids": [
         "pygmalion"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "В Дублине он ушёл из школы в младшие клерки земельного агентства и быстро дорос до старшего кассира.",
+          "text_en": "In Dublin he left school to be a junior clerk at a firm of land agents and soon rose to head cashier."
+        },
+        {
+          "text_ru": "Музыкальные рецензии для лондонской газеты этот драматург подписывал псевдонимом «Корно ди Бассетто», то есть «бассетгорн».",
+          "text_en": "As a newspaper music critic this playwright wrote under the pen name Corno di Bassetto, meaning basset horn."
+        },
+        {
+          "text_ru": "В саду своего дома в Эйот-Сент-Лоуренс он работал в поворачивающемся домике.",
+          "text_en": "In the garden of his home at Ayot St Lawrence he wrote in a rotating hut."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/George_Bernard_Shaw"
     },
     {
       "id": "pirandello",
@@ -9133,7 +11473,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Luigi_Pirandello",
       "credit_work_ids": [
         "six_characters"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Премьера самой известной пьесы этого драматурга в Риме в 1921 году провалилась, и противники кричали: «В сумасшедший дом!»",
+          "text_en": "The 1921 Rome premiere of this playwright's best-known play was a fiasco, with opponents shouting “Asylum!”"
+        },
+        {
+          "text_ru": "Местность, где родился писатель, называлась Каос, и это название связывают с сицилийским словом «штаны» из-за формы оврага рядом.",
+          "text_en": "The writer was born in an area called Caos, a name linked to the Sicilian word for trousers, after the shape of a nearby ravine."
+        },
+        {
+          "text_ru": "Докторскую степень по романской филологии писатель получил за диссертацию о говоре родного Агридженто.",
+          "text_en": "The writer earned a doctorate in Romance philology with a dissertation on the dialect of his native Agrigento."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Luigi_Pirandello"
     },
     {
       "id": "brecht",
@@ -9148,7 +11503,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Bertolt_Brecht",
       "credit_work_ids": [
         "mother_courage"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Среди главных своих учителей молодой драматург называл мюнхенского комика Карла Валентина, которого сравнивал с Чаплином.",
+          "text_en": "The young playwright counted the Munich comedian Karl Valentin, whom he likened to Chaplin, among his chief influences."
+        },
+        {
+          "text_ru": "В Голливуде он участвовал в сценарии фильма Фрица Ланга «Палачи тоже умирают» об убийстве Гейдриха.",
+          "text_en": "In Hollywood he co-wrote Fritz Lang's “Hangmen Also Die!”, loosely based on the assassination of Heydrich."
+        },
+        {
+          "text_ru": "В 1947 году он дал показания комиссии Конгресса по антиамериканской деятельности, а на следующий день улетел в Европу.",
+          "text_en": "In 1947 he testified before the House Un-American Activities Committee and left for Europe the very next day."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Bertolt_Brecht"
     },
     {
       "id": "tennessee_williams",
@@ -9163,7 +11533,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Tennessee_Williams",
       "credit_work_ids": [
         "streetcar"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Отец устроил его на обувную фабрику, и тамошний сослуживец потом отчасти отозвался в образе Стэнли Ковальского.",
+          "text_en": "His father got him a job at a shoe company, where a co-worker later fed into the character of Stanley Kowalski."
+        },
+        {
+          "text_ru": "Пьеса «Стеклянный зверинец» выросла из его же рассказа «Портрет девушки в стекле».",
+          "text_en": "His play “The Glass Menagerie” grew out of his own short story “Portrait of a Girl in Glass”."
+        },
+        {
+          "text_ru": "В Университете Миссури будущий драматург записался на курс журналистики, но скучал на занятиях.",
+          "text_en": "At the University of Missouri the future playwright enrolled in journalism classes and found them dull."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Tennessee_Williams"
     },
     {
       "id": "arthur_miller",
@@ -9178,7 +11563,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Miller",
       "credit_work_ids": [
         "death_salesman"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Первая поставленная пьеса драматурга, «Человек, которому так везло», сошла со сцены после четырёх представлений.",
+          "text_en": "The playwright's first produced play, The Man Who Had All the Luck, closed after four performances."
+        },
+        {
+          "text_ru": "Для работы драматург построил в Коннектикуте маленькую студию и написал там первый акт самой известной пьесы меньше чем за день.",
+          "text_en": "The playwright built a small studio in Connecticut and there wrote Act I of his most famous play in less than a day."
+        },
+        {
+          "text_ru": "В университете Мичигана будущий драматург сначала изучал журналистику и писал для студенческой газеты.",
+          "text_en": "At the University of Michigan the future playwright first majored in journalism and wrote for the student paper."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Arthur_Miller"
     },
     {
       "id": "ionesco",
@@ -9193,7 +11593,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Ionesco",
       "credit_work_ids": [
         "bald_soprano"
-      ]
+      ],
+      "facts": [
+        {
+          "text_ru": "Будущий драматург изучал французскую литературу в Бухарестском университете и получил право преподавать французский.",
+          "text_en": "The future playwright studied French literature at the University of Bucharest and qualified as a French teacher."
+        },
+        {
+          "text_ru": "Его первая пьеса идёт в парижском театре «Юшетт» с 1952 года, это рекорд непрерывного показа в одном театре.",
+          "text_en": "His first play has run at the Théâtre de la Huchette in Paris since 1952, a record for one theatre."
+        },
+        {
+          "text_ru": "В 1934 году в Румынии вышла его книга «Нет», где досталось многим писателям.",
+          "text_en": "In 1934 he published “Nu” (“No”) in Romania, a book that criticised many other writers."
+        }
+      ],
+      "facts_url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Ionesco"
     }
   ]
 }

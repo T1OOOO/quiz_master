@@ -50,6 +50,8 @@ class StudyFact {
 String factQuestionPrompt(StudyFact fact, {required bool russian}) {
   final name = russian ? fact.nameRu : fact.shownName;
   final field = russian ? fact.fieldRu : fact.fieldEn;
+  // Titles such as «Царь Эдип» bring their own quotes.
+  final title = name.contains('«') ? name : '«$name»';
   if (fact.isBreedPhoto) {
     return russian
         ? 'Какая порода на фото?'
@@ -76,15 +78,29 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
             );
     }
   }
+  if (fact.fieldPath.startsWith('star_home.')) {
+    return russian
+        ? 'В каком созвездии светит звезда «$name»?'
+        : uiText('Which constellation holds the star “{0}”?', [name]);
+  }
   if (russian) {
     return switch (fact.fieldPath) {
-      'capital' => 'Какой город указан как столица страны «$name»?',
-      'founded_year' => 'В каком году основан «$name»?',
-      'year' => 'Когда произошло «$name»?',
-      'description' || 'summary' => 'Какое описание относится к «$name»?',
-      _ when fact.fieldPath.startsWith('facts.') =>
-        'Какой факт относится к «$name»?',
-      _ => 'Что относится к «$name» в теме «$field»?',
+      'capital' => 'Какой город указан как столица страны $title?',
+      'founded_year' => 'В каком году основан $title?',
+      'year' => 'Когда произошло $title?',
+      'description' || 'summary' => 'Какое описание относится к $title?',
+      _
+          when fact.fieldPath.startsWith('facts.') ||
+              fact.fieldPath.startsWith('fact.') =>
+        'Какой факт относится к $title?',
+      _ when fact.fieldPath.startsWith('summary.') =>
+        'Какое описание подходит к $title?',
+      _ when fact.fieldPath.startsWith('what.') =>
+        '$title: что тогда произошло?',
+      _ when fact.fieldPath.startsWith('why.') => '$title: почему это важно?',
+      _ when fact.fieldPath.startsWith('consequences.') =>
+        '$title: к чему это привело?',
+      _ => 'Что относится к $title в теме «$field»?',
     };
   }
   return switch (fact.fieldPath) {
@@ -93,10 +109,26 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
     'year' => uiText('When did “{0}” happen?', [name]),
     'description' ||
     'summary' => uiText('Which description fits “{0}”?', [name]),
-    _ when fact.fieldPath.startsWith('facts.') => uiText(
-      'Which fact is about “{0}”?',
+    _ when fact.fieldPath.startsWith('summary.') => uiText(
+      'Which description fits “{0}”?',
       [name],
     ),
+    _ when fact.fieldPath.startsWith('what.') => uiText(
+      '“{0}”: what happened?',
+      [name],
+    ),
+    _ when fact.fieldPath.startsWith('why.') => uiText(
+      '“{0}”: why does it matter?',
+      [name],
+    ),
+    _ when fact.fieldPath.startsWith('consequences.') => uiText(
+      '“{0}”: what followed?',
+      [name],
+    ),
+    _
+        when fact.fieldPath.startsWith('facts.') ||
+            fact.fieldPath.startsWith('fact.') =>
+      uiText('Which fact is about “{0}”?', [name]),
     _ => uiText('What belongs to “{0}” under “{1}”?', [name, field.tr]),
   };
 }
@@ -530,6 +562,48 @@ void _countryFacts(
   }
 }
 
+/// Stars drawn in a neighbour's figure although they belong elsewhere.
+const _borrowedStars = {'Alpheratz': 'peg', 'Elnath': 'aur', 'Naos': 'car'};
+
+/// Catalogue designations such as «Alp Pyx» already contain the constellation.
+bool isProperStarName(String ru, String en) =>
+    en.isNotEmpty &&
+    !RegExp(r'\d|\s[A-Z][A-Za-z]{2}$').hasMatch(en) &&
+    !RegExp(
+      r'^(Альфа|Бета|Гамма|Дельта|Эпсилон|Дзета|Эта|Тета|Йота|Каппа|Лямбда|Мю|'
+      r'Ню|Кси|Омикрон|Пи|Ро|Сигма|Тау|Ипсилон|Фи|Хи|Пси|Омега)\s',
+    ).hasMatch(ru);
+
+/// Three short stories of a card. Each names its Wikipedia article.
+void _storyFacts(
+  List<StudyFact> out,
+  String scope,
+  Map<String, dynamic> row,
+  String nameRu,
+  String nameEn,
+) {
+  final sources = _urlSource(
+    _textOr(row, 'facts_url'),
+    'Википедия: $nameRu (на английском)',
+    'Wikipedia: $nameEn',
+  );
+  for (final (n, fact) in _rows(row['facts']).indexed) {
+    _add(
+      out,
+      scope,
+      _text(row, 'id'),
+      nameRu,
+      nameEn,
+      'facts.$n',
+      'Интересный факт',
+      'Interesting fact',
+      _text(fact, 'text_ru'),
+      _text(fact, 'text_en'),
+      sources,
+    );
+  }
+}
+
 void _catalogFacts(
   List<StudyFact> out,
   Map<String, dynamic> data,
@@ -557,19 +631,7 @@ void _catalogFacts(
       _textOr(row, 'iau_abbreviation'),
       sources,
     );
-    _add(
-      out,
-      'sky',
-      id,
-      ru,
-      en,
-      'explanation',
-      'Описание',
-      'Description',
-      _textOr(row, 'explanation_ru'),
-      _textOr(row, 'explanation_en'),
-      sources,
-    );
+    _storyFacts(out, 'sky', row, ru, en);
     _add(
       out,
       'sky',
@@ -648,45 +710,35 @@ void _catalogFacts(
       _textOr(row, 'astronomy_fact_en'),
       sources,
     );
+    // Star magnitudes and coordinates stay in the atlas. As questions they
+    // only asked for a number, so a round asks for the star's constellation.
     for (final star in _rows(row['stars'])) {
-      final prefix = 'stars.${_text(star, 'id')}';
-      _add(
-        out,
-        'sky',
-        id,
-        ru,
-        en,
-        '$prefix.name',
-        'Название звезды',
-        'Star name',
-        _textOr(star, 'name_ru'),
-        _textOr(star, 'name'),
-        sources,
-      );
-      for (final field in ['magnitude', 'ra_hours', 'dec_degrees']) {
-        final value = star[field];
-        if (value is num) {
-          _add(
-            out,
-            'sky',
-            id,
-            ru,
-            en,
-            '$prefix.$field',
-            '${_skyLabelRu(field)} звезды ${_textOr(star, 'name_ru')}',
-            '${_skyLabelEn(field)} of ${_textOr(star, 'name')}',
-            '$value',
-            '$value',
-            sources,
-          );
-        }
+      final starRu = _textOr(star, 'name_ru'), starEn = _textOr(star, 'name');
+      if (!isProperStarName(starRu, starEn) || _borrowedStars[starEn] == id) {
+        continue;
       }
+      out.add(
+        StudyFact(
+          id: 'sky:$id:star_home.${_text(star, 'id')}',
+          scope: 'sky',
+          entityId: id,
+          nameRu: starRu,
+          nameEn: starEn,
+          fieldPath: 'star_home.${_text(star, 'id')}',
+          fieldRu: 'Созвездие',
+          fieldEn: 'Constellation',
+          valueRu: ru,
+          valueEn: en,
+          sources: sources,
+        ),
+      );
     }
   }
   for (final row in _rows(data['landmarks'])) {
     final id = _text(row, 'id'),
         ru = _text(row, 'name_ru'),
         en = _text(row, 'name_en');
+    _storyFacts(out, 'landmarks', row, ru, en);
     final sources = _urlSource(
       _textOr(row, 'source_url'),
       'Источник о памятнике',
@@ -1280,6 +1332,25 @@ void _brandFacts(List<StudyFact> out, Map<String, dynamic> data) {
   }
 }
 
+/// Whether an answer repeats a long word of the title it should belong to.
+bool _givesNameAway(String name, String text) {
+  final lower = text.toLowerCase();
+  return RegExp(r'[\p{L}]{5,}', unicode: true)
+      .allMatches(name.toLowerCase())
+      .map((m) => m[0]!)
+      .any((w) => lower.contains(w.substring(0, max(5, w.length - 2))));
+}
+
+String _eraEn(String value) => switch (value) {
+  'prehistory' => 'Prehistory',
+  'ancient' => 'Ancient world',
+  'medieval' => 'Middle Ages',
+  'early_modern' => 'Early modern period',
+  'modern' => 'Modern era',
+  'contemporary' => 'Recent history',
+  _ => value.replaceAll('_', ' '),
+};
+
 void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
   final peopleById = {
     for (final row in _rows(data['people']))
@@ -1336,26 +1407,39 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
         date.$2,
       );
     }
-    for (final item in [
-      ('era', 'Эпоха', 'Era'),
+    final era = _text(row, 'era');
+    sourceAdd(
+      'history',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'era',
+      'Эпоха',
+      'Era',
+      _eraRu(era),
+      _eraEn(era),
+    );
+    // Wrong answers come from the same period.
+    final period = era == 'prehistory' ? 'ancient' : era;
+    for (final (field, labelRu, labelEn) in [
       ('what', 'Что произошло', 'What happened'),
       ('why', 'Почему важно', 'Why it matters'),
       ('consequences', 'Последствия', 'Consequences'),
     ]) {
-      if (row[item.$1] == null) continue;
+      final ru = _textOr(row, '${field}_ru'), en = _textOr(row, '${field}_en');
+      if (_givesNameAway(nameRu, ru) || _givesNameAway(nameEn, en)) continue;
       sourceAdd(
         'history',
         row,
         id,
         nameRu,
         nameEn,
-        item.$1,
-        item.$2,
-        item.$3,
-        item.$1 == 'era'
-            ? _eraRu('${row[item.$1]}')
-            : _textOr(row, '${item.$1}_ru'),
-        item.$1 == 'era' ? '${row[item.$1]}' : _textOr(row, '${item.$1}_en'),
+        '$field.${field}_$period',
+        labelRu,
+        labelEn,
+        ru,
+        en,
       );
     }
   }
@@ -1382,25 +1466,39 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
         date.$2,
       );
     }
-    for (final item in [
-      ('type', 'Тип', 'Type'),
+    final type = _text(row, 'type');
+    sourceAdd(
+      'works',
+      row,
+      id,
+      nameRu,
+      nameEn,
+      'type',
+      'Тип',
+      'Type',
+      _workTypeRu(type),
+      type,
+    );
+    final shelf = const {'ballet', 'oratorio'}.contains(type) ? 'opera' : type;
+    for (final (field, labelRu, labelEn) in [
       ('summary', 'Описание', 'Summary'),
       ('fact', 'Факт', 'Fact'),
     ]) {
-      if (row[item.$1] == null) continue;
+      final ru = _textOr(row, '${field}_ru'), en = _textOr(row, '${field}_en');
+      // «Первое издание вышло анонимно» is true of many books.
+      if (field == 'fact' && ru.length < 50) continue;
+      if (_givesNameAway(nameRu, ru) || _givesNameAway(nameEn, en)) continue;
       sourceAdd(
         'works',
         row,
         id,
         nameRu,
         nameEn,
-        item.$1,
-        item.$2,
-        item.$3,
-        item.$1 == 'type'
-            ? _workTypeRu('${row[item.$1]}')
-            : _textOr(row, '${item.$1}_ru'),
-        item.$1 == 'type' ? '${row[item.$1]}' : _textOr(row, '${item.$1}_en'),
+        '$field.${field}_$shelf',
+        labelRu,
+        labelEn,
+        ru,
+        en,
       );
     }
     for (final creator in _strings(row['creator_ids']).indexed) {
@@ -1439,6 +1537,7 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
   for (final row in _rows(data['people'])) {
     final id = _text(row, 'id');
     final nameRu = _text(row, 'name_ru'), nameEn = _text(row, 'name_en');
+    _storyFacts(out, 'people', row, nameRu, nameEn);
     sourceAdd(
       'people',
       row,
@@ -1598,9 +1697,11 @@ List<StudyFact> _takeCandidates(
   final selected = <StudyFact>[];
   final seenRu = <String>{_normRu(fact)};
   final seenEn = <String>{_normEn(fact)};
-  void take(Iterable<StudyFact> values) {
+  final entities = <String>{};
+  void take(Iterable<StudyFact> values, {bool repeat = false}) {
     for (final item in values) {
       if (selected.length == 5) return;
+      if (!repeat && entities.contains(item.entityId)) continue;
       final ru = _normRu(item), en = _normEn(item);
       if (item.entityId != fact.entityId &&
           !forbiddenRu.contains(ru) &&
@@ -1608,15 +1709,23 @@ List<StudyFact> _takeCandidates(
           seenRu.add(ru) &&
           seenEn.add(en)) {
         selected.add(item);
+        entities.add(item.entityId);
       }
     }
   }
 
   Iterable<StudyFact> rotate(List<StudyFact> values) sync* {
     if (values.isEmpty) return;
-    final start = (seed ^ _hash(fact.id)).abs() % values.length;
+    final hash = (seed ^ _hash(fact.id)).abs();
+    final start = hash % values.length;
+    // Neighbours in the list describe the same or alphabetically close cards,
+    // so walk it in long steps. A step coprime to the length visits them all.
+    var step = 1 + (hash ~/ 7) % values.length;
+    while (step.gcd(values.length) != 1) {
+      step++;
+    }
     for (var i = 0; i < values.length; i++) {
-      yield values[(start + i) % values.length];
+      yield values[(start + i * step) % values.length];
     }
   }
 
@@ -1631,8 +1740,10 @@ List<StudyFact> _takeCandidates(
       take(rotate(compatible).where((item) => currencyUnit(item) == unit));
     }
   }
+  // One wrong answer per card first: two facts about one card give it away.
   take(rotate(compatible));
-  if (selected.length < 5) take(rotate(compatibleKind));
+  if (selected.length < 5) take(rotate(compatible), repeat: true);
+  if (selected.length < 5) take(rotate(compatibleKind), repeat: true);
   return selected;
 }
 
@@ -1692,6 +1803,7 @@ String _tupleText(List<dynamic> value, int index) =>
     ? value[index] as String
     : '';
 String _family(String path) {
+  if (path.startsWith('star_home.')) return 'star_home';
   if (path.startsWith('breed.photo.')) return path;
   if (path == 'historical_project') return 'former_names.name';
   final parts = path.split('.');
@@ -1836,16 +1948,6 @@ int _hash(String value) {
   return hash;
 }
 
-String _skyLabelRu(String field) => switch (field) {
-  'magnitude' => 'Звёздная величина',
-  'ra_hours' => 'Прямое восхождение',
-  _ => 'Склонение',
-};
-String _skyLabelEn(String field) => switch (field) {
-  'magnitude' => 'Magnitude',
-  'ra_hours' => 'Right ascension',
-  _ => 'Declination',
-};
 const _musicCategoryEn = {
   'notes': 'Reading notes',
   'notation': 'Signs and clefs',

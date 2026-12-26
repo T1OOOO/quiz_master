@@ -2257,6 +2257,18 @@ const turkishText = <String, String>{
   'Summary': 'Özet',
   'Variant': 'Çeşit',
   'Variant note': 'Çeşit hakkında not',
+  'Which constellation holds the star “{0}”?':
+      '“{0}” yıldızı hangi takımyıldızdadır?',
+  'Constellation': 'Takımyıldız',
+  'Life stories': 'Yaşam öyküleri',
+  'Landmark stories': 'Yapıların öyküleri',
+  '“{0}”: what happened?': '“{0}”: ne oldu?',
+  '“{0}”: why does it matter?': '“{0}”: neden önemli?',
+  '“{0}”: what followed?': '“{0}”: sonuçları ne oldu?',
+  'Consequences': 'Sonuçlar',
+  'Causes and consequences': 'Nedenler ve sonuçlar',
+  'Plots and facts': 'Konular ve bilgiler',
+  'Era': 'Dönem',
   'Which trait is characteristic of “{0}”?':
       '“{0}” için hangi özellik tipiktir?',
   'Whiskey': 'Viski',
