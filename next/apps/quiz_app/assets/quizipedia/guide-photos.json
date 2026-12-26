@@ -32264,5 +32264,1785 @@
     "offset": 1298188,
     "size": 31552,
     "sha256": "47b1837abb0eac1f441702efb1398cc14373ea3db74582f1de12f015259dcd9e"
+  },
+  "butterflies/Apollo": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Hinox",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parnassius_apollo_Pirineus.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 90222,
+    "sha256": "a03faad84a7e7dfb9c757f2b5a63240f4c029f2a256795a1cd9a303447d6f849"
+  },
+  "butterflies/Atlas moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Quartl",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Attacus_atlas_qtl3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 90222,
+    "size": 95284,
+    "sha256": "fb217ddc323b6045c0bf6ddd6497098528c7e2a3825b1dfd266b22b307318ec4"
+  },
+  "butterflies/Blue morpho": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Terry Foote",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Morpho_Butterfly_at_University_of_Florida.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 185506,
+    "size": 78302,
+    "sha256": "8a25c0b5e0663f9ff2a73d42730e53215bfe5bed8fc7c16f80c3938e8e1cf81b"
+  },
+  "butterflies/Cabbage white": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "gailhampshire from Cradley, Malvern, U.K",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_White._Pieris_brassicae_-_Flickr_-_gailhampshire_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 263808,
+    "size": 27636,
+    "sha256": "709332565970a7f142da75e64eff25df66b404e4ec8d4bc6c4d4ea6379a7c7a5"
+  },
+  "butterflies/Cinnabar moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnabar_moth_(Tyria_jacobaeae)_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 291444,
+    "size": 27484,
+    "sha256": "793e8fe0fdcfa3f92bf7bfb668e59a38845427e0dbac461966babf29404aad97"
+  },
+  "butterflies/Comet moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Lsadonkey",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Argema_mittrei_male_mounted.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 318928,
+    "size": 18862,
+    "sha256": "54d246cc3006a07ad88c62087e2afd8842c9ac26f0e3e79cbc1d549982ce2ff3"
+  },
+  "butterflies/Common blue": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_blue_(Polyommatus_icarus)_male_Turna.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 337790,
+    "size": 34152,
+    "sha256": "64be050710a8e22e60b543edf40d08de3fb6212fabfc7eb281b2118e4b02aefe"
+  },
+  "butterflies/Common brimstone": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_brimstone_butterfly_(Gonepteryx_rhamni)_male_in_flight.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 371942,
+    "size": 17598,
+    "sha256": "db8a5eac14ec88461d34773c4e3fccb3d5e188b4d3cdd45814e9dbe8dd33fe3b"
+  },
+  "butterflies/Death's-head hawkmoth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acherontia_atropos_MHNT_dos.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 389540,
+    "size": 26562,
+    "sha256": "c16a81ba701f32f1e1963a8934fd0ba411e06ab9dfccaaf6e2ff5370be1e1573"
+  },
+  "butterflies/Elephant hawk moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "jean pierre Hamon (14)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deilephila_elpenor_04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 416102,
+    "size": 43904,
+    "sha256": "f8705f3969ed85041d0b0649fa1e9380293b26396210647fb5f8d02f3664015a"
+  },
+  "butterflies/Glasswing butterfly": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "David Tiller",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Greta_oto.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 460006,
+    "size": 42296,
+    "sha256": "a987dfc3a57ba5e360d6984a4699c1caf5dbf035c5ca5fc1ad2ebb6c1204d493"
+  },
+  "butterflies/Hummingbird hawk-moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hummingbird_hawk_moth_(Macroglossum_stellatarum)_in_flight.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 502302,
+    "size": 19818,
+    "sha256": "be7cf2f04bb9abb685a94c439f0aa047dd63a878b06f385501f87f68b92f4c52"
+  },
+  "butterflies/Indian leafwing": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "岡部碩道",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kallima_inachus_at_Gunma_Insect_World.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 522120,
+    "size": 34666,
+    "sha256": "8c7c6b770b64ffde90958f35a2ac0b42f4ce015540091e7b36f52197d7848d7c"
+  },
+  "butterflies/Luna moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "David notMD",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Actias_luna-male.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 556786,
+    "size": 102292,
+    "sha256": "f4dab0e6dbf9b36002cc3cc8f00b96af80789974f825851eab5e3e68b404d817"
+  },
+  "butterflies/Madagascan sunset moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Orbigny, Charles Dessalines d', author; Blanchard, artist ; Lamoureux, printer ; Fournier, engraver",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Urania_riphaeus_engraving.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 659078,
+    "size": 21378,
+    "sha256": "5234d22e5a48a06013f32d3b632fc33418c27c7083b856182b5eaa3af63b78cf"
+  },
+  "butterflies/Map butterfly": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Jörg Hempel",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Araschnia_levana_LC0263.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 680456,
+    "size": 72860,
+    "sha256": "3fcd17cbeded48cc2efb427813881078996fc8e37ed4c0043d3f65345ce9fe16"
+  },
+  "butterflies/Mourning cloak": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Pavel Kirillov from St.Petersburg, Russia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Mourning_Cloak_(23369139485).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 753316,
+    "size": 83536,
+    "sha256": "ba244367d2c40c858a44f4d9467dea3d58eb2958b233cc92b2c8305d4b9448f8"
+  },
+  "butterflies/Old World swallowtail": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Entomolo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PapilioMachaon2016_001.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 836852,
+    "size": 41708,
+    "sha256": "2be559609ea3f3e6a158bdd1eaf6bda963f631012fb4992415493588d245a6a2"
+  },
+  "butterflies/Orange tip": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_tip_(Anthocharis_cardamines)_male_Geiranger.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 878560,
+    "size": 22716,
+    "sha256": "45c919f627c072a5adf13d9329a1f76dc1e3c83162ebc7e50098c2ae19ca8503"
+  },
+  "butterflies/Owl butterfly": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caligo_martia_(ventre).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 901276,
+    "size": 78510,
+    "sha256": "ecfe8dabfbcfd03271962490d59dc76a1025e1a2893e58a96b13b5c2d8e2c7aa"
+  },
+  "butterflies/Painted lady": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:0_Belle-dame_(Vanessa_cardui)_-_Echinacea_purpurea_-_Havr%C3%A9_(3).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 979786,
+    "size": 45032,
+    "sha256": "38db776d3c58de153b8c5a29a489d6be8ec590aecd039f288561085d642e9a1e"
+  },
+  "butterflies/Peacock butterfly": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peacock_butterfly_(Aglais_io)_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1024818,
+    "size": 31298,
+    "sha256": "c3ba3710928feb055eba57d1e5df739dac6b1ac6cfb804e40c81d6b39ca80e30"
+  },
+  "butterflies/Purple emperor": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Purple_emperor_(Apatura_iris)_male.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1056116,
+    "size": 68958,
+    "sha256": "449f823f5f8be332b532bf11236fff78de8b13e42d2f74d27e2fef6470b1f5cd"
+  },
+  "butterflies/Queen Alexandra's birdwing": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "MP_-_Ornithoptera_alexandrae_3.jpg: Mark Pellegrini (Raul654) Ornithoptera_alexandrae_nash.jpg: Robert Nash &lt;robert.n",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ornithoptera_alexandrae.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1125074,
+    "size": 42272,
+    "sha256": "473aa55c61a8259db88682e72a9dc1024fffe7f4663a586dff42ec594a62c999"
+  },
+  "butterflies/Rajah Brooke's birdwing": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "CheongWeei Gan",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trogonoptera_brookiana_albescens_197993570.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1167346,
+    "size": 43472,
+    "sha256": "22f15038c0444c6b59deea647c75a98f9169c65edce665fa0c3903338de3c73c"
+  },
+  "butterflies/Red admiral": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Christian Fischer",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VanessaAtalanta_Closeup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1210818,
+    "size": 45948,
+    "sha256": "ac11418b0107d7c86f236a734532a781577858fbaffdae204af0e88136f7f948"
+  },
+  "butterflies/Scarce swallowtail": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Tbc",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Iphiclides_podalirius.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1256766,
+    "size": 74412,
+    "sha256": "3303d8a36e9f351b8c5eb8e25e9e48d4e5835c7c9c73d4ff4ed563d7985976d0"
+  },
+  "butterflies/Silkworm moth": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Oakenking at en.wikipedia",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Pairedmoths.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 1331178,
+    "size": 13868,
+    "sha256": "8859c8165f35c98a706bf1aea91be391de8818c22b39cb927042ce8037137aab"
+  },
+  "butterflies/Small tortoiseshell": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Jörg Hempel",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Aglais_urticae_LC0310.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 1345046,
+    "size": 34724,
+    "sha256": "e7d31afcd0e847f5195bb153736e07b0f19c5a7e0f68424c012fec9224eb9952"
+  },
+  "butterflies/Ulysses butterfly": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Willem van Aken, CSIRO",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3831_Ulysses_Butterfly.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1379770,
+    "size": 33676,
+    "sha256": "4a31c07571dca1b268e02c689c64188bd85079e11ab6e6c44b0e509fd1033a53"
+  },
+  "butterflies/Zebra longwing": {
+    "asset": "assets/quizipedia/guide-photos/butterflies.bin",
+    "author": "Nosferattus",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heliconius_charithonia_2021.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1413446,
+    "size": 25954,
+    "sha256": "f55a494f6e53a69a844c16ea8b357c89aee4764b6f6109f10c207bb563bd88e9"
+  },
+  "castles/Alcázar of Segovia": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Rafa Esteve",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Segovia_-_Alc%C3%A1zar_de_Segovia_22_2017-10-24.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 42378,
+    "sha256": "4c14757bb1487159d3b74493f9f7d509fc92eb67719667de2d4f7ad30db5b380"
+  },
+  "castles/Alhambra": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 42378,
+    "size": 61268,
+    "sha256": "4f7878e8c1ff53bdc908baf5c0879e809c3577166bdc70b042e6bfb538394e82"
+  },
+  "castles/Amber Fort": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 103646,
+    "size": 52468,
+    "sha256": "d22ecfed428158e207be7b3e4c861ecb4e99d53a1c2ea83adf1021a7e7ba138f"
+  },
+  "castles/Bran Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Dobre Cezar",
+    "license": "CC BY-SA 3.0 ro",
+    "source": "https://commons.wikimedia.org/wiki/File:Castelul_Bran2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/ro/deed.en",
+    "offset": 156114,
+    "size": 46832,
+    "sha256": "1487ec9fa3d2dedbb8613f734fb4717393272ac1b2d14747d4abc14e25be2e2b"
+  },
+  "castles/Carcassonne": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_carcassonne_aerial_2016.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 202946,
+    "size": 86450,
+    "sha256": "c4c7620ecce18990502383662c768ad9f169c3f4180bea803252881091d47315"
+  },
+  "castles/Chillon Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 289396,
+    "size": 40928,
+    "sha256": "65e0b845e1bc5e8cc2e034eb7c06ed81a580c1ecf09bcc1644377dfe5b77f8e8"
+  },
+  "castles/Château de Chambord": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Ch%C3%A2teau_de_Chambord_(view_from_the_southeast).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 330324,
+    "size": 85430,
+    "sha256": "e36c391bdbb9feccc34c27591d4d6b22174eb69bf3a88bb13bf1904b80068f3b"
+  },
+  "castles/Edinburgh Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "瑞丽江的河水",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_-_aerial_-_2025-04-19_01_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 415754,
+    "size": 103028,
+    "sha256": "0ce4aab32b633cdefc9d6d6f6ff0c939c9dd0c87ecb4864e5ecfbe4d6e833911"
+  },
+  "castles/Eilean Donan": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 518782,
+    "size": 37752,
+    "sha256": "1fc7570b5b37a3ff592d50c17f85d8bbdfff1f4d7887792dc92388a96dfd1882"
+  },
+  "castles/Eltz Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Clementp.fr",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_ch%C3%A2teau_d%27Eltz_(Burg_Eltz)_en_allemagne_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 556534,
+    "size": 94930,
+    "sha256": "ddc5a3b6375a405698e26d88769b13147cfd6813dcc6e47d5df1f9906d961a85"
+  },
+  "castles/Forbidden City": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Pixelflake",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 651464,
+    "size": 15346,
+    "sha256": "e5388fe26cd8b98d383717a42c9ccd58ef384fd7f3157d27d0f513a54cc4458b"
+  },
+  "castles/Himeji Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Nikos Kitsakis",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 666810,
+    "size": 65484,
+    "sha256": "382a44bd91fce7745420fcdcd7afe0fdd8d5bb56734504ba10fd1d587ff49210"
+  },
+  "castles/Hohenzollern Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "A.Savin",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_10-2016.jpg",
+    "licenseUrl": "https://artlibre.org/licence/lal/en",
+    "offset": 732294,
+    "size": 55434,
+    "sha256": "fe227fd72354fbbbaddb9bdd8aaaf043aed82213dea903883fea7459d148023d"
+  },
+  "castles/Krak des Chevaliers": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Gianfranco Gazzetti",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KRAK_DES_CHEVALIERS_-_GAR_-_6-00.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 787728,
+    "size": 56148,
+    "sha256": "bf0804f3509a79fd8a92c4b569247b4f349e80751144e0de03c1337a8780a589"
+  },
+  "castles/Malbork Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Gregy",
+    "license": "CC BY-SA 3.0 pl",
+    "source": "https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_Zamku_Krzy%C5%BCackiego_MALBORK_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "offset": 843876,
+    "size": 42462,
+    "sha256": "c3603fd6643dd770416137be01ea9eb62a70a9b5c4f2e2275d93001b510cf189"
+  },
+  "castles/Matsumoto Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Lightning toothed whale (稲妻ノ歯鯨) This photo was taken with Canon EOS 500D",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle_Keep_Tower.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 886338,
+    "size": 45770,
+    "sha256": "21274741ad4bfa2d30c29d6cc7d715766c86fb324b5fba7cb7a792a279dbd821"
+  },
+  "castles/Mir Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Вадзім Новикаў",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9C%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 932108,
+    "size": 71270,
+    "sha256": "5e175390c66f027a7efaddb4c4dd8b2b9b96ef27bb4ee18af1297e3a96025f57"
+  },
+  "castles/Mont-Saint-Michel": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Amaustan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1003378,
+    "size": 26310,
+    "sha256": "b05ee5819cf818a29fedf161dbae7a9f6fd09914cb6690913ef33e110ac2c549"
+  },
+  "castles/Moscow Kremlin": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Pavel Kazachkov from Moscow, Russia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1029688,
+    "size": 41086,
+    "sha256": "d02c88ac9faef068a915c213ee20e37321e5e57a82fd764fa2539950c2b450c2"
+  },
+  "castles/Neuschwanstein Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "AuHaidhausen",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1070774,
+    "size": 63702,
+    "sha256": "980c123d151ef9ddb0a8120489a32a81ab6652702191905936f2333bfecd254e"
+  },
+  "castles/Palace of Versailles": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "ToucanWings",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1134476,
+    "size": 67392,
+    "sha256": "4e1f5bd762201b66bbc0c8c3b442403bc2bfef792d756122959c2559ba6af9d4"
+  },
+  "castles/Pena Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Singa Hitam",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1201868,
+    "size": 51022,
+    "sha256": "380ab4f7b93f5e823f3e8eaf2fa10deb15277b30b27d24c133bd78da7f3a0916"
+  },
+  "castles/Peterhof Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Ninara from Helsinki, Finland",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peterhof_Palace,_Saint_Petersburg,_Russia_(44408938295).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1252890,
+    "size": 61778,
+    "sha256": "16931307cded3ca5036be60e7746e89416769eed6fed64b27d21a19e04cbad08"
+  },
+  "castles/Potala Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Ondřej Žváček",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Potala.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1314668,
+    "size": 66264,
+    "sha256": "5e5196518463b129bc282a209335248e4451ec59aff0cbdc0da3d748acd0ed7f"
+  },
+  "castles/Prague Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Tilman2007",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1380932,
+    "size": 61594,
+    "sha256": "b8e20477eaa1d1d1752b9438fe09d07b2bea803db1c3579c3b45841c35d61f4a"
+  },
+  "castles/Red Fort": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "PerSona77",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1442526,
+    "size": 33930,
+    "sha256": "aad8d8002db5baabbddfb9a424f3a60a04d411b4c88bcee417b119266a71ead0"
+  },
+  "castles/Schönbrunn Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "C.Stadler/Bwag",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1476456,
+    "size": 88698,
+    "sha256": "6a323e60a2c1a7f513b6f0a9e0e562a6175238b78e25674d46bb3174bbba8e9f"
+  },
+  "castles/Topkapı Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Carlos Delgado",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_-_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1565154,
+    "size": 49894,
+    "sha256": "0f9f6dd33e8a3c590a2e1f1de3921b683db3cb2d38908bf55713f0faae9bc39e"
+  },
+  "castles/Tower of London": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "[Duncan] from Nottingham, UK",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1615048,
+    "size": 103916,
+    "sha256": "c666ec086c8915ac3454086b33ece0dd4137e5cf8e43fdeacbf633c7d4444037"
+  },
+  "castles/Trakai Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "BigHead",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Traku_pilis_by_Augustas_Didzgalvis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1718964,
+    "size": 45394,
+    "sha256": "a80a4192e58b3ded58a3361b14e87c50edbbd6170ec6365d767219b13382bff9"
+  },
+  "castles/Vyborg Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Ludvig14",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vyborg_Castle_006_7705.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1764358,
+    "size": 42160,
+    "sha256": "9f84f45e858402f7c8328d340e5e6beb0342f92c1c0b554885f42aa2076fcdf1"
+  },
+  "castles/Windsor Castle": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Diliff",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 1806518,
+    "size": 53202,
+    "sha256": "7f398122e90b180dab61cf9e8d31d052336c03cd75f36a0d96fddd76ee0cbabc"
+  },
+  "castles/Winter Palace": {
+    "asset": "assets/quizipedia/guide-photos/castles.bin",
+    "author": "Godot13",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace_(crop).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1859720,
+    "size": 81744,
+    "sha256": "90d3694f457c6e3b8c4112adf0b5b6d412c3eea7b10a1610c3a70e086d7e3b83"
+  },
+  "dances/Ballet": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Edgar Degas",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_La_Classe_de_danse.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 75272,
+    "sha256": "11e2275c60203fc11bf98324bfbb3f47b9dcda9ec99fb28c5fedb6be36de30db"
+  },
+  "dances/Belly dance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Dan Lundberg",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20111110_Egypt_0421_Cairo_dinner_cruise_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 75272,
+    "size": 48532,
+    "sha256": "ad0292f50294b37b03b598826f5782b6162533a885f812881142af1f3f9bffc0"
+  },
+  "dances/Bharatanatyam": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Vivekh 1979",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Murugashankari_Leo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 123804,
+    "size": 17514,
+    "sha256": "106f63873d1cfcf6ed37b1543fb3dd280b4900cbb4d9224dddfff8ac3c462577"
+  },
+  "dances/Breakdancing": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "BugWarp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dancesport_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Mixed_Team_%E2%80%93_Battle_for_3rd_Place_(53).jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 141318,
+    "size": 52066,
+    "sha256": "5ce1f722236b461aa4cbcb5d10a9654cfd25122994f11ab95edba9a969cd13c4"
+  },
+  "dances/Can-can": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Brendan from Vancouver , Canada",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Can_Can_-_Flickr_-_Dance_Photographer_-_Brendan_Lally.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 193384,
+    "size": 17906,
+    "sha256": "de5cbf122551fe622ff9deb096a510f2db15b885689513345ff7a5faad26d961"
+  },
+  "dances/Dragon dance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Caseman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_draak.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 211290,
+    "size": 28894,
+    "sha256": "fdc28b1e30afc66335a8a221ee8a3c419634996f9f7a2b71ae61e53948ec659d"
+  },
+  "dances/Haka": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Merrett, Joseph Jenner, 1816-1854.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MaoriWardanceKahuroa.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 240184,
+    "size": 49882,
+    "sha256": "a1d244cddb74b57efeb12538c28b2c0fa0a233a42389d58dc8a4dc7ea9bfbfbd"
+  },
+  "dances/Highland fling": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Lucas Kendall",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aberlour_Highland_Games_2026_(20).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 290066,
+    "size": 68442,
+    "sha256": "117e7c14f7c4af3710b5c803083b8d519632a2bde2956b877a313f3ba298445a"
+  },
+  "dances/Hopak": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "U.S. Army Europe Images",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rapid_Trident_2014_06.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 358508,
+    "size": 32706,
+    "sha256": "301ef58f4f9d1d0b3a229a0453f7ae2d2d6498b11341a9dbe4706165cb620435"
+  },
+  "dances/Hora": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Chajeshukarie (talk)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tanec_folk_ensemble_Macedonia_1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 391214,
+    "size": 39234,
+    "sha256": "2761ca02f18574c480da4451680eeabadd4773099b8ffea762d36493e3a34f8a"
+  },
+  "dances/Hula": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Ron Ardis",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hula_Kahiko_Hawaii_Volcanoes_National_Park_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 430448,
+    "size": 40116,
+    "sha256": "914b73b310b41593204cc431a9fcf8cc1b4ba760c2ed51ca8f3a1460bd768073"
+  },
+  "dances/Irish stepdance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "John Benson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trinity_Academy_of_Irish_Dance.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 470564,
+    "size": 44856,
+    "sha256": "7c5d91ad9b4cfbba370950c5f1d19601f191a9002f7e716b1bf8e36bc70e93d7"
+  },
+  "dances/Kathak": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Shinjinikulkarni",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_contemporary_03.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 515420,
+    "size": 35868,
+    "sha256": "ecf076d261b9c57bea560e2edab82f94cd3435f821575aa1f5756e066af4decd"
+  },
+  "dances/Lindy Hop": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Joe Mabel/Century Ballroom",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Masters_of_Lindy_Hop_and_Tap_2009_-_performance_finale_04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 551288,
+    "size": 33330,
+    "sha256": "b5e51e6d12658b7dcf09428b00f73a526029027e4790b74146b342319b3c0ca1"
+  },
+  "dances/Lion dance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Bearictran",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_lion_dance_competition_in_Dallas,_Texas.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 584618,
+    "size": 45560,
+    "sha256": "6ed5c44a6a87b9f0822da343dcbb6b4db37fd50a6cd1929da07de66b5cfeeff2"
+  },
+  "dances/Minuet": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Pearson Scott Foresman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Minuet_(PSF).png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 630178,
+    "size": 39122,
+    "sha256": "5491f3a14bc763d933d94f9e1fa29c842b079efd910343eac97ee41244d12444"
+  },
+  "dances/Morris dance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Tim Green from Bradford",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morris_Dancers,_York_(26579460201).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 669300,
+    "size": 98838,
+    "sha256": "30065ec789cd7383d19f1e97283550ffdc206577165361f0ec853360d2ccae43"
+  },
+  "dances/Polka": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Chaffee A-ii",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Polka.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 768138,
+    "size": 32860,
+    "sha256": "c00c93e9734c945feaad00a8d5fbe3a351c08b3a7055e0c50ee851d85c812d00"
+  },
+  "dances/Salsa": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Rosiestep",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Narvaez_%26_Liz_Rojas_at_California_Dance_Festival_2025_01_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 800998,
+    "size": 25566,
+    "sha256": "8fd4a3abf4475af4164af190971a48e8db241ac6e5387065842b318f2021f3ad"
+  },
+  "dances/Sirtaki": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Simon Bonaventure",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sirtaki_at_Accroches_coeurs.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 826564,
+    "size": 87702,
+    "sha256": "336103b86607163df20507f5bcb059ebc4f219907934ea7ff0812c171be1af32"
+  },
+  "dances/Tango": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Coquimbo58",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tango_dancers_in_Montevideo.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 914266,
+    "size": 61168,
+    "sha256": "5e52d81f579674ba5ab8ddf1c77e4efb356aee2e8aa1df0a086dbe352b8e865b"
+  },
+  "dances/Tap dance": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "Jack Delano",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Iowatapdancers.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 975434,
+    "size": 43970,
+    "sha256": "37c2ea2c8f4c63cf9a9376ebe75a23fadd113a9f389abdc7890d2ea3b41ad052"
+  },
+  "dances/Whirling dervishes": {
+    "asset": "assets/quizipedia/guide-photos/dances.bin",
+    "author": "myself",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Whirlingdervishes.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1019404,
+    "size": 51936,
+    "sha256": "6589c5788adfc8b90b5575d0f702dec1da78fcb0dfbe8be63182b5fbbbc1ef7c"
+  },
+  "galaxies/Andromeda Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Lviatour",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:M31-Andromede-16-09-2023-Hamois.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 0,
+    "size": 50102,
+    "sha256": "d19de4460ce09217298d2c7d1848bf5bc635d51f3dcb48d6c93821417b593124"
+  },
+  "galaxies/Antennae Galaxies": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Hubble &amp; NASA",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antennae_Galaxies_reloaded.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 50102,
+    "size": 63766,
+    "sha256": "6e5fde1d85295685ba011e6dfb4d9e2e47764dba6b1ea33ec4448e480de9f5a6"
+  },
+  "galaxies/Bode's Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Messier_81_HST.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 113868,
+    "size": 14054,
+    "sha256": "20dd1da0c892ebd18077fab4f57ba08b9fcdcaee14ae446eb4ceeae16750ce64"
+  },
+  "galaxies/Butterfly Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA and the Hubble SM4 ERO Team",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6302_Hubble_2009.full.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 127922,
+    "size": 31800,
+    "sha256": "4aef63427214e345e68cbb95705ab045e9132b823b886fe952cb10a99fa02481"
+  },
+  "galaxies/Carina Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Harel Boren",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carina_Nebula_by_Harel_Boren_(151851961,_modified).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 159722,
+    "size": 63324,
+    "sha256": "ff5b06e0d33ed9b0388eb0477ef4012f1cbe8678b9dd165d4802e6b3f455887d"
+  },
+  "galaxies/Cartwheel Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Hubble &amp; NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cartwheel_Galaxy.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 223046,
+    "size": 47628,
+    "sha256": "0e393c91949b80f94c24649df81157dc2c155d9c180666bc4f4abc34d07faad2"
+  },
+  "galaxies/Cat's Eye Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Hubble &amp; NASA, Z. Tsvetanov",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_at_the_Cat%E2%80%99s_Eye_Nebula_with_Hubble_(potm2602b).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 270674,
+    "size": 16296,
+    "sha256": "66b17c66246590b7c8a2756c6e2bb2075b76abe6430b08e426a22faa914f30f2"
+  },
+  "galaxies/Centaurus A": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ESO_Centaurus_A_LABOCA.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 286970,
+    "size": 57740,
+    "sha256": "f3110ef9be683bb8a934c7b045f8e14240d067062cd3e338bc4c328c92467652"
+  },
+  "galaxies/Cigar Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:M82_HST_ACS_2006-14-a-large_web.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 344710,
+    "size": 24756,
+    "sha256": "11a9f48c923f577b95571dfa6c6b35ca77f0881af1be7690a7ed7696f8d2a96f"
+  },
+  "galaxies/Crab Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 369466,
+    "size": 84436,
+    "sha256": "4944b0e085647558100ae527fd2e1be82e1d1bb42eee817ab0c9fd9c7b04f94f"
+  },
+  "galaxies/Dumbbell Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Credit: REU program/NOIRLab/NSF/AURA",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M27_-_Noao-m27.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 453902,
+    "size": 42480,
+    "sha256": "f02e23e8d29fdcda86d08855ea26d017dbf38e65eecc4aebd51844048616d894"
+  },
+  "galaxies/Eagle Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eagle_Nebula_from_ESO.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 496382,
+    "size": 77066,
+    "sha256": "ac77260d804f1408f2e6dead8110696cec1dd5e8edf58e3c65ea21ca4fc151c4"
+  },
+  "galaxies/Helix Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA, C.R. O'Dell (Vanderbilt University), M. Meixner and P. McCullough (STScI)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC7293_(2004).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 573448,
+    "size": 16502,
+    "sha256": "1977a2fd32f484ff3bfb2ce0017be071df7fa542c7c068b9bd1ce666d01ea640"
+  },
+  "galaxies/Hercules Globular Cluster": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:M13-Globular-Cluster.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 589950,
+    "size": 34424,
+    "sha256": "30bfa23ae57c02769e2bd7f055dc0c856867aff4ae795ca2bb3b3d39338ce0a0"
+  },
+  "galaxies/Hoag's Object": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA and The Hubble Heritage Team (STScI/AURA); Acknowledgment: Ray A. Lucas (STScI/AURA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hoag%27s_object.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 624374,
+    "size": 51228,
+    "sha256": "7b24faef733aed034848375330cfc55f633e8519e493220958adfd91b049a7fa"
+  },
+  "galaxies/Horsehead Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nebulosa_testa_di_cavallo_con_SPECULOOS.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 675602,
+    "size": 19528,
+    "sha256": "b440fc580889a800733dcecbee4533d32c9b886311e51997e8c3c85e8539f527"
+  },
+  "galaxies/Hourglass Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, R. Sahai, J. Trauger (JPL), and The WFPC2 Science Team",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MyCn18-crop.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 695130,
+    "size": 8770,
+    "sha256": "87cb12a30f7bbfcd87b5505f8623110635684477fa8b25dc2bc89d4c9d98fbbb"
+  },
+  "galaxies/Lagoon Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO/VPHAS+ team",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VST_images_the_Lagoon_Nebula.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 703900,
+    "size": 74466,
+    "sha256": "50167c66cf35e7663424cfc9d06f2abee182f1197e066fa82d57a6e310a99a02"
+  },
+  "galaxies/Large Magellanic Cloud": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Robert Gendler/ESO",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eso1021d.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 778366,
+    "size": 76218,
+    "sha256": "2682080621171b020fe784452dc6813a0a4ac13f826fcfc45113f20633f4b6f7"
+  },
+  "galaxies/Messier 87": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "en:NASA, en:STScI, en:WikiSky",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Messier_87_Hubble_WikiSky.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 854584,
+    "size": 5696,
+    "sha256": "69424d5011b191ec625e029a93e3c3fafe48ddb68ab84883320e81afcce81cd7"
+  },
+  "galaxies/Milky Way": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO/Y. Beletsky",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 860280,
+    "size": 59732,
+    "sha256": "b5581664a68a926b9df280fa954fae9e100ba41622eae6bb8849496f4fbca238"
+  },
+  "galaxies/Omega Centauri": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Centauri_Stars.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 920012,
+    "size": 61120,
+    "sha256": "224af8c7737ced7b3a2d76618ae83d97270024b210b826e8fc21dc7a0b600a69"
+  },
+  "galaxies/Orion Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Tea",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 981132,
+    "size": 26112,
+    "sha256": "4c526943a2502964975cf8b40cad5413e68495bb3f6359429f8055e487e74ac9"
+  },
+  "galaxies/Pinwheel Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Credit: Image: European Space Agency &amp; NASA Acknowledgements: Project Investigators for the original Hubble data: K.",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M101_hires_STScI-PRC2006-10a.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1007244,
+    "size": 52228,
+    "sha256": "8642b22bd76f3d45770b41c389be7924e77026a9b5ab9fc3c173c7752accc66e"
+  },
+  "galaxies/Pleiades": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Yaumgui24",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Pleiades_Epsilon-180ED_extender_1.5x_ASI2600MC_Pro.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1059472,
+    "size": 35212,
+    "sha256": "ce860427468b6ee79dc0d37150ffa65ff27835d6b5cfdaf8611d9470c1fabd5d"
+  },
+  "galaxies/Ring Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Webb_captures_detailed_beauty_of_Ring_Nebula_(NIRCam_image)_(weic2320b).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1094684,
+    "size": 56916,
+    "sha256": "4d7176dafeb9f5f778bf6eccef80e71a474a63665c014adcaa521d5e0d671e15"
+  },
+  "galaxies/Rosette Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "Lviatour",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC2244-HOO-LViatour-Hamois-16-12-2022.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 1151600,
+    "size": 33034,
+    "sha256": "f024830806fac1876666145390abf2edd7db50f7cbbd225522c66bb10e50de73"
+  },
+  "galaxies/Small Magellanic Cloud": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Hubble and Digitized Sky Survey 2",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Magellanic_Cloud_(Digitized_Sky_Survey_2).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1184634,
+    "size": 102556,
+    "sha256": "d8853c9794a95e1ed6b4017581a90ed1d13c04095d4b1f255a87a6368d0ae286"
+  },
+  "galaxies/Sombrero Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESA/Hubble &amp; NASA, K. Noll",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sombrero_Galaxy_(heic2506a).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1287190,
+    "size": 10362,
+    "sha256": "c5ce6cbd822ef71a69b67bb1def87ec4185b1a182bfb8e21e96a94a941745726"
+  },
+  "galaxies/Tarantula Nebula": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarantula_Nebula_by_JWST.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1297552,
+    "size": 53054,
+    "sha256": "18c315f7bba1939f5e1c71634aa6e793a4302d211f07c8f02de2ee47f6071f33"
+  },
+  "galaxies/Triangulum Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1350606,
+    "size": 50102,
+    "sha256": "21b25d47298ee4731c45404773dd41de54abe166e914462b66190730a7dfbd58"
+  },
+  "galaxies/Whirlpool Galaxy": {
+    "asset": "assets/quizipedia/guide-photos/galaxies.bin",
+    "author": "NASA and European Space Agency",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1400708,
+    "size": 30620,
+    "sha256": "0ac707f7cee633b43c83cd7d8d04cdddd5ed1e2b4866ecb8549808e7584d3261"
+  },
+  "mountains/Aconcagua": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aconcagua2016.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 75808,
+    "sha256": "0ceab8d3788a986e1343c56187e59ea80d8992ffcded612c4ae9e2af51831f5d"
+  },
+  "mountains/Annapurna": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "PrajwalMohan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Face_of_Annapurna_I_(Main).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 75808,
+    "size": 67546,
+    "sha256": "8da1bb5bc8dfa0fa0045f526d63d45c573d5b6b9a263bc6d4d1d21ed97efb1ad"
+  },
+  "mountains/Belukha": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "No machine-readable author provided. Vitecek~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006-07_altaj_belucha.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 143354,
+    "size": 51820,
+    "sha256": "131c58cc6845a8d8f4f02962480aadbcbc9170d7d6715446bf70b8c7d83103b1"
+  },
+  "mountains/Chimborazo": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chimborazo,_aspecto_norte,_Ecuador._(26354503702).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 195174,
+    "size": 53058,
+    "sha256": "580b11035fcdb2376b8c4f5875c02ad9bded925655697c2f6b8cfce020710b33"
+  },
+  "mountains/Cotopaxi": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Gerard Prins",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotopaxi_volcano_2008-06-27T1322.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 248232,
+    "size": 25534,
+    "sha256": "66843512f85d200c1cdf9b124e76cff03a9008a1dd13a45e10d3b24657ffebf1"
+  },
+  "mountains/Denali": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Denali National Park and Preserve",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 273766,
+    "size": 74938,
+    "sha256": "5b34723b325cc0315439cbc661b797b3aef4c3451133d3d77d4343bf540d62fb"
+  },
+  "mountains/Etna": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "BenAveling",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mt_Etna_and_Catania1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 348704,
+    "size": 39446,
+    "sha256": "b44fbce6ada4a04e53a6cce1ae30ef189bf6c8946ad0722c815897a1f6934388"
+  },
+  "mountains/Eyjafjallajökull": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "TommyBee",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%9E%C3%B3rsm%C3%B6rk_Eyjafjallaj%C3%B6kull_1_Iceland_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 388150,
+    "size": 31078,
+    "sha256": "22d1715d6dd01996e887812899664337d7c51c18647182d4e805c7c25c4f7917"
+  },
+  "mountains/K2": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Zacharie Grossen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chogori.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 419228,
+    "size": 74044,
+    "sha256": "85f889b85436533db3f79120addd82cf397ba11dc34bef57e729e17fe2957576"
+  },
+  "mountains/Kangchenjunga": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Tomabarker",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_PangPema.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 493272,
+    "size": 67558,
+    "sha256": "0de93d598123e99747815afa7f10b72139f293a2548aa546e1a266e5d2360b93"
+  },
+  "mountains/Kazbek": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Аліна Семенець",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%B0_%D0%9A%D0%B0%D0%B7%D0%B1%D0%B5%D0%BA,_%D0%93%D1%80%D1%83%D0%B7%D0%B8%D1%8F.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 560830,
+    "size": 55018,
+    "sha256": "e4b25880c3e2da0d1bb0ff58b9509e5c3d13e332836fbad8cc2c6d03f138ff78"
+  },
+  "mountains/Kilimanjaro": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Sergey Pesterev",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 615848,
+    "size": 42500,
+    "sha256": "25808770426916854a0991eec61c4b34403fe2c984e4269974e87fd85aa88ecb"
+  },
+  "mountains/Klyuchevskaya Sopka": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Tamten at cs.wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Klju%C4%8Devskaja_za_v%C3%BDchodu_slunce.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 658348,
+    "size": 11640,
+    "sha256": "b63a3aca06af48a9b6fb9191777bc130437ce4b42ee648c556bd01dea97f654d"
+  },
+  "mountains/Krakatoa": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Lithograph: Parker &amp; Coward, Britain;",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Krakatoa_eruption_lithograph.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 669988,
+    "size": 96468,
+    "sha256": "987f04feeace7dfa3f66e4e275b5849b80fd50bc72dd1acf37538a2602636e64"
+  },
+  "mountains/Kīlauea": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "USGS/K. Lynn",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Episode_4_of_Kilauea%27s_December_2024_eruption_2025-01-16.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 766456,
+    "size": 73418,
+    "sha256": "df4143edeffaace553151deb60bc988abaad24a5b45f2c720668c979a274c789"
+  },
+  "mountains/Matterhorn": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Photo: chil, on Camptocamp.org Derivative work:Zacharie Grossen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 839874,
+    "size": 39846,
+    "sha256": "0b162fe1174006aeac8c443b4770a6b906ca982a6e095d30c70231da9fbc4948"
+  },
+  "mountains/Mauna Kea": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Vadim Kurland",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mauna_Kea_from_the_ocean.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 879720,
+    "size": 28726,
+    "sha256": "3e1b4b24e6f6547aec6e367b0af266162108c5f20a5dffe78e0fe4a9efd54691"
+  },
+  "mountains/Mont Blanc": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Hseugut",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Aiguille.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 908446,
+    "size": 55246,
+    "sha256": "bd3f0c3e1c21ef337d118f84b9119eff87eeaab8c7265fe216b1803be9f452f0"
+  },
+  "mountains/Mount Ararat": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Սէրուժ Ուրիշեան (Serouj Ourishian)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Ararat_and_the_Yerevan_skyline_in_spring_(50mm).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 963692,
+    "size": 55030,
+    "sha256": "11e59087ecc1126bb7cba72c494c5343e730216bb47600df9a117cf00647be25"
+  },
+  "mountains/Mount Bromo": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Riza Nugraha ? from Utrecht, The Netherlands",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bromo-Semeru-Batok-Widodaren.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1018722,
+    "size": 19332,
+    "sha256": "c411cbe77cfd6ae891a446529f8be5f45eb8c7255c1912f8475e74496c5f5aca"
+  },
+  "mountains/Mount Elbrus": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Aleksandr Markin",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Elbrus_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1038054,
+    "size": 25360,
+    "sha256": "612a7d1d550f0a222309e0b2cf3840c243f83fa441260857ee28a39e1d877be4"
+  },
+  "mountains/Mount Erebus": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Richard Waitt, U.S. Geological Survey",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mt_erebus.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1063414,
+    "size": 38652,
+    "sha256": "773fc03556117b8564b52bae5f60b4763bb12280e28885f22e5c2033fc5fb5e4"
+  },
+  "mountains/Mount Everest": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Rdevany",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1102066,
+    "size": 64180,
+    "sha256": "fc56f95fc57015958156a3da639506c2973015662ff78811a998d1d992ae6d61"
+  },
+  "mountains/Mount Fuji": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1166246,
+    "size": 12326,
+    "sha256": "9baf8b7869199f85b7aee9d4d99bef017808713bc8f43fb2bd7aef72f4b77bd7"
+  },
+  "mountains/Mount Kenya": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Don Elvis Muraya",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MtKenya.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1178572,
+    "size": 31858,
+    "sha256": "8a8ccb9bf0625a23a55e8f00f695c9cde1db9e5cc3e4e4460bf569cb09794582"
+  },
+  "mountains/Mount Olympus": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympus_National_Park_30.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1210430,
+    "size": 79948,
+    "sha256": "ea5900faa9c28b4264787b4543831d56f547709f52657f660637d3a5ccf65749"
+  },
+  "mountains/Mount St. Helens": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Lyn Topinka",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MSH82_st_helens_plume_from_harrys_ridge_05-19-82.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1290378,
+    "size": 35052,
+    "sha256": "926f1acce9178443b787ab00f16be4cf6a2b845653f5b4927ccae31729fdac8f"
+  },
+  "mountains/Ol Doinyo Lengai": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Clem23",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lengai_from_Natron.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1325430,
+    "size": 49666,
+    "sha256": "6febf09565bfe420940fb551fcefab377b22160618c1dda20698daf78a0def25"
+  },
+  "mountains/Popocatépetl": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Jakub Hejtmánek",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mexico-Popocatepetl.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1375096,
+    "size": 37732,
+    "sha256": "4cdd0f68972655b4fe1d3822daf6f1c6667eab9ba06bbc6b29d764ea6e6e3fcf"
+  },
+  "mountains/Stromboli": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Stromboli_(view_from_the_northeast).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1412828,
+    "size": 18566,
+    "sha256": "1d13603d98bd5771a9ab487fbb1618653cded3e8d99c8e7d84d52318ecfa587e"
+  },
+  "mountains/Table Mountain": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Danie van der Merwe from Cape Town, South Africa",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1431394,
+    "size": 26958,
+    "sha256": "c9c7d76ff845906da9135e2130b6b48688bcbbf109c7585696490abe79cd3327"
+  },
+  "mountains/Teide": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Roque_Cinchado_und_Teide.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "offset": 1458352,
+    "size": 54346,
+    "sha256": "cc0399f2f1f3eac5003041a32f7ceab1ebf7153c2ae4ddc3ac37e95c0160e234"
+  },
+  "mountains/Uluru": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "Ek2030372672",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ULURU.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1512698,
+    "size": 67282,
+    "sha256": "16eaf93747a037c2ab82512fb32a402ac9fc58c8d2a0681bd6f839f8b5618d82"
+  },
+  "mountains/Vesuvius": {
+    "asset": "assets/quizipedia/guide-photos/mountains.bin",
+    "author": "pietro scerrato",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Il_cratere_del_Vulcano_-_panoramio.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1579980,
+    "size": 48608,
+    "sha256": "08ec4f6eab0338173ab93e722df754ed86c5a73198f4a2bdcd2d9ea72e8c3a97"
+  },
+  "trees/Aspen": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Šarūnas Šimkus",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PopulusTremula001.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 0,
+    "size": 38956,
+    "sha256": "5946a4407bbc8cfc6b98ec0de658c1310d8e9cc903a9acb15844f15a92a8d15b"
+  },
+  "trees/Balsa": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Alejandro Bayer Tamayo from Armenia, Colombia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Balso_(Ochroma_pyramidale)_(14723405443).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 38956,
+    "size": 93562,
+    "sha256": "f200e39722edf3590d0aaa76c1ef5ea6503056d198f44b3d58d3a1c6113a78d5"
+  },
+  "trees/Banyan": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "McKay Savage",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_banyan_tree_kol.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 132518,
+    "size": 108022,
+    "sha256": "27110156ce085922fc6a0bf6a83ea988923570007ab20e6713d29cef7aec9429"
+  },
+  "trees/Baobab": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Ferdinand Reus from Arnhem, Holland",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baobab_and_elephant,_Tanzania.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 240540,
+    "size": 85428,
+    "sha256": "7e18f0d15f9ae902cd36ea36ee392d9fc83c9d2dc8d7a02a0a7d62bdc3ab34a4"
+  },
+  "trees/Black alder": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "AnRo0002",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:20120904Alnus_glutinosa01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 325968,
+    "size": 66494,
+    "sha256": "b8114798e984416e32eeb48ab006783fdff47b6828dddc5d95d909fc48be4119"
+  },
+  "trees/European ash": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "No machine-readable author provided. MPF assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 392462,
+    "size": 69182,
+    "sha256": "c1f989c8918cd4fcfb44688e080e74dc8ba5811e7f549ae85871468b6fffcaf6"
+  },
+  "trees/European beech": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "GooseCanada",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fagus-sylvatica-cansiglio-forest-italy.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 461644,
+    "size": 146728,
+    "sha256": "2ffebff11c86941883b86d2ac0110d0c20a5b37750ad46e5f99485ade40f85aa"
+  },
+  "trees/Hornbeam": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Willow",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_-_Hunsr%C3%BCck_001.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 608372,
+    "size": 120066,
+    "sha256": "2e4adce04078dad61fee7f265d61eef9fa07319fa5ea9e711bcc065304fa33aa"
+  },
+  "trees/Horse chestnut": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "User:Kilom691",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Illustration_Aesculus_hippocastanum0_clean.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 728438,
+    "size": 57378,
+    "sha256": "078a4eeed8be681673d1398b084d40029007d562ed9f7220c607f3086c022362"
+  },
+  "trees/Jacaranda": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "O Tupinólogo",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jacarand%C3%A1-mimoso_(do_tupi_%C3%AEakarand%C3%A1)_-_54942878507_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 785816,
+    "size": 56222,
+    "sha256": "d9875545cef1d2cb33c3372b46d867c877639ab4f1c921bd99462cc757e6885c"
+  },
+  "trees/Japanese cherry": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Myrabella",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cerisier_du_Japon_Prunus_serrulata.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 842038,
+    "size": 105340,
+    "sha256": "4449e113e21d192cb3af56becbd15d7dea256b6ecd225cae5b4058247ef8b717"
+  },
+  "trees/Kapok tree": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Klaus Schönitzer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panguana-Lupuna-2008-2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 947378,
+    "size": 64438,
+    "sha256": "c896539a0de70b8135bf6ab3b9858beaa4a279da215b73b23327a5b81b66c662"
+  },
+  "trees/London plane": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Richard Croft",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Berkeley_Square_-_geograph.org.uk_-_911963.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1011816,
+    "size": 90516,
+    "sha256": "137f8a25099ee4531e2500d3951255315412fc90a15f11320b41c2f22a7aa71f"
+  },
+  "trees/Mountain ash eucalyptus": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Bob Beale",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MountainAshWithCars.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1102332,
+    "size": 124630,
+    "sha256": "37f1238c8ec46f10bca0691fef4e25ef535741db269f3c7a4b6c6ad398ab66b7"
+  },
+  "trees/Norway maple": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Martin Bobka (= Martin120)",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Spitz-Ahorn(mbo).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 1226962,
+    "size": 59356,
+    "sha256": "5dea3aed9fe63636b5ff7603f3bebcdd6f5048feff8f9e27ca7392f1c5b490a8"
+  },
+  "trees/Quiver tree": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:QuiverTree-Namibia-2015.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1286318,
+    "size": 127374,
+    "sha256": "4d612694608cd4ef1a18cae43fd38f8c352a9a66573c4c5dd817acf7abe8a244"
+  },
+  "trees/Royal poinciana": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Averette",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Poinciana.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1413692,
+    "size": 116872,
+    "sha256": "f6cbedbb2a89e403ea7d1d8b21ee735bfddad7b04dfe93d332aa54b3afe97550"
+  },
+  "trees/Silver birch": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Percita at Flickr",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Betula_pendula_Finland.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1530564,
+    "size": 154958,
+    "sha256": "80a82bcf4aecc585dd7239f24df8d9606719837f96c67c33ad0ef3802cfd25a8"
+  },
+  "trees/Southern magnolia": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Josep Renalias Lohen11",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magn%C3%B2lia_a_Verbania.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1685522,
+    "size": 16088,
+    "sha256": "7dc223aeff46fb166516ae672852397114dc453dcc10de18839bdd5f1e7cd192"
+  },
+  "trees/Sugar maple": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Superior National Forest",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acer_saccharum_1-jgreenlee_(5098070608).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1701610,
+    "size": 43118,
+    "sha256": "6d5906fc81a7d3840b6420927a4e3819de88975b103fbb85901c50081619039f"
+  },
+  "trees/Teak": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Forest &amp; Kim Starr",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_010304-0485_Tectona_grandis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1744728,
+    "size": 70112,
+    "sha256": "a8bb34f48323e14dac194c74a7b0911fc38584679a65c4df69e65e91a7e98f13"
+  },
+  "trees/Tulip tree": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liriodendron_tulipifera_(arbre)_-_Laeken.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1814840,
+    "size": 94400,
+    "sha256": "eb650fc8e30addcbb94f9e70d70efc269f287dc8e289f13774f2d8f912313626"
+  },
+  "trees/Umbrella thorn acacia": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Robur.q",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vachellia_(ex_Acacia)_tortilis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1909240,
+    "size": 84524,
+    "sha256": "9d9326fb2d32a75d29756ce2bb4d857394c46289ec101c701094ae011de8f2d0"
+  },
+  "trees/Weeping willow": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Fab5669",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chenonceau_-_jardin_Russell-Page_(01).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1993764,
+    "size": 93296,
+    "sha256": "d75e6c25d910991fe800ada60db076fe214cf867c06351722c34280e64bd23a1"
+  },
+  "trees/Wych elm": {
+    "asset": "assets/quizipedia/guide-photos/trees.bin",
+    "author": "Ronnie Nijboer",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:RN_Ulmus_glabra_(alnarp_sweden).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 2087060,
+    "size": 86594,
+    "sha256": "e4f82d667e285ca78200be499048794630ce288e30869d7c3a78517ee367837d"
   }
 }

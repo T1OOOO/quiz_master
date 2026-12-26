@@ -149,6 +149,12 @@ void main() {
             'explorers',
             'bridges',
             'clothing',
+            'trees',
+            'butterflies',
+            'mountains',
+            'galaxies',
+            'castles',
+            'dances',
           }.contains(row.key)) {
             expect(names[row.key], isNot(contains(ru)));
             expect(englishNames[row.key], isNot(contains(en)));
@@ -252,6 +258,12 @@ void main() {
     'explorers',
     'bridges',
     'clothing',
+    'trees',
+    'butterflies',
+    'mountains',
+    'galaxies',
+    'castles',
+    'dances',
   ]) {
     testWidgets('$slug opens its guide and starts six-choice practice', (
       tester,
