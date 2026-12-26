@@ -29,7 +29,7 @@ const playableQuestionCounts = <String, int>{
   'fact-egypt': 366,
   'fact-history': 398,
   'fact-landmarks': 402,
-  'fact-music': 288,
+  'fact-music': 1002,
   'fact-organs': 2020,
   'fact-people': 701,
   'fact-religions': 295,

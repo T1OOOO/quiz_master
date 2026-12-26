@@ -1,6 +1,7 @@
 import 'belief_sources.g.dart';
 import 'brand_names.g.dart';
 import 'food_sources.g.dart';
+import 'music_sources.g.dart';
 
 /// Russian presentation labels. Canonical facts, symbols, IDs and URLs are unchanged.
 const russianLearningTerms = <String, String>{
@@ -297,6 +298,7 @@ const russianLearningTerms = <String, String>{
 
 const russianSourceTitles = <String, String>{
   ...foodSourceTitles,
+  ...musicSourceTitles,
   ...brandSourceTitles,
   ...beliefSourceTitles,
   'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов':

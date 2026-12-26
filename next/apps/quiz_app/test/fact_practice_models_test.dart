@@ -63,7 +63,7 @@ void main() {
             .where((fact) => fact.scope == 'music')
             .map((fact) => fact.entityId)
             .toSet(),
-        hasLength(96),
+        hasLength(215),
       );
       expect(
         facts

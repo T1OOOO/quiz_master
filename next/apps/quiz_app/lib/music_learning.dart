@@ -16,6 +16,9 @@ import 'ui_text.dart';
 
 const musicCategories = <String, (String, String)>{
   'all': ('All topics', 'Все темы'),
+  'genres': ('Genres and styles', 'Жанры и стили'),
+  'world-instruments': ('World instruments', 'Инструменты мира'),
+  'forms': ('Classical forms', 'Классические формы'),
   'notes': ('Read notes', 'Чтение нот'),
   'notation': ('Signs and clefs', 'Знаки и ключи'),
   'rhythm': ('Rhythm and rests', 'Ритм и паузы'),
@@ -25,6 +28,19 @@ const musicCategories = <String, (String, String)>{
   'harmony': ('Harmony basics', 'Основы гармонии'),
   'instruments': ('Orchestra', 'Оркестр'),
   'world': ('World traditions', 'Традиции мира'),
+};
+
+/// Tells the topics apart in the overview and in entry lists.
+IconData _musicIcon(String category) => switch (category) {
+  'genres' => Icons.album_outlined,
+  'world-instruments' || 'instruments' => Icons.piano,
+  'forms' => Icons.library_music_outlined,
+  'world' => Icons.public,
+  'notes' || 'notation' => Icons.music_note,
+  'rhythm' || 'tempo' => Icons.timer_outlined,
+  'dynamics' => Icons.volume_up_outlined,
+  'technique' => Icons.front_hand_outlined,
+  _ => Icons.queue_music,
 };
 
 Map<String, dynamic> _object(Object? value) {
@@ -104,6 +120,10 @@ class MusicEntry {
       descriptionEn = _text(row, 'description_en'),
       exampleRu = _text(row, 'example_ru'),
       exampleEn = _text(row, 'example_en'),
+      facts = [
+        for (final fact in row['facts'] as List? ?? const [])
+          (_text(_object(fact), 'text_ru'), _text(_object(fact), 'text_en')),
+      ],
       sourceIds = _ids(row['source_ids']),
       visual = _visual(row['visual']) {
     if (!musicCategories.containsKey(category) || category == 'all') {
@@ -118,6 +138,7 @@ class MusicEntry {
       descriptionEn,
       exampleRu,
       exampleEn;
+  final List<(String, String)> facts;
   final List<String> sourceIds;
   final Map<String, dynamic>? visual;
   String name(bool ru) => ru ? nameRu : nameEn;
@@ -208,11 +229,19 @@ List<String> musicPracticeOptions(
 ) {
   final correct = catalog.entries[question.correctId]!;
   final ids = <String>[...question.optionIds];
-  for (final entry in catalog.entries.values) {
-    if (ids.length == 6) break;
-    if (entry.category == correct.category && !ids.contains(entry.id)) {
-      ids.add(entry.id);
-    }
+  // A question-specific start keeps the first cards of a topic from filling
+  // every round.
+  final peers = [
+    for (final entry in catalog.entries.values)
+      if (entry.category == correct.category && !ids.contains(entry.id))
+        entry.id,
+  ];
+  final start = peers.isEmpty
+      ? 0
+      : question.id.codeUnits.fold(0, (a, b) => a * 31 + b & 0xFFFFFF) %
+            peers.length;
+  for (var i = 0; i < peers.length && ids.length < 6; i++) {
+    ids.add(peers[(start + i) % peers.length]);
   }
   return List.unmodifiable(ids);
 }
@@ -522,6 +551,11 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
             ),
             const SizedBox(height: 12),
             Text(entry.example(_ru)),
+            for (final (ru, en) in entry.facts)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('• ${_ru ? ru : en}'),
+              ),
             const SizedBox(height: 16),
             _sources(entry.sourceIds),
           ],
@@ -592,6 +626,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
         Card(
           child: ListTile(
             key: Key('music-topic-${topic.key}'),
+            leading: Icon(_musicIcon(topic.key)),
             title: Text(_ru ? topic.value.$2 : topic.value.$1.tr),
             subtitle: Text(
               _t(
@@ -611,8 +646,8 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
         padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
         child: Text(
           _t(
-            'A foundation in Western notation plus selected world traditions. Not an exhaustive dictionary of every musical culture. Note examples use treble clef and octave 4 (middle C to B).',
-            'Основы западной нотной записи и избранные традиции мира. Это не полный словарь всех музыкальных культур. Нотные примеры: скрипичный ключ, первая октава (до–си).',
+            'Genres, instruments and forms from around the world, plus the basics of Western notation. Note examples use treble clef and octave 4 (middle C to B).',
+            'Жанры, инструменты и формы со всего мира и основы западной нотной записи. Нотные примеры: скрипичный ключ, первая октава (до–си).',
           ),
           style: Theme.of(context).textTheme.bodySmall,
         ),
@@ -703,7 +738,7 @@ class _MusicLearningPageState extends State<MusicLearningPage> {
                       compact: true,
                     ),
                   )
-                : const Icon(Icons.piano),
+                : Icon(_musicIcon(e.category)),
             title: Text(e.name(_ru)),
             subtitle: Text(
               e.description(_ru),

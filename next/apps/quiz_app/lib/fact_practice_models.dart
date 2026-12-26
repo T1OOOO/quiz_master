@@ -755,7 +755,7 @@ void _musicFacts(List<StudyFact> out, Map<String, dynamic> data) {
       'Категория',
       'Category',
       _musicCategoryRu(_textOr(row, 'category')),
-      _textOr(row, 'category'),
+      _musicCategoryEn[_textOr(row, 'category')] ?? _textOr(row, 'category'),
       refs,
     );
     _add(
@@ -784,6 +784,21 @@ void _musicFacts(List<StudyFact> out, Map<String, dynamic> data) {
       _textOr(row, 'example_en'),
       refs,
     );
+    for (final (i, fact) in _rows(row['facts']).indexed) {
+      _add(
+        out,
+        'music',
+        id,
+        ru,
+        en,
+        'facts.$i',
+        'Факт',
+        'Fact',
+        _textOr(fact, 'text_ru'),
+        _textOr(fact, 'text_en'),
+        refs,
+      );
+    }
   }
 }
 
@@ -1766,6 +1781,20 @@ String _skyLabelEn(String field) => switch (field) {
   'ra_hours' => 'Right ascension',
   _ => 'Declination',
 };
+const _musicCategoryEn = {
+  'notes': 'Reading notes',
+  'notation': 'Signs and clefs',
+  'rhythm': 'Rhythm and rests',
+  'dynamics': 'Dynamics',
+  'tempo': 'Tempo',
+  'technique': 'Performance',
+  'harmony': 'Harmony basics',
+  'instruments': 'Orchestra',
+  'world': 'World traditions',
+  'genres': 'Genres and styles',
+  'forms': 'Classical forms',
+  'world-instruments': 'World instruments',
+};
 String _musicCategoryRu(String value) =>
     const {
       'notes': 'Чтение нот',
@@ -1777,6 +1806,9 @@ String _musicCategoryRu(String value) =>
       'harmony': 'Основы гармонии',
       'instruments': 'Оркестр',
       'world': 'Традиции мира',
+      'genres': 'Жанры и стили',
+      'forms': 'Классические формы',
+      'world-instruments': 'Инструменты мира',
     }[value] ??
     value;
 String _organLabelRu(String value) =>
