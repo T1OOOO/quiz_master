@@ -829,7 +829,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 ),
                 cover(
                   'home-greek-atlas',
-                  _t(context, 'Gods of the ancients', 'Боги древности'),
+                  _t(context, 'Myths of the world', 'Мифы народов мира'),
                   'preview-mythology-greece-cover.webp',
                   atlasWidth,
                   atlasHeight,
@@ -1347,7 +1347,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
       builder: (_) => switch (section) {
         'brands' => BrandAtlasPage(bundle: widget.bundle),
         'food' => FoodAtlasPage(bundle: widget.bundle),
-        'greek' || 'norse' || 'egypt' || 'religions' => BeliefAtlasPage(
+        'greek' ||
+        'norse' ||
+        'egypt' ||
+        'mesopotamia' ||
+        'slavic' ||
+        'celtic' ||
+        'japan' ||
+        'india' ||
+        'mesoamerica' ||
+        'religions' => BeliefAtlasPage(
           bundle: widget.bundle,
           initialSection: section,
         ),
@@ -1450,6 +1459,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           'greek',
           'norse',
           'egypt',
+          'mesopotamia',
+          'slavic',
+          'celtic',
+          'japan',
+          'india',
+          'mesoamerica',
           'religions',
         ])
           if (subject == null ||
@@ -1466,6 +1481,12 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'greek' ||
                 'norse' ||
                 'egypt' ||
+                'mesopotamia' ||
+                'slavic' ||
+                'celtic' ||
+                'japan' ||
+                'india' ||
+                'mesoamerica' ||
                 'religions' => subject == 'Мифология',
                 _ => false,
               })
@@ -1476,7 +1497,15 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'culture' => Icons.theaters,
                 'brands' => Icons.business,
                 'food' => Icons.restaurant_menu,
-                'greek' || 'norse' || 'egypt' => Icons.account_tree,
+                'greek' ||
+                'norse' ||
+                'egypt' ||
+                'mesopotamia' ||
+                'slavic' ||
+                'celtic' ||
+                'japan' ||
+                'india' ||
+                'mesoamerica' => Icons.account_tree,
                 'religions' => Icons.public,
                 _ => Icons.people,
               },
@@ -1490,6 +1519,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   'assets/quizipedia/preview-mythology-greece-cover.webp',
                 'norse' => 'assets/quizipedia/preview-norse.webp',
                 'egypt' => 'assets/quizipedia/preview-egypt.webp',
+                'mesopotamia' =>
+                  'assets/quizipedia/preview-myth-mesopotamia.webp',
+                'slavic' => 'assets/quizipedia/preview-myth-slavic.webp',
+                'celtic' => 'assets/quizipedia/preview-myth-celtic.webp',
+                'japan' => 'assets/quizipedia/preview-myth-japan.webp',
+                'india' => 'assets/quizipedia/preview-myth-india.webp',
+                'mesoamerica' =>
+                  'assets/quizipedia/preview-myth-mesoamerica.webp',
                 'religions' => 'assets/quizipedia/preview-cat-mythology.webp',
                 _ => null,
               },
@@ -1512,6 +1549,24 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'greek' => _t(context, 'Greek gods', 'Древнегреческие боги'),
                 'norse' => _t(context, 'Norse gods', 'Скандинавские боги'),
                 'egypt' => _t(context, 'Egyptian gods', 'Боги Египта'),
+                'mesopotamia' => _t(
+                  context,
+                  'Gods of Mesopotamia',
+                  'Боги Месопотамии',
+                ),
+                'slavic' => _t(context, 'Slavic myths', 'Славянские мифы'),
+                'celtic' => _t(context, 'Celtic myths', 'Кельтские мифы'),
+                'japan' => _t(context, 'Japanese myths', 'Японские мифы'),
+                'india' => _t(
+                  context,
+                  'Hindu gods and heroes',
+                  'Боги и герои Индии',
+                ),
+                'mesoamerica' => _t(
+                  context,
+                  'Aztec and Maya gods',
+                  'Боги ацтеков и майя',
+                ),
                 'religions' => _t(
                   context,
                   'Religions and traditions',

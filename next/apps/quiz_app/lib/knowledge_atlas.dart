@@ -1026,6 +1026,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           ),
         )
         .toList();
+    if (_ru) {
+      String key(AtlasPerson p) => p.nameRu.replaceAll('ё', 'е');
+      people.sort((a, b) => key(a).compareTo(key(b)));
+    }
     final selected = people
         .where((person) => person.id == _selectedPerson)
         .firstOrNull;
@@ -1058,7 +1062,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             ),
         ]),
         const SizedBox(height: 8),
-        if (selected != null) _personCard(atlas, selected),
+        if (selected != null)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: _personCard(atlas, selected),
+            ),
+          ),
         ...people.map(
           (person) => Card(
             child: ListTile(
@@ -1168,16 +1178,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     ValueChanged<AtlasEvent> onSelectEvent,
   ) {
     final index = visible.indexOf(event);
-    return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
-        ),
-      ),
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1242,16 +1246,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   Widget _workCard(KnowledgeAtlas atlas, AtlasWork work) {
     final people = {for (final person in atlas.people) person.id: person};
-    return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
-        ),
-      ),
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1310,16 +1308,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   Widget _personCard(KnowledgeAtlas atlas, AtlasPerson person) {
     final works = {for (final work in atlas.works) work.id: work};
-    return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: Theme.of(context).colorScheme.secondary.withValues(alpha: .55),
-        ),
-      ),
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1382,7 +1374,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         return StatefulBuilder(
           builder: (context, setSheetState) => SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: _eventCard(atlas, current, visible, (next) {
                 setSheetState(() => current = next);
                 setState(() => _selectedEvent = next.id);
@@ -1400,7 +1392,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         isScrollControlled: true,
         builder: (sheetContext) => SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: _workCard(atlas, work),
           ),
         ),
@@ -1412,7 +1404,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         isScrollControlled: true,
         builder: (sheetContext) => SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: _personCard(atlas, person),
           ),
         ),

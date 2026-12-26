@@ -173,7 +173,15 @@ String _factTopic(String scope) => switch (scope) {
   'music' => 'Музыка',
   'works' => 'Искусство',
   'people' => 'Люди',
-  'greek' || 'norse' || 'egypt' => 'Мифология',
+  'greek' ||
+  'norse' ||
+  'egypt' ||
+  'mesopotamia' ||
+  'slavic' ||
+  'celtic' ||
+  'japan' ||
+  'india' ||
+  'mesoamerica' => 'Мифология',
   'brands' => 'Техника',
   _ => 'История',
 };
@@ -1368,6 +1376,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             key: ValueKey(card.path),
             title: card.title,
             visitKey: _visitKeys(Uri.parse(card.path)).lastOrNull,
+            fullDetails: true,
             art: ClipRRect(
               borderRadius: BorderRadius.circular(14),
               child: _chapterCover(card),
@@ -1432,7 +1441,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           ) as SliverGridDelegateWithFixedCrossAxisCount;
           final columns = layout.crossAxisCount;
           final w = (width - 12 * (columns - 1)) / columns;
-          final h = layout.mainAxisExtent! + 24;
+          final h = layout.mainAxisExtent! + 16;
           final headings = <int, String>{};
           final firstHeaders = <int>{};
           final rows = <({String topic, List<_Leaf> cards})>[];
@@ -1620,7 +1629,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                             leafTile(
                               card,
                               w,
-                              layout.mainAxisExtent! + 24,
+                              layout.mainAxisExtent! + 16,
                               true,
                             ),
                         ],
@@ -2018,7 +2027,7 @@ SliverGridDelegate _topicGrid(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 18 + scale * (narrow ? 151 : 125) + (practice ? 32 : 0),
+    mainAxisExtent: 18 + scale * (narrow ? 124 : 100) + (practice ? 32 : 0),
   );
 }
 
@@ -2031,8 +2040,12 @@ class _TopicTile extends StatelessWidget {
     required this.onTap,
     this.actions,
     this.visitKey,
+    this.fullDetails = false,
   });
   final String? visitKey;
+
+  /// The details keep their height and the title gives way.
+  final bool fullDetails;
   final String title;
   final Widget art, details;
   final VoidCallback onTap;
@@ -2071,7 +2084,7 @@ class _TopicTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 5),
-                        Flexible(child: details),
+                        if (fullDetails) details else Flexible(child: details),
                         if (visitKey != null) _VisitLine(visitKey!),
                         if (actions != null) actions!,
                       ],

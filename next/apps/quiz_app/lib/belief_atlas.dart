@@ -201,7 +201,17 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
     }
   }
 
-  static const _heads = {'greek': 'zeus', 'norse': 'odin', 'egypt': 'osiris'};
+  static const _heads = {
+    'greek': 'zeus',
+    'norse': 'odin',
+    'egypt': 'osiris',
+    'mesopotamia': 'mes_inanna',
+    'slavic': 'slav_perun',
+    'celtic': 'celt_lugh',
+    'japan': 'jap_amaterasu',
+    'india': 'ind_shiva',
+    'mesoamerica': 'meso_quetzalcoatl',
+  };
 
   /// The card a section opens with: its best known figure when it has one.
   String _opening(BeliefAtlas a, String section) {
@@ -491,11 +501,18 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
               ),
               const SizedBox(height: 12),
               if (a.round(_section).isEmpty)
-                Text(
-                  _t(
-                    'No quiz questions in this section yet.',
-                    'В этом разделе пока нет вопросов.',
+                FilledButton.icon(
+                  key: const Key('belief-facts'),
+                  onPressed: () => Navigator.of(c).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FactPracticePage(
+                        scope: _section,
+                        bundle: widget.bundle,
+                      ),
+                    ),
                   ),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(_t('Start quiz', 'Начать викторину')),
                 )
               else
                 FilledButton.icon(

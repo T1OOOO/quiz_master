@@ -257,7 +257,16 @@ Future<List<StudyFact>> loadStudyFacts(
     'animals' => {'animals.json'},
     'vascular' => {'vascular_atlas.json'},
     'organs' => {'organ_atlas.json'},
-    'greek' || 'norse' || 'egypt' || 'religions' => {'belief_atlas.json'},
+    'greek' ||
+    'norse' ||
+    'egypt' ||
+    'mesopotamia' ||
+    'slavic' ||
+    'celtic' ||
+    'japan' ||
+    'india' ||
+    'mesoamerica' ||
+    'religions' => {'belief_atlas.json'},
     'food' => {'food_atlas.json'},
     'brands' => {'brands.json'},
     'history' || 'works' || 'people' => {'knowledge_atlas.json'},

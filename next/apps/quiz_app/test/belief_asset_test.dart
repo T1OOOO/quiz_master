@@ -13,12 +13,30 @@ void main() {
         jsonDecode(await rootBundle.loadString(beliefAtlasAsset))
             as Map<String, dynamic>,
       );
-      expect(atlas.nodes.length, 130);
+      expect(atlas.nodes.length, 262);
       expect(atlas.edges.length, greaterThan(150));
       expect(atlas.nodes.where((n) => n.section == 'greek').length, 48);
       expect(atlas.nodes.where((n) => n.section == 'religions').length, 26);
       expect(atlas.nodes.where((n) => n.section == 'norse').length, 28);
       expect(atlas.nodes.where((n) => n.section == 'egypt').length, 28);
+      for (final section in const [
+        'mesopotamia',
+        'slavic',
+        'celtic',
+        'japan',
+        'india',
+        'mesoamerica',
+      ]) {
+        final nodes = atlas.nodes.where((n) => n.section == section).toList();
+        expect(nodes.length, 22, reason: section);
+        for (final node in nodes) {
+          expect(
+            atlas.edges.any((e) => e.from == node.id || e.to == node.id),
+            isTrue,
+            reason: '${node.id} stands alone',
+          );
+        }
+      }
       for (final node in atlas.nodes) {
         expect(node.facts.length, greaterThanOrEqualTo(3), reason: node.id);
       }

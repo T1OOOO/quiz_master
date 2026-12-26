@@ -6,6 +6,12 @@ const beliefSections = <String, (String, String)>{
   'greek': ('Greek gods', 'Греческие боги'),
   'norse': ('Norse gods', 'Скандинавские боги'),
   'egypt': ('Egyptian gods', 'Боги Египта'),
+  'mesopotamia': ('Gods of Mesopotamia', 'Боги Месопотамии'),
+  'slavic': ('Slavic myths', 'Славянские мифы'),
+  'celtic': ('Celtic myths', 'Кельтские мифы'),
+  'japan': ('Japanese myths', 'Японские мифы'),
+  'india': ('Hindu gods and heroes', 'Боги и герои Индии'),
+  'mesoamerica': ('Aztec and Maya gods', 'Боги ацтеков и майя'),
   'religions': ('Religions', 'Религии'),
 };
 
