@@ -784,10 +784,23 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 cover(
                   'home-landmarks-atlas',
                   _t(context, 'Landmarks', 'Места мира'),
-                  'preview-eiffel.webp',
+                  'preview-landmarks.webp',
                   atlasWidth,
                   atlasHeight,
                   () => _openModule(_Module.landmarks),
+                ),
+                cover(
+                  'home-music-atlas',
+                  _t(context, 'Music', 'Музыка'),
+                  'preview-music.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(
+                    MusicLearningPage(
+                      bundle: widget.bundle,
+                      training: _challenge,
+                    ),
+                  ),
                 ),
                 cover(
                   'home-food-atlas',
@@ -1278,7 +1291,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     image: switch (module) {
       _Module.map => 'assets/quizipedia/preview-geography-countries-hero.webp',
       _Module.anatomy => 'assets/quizipedia/preview-endocrine.webp',
-      _Module.landmarks => 'assets/quizipedia/preview-eiffel.webp',
+      _Module.landmarks => 'assets/quizipedia/preview-landmarks.webp',
       _Module.sky => 'assets/quizipedia/preview-cat-science.webp',
     },
     onTap: () => _openModule(module),

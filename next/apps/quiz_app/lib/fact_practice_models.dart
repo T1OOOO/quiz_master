@@ -55,7 +55,7 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
         ? 'Какая порода на фото?'
         : 'Which breed is in the photo?'.tr;
   }
-  if (fact.scope == 'animals') {
+  if (fact.scope == 'animals' && fact.fieldPath.startsWith('animal.')) {
     return russian
         ? 'Чем примечателен вид «$name»?'
         : uiText('Which trait is characteristic of “{0}”?', [name]);
@@ -68,7 +68,12 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
       final from = fact.fieldPath.endsWith('.from_year');
       return russian
           ? '${from ? 'С какого года' : 'По какой год'} «$name» использовал название «$oldName»?'
-          : '${from ? 'From' : 'Until'} which year did “$name” use the name “$oldName”?';
+          : uiText(
+              from
+                  ? 'From which year did “{0}” use the name “{1}”?'
+                  : 'Until which year did “{0}” use the name “{1}”?',
+              [name, oldName],
+            );
     }
   }
   if (russian) {
@@ -82,7 +87,18 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
       _ => 'Что относится к «$name» в теме «$field»?',
     };
   }
-  return 'What is listed under “$field” for “$name”?';
+  return switch (fact.fieldPath) {
+    'capital' => uiText('Which city is the capital of {0}?', [name]),
+    'founded_year' => uiText('In which year was “{0}” founded?', [name]),
+    'year' => uiText('When did “{0}” happen?', [name]),
+    'description' ||
+    'summary' => uiText('Which description fits “{0}”?', [name]),
+    _ when fact.fieldPath.startsWith('facts.') => uiText(
+      'Which fact is about “{0}”?',
+      [name],
+    ),
+    _ => uiText('What belongs to “{0}” under “{1}”?', [name, field.tr]),
+  };
 }
 
 class FactChoice {
@@ -266,22 +282,28 @@ List<StudyFact> extractStudyFacts(Map<String, Map<String, dynamic>> assets) {
   for (final animal in _rows(
     assets['assets/quizipedia/animals.json']?['animals'],
   )) {
-    final breed = _text(animal, 'kind_ru') == 'Порода';
-    _add(
-      out,
-      'animals',
-      _text(animal, 'id'),
-      _text(animal, 'name_ru'),
-      animal['name_en'] as String? ?? _text(animal, 'wiki_title'),
-      breed ? animalBreedPhotoPath(_text(animal, 'group_ru')) : 'animal.trait',
-      breed ? 'Порода по фото' : 'Характерная особенность',
-      breed ? 'Identify the breed' : 'Characteristic trait',
-      _text(animal, 'fact_ru'),
-      _textOr(animal, 'fact_en').isEmpty
-          ? _text(animal, 'fact_ru')
-          : _text(animal, 'fact_en'),
-      _urlSource(_text(animal, 'source_url'), 'Источник', 'Source'),
-    );
+    for (final (path, labelRu, labelEn, ru, en) in animalFactRows(
+      groupRu: _text(animal, 'group_ru'),
+      breed: _text(animal, 'kind_ru') == 'Порода',
+      factRu: _text(animal, 'fact_ru'),
+      factEn: _textOr(animal, 'fact_en'),
+      highlightsRu: _strings(animal['highlights_ru']),
+      highlightsEn: _strings(animal['highlights_en']),
+    )) {
+      _add(
+        out,
+        'animals',
+        _text(animal, 'id'),
+        _text(animal, 'name_ru'),
+        animal['name_en'] as String? ?? _text(animal, 'wiki_title'),
+        path,
+        labelRu,
+        labelEn,
+        ru,
+        en,
+        _urlSource(_text(animal, 'source_url'), 'Источник', 'Source'),
+      );
+    }
   }
   out.sort((a, b) => a.id.compareTo(b.id));
   return List.unmodifiable(out);
@@ -1696,10 +1718,53 @@ String _family(String path) {
 }
 
 String animalBreedPhotoPath(String groupRu) =>
-    groupRu == 'Кошки' ? 'breed.photo.cat' : 'breed.photo.dog';
+    'breed.photo.${_animalPeers(groupRu, breed: true)}';
+
+/// Wrong answers come from the same peer group, so a parrot is compared with
+/// other birds. Small groups are merged to leave enough alternatives.
+String _animalPeers(String groupRu, {bool breed = false}) => switch (groupRu) {
+  'Кошки' => 'cat',
+  'Собаки' => 'dog',
+  _ when breed => 'other',
+  'Птицы' => 'bird',
+  'Рыбы' => 'fish',
+  'Дикие млекопитающие' => 'mammal',
+  'Насекомые' => 'insect',
+  'Рептилии' || 'Амфибии' => 'reptile',
+  _ => 'exotic',
+};
+
+/// Question material of one animal: field path, labels and both texts.
+List<(String, String, String, String, String)> animalFactRows({
+  required String groupRu,
+  required bool breed,
+  required String factRu,
+  required String factEn,
+  required List<String> highlightsRu,
+  required List<String> highlightsEn,
+}) => [
+  (
+    breed
+        ? animalBreedPhotoPath(groupRu)
+        : 'animal.trait_${_animalPeers(groupRu)}',
+    breed ? 'Порода по фото' : 'Характерная особенность',
+    breed ? 'Identify the breed' : 'Characteristic trait',
+    factRu,
+    factEn.isEmpty ? factRu : factEn,
+  ),
+  for (final (n, text) in highlightsRu.indexed)
+    (
+      'facts.${_animalPeers(groupRu)}.$n',
+      'Интересный факт',
+      'Interesting fact',
+      text,
+      n < highlightsEn.length ? highlightsEn[n] : text,
+    ),
+];
 
 String _valueKind(StudyFact fact) {
   if (fact.isBreedPhoto) return 'breed.photo';
+  if (fact.fieldPath.startsWith('facts.')) return 'prose';
   final family = _family(fact.fieldPath);
   if (family == 'former_names.name') return 'historical_name';
   final leaf = family.split('.').last;

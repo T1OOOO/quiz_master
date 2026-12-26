@@ -19,7 +19,7 @@ const playableQuestionCounts = <String, int>{
   'dogs': 154,
   'dumplings': 112,
   'elements': 118,
-  'fact-animals': 466,
+  'fact-animals': 1398,
   'fact-brands': 1343,
   'fact-countries': 11135,
   'fact-endocrine': 59,

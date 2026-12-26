@@ -96,31 +96,35 @@ List<StudyFact> animalStudyFacts(Iterable<AnimalRecord> animals) => [
   // Group and kind are visible catalogue labels. Their five and two distinct
   // values cannot support a truthful six-choice practice question.
   for (final animal in animals)
-    StudyFact(
-      id: 'animals.${animal.id}.fact',
-      scope: 'animals',
-      entityId: animal.id,
-      nameRu: animal.nameRu,
-      nameEn: animal.nameEn,
-      fieldPath: animal.kindRu == 'Порода'
-          ? animalBreedPhotoPath(animal.groupRu)
-          : 'animal.trait',
-      fieldRu: animal.kindRu == 'Порода'
-          ? 'Порода по фото'
-          : 'Характерная особенность',
-      fieldEn: animal.kindRu == 'Порода'
-          ? 'Identify the breed'
-          : 'Characteristic trait',
-      valueRu: animal.factRu,
-      valueEn: animal.factEn.isEmpty ? animal.factRu : animal.factEn,
-      sources: [
-        FactSource(
-          titleRu: 'Источник',
-          titleEn: 'Source',
-          url: animal.sourceUrl,
-        ),
-      ],
-    ),
+    for (final (path, labelRu, labelEn, ru, en) in animalFactRows(
+      groupRu: animal.groupRu,
+      breed: animal.kindRu == 'Порода',
+      factRu: animal.factRu,
+      factEn: animal.factEn,
+      highlightsRu: animal.highlightsRu,
+      highlightsEn: animal.highlightsEn,
+    ))
+      StudyFact(
+        id: path.startsWith('facts.')
+            ? 'animals.${animal.id}.$path'
+            : 'animals.${animal.id}.fact',
+        scope: 'animals',
+        entityId: animal.id,
+        nameRu: animal.nameRu,
+        nameEn: animal.nameEn,
+        fieldPath: path,
+        fieldRu: labelRu,
+        fieldEn: labelEn,
+        valueRu: ru,
+        valueEn: en,
+        sources: [
+          FactSource(
+            titleRu: 'Источник',
+            titleEn: 'Source',
+            url: animal.sourceUrl,
+          ),
+        ],
+      ),
 ];
 
 /// English for the catalogue's own Russian group and kind labels.
