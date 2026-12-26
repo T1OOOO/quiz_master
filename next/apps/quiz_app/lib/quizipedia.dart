@@ -2181,7 +2181,7 @@ class _QuizGameState extends State<_QuizGame> {
       appBar: AppBar(
         title: Text(
           widget.module == _Module.landmarks
-              ? _t(context, 'Photo catalog', 'Фотокаталог')
+              ? _t(context, 'Places of the world', 'Места мира')
               : _moduleTitle(context, widget.module),
         ),
         actions: [
@@ -2690,7 +2690,9 @@ class _QuizGameState extends State<_QuizGame> {
           (_landmarkTopic.isEmpty || topic == _landmarkTopic);
     }).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(_t(context, 'Photo catalog', 'Фотокаталог'))),
+      appBar: AppBar(
+        title: Text(_t(context, 'Places of the world', 'Места мира')),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -2808,7 +2810,7 @@ class _QuizGameState extends State<_QuizGame> {
                                         ? Image.asset(
                                             row['thumbnail_asset'] as String,
                                             bundle: widget.bundle,
-                                            fit: BoxFit.contain,
+                                            fit: BoxFit.cover,
                                             cacheWidth: _thumbnailDecodeWidth(
                                               context,
                                               (MediaQuery.sizeOf(context)
@@ -2894,7 +2896,7 @@ class _QuizGameState extends State<_QuizGame> {
                         children: [
                           Expanded(
                             child: Text(
-                              _t(context, 'Photo catalog', 'Фотокаталог'),
+                              _t(context, 'Places of the world', 'Места мира'),
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                           ),

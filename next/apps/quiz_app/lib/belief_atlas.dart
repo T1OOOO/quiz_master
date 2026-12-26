@@ -874,7 +874,7 @@ class _Detail extends StatelessWidget {
             Text(v(node.summaryEn, node.summaryRu)),
             if (v(node.domainsEn, node.domainsRu).isNotEmpty)
               Text(
-                '${v('Roles / domains', 'Роли / области')}: ${v(node.domainsEn, node.domainsRu)}',
+                '${v('Known for', 'Главное')}: ${v(node.domainsEn, node.domainsRu)}',
               ),
             if (v(node.symbolsEn, node.symbolsRu).isNotEmpty)
               Text(
@@ -886,9 +886,7 @@ class _Detail extends StatelessWidget {
                 child: Text('• ${v(f.en, f.ru)}'),
               ),
             if (v(node.noteEn, node.noteRu).isNotEmpty)
-              Text(
-                '${v('Version note', 'Примечание о версии')}: ${v(node.noteEn, node.noteRu)}',
-              ),
+              Text('${v('Note', 'Уточнение')}: ${v(node.noteEn, node.noteRu)}'),
             if (relations.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
