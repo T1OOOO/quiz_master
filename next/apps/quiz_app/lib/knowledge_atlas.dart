@@ -931,13 +931,35 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           (work) => Card(
             child: ListTile(
               key: Key('knowledge-work-${work.id}'),
-              leading: _yearPill(
-                work.year,
-                endYear: work.endYear,
-                approximate: work.approximate,
+              leading: AtlasMedia(
+                scope: 'works',
+                entityId: work.id,
+                compact: true,
+                // Many covers are not free to use: show the author instead.
+                placeholder: AtlasMedia(
+                  scope: 'people',
+                  entityId: work.creatorIds.first,
+                  compact: true,
+                  placeholder: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child: Icon(switch (work.type) {
+                        'film' => Icons.movie_outlined,
+                        'book' => Icons.menu_book_outlined,
+                        'play' => Icons.theater_comedy_outlined,
+                        _ => Icons.music_note_outlined,
+                      }),
+                    ),
+                  ),
+                ),
               ),
               title: Text(_workName(work)),
-              subtitle: Text(_typeLabel(work.type)),
+              subtitle: Text(
+                '${_date(work.year, endYear: work.endYear, approximate: work.approximate)} · ${_typeLabel(work.type)}',
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showWork(atlas, work),
             ),
@@ -1336,15 +1358,6 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     icon: const Icon(Icons.open_in_new, size: 16),
     label: Text(_text('Source', 'Источник')),
   );
-  Widget _yearPill(int year, {int? endYear, bool approximate = false}) =>
-      SizedBox(
-        width: 62,
-        child: Text(
-          _date(year, endYear: endYear, approximate: approximate),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.labelSmall,
-        ),
-      );
   bool _match(String value, String? query) =>
       query == null ||
       query.trim().isEmpty ||

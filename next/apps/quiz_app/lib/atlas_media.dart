@@ -153,7 +153,11 @@ class AtlasMedia extends StatelessWidget {
       cacheHeight: compact && preferFullAsset
           ? (thumbnailSize * MediaQuery.devicePixelRatioOf(context)).ceil()
           : null,
-      fit: BoxFit.contain,
+      // List pictures fill their square; logos and emblems stay whole.
+      fit: compact && const {'history', 'people', 'works'}.contains(scope)
+          ? BoxFit.cover
+          : BoxFit.contain,
+      alignment: scope == 'people' ? Alignment.topCenter : Alignment.center,
       errorBuilder: (context, error, stack) => fallback(),
     );
   }

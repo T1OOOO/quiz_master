@@ -25,7 +25,7 @@ const playableQuestionCounts = <String, int>{
   'fact-endocrine': 59,
   'fact-food': 247,
   'fact-greek': 211,
-  'fact-history': 210,
+  'fact-history': 398,
   'fact-landmarks': 138,
   'fact-music': 288,
   'fact-organs': 2020,

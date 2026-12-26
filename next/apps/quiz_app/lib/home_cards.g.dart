@@ -5420,7 +5420,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда это произошло?",
       "Dates",
-      105,
+      199,
       2,
       "date",
       "tile-book-43.webp",
@@ -5429,7 +5429,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "К какой эпохе относится событие?",
       "Eras",
-      105,
+      199,
       2,
       "era",
       "tile-book-28.webp",

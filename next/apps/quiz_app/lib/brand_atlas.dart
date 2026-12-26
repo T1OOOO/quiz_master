@@ -928,7 +928,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                 ),
                 title: Text(_displayName(brand.name)),
                 subtitle: Text(
-                  '${_displayName(atlas.ownerFor(brand).name) == _displayName(brand.name) ? '' : '${_displayName(atlas.ownerFor(brand).name)}\n'}${_sectorName(brand)} · ${_country(brand)}${brand.foundedYear == null ? '' : ' · ${brand.foundedYear}'}',
+                  '${_displayName(atlas.ownerFor(brand).name) == _displayName(brand.name) ? '' : '${_displayName(atlas.ownerFor(brand).name)}\n'}${brand.foundedYear == null ? '' : '${brand.foundedYear} · '}${_country(brand)} · ${_sectorName(brand)}',
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _showBrand(brand.id),
@@ -1016,6 +1016,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             if (brand.facts.isNotEmpty)
               _sourcedSection(
@@ -1027,6 +1028,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             if (brand.logoHistory.isNotEmpty)
               _sourcedSection(
@@ -1041,6 +1043,7 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
                     item.sourceIds,
                   ),
                 ),
+                listed: brand.sourceIds,
               ),
             _sourceButtons(atlas, brand.sourceIds),
           ],
@@ -1049,13 +1052,18 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
     );
   }
 
-  String _yearRange(int? start, int? end) =>
-      start == null && end == null ? '' : ' (${start ?? '?'}–${end ?? '…'})';
+  String _yearRange(int? start, int? end) => start == null && end == null
+      ? ''
+      : start == end
+      ? ' ($start)'
+      : ' (${start ?? '?'}–${end ?? '…'})';
   Widget _sourcedSection(
     BrandAtlas atlas,
     String title,
-    Iterable<_SourcedText> rows,
-  ) => Padding(
+    Iterable<_SourcedText> rows, {
+    // Sources the card already lists at its foot.
+    List<String> listed = const [],
+  }) => Padding(
     padding: const EdgeInsets.only(top: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1068,7 +1076,10 @@ class _BrandAtlasPageState extends State<BrandAtlasPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('• ${item.text}'),
-                _sourceButtons(atlas, item.sourceIds),
+                _sourceButtons(atlas, [
+                  for (final id in item.sourceIds)
+                    if (!listed.contains(id)) id,
+                ]),
               ],
             ),
           ),

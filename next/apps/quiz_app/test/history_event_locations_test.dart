@@ -73,8 +73,8 @@ void main() {
         .where((event) => event.containsKey('country_ids'))
         .toList();
 
-    expect(events, hasLength(105));
-    expect(mapped, hasLength(73));
+    expect(events, hasLength(199));
+    expect(mapped, hasLength(181));
     expect(
       mapped.map((event) => event['id']).toSet(),
       containsAll(_expected.keys),
@@ -103,8 +103,8 @@ void main() {
     }
     expect(
       events.where((event) => !event.containsKey('country_ids')),
-      hasLength(32),
+      hasLength(18),
     );
-    expect((await loadStudyFacts('all')), hasLength(19402));
+    expect((await loadStudyFacts('all')), hasLength(19590));
   });
 }

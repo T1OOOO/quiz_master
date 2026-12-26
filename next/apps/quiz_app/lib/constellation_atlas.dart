@@ -4,9 +4,11 @@ library;
 import 'atlas_media.dart';
 import 'fact_practice.dart';
 
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'map_interaction.dart';
 
@@ -366,8 +368,8 @@ class _ConstellationAtlasPageState extends State<ConstellationAtlasPage> {
                       ),
                       Text(
                         _t(
-                          'Learning stars: ${constellationSkyGroupLabel(constellationSkyGroup(row), false)}.',
-                          'Учебные звёзды: ${constellationSkyGroupLabel(constellationSkyGroup(row), true)}.',
+                          '${constellationSkyGroupLabel(constellationSkyGroup(row), false)}.',
+                          '${constellationSkyGroupLabel(constellationSkyGroup(row), true)}.',
                         ),
                       ),
                     ],
@@ -412,6 +414,8 @@ class _ConstellationAtlasPageState extends State<ConstellationAtlasPage> {
                 onNamesChanged: (value) => setState(() => _showNames = value),
                 onLinesChanged: (value) => setState(() => _showLines = value),
               ),
+              const SizedBox(height: 12),
+              _SkyStory(row: row, russian: _russian),
               const SizedBox(height: 12),
               _StarList(
                 stars: stars,
@@ -1069,46 +1073,151 @@ class _StarList extends StatelessWidget {
         style: Theme.of(context).textTheme.titleSmall,
       ),
       const SizedBox(height: 4),
-      for (final star in stars)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            child: OutlinedButton(
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          // Brightest first: the lower the magnitude, the brighter the star.
+          for (final star
+              in [...stars]..sort(
+                (a, b) =>
+                    (a['magnitude'] as num).compareTo(b['magnitude'] as num),
+              ))
+            OutlinedButton(
               onPressed: () => onSelected(star),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                alignment: AlignmentDirectional.centerStart,
+                minimumSize: const Size(48, 48),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 backgroundColor: selected?['id'] == star['id']
                     ? Theme.of(context).colorScheme.secondaryContainer
                     : null,
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.star_outline),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(starLabel(star, russian)),
-                        Text(
-                          russian
-                              ? 'Звёздная величина: ${star['magnitude']}'
-                              : 'Magnitude: ${star['magnitude']}',
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
-                    ),
+                  Flexible(child: Text(starLabel(star, russian))),
+                  const SizedBox(width: 6),
+                  Text(
+                    _magnitude(star, russian),
+                    style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ],
               ),
             ),
+        ],
+      ),
+    ],
+  );
+}
+
+String _magnitude(Map<String, dynamic> star, bool russian) {
+  final value = '${star['magnitude']}';
+  return russian ? value.replaceFirst('.', ',') : value;
+}
+
+/// Month, counted from 1, when the figure stands highest around 9 pm.
+int constellationBestMonth(Map<String, dynamic> row) {
+  final stars = (row['stars'] as List).cast<Map<String, dynamic>>();
+  var x = 0.0, y = 0.0;
+  for (final star in stars) {
+    final angle = (star['ra_hours'] as num) / 12 * math.pi;
+    x += math.cos(angle);
+    y += math.sin(angle);
+  }
+  final ra = math.atan2(y, x) / math.pi * 12;
+  // Sidereal time is 21 h at 9 pm around 22 September, day 265 of the year.
+  final day = (265 + (ra - 21) / 24 * 365.25) % 365.25;
+  return DateTime.utc(2001).add(Duration(days: day.floor())).month;
+}
+
+/// Northern and southern latitude limits between which the whole figure rises.
+(int, int) constellationLatitudes(Map<String, dynamic> row) {
+  final declinations = (row['stars'] as List)
+      .map((star) => ((star as Map)['dec_degrees'] as num).toDouble())
+      .toList();
+  final north = 90 + declinations.reduce(math.min);
+  final south = declinations.reduce(math.max) - 90;
+  return (math.min(90, north).floor(), math.max(-90, south).ceil());
+}
+
+/// Where the name comes from, how to find the figure and when to look for it.
+class _SkyStory extends StatelessWidget {
+  const _SkyStory({required this.row, required this.russian});
+  final Map<String, dynamic> row;
+  final bool russian;
+
+  static final _loaded = Expando<Future<Map<String, dynamic>>>();
+  static Future<Map<String, dynamic>> _load(AssetBundle bundle) =>
+      _loaded[bundle] ??= bundle
+          .loadString('assets/quizipedia/constellation_stories.json')
+          .then((source) => jsonDecode(source) as Map<String, dynamic>)
+          // The atlas still works without the stories.
+          .catchError((Object _) => <String, dynamic>{});
+
+  static const _monthsRu = [
+    'январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', //
+    'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре',
+  ];
+  static const _monthsEn = [
+    'January', 'February', 'March', 'April', 'May', 'June', //
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+
+  String _latitude(int value) => switch (value) {
+    90 => russian ? 'Северного полюса' : 'the North Pole'.tr,
+    -90 => russian ? 'Южного полюса' : 'the South Pole'.tr,
+    0 => russian ? 'экватора' : 'the equator'.tr,
+    > 0 => russian ? '$value° с. ш.' : uiText('{0}° N', [value]),
+    _ => russian ? '${-value}° ю. ш.' : uiText('{0}° S', [-value]),
+  };
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _load(DefaultAssetBundle.of(context)),
+    builder: (context, snapshot) {
+      final story = snapshot.data?[row['id']] as Map<String, dynamic>?;
+      final language = russian ? 'ru' : 'en';
+      final month = constellationBestMonth(row) - 1;
+      final (north, south) = constellationLatitudes(row);
+      final parts = [
+        if (story != null) ...[
+          (
+            russian ? 'Откуда название' : 'Where the name comes from'.tr,
+            story['story_$language'] as String,
+          ),
+          (
+            russian ? 'Как найти' : 'How to find it'.tr,
+            story['find_$language'] as String,
+          ),
+        ],
+        (
+          russian ? 'Когда и где видно' : 'When and where to look'.tr,
+          russian
+              ? 'По вечерам стоит выше всего в ${_monthsRu[month]}. Целиком видно на широтах от ${_latitude(north)} до ${_latitude(south)}${south > -90 && south != 0 ? '' : '.'}'
+              : uiText(
+                  'Highest in the evening sky in {0}. The whole figure rises from {1} to {2}.',
+                  [_monthsEn[month].tr, _latitude(north), _latitude(south)],
+                ),
+        ),
+      ];
+      return Card(
+        key: const Key('constellation-story'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (index, (title, text)) in parts.indexed) ...[
+                if (index > 0) const SizedBox(height: 10),
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 2),
+                Text(text),
+              ],
+            ],
           ),
         ),
-    ],
+      );
+    },
   );
 }
 

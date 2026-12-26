@@ -2,6 +2,24 @@
   "schema_version": "qm-knowledge-atlas/v1",
   "events": [
     {
+      "id": "lascaux",
+      "year": -17000,
+      "approximate": true,
+      "era": "prehistory",
+      "title_ru": "Росписи пещеры Ласко",
+      "title_en": "Lascaux cave paintings",
+      "what_ru": "Люди верхнего палеолита покрыли своды и стены пещеры на юго-западе Франции сотнями изображений, в основном крупных животных.",
+      "what_en": "Upper Paleolithic people covered the walls and ceilings of a cave in southwestern France with hundreds of images, mostly of large animals.",
+      "why_ru": "Эти рисунки показывают, что уже тогда люди умели передавать облик и движение зверей и вместе украшали подземные залы.",
+      "why_en": "The paintings show that people could already capture the shape and movement of animals and worked together to decorate underground chambers.",
+      "consequences_ru": "Пещеру обнаружили в 1940 году, а в 1963 году закрыли для посетителей, чтобы спасти росписи; позже туристам открыли копию.",
+      "consequences_en": "The cave was found in 1940 and closed to visitors in 1963 to save the paintings; later a replica was opened to tourists.",
+      "source_url": "https://en.wikipedia.org/wiki/Lascaux",
+      "country_ids": [
+        "FR"
+      ]
+    },
+    {
       "id": "agriculture",
       "year": -10000,
       "approximate": true,
@@ -31,7 +49,27 @@
       "consequences_ru": "Памятник показывает, что монументальное строительство началось у охотников-собирателей там, где возникли первые земледельческие общины.",
       "consequences_en": "The site shows monumental building began among hunter-gatherers where the first farming communities emerged.",
       "source_url": "https://whc.unesco.org/en/list/1572",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
+    },
+    {
+      "id": "catalhoyuk",
+      "year": -7100,
+      "approximate": true,
+      "era": "prehistory",
+      "title_ru": "Поселение Чатал-Хююк",
+      "title_en": "Çatalhöyük settlement",
+      "what_ru": "На равнине в южной Анатолии разрослось крупное поселение из тесно стоящих глинобитных домов, куда жильцы входили через крышу.",
+      "what_en": "On a plain in southern Anatolia a large settlement of tightly packed mud-brick houses grew up, where residents entered through the roof.",
+      "why_ru": "Это один из самых ярких примеров того, как ранние земледельцы стали жить постоянно и большими общинами, почти без признаков знати.",
+      "why_en": "It is one of the clearest examples of early farmers living permanently in large communities, with few signs of a ruling elite.",
+      "consequences_ru": "Поселение покинули в шестом тысячелетии до нашей эры, а раскопки двадцатого века сделали его ключевым памятником неолита.",
+      "consequences_en": "The site was abandoned in the sixth millennium BC, and twentieth-century excavations made it a key monument of the Neolithic.",
+      "source_url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "writing",
@@ -46,7 +84,10 @@
       "why_en": "Urban administration needed memory beyond an individual.",
       "consequences_ru": "Знания и законы стало возможно фиксировать и передавать.",
       "consequences_en": "Knowledge and law could be recorded and transmitted.",
-      "source_url": "https://www.metmuseum.org/toah/hd/wrtg/hd_wrtg.htm"
+      "source_url": "https://www.metmuseum.org/toah/hd/wrtg/hd_wrtg.htm",
+      "country_ids": [
+        "IQ"
+      ]
     },
     {
       "id": "pyramids",
@@ -62,7 +103,45 @@
       "consequences_ru": "Памятники показывают возможности централизованного государства.",
       "consequences_en": "The monuments show the capacity of a centralised state.",
       "source_url": "https://whc.unesco.org/en/list/86",
-      "country_ids": ["EG"]
+      "country_ids": [
+        "EG"
+      ]
+    },
+    {
+      "id": "indus_cities",
+      "year": -2500,
+      "approximate": true,
+      "era": "ancient",
+      "title_ru": "Города Индской цивилизации",
+      "title_en": "Cities of the Indus Valley",
+      "what_ru": "В долине Инда процветали большие города, такие как Мохенджо-Даро, с прямыми улицами, кирпичными домами и водостоками.",
+      "what_en": "Large cities such as Mohenjo-daro flourished in the Indus Valley, with straight streets, brick houses and drains.",
+      "why_ru": "Они входили в число первых крупных городов мира и отличались продуманной планировкой и заботой о водоснабжении.",
+      "why_en": "They were among the world's first major cities and stood out for careful planning and attention to water supply.",
+      "consequences_ru": "Примерно к 1700 году до нашей эры крупные города опустели, и об этой цивилизации забыли до раскопок двадцатого века.",
+      "consequences_en": "By about 1700 BC the large cities had been deserted, and the civilisation was forgotten until excavations in the twentieth century.",
+      "source_url": "https://en.wikipedia.org/wiki/Mohenjo-daro",
+      "country_ids": [
+        "PK"
+      ]
+    },
+    {
+      "id": "stonehenge",
+      "year": -2500,
+      "approximate": true,
+      "era": "ancient",
+      "title_ru": "Каменный круг Стоунхенджа",
+      "title_en": "Stone circle at Stonehenge",
+      "what_ru": "На равнине Солсбери установили огромные песчаниковые глыбы и соединили их сверху каменными перемычками на шипах.",
+      "what_en": "On Salisbury Plain huge sandstone blocks were set upright and joined at the top by stone lintels fitted with pegged joints.",
+      "why_ru": "Постройка потребовала слаженного труда множества людей, а её ось направлена на восход в день летнего солнцестояния.",
+      "why_en": "The work demanded the coordinated labour of many people, and the monument's axis points to the sunrise at the summer solstice.",
+      "consequences_ru": "Со временем сооружение разрушалось, но сохранившиеся камни стали предметом долгих исследований и одним из символов Англии.",
+      "consequences_en": "Over time the structure fell into ruin, but the surviving stones became a subject of long study and one of the symbols of England.",
+      "source_url": "https://en.wikipedia.org/wiki/Stonehenge",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "hammurabi",
@@ -77,7 +156,80 @@
       "why_en": "Authority needed a shared order for a complex society.",
       "consequences_ru": "Кодекс стал знаменитым свидетельством ранней письменной правовой традиции.",
       "consequences_en": "The code became a famous witness to an early written legal tradition.",
-      "source_url": "https://www.louvre.fr/en/the-code-of-hammurabi"
+      "source_url": "https://www.louvre.fr/en/the-code-of-hammurabi",
+      "country_ids": [
+        "IQ"
+      ]
+    },
+    {
+      "id": "kadesh",
+      "year": -1274,
+      "approximate": true,
+      "era": "ancient",
+      "title_ru": "Битва при Кадеше",
+      "title_en": "Battle of Kadesh",
+      "what_ru": "Войско Рамсеса Второго сошлось у крепости на реке Оронт с армией хеттского царя Муваталли в большом сражении колесниц.",
+      "what_en": "The army of Ramesses II met the forces of the Hittite king Muwatalli II near a fortress on the Orontes in a great chariot battle.",
+      "why_ru": "Две сильнейшие державы региона боролись за власть над Сирией, и ни одной из них не удалось разгромить другую.",
+      "why_en": "Two of the region's strongest powers were fighting for control of Syria, and neither managed to crush the other.",
+      "consequences_ru": "Примерно через пятнадцать лет Египет и хетты заключили мирный договор, один из древнейших, чей текст дошёл до нас.",
+      "consequences_en": "About fifteen years later Egypt and the Hittites made a peace treaty, one of the oldest whose text has survived.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Kadesh",
+      "country_ids": [
+        "SY"
+      ]
+    },
+    {
+      "id": "phoenician_alphabet",
+      "year": -1050,
+      "approximate": true,
+      "era": "ancient",
+      "title_ru": "Финикийский алфавит",
+      "title_en": "Phoenician alphabet",
+      "what_ru": "На восточном побережье Средиземного моря финикийцы стали пользоваться письмом из 22 знаков, обозначавших только согласные.",
+      "what_en": "On the eastern Mediterranean coast the Phoenicians came to use a script of 22 signs that stood for consonants only.",
+      "why_ru": "Запомнить два десятка букв было гораздо проще, чем сотни знаков, и такое письмо хорошо подходило для торговых записей.",
+      "why_en": "Learning some two dozen letters was far easier than hundreds of signs, and such a script was well suited to trade records.",
+      "consequences_ru": "Купцы разнесли буквы по Средиземноморью, а греки приспособили их к своему языку, добавив обозначения гласных.",
+      "consequences_en": "Merchants carried the letters around the Mediterranean, and the Greeks adapted them to their language, adding signs for vowels.",
+      "source_url": "https://en.wikipedia.org/wiki/Phoenician_alphabet",
+      "country_ids": [
+        "LB"
+      ]
+    },
+    {
+      "id": "first_olympics",
+      "year": -776,
+      "era": "ancient",
+      "title_ru": "Первые Олимпийские игры древности",
+      "title_en": "First ancient Olympic Games",
+      "what_ru": "В святилище Зевса в Олимпии состоялись состязания в беге, с которых по традиции ведут отсчёт античных игр.",
+      "what_en": "At the sanctuary of Zeus in Olympia a running contest was held, from which the ancient games are traditionally counted.",
+      "why_ru": "Праздник собирал участников из разных греческих полисов и напоминал им об общих богах и общей культуре.",
+      "why_en": "The festival drew competitors from different Greek city-states and reminded them of their shared gods and culture.",
+      "consequences_ru": "Игры стали проводить раз в четыре года, греки вели по олимпиадам счёт лет, а в 1896 году соревнования возродили в Афинах.",
+      "consequences_en": "The games were held every four years, Greeks dated years by Olympiads, and in 1896 the competition was revived in Athens.",
+      "source_url": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+      "country_ids": [
+        "GR"
+      ]
+    },
+    {
+      "id": "rome_founded",
+      "year": -753,
+      "era": "ancient",
+      "title_ru": "Основание Рима по преданию",
+      "title_en": "Traditional founding of Rome",
+      "what_ru": "Согласно преданию, Ромул основал город на холме у Тибра, поссорившись с братом Ремом, и стал его первым царём.",
+      "what_en": "According to tradition, Romulus founded a city on a hill by the Tiber after quarrelling with his brother Remus and became its first king.",
+      "why_ru": "Легенда объясняла римлянам их происхождение и связывала город с богом Марсом и троянским героем Энеем.",
+      "why_en": "The legend explained to Romans where they came from and linked their city with the god Mars and the Trojan hero Aeneas.",
+      "consequences_ru": "Позднее некоторые римские авторы отсчитывали годы от этой даты, а объединившиеся селения на холмах выросли в столицу огромной державы.",
+      "consequences_en": "Some Roman writers later counted years from this date, and the united hilltop villages grew into the capital of a vast state.",
+      "source_url": "https://en.wikipedia.org/wiki/Founding_of_Rome",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "lydian_coinage",
@@ -93,7 +245,9 @@
       "consequences_ru": "Греки быстро переняли металлическую монету, и она подтолкнула торговую революцию в Греции VI века до н. э.",
       "consequences_en": "The Greeks quickly adopted metallic coinage, which helped drive the commercial revolution in 6th-century BCE Greece.",
       "source_url": "https://www.britannica.com/place/Lydia-ancient-region-Anatolia",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "cyrus_babylon",
@@ -108,7 +262,10 @@
       "consequences_ru": "С 1971 года цилиндр часто трактуют как первую хартию прав человека, хотя это царская прокламация.",
       "consequences_en": "Since 1971 the cylinder has often been read as a first charter of human rights, though it is a royal proclamation.",
       "source_url": "https://www.worldhistory.org/article/166/the-cyrus-cylinder/",
-      "country_ids": ["IQ", "IR"]
+      "country_ids": [
+        "IQ",
+        "IR"
+      ]
     },
     {
       "id": "athens",
@@ -125,7 +282,9 @@
       "consequences_ru": "Это ранний, но ограниченный по составу граждан пример демократии.",
       "consequences_en": "It was an early but restricted example of democracy.",
       "source_url": "https://www.britishmuseum.org/sites/default/files/2023-04/Luxury_and_power_large_print_guide.pdf",
-      "country_ids": ["GR"]
+      "country_ids": [
+        "GR"
+      ]
     },
     {
       "id": "buddha",
@@ -156,7 +315,61 @@
       "consequences_ru": "Дарий I использовал участие Афин как предлог для вторжения в Грецию в 490 году до н. э., и начались греко-персидские войны.",
       "consequences_en": "Darius I used Athens’s involvement as a pretext to invade Greece in 490 BCE, opening the Greco-Persian Wars.",
       "source_url": "https://www.britannica.com/event/Ionian-Revolt",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
+    },
+    {
+      "id": "marathon",
+      "year": -490,
+      "era": "ancient",
+      "title_ru": "Марафонская битва",
+      "title_en": "Battle of Marathon",
+      "what_ru": "Афиняне вместе с платейцами разбили на равнине у Марафона более многочисленное персидское войско, высадившееся в Аттике.",
+      "what_en": "The Athenians, aided by Plataea, defeated a larger Persian force that had landed in Attica on the plain of Marathon.",
+      "why_ru": "Победа остановила первый поход персов на Грецию и показала, что могущественной державе можно успешно противостоять.",
+      "why_en": "The victory ended the first Persian campaign against Greece and showed that the mighty empire could be successfully resisted.",
+      "consequences_ru": "Через десять лет персы вернулись с ещё большими силами, а рассказ о гонце из Марафона позже дал имя марафонскому бегу.",
+      "consequences_en": "Ten years later the Persians returned with even greater forces, and the story of a runner from Marathon later named the marathon race.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Marathon",
+      "country_ids": [
+        "GR"
+      ]
+    },
+    {
+      "id": "parthenon",
+      "year": -447,
+      "end_year": -432,
+      "era": "ancient",
+      "title_ru": "Строительство Парфенона",
+      "title_en": "Building of the Parthenon",
+      "what_ru": "На афинском Акрополе возвели мраморный храм богини Афины и украсили его богатыми скульптурными рельефами и статуями.",
+      "what_en": "On the Athenian Acropolis a marble temple to the goddess Athena was raised and adorned with rich reliefs and statues.",
+      "why_ru": "Здание прославляло победу над персами и показывало богатство и влияние Афин, стоявших во главе морского союза.",
+      "why_en": "The building celebrated victory over the Persians and displayed the wealth and influence of Athens as head of a maritime league.",
+      "consequences_ru": "Позже храм служил церковью и мечетью, в 1687 году сильно пострадал от взрыва, а сегодня его продолжают реставрировать.",
+      "consequences_en": "Later the temple served as a church and a mosque, was badly damaged by an explosion in 1687, and is still being restored today.",
+      "source_url": "https://en.wikipedia.org/wiki/Parthenon",
+      "country_ids": [
+        "GR"
+      ]
+    },
+    {
+      "id": "socrates_trial",
+      "year": -399,
+      "era": "ancient",
+      "title_ru": "Суд над Сократом",
+      "title_en": "Trial of Socrates",
+      "what_ru": "Афинские присяжные признали философа виновным в нечестии и развращении молодёжи и приговорили его выпить чашу с ядом.",
+      "what_en": "An Athenian jury found the philosopher guilty of impiety and corrupting the young and sentenced him to drink a cup of poison.",
+      "why_ru": "Дело показало, как опасны могли быть настойчивые вопросы о добродетели и власти в городе, пережившем войну и смуту.",
+      "why_en": "The case showed how risky persistent questions about virtue and power could be in a city that had been through war and turmoil.",
+      "consequences_ru": "Ученики Сократа, прежде всего Платон, записали его защиту, и образ учителя стал примером верности своим убеждениям.",
+      "consequences_en": "His students, above all Plato, wrote accounts of his defence, and the teacher became a model of loyalty to one's convictions.",
+      "source_url": "https://en.wikipedia.org/wiki/Trial_of_Socrates",
+      "country_ids": [
+        "GR"
+      ]
     },
     {
       "id": "alexander",
@@ -186,7 +399,9 @@
       "consequences_ru": "Ашока записал свои наставления в эдиктах, высеченных в камне, и поддерживал распространение буддизма.",
       "consequences_en": "Ashoka recorded his teaching in edicts carved in stone and promoted Buddhism.",
       "source_url": "https://www.worldhistory.org/Ashoka/",
-      "country_ids": ["IN"]
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "qin",
@@ -201,7 +416,61 @@
       "consequences_ru": "Появилась модель централизованной китайской империи.",
       "consequences_en": "A model of the centralised Chinese empire emerged.",
       "source_url": "https://whc.unesco.org/uploads/nominations/1002.pdf",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
+    },
+    {
+      "id": "hannibal_alps",
+      "year": -218,
+      "era": "ancient",
+      "title_ru": "Ганнибал переходит Альпы",
+      "title_en": "Hannibal crosses the Alps",
+      "what_ru": "Карфагенский полководец провёл свою армию с боевыми слонами через горные перевалы и неожиданно вышел в Северную Италию.",
+      "what_en": "The Carthaginian general led his army with war elephants over mountain passes and emerged in northern Italy.",
+      "why_ru": "Так он перенёс войну на землю самого Рима, обойдя его гарнизоны и господство римского флота на море.",
+      "why_en": "In this way he carried the war onto Rome's own soil, bypassing its garrisons and the Roman fleet's control of the sea.",
+      "consequences_ru": "Ганнибал одержал крупные победы, включая Канны, но Рим выстоял и в 202 году до нашей эры разбил его при Заме.",
+      "consequences_en": "Hannibal won major victories, including Cannae, but Rome held out and in 202 BC defeated him at Zama.",
+      "source_url": "https://en.wikipedia.org/wiki/Hannibal's_crossing_of_the_Alps",
+      "country_ids": [
+        "IT"
+      ]
+    },
+    {
+      "id": "terracotta_army",
+      "year": -210,
+      "approximate": true,
+      "era": "ancient",
+      "title_ru": "Терракотовая армия",
+      "title_en": "Terracotta Army",
+      "what_ru": "Возле гробницы первого императора Китая в ямах расставили тысячи глиняных воинов в натуральный рост, с конями и колесницами.",
+      "what_en": "Near the tomb of China's first emperor, thousands of life-size clay soldiers with horses and chariots were placed in pits.",
+      "why_ru": "Это войско должно было охранять государя в загробной жизни и показывает, какими огромными ресурсами он располагал.",
+      "why_en": "The army was meant to guard the ruler in the afterlife and shows the enormous resources at his command.",
+      "consequences_ru": "Фигуры пролежали под землёй до 1974 года, когда на них наткнулись крестьяне, и стали всемирно известной находкой.",
+      "consequences_en": "The figures lay underground until 1974, when farmers came upon them, and they became a world-famous discovery.",
+      "source_url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+      "country_ids": [
+        "CN"
+      ]
+    },
+    {
+      "id": "caesar_death",
+      "year": -44,
+      "era": "ancient",
+      "title_ru": "Убийство Юлия Цезаря",
+      "title_en": "Assassination of Julius Caesar",
+      "what_ru": "В мартовские иды группа сенаторов во главе с Брутом и Кассием напала на диктатора на заседании и заколола его кинжалами.",
+      "what_en": "On the Ides of March a group of senators led by Brutus and Cassius attacked the dictator at a Senate meeting and stabbed him to death.",
+      "why_ru": "Заговорщики считали, что пожизненная власть одного человека угрожает республике, и надеялись вернуть прежние порядки.",
+      "why_en": "The conspirators believed that one man's lifelong power threatened the Republic and hoped to restore the old order.",
+      "consequences_ru": "Вместо этого начались новые гражданские войны, после которых наследник убитого Октавиан стал первым римским императором.",
+      "consequences_en": "Instead new civil wars followed, after which the dead man's heir Octavian became the first Roman emperor.",
+      "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "rome",
@@ -215,7 +484,44 @@
       "why_en": "Long civil wars had weakened the republican order.",
       "consequences_ru": "Римская власть на века изменила Средиземноморье.",
       "consequences_en": "Roman rule reshaped the Mediterranean for centuries.",
-      "source_url": "https://www.britishmuseum.org/collection/galleries/ancient-greece-and-rome"
+      "source_url": "https://www.britishmuseum.org/collection/galleries/ancient-greece-and-rome",
+      "country_ids": [
+        "IT"
+      ]
+    },
+    {
+      "id": "pompeii",
+      "year": 79,
+      "era": "ancient",
+      "title_ru": "Гибель Помпей",
+      "title_en": "Destruction of Pompeii",
+      "what_ru": "Извержение Везувия засыпало римский город пеплом и накрыло раскалёнными потоками, и многие жители погибли.",
+      "what_en": "An eruption of Vesuvius buried the Roman town in ash and swept it with scorching flows, and many inhabitants died.",
+      "why_ru": "Катастрофа за считаные дни уничтожила несколько поселений в процветающей области на берегу Неаполитанского залива.",
+      "why_en": "Within days the disaster wiped out several settlements in a prosperous region on the Bay of Naples.",
+      "consequences_ru": "Слой пепла сохранил дома, фрески и вещи, и раскопки, начатые в восемнадцатом веке, открыли повседневную жизнь римлян.",
+      "consequences_en": "The ash preserved houses, frescoes and objects, and excavations begun in the eighteenth century revealed daily Roman life.",
+      "source_url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD",
+      "country_ids": [
+        "IT"
+      ]
+    },
+    {
+      "id": "colosseum",
+      "year": 80,
+      "era": "ancient",
+      "title_ru": "Открытие Колизея",
+      "title_en": "Opening of the Colosseum",
+      "what_ru": "При императоре Тите в центре Рима освятили огромный каменный амфитеатр и устроили игры, длившиеся сто дней.",
+      "what_en": "Under Emperor Titus a huge stone amphitheatre was dedicated in the centre of Rome with games lasting a hundred days.",
+      "why_ru": "Новая арена для гладиаторских боёв и зрелищ была подарком горожанам и прославляла правящую династию Флавиев.",
+      "why_en": "The new arena for gladiator fights and spectacles was a gift to the people and glorified the ruling Flavian dynasty.",
+      "consequences_ru": "Бои со временем прекратились, здание пострадало от землетрясений и разбора камня, но стало одним из символов Рима.",
+      "consequences_en": "The fights eventually ended and the building suffered from earthquakes and stone removal, yet it became a symbol of Rome.",
+      "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "paper_china",
@@ -231,7 +537,9 @@
       "consequences_ru": "Новый материал помог распространению литературы и грамотности.",
       "consequences_en": "The new material helped spread literature and literacy.",
       "source_url": "https://www.worldhistory.org/article/1120/paper-in-ancient-china/",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
     },
     {
       "id": "christianity",
@@ -245,7 +553,10 @@
       "why_en": "The rulers sought to end persecution and stabilise the empire.",
       "consequences_ru": "Христианство получило законное положение и вскоре стало важнейшей силой империи.",
       "consequences_en": "Christianity gained legal standing and soon became a major imperial force.",
-      "source_url": "https://www.britannica.com/event/Edict-of-Milan"
+      "source_url": "https://www.britannica.com/event/Edict-of-Milan",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "gupta",
@@ -259,7 +570,10 @@
       "why_en": "The dynasty united a number of north Indian territories.",
       "consequences_ru": "Период важен для развития санскритской культуры, математики и искусства.",
       "consequences_en": "The period matters for Sanskrit culture, mathematics and art.",
-      "source_url": "https://www.metmuseum.org/toah/hd/gupt/hd_gupt.htm"
+      "source_url": "https://www.metmuseum.org/toah/hd/gupt/hd_gupt.htm",
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "nicaea_325",
@@ -274,7 +588,9 @@
       "consequences_ru": "Собор осудил Ария и ввёл в символ веры слово «единосущный», но влияние арианства сохранялось ещё века.",
       "consequences_en": "The council condemned Arius and put the word “of one substance” into the creed, yet Arianism stayed influential for centuries.",
       "source_url": "https://www.britannica.com/event/First-Council-of-Nicaea-325",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "constantinople_330",
@@ -289,7 +605,9 @@
       "consequences_ru": "Город стал столицей сначала Византийской, а затем Османской империи.",
       "consequences_en": "The city became the capital first of the Byzantine and then of the Ottoman Empire.",
       "source_url": "https://www.britannica.com/place/Istanbul",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "rome_476",
@@ -304,7 +622,9 @@
       "consequences_ru": "Историки в целом сходятся в дате 476 года, но спорят о причинах падения.",
       "consequences_en": "Historians broadly agree on 476 as the year of the fall but dispute its causes.",
       "source_url": "https://www.worldhistory.org/article/835/fall-of-the-western-roman-empire/",
-      "country_ids": ["IT"]
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "hagia_sophia_537",
@@ -319,7 +639,9 @@
       "consequences_ru": "После османского завоевания 1453 года он стал мечетью; с 1985 года входит в объект Всемирного наследия ЮНЕСКО «Исторические районы Стамбула».",
       "consequences_en": "After the Ottoman conquest of 1453 it became a mosque; since 1985 it has been part of the UNESCO World Heritage site Historic Areas of Istanbul.",
       "source_url": "https://www.britannica.com/topic/Hagia-Sophia",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "tang",
@@ -334,7 +656,9 @@
       "consequences_ru": "Танский Китай стал крупным культурным и торговым центром Евразии.",
       "consequences_en": "Tang China became a major cultural and trading centre of Eurasia.",
       "source_url": "https://www.metmuseum.org/toah/hd/tang/hd_tang.htm",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
     },
     {
       "id": "islam",
@@ -349,7 +673,9 @@
       "consequences_ru": "С этого события начинается мусульманское летоисчисление и политическая община ислама.",
       "consequences_en": "It begins the Muslim calendar and the political community of Islam.",
       "source_url": "https://www.loc.gov/resource/amed.00277334471/?sp=45&st=text",
-      "country_ids": ["SA"]
+      "country_ids": [
+        "SA"
+      ]
     },
     {
       "id": "vikings",
@@ -363,7 +689,10 @@
       "why_en": "Scandinavian societies used sea routes for trade, raids and settlement.",
       "consequences_ru": "Связи Северной Атлантики и Европы резко усилились.",
       "consequences_en": "North Atlantic and European connections intensified.",
-      "source_url": "https://www.britishmuseum.org/collection/galleries/vikings"
+      "source_url": "https://www.britishmuseum.org/collection/galleries/vikings",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "charlemagne",
@@ -377,7 +706,10 @@
       "why_en": "The alliance of papacy and Frankish power needed a new symbol of legitimacy.",
       "consequences_ru": "Событие стало важной точкой в истории Западной Европы и имперской идеи.",
       "consequences_en": "It became a major point in western European and imperial history.",
-      "source_url": "https://www.britannica.com/biography/Charlemagne"
+      "source_url": "https://www.britannica.com/biography/Charlemagne",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "khmer_empire",
@@ -392,7 +724,97 @@
       "consequences_ru": "Империя просуществовала до 1431 года и в расцвете охватывала значительную часть современных Камбоджи и Таиланда.",
       "consequences_en": "The empire lasted until 1431 and at its peak covered much of today’s Cambodia and Thailand.",
       "source_url": "https://www.worldhistory.org/Khmer_Empire/",
-      "country_ids": ["KH"]
+      "country_ids": [
+        "KH"
+      ]
+    },
+    {
+      "id": "algebra",
+      "year": 820,
+      "approximate": true,
+      "era": "medieval",
+      "title_ru": "Книга аль-Хорезми об алгебре",
+      "title_en": "Al-Khwarizmi's book on algebra",
+      "what_ru": "В Багдаде учёный аль-Хорезми написал трактат, где изложил общие способы решения линейных и квадратных уравнений.",
+      "what_en": "In Baghdad the scholar al-Khwarizmi wrote a treatise setting out general methods for solving linear and quadratic equations.",
+      "why_ru": "Алгебра предстала в нём как самостоятельный предмет с ясными правилами, полезный при разделе наследства, торговле и измерениях.",
+      "why_en": "It presented algebra as a subject in its own right with clear rules, useful for inheritance, trade and land measurement.",
+      "consequences_ru": "Латинские переводы принесли эти методы в Европу, название книги дало слово «алгебра», а имя автора — слово «алгоритм».",
+      "consequences_en": "Latin translations brought the methods to Europe; the book's title gave the word algebra and the author's name the word algorithm.",
+      "source_url": "https://en.wikipedia.org/wiki/Al-Jabr",
+      "country_ids": [
+        "IQ"
+      ]
+    },
+    {
+      "id": "rurik",
+      "year": 862,
+      "era": "medieval",
+      "title_ru": "Призвание Рюрика",
+      "title_en": "The calling of Rurik",
+      "what_ru": "По рассказу летописи, племена севера Руси, измученные раздорами, пригласили варяжского предводителя править ими.",
+      "what_en": "According to the chronicle account, northern tribes worn out by strife invited a Varangian leader to rule over them.",
+      "why_ru": "Летописцы видели в этом событии начало законной княжеской власти и объясняли им происхождение правящего рода.",
+      "why_en": "Chroniclers saw this event as the beginning of legitimate princely rule and used it to explain the origin of the ruling family.",
+      "consequences_ru": "Потомки Рюрика правили Киевской Русью и русскими княжествами, а их московская ветвь на царском престоле пресеклась в 1598 году.",
+      "consequences_en": "Rurik's descendants ruled Kievan Rus' and its principalities, and their line of Moscow tsars ended in 1598.",
+      "source_url": "https://en.wikipedia.org/wiki/Rurik",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "rus_baptism",
+      "year": 988,
+      "era": "medieval",
+      "title_ru": "Крещение Руси",
+      "title_en": "Christianization of Kievan Rus'",
+      "what_ru": "По летописи, князь Владимир крестился по византийскому обряду в Корсуни, а затем крестил жителей Киева в водах реки.",
+      "what_en": "According to the chronicle, Prince Vladimir was baptised in the Byzantine rite at Chersonesus and then had the people of Kiev baptised in the river.",
+      "why_ru": "Новая вера помогала объединить земли под властью князя и ставила Русь в один ряд с христианскими государствами.",
+      "why_en": "The new faith helped unite the lands under the prince and placed Rus' among the Christian states.",
+      "consequences_ru": "На Руси стали строить каменные храмы, распространились славянская письменность и книжность, возникла церковная организация.",
+      "consequences_en": "Stone churches began to be built, Slavic writing and book learning spread, and a church organisation took shape.",
+      "source_url": "https://en.wikipedia.org/wiki/Christianization_of_Kievan_Rus'",
+      "country_ids": [
+        "UA"
+      ]
+    },
+    {
+      "id": "vinland",
+      "year": 1000,
+      "approximate": true,
+      "era": "medieval",
+      "title_ru": "Викинги в Северной Америке",
+      "title_en": "Norse voyage to North America",
+      "what_ru": "Скандинавские мореплаватели из Гренландии достигли Америки и построили стоянку на севере острова Ньюфаундленд.",
+      "what_en": "Norse seafarers from Greenland reached America and built a camp at the northern tip of the island of Newfoundland.",
+      "why_ru": "Это самое раннее надёжно подтверждённое появление европейцев в Америке вне Гренландии, за века до Колумба.",
+      "why_en": "It is the earliest firmly confirmed European presence in the Americas outside Greenland, centuries before Columbus.",
+      "consequences_ru": "Закрепиться там надолго они не смогли, память сохранили саги, а в 1960-х годах раскопки в Ланс-о-Медоуз подтвердили плавания.",
+      "consequences_en": "They did not settle for long; sagas kept the memory, and in the 1960s digs at L'Anse aux Meadows confirmed the voyages.",
+      "source_url": "https://en.wikipedia.org/wiki/L'Anse_aux_Meadows",
+      "country_ids": [
+        "CA"
+      ]
+    },
+    {
+      "id": "movable_type",
+      "year": 1040,
+      "approximate": true,
+      "era": "medieval",
+      "title_ru": "Наборный шрифт Би Шэна",
+      "title_en": "Bi Sheng's movable type",
+      "what_ru": "Китайский ремесленник Би Шэн изготовил из обожжённой глины отдельные литеры с иероглифами и стал набирать из них тексты.",
+      "what_en": "The Chinese artisan Bi Sheng made separate characters from fired clay and began assembling texts from them for printing.",
+      "why_ru": "Отдельные знаки можно было использовать снова, не вырезая для каждой страницы новую деревянную доску.",
+      "why_en": "Individual characters could be reused, so there was no need to carve a new wooden block for every page.",
+      "consequences_ru": "Позже в Азии появились деревянные и металлические литеры, а о способе Би Шэна известно из описания учёного Шэнь Ко.",
+      "consequences_en": "Wooden and metal type later appeared in Asia, and Bi Sheng's method is known from a description by the scholar Shen Kuo.",
+      "source_url": "https://en.wikipedia.org/wiki/Bi_Sheng",
+      "country_ids": [
+        "CN"
+      ]
     },
     {
       "id": "norman",
@@ -406,7 +828,10 @@
       "why_en": "The English succession was disputed.",
       "consequences_ru": "Элиты, язык управления и землевладение Англии изменились.",
       "consequences_en": "England's elites, administrative language and landholding changed.",
-      "source_url": "https://www.britishmuseum.org/collection/galleries/medieval-europe"
+      "source_url": "https://www.britishmuseum.org/collection/galleries/medieval-europe",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "manzikert",
@@ -421,7 +846,26 @@
       "consequences_ru": "Хотя потери были невелики, удар по престижу империи и особе императора ощущался веками.",
       "consequences_en": "Casualties were modest, but the blow to the empire’s prestige and the emperor’s person resounded for centuries.",
       "source_url": "https://www.worldhistory.org/article/1189/battle-of-manzikert/",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
+    },
+    {
+      "id": "bologna",
+      "year": 1088,
+      "era": "medieval",
+      "title_ru": "Болонский университет",
+      "title_en": "University of Bologna",
+      "what_ru": "В итальянской Болонье начали преподавать право учителя, к которым съезжались слушатели из разных стран.",
+      "what_en": "In the Italian city of Bologna teachers began giving instruction in law, attracting students from many countries.",
+      "why_ru": "Из этих занятий выросло новый тип высшей школы, где знания передавали систематически и присуждали степени.",
+      "why_en": "From these lessons grew a new kind of institution of higher learning that taught systematically and awarded degrees.",
+      "consequences_ru": "К концу двенадцатого века студенты объединились в корпорации, университет стал образцом для других и работает до сих пор.",
+      "consequences_en": "By the late twelfth century students had formed guilds, and the university became a model for others and still operates.",
+      "source_url": "https://en.wikipedia.org/wiki/University_of_Bologna",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "crusades",
@@ -451,7 +895,61 @@
       "consequences_ru": "Современное Зимбабве приняло эмблемой найденную там птицу из стеатита.",
       "consequences_en": "Modern Zimbabwe adopted the steatite bird found there as its emblem.",
       "source_url": "https://whc.unesco.org/en/list/364",
-      "country_ids": ["ZW"]
+      "country_ids": [
+        "ZW"
+      ]
+    },
+    {
+      "id": "moscow_1147",
+      "year": 1147,
+      "era": "medieval",
+      "title_ru": "Первое упоминание Москвы",
+      "title_en": "First record of Moscow",
+      "what_ru": "Летопись сообщает, что князь Юрий Долгорукий пригласил союзника, князя Святослава, на встречу и пир в Москве.",
+      "what_en": "A chronicle reports that Prince Yuri Dolgorukiy invited his ally Prince Sviatoslav to a meeting and a feast in Moscow.",
+      "why_ru": "Эта запись показывает, что на окраине Суздальской земли уже было место, где можно было принять князя с дружиной.",
+      "why_en": "The entry shows that on the edge of the Suzdal land there was already a place able to host a prince and his retinue.",
+      "consequences_ru": "Небольшое поселение укрепили, со временем оно стало центром княжества, а затем столицей объединённого Русского государства.",
+      "consequences_en": "The small settlement was fortified, in time became the seat of a principality and later the capital of a unified Russian state.",
+      "source_url": "https://en.wikipedia.org/wiki/Yuri_Dolgorukiy",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "angkor_wat",
+      "year": 1150,
+      "approximate": true,
+      "era": "medieval",
+      "title_ru": "Строительство Ангкор-Вата",
+      "title_en": "Building of Angkor Wat",
+      "what_ru": "При кхмерском царе Сурьявармане Втором возвели огромный каменный храмовый комплекс в честь бога Вишну.",
+      "what_en": "Under the Khmer king Suryavarman II a vast stone temple complex dedicated to the god Vishnu was built.",
+      "why_ru": "Его башни, рвы и галереи с рельефами воплощали священную гору мироздания и могущество царя.",
+      "why_en": "Its towers, moats and carved galleries embodied the sacred mountain of the universe and the power of the king.",
+      "consequences_ru": "Позже святилище стало буддийским, паломники не покинули его и после упадка Ангкора, а силуэт храма попал на флаг Камбоджи.",
+      "consequences_en": "It later became Buddhist, stayed in use after Angkor declined, and the temple's outline now appears on the flag of Cambodia.",
+      "source_url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+      "country_ids": [
+        "KH"
+      ]
+    },
+    {
+      "id": "notre_dame",
+      "year": 1163,
+      "era": "medieval",
+      "title_ru": "Закладка Нотр-Дама",
+      "title_en": "Notre-Dame de Paris begun",
+      "what_ru": "На острове Сите в Париже началось возведение нового большого собора, посвящённого Деве Марии.",
+      "what_en": "On the Île de la Cité in Paris work began on a great new cathedral dedicated to the Virgin Mary.",
+      "why_ru": "Стройка отражала рост богатства и значения города и смело применяла новые приёмы готики ради высоты и света.",
+      "why_en": "The project reflected the city's growing wealth and importance and boldly used new Gothic techniques to gain height and light.",
+      "consequences_ru": "Собор стал одним из образцов готического стиля, а после пожара 2019 года его восстановили и вновь открыли в 2024 году.",
+      "consequences_en": "The cathedral became a model of the Gothic style, and after a fire in 2019 it was restored and reopened in 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "myriokephalon_1176",
@@ -466,7 +964,9 @@
       "consequences_ru": "Поражение похоронило последнюю надежду Византии вытеснить турок из Анатолии.",
       "consequences_en": "The defeat ended Byzantium’s last hope of expelling the Turks from Anatolia.",
       "source_url": "https://www.britannica.com/event/Battle-of-Myriocephalon",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "hattin",
@@ -481,7 +981,9 @@
       "consequences_ru": "Вскоре был взят Иерусалим, а поражение стало началом почти полного краха государств крестоносцев и Третьего крестового похода.",
       "consequences_en": "Jerusalem soon fell, and the defeat nearly obliterated the Crusader states and sparked the Third Crusade.",
       "source_url": "https://www.worldhistory.org/Battle_of_Hattin/",
-      "country_ids": ["IL"]
+      "country_ids": [
+        "IL"
+      ]
     },
     {
       "id": "mongols",
@@ -495,7 +997,10 @@
       "why_en": "Military alliances and new organisation gave him an advantage.",
       "consequences_ru": "Монгольские завоевания создали крупнейшую связанную сухопутную империю своего времени.",
       "consequences_en": "Mongol conquests created the largest contiguous land empire of their time.",
-      "source_url": "https://www.metmuseum.org/toah/hd/mong/hd_mong.htm"
+      "source_url": "https://www.metmuseum.org/toah/hd/mong/hd_mong.htm",
+      "country_ids": [
+        "MN"
+      ]
     },
     {
       "id": "magna",
@@ -510,7 +1015,44 @@
       "consequences_ru": "Текст позднее стал важным символом ограничения власти законом.",
       "consequences_en": "The text later became an important symbol of power limited by law.",
       "source_url": "https://searcharchives.bl.uk/catalog/040-001102110",
-      "country_ids": ["GB"]
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "batu_rus",
+      "year": 1237,
+      "end_year": 1240,
+      "era": "medieval",
+      "title_ru": "Нашествие Батыя на Русь",
+      "title_en": "Mongol invasion of Rus'",
+      "what_ru": "Войска хана Батыя за несколько походов взяли Рязань, Владимир и многие другие города, а в 1240 году захватили Киев.",
+      "what_en": "In several campaigns the army of Batu Khan took Ryazan, Vladimir and many other cities, and in 1240 captured Kiev.",
+      "why_ru": "Раздробленные княжества не сумели объединиться для отпора, и их земли подверглись тяжёлому разорению.",
+      "why_en": "The divided principalities failed to unite in defence, and their lands suffered severe devastation.",
+      "consequences_ru": "Русские князья попали в зависимость от Золотой Орды: платили дань и получали от ханов ярлыки на княжение.",
+      "consequences_en": "The princes of Rus' became dependent on the Golden Horde, paying tribute and receiving patents to rule from the khans.",
+      "source_url": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Kievan_Rus'",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "ice_battle",
+      "year": 1242,
+      "era": "medieval",
+      "title_ru": "Ледовое побоище",
+      "title_en": "Battle on the Ice",
+      "what_ru": "На льду Чудского озера дружины Александра Невского из Новгорода и Владимирской земли разбили войско Ливонского ордена.",
+      "what_en": "On the ice of Lake Peipus Alexander Nevsky's troops from Novgorod and Vladimir defeated the army of the Livonian Order.",
+      "why_ru": "Победа защитила новгородские рубежи на западе в то время, когда русские земли были ослаблены монгольским нашествием.",
+      "why_en": "The victory protected Novgorod's western borders at a time when the lands of Rus' were weakened by the Mongol invasion.",
+      "consequences_ru": "В том же году был заключён мир, а образ Александра как защитника земли прочно вошёл в русскую историческую память.",
+      "consequences_en": "Peace was made the same year, and the image of Alexander as defender of the land became firmly rooted in Russian memory.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_on_the_Ice",
+      "country_ids": [
+        "RU"
+      ]
     },
     {
       "id": "baghdad_1258",
@@ -525,7 +1067,27 @@
       "consequences_ru": "Хулагу стал основателем государства Ильханов.",
       "consequences_en": "Hulegu went on to found the Ilkhanate.",
       "source_url": "https://www.worldhistory.org/Ilkhanate/",
-      "country_ids": ["IQ"]
+      "country_ids": [
+        "IQ"
+      ]
+    },
+    {
+      "id": "marco_polo",
+      "year": 1271,
+      "end_year": 1295,
+      "era": "medieval",
+      "title_ru": "Путешествие Марко Поло",
+      "title_en": "Travels of Marco Polo",
+      "what_ru": "Венецианский купец с отцом и дядей добрался по суше до Китая, по его рассказу, служил при дворе Хубилая, а обратно отправился морем.",
+      "what_en": "The Venetian merchant travelled overland to China with his father and uncle, by his own account served at Kublai Khan's court, and set off home by sea.",
+      "why_ru": "Немногие европейцы видели Азию так широко, и его рассказ открывал соотечественникам богатства и обычаи далёких стран.",
+      "why_en": "Few Europeans had seen so much of Asia, and his account showed readers at home the wealth and customs of distant lands.",
+      "consequences_ru": "Книгу о путешествии переписывали и переводили по всей Европе, а позже её внимательно читал Христофор Колумб.",
+      "consequences_en": "The book about the journey was copied and translated across Europe, and Christopher Columbus later read it closely.",
+      "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "country_ids": [
+        "CN"
+      ]
     },
     {
       "id": "osman_ottoman_state",
@@ -541,7 +1103,9 @@
       "consequences_ru": "Его сын Орхан взял Бурсу 6 апреля 1326 года, а династия и империя получили имя от арабской формы имени Османа.",
       "consequences_en": "His son Orhan captured Bursa on 6 April 1326, and the dynasty and empire took their name from the Arabic form of Osman’s name.",
       "source_url": "https://www.britannica.com/biography/Osman-I",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "mansa_musa",
@@ -556,7 +1120,26 @@
       "consequences_ru": "Остановка в Каире прославила Мали, слухи о золоте дошли до Европы; по преданию, из хаджа Муса привёз архитекторов и учёных, хотя историки сегодня сомневаются в истории с архитекторами.",
       "consequences_en": "The Cairo stopover spread Mali’s fame to Europe; tradition says Musa brought back architects and scholars from the hajj, though historians now doubt the architects story.",
       "source_url": "https://www.worldhistory.org/Mansa_Musa_I/",
-      "country_ids": ["ML"]
+      "country_ids": [
+        "ML"
+      ]
+    },
+    {
+      "id": "tenochtitlan_founded",
+      "year": 1325,
+      "era": "medieval",
+      "title_ru": "Основание Теночтитлана",
+      "title_en": "Founding of Tenochtitlan",
+      "what_ru": "Народ мешиков, называемых также ацтеками, заложил город на острове посреди озера Тескоко в долине Мехико.",
+      "what_en": "The Mexica people, also known as the Aztecs, established a city on an island in Lake Texcoco in the Valley of Mexico.",
+      "why_ru": "Они получили собственное место для жизни, а насыпные огороды на мелководье помогали кормить растущее население.",
+      "why_en": "This gave them a home of their own, and raised garden plots in the shallows helped feed a growing population.",
+      "consequences_ru": "Город стал столицей могущественной державы, в 1521 году его взяли испанцы с союзниками, и на этом месте вырос Мехико.",
+      "consequences_en": "The city became the capital of a powerful empire, fell to the Spanish and their allies in 1521, and Mexico City arose on the site.",
+      "source_url": "https://en.wikipedia.org/wiki/Tenochtitlan",
+      "country_ids": [
+        "MX"
+      ]
     },
     {
       "id": "plague",
@@ -573,6 +1156,23 @@
       "source_url": "https://www.cam.ac.uk/stories/volcanoes-black-death"
     },
     {
+      "id": "kulikovo",
+      "year": 1380,
+      "era": "medieval",
+      "title_ru": "Куликовская битва",
+      "title_en": "Battle of Kulikovo",
+      "what_ru": "Войска великого князя московского Дмитрия разгромили у Дона армию ордынского военачальника Мамая.",
+      "what_en": "The forces of Grand Prince Dmitry of Moscow routed the army of the Horde commander Mamai near the River Don.",
+      "why_ru": "Это была крупная победа над ордынским войском в открытом поле, и возглавивший поход князь получил прозвище Донской.",
+      "why_en": "It was a major victory over a Horde army in open battle, and the prince who led the campaign became known as Donskoy.",
+      "consequences_ru": "Зависимость от Орды сохранилась ещё на век, уже в 1382 году Тохтамыш сжёг Москву, но её главенство среди княжеств окрепло.",
+      "consequences_en": "Dependence on the Horde lasted another century and Tokhtamysh burned Moscow in 1382, yet the city's lead among the principalities grew.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Kulikovo",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
       "id": "ankara_1402",
       "year": 1402,
       "era": "medieval",
@@ -585,7 +1185,9 @@
       "consequences_ru": "Баязид стал единственным османским правителем, попавшим в плен к врагу; государство едва уцелело и вернулось к единству после 11-летнего междуцарствия при Мехмеде I в 1413 году.",
       "consequences_en": "Bayezid became the only Ottoman ruler ever captured by an enemy; the empire nearly collapsed and recovered after an 11-year interregnum, with Mehmed I in control in 1413.",
       "source_url": "https://www.britannica.com/event/Battle-of-Ankara-1402",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "zheng_he",
@@ -601,7 +1203,60 @@
       "consequences_ru": "Флоты с товарами и дарами доходили от Ормуза в Персидском заливе до Могадишо в Восточной Африке.",
       "consequences_en": "The fleets carried goods and gifts from Hormuz in the Persian Gulf to Mogadishu in East Africa.",
       "source_url": "https://www.worldhistory.org/article/1334/the-seven-voyages-of-zheng-he/",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
+    },
+    {
+      "id": "grunwald",
+      "year": 1410,
+      "era": "medieval",
+      "title_ru": "Грюнвальдская битва",
+      "title_en": "Battle of Grunwald",
+      "what_ru": "Объединённое войско Польши и Литвы под началом Ягайло и Витовта разбило армию Тевтонского ордена, и великий магистр погиб.",
+      "what_en": "The joint army of Poland and Lithuania under Jogaila and Vytautas crushed the Teutonic Order, and its Grand Master was killed.",
+      "why_ru": "Сражение нанесло тяжёлый удар по военной силе ордена и показало мощь союза двух государств.",
+      "why_en": "The battle dealt a heavy blow to the Order's military strength and showed the power of the alliance between the two states.",
+      "consequences_ru": "Орден так и не вернул прежнего могущества: выплаты победителям подорвали его казну и вызвали недовольство в его землях.",
+      "consequences_en": "The Order never regained its former might: payments to the victors drained its treasury and stirred discontent in its lands.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Grunwald",
+      "country_ids": [
+        "PL"
+      ]
+    },
+    {
+      "id": "joan_of_arc",
+      "year": 1431,
+      "era": "medieval",
+      "title_ru": "Казнь Жанны д'Арк",
+      "title_en": "Execution of Joan of Arc",
+      "what_ru": "В Руане девушку, снявшую осаду Орлеана, после церковного суда под контролем англичан сожгли на костре за ересь.",
+      "what_en": "In Rouen the young woman who had lifted the siege of Orléans was burned for heresy after a church trial under English control.",
+      "why_ru": "Противники стремились опорочить ту, что помогла короновать Карла Седьмого, а тем самым и его права на престол.",
+      "why_en": "Her opponents sought to discredit the woman who had helped crown Charles VII, and with her his claim to the throne.",
+      "consequences_ru": "В 1456 году приговор отменили, в 1920 году Жанну причислили к лику святых, и она стала одним из символов Франции.",
+      "consequences_en": "The verdict was overturned in 1456, Joan was canonised in 1920, and she became one of the symbols of France.",
+      "source_url": "https://en.wikipedia.org/wiki/Joan_of_Arc",
+      "country_ids": [
+        "FR"
+      ]
+    },
+    {
+      "id": "florence_dome",
+      "year": 1436,
+      "era": "medieval",
+      "title_ru": "Купол Брунеллески во Флоренции",
+      "title_en": "Brunelleschi's dome in Florence",
+      "what_ru": "В 1436 году во Флоренции освятили собор Санта-Мария-дель-Фьоре и в том же году замкнули огромный восьмигранный купол Брунеллески.",
+      "what_en": "In 1436 Florence consecrated the cathedral of Santa Maria del Fiore, and the same year Brunelleschi's huge octagonal dome was closed.",
+      "why_ru": "Мастер перекрыл широкий пролёт без сплошных опорных лесов, решив задачу, которую долго считали почти неразрешимой.",
+      "why_en": "The builder spanned a wide opening without full supporting scaffolding, solving a problem long considered nearly impossible.",
+      "consequences_ru": "Купол стал символом Флоренции и образцом для зодчих, включая тех, кто позднее проектировал купол собора Святого Петра в Риме.",
+      "consequences_en": "The dome became a symbol of Florence and a model for architects, including those who later designed the dome of Saint Peter's in Rome.",
+      "source_url": "https://en.wikipedia.org/wiki/Florence_Cathedral",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "hangul",
@@ -616,7 +1271,9 @@
       "consequences_ru": "Рукопись «Хунмин чонъым» с комментариями внесена в реестр ЮНЕСКО «Память мира».",
       "consequences_en": "The Hunminjeongeum manuscript with its commentaries is inscribed in UNESCO’s Memory of the World Register.",
       "source_url": "https://www.unesco.org/en/memory-world/hunminjeongum-manuscript",
-      "country_ids": ["KR"]
+      "country_ids": [
+        "KR"
+      ]
     },
     {
       "id": "printing",
@@ -630,7 +1287,28 @@
       "why_en": "Paper, metal and press technologies met a book market.",
       "consequences_ru": "Тексты стало проще и дешевле копировать, что ускорило обмен идеями.",
       "consequences_en": "Texts became cheaper to reproduce, accelerating the exchange of ideas.",
-      "source_url": "https://www.bl.uk/collection-items/gutenberg-bible"
+      "source_url": "https://www.bl.uk/collection-items/gutenberg-bible",
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "machu_picchu",
+      "year": 1450,
+      "approximate": true,
+      "era": "early_modern",
+      "title_ru": "Строительство Мачу-Пикчу",
+      "title_en": "Building of Machu Picchu",
+      "what_ru": "Около 1450 года инки построили на горном хребте над долиной Урубамбы каменный город с храмами и земледельческими террасами.",
+      "what_en": "Around 1450 the Incas built a stone town with temples and farming terraces on a mountain ridge above the Urubamba valley.",
+      "why_ru": "Считается, что это была резиденция правителя Пачакути, при котором государство инков стало быстро расширяться.",
+      "why_en": "It is thought to have been an estate of the ruler Pachacuti, under whom the Inca state began to expand rapidly.",
+      "consequences_ru": "Примерно через столетие город покинули, а после экспедиции Хайрама Бингема в 1911 году руины получили всемирную известность.",
+      "consequences_en": "About a century later the town was abandoned, and after Hiram Bingham's visit in 1911 its ruins became world famous.",
+      "source_url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+      "country_ids": [
+        "PE"
+      ]
     },
     {
       "id": "constantinople_1453",
@@ -645,7 +1323,26 @@
       "consequences_ru": "Город, основанный Константином I в 324 году как столица Восточной Римской империи, перешёл к османам.",
       "consequences_en": "The city founded by Constantine I in 324 as capital of the Eastern Roman Empire passed to the Ottomans.",
       "source_url": "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
+    },
+    {
+      "id": "ugra",
+      "year": 1480,
+      "era": "early_modern",
+      "title_ru": "Стояние на Угре",
+      "title_en": "Great Stand on the Ugra River",
+      "what_ru": "В 1480 году войска Ивана Третьего и хана Ахмата сошлись на реке Угре, и после неудачных попыток переправы хан отступил.",
+      "what_en": "In 1480 the armies of Ivan III and Khan Akhmat faced each other on the Ugra River, and after failed crossings the khan withdrew.",
+      "why_ru": "Московский великий князь, переставший платить дань, отстоял свою самостоятельность без большого сражения.",
+      "why_en": "The Grand Prince of Moscow, who had stopped paying tribute, upheld his independence without a major battle.",
+      "consequences_ru": "С этим событием принято связывать конец ордынской зависимости, после чего Московское государство укрепило свои позиции.",
+      "consequences_en": "This event is traditionally seen as the end of dependence on the Horde, after which the Muscovite state strengthened its position.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Stand_on_the_Ugra_River",
+      "country_ids": [
+        "RU"
+      ]
     },
     {
       "id": "columbus",
@@ -674,7 +1371,9 @@
       "consequences_ru": "Линия прошла в 370 лигах к западу от островов Зелёного Мыса, а местные народы и их границы не учитывались вовсе.",
       "consequences_en": "The line ran 370 leagues west of Cape Verde, and local peoples and their borders were ignored entirely.",
       "source_url": "https://www.worldhistory.org/Treaty_of_Tordesillas/",
-      "country_ids": ["ES"]
+      "country_ids": [
+        "ES"
+      ]
     },
     {
       "id": "vasco_da_gama",
@@ -689,7 +1388,27 @@
       "consequences_ru": "Устоявшиеся торговые пути Индийского океана изменились навсегда, когда за ним последовали другие европейцы.",
       "consequences_en": "Indian Ocean trade patterns changed forever as other Europeans followed.",
       "source_url": "https://www.worldhistory.org/Vasco_da_Gama/",
-      "country_ids": ["IN"]
+      "country_ids": [
+        "IN"
+      ]
+    },
+    {
+      "id": "mona_lisa",
+      "year": 1503,
+      "approximate": true,
+      "era": "early_modern",
+      "title_ru": "Леонардо пишет «Мону Лизу»",
+      "title_en": "Leonardo paints the Mona Lisa",
+      "what_ru": "Около 1503 года Леонардо да Винчи начал писать на тополевой доске портрет, который принято считать изображением Лизы дель Джокондо.",
+      "what_en": "Around 1503 Leonardo da Vinci began painting a portrait on a poplar panel, traditionally thought to show Lisa del Giocondo.",
+      "why_ru": "Мягкие переходы света и тени и живой взгляд модели показали новые возможности портретной живописи эпохи Возрождения.",
+      "why_en": "Soft transitions of light and shade and the sitter's lively gaze showed new possibilities of Renaissance portrait painting.",
+      "consequences_ru": "Картина попала во французское королевское собрание, позже оказалась в Лувре, а после кражи 1911 года прославилась ещё больше.",
+      "consequences_en": "The painting entered the French royal collection, later moved to the Louvre, and grew even more famous after its theft in 1911.",
+      "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "country_ids": [
+        "IT"
+      ]
     },
     {
       "id": "reformation",
@@ -703,7 +1422,28 @@
       "why_en": "Disputes over authority, salvation and church finance were growing.",
       "consequences_ru": "Западное христианство раскололось, а европейская политика изменилась.",
       "consequences_en": "Western Christianity fractured and European politics changed.",
-      "source_url": "https://www.bl.uk/collection-items/martin-luthers-95-theses"
+      "source_url": "https://www.bl.uk/collection-items/martin-luthers-95-theses",
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "magellan",
+      "year": 1519,
+      "end_year": 1522,
+      "era": "early_modern",
+      "title_ru": "Первое кругосветное плавание",
+      "title_en": "First voyage around the world",
+      "what_ru": "В 1519 году из Испании вышла флотилия Магеллана, а в 1522 году вернулся один корабль под командованием Элькано.",
+      "what_en": "In 1519 Magellan's fleet left Spain, and in 1522 a single ship returned under the command of Elcano.",
+      "why_ru": "Моряки впервые в истории обогнули земной шар и первыми из европейцев пересекли Тихий океан, оказавшийся необычайно широким.",
+      "why_en": "The sailors made the first circumnavigation of the globe and the first European crossing of the Pacific, which proved extraordinarily wide.",
+      "consequences_ru": "Представления о размерах Земли и соотношении суши и моря уточнились, а Испания получила основания для притязаний на Филиппины.",
+      "consequences_en": "Ideas about the size of the Earth and the balance of land and sea improved, and Spain gained grounds to claim the Philippines.",
+      "source_url": "https://en.wikipedia.org/wiki/Magellan_expedition",
+      "country_ids": [
+        "ES"
+      ]
     },
     {
       "id": "tenochtitlan_1521",
@@ -718,7 +1458,9 @@
       "consequences_ru": "Разрушение столицы привело к окончательному краху Ацтекской империи.",
       "consequences_en": "The destruction of the capital led to the final collapse of the Aztec Empire.",
       "source_url": "https://www.worldhistory.org/Tenochtitlan/",
-      "country_ids": ["MX"]
+      "country_ids": [
+        "MX"
+      ]
     },
     {
       "id": "mughal",
@@ -732,7 +1474,10 @@
       "why_en": "A military campaign used crises among north Indian states.",
       "consequences_ru": "Империя стала важнейшим центром политики, искусства и торговли региона.",
       "consequences_en": "The empire became a major centre of regional politics, art and trade.",
-      "source_url": "https://www.metmuseum.org/toah/hd/mugh/hd_mugh.htm"
+      "source_url": "https://www.metmuseum.org/toah/hd/mugh/hd_mugh.htm",
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "inca_cajamarca",
@@ -747,7 +1492,9 @@
       "consequences_ru": "Писарро казнил правителя Атауальпу и занял столицу Куско.",
       "consequences_en": "Pizarro executed the ruler Atahualpa and captured the capital Cusco.",
       "source_url": "https://www.worldhistory.org/Francisco_Pizarro/",
-      "country_ids": ["PE"]
+      "country_ids": [
+        "PE"
+      ]
     },
     {
       "id": "science",
@@ -764,6 +1511,110 @@
       "source_url": "https://www.loc.gov/item/46033966/"
     },
     {
+      "id": "gregorian_calendar",
+      "year": 1582,
+      "era": "early_modern",
+      "title_ru": "Григорианский календарь",
+      "title_en": "Gregorian calendar",
+      "what_ru": "В 1582 году по булле папы Григория Тринадцатого ввели новый календарь: после 4 октября сразу наступило 15 октября.",
+      "what_en": "In 1582 a bull of Pope Gregory XIII introduced a new calendar: October 4 was followed directly by October 15.",
+      "why_ru": "Реформа исправила накопившееся расхождение с солнечным годом и вернула весеннее равноденствие к 21 марта.",
+      "why_en": "The reform corrected the accumulated drift from the solar year and brought the spring equinox back to March 21.",
+      "consequences_ru": "Разные страны принимали новый счёт постепенно, и сегодня он служит основой гражданского летоисчисления почти во всём мире.",
+      "consequences_en": "Countries adopted the new reckoning gradually, and today it is the basis of civil dating almost everywhere in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+      "country_ids": [
+        "IT"
+      ]
+    },
+    {
+      "id": "armada",
+      "year": 1588,
+      "era": "early_modern",
+      "title_ru": "Поражение Непобедимой армады",
+      "title_en": "Defeat of the Spanish Armada",
+      "what_ru": "В 1588 году испанский флот, шедший к Англии с планом высадки, потерпел неудачу в Ла-Манше и понёс тяжёлые потери от штормов.",
+      "what_en": "In 1588 a Spanish fleet sent to support an invasion of England failed in the Channel and then suffered heavy losses in storms.",
+      "why_ru": "Вторжение сорвалось, и правительство Елизаветы Первой сохранило власть и независимую церковную политику.",
+      "why_en": "The invasion collapsed, and the government of Elizabeth I kept its power and its independent church policy.",
+      "consequences_ru": "Война между Испанией и Англией продолжалась до 1604 года, а морская репутация англичан заметно выросла.",
+      "consequences_en": "War between Spain and England went on until 1604, while the naval reputation of the English grew considerably.",
+      "source_url": "https://en.wikipedia.org/wiki/Spanish_Armada",
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "galileo_moons",
+      "year": 1610,
+      "era": "early_modern",
+      "title_ru": "Галилей открывает спутники Юпитера",
+      "title_en": "Galileo finds Jupiter's moons",
+      "what_ru": "В январе 1610 года Галилео Галилей увидел в телескоп рядом с Юпитером четыре светила, которые обращались вокруг него.",
+      "what_en": "In January 1610 Galileo Galilei saw through his telescope four bodies near Jupiter that were orbiting the planet.",
+      "why_ru": "Открытие показало, что не всё в небе вращается вокруг Земли, и стало доводом в пользу системы Коперника.",
+      "why_en": "The finding showed that not everything in the sky circles the Earth and became an argument for the Copernican system.",
+      "consequences_ru": "Наблюдения за этими спутниками помогли определять долготу на суше, а Рёмер по их затмениям показал, что скорость света конечна.",
+      "consequences_en": "Observing these moons helped fix longitude on land, and Rømer used their eclipses to show that light has a finite speed.",
+      "source_url": "https://en.wikipedia.org/wiki/Galilean_moons",
+      "country_ids": [
+        "IT"
+      ]
+    },
+    {
+      "id": "romanov",
+      "year": 1613,
+      "era": "early_modern",
+      "title_ru": "Избрание Михаила Романова",
+      "title_en": "Election of Michael Romanov",
+      "what_ru": "В 1613 году Земский собор в Москве избрал на царство шестнадцатилетнего Михаила Фёдоровича Романова.",
+      "what_en": "In 1613 the Assembly of the Land in Moscow elected the sixteen-year-old Michael Romanov as tsar.",
+      "why_ru": "После долгих лет Смуты страна вновь получила признанного государя и возможность восстановить управление.",
+      "why_en": "After years of the Time of Troubles the country again had a recognised monarch and a chance to restore its government.",
+      "consequences_ru": "Династия Романовых правила Россией более трёхсот лет, вплоть до отречения Николая Второго в 1917 году.",
+      "consequences_en": "The Romanov dynasty ruled Russia for more than three hundred years, until Nicholas II abdicated in 1917.",
+      "source_url": "https://en.wikipedia.org/wiki/Michael_of_Russia",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "taj_mahal_built",
+      "year": 1632,
+      "end_year": 1653,
+      "approximate": true,
+      "era": "early_modern",
+      "title_ru": "Строительство Тадж-Махала",
+      "title_en": "Building of the Taj Mahal",
+      "what_ru": "Примерно с 1632 по 1653 год в Агре по приказу Шах-Джахана строили беломраморный мавзолей для его жены Мумтаз-Махал.",
+      "what_en": "From about 1632 to 1653 a white marble mausoleum for Mumtaz Mahal, the wife of Shah Jahan, was built in Agra on his orders.",
+      "why_ru": "Ансамбль с садом и водными каналами воплотил мастерство зодчих империи Великих Моголов и богатство двора.",
+      "why_en": "The complex with its garden and water channels displayed the skill of Mughal architects and the wealth of the court.",
+      "consequences_ru": "Позже здесь похоронили и самого Шах-Джахана, а здание стало всемирно известным символом Индии и объектом Всемирного наследия ЮНЕСКО.",
+      "consequences_en": "Shah Jahan was later buried there too, and the building became a world-famous symbol of India and a UNESCO World Heritage Site.",
+      "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "country_ids": [
+        "IN"
+      ]
+    },
+    {
+      "id": "tulip_mania",
+      "year": 1637,
+      "era": "early_modern",
+      "title_ru": "Тюльпановая лихорадка",
+      "title_en": "Tulip mania",
+      "what_ru": "В начале 1637 года в Голландии резко обрушились цены на луковицы тюльпанов, за редкие сорта которых прежде платили огромные суммы.",
+      "what_en": "In early 1637 prices for tulip bulbs crashed in the Dutch Republic, where huge sums had been paid for rare varieties.",
+      "why_ru": "Многие сделки касались луковиц, ещё не выкопанных из земли, и крах показал, как опасна торговля в расчёте на вечный рост цен.",
+      "why_en": "Many deals concerned bulbs still in the ground, and the crash showed the danger of trading on the hope of endlessly rising prices.",
+      "consequences_ru": "Споры о долгах улаживали долго, а сама эта история стала нарицательным примером биржевого пузыря.",
+      "consequences_en": "Disputes over debts took a long time to settle, and the episode became a byword for a speculative bubble.",
+      "source_url": "https://en.wikipedia.org/wiki/Tulip_mania",
+      "country_ids": [
+        "NL"
+      ]
+    },
+    {
       "id": "english_civil",
       "year": 1642,
       "era": "early_modern",
@@ -775,7 +1626,10 @@
       "why_en": "Disputes concerned taxes, religion and the limits of monarchy.",
       "consequences_ru": "Казнь Карла I, республика и реставрация изменили английскую политическую традицию.",
       "consequences_en": "The execution of Charles I, republic and restoration changed English political tradition.",
-      "source_url": "https://www.britishmuseum.org/collection/galleries/britain-europe-and-the-world"
+      "source_url": "https://www.britishmuseum.org/collection/galleries/britain-europe-and-the-world",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "westphalia",
@@ -790,7 +1644,26 @@
       "consequences_ru": "Возникло понятие вестфальского суверенитета: государство вправе само управлять собой независимо от размера.",
       "consequences_en": "The concept of Westphalian sovereignty arose: states have the right to self-governance regardless of size.",
       "source_url": "https://www.worldhistory.org/Peace_of_Westphalia/",
-      "country_ids": ["DE"]
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "london_fire",
+      "year": 1666,
+      "era": "early_modern",
+      "title_ru": "Великий лондонский пожар",
+      "title_en": "Great Fire of London",
+      "what_ru": "В сентябре 1666 года огонь, начавшийся в пекарне на Паддинг-лейн, за несколько дней уничтожил большую часть лондонского Сити.",
+      "what_en": "In September 1666 a fire that started in a bakery on Pudding Lane destroyed most of the City of London within a few days.",
+      "why_ru": "Тысячи домов, десятки церквей и старый собор Святого Павла сгорели, и множество жителей осталось без крова.",
+      "why_en": "Thousands of houses, dozens of churches and old Saint Paul's Cathedral burned, leaving a great many people homeless.",
+      "consequences_ru": "Город отстроили заново в основном из кирпича и камня, а Кристофер Рен возвёл новый собор Святого Павла.",
+      "consequences_en": "The city was rebuilt mainly in brick and stone, and Christopher Wren built a new Saint Paul's Cathedral.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Fire_of_London",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "newton",
@@ -804,7 +1677,10 @@
       "why_en": "He united mathematics, astronomy and mechanics.",
       "consequences_ru": "Классическая механика стала влиятельной моделью научного объяснения.",
       "consequences_en": "Classical mechanics became an influential model of scientific explanation.",
-      "source_url": "https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001/1"
+      "source_url": "https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001/1",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "glorious",
@@ -819,7 +1695,77 @@
       "consequences_ru": "Парламентская власть была закреплена Биллем о правах.",
       "consequences_en": "Parliamentary power was strengthened by the Bill of Rights.",
       "source_url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/",
-      "country_ids": ["GB"]
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "petersburg",
+      "year": 1703,
+      "era": "early_modern",
+      "title_ru": "Основание Санкт-Петербурга",
+      "title_en": "Founding of Saint Petersburg",
+      "what_ru": "В мае 1703 года по велению Петра Первого на Заячьем острове в устье Невы заложили крепость, с которой начался новый город.",
+      "what_en": "In May 1703, on the orders of Peter I, a fortress was founded on Hare Island in the Neva delta, the start of a new city.",
+      "why_ru": "Шла Северная война, и укрепление должно было удержать за Россией отвоёванный выход к Балтийскому морю.",
+      "why_en": "The Great Northern War was under way, and the stronghold was meant to secure Russia's newly regained access to the Baltic Sea.",
+      "consequences_ru": "Вскоре сюда переехали двор и правительство, и город на два столетия стал столицей и крупным портом.",
+      "consequences_en": "The court and government soon moved there, and the city became the capital and a major port for two centuries.",
+      "source_url": "https://en.wikipedia.org/wiki/Peter_and_Paul_Fortress",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "poltava",
+      "year": 1709,
+      "era": "early_modern",
+      "title_ru": "Полтавская битва",
+      "title_en": "Battle of Poltava",
+      "what_ru": "Летом 1709 года армия Петра Первого разбила под Полтавой войско шведского короля Карла Двенадцатого, вынужденного бежать в османские владения.",
+      "what_en": "In the summer of 1709 the army of Peter I defeated Charles XII of Sweden near Poltava, forcing the king to flee to Ottoman lands.",
+      "why_ru": "Шведская армия, считавшаяся одной из сильнейших в Европе, лишилась своих главных сил в этом походе.",
+      "why_en": "The Swedish army, regarded as one of the strongest in Europe, lost the core of its forces in this campaign.",
+      "consequences_ru": "Перевес в Северной войне перешёл к России, и по Ништадтскому миру 1721 года она закрепилась на Балтике.",
+      "consequences_en": "The initiative in the Northern War passed to Russia, which secured its place on the Baltic by the Treaty of Nystad in 1721.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Poltava",
+      "country_ids": [
+        "UA"
+      ]
+    },
+    {
+      "id": "bering",
+      "year": 1741,
+      "era": "early_modern",
+      "title_ru": "Экспедиция Беринга достигает Аляски",
+      "title_en": "Bering's expedition reaches Alaska",
+      "what_ru": "В 1741 году корабли Витуса Беринга и Алексея Чирикова достигли берегов Аляски, отправившись в путь с Камчатки.",
+      "what_en": "In 1741 the ships of Vitus Bering and Aleksei Chirikov reached the shores of Alaska after setting out from Kamchatka.",
+      "why_ru": "Плавание дало европейцам сведения о северо-западе Америки и показало, что от Азии туда можно добраться морем.",
+      "why_en": "The voyage gave Europeans knowledge of northwestern America and showed that it could be reached from Asia by sea.",
+      "consequences_ru": "За мехами на Алеутские острова и Аляску двинулись русские промышленники, что привело к созданию Русской Америки.",
+      "consequences_en": "Russian fur traders headed for the Aleutian Islands and Alaska, which led to the creation of Russian America.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Northern_Expedition",
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "lisbon_quake",
+      "year": 1755,
+      "era": "early_modern",
+      "title_ru": "Лиссабонское землетрясение",
+      "title_en": "Lisbon earthquake",
+      "what_ru": "В ноябре 1755 года мощное землетрясение, за которым последовали цунами и пожары, разрушило большую часть Лиссабона.",
+      "what_en": "In November 1755 a powerful earthquake, followed by a tsunami and fires, destroyed much of Lisbon.",
+      "why_ru": "Гибель десятков тысяч людей потрясла Европу и вызвала споры философов о природе зла и божественном замысле.",
+      "why_en": "The deaths of tens of thousands shook Europe and set philosophers arguing about the nature of evil and divine providence.",
+      "consequences_ru": "Маркиз де Помбал перестроил центр города с сейсмостойкими зданиями, а изучение землетрясений получило новый импульс.",
+      "consequences_en": "The Marquis of Pombal rebuilt the city centre with quake-resistant buildings, and the study of earthquakes gained fresh momentum.",
+      "source_url": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake",
+      "country_ids": [
+        "PT"
+      ]
     },
     {
       "id": "plassey",
@@ -834,7 +1780,9 @@
       "consequences_ru": "Победа принесла компании богатство и открыла её территориальную экспансию, а Плесси часто называют началом британского правления в Индии.",
       "consequences_en": "Victory brought new wealth and began the Company’s territorial expansion; Plassey is often cited as the start of British rule in India.",
       "source_url": "https://www.worldhistory.org/article/2107/battle-of-plassey/",
-      "country_ids": ["IN"]
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "cook_australia",
@@ -849,7 +1797,9 @@
       "consequences_ru": "Кук описывал и переименовывал места от залива Ботани до острова Поссешен, где 22 августа водрузил флаг.",
       "consequences_en": "Cook recorded and renamed places from Botany Bay to Possession Island, where he planted a flag on 22 August.",
       "source_url": "https://www.sea.museum/learn/school-excursions/teacher-resources/hmb-endeavour/james-cook-gentlemen-and-crew/james-cook",
-      "country_ids": ["AU"]
+      "country_ids": [
+        "AU"
+      ]
     },
     {
       "id": "american_rev",
@@ -864,7 +1814,9 @@
       "consequences_ru": "Возникли Соединённые Штаты, а язык прав и республик получил новое влияние.",
       "consequences_en": "The United States emerged and the language of rights and republics gained influence.",
       "source_url": "https://www.archives.gov/founding-docs/declaration",
-      "country_ids": ["US"]
+      "country_ids": [
+        "US"
+      ]
     },
     {
       "id": "industrial",
@@ -880,7 +1832,27 @@
       "why_en": "Capital, coal, technology and markets combined.",
       "consequences_ru": "Изменились труд, города, потребление и глобальная экономика.",
       "consequences_en": "Labour, cities, consumption and the global economy changed.",
-      "source_url": "https://www.nationalarchives.gov.uk/currency-converter/living-in-the-19th-century/"
+      "source_url": "https://www.nationalarchives.gov.uk/currency-converter/living-in-the-19th-century/",
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "balloon",
+      "year": 1783,
+      "era": "modern",
+      "title_ru": "Первый полёт на воздушном шаре",
+      "title_en": "First crewed balloon flight",
+      "what_ru": "В 1783 году в Париже Пилатр де Розье и маркиз д’Арланд впервые совершили свободный полёт на шаре братьев Монгольфье.",
+      "what_en": "In 1783 in Paris, Pilâtre de Rozier and the Marquis d'Arlandes made the first free flight in a balloon built by the Montgolfiers.",
+      "why_ru": "Стало ясно, что человек способен оторваться от земли и пролететь по воздуху несколько километров.",
+      "why_en": "It showed that people could leave the ground and travel several kilometres through the air.",
+      "consequences_ru": "Воздушные шары стали служить для научных наблюдений и военной разведки, положив начало воздухоплаванию.",
+      "consequences_en": "Balloons came into use for scientific observation and military reconnaissance, marking the beginning of aeronautics.",
+      "source_url": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "french_rev",
@@ -895,7 +1867,9 @@
       "consequences_ru": "Революция изменила Францию и дала новый язык гражданства, прав и нации.",
       "consequences_en": "The revolution changed France and gave new language to citizenship, rights and nation.",
       "source_url": "https://gallica.bnf.fr/essentiels/repere/prise-bastille-1789",
-      "country_ids": ["FR"]
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "smallpox_vaccine",
@@ -910,7 +1884,26 @@
       "consequences_ru": "Это стало первой в мире вакциной: принцип вариоляции сохранился, а вирус стал менее опасным.",
       "consequences_en": "It became the world’s first vaccine, using the principle of variolation with a less dangerous virus.",
       "source_url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
-      "country_ids": ["GB"]
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "rosetta",
+      "year": 1799,
+      "era": "modern",
+      "title_ru": "Находка Розеттского камня",
+      "title_en": "Discovery of the Rosetta Stone",
+      "what_ru": "В 1799 году солдаты Наполеона у города Розетта в Египте нашли плиту с одним указом, записанным тремя видами письма.",
+      "what_en": "In 1799 Napoleon's soldiers near the town of Rosetta in Egypt found a slab bearing one decree written in three scripts.",
+      "why_ru": "Наличие греческого текста рядом с египетскими давало учёным ключ к надписям, которые никто тогда не мог прочесть.",
+      "why_en": "A Greek text alongside the Egyptian ones gave scholars a key to inscriptions that nobody could then read.",
+      "consequences_ru": "В 1822 году Шампольон объявил о расшифровке иероглифов, а сам камень с 1802 года хранится в Британском музее.",
+      "consequences_en": "In 1822 Champollion announced his decipherment of hieroglyphs, while the stone itself has been in the British Museum since 1802.",
+      "source_url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "country_ids": [
+        "EG"
+      ]
     },
     {
       "id": "haiti",
@@ -924,7 +1917,44 @@
       "why_en": "Enslaved people rose against a colonial and racial system.",
       "consequences_ru": "Это была первая независимая республика, возникшая из успешного восстания порабощённых людей.",
       "consequences_en": "It was the first independent republic born of a successful uprising by enslaved people.",
-      "source_url": "https://www.loc.gov/item/2021666466/"
+      "source_url": "https://www.loc.gov/item/2021666466/",
+      "country_ids": [
+        "HT"
+      ]
+    },
+    {
+      "id": "war_1812",
+      "year": 1812,
+      "era": "modern",
+      "title_ru": "Поход Наполеона в Россию",
+      "title_en": "Napoleon's invasion of Russia",
+      "what_ru": "В 1812 году огромная армия Наполеона перешла Неман, дошла до Москвы после Бородинского сражения и затем отступила.",
+      "what_en": "In 1812 Napoleon's vast army crossed the Niemen, reached Moscow after the Battle of Borodino and then retreated.",
+      "why_ru": "Для России это была война за само существование государства, названная Отечественной и объединившая разные слои общества.",
+      "why_en": "For Russia it was a struggle for the survival of the state, called the Patriotic War, which united different layers of society.",
+      "consequences_ru": "Гибель большей части наполеоновской армии подорвала империю, и в 1814 году союзники вступили в Париж.",
+      "consequences_en": "The loss of most of Napoleon's army undermined the empire, and in 1814 the allies entered Paris.",
+      "source_url": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "waterloo",
+      "year": 1815,
+      "era": "modern",
+      "title_ru": "Битва при Ватерлоо",
+      "title_en": "Battle of Waterloo",
+      "what_ru": "В июне 1815 года войска Веллингтона при поддержке прусской армии Блюхера разбили Наполеона близ Брюсселя.",
+      "what_en": "In June 1815 Wellington's forces, supported by Blücher's Prussian army, defeated Napoleon near Brussels.",
+      "why_ru": "Поражение положило конец Ста дням, когда император вернул себе власть после бегства с острова Эльба.",
+      "why_en": "The defeat ended the Hundred Days, during which the emperor had regained power after escaping from Elba.",
+      "consequences_ru": "Наполеон вновь отрёкся и был сослан на остров Святой Елены, а в Европе утвердился порядок Венского конгресса.",
+      "consequences_en": "Napoleon abdicated again and was exiled to Saint Helena, and the order set by the Congress of Vienna took hold in Europe.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "country_ids": [
+        "BE"
+      ]
     },
     {
       "id": "boyaca",
@@ -939,7 +1969,75 @@
       "consequences_ru": "Победа завершила кампанию Боливара и привела к рождению Республики Колумбия.",
       "consequences_en": "The victory ended Bolívar’s campaign and led to the birth of the Republic of Colombia.",
       "source_url": "https://colombia.co/en/colombia-country/history/history-of-colombia-independence",
-      "country_ids": ["CO"]
+      "country_ids": [
+        "CO"
+      ]
+    },
+    {
+      "id": "antarctica",
+      "year": 1820,
+      "era": "modern",
+      "title_ru": "Открытие Антарктиды",
+      "title_en": "Discovery of Antarctica",
+      "what_ru": "В 1820 году русская экспедиция Беллинсгаузена и Лазарева на шлюпах «Восток» и «Мирный» подошла к ледяному барьеру у берегов Антарктиды.",
+      "what_en": "In 1820 the Russian expedition of Bellingshausen and Lazarev on the sloops Vostok and Mirny came up to the ice shelf that fringes Antarctica.",
+      "why_ru": "Люди увидели материк, о котором прежде лишь догадывались; о первенстве спорят, ведь тогда же рядом побывали и британцы.",
+      "why_en": "A continent only guessed at before had been sighted, though priority is debated, as British sailors were also nearby then.",
+      "consequences_ru": "Позднее к материку потянулись новые экспедиции, а договор 1959 года отвёл его для мирных научных исследований.",
+      "consequences_en": "Later more expeditions headed to the continent, and a 1959 treaty reserved it for peaceful scientific research.",
+      "source_url": "https://en.wikipedia.org/wiki/First_Russian_Antarctic_Expedition"
+    },
+    {
+      "id": "railway",
+      "year": 1825,
+      "era": "modern",
+      "title_ru": "Железная дорога Стоктон — Дарлингтон",
+      "title_en": "Stockton and Darlington Railway",
+      "what_ru": "В 1825 году в Англии открылась дорога Стоктон — Дарлингтон, где паровоз Стефенсона повёл состав с углём и пассажирами.",
+      "what_en": "In 1825 the Stockton and Darlington line opened in England, where Stephenson's locomotive hauled a train of coal and passengers.",
+      "why_ru": "Это показало, что паровая тяга годится для общественной железной дороги и способна дёшево перевозить большие грузы.",
+      "why_en": "It showed that steam power suited a public railway and could carry heavy loads cheaply.",
+      "consequences_ru": "Уже в 1830 году заработала линия Ливерпуль — Манчестер, и железные дороги стали быстро распространяться по миру.",
+      "consequences_en": "By 1830 the Liverpool and Manchester line was running, and railways began to spread quickly around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "decembrists",
+      "year": 1825,
+      "era": "modern",
+      "title_ru": "Восстание декабристов",
+      "title_en": "Decembrist revolt",
+      "what_ru": "В декабре 1825 года офицеры вывели несколько тысяч солдат на Сенатскую площадь в Петербурге, отказываясь присягать новому императору Николаю.",
+      "what_en": "In December 1825 officers led a few thousand soldiers onto Senate Square in Saint Petersburg, refusing to swear allegiance to the new emperor, Nicholas I.",
+      "why_ru": "Это было открытое выступление дворян за ограничение самодержавия и отмену крепостного права.",
+      "why_en": "It was an open stand by members of the nobility for limiting autocracy and abolishing serfdom.",
+      "consequences_ru": "Восстание подавили, пятерых руководителей казнили, многих сослали в Сибирь, а их идеи повлияли на следующие поколения.",
+      "consequences_en": "The revolt was crushed, five leaders were executed and many were exiled to Siberia, while their ideas influenced later generations.",
+      "source_url": "https://en.wikipedia.org/wiki/Decembrist_revolt",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "first_photo",
+      "year": 1827,
+      "approximate": true,
+      "era": "modern",
+      "title_ru": "Первая сохранившаяся фотография",
+      "title_en": "Oldest surviving photograph",
+      "what_ru": "Около 1827 года Жозеф Нисефор Ньепс получил на покрытой битумом пластине вид из окна своего дома во Франции.",
+      "what_en": "Around 1827 Joseph Nicéphore Niépce captured the view from a window of his house in France on a plate coated with bitumen.",
+      "why_ru": "Изображение создал сам свет, без руки художника, хотя выдержка заняла много часов.",
+      "why_en": "The image was made by light itself, without an artist's hand, although the exposure took many hours.",
+      "consequences_ru": "Работы Ньепса продолжил Дагер, и в 1839 году был обнародован первый практичный способ фотографии, дагеротипия.",
+      "consequences_en": "Daguerre carried on the work of Niépce, and in 1839 the daguerreotype, the first practical photographic process, was announced.",
+      "source_url": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras",
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "abolition",
@@ -953,7 +2051,10 @@
       "why_en": "Decades of resistance by enslaved people and abolitionism changed politics.",
       "consequences_ru": "Основные положения вступили в силу в 1834 году; это был важный, но неполный шаг в мировой борьбе против рабства.",
       "consequences_en": "Its main provisions took effect in 1834; it was an important but incomplete step in the global struggle against slavery.",
-      "source_url": "https://researchbriefings.files.parliament.uk/documents/CBP-8265/CBP-8265.pdf"
+      "source_url": "https://researchbriefings.files.parliament.uk/documents/CBP-8265/CBP-8265.pdf",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "tanzimat_1839",
@@ -969,7 +2070,9 @@
       "consequences_ru": "Появились светские школы, провинциальные собрания, торговые и уголовные кодексы по французскому образцу и государственные суды, независимые от улемов.",
       "consequences_en": "They brought secular schools, provincial assemblies, commercial and criminal codes modelled on France and state courts independent of the ulema.",
       "source_url": "https://www.britannica.com/event/Tanzimat",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "waitangi",
@@ -984,7 +2087,9 @@
       "consequences_ru": "Большинство вождей подписали текст на языке маори, и подписание продолжилось на севере и в Окленде.",
       "consequences_en": "Most chiefs signed the Māori-language text, and signing continued in the north and at Auckland.",
       "source_url": "https://tepapa.govt.nz/discover-collections/read-watch-play/maori/treaty-waitangi/treaty-close/full-text-te-tiriti-o",
-      "country_ids": ["NZ"]
+      "country_ids": [
+        "NZ"
+      ]
     },
     {
       "id": "nanjing_1842",
@@ -999,7 +2104,26 @@
       "consequences_ru": "За ним последовал Ванся (1844), первый формальный договор США с Китаем.",
       "consequences_en": "It was followed by the Treaty of Wangxia (1844), the first formal US treaty with China.",
       "source_url": "https://history.state.gov/milestones/1830-1860/china-1",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
+    },
+    {
+      "id": "telegraph",
+      "year": 1844,
+      "era": "modern",
+      "title_ru": "Телеграф Морзе",
+      "title_en": "Morse's telegraph line",
+      "what_ru": "В 1844 году Сэмюэл Морзе передал по проводам из Вашингтона в Балтимор библейскую фразу «Вот что творит Бог».",
+      "what_en": "In 1844 Samuel Morse sent the biblical phrase \"What hath God wrought\" by wire from Washington to Baltimore.",
+      "why_ru": "Опыт доказал, что сообщение из точек и тире можно за мгновения передать на десятки километров.",
+      "why_en": "The trial proved that a message made of dots and dashes could travel dozens of kilometres in moments.",
+      "consequences_ru": "Телеграфные линии покрыли страны и континенты, а в 1866 году надёжный кабель связал Европу с Америкой.",
+      "consequences_en": "Telegraph lines spread across countries and continents, and in 1866 a reliable cable linked Europe with America.",
+      "source_url": "https://en.wikipedia.org/wiki/Samuel_Morse",
+      "country_ids": [
+        "US"
+      ]
     },
     {
       "id": "perry_japan",
@@ -1015,7 +2139,9 @@
       "consequences_ru": "Канагавский договор 31 марта 1854 года открыл порты Симода и Хакодате для американских судов.",
       "consequences_en": "The Treaty of Kanagawa of 31 March 1854 opened the ports of Shimoda and Hakodate to American ships.",
       "source_url": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
-      "country_ids": ["JP"]
+      "country_ids": [
+        "JP"
+      ]
     },
     {
       "id": "sepoy_1857",
@@ -1030,7 +2156,9 @@
       "consequences_ru": "Мятеж подавили, но британское государство упразднило компанию и взяло управление Индией на себя.",
       "consequences_en": "The revolt was crushed, but the British state dissolved the Company and took over governing India.",
       "source_url": "https://www.worldhistory.org/Sepoy_Mutiny/",
-      "country_ids": ["IN"]
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "origin_of_species",
@@ -1045,7 +2173,9 @@
       "consequences_ru": "Книга считается одной из самых влиятельных в истории.",
       "consequences_en": "The book is considered one of the most influential in history.",
       "source_url": "https://darwin-online.org.uk/content/contentblock?basepage=1&itemID=F373&viewtype=side",
-      "country_ids": ["GB"]
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "serfdom_1861",
@@ -1060,7 +2190,43 @@
       "consequences_ru": "Надежды оправдались не полностью: многие дворяне дали наделы, годные лишь для пропитания, но реформа стала шагом к переменам.",
       "consequences_en": "Hopes were only partly met, as many nobles gave subsistence-only plots, yet it was a step towards social change.",
       "source_url": "https://www.loc.gov/exhibits/world/rule.html",
-      "country_ids": ["RU"]
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "red_cross",
+      "year": 1863,
+      "era": "modern",
+      "title_ru": "Основание Красного Креста",
+      "title_en": "Founding of the Red Cross",
+      "what_ru": "В 1863 году в Женеве по инициативе Анри Дюнана и его соратников создали комитет помощи раненым на войне.",
+      "what_en": "In 1863 Henry Dunant and his associates set up a committee in Geneva to aid soldiers wounded in war.",
+      "why_ru": "Появилась идея нейтральной и заранее подготовленной помощи пострадавшим, на какой бы стороне они ни воевали.",
+      "why_en": "It put forward the idea of neutral aid, prepared in advance, for victims whichever side they had fought on.",
+      "consequences_ru": "Уже в 1864 году приняли первую Женевскую конвенцию, а движение Красного Креста распространилось по всему миру.",
+      "consequences_en": "The first Geneva Convention was adopted as early as 1864, and the Red Cross movement spread around the world.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Committee_of_the_Red_Cross",
+      "country_ids": [
+        "CH"
+      ]
+    },
+    {
+      "id": "london_tube",
+      "year": 1863,
+      "era": "modern",
+      "title_ru": "Первое метро в Лондоне",
+      "title_en": "London opens the first underground",
+      "what_ru": "В январе 1863 года между Паддингтоном и Фаррингдоном пошли поезда с паровозами и вагонами, освещёнными газом.",
+      "what_en": "In January 1863 steam trains with gas-lit carriages began running between Paddington and Farringdon.",
+      "why_ru": "Подземная линия предложила способ разгрузить переполненные улицы быстро растущей британской столицы.",
+      "why_en": "The underground line offered a way to relieve the crowded streets of the fast-growing British capital.",
+      "consequences_ru": "Сеть расширилась, позже перешла на электрическую тягу, а подземные дороги появились во многих крупных городах.",
+      "consequences_en": "The network expanded and later switched to electric traction, and underground railways appeared in many large cities.",
+      "source_url": "https://en.wikipedia.org/wiki/Metropolitan_Railway",
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "meiji",
@@ -1075,7 +2241,9 @@
       "consequences_ru": "Япония быстро реформировала государство, армию, образование и промышленность.",
       "consequences_en": "Japan rapidly reformed state, army, education and industry.",
       "source_url": "https://www.ndl.go.jp/portrait/e/pickup/012",
-      "country_ids": ["JP"]
+      "country_ids": [
+        "JP"
+      ]
     },
     {
       "id": "suez_canal",
@@ -1090,7 +2258,60 @@
       "consequences_ru": "Канал соединил Средиземное и Красное моря, а в 1882 году его захватила Британия и отпустила лишь через 75 лет.",
       "consequences_en": "It linked the Mediterranean to the Red Sea; Britain seized it in 1882 and released it only 75 years later.",
       "source_url": "https://www.worldhistory.org/article/2925/britain-and-the-suez-canal/",
-      "country_ids": ["EG"]
+      "country_ids": [
+        "EG"
+      ]
+    },
+    {
+      "id": "periodic_table",
+      "year": 1869,
+      "era": "modern",
+      "title_ru": "Периодический закон Менделеева",
+      "title_en": "Mendeleev's periodic table",
+      "what_ru": "В 1869 году Дмитрий Менделеев расположил известные элементы по атомному весу и заметил периодическое повторение их свойств.",
+      "what_en": "In 1869 Dmitri Mendeleev arranged the known elements by atomic weight and saw that their properties recur periodically.",
+      "why_ru": "Система связала разрозненные сведения химии и позволила оставить пустые места для ещё не открытых элементов.",
+      "why_en": "The system linked scattered facts of chemistry and made it possible to leave gaps for elements not yet discovered.",
+      "consequences_ru": "Предсказанные им галлий, скандий и германий открыли в следующие два десятилетия, что убедило учёных в его правоте.",
+      "consequences_en": "His predicted gallium, scandium and germanium were found within two decades, convincing scientists he was right.",
+      "source_url": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "telephone",
+      "year": 1876,
+      "era": "modern",
+      "title_ru": "Телефон Белла",
+      "title_en": "Bell's telephone",
+      "what_ru": "В марте 1876 года Александр Белл получил в США патент на телефон и вскоре передал по проводу речь своему помощнику Уотсону.",
+      "what_en": "In March 1876 Alexander Graham Bell received a US patent for the telephone and soon spoke by wire to his assistant Watson.",
+      "why_ru": "Устройство передавало живой голос, а не условные сигналы, и для разговора на расстоянии не требовалось знать код.",
+      "why_en": "The device carried the living voice instead of coded signals, so talking at a distance required no knowledge of a code.",
+      "consequences_ru": "Возникли телефонные станции и компании, включая основанную в 1885 году «Эй-ти-энд-ти», и связь вошла в быт.",
+      "consequences_en": "Telephone exchanges and companies appeared, including AT&T, founded in 1885, and the telephone entered everyday life.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "light_bulb",
+      "year": 1879,
+      "era": "modern",
+      "title_ru": "Лампа накаливания Эдисона",
+      "title_en": "Edison's light bulb",
+      "what_ru": "В 1879 году Томас Эдисон и его сотрудники получили лампу с угольной нитью, которая горела много часов подряд.",
+      "what_en": "In 1879 Thomas Edison and his team produced a lamp with a carbon filament that kept glowing for many hours.",
+      "why_ru": "Долговечная нить и откачанная колба сделали электрический свет пригодным для домов, а не только для опытов.",
+      "why_en": "A lasting filament and an evacuated bulb made electric light suitable for homes, not just for experiments.",
+      "consequences_ru": "В 1882 году компания Эдисона открыла электростанцию в Нью-Йорке, и электричество стало постепенно вытеснять газовое освещение.",
+      "consequences_en": "In 1882 Edison's company opened a power station in New York, and electricity gradually began to replace gas lighting.",
+      "source_url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+      "country_ids": [
+        "US"
+      ]
     },
     {
       "id": "berlin_conference",
@@ -1106,7 +2327,60 @@
       "consequences_ru": "Африканских государств на конференции не было, а с 1886 года началось завоевание континента.",
       "consequences_en": "No African states were represented, and from 1886 the conquest of the continent began in earnest.",
       "source_url": "https://www.worldhistory.org/Berlin_Conference_1884-5/",
-      "country_ids": ["DE"]
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "eiffel_tower",
+      "year": 1889,
+      "era": "modern",
+      "title_ru": "Открытие Эйфелевой башни",
+      "title_en": "Opening of the Eiffel Tower",
+      "what_ru": "В 1889 году в Париже открылась железная башня высотой около трёхсот метров, построенная компанией Эйфеля к Всемирной выставке.",
+      "what_en": "In 1889 an iron tower about three hundred metres tall, built by Eiffel's company for the World's Fair, opened in Paris.",
+      "why_ru": "Самое высокое тогда сооружение в мире показало возможности металлических конструкций, хотя многие художники его критиковали.",
+      "why_en": "The tallest structure in the world at the time, it showed what metal frameworks could do, although many artists criticised it.",
+      "consequences_ru": "Башню не разобрали во многом благодаря пользе для радиосвязи, и со временем она стала главным символом Парижа.",
+      "consequences_en": "The tower escaped demolition largely thanks to its value for radio, and in time it became the chief symbol of Paris.",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "country_ids": [
+        "FR"
+      ]
+    },
+    {
+      "id": "cinema",
+      "year": 1895,
+      "era": "modern",
+      "title_ru": "Кинопоказ братьев Люмьер",
+      "title_en": "Lumière brothers' film show",
+      "what_ru": "В декабре 1895 года братья Люмьер устроили в Париже платный показ коротких фильмов, снятых их аппаратом «Синематограф».",
+      "what_en": "In December 1895 the Lumière brothers held a paid screening in Paris of short films shot with their Cinématographe.",
+      "why_ru": "Зрители вместе смотрели на большом экране движущиеся картины обычной жизни, и это стало новым видом зрелища.",
+      "why_en": "Audiences watched moving pictures of ordinary life together on a large screen, which was a new kind of spectacle.",
+      "consequences_ru": "Операторы Люмьеров разъехались по миру, а вскоре кино превратилось в самостоятельное искусство и крупную индустрию.",
+      "consequences_en": "Lumière camera operators travelled the world, and cinema soon grew into an art of its own and a large industry.",
+      "source_url": "https://en.wikipedia.org/wiki/Lumi%C3%A8re_brothers",
+      "country_ids": [
+        "FR"
+      ]
+    },
+    {
+      "id": "xrays",
+      "year": 1895,
+      "era": "modern",
+      "title_ru": "Открытие рентгеновских лучей",
+      "title_en": "Discovery of X-rays",
+      "what_ru": "В 1895 году Вильгельм Конрад Рентген обнаружил невидимое излучение, способное проходить сквозь непрозрачные предметы и показывать их внутреннее строение.",
+      "what_en": "In 1895 Wilhelm Conrad Röntgen detected an invisible radiation that could pass through opaque objects and produce images of what lay inside them.",
+      "why_ru": "Врачи получили возможность увидеть кости и инородные тела внутри живого человека, не делая разрезов.",
+      "why_en": "Doctors gained a way to see bones and foreign objects inside a living person without making any incision.",
+      "consequences_ru": "В 1901 году Рентген стал первым лауреатом Нобелевской премии по физике, а рентгеновская диагностика вошла в повседневную медицину.",
+      "consequences_en": "In 1901 Röntgen became the first winner of the Nobel Prize in Physics, and X-ray diagnosis became part of everyday medicine.",
+      "source_url": "https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen",
+      "country_ids": [
+        "DE"
+      ]
     },
     {
       "id": "adwa",
@@ -1121,7 +2395,43 @@
       "consequences_ru": "Правительство Криспи пало, а Эфиопия на десятилетия сохранила полный суверенитет.",
       "consequences_en": "Crispi’s cabinet fell, and Ethiopia kept full sovereignty for decades.",
       "source_url": "https://www.worldhistory.org/Italo-Ethiopian_Wars/",
-      "country_ids": ["ET"]
+      "country_ids": [
+        "ET"
+      ]
+    },
+    {
+      "id": "modern_olympics",
+      "year": 1896,
+      "era": "modern",
+      "title_ru": "Первые современные Олимпийские игры",
+      "title_en": "First modern Olympic Games",
+      "what_ru": "В апреле 1896 года в Афинах состязались спортсмены из разных стран, причём большинство участников были греками, а женщины не выступали.",
+      "what_en": "In April 1896 athletes from several countries competed in Athens; most of the participants were Greeks, and no women took part.",
+      "why_ru": "Замысел Пьера де Кубертена возродить античную традицию состязаний впервые воплотился в международном празднике спорта.",
+      "why_en": "Pierre de Coubertin's idea of reviving the ancient tradition of contests took shape for the first time as an international sporting festival.",
+      "consequences_ru": "Игры стали проводить регулярно, позднее к ним добавились зимние Олимпиады, а круг участников расширился до большинства стран мира.",
+      "consequences_en": "The Games came to be held regularly, Winter Olympics were later added, and participation grew to include most countries of the world.",
+      "source_url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+      "country_ids": [
+        "GR"
+      ]
+    },
+    {
+      "id": "radium",
+      "year": 1898,
+      "era": "modern",
+      "title_ru": "Кюри открывают радий",
+      "title_en": "The Curies discover radium",
+      "what_ru": "В 1898 году Мария и Пьер Кюри, исследуя урановую руду, объявили об открытии нового сильно радиоактивного элемента.",
+      "what_en": "In 1898 Marie and Pierre Curie, while studying uranium ore, announced the discovery of a new and intensely radioactive element.",
+      "why_ru": "Стало ясно, что радиоактивность свойственна не одному лишь урану и помогает находить ещё неизвестные химические элементы.",
+      "why_en": "It became clear that radioactivity was not peculiar to uranium and could help to find chemical elements that were still unknown.",
+      "consequences_ru": "Мария Кюри выделила радий в чистом виде и в 1911 году получила Нобелевскую премию по химии, а его излучение стали применять в медицине.",
+      "consequences_en": "Marie Curie went on to isolate pure radium and received the 1911 Nobel Prize in Chemistry, and its radiation came to be used in medicine.",
+      "source_url": "https://en.wikipedia.org/wiki/Marie_Curie",
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "australia_federation",
@@ -1136,7 +2446,9 @@
       "consequences_ru": "Новый Южный Уэльс, Виктория, Квинсленд, Южная Австралия, Западная Австралия и Тасмания стали штатами новой страны.",
       "consequences_en": "New South Wales, Victoria, Queensland, South Australia, Western Australia and Tasmania became states of the new nation.",
       "source_url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/the-federation-of-australia",
-      "country_ids": ["AU"]
+      "country_ids": [
+        "AU"
+      ]
     },
     {
       "id": "wright_flight",
@@ -1151,7 +2463,26 @@
       "consequences_ru": "Первый полёт длился 12 секунд, а самый долгий в тот день — 59 секунд на 852 фута, и началась эпоха авиации.",
       "consequences_en": "The first flight lasted 12 seconds and the longest that day 59 seconds over 852 feet, opening the age of aviation.",
       "source_url": "https://www.nps.gov/articles/wrightflyer.htm",
-      "country_ids": ["US"]
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "relativity",
+      "year": 1905,
+      "era": "modern",
+      "title_ru": "Специальная теория относительности",
+      "title_en": "Special theory of relativity",
+      "what_ru": "В 1905 году Альберт Эйнштейн построил теорию, где скорость света одинакова для всех, а время и расстояния зависят от движения наблюдателя.",
+      "what_en": "In 1905 Albert Einstein set out a theory in which the speed of light is the same for all, while time and distance depend on the observer's motion.",
+      "why_ru": "Теория устранила противоречие между классической механикой и электродинамикой, отказавшись от представления об абсолютном времени.",
+      "why_en": "The theory resolved a conflict between classical mechanics and electrodynamics by giving up the notion of absolute time.",
+      "consequences_ru": "Из неё следует формула связи массы и энергии, ставшая одной из основ ядерной физики, а в 1915 году Эйнштейн создал общую теорию.",
+      "consequences_en": "It led to the mass and energy formula, one of the foundations of nuclear physics, and in 1915 Einstein completed the general theory.",
+      "source_url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+      "country_ids": [
+        "CH"
+      ]
     },
     {
       "id": "young_turk_revolution",
@@ -1166,7 +2497,9 @@
       "consequences_ru": "Установилось конституционное правление; в 1913 году власть взял Комитет единства и прогресса, а в Первой мировой войне империя встала на сторону Центральных держав.",
       "consequences_en": "Constitutional government followed; the Committee of Union and Progress took control in 1913, and in the First World War the empire sided with the Central Powers.",
       "source_url": "https://www.britannica.com/event/Young-Turk-Revolution",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "xinhai_1911",
@@ -1181,7 +2514,37 @@
       "consequences_ru": "Была провозглашена Китайская Республика, и имперская система закончилась.",
       "consequences_en": "The Republic of China was established and the imperial system ended.",
       "source_url": "https://history.state.gov/milestones/1899-1913/chinese-rev",
-      "country_ids": ["CN"]
+      "country_ids": [
+        "CN"
+      ]
+    },
+    {
+      "id": "south_pole",
+      "year": 1911,
+      "era": "modern",
+      "title_ru": "Амундсен достигает Южного полюса",
+      "title_en": "Amundsen reaches the South Pole",
+      "what_ru": "14 декабря 1911 года норвежец Руаль Амундсен и четверо его спутников на собачьих упряжках первыми достигли самой южной точки Земли.",
+      "what_en": "On 14 December 1911 the Norwegian Roald Amundsen and four companions, travelling with dog sledges, were the first to reach the southernmost point.",
+      "why_ru": "Одна из главных непокорённых целей географических открытий была взята, причём норвежцы опередили британцев на пять недель.",
+      "why_en": "One of the great unreached goals of exploration had been attained, with the Norwegians arriving five weeks ahead of the British party.",
+      "consequences_ru": "Полюсная группа Роберта Скотта погибла на обратном пути, а позднее на полюсе появилась американская научная станция, названная в честь обоих.",
+      "consequences_en": "Robert Scott's polar party died on the way back, and later an American research station named after both leaders was set up at the pole.",
+      "source_url": "https://en.wikipedia.org/wiki/Amundsen's_South_Pole_expedition"
+    },
+    {
+      "id": "titanic",
+      "year": 1912,
+      "era": "modern",
+      "title_ru": "Гибель «Титаника»",
+      "title_en": "Sinking of the Titanic",
+      "what_ru": "В ночь на 15 апреля 1912 года крупнейший в то время лайнер, столкнувшись с айсбергом в Атлантике, затонул во время первого рейса.",
+      "what_en": "On the night of 15 April 1912 the largest liner of its time struck an iceberg in the Atlantic and went down on its maiden voyage.",
+      "why_ru": "Гибель около полутора тысяч человек показала, что шлюпок было слишком мало, а уверенность в надёжности новой техники чрезмерна.",
+      "why_en": "The loss of about 1,500 lives showed that there were far too few lifeboats and that faith in the safety of new technology had gone too far.",
+      "consequences_ru": "В 1914 году приняли международную конвенцию по охране человеческой жизни на море, а обломки судна нашли на дне в 1985 году.",
+      "consequences_en": "In 1914 an international convention on the safety of life at sea was adopted, and the wreck was found on the seabed in 1985.",
+      "source_url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
     },
     {
       "id": "ww1",
@@ -1198,6 +2561,23 @@
       "source_url": "https://www.iwm.org.uk/history/first-world-war"
     },
     {
+      "id": "panama_canal",
+      "year": 1914,
+      "era": "modern",
+      "title_ru": "Открытие Панамского канала",
+      "title_en": "Opening of the Panama Canal",
+      "what_ru": "В 1914 году по новому водному пути через Панамский перешеек прошли первые суда, поднимаясь и опускаясь в системе шлюзов.",
+      "what_en": "In 1914 the first ships passed along a new waterway across the Isthmus of Panama, being raised and lowered by a system of locks.",
+      "why_ru": "Судам между Атлантическим и Тихим океанами больше не нужно было огибать всю Южную Америку, что сокращало путь на тысячи километров.",
+      "why_en": "Ships moving between the Atlantic and Pacific no longer had to sail around South America, which saved thousands of kilometres.",
+      "consequences_ru": "Канал стал одной из важнейших артерий мировой торговли, в 1999 году перешёл под управление Панамы, а в 2016 году получил новые, более крупные шлюзы.",
+      "consequences_en": "The canal became a key artery of world trade, passed to Panama's control in 1999 and gained new, larger locks in 2016.",
+      "source_url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "country_ids": [
+        "PA"
+      ]
+    },
+    {
       "id": "gallipoli_1915",
       "year": 1915,
       "end_year": 1916,
@@ -1211,7 +2591,9 @@
       "consequences_ru": "Турецкое сопротивление остановило наступление, и после тяжёлых потерь союзники вывели войска к 9 января 1916 года.",
       "consequences_en": "Turkish resistance stalled the advance, and after heavy casualties the Allies withdrew by 9 January 1916.",
       "source_url": "https://www.britannica.com/event/Gallipoli-Campaign",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "russian_rev",
@@ -1225,7 +2607,10 @@
       "why_en": "War, social crisis and monarchical weakness broke the old order.",
       "consequences_ru": "Возникло советское государство, повлиявшее на политику XX века.",
       "consequences_en": "A Soviet state emerged and shaped twentieth-century politics.",
-      "source_url": "https://history.state.gov/historicaldocuments/frus1917/papers"
+      "source_url": "https://history.state.gov/historicaldocuments/frus1917/papers",
+      "country_ids": [
+        "RU"
+      ]
     },
     {
       "id": "samsun_1919",
@@ -1240,7 +2625,9 @@
       "consequences_ru": "Вопреки османским властям он начал организовывать сопротивление; затем прошли конгрессы в Эрзуруме и Сивасе.",
       "consequences_en": "Despite official Ottoman opposition he began organizing resistance, followed by congresses at Erzurum and Sivas.",
       "source_url": "https://www.britannica.com/place/Turkey/History",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "nineteenth_amendment",
@@ -1255,7 +2642,26 @@
       "consequences_ru": "Поправка стала важной правовой опорой для расширения политического участия женщин, хотя иные дискриминационные препятствия для многих женщин сохранялись.",
       "consequences_en": "The amendment became an important legal foundation for women's political participation, although other discriminatory barriers to voting remained for many women.",
       "source_url": "https://www.archives.gov/milestone-documents/19th-amendment",
-      "country_ids": ["US"]
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "tut_tomb",
+      "year": 1922,
+      "era": "modern",
+      "title_ru": "Гробница Тутанхамона найдена",
+      "title_en": "Tutankhamun's tomb found",
+      "what_ru": "В ноябре 1922 года экспедиция Говарда Картера в Долине царей нашла вход в погребение юного фараона, скрытое под завалами.",
+      "what_en": "In November 1922 Howard Carter's expedition in the Valley of the Kings found the entrance to the young pharaoh's burial, hidden under debris.",
+      "why_ru": "Учёным досталась редчайшая находка: почти нетронутое царское погребение с тысячами предметов, включая золотую маску.",
+      "why_en": "Scholars gained an exceptionally rare find: an almost intact royal burial with thousands of objects, including a golden mask.",
+      "consequences_ru": "Разбор и консервация находок заняли около десяти лет, а интерес к египетским древностям охватил весь мир.",
+      "consequences_en": "Clearing and conserving the finds took about ten years, and enthusiasm for Egyptian antiquities spread across the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Discovery_of_the_tomb_of_Tutankhamun",
+      "country_ids": [
+        "EG"
+      ]
     },
     {
       "id": "turkish_republic_1923",
@@ -1270,7 +2676,9 @@
       "consequences_ru": "Мустафа Кемаль возглавлял республику до 1938 года, а 20 апреля 1924 года была принята полная республиканская конституция.",
       "consequences_en": "Mustafa Kemal led the republic until 1938, and a full republican constitution was adopted on 20 April 1924.",
       "source_url": "https://www.britannica.com/place/Turkey/History",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "caliphate_abolished_1924",
@@ -1285,7 +2693,9 @@
       "consequences_ru": "В 1924 году упразднили также религиозные суды и школы, и страна пошла по пути светских реформ.",
       "consequences_en": "Religious courts and schools were abolished in 1924 too, and the country moved on with secular reforms.",
       "source_url": "https://www.britannica.com/place/Turkey/History",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "penicillin",
@@ -1300,7 +2710,9 @@
       "consequences_ru": "В 1945 году Флеминг разделил Нобелевскую премию за открытие пенициллина и его лечебное действие.",
       "consequences_en": "In 1945 Fleming shared the Nobel Prize for penicillin and its curative effect.",
       "source_url": "https://www.nobelprize.org/prizes/medicine/1945/ceremony-speech/",
-      "country_ids": ["GB"]
+      "country_ids": [
+        "GB"
+      ]
     },
     {
       "id": "salt_march",
@@ -1315,7 +2727,9 @@
       "consequences_ru": "Поход стал образцом массового гражданского неповиновения британским законам.",
       "consequences_en": "The march became a model of mass civil disobedience to British law.",
       "source_url": "https://whc.unesco.org/en/tentativelists/7042/",
-      "country_ids": ["IN"]
+      "country_ids": [
+        "IN"
+      ]
     },
     {
       "id": "turkish_women_suffrage_1934",
@@ -1330,7 +2744,9 @@
       "consequences_ru": "Женщины получили право голоса и доступ в парламент.",
       "consequences_en": "Women gained the right to vote and to sit in parliament.",
       "source_url": "https://www.ktb.gov.tr/EN-103945/1934.html",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
     },
     {
       "id": "ww2",
@@ -1347,6 +2763,59 @@
       "source_url": "https://www.iwm.org.uk/history/second-world-war"
     },
     {
+      "id": "leningrad",
+      "year": 1941,
+      "end_year": 1944,
+      "era": "modern",
+      "title_ru": "Блокада Ленинграда",
+      "title_en": "Siege of Leningrad",
+      "what_ru": "С сентября 1941 года город на Неве был отрезан по суше от остальной страны, и продовольствие доставляли по воздуху и через Ладожское озеро.",
+      "what_en": "From September 1941 the city on the Neva was cut off from the rest of the country by land, and food had to be brought in by air and across Lake Ladoga.",
+      "why_ru": "Сотни тысяч жителей погибли от голода и холода, но город не сдался и сковывал значительные силы немецких и финских войск.",
+      "why_en": "Hundreds of thousands of residents died of hunger and cold, yet the city did not surrender and tied down large German and Finnish forces.",
+      "consequences_ru": "В январе 1943 года кольцо прорвали, в январе 1944 года блокаду сняли полностью, а позднее Ленинград получил звание города-героя.",
+      "consequences_en": "The ring was broken in January 1943 and fully lifted in January 1944, and Leningrad was later awarded the title of Hero City.",
+      "source_url": "https://en.wikipedia.org/wiki/Siege_of_Leningrad",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "stalingrad",
+      "year": 1942,
+      "end_year": 1943,
+      "era": "modern",
+      "title_ru": "Сталинградская битва",
+      "title_en": "Battle of Stalingrad",
+      "what_ru": "Летом 1942 года начались бои за город на Волге, а в феврале 1943 года окружённая немецкая шестая армия капитулировала.",
+      "what_en": "Fighting for the city on the Volga began in the summer of 1942, and in February 1943 the encircled German Sixth Army surrendered.",
+      "why_ru": "Поражение сорвало немецкое наступление того года и передало стратегическую инициативу на Восточном фронте советской стороне.",
+      "why_en": "The defeat ended Germany's offensive of that year and passed the strategic initiative on the Eastern Front to the Soviet side.",
+      "consequences_ru": "Советские войска перешли к широкому наступлению, а после Курской битвы того же 1943 года инициатива закрепилась за ними окончательно.",
+      "consequences_en": "Soviet forces went over to a broad advance, and after the Battle of Kursk later in 1943 the initiative remained firmly with them.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "d_day",
+      "year": 1944,
+      "era": "modern",
+      "title_ru": "Высадка в Нормандии",
+      "title_en": "Normandy landings",
+      "what_ru": "6 июня 1944 года союзные войска пересекли Ла-Манш и высадились на побережье Франции с моря и с воздуха.",
+      "what_en": "On 6 June 1944 Allied troops crossed the English Channel and landed on the coast of France from the sea and from the air.",
+      "why_ru": "Крупнейшая в истории морская десантная операция открыла второй фронт в Западной Европе, которого давно ждал СССР.",
+      "why_en": "The largest seaborne invasion in history opened the second front in Western Europe that the Soviet Union had long been waiting for.",
+      "consequences_ru": "В августе был освобождён Париж, а Германии пришлось воевать на два фронта вплоть до капитуляции в мае 1945 года.",
+      "consequences_en": "Paris was liberated in August, and Germany had to fight on two fronts until its surrender in May 1945.",
+      "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "country_ids": [
+        "FR"
+      ]
+    },
+    {
       "id": "un",
       "year": 1945,
       "era": "contemporary",
@@ -1358,7 +2827,27 @@
       "why_en": "States sought a mechanism for collective security.",
       "consequences_ru": "ООН стала центральной площадкой международной дипломатии и гуманитарной работы.",
       "consequences_en": "The UN became a central forum for diplomacy and humanitarian work.",
-      "source_url": "https://www.un.org/en/about-us/history-of-the-un"
+      "source_url": "https://www.un.org/en/about-us/history-of-the-un",
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "hiroshima",
+      "year": 1945,
+      "era": "contemporary",
+      "title_ru": "Атомная бомбардировка Хиросимы",
+      "title_en": "Atomic bombing of Hiroshima",
+      "what_ru": "6 августа 1945 года американский самолёт сбросил на японский город атомную бомбу, разрушившую значительную его часть за считаные секунды.",
+      "what_en": "On 6 August 1945 an American aircraft dropped an atomic bomb on the Japanese city, destroying much of it within seconds.",
+      "why_ru": "Ядерное оружие впервые применили в войне: десятки тысяч людей погибли сразу, многие умерли позже от ран и облучения.",
+      "why_en": "Nuclear weapons were used in war for the first time: tens of thousands died at once, and many more later from injuries and radiation.",
+      "consequences_ru": "Через три дня бомбу сбросили на Нагасаки, в сентябре Япония подписала капитуляцию, а в мире началась эпоха ядерного сдерживания.",
+      "consequences_en": "Three days later a bomb fell on Nagasaki, Japan signed its surrender in September, and the world entered the age of nuclear deterrence.",
+      "source_url": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+      "country_ids": [
+        "JP"
+      ]
     },
     {
       "id": "india",
@@ -1372,7 +2861,28 @@
       "why_en": "Anti-colonial mobilisation and conflict over representation met at Britain's withdrawal.",
       "consequences_ru": "Независимость сопровождалась массовым переселением и насилием.",
       "consequences_en": "Independence was accompanied by mass migration and violence.",
-      "source_url": "https://www.bl.uk/people/mahatma-gandhi"
+      "source_url": "https://www.bl.uk/people/mahatma-gandhi",
+      "country_ids": [
+        "IN",
+        "PK"
+      ]
+    },
+    {
+      "id": "transistor",
+      "year": 1947,
+      "era": "contemporary",
+      "title_ru": "Изобретение транзистора",
+      "title_en": "Invention of the transistor",
+      "what_ru": "В декабре 1947 года в американских Лабораториях Белла показали полупроводниковый прибор, способный усиливать электрический сигнал.",
+      "what_en": "In December 1947 researchers at Bell Laboratories in the United States demonstrated a semiconductor device that could amplify a signal.",
+      "why_ru": "Появилась замена электронной лампе: намного меньше по размеру и гораздо экономнее в расходе энергии.",
+      "why_en": "It offered a replacement for the vacuum tube that was far smaller and used much less power.",
+      "consequences_ru": "Бардин, Браттейн и Шокли получили в 1956 году Нобелевскую премию, а транзисторы стали основой микросхем и компьютеров.",
+      "consequences_en": "Bardeen, Brattain and Shockley received the Nobel Prize in 1956, and transistors became the basis of microchips and computers.",
+      "source_url": "https://en.wikipedia.org/wiki/History_of_the_transistor",
+      "country_ids": [
+        "US"
+      ]
     },
     {
       "id": "universal_declaration",
@@ -1387,7 +2897,9 @@
       "consequences_ru": "Декларация не является договором, но стала ориентиром для международных норм прав человека и последующих договоров.",
       "consequences_en": "The declaration is not a treaty, but became a reference point for international human-rights norms and later treaties.",
       "source_url": "https://www.un.org/en/about-us/udhr/history-of-the-declaration",
-      "country_ids": ["FR"]
+      "country_ids": [
+        "FR"
+      ]
     },
     {
       "id": "turkey_nato_1952",
@@ -1402,7 +2914,43 @@
       "consequences_ru": "До 1960-х годов внешняя политика строилась на близости к Западу, а в 1955 году Турция вошла в Организацию Центрального договора.",
       "consequences_en": "Until the 1960s foreign policy rested on close ties with the West, and in 1955 Turkey joined the Central Treaty Organization.",
       "source_url": "https://www.britannica.com/place/Turkey/Foreign-affairs-since-1950",
-      "country_ids": ["TR"]
+      "country_ids": [
+        "TR"
+      ]
+    },
+    {
+      "id": "dna",
+      "year": 1953,
+      "era": "contemporary",
+      "title_ru": "Двойная спираль ДНК",
+      "title_en": "DNA double helix",
+      "what_ru": "В 1953 году Джеймс Уотсон и Фрэнсис Крик предложили модель молекулы из двух закрученных цепей, опираясь на данные Розалинд Франклин.",
+      "what_en": "In 1953 James Watson and Francis Crick proposed a model of a molecule with two twisted strands, drawing on Rosalind Franklin's data.",
+      "why_ru": "Парное соединение оснований объясняло, как наследственная информация может точно копироваться при делении клетки.",
+      "why_en": "The pairing of bases explained how hereditary information could be copied accurately when a cell divides.",
+      "consequences_ru": "Были расшифрованы генетический код и позднее геном человека, появились генная инженерия и установление личности по ДНК.",
+      "consequences_en": "The genetic code and later the human genome were deciphered, and genetic engineering and DNA identification emerged.",
+      "source_url": "https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "everest_climb",
+      "year": 1953,
+      "era": "contemporary",
+      "title_ru": "Первое восхождение на Эверест",
+      "title_en": "First ascent of Everest",
+      "what_ru": "29 мая 1953 года новозеландец Эдмунд Хиллари и шерпа Тенцинг Норгей из британской экспедиции поднялись на высочайшую вершину Земли.",
+      "what_en": "On 29 May 1953 Edmund Hillary of New Zealand and the Sherpa Tenzing Norgay, members of a British expedition, stood on Earth's highest summit.",
+      "why_ru": "Цель, которая не покорилась нескольким предыдущим экспедициям, оказалась достижимой для человека с кислородным снаряжением.",
+      "why_en": "A goal that had defeated several earlier expeditions proved to be within human reach with the help of oxygen equipment.",
+      "consequences_ru": "За первым успехом последовали новые маршруты и восхождения без кислородных баллонов, а Эверест стал местом массовых экспедиций.",
+      "consequences_en": "New routes and ascents without bottled oxygen followed, and in time Everest became a destination for large numbers of expeditions.",
+      "source_url": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition",
+      "country_ids": [
+        "NP"
+      ]
     },
     {
       "id": "ghana_independence",
@@ -1417,7 +2965,40 @@
       "consequences_ru": "Независимость Ганы принято считать началом деколонизации Африки, а Нкрума обещал помогать другим антиколониальным движениям.",
       "consequences_en": "Ghana’s independence is widely seen as the start of African decolonization, and Nkrumah pledged to help other anti-colonial movements.",
       "source_url": "https://history.state.gov/countries/ghana",
-      "country_ids": ["GH"]
+      "country_ids": [
+        "GH"
+      ]
+    },
+    {
+      "id": "sputnik",
+      "year": 1957,
+      "era": "contemporary",
+      "title_ru": "Запуск первого спутника",
+      "title_en": "Launch of Sputnik 1",
+      "what_ru": "4 октября 1957 года СССР вывел на орбиту металлический шар с четырьмя антеннами, радиосигналы которого ловили по всему миру.",
+      "what_en": "On 4 October 1957 the Soviet Union put into orbit a metal sphere with four antennas whose radio signals were picked up around the world.",
+      "why_ru": "Человечество впервые создало искусственное небесное тело, а СССР показал, что располагает мощной ракетной техникой.",
+      "why_en": "Humanity had created an artificial celestial body for the first time, and the Soviet Union had shown that it possessed powerful rockets.",
+      "consequences_ru": "Началась космическая гонка: в США в 1958 году учредили НАСА, а в 1961 году в космос полетел Юрий Гагарин.",
+      "consequences_en": "The space race began: the United States founded NASA in 1958, and in 1961 Yuri Gagarin flew into space.",
+      "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "country_ids": [
+        "KZ"
+      ]
+    },
+    {
+      "id": "year_of_africa",
+      "year": 1960,
+      "era": "contemporary",
+      "title_ru": "Год Африки",
+      "title_en": "Year of Africa",
+      "what_ru": "В 1960 году независимость провозгласили семнадцать африканских государств, большинство из которых были французскими колониями.",
+      "what_en": "In 1960 seventeen African states became independent, most of them former French colonies.",
+      "why_ru": "Освободительное движение достигло переломного момента, и колониальная система на континенте стала стремительно распадаться.",
+      "why_en": "The independence movements reached a turning point, and the colonial system on the continent began to break up rapidly.",
+      "consequences_ru": "Африканские страны стали влиятельной силой в ООН, в 1963 году учредили Организацию африканского единства, хотя многие пережили конфликты.",
+      "consequences_en": "African countries became a major force in the United Nations and set up the Organisation of African Unity in 1963, though many faced conflicts.",
+      "source_url": "https://en.wikipedia.org/wiki/Year_of_Africa"
     },
     {
       "id": "gagarin",
@@ -1432,7 +3013,60 @@
       "consequences_ru": "Гагарин облетел Землю за 108 минут, а 12 апреля ООН объявила Международным днём полёта человека в космос.",
       "consequences_en": "Gagarin orbited Earth in 108 minutes, and the UN declared 12 April the International Day of Human Space Flight.",
       "source_url": "https://news.un.org/en/story/2011/04/371742",
-      "country_ids": ["RU"]
+      "country_ids": [
+        "RU"
+      ]
+    },
+    {
+      "id": "berlin_wall_built",
+      "year": 1961,
+      "era": "contemporary",
+      "title_ru": "Строительство Берлинской стены",
+      "title_en": "Building of the Berlin Wall",
+      "what_ru": "13 августа 1961 года власти ГДР начали перекрывать границу вокруг Западного Берлина, а затем возвели бетонные заграждения.",
+      "what_en": "On 13 August 1961 the East German authorities began sealing the border around West Berlin and then put up concrete barriers.",
+      "why_ru": "Оказался почти перекрыт путь, по которому жители Восточной Германии уходили на Запад, а многие семьи оказались разделены.",
+      "why_en": "A route by which East Germans had been leaving for the West was all but closed, and many families found themselves separated.",
+      "consequences_ru": "Стена на 28 лет стала символом холодной войны, пока в ноябре 1989 года переходы не открыли, а в 1990 году Германия объединилась.",
+      "consequences_en": "The Wall stood for 28 years as a symbol of the Cold War until crossings opened in November 1989, and Germany reunited in 1990.",
+      "source_url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "cuban_crisis",
+      "year": 1962,
+      "era": "contemporary",
+      "title_ru": "Карибский кризис",
+      "title_en": "Cuban Missile Crisis",
+      "what_ru": "В октябре 1962 года из-за советских ракет на Кубе США ввели морскую блокаду острова, и две державы тринадцать дней противостояли друг другу.",
+      "what_en": "In October 1962 the United States answered Soviet missiles in Cuba with a naval blockade, and the two powers faced off for thirteen days.",
+      "why_ru": "Мир подошёл к ядерной войне ближе, чем когда-либо за годы холодной войны, и лишь переговоры позволили отступить обеим сторонам.",
+      "why_en": "The world came closer to nuclear war than at any other point of the Cold War, and only negotiation let both sides step back.",
+      "consequences_ru": "Ракеты с Кубы и из Турции убрали, между Москвой и Вашингтоном установили прямую линию связи и в 1963 году ограничили ядерные испытания.",
+      "consequences_en": "Missiles left Cuba and Turkey, a direct line was set up between Moscow and Washington, and nuclear testing was restricted in 1963.",
+      "source_url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis",
+      "country_ids": [
+        "CU"
+      ]
+    },
+    {
+      "id": "tereshkova",
+      "year": 1963,
+      "era": "contemporary",
+      "title_ru": "Полёт Терешковой",
+      "title_en": "Tereshkova's space flight",
+      "what_ru": "16 июня 1963 года Валентина Терешкова стартовала на корабле «Восток-6», провела в космосе почти трое суток и сделала 48 витков.",
+      "what_en": "On 16 June 1963 Valentina Tereshkova lifted off aboard Vostok 6, spent almost three days in space and completed 48 orbits.",
+      "why_ru": "Впервые на орбите побывала женщина, и это стало новым достижением советской космической программы.",
+      "why_en": "It was the first time a woman had been in orbit, and it marked another achievement for the Soviet space programme.",
+      "consequences_ru": "Следующая женщина, Светлана Савицкая, полетела лишь в 1982 году, а в дальнейшем участие женщин в экспедициях стало обычным.",
+      "consequences_en": "The next woman, Svetlana Savitskaya, flew only in 1982, and in later years women became regular members of space crews.",
+      "source_url": "https://en.wikipedia.org/wiki/Valentina_Tereshkova",
+      "country_ids": [
+        "KZ"
+      ]
     },
     {
       "id": "civil_rights",
@@ -1447,7 +3081,26 @@
       "consequences_ru": "Он стал основой для дальнейших правовых изменений, хотя борьба за равенство продолжилась.",
       "consequences_en": "It became a basis for further legal change, though the struggle for equality continued.",
       "source_url": "https://www.archives.gov/milestone-documents/civil-rights-act",
-      "country_ids": ["US"]
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "heart_transplant",
+      "year": 1967,
+      "era": "contemporary",
+      "title_ru": "Первая пересадка сердца",
+      "title_en": "First human heart transplant",
+      "what_ru": "3 декабря 1967 года в Кейптауне хирург Кристиан Барнард пересадил пациенту сердце женщины, погибшей в аварии.",
+      "what_en": "On 3 December 1967 in Cape Town the surgeon Christiaan Barnard gave a patient the heart of a woman killed in an accident.",
+      "why_ru": "Операция доказала, что донорское сердце может работать в другом человеке, хотя пациент прожил лишь восемнадцать дней.",
+      "why_en": "The operation proved that a donor heart could work in another person, although the patient lived for only eighteen days.",
+      "consequences_ru": "С появлением более совершенных средств против отторжения такие пересадки стали признанным методом лечения и продлевают жизнь на годы.",
+      "consequences_en": "With better drugs against rejection, such transplants became an established treatment that can extend life by many years.",
+      "source_url": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+      "country_ids": [
+        "ZA"
+      ]
     },
     {
       "id": "moon",
@@ -1464,6 +3117,23 @@
       "source_url": "https://www.nasa.gov/mission/apollo-11/"
     },
     {
+      "id": "arpanet",
+      "year": 1969,
+      "era": "contemporary",
+      "title_ru": "Первое сообщение ARPANET",
+      "title_en": "First ARPANET message",
+      "what_ru": "29 октября 1969 года из Калифорнийского университета в Лос-Анджелесе в Стэнфордский исследовательский институт передали первые буквы, после чего система дала сбой.",
+      "what_en": "On 29 October 1969 the first letters were sent from the University of California, Los Angeles to the Stanford Research Institute before the system crashed.",
+      "why_ru": "Удалённые друг от друга компьютеры впервые обменялись данными по сети, где сообщения передавались отдельными пакетами.",
+      "why_en": "Distant computers exchanged data for the first time over a network in which messages travelled as separate packets.",
+      "consequences_ru": "Сеть АРПАНЕТ разрасталась, в 1983 году перешла на новые протоколы обмена и стала одной из основ современного Интернета.",
+      "consequences_en": "The ARPANET kept growing, moved to new communication protocols in 1983 and became one of the foundations of today's Internet.",
+      "source_url": "https://en.wikipedia.org/wiki/ARPANET",
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
       "id": "iran_1979",
       "year": 1979,
       "era": "contemporary",
@@ -1476,7 +3146,23 @@
       "consequences_ru": "Династия Пехлеви пала, и была создана Исламская Республика Иран.",
       "consequences_en": "The Pahlavi dynasty ended and the Islamic Republic of Iran was established.",
       "source_url": "https://www.worldhistory.org/Iranian_Revolution/",
-      "country_ids": ["IR"]
+      "country_ids": [
+        "IR"
+      ]
+    },
+    {
+      "id": "smallpox",
+      "year": 1980,
+      "era": "contemporary",
+      "title_ru": "Победа над оспой",
+      "title_en": "Eradication of smallpox",
+      "what_ru": "В 1980 году Всемирная организация здравоохранения официально объявила, что натуральная оспа искоренена на всей планете.",
+      "what_en": "In 1980 the World Health Organization officially declared that smallpox had been eradicated from the whole planet.",
+      "why_ru": "Это первый и пока единственный случай, когда человечеству удалось полностью победить болезнь людей.",
+      "why_en": "It was the first, and so far the only, time that humanity had completely wiped out a human disease.",
+      "consequences_ru": "Массовые прививки от оспы прекратили, а опыт всемирной кампании стали использовать в борьбе с другими инфекциями.",
+      "consequences_en": "Routine vaccination against smallpox was stopped, and the experience of the worldwide campaign was applied to other infections.",
+      "source_url": "https://en.wikipedia.org/wiki/Smallpox"
     },
     {
       "id": "chernobyl",
@@ -1491,7 +3177,9 @@
       "consequences_ru": "Радиоактивное заражение распространилось на значительную часть Советского Союза, включая территории Белоруссии, Украины и России.",
       "consequences_en": "Contamination spread over large parts of the Soviet Union, including Belarus, Ukraine and Russia.",
       "source_url": "https://www.un.org/en/observances/chernobyl-remembrance-day/background",
-      "country_ids": ["UA"]
+      "country_ids": [
+        "UA"
+      ]
     },
     {
       "id": "internet",
@@ -1505,7 +3193,10 @@
       "why_en": "Scientists struggled to share data across different systems.",
       "consequences_ru": "Веб изменил коммуникацию, доступ к знаниям, торговлю и политику.",
       "consequences_en": "The web changed communication, access to knowledge, commerce and politics.",
-      "source_url": "https://home.cern/science/computing/the-birth-of-the-web"
+      "source_url": "https://home.cern/science/computing/the-birth-of-the-web",
+      "country_ids": [
+        "CH"
+      ]
     },
     {
       "id": "berlin",
@@ -1520,7 +3211,43 @@
       "consequences_ru": "Событие ускорило объединение Германии и конец холодной войны в Европе.",
       "consequences_en": "It accelerated German reunification and the end of the Cold War in Europe.",
       "source_url": "https://www.bundesstiftung-aufarbeitung.de/de/vermitteln/bildung/aufbruch-umbruch/mauerfall",
-      "country_ids": ["DE"]
+      "country_ids": [
+        "DE"
+      ]
+    },
+    {
+      "id": "hubble",
+      "year": 1990,
+      "era": "contemporary",
+      "title_ru": "Запуск телескопа «Хаббл»",
+      "title_en": "Launch of the Hubble telescope",
+      "what_ru": "В апреле 1990 года космический корабль многоразового использования вывел на околоземную орбиту телескоп с зеркалом диаметром 2,4 метра.",
+      "what_en": "In April 1990 a space shuttle carried into low Earth orbit a telescope with a mirror 2.4 metres across.",
+      "why_ru": "Астрономы получили крупный инструмент, которому не мешает атмосфера, искажающая и поглощающая свет небесных тел.",
+      "why_en": "Astronomers gained a large instrument free from the atmosphere, which blurs and absorbs light coming from celestial objects.",
+      "consequences_ru": "После исправления дефекта зеркала в 1993 году телескоп передал знаменитые снимки и помог уточнить возраст Вселенной.",
+      "consequences_en": "After a flaw in the mirror was corrected in 1993, the telescope returned famous images and helped to refine the age of the universe.",
+      "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "country_ids": [
+        "US"
+      ]
+    },
+    {
+      "id": "ussr_end",
+      "year": 1991,
+      "era": "contemporary",
+      "title_ru": "Распад СССР",
+      "title_en": "Dissolution of the Soviet Union",
+      "what_ru": "В декабре 1991 года Михаил Горбачёв ушёл в отставку, и Советский Союз официально прекратил своё существование.",
+      "what_en": "In December 1991 Mikhail Gorbachev resigned, and the Soviet Union formally ceased to exist.",
+      "why_ru": "Исчезла одна из двух сверхдержав эпохи холодной войны, а пятнадцать бывших республик стали самостоятельными.",
+      "why_en": "One of the two superpowers of the Cold War era disappeared, and its fifteen former republics became independent states.",
+      "consequences_ru": "Россия заняла место СССР в Совете Безопасности ООН, было создано Содружество Независимых Государств, начались рыночные реформы.",
+      "consequences_en": "Russia took over the Soviet seat on the UN Security Council, the Commonwealth of Independent States was formed and market reforms began.",
+      "source_url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+      "country_ids": [
+        "RU"
+      ]
     },
     {
       "id": "maastricht",
@@ -1535,7 +3262,9 @@
       "consequences_ru": "Договор задал правила будущей единой валюты, внешней политики и безопасности и сотрудничества в юстиции.",
       "consequences_en": "It set the rules for a future single currency, foreign and security policy, and cooperation in justice.",
       "source_url": "https://european-union.europa.eu/principles-countries-history/history-eu/1990-99_en",
-      "country_ids": ["NL"]
+      "country_ids": [
+        "NL"
+      ]
     },
     {
       "id": "apartheid_end",
@@ -1550,7 +3279,43 @@
       "consequences_ru": "Нельсон Мандела 10 мая 1994 года стал первым чёрным президентом и возглавил правительство национального единства.",
       "consequences_en": "On 10 May 1994 Nelson Mandela became the first black president and headed a Government of National Unity.",
       "source_url": "https://sahistory.org.za/article/nelson-mandela-presidency-1994-1999",
-      "country_ids": ["ZA"]
+      "country_ids": [
+        "ZA"
+      ]
+    },
+    {
+      "id": "dolly",
+      "year": 1996,
+      "era": "contemporary",
+      "title_ru": "Рождение овечки Долли",
+      "title_en": "Birth of Dolly the sheep",
+      "what_ru": "5 июля 1996 года в Рослинском институте в Шотландии родилась овца, выращенная из клетки молочной железы взрослого животного.",
+      "what_en": "On 5 July 1996 at the Roslin Institute in Scotland a sheep was born that had been grown from a mammary gland cell of an adult animal.",
+      "why_ru": "Стало ясно, что ядро зрелой специализированной клетки можно использовать для развития целого организма млекопитающего.",
+      "why_en": "It showed that the nucleus of a mature, specialised cell could be used to produce an entire mammal.",
+      "consequences_ru": "Учёные клонировали и другие виды животных, развернулись споры об этике, а многие страны запретили клонирование человека.",
+      "consequences_en": "Scientists went on to clone other animal species, an ethical debate unfolded, and many countries banned human cloning.",
+      "source_url": "https://en.wikipedia.org/wiki/Dolly_(sheep)",
+      "country_ids": [
+        "GB"
+      ]
+    },
+    {
+      "id": "iss",
+      "year": 1998,
+      "era": "contemporary",
+      "title_ru": "Начало сборки МКС",
+      "title_en": "Assembly of the ISS begins",
+      "what_ru": "В ноябре 1998 года на орбиту запустили российский модуль «Заря», а в декабре к нему присоединили американский модуль «Юнити».",
+      "what_en": "In November 1998 the Russian module Zarya was launched into orbit, and in December the American module Unity was joined to it.",
+      "why_ru": "Пять космических агентств приступили к созданию общей лаборатории, крупнейшего пилотируемого сооружения за пределами Земли.",
+      "why_en": "Five space agencies set out to build a shared laboratory, the largest crewed structure ever assembled beyond Earth.",
+      "consequences_ru": "С ноября 2000 года на станции постоянно живут экипажи, которые проводят опыты в условиях невесомости.",
+      "consequences_en": "Crews have lived aboard the station continuously since November 2000, carrying out experiments in weightlessness.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "country_ids": [
+        "KZ"
+      ]
     },
     {
       "id": "genome",
@@ -1565,6 +3330,51 @@
       "consequences_ru": "Геномика стала важнейшим направлением биологии и медицины.",
       "consequences_en": "Genomics became a major field in biology and medicine.",
       "source_url": "https://www.genome.gov/human-genome-project"
+    },
+    {
+      "id": "higgs",
+      "year": 2012,
+      "era": "contemporary",
+      "title_ru": "Открытие бозона Хиггса",
+      "title_en": "Discovery of the Higgs boson",
+      "what_ru": "4 июля 2012 года в ЦЕРНе объявили, что на Большом адронном коллайдере обнаружена новая частица с ожидаемыми свойствами.",
+      "what_en": "On 4 July 2012 CERN announced that a new particle with the expected properties had been found at the Large Hadron Collider.",
+      "why_ru": "Получила подтверждение последняя недостающая частица Стандартной модели, связанная с механизмом появления массы у элементарных частиц.",
+      "why_en": "The last missing particle of the Standard Model, linked to how elementary particles acquire mass, had found experimental support.",
+      "consequences_ru": "В 2013 году Франсуа Энглер и Питер Хиггс получили Нобелевскую премию, а физики занялись подробным изучением свойств бозона.",
+      "consequences_en": "In 2013 François Englert and Peter Higgs received the Nobel Prize, and physicists turned to studying the boson's properties in detail.",
+      "source_url": "https://en.wikipedia.org/wiki/Higgs_boson",
+      "country_ids": [
+        "CH"
+      ]
+    },
+    {
+      "id": "black_hole",
+      "year": 2019,
+      "era": "contemporary",
+      "title_ru": "Первый снимок чёрной дыры",
+      "title_en": "First image of a black hole",
+      "what_ru": "В апреле 2019 года учёные показали изображение светящегося кольца вокруг тени сверхмассивной чёрной дыры в галактике М87.",
+      "what_en": "In April 2019 scientists unveiled an image of a glowing ring around the shadow of a supermassive black hole in the galaxy M87.",
+      "why_ru": "Сеть радиотелескопов по всему миру сработала как один огромный прибор и позволила увидеть то, что раньше только рассчитывали.",
+      "why_en": "A worldwide network of radio telescopes worked as one huge instrument and made visible what had until then only been calculated.",
+      "consequences_ru": "В 2022 году та же коллаборация представила изображение чёрной дыры в центре нашей Галактики, известной как Стрелец А*.",
+      "consequences_en": "In 2022 the same collaboration presented an image of the black hole at the centre of our own galaxy, known as Sagittarius A*.",
+      "source_url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope"
+    },
+    {
+      "id": "covid",
+      "year": 2020,
+      "era": "contemporary",
+      "title_ru": "Пандемия COVID-19",
+      "title_en": "COVID-19 pandemic",
+      "what_ru": "В 2020 году новый коронавирус распространился по всем континентам, и в марте Всемирная организация здравоохранения объявила, что началась пандемия.",
+      "what_en": "In 2020 a new coronavirus spread to every continent, and in March the World Health Organization characterised it as a pandemic.",
+      "why_ru": "Страны закрывали границы и вводили карантин, системы здравоохранения были перегружены, а учёба и работа во многом ушли в интернет.",
+      "why_en": "Countries closed borders and imposed quarantines, health systems were overstretched, and much study and work moved online.",
+      "consequences_ru": "Вакцины создали в небывало короткие сроки, а в мае 2023 года чрезвычайную ситуацию в здравоохранении объявили завершённой.",
+      "consequences_en": "Vaccines were developed in an unprecedentedly short time, and in May 2023 the global health emergency was declared over.",
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_pandemic"
     }
   ],
   "works": [

@@ -9,6 +9,9 @@ const _atlasKey = 'assets/quizipedia/knowledge_atlas.json';
 const _mediaKey = 'assets/quizipedia/atlas_media.json';
 const _firstAsset = 'assets/quizipedia/media-works-first.png';
 const _secondAsset = 'assets/quizipedia/media-works-second.png';
+const _firstThumb = 'assets/quizipedia/media-thumb-works-first.png';
+const _secondThumb = 'assets/quizipedia/media-thumb-works-second.png';
+const _images = {_firstAsset, _secondAsset, _firstThumb, _secondThumb};
 
 class _WorkMediaBundle extends CachingAssetBundle {
   final requested = <String>[];
@@ -34,15 +37,13 @@ class _WorkMediaBundle extends CachingAssetBundle {
     requested.add(key);
     if (key == 'AssetManifest.bin') {
       return StandardMessageCodec().encodeMessage({
-        _firstAsset: [
-          {'asset': _firstAsset},
-        ],
-        _secondAsset: [
-          {'asset': _secondAsset},
-        ],
+        for (final image in _images)
+          image: [
+            {'asset': image},
+          ],
       })!;
     }
-    if (key != _firstAsset && key != _secondAsset) {
+    if (!_images.contains(key)) {
       throw StateError('Unexpected binary asset: $key');
     }
     return ByteData.sublistView(_imageBytes);
@@ -51,7 +52,7 @@ class _WorkMediaBundle extends CachingAssetBundle {
   @override
   Future<ImmutableBuffer> loadBuffer(String key) async {
     requested.add(key);
-    if (key != _firstAsset && key != _secondAsset) {
+    if (!_images.contains(key)) {
       throw StateError('Unexpected image buffer: $key');
     }
     return ImmutableBuffer.fromUint8List(_imageBytes);
@@ -62,6 +63,7 @@ Map<String, String> _media(String id, String asset) => {
   'scope': 'works',
   'id': id,
   'asset': asset,
+  'thumbnail_asset': asset.replaceFirst('media-', 'media-thumb-'),
   'source_url': 'https://commons.wikimedia.org/wiki/File:$id.png',
   'attribution': 'Test author',
   'license': 'Public domain',
@@ -131,40 +133,44 @@ void main() {
     );
   });
 
-  testWidgets('culture work media loads only after its detail is selected', (
-    tester,
-  ) async {
-    final bundle = _WorkMediaBundle();
-    await tester.pumpWidget(
-      MaterialApp(
-        home: DefaultAssetBundle(
-          bundle: bundle,
-          child: KnowledgeAtlasPage(section: 'culture', bundle: bundle),
+  testWidgets(
+    'the list loads small covers, the full picture waits for its detail',
+    (tester) async {
+      final bundle = _WorkMediaBundle();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DefaultAssetBundle(
+            bundle: bundle,
+            child: KnowledgeAtlasPage(section: 'culture', bundle: bundle),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      bundle.requested.where((key) => key.contains('media-works-')),
-      isEmpty,
-      reason: 'The catalog list must not request work cover files.',
-    );
+      expect(
+        bundle.requested.where((key) => key.contains('media-works-')),
+        isEmpty,
+        reason: 'The catalog list must not request full-size covers.',
+      );
 
-    final firstWork = find.byKey(const Key('knowledge-work-first'));
-    await tester.ensureVisible(firstWork);
-    await tester.pumpAndSettle();
-    await tester.tap(firstWork);
-    await tester.pumpAndSettle();
+      final firstWork = find.byKey(const Key('knowledge-work-first'));
+      await tester.ensureVisible(firstWork);
+      await tester.pumpAndSettle();
+      await tester.tap(firstWork);
+      await tester.pumpAndSettle();
 
-    expect(find.text('First work'), findsWidgets);
-    expect(bundle.requested, contains(_mediaKey));
-    final cover = find.byType(Image);
-    expect(cover, findsOneWidget);
-    await tester.ensureVisible(cover);
-    await tester.pumpAndSettle();
-    expect(bundle.requested.where((key) => key == _firstAsset), hasLength(1));
-    expect(bundle.requested.where((key) => key == _secondAsset), isEmpty);
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.text('First work'), findsWidgets);
+      expect(bundle.requested, contains(_mediaKey));
+      final cover = find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Image),
+      );
+      expect(cover, findsOneWidget);
+      await tester.ensureVisible(cover);
+      await tester.pumpAndSettle();
+      expect(bundle.requested.where((key) => key == _firstAsset), hasLength(1));
+      expect(bundle.requested.where((key) => key == _secondAsset), isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
