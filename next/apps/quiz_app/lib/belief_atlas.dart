@@ -365,7 +365,7 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
                     label: Text(_t('Reset', 'Сбросить')),
                   ),
                   FilterChip(
-                    label: Text(_t('Full graph', 'Весь граф')),
+                    label: Text(_t('Full graph', 'Вся схема')),
                     selected: _full,
                     onSelected: (v) => setState(() => _full = v),
                   ),
@@ -374,14 +374,14 @@ class _BeliefAtlasPageState extends State<BeliefAtlasPage> {
               Text(
                 _t(
                   'Pinch to zoom and drag the graph. Choosing a node never changes your view.',
-                  'Масштабируйте щипком и перетаскивайте граф. Выбор узла не меняет вид.',
+                  'Схему можно двигать и приближать двумя пальцами.',
                 ),
                 style: Theme.of(c).textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
               _Detail(node: _node, atlas: a, ru: _ru, onTap: _choose),
               Text(
-                _t('Accessible list', 'Доступный список'),
+                _t('Everyone in the atlas', 'Все в атласе'),
                 style: Theme.of(c).textTheme.titleMedium,
               ),
               _NodeList(

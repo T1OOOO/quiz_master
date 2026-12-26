@@ -1065,7 +1065,7 @@ class _StarList extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        russian ? 'Звёзды: доступный список' : 'Stars: accessible list'.tr,
+        russian ? 'Звёзды созвездия' : 'Stars of the constellation'.tr,
         style: Theme.of(context).textTheme.titleSmall,
       ),
       const SizedBox(height: 4),
