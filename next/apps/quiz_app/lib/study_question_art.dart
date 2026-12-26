@@ -149,6 +149,14 @@ class _QuestionArt extends StatelessWidget {
           ),
         ),
       );
+      // The credit stays readable but takes one quiet line, not two bold ones.
+      final credit = TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        textStyle: Theme.of(context).textTheme.bodySmall,
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        minimumSize: const Size(0, 32),
+      );
       Widget expanded() => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -158,6 +166,7 @@ class _QuestionArt extends StatelessWidget {
               alignment: WrapAlignment.center,
               children: [
                 TextButton(
+                  style: credit,
                   onPressed: () =>
                       launchUrl(Uri.parse('https://openmoji.org/')),
                   child: Text(
@@ -165,6 +174,7 @@ class _QuestionArt extends StatelessWidget {
                   ),
                 ),
                 TextButton(
+                  style: credit,
                   onPressed: () => launchUrl(
                     Uri.parse(
                       'https://creativecommons.org/licenses/by-sa/4.0/',

@@ -1348,14 +1348,6 @@ class StudyArticlePage extends ConsumerWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (practice.isNotEmpty)
-                              _StudyPracticeGuide(
-                                questions: practice,
-                                russian:
-                                    Localizations.localeOf(context)
-                                        .languageCode ==
-                                    'ru',
-                              ),
                             _StudyArticleCard(
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
@@ -1424,6 +1416,14 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
+                            if (practice.isNotEmpty)
+                              _StudyPracticeGuide(
+                                questions: practice,
+                                russian:
+                                    Localizations.localeOf(context)
+                                        .languageCode ==
+                                    'ru',
+                              ),
                             if (_studyCaseStudies[module.id]
                                 case final String caseStudy)
                               _StudySubjectCaseStudy(markdown: caseStudy),
@@ -1597,16 +1597,21 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
           for (final question in visible)
             Card(
               key: ValueKey(question.id),
-              margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              // The guide already has a frame of its own.
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // The card states the fact: the subject first, then the
-                    // explanation and the extra detail. The practice question
-                    // is only a small reference line, and the picture takes a
-                    // third of a wide card or the full width of a narrow one.
+                    // The card states the fact: the subject in large type, then
+                    // the explanation and the extra detail. The practice
+                    // question is a quiet line below it, since many answers
+                    // make little sense alone. The picture takes a third of a wide
+                    // card or the full width of a narrow one.
                     FutureBuilder<_StudyArtIndex>(
                       future: _StudyArtIndex.instance,
                       builder: (context, art) => LayoutBuilder(
@@ -1624,6 +1629,13 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
                               const SizedBox(height: 8),
                               Text(
                                 question.explanation,
@@ -1632,13 +1644,6 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                 ),
                               ),
                               _StudyExtraFact(question.additionalFact),
-                              const SizedBox(height: 8),
-                              Text(
-                                '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
                             ],
                           );
                           if (art.data?.rows[question.id] == null) return text;
