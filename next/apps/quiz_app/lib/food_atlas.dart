@@ -14,11 +14,15 @@ import 'package:url_launcher/url_launcher.dart';
 import 'food_atlas_models.dart';
 import 'ui_text.dart';
 
+part 'food_photos.g.dart';
+
 const _foodPhotoOverrides = <String, _FoodPhoto>{
+  ..._dishPhotos,
   // The shared atlas-media manifest predates the standalone Wikimedia image.
   // Do not fall back to its decorative atlas cell: it is not a dish photograph.
   'bibimbap': _FoodPhoto(
     asset: 'assets/quizipedia/world-dish-bibimbap.webp',
+    thumbnail: 'assets/quizipedia/world-dish-bibimbap-thumb.webp',
     attribution: 'Sous Chef · Wikimedia Commons',
     license: 'CC BY 2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg',
@@ -31,13 +35,14 @@ String? foodDishPhotoAsset(String dishId) => _foodPhotoOverrides[dishId]?.asset;
 class _FoodPhoto {
   const _FoodPhoto({
     required this.asset,
+    required this.thumbnail,
     required this.attribution,
     required this.license,
     required this.sourceUrl,
     required this.licenseUrl,
   });
 
-  final String asset, attribution, license, sourceUrl, licenseUrl;
+  final String asset, thumbnail, attribution, license, sourceUrl, licenseUrl;
 }
 
 class FoodDishMedia extends StatelessWidget {
@@ -71,10 +76,10 @@ class FoodDishMedia extends StatelessWidget {
           )
         : const SizedBox.shrink();
     final image = Image.asset(
-      photo.asset,
+      compact ? photo.thumbnail : photo.asset,
       width: compact ? thumbnailSize : double.infinity,
       height: compact ? thumbnailSize : 240,
-      fit: BoxFit.contain,
+      fit: BoxFit.cover,
       errorBuilder: (context, error, stack) => missing(),
     );
     if (compact) {
@@ -345,26 +350,30 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
               onChanged: (value) => setState(() => _query = value),
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                ChoiceChip(
-                  label: Text(_t('All', 'Все')),
-                  selected: _category.isEmpty,
-                  onSelected: (_) => setState(() => _category = ''),
-                ),
-                for (final category in categories)
-                  ChoiceChip(
-                    label: Text(category),
-                    selected: _category == category,
-                    onSelected: (_) => setState(() => _category = category),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                spacing: 8,
+                children: [
+                  ActionChip(
+                    label: Text(
+                      _ascending ? _t('A–Z', 'А–Я') : _t('Z–A', 'Я–А'),
+                    ),
+                    onPressed: () => setState(() => _ascending = !_ascending),
                   ),
-                ActionChip(
-                  label: Text(_ascending ? _t('A–Z', 'А–Я') : _t('Z–A', 'Я–А')),
-                  onPressed: () => setState(() => _ascending = !_ascending),
-                ),
-              ],
+                  ChoiceChip(
+                    label: Text(_t('All', 'Все')),
+                    selected: _category.isEmpty,
+                    onSelected: (_) => setState(() => _category = ''),
+                  ),
+                  for (final category in categories)
+                    ChoiceChip(
+                      label: Text(category),
+                      selected: _category == category,
+                      onSelected: (_) => setState(() => _category = category),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             if (_selected != null) _detail(atlas, _selected!),

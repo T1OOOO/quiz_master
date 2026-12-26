@@ -5440,7 +5440,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что входит в рецепт?",
       "Ingredients and recipes",
-      155,
+      1740,
       2,
       "ingredients,steps,servings",
       "tile-food-24.webp",
@@ -5449,7 +5449,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Откуда пришло блюдо?",
       "Traditions",
-      92,
+      843,
       2,
       "category,classic_note,country,facts,origin,region,summary,variants",
       "tile-food-25.webp",

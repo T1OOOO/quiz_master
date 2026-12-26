@@ -1,3 +1,5 @@
+import 'food_sources.g.dart';
+
 /// Russian presentation labels. Canonical facts, symbols, IDs and URLs are unchanged.
 const russianLearningTerms = <String, String>{
   "Société Française de Teintures Inoffensives pour Cheveux":
@@ -292,6 +294,7 @@ const russianLearningTerms = <String, String>{
 };
 
 const russianSourceTitles = <String, String>{
+  ...foodSourceTitles,
   'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов':
       'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов',
   'Издатель «ОпенСтакс»: пути кровообращения':
