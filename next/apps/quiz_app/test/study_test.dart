@@ -19,7 +19,7 @@ void main() {
   testWidgets('theory fact picture is a third of a wide card, full width on a '
       'narrow one', (tester) async {
     // A real id from assets/study/question-art.json (a drawn diagram).
-    const id = 'science-physics-1';
+    const id = 'science-biology-1';
     final module = StudyModule(
       id: moduleFixture.id,
       title: moduleFixture.title,

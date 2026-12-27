@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/main.dart';
 import 'package:quiz_app/study_titles.dart';
-import 'package:quiz_app/ui_text.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
