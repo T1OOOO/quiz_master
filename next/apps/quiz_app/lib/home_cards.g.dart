@@ -66,7 +66,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что случилось раньше?",
       "Which came first?",
-      26,
+      25,
       2,
       "",
       "lesson-clock.webp",
@@ -75,7 +75,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как определить век по дате",
       "How to tell the century from a date",
-      26,
+      25,
       2,
       "",
       "tile-book-43.webp",
@@ -1466,7 +1466,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кому достался европейский кубок?",
       "Who won the European cup?",
-      28,
+      25,
       2,
       "",
       "lesson-cat-football.webp",
@@ -1475,7 +1475,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как устроены спортивные лиги США",
       "How US sports leagues work",
-      27,
+      25,
       2,
       "",
       "tile-life-2.webp",
@@ -6460,7 +6460,7 @@ const List<List<Object>> _studySummaries = [
     "Мифология/Греция",
     50,
   ],
-  ["history", "История: как собирать прошлое из следов", "История", 52],
+  ["history", "История: как собирать прошлое из следов", "История", 50],
   ["nature", "Природа: связи, которые работают незаметно", "Природа", 50],
   [
     "nature-evolution",
@@ -6560,7 +6560,7 @@ const List<List<Object>> _studySummaries = [
   ],
   ["library-songs", "Кто записал эту песню?", "Культовые песни", 50],
   ["library-film", "Кино по сюжету и режиссёру", "Культовые фильмы", 50],
-  ["library-teams", "Клубы и их арены", "Команды и клубы", 55],
+  ["library-teams", "Клубы и их арены", "Команды и клубы", 50],
   ["library-salads", "Салаты мира", "Виды салатов", 50],
   ["library-fruit", "Необычные плоды", "Редкие фрукты", 50],
   ["library-dance", "Танцы от вальса до брейкинга", "Танцы", 50],

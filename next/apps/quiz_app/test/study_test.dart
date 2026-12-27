@@ -420,6 +420,52 @@ void main() {
     },
   );
 
+  testWidgets('practice shows the picture its question is about', (
+    tester,
+  ) async {
+    const path = 'assets/quizipedia/world-dish-arancini.webp';
+    final module = StudyModule(
+      id: 'study-world-dishes',
+      title: 'Dishes',
+      description: 'Dishes',
+      category: 'food',
+      readingMinutesEstimate: 1,
+      articleMarkdown: '# Dishes',
+      objectives: const [],
+      sourceQuizIds: const [],
+      sources: const [],
+      questions: const [
+        StudyQuestion(
+          id: 'pictured',
+          text: 'What does the shape evoke?',
+          options: ['Etna', 'A dome', 'A shell', 'A hat'],
+          correctAnswer: 0,
+          explanation: 'The cone recalls the volcano.',
+          sourceRefs: [],
+          illustrationAsset: path,
+        ),
+      ],
+    );
+    await _pump(
+      tester,
+      StudyPracticePage(moduleId: module.id, localModule: module),
+    );
+    expect(find.byType(QuestionCard), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) => switch (widget) {
+          Image(
+            image: ResizeImage(imageProvider: AssetImage(assetName: path)),
+          ) =>
+            true,
+          Image(image: AssetImage(assetName: path)) => true,
+          _ => false,
+        },
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
     'study practice deep link opens the same article and has shared navigation',
     (tester) async {

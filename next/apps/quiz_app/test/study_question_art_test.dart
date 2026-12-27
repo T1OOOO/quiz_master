@@ -75,4 +75,47 @@ void main() {
     }
     expect(images.keys.toSet(), seen);
   });
+
+  test('questions written around a photo show it during practice', () {
+    Map<String, dynamic> read(String name) =>
+        jsonDecode(File('assets/study/$name.json').readAsStringSync());
+    final images = read('question-art')['questions'] as Map;
+    final topics = {
+      for (final module in read('catalog')['modules'])
+        module['id'] as String: module['questions'] as List,
+    };
+    const minimum = {
+      'library-art': 44,
+      'library-teams': 42,
+      'library-fruit': 3,
+      'library-salads': 4,
+      'library-classics': 1,
+      'study-drinks-world': 50,
+      'study-rare-plants': 50,
+      'study-sports-portraits': 50,
+      'study-world-dishes': 50,
+    };
+    final pictured = <String, String>{};
+    for (final MapEntry(key: id, value: least) in minimum.entries) {
+      var shown = 0;
+      for (final row in topics[id]!) {
+        final visual = images[row['id']] as List;
+        if (visual.first != 'photo') continue;
+        expect(row['illustration_asset'], visual[1], reason: row['id']);
+        pictured[row['text']] = visual[1];
+        shown++;
+      }
+      expect(shown, greaterThanOrEqualTo(least), reason: id);
+    }
+    // The mixed topics copy questions, so they must copy the picture too.
+    for (final MapEntry(key: id, value: rows) in topics.entries) {
+      if (!id.startsWith('mix-')) continue;
+      for (final row in rows) {
+        final path = pictured[row['text']];
+        if (path != null) {
+          expect(row['illustration_asset'], path, reason: row['id']);
+        }
+      }
+    }
+  });
 }

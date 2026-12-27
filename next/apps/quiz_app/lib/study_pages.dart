@@ -2543,53 +2543,32 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                 : null;
             final size = MediaQuery.sizeOf(context);
             final compact = size.height < 500;
-            final showPhoto =
-                const {
-                  'guinea-pigs',
-                  'library-film',
-                  'library-teams',
-                }.contains(module.id) &&
-                question.illustrationAsset != null;
-            final illustration = showPhoto
-                ? Row(
+            // Only questions written around a picture carry one; a picture
+            // that would give the answer away stays in the theory.
+            final pictures = [
+              question.illustrationAsset,
+              question.secondIllustrationAsset,
+            ].whereType<String>().toList();
+            final illustration = pictures.isEmpty
+                ? null
+                : Row(
                     children: [
-                      for (final path in [
-                        question.illustrationAsset,
-                        question.secondIllustrationAsset,
-                      ].whereType<String>())
+                      for (final path in pictures)
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.all(3),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image(
-                                image: AssetImage(path),
-                                height: compact ? 108 : 154,
-                                loadingBuilder: (context, child, event) =>
-                                    event == null
-                                    ? child
-                                    : SizedBox(
-                                        height: compact ? 108 : 154,
-                                        child: Center(
-                                          child: LinearProgressIndicator(
-                                            value:
-                                                (event.expectedTotalBytes ??
-                                                        0) >
-                                                    0
-                                                ? event.cumulativeBytesLoaded /
-                                                      event.expectedTotalBytes!
-                                                : null,
-                                          ),
-                                        ),
-                                      ),
-                                fit: BoxFit.contain,
-                              ),
+                            child: _ReadingImage(
+                              path: path,
+                              maxHeight: compact
+                                  ? 108
+                                  : pictures.length > 1
+                                  ? 154
+                                  : (size.height * .27).clamp(154.0, 320.0),
                             ),
                           ),
                         ),
                     ],
-                  )
-                : null;
+                  );
             final card = QuestionCard(
               key: ValueKey(question.id),
               question: publicQuestion,
@@ -2828,8 +2807,14 @@ Future<void> _openStudyUrl(String? value) async {
 }
 
 class _ReadingImage extends StatelessWidget {
-  const _ReadingImage({required this.path, this.caption, this.compact = false});
+  const _ReadingImage({
+    required this.path,
+    this.caption,
+    this.compact = false,
+    this.maxHeight,
+  });
   final bool compact;
+  final double? maxHeight;
   final String path;
   final String? caption;
 
@@ -2881,15 +2866,17 @@ class _ReadingImage extends StatelessWidget {
               ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxHeight: compact
-                      ? (MediaQuery.sizeOf(context).height * .19).clamp(
-                          108.0,
-                          164.0,
-                        )
-                      : (MediaQuery.sizeOf(context).height * .52).clamp(
-                          210.0,
-                          460.0,
-                        ),
+                  maxHeight:
+                      maxHeight ??
+                      (compact
+                          ? (MediaQuery.sizeOf(context).height * .19).clamp(
+                              108.0,
+                              164.0,
+                            )
+                          : (MediaQuery.sizeOf(context).height * .52).clamp(
+                              210.0,
+                              460.0,
+                            )),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
