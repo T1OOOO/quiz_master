@@ -396,7 +396,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         ),
       for (final entry in factPracticeSections.entries)
         (
-          title: t('Факты: ${entry.value.$1}', 'Facts: ${entry.value.$2}'),
+          title: ru
+              ? 'Факты: ${entry.value.$1}'
+              : uiText('Facts: {0}', [entry.value.$2.tr]),
           topic: _factTopic(entry.key),
           path: '/play/fact-${entry.key}',
           keywords: '',
@@ -442,7 +444,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
       if (compact)
         for (final row in _studySummaries)
           (
-            title: row[1] as String,
+            title: ru
+                ? row[1] as String
+                : (studyTitlesEn[row[0]] ?? row[1] as String).tr,
             topic: _studyLibraryFolder(row[2] as String).split('/').first,
             path: '/study/${row[0]}/practice',
             keywords: row[2] as String,
@@ -503,7 +507,10 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             'Athlete biographies',
           ),
           'Команды и клубы' => t('Справочник команд', 'Team directory'),
-          _ => t('Справочник «$category»', '$category · Reference'),
+          _ =>
+            ru
+                ? 'Справочник «$category»'
+                : uiText('{0} · Reference', [categoryLabel(context, category)]),
         },
         topic: topic,
         path: path,

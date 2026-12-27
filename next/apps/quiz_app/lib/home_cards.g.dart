@@ -5,7 +5,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/geography-countries": [
     [
       "Как найти точку на глобусе",
-      "Part 1",
+      "How to find a point on the globe",
       26,
       2,
       "",
@@ -14,7 +14,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай город по координатам",
-      "Part 2",
+      "Name the city by its coordinates",
       26,
       2,
       "",
@@ -25,7 +25,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/geography-maps": [
     [
       "Читаем рельеф на карте",
-      "Part 1",
+      "Reading relief on a map",
       26,
       2,
       "",
@@ -34,7 +34,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как измерить путь по карте",
-      "Part 2",
+      "How to measure a route on a map",
       26,
       2,
       "",
@@ -45,7 +45,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/greek-mythology": [
     [
       "Кто есть кто на Олимпе",
-      "Part 1",
+      "Who is who on Olympus",
       26,
       2,
       "",
@@ -54,7 +54,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как греки представляли начало мира",
-      "Part 2",
+      "How the Greeks pictured the beginning",
       26,
       2,
       "",
@@ -65,7 +65,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/history": [
     [
       "Что случилось раньше?",
-      "Part 1",
+      "Which came first?",
       26,
       2,
       "",
@@ -74,7 +74,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как определить век по дате",
-      "Part 2",
+      "How to tell the century from a date",
       26,
       2,
       "",
@@ -85,7 +85,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/nature": [
     [
       "Что связывает обитателей экосистемы",
-      "Part 1",
+      "What ties an ecosystem together",
       26,
       2,
       "",
@@ -94,7 +94,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "К какому классу относится животное?",
-      "Part 2",
+      "Which class does the animal belong to?",
       26,
       2,
       "",
@@ -105,7 +105,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/nature-evolution": [
     [
       "Как работает естественный отбор",
-      "Part 1",
+      "How natural selection works",
       26,
       2,
       "",
@@ -114,7 +114,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как меняется генофонд популяции",
-      "Part 2",
+      "How a gene pool changes",
       25,
       2,
       "",
@@ -125,7 +125,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-biology": [
     [
       "Как устроена двойная спираль ДНК",
-      "Part 1",
+      "How the double helix is built",
       26,
       2,
       "",
@@ -134,7 +134,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как клетка читает генетический код",
-      "Part 2",
+      "How a cell reads the genetic code",
       26,
       2,
       "",
@@ -145,7 +145,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-chemistry": [
     [
       "Из чего состоит атом",
-      "Part 1",
+      "What an atom is made of",
       25,
       2,
       "",
@@ -154,7 +154,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как определить заряд частицы",
-      "Part 2",
+      "How to work out a particle's charge",
       25,
       2,
       "",
@@ -165,7 +165,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-physics": [
     [
       "Как силы меняют движение тела",
-      "Part 1",
+      "How forces change motion",
       25,
       2,
       "",
@@ -174,7 +174,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Рассчитай ускорение",
-      "Part 2",
+      "Work out the acceleration",
       25,
       2,
       "",
@@ -185,7 +185,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-astronomy": [
     [
       "Как Луна обращается вокруг Земли",
-      "Part 1",
+      "How the Moon orbits the Earth",
       26,
       2,
       "",
@@ -194,7 +194,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Почему меняются фазы Луны",
-      "Part 2",
+      "Why the Moon has phases",
       26,
       2,
       "",
@@ -205,7 +205,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-geology": [
     [
       "Как образуются горные породы",
-      "Part 1",
+      "How rocks form",
       25,
       2,
       "",
@@ -214,7 +214,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что скрыто под земной корой",
-      "Part 2",
+      "What lies beneath the crust",
       25,
       2,
       "",
@@ -225,7 +225,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-ecology": [
     [
       "Кто кого ест в природе",
-      "Part 1",
+      "Who eats whom in nature",
       26,
       2,
       "",
@@ -234,7 +234,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как среда влияет на численность вида",
-      "Part 2",
+      "How surroundings shape a population",
       25,
       2,
       "",
@@ -245,7 +245,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-phoneme": [
     [
       "Когда один звук меняет смысл",
-      "Part 1",
+      "When one sound changes the meaning",
       25,
       2,
       "",
@@ -254,7 +254,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем различаются согласные",
-      "Part 2",
+      "How consonants differ",
       25,
       2,
       "",
@@ -265,7 +265,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-morpheme": [
     [
       "Как устроено слово",
-      "Part 1",
+      "How a word is built",
       25,
       2,
       "",
@@ -274,7 +274,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Найди границы морфем",
-      "Part 2",
+      "Find where the morphemes meet",
       25,
       2,
       "",
@@ -285,7 +285,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-homonyms": [
     [
       "Одно слово с разными значениями",
-      "Part 1",
+      "One word, different meanings",
       25,
       2,
       "",
@@ -294,7 +294,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить омонимы в речи",
-      "Part 2",
+      "Telling homonyms apart in speech",
       25,
       2,
       "",
@@ -305,7 +305,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-idiom": [
     [
       "Вспомни выражение по ситуации",
-      "Part 1",
+      "Recall the idiom for the situation",
       25,
       2,
       "",
@@ -314,7 +314,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что на самом деле значит эта фраза?",
-      "Part 2",
+      "What does this phrase really mean?",
       25,
       2,
       "",
@@ -325,7 +325,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/opera-carmen": [
     [
       "Кто поёт в опере «Кармен»?",
-      "Part 1",
+      "Who sings in \"Carmen\"?",
       25,
       2,
       "",
@@ -334,7 +334,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Герои «Кармен» и их выбор",
-      "Part 2",
+      "The characters of \"Carmen\" and their choices",
       25,
       2,
       "",
@@ -345,7 +345,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-apollo11": [
     [
       "Как «Аполлон-11» добрался до Луны",
-      "Part 1",
+      "How Apollo 11 reached the Moon",
       25,
       2,
       "",
@@ -354,7 +354,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Первые шаги человека на Луне",
-      "Part 2",
+      "The first steps on the Moon",
       25,
       2,
       "",
@@ -365,7 +365,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-voyager": [
     [
       "Куда отправились «Вояджеры»?",
-      "Part 1",
+      "Where did the Voyagers go?",
       25,
       2,
       "",
@@ -374,7 +374,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что увидели «Вояджеры» у планет-гигантов",
-      "Part 2",
+      "What the Voyagers saw at the giant planets",
       25,
       2,
       "",
@@ -385,7 +385,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-cassini": [
     [
       "Как «Гюйгенс» сел на Титан",
-      "Part 1",
+      "How Huygens landed on Titan",
       25,
       2,
       "",
@@ -394,7 +394,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что «Кассини» узнал о Сатурне",
-      "Part 2",
+      "What Cassini learned about Saturn",
       25,
       2,
       "",
@@ -405,7 +405,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-osiris": [
     [
       "Зачем лететь к астероиду Бенну?",
-      "Part 1",
+      "Why fly to the asteroid Bennu?",
       25,
       2,
       "",
@@ -414,7 +414,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как доставили грунт с астероида",
-      "Part 2",
+      "How the asteroid sample came home",
       25,
       2,
       "",
@@ -425,7 +425,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/cartoons-practice": [
     [
       "Кто создавал любимые мультфильмы?",
-      "Part 1",
+      "Who made our favourite cartoons?",
       25,
       2,
       "",
@@ -434,7 +434,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай мультфильм по его героям",
-      "Part 2",
+      "Name the cartoon by its characters",
       25,
       2,
       "",
@@ -445,7 +445,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/anime-practice": [
     [
       "Кто стоит за японской анимацией?",
-      "Part 1",
+      "Who stands behind Japanese animation?",
       25,
       2,
       "",
@@ -454,7 +454,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай аниме по персонажам",
-      "Part 2",
+      "Name the anime by its characters",
       25,
       2,
       "",
@@ -465,7 +465,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/games-practice": [
     [
       "Кто придумал эти видеоигры?",
-      "Part 1",
+      "Who came up with these video games?",
       25,
       2,
       "",
@@ -474,7 +474,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из какой игры этот герой?",
-      "Part 2",
+      "Which game is this hero from?",
       25,
       2,
       "",
@@ -485,7 +485,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-cocktails-classics": [
     [
       "Как смешивают классические коктейли",
-      "Part 1",
+      "How classic cocktails are mixed",
       25,
       2,
       "",
@@ -494,7 +494,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Истории знаменитых коктейлей",
-      "Part 2",
+      "Stories of famous cocktails",
       25,
       2,
       "",
@@ -505,7 +505,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-drinks-world": [
     [
       "Что пьют в разных странах?",
-      "Part 1",
+      "What do different countries drink?",
       25,
       2,
       "",
@@ -514,7 +514,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из чего заваривают напитки",
-      "Part 2",
+      "What drinks are brewed from",
       25,
       2,
       "",
@@ -525,7 +525,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-rare-plants": [
     [
       "Чем удивляют редкие растения",
-      "Part 1",
+      "What makes rare plants surprising",
       25,
       2,
       "",
@@ -534,7 +534,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как растения выживают на островах",
-      "Part 2",
+      "How plants survive on islands",
       25,
       2,
       "",
@@ -545,7 +545,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-sports-portraits": [
     [
       "Чем прославились звёзды спорта?",
-      "Part 1",
+      "What made these sports stars famous?",
       25,
       2,
       "",
@@ -554,7 +554,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай чемпиона по достижению",
-      "Part 2",
+      "Name the champion by the achievement",
       25,
       2,
       "",
@@ -565,7 +565,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-world-dishes": [
     [
       "Из какой страны это блюдо?",
-      "Part 1",
+      "Which country is this dish from?",
       25,
       2,
       "",
@@ -574,7 +574,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как готовят национальные блюда",
-      "Part 2",
+      "How national dishes are cooked",
       25,
       2,
       "",
@@ -585,7 +585,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-acting-craft": [
     [
       "Как актёр готовится к роли",
-      "Part 1",
+      "How an actor prepares for a role",
       25,
       2,
       "",
@@ -594,7 +594,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как актёры работают перед микрофоном",
-      "Part 2",
+      "How actors work at the microphone",
       25,
       2,
       "",
@@ -605,7 +605,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-music-craft": [
     [
       "Как создают звук в студии",
-      "Part 1",
+      "How sound is made in the studio",
       25,
       2,
       "",
@@ -614,7 +614,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из чего складывается мелодия",
-      "Part 2",
+      "What a melody is made of",
       25,
       2,
       "",
@@ -625,7 +625,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-film-craft": [
     [
       "Как монтаж создаёт иллюзию непрерывности",
-      "Part 1",
+      "How editing makes time look seamless",
       25,
       2,
       "",
@@ -634,7 +634,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что происходит на съёмочной площадке",
-      "Part 2",
+      "What happens on a film set",
       25,
       2,
       "",
@@ -645,7 +645,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-etymology": [
     [
       "Что прячется в словах «робот» и «магазин»?",
-      "Part 1",
+      "What hides inside \"robot\" and \"magazine\"?",
       25,
       2,
       "",
@@ -654,7 +654,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто оставил имя в календаре и словаре?",
-      "Part 2",
+      "Who left a name in the calendar and dictionary?",
       25,
       2,
       "",
@@ -665,7 +665,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-codes": [
     [
       "Как прячут и разгадывают послания?",
-      "Part 1",
+      "How are messages hidden and cracked?",
       25,
       2,
       "",
@@ -674,7 +674,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как говорят флаги, точки и полоски?",
-      "Part 2",
+      "What do flags, dots and dashes say?",
       25,
       2,
       "",
@@ -685,7 +685,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-ocean": [
     [
       "Что заставляет океан двигаться и звучать?",
-      "Part 1",
+      "What makes the ocean move and sound?",
       25,
       2,
       "",
@@ -694,7 +694,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто и как живёт в толще и на дне?",
-      "Part 2",
+      "Who lives in the deep and how?",
       25,
       2,
       "",
@@ -705,7 +705,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-weather": [
     [
       "Что рисуют на небе вода, лёд и свет?",
-      "Part 1",
+      "What do water, ice and light paint in the sky?",
       25,
       2,
       "",
@@ -714,7 +714,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что гонит ветер и как предсказать погоду?",
-      "Part 2",
+      "What drives the wind, and how is weather forecast?",
       25,
       2,
       "",
@@ -725,7 +725,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-money": [
     [
       "Что только не служило людям деньгами?",
-      "Part 1",
+      "What have people used as money?",
       25,
       2,
       "",
@@ -734,7 +734,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как деньги стали бумагой и цифрой?",
-      "Part 2",
+      "How did money turn into paper and digits?",
       25,
       2,
       "",
@@ -745,7 +745,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-everyday": [
     [
       "Что прячут вещи на столе и в кармане?",
-      "Part 1",
+      "What do things on the desk and in the pocket hide?",
       25,
       2,
       "",
@@ -754,7 +754,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как устроен дом от мыла до часов?",
-      "Part 2",
+      "How does a home work, from soap to clocks?",
       25,
       2,
       "",
@@ -765,7 +765,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-fashion": [
     [
       "Что диктовало людям силуэт?",
-      "Part 1",
+      "What dictated the silhouette?",
       25,
       2,
       "",
@@ -774,7 +774,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "О чём расскажут пуговица и клетка?",
-      "Part 2",
+      "What can a button and a check tell us?",
       25,
       2,
       "",
@@ -785,7 +785,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-festivals": [
     [
       "Как разные народы встречают обновление?",
-      "Part 1",
+      "How do different peoples greet renewal?",
       25,
       2,
       "",
@@ -794,7 +794,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем согревают тёмные дни и вечера?",
-      "Part 2",
+      "What warms the dark days and evenings?",
       25,
       2,
       "",
@@ -805,7 +805,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-maths": [
     [
       "Почему интуиция ошибается в вероятностях?",
-      "Part 1",
+      "Why does intuition fail at probability?",
       25,
       2,
       "",
@@ -814,7 +814,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Можно ли обойти все мосты по разу?",
-      "Part 2",
+      "Can you cross every bridge just once?",
       25,
       2,
       "",
@@ -825,7 +825,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-units": [
     [
       "Что прячется за метром и градусом?",
-      "Part 1",
+      "What stands behind the metre and the degree?",
       25,
       2,
       "",
@@ -834,7 +834,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как измерить поле, путь и час?",
-      "Part 2",
+      "How do you measure a field, a road and an hour?",
       25,
       2,
       "",
@@ -845,7 +845,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-effects": [
     [
       "Где нас подводит собственная голова?",
-      "Part 1",
+      "Where does our own mind trip us up?",
       25,
       2,
       "",
@@ -854,7 +854,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что скрывают кот, бритва и бабочка?",
-      "Part 2",
+      "What do a cat, a razor and a butterfly hide?",
       25,
       2,
       "",
@@ -865,7 +865,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-body": [
     [
       "Почему мы зеваем и покрываемся мурашками?",
-      "Part 1",
+      "Why do we yawn and get goosebumps?",
       25,
       2,
       "",
@@ -874,7 +874,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Можно ли верить своим чувствам?",
-      "Part 2",
+      "Can you trust your senses?",
       25,
       2,
       "",
@@ -885,7 +885,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-theatre": [
     [
       "Что скрывается под масками разных стран?",
-      "Part 1",
+      "What hides behind the world's masks?",
       25,
       2,
       "",
@@ -894,7 +894,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как делают чудеса за кулисами и на манеже?",
-      "Part 2",
+      "How are wonders made backstage and in the ring?",
       25,
       2,
       "",
@@ -905,7 +905,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-architecture": [
     [
       "Почему своды и башни не падают?",
-      "Part 1",
+      "Why don't vaults and towers fall?",
       25,
       2,
       "",
@@ -914,7 +914,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто строит соборы, мосты и странные дома?",
-      "Part 2",
+      "Who builds cathedrals, bridges and odd houses?",
       25,
       2,
       "",
@@ -925,7 +925,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-photography": [
     [
       "Как удалось удержать картинку?",
-      "Part 1",
+      "How did people manage to keep a picture?",
       25,
       2,
       "",
@@ -934,7 +934,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что камера видит лучше глаза?",
-      "Part 2",
+      "What does a camera see better than the eye?",
       25,
       2,
       "",
@@ -945,7 +945,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-colours": [
     [
       "Из чего художники добывали цвет?",
-      "Part 1",
+      "Where did painters get their colours?",
       25,
       2,
       "",
@@ -954,7 +954,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Почему мы видим именно так?",
-      "Part 2",
+      "Why do we see the way we do?",
       25,
       2,
       "",
@@ -965,7 +965,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-flight": [
     [
       "Как человек впервые оторвался от земли?",
-      "Part 1",
+      "How did people first leave the ground?",
       25,
       2,
       "",
@@ -974,7 +974,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что помогает долететь и благополучно сесть?",
-      "Part 2",
+      "What helps a flight arrive and land safely?",
       25,
       2,
       "",
@@ -985,7 +985,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-post": [
     [
       "Кто и как носил письма?",
-      "Part 1",
+      "Who carried letters, and how?",
       25,
       2,
       "",
@@ -994,7 +994,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как весть обгоняла гонца?",
-      "Part 2",
+      "How did news outrun the messenger?",
       25,
       2,
       "",
@@ -1005,7 +1005,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-medicine": [
     [
       "Как лечили до лаборатории?",
-      "Part 1",
+      "How did people heal before laboratories?",
       25,
       2,
       "",
@@ -1014,7 +1014,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как врачи выследили невидимого врага?",
-      "Part 2",
+      "How did doctors track down an unseen enemy?",
       25,
       2,
       "",
@@ -1025,7 +1025,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-forensics": [
     [
       "Что расскажут палец, пуля и пятно?",
-      "Part 1",
+      "What do a finger, a bullet and a stain reveal?",
       25,
       2,
       "",
@@ -1034,7 +1034,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто кого перехитрил?",
-      "Part 2",
+      "Who outwitted whom?",
       25,
       2,
       "",
@@ -1045,7 +1045,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-pirates": [
     [
       "Как жили под чёрным флагом?",
-      "Part 1",
+      "What was life like under the black flag?",
       25,
       2,
       "",
@@ -1054,7 +1054,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем спасались и чего боялись в море?",
-      "Part 2",
+      "What saved sailors, and what scared them?",
       25,
       2,
       "",
@@ -1065,7 +1065,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-knights": [
     [
       "Как взять замок и как удержать?",
-      "Part 1",
+      "How do you take a castle, and hold it?",
       25,
       2,
       "",
@@ -1074,7 +1074,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как становились рыцарем и мастером?",
-      "Part 2",
+      "How did one become a knight or a master?",
       25,
       2,
       "",
@@ -1085,7 +1085,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-egypt": [
     [
       "Как жили, ели и играли у Нила?",
-      "Part 1",
+      "How did people live, eat and play by the Nile?",
       25,
       2,
       "",
@@ -1094,7 +1094,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что скрывают пирамиды и гробницы?",
-      "Part 2",
+      "What do pyramids and tombs hide?",
       25,
       2,
       "",
@@ -1105,7 +1105,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-minds": [
     [
       "Кто говорит, мастерит и хитрит?",
-      "Part 1",
+      "Who talks, tinkers and tricks?",
       25,
       2,
       "",
@@ -1114,7 +1114,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как звери не сбиваются с пути?",
-      "Part 2",
+      "How do animals keep to their way?",
       25,
       2,
       "",
@@ -1125,7 +1125,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-dinosaurs": [
     [
       "Кто первым читал загадки древних костей?",
-      "Part 1",
+      "Who first read the riddles of old bones?",
       25,
       2,
       "",
@@ -1134,7 +1134,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что хранят камень, смола и мерзлота?",
-      "Part 2",
+      "What do stone, amber and permafrost keep?",
       25,
       2,
       "",
@@ -1145,7 +1145,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-volcanoes": [
     [
       "Почему одни горы льют лаву, а другие рвутся?",
-      "Part 1",
+      "Why do some mountains pour and others explode?",
       25,
       2,
       "",
@@ -1154,7 +1154,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что происходит, когда дрожит земля?",
-      "Part 2",
+      "What happens when the ground shakes?",
       25,
       2,
       "",
@@ -1165,7 +1165,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-extremes": [
     [
       "Кто живёт там, где темно или сухо?",
-      "Part 1",
+      "Who lives where it is dark or dry?",
       25,
       2,
       "",
@@ -1174,7 +1174,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто первым дошёл туда, где холодно?",
-      "Part 2",
+      "Who first reached the cold places?",
       25,
       2,
       "",
@@ -1185,7 +1185,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-insects": [
     [
       "Как они растут, поют и летят?",
-      "Part 1",
+      "How do they grow, sing and fly?",
       25,
       2,
       "",
@@ -1194,7 +1194,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто прядёт, прыгает и обманывает?",
-      "Part 2",
+      "Who spins, leaps and deceives?",
       25,
       2,
       "",
@@ -1205,7 +1205,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-railways": [
     [
       "Как железная дорога училась ездить?",
-      "Part 1",
+      "How did the railway learn to run?",
       25,
       2,
       "",
@@ -1214,7 +1214,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что скрывают дальние и подземные пути?",
-      "Part 2",
+      "What do long and underground lines hide?",
       25,
       2,
       "",
@@ -1225,7 +1225,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-computers": [
     [
       "Кто научил колёса считать?",
-      "Part 1",
+      "Who taught wheels to count?",
       25,
       2,
       "",
@@ -1234,7 +1234,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что умеют сети и роботы?",
-      "Part 2",
+      "What can networks and robots do?",
       25,
       2,
       "",
@@ -1245,7 +1245,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-illusions": [
     [
       "Что творит голова, пока мы спим?",
-      "Part 1",
+      "What does the mind do while we sleep?",
       25,
       2,
       "",
@@ -1254,7 +1254,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Можно ли верить своим глазам и ушам?",
-      "Part 2",
+      "Can you trust your eyes and ears?",
       25,
       2,
       "",
@@ -1265,7 +1265,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-toys": [
     [
       "Что скрывают доска, карты и кости?",
-      "Part 1",
+      "What do boards, cards and dice hide?",
       25,
       2,
       "",
@@ -1274,7 +1274,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как устроены любимые игрушки?",
-      "Part 2",
+      "How do favourite toys work?",
       25,
       2,
       "",
@@ -1285,7 +1285,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-books": [
     [
       "Как книгу копировали, печатали, запрещали?",
-      "Part 1",
+      "How were books copied, printed and banned?",
       25,
       2,
       "",
@@ -1294,7 +1294,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто пишет книги и кто их грызёт?",
-      "Part 2",
+      "Who writes books, and who gnaws them?",
       25,
       2,
       "",
@@ -1305,7 +1305,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-monsters": [
     [
       "Правда ли, что чудища где-то рядом?",
-      "Part 1",
+      "Are there monsters somewhere nearby?",
       25,
       2,
       "",
@@ -1314,7 +1314,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто живёт за печкой и что сулит беду?",
-      "Part 2",
+      "Who lives behind the stove, and what brings bad luck?",
       25,
       2,
       "",
@@ -1325,7 +1325,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-rome": [
     [
       "Как жил и мылся большой город?",
-      "Part 1",
+      "How did a great city live and bathe?",
       25,
       2,
       "",
@@ -1334,7 +1334,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем заняты солдат, боец и ученик?",
-      "Part 2",
+      "What kept soldier, fighter and pupil busy?",
       25,
       2,
       "",
@@ -1345,7 +1345,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-vikings": [
     [
       "Куда и на чём ходили северяне?",
-      "Part 1",
+      "Where did the Northmen sail, and in what?",
       25,
       2,
       "",
@@ -1354,7 +1354,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Во что верили, как судили и играли?",
-      "Part 2",
+      "What did they believe, judge and play?",
       25,
       2,
       "",
@@ -1365,7 +1365,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-inventions": [
     [
       "Для чего нужен этот старинный прибор?",
-      "Part 1",
+      "What is this old instrument for?",
       25,
       2,
       "",
@@ -1374,7 +1374,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как работали первые механизмы?",
-      "Part 2",
+      "How did the first machines work?",
       25,
       2,
       "",
@@ -1385,7 +1385,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-art": [
     [
       "Что происходит на полотне?",
-      "Part 1",
+      "What is happening in the picture?",
       25,
       2,
       "",
@@ -1394,7 +1394,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кому принадлежит эта картина?",
-      "Part 2",
+      "Who painted this picture?",
       25,
       2,
       "",
@@ -1405,7 +1405,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-classics": [
     [
       "Как читать музыку по нотам",
-      "Part 1",
+      "How to read music from the page",
       25,
       2,
       "",
@@ -1414,7 +1414,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто написал этот шедевр?",
-      "Part 2",
+      "Who wrote this masterpiece?",
       25,
       2,
       "",
@@ -1425,7 +1425,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-songs": [
     [
       "Хиты шестидесятых и семидесятых",
-      "Part 1",
+      "Hits of the sixties and seventies",
       30,
       2,
       "",
@@ -1434,7 +1434,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "От поп-музыки восьмидесятых до стриминга",
-      "Part 2",
+      "From eighties pop to streaming",
       30,
       2,
       "",
@@ -1445,7 +1445,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-film": [
     [
       "Почерк великих режиссёров",
-      "Part 1",
+      "The signature of great directors",
       25,
       2,
       "",
@@ -1454,7 +1454,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Какой фильм вошёл в историю кино?",
-      "Part 2",
+      "Which film made cinema history?",
       25,
       2,
       "",
@@ -1465,7 +1465,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-teams": [
     [
       "Кому достался европейский кубок?",
-      "Part 1",
+      "Who won the European cup?",
       28,
       2,
       "",
@@ -1474,7 +1474,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как устроены спортивные лиги США",
-      "Part 2",
+      "How US sports leagues work",
       27,
       2,
       "",
@@ -1485,7 +1485,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-salads": [
     [
       "Из чего делают знаменитые салаты?",
-      "Part 1",
+      "What goes into famous salads?",
       25,
       2,
       "",
@@ -1494,7 +1494,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Откуда родом этот салат?",
-      "Part 2",
+      "Where does this salad come from?",
       25,
       2,
       "",
@@ -1505,7 +1505,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-fruit": [
     [
       "Как узнать экзотический плод",
-      "Part 1",
+      "How to recognise an exotic fruit",
       25,
       2,
       "",
@@ -1514,7 +1514,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что растёт на тропическом дереве?",
-      "Part 2",
+      "What grows on a tropical tree?",
       25,
       2,
       "",
@@ -1525,7 +1525,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-dance": [
     [
       "Как различить стили парного танца",
-      "Part 1",
+      "Telling partner dances apart",
       25,
       2,
       "",
@@ -1534,7 +1534,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить танцы народов мира?",
-      "Part 2",
+      "Telling folk dances apart",
       25,
       2,
       "",
@@ -1545,7 +1545,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-tv": [
     [
       "Как устроены популярные телешоу",
-      "Part 1",
+      "How popular TV shows work",
       25,
       2,
       "",
@@ -1554,7 +1554,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Какие передачи мы смотрели в детстве?",
-      "Part 2",
+      "Which programmes did we watch as children?",
       25,
       2,
       "",
@@ -1565,7 +1565,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-sayings": [
     [
       "Какая пословица здесь к месту?",
-      "Part 1",
+      "Which proverb fits here?",
       25,
       2,
       "",
@@ -1574,7 +1574,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Откуда эта крылатая фраза?",
-      "Part 2",
+      "Where does this famous phrase come from?",
       25,
       2,
       "",
@@ -1585,7 +1585,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-poetry": [
     [
       "Узнай поэта по строчке",
-      "Part 1",
+      "Name the poet by the line",
       25,
       2,
       "",
@@ -1594,7 +1594,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как поэты писали о природе",
-      "Part 2",
+      "How poets wrote about nature",
       25,
       2,
       "",
@@ -1605,7 +1605,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-trials": [
     [
       "За что судили в прошлом?",
-      "Part 1",
+      "What were people tried for in the past?",
       25,
       2,
       "",
@@ -1614,7 +1614,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Процессы, изменившие историю",
-      "Part 2",
+      "Trials that changed history",
       25,
       2,
       "",
@@ -1625,7 +1625,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-leaders": [
     [
       "Каким правителям обязаны реформами?",
-      "Part 1",
+      "Which rulers brought in these reforms?",
       25,
       2,
       "",
@@ -1634,7 +1634,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто добивался независимости?",
-      "Part 2",
+      "Who fought for independence?",
       25,
       2,
       "",
@@ -1645,7 +1645,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-astronauts": [
     [
       "Пионеры советской космонавтики",
-      "Part 1",
+      "Pioneers of Soviet spaceflight",
       25,
       2,
       "",
@@ -1654,7 +1654,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем прославились астронавты?",
-      "Part 2",
+      "What made these astronauts famous?",
       25,
       2,
       "",
@@ -1665,7 +1665,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-serials": [
     [
       "Узнай сериал по главному герою",
-      "Part 1",
+      "Name the series by its hero",
       25,
       2,
       "",
@@ -1674,7 +1674,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "В какой вселенной происходит действие?",
-      "Part 2",
+      "Which world is the story set in?",
       25,
       2,
       "",
@@ -1685,7 +1685,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-arias": [
     [
       "Из какой оперы звучит ария?",
-      "Part 1",
+      "Which opera is this aria from?",
       25,
       2,
       "",
@@ -1694,7 +1694,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто написал знаменитые итальянские арии?",
-      "Part 2",
+      "Who wrote the famous Italian arias?",
       25,
       2,
       "",
@@ -1705,7 +1705,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-opera": [
     [
       "Что происходит за кулисами оперы",
-      "Part 1",
+      "What happens behind the scenes at the opera",
       25,
       2,
       "",
@@ -1714,7 +1714,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить оперные голоса",
-      "Part 2",
+      "How to tell opera voices apart",
       25,
       2,
       "",
@@ -1725,7 +1725,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-musicals": [
     [
       "Узнай мюзикл по сюжету",
-      "Part 1",
+      "Name the musical by its plot",
       25,
       2,
       "",
@@ -1734,7 +1734,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что принесло славу Бродвею?",
-      "Part 2",
+      "What made Broadway famous?",
       25,
       2,
       "",
@@ -1745,7 +1745,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-world": [
     [
       "Как устроен мир вокруг нас",
-      "Part 1",
+      "How the world around us works",
       25,
       2,
       "",
@@ -1754,7 +1754,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как история оживает в кино и стихах?",
-      "Part 2",
+      "How does history come alive in film and verse?",
       25,
       2,
       "",
@@ -1765,7 +1765,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-lab": [
     [
       "От клетки до экосистемы",
-      "Part 1",
+      "From cell to ecosystem",
       25,
       2,
       "",
@@ -1774,7 +1774,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Почему это работает?",
-      "Part 2",
+      "Why does it work?",
       25,
       2,
       "",
@@ -1785,7 +1785,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-culture": [
     [
       "Что происходит на сцене?",
-      "Part 1",
+      "What is happening on stage?",
       25,
       2,
       "",
@@ -1794,7 +1794,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как рождается запись",
-      "Part 2",
+      "How a recording is born",
       25,
       2,
       "",
@@ -1805,7 +1805,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-travel": [
     [
       "Вокруг света за обеденным столом",
-      "Part 1",
+      "Around the world at the dinner table",
       25,
       2,
       "",
@@ -1814,7 +1814,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что у нас в чашке?",
-      "Part 2",
+      "What is in our cup?",
       25,
       2,
       "",
@@ -1825,7 +1825,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-people": [
     [
       "Кто открыл неизведанное?",
-      "Part 1",
+      "Who discovered the unknown?",
       25,
       2,
       "",
@@ -1834,7 +1834,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как решения меняли историю",
-      "Part 2",
+      "How decisions changed history",
       25,
       2,
       "",
@@ -1845,7 +1845,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-words": [
     [
       "Когда слово меняет смысл",
-      "Part 1",
+      "When a word changes its meaning",
       25,
       2,
       "",
@@ -1854,7 +1854,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Путешествие по книжным мирам",
-      "Part 2",
+      "A journey through the worlds of books",
       25,
       2,
       "",
@@ -1865,7 +1865,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/chess-board-and-rules": [
     [
       "Как ходят шахматные фигуры",
-      "Part 1",
+      "How the chess pieces move",
       25,
       2,
       "",
@@ -1874,7 +1874,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Найди тактическую идею",
-      "Part 2",
+      "Find the tactical idea",
       25,
       2,
       "",
@@ -1885,7 +1885,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/logic-and-connections": [
     [
       "Что следует из условия?",
-      "Part 1",
+      "What follows from the condition?",
       26,
       2,
       "",
@@ -1894,7 +1894,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Можно ли доказать вывод?",
-      "Part 2",
+      "Can the conclusion be proved?",
       25,
       2,
       "",
@@ -1905,7 +1905,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/guinea-pigs": [
     [
       "Узнай морскую свинку по шерсти",
-      "Part 1",
+      "Name the guinea pig by its coat",
       25,
       2,
       "",
@@ -1914,7 +1914,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем отличаются окрасы морских свинок?",
-      "Part 2",
+      "How do guinea pig colours differ?",
       25,
       2,
       "",
@@ -5876,7 +5876,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/organs": [
     [
       "Найди орган на модели человека",
-      "",
+      "Find the organ on the body model",
       6,
       2,
       "",
@@ -5887,7 +5887,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/bones": [
     [
       "Найди кость на скелете",
-      "",
+      "Find the bone on the skeleton",
       6,
       2,
       "",
@@ -5898,7 +5898,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/find": [
     [
       "Покажи страну на карте",
-      "",
+      "Point to the country on the map",
       10,
       2,
       "",
@@ -5909,7 +5909,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/outline": [
     [
       "Узнай страну по контуру",
-      "",
+      "Name the country by its outline",
       10,
       2,
       "",
@@ -6311,7 +6311,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-greek": [
     [
       "Кто есть кто в греческих мифах?",
-      "",
+      "Who is who in Greek myths?",
       531,
       2,
       "",
@@ -6322,7 +6322,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-norse": [
     [
       "Кто живёт в Асгарде и Ётунхейме?",
-      "",
+      "Who lives in Asgard and Jotunheim?",
       354,
       2,
       "",
@@ -6333,7 +6333,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-egypt": [
     [
       "Как узнать египетского бога по голове?",
-      "",
+      "How do you know an Egyptian god by the head?",
       366,
       2,
       "",
@@ -6344,7 +6344,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-mesopotamia": [
     [
       "Кто спустился в царство мёртвых?",
-      "",
+      "Who went down to the land of the dead?",
       268,
       2,
       "",
@@ -6355,7 +6355,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-slavic": [
     [
       "Где прячется смерть Кощея?",
-      "",
+      "Where is Koschei's death hidden?",
       247,
       2,
       "",
@@ -6366,7 +6366,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-celtic": [
     [
       "Кого боялись герои ирландских саг?",
-      "",
+      "Whom did the heroes of Irish sagas fear?",
       251,
       2,
       "",
@@ -6377,7 +6377,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-japan": [
     [
       "Как боги выманили солнце из грота?",
-      "",
+      "How did the gods lure the sun from the cave?",
       250,
       2,
       "",
@@ -6388,7 +6388,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-india": [
     [
       "Кто держал гору в молочном океане?",
-      "",
+      "Who held the mountain in the ocean of milk?",
       293,
       2,
       "",
@@ -6399,7 +6399,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-mesoamerica": [
     [
       "Кто стал пятым солнцем ацтеков?",
-      "",
+      "Who became the fifth sun of the Aztecs?",
       283,
       2,
       "",
@@ -6410,7 +6410,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-religions": [
     [
       "Как различить религиозные традиции?",
-      "",
+      "How do religious traditions differ?",
       295,
       2,
       "",
@@ -6421,7 +6421,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-vascular": [
     [
       "Как кровь движется по сосудам?",
-      "",
+      "How does blood move through the vessels?",
       60,
       2,
       "",
@@ -6432,7 +6432,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-endocrine": [
     [
       "Какие железы вырабатывают гормоны?",
-      "",
+      "Which glands make hormones?",
       59,
       2,
       "",

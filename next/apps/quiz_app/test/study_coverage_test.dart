@@ -20,6 +20,7 @@ void main() {
                 'catalog.json',
                 'question-art.json',
                 'capital-notes.json',
+                'english.json',
                 'question-articles.json',
                 'round-materials.json',
               }.contains(file.uri.pathSegments.last))

@@ -342,6 +342,20 @@ class StudyQuestion {
 
   /// A short, source-backed fact that extends (rather than repeats) the answer.
   final String? additionalFact;
+
+  /// [row] is the translated text, options, explanation and fact.
+  StudyQuestion translated(List<dynamic> row) => StudyQuestion(
+    id: id,
+    text: row[0] as String,
+    options: List<String>.from(row[1] as List),
+    correctAnswer: correctAnswer,
+    explanation: row[2] as String,
+    sourceRefs: sourceRefs,
+    illustrationAsset: illustrationAsset,
+    secondIllustrationAsset: secondIllustrationAsset,
+    citedSources: citedSources,
+    additionalFact: row[3] as String?,
+  );
 }
 
 class StudyModule {
@@ -422,9 +436,53 @@ class StudyModule {
         ),
       )
       .toList(growable: false);
+
+  /// This topic for a reader of [language], who does not read Russian.
+  /// [english] holds the translated texts; a topic without them keeps its
+  /// Russian ones under a translated name.
+  StudyModule translated(Map<String, dynamic>? english, String language) {
+    String localized(String text) =>
+        language == 'tr' ? turkishText[text] ?? text : text;
+    final title = studyTitlesEn[id] ?? english?['title'] as String?;
+    if (title == null) return this;
+    final rows = english?['questions'] as Map<String, dynamic>?;
+    final reviews = english?['review'] as Map<String, dynamic>?;
+    List<StudyQuestion> read(
+      List<StudyQuestion> all,
+      Map<String, dynamic>? by,
+    ) => [
+      for (final question in all)
+        switch (by?[question.id]) {
+          final List row => question.translated(row),
+          _ => question,
+        },
+    ];
+    return StudyModule(
+      id: id,
+      title: localized(title),
+      description: english?['description'] as String? ?? description,
+      category: category,
+      readingMinutesEstimate: readingMinutesEstimate,
+      articleMarkdown: english?['article'] as String? ?? articleMarkdown,
+      objectives: List<String>.from(
+        english?['objectives'] as List? ?? objectives,
+      ),
+      sourceQuizIds: sourceQuizIds,
+      sources: sources,
+      questions: read(questions, rows),
+      chapterTitles: [
+        for (final row in homeChapterIndex['study/$id'] ?? const <List>[])
+          localized(row[1] as String),
+      ],
+      practiceId: practiceId,
+      relatedIds: relatedIds,
+      review: read(review, reviews),
+    );
+  }
 }
 
 final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
+  final language = ref.watch(localeProvider)?.languageCode ?? uiLanguage;
   final files = await Future.wait(
     [
       'catalog',
@@ -453,7 +511,14 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
       throw FormatException('Invalid practice link for ${article.id}');
     }
   }
-  return modules;
+  if (language == 'ru') return modules;
+  final english = jsonDecode(
+    await rootBundle.loadString('assets/study/english.json'),
+  ) as Map<String, dynamic>;
+  return [
+    for (final m in modules)
+      m.translated(english[m.id] as Map<String, dynamic>?, language),
+  ];
 });
 
 String _studyLibraryFolder(String category) => switch (category) {
@@ -845,7 +910,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final category = widget.category;
     return SourceScaffold(
-      title: category ?? l10n.studyLibrary,
+      title: category == null
+          ? l10n.studyLibrary
+          : categoryLabel(context, category),
       backLocation: category == null ? '/quizipedia' : '/study',
       body: ref
           .watch(studyModulesProvider)
@@ -865,7 +932,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               final groups = <String, List<StudyModule>>{};
               for (final m in modules) {
                 if (category != null && category != m.category) continue;
-                if (!'${m.title} ${m.category} ${m.description}'
+                if (!'${m.title} ${m.category} ${categoryLabel(context, m.category)} ${m.description}'
                     .toLowerCase()
                     .replaceAll('ё', 'е')
                     .contains(_query))
@@ -874,9 +941,13 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               }
               final names = groups.keys.toList()
                 ..sort((a, b) {
-                  final byCategory = groups[a]!.first.category.compareTo(
-                    groups[b]!.first.category,
-                  );
+                  final byCategory =
+                      categoryLabel(
+                        context,
+                        groups[a]!.first.category,
+                      ).compareTo(
+                        categoryLabel(context, groups[b]!.first.category),
+                      );
                   return byCategory == 0 ? a.compareTo(b) : byCategory;
                 });
               for (final group in groups.values) {
@@ -1039,7 +1110,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   horizontal: 8,
                                 ),
                                 title: Text(
-                                  name,
+                                  categoryLabel(context, name),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -1178,7 +1249,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                               ),
                                               Expanded(
                                                 child: Text(
-                                                  name,
+                                                  categoryLabel(context, name),
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .titleMedium

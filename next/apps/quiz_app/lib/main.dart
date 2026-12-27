@@ -66,6 +66,7 @@ import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
 import 'category_labels.dart';
+import 'study_titles.dart';
 import 'ui_text.dart';
 
 part 'api_models.dart';
