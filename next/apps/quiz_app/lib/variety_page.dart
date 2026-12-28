@@ -1242,6 +1242,27 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.history_edu_outlined,
   ),
   _VarietyItem.guide(
+    id: 'rhythms',
+    title: 'Ритмы мира',
+    description: 'Клаве, вальс, реггетон, индийские талы',
+    section: 'Культура и досуг',
+    icon: Icons.album_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'scales',
+    title: 'Лады и гаммы',
+    description: 'От мажора до раг и японских ладов',
+    section: 'Культура и досуг',
+    icon: Icons.piano_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'arches',
+    title: 'Арки и крыши',
+    description: 'Готика, подкова, мансарда, купола',
+    section: 'Культура и досуг',
+    icon: Icons.roofing_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'chess',
     title: 'Шахматные дебюты',
     description: 'Начала партий и быстрые маты',

@@ -38584,5 +38584,925 @@
     "offset": 842852,
     "size": 47396,
     "sha256": "d4909bc9a37d6e1fe2d5f92b66606496327c8bcae4ad22103d24b30d3134973a"
+  },
+  "rhythms/Tresillo": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 0,
+    "size": 17320,
+    "sha256": "acbe502355ac3162ff9b3c90d7dad2200ab28efb96994355c955c92786e8629a"
+  },
+  "rhythms/Cinquillo": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 17320,
+    "size": 17974,
+    "sha256": "8a1416a184640a28fbca918cd3dd2acea3bb9398b26d1f1e5389e941e95ef2e7"
+  },
+  "rhythms/Habanera rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 35294,
+    "size": 18402,
+    "sha256": "4dc8bb9e5812a3309dcc00ee4f31bf8333f82d66de4e3a61943847fc82457fad"
+  },
+  "rhythms/Son clave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 53696,
+    "size": 18998,
+    "sha256": "e9cb7ea8a38cc4d8e0459e9a7e26d296d53bc51e31e407cb265eec29314dcdc3"
+  },
+  "rhythms/Rumba clave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 72694,
+    "size": 20392,
+    "sha256": "96096bf559b894b6869e1f10b5a687b72f929d73e54d6171f13b63035a380f64"
+  },
+  "rhythms/Bossa nova clave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 93086,
+    "size": 18570,
+    "sha256": "d3ad39e17b7f4d47ee4d288c6ba4bc8a16d11992e08dc42ef8765d35cef54f57"
+  },
+  "rhythms/Standard bell pattern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 111656,
+    "size": 18520,
+    "sha256": "7155f7142f5ece8447db338833dcc5f95ffc9235c54f3137943e78c4b4f3118a"
+  },
+  "rhythms/Gahu bell pattern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 130176,
+    "size": 17076,
+    "sha256": "57fbdc595c9678b0614eecc50c0c0ba06a7c28865be95750bab498df4f6d426a"
+  },
+  "rhythms/Waltz rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 147252,
+    "size": 10386,
+    "sha256": "1e43a01f5a4c770d48de54f50fdd2c97a2da1c0ea60b39f3fa1e6cb42b95b89b"
+  },
+  "rhythms/Mazurka rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 157638,
+    "size": 11618,
+    "sha256": "971890498957505d46b0b90431a4bcdf6ae379c007d18970c612c794cef4b155"
+  },
+  "rhythms/Polonaise rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 169256,
+    "size": 19586,
+    "sha256": "2c6ed61a19ee899a98795c32054473d3735dfb81785a30878a5dc781ffe6a51b"
+  },
+  "rhythms/Ravel's Boléro rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 188842,
+    "size": 22714,
+    "sha256": "2335afe1cf535dc3a41c7abf0cd8a7d18517b4c7869809a8006414513a3ff2f1"
+  },
+  "rhythms/Galop rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 211556,
+    "size": 19628,
+    "sha256": "493e76792048a5f1dbecbce2d129dd6059e4f05affa053f04952d688bd5fa5fd"
+  },
+  "rhythms/Siciliana rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 231184,
+    "size": 20210,
+    "sha256": "31b6c5649b04767842c104d0fa3aa894e2d79297ebe4e1ceef5de1db7ac339b1"
+  },
+  "rhythms/Jig rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 251394,
+    "size": 11946,
+    "sha256": "2f9d3faf1475134018e79fde24c535d85176251383ff0006a7b553dd93cdb54d"
+  },
+  "rhythms/Backbeat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 263340,
+    "size": 12050,
+    "sha256": "74ab3988a6829b41302d3ec2140422130839296f83b8025ff916c57c6a242710"
+  },
+  "rhythms/Four on the floor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 275390,
+    "size": 20832,
+    "sha256": "d21b9e3bdadeba65bd513569ac38b7695897335c88e4a6d24f22d1c706409b47"
+  },
+  "rhythms/Shuffle rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 296222,
+    "size": 12468,
+    "sha256": "18bf6a7e7a6acc29c002f9b36219570a17833a0fc9e72f7606c07bb76e86ffd8"
+  },
+  "rhythms/Swing ride pattern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 308690,
+    "size": 20238,
+    "sha256": "f689eaec32c13684235e280bcec9ab044950936865d1f88f22d05bc4b7dd6841"
+  },
+  "rhythms/One drop rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 328928,
+    "size": 9986,
+    "sha256": "2e5cdd0bae11da681e20a131b2f10b52f13c9ca2396d1d6ee9e061e36ca237f3"
+  },
+  "rhythms/Dembow rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 338914,
+    "size": 21624,
+    "sha256": "8cd9e6e4a2e3d005ae83b2adf4841c8861f923ec6950a3c7f5edc0f4a3f7e7ba"
+  },
+  "rhythms/Amen break": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 360538,
+    "size": 20954,
+    "sha256": "fd14915061e979fbbda9b1121760071b8e900e2914aab24384d3388d2762911e"
+  },
+  "rhythms/Drum and bass beat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 381492,
+    "size": 12950,
+    "sha256": "475c2122cf48b32bbf491bc4541724e6b5ae917b096032d6971f7a9356fee61a"
+  },
+  "rhythms/Soleá compás": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 394442,
+    "size": 18442,
+    "sha256": "e3d3424019d777f9ebd4f95f5ecaf90b6ef9fac51929e18856b13536692b6bf6"
+  },
+  "rhythms/Seguiriya compás": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 412884,
+    "size": 18120,
+    "sha256": "88fbcb9e1f0c11fa3b66c1c6126375040c5b32970226469a2932c8c2b3ed71e6"
+  },
+  "rhythms/Paidushko rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 431004,
+    "size": 10008,
+    "sha256": "2ff1b7085f5a2c0685a825b06ff8116abacd1c60a01bd34f3d5c176c1bc386a9"
+  },
+  "rhythms/Rachenitsa rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 441012,
+    "size": 17164,
+    "sha256": "e0bcf0a49150c512c9d59810757fe1a304c7617e3a87e54764d3965b43a7de9a"
+  },
+  "rhythms/Kalamatianos rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 458176,
+    "size": 16796,
+    "sha256": "ea7ea96627595f4b9a780616ec49ad00ad056524953d0aca6544fcb1c2d20733"
+  },
+  "rhythms/Karsilamas rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 474972,
+    "size": 18658,
+    "sha256": "594615c06cb526aa4e37307c456c069143447df08353aaa7a0aabcf25d718897"
+  },
+  "rhythms/Kopanitsa rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 493630,
+    "size": 17506,
+    "sha256": "b2984f4e05db1d126e764ddd70a725b1c291c4ee3f344209403bc8c1457e5823"
+  },
+  "rhythms/Quintuple metre": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 511136,
+    "size": 9966,
+    "sha256": "53686c168e03f720c374343488b38de9f3bf64e79b35263e28c6ad9774aa6c5c"
+  },
+  "rhythms/Maqsum rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 521102,
+    "size": 12008,
+    "sha256": "e8c98efedd0dbe4d57854f3fefc31e9f8ef144310a1e527b834c62130a95fa07"
+  },
+  "rhythms/Baladi rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 533110,
+    "size": 15322,
+    "sha256": "aca40badf528289902fb316243468f3b3b84f35e78c3aa4d4754c5cb9eab6611"
+  },
+  "rhythms/Saidi rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 548432,
+    "size": 14954,
+    "sha256": "40427abd469bb2517861a410c12fbb64848411e1501ef3b0a939c15f4113def7"
+  },
+  "rhythms/Ayyub rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 563386,
+    "size": 11600,
+    "sha256": "4d218b5310d1d7449d8eb7d0048b31f23d2e9b6ef189eb7f24d20c8d7e3517c5"
+  },
+  "rhythms/Malfuf rhythm": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 574986,
+    "size": 10934,
+    "sha256": "708a0ee9f4d83ff64c9c63ed4239165cdafb53861983c0e3ac09922a27372856"
+  },
+  "rhythms/Samai thaqil": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 585920,
+    "size": 15542,
+    "sha256": "8b05141ed628a17ca410e4cfea561624e8f8b668f4da82625df3abea184de162"
+  },
+  "rhythms/Tintal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 601462,
+    "size": 17744,
+    "sha256": "15ecac6bcddb8f3facf1adc8f0b6842ad730bf65cd7290561375504f423247c6"
+  },
+  "rhythms/Jhaptal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 619206,
+    "size": 17782,
+    "sha256": "cbf24432564249ed2f28c129f7bece893f1b33f27daffafe58bb8490c8e3ee52"
+  },
+  "rhythms/Rupak tala": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 636988,
+    "size": 10808,
+    "sha256": "4c0257790bdf367b6ef9390f0dd1e5ebc9b60eb2a1a8102f8949b3920a4171f2"
+  },
+  "rhythms/Ektal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 647796,
+    "size": 17350,
+    "sha256": "24503606773bdcfe81aba2198fd820176dd722a02d71e4c0299b9119e9ee676a"
+  },
+  "rhythms/Dadra tala": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 665146,
+    "size": 9938,
+    "sha256": "656af0796d2cae4cea3475f5d027d4e16c98f6d008467a6ff64aa41831211f07"
+  },
+  "rhythms/Three against two": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 675084,
+    "size": 16490,
+    "sha256": "5f28c52a12e7cab929d033cba25ae573e2e791bb2fff220e5daefb70b27b141a"
+  },
+  "rhythms/Four against three": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/rhythms.bin",
+    "offset": 691574,
+    "size": 24850,
+    "sha256": "e2d0e7021d98db94e4dc459871a563e00b4a71c0c57dcab34ddf4c3a17bfcfab"
+  },
+  "scales/Major scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 0,
+    "size": 15814,
+    "sha256": "0f86ad6173beec630c4281e0d38015fc3bdf334c18111b6a7293c85c1d8cad73"
+  },
+  "scales/Dorian mode": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 15814,
+    "size": 16128,
+    "sha256": "cb9f957e18a91b5eaac17c649879c87f93b3e8ea14ff5d184768e0f8dae6be05"
+  },
+  "scales/Phrygian mode": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 31942,
+    "size": 15692,
+    "sha256": "f2f92fe67bf73db77d7670c681db8cc967371029638e13ea8e7c6aeeb8bb547a"
+  },
+  "scales/Lydian mode": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 47634,
+    "size": 16258,
+    "sha256": "3a75b80f4a5f1e220c63794c3531234bc27aef708def6a50421f6b90c8df3350"
+  },
+  "scales/Mixolydian mode": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 63892,
+    "size": 15742,
+    "sha256": "c11533c8b74b6da888b20a81f085c27bd85551437e9dff4a5a41bcd9a218b89e"
+  },
+  "scales/Natural minor scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 79634,
+    "size": 15742,
+    "sha256": "b7f59a91ab3ec4ed0e6a7ea4a57abe11cc1f188e221d69aa7eeba4400d28db96"
+  },
+  "scales/Locrian mode": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 95376,
+    "size": 15998,
+    "sha256": "dc97346d7fb62a3ff25b6e6d62889c3eab08eebace64549b116ef57722250127"
+  },
+  "scales/Harmonic minor scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 111374,
+    "size": 16032,
+    "sha256": "87c9dc044aecb73f39f2b56fb5a1a4afadf26f5cb8c03f8ed6433be1f595419d"
+  },
+  "scales/Melodic minor scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 127406,
+    "size": 16126,
+    "sha256": "50ca6d85e506d1ff9d9f9170214e576f017cf3d32fedf95742df74301174800d"
+  },
+  "scales/Harmonic major scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 143532,
+    "size": 15650,
+    "sha256": "a3cad00538c123f0e19598f29c4a8a5f2f50ce8e57f0bedf2d22384038408ab0"
+  },
+  "scales/Phrygian dominant scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 159182,
+    "size": 15680,
+    "sha256": "a0e307c2d189df2d3e46fc83f0373c9bcdfb473783a93ce5be0e9e7ed85a3097"
+  },
+  "scales/Acoustic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 174862,
+    "size": 16214,
+    "sha256": "b8a2545e2f8c70be44e117e36cb031e1e9afc80221f51c32a78ed87d51048d92"
+  },
+  "scales/Altered scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 191076,
+    "size": 16094,
+    "sha256": "947617fb6d80ef99e25eeca492285bb782e5c7c396bb5e5142ebb6f76020529e"
+  },
+  "scales/Lydian augmented scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 207170,
+    "size": 16224,
+    "sha256": "cc5aff125d96e34104cd6767e6a3d22447fbc765e6af597dd0505d997bb935e7"
+  },
+  "scales/Hungarian minor scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 223394,
+    "size": 16384,
+    "sha256": "d32fa03ced1cd95cdeeef47f5ab3b74ddbbed619a250e015bc66a2d0ac335b28"
+  },
+  "scales/Double harmonic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 239778,
+    "size": 15846,
+    "sha256": "ddbd9cdd4e9f76128cab3f94dd65857d4e563784c18f20ba0fce35705aab8434"
+  },
+  "scales/Ukrainian Dorian scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 255624,
+    "size": 16564,
+    "sha256": "edad42d08f719f37c7955e51d7579fe567cc844d3b899c72b93905596bd56aa7"
+  },
+  "scales/Persian scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 272188,
+    "size": 16180,
+    "sha256": "8d404e8319e0b1335ce2ee2b4b124e3b394f2bfe8112284988659e6d3d3f28a2"
+  },
+  "scales/Neapolitan minor scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 288368,
+    "size": 15894,
+    "sha256": "5c5da3bb647d224706d934bce95d8bd6edb4f231fc59706538dc63c303f539ba"
+  },
+  "scales/Neapolitan major scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 304262,
+    "size": 16006,
+    "sha256": "5a8411675e9d1e0c6936d38a4d4bf18903e09447c9a9048db9e7c09ad22c5203"
+  },
+  "scales/Major pentatonic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 320268,
+    "size": 14914,
+    "sha256": "316184d30882512b896788f5ed7ed16b5b5632ee73a3b17ffe8526d1307e33bc"
+  },
+  "scales/Minor pentatonic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 335182,
+    "size": 14730,
+    "sha256": "afefdbccc63df8c6738e507b184cd833536530acb66d374d67fa2e5f6ea085d0"
+  },
+  "scales/Blues scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 349912,
+    "size": 15702,
+    "sha256": "7efb980e2bf2510bea13254be0d0e08d43a74a116e45c86feb3356652b30ded5"
+  },
+  "scales/Bebop dominant scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 365614,
+    "size": 16366,
+    "sha256": "24f13772846f55c280009f9df90a3c6ee62491a051ec479e268050ac957adc06"
+  },
+  "scales/Whole-tone scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 381980,
+    "size": 15302,
+    "sha256": "d32a96f0eb60c8372bd93a43807e3a226fa7626e882ace73d3c61993338d8775"
+  },
+  "scales/Octatonic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 397282,
+    "size": 17052,
+    "sha256": "b72ee1de93b9e47857dc648c3bf97f70381cbdaedcc24ea894bb415803c8a5ea"
+  },
+  "scales/Chromatic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 414334,
+    "size": 19852,
+    "sha256": "a95c9873569be64920a79574e785edb83e2cd2564a26e8207c7483031b9b8db5"
+  },
+  "scales/Augmented scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 434186,
+    "size": 15684,
+    "sha256": "f5893642cb879ebdcef43b1ed17c95d269e1331682d232efdebcdbf26475d3b1"
+  },
+  "scales/Prometheus scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 449870,
+    "size": 15674,
+    "sha256": "b3bfcbfeff10bb6dfd539ddc60e00641a7ca6258a460339f103dade4182cf04e"
+  },
+  "scales/Tritone scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 465544,
+    "size": 15796,
+    "sha256": "eee9e7f23c7aa489389ac96e50af32e7c66f3aaeabdc00678488a08c7370d87c"
+  },
+  "scales/Enigmatic scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 481340,
+    "size": 16000,
+    "sha256": "aff3cf5b5f46c906eef3569cbe91c803a19352d9033d1b239df240cde2bf58bf"
+  },
+  "scales/Hirajoshi scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 497340,
+    "size": 14892,
+    "sha256": "71158788317b161265d0e27482422ff4499bab5abbbda196e02e25a11b08f201"
+  },
+  "scales/In scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 512232,
+    "size": 13502,
+    "sha256": "e37b22c44cc80473df789b9ccef666aa41b64a262a952eb288c782f3e9c39ad2"
+  },
+  "scales/Insen scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 525734,
+    "size": 13708,
+    "sha256": "4dc6990273c682823bffb42a5987d8ef10d5d9d02da237b6e671fb59f1a356b8"
+  },
+  "scales/Iwato scale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 539442,
+    "size": 13854,
+    "sha256": "b5597304416bc794fc1528ba99a7ca98d58318beffc0df2540e5ff252b71282f"
+  },
+  "scales/Malkauns": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 553296,
+    "size": 14642,
+    "sha256": "1e06b975373c66907bfe1daa8a770cbb4b6b775d0095b5a778a8e43c36924033"
+  },
+  "scales/Todi raga": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 567938,
+    "size": 16374,
+    "sha256": "7bfa988a0bdb2d4b3f53b6ec001d1234a98cb7f9e55686630b7f7b256272f7ed"
+  },
+  "scales/Marwa raga": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/scales.bin",
+    "offset": 584312,
+    "size": 15916,
+    "sha256": "6ab954fa71fc674a9e8941159db0eab7f999b373a5defb867ed7655ceb98cc1e"
+  },
+  "arches/Semicircular arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 0,
+    "size": 21288,
+    "sha256": "23e4e7bf15d25d9a2c6fd5b816ffd2e4cc009c3d504da48714606fc4aa0ffcb8"
+  },
+  "arches/Segmental arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 21288,
+    "size": 20334,
+    "sha256": "3f34aa7ee66f91891694a7f43b88fa70860d77ec0743196ea4f264174b4a9562"
+  },
+  "arches/Pointed arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 41622,
+    "size": 24256,
+    "sha256": "58d7f28726366893b8fbaeff91b544559bbcf5652dcc72ac93e28f46d153a205"
+  },
+  "arches/Lancet arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 65878,
+    "size": 24542,
+    "sha256": "eefbd81a640d50537953d9dbd78bd31cec7583053462cc052a43b3cf94a9b740"
+  },
+  "arches/Horseshoe arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 90420,
+    "size": 24110,
+    "sha256": "0914c30be66fd9cb4840c8190c9c1723f1ff4a5b62fea340a6696cc851cf1aff"
+  },
+  "arches/Ogee arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 114530,
+    "size": 24324,
+    "sha256": "6573171d645713aa5fe0e83b99447a45b836f2cf1cf1aac880949bfebc9c6ab1"
+  },
+  "arches/Tudor arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 138854,
+    "size": 20876,
+    "sha256": "e9dcfdaf21888d12f7218e5bda4262ec63d6645fc9e4baa2c8d2055d0b051040"
+  },
+  "arches/Elliptical arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 159730,
+    "size": 20386,
+    "sha256": "22b7967fc825dae74172c2d7c20f953564a7c329a79e4fa8b4821ca58ab9326f"
+  },
+  "arches/Parabolic arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 180116,
+    "size": 25004,
+    "sha256": "5102b449480999a92190d6b79972ab2194d65869c3e821756f07924f5c5e04c3"
+  },
+  "arches/Catenary arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 205120,
+    "size": 24996,
+    "sha256": "37b383152dbc643386c41901075b102fad2a4a7ae586e6bc4abb2f83033bd21e"
+  },
+  "arches/Trefoil arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 230116,
+    "size": 23056,
+    "sha256": "736f9183a5aaf31cbd99d130470975a255d1ce4269c698305fe016f3b27512dd"
+  },
+  "arches/Multifoil arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 253172,
+    "size": 22030,
+    "sha256": "16e74f4630e2944275d4d9b1e5fc8061d99dfee4126238a29ae0925965cb311b"
+  },
+  "arches/Flat arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 275202,
+    "size": 19710,
+    "sha256": "60a98a671abb424f5cb15e4066479146fefb3834e0a71d54df318950b7189b0c"
+  },
+  "arches/Triangular arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 294912,
+    "size": 24914,
+    "sha256": "27a2666725b4c154778969b24e082d89a803e1df0bfb8f63c7c7c8b6e2a79a27"
+  },
+  "arches/Corbel arch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 319826,
+    "size": 12186,
+    "sha256": "8991cd3e404cb3253b72778ba5992c25ebbf96c010677d5103bbe4a501f3ce6c"
+  },
+  "arches/Gable roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 332012,
+    "size": 9562,
+    "sha256": "e394b34b7966bf1f6b7afea2fda4062e79929832c35f1e87b432128d23e28f86"
+  },
+  "arches/Hip roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 341574,
+    "size": 9604,
+    "sha256": "0b7a4011f6abd41ea14acb52b462fc219629b02429ed9629d66853ecd4b01e5f"
+  },
+  "arches/Half-hip roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 351178,
+    "size": 9868,
+    "sha256": "4d7ac2393ffc49711d361eb82411266619adc37ce01441911feb5d43cbacac72"
+  },
+  "arches/Gablet roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 361046,
+    "size": 10798,
+    "sha256": "ab44762611547a5e8f74cd9227b3ae1d008a1b3340a641d1935d46ebdc68acbe"
+  },
+  "arches/Gambrel roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 371844,
+    "size": 11114,
+    "sha256": "3f3c649b58e982fb25b3925655c9bd0e2b4b09082612f0d5cdb14a06906787d1"
+  },
+  "arches/Mansard roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 382958,
+    "size": 12636,
+    "sha256": "d6a83ddc237bd091cd745d16061944b0745a573cf1638a653238089a935f48e3"
+  },
+  "arches/Shed roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 395594,
+    "size": 9980,
+    "sha256": "17d5e803118a4855fcdb81a37561e6e36abcb9ff6e96d6e649b2a64ad795d904"
+  },
+  "arches/Saltbox roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 405574,
+    "size": 9286,
+    "sha256": "355a75476eb8167d125a9fb7c1b506546ff8222b38cf59d255240985a1d27912"
+  },
+  "arches/Butterfly roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 414860,
+    "size": 10046,
+    "sha256": "cc76134bce756d00ed3fb559ee1127c823722ef9344a861ac5fd3141a751e7ad"
+  },
+  "arches/Flat roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 424906,
+    "size": 8470,
+    "sha256": "702cf31a05bb0b940dbf46633a65708269e091d55244b311b4c82ced973cb06a"
+  },
+  "arches/Pyramid roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 433376,
+    "size": 11110,
+    "sha256": "e73b60622909e93c2a7531198902b998eccab1792c8602d525e056b31ba9990b"
+  },
+  "arches/Sawtooth roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 444486,
+    "size": 11376,
+    "sha256": "ee72742d792d3b1bbdf08f3c07c8491715ba113b114bf4f9d270a493aa0eef2a"
+  },
+  "arches/M-shaped roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 455862,
+    "size": 10386,
+    "sha256": "794dc3129288528faab3db63f59a5e8871fa1db3d45270d7c5b884f8de66b37f"
+  },
+  "arches/Barrel roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 466248,
+    "size": 21660,
+    "sha256": "94e8eb97c5ed8cb411cbe4dcdf8aa9b27d57a18abfb6a42c05abf514b8429697"
+  },
+  "arches/Cross-gabled roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 487908,
+    "size": 11968,
+    "sha256": "5a4e337f349566c7a58fbd605f210cb79ec0f63d2c9603795e97d148556cc0b7"
+  },
+  "arches/Conical roof": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 499876,
+    "size": 5474,
+    "sha256": "d580f2d30f67aac8dacee5adac3eb5f7862244931f3ba2f7a76c2d40b8331bbd"
+  },
+  "arches/Hemispherical dome": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 505350,
+    "size": 6768,
+    "sha256": "d36053de8709c56da8c1716bf8981b21c3dec7626e6123e7a5fbc6a1cfdab486"
+  },
+  "arches/Onion dome": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/arches.bin",
+    "offset": 512118,
+    "size": 5444,
+    "sha256": "1d58d057dc53fa8d2bed51dbdb98799772c23be1b4c78db64844b96265e3222b"
   }
 }
