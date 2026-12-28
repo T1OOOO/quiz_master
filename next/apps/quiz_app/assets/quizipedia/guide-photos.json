@@ -40880,5 +40880,1365 @@
     "offset": 996378,
     "size": 10186,
     "sha256": "904d90d0e7bf50105dbb5382a27d81c0d991e53efc751c39ef2d0098114b8b85"
+  },
+  "graphs/Complete graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 0,
+    "size": 40836,
+    "sha256": "e92b6e595d6b2fe0cd4fae41986e80b154b0f80938ee209f4c312b0463a34201"
+  },
+  "graphs/Path graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 40836,
+    "size": 3936,
+    "sha256": "b3c3d80da7b631d42932cd81a3c31b296ffe76f247d96ed3dff1da5dc87e72ac"
+  },
+  "graphs/Cycle graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 44772,
+    "size": 9268,
+    "sha256": "9a637a3ba722a29bf036f143b598583266e9c64f48f2292b961dc60d8ba3d54d"
+  },
+  "graphs/Star graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 54040,
+    "size": 13766,
+    "sha256": "90c8dd7706bb971e88581e13fc59a6b6fc1c6718ace2351f8632a82746ad2e9f"
+  },
+  "graphs/Wheel graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 67806,
+    "size": 12718,
+    "sha256": "fb155d92424dc88e6e6dde02a81fb486634fe1c493cba25fef06b432d118fc63"
+  },
+  "graphs/Friendship graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 80524,
+    "size": 16614,
+    "sha256": "118ca33d231e5f6bdbca1cad84f10f7d10a25cc2d5da67af02031aefca8b3c2e"
+  },
+  "graphs/Ladder graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 97138,
+    "size": 2654,
+    "sha256": "217c40b537a6f383f33f3d41537a8ac2754146243000ec0471a7585b0795c8ce"
+  },
+  "graphs/Lattice graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 99792,
+    "size": 2382,
+    "sha256": "abddae95317a85902a9d676e3bf8bdd31cac48d242d9cd861e78b13c6720108a"
+  },
+  "graphs/Utility graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 102174,
+    "size": 11852,
+    "sha256": "636792d78d7e68ecd030fb9c33a753c2c0702cb64203e07eac492bc7cbd34215"
+  },
+  "graphs/Turán graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 114026,
+    "size": 63946,
+    "sha256": "4bd846322cc1f6d259defe5dcec1a00a588635fe31419552f3ed63333ec2c6a9"
+  },
+  "graphs/Hypercube graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 177972,
+    "size": 10476,
+    "sha256": "604ef070546f86e34ac4e6ef98962d549b444130835a26898aea08699750b6e4"
+  },
+  "graphs/Petersen graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 188448,
+    "size": 16640,
+    "sha256": "3ced7beb2d9518934b5960cb146a908fbb8d84562412ef6fb41ad0979eaf96e8"
+  },
+  "graphs/Heawood graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 205088,
+    "size": 22606,
+    "sha256": "959e2f927839cdbd75efea6fe905f13e66eaec9fc5a20f6e973f8537d979f36f"
+  },
+  "graphs/Möbius–Kantor graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 227694,
+    "size": 19192,
+    "sha256": "d9d72bd63de69e66b125281631ec43bf527511001804e27be65a359a16cf7c5d"
+  },
+  "graphs/Pappus graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 246886,
+    "size": 26324,
+    "sha256": "237ddb3da4e04748da9c3312ddf55e16d3411c5dfdd2b8b299b2e41a0e49deaa"
+  },
+  "graphs/Desargues graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 273210,
+    "size": 28790,
+    "sha256": "841d370c5dbbc1d40fd9a84a6a54f34b31fe85b0f529a876e65ce4fc94e5b266"
+  },
+  "graphs/McGee graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 302000,
+    "size": 24852,
+    "sha256": "ca4b3aa530f63518ef4d0ca2496dfbc78f71ccabbc6b7ef1f3e7a9cedbafffce"
+  },
+  "graphs/Tutte–Coxeter graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 326852,
+    "size": 35786,
+    "sha256": "732b7188291ce818d7d84dced2b04c6119b23081a8c3b6eb29e0e687a4149457"
+  },
+  "graphs/Foster graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 362638,
+    "size": 50232,
+    "sha256": "1ab583bc9db529ed939634a834f8f334e75fe9d97482ffce3dd55dc188bdc2cb"
+  },
+  "graphs/Frucht graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 412870,
+    "size": 16798,
+    "sha256": "2ea0c092143b24bb3ec7102856543e0ed7767727ebf851431db16b06b0ddf852"
+  },
+  "graphs/Dodecahedral graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 429668,
+    "size": 19788,
+    "sha256": "7937ddc665aa7ab32bc5a7455bd0cbf090def78d5914f080a3dd81a7a9fae421"
+  },
+  "graphs/Hamiltonian cycle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 449456,
+    "size": 23314,
+    "sha256": "8d1777fd386a6e72a75cfb2e8f46d776cf4fd234f63a492e849f89a5f4dca4a2"
+  },
+  "graphs/Flower snark": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 472770,
+    "size": 25318,
+    "sha256": "2c665b8c1ce08211a2fd7999702cb3151a98f15feab23105dcba25a5d178442d"
+  },
+  "graphs/Paley graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 498088,
+    "size": 42094,
+    "sha256": "6228e57b25ee1ae94864977a06c4081762ad6b5d64a7b52b060ee4205467b604"
+  },
+  "graphs/Clebsch graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 540182,
+    "size": 41360,
+    "sha256": "f6e78c03aebc24eae94e2de919e98e7a5f4102db4f06334b06cb4b5c0eebab6a"
+  },
+  "graphs/Knight's graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 581542,
+    "size": 14116,
+    "sha256": "b60ffc11aa31987bc167c86b1fab6439473342f5f7ff249ee85b48651530e44f"
+  },
+  "graphs/Seven Bridges of Königsberg": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 595658,
+    "size": 13832,
+    "sha256": "6aab2fa5e0ec276605e3c22ce33b8ece04c70ba57d726480d116932029238f00"
+  },
+  "graphs/Eulerian path": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 609490,
+    "size": 12754,
+    "sha256": "6221625fbde93e9aee1aee7417a4ecce88af3ca1b469796f7ddd76d6d1e17619"
+  },
+  "graphs/Binary tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 622244,
+    "size": 13850,
+    "sha256": "00405dd9ff0146236086aba4bdfb23d1b9d120813cfd7db60a919e4a6b56f0c9"
+  },
+  "graphs/Delaunay triangulation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 636094,
+    "size": 42264,
+    "sha256": "25401b499143877859b2f988cd41ce969b32e923c01bb09abe47a83f0976ac38"
+  },
+  "graphs/Voronoi diagram": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 678358,
+    "size": 32190,
+    "sha256": "f7d0884d8d897f888aa03654eee9be6e512f4c0e5dd350e0d9ffa5a8def02ec5"
+  },
+  "graphs/Minimum spanning tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 710548,
+    "size": 31980,
+    "sha256": "483ea46ff179e9abd660bf28e3f11207ba89731ed950c6821ced3bcde996d118"
+  },
+  "graphs/Shortest path problem": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 742528,
+    "size": 36882,
+    "sha256": "6ccac0be552760eafc21453a188f78a0cbd08c0ddde25dd24021306574fedfc7"
+  },
+  "graphs/Travelling salesman problem": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 779410,
+    "size": 26588,
+    "sha256": "2d1082484d0632eb946a3ee7ea6c4a17d4cb6a1a93ae46f8728956b66c0d5be0"
+  },
+  "graphs/Graph coloring": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 805998,
+    "size": 48936,
+    "sha256": "0df04ce70d71ea2b1e3413e523dd32f2d13e366c3dbeb0e6a11e3be13abaf793"
+  },
+  "graphs/Bipartite matching": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 854934,
+    "size": 21700,
+    "sha256": "b506203c2978269e1e8136eb51be0bbb846ee74fccb2d06e8cc938000cf7e5bc"
+  },
+  "graphs/Small-world network": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 876634,
+    "size": 27024,
+    "sha256": "b1db3362cee2a3d1a1a88cb32a0653739ccd00ac1b796373f4655f5516fb073b"
+  },
+  "graphs/Scale-free network": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 903658,
+    "size": 35130,
+    "sha256": "69df2f826a5e1586fec9339da6d4116d9c557583fb02c1dc510c38bee8bda204"
+  },
+  "graphs/Random graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 938788,
+    "size": 20556,
+    "sha256": "e69c507816a1fcae5691b7789d37e055a267289182904be46dc6edbfd86b6f3a"
+  },
+  "graphs/Community structure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 959344,
+    "size": 48440,
+    "sha256": "5d659ea0cdd1a78dd6ad1101047845da7841bfab8e34bdb40da1808507d87204"
+  },
+  "graphs/Directed acyclic graph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 1007784,
+    "size": 16878,
+    "sha256": "7540c3e524661aed4e866ce473e4607f09a0c0f40ab17f163a56473e3a939772"
+  },
+  "graphs/Flow network": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 1024662,
+    "size": 15410,
+    "sha256": "28a909934bee4651be76591b48aed74822e02e476fc5721bd81939dc9fc5486b"
+  },
+  "graphs/Ramsey's theorem": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/graphs.bin",
+    "offset": 1040072,
+    "size": 17254,
+    "sha256": "49414e986524657da33ef3f75aa17552ee6257d3279c10316069817a4d024594"
+  },
+  "waves/Sine wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 0,
+    "size": 12494,
+    "sha256": "a23bb96aebbceb74599f40d15be6c95c5c9ba407e888d6b14a67211fffcb5995"
+  },
+  "waves/Square wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 12494,
+    "size": 1272,
+    "sha256": "6d86b4659c7a83853d0b8ac0634cabe5fa8e55ed7fc3561999ad42746aabcccd"
+  },
+  "waves/Triangle wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 13766,
+    "size": 4168,
+    "sha256": "928c02b3b8576ca2c32cd442af4252fa538cf2d4cfc5620203d10c7cd8d9ecb1"
+  },
+  "waves/Sawtooth wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 17934,
+    "size": 3590,
+    "sha256": "c7aba67f153263aae9564bd2038b0eae62eb6d9a7da01d2e0c5b076fe0c6035d"
+  },
+  "waves/White noise": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 21524,
+    "size": 19616,
+    "sha256": "745723d5654a6a8d0a0b5b84f70faddd9259a6579390d657830293ca302743b6"
+  },
+  "waves/Fourier series": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 41140,
+    "size": 20102,
+    "sha256": "f3eb3cc14426c3d92473a05fc73d031cc62ba250aa2504fd77264966bd19950c"
+  },
+  "waves/Harmonic series": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 61242,
+    "size": 24148,
+    "sha256": "ed7cb26b40445a857a28b4b343f4243c2839a95da58c93a4abe09233b7744c93"
+  },
+  "waves/Beat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 85390,
+    "size": 33904,
+    "sha256": "eb6ba539669c47b6fa2f068e2d617e5fafe09e015838cabed1aa3f6a67e8b706"
+  },
+  "waves/Amplitude modulation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 119294,
+    "size": 29362,
+    "sha256": "60ab4fbb8c50ec8a37cdf3a72b59a995fb2152e65da9b280a1fbab658a5f73dc"
+  },
+  "waves/Frequency modulation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 148656,
+    "size": 31678,
+    "sha256": "04ffa05f5a36d2911b23d6eec0816f55188b0931da432c1674190732eaba5f63"
+  },
+  "waves/Damped oscillation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 180334,
+    "size": 12834,
+    "sha256": "6c778295816902c5004678fac04777f30425cf16dd276f91817cf96ad7976f35"
+  },
+  "waves/Wave packet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 193168,
+    "size": 13462,
+    "sha256": "579c41774e1b51f4b3c729c7f4c51312d795494590a10b55370f33ef7669adbc"
+  },
+  "waves/Resonance": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 206630,
+    "size": 12118,
+    "sha256": "32f6988d62c0ba626c83eae5fae714d50a803e07dee1a0104c6952baa4b88301"
+  },
+  "waves/Standing wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 218748,
+    "size": 21640,
+    "sha256": "6764e7d70020b812c81af1c4823d40c7773cc2e3577bbc10bb4efebeeea146ab"
+  },
+  "waves/Longitudinal wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 240388,
+    "size": 27320,
+    "sha256": "484607456a3326b70a94e9c6c002d21bc667d5ee91e302f9fbccbed471b8f4ee"
+  },
+  "waves/Transverse wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 267708,
+    "size": 12022,
+    "sha256": "9c24cc0b69805adf158903875fdb1dc6211931a3adfda99a7be58e2a3e00e27f"
+  },
+  "waves/Wind wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 279730,
+    "size": 13928,
+    "sha256": "ae859380d30e1fac49c7eca0ea1614ba7e9c395f2241474353c27313af059844"
+  },
+  "waves/Ripples on water": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 293658,
+    "size": 18462,
+    "sha256": "2f2c41723d7b04d178922d40912bdfd2b8f173aac48dcbbe4530c0e51e4f2685"
+  },
+  "waves/Wave interference": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 312120,
+    "size": 47956,
+    "sha256": "fff089c4537f0244b3824219c075818bbd6c58e751824620838ec5baac0c2245"
+  },
+  "waves/Double-slit experiment": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 360076,
+    "size": 47308,
+    "sha256": "bcfe2a822ad1e8804ea02fc71bb79e5977efdc28257c3dc90a285ff8ac121cd0"
+  },
+  "waves/Diffraction": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 407384,
+    "size": 27166,
+    "sha256": "82414c4625cec5415e5f1e48a4bd2512e8a83e6cb806e0662958243f561bfdc4"
+  },
+  "waves/Huygens–Fresnel principle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 434550,
+    "size": 6208,
+    "sha256": "5cd3defd828140d8f6cc0cd82e2d4046b42988b117db1f09ef95073a5e9fa11e"
+  },
+  "waves/Refraction": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 440758,
+    "size": 38692,
+    "sha256": "ad5a40e9c801847438b0646c6a7f2a3653bf408950af276199e3c2174247c267"
+  },
+  "waves/Doppler effect": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 479450,
+    "size": 36046,
+    "sha256": "59ed60fa2a20798214822818b6f4f6e5a71cfbf45f4403077333557c538702fb"
+  },
+  "waves/Sonic boom": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 515496,
+    "size": 26062,
+    "sha256": "ed4cd3972c709581cbd170a2c18f887ea986cdde5265c677d45650bbc90a09b6"
+  },
+  "waves/Kelvin wake pattern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 541558,
+    "size": 12630,
+    "sha256": "93623ac382c20efd8cc0736e4b0a0d35e9616156d66306ab0463c2c69efc8c7b"
+  },
+  "waves/Soliton": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 554188,
+    "size": 3728,
+    "sha256": "b4bb25b402c4010881811a3ca0de392f602a28a712248652150f58602932c9c5"
+  },
+  "waves/Wave shoaling": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 557916,
+    "size": 8588,
+    "sha256": "b0a9004b3ef17eb6663a94d470b9ec19fca91454b0cd4c12c6510990936ff796"
+  },
+  "waves/Dispersion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 566504,
+    "size": 13354,
+    "sha256": "e66d4358319b9b8da3e8f765f486f4a306d2157aa2ea7da57d097ce7c5d4165f"
+  },
+  "waves/Chladni figure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 579858,
+    "size": 24662,
+    "sha256": "ccc2127ab244cbbb9f18153185da3ac3335743cdf47ef730a95851e5af90057d"
+  },
+  "waves/Chladni figure at high frequency": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 604520,
+    "size": 46766,
+    "sha256": "34ecd62556ab255619a36796180c0592e45f95adbbf1dabc52cb24320b003f91"
+  },
+  "waves/Chladni figure on a round plate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 651286,
+    "size": 48060,
+    "sha256": "ad9cc04503a7e5a57abd8ca6a304293c1091602a3697ea18138bf5d1b014790a"
+  },
+  "waves/Vibrations of a circular membrane": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 699346,
+    "size": 17298,
+    "sha256": "b599d02c3acb5ee60722a948a8dff5fc9ea5bcc389320f9aa8a53e27eb120610"
+  },
+  "waves/Harmonograph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 716644,
+    "size": 37416,
+    "sha256": "ccad6afd025b838a827d4e514a355a15cb8296341f748132c3dd7fb9d03a8ed3"
+  },
+  "waves/Pendulum wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 754060,
+    "size": 15426,
+    "sha256": "7654883a8f1fe99121bc5b82588d462d87a03665c84b3490a9c5655ef2bae9a5"
+  },
+  "waves/Double pendulum": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 769486,
+    "size": 48002,
+    "sha256": "545ddac55ccb3c66e7188e905d2f73705227e710a9d44d3cf576f26eb8de1ab9"
+  },
+  "waves/Coupled oscillators": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 817488,
+    "size": 38600,
+    "sha256": "13e97b0fcc6c162b7a8a60167d2c1e73a5d05e0134b114d9a52a055bfcabc033"
+  },
+  "waves/Spectrogram": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/waves.bin",
+    "offset": 856088,
+    "size": 41954,
+    "sha256": "683873353486d0b24b2a3a81b5d281ad76d9efc067aeceb7e739206d63102049"
+  },
+  "optics/Specular reflection": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 0,
+    "size": 8010,
+    "sha256": "cc2a6f2ee5febe019180d6c20035d08017f5780938aeacf5c8a8113cf23dcbef"
+  },
+  "optics/Diffuse reflection": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 8010,
+    "size": 19738,
+    "sha256": "8ec1e94b1430bcf28ca3dc6450481e9c02789ffd6932661f77c0a5d34b9c9b43"
+  },
+  "optics/Virtual image": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 27748,
+    "size": 9520,
+    "sha256": "93211ad1b067ec0506cf98aeca131648b3a917a5d51804b52db4478c55adaf3a"
+  },
+  "optics/Total internal reflection": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 37268,
+    "size": 19636,
+    "sha256": "629d7e3c19e6fa7f566390ec9fed97ead630a8480bea6544f7050f0b5fb257ee"
+  },
+  "optics/Optical fiber": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 56904,
+    "size": 23176,
+    "sha256": "d29fafd7b69128f2f8599e60bf06f0b1a2caf859009d31954e9f77f2fbb3eb98"
+  },
+  "optics/Convex lens": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 80080,
+    "size": 15516,
+    "sha256": "f78a432d02cba2761b9c8eed1ce7a99f3dd2765268c2e68b5043df78542dcd98"
+  },
+  "optics/Concave lens": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 95596,
+    "size": 16206,
+    "sha256": "ceb87553b095822f22d8cf22fb3b04504fde7f9820a378ed105e45699dfbee92"
+  },
+  "optics/Magnifying glass": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 111802,
+    "size": 12560,
+    "sha256": "48b06e9351eb9dbf77283d4250fdbe2b62266ba15f75ab1265c475ec433ab10f"
+  },
+  "optics/Concave mirror": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 124362,
+    "size": 15258,
+    "sha256": "9c111678077a9d05c5d7985ab0bff10b70ddd7f749c22370d80ca3605c90c19b"
+  },
+  "optics/Convex mirror": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 139620,
+    "size": 16352,
+    "sha256": "0f672e05bed46dab156f65310b8152d230aa41b3b295024705183525472d3f82"
+  },
+  "optics/Elliptical mirror": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 155972,
+    "size": 35608,
+    "sha256": "3de3729671731cf94f19dcc1eaf60555ca4d42124d5fef9c0d20a75d6f2f6bb2"
+  },
+  "optics/Dispersive prism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 191580,
+    "size": 11366,
+    "sha256": "942536519ac53c60909dc3a62d16f05b7034f38597d14e893aae1f8f444009f8"
+  },
+  "optics/Rainbow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 202946,
+    "size": 16178,
+    "sha256": "208cf2f3a8458871058c952f23320f696dac82c78ed09b928d31cd50877ef985"
+  },
+  "optics/Diffraction grating": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 219124,
+    "size": 15186,
+    "sha256": "2afa74262e1ee62ee36e83b88757c7d02b7f4662debf244269998f5d49e4ca1a"
+  },
+  "optics/Camera obscura": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 234310,
+    "size": 10770,
+    "sha256": "11845c1842e18dfb239310c5fb741bfb813c8ece7f63dfad141a8face612b16f"
+  },
+  "optics/Periscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 245080,
+    "size": 6090,
+    "sha256": "7b96ef587c4058fa55401b4dffe6bde899462f8bc6c87316c0430a0a4c6fff50"
+  },
+  "optics/Human eye": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 251170,
+    "size": 13642,
+    "sha256": "fb65b00f46643c20aaa2c38f89759590a386b3bf37f28093e02db94268c10619"
+  },
+  "optics/Near-sightedness": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 264812,
+    "size": 13810,
+    "sha256": "b5f107aabde145012bd00dcbb4d6242ab137e40ca33ef45375172bc63aec9495"
+  },
+  "optics/Far-sightedness": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 278622,
+    "size": 14072,
+    "sha256": "5f22674b38946ac7d3de9785f0789e02a133b9271a2918990062c748e4db7872"
+  },
+  "optics/Corrective lens": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 292694,
+    "size": 16686,
+    "sha256": "84d08158d40fbdcd4386cf56038d749f1ff452755eed5a87303cf4bc4dff1c89"
+  },
+  "optics/Keplerian telescope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 309380,
+    "size": 11948,
+    "sha256": "fa96d3dd956e20e2f5066afef9b45628c7340011e66a6f1be177648c80796968"
+  },
+  "optics/Galilean telescope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 321328,
+    "size": 11314,
+    "sha256": "e6c54d5d3a95b6ff1977a2980a3b786be6493193960da001c493382a1ac94261"
+  },
+  "optics/Newtonian telescope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 332642,
+    "size": 15536,
+    "sha256": "a325934d036214d6500e544013b7b960a2cd31b9051bbf1ea64e81256c8b48a8"
+  },
+  "optics/Cassegrain reflector": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 348178,
+    "size": 15064,
+    "sha256": "24517fca2fe6d66d6e735dc73cb16ad5d480acd4d93808153c49d00bdb270146"
+  },
+  "optics/Optical microscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 363242,
+    "size": 13112,
+    "sha256": "7cf8e31b707d5132e53fd422fbf402ed0cbf8478ebabac66d7fb6bf63d3925ee"
+  },
+  "optics/Fresnel lens": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 376354,
+    "size": 20056,
+    "sha256": "b27e0c3f3422106806013e6a6894fc78317fdb2e73703de85053dafe5d723419"
+  },
+  "optics/Zone plate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 396410,
+    "size": 52186,
+    "sha256": "cf0d539849fe7fbb2b801a982e45379efd81b5c27535dfc4c2b701728568da3c"
+  },
+  "optics/Spherical aberration": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 448596,
+    "size": 23972,
+    "sha256": "ba3b1989541a52e80c57da798beb88dac06ff1cefbe3ee0441a1a833e06b3249"
+  },
+  "optics/Chromatic aberration": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 472568,
+    "size": 21218,
+    "sha256": "91d4558ab1fcc9f0997ef0cfd6f4f3bc4e3983b93ee045607605deae8521ec53"
+  },
+  "optics/Caustic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 493786,
+    "size": 23158,
+    "sha256": "d6c35c47b1f1a236f31927631dd33ff525c0139ba9236e53fe3931283ea4bb71"
+  },
+  "optics/Retroreflector": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 516944,
+    "size": 13628,
+    "sha256": "28d833f4ac1b859cfa113126b9d5e06f3734eca2ee6626e11619426771e0cc92"
+  },
+  "optics/Newton's rings": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 530572,
+    "size": 67758,
+    "sha256": "84fc51910a6985ca6cb46bb78ce02332bd4cdde2b9385e199165cc429d465bae"
+  },
+  "optics/Thin-film interference": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 598330,
+    "size": 7536,
+    "sha256": "119259fcebca556e2944ef68e49373560d5b8c7ccd18618e05591625d443213e"
+  },
+  "optics/Airy disk": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 605866,
+    "size": 7918,
+    "sha256": "a3d31c5b989c321a841131d88c2c1f80479e665d4c4d9e09c7c322acde061be9"
+  },
+  "optics/Polarizer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 613784,
+    "size": 11056,
+    "sha256": "f67ffbe1b3b27437b6beddb710d238b94ec413c1a08d058699134ba03b9b80e0"
+  },
+  "optics/Birefringence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 624840,
+    "size": 8202,
+    "sha256": "866610ee70c60f8c68d2dbf1f06cc4d59676a8c3c2964e45c05dd37f7455f75b"
+  },
+  "optics/Additive color": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 633042,
+    "size": 9352,
+    "sha256": "bbed75f267b47d480ddc0897d7bd4d94d4e72aab95154ae6ed99241eb8837008"
+  },
+  "optics/Subtractive color": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 642394,
+    "size": 9566,
+    "sha256": "417f560b77fbb7740dd7336d584f061314d97b50284fe1602840b0a02d9c6af8"
+  },
+  "optics/Umbra and penumbra": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 651960,
+    "size": 10304,
+    "sha256": "ed8ea6f917e7ecb7d86fdbf9e6d05e613a6cc4fecc4ff9ec450daaa5d5078fa0"
+  },
+  "optics/Mirage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 662264,
+    "size": 11962,
+    "sha256": "65ab96e77e452d7767be2128f72471c7dd31205a888e9b151073d576afd80b4e"
+  },
+  "optics/Kaleidoscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 674226,
+    "size": 69182,
+    "sha256": "4d75d7a7985ca75fe7f77e723ae208c645db7f8e373d5f6bcac26995cccaef67"
+  },
+  "optics/Michelson interferometer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 743408,
+    "size": 7548,
+    "sha256": "9618bc7a49d30050f788e99f6b2809e226ae594ec14c3c8358fba654adfebf60"
+  },
+  "optics/Laser": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 750956,
+    "size": 6522,
+    "sha256": "3a4d8a8f716085175ef8b3ba5b794d092af6c4814cd4e7be4b0e7239a4449d93"
+  },
+  "optics/Rayleigh scattering": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/optics.bin",
+    "offset": 757478,
+    "size": 14936,
+    "sha256": "91664c4b85250ef63e0fb88b606d3874cf30479a4dc3cc090b00827818cf5f67"
+  },
+  "mechanisms/Spur gear": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 0,
+    "size": 28158,
+    "sha256": "b551811aec115cb157e20d13eb1c481169d72f4bfbfa409d6de60f979a0d6afb"
+  },
+  "mechanisms/Idler gear": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 28158,
+    "size": 25760,
+    "sha256": "48de02ec0f4f9f97f5c20085324ce3ed006e7cd17e351dd6f3d4031ff9331db8"
+  },
+  "mechanisms/Internal gear": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 53918,
+    "size": 36214,
+    "sha256": "90ce263d0f2f3008eb7b1e2bb6324a19cd4a512923744527bf230e795273954c"
+  },
+  "mechanisms/Epicyclic gearing": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 90132,
+    "size": 58296,
+    "sha256": "d92a2ac0bcb1190e6bf4185a430ea542dd1941cce64d225f4c55acf8704b623a"
+  },
+  "mechanisms/Rack and pinion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 148428,
+    "size": 25646,
+    "sha256": "49d2b4907b396e76dc8c8566c92c561aca940eab4692d3e314b49dea6489b7f1"
+  },
+  "mechanisms/Worm drive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 174074,
+    "size": 31272,
+    "sha256": "b795184bf1a71e702cd62dc64f7b24255a75b2e8db774d4a1cab372a71f5cb8d"
+  },
+  "mechanisms/Bevel gear": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 205346,
+    "size": 15200,
+    "sha256": "c62eb71ffb3d474b428f08402e0b4641826de9eee0b93677b492844acabe4de4"
+  },
+  "mechanisms/Elliptical gear": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 220546,
+    "size": 21098,
+    "sha256": "f2ec5d4f02aed8b41ec7dab7d20567dd78a8dfa1a8faeb9a513dad93ab8b171f"
+  },
+  "mechanisms/Strain wave gearing": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 241644,
+    "size": 53592,
+    "sha256": "4ce4b96a5ecec977c02e3a14ae671b921b09ff87114d09940aa7e44136e504ea"
+  },
+  "mechanisms/Cycloidal drive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 295236,
+    "size": 38276,
+    "sha256": "c045da4b3694c0f3f620abd9a1f544f776c5e40d63bbda480f6aedef59712227"
+  },
+  "mechanisms/Belt drive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 333512,
+    "size": 18322,
+    "sha256": "12567eefe50e3ab0d0e435b80f87328ff24c925d30553dc13134f76b8c39a5d5"
+  },
+  "mechanisms/Chain drive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 351834,
+    "size": 24000,
+    "sha256": "9f22ede3d36e77305173d53f78834a6ca14e26e9f15a943671fc02f517d3ef30"
+  },
+  "mechanisms/Geneva drive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 375834,
+    "size": 21706,
+    "sha256": "5d6d44ae367ba3c3deeeec4b63ab7f0df084254f3eb59615bfea1da047e5d497"
+  },
+  "mechanisms/Ratchet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 397540,
+    "size": 14034,
+    "sha256": "cfb40e28debcaeafae6948de1a24faee89a77605f06c49372da031351de1ea0a"
+  },
+  "mechanisms/Freewheel": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 411574,
+    "size": 31660,
+    "sha256": "e7473ed8843e6bc41354315f76101990dcd7ba82c6406d44d625b7a415c9d5b1"
+  },
+  "mechanisms/Anchor escapement": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 443234,
+    "size": 25790,
+    "sha256": "dc4005ea7cbe37ea2f96076c4b8a5c68ed840b25f5328550e4a989159c197d61"
+  },
+  "mechanisms/Cam and follower": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 469024,
+    "size": 9754,
+    "sha256": "2bce8cd4253621de80cd20d95452220dfbcb63a435ddd39e5746c102148baa1b"
+  },
+  "mechanisms/Crank and connecting rod": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 478778,
+    "size": 12276,
+    "sha256": "b37cbcaa150f10a52e70770252002385dd08e188cfc419d420ed9eb5293fbcf7"
+  },
+  "mechanisms/Scotch yoke": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 491054,
+    "size": 9670,
+    "sha256": "d719da27574656c5fdb7d046f3ea83cbaedc7dffbeb83a9dbbd73df7dbb84497"
+  },
+  "mechanisms/Quick return mechanism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 500724,
+    "size": 16492,
+    "sha256": "867c2f99ba6abe38d1a5bd9114cca0b86132c0d3eefe27f99dcd65ebea6f9339"
+  },
+  "mechanisms/Four-bar linkage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 517216,
+    "size": 11444,
+    "sha256": "31c5f7c4b05402d1c5cfbca9f5d64a431ce1d11376f8875cd100f415c0c9c79c"
+  },
+  "mechanisms/Watt's linkage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 528660,
+    "size": 5858,
+    "sha256": "13e6e16dcb7b8d63c2fc3e0d747dff8f92eda0153897e4848e6953a146808250"
+  },
+  "mechanisms/Chebyshev linkage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 534518,
+    "size": 9850,
+    "sha256": "430c84b1297e047dc2df99a4a43b9db61996cf733a34e16faf7ff48dd62aeabf"
+  },
+  "mechanisms/Peaucellier–Lipkin linkage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 544368,
+    "size": 19240,
+    "sha256": "d0154813f0c1fc67e86e7d20a92d49ad3261d39507e8a677c885d1a05d0f92aa"
+  },
+  "mechanisms/Jansen's linkage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 563608,
+    "size": 23180,
+    "sha256": "fde6ac04b968e1c11a5072425987184797865da11c63cb609f8be4b5a8cb26bd"
+  },
+  "mechanisms/Pantograph": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 586788,
+    "size": 15774,
+    "sha256": "c45a420045bb7452e7d95bfc77c3e9135a2ae982d7189879de311370d522a9a6"
+  },
+  "mechanisms/Scissors mechanism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 602562,
+    "size": 25172,
+    "sha256": "1d1eafda9c650a83670196edde72dce4aeb0c17dc86503e612e17d542ea6df93"
+  },
+  "mechanisms/Trammel of Archimedes": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 627734,
+    "size": 15130,
+    "sha256": "4eb098b397d9802afb3f23f76547e4d358732d7ad6c7799e571c4bda6e998ca7"
+  },
+  "mechanisms/Lever": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 642864,
+    "size": 7322,
+    "sha256": "f30af91761a8034e06bfbaa17072623195dc85a8654488a73c62a544bfb97480"
+  },
+  "mechanisms/Pulley": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 650186,
+    "size": 6762,
+    "sha256": "1c372096d773254488f1d06cb24b93cdbae7613b4a3228ed18458ee81fba2c9f"
+  },
+  "mechanisms/Block and tackle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 656948,
+    "size": 8634,
+    "sha256": "41433519202069d4ce245768f5fbffd7ead1633e74224416acb71c16a1f54956"
+  },
+  "mechanisms/Wheel and axle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 665582,
+    "size": 18462,
+    "sha256": "150f3a0d9cab6206c7e7745a6a752bc3af57740754de5b33699d790e3b541358"
+  },
+  "mechanisms/Inclined plane": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 684044,
+    "size": 6980,
+    "sha256": "b257ee88c8b31918ff8211194d3d27ae3cbe8aeffc01a1b6c1590c60e9ddc6ab"
+  },
+  "mechanisms/Wedge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 691024,
+    "size": 10870,
+    "sha256": "d6bc9351436408cf2374f82fe3fe79219fe8338d9b3c0dbf85707260c1b05945"
+  },
+  "mechanisms/Screw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 701894,
+    "size": 17430,
+    "sha256": "b99b2b041301ad615db883de37bfc0b9850013711eb16c2d76f01700a7ab71e6"
+  },
+  "mechanisms/Archimedes' screw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 719324,
+    "size": 22082,
+    "sha256": "7fef46839da1a0e58334f521f6ec29a0869cbd59ce1bee7737c40d3aacfbd1d8"
+  },
+  "mechanisms/Hydraulic press": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 741406,
+    "size": 5222,
+    "sha256": "ded84029c660bce1de01429248595c250fc71a068d1087c08c78d48987914f05"
+  },
+  "mechanisms/Ball bearing": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 746628,
+    "size": 28220,
+    "sha256": "331e8ac631eb77c46095c5e8e726899f172e167f96e4de4c9fb2f3f73d62d7b5"
+  },
+  "mechanisms/Roller bearing": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 774848,
+    "size": 34424,
+    "sha256": "d1d6e1dc466541e088db750ec50c90b1c679df3fa3b89cf37a5fba112dca2427"
+  },
+  "mechanisms/Universal joint": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 809272,
+    "size": 9738,
+    "sha256": "3d5521f4871c358ff04b121ca85bf5f34e605fc6a807021a1db20008f41c9796"
+  },
+  "mechanisms/Centrifugal governor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 819010,
+    "size": 13758,
+    "sha256": "655a5b37ab0127773caaa6279a305938449579327bf93288508641005a2d4b7f"
+  },
+  "mechanisms/Wankel engine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 832768,
+    "size": 28690,
+    "sha256": "80a6ed064c60edfc8760934b48fd547c686a34aba13387828312ebbebdcb94ed"
+  },
+  "mechanisms/Gear pump": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 861458,
+    "size": 29914,
+    "sha256": "18a22ce91a9b25622badec7b7124bd15574a43b5717ed2935ee165ca4b45e00c"
+  },
+  "mechanisms/Vane pump": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 891372,
+    "size": 30988,
+    "sha256": "fa800514b8a790dfee35041826a71e8ff7ed2e2b4fb980350eb1833001296406"
+  },
+  "mechanisms/Roots blower": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/mechanisms.bin",
+    "offset": 922360,
+    "size": 19474,
+    "sha256": "a04d8de6a79d9f9cacf59bff0669ec168cf0b5f5c5263b9325fc2d549fdf10e5"
   }
 }
