@@ -40,7 +40,7 @@ void main() {
     );
     expect(
       atlas.works.where((w) => !hasWork(w) && !w.creatorIds.any(person)).length,
-      lessThanOrEqualTo(2),
+      lessThanOrEqualTo(1),
     );
     expect(
       atlas.notions
