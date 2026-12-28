@@ -49,8 +49,9 @@ const factPracticeSections = <String, (String, String)>{
   'food': ('Блюда', 'Food'),
   'brands': ('Бренды', 'Brands'),
   'history': ('История', 'History'),
-  'works': ('Фильмы, книги и опера', 'Films, books and opera'),
+  'works': ('Произведения и открытия', 'Works and discoveries'),
   'people': ('Люди культуры', 'People of culture'),
+  'notions': ('Стили, жанры и приёмы', 'Styles, genres and techniques'),
 };
 
 class FactPracticeAction extends StatelessWidget {

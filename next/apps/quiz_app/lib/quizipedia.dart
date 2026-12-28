@@ -855,6 +855,14 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   atlasHeight,
                   () => _openSection('culture'),
                 ),
+                cover(
+                  'home-notions-atlas',
+                  _t(context, 'Styles and genres', 'Стили и жанры'),
+                  'assets/quizipedia/preview-styles.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('notions'),
+                ),
               ],
             ),
           ],
@@ -1453,6 +1461,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         for (final section in [
           'history',
           'culture',
+          'notions',
           'people',
           'brands',
           'food',
@@ -1470,7 +1479,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           if (subject == null ||
               switch (section) {
                 'history' => subject == 'История',
-                'culture' => const {
+                'culture' || 'notions' => const {
                   'Кино',
                   'Литература',
                   'Искусство',
@@ -1495,6 +1504,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               icon: switch (section) {
                 'history' => Icons.timeline,
                 'culture' => Icons.theaters,
+                'notions' => Icons.style,
                 'brands' => Icons.business,
                 'food' => Icons.restaurant_menu,
                 'greek' ||
@@ -1512,6 +1522,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               image: switch (section) {
                 'history' => 'assets/quizipedia/preview-history.webp',
                 'culture' => 'assets/quizipedia/preview-cinema.webp',
+                'notions' => 'assets/quizipedia/preview-styles.webp',
                 'people' => 'assets/quizipedia/preview-cat-people.webp',
                 'brands' => 'assets/quizipedia/preview-cat-technology.webp',
                 'food' => 'assets/quizipedia/preview-food.webp',
@@ -1538,8 +1549,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 ),
                 'culture' => _t(
                   context,
-                  'Films, books and opera',
-                  'Фильмы, книги и опера',
+                  'Works and discoveries',
+                  'Произведения и открытия',
+                ),
+                'notions' => _t(
+                  context,
+                  'Styles, genres and techniques',
+                  'Стили, жанры и приёмы',
                 ),
                 'brands' => _t(
                   context,

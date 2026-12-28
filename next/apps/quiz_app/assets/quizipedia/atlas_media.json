@@ -227518,5 +227518,905 @@
     "attribution": "Ilya Repin",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "kon_tiki_expedition",
+    "asset": "assets/quizipedia/media-works-kon_tiki_expedition.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-kon_tiki_expedition.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kon-Tiki,_Kon-Tiki_Museum,_2019_(02).jpg",
+    "attribution": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "scope": "works",
+    "id": "trieste_challenger_deep_dive",
+    "asset": "assets/quizipedia/media-works-trieste_challenger_deep_dive.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-trieste_challenger_deep_dive.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "monteverdi",
+    "asset": "assets/quizipedia/media-people-monteverdi.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-monteverdi.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg",
+    "attribution": "Bernardo Strozzi",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "mozart",
+    "asset": "assets/quizipedia/media-people-mozart.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-mozart.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+    "attribution": "Johann Nepomuk della Croce",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "glinka",
+    "asset": "assets/quizipedia/media-people-glinka.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-glinka.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Michail_Glinka_by_Brullov.jpg",
+    "attribution": "С акварели, приписываемой К. П. Брюллову",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "verdi",
+    "asset": "assets/quizipedia/media-people-verdi.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-verdi.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_by_Ferdinand_Mulnier_BW.jpg",
+    "attribution": "Ferdinand Mulnier",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "wagner",
+    "asset": "assets/quizipedia/media-people-wagner.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-wagner.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:RichardWagner.jpg",
+    "attribution": "Franz Hanfstaengl",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "puccini",
+    "asset": "assets/quizipedia/media-people-puccini.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-puccini.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Giacomo_Puccini_LCCN2005685154_(1)_cropped.jpg",
+    "attribution": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "rimsky_korsakov",
+    "asset": "assets/quizipedia/media-people-rimsky_korsakov.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-rimsky_korsakov.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov_Serow_crop.png",
+    "attribution": "Valentin Serov",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "gershwin",
+    "asset": "assets/quizipedia/media-people-gershwin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-gershwin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_George_Gershwin_LCCN2004662906.jpg",
+    "attribution": "Carl Van Vechten",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "stravinsky",
+    "asset": "assets/quizipedia/media-people-stravinsky.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-stravinsky.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_LOC_32392u.jpg",
+    "attribution": "George Grantham Bain Collection",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "ravel",
+    "asset": "assets/quizipedia/media-people-ravel.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-ravel.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_1925.jpg",
+    "attribution": "Unknown authorUnknown author The image holder, the Bibliothèque nationale de France has not identified a photographer. (",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "prokofiev",
+    "asset": "assets/quizipedia/media-people-prokofiev.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-prokofiev.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sergei_Prokofiev_circa_1918_over_Chair_Bain.jpg",
+    "attribution": "Bain News Service, publisher",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "khachaturian",
+    "asset": "assets/quizipedia/media-people-khachaturian.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-khachaturian.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aram_Khachaturian_1971.jpg",
+    "attribution": "Mieremet, Rob / Anefo",
+    "license": "CC BY-SA 3.0 nl",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+  },
+  {
+    "scope": "people",
+    "id": "bach",
+    "asset": "assets/quizipedia/media-people-bach.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-bach.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg",
+    "attribution": "Elias Gottlob Haussmann",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "haydn",
+    "asset": "assets/quizipedia/media-people-haydn.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-haydn.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Joseph_Haydn.jpg",
+    "attribution": "Thomas Hardy",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "vivaldi",
+    "asset": "assets/quizipedia/media-people-vivaldi.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-vivaldi.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vivaldi.jpg",
+    "attribution": "Unidentified painter",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "schubert",
+    "asset": "assets/quizipedia/media-people-schubert.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-schubert.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875.jpg",
+    "attribution": "Wilhelm August Rieder",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "berlioz",
+    "asset": "assets/quizipedia/media-people-berlioz.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-berlioz.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hector-Berlioz-1845.png",
+    "attribution": "w:August Prinzhofer (1816–1885)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "chopin",
+    "asset": "assets/quizipedia/media-people-chopin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-chopin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg",
+    "attribution": "Louis-Auguste Bisson",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "liszt",
+    "asset": "assets/quizipedia/media-people-liszt.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-liszt.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_by_Herman_Biow-_1843.png",
+    "attribution": "Herman Biow",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "johann_strauss",
+    "asset": "assets/quizipedia/media-people-johann_strauss.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-johann_strauss.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Johann_Strauss_II_by_Fritz_Luckhardt_3-4_crop.jpg",
+    "attribution": "Fritz Luckhardt / Adam Cuerden",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "grieg",
+    "asset": "assets/quizipedia/media-people-grieg.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-grieg.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Edvard_Grieg_portrait_(cropped).jpg",
+    "attribution": "Bergen Public Library Norway from Bergen, Norway",
+    "license": "No restrictions",
+    "license_url": "https://www.flickr.com/commons/usage/"
+  },
+  {
+    "scope": "people",
+    "id": "saint_saens",
+    "asset": "assets/quizipedia/media-people-saint_saens.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-saint_saens.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Saint-Sa%C3%ABns-circa-1880.jpg",
+    "attribution": "Charles Reutlinger (1816–81)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "dvorak",
+    "asset": "assets/quizipedia/media-people-dvorak.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-dvorak.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dvorak.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "sibelius",
+    "asset": "assets/quizipedia/media-people-sibelius.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-sibelius.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jean_Sibelius_circa_1898-1900_(3x4_cropped).jpg",
+    "attribution": "Photographerː Daniel Nyblin",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "rachmaninoff",
+    "asset": "assets/quizipedia/media-people-rachmaninoff.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-rachmaninoff.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff,_pianist_(SAYRE_1608)_(restored).jpg",
+    "attribution": "Kubey-Rembrandt Studios",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "debussy",
+    "asset": "assets/quizipedia/media-people-debussy.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-debussy.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Claude_Debussy_by_Atelier_Nadar.jpg",
+    "attribution": "Adam Cuerden",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "shostakovich",
+    "asset": "assets/quizipedia/media-people-shostakovich.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-shostakovich.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87_%D0%A8%D0%BE%D1%81%D1%82%D0%B0%D0%BA%D0%BE%D0%B2%D0%B8%D1%87.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "moliere",
+    "asset": "assets/quizipedia/media-people-moliere.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-moliere.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pierre_Mignard_-_Portrait_de_Jean-Baptiste_Poquelin_dit_Moli%C3%A8re_(1622-1673)_-_Google_Art_Project_(cropped).jpg",
+    "attribution": "Pierre Mignard I",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "chekhov",
+    "asset": "assets/quizipedia/media-people-chekhov.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-chekhov.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anton_Chekhov_1889.jpg",
+    "attribution": "V. Chekhovskii, Moscow",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "gorky",
+    "asset": "assets/quizipedia/media-people-gorky.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-gorky.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maxim_Gorky_LOC_Restored_edit1.jpg",
+    "attribution": "Herman Mishkin",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "copernicus",
+    "asset": "assets/quizipedia/media-people-copernicus.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-copernicus.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "kepler",
+    "asset": "assets/quizipedia/media-people-kepler.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-kepler.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:JKepler.jpg",
+    "attribution": "August Köhler [1]",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "newton",
+    "asset": "assets/quizipedia/media-people-newton.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-newton.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg",
+    "attribution": "Godfrey Kneller",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "leeuwenhoek",
+    "asset": "assets/quizipedia/media-people-leeuwenhoek.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-leeuwenhoek.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anthonie_van_Leeuwenhoek_(1632-1723)._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg",
+    "attribution": "Jan Verkolje",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "lomonosov",
+    "asset": "assets/quizipedia/media-people-lomonosov.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-lomonosov.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:M.V._Lomonosov_by_L.Miropolskiy_after_G.C.Prenner_(1787,_RAN).jpg",
+    "attribution": "After Georg Caspar Prenner",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "lavoisier",
+    "asset": "assets/quizipedia/media-people-lavoisier.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-lavoisier.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_(cropped)2.jpg",
+    "attribution": "Jacques-Louis David",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "gauss",
+    "asset": "assets/quizipedia/media-people-gauss.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-gauss.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+    "attribution": "Christian Albrecht Jensen",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "faraday",
+    "asset": "assets/quizipedia/media-people-faraday.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-faraday.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Michael_Faraday_sitting_crop.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "lovelace",
+    "asset": "assets/quizipedia/media-people-lovelace.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-lovelace.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
+    "attribution": "Antoine Claudet",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "darwin",
+    "asset": "assets/quizipedia/media-people-darwin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-darwin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg",
+    "attribution": "Charles_Darwin_seated.jpg: Henry Maull (1829–1914) and John Fox (1832–1907) (Maull &amp; Fox) [3] derivative work: Beao",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "mendel",
+    "asset": "assets/quizipedia/media-people-mendel.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-mendel.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel_2.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "pasteur",
+    "asset": "assets/quizipedia/media-people-pasteur.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-pasteur.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Louis_Pasteur,_foto_av_Paul_Nadar,_Crisco_edit.jpg",
+    "attribution": "Paul Nadar",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "maxwell",
+    "asset": "assets/quizipedia/media-people-maxwell.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-maxwell.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "mendeleev",
+    "asset": "assets/quizipedia/media-people-mendeleev.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-mendeleev.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dmitri_Mendeleev.jpg",
+    "attribution": "Original: Unknown authorUnknown author Upload: Germansociety2014",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "pavlov",
+    "asset": "assets/quizipedia/media-people-pavlov.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-pavlov.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ivan_Pavlov_NLM3.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "roentgen",
+    "asset": "assets/quizipedia/media-people-roentgen.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-roentgen.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wilhelm_Conrad_R%C3%B6ntgen_(1888-1900),_88374_p.jpg",
+    "attribution": "Erwin Hanfstaengl",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "tesla",
+    "asset": "assets/quizipedia/media-people-tesla.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-tesla.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg",
+    "attribution": "Napoleon Sarony",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "curie",
+    "asset": "assets/quizipedia/media-people-curie.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-curie.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
+    "attribution": "Henri Manuel",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "rutherford",
+    "asset": "assets/quizipedia/media-people-rutherford.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-rutherford.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg",
+    "attribution": "Bain News Service, publisher Restored by: Bammesk",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "einstein",
+    "asset": "assets/quizipedia/media-people-einstein.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-einstein.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+    "attribution": "Oren Jack Turner",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "bohr",
+    "asset": "assets/quizipedia/media-people-bohr.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-bohr.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Niels_Bohr.jpg",
+    "attribution": "The American Institute of Physics credits the photo [1] to AB Lagrelius &amp; Westphal, which is the Swedish company use",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "wegener",
+    "asset": "assets/quizipedia/media-people-wegener.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-wegener.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alfred_Wegener_ca.1924-30.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "alexander_fleming",
+    "asset": "assets/quizipedia/media-people-alexander_fleming.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-alexander_fleming.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg",
+    "attribution": "Official photographer",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "hubble",
+    "asset": "assets/quizipedia/media-people-hubble.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-hubble.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Studio_portrait_photograph_of_Edwin_Powell_Hubble_(cropped).JPG",
+    "attribution": "Johan Hagemeyer",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "meitner",
+    "asset": "assets/quizipedia/media-people-meitner.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-meitner.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lise_Meitner_NatGeo.jpg",
+    "attribution": "Harris &amp; Ewing",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "turing",
+    "asset": "assets/quizipedia/media-people-turing.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-turing.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
+    "attribution": "Elliott &amp; Fry",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "franklin",
+    "asset": "assets/quizipedia/media-people-franklin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-franklin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rosalind_Franklin_(retouched).jpg",
+    "attribution": "MRC Laboratory of Molecular Biology",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "korolev",
+    "asset": "assets/quizipedia/media-people-korolev.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-korolev.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BD%D0%B0_%D0%B8_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%8B_(cropped).jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "leif_erikson",
+    "asset": "assets/quizipedia/media-people-leif_erikson.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-leif_erikson.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Leif_Erikson_Statue,_Duluth_(15290644106).jpg",
+    "attribution": "Sculptor Daniels, John K. 1875-1978 Photo: Sharon Mollerus",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "scope": "people",
+    "id": "ibn_battuta",
+    "asset": "assets/quizipedia/media-people-ibn_battuta.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-ibn_battuta.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt,_a_painting_by_Hippolyte_Leon_Benett..jpg",
+    "attribution": "Léon Benett",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "zheng_he",
+    "asset": "assets/quizipedia/media-people-zheng_he.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-zheng_he.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Stadhuys_(09).jpg",
+    "attribution": "Marcin Konsek",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "dias",
+    "asset": "assets/quizipedia/media-people-dias.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-dias.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bartolomeu_Dias,_South_Africa_House_(cut).JPG",
+    "attribution": "Bartolomeu_Dias,_South_Africa_House.JPG: RedCoat (en:User:RedCoat10) derivative work: Biser Todorov (talk)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "scope": "people",
+    "id": "columbus",
+    "asset": "assets/quizipedia/media-people-columbus.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-columbus.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg",
+    "attribution": "Sebastiano del Piombo",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "vasco_da_gama",
+    "asset": "assets/quizipedia/media-people-vasco_da_gama.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-vasco_da_gama.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ignoto_portoghese,_ritratto_di_un_cavaliere_dell%27ordine_di_cristo,_1525-50_ca._02.jpg",
+    "attribution": "Sailko",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "scope": "people",
+    "id": "nikitin",
+    "asset": "assets/quizipedia/media-people-nikitin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-nikitin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tver._Monument_to_Afanasy_Nikitin_P7221267_2350.jpg",
+    "attribution": "Alexxx1979",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "magellan",
+    "asset": "assets/quizipedia/media-people-magellan.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-magellan.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "tasman",
+    "asset": "assets/quizipedia/media-people-tasman.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-tasman.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Abel_Tasman_Navigateur_en_Australie_(cropped).jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "bering",
+    "asset": "assets/quizipedia/media-people-bering.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-bering.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vitus_Bering_reconstruction.jpg",
+    "attribution": "Институт Археологии РАН (Institute of Archaeology in Russian Academy of Sciences)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "cook",
+    "asset": "assets/quizipedia/media-people-cook.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-cook.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Captainjamescookportrait.jpg",
+    "attribution": "Nathaniel Dance-Holland",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "humboldt",
+    "asset": "assets/quizipedia/media-people-humboldt.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-humboldt.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stieler,_Joseph_Karl_-_Alexander_von_Humboldt_-_1843.jpg",
+    "attribution": "Joseph Karl Stieler",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "bellingshausen",
+    "asset": "assets/quizipedia/media-people-bellingshausen.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-bellingshausen.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Faddey_Faddeevich_Bellingshausen.jpg",
+    "attribution": "unidentified artist",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "krusenstern",
+    "asset": "assets/quizipedia/media-people-krusenstern.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-krusenstern.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kruzenshtern_I_F.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "livingstone",
+    "asset": "assets/quizipedia/media-people-livingstone.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-livingstone.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:David_Livingstone_by_Thomas_Annan.jpg",
+    "attribution": "Thomas Annan / Adam Cuerden",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "przhevalsky",
+    "asset": "assets/quizipedia/media-people-przhevalsky.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-przhevalsky.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nikolay_Przhevalsky_photoportrait_and_signature.jpg",
+    "attribution": "В.Класен",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "miklouho_maclay",
+    "asset": "assets/quizipedia/media-people-miklouho_maclay.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-miklouho_maclay.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mikluho10.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "nansen",
+    "asset": "assets/quizipedia/media-people-nansen.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-nansen.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fridtjof_Nansen_LOC_03377u-3.jpg",
+    "attribution": "Henry Van der Weyde",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "amundsen",
+    "asset": "assets/quizipedia/media-people-amundsen.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-amundsen.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amundsen_in_fur_skins.jpg",
+    "attribution": "AnonymousUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "scott",
+    "asset": "assets/quizipedia/media-people-scott.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-scott.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scott_of_the_Antarctic_(bw)_(cropped).jpg",
+    "attribution": "Henry Maull (1829–1914) and John Fox (1832–1907)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "shackleton",
+    "asset": "assets/quizipedia/media-people-shackleton.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-shackleton.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ernest_Shackleton_before_1909.jpg",
+    "attribution": "George Charles Beresford / Adam Cuerden",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "lindbergh",
+    "asset": "assets/quizipedia/media-people-lindbergh.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-lindbergh.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Lindbergh_(Harris_%26_Ewing_photo,_cropped).jpg",
+    "attribution": "Harris &amp; Ewing",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "earhart",
+    "asset": "assets/quizipedia/media-people-earhart.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-earhart.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amelia_Earhart_standing_under_nose_of_her_Lockheed_Model_10-E_Electra,_small_(cropped).jpg",
+    "attribution": "Underwood &amp; Underwood (active 1880 – c. 1950)[1]",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "hillary",
+    "asset": "assets/quizipedia/media-people-hillary.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-hillary.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Edmund_Hillary,_c._1953,_autograph_removed.jpg",
+    "attribution": "Photographer unidentified. Retouched by TimofKingsland.",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "tenzing",
+    "asset": "assets/quizipedia/media-people-tenzing.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-tenzing.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tenzing_Norgay_(cropped).jpg",
+    "attribution": "SAS Scandinavian Airlines",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "cousteau",
+    "asset": "assets/quizipedia/media-people-cousteau.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-cousteau.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cousteau1972_(cropped).jpg",
+    "attribution": "Hans Peters for Anefo .",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "scope": "people",
+    "id": "gagarin",
+    "asset": "assets/quizipedia/media-people-gagarin.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-gagarin.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_with_awards_(cropped)_2.jpg",
+    "attribution": "Александр Моклецов / СовИнформБюро",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "tereshkova",
+    "asset": "assets/quizipedia/media-people-tereshkova.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-tereshkova.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Valentina_Tereshkova_(2024-02-29)_crop.jpg",
+    "attribution": "This file comes from the website of the President of the Russian Federation and is licensed under the Creative Commons A",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "scope": "people",
+    "id": "leonov",
+    "asset": "assets/quizipedia/media-people-leonov.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-leonov.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg",
+    "attribution": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "people",
+    "id": "armstrong",
+    "asset": "assets/quizipedia/media-people-armstrong.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-people-armstrong.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg",
+    "attribution": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
 ]

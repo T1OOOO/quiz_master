@@ -76,6 +76,7 @@ const _subjectIcons = {
   'fact-history': Icons.history,
   'fact-music': Icons.piano,
   'fact-norse': Icons.ac_unit,
+  'fact-notions': Icons.style,
   'fact-mesopotamia': Icons.grid_on,
   'fact-slavic': Icons.forest,
   'fact-celtic': Icons.grass,

@@ -49,14 +49,18 @@ class AtlasMedia extends StatelessWidget {
     this.hideWhenMissing = false,
     this.imageOnly = false,
     this.placeholder,
+    this.caption,
   });
   final String scope, entityId;
   final String? fieldPath;
   final bool compact, preferFullAsset, hideWhenMissing, imageOnly;
   final double thumbnailSize;
 
-  /// Shown in a compact slot when the entry has no picture.
+  /// Shown instead when the entry has no picture.
   final Widget? placeholder;
+
+  /// Says what a stand-in picture shows; a caption of the picture itself wins.
+  final String? caption;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
     if (data == null) return null;
@@ -154,7 +158,9 @@ class AtlasMedia extends StatelessWidget {
           ? (thumbnailSize * MediaQuery.devicePixelRatioOf(context)).ceil()
           : null,
       // List pictures fill their square; logos and emblems stay whole.
-      fit: compact && const {'history', 'people', 'works'}.contains(scope)
+      fit:
+          compact &&
+              const {'history', 'people', 'works', 'notions'}.contains(scope)
           ? BoxFit.cover
           : BoxFit.contain,
       alignment: scope == 'people' ? Alignment.topCenter : Alignment.center,
@@ -174,7 +180,7 @@ class AtlasMedia extends StatelessWidget {
               dimension: thumbnailSize,
               child: placeholder ?? const Icon(Icons.image_outlined),
             )
-          : const SizedBox.shrink();
+          : (hideWhenMissing ? null : placeholder) ?? const SizedBox.shrink();
       if (row == null) return fallback();
       final useThumbnail =
           compact && !preferFullAsset && !entityId.startsWith('coat_of_arms_');
@@ -216,6 +222,19 @@ class AtlasMedia extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           displayImage,
+          if ((localText(
+                context,
+                '${row['caption_ru'] ?? ''}',
+                '${row['caption_en'] ?? ''}',
+              ))
+              case final own when own.isNotEmpty || caption != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                own.isNotEmpty ? own : caption!,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
           Wrap(
             spacing: 8,
             children: [

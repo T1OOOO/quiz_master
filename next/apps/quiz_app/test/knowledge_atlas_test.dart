@@ -201,7 +201,19 @@ void main() {
         atlas.events.every((event) => event.sourceUrl.startsWith('https://')),
         isTrue,
       );
-      expect(atlas.works.every((work) => work.creatorIds.isNotEmpty), isTrue);
+      // Only old books, sculptures and buildings may have an unknown author.
+      expect(
+        atlas.works
+            .where((work) => work.creatorIds.isEmpty)
+            .map((work) => work.type)
+            .toSet(),
+        {'book', 'sculpture', 'building'},
+      );
+      expect(atlas.notions.length, greaterThanOrEqualTo(100));
+      expect(
+        atlas.notions.map((notion) => notion.group).toSet(),
+        AtlasNotion.groups.toSet(),
+      );
       expect(
         atlas.people.every((person) => person.creditWorkIds.isNotEmpty),
         isTrue,
@@ -243,6 +255,42 @@ void main() {
       ),
       isNotEmpty,
     );
+  });
+
+  testWidgets('works lead to their movement and back', (tester) async {
+    late String source;
+    await tester.runAsync(() async {
+      source = await rootBundle.loadString(
+        'assets/quizipedia/knowledge_atlas.json',
+      );
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeAtlasPage(
+          section: 'notions',
+          bundle: _LoadedKnowledgeBundle(source),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('knowledge-search')),
+      'Suprematism',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('knowledge-notion-suprematism')));
+    await tester.pumpAndSettle();
+    expect(find.text('How to recognise it'), findsOneWidget);
+    final work = find.widgetWithText(ActionChip, 'Black Square');
+    await tester.ensureVisible(work);
+    await tester.tap(work);
+    await tester.pumpAndSettle();
+    final back = find.byKey(const Key('knowledge-notion-link-suprematism'));
+    await tester.ensureVisible(back);
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.text('How to recognise it'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

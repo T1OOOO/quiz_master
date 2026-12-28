@@ -83,6 +83,24 @@ String factQuestionPrompt(StudyFact fact, {required bool russian}) {
         ? 'В каком созвездии светит звезда «$name»?'
         : uiText('Which constellation holds the star “{0}”?', [name]);
   }
+  if (fact.scope == 'notions') {
+    final path = fact.fieldPath;
+    if (path.startsWith('signs.')) {
+      return russian
+          ? 'По каким признакам узнать: $name?'
+          : uiText('How do you recognise {0}?', [name]);
+    }
+    if (path.startsWith('works.')) {
+      return russian
+          ? 'Какое произведение сюда относится: $name?'
+          : uiText('Which work is an example of {0}?', [name]);
+    }
+    if (path.startsWith('when.')) {
+      return russian
+          ? 'Когда и где это появилось: $name?'
+          : uiText('When and where did this appear: {0}?', [name]);
+    }
+  }
   if (const {'people', 'works', 'history'}.contains(fact.scope)) {
     final path = fact.fieldPath;
     // The field reads «Роль: Хамфри Богарт».
@@ -269,7 +287,7 @@ Future<List<StudyFact>> loadStudyFacts(
     'religions' => {'belief_atlas.json'},
     'food' => {'food_atlas.json'},
     'brands' => {'brands.json'},
-    'history' || 'works' || 'people' => {'knowledge_atlas.json'},
+    'history' || 'works' || 'people' || 'notions' => {'knowledge_atlas.json'},
     _ => throw ArgumentError.value(scope, 'scope'),
   };
   final assets = await Future.wait(
@@ -1425,6 +1443,8 @@ bool namedAfter(String person, String title) {
 /// Birth dates are stored in Russian: «около 1267», «287 до н. э.».
 String bornInEnglish(String born) => born
     .replaceFirst('около VIII века', 'c. 8th century')
+    .replaceFirst('около V века', 'c. 5th century')
+    .replaceFirst('около XIV века', 'c. 14th century')
     .replaceFirst('IV–V века', '4th–5th century')
     .replaceFirst('970-х', '970s')
     .replaceFirst('XV век', '15th century')
@@ -1688,6 +1708,49 @@ void _knowledgeFacts(List<StudyFact> out, Map<String, dynamic> data) {
         'Work credit',
         resolved.$1,
         resolved.$2,
+      );
+    }
+  }
+  for (final row in _rows(data['notions'])) {
+    final id = _text(row, 'id');
+    final nameRu = _text(row, 'title_ru'), nameEn = _text(row, 'title_en');
+    // Wrong answers come from the same shelf: cubism against fauvism.
+    final group = _text(row, 'group');
+    for (final (field, labelRu, labelEn) in [
+      ('summary', 'Описание', 'Summary'),
+      ('signs', 'Признаки', 'Signs'),
+      ('fact', 'Факт', 'Fact'),
+      ('when', 'Время и место', 'Time and place'),
+    ]) {
+      final ru = _textOr(row, '${field}_ru'), en = _textOr(row, '${field}_en');
+      if (_givesNameAway(nameRu, ru) || _givesNameAway(nameEn, en)) continue;
+      sourceAdd(
+        'notions',
+        row,
+        id,
+        nameRu,
+        nameEn,
+        '$field.${field}_$group',
+        labelRu,
+        labelEn,
+        ru,
+        en,
+      );
+    }
+    for (final work in _strings(row['work_ids']).indexed) {
+      final title = worksById[work.$2];
+      if (title == null) continue;
+      sourceAdd(
+        'notions',
+        row,
+        id,
+        nameRu,
+        nameEn,
+        'works.works_$group.${work.$1}',
+        'Произведение',
+        'Work',
+        title.$1,
+        title.$2,
       );
     }
   }
@@ -2162,24 +2225,30 @@ String _workTypeRu(String value) =>
       'play': 'Пьеса',
       'oratorio': 'Оратория',
       'music': 'Музыка',
+      'song': 'Песня',
+      'poem': 'Стихи или поэма',
+      'sculpture': 'Скульптура',
+      'building': 'Здание',
       'opera': 'Опера',
       'ballet': 'Балет',
       'film': 'Фильм',
-      'art': 'Живопись или скульптура',
+      'art': 'Живопись',
       'discovery': 'Открытие или научный труд',
       'journey': 'Путешествие или экспедиция',
     }[value] ??
     value;
 String _workTypeEn(String value) => switch (value) {
-  'art' => 'Painting or sculpture',
+  'art' => 'Painting',
   'discovery' => 'Discovery or scientific work',
   'journey' => 'Journey or expedition',
   _ => '${value[0].toUpperCase()}${value.substring(1)}',
 };
 String _roleEn(String value) => switch (value) {
-  'artist' => 'Painter or sculptor',
+  'artist' => 'Painter',
   'scientist' => 'Scientist or inventor',
   'explorer' => 'Traveller or explorer',
+  'architect' => 'Architect or builder',
+  'musician' => 'Singer, musician or band',
   _ => '${value[0].toUpperCase()}${value.substring(1)}',
 };
 String _roleRu(String value) =>
@@ -2188,7 +2257,10 @@ String _roleRu(String value) =>
       'composer': 'Композитор',
       'director': 'Режиссёр',
       'actor': 'Актёр',
-      'artist': 'Художник или скульптор',
+      'artist': 'Художник',
+      'sculptor': 'Скульптор',
+      'architect': 'Архитектор или строитель',
+      'musician': 'Певец, музыкант или группа',
       'scientist': 'Учёный или изобретатель',
       'explorer': 'Путешественник или первооткрыватель',
     }[value] ??

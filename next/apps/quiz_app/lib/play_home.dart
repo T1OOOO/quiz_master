@@ -171,7 +171,7 @@ String _factTopic(String scope) => switch (scope) {
   'food' => 'Гастрономия',
   'sky' => 'Наука',
   'music' => 'Музыка',
-  'works' => 'Искусство',
+  'works' || 'notions' => 'Искусство',
   'people' => 'Люди',
   'greek' ||
   'norse' ||
