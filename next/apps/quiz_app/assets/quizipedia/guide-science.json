@@ -2143,5 +2143,1480 @@
       "clue": "Перекрещенный круг, ведущий к заключительному разделу пьесы.",
       "clueEn": "A circle with a cross that leads to the closing section of a piece."
     }
+  ],
+  "projections": [
+    {
+      "ru": "Проекция Меркатора",
+      "en": "Mercator projection",
+      "text": "Фламандский картограф Герард Меркатор в 1569 году растянул карту к полюсам так, что курс с постоянным направлением по компасу стал прямой линией. Углы и очертания малых участков здесь верны, поэтому картой охотно пользовались мореплаватели. Зато оранжевые круги, одинаковые на глобусе, к северу и югу разрастаются в гигантские пятна. Гренландия выглядит не меньше Африки, хотя на деле уступает ей примерно в четырнадцать раз.",
+      "english": "In 1569 the Flemish cartographer Gerardus Mercator stretched the map towards the poles so that a course of constant compass bearing became a straight line. Angles and the shapes of small areas are true here, which made it a favourite with sailors. The orange circles, identical on the globe, swell into giant blots far north and south. Greenland looks as big as Africa, although it is really about fourteen times smaller.",
+      "source": "https://en.wikipedia.org/wiki/Mercator_projection",
+      "clue": "Морская карта, на которой курс по компасу прямой, а север непомерно раздут.",
+      "clueEn": "A sailors' map where compass courses run straight and the far north balloons."
+    },
+    {
+      "ru": "Поперечная проекция Меркатора",
+      "en": "Transverse Mercator projection",
+      "text": "Представьте цилиндр, надетый на глобус боком, так что он касается его не по экватору, а по одному из меридианов. Вдоль этой средней линии искажения ничтожны, а в стороне от неё круги на картинке стремительно растут и мир приобретает странный вид. Углы при этом сохраняются. Идею предложил Ламберт в 1772 году, позже её развил Гаусс, и сегодня узкими полосами такого рода покрывают топографические карты многих стран.",
+      "english": "Picture a cylinder slipped sideways over the globe, touching it along a meridian instead of the equator. Distortion is tiny near that central line, while farther away the circles in the picture grow rapidly and the world takes on a strange look. Angles are still preserved. Lambert proposed the idea in 1772 and Gauss later developed it, and today narrow strips of this kind underlie the topographic maps of many countries.",
+      "source": "https://en.wikipedia.org/wiki/Transverse_Mercator_projection",
+      "clue": "Вариант мореходной карты с цилиндром, повёрнутым набок: точен вдоль меридиана.",
+      "clueEn": "A sailors' chart turned on its side, most accurate along a chosen meridian."
+    },
+    {
+      "ru": "Равнопромежуточная цилиндрическая проекция",
+      "en": "Equirectangular projection",
+      "text": "Широту и долготу здесь просто откладывают как обычные координаты, и градусная сетка превращается в ровные одинаковые клетки. Расстояния вдоль меридианов передаются верно, но ближе к полюсам круги расплющиваются с запада на восток в длинные овалы. Такой способ приписывают античному географу Марину Тирскому. Теперь он очень удобен компьютерам: снимки всей планеты часто хранят именно так, чтобы потом натянуть на виртуальный шар.",
+      "english": "Latitude and longitude are simply plotted as ordinary coordinates, so the graticule turns into a neat grid of identical cells. Distances along meridians stay true, but towards the poles the circles are stretched from west to east into long ovals. The method is credited to the ancient geographer Marinus of Tyre. Computers love it today: images of the whole planet are often stored this way and then wrapped around a virtual ball.",
+      "source": "https://en.wikipedia.org/wiki/Equirectangular_projection",
+      "clue": "Самая простая сетка мира: широта и долгота образуют одинаковые клетки.",
+      "clueEn": "The plainest world grid, where latitude and longitude form identical cells."
+    },
+    {
+      "ru": "Цилиндрическая равновеликая проекция Ламберта",
+      "en": "Lambert cylindrical equal-area projection",
+      "text": "Иоганн Генрих Ламберт, учёный из Эльзаса, в 1772 году опубликовал карту, где площади всех стран сохраняют верное соотношение. Расплачиваться приходится формой: у полюсов материки сплющены в узкие полоски, а круги на картинке превращаются в тонкие чёрточки той же площади, что и на экваторе. В основе лежит красивый факт, известный ещё Архимеду: пояс сферы равен по площади соответствующему поясу описанного вокруг неё цилиндра.",
+      "english": "Johann Heinrich Lambert, a scholar from Alsace, published in 1772 a map on which every country keeps its correct share of area. Shape pays the price: near the poles the continents are squashed into narrow ribbons, and the circles in the picture become thin slivers as large in area as those at the equator. It rests on a lovely fact known to Archimedes: a band of a sphere matches the same band of the cylinder around it.",
+      "source": "https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection",
+      "clue": "Прямоугольная карта с верными площадями, где полярные земли сплющены в ленты.",
+      "clueEn": "A rectangular map with true areas where polar lands are crushed into ribbons."
+    },
+    {
+      "ru": "Проекция Галла — Петерса",
+      "en": "Gall–Peters projection",
+      "text": "Материки на этой карте вытянуты, словно бельё, развешанное на верёвке, зато их площади соотносятся правильно. Шотландский священник Джеймс Галл описал такое построение в 1855 году, а немецкий историк Арно Петерс в 1970-х заново представил его как более справедливую картину мира. Вокруг карты разгорелся шумный спор. Круги без искажения формы остаются лишь близ сорок пятых параллелей, выше они сплющены, а у экватора вытянуты.",
+      "english": "Continents on this map hang long and drawn out like washing on a line, yet their areas compare correctly. The Scottish clergyman James Gall described the construction in 1855, and in the 1970s the German historian Arno Peters presented it anew as a fairer picture of the world. A noisy public argument followed. The circles keep their round shape only near the forty-fifth parallels, flattening above them and standing tall at the equator.",
+      "source": "https://en.wikipedia.org/wiki/Gall–Peters_projection",
+      "clue": "Карта с вытянутыми материками, вокруг которой спорили о справедливости.",
+      "clueEn": "A map with drawn-out continents that sparked a public quarrel about fairness."
+    },
+    {
+      "ru": "Стереографическая проекция Галла",
+      "en": "Gall stereographic projection",
+      "text": "Астроном-любитель и священник Джеймс Галл из Эдинбурга искал для всего мира разумную середину и представил своё решение в 1855 году. Цилиндр у него рассекает земной шар по сорок пятым параллелям, а точки переносятся на него лучами из противоположной стороны экватора. Ни площади, ни углы не сохраняются в точности, зато полюса помещаются на листе, а приполярные земли раздуты заметно скромнее, чем у Меркатора.",
+      "english": "James Gall, an Edinburgh clergyman with a taste for astronomy, looked for a sensible middle way to show the whole world and presented his answer in 1855. His cylinder cuts through the globe at the forty-fifth parallels, and points are cast onto it by rays from the opposite side of the equator. Neither areas nor angles are kept exactly, but the poles fit on the sheet and high latitudes swell far more modestly than on Mercator's map.",
+      "source": "https://en.wikipedia.org/wiki/Gall_stereographic_projection",
+      "clue": "Компромиссная карта шотландца: цилиндр рассекает шар на средних широтах.",
+      "clueEn": "A Scotsman's compromise map with a cylinder slicing the globe at mid-latitudes."
+    },
+    {
+      "ru": "Проекция Миллера",
+      "en": "Miller cylindrical projection",
+      "text": "Американский картограф Осборн Миллер в 1942 году решил смягчить привычную морскую карту, не расставаясь с её прямоугольным обликом. Для этого он слегка изменил расчёт расстояний между параллелями, и полюса, уходившие прежде в бесконечность, превратились в верхний и нижний края листа. Круги у полюсов всё равно заметно увеличены и вытянуты. Карта не сохраняет ни площадей, ни углов, но часто встречается в атласах и на стенах.",
+      "english": "In 1942 the American cartographer Osborn Miller set out to soften the familiar navigator's map without giving up its rectangular look. He slightly altered the spacing of the parallels, so the poles, once off at infinity, became the top and bottom edges of the sheet. Circles near the poles are still noticeably enlarged and stretched. The result preserves neither area nor angle, yet it often turns up in atlases and on classroom walls.",
+      "source": "https://en.wikipedia.org/wiki/Miller_cylindrical_projection",
+      "clue": "Смягчённая версия мореходной карты 1942 года, где полюса уместились на листе.",
+      "clueEn": "A 1942 softening of the navigator's chart that fits both poles on the page."
+    },
+    {
+      "ru": "Центральная цилиндрическая проекция",
+      "en": "Central cylindrical projection",
+      "text": "Вообразите лампочку в самом центре прозрачного глобуса, обёрнутого бумажным цилиндром: тени материков лягут на бумагу как раз таким образом. Построение наглядно, но на практике почти бесполезно, потому что к полюсам всё растягивается чудовищно быстро, а сами они недостижимы. Круги на картинке вытягиваются в огромные овалы. Его нередко путают с проекцией Меркатора, хотя та не получается простым просвечиванием и бережёт углы.",
+      "english": "Imagine a lamp at the very centre of a transparent globe wrapped in a paper cylinder: the shadows of the continents would fall just like this. The construction is easy to grasp but of little practical use, since everything stretches ferociously towards the poles, which can never be reached. The circles turn into huge upright ovals. People often confuse it with Mercator's map, which keeps angles and cannot be made by simple shadow casting.",
+      "source": "https://en.wikipedia.org/wiki/Central_cylindrical_projection",
+      "clue": "Тени материков на бумажной трубке от лампы, стоящей в центре глобуса.",
+      "clueEn": "Continents cast onto a paper tube by a lamp placed at the middle of a globe."
+    },
+    {
+      "ru": "Проекция Кассини",
+      "en": "Cassini projection",
+      "text": "Француз Сезар-Франсуа Кассини де Тюри применил это построение в 1745 году, когда его семья занималась грандиозной съёмкой Франции. Шар как бы развёрнут боком: расстояния верны вдоль среднего меридиана и по линиям, идущим к нему под прямым углом. Вдали от этой оси формы сильно искажаются, и круги вытягиваются. Долгое время способом пользовались британские топографы, пока не перешли на поперечную проекцию Меркатора.",
+      "english": "The Frenchman César-François Cassini de Thury used this construction in 1745, while his family was engaged in a vast survey of France. The globe is in effect turned on its side: distances are true along the central meridian and along lines meeting it at right angles. Far from that axis shapes are badly distorted and the circles become elongated. British surveyors relied on the method for a long time before switching to the transverse Mercator.",
+      "source": "https://en.wikipedia.org/wiki/Cassini_projection",
+      "clue": "Боковая цилиндрическая сетка, рождённая при большой съёмке Франции.",
+      "clueEn": "A sideways cylindrical grid born of the great eighteenth-century survey of France."
+    },
+    {
+      "ru": "Синусоидальная проекция",
+      "en": "Sinusoidal projection",
+      "text": "Каждая параллель на такой карте имеет свою настоящую длину, а расстояния между ними равны, поэтому мир сужается к полюсам и напоминает веретено. Боковые меридианы изгибаются плавными волнами, известными из тригонометрии. Площади сохраняются точно, а вот круги по краям перекашиваются в косые овалы. Приём был знаком картографам ещё в шестнадцатом веке и по-прежнему годится для обработки спутниковых данных.",
+      "english": "Every parallel on this map has its real length and they are evenly spaced, so the world tapers towards the poles like a spindle. The side meridians bend in the smooth waves familiar from trigonometry. Areas are preserved exactly, but the circles near the edges are sheared into slanting ovals. Mapmakers already knew the trick in the sixteenth century, and it still serves for processing satellite data today.",
+      "source": "https://en.wikipedia.org/wiki/Sinusoidal_projection",
+      "clue": "Веретенообразный мир, где меридианы изогнуты волнами, а площади верны.",
+      "clueEn": "A spindle-shaped world with wavy meridians and faithful areas."
+    },
+    {
+      "ru": "Проекция Мольвейде",
+      "en": "Mollweide projection",
+      "text": "Немецкий математик и астроном Карл Мольвейде в 1805 году уместил всю Землю в аккуратный овал, ширина которого вдвое больше высоты. Площади в нём передаются правильно, параллели остаются прямыми, а меридианы изогнуты дугами эллипсов. Ближе к краю круги заметно скашиваются. Астрономы любят такой овал для карт всего неба: в нём, например, часто показывают реликтовое излучение, оставшееся от ранней Вселенной.",
+      "english": "In 1805 the German mathematician and astronomer Karl Mollweide fitted the whole Earth into a tidy oval twice as wide as it is tall. Areas come out correctly, the parallels stay straight and the meridians curve as arcs of ellipses. Towards the rim the circles become distinctly skewed. Astronomers like this oval for charts of the entire sky, and it is a common choice for showing the faint background radiation left over from the early Universe.",
+      "source": "https://en.wikipedia.org/wiki/Mollweide_projection",
+      "clue": "Равновеликий овал вдвое шире своей высоты, любимый для карт всего неба.",
+      "clueEn": "An equal-area oval twice as wide as tall, popular for charts of the whole sky."
+    },
+    {
+      "ru": "Проекция Робинсона",
+      "en": "Robinson projection",
+      "text": "Американский географ Артур Робинсон в 1963 году пошёл необычным путём: сначала подобрал очертания, приятные глазу, а уж потом свёл их в таблицу чисел вместо строгой формулы. Ни площади, ни углы, ни расстояния не соблюдены в точности, зато всё искажено умеренно. Полюса изображены отрезками, боковые края плавно выгнуты. С 1988 по 1998 год это была основная карта мира Национального географического общества США.",
+      "english": "The American geographer Arthur Robinson took an unusual route in 1963: he first shaped outlines that pleased the eye and only then recorded them as a table of numbers rather than a neat formula. Neither areas, angles nor distances are exact, but every distortion is moderate. The poles appear as line segments and the sides bulge gently. From 1988 to 1998 it was the standard world map of the National Geographic Society.",
+      "source": "https://en.wikipedia.org/wiki/Robinson_projection",
+      "clue": "Карта, нарисованная на глаз и заданная таблицей чисел, с мягкими боками.",
+      "clueEn": "A map shaped by eye and defined by a table of numbers, with softly bowed sides."
+    },
+    {
+      "ru": "Тройная проекция Винкеля",
+      "en": "Winkel tripel projection",
+      "text": "Освальд Винкель из Германии в 1921 году задумал уменьшить сразу три вида искажений: площадей, направлений и расстояний, отсюда и слово «тройная» в названии. Он взял среднее арифметическое двух других сеток, простой прямоугольной и овальной сетки Аитова. Получились слегка изогнутые параллели и прямые отрезки на месте полюсов. С 1998 года Национальное географическое общество США печатает на ней свои карты мира.",
+      "english": "In 1921 the German cartographer Oswald Winkel aimed to reduce three kinds of distortion at once, in area, direction and distance, which explains the word tripel in the name. He took the arithmetic mean of two other grids, the plain rectangular one and Aitoff's oval. The result has gently curving parallels and straight segments where the poles should be. Since 1998 the National Geographic Society has printed its world maps on it.",
+      "source": "https://en.wikipedia.org/wiki/Winkel_tripel_projection",
+      "clue": "Усреднение двух сеток, ставшее картой мира Национального географического общества.",
+      "clueEn": "An average of two grids that became the National Geographic world map."
+    },
+    {
+      "ru": "Проекция Natural Earth",
+      "en": "Natural Earth projection",
+      "text": "Американский картограф Том Паттерсон создал эту сетку уже в нашем веке для карт мелкого масштаба, подбирая форму в графической программе. Позже вместе с коллегами он описал её удобными многочленами. Площади и углы искажены лишь в меру, параллели прямые, а меридианы плавно выгибаются наружу. Узнать работу можно по закруглённым уголкам там, где боковые края переходят в короткие линии полюсов: карта похожа на обкатанный водой камень.",
+      "english": "The American cartographer Tom Patterson designed this grid in the present century for small-scale world maps, tuning its form in graphics software. Later he and colleagues described it with handy polynomials. Areas and angles are distorted only moderately, parallels run straight and meridians bow outwards. Its signature is the rounded corners where the sides turn into the short pole lines, giving the map the look of a water-worn pebble.",
+      "source": "https://en.wikipedia.org/wiki/Natural_Earth_projection",
+      "clue": "Современная обзорная карта со скруглёнными уголками у полярных краёв.",
+      "clueEn": "A modern overview map with rounded corners where its sides meet the pole lines."
+    },
+    {
+      "ru": "Проекция Equal Earth",
+      "en": "Equal Earth projection",
+      "text": "Боян Шаврич, Том Паттерсон и Бернхард Йенни представили эту карту в 2018 году как ответ на споры о вытянутых равновеликих картах вроде проекции Галла и Петерса. Площади стран соотносятся верно, а облик при этом напоминает привычную и приятную сетку Робинсона. Параллели прямые, что помогает сравнивать широты разных мест. Круги по краям всё же перекошены: идеально перенести шар на плоскость не может никто.",
+      "english": "Bojan Šavrič, Tom Patterson and Bernhard Jenny introduced this map in 2018 as an answer to the debate over stretched equal-area maps such as the Gall and Peters one. Countries keep their true relative sizes, while the overall look recalls the familiar and pleasing Robinson grid. Straight parallels make it easy to compare the latitudes of places. The circles near the rim are still skewed, since no one can flatten a globe perfectly.",
+      "source": "https://en.wikipedia.org/wiki/Equal_Earth_projection",
+      "clue": "Равновеликая карта 2018 года с внешностью, близкой к сетке Робинсона.",
+      "clueEn": "A 2018 design that keeps true sizes while looking much like Robinson's map."
+    },
+    {
+      "ru": "Проекция Каврайского VII",
+      "en": "Kavrayskiy VII projection",
+      "text": "Советский картограф и геодезист Владимир Каврайский предложил эту сетку в 1939 году, стремясь показать мир без резких крайностей. Параллели здесь прямые и расположены через равные промежутки, меридианы изогнуты дугами эллипсов, а полюса превращены в отрезки. Ни одно свойство не сохраняется строго, однако искажения на большей части суши невелики. Несмотря на удачные пропорции, за пределами СССР эту работу знали мало.",
+      "english": "The Soviet cartographer and geodesist Vladimir Kavrayskiy proposed this grid in 1939, seeking to show the world without harsh extremes. Its parallels are straight and equally spaced, the meridians curve as elliptical arcs and the poles become line segments. No property is preserved strictly, yet distortion stays small over most of the land. Despite its well-judged proportions, the work remained little known outside the USSR.",
+      "source": "https://en.wikipedia.org/wiki/Kavrayskiy_VII_projection",
+      "clue": "Советская сетка 1939 года с равными промежутками между прямыми параллелями.",
+      "clueEn": "A Soviet grid of 1939 with straight, evenly spaced parallels and curved sides."
+    },
+    {
+      "ru": "Проекция Эккерта IV",
+      "en": "Eckert IV projection",
+      "text": "Немецкий географ Макс Эккерт в 1906 году опубликовал целую серию из шести сеток, и четвёртая стала одной из самых известных. Крайние меридианы у неё образуют полуокружности, а линии полюсов вдвое короче экватора, так что мир напоминает овальный значок с плоскими верхом и низом. Площади переданы точно. Чтобы этого добиться, параллели у экватора раздвинули, а к полюсам сблизили, и круги это наглядно показывают.",
+      "english": "The German geographer Max Eckert published a whole series of six grids in 1906, and the fourth became one of the best known. Its outer meridians form semicircles and the pole lines are half as long as the equator, so the world resembles an oval badge with a flat top and bottom. Areas are exact. To achieve this the parallels are spread apart near the equator and crowded towards the poles, as the circles plainly reveal.",
+      "source": "https://en.wikipedia.org/wiki/Eckert_IV_projection",
+      "clue": "Равновеликий мир с боками-полуокружностями и плоскими верхом и низом.",
+      "clueEn": "An equal-area world with semicircular sides and a flat top and bottom."
+    },
+    {
+      "ru": "Проекция Эккерта II",
+      "en": "Eckert II projection",
+      "text": "Эта карта Макса Эккерта 1906 года бросается в глаза своей угловатостью: все меридианы, кроме прямого центрального, переламываются на экваторе. Мир получается похожим на шестиугольный кристалл с плоскими полюсами, каждый из которых вдвое короче средней линии. Ради верных площадей промежутки между параллелями сделаны неодинаковыми. На изломе очертания материков заметно надламываются, поэтому сетка интереснее как урок геометрии, чем как атласный лист.",
+      "english": "Max Eckert's map of 1906 catches the eye with its angularity: every meridian except the straight central one breaks sharply at the equator. The world comes out like a six-sided crystal with flat poles, each half as long as the middle line. To keep areas true, the gaps between parallels are unequal. Continents show a distinct kink where the lines bend, so the grid is more striking as a geometry lesson than as an atlas page.",
+      "source": "https://en.wikipedia.org/wiki/Eckert_II_projection",
+      "clue": "Шестиугольный мир, в котором меридианы переламываются на экваторе.",
+      "clueEn": "A six-sided world whose meridians snap into a sharp bend at the equator."
+    },
+    {
+      "ru": "Проекция Гуда",
+      "en": "Goode homolosine projection",
+      "text": "Американский географ Джон Пол Гуд в 1923 году разрезал мир по океанам, словно кожуру апельсина, чтобы материки меньше перекашивались. Низкие широты он построил по синусоидальной сетке, высокие по сетке Мольвейде и сшил их вместе. Площади при этом сохраняются, а каждый лепесток получает собственный средний меридиан. Зато океаны разорваны на части, и измерить путь корабля через такой разрез по карте не получится.",
+      "english": "In 1923 the American geographer John Paul Goode slit the world through the oceans like orange peel so that the continents would be less skewed. He built the low latitudes on the sinusoidal grid and the high ones on Mollweide's, then stitched them together. Areas are preserved and each lobe gets a central meridian of its own. The oceans, however, are torn apart, and a ship's route across a cut cannot be measured on the sheet.",
+      "source": "https://en.wikipedia.org/wiki/Goode_homolosine_projection",
+      "clue": "Мир, разрезанный по океанам на лепестки, будто очищенная кожура апельсина.",
+      "clueEn": "A world slit through its oceans into lobes like a flattened orange peel."
+    },
+    {
+      "ru": "Проекция Аитова",
+      "en": "Aitoff projection",
+      "text": "Давид Аитов, русский эмигрант, работавший картографом в Париже, в 1889 году придумал остроумный приём. Он взял круглое изображение полушария, растянул его вдвое по горизонтали и разместил на нём весь земной шар. Получился изящный эллипс с изогнутыми параллелями и меридианами. Ни площади, ни углы строго не соблюдаются, но края выглядят менее смятыми, чем у многих овальных карт, что хорошо заметно по оранжевым кругам.",
+      "english": "David Aitoff, a Russian exile working as a cartographer in Paris, devised a clever trick in 1889. He took a circular view of one hemisphere, stretched it to double its width and fitted the entire globe onto it. The outcome is a graceful ellipse with curving parallels and meridians. Neither areas nor angles are strictly kept, but the edges look less crumpled than on many oval maps, as the orange circles show.",
+      "source": "https://en.wikipedia.org/wiki/Aitoff_projection",
+      "clue": "Полушарие, растянутое вдвое вширь так, чтобы на нём уместился весь мир.",
+      "clueEn": "A hemisphere view stretched to double width so that the whole world fits in."
+    },
+    {
+      "ru": "Проекция Хаммера",
+      "en": "Hammer projection",
+      "text": "Немецкий картограф Эрнст Хаммер в 1892 году повторил парижскую хитрость с растянутым полушарием, но взял за основу равновеликую сетку Ламберта. В результате эллипс внешне почти не отличается от проекции Аитова, зато площади на нём передаются без обмана. Параллели слегка выгибаются, чем он и отличается от овала Мольвейде с его прямыми линиями. Учёные охотно используют такую форму для карт звёздного неба и галактик.",
+      "english": "The German cartographer Ernst Hammer in 1892 repeated the Parisian trick of the stretched hemisphere, but started from Lambert's equal-area grid. The resulting ellipse looks almost like Aitoff's, yet it reports areas honestly. Its parallels arch slightly, which sets it apart from Mollweide's oval with its straight lines. Scientists readily use this shape for charts of the starry sky and of the distribution of galaxies.",
+      "source": "https://en.wikipedia.org/wiki/Hammer_projection",
+      "clue": "Равновеликий эллипс с выгнутыми параллелями, частый на картах звёздного неба.",
+      "clueEn": "An equal-area ellipse with arched parallels, often seen in star charts."
+    },
+    {
+      "ru": "Проекция Ван дер Гринтена",
+      "en": "Van der Grinten projection",
+      "text": "Весь земной шар здесь заключён в круг, а параллели и меридианы нарисованы дугами окружностей. Альфонс ван дер Гринтен, живший в США, запатентовал это построение в 1904 году. Очертания стран напоминают привычную морскую карту, только приполярные области раздуты чуть меньше, хотя всё равно огромны. С 1922 по 1988 год круглая карта служила Национальному географическому обществу основной, и на ней выросли поколения читателей.",
+      "english": "The whole globe is enclosed in a circle here, with parallels and meridians drawn as circular arcs. Alphons van der Grinten, who lived in the United States, patented the construction in 1904. Countries look much as on the familiar navigator's chart, with polar regions swollen somewhat less, though still enormous. From 1922 to 1988 this round map was the National Geographic Society's main one, and generations of readers grew up with it.",
+      "source": "https://en.wikipedia.org/wiki/Van_der_Grinten_projection",
+      "clue": "Весь мир внутри одного круга, а вся сетка начерчена дугами окружностей.",
+      "clueEn": "The whole world inside a single circle, with a grid made of circular arcs."
+    },
+    {
+      "ru": "Проекция Бонне",
+      "en": "Bonne projection",
+      "text": "Параллели здесь выгнуты концентрическими дугами и сохраняют настоящую длину, отчего мир приобретает причудливые очертания, похожие на сердце или раскрытый плащ. Площади передаются верно, а вдоль среднего меридиана и выбранной опорной параллели искажений почти нет. Способ носит имя французского картографа восемнадцатого века Ригобера Бонна, хотя сходные приёмы знали раньше. Во Франции на нём строили крупные карты в девятнадцатом столетии.",
+      "english": "Parallels bend here into concentric arcs that keep their real lengths, giving the world a whimsical outline like a heart or an unfurled cloak. Areas are true, and there is hardly any distortion along the central meridian and the chosen reference parallel. The method bears the name of the eighteenth-century French cartographer Rigobert Bonne, although similar schemes were known earlier. France used it for major maps in the nineteenth century.",
+      "source": "https://en.wikipedia.org/wiki/Bonne_projection",
+      "clue": "Равновеликая карта-плащ с дугами параллелей, названная по имени француза.",
+      "clueEn": "A cloak-shaped equal-area map with arcing parallels, named after a Frenchman."
+    },
+    {
+      "ru": "Проекция Вернера",
+      "en": "Werner projection",
+      "text": "Мир в форме сердца стал любимой диковинкой эпохи Возрождения. Нюрнбергский священник и математик Иоганн Вернер описал это построение в начале шестнадцатого века, развивая идеи Иоганна Стабия. Параллели идут окружностями вокруг Северного полюса, и расстояния от него до любой точки отложены без искажения. Площади тоже верны, зато южные материки сильно изогнуты, а круги возле нижних краёв сердца вытянуты и перекошены.",
+      "english": "A heart-shaped world was a cherished curiosity of the Renaissance. Johannes Werner, a priest and mathematician from Nuremberg, described the construction in the early sixteenth century, building on ideas of Johannes Stabius. Parallels run as circles around the North Pole, and distances from that pole to any point are shown without distortion. Areas are true as well, but southern continents are badly bent and the circles low on the heart are warped.",
+      "source": "https://en.wikipedia.org/wiki/Werner_projection",
+      "clue": "Карта мира в виде сердца, любимая диковинка эпохи Возрождения.",
+      "clueEn": "A world map shaped like a heart, a cherished curiosity of the Renaissance."
+    },
+    {
+      "ru": "Локсимутальная проекция",
+      "en": "Loximuthal projection",
+      "text": "Выберите на карте один город, и путь от него в любую сторону с постоянным курсом по компасу окажется прямой линией верной длины и направления. Здесь такая опорная точка лежит на сороковой параллели северной широты. Идею описал немец Карл Зимон в 1935 году, а позже независимо развил американец Уолдо Тоблер. Платой служит силуэт, несимметричный относительно экватора, и заметные искажения в дальних уголках света.",
+      "english": "Pick one place on the map, and a journey from it on any constant compass bearing appears as a straight line of correct length and direction. In this picture the chosen point sits on the fortieth parallel north. The German Karl Siemon described the idea in 1935, and the American Waldo Tobler later developed it independently. The price is a lopsided outline, uneven about the equator, and marked distortion in remote corners.",
+      "source": "https://en.wikipedia.org/wiki/Loximuthal_projection",
+      "clue": "Из одной выбранной точки курсы по компасу видны прямыми верной длины.",
+      "clueEn": "From one chosen point, steady compass courses appear straight and true in length."
+    },
+    {
+      "ru": "Проекция Альберса",
+      "en": "Albers projection",
+      "text": "Немец Генрих Альберс в 1805 году предложил надеть на глобус воображаемый конус, рассекающий поверхность по двум параллелям. Вдоль них масштаб точен, а площади верны по всей карте, отчего веер с дугами параллелей так удобен для стран, вытянутых с запада на восток. Геологическая служба и бюро переписи США часто показывают так свою страну. На карте всего мира южные земли, впрочем, растянуты в широкую изогнутую кайму.",
+      "english": "In 1805 the German Heinrich Albers proposed placing an imaginary cone on the globe so that it cuts the surface along two parallels. Scale is exact there and areas are true everywhere, which makes this fan of arcs handy for countries that stretch from west to east. The United States Geological Survey and Census Bureau often show their nation this way. On a world map, though, the southern lands are drawn out into a broad curved fringe.",
+      "source": "https://en.wikipedia.org/wiki/Albers_projection",
+      "clue": "Равновеликий веер с двумя точными параллелями, удобный для карт США.",
+      "clueEn": "An equal-area fan with two true parallels, a favourite for maps of the USA."
+    },
+    {
+      "ru": "Коническая проекция Ламберта",
+      "en": "Lambert conformal conic projection",
+      "text": "Тот же 1772 год и тот же Ламберт подарили картографии конусную сетку, которая бережёт углы и очертания небольших участков. Конус пересекает шар по двум параллелям, где масштаб точен, а между ними погрешности малы. Поэтому её выбирают для авиационных карт в средних широтах: проведённая прямая близка к кратчайшему пути. Южное полушарие на всемирном развороте непомерно разрастается, что отлично видно по кругам.",
+      "english": "The year 1772 and the same Lambert also gave cartography a conic grid that preserves angles and the shapes of small areas. The cone crosses the globe along two parallels where scale is exact, with only slight errors between them. That is why pilots' charts for middle latitudes rely on it: a ruled straight line comes close to the shortest route. In a world view the southern hemisphere grows enormously, as the circles make plain.",
+      "source": "https://en.wikipedia.org/wiki/Lambert_conformal_conic_projection",
+      "clue": "Конусная сетка с верными углами, привычная для авиационных карт.",
+      "clueEn": "A cone-based grid with true angles, a staple of pilots' charts."
+    },
+    {
+      "ru": "Коническая равнопромежуточная проекция",
+      "en": "Equidistant conic projection",
+      "text": "Корни этой веерообразной сетки уходят к Птолемею, рисовавшему известный ему мир с параллелями в виде дуг. Расстояния вдоль всех меридианов здесь отложены без искажений, так же как и длина двух опорных параллелей. Ни площади, ни формы не сохраняются строго, но в средних широтах обе величины страдают умеренно. Астроном Жозеф-Никола Делиль применял подобное построение для карт Российской империи, протянувшейся далеко на восток.",
+      "english": "This fan-like grid has roots going back to Ptolemy, who drew the world he knew with parallels as arcs. Distances along every meridian are shown without distortion, and so are the lengths of two reference parallels. Neither areas nor shapes are strictly preserved, but in middle latitudes both suffer only modestly. The astronomer Joseph-Nicolas Delisle used a construction of this kind for maps of the Russian Empire, which reached far to the east.",
+      "source": "https://en.wikipedia.org/wiki/Equidistant_conic_projection",
+      "clue": "Веер с античными корнями, где вдоль меридианов расстояния верны.",
+      "clueEn": "A fan of arcs with ancient roots that keeps distances true along meridians."
+    },
+    {
+      "ru": "Ортографическая проекция",
+      "en": "Orthographic map projection",
+      "text": "Земля здесь выглядит так, будто на неё смотрят из очень далёкого космоса: виден круг с одним полушарием. В середине очертания почти привычны, а у края материки и оранжевые кружки сплющиваются в узкие овалы. Ни площади, ни углы в целом не сохраняются, зато возникает ясное ощущение шара. Приём знали ещё античные астрономы, а нынешнее название ввёл в 1613 году фламандский учёный Франсуа д’Агилон.",
+      "english": "The Earth appears here as if viewed from very far out in space: a disc showing one hemisphere. Shapes near the middle look almost familiar, while toward the rim the continents and orange circles are squashed into narrow ovals. Neither areas nor angles are kept in general, but the sense of a solid ball is vivid. Ancient astronomers already knew the method, and the Flemish scholar François d'Aguilon gave it its present name in 1613.",
+      "source": "https://en.wikipedia.org/wiki/Orthographic_map_projection",
+      "clue": "Полушарие, каким его увидел бы очень далёкий космический наблюдатель.",
+      "clueEn": "Half the globe as a very distant observer in space would see it."
+    },
+    {
+      "ru": "Стереографическая проекция",
+      "en": "Stereographic map projection",
+      "text": "Оранжевые кружки на этой карте остаются круглыми, но заметно растут по мере удаления от центра, где находится Северный полюс. Так проекция сохраняет углы и форму небольших участков, жертвуя площадями. Южный полюс на ней показать нельзя: он уходит в бесконечность. Способ был известен древним грекам и лёг в основу астролябии, а сегодня по нему составляют карты полярных областей, где он особенно удобен.",
+      "english": "The orange circles on this map stay perfectly round but grow noticeably larger away from the centre, where the North Pole sits. In this way the projection keeps angles and the shapes of small places while giving up true areas. The South Pole cannot be drawn at all, since it flies off to infinity. Ancient Greeks knew the technique, which underlies the astrolabe, and mapmakers still use it for charts of the polar regions.",
+      "source": "https://en.wikipedia.org/wiki/Stereographic_map_projection",
+      "clue": "Кружки остаются круглыми, но разрастаются к краю полярной карты.",
+      "clueEn": "Small circles stay round but swell toward the edge of this polar map."
+    },
+    {
+      "ru": "Гномоническая проекция",
+      "en": "Gnomonic projection",
+      "text": "У этой карты есть редкое свойство: кратчайший путь между двумя точками земного шара превращается на ней в прямую линию. Платить приходится страшными искажениями, ведь оранжевые кружки вдали от полюса вытягиваются в длинные эллипсы, а даже целое полушарие на листе не помещается. Изобретение часто приписывают Фалесу Милетскому. Штурманы прокладывают по такой карте дугу большого круга обычной линейкой.",
+      "english": "This map has a rare gift: the shortest route between two places on the globe becomes a straight line. The price is fierce distortion, as the orange circles far from the pole stretch into long ellipses, and not even a whole hemisphere can fit on the sheet. The idea is often credited to Thales of Miletus. Navigators have used such charts to lay out a great circle course with nothing more than an ordinary ruler.",
+      "source": "https://en.wikipedia.org/wiki/Gnomonic_projection",
+      "clue": "Карта, на которой кратчайшие пути по земному шару становятся прямыми.",
+      "clueEn": "On this map the shortest routes across the globe turn into straight lines."
+    },
+    {
+      "ru": "Азимутальная равнопромежуточная проекция",
+      "en": "Azimuthal equidistant projection",
+      "text": "От Северного полюса в центре расстояния и направления до любой точки показаны верно. Зато в других местах формы и площади искажаются, а у края оранжевые кружки растягиваются в тонкие дуги: весь Южный полюс размазан по внешней окружности. Именно такой вид мира с полюса украшает эмблему ООН. Радиолюбители строят подобные карты вокруг своего города, чтобы знать, куда повернуть антенну.",
+      "english": "Measured from the North Pole at the centre, both distance and direction to any point are shown correctly. Elsewhere shapes and areas suffer, and near the rim the orange circles stretch into thin arcs: the single South Pole is smeared around the whole outer circle. A polar view of this kind appears on the emblem of the United Nations. Radio amateurs draw similar maps centred on their home town to see where to point an antenna.",
+      "source": "https://en.wikipedia.org/wiki/Azimuthal_equidistant_projection",
+      "clue": "Карта, где путь и направление от центра до любой точки показаны верно.",
+      "clueEn": "Distance and bearing from the centre to anywhere are true on this map."
+    },
+    {
+      "ru": "Азимутальная равновеликая проекция Ламберта",
+      "en": "Lambert azimuthal equal-area projection",
+      "text": "Здесь честно показаны площади: любой оранжевый кружок занимает на листе столько же места, сколько остальные, хотя ближе к краю превращается во всё более тонкий овал. Весь земной шар умещается в один большой круг, а точка, противоположная центру, становится его границей. Проекцию предложил в 1772 году Иоганн Генрих Ламберт. Ею пользуются для статистических карт Европы, где важно сравнивать размеры территорий.",
+      "english": "Areas are shown faithfully here: every orange circle covers as much of the sheet as the others, although toward the rim it becomes an ever thinner oval. The entire globe fits inside one large circle, and the point opposite the centre turns into its boundary. Johann Heinrich Lambert introduced the projection in 1772. It serves for statistical maps of Europe, where the sizes of territories need to be compared fairly.",
+      "source": "https://en.wikipedia.org/wiki/Lambert_azimuthal_equal-area_projection",
+      "clue": "Круглая карта мира, которая не обманывает в сравнении площадей.",
+      "clueEn": "A round world map that never cheats when areas are compared."
+    },
+    {
+      "ru": "Перспективная проекция",
+      "en": "General Perspective projection",
+      "text": "Так выглядит планета из иллюминатора или объектива спутника, висящего на конечной высоте, здесь около трёх тысяч километров. Видна лишь часть полушария, ограниченная близким горизонтом, и чем дальше от точки под наблюдателем, тем сильнее сжимаются земли и оранжевые кружки. Ни площади, ни формы в целом не сохраняются. Этот взгляд привычен по виртуальным глобусам вроде Google Earth и космическим снимкам.",
+      "english": "This is how the planet looks through the window or camera of a craft at a limited height, here about three thousand kilometres. Only part of a hemisphere is visible, cut off by a nearby horizon, and the farther from the spot beneath the observer, the more the lands and orange circles are compressed. Neither areas nor shapes are preserved in general. The view is familiar from virtual globes such as Google Earth and from orbital photographs.",
+      "source": "https://en.wikipedia.org/wiki/General_Perspective_projection",
+      "clue": "Вид планеты с высоты спутника, где горизонт скрывает большую часть шара.",
+      "clueEn": "The planet from satellite height, with a horizon hiding most of the globe."
+    },
+    {
+      "ru": "Двухточечная равнопромежуточная проекция",
+      "en": "Two-point equidistant projection",
+      "text": "У этой карты сразу две опорные точки, здесь Москва и Токио. Расстояние от любого места на Земле до каждой из них можно измерить по листу без ошибки, чего не умеет обычная карта с одним центром. Всё прочее искажается: очертания материков и оранжевые кружки вдали от выбранной пары заметно тянутся. В начале двадцатого века такой способ независимо описали немец Ганс Маурер и англичанин Чарлз Клоуз.",
+      "english": "This map is built around two anchor points at once, here Moscow and Tokyo. The distance from any place on Earth to either of them can be measured correctly on the sheet, something an ordinary map with a single centre cannot offer. Everything else is distorted: continents and orange circles far from the chosen pair are noticeably stretched. In the early twentieth century Hans Maurer of Germany and Charles Close of Britain described the method independently.",
+      "source": "https://en.wikipedia.org/wiki/Two-point_equidistant_projection",
+      "clue": "Карта, верно показывающая удаление всего на свете сразу от двух городов.",
+      "clueEn": "A map giving true distances from two chosen cities to every other place."
+    }
+  ],
+  "circuits": [
+    {
+      "ru": "Резистор",
+      "en": "Resistor",
+      "text": "Скромный прямоугольник с двумя выводами обозначает деталь, которая ограничивает ток и делит напряжение, отдавая лишнюю энергию в виде тепла. Настоящий резистор часто выглядит как крошечный бочонок с цветными полосками: по ним читают номинал. Сопротивление измеряют в омах в честь немецкого физика Георга Ома, опубликовавшего свой знаменитый закон в 1827 году. Без этой детали не обходится почти ни одна плата.",
+      "english": "A modest rectangle with two leads stands for a part that limits current and divides voltage, giving off the surplus energy as heat. A real resistor often looks like a tiny barrel with coloured stripes from which its value can be read. Resistance is measured in ohms in honour of the German physicist Georg Ohm, who published his famous law in 1827. Hardly any circuit board manages without this humble component, sometimes in hundreds.",
+      "source": "https://en.wikipedia.org/wiki/Resistor",
+      "clue": "Простой прямоугольник на схеме: деталь, сдерживающая ток.",
+      "clueEn": "A plain rectangle on a diagram: the part that holds back current."
+    },
+    {
+      "ru": "Потенциометр",
+      "en": "Potentiometer",
+      "text": "Стрелка, упирающаяся сбоку в прямоугольник, изображает подвижный контакт, скользящий по проводящей дорожке. Выводов у детали три: два на концах дорожки и один у ползунка. Поворачивая ручку, можно снимать любую долю поданного напряжения, поэтому так долго устроены регуляторы громкости и яркости. В джойстиках такие датчики превращают наклон рукоятки в электрический сигнал, понятный электронике.",
+      "english": "An arrow touching the side of a rectangle depicts a movable contact sliding along a resistive track. The part has three terminals, one at each end of the track and one on the slider. Turning the knob picks off any chosen fraction of the applied voltage, which is how volume and brightness controls were built for decades. In many joysticks a pair of these sensors turns the tilt of the stick into an electrical signal that electronics can read.",
+      "source": "https://en.wikipedia.org/wiki/Potentiometer",
+      "clue": "Прямоугольник со стрелкой сбоку: то, что прячется под ручкой громкости.",
+      "clueEn": "A box with an arrow at its side: what hides behind a volume knob."
+    },
+    {
+      "ru": "Терморезистор",
+      "en": "Thermistor",
+      "text": "Косая черта с коротким изломом, пересекающая прямоугольник, подсказывает: сопротивление здесь зависит от внешнего условия, а именно от нагрева. У одних таких деталей оно при потеплении падает, у других растёт. Ещё в 1833 году Майкл Фарадей заметил, что сульфид серебра при нагревании проводит ток лучше. Сегодня крошечные датчики этого рода следят за температурой в аккумуляторах, чайниках и электронных градусниках.",
+      "english": "A slanting stroke with a short bend, crossing a rectangle, hints that the resistance depends on an outside condition, in this case warmth. In some of these parts it falls as they heat up, in others it rises. As early as 1833 Michael Faraday noticed that silver sulfide conducts better when it is heated. Today tiny sensors of this kind keep watch over temperature in battery packs, kettles and digital thermometers, often hidden from view.",
+      "source": "https://en.wikipedia.org/wiki/Thermistor",
+      "clue": "Деталь, чьё сопротивление меняется вместе с температурой.",
+      "clueEn": "A component whose resistance shifts as it warms up or cools down."
+    },
+    {
+      "ru": "Фоторезистор",
+      "en": "Photoresistor",
+      "text": "Две стрелки, направленные на прямоугольник, изображают падающие лучи. Чем ярче освещение, тем меньше сопротивление этой детали, а в темноте оно может стать огромным. Обычно её делают в виде плоского кружка с извилистой дорожкой, часто из сульфида кадмия. Само явление открылось в 1873 году, когда инженер Уиллоуби Смит заметил, что селен проводит иначе на свету. Такие датчики включают ночники и уличные фонари.",
+      "english": "Two arrows aimed at a rectangle represent incoming rays. The brighter the illumination, the lower the resistance of this part, while in darkness it can become very high. It is usually made as a small flat disc with a winding track, often of cadmium sulfide. The underlying effect came to light in 1873, when the engineer Willoughby Smith noticed that selenium conducts differently when lit. Sensors like this switch on night lamps and street lights.",
+      "source": "https://en.wikipedia.org/wiki/Photoresistor",
+      "clue": "Датчик, который пропускает ток тем охотнее, чем вокруг светлее.",
+      "clueEn": "A sensor that lets current pass more readily the brighter it gets."
+    },
+    {
+      "ru": "Мемристор",
+      "en": "Memristor",
+      "text": "Этот значок похож на резистор с особой меткой, которая различает два конца детали. Дело в памяти: её сопротивление зависит от того, сколько заряда и в какую сторону прошло раньше, и сохраняется после отключения питания. Существование такого элемента предсказал в 1971 году Леон Чуа, назвав его недостающим четвёртым. В 2008 году в лаборатории HP сообщили о его воплощении на тонкой плёнке диоксида титана.",
+      "english": "The sign resembles a resistor with an extra mark that tells its two ends apart. The secret is memory: its resistance depends on how much charge has passed before and in which direction, and it remains after the power is switched off. Leon Chua predicted such an element in 1971, calling it the missing fourth member of the basic family. In 2008 researchers at HP Labs reported that they had realised it using a thin film of titanium dioxide.",
+      "source": "https://en.wikipedia.org/wiki/Memristor",
+      "clue": "Элемент, который помнит, какой заряд через него прошёл.",
+      "clueEn": "An element that remembers how much charge has flowed through it."
+    },
+    {
+      "ru": "Конденсатор",
+      "en": "Capacitor",
+      "text": "Две параллельные чёрточки с зазором почти буквально рисуют устройство детали: пару проводящих обкладок, разделённых изолятором. На них накапливаются противоположные заряды, и запас можно быстро вернуть в цепь, как в фотовспышке. Постоянный ток через зазор не проходит, а переменный как бы проходит насквозь. Предком этой детали стала лейденская банка, придуманная в середине восемнадцатого века.",
+      "english": "Two parallel strokes with a gap almost literally sketch how the part is built: a pair of conducting plates separated by an insulator. Opposite charges gather on them, and the store can be released back into the circuit very quickly, as in a camera flash. Direct current cannot cross the gap, whereas alternating current effectively gets through. The ancestor of this component was the Leyden jar, devised in the middle of the eighteenth century.",
+      "source": "https://en.wikipedia.org/wiki/Capacitor",
+      "clue": "Две равные чёрточки с зазором: накопитель электрического заряда.",
+      "clueEn": "Two matching strokes with a gap between them: a store of charge."
+    },
+    {
+      "ru": "Электролитический конденсатор",
+      "en": "Electrolytic capacitor",
+      "text": "Похожий на обычный накопитель заряда значок получает важное уточнение: плюс или обкладку особого вида, потому что стороны здесь не равноправны. Изолятором служит тончайшая оксидная плёнка на металле, а второй обкладкой работает электролит, отсюда большая ёмкость в малом объёме. При обратном включении деталь может вздуться или лопнуть. Алюминиевые цилиндрики этого типа хорошо заметны в блоках питания.",
+      "english": "The familiar charge storing sign gains an important detail, a plus mark or a differently drawn plate, because the two sides are not equal. A very thin oxide film on metal serves as the insulator, and a conducting electrolyte acts as the other plate, giving a large capacitance in a small space. Connected the wrong way round, the part may bulge or burst. Aluminium cans of this type stand out clearly on the boards of power supplies.",
+      "source": "https://en.wikipedia.org/wiki/Electrolytic_capacitor",
+      "clue": "Накопитель заряда с плюсом и минусом, часто в алюминиевом бочонке.",
+      "clueEn": "A polarised charge store, often packed in a small aluminium can."
+    },
+    {
+      "ru": "Переменный конденсатор",
+      "en": "Variable capacitor",
+      "text": "Косая стрелка, перечёркивающая две обкладки, на языке схем означает, что величину можно менять. В классической конструкции один набор металлических пластин поворачивается и входит в промежутки другого, не касаясь его. Чем больше перекрытие, тем больше ёмкость. Именно такую деталь крутили ручкой старых радиоприёмников, переходя от станции к станции, а воздух между пластинами служил изолятором.",
+      "english": "A slanting arrow struck through two plates is the diagram's way of saying that the value can be adjusted. In the classic design one set of metal vanes rotates into the spaces of a fixed set without touching it. The greater the overlap, the larger the capacitance becomes. This is the part that the tuning knob of an old radio turned while the listener moved from station to station, with plain air between the vanes acting as the insulator.",
+      "source": "https://en.wikipedia.org/wiki/Variable_capacitor",
+      "clue": "Накопитель заряда со стрелкой: им настраивали старые приёмники.",
+      "clueEn": "A charge store crossed by an arrow, once used to tune radio sets."
+    },
+    {
+      "ru": "Катушка индуктивности",
+      "en": "Inductor",
+      "text": "Ряд одинаковых дужек на схеме напоминает витки провода, из которых и состоит эта деталь. Ток в обмотке создаёт магнитное поле, где запасается энергия, и катушка сопротивляется любым резким переменам: постоянный ток проходит легко, а быстрые колебания задерживаются. Поэтому её ставят в фильтры и настроенные контуры. Единица индуктивности названа генри в честь американского физика Джозефа Генри.",
+      "english": "A row of identical little arches on a diagram recalls the turns of wire that make up the part. Current in the winding creates a magnetic field that holds energy, and the coil opposes any sudden change: steady current passes easily, while rapid fluctuations are held back. That is why it appears in filters and tuned circuits. The unit of inductance is called the henry after the American physicist Joseph Henry, a pioneer of electromagnetism.",
+      "source": "https://en.wikipedia.org/wiki/Inductor",
+      "clue": "Ряд дужек на схеме: провод, запасающий энергию в магнитном поле.",
+      "clueEn": "A row of arches: wire that stores energy in a magnetic field."
+    },
+    {
+      "ru": "Трансформатор",
+      "en": "Transformer",
+      "text": "Две обмотки, нарисованные рядами дужек друг напротив друга, разделены чертами, обозначающими общий сердечник. Переменный ток в одной рождает меняющееся магнитное поле, а оно наводит напряжение в другой, хотя провода не соприкасаются. Соотношение витков решает, станет напряжение выше или ниже. Явление индукции открыл Фарадей в 1831 году, а в 1885 году венгры Блати, Дери и Зиперновский создали удачную конструкцию.",
+      "english": "Two windings, drawn as rows of arches facing each other, are separated by lines that stand for a shared core. Alternating current in one produces a changing magnetic field, which induces a voltage in the other although the wires never touch. The ratio of turns decides whether the voltage goes up or down. Faraday discovered induction in 1831, and in 1885 the Hungarian engineers Bláthy, Déri and Zipernowsky created a highly successful design.",
+      "source": "https://en.wikipedia.org/wiki/Transformer",
+      "clue": "Две обмотки рядом: напряжение меняется без касания проводов.",
+      "clueEn": "Two neighbouring windings that change voltage without touching wires."
+    },
+    {
+      "ru": "Диод",
+      "en": "Diode",
+      "text": "Треугольник, упирающийся остриём в поперечную черту, работает как дорожный знак одностороннего движения: в сторону острия ток идёт, а обратно почти нет. Благодаря этому переменный ток удаётся выпрямить, что и делают зарядные устройства. Ещё в 1874 году Карл Фердинанд Браун заметил одностороннюю проводимость в кристаллах, а в 1904 году Джон Флеминг построил ламповый вариант. Нынешние детали чаще всего кремниевые.",
+      "english": "A triangle pointing into a crossbar works like a one way street sign: current flows the way the tip points and hardly at all in the opposite direction. This makes it possible to turn alternating current into direct current, a job done inside chargers. As early as 1874 Karl Ferdinand Braun observed one way conduction in crystals, and in 1904 John Ambrose Fleming built a vacuum tube version. Modern examples are mostly made of silicon.",
+      "source": "https://en.wikipedia.org/wiki/Diode",
+      "clue": "Треугольник с чертой: пропускает ток только в одну сторону.",
+      "clueEn": "A triangle meeting a bar: it lets current through one way only."
+    },
+    {
+      "ru": "Стабилитрон",
+      "en": "Zener diode",
+      "text": "Черта с загнутыми в разные стороны концами отличает этот значок от обычного выпрямителя. Такую деталь нарочно включают в обратном направлении: достигнув определённого напряжения, она открывается и удерживает его почти неизменным, даже если ток заметно меняется. Поэтому она служит простым опорным источником и защитой от скачков. Название напоминает об американском физике Кларенсе Зинере, изучавшем пробой изоляторов.",
+      "english": "A bar with its ends bent in opposite directions sets this sign apart from an ordinary rectifier. The part is deliberately connected backwards: once a particular voltage is reached it begins to conduct and holds that level almost constant, even while the current varies considerably. It therefore serves as a simple voltage reference and as a guard against surges. Its English name recalls the American physicist Clarence Zener, who studied electrical breakdown.",
+      "source": "https://en.wikipedia.org/wiki/Zener_diode",
+      "clue": "Значок с загнутой чертой: деталь, удерживающая ровное напряжение.",
+      "clueEn": "A sign with a bent bar: the part that pins voltage at a steady level."
+    },
+    {
+      "ru": "Диод Шоттки",
+      "en": "Schottky diode",
+      "text": "Концы поперечной черты здесь свёрнуты крючками, напоминающими латинскую букву S, с которой начинается фамилия немецкого физика Вальтера Шоттки. Внутри вместо двух слоёв полупроводника соприкасаются металл и полупроводник. Из-за этого деталь открывается при меньшем напряжении и очень быстро переключается, теряя мало энергии. Расплатой служит повышенный обратный ток. Её охотно применяют в импульсных блоках питания.",
+      "english": "The ends of the crossbar curl into hooks that recall the letter S, the initial of the German physicist Walter Schottky. Inside, a metal meets a semiconductor instead of two differently treated semiconductor layers. As a result the part starts conducting at a lower voltage and switches very quickly, wasting little energy. The price is a larger leakage current in the reverse direction. Designers readily use it in switching power supplies.",
+      "source": "https://en.wikipedia.org/wiki/Schottky_diode",
+      "clue": "Черта с крючками: быстрый выпрямитель с переходом металл-полупроводник.",
+      "clueEn": "A hooked bar: a fast rectifier where metal meets semiconductor."
+    },
+    {
+      "ru": "Светодиод",
+      "en": "Light-emitting diode",
+      "text": "К треугольнику с чертой добавлены две стрелки, разлетающиеся наружу: деталь не только пропускает ток в одну сторону, но и светится. Цвет зависит от материала кристалла. Свечение кристаллов исследовал в 1920-е годы Олег Лосев, а первый красный образец видимого света создал Ник Холоньяк в 1962 году. За синий вариант, открывший путь к белым лампам, Акасаки, Амано и Накамура получили Нобелевскую премию.",
+      "english": "To the triangle and bar are added two arrows flying outward: the part not only passes current one way but also shines. Its colour depends on the material of the crystal. Oleg Losev studied glowing crystals in the 1920s, and Nick Holonyak made the first visible red device of this kind in 1962. The blue version, which opened the way to white lamps, earned Akasaki, Amano and Nakamura the Nobel Prize in Physics in 2014.",
+      "source": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+      "clue": "Стрелки наружу: крошечный кристалл, превращающий ток в свечение.",
+      "clueEn": "Outward arrows: a tiny crystal that turns current into a glow."
+    },
+    {
+      "ru": "Фотодиод",
+      "en": "Photodiode",
+      "text": "Здесь стрелки смотрят не наружу, а внутрь, к треугольнику с чертой: значит, деталь принимает свет. Падающие фотоны освобождают в кристалле носители заряда, и возникает ток, растущий вместе с яркостью. Отклик очень быстрый, поэтому такие приёмники читают вспышки в оптоволоконных линиях связи и сигналы пультов дистанционного управления. Окошко или линза на корпусе помогают лучам добраться до чувствительного перехода.",
+      "english": "Here the arrows point inward, toward the triangle and bar, which means the part receives light. Arriving photons free charge carriers inside the crystal, producing a current that grows with brightness. The response is very fast, so detectors of this kind read the flashes in optical fibre links and the signals sent by remote controls. A small window or lens in the casing helps the rays reach the sensitive junction inside the chip.",
+      "source": "https://en.wikipedia.org/wiki/Photodiode",
+      "clue": "Стрелки внутрь: кристалл, который отвечает током на вспышки.",
+      "clueEn": "Inward arrows: a crystal that answers flashes with current."
+    },
+    {
+      "ru": "Биполярный транзистор",
+      "en": "Bipolar junction transistor",
+      "text": "Короткая толстая черта с выводом-базой и два косых отростка, коллектор и эмиттер, образуют этот узнаваемый значок. Стрелка на эмиттере показывает направление тока и различает два типа: n-p-n и p-n-p. Слабый ток базы управляет гораздо более сильным, что позволяет усиливать сигналы. Первый транзистор появился в Bell Labs в 1947 году, вскоре Уильям Шокли придумал слоистый вариант, а в 1956 году последовала Нобелевская премия.",
+      "english": "A short thick bar with the base lead and two slanting branches, the collector and emitter, make up this recognisable sign. The arrow on the emitter shows which way current flows and distinguishes the two types, NPN and PNP. A small base current controls a far larger one, which allows signals to be amplified. The first transistor appeared at Bell Labs in 1947, William Shockley soon devised the layered form, and a Nobel Prize followed in 1956.",
+      "source": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor",
+      "clue": "Три вывода и стрелка: слабый ток здесь управляет сильным.",
+      "clueEn": "Three leads and an arrow: a small current here commands a large one."
+    },
+    {
+      "ru": "Полевой транзистор",
+      "en": "MOSFET",
+      "text": "На значке управляющий электрод отделён от остальной части заметным зазором, и это не случайность: внутри затвор изолирован тончайшим слоем оксида. Напряжение на нём своим электрическим полем открывает или запирает канал между истоком и стоком, почти не расходуя тока. Такой прибор создали в Bell Labs Мохамед Аталла и Давон Канг в 1959 году. Именно из подобных переключателей построены процессоры и память.",
+      "english": "In the symbol the control electrode is visibly separated from the rest by a gap, and that is no accident: inside, the gate is insulated by a very thin layer of oxide. A voltage on it uses its electric field to open or close a channel between source and drain while drawing almost no current. Mohamed Atalla and Dawon Kahng created the device at Bell Labs in 1959. Processors and memory chips are built from vast numbers of such switches.",
+      "source": "https://en.wikipedia.org/wiki/MOSFET",
+      "clue": "Переключатель с изолированным затвором: основа современных чипов.",
+      "clueEn": "A switch with an insulated gate that forms the heart of modern chips."
+    },
+    {
+      "ru": "Тиристор",
+      "en": "Thyristor",
+      "text": "Значок выглядит как выпрямитель, у которого появился третий, управляющий вывод. Пока на него не подан импульс, ток не идёт, но после короткого толчка деталь открывается и остаётся открытой, даже когда сигнал исчез. Закрывается она лишь тогда, когда ток почти прекратится. Такие приборы, развитые в General Electric в 1950-е годы, регулируют яркость ламп и переключают огромные мощности на линиях постоянного тока.",
+      "english": "The sign looks like a rectifier that has sprouted a third lead for control. Until a pulse arrives there, no current passes, but after a brief nudge the part switches on and stays on even when the signal is gone. It turns off only once the current has almost stopped. Developed at General Electric in the 1950s, such devices dim lamps in household fittings and switch enormous amounts of power on high voltage direct current transmission lines.",
+      "source": "https://en.wikipedia.org/wiki/Thyristor",
+      "clue": "Открывшись от короткого импульса, не закрывается, пока идёт ток.",
+      "clueEn": "Once a short pulse opens it, it stays on as long as current flows."
+    },
+    {
+      "ru": "Операционный усилитель",
+      "en": "Operational amplifier",
+      "text": "Большой треугольник с двумя входами, помеченными плюсом и минусом, и одним выходом на острие указывает, куда движется сигнал. Микросхема многократно усиливает разницу напряжений между входами, а внешние детали задают её поведение. Название пришло из аналоговых вычислительных машин, где она выполняла математические действия; термин ввёл Джон Рагаззини в 1947 году. Популярная модель 741 вышла в 1968 году.",
+      "english": "A large triangle with two inputs marked plus and minus and a single output at its tip shows which way the signal travels. The chip greatly magnifies the voltage difference between the inputs, while parts around it decide how it behaves. The name comes from analogue computers, where it carried out mathematical operations, and John Ragazzini introduced the term in 1947. The popular 741 model appeared in 1968 and became a classic of electronics.",
+      "source": "https://en.wikipedia.org/wiki/Operational_amplifier",
+      "clue": "Треугольник с плюсом и минусом, умножающий разницу напряжений.",
+      "clueEn": "A triangle with plus and minus that magnifies a voltage difference."
+    },
+    {
+      "ru": "Батарея",
+      "en": "Battery",
+      "text": "Чередующиеся длинные и короткие чёрточки изображают несколько гальванических элементов, соединённых друг за другом; длинная черта отмечает плюс. Химические реакции внутри заставляют электроны идти по внешней цепи от минуса к плюсу. Первый такой столб из металлических кружков и влажных прокладок Алессандро Вольта описал в 1800 году. Само же английское слово battery Бенджамин Франклин применил к связке лейденских банок.",
+      "english": "Alternating long and short strokes depict several electrochemical cells joined one after another, with the long stroke marking the positive side. Chemical reactions inside drive electrons through the outer circuit from the negative terminal to the positive one. Alessandro Volta described the first such pile of metal discs and damp pads in 1800. The English word itself had already been borrowed from artillery by Benjamin Franklin for a group of linked Leyden jars.",
+      "source": "https://en.wikipedia.org/wiki/Electric_battery",
+      "clue": "Чередование длинных и коротких чёрточек: химический источник тока.",
+      "clueEn": "Alternating long and short strokes: a chemical source of current."
+    },
+    {
+      "ru": "Солнечный элемент",
+      "en": "Solar cell",
+      "text": "Значок соединяет источник напряжения или полупроводниковый переход со стрелками, направленными внутрь: энергию здесь приносит свет. Фотоны разделяют заряды в кристалле, чаще всего кремниевом, и во внешней цепи течёт ток без движущихся частей. Фотоэффект такого рода заметил Эдмон Беккерель в 1839 году, а в 1954 году в Bell Labs сделали практичный кремниевый образец. С 1958 года такие пластины питали спутник «Авангард-1».",
+      "english": "The sign combines a voltage source or semiconductor junction with arrows pointing inward, showing that light supplies the energy. Photons separate charges in a crystal, usually silicon, and current flows in the outer circuit without any moving parts. Edmond Becquerel noticed an effect of this kind in 1839, and Bell Labs produced a practical silicon version in 1954. From 1958 such wafers powered the American satellite Vanguard 1 as it circled the Earth.",
+      "source": "https://en.wikipedia.org/wiki/Solar_cell",
+      "clue": "Пластина, которая кормит цепь энергией падающих лучей.",
+      "clueEn": "A wafer that feeds a circuit with the energy of falling rays."
+    },
+    {
+      "ru": "Источник переменного тока",
+      "en": "Alternating current source",
+      "text": "Кружок с волной внутри обозначает источник, у которого напряжение плавно растёт, падает и меняет знак, так что электроны в проводах качаются то вперёд, то назад. Волна в значке и есть график этих колебаний. В европейских розетках они повторяются пятьдесят раз в секунду, в североамериканских шестьдесят. Такое напряжение легко повышать и понижать трансформатором, поэтому в конце девятнадцатого века оно победило в «войне токов».",
+      "english": "A circle with a wave inside marks a source whose voltage smoothly rises, falls and reverses, so the electrons in the wires swing back and forth. The little curve is simply a graph of that swing. In European sockets it repeats fifty times a second, and in North American ones sixty. A transformer can easily step such voltage up or down, which is why it won the so-called war of the currents against direct current in the late nineteenth century.",
+      "source": "https://en.wikipedia.org/wiki/Alternating_current",
+      "clue": "Кружок с волной: полюса здесь то и дело меняются местами.",
+      "clueEn": "A circle with a wave: here the two poles keep trading places."
+    },
+    {
+      "ru": "Заземление",
+      "en": "Ground",
+      "text": "Три короткие черты, каждая меньше предыдущей, словно уходят вглубь почвы: так показывают точку, потенциал которой принимают за ноль. В настоящей проводке это провод, соединённый с металлическими штырями или шиной, закопанными в грунт. Он отводит опасное напряжение с корпуса неисправного прибора. В 1838 году немецкий физик Карл Штейнгейль обнаружил, что сама почва способна заменить второй провод телеграфной линии.",
+      "english": "Three short bars, each smaller than the one above, seem to sink into the soil: this marks the point whose potential is counted as zero. In real wiring it is a conductor joined to metal rods or strips buried in the ground, which carries dangerous voltage away from the casing of a faulty appliance. In 1838 the German physicist Carl von Steinheil found that the planet itself could stand in for the second wire of a telegraph line.",
+      "source": "https://en.wikipedia.org/wiki/Ground_(electricity)",
+      "clue": "Убывающие чёрточки там, где схема берёт отсчёт нулевого потенциала.",
+      "clueEn": "Shrinking bars mark where a circuit takes its zero of potential."
+    },
+    {
+      "ru": "Выключатель",
+      "en": "Switch",
+      "text": "На схеме это разрыв в линии и приподнятая черта, похожая на открытый разводной мост: пока она не опущена, пути для тока нет. Настоящее устройство смыкает и размыкает металлические контакты, когда человек щёлкает клавишей или двигает рычажок. Чтобы искра между ними гасла быстрее, внутри ставят пружину, перебрасывающую контакты рывком. Такой быстродействующий механизм запатентовал в 1884 году англичанин Джон Генри Холмс.",
+      "english": "On a diagram it is a gap in the line with a raised stroke, much like an open drawbridge: until it comes down, the current has no path. The real device joins and parts metal contacts when someone flicks a rocker or moves a lever. To put out the spark between them quickly, a spring inside throws the contacts across with a snap. The Englishman John Henry Holmes patented such a quick-break mechanism in 1884.",
+      "source": "https://en.wikipedia.org/wiki/Switch",
+      "clue": "Приподнятая черта над разрывом: опустишь её, и путь открыт.",
+      "clueEn": "A raised stroke over a gap: lower it and the path is complete."
+    },
+    {
+      "ru": "Кнопка",
+      "en": "Push-button",
+      "text": "Два контакта и перекладина с ножкой над ними изображают деталь, которая работает, только пока на неё давят. Палец опускает металлический мостик, цепь замыкается, а стоит отпустить, и пружина возвращает всё назад. Так устроены дверные звонки, клавиатуры и пульты лифтов. Фирма Kodak сделала нажатие символом простоты: в рекламе 1888 года покупателю предлагали только нажать кнопку, а всё остальное брала на себя компания.",
+      "english": "Two contacts with a bar and stem hovering above them show a part that works only while it is being pressed. A finger pushes a metal bridge down, the circuit closes, and on release a spring puts everything back. Doorbells, keyboards and lift panels all rely on this. Kodak turned the gesture into a symbol of simplicity: its advertising of 1888 told customers that they only had to press the button, and the company would take care of all the rest.",
+      "source": "https://en.wikipedia.org/wiki/Push-button",
+      "clue": "Контакты смыкаются лишь на то время, пока на них давит палец.",
+      "clueEn": "Its contacts meet only for as long as a finger keeps pushing."
+    },
+    {
+      "ru": "Реле",
+      "en": "Relay",
+      "text": "В этом значке соседствуют витки катушки и контакты, которыми она управляет на расстоянии. Слабый ток превращает обмотку в магнит, тот притягивает железную пластинку и замыкает другую, порой гораздо более мощную цепь. Эту идею связывают с американцем Джозефом Генри, а телеграфу она помогла передавать сигналы на огромные расстояния. В 1947 году в таком элементе компьютера Mark II нашли застрявшего мотылька и вклеили его в журнал.",
+      "english": "This symbol pairs the loops of a coil with the contacts that it controls from a distance. A weak current turns the winding into a magnet, which pulls an iron strip and closes another circuit, sometimes a far more powerful one. The idea is linked with the American Joseph Henry, and it helped the telegraph pass signals over enormous distances. In 1947 a moth was found stuck in one of these parts of the Mark II computer and was taped into the logbook.",
+      "source": "https://en.wikipedia.org/wiki/Relay",
+      "clue": "Катушка притягивает железо и командует чужими контактами.",
+      "clueEn": "A coil tugs on iron and thereby commands a separate set of contacts."
+    },
+    {
+      "ru": "Предохранитель",
+      "en": "Fuse",
+      "text": "Прямоугольник с чёрточками у торцов напоминает трубочку с тонкой проволокой внутри, и именно так выглядят многие из этих деталей. Когда ток превышает допустимый, проволочка нагревается, плавится и разрывает цепь раньше, чем пострадают провода и приборы. Сгоревшую вставку просто меняют на новую того же номинала. Это добровольное слабое звено: его жертва обходится гораздо дешевле пожара или ремонта всего устройства.",
+      "english": "A rectangle with a short stroke near each end recalls a little tube with a thin wire inside, which is exactly how many of these parts look. When the current exceeds the limit, the wire heats up, melts and breaks the circuit before cables and appliances suffer. The burnt insert is simply swapped for a new one of the same rating. It is a deliberate weak link: sacrificing it costs far less than a fire or the repair of a whole device.",
+      "source": "https://en.wikipedia.org/wiki/Fuse_(electrical)",
+      "clue": "Жертвует собой: тонкая жилка плавится и спасает всю проводку.",
+      "clueEn": "It sacrifices itself: a thin strand melts and saves the wiring."
+    },
+    {
+      "ru": "Лампа накаливания",
+      "en": "Incandescent lamp",
+      "text": "Крестик в кружке легко принять за сияющий огонёк с расходящимися лучами. За значком стоит стеклянная колба, где ток раскаляет тонкую нить, чаще всего вольфрамовую, и та светится белым или желтоватым. Практичные образцы в конце 1870-х годов создали англичанин Джозеф Суон и американец Томас Эдисон. Одна старая лампочка в пожарной части калифорнийского Ливермора горит с 1901 года почти без перерывов и стала местной знаменитостью.",
+      "english": "A cross inside a circle is easy to read as a glowing light with rays spreading out. Behind the symbol stands a glass bulb in which current heats a fine filament, usually of tungsten, until it shines white or yellowish. Practical versions were developed in the late 1870s by Joseph Swan in England and Thomas Edison in America. One old bulb in a fire station in Livermore, California, has been burning almost without a break since 1901 and is now a local celebrity.",
+      "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+      "clue": "Крестик в кружке там, где раскалённая нить даёт свет.",
+      "clueEn": "A crossed circle where a white-hot thread gives off light."
+    },
+    {
+      "ru": "Электродвигатель",
+      "en": "Electric motor",
+      "text": "Буква М в кружке сразу подсказывает, что здесь электричество превращается во вращение. Внутри настоящей машины ток в обмотках создаёт магнитные силы, и они раскручивают вал, который крутит насос, вентилятор или колёса трамвая. Ещё в 1821 году Майкл Фарадей заставил проволоку кружиться вокруг магнита. А в 1839 году по Неве ходил катер с электрическим приводом, построенный петербургским академиком Борисом Якоби.",
+      "english": "The letter M in a circle tells you at once that electricity turns into rotation here. Inside the real machine, current in the windings creates magnetic forces that spin a shaft, which may drive a pump, a fan or the wheels of a tram. As early as 1821 Michael Faraday made a wire circle around a magnet. And in 1839 a boat with electric drive, built by the Saint Petersburg academician Moritz von Jacobi, travelled along the Neva River.",
+      "source": "https://en.wikipedia.org/wiki/Electric_motor",
+      "clue": "Подайте сюда напряжение, и вал начнёт вращаться.",
+      "clueEn": "Feed it electricity and it answers by turning a shaft."
+    },
+    {
+      "ru": "Динамик",
+      "en": "Loudspeaker",
+      "text": "Прямоугольник с расширяющимся раструбом похож на рупор, увиденный сбоку, поэтому назначение значка угадать нетрудно. В настоящем устройстве катушка с переменным током дрожит в поле постоянного магнита и толкает бумажный или пластиковый конус, а тот колеблет воздух. Классическую схему с подвижной катушкой в 1920-х годах довели до совершенства американцы Честер Райс и Эдвард Келлог, и она до сих пор работает в большинстве колонок.",
+      "english": "A small rectangle with a flaring mouth looks like a horn seen from the side, so the purpose of the symbol is easy to guess. In the real device, a coil carrying a changing current quivers in the field of a permanent magnet and drives a cone of paper or plastic, which shakes the air. In the 1920s the Americans Chester Rice and Edward Kellogg brought this moving-coil design to a practical classic form, and most speakers still work that way today.",
+      "source": "https://en.wikipedia.org/wiki/Loudspeaker",
+      "clue": "Конус дрожит в такт сигналу и превращает его в музыку.",
+      "clueEn": "A cone shivers in step with a signal and turns it into music."
+    },
+    {
+      "ru": "Микрофон",
+      "en": "Microphone",
+      "text": "Полукруг с прямой чертой сбоку изображает тонкую мембрану и камеру за ней, которые ловят колебания воздуха. Голос заставляет пластинку дрожать, а устройство переводит эту дрожь в переменный электрический сигнал той же формы. Для этого используют катушку с магнитом, конденсатор или угольный порошок. Угольные капсюли, развитые в 1870-х годах, около столетия стояли в телефонных трубках по всему миру и передавали миллионы разговоров.",
+      "english": "A half circle closed by a straight stroke stands for a thin diaphragm and the capsule behind it, which catch vibrations in the air. A voice makes the membrane tremble, and the device turns that trembling into a changing electrical signal of the same shape. It may use a coil and magnet, a capacitor or grains of carbon. Carbon capsules, developed in the 1870s, sat in telephone handsets around the world for about a century, carrying countless conversations.",
+      "source": "https://en.wikipedia.org/wiki/Microphone",
+      "clue": "Ухо схемы: ловит дрожь воздуха и делает из неё сигнал.",
+      "clueEn": "The ear of a circuit, turning trembling air into a signal."
+    },
+    {
+      "ru": "Антенна",
+      "en": "Antenna",
+      "text": "Вертикальная черта с треугольником наверху напоминает мачту на крыше, и это почти буквальный портрет. Проводник, по которому течёт быстро меняющийся ток, излучает радиоволны, а пойманные волны, наоборот, рождают в нём слабый сигнал. Генрих Герц строил первые такие устройства в 1880-х годах, затем их применяли Александр Попов и Гульельмо Маркони. Латинское слово antenna первоначально означало рею, на которой крепили парус.",
+      "english": "An upright line with a triangle at the top resembles a mast on a roof, and the portrait is almost literal. A conductor carrying a rapidly changing current sends out radio waves, while waves that reach it stir up a faint signal in return. Heinrich Hertz built the first such devices in the 1880s, and Alexander Popov and Guglielmo Marconi soon put them to work. In Latin the word antenna originally meant the yard, the long spar from which a sail was hung.",
+      "source": "https://en.wikipedia.org/wiki/Antenna_(radio)",
+      "clue": "Мачта схемы, что бросает сигналы в эфир и ловит их обратно.",
+      "clueEn": "The mast of a circuit that throws signals into space and catches them."
+    },
+    {
+      "ru": "Кварцевый резонатор",
+      "en": "Crystal oscillator",
+      "text": "Узкий прямоугольник между двумя пластинками изображает ломтик кварца, зажатый электродами. Кристалл обладает пьезоэффектом, открытым братьями Кюри в 1880 году: от напряжения он чуть деформируется, а при деформации сам создаёт заряд. Благодаря этому он колеблется на очень устойчивой частоте и задаёт ритм часам, радиостанциям и процессорам. В наручных часах крошечная кварцевая вилочка обычно делает 32768 колебаний в секунду.",
+      "english": "A narrow box between two plates shows a sliver of quartz held between electrodes. The crystal has the piezoelectric effect, discovered by the Curie brothers in 1880: voltage bends it very slightly, and bending it produces a charge in turn. As a result it vibrates at a remarkably steady rate and keeps time for clocks, radio transmitters and processors. In a wristwatch a tiny quartz tuning fork usually vibrates 32768 times every second.",
+      "source": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+      "clue": "Камешек, чья ровная дрожь отмеряет время в часах и компьютерах.",
+      "clueEn": "A sliver of stone whose steady quiver keeps time for watches."
+    },
+    {
+      "ru": "Вольтметр",
+      "en": "Voltmeter",
+      "text": "Латинская V в кружке называет и прибор, и единицу, в которой он ведёт счёт. Он показывает напряжение, то есть разность потенциалов между двумя точками, поэтому его подключают параллельно участку цепи. Чтобы почти не отнимать ток и не искажать картину, внутреннее сопротивление прибора делают очень большим. Единица носит имя итальянца Алессандро Вольты, который на рубеже девятнадцатого века построил первый химический источник тока.",
+      "english": "A Latin V in a circle names both the instrument and the unit in which it counts. It reads voltage, the difference in potential between two points, so it is connected in parallel across a part of the circuit. To draw hardly any current and leave the picture undisturbed, its internal resistance is made very high. The unit honours the Italian Alessandro Volta, who around the year 1800 built the first chemical battery.",
+      "source": "https://en.wikipedia.org/wiki/Voltmeter",
+      "clue": "Кружок с буквой: сравнивает потенциалы двух точек цепи.",
+      "clueEn": "A lettered circle that compares the potential of two points."
+    },
+    {
+      "ru": "Амперметр",
+      "en": "Ammeter",
+      "text": "Буква А внутри окружности сообщает, что в этом месте измеряют силу тока. Прибор должен пропустить через себя весь поток зарядов, поэтому цепь разрывают и включают его последовательно. Его сопротивление стараются сделать как можно меньше, иначе само измерение изменило бы результат. В старых моделях стрелку поворачивала катушка в поле магнита. Единица ампер напоминает о французе Андре-Мари Ампере, изучавшем взаимодействие проводников.",
+      "english": "The letter A inside a ring says that the strength of the current is being measured at this spot. The whole stream of charge has to pass through the instrument, so the circuit is broken and the meter is inserted in series. Its resistance is kept as small as possible, or else the measurement itself would change the result. In older models a coil in a magnetic field swung a needle. The ampere recalls André-Marie Ampère, the Frenchman who studied forces between wires.",
+      "source": "https://en.wikipedia.org/wiki/Ammeter",
+      "clue": "Врезается в разрыв провода и считает, какой поток идёт сквозь него.",
+      "clueEn": "Spliced into a broken wire, it counts the flow passing through."
+    },
+    {
+      "ru": "Элемент И",
+      "en": "AND gate",
+      "text": "Фигура с плоской спиной и полукруглым носом выдаёт единицу только тогда, когда единицы поданы на все входы. Достаточно одного нуля, и на выходе тоже будет ноль, как у сейфа, который открывается лишь двумя ключами сразу. В микросхемах эту работу выполняют несколько транзисторов. Правила такой логики описал англичанин Джордж Буль в середине девятнадцатого века, задолго до появления электронных вычислительных машин.",
+      "english": "A shape with a flat back and a rounded nose gives out a one only when ones arrive at every input. A single zero is enough to make the output zero too, like a safe that opens only when two keys are used together. In microchips a handful of transistors does this job. The rules of such reasoning were set out by the English mathematician George Boole in the middle of the nineteenth century, long before anyone had built an electronic computer.",
+      "source": "https://en.wikipedia.org/wiki/AND_gate",
+      "clue": "Плоская спина, круглый нос: согласен, только если согласны все входы.",
+      "clueEn": "Flat back, round nose: it says yes only if every input does."
+    },
+    {
+      "ru": "Элемент ИЛИ",
+      "en": "OR gate",
+      "text": "Значок с вогнутой задней кромкой и заострённым носом похож на наконечник стрелы. Он отвечает единицей, если она есть хотя бы на одном входе, и молчит лишь тогда, когда везде нули. Так работает тревога, которую способен поднять любой из нескольких датчиков: дверной, оконный или датчик движения. Оба сигнала сразу тоже годятся, и этим логический союз отличается от обиходного выбора «либо чай, либо кофе».",
+      "english": "This sign, with a hollow back edge and a pointed front, looks rather like an arrowhead. It answers with a one if at least one input carries it, and stays silent only when all of them are zero. An alarm works this way when any of several sensors can set it off, whether on a door, a window or a motion detector. Both signals at once also count, which sets this logical operation apart from the everyday choice of either tea or coffee.",
+      "source": "https://en.wikipedia.org/wiki/OR_gate",
+      "clue": "Похож на наконечник стрелы: ему хватает и одного сигнала из входов.",
+      "clueEn": "Shaped like an arrowhead, it is content with any single signal."
+    },
+    {
+      "ru": "Элемент НЕ",
+      "en": "NOT gate",
+      "text": "Треугольник с маленьким кружком на вершине делает ровно одно дело: переворачивает сигнал. Пришёл ноль, выйдет единица, пришла единица, выйдет ноль. Сам треугольник напоминает усилитель, а кружок служит знаком отрицания, и его можно встретить у других логических значков. У такого элемента всего один вход. В распространённой технологии КМОП его собирают из двух транзисторов, которые открываются по очереди, словно качели.",
+      "english": "A triangle with a small bubble at its tip does exactly one thing: it flips the signal. A zero comes in and a one goes out, a one comes in and a zero goes out. The triangle itself recalls an amplifier, while the bubble is the mark of negation and turns up on other logic symbols as well. This element has just a single input. In the widespread CMOS technology it is built from two transistors that take turns conducting, rather like the ends of a seesaw.",
+      "source": "https://en.wikipedia.org/wiki/Inverter_(logic_gate)",
+      "clue": "Треугольный упрямец, всегда отвечающий противоположным.",
+      "clueEn": "A triangular contrarian that always answers with the opposite."
+    },
+    {
+      "ru": "Элемент И-НЕ",
+      "en": "NAND gate",
+      "text": "Тот же силуэт с круглым носом, что у конъюнкции, но с кружком отрицания впереди. Выход равен нулю в единственном случае: когда на всех входах единицы. У этого скромного элемента есть замечательное свойство: соединяя одни только такие ячейки, можно построить любую логическую схему, вплоть до целого процессора. Американский логик Генри Шеффер описал соответствующую операцию в 1913 году, и теперь она называется штрихом Шеффера.",
+      "english": "The same round-nosed outline as the conjunction element, but with a negating bubble in front. Its output is zero in only one case: when every input carries a one. This modest part has a remarkable property, since by wiring together nothing but copies of it you can build any logic circuit, right up to a whole processor. The American logician Henry Sheffer described the matching operation in 1913, and it is now known as the Sheffer stroke.",
+      "source": "https://en.wikipedia.org/wiki/NAND_gate",
+      "clue": "Универсальный кирпичик: молчит лишь при всех единицах.",
+      "clueEn": "A universal brick that falls silent only when all inputs are on."
+    },
+    {
+      "ru": "Элемент ИЛИ-НЕ",
+      "en": "NOR gate",
+      "text": "Заострённая фигура с кружком на носу даёт единицу только в полной тишине, когда на всех входах нули. Любой пришедший сигнал сразу гасит выход. Из одних таких ячеек тоже удаётся собрать какую угодно логику, и это доказали на деле: бортовой компьютер кораблей «Аполлон», летавших к Луне, построили из микросхем с трёхвходовыми элементами этого типа. В математической логике саму операцию называют стрелкой Пирса.",
+      "english": "A pointed shape with a bubble on its nose yields a one only in complete quiet, when every input is zero. Any arriving signal switches the output off at once. Copies of this single cell can also be combined into any logic you like, and that was proved in practice: the onboard computer of the Apollo spacecraft that flew to the Moon was built from chips holding three-input elements of this kind. In mathematical logic the operation itself is called the Peirce arrow.",
+      "source": "https://en.wikipedia.org/wiki/NOR_gate",
+      "clue": "Отвечает «да» только в полной тишине на всех своих входах.",
+      "clueEn": "It says yes only when not one of its inputs has anything to say."
+    },
+    {
+      "ru": "Исключающее ИЛИ",
+      "en": "XOR gate",
+      "text": "Лишняя дуга позади заострённого значка отличает придирчивого родственника дизъюнкции. При двух входах он выдаёт единицу, когда сигналы различаются, и ноль, когда они совпадают. Поэтому такая ячейка складывает двоичные разряды и помогает находить ошибки при передаче данных. Она же лежит в основе шифра Вернама: если дважды наложить на сообщение один и тот же ключ, снова получится исходный текст, чем и пользуется получатель.",
+      "english": "An extra arc behind the pointed outline marks out a choosy cousin of the OR element. With two inputs it gives a one when the signals differ and a zero when they match. That lets the cell add binary digits and helps spot errors in transmitted data. It also lies at the heart of the Vernam cipher: apply the same key to a message twice and the original text comes back, which is exactly what the person receiving the secret does.",
+      "source": "https://en.wikipedia.org/wiki/XOR_gate",
+      "clue": "Двойная дуга сзади: радуется только тогда, когда входы спорят.",
+      "clueEn": "A double arc at the back: it lights up when its two inputs disagree."
+    },
+    {
+      "ru": "Триггер",
+      "en": "Flip-flop",
+      "text": "Прямоугольник с подписанными входами и двумя выходами изображает крошечную память на один бит. Получив короткий импульс, схема опрокидывается в одно из двух устойчивых состояний и остаётся в нём, пока не придёт новая команда или не пропадёт питание. Выходы обычно противоположны друг другу. Первую такую электронную схему на двух лампах предложили англичане Уильям Экклс и Фрэнк Джордан в 1918 году; из её потомков складываются регистры.",
+      "english": "A box with labelled inputs and two outputs stands for a tiny memory holding a single bit. After a brief pulse the circuit tips into one of two stable states and stays there until a new command arrives or the power is lost. The two outputs are normally opposites of each other. The British physicists William Eccles and Frank Jordan proposed the first electronic version, using two vacuum tubes, in 1918, and its descendants make up the registers of computers.",
+      "source": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)",
+      "clue": "Помнит один бит и держит его, пока не прикажут иначе.",
+      "clueEn": "It remembers one bit and holds on to it until told otherwise."
+    },
+    {
+      "ru": "Диодный мост",
+      "en": "Diode bridge",
+      "text": "Ромб из четырёх диодов выглядит почти как орнамент, но это ловкий выпрямитель. Переменное напряжение подают на два противоположных угла, а с двух других снимают напряжение одного знака. Какая бы полуволна ни пришла, открывается своя пара диодов и направляет ток к нагрузке в прежнюю сторону. Схему часто называют мостом Гретца в честь немецкого физика Лео Гретца, хотя ещё раньше похожее решение запатентовал поляк Кароль Поллак.",
+      "english": "A diamond made of four diodes looks almost like an ornament, yet it is a clever rectifier. Alternating voltage is applied to two opposite corners, and voltage of one fixed polarity is taken from the other two. Whichever half of the wave arrives, its own pair of diodes opens and steers the current through the load the same way as before. It is often called the Graetz bridge after the German physicist Leo Graetz, though the Pole Karol Pollak had patented it earlier.",
+      "source": "https://en.wikipedia.org/wiki/Diode_bridge",
+      "clue": "Ромб из четырёх вентилей, что разворачивает обе полуволны в одну сторону.",
+      "clueEn": "A diamond of four one-way valves that steers both half-waves alike."
+    }
+  ],
+  "hieroglyphs": [
+    {
+      "ru": "Анх",
+      "en": "Ankh",
+      "text": "Петля на перекрестии похожа на крест с ручкой, а что именно она изображает, до сих пор спорят: возможно, ремешок сандалии или особый узел. Зато смысл известен надёжно: знак означал «жизнь» и читался примерно как «анх». На рельефах боги подносят его к лицу фараона, словно даря ему дыхание. Позднее египетские христиане, копты, использовали похожую фигуру как одну из форм креста, и она дожила до наших дней в украшениях.",
+      "english": "A loop set on a cross looks like a cross with a handle, and what it actually depicts is still debated: perhaps a sandal strap or a special knot. Its meaning, however, is secure: the sign stood for life and was pronounced roughly as ankh. On temple reliefs gods hold it to the face of the pharaoh, as if giving the ruler breath. Later the Christians of Egypt, the Copts, adopted a similar shape as one form of the cross, and it lives on in jewellery today.",
+      "source": "https://en.wikipedia.org/wiki/Ankh",
+      "clue": "Крест с петлёй, который боги подносят к лицу правителя.",
+      "clueEn": "A looped cross that gods hold up to the face of a ruler."
+    },
+    {
+      "ru": "Око Гора",
+      "en": "Eye of Horus",
+      "text": "Человеческий глаз с бровью дополнен двумя необычными отметинами внизу, напоминающими пятна на морде сокола: вертикальной чертой и завитком. По мифу, бог Гор лишился ока в борьбе с Сетом, а затем оно было исцелено, часто с помощью бога Тота. Египтяне называли его «уджат», то есть «целое, невредимое». Амулеты такой формы клали в пелены мумий, а пару глаз рисовали на боках саркофагов, чтобы покойный мог смотреть наружу.",
+      "english": "A human eye and brow are joined by two unusual marks below, recalling the face of a falcon: a vertical stripe and a curling line. According to myth, the god Horus lost this eye in his struggle with Seth, and it was later healed, often with the help of the god Thoth. Egyptians called it wedjat, meaning the whole or sound one. Amulets of this shape were tucked into mummy wrappings, and a pair of eyes was painted on coffins so the dead could look out.",
+      "source": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+      "clue": "Глаз с соколиными отметинами, потерянный в схватке богов и исцелённый.",
+      "clueEn": "An eye with falcon markings, lost in a fight of gods and then healed."
+    },
+    {
+      "ru": "Джед",
+      "en": "Djed pillar",
+      "text": "Высокий столб с четырьмя поперечными перекладинами наверху напоминает то ли связку стеблей, то ли ствол с подрезанными ветвями. Этот знак означал «устойчивость» и читался примерно как «джед». Со временем его связали с Осирисом и стали видеть в нём позвоночник бога. Во время особого праздника царь вместе со жрецами поднимал такой столб верёвками: это действие означало, что порядок восстановлен, а Осирис снова стоит прямо.",
+      "english": "A tall column crossed by four bars near the top suggests either a bundle of stalks or a trunk with trimmed branches. The sign meant stability and was pronounced roughly as djed. In time it became linked with Osiris and was seen as the backbone of that god. During a special festival the king and priests hauled such a pillar upright with ropes, an act showing that order had been restored and Osiris stood firm once more.",
+      "source": "https://en.wikipedia.org/wiki/Djed",
+      "clue": "Столб с четырьмя перекладинами, который называли хребтом Осириса.",
+      "clueEn": "A column with four crossbars, known as the backbone of Osiris."
+    },
+    {
+      "ru": "Скипетр уас",
+      "en": "Was-sceptre",
+      "text": "Длинный прямой посох венчает голова загадочного зверя с вытянутой мордой и торчащими ушами, а внизу он раздваивается, словно вилка. Такой жезл означал власть и могущество и читался примерно как «уас». Его держат в руках боги на стенах храмов и гробниц, часто вместе со знаком жизни. Иногда два таких посоха обрамляют сцену по краям и как будто подпирают небо, изображённое длинной чертой над головами фигур.",
+      "english": "A long straight staff is topped by the head of a mysterious animal with a drawn-out muzzle and upright ears, while its lower end splits like a fork. The rod stood for power and dominion and was pronounced roughly as was. Gods carry it on the walls of temples and tombs, often together with the sign of life. Sometimes a pair of these staffs frames a scene at both sides and seems to prop up the sky, drawn as a long band above the heads of the figures.",
+      "source": "https://en.wikipedia.org/wiki/Was-sceptre",
+      "clue": "Посох с головой неведомого зверя и раздвоенным низом, знак власти богов.",
+      "clueEn": "A staff with a strange beast's head and a forked foot, held by gods."
+    },
+    {
+      "ru": "Картуш",
+      "en": "Cartouche",
+      "text": "Овальное кольцо из верёвки, завязанной на одном конце, охватывало имя царя и как бы очерчивало всё, что обходит солнце и чем правит государь. Благодаря этим рамкам учёные легко находили царские имена в надписях: сравнивая имена Птолемея и Клеопатры, Жан-Франсуа Шампольон нашёл ключ к чтению письма. Нынешнее название дали, как считается, французские солдаты, которым овал напомнил бумажный патрон.",
+      "english": "An oval loop of rope, tied at one end, enclosed the name of a king and suggested that the ruler held sway over everything the sun encircles. These frames let scholars pick out royal names in inscriptions at a glance: by comparing the names of Ptolemy and Cleopatra, Jean-François Champollion found a key to reading the script. The modern name is said to come from French soldiers, who thought the oval looked like the paper cartridges they loaded into their guns.",
+      "source": "https://en.wikipedia.org/wiki/Cartouche",
+      "clue": "Верёвочная овальная рамка, внутри которой писали имя фараона.",
+      "clueEn": "An oval ring of rope inside which a pharaoh's name was written."
+    },
+    {
+      "ru": "Скарабей",
+      "en": "Scarab beetle",
+      "text": "Жук, нарисованный сверху, с расставленными лапками, это навозник, который катит перед собой шарик. Египтянам он напоминал силу, что движет солнце по небу, а бог утреннего светила Хепри изображался с таким жуком вместо головы. Знак писал сочетание звуков «хепер» со значением «возникать, становиться». Тысячи маленьких фигурок жуков служили амулетами и печатями, а на плоской стороне вырезали имена и пожелания.",
+      "english": "Seen from above with legs spread, this is the dung beetle that rolls a ball along the ground. To Egyptians it recalled the force that moves the sun across the sky, and Khepri, god of the morning sun, was shown with such an insect in place of a head. The sign wrote the sound group kheper, meaning to come into being or to become. Thousands of small beetle figures served as amulets and seals, with names and good wishes carved into their flat undersides.",
+      "source": "https://en.wikipedia.org/wiki/Scarab_(artifact)",
+      "clue": "Навозный труженик, которого египтяне связывали с восходящим солнцем.",
+      "clueEn": "A dung-rolling insect that Egyptians tied to the rising sun."
+    },
+    {
+      "ru": "Пчела",
+      "en": "Bee",
+      "text": "Крупные крылья, полосатое брюшко, тонкие лапки: египтяне нарисовали пчелу в профиль со всеми приметами насекомого. Знак обозначал и саму пчелу, и мёд. Вместе с растением-осокой он входил в царский титул, где пчела отвечала за Нижний Египет, а осока за Верхний. Мёдом подслащивали пищу и подносили его богам, а по одному из преданий, пчёлы родились из слёз солнечного бога Ра, упавших на землю.",
+      "english": "Large wings, a striped abdomen and thin legs: the Egyptians drew this insect in profile with all its telltale features. The sign stood both for the bee and for honey. Paired with a sedge plant it formed a royal title, in which the bee represented Lower Egypt and the sedge Upper Egypt. Honey sweetened food and was offered to the gods, and one tradition says that bees were born from the tears of the sun god Ra as they fell to earth.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Насекомое из царского титула, связанное с мёдом и Нижним Египтом.",
+      "clueEn": "An insect from a royal title, linked with honey and Lower Egypt."
+    },
+    {
+      "ru": "Сокол",
+      "en": "Falcon",
+      "text": "Хищная птица с загнутым клювом стоит боком, сложив длинные крылья. Так писали имя Гора, бога неба и покровителя царей, которого считали воплощённым в каждом правящем фараоне. Одно из царских имён помещали в прямоугольную рамку с изображением дворцового фасада, а сверху сажали именно эту птицу. Глаза Гора египтяне связывали с солнцем и луной, а в Эдфу до наших дней стоит его огромный храм.",
+      "english": "A bird of prey with a hooked beak stands sideways with its long wings folded. This is how the name of Horus was written, the sky god and protector of kingship who was believed to live in each reigning pharaoh. One of the king's names was placed inside a rectangular frame showing a palace front, with this very bird perched on top. Egyptians linked the eyes of Horus with the sun and moon, and his great temple still stands at Edfu.",
+      "source": "https://en.wikipedia.org/wiki/Horus",
+      "clue": "Хищная птица, знак бога Гора, восседающая над именем царя.",
+      "clueEn": "A bird of prey, sign of the god Horus, perched above a king's name."
+    },
+    {
+      "ru": "Гриф",
+      "en": "Vulture",
+      "text": "Птица с вытянутым тонким клювом стоит в профиль и спокойно смотрит перед собой. Обычно в ней узнают стервятника, небольшого светлого грифа, который и сегодня гнездится в долине Нила. Знак передавал гортанную смычку: короткий перерыв голоса, какой слышен в середине отрицательного «не-а». Он встречается в египетских текстах на каждом шагу, поэтому в учебниках с него часто начинают знакомство с алфавитом.",
+      "english": "A bird with a long slender beak stands in profile, gazing calmly ahead. It is usually identified as the Egyptian vulture, a small pale vulture that still nests in the Nile valley today. The sign wrote a glottal stop, the brief catch in the voice heard in the middle of the English exclamation uh-oh. It turns up constantly in Egyptian texts, so textbooks often begin their tour of the hieroglyphic alphabet with this very bird.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Птица-падальщик, с которой обычно начинают египетский алфавит.",
+      "clueEn": "A scavenging bird that usually opens the Egyptian alphabet."
+    },
+    {
+      "ru": "Сова",
+      "en": "Owl",
+      "text": "Туловище этой птицы показано сбоку, а круглые глаза и вся голова повёрнуты прямо к зрителю, что для египетского рисунка большая редкость. Сова записывала звук «м» и принадлежит к самым частым знакам письма: она нужна, например, в предлоге со значением «в» или «из». В некоторых гробницах опасным или слишком живым знакам писцы намеренно перебивали ноги или тело, чтобы те не навредили покойному.",
+      "english": "The body of this bird is shown from the side, while its round eyes and whole face turn straight toward the viewer, a great rarity in Egyptian drawing. The owl wrote the sound M and is among the most common signs in the script, needed for instance in a preposition meaning in or from. In some tombs, scribes deliberately left signs showing living creatures incomplete or cut them apart, so that they could not harm the dead.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Ночная птица с лицом анфас, записывавшая звук «м».",
+      "clueEn": "A night bird facing the viewer that wrote the sound M."
+    },
+    {
+      "ru": "Перепелёнок",
+      "en": "Quail chick",
+      "text": "Пухлое тельце, крошечный зачаток крыла и крепкие ножки сразу выдают птенца, ещё не умеющего летать. Этот малыш записывал звук, похожий на «у» или на английское «w», и часто стоял в конце слов как знак множественного числа. Писцам, работавшим тростниковой кистью на папирусе, рисовать птицу каждый раз было долго, и в скорописи её силуэт свели к беглому росчерку, из которого вырос знак в виде петли.",
+      "english": "A plump body, a tiny stub of a wing and sturdy legs instantly reveal a chick that cannot yet fly. This youngster wrote a sound like the English W or a long OO, and it often stood at the end of words to mark the plural. Scribes working with a reed brush on papyrus found drawing a whole bird every time rather slow, so in cursive writing its outline shrank to a swift stroke that gave rise to a loop-shaped sign.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Пушистый птенец с крохотными крылышками, записывавший «у».",
+      "clueEn": "A fluffy young bird with stubby wings that wrote the sound W."
+    },
+    {
+      "ru": "Утка-шилохвость",
+      "en": "Pintail duck",
+      "text": "Длинная шея, аккуратная голова и заострённый хвост позволяют узнать шилохвость, перелётную утку, зимовавшую в нильских болотах. Этим знаком писали слово «сын», поскольку звучали они одинаково: примерно «са». Поэтому птица украшает царский титул «сын Ра», который ставили перед личным именем фараона. На стенах гробниц знать часто охотится на уток в зарослях папируса с метательной палкой в руке.",
+      "english": "A long neck, a neat head and a pointed tail identify the pintail, a migratory duck that wintered in the Nile marshes. The sign was used to write the word for son, because the two sounded alike, roughly SA. That is why the bird appears in the royal title Son of Ra, placed before a pharaoh's birth name. On tomb walls, noble owners are often shown hunting wildfowl among the papyrus thickets with a throwing stick in hand.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Водоплавающая птица, означавшая «сын» в титуле фараона.",
+      "clueEn": "A waterfowl that meant son in one of the pharaoh's titles."
+    },
+    {
+      "ru": "Хохлатый ибис",
+      "en": "Crested ibis",
+      "text": "Изогнутый вниз клюв и хохолок из перьев на затылке отличают этого лесного ибиса, который когда-то гнездился на скалах Ближнего Востока и Северной Африки. Его оперение отливает металлом, и знак связали с понятием «ах», просветлённого и действенного духа умершего. Стать таким духом после погребальных обрядов мечтал каждый египтянин. Это же слово звучит в имени царя-реформатора Эхнатона.",
+      "english": "A down-curved beak and a tuft of feathers at the back of the head mark out this bald ibis, which once nested on cliffs across the Near East and North Africa. Its plumage has a metallic sheen, and the sign was tied to the idea of the akh, the glorified and effective spirit of the dead. Every Egyptian hoped to become such a spirit once the funeral rites were done. The same word is heard in the name of the reforming king Akhenaten.",
+      "source": "https://en.wikipedia.org/wiki/Akh_(Egyptian_soul)",
+      "clue": "Длинноклювая птица с хохолком, знак просветлённого духа.",
+      "clueEn": "A long-billed crested bird that signified a glorified spirit."
+    },
+    {
+      "ru": "Птица ба",
+      "en": "Ba bird",
+      "text": "Перед нами странное существо: тело птицы и человеческая голова с бородкой, а рядом чаша с язычком пламени. Так изображали ба, ту часть личности, которая делала человека неповторимым и после смерти могла покидать гробницу. Днём ба летала по миру живых, а к ночи возвращалась к телу, поэтому мумию берегли так тщательно. В свитках «Книги мёртвых» эта птица с лицом хозяина порхает у входа в могилу.",
+      "english": "Here is a strange creature with the body of a bird and a bearded human head, next to a bowl with a flickering flame. This is how Egyptians pictured the ba, the part of a person that made them unique and could leave the tomb after death. By day the ba flew about the world of the living and at night returned to the body, one reason mummies were so carefully preserved. In Book of the Dead scrolls it flutters by the grave wearing its owner's face.",
+      "source": "https://en.wikipedia.org/wiki/Ancient_Egyptian_conception_of_the_soul",
+      "clue": "Птица с человеческой головой, образ души, покидающей гробницу.",
+      "clueEn": "A human-headed bird picturing a soul that could leave the tomb."
+    },
+    {
+      "ru": "Рогатая гадюка",
+      "en": "Horned viper",
+      "text": "Два острых выроста над головой и извилистое тело выдают пустынную змею, которая прячется в песке, выставив наружу только глаза и рожки. Знак читался как «ф» и, стоя после слова, часто означал «его»: например, «его дом». Встреча с такой гадюкой была смертельно опасной, поэтому в некоторых погребальных надписях её рисовали разрезанной или пронзённой ножом, чтобы она не ожила и не укусила.",
+      "english": "Two sharp points above the head and a winding body betray a desert snake that hides in the sand with little but its eyes and horns showing. The sign was read as F, and placed after a word it often meant his, as in his house. Meeting such a viper could be deadly, so in some funerary inscriptions it was drawn severed or pierced by a knife, to stop the image from coming to life and biting the person buried there.",
+      "source": "https://en.wikipedia.org/wiki/Cerastes_cerastes",
+      "clue": "Пустынная змея с рожками, чей знак передавал звук «ф».",
+      "clueEn": "A desert snake with little horns whose sign gave the sound F."
+    },
+    {
+      "ru": "Кобра",
+      "en": "Cobra",
+      "text": "Змея приподняла переднюю часть тела, а длинный хвост свободно опустила вниз, и получился изящный изгиб. Этот знак передавал звонкий звук вроде «дж», как в слове «джем». Готовая к броску кобра с раздутым капюшоном украшала лоб фараона и называлась уреем: считалось, что она поражает врагов царя огнём. Покровительницей Нижнего Египта была богиня-кобра Уаджит, почитавшаяся в дельте, в городе Буто, в паре с богиней-грифом юга.",
+      "english": "The snake lifts the front of its body while its long tail hangs freely, forming an elegant curve. This sign wrote a voiced sound like the J in jam. A cobra ready to strike, with its hood spread, adorned the pharaoh's brow and is known as the uraeus: it was said to blast the king's enemies with fire. The patron of Lower Egypt was the cobra goddess Wadjet, who was worshipped in the delta town of Buto and paired with a southern vulture goddess.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Ядовитая змея, изображение которой украшало лоб фараона.",
+      "clueEn": "A venomous snake whose image guarded the pharaoh's brow."
+    },
+    {
+      "ru": "Крокодил",
+      "en": "Crocodile",
+      "text": "Вытянутая морда, короткие лапы и длинный мощный хвост: хозяин нильских отмелей изображён лежащим на брюхе. Этот знак служил для слова «крокодил» и помогал писать слова, связанные с алчностью и нападением. Египтяне одновременно боялись хищника и поклонялись ему в образе бога Собека. В Ком-Омбо Собеку посвятили часть большого храма, а в Фаюме священных крокодилов холили при жизни и мумифицировали после смерти.",
+      "english": "A long snout, short legs and a powerful tail: the master of the Nile sandbanks is shown lying on its belly. The sign served for the word crocodile and also helped to write words connected with greed and attack. Egyptians both feared the predator and worshipped it in the form of the god Sobek. Part of the great temple at Kom Ombo was dedicated to him, and in the Faiyum sacred crocodiles were pampered in life and mummified after death.",
+      "source": "https://en.wikipedia.org/wiki/Sobek",
+      "clue": "Зубастый обитатель Нила, священное животное бога Собека.",
+      "clueEn": "A toothy dweller of the Nile, sacred to the god Sobek."
+    },
+    {
+      "ru": "Рыба тилапия",
+      "en": "Tilapia fish",
+      "text": "Рыба с высоким спинным плавником и округлыми боками легко узнаётся: это нильская тилапия, которую и сегодня ловят и едят в Египте. Знак мог передавать сочетание звуков «ин». Самка многих тилапий вынашивает икру во рту и выпускает оттуда мальков, и наблюдательные египтяне увидели в этом чудо нового рождения. Поэтому амулеты в виде такой рыбки носили как обещание возрождения после смерти.",
+      "english": "A fish with a tall back fin and rounded sides is easy to recognise: it is the Nile tilapia, still caught and eaten in Egypt today. The sign could write the pair of sounds IN. The females of many tilapias carry their eggs in the mouth and later release the young from it, and observant Egyptians saw in this a miracle of new birth. For that reason little amulets shaped like this fish were worn as a promise of rebirth after death.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Нильская рыба, вынашивающая мальков во рту, знак возрождения.",
+      "clueEn": "A Nile fish that shelters its young in its mouth, a rebirth sign."
+    },
+    {
+      "ru": "Лежащий лев",
+      "en": "Recumbent lion",
+      "text": "Царь зверей спокойно растянулся на животе, выставив вперёд лапы и закинув хвост на спину. Знак читался примерно как «ру», а в поздние времена им передавали звук «л» в чужеземных именах. Именно он помог расшифровке письма: лев стоит в картушах и Птолемея, и Клеопатры, где на его месте ожидалась буква «л». Пары лежащих львов сторожили входы в храмы и считались стражами горизонта.",
+      "english": "The king of beasts stretches calmly on its belly, paws forward and tail curled over its back. The sign was read roughly as RU, and in late periods it rendered the sound L in foreign names. It even helped to crack the script: the lion appears in the royal ovals of both Ptolemy and Cleopatra, just where an L was expected. Pairs of reclining lions watched over temple entrances and were regarded as guardians of the horizon.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Отдыхающий хищник, выдавший букву «л» в имени Клеопатры.",
+      "clueEn": "A resting big cat that revealed the letter L in Cleopatra's name."
+    },
+    {
+      "ru": "Заяц",
+      "en": "Hare",
+      "text": "Длинные уши, подогнутые лапы и пушистый хвостик: зверёк припал к земле, но кажется готовым в любой миг сорваться с места. Знак записывал сочетание звуков, близкое к «ун», с которого начинается египетский глагол «быть, существовать». Его легко найти в имени фараона Униса, в пирамиде которого впервые вырезали на стенах «Тексты пирамид». Дикие зайцы водились на краю пустыни, и на них охотились с луком и собаками.",
+      "english": "Long ears, tucked paws and a fluffy little tail: the animal crouches low yet seems ready to dash off at any moment. The sign wrote a combination of sounds close to WEN, which begins the Egyptian verb meaning to be or to exist. It is easy to spot in the name of King Unas, whose pyramid was the first to have the Pyramid Texts carved on its walls. Wild hares lived along the desert edge, where hunters pursued them with bows and dogs.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Ушастый зверёк, чей знак входит в слово «существовать».",
+      "clueEn": "A long-eared animal whose sign helps to spell the verb to exist."
+    },
+    {
+      "ru": "Бык",
+      "en": "Bull",
+      "text": "Могучее животное с изогнутыми рогами и хвостом с кисточкой стоит, твёрдо опираясь на ноги. Знак обозначал крупный рогатый скот и слово «бык», звучавшее как «ка». Сила этого зверя так восхищала египтян, что многие фараоны Нового царства называли себя «могучим быком» в своём титуле. В Мемфисе почитали живого быка Аписа, которого узнавали по особым отметинам, а после смерти торжественно хоронили.",
+      "english": "A mighty animal with curved horns and a tufted tail stands firmly on its legs. The sign stood for cattle and for the word bull, pronounced something like KA. Egyptians admired the beast's strength so much that many New Kingdom pharaohs called themselves Strong Bull in their royal titles. At Memphis people revered a living bull called Apis, recognised by special markings on its hide, and after its death it was buried with great ceremony.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Рогатое животное, с которым любили сравнивать себя фараоны.",
+      "clueEn": "A horned beast that pharaohs liked to compare themselves with."
+    },
+    {
+      "ru": "Шакал",
+      "en": "Jackal",
+      "text": "Остроухий зверь с вытянутой мордой и пышным свисающим хвостом лежит в настороженной позе. Так писали имя Анубиса, бога бальзамирования и хранителя некрополей. Шакалы и одичавшие собаки бродили у кладбищ на краю пустыни, и египтяне сделали опасного соседа защитником мёртвых. Его часто красили в чёрный цвет плодородной земли и возрождения, а жрец при мумификации мог надевать маску с такой головой.",
+      "english": "A sharp-eared animal with a pointed muzzle and a bushy drooping tail lies in a watchful pose. This wrote the name of Anubis, god of embalming and keeper of cemeteries. Jackals and stray dogs roamed around graves at the desert edge, and the Egyptians turned this dangerous neighbour into a protector of the dead. He was often painted black, the colour of fertile soil and renewal, and a priest at a mummification might wear a mask with his head.",
+      "source": "https://en.wikipedia.org/wiki/Anubis",
+      "clue": "Остроухий зверь, страж некрополей и покровитель бальзамирования.",
+      "clueEn": "A sharp-eared guardian of cemeteries and patron of embalmers."
+    },
+    {
+      "ru": "Сидящий мужчина",
+      "en": "Seated man",
+      "text": "Мужчина присел на пятку, подняв одно колено, а руку поднёс вперёд в выразительном жесте. Этот значок обычно не читали вслух: его ставили в конце слова, чтобы подсказать, что речь идёт о мужчине, его занятии или имени. Он мог означать и «я», когда говорящий был мужского пола. Такие немые подсказки очень помогали читателю, ведь гласные египтяне не записывали, а пробелов между словами не делали.",
+      "english": "A man sits back on one heel with the other knee raised, holding a hand forward in an expressive gesture. This little figure was usually not pronounced: it was added at the end of a word to show that it referred to a man, his occupation or his name. It could also mean I or me when the speaker was male. Such silent hints were a great help to readers, because Egyptians did not write vowels and left no spaces between their words.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Фигурка, которую ставили после мужских имён и не читали вслух.",
+      "clueEn": "A silent figure placed after the names of males."
+    },
+    {
+      "ru": "Сидящая женщина",
+      "en": "Seated woman",
+      "text": "Фигура с длинными прямыми волосами сидит, подтянув колено к груди и плотно закутавшись в платье. Этот знак приписывали в конце женских имён, титулов и названий родства, например матери или дочери. Звука он не добавлял, а лишь сообщал, о ком идёт речь. Египтянки могли владеть имуществом, заключать сделки и подавать в суд, и потому их имена встречаются не только на гробницах и стенах храмов, но и в деловых документах.",
+      "english": "A figure with long straight hair sits with a knee drawn up to the chest, wrapped closely in a dress. This sign was appended to women's names, titles and family words such as mother or daughter. It added no sound and simply told the reader who was meant. Egyptian women could own property, make contracts and go to court, and so their names appear not only on tombstones and temple walls but also in legal and business papers.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Немой знак в конце женских имён и слов о родстве.",
+      "clueEn": "A silent sign closing female names and words for female relatives."
+    },
+    {
+      "ru": "Глаз",
+      "en": "Eye",
+      "text": "Две плавные линии век и круглый зрачок между ними: глаз нарисован прямо, хотя лица египтяне обычно показывали сбоку. Знак обозначал орган зрения, а по созвучию передавал слог «ир», который входит в глагол «делать». Вместе с изображением трона он составляет имя бога Осириса. Египтяне и мужчины, и женщины обводили веки тёмной краской, растирая для неё минералы на каменных палетках.",
+      "english": "Two smooth lines of the lids with a round pupil between them: the organ of sight is drawn from the front, although Egyptians usually showed faces in profile. The sign meant eye, and by sound alone it also wrote the syllable IR found in the verb to do or make. Together with the picture of a throne it spells the name of the god Osiris. Egyptian men and women alike outlined their lids with dark paint, grinding minerals on stone palettes.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Орган зрения, записывавший и слог из глагола «делать».",
+      "clueEn": "The organ of sight, also used to spell the verb to make."
+    },
+    {
+      "ru": "Рот",
+      "en": "Mouth",
+      "text": "Простой вытянутый овал с заострёнными концами изображает приоткрытые губы. Знак служил словом для этой части лица и одновременно буквой, передававшей звук «р». Он же писал предлог «к», поэтому попадается в надписях постоянно. Особый обряд отверзания уст должен был вернуть мумии или статуе способность дышать, есть и говорить: жрец касался их лица ритуальными инструментами и произносил заклинания.",
+      "english": "A plain elongated oval with pointed ends stands for parted lips. The sign served as the word for this part of the face and also as a letter giving the sound R. It wrote the preposition meaning to or toward as well, so it crops up all the time in inscriptions. A special ritual, the Opening of the Mouth, was meant to restore to a mummy or statue the power to breathe, eat and speak: a priest touched its face with ritual tools while reciting spells.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Овал приоткрытых губ, записывавший в письме звук «р».",
+      "clueEn": "An oval of parted lips that wrote the sound R."
+    },
+    {
+      "ru": "Кисть руки",
+      "en": "Hand",
+      "text": "Горизонтальная ладонь с отогнутым большим пальцем вытянута, словно лежит на столе. Этот знак записывал звук «д» и входит в египетский алфавит из одиночных согласных. В имени Клеопатры, вырезанном на памятниках греческой эпохи, именно он стоит там, где европеец ждёт букву «т». Исследователи пользуются такими царскими именами как ключами, потому что их звучание известно по греческим надписям.",
+      "english": "A flat hand with the thumb bent over is stretched out as if resting on a table. This sign wrote the sound D and belongs to the set of Egyptian signs for single consonants. In the name of Cleopatra, carved on monuments of the Greek period, it stands exactly where a European reader might expect the letter T. Scholars have used such royal names as keys to the script, since their pronunciation is known from Greek inscriptions of the same age.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Ладонь с большим пальцем, служившая буквой «д».",
+      "clueEn": "A flat palm with a thumb that served as the letter D."
+    },
+    {
+      "ru": "Поднятые руки ка",
+      "en": "Raised arms of the ka",
+      "text": "Две руки, согнутые в локтях, поднимаются вверх от общей перекладины, раскрыв ладони. Так писали слово «ка»: жизненную силу, двойника, который рождался вместе с человеком и нуждался в пище даже после его смерти. Поэтому в гробницах оставляли хлеб, пиво и мясо или хотя бы их изображения. Деревянная статуя царя Хора из Каирского музея носит этот знак прямо на голове, словно показывая, кого она воплощает. Жест напоминает и защитное объятие.",
+      "english": "Two arms bent at the elbows rise from a shared crossbar with open hands. This wrote the word ka, the life force or double that came into being with a person and still needed food after death. That is why bread, beer and meat, or at least pictures of them, were left in tombs. A wooden statue of King Hor in the Cairo museum wears this very sign on top of its head, as if announcing whom it embodies. The gesture also suggests a protective embrace.",
+      "source": "https://en.wikipedia.org/wiki/Ancient_Egyptian_conception_of_the_soul",
+      "clue": "Две воздетые вверх руки, знак жизненной силы человека.",
+      "clueEn": "Two upraised arms signifying a person's life force."
+    },
+    {
+      "ru": "Идущие ноги",
+      "en": "Walking legs",
+      "text": "Пара ног без туловища шагает вперёд, широко расставив ступни: художник оставил только то, что нужно для идеи движения. Этот значок ставили в конце глаголов вроде «идти», «приходить» или «приближаться», чтобы читатель сразу понял смысл слова. Зеркальный вариант с повёрнутыми назад ступнями помогал писать слова об отступлении и возвращении. Так простая картинка работала как подсказка, которую не произносили.",
+      "english": "A pair of legs without a body strides forward with feet wide apart: the artist kept only what was needed to convey motion. This sign was placed at the end of verbs such as go, come or approach, so that the reader grasped the general meaning of the word at once. A mirrored version with the feet pointing backward helped to write words about retreating and returning. A simple picture thus worked as a clue that was seen but never spoken.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Пара шагающих ступней, подсказка для глаголов движения.",
+      "clueEn": "A striding pair of limbs that flags verbs of motion."
+    },
+    {
+      "ru": "Сердце",
+      "en": "Heart",
+      "text": "Сосуд с двумя боковыми ушками и горлышком наверху на самом деле изображает главный орган в груди. Египтяне считали его вместилищем разума, памяти и совести, поэтому при мумификации старались оставить в теле. В загробном суде сердце клали на весы напротив пера богини Маат, символа истины. Если чаши уравновешивались, умерший проходил дальше, а отягощённое грехами пожирало чудовище Аммат.",
+      "english": "What looks like a jar with two side lugs and a neck on top actually depicts the main organ of the chest. The Egyptians saw it as the seat of thought, memory and conscience, so embalmers tried to leave it inside the body. In the judgement of the dead it was placed on a balance against the feather of the goddess Maat, the symbol of truth. If the pans stayed level the person passed on, but one weighed down by wrongdoing was devoured by the monster Ammit.",
+      "source": "https://en.wikipedia.org/wiki/Weighing_of_souls",
+      "clue": "Орган, который на загробном суде взвешивали против пера.",
+      "clueEn": "An organ weighed against a feather in the judgement of the dead."
+    },
+    {
+      "ru": "Нефер",
+      "en": "Nefer sign",
+      "text": "Высокий стержень с перекладинами над округлым основанием похож на музыкальный инструмент, но обычно в нём видят сердце с дыхательным горлом. Знак записывал сочетание согласных, из которого складывалось слово «нефер»: хороший, красивый, совершенный. Оно звучит в именах цариц Нефертити и Нефертари. В виде бусин и амулетов этот значок нанизывали на ожерелья, желая владельцу всего доброго и прекрасного.",
+      "english": "A tall stem with crossbars above a rounded base resembles a musical instrument, but it is usually explained as a heart joined to a windpipe. The sign wrote a group of consonants forming the word nefer, meaning good, beautiful or perfect. It can be heard in the names of the queens Nefertiti and Nefertari. Shaped into beads and amulets, this little emblem was strung on necklaces and collars, wishing the wearer everything good and lovely.",
+      "source": "https://en.wikipedia.org/wiki/Nefer",
+      "clue": "Знак доброго и прекрасного из имён египетских цариц.",
+      "clueEn": "A sign for goodness and beauty found in the names of queens."
+    },
+    {
+      "ru": "Солнце",
+      "en": "Sun",
+      "text": "Круг с маленьким кружком в центре: проще изобразить дневное светило, пожалуй, невозможно. Знак писал имя бога Ра и слово «день», а ещё сопровождал выражения, связанные со временем. В картушах вроде имени Рамсеса его часто ставят первым из уважения к божеству. Египтяне верили, что Ра плывёт по небу в ладье, ночью проходит через подземный мир и на рассвете рождается вновь после победы над змеем Апопом.",
+      "english": "A circle with a smaller ring at its centre: it is hard to imagine a simpler picture of the daytime luminary. The sign wrote the name of the god Ra and the word for day, and it also accompanied expressions to do with time. In royal ovals such as that of Ramesses it is often placed first out of respect for the deity. Egyptians believed that Ra sailed across the sky in a boat, crossed the underworld by night and was reborn at dawn after defeating the serpent Apophis.",
+      "source": "https://en.wikipedia.org/wiki/Ra",
+      "clue": "Кружок в круге, знак дневного светила и бога Ра.",
+      "clueEn": "A ringed dot standing for the daytime orb and the god Ra."
+    },
+    {
+      "ru": "Звезда",
+      "en": "Star",
+      "text": "Пять тонких лучей расходятся из одной точки, и такой рисунок кажется удивительно современным. Знак обозначал звезду и участвовал в словах о времени, например о часах и месяцах, а ещё в слове «поклоняться», связанном с утренней молитвой. Потолки многих гробниц, в том числе в пирамиде Униса, усыпаны рядами таких фигурок. Умерший царь надеялся подняться на небо и занять место среди негаснущих светил.",
+      "english": "Five slender rays spread from a single point, giving a design that looks surprisingly modern. The sign meant star and took part in words about time, such as hours and months, as well as in a verb for worship linked with morning prayer. The ceilings of many tombs, including the burial chamber in the pyramid of Unas, are strewn with rows of these figures. A dead king hoped to rise into the sky and take his place among the lights that never set.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Пять лучей, которыми расписывали потолки гробниц.",
+      "clueEn": "Five rays of light painted in rows across tomb ceilings."
+    },
+    {
+      "ru": "Рябь на воде",
+      "en": "Water ripple",
+      "text": "Мелкая зигзагообразная линия передаёт рябь, пробегающую по поверхности реки. Один такой знак читался как «н» и служил, в частности, предлогом со значением «для», так что встречается он чрезвычайно часто. Три волны, поставленные друг над другом, означали уже саму воду. Вся жизнь страны зависела от Нила: его ежегодный разлив оставлял на полях тёмный ил, дававший урожай посреди пустыни.",
+      "english": "A small zigzag line captures the ripples running across the surface of a river. A single such sign was read as N and served among other things as a preposition meaning for, so it appears extremely often. Three of these lines stacked one above another stood for water itself. The whole life of the country depended on the Nile, whose yearly flood left dark silt on the fields and made harvests possible in the middle of a desert.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Зигзаг, который записывал звук «н», а втроём означал влагу.",
+      "clueEn": "A zigzag line that wrote N and, tripled, meant liquid."
+    },
+    {
+      "ru": "Холмистая земля",
+      "en": "Hill country",
+      "text": "Три округлые вершины с ложбинами между ними: так египтяне рисовали край, лежащий за пределами плоской долины Нила. Знак стоял в словах о пустыне, горах и чужих странах и помогал читателю сразу понять, что речь идёт о дальней земле. Сама долина обозначалась ровной полосой, поэтому холмы выглядели приметой чужбины. От этого же образа происходит египетское выражение для иноземных правителей, из которого греки сделали слово «гиксосы».",
+      "english": "Three rounded peaks with dips between them: this is how Egyptians drew the country lying beyond the flat valley of the Nile. The sign appeared in words for desert, mountains and foreign lands, telling the reader at once that a distant place was meant. The home valley was written with a level strip, so bumpy ground looked like a mark of abroad. The Egyptian phrase for rulers of foreign lands, built on this image, gave the Greeks the word Hyksos.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Три вершины в ряд: так писали пустыню и чужие края за долиной Нила.",
+      "clueEn": "Three peaks in a row, used to write the desert and foreign lands."
+    },
+    {
+      "ru": "Лист тростника",
+      "en": "Reed leaf",
+      "text": "Стройный цветущий стебель тростника с узкой метёлкой, отогнутой в сторону, был одним из самых частых знаков египетского письма. Он передавал звук, близкий к «й» или «и», а два таких листа рядом читались как «й». Тростник густо рос по берегам Нила и на болотах, и из него делали множество вещей, включая кисти писцов. Когда учёные расшифровывали царские имена греческой эпохи, этот скромный знак помогал опознавать гласные в чужеземных словах.",
+      "english": "A slender flowering reed with a narrow plume bending to one side was among the most common signs in Egyptian writing. It stood for a sound close to the English y or i, and two of these leaves side by side were read as y. Reeds grew thickly along the Nile and in its marshes and were made into many things, including the brushes of scribes. In royal names of the Greek period the humble sign helped scholars pick out vowels in foreign words.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Стебелёк с болот, передававший на письме звук, близкий к «й».",
+      "clueEn": "A marsh plant stem that wrote a sound close to the letter y."
+    },
+    {
+      "ru": "Осока",
+      "en": "Sedge",
+      "text": "Пучок тонких изогнутых стеблей с листьями изображает растение, ставшее эмблемой Верхнего Египта, южной части страны. Этим знаком начиналось слово «царь», а вместе с пчелой Нижнего Египта он открывал один из главных титулов фараона, стоявший перед тронным именем. Пара «осока и пчела» напоминала, что правитель владеет обеими половинами государства. Её высекали на храмах и стелах рядом с овальной рамкой, в которую вписывали имя.",
+      "english": "A tuft of thin curving stems and leaves shows the plant that became the emblem of Upper Egypt, the southern part of the country. The sign began the word for king, and together with the bee of Lower Egypt it opened one of the pharaoh's chief titles, placed before the throne name. The pairing of sedge and bee declared that the ruler held both halves of the state. Carvers set it on temples and stelae beside the oval frame that enclosed the name.",
+      "source": "https://en.wikipedia.org/wiki/Prenomen_(Ancient_Egypt)",
+      "clue": "Болотная трава, эмблема юга страны: в титуле царя она соседствует с пчелой.",
+      "clueEn": "A southern emblem plant that shares a royal title with the bee."
+    },
+    {
+      "ru": "Папирус",
+      "en": "Papyrus clump",
+      "text": "Несколько высоких стеблей с пышными зонтиками на верхушках поднимаются из общего основания, как настоящие заросли в дельте Нила. Густые болота севера сделали это растение эмблемой Нижнего Египта, и знак участвовал в записи названия этой земли. Он также передавал сочетание звуков, похожее на «ха». Из сердцевины стеблей изготавливали писчий материал, и от его греческого названия произошли слова для бумаги во многих европейских языках.",
+      "english": "Several tall stems topped with feathery heads rise from a common base, just like a real thicket in the Nile Delta. The broad northern marshes made this plant the emblem of Lower Egypt, and the sign took part in writing the name of that land. It could also spell a sound resembling ha. Strips cut from the pith of the stalks were pressed into a writing material whose Greek name lies behind the word paper in many European languages.",
+      "source": "https://en.wikipedia.org/wiki/Cyperus_papyrus",
+      "clue": "Густые заросли с зонтиками на стеблях, эмблема дельты Нила.",
+      "clueEn": "A thicket of tall stalks with feathery tops, emblem of the Nile Delta."
+    },
+    {
+      "ru": "План дома",
+      "en": "House plan",
+      "text": "Прямоугольник с разрывом на одной стороне показывает жилище, увиденное сверху: стены и проём входа. Знак означал «дом», а ещё передавал согласные «пр», поэтому встречается в словах, никак не связанных с постройками. Выражение «пер-аа», то есть «великий дом», сначала называло царский дворец, а позднее стало обращением к самому правителю. Через греческий язык и Библию оно дошло до нас как слово «фараон».",
+      "english": "A rectangle with a gap in one side shows a dwelling seen from above, with its walls and doorway. The sign meant house and also wrote the consonants p and r, so it turns up in words that have nothing to do with buildings. The expression per aa, meaning great house, at first referred to the royal palace and later became a way of naming the ruler himself. Passing through Greek and the Bible, it has reached us as the word pharaoh.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Прямоугольник с проёмом: вид жилища сверху, давший начало слову «фараон».",
+      "clueEn": "An open-sided rectangle, a dwelling seen from above."
+    },
+    {
+      "ru": "Обелиск",
+      "en": "Obelisk",
+      "text": "Узкий высокий столб, который сужается кверху и заканчивается маленькой пирамидкой, стоит на низком основании. Такие монументы египтяне вытёсывали из цельного камня, часто из асуанского гранита, и ставили парами у входов в храмы. Они были связаны с культом солнца, а верхушку иногда покрывали металлом, ловившим первые лучи. Многие из них позже увезли в другие страны: сегодня в Риме их стоит больше, чем в самом Египте.",
+      "english": "A tall narrow pillar tapering upward and ending in a tiny pyramid stands on a low base. Egyptians quarried such monuments from a single block, often Aswan granite, and raised them in pairs before temple entrances. They were linked with the worship of the sun, and the tip was sometimes sheathed in metal that caught the first rays. Many were later carried off to other countries, and today more of them stand in Rome than in Egypt itself.",
+      "source": "https://en.wikipedia.org/wiki/Obelisk",
+      "clue": "Цельный каменный столб с пирамидкой наверху, посвящённый солнцу.",
+      "clueEn": "A single stone pillar with a pointed pyramid tip, raised to the sun."
+    },
+    {
+      "ru": "Лодка",
+      "en": "Boat",
+      "text": "Длинный корпус с загнутыми вверх носом и кормой покачивается на воде, как обычное нильское судно. Знак ставили в конце слов о кораблях и плавании, подсказывая читателю общий смысл. Река была главной дорогой страны, и даже солнце, по верованиям египтян, пересекало небо в ладье. В 1954 году рядом с пирамидой Хеопса нашли разобранный деревянный корабль длиной более сорока метров, который затем заново собрали по частям.",
+      "english": "A long hull with raised bow and stern rides like an ordinary vessel of the Nile. Scribes placed the sign at the end of words about ships and sailing to show the reader the general meaning. The river was the country's main highway, and in Egyptian belief even the sun crossed the sky in a bark. In 1954 a dismantled wooden ship more than forty metres long was found beside the Great Pyramid of Khufu and afterwards put back together piece by piece.",
+      "source": "https://en.wikipedia.org/wiki/Ancient_Egyptian_solar_ships",
+      "clue": "Судно с поднятыми носом и кормой, на каком ходили по Нилу.",
+      "clueEn": "A vessel with raised bow and stern of the kind that plied the Nile."
+    },
+    {
+      "ru": "Парус",
+      "en": "Sail",
+      "text": "Надутое ветром полотнище на мачте изображено так, что сразу чувствуется движение воздуха. Поэтому знак использовали не только для паруса, но и в словах о ветре и дыхании. Египтянам повезло с географией: Нил течёт на север, а преобладающий ветер дует на юг. Вниз по реке можно было плыть по течению, а обратно поднять полотно и идти против потока. Даже в письме «плыть на юг» изображали судном с поднятым парусом.",
+      "english": "A sheet of cloth swelling on its mast is drawn so that you can almost feel the air moving. For that reason the sign served not only for a sail but also in words for wind and breath. Geography was kind to the Egyptians: the Nile flows north while the prevailing wind blows south. Boats could drift downstream with the current, then spread their canvas to travel back against it. In writing, going south was shown by a ship under sail.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Надутое ветром полотнище, означавшее на письме также дыхание.",
+      "clueEn": "A wind-filled cloth on a mast that also stood for breath in writing."
+    },
+    {
+      "ru": "Флаг бога",
+      "en": "Divine flag",
+      "text": "Высокий шест с полоской ткани, развевающейся у верхушки, читался как «нечер», то есть «бог». Считается, что такие флаги на мачтах отмечали вход в святилище и издали показывали, что здесь обитает божество. С этим знаком писали слова о храме и жрецах, например звание «слуга бога». Писцы из уважения часто ставили его впереди соседних знаков, хотя читали позже: этот приём называют почётной перестановкой.",
+      "english": "A tall pole with a strip of cloth fluttering near its top was read netjer, the Egyptian word for god. Such flags on masts are thought to have marked the entrance to a shrine, showing from afar that a deity dwelt there. The sign helped write words connected with temples and priests, such as the title servant of the god. Out of respect scribes often wrote it ahead of neighbouring signs although it was read later, a habit called honorific transposition.",
+      "source": "https://en.wikipedia.org/wiki/Netjer",
+      "clue": "Шест с лоскутом ткани наверху, которым писали слово «божество».",
+      "clueEn": "A pole with a fluttering strip of cloth that wrote the word for a deity."
+    },
+    {
+      "ru": "Посох правителя",
+      "en": "Crook",
+      "text": "Короткий жезл с загнутым крюком наверху вырос, вероятно, из обычной пастушьей палки. В письме он означал слова «правитель» и «править», произносившиеся примерно как «хека». Царя представляли пастырем своего народа, и на изображениях он держит этот жезл на груди вместе с плетью-цепом. Оба предмета стали и знаками бога Осириса. Настоящие экземпляры с полосами золота и синего стекла нашли в гробнице Тутанхамона.",
+      "english": "A short staff curving into a hook at the top probably grew out of an ordinary shepherd's stick. In writing it expressed the words for ruler and to rule, pronounced roughly as heqa. The king was pictured as the herdsman of his people, and in art he holds this staff across the chest together with a flail. Both objects were also attributes of the god Osiris. Actual examples banded in gold and blue glass were found in the tomb of Tutankhamun.",
+      "source": "https://en.wikipedia.org/wiki/Crook_and_flail",
+      "clue": "Жезл с крюком, похожий на пастушью палку, знак царской власти.",
+      "clueEn": "A hooked staff like a shepherd's stick, a token of royal authority."
+    },
+    {
+      "ru": "Белая корона",
+      "en": "White Crown",
+      "text": "Высокий убор, похожий на кеглю с округлой шишечкой наверху, принадлежал властителю Верхнего Египта, то есть южных земель. Его цвет отражён в древнем названии «хеджет». На знаменитой палетке Нармера, созданной около пяти тысяч лет назад, царь в этом уборе заносит булаву над врагом. Ни одного подлинного венца археологи не обнаружили, поэтому мы не знаем наверняка, был ли он кожаным, войлочным или плетёным.",
+      "english": "A tall headdress shaped rather like a skittle with a rounded knob on top belonged to the lord of Upper Egypt, the southern lands. Its colour is reflected in the ancient name hedjet. On the famous Narmer Palette, made about five thousand years ago, the king wears it while raising a mace over an enemy. No genuine example has ever been discovered by archaeologists, so nobody knows for certain whether it was made of leather, felt or woven fibre.",
+      "source": "https://en.wikipedia.org/wiki/Hedjet",
+      "clue": "Высокий убор с шишечкой наверху, который носил повелитель юга.",
+      "clueEn": "A tall knob-topped headdress worn by the ruler of the south."
+    },
+    {
+      "ru": "Красная корона",
+      "en": "Red Crown",
+      "text": "Убор с плоским верхом, высоким выступом сзади и тонкой спиралью, торчащей вперёд, означал власть над Нижним Египтом, северной дельтой. Египтяне называли его «дешрет», то есть «красный». Его носили цари, а в искусстве и богиня Нейт из города Саис. Знак получил и вторую, чисто звуковую службу: им могли записывать согласный «н». На одной стороне палетки Нармера владыка шествует именно в таком венце.",
+      "english": "A cap with a flat top, a tall projection at the back and a thin coil jutting forward signified rule over Lower Egypt, the northern delta. Egyptians called it deshret, meaning the red one. Kings wore it, and in art so did the goddess Neith of the city of Sais. The sign also took on a second job purely for sound, as it could be used to write the consonant n. On one face of the Narmer Palette the sovereign marches in exactly this headgear.",
+      "source": "https://en.wikipedia.org/wiki/Deshret",
+      "clue": "Убор с завитком спереди и высокой спинкой, знак власти над дельтой.",
+      "clueEn": "A headdress with a curl in front and a tall back, sign of the delta."
+    },
+    {
+      "ru": "Двойная корона",
+      "en": "Double Crown",
+      "text": "Здесь два убора вложены один в другой: высокий белый конус юга сидит внутри красного северного венца с завитком. Так одним предметом показывали, что фараон правит объединённой страной. Греки называли его «пшент», переделав египетское выражение, означавшее примерно «две могучие». В этом уборе изображали бога Гора, покровителя царской власти, и бога Атума. Его легко узнать на множестве храмовых рельефов и колоссальных статуй.",
+      "english": "Two headdresses are nested here: the tall white cone of the south sits inside the red northern crown with its curl. A single object thus announced that the pharaoh ruled a united country. The Greeks called it the pschent, reshaping an Egyptian expression that meant roughly the two powerful ones. The god Horus, patron of kingship, and the god Atum were also shown wearing it. You can easily spot it on many temple reliefs and colossal statues.",
+      "source": "https://en.wikipedia.org/wiki/Pschent",
+      "clue": "Два царских убора в одном: знак власти над объединённой страной.",
+      "clueEn": "Two royal headpieces fitted into one, showing rule of a united land."
+    },
+    {
+      "ru": "Хлеб",
+      "en": "Bread loaf",
+      "text": "Маленький полукруг с плоским основанием, похожий на купол, изображает каравай на столе или в печи. Это один из первых знаков, которые запоминают начинающие: он передавал простой звук «т». Поскольку на «т» оканчивались многие слова женского рода, такой хлебец постоянно встречается в надписях, например в именах богинь и цариц. Настоящий хлеб был основой египетского питания, им платили работникам и клали его в гробницы.",
+      "english": "A small half circle with a flat base, rather like a dome, depicts a loaf of bread. It is one of the first signs beginners memorise, because it wrote the simple sound t. Since many feminine words ended in that sound, the little loaf appears constantly in inscriptions, including the names of goddesses and queens. Real bread was a staple of the Egyptian diet: workers received it as part of their wages, and loaves were laid in tombs as food for the dead.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Купол с плоским дном: выпечка, передававшая на письме звук «т».",
+      "clueEn": "A flat-bottomed dome of baked food that wrote the sound t."
+    },
+    {
+      "ru": "Письменный прибор",
+      "en": "Scribe's kit",
+      "text": "Три связанные шнуром вещи составляли всё хозяйство грамотного человека: дощечка с двумя углублениями для краски, мешочек или сосуд для воды и футляр для тростниковых кисточек. Чернила обычно были чёрными и красными, причём красным выделяли заголовки и важные места. Этим знаком писали слова «писец» и «писать». Умение читать давало завидное положение, и в школьных поучениях эту профессию ставили выше любого ремесла.",
+      "english": "Three items tied together by a cord made up the whole equipment of a literate person: a palette with two hollows for pigment, a bag or pot for water and a case for reed brushes. The ink was usually black and red, with red used to pick out headings and important passages. The sign wrote the words for scribe and to write. Literacy brought an enviable position, and school texts praised this profession above every manual trade.",
+      "source": "https://en.wikipedia.org/wiki/Gardiner's_sign_list",
+      "clue": "Связка из палетки с двумя красками, сосуда для воды и футляра кистей.",
+      "clueEn": "A tied set of two-colour palette, water pot and brush case."
+    },
+    {
+      "ru": "Доска для сенета",
+      "en": "Senet board",
+      "text": "Узкий прямоугольник с рядом фишек, выстроенных сверху, показывает настольную игру, увиденную сбоку. Настоящее поле состояло из тридцати клеток в три ряда, а ходы определяли бросками палочек или костей. Как знак письма рисунок передавал согласные «мн», входящие в имя бога Амона и слово со значением «пребывать, быть прочным». Царица Нефертари изображена в своей гробнице за этой игрой, которую связывали с путешествием души.",
+      "english": "A narrow rectangle with a row of pieces standing along the top shows a board game seen from the side. A real playing field had thirty squares in three rows, and moves were decided by throwing sticks or knucklebones. As a written sign the picture expressed the consonants m and n, found in the name of the god Amun and in a word meaning to endure. Queen Nefertari is painted in her tomb playing this game, which came to be linked with the journey of the soul.",
+      "source": "https://en.wikipedia.org/wiki/Senet",
+      "clue": "Узкий ящик с фишками сверху: древняя настольная игра на тридцать клеток.",
+      "clueEn": "A narrow box topped with pieces, an ancient game of thirty squares."
+    }
+  ],
+  "tilings": [
+    {
+      "ru": "Квадратный паркет",
+      "en": "Square tiling",
+      "text": "Одинаковые квадраты уложены ровными рядами и столбцами, так что в каждой вершине сходятся ровно четыре. Это один из трёх правильных паркетов, составленных из одинаковых правильных многоугольников сторона к стороне. Его видно в клетчатой бумаге, шахматной доске, кафеле ванной и квадратных кварталах многих городов. Если соединить центры соседних клеток, получится точно такая же сетка, только сдвинутая: математики называют её двойственной самой себе.",
+      "english": "Identical squares are laid in straight rows and columns so that exactly four meet at every corner. It is one of the three regular tilings, made of equal regular polygons joined edge to edge. You see it in graph paper, chessboards, bathroom walls and the block plans of many cities. Join the centres of neighbouring cells and you get the very same grid again, merely shifted, which is why mathematicians describe the pattern as being its own dual.",
+      "source": "https://en.wikipedia.org/wiki/Square_tiling",
+      "clue": "Обычная клетка: по четыре одинаковые плитки в каждом углу.",
+      "clueEn": "The everyday grid, with four identical tiles at every corner."
+    },
+    {
+      "ru": "Треугольный паркет",
+      "en": "Triangular tiling",
+      "text": "Равносторонние треугольники заполняют плоскость без щелей, и в каждой точке стыка их собирается шесть. Глаз легко замечает в узоре три семейства прямых, идущих под равными углами друг к другу, а шестёрки соседних плиток складываются в шестиугольники. Такая сетка жёсткая, поэтому её принцип используют в фермах мостов и геодезических куполах. Отметив центр каждой плитки и соединив соседние, получают узор пчелиных сот.",
+      "english": "Equilateral triangles fill the plane without gaps, with six of them gathering at each meeting point. The eye readily picks out three families of straight lines crossing at equal angles, while groups of six neighbouring tiles form hexagons. A lattice like this is rigid, so the same principle is used in bridge trusses and geodesic domes. Mark the centre of every tile, connect neighbouring marks, and the pattern of a honeycomb appears.",
+      "source": "https://en.wikipedia.org/wiki/Triangular_tiling",
+      "clue": "Три семейства прямых и по шесть одинаковых плиток в каждой вершине.",
+      "clueEn": "Three sets of straight lines, with six identical tiles at each point."
+    },
+    {
+      "ru": "Шестиугольный паркет",
+      "en": "Hexagonal tiling",
+      "text": "Правильные шестиугольники смыкаются по три в каждом углу, словно ячейки пчелиных сот. Из всех способов разделить плоскость на участки равной площади этот требует наименьшей длины перегородок. Догадку об этом высказывали ещё в античности, а строгое доказательство получил Томас Хейлс лишь в 1999 году. Тот же рисунок образуют атомы углерода в листе графена, и его часто выбирают для карт настольных игр и уличной плитки.",
+      "english": "Regular hexagons come together three at each corner, like the cells of a honeycomb. Of all the ways to divide a plane into regions of equal area, this one needs the shortest total length of walls. People suspected as much in antiquity, but a rigorous proof came only in 1999 from Thomas Hales. Carbon atoms in a sheet of graphene form the same design, and it is a favourite for board game maps and for paving blocks in streets.",
+      "source": "https://en.wikipedia.org/wiki/Hexagonal_tiling",
+      "clue": "Узор пчелиных сот, где в каждой вершине сходятся три плитки.",
+      "clueEn": "The honeycomb pattern, where three tiles meet at every corner."
+    },
+    {
+      "ru": "Тришестиугольный паркет",
+      "en": "Trihexagonal tiling",
+      "text": "Шестиугольники касаются друг друга только уголками, а промежутки между ними заняты треугольниками. В каждой вершине две такие пары чередуются: треугольник, шестиугольник, треугольник, шестиугольник. Линии узора тянутся прямыми насквозь в трёх направлениях. Японские мастера плетут так бамбуковые корзины и называют этот рисунок кагомэ, а физики изучают минералы, атомы которых расставлены по такой решётке. Описал его ещё Иоганн Кеплер.",
+      "english": "Hexagons touch one another only at their tips, and triangles occupy the spaces between them. Around every corner the two shapes alternate: triangle, hexagon, triangle, hexagon. The edges join up into straight lines running right across the design in three directions. Japanese craftspeople weave bamboo baskets this way and call the motif kagome, while physicists study minerals whose atoms sit on such a lattice. Johannes Kepler described it centuries ago.",
+      "source": "https://en.wikipedia.org/wiki/Trihexagonal_tiling",
+      "clue": "Узор японских плетёных корзин из треугольников и шестиугольников.",
+      "clueEn": "The weave of Japanese baskets, mixing three-sided and six-sided holes."
+    },
+    {
+      "ru": "Усечённый квадратный паркет",
+      "en": "Truncated square tiling",
+      "text": "Крупные восьмиугольники стоят рядами, касаясь друг друга сторонами, а в оставшиеся просветы вставлены маленькие квадраты. В каждой вершине сходятся два восьмиугольника и один квадрат. Узор получается, если у всех клеток обычной сетки срезать уголки на подходящую глубину. Его постоянно встречаешь на кухонных полах, в старых подъездах и на тротуарах, часто с вставками контрастного цвета, которые подчёркивают ритм.",
+      "english": "Large octagons stand in rows, sharing sides with one another, while small squares plug the openings left between them. Two eight-sided tiles and one four-sided tile meet at every corner. The pattern arises if you trim the corners of every cell in an ordinary grid to just the right depth. It is a familiar sight on kitchen floors, in old entrance halls and on pavements, often with the little inserts in a contrasting colour that brings out the rhythm.",
+      "source": "https://en.wikipedia.org/wiki/Truncated_square_tiling",
+      "clue": "Привычный кафель из восьмиугольников с маленькими вставками между ними.",
+      "clueEn": "Familiar floor tiling of eight-sided pieces with small square inserts."
+    },
+    {
+      "ru": "Усечённый шестиугольный паркет",
+      "en": "Truncated hexagonal tiling",
+      "text": "Огромные двенадцатиугольники прижаты друг к другу сторонами, а в местах, где сходятся трое соседей, остаётся крошечный треугольный просвет. В каждой вершине встречаются одна треугольная плитка и две двенадцатиугольные. Узор можно получить из пчелиных сот, срезав все углы ячеек. Он относится к восьми архимедовым паркетам, где плитки правильные, но разных видов, а все вершины устроены одинаково. Выглядит он как ажурная решётка из кругов.",
+      "english": "Huge twelve-sided tiles press side against side, leaving a tiny triangular opening wherever three neighbours come together. One triangle and two dodecagons meet at each corner. You can obtain the design from a honeycomb by slicing off every corner of its cells. It belongs to the eight Archimedean tilings, in which the pieces are regular polygons of more than one kind and all corners are arranged alike. From a distance it resembles a lacy screen of circles.",
+      "source": "https://en.wikipedia.org/wiki/Truncated_hexagonal_tiling",
+      "clue": "Двенадцатиугольники с крошечными треугольными просветами между ними.",
+      "clueEn": "Twelve-sided tiles separated by tiny three-cornered gaps."
+    },
+    {
+      "ru": "Ромботришестиугольный паркет",
+      "en": "Rhombitrihexagonal tiling",
+      "text": "Вокруг каждого шестиугольника, как лепестки, расположены шесть квадратов, а между соседними квадратами вставлены треугольники. Обходя любую вершину, встречаешь по порядку треугольник, квадрат, шестиугольник и ещё один квадрат. Если раздвинуть соты и заполнить образовавшиеся щели, получится именно этот рисунок. Он выглядит как россыпь цветков или колёс и нравится дизайнерам мозаичных полов и тканей своей спокойной симметрией.",
+      "english": "Around every hexagon six squares are set like petals, with triangles filling the wedges between neighbouring squares. Circle any corner and you pass a triangle, a square, a hexagon and another square in turn. Pull the cells of a honeycomb apart, fill the gaps that open up, and this is exactly the picture you get. It looks like a scatter of blossoms or wheels, and designers of mosaic floors and fabrics like it for its calm, balanced symmetry.",
+      "source": "https://en.wikipedia.org/wiki/Rhombitrihexagonal_tiling",
+      "clue": "Шестиугольники в венцах из квадратов и треугольников, словно цветы.",
+      "clueEn": "Six-sided centres ringed by squares and triangles like flowers."
+    },
+    {
+      "ru": "Усечённый тришестиугольный паркет",
+      "en": "Truncated trihexagonal tiling",
+      "text": "Три разные фигуры складываются в пышный узор: двенадцатиугольники, шестиугольники и квадраты. В каждой вершине сходится по одной плитке каждого сорта. Крупные двенадцатиугольники соединены друг с другом квадратными перемычками, а шестиугольники закрывают пространства между тремя соседями. Наряду с узором из восьмиугольников это один из двух архимедовых паркетов, где у всех плиток чётное число сторон, и колористам тут есть где развернуться.",
+      "english": "Three different shapes build up a lavish design: dodecagons, hexagons and squares. Exactly one tile of each kind meets at every corner. The big twelve-sided pieces are linked to one another by square bridges, and hexagons close the spaces among each group of three. Together with the octagon and square pattern, it is one of only two Archimedean tilings in which every piece has an even number of sides, which gives colourists plenty of room to play.",
+      "source": "https://en.wikipedia.org/wiki/Truncated_trihexagonal_tiling",
+      "clue": "Квадрат, шестиугольник и двенадцатиугольник встречаются в каждой вершине.",
+      "clueEn": "A square, a hexagon and a twelve-sided tile meet at every corner."
+    },
+    {
+      "ru": "Курносый квадратный паркет",
+      "en": "Snub square tiling",
+      "text": "Квадраты здесь повёрнуты то в одну, то в другую сторону, а промежутки заполнены парами равносторонних треугольников. В каждой вершине сходятся три треугольника и два квадрата, причём квадраты не соседствуют друг с другом. Из-за наклонов узор будто вращается. Если соединить центры соседних плиток, получится каирская пятиугольная мозаика, названная так потому, что похожее мощение встречается на улицах египетской столицы.",
+      "english": "Squares here are tilted alternately one way and the other, and pairs of equilateral triangles fill the spaces between them. Three triangles and two squares meet at every corner, and the squares never share a side. The alternating tilt makes the whole surface seem to swirl. Join the centres of neighbouring tiles and you get the Cairo pentagonal tiling, so named because similar paving can be found on the streets of the Egyptian capital.",
+      "source": "https://en.wikipedia.org/wiki/Snub_square_tiling",
+      "clue": "Наклонённые в разные стороны квадраты и пары треугольников между ними.",
+      "clueEn": "Squares tilted two ways with pairs of triangles in between."
+    },
+    {
+      "ru": "Курносый тришестиугольный паркет",
+      "en": "Snub trihexagonal tiling",
+      "text": "Каждый шестиугольник окружён широким поясом треугольников, и эти кольца чуть закручены, будто шестерёнки на ходу. В любой вершине встречаются четыре треугольные плитки и одна шестиугольная. У узора есть левый и правый варианты, которые нельзя совместить поворотом, не переворачивая плоскость. Среди архимедовых паркетов только он обладает таким свойством. Кеплер включил этот рисунок в труд о гармонии мира, изданный в 1619 году.",
+      "english": "Every hexagon is surrounded by a broad belt of triangles, and these rings are slightly twisted, like gears in motion. Four triangular tiles and one hexagonal tile meet at any corner. The design comes in left-handed and right-handed versions that cannot be matched by turning alone, without flipping the plane over. No other Archimedean tiling has this property. Kepler included the figure in his book about the harmony of the world, published in 1619.",
+      "source": "https://en.wikipedia.org/wiki/Snub_trihexagonal_tiling",
+      "clue": "Закрученный узор из шестиугольников в треугольных кольцах, левый и правый.",
+      "clueEn": "A twisted pattern of triangle-ringed hexagons with two mirror forms."
+    },
+    {
+      "ru": "Удлинённый треугольный паркет",
+      "en": "Elongated triangular tiling",
+      "text": "Полосы из квадратов чередуются с полосами из треугольников, смотрящих поочерёдно вверх и вниз. В каждой вершине сходятся три треугольные плитки и две квадратные, причём квадраты стоят рядом. Набор тот же, что у курносого квадратного паркета, но порядок вокруг точки другой, и картина выходит совсем иной: спокойной и слоистой. Такой рисунок легко узнать в бордюрах, тканых дорожках и кладке декоративной плитки.",
+      "english": "Bands of squares alternate with bands of triangles that point up and down by turns. Three triangular tiles and two square ones meet at each corner, with the two squares lying side by side. The ingredients match those of the snub square tiling, yet their order around a point differs, and the result looks completely unlike it: calm and layered. The motif is easy to recognise in decorative borders, striped woven runners and ornamental tilework.",
+      "source": "https://en.wikipedia.org/wiki/Elongated_triangular_tiling",
+      "clue": "Ряды квадратов, переложенные рядами треугольников, как слоёный пирог.",
+      "clueEn": "Rows of squares layered with rows of triangles, like a striped cake."
+    },
+    {
+      "ru": "Ромбический паркет",
+      "en": "Rhombille tiling",
+      "text": "Одинаковые ромбы с углами шестьдесят и сто двадцать градусов сложены так, что перед глазами вырастает лестница из объёмных кубиков. Раскрасьте их в три оттенка, и плоский пол покажется рельефным, а выступы и впадины начнут меняться местами. В одних вершинах сходятся три плитки, в других шесть. Такие мозаики выкладывали на греческом острове Делос, а лоскутные мастерицы знают этот узор как кувыркающиеся кубики.",
+      "english": "Identical rhombi with angles of sixty and one hundred and twenty degrees are fitted so that a staircase of solid cubes seems to rise before your eyes. Shade them in three tones and a flat floor looks sculpted, with bumps and hollows swapping places as you stare. Three tiles meet at some corners and six at others. Mosaics of this kind were laid on the Greek island of Delos, and quilt makers know the design as tumbling blocks.",
+      "source": "https://en.wikipedia.org/wiki/Rhombille_tiling",
+      "clue": "Ромбы трёх оттенков, создающие обман зрения в виде объёмных кубиков.",
+      "clueEn": "Diamonds in three shades that trick the eye into seeing solid cubes."
+    },
+    {
+      "ru": "Каирский паркет",
+      "en": "Cairo pentagonal tiling",
+      "text": "Весь узор сложен из одинаковых пятиугольников: у каждого два прямых угла и три тупых, а в узлах сходятся то три плитки, то четыре. Если приглядеться, четвёрки пятиугольников складываются в вытянутые шестиугольники, и два семейства таких фигур пересекаются под прямым углом. Название дала мостовая, которую можно встретить на улицах египетской столицы. Математики причисляют этот рисунок к паркетам Лавеса, где все плитки равны между собой.",
+      "english": "Identical pentagons make up the whole pattern, each with two right angles and three obtuse ones, and they meet three or four at a corner. Look closely and groups of four form stretched hexagons, with two sets of these shapes crossing one another at right angles. The name comes from paving that can be seen on the streets of the Egyptian capital. Mathematicians count the design among the Laves tilings, in which every tile is the same.",
+      "source": "https://en.wikipedia.org/wiki/Cairo_pentagonal_tiling",
+      "clue": "Пятиугольная мостовая, названная в честь столицы на берегах Нила.",
+      "clueEn": "Five-sided paving named after a capital city on the banks of the Nile."
+    },
+    {
+      "ru": "Паркет тетракис",
+      "en": "Tetrakis square tiling",
+      "text": "Возьмите лист в клетку и проведите в каждом квадрате обе диагонали: получится именно этот рисунок из равнобедренных прямоугольных треугольников. Точки, где они сходятся, бывают двух видов: в центре бывшей клетки встречаются четыре треугольника, а в её углу сразу восемь. Физики называют такую сетку решёткой «Юнион Джек», потому что она напоминает британский флаг. Это двойник паркета из квадратов и восьмиугольников.",
+      "english": "Take squared paper and draw both diagonals in every cell, and you get this design of right triangles with two equal sides. The points where they meet come in two kinds: four triangles gather at the middle of a former cell, while eight crowd together at each of its corners. Physicists call the grid the Union Jack lattice because it recalls the British flag. It is the dual partner of the tiling made of squares and octagons.",
+      "source": "https://en.wikipedia.org/wiki/Tetrakis_square_tiling",
+      "clue": "Клетчатый лист, где в каждом квадрате проведены обе диагонали.",
+      "clueEn": "Squared paper with both diagonals drawn across every single cell."
+    },
+    {
+      "ru": "Цветочный паркет",
+      "en": "Floret pentagonal tiling",
+      "text": "Шесть пятиугольных лепестков смыкаются острыми концами и образуют цветок, а соседние цветы плотно, без единой щели, входят друг в друга. У каждой плитки четыре одинаковых тупых угла и один острый, которым она смотрит в сердцевину. Узор словно чуть закручен, поэтому у него есть левый и правый варианты, не совпадающие при наложении. Его получают, соединяя центры фигур паркета из треугольников и шестиугольников.",
+      "english": "Six five-sided petals join at their sharp tips to form a flower, and neighbouring blooms slot together without leaving a single gap. Each tile has four equal obtuse angles and one acute angle that points into the heart of the blossom. The pattern seems to have a slight twist, so it exists in left and right versions that cannot be laid exactly over each other. It arises by joining the centres of a tiling of triangles and hexagons.",
+      "source": "https://en.wikipedia.org/wiki/Floret_pentagonal_tiling",
+      "clue": "Шестилепестковые соцветия, сложенные из одинаковых пятиугольников.",
+      "clueEn": "Six-petalled blossoms assembled from identical five-sided tiles."
+    },
+    {
+      "ru": "Дельтоидный паркет",
+      "en": "Deltoidal trihexagonal tiling",
+      "text": "Плитка здесь похожа на воздушного змея: две пары равных соседних сторон и два прямых угла. Шесть таких фигурок, повёрнутых по кругу, составляют правильный шестиугольник, и из этих шестиугольников выложена вся плоскость. В разных узлах встречаются три, четыре или шесть плиток. Именно из восьми таких змеев, взятых у соседних шестиугольников, составлена знаменитая «шляпа», открытая в 2023 году и наделавшая много шума среди математиков.",
+      "english": "The tile here looks like a toy kite, with two pairs of equal neighbouring sides and two right angles. Six of them turned around a point build a regular hexagon, and these hexagons cover the whole plane. Depending on the corner, three, four or six tiles come together. Eight such kites, borrowed from neighbouring hexagons, make up the famous shape called the hat, whose discovery in 2023 caused a real stir among mathematicians.",
+      "source": "https://en.wikipedia.org/wiki/Deltoidal_trihexagonal_tiling",
+      "clue": "Шестиугольники, разрезанные на шесть фигурок вроде воздушных змеев.",
+      "clueEn": "Hexagons each sliced into six pieces shaped like children's kites."
+    },
+    {
+      "ru": "Триакис-треугольный паркет",
+      "en": "Triakis triangular tiling",
+      "text": "Сначала плоскость покрывают равносторонними треугольниками, а затем из середины каждого проводят три отрезка к вершинам. Получаются приплюснутые равнобедренные плитки с широким тупым углом и двумя узкими. Картина выходит контрастной: в бывших центрах сходятся всего три фигуры, а в старых вершинах целых двенадцать, образуя пышные звёзды. Такой паркет служит двойником узора из двенадцатиугольников и треугольников.",
+      "english": "First the plane is filled with equilateral triangles, and then three lines are drawn from the middle of each one to its corners. The result is a set of squat tiles with two equal sides, one wide obtuse angle and two narrow ones. The contrast is striking: only three pieces meet at each former centre, but twelve converge on every old corner, making lavish starbursts. The design is the dual of a pattern of twelve-sided figures and triangles.",
+      "source": "https://en.wikipedia.org/wiki/Triakis_triangular_tiling",
+      "clue": "Равносторонние треугольники, каждый из которых поделён натрое из центра.",
+      "clueEn": "Equal-sided triangles, each split into three parts from its middle."
+    },
+    {
+      "ru": "Кисромбический паркет",
+      "en": "Kisrhombille tiling",
+      "text": "Мелкие прямоугольные треугольники с углами в тридцать и шестьдесят градусов заполняют плоскость густой сетью. В одних узлах их собирается четыре, в других шесть, а в самых нарядных двенадцать, отчего кажется, будто по полотну рассыпаны лучистые звёзды. Английское название придумал Джон Конвей: оно намекает, что каждый ромб другого, более простого паркета разделён на четыре части. Соседние плитки здесь зеркально отражают друг друга.",
+      "english": "Small right triangles with angles of thirty and sixty degrees fill the plane in a dense web. Some corners gather four of them, others six, and the showiest ones twelve, so that radiant stars seem to be scattered across the surface. John Conway coined the English name, which hints that every rhombus of a simpler tiling has been divided into four parts. Any two tiles that share a side here are mirror images of one another.",
+      "source": "https://en.wikipedia.org/wiki/Kisrhombille",
+      "clue": "Сеть треугольников, сходящихся по четыре, шесть и двенадцать.",
+      "clueEn": "A web of right triangles meeting in fours, sixes and twelves."
+    },
+    {
+      "ru": "Кирпичная кладка",
+      "en": "Running bond",
+      "text": "Самый привычный рисунок стены: кирпичи лежат длинной стороной наружу, и каждый следующий ряд сдвинут на половину длины. Вертикальные швы поэтому не выстраиваются в одну линию, а нагрузка расходится по соседним камням, не давая трещине легко пройти сверху донизу. Так кладут тонкие стенки толщиной в полкирпича, в частности облицовку многих британских домов. Тот же порядок охотно повторяют кафельщики.",
+      "english": "This is the most familiar face of a wall: bricks show their long sides, and each new course is shifted by half a length. As a result the upright joints never line up into one seam, and the weight spreads across neighbouring blocks, making it harder for a crack to run from top to bottom. Thin walls half a brick thick are built this way, including the outer skin of many British houses. Tilers happily copy the same arrangement.",
+      "source": "https://en.wikipedia.org/wiki/Brickwork",
+      "clue": "Ряды на стене, каждый из которых смещён на половину блока.",
+      "clueEn": "Wall courses where each row is offset by half a block from the last."
+    },
+    {
+      "ru": "Паркет ёлочкой",
+      "en": "Herringbone pattern",
+      "text": "Прямоугольные дощечки или кирпичи ставят под прямым углом друг к другу, так что торец одной упирается в бок другой. Ряды складываются в бегущий зигзаг, похожий на рыбий скелет или еловые ветви. Римляне мостили так полы и дороги, а Филиппо Брунеллески использовал подобную кладку, возводя купол собора во Флоренции. Сегодня этот рисунок встречается на дубовых полах старых квартир, на тротуарах и в ткани твидовых пиджаков.",
+      "english": "Rectangular blocks or wooden strips are set at right angles, the end of one butting against the side of the next. The rows build into a running zigzag that recalls the skeleton of a fish, which explains the English name. Romans paved floors and roads like this, and Filippo Brunelleschi used similar brickwork while raising the dome of Florence Cathedral. Today the design appears on oak floors in old flats, on pavements and in the weave of tweed jackets.",
+      "source": "https://en.wikipedia.org/wiki/Herringbone_pattern",
+      "clue": "Зигзаг из дощечек, уложенных торцом к боку под прямым углом.",
+      "clueEn": "A zigzag of oblong blocks laid end against side at right angles."
+    },
+    {
+      "ru": "Корзинное плетение",
+      "en": "Basketweave tiling",
+      "text": "Два кирпича рядом образуют квадрат, и такие квадраты чередуются в шахматном порядке: в одном пара лежит горизонтально, в соседнем стоит вертикально. Глазу кажется, будто полосы переплетены, как прутья в плетёной корзине, хотя на самом деле всё совершенно плоское. Такой рисунок любят для садовых дорожек, двориков и террас. Для несущих стен он годится хуже, потому что длинные швы идут насквозь и почти не перевязаны.",
+      "english": "Two bricks side by side make a square, and these squares alternate like a chessboard: in one the pair lies flat, in the next it stands upright. To the eye the strips seem to pass over and under each other like the canes of a wicker hamper, although everything is perfectly level. The design is a favourite for garden paths, courtyards and patios. It suits load-bearing walls less well, because long joints run straight through with little overlap.",
+      "source": "https://en.wikipedia.org/wiki/Brickwork",
+      "clue": "Пары кирпичей, по очереди лежащие то вдоль, то поперёк.",
+      "clueEn": "Pairs of bricks that take turns lying crosswise and lengthwise."
+    },
+    {
+      "ru": "Паркет Пифагора",
+      "en": "Pythagorean tiling",
+      "text": "Квадраты двух размеров чередуются так, что каждый большой касается четырёх маленьких, а каждый маленький окружён четырьмя большими. Такой пол нередко встречается в старых зданиях и на современных террасах. Если соединить центры одинаковых квадратов, появится новая клетка, которая наглядно доказывает знаменитую теорему о сторонах прямоугольного треугольника. Подобные доказательства находят ещё у средневековых учёных арабского мира.",
+      "english": "Squares of two sizes alternate so that each large one touches four small ones, while every small one is surrounded by four large ones. Floors laid this way are often seen in old buildings and on modern terraces. Join the centres of matching squares and a new grid appears that gives a visual proof of the famous theorem about the sides of a right triangle. Proofs of this kind go back to medieval scholars of the Arabic-speaking world.",
+      "source": "https://en.wikipedia.org/wiki/Pythagorean_tiling",
+      "clue": "Пол из больших и малых квадратов, скрывающий школьную теорему.",
+      "clueEn": "A floor of big and little squares that hides a famous school theorem."
+    },
+    {
+      "ru": "Мозаика Пенроуза из ромбов",
+      "en": "Penrose rhomb tiling",
+      "text": "Два ромба, широкий и узкий, покрывают бесконечную плоскость, но узор никогда не повторяется простым сдвигом. Чтобы не дать плиткам сложиться в обычную решётку, на их края наносят метки и соединяют только по особым правилам. Роджер Пенроуз придумал такие мозаики в 1970-х годах. В рисунке то и дело вспыхивают пятиконечные звёзды, а позже Дан Шехтман обнаружил родственный порядок в металлическом сплаве и получил Нобелевскую премию.",
+      "english": "Two rhombuses, one fat and one thin, cover an endless plane, yet the pattern never repeats by simply sliding it along. To stop the pieces from settling into an ordinary grid, their edges carry marks and may be joined only by special rules. Roger Penrose devised such mosaics in the 1970s. Five-pointed stars keep flashing out of the design, and Dan Shechtman later found a related kind of order in a metal alloy, earning a Nobel Prize.",
+      "source": "https://en.wikipedia.org/wiki/Penrose_tiling",
+      "clue": "Широкие и узкие ромбы, чей пятилучевой узор никогда не повторяется.",
+      "clueEn": "Fat and thin rhombuses forming a fivefold design that never repeats."
+    },
+    {
+      "ru": "Мозаика Пенроуза из змеев и дротиков",
+      "en": "Penrose kite and dart tiling",
+      "text": "Здесь всего две фигуры: выпуклый четырёхугольник и похожий на наконечник стрелы вогнутый. Вместе они могли бы составить простой ромб, но правила стыковки это запрещают, и мозаика растёт без периодического повтора. Имена обеим плиткам дал Джон Конвей, а широкую известность им принесла статья Мартина Гарднера в журнале Scientific American в 1977 году. В узоре легко заметить круглые «солнца» и остроконечные звёзды.",
+      "english": "Only two shapes are used: a bulging four-sided piece and a notched one resembling an arrowhead. Together they could form a plain rhombus, but the matching rules forbid it, so the mosaic grows without ever settling into a periodic repeat. John Conway gave both tiles their names, and Martin Gardner made them widely known through a 1977 article in Scientific American. Rounded suns and sharp-pointed stars are easy to spot within the pattern.",
+      "source": "https://en.wikipedia.org/wiki/Penrose_tiling",
+      "clue": "Выпуклые и вогнутые четырёхугольники, рождающие звёзды и солнца.",
+      "clueEn": "Bulging and notched four-sided tiles that create suns and stars."
+    },
+    {
+      "ru": "Мозаика Амманна — Бенкера",
+      "en": "Ammann–Beenker tiling",
+      "text": "Квадраты и острые ромбы сцепляются в кружево, где повсюду мерещатся восьмиконечные звёзды. Крупные участки узора встречаются снова и снова, однако простым переносом всю картину с собой совместить нельзя. Эту мозаику нашёл Роберт Амманн, математик-любитель, работавший сортировщиком почты, а независимо от него её описал голландец Бенкер. Размеры повторяющихся блоков растут по закону так называемого серебряного сечения.",
+      "english": "Squares and sharp rhombuses lock into a lacework where eight-pointed stars seem to glimmer everywhere. Large patches of the design turn up again and again, yet no simple shift can bring the whole picture back onto itself. The mosaic was found by Robert Ammann, an amateur mathematician who worked as a mail sorter, and was described independently by the Dutch researcher Beenker. Its repeating blocks grow according to the so-called silver ratio.",
+      "source": "https://en.wikipedia.org/wiki/Ammann–Beenker_tiling",
+      "clue": "Квадраты и ромбы, складывающиеся в восьмилучевые звёзды без периода.",
+      "clueEn": "Squares and rhombuses building eightfold stars with no period."
+    },
+    {
+      "ru": "Мозаика «вертушка»",
+      "en": "Pinwheel tiling",
+      "text": "Один прямоугольный треугольник, у которого длинный катет вдвое больше короткого, режут на пять уменьшенных копий, а затем каждую из них делят тем же способом снова и снова. Плитки при этом постепенно поворачиваются и в бесконечном узоре смотрят в несчётное множество сторон. Конструкцию описал Чарльз Радин, опираясь на идею Джона Конвея. По её мотивам облицованы фасады на площади Федерации в Мельбурне.",
+      "english": "A right triangle whose longer leg is twice the shorter one is cut into five smaller copies of itself, and each of those is divided the same way again and again. As this goes on, the tiles gradually rotate, so that across the infinite pattern they face in endlessly many directions. Charles Radin described the construction, building on an idea by John Conway. It inspired the cladding of the buildings at Federation Square in Melbourne.",
+      "source": "https://en.wikipedia.org/wiki/Pinwheel_tiling",
+      "clue": "Треугольник, дробящийся на пять копий, повёрнутых всё по-новому.",
+      "clueEn": "A triangle splitting into five copies that face ever new directions."
+    },
+    {
+      "ru": "Мозаика «сфинкс»",
+      "en": "Sphinx tiling",
+      "text": "Плитка составлена из шести маленьких равносторонних треугольников и имеет пять сторон. Её силуэт напоминает лежащее изваяние с львиным телом, отсюда и имя. Главный секрет в самоподобии: четыре такие фигурки, часть из них перевёрнутые зеркально, складываются в точно такую же, только вдвое большую. Повторяя приём, можно выстилать всё более обширные участки и получить узор, который не повторяется через равные промежутки.",
+      "english": "The tile is made of six small equilateral triangles and has five sides. Its outline resembles a reclining statue with the body of a lion, which explains the name. The great trick is self-similarity: four of these pieces, some of them flipped over as mirror images, fit together into exactly the same shape at twice the size. Repeating the step paves ever larger areas and produces a pattern that does not recur at regular intervals.",
+      "source": "https://en.wikipedia.org/wiki/Sphinx_tiling",
+      "clue": "Пятиугольная фигурка, из четырёх копий которой растёт такая же большая.",
+      "clueEn": "A five-sided figure whose four copies build a larger twin of itself."
+    },
+    {
+      "ru": "Мозаика «кресло»",
+      "en": "Chair tiling",
+      "text": "Плитка в форме буквы Г сложена из трёх квадратиков и похожа на сиденье со спинкой, если смотреть сбоку. Четыре уменьшенные копии в точности заполняют большую, и такое деление можно продолжать сколько угодно, получая затейливый узор без регулярного повтора. Соломон Голомб показал, что подобными уголками можно закрыть шахматную доску без одной любой клетки. Этот пример часто разбирают, объясняя математическую индукцию.",
+      "english": "This L-shaped tile consists of three little squares and looks like a seat with a backrest seen from the side. Four reduced copies fill a big one exactly, and the division can be carried on as long as you like, yielding an intricate design with no regular repeat. Solomon Golomb showed that such corner pieces can cover a chessboard with any single square removed. The puzzle is a classic way of explaining mathematical induction to students.",
+      "source": "https://en.wikipedia.org/wiki/Chair_tiling",
+      "clue": "Уголок из трёх клеток, делящийся на четыре своих уменьшенных копии.",
+      "clueEn": "A corner piece of three cells that divides into four smaller copies."
+    },
+    {
+      "ru": "Плитка «шляпа»",
+      "en": "Hat tiling",
+      "text": "Тринадцатиугольная фигура долго ждала своего открывателя: в 2023 году её предъявил миру Дэвид Смит, печатник на пенсии из английского Йоркшира, вместе с тремя учёными. Одной этой формы хватает, чтобы замостить всю плоскость, но периодического узора из неё не получить никаким способом. Такую плитку математики искали десятилетиями. Иногда приходится класть и зеркальные копии, а позже нашлась родственная фигура, которой они не нужны.",
+      "english": "This thirteen-sided shape waited a long time for a discoverer: in 2023 David Smith, a retired print technician from Yorkshire, presented it to the world together with three researchers. The single form is enough to cover the entire plane, yet there is no way to make a periodic pattern from it. Mathematicians had hunted for such a tile for decades. Mirrored copies are needed here and there, and a related shape found soon afterwards does without them.",
+      "source": "https://en.wikipedia.org/wiki/Einstein_problem",
+      "clue": "Тринадцать сторон и ни одного периода: находка 2023 года.",
+      "clueEn": "Thirteen sides and never a periodic pattern: a find of 2023."
+    },
+    {
+      "ru": "Плитки Труше",
+      "en": "Truchet tiles",
+      "text": "На каждом квадратике две дуги вокруг противоположных углов, и ничего больше в нём нет. Но если поворачивать плитки как попало, дуги соседей смыкаются в кольца и длинные извилистые петли. Начало положил французский священник и учёный Себастьен Труше: в 1704 году он описал узоры из квадратов, разделённых по диагонали на тёмную и светлую половины. Вариант с дугами появился в XX веке и полюбился авторам компьютерной графики.",
+      "english": "Each small square carries two arcs around opposite corners, and nothing else. Yet when the pieces are turned at random, the arcs of neighbours join into rings and long winding loops. The French priest and scholar Sébastien Truchet began it all: in 1704 he described patterns of squares split along a diagonal into a dark half and a light half. The version with arcs appeared in the twentieth century and is much loved by makers of computer graphics.",
+      "source": "https://en.wikipedia.org/wiki/Truchet_tile",
+      "clue": "Квадратики с двумя дугами, чьи повороты рождают кольца и петли.",
+      "clueEn": "Squares with two arcs whose random turns grow rings and loops."
+    },
+    {
+      "ru": "Диаграмма Вороного",
+      "en": "Voronoi diagram",
+      "text": "На плоскости разбросаны точки, и каждой достаётся своя ячейка: всё, что лежит к ней ближе, чем к остальным. Границы получаются из отрезков, а вся картина напоминает пятнистую шкуру жирафа или трещины в высохшей глине. Названа схема в честь Георгия Вороного, исследовавшего её в начале XX века. Похожим приёмом пользуются, чтобы определить зоны обслуживания школ или вышек связи, а художники строят так эффектные орнаменты.",
+      "english": "Points are scattered across a surface, and each one receives its own cell, made of every spot lying closer to it than to any other. The borders are straight segments, and the whole picture recalls the patches of a giraffe's coat or cracks in dried mud. It is named after Georgy Voronoy, who studied it in the early twentieth century. Similar reasoning can mark out catchment areas for schools or phone masts, and artists use it to create ornaments.",
+      "source": "https://en.wikipedia.org/wiki/Voronoi_diagram",
+      "clue": "Ячейки, где каждое место принадлежит ближайшей из заданных точек.",
+      "clueEn": "Cells in which every spot belongs to the nearest of the given dots."
+    },
+    {
+      "ru": "Ацтекский бриллиант",
+      "en": "Aztec diamond",
+      "text": "Ступенчатый ромб из клеток, напоминающий орнамент древней Мексики, покрывают костяшками домино размером в две клетки. Число способов растёт стремительно: у самой маленькой фигуры их два, у следующей уже восемь. Если взять большой ромб и выбрать укладку наугад, по углам домино лежат ровными рядами, а беспорядок почти целиком умещается внутри круга. Это наблюдение доказано строго и получило название теоремы о полярном круге.",
+      "english": "A stepped diamond of square cells, reminiscent of ornaments from ancient Mexico, is covered with dominoes two cells long. The number of ways to do it soars: the smallest such figure allows two, the next one already eight. Take a large diamond and pick a covering at random, and the dominoes in the four corners lie in neat rows while the disorder stays almost entirely inside a circle. This has been rigorously proved and is called the arctic circle theorem.",
+      "source": "https://en.wikipedia.org/wiki/Aztec_diamond",
+      "clue": "Ступенчатый ромб из клеток, который заполняют костяшками домино.",
+      "clueEn": "A stepped rhombus of cells that is filled up with dominoes."
+    },
+    {
+      "ru": "Квадрат из квадратов",
+      "en": "Squared square",
+      "text": "Большой квадрат разрезан на меньшие квадраты, среди которых нет двух одинаковых. Долго казалось, что такое вряд ли возможно, пока в 1930-х годах четверо студентов Кембриджа не взялись за задачу и не представили разбиение в виде электрической цепи. Самое экономное решение нашёл на компьютере голландец Дёйвестейн в 1978 году: в нём всего двадцать одна часть, а сторона целого равна ста двенадцати единицам.",
+      "english": "A large square is cut into smaller squares, no two of which are the same size. For a long time this seemed hardly possible, until four Cambridge students took up the problem in the 1930s and recast the dissection as an electrical network. The most economical solution of its kind was found by computer in 1978 by the Dutch mathematician Duijvestijn: it has just twenty-one pieces, and the side of the whole measures one hundred and twelve units.",
+      "source": "https://en.wikipedia.org/wiki/Squaring_the_square",
+      "clue": "Большая фигура из квадратных частей, среди которых нет равных.",
+      "clueEn": "A big four-sided figure cut into square parts, no two of them alike."
+    },
+    {
+      "ru": "Семиугольный паркет",
+      "en": "Heptagonal tiling",
+      "text": "На обычной плоскости три правильных семиугольника в одной точке не помещаются: их углы слишком велики и налезают друг на друга. Зато в геометрии Лобачевского места хватает, и такие фигуры уходят в бесконечность, по три в каждой вершине. На круглой модели Пуанкаре они мельчают к краю, хотя внутри самого этого мира все равны. Кусок узора из двадцати четырёх плиток связан с прославленной поверхностью, которую изучал Феликс Клейн.",
+      "english": "On a flat sheet three regular seven-sided figures cannot share a corner, because their angles are too wide and the shapes would overlap. In the geometry of Lobachevsky there is room, and such tiles run on forever, three at every vertex. In the round Poincaré model they shrink toward the rim, although inside that world they are all the same size. A patch of twenty-four of them underlies a celebrated surface studied by Felix Klein.",
+      "source": "https://en.wikipedia.org/wiki/Heptagonal_tiling",
+      "clue": "Правильные фигуры о семи сторонах, по три в вершине, мельчающие к краю.",
+      "clueEn": "Regular seven-sided cells, three per corner, dwindling to the rim."
+    },
+    {
+      "ru": "Пятиугольный паркет Лобачевского",
+      "en": "Order-4 pentagonal tiling",
+      "text": "Представьте пятиугольники, у которых все углы прямые: на листе бумаги такого не нарисовать, а на плоскости Лобачевского они существуют. В каждой вершине встречаются ровно четыре плитки, словно клетки в тетради, только сторон у них по пять. Стороны соседей продолжают друг друга и образуют длинные прямые этой геометрии, которые на круглой картинке выглядят дугами. К краю диска фигуры кажутся всё мельче, но на деле они одинаковы.",
+      "english": "Imagine pentagons in which every angle is a right angle: you cannot draw one on a sheet of paper, but they do exist in the hyperbolic plane. Exactly four tiles meet at each vertex, like the squares in an exercise book, except that each has five sides. Edges of neighbouring cells carry on from one another into the long straight lines of this geometry, which look like arcs in the disc picture. Near the rim the figures appear tiny, yet all are equal.",
+      "source": "https://en.wikipedia.org/wiki/Order-4_pentagonal_tiling",
+      "clue": "Прямоугольные во всех углах плитки о пяти сторонах, по четыре в узле.",
+      "clueEn": "Five-sided tiles with all right angles, meeting four to a corner."
+    }
   ]
 }
