@@ -648,6 +648,8 @@ const turkishText = <String, String>{
   'Bahamas': 'Bahamalar',
   'Bahrain': 'Bahreyn',
   'Baking and desserts': 'Hamur işleri ve tatlılar',
+  'Reptiles and amphibians': 'Sürüngenler ve amfibiler',
+  'Shells and molluscs': 'Kabuklar ve yumuşakçalar',
   'Myths of the world': 'Dünya mitolojileri',
   'Norse gods': 'İskandinav tanrıları',
   'Egyptian gods': 'Mısır tanrıları',

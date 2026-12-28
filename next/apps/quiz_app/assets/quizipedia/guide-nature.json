@@ -8556,5 +8556,594 @@
       "clue": "Первая туманность, в которой разглядели спираль; у неё есть малая спутница.",
       "clueEn": "The first nebula seen to be spiral, with a small companion at one arm's tip."
     }
+  ],
+  "reptiles": [
+    {
+      "ru": "Грифовая черепаха",
+      "en": "Alligator snapping turtle",
+      "text": "Массивная голова с крючковатым клювом и три ряда острых гребней на панцире придают этой пресноводной черепахе доисторический вид. Охотится она не сходя с места: лежит на дне с разинутой пастью и шевелит розовым отростком на языке, похожим на червяка. Любопытная рыба сама заплывает внутрь, и челюсти захлопываются. Живёт в реках и озёрах юго-востока США, а на сушу выходят в основном самки, чтобы отложить яйца.",
+      "english": "A massive head with a hooked beak and three rows of sharp ridges on the shell give this freshwater turtle a prehistoric look. It hunts without moving: lying on the bottom with its mouth open, it wiggles a pink worm-like growth on its tongue. A curious fish swims right in and the jaws snap shut. It lives in rivers and lakes of the southeastern United States, and it is mainly the females that ever come ashore, to lay their eggs.",
+      "source": "https://en.wikipedia.org/wiki/Alligator_snapping_turtle",
+      "clue": "Речной засадчик, приманивающий рыбу «червяком» на языке.",
+      "clueEn": "A river ambusher that lures fish with a fake worm on its tongue."
+    },
+    {
+      "ru": "Миссисипский аллигатор",
+      "en": "American alligator",
+      "text": "Широкая округлая морда и почти чёрная спина отличают этого обитателя болот юго-востока США от настоящих крокодилов. Весной самцы ревут так низко, что вода над их спинами начинает дрожать и брызгать. Самка сооружает холм из растений и ила, и тепло гнезда определяет пол будущих детёнышей. Выкапывая водоёмы, аллигаторы создают убежища для рыб и птиц в засуху. Некогда редкий, вид восстановился благодаря охране.",
+      "english": "A broad rounded snout and a nearly black back set this swamp dweller of the southeastern United States apart from true crocodiles. In spring the males bellow so deeply that the water over their backs quivers and dances. The female builds a mound of plants and mud, and the warmth of the nest decides the sex of the young. Ponds these animals dig become refuges for fish and birds during droughts. Once scarce, the species has recovered under protection.",
+      "source": "https://en.wikipedia.org/wiki/American_alligator",
+      "clue": "Ревущий житель болот с широкой мордой, роющий пруды.",
+      "clueEn": "A bellowing, broad-snouted swamp dweller that digs its own ponds."
+    },
+    {
+      "ru": "Королевский питон",
+      "en": "Ball python",
+      "text": "Невысокий по меркам питонов уроженец африканских саванн и редколесий получил английское прозвище за привычку сворачиваться тугим клубком, пряча голову в середине. Тёмное тело украшают крупные золотисто-бурые пятна. На морде у него есть теплочувствительные ямки, помогающие находить грызунов ночью. Самка обвивает кладку и согревает её. Благодаря спокойному нраву и множеству окрасок его часто держат дома.",
+      "english": "Small by python standards, this native of African savannas and open woodland takes its common name from a habit of coiling into a tight ball with its head tucked in the middle. Its dark body carries large golden-brown blotches. Heat-sensing pits along the mouth help it find rodents at night. The female wraps herself around her eggs to keep them warm. Its calm temper and many colour forms have made it a favourite pet.",
+      "source": "https://en.wikipedia.org/wiki/Ball_python",
+      "clue": "Африканская змея, сворачивающаяся в шар и прячущая голову.",
+      "clueEn": "An African snake that curls into a tight sphere to hide its head."
+    },
+    {
+      "ru": "Бородатая агама",
+      "en": "Bearded dragon",
+      "text": "Обитательница сухих редколесий и пустынь внутренней Австралии получила имя за колючий горловой мешок, который она раздувает и делает тёмным, когда сердится или красуется. Плоское тело окаймлено рядами шипиков. Ящерица любит греться на пнях и столбах изгородей, ест насекомых и растения. Соседям она подаёт знаки: быстро кивает головой или медленно машет передней лапой. Сегодня её часто держат дома.",
+      "english": "A dweller of the dry woodlands and deserts of inland Australia, this lizard is named for the spiky throat pouch that it puffs out and darkens when angry or showing off. Rows of small spines fringe its flattened body. It likes to bask on stumps and fence posts and eats both insects and plants. It signals to its neighbours by bobbing its head rapidly or slowly waving a front leg. Today it is a very common household pet.",
+      "source": "https://en.wikipedia.org/wiki/Central_bearded_dragon",
+      "clue": "Колючая ящерица, раздувающая тёмный горловой мешок.",
+      "clueEn": "A spiny lizard that puffs out a dark throat when it wants to impress."
+    },
+    {
+      "ru": "Чёрная мамба",
+      "en": "Black mamba",
+      "text": "Вопреки названию эта африканская змея не чёрная, а оливковая или серая; чёрной, как чернила, бывает внутренность её пасти, которую она распахивает, угрожая. Стройная и очень быстрая, она вырастает порой за три метра и считается одной из самых проворных змей. Живёт в саваннах и на скалистых склонах, ночует в старых термитниках и норах, охотится днём на мелких зверей и птиц. Яд у неё чрезвычайно силён, но от людей она обычно старается уйти.",
+      "english": "Despite its name, this African snake is olive or grey; what is inky black is the inside of its mouth, which it gapes wide as a warning. Slender and very fast, it can grow beyond three metres and ranks among the swiftest of snakes. It lives in savannas and on rocky slopes, sleeps in old termite mounds and burrows, and hunts small mammals and birds by day. Its venom is extremely potent, although the snake usually prefers to flee from people.",
+      "source": "https://en.wikipedia.org/wiki/Black_mamba",
+      "clue": "Стремительная африканка с чернильной изнанкой пасти.",
+      "clueEn": "A swift African snake with an ink-dark lining to its mouth."
+    },
+    {
+      "ru": "Обыкновенная гадюка",
+      "en": "Common European viper",
+      "text": "Тёмный зигзаг вдоль спины и вертикальный зрачок выдают эту некрупную ядовитую змею, хотя встречаются и совершенно чёрные особи. Её ареал тянется от Британии до Дальнего Востока и заходит за Полярный круг. Холодное время она пережидает в норах и под корнями, нередко по нескольку змей вместе. Детёныши появляются на свет уже сформированными, а не вылупляются из отложенных яиц. Человека гадюка старается избегать и кусает, защищаясь.",
+      "english": "A dark zigzag along the back and a vertical pupil give away this smallish venomous snake, although entirely black individuals also occur. Its range stretches from Britain to the Russian Far East and reaches beyond the Arctic Circle. It sits out the cold season in burrows and among roots, often several snakes together. The young are born fully formed rather than hatching from laid eggs. It tries to avoid people and bites in self-defence.",
+      "source": "https://en.wikipedia.org/wiki/Adder",
+      "clue": "Ядовитая змея с зигзагом на спине, заходящая за Полярный круг.",
+      "clueEn": "A zigzag-backed venomous snake that ranges beyond the Arctic Circle."
+    },
+    {
+      "ru": "Серая жаба",
+      "en": "Common toad",
+      "text": "Бурая бугристая кожа, медные глаза и неторопливая походка делают эту амфибию Европы легко узнаваемой. Днём она отсиживается в укромной сырой ямке, а вечером выходит за насекомыми, слизнями и червями. Ранней весной жабы толпами идут к родным водоёмам, порой пересекая дороги, и самцы едут туда верхом на самках. Икру они откладывают длинными шнурами. Крупные железы за глазами защищают их едким секретом.",
+      "english": "Brown warty skin, coppery eyes and an unhurried walk make this European amphibian easy to recognise. By day it sits in a damp hollow, and in the evening it sets out after insects, slugs and worms. Early in spring crowds of them march back to their home ponds, sometimes across busy roads, with many males riding there on the females' backs. The spawn is laid in long strings. Large glands behind the eyes defend them with an acrid secretion.",
+      "source": "https://en.wikipedia.org/wiki/Common_toad",
+      "clue": "Бородавчатая вечерняя охотница, откладывающая икру шнурами.",
+      "clueEn": "A warty evening hunter that lays its spawn in long strings."
+    },
+    {
+      "ru": "Собакоголовый удав",
+      "en": "Emerald tree boa",
+      "text": "Ярко-зелёная змея с белыми поперечными мазками вдоль хребта живёт в дождевых лесах Амазонии. Днём она лежит на ветке аккуратными петлями, свесив голову из середины, а ночью подстерегает добычу и хватает её длинными передними зубами. Детёныши рождаются красными, оранжевыми или жёлтыми и зеленеют лишь подрастая. Внешне и позой она удивительно похожа на древесного питона из Новой Гвинеи, хотя близким родством с ним не связана.",
+      "english": "A brilliant green snake with white crossbars along its spine lives in the rainforests of the Amazon region. By day it rests on a branch in neat loops with its head hanging from the middle, and at night it waits in ambush, seizing prey with long front teeth. The young are born red, orange or yellow and turn green only as they grow. In looks and posture it is strikingly like the green tree python of New Guinea, though the two are not closely related.",
+      "source": "https://en.wikipedia.org/wiki/Emerald_tree_boa",
+      "clue": "Изумрудная змея, свёрнутая петлями на ветке в Амазонии.",
+      "clueEn": "A vivid green snake draped in neat loops over an Amazon branch."
+    },
+    {
+      "ru": "Обыкновенная квакша",
+      "en": "European tree frog",
+      "text": "Крошечная ярко-зелёная лягушка с тёмной полосой от носа до боков прекрасно лазает по кустам и деревьям благодаря круглым присоскам на пальцах. Она может менять оттенок на бурый или серый под цвет окружения. Тёплыми весенними ночами самцы раздувают под горлом огромный пузырь-резонатор и поют так громко, что хор слышен за километр. Для размножения ей нужны прогретые солнцем водоёмы с растениями.",
+      "english": "This tiny bright green frog, with a dark stripe running from its nose along its sides, is an excellent climber of bushes and trees thanks to round adhesive discs on its toes. It can shift to brown or grey to match its surroundings. On warm spring nights the males inflate a huge vocal sac under the chin and call so loudly that the chorus carries for a kilometre. To breed it needs sunny, shallow ponds with plenty of water plants.",
+      "source": "https://en.wikipedia.org/wiki/European_tree_frog",
+      "clue": "Зелёная крошка с присосками и очень громким весенним голосом.",
+      "clueEn": "A tiny green climber with sticky toes and a very loud spring voice."
+    },
+    {
+      "ru": "Огненная саламандра",
+      "en": "Fire salamander",
+      "text": "Глянцево-чёрное тело с яркими жёлтыми пятнами предупреждает хищников: кожные железы этой амфибии выделяют ядовитый секрет. Обитает она во влажных лиственных лесах Европы, выходя из укрытий ночью и после дождя. Яиц в воду обычно не мечет, а приносит в ручей уже живых личинок. Старинное поверье гласило, что саламандра не горит в огне: вероятно, она просто выползала из брошенных в костёр сырых поленьев.",
+      "english": "A glossy black body with vivid yellow patches warns predators that glands in this amphibian's skin release a toxic secretion. It lives in damp deciduous forests of Europe, leaving its hiding places at night and after rain. Rather than laying eggs, the female usually deposits live larvae in a stream. An old belief held that the salamander could survive fire, probably because it was seen crawling out of damp logs thrown onto the flames.",
+      "source": "https://en.wikipedia.org/wiki/Fire_salamander",
+      "clue": "Чёрно-жёлтая амфибия, якобы невредимая в костре.",
+      "clueEn": "A black and yellow amphibian once believed to survive a blaze."
+    },
+    {
+      "ru": "Плащеносная ящерица",
+      "en": "Frilled lizard",
+      "text": "Обычно эта австралийская ящерица сидит на стволе дерева и почти сливается с корой. Но в минуту опасности она разевает розовую или жёлтую пасть и раскрывает вокруг головы широкий кожный воротник, натянутый на подъязычные хрящи, и сразу кажется гораздо крупнее. Если угроза не отступает, она пускается наутёк на задних лапах. Обитает на севере Австралии и юге Новой Гвинеи, а когда-то украшала австралийскую двухцентовую монету.",
+      "english": "This Australian lizard usually clings to a tree trunk, almost invisible against the bark. When threatened, though, it gapes its pink or yellow mouth and spreads a wide collar of skin around its head, stretched on rods of cartilage from the tongue bone, and suddenly looks far bigger. If that fails, it dashes away on its hind legs. It lives in northern Australia and southern New Guinea, and once appeared on the Australian two-cent coin.",
+      "source": "https://en.wikipedia.org/wiki/Frilled_lizard",
+      "clue": "Австралиец, раскрывающий вокруг головы воротник-зонтик.",
+      "clueEn": "An Australian reptile that flares an umbrella-like collar around its head."
+    },
+    {
+      "ru": "Слоновая черепаха",
+      "en": "Galápagos tortoise",
+      "text": "Исполинские сухопутные черепахи дали имя целому архипелагу: старое испанское «галапаго» означает черепаху. На разных островах их панцири различаются: где растительность низкая, он куполообразный, а в засушливых местах приподнят спереди в виде седла, чтобы тянуться вверх. Эти тихоходы часами дремлют, валяются в лужах и могут прожить больше ста лет. Одинокий Джордж, последний из черепах острова Пинта, умер в 2012 году.",
+      "english": "These giant land tortoises gave a whole archipelago its name, since galápago is an old Spanish word for tortoise. Shells differ from island to island: where plants grow low they are domed, while in drier places they rise at the front like a saddle, letting the animal stretch upward. The slow giants doze for hours, wallow in muddy pools and can live past a hundred. Lonesome George, the last of the Pinta Island form, died in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Galápagos_tortoise",
+      "clue": "Островной великан в панцире, живущий больше столетия.",
+      "clueEn": "A lumbering island giant in a shell that can outlive a century."
+    },
+    {
+      "ru": "Гангский гавиал",
+      "en": "Gharial",
+      "text": "У этого речного гиганта из Южной Азии необычайно узкая и длинная морда, усаженная тонкими острыми зубами: ею удобно резко махнуть в сторону и схватить рыбу. У взрослого самца на кончике носа вырастает шишка, напоминающая глиняный горшок, по-хинди «гхара», откуда и пошло название. Лапы слабые, и по суше он передвигается с трудом. Уцелела эта редчайшая рептилия лишь в немногих реках Индии и Непала.",
+      "english": "This river giant of South Asia has an extraordinarily long, narrow snout lined with thin sharp teeth, ideal for snapping sideways at fish. Adult males grow a bulb on the tip of the nose that resembles an earthen pot, called a ghara in Hindi, which gave the animal its name. Its legs are weak, so it moves awkwardly on land. Now critically endangered, it survives in only a handful of rivers, chiefly in India and Nepal.",
+      "source": "https://en.wikipedia.org/wiki/Gharial",
+      "clue": "Рыболов с мордой тонкой, как щипцы, и шишкой на носу.",
+      "clueEn": "A fish catcher with a needle-thin snout and a knob on its nose."
+    },
+    {
+      "ru": "Лягушка-голиаф",
+      "en": "Goliath frog",
+      "text": "Самая крупная лягушка на Земле вырастает длиной примерно до тридцати сантиметров, не считая вытянутых лап, и весит как небольшая кошка. Встречается она лишь в Камеруне и Экваториальной Гвинее, у порогов и водопадов быстрых лесных рек. Голосового мешка у самцов нет, поэтому громких концертов они не устраивают. Замечены эти великаны и за строительством гнёзд для икры: они расчищают лужи и даже ворочают камни.",
+      "english": "The largest frog on Earth can reach about thirty centimetres in body length, not counting its outstretched legs, and weighs as much as a small cat. It is found only in Cameroon and Equatorial Guinea, around the rapids and waterfalls of fast forest rivers. The males have no vocal sac, so they give no loud concerts. These giants have also been seen preparing nests for their spawn, clearing out pools and even shifting stones.",
+      "source": "https://en.wikipedia.org/wiki/Goliath_frog",
+      "clue": "Безголосый великан, живущий у африканских речных порогов.",
+      "clueEn": "A colossal hopper that lives beside African rapids."
+    },
+    {
+      "ru": "Обыкновенный уж",
+      "en": "Grass snake",
+      "text": "Два жёлтых или оранжевых пятна на затылке помогают сразу отличить эту безобидную змею от гадюки. Она держится возле воды, прекрасно плавает и ловит главным образом лягушек и жаб, заглатывая добычу живьём. Пойманный, уж шипит, выделяет зловонную жидкость, а то и притворяется мёртвым: переворачивается брюхом вверх и вываливает язык. Яйца самки откладывают в тёплые кучи прелой листвы, навоза или компоста.",
+      "english": "Two yellow or orange patches behind the head set this harmless snake apart from a viper at a glance. It keeps close to water, swims superbly and hunts mainly frogs and toads, swallowing them alive. When caught, it hisses, releases a foul-smelling fluid and may even play dead, rolling onto its back with its tongue hanging out. The females lay their eggs in warm heaps of rotting leaves, manure or garden compost.",
+      "source": "https://en.wikipedia.org/wiki/Grass_snake",
+      "clue": "Безобидный пловец с жёлтыми пятнами на затылке.",
+      "clueEn": "A harmless water-loving reptile with yellow patches behind its head."
+    },
+    {
+      "ru": "Зелёная анаконда",
+      "en": "Green anaconda",
+      "text": "Самая тяжёлая змея мира скрывается в болотах и медленных реках тропиков Южной Америки. Оливковая кожа в чёрных овальных пятнах прячет её среди водных растений, а глаза и ноздри расположены высоко на голове, так что можно дышать и смотреть, почти не показываясь. Добычу, вплоть до капибар и кайманов, она душит кольцами. Яиц не откладывает: самка рождает десятки живых детёнышей и намного крупнее самца.",
+      "english": "The heaviest snake in the world lurks in the swamps and slow rivers of tropical South America. Olive skin with black oval blotches hides it among water plants, and its eyes and nostrils sit high on the head, so it can breathe and watch while barely showing itself. Prey as large as capybaras and caimans is squeezed to death in its coils. It lays no eggs: the female, far larger than the male, gives birth to dozens of live young.",
+      "source": "https://en.wikipedia.org/wiki/Green_anaconda",
+      "clue": "Тяжеловесная водяная змея, душащая капибар в своих кольцах.",
+      "clueEn": "A massive water snake that squeezes capybaras in its coils."
+    },
+    {
+      "ru": "Зелёная игуана",
+      "en": "Green iguana",
+      "text": "Крупная древесная ящерица из тропиков Америки, несмотря на имя, бывает не только зелёной, но и серой, бурой или оранжевой. Вдоль спины тянется гребень из мягких шипов, под горлом висит кожный подвес, а под ухом блестит большая круглая чешуя. Питается она в основном листьями и плодами. Испугавшись, игуана может прыгнуть с ветки прямо в реку и уплыть, помогая себе длинным хвостом, которым умеет и больно хлестнуть врага.",
+      "english": "Despite its name, this large tree-dwelling lizard from tropical America is not always green and may be grey, brown or orange. A crest of soft spines runs down its back, a flap of skin hangs under its throat, and a big round scale shines below each ear. It feeds mainly on leaves and fruit. When alarmed, it can drop from a branch straight into a river and swim off, driven by its long tail, which it can also use to lash an attacker.",
+      "source": "https://en.wikipedia.org/wiki/Green_iguana",
+      "clue": "Древесная ящерица с гребнем и горловым мешком, жующая листья.",
+      "clueEn": "A crested tree lizard with a throat flap that munches on leaves."
+    },
+    {
+      "ru": "Зелёная морская черепаха",
+      "en": "Green sea turtle",
+      "text": "Имя эта морская черепаха получила не за цвет панциря, чаще оливково-бурого, а за зеленоватый жир под ним. Взрослые пасутся на подводных лугах, щипля морскую траву и водоросли, что редкость среди морских черепах. Чтобы отложить яйца, самки проплывают порой тысячи километров и возвращаются к берегам, где когда-то вылупились сами. Ночью черепашата выбираются из песка и спешат к морю, ориентируясь на светлый горизонт.",
+      "english": "This sea turtle is named not for its shell, usually olive brown, but for the greenish fat beneath it. Adults graze on underwater meadows of seagrass and algae, an unusual diet among marine turtles. To lay eggs, females may swim thousands of kilometres, returning to the coasts where they themselves once hatched. The hatchlings dig out of the sand at night and scramble toward the sea, steering by the brighter horizon over the water.",
+      "source": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+      "clue": "Морская путешественница, пасущаяся на подводных лугах.",
+      "clueEn": "A far-travelling swimmer that grazes on underwater meadows."
+    },
+    {
+      "ru": "Королевская кобра",
+      "en": "King cobra",
+      "text": "Самая длинная ядовитая змея на свете может вырасти больше пяти метров и поднять переднюю треть тела, глядя человеку почти в глаза. Потревоженная, она расправляет узкий капюшон и издаёт низкое, рычащее шипение. Питается в основном другими змеями, что отражено и в научном названии. Самка сгребает опавшие листья в гнездо и охраняет кладку, редкая забота для змей. Обитает в лесах Индии и Юго-Восточной Азии.",
+      "english": "The longest venomous snake on Earth can exceed five metres and raise the front third of its body until it looks a person almost in the eye. When disturbed, it spreads a narrow hood and gives a deep, growling hiss. It feeds mainly on other snakes, a habit reflected in its scientific name, Ophiophagus, meaning snake eater. The female scrapes fallen leaves into a nest and guards her eggs, rare care for a snake. It lives from India across Southeast Asia.",
+      "source": "https://en.wikipedia.org/wiki/King_cobra",
+      "clue": "Длинная ядовитая змея, поедающая других змей и строящая гнездо.",
+      "clueEn": "A very long venomous snake that eats other snakes and builds a nest."
+    },
+    {
+      "ru": "Комодский варан",
+      "en": "Komodo dragon",
+      "text": "Самая крупная из ныне живущих ящериц обитает всего на нескольких островах Индонезии, среди которых Ринча и Флорес. У этого варана мощные лапы, длинный хвост и раздвоенный жёлтый язык, которым он ловит запах добычи и падали издалека. Охотится он из засады и способен одолеть оленя. В его челюстях есть ядовитые железы, а самки иногда откладывают яйца, из которых без участия самца выводятся детёныши.",
+      "english": "The largest lizard alive today is found on only a few Indonesian islands, among them Rinca and Flores. This monitor has powerful legs, a long tail and a forked yellow tongue that picks up the scent of prey or carrion from far away. It hunts by ambush and can bring down a deer. Its jaws contain venom glands, and females are sometimes able to lay eggs that hatch into young without any male having fertilised them.",
+      "source": "https://en.wikipedia.org/wiki/Komodo_dragon",
+      "clue": "Огромный островной хищник с раздвоенным жёлтым языком.",
+      "clueEn": "A giant island predator that tastes the air with a forked tongue."
+    },
+    {
+      "ru": "Кожистая черепаха",
+      "en": "Leatherback sea turtle",
+      "text": "Самая большая из современных черепах не имеет твёрдого рогового панциря: её спину покрывает плотная кожа с семью продольными гребнями. Огромные передние ласты несут это тело через целые океаны, от тропических пляжей до холодных северных вод, где она сохраняет тепло, заметно превышающее температуру моря. Ныряет глубже километра, а питается главным образом медузами, чему помогают острые выросты в горле.",
+      "english": "The largest turtle alive has no hard horny shell: its back is covered in tough leathery skin raised into seven long ridges. Huge front flippers carry it across entire oceans, from tropical nesting beaches to chilly northern seas, where it keeps its body much warmer than the water around it. It can dive deeper than a kilometre and feeds mainly on jellyfish, helped by backward-pointing spines that line its throat and stop prey slipping out.",
+      "source": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+      "clue": "Морской великан с гребнями на спине, любитель медуз.",
+      "clueEn": "An ocean giant with a ridged back and a taste for jellyfish."
+    },
+    {
+      "ru": "Леопардовый эублефар",
+      "en": "Leopard gecko",
+      "text": "Жёлтая шкурка в тёмных пятнах подсказала этой ящерице её звериное имя. В отличие от большинства гекконов, у неё есть подвижные веки, а на пальцах нет прилипающих пластинок, поэтому по стеклу она не бегает и держится на земле. Днём прячется в укрытиях среди сухих камней, а в сумерках выходит за насекомыми. Толстый хвост служит кладовой жира, и в опасности его можно отбросить и отрастить новый. Это один из самых популярных домашних ящеров.",
+      "english": "A yellow skin scattered with dark spots gave this lizard its big-cat name. Unlike most geckos it has movable eyelids and lacks sticky pads on its toes, so it cannot run up glass and stays on the ground. By day it shelters among dry rocks, coming out at dusk to hunt insects. The plump tail is a store of fat, and in danger it can be shed and later regrown. The animal is also one of the most popular pet lizards in the world.",
+      "source": "https://en.wikipedia.org/wiki/Leopard_gecko",
+      "clue": "Пятнистая наземная ящерка с веками и толстым хвостом-кладовой.",
+      "clueEn": "A spotted ground lizard with eyelids and a fat-storing tail."
+    },
+    {
+      "ru": "Морская игуана",
+      "en": "Marine iguana",
+      "text": "Единственная в мире ящерица, которая кормится в море, живёт на Галапагосских островах. Она ныряет за водорослями и объедает их с подводных камней тупой мордой и острыми зубами, а потом долго греется на чёрной лаве, возвращая тепло. Лишнюю соль игуана выфыркивает через ноздри, и на голове нередко остаётся белый налёт. Чарлз Дарвин, увидев этих животных, назвал их отвратительными неуклюжими ящерицами.",
+      "english": "The only lizard in the world that forages in the sea lives on the Galápagos Islands. It dives for algae, scraping them off underwater rocks with its blunt snout and sharp teeth, then basks for a long time on black lava to warm up again. It sneezes surplus salt out through its nostrils, often leaving a white crust on its head. When Charles Darwin saw these animals, he famously dismissed them as disgusting, clumsy lizards.",
+      "source": "https://en.wikipedia.org/wiki/Marine_iguana",
+      "clue": "Ящерица, ныряющая за водорослями и чихающая солью.",
+      "clueEn": "A lizard that dives for seaweed and sneezes out salt."
+    },
+    {
+      "ru": "Нильский крокодил",
+      "en": "Nile crocodile",
+      "text": "Могучий хищник африканских рек, озёр и болот подолгу лежит в воде, выставив наружу лишь глаза, ноздри и уши, а затем одним рывком хватает пришедшее на водопой животное. Крупные самцы нападают даже на зебр и антилоп гну. При этом мать оказывается заботливой: она стережёт закопанные яйца, а услышав писк детёнышей, разрывает гнездо и несёт малышей к воде в пасти. Древние египтяне почитали бога Себека с головой крокодила.",
+      "english": "This mighty hunter of African rivers, lakes and swamps lies in the water with only eyes, nostrils and ears showing, then lunges to seize an animal that has come to drink. Big males will attack even zebras and wildebeest. Yet the mother is attentive: she guards her buried eggs and, on hearing the hatchlings chirp, digs open the nest and carries them to the water in her mouth. Ancient Egyptians revered Sobek, a crocodile-headed god.",
+      "source": "https://en.wikipedia.org/wiki/Nile_crocodile",
+      "clue": "Засадный хищник африканских рек, носящий детёнышей в пасти.",
+      "clueEn": "An ambush hunter of African rivers that carries its young in its jaws."
+    },
+    {
+      "ru": "Пантеровый хамелеон",
+      "en": "Panther chameleon",
+      "text": "Самцы этой мадагаскарской ящерицы щеголяют яркими красками: бирюзовой, зелёной, красной или оранжевой, причём расцветка заметно различается от местности к местности. Глаза вращаются независимо друг от друга, высматривая насекомых, а липкий язык выстреливает дальше длины тела. Пальцы срослись в клешни, удобные для лазания по веткам. Цвет меняется прежде всего при встрече с соперником или самкой.",
+      "english": "Males of this lizard from Madagascar show off vivid turquoise, green, red or orange, and their colour patterns differ noticeably from one district to another. The eyes swivel independently in search of insects, while a sticky tongue shoots out farther than the length of the body. The toes are fused into pincer-like feet that grip branches. Colour changes come above all when the animal meets a rival or a potential mate.",
+      "source": "https://en.wikipedia.org/wiki/Panther_chameleon",
+      "clue": "Пёстрый древолаз с вращающимися глазами и стреляющим языком.",
+      "clueEn": "A vivid climber with swivelling eyes and a tongue that shoots out."
+    },
+    {
+      "ru": "Красноухая черепаха",
+      "en": "Red-eared slider",
+      "text": "Эту пресноводную черепаху легко узнать по красным полоскам по бокам головы. Родом она из долины Миссисипи и соседних районов, но миллионы черепашат продавали как домашних питомцев, и выпущенные хозяевами животные расселились по прудам почти всех континентов. Там они теснят местных черепах. Греясь на корягах, они нередко залезают друг другу на спину, а при малейшей тревоге дружно соскальзывают в воду.",
+      "english": "This freshwater turtle is easy to recognise by the red stripes on the sides of its head. It comes from the Mississippi valley and neighbouring areas, but millions of babies were sold as pets, and animals released by their owners have spread to ponds on nearly every continent, where they crowd out native turtles. When basking on logs they often pile on top of one another, and at the slightest alarm they slide into the water together.",
+      "source": "https://en.wikipedia.org/wiki/Red-eared_slider",
+      "clue": "Любимец зооуголков с алыми мазками по бокам головы.",
+      "clueEn": "A popular pond pet with bright scarlet dashes on the sides of its head."
+    },
+    {
+      "ru": "Красноглазая квакша",
+      "en": "Red-eyed tree frog",
+      "text": "Огромные алые глаза, изумрудная спина, синие с жёлтым бока и оранжевые пальцы сделали эту квакшу символом тропического леса. Днём она спит, прижавшись к изнанке листа и спрятав все яркие краски. Потревоженная, внезапно распахивает глаза, на миг озадачивая хищника. Икру откладывает на листья над водой, и головастики, вылупившись, падают вниз; почуяв змею, зародыши могут выйти из икринок раньше срока.",
+      "english": "Huge scarlet eyes, an emerald back, blue and yellow flanks and orange toes have made this tree frog an emblem of the rainforest. By day it sleeps pressed to the underside of a leaf with all its bright colours hidden. If disturbed, it suddenly flashes open its eyes, startling a predator for an instant. It lays eggs on leaves above water so the tadpoles drop in, and embryos that sense a snake attacking can hatch ahead of time.",
+      "source": "https://en.wikipedia.org/wiki/Agalychnis_callidryas",
+      "clue": "Лесной лазун с алыми глазами и оранжевыми пальцами.",
+      "clueEn": "A rainforest sleeper with scarlet eyes and bright orange toes."
+    },
+    {
+      "ru": "Прыткая ящерица",
+      "en": "Sand lizard",
+      "text": "Коренастая ящерица Европы и Азии любит солнечные опушки, дюны, склоны и огороды. Весной самцы становятся ярко-зелёными по бокам и затевают драки из-за самок, а самки остаются буроватыми, с тёмными пятнами и светлыми глазками. Яйца она закапывает в рыхлую тёплую почву, где их прогревает солнце. Схваченная за хвост, ящерица может его отбросить, и тот ещё долго извивается, отвлекая хищника.",
+      "english": "This stocky lizard of Europe and Asia favours sunny forest edges, dunes, slopes and gardens. In spring the males turn bright green along their flanks and fight one another over females, while the females stay brownish with dark blotches and pale eye-like spots. The eggs are buried in loose warm soil and left for the sun to incubate. Caught by the tail, the lizard can shed it, and the wriggling piece keeps the predator busy.",
+      "source": "https://en.wikipedia.org/wiki/Sand_lizard",
+      "clue": "Коренастый любитель солнца: самцы весной зеленеют по бокам.",
+      "clueEn": "A stocky little sun lover whose males turn green-flanked in spring."
+    },
+    {
+      "ru": "Обыкновенный тритон",
+      "en": "Smooth newt",
+      "text": "Весной этот маленький хвостатый обитатель прудов и канав преображается: у самца вдоль спины и хвоста вырастает волнистый гребень, а оранжевое брюшко покрывается крупными тёмными пятнами. Ухаживая, он трепещет хвостом перед самкой. Та откладывает яйца по одному и заворачивает каждое в листок водного растения. После размножения животные выходят на сушу, кожа становится бархатистой, и зимуют они под корягами и камнями.",
+      "english": "In spring this small tailed dweller of ponds and ditches is transformed: the male grows a wavy crest along its back and tail, and its orange belly is marked with bold dark spots. To court a female, he quivers his tail in front of her. She lays her eggs one at a time, wrapping each in a leaf of a water plant. After breeding the animals move onto land, where their skin turns velvety, and they spend the winter under logs and stones.",
+      "source": "https://en.wikipedia.org/wiki/Smooth_newt",
+      "clue": "Прудовой малыш, у самца которого весной растёт волнистый гребень.",
+      "clueEn": "A small pond dweller whose male grows a wavy crest each spring."
+    },
+    {
+      "ru": "Маленький древолаз",
+      "en": "Strawberry poison-dart frog",
+      "text": "Эта ягодного цвета лягушка длиной всего около двух сантиметров нередко носит синие лапки, за что получила прозвище «синие джинсы», хотя на островах у берегов Панамы окраска бывает совсем другой. Яды в коже она накапливает из муравьёв и клещиков, которых ест. Самка переносит головастиков на спине в крошечные лужицы в пазухах листьев и навещает их, подкладывая неоплодотворённые икринки на корм. Живёт она в лесах Никарагуа, Коста-Рики и Панамы.",
+      "english": "This berry-red frog, only about two centimetres long, often has blue legs, which earned it the nickname \"blue jeans\", although on islands off Panama its colouring can be quite different. The toxins in its skin come from the ants and mites it eats. The female carries each tadpole on her back to a tiny pool held between leaves, then returns to feed it with unfertilised eggs. It lives in the forests of Nicaragua, Costa Rica and Panama.",
+      "source": "https://en.wikipedia.org/wiki/Strawberry_poison_dart_frog",
+      "clue": "Ядовитая красная крошка, носящая головастиков на спине.",
+      "clueEn": "A tiny toxic red hopper that carries its tadpoles on its back."
+    },
+    {
+      "ru": "Молох",
+      "en": "Thorny devil",
+      "text": "Эта небольшая австралийская ящерица с головы до хвоста покрыта острыми коническими шипами, а на загривке носит бугор, похожий на ложную голову. Кормится она почти одними муравьями, слизывая их по одному целыми тысячами. Ходит неторопливо, рывками, часто замирая. Воду она умеет добывать из влажного песка: тончайшие бороздки между чешуями сами тянут влагу по коже к уголкам рта.",
+      "english": "This small Australian lizard bristles with sharp cone-shaped spines from head to tail and carries a knob on its neck that looks like a false head. It lives almost entirely on ants, licking them up one at a time by the thousand. It walks slowly and jerkily, often freezing on the way. It can even drink from damp sand: tiny grooves between its scales draw the moisture across the skin all the way to the corners of its mouth.",
+      "source": "https://en.wikipedia.org/wiki/Thorny_devil",
+      "clue": "Колючий пожиратель муравьёв, пьющий кожей из влажного песка.",
+      "clueEn": "A spiny ant-eater that draws water from damp sand through its skin."
+    },
+    {
+      "ru": "Геккон токи",
+      "en": "Tokay gecko",
+      "text": "Этот крупный азиатский геккон виден издалека: голубовато-серая кожа усыпана оранжевыми и красноватыми крапинами. Своё имя он получил за громкий крик самца, в котором люди слышат «то-кей». Широкие пластинки на пальцах, покрытые мельчайшими щетинками, позволяют бегать по стенам и потолку. Он часто селится в домах, где по ночам ловит насекомых, но, если его схватить, кусается крепко и долго не разжимает челюсти.",
+      "english": "This big Asian gecko is hard to miss, with bluish-grey skin peppered with orange and reddish spots. Its name imitates the loud call of the male, which sounds to people like \"to-kay\". Broad toe pads covered in microscopic bristles let it run up walls and across ceilings. It often moves into houses, where it catches insects at night, but if seized it bites hard and can be very slow to open its jaws and let go of its victim.",
+      "source": "https://en.wikipedia.org/wiki/Tokay_gecko",
+      "clue": "Крикливый ночной лазун в оранжевых крапинах, бегающий по потолку.",
+      "clueEn": "A noisy, orange-spotted night climber that walks on ceilings."
+    },
+    {
+      "ru": "Гаттерия",
+      "en": "Tuatara",
+      "text": "Внешне похожее на ящерицу животное на самом деле принадлежит к особому отряду клювоголовых, все прочие члены которого давно вымерли. Живёт оно в Новой Зеландии, в основном на небольших островах, и бодрствует при прохладе, неподходящей для большинства рептилий. У молодых на темени заметен третий, теменной глаз, позже скрытый чешуёй. Растёт оно медленно и живёт больше полувека. Имя на языке маори означает «шипы на спине».",
+      "english": "It looks like a lizard but belongs to a separate order, the Rhynchocephalia, whose other members died out long ago. It lives in New Zealand, mostly on small islands, and stays active in cool weather that would leave most reptiles sluggish. Young animals show a third eye on the top of the head, later covered by scales. It grows slowly and lives well over fifty years. Its Māori name refers to the row of spines running along its back.",
+      "source": "https://en.wikipedia.org/wiki/Tuatara",
+      "clue": "Новозеландская рептилия с третьим глазом, пережиток древнего отряда.",
+      "clueEn": "A New Zealand reptile with a third eye, last of an ancient order."
+    }
+  ],
+  "shells": [
+    {
+      "ru": "Морской черенок",
+      "en": "Atlantic jackknife clam",
+      "text": "Узкая, чуть изогнутая раковина этого моллюска напоминает складную бритву и во много раз длиннее своей ширины. Живёт он, стоя вертикально в песке, а при тревоге с помощью сильной ноги за считаные секунды уходит вглубь. Родина его находится у атлантических берегов Северной Америки. В конце 1970-х его заметили в устье Эльбы, куда личинки, вероятно, попали с балластной водой, и вскоре он расселился по Северному морю.",
+      "english": "The narrow, slightly curved shell of this clam looks like a folded razor and is many times longer than it is wide. It lives upright in sand, and when alarmed it uses its powerful foot to shoot deeper within seconds. Its home waters are along the Atlantic coast of North America. In the late 1970s it turned up near the mouth of the Elbe, where the larvae had probably arrived in ballast water, and it soon spread around the North Sea.",
+      "source": "https://en.wikipedia.org/wiki/Atlantic_jackknife_clam",
+      "clue": "Длинный, как складная бритва, двустворчатый копатель песчаных отмелей.",
+      "clueEn": "A two-shelled sand digger shaped like a long, old-fashioned folding razor."
+    },
+    {
+      "ru": "Голубой дракон",
+      "en": "Blue dragon sea slug",
+      "text": "Этот голожаберный моллюск длиной в несколько сантиметров похож на сказочное существо с веерами лазурных отростков. Он дрейфует брюхом вверх в тёплых океанах, держась на плаву благодаря проглоченному пузырьку воздуха. Синяя сторона сливается с волнами, серебристая спина теряется на фоне неба. Кормится он ядовитыми сифонофорами, например португальским корабликом, и копит их стрекательные клетки, так что в руки его брать опасно.",
+      "english": "This sea slug, just a few centimetres long, looks like a creature from a fairy tale, with fans of azure finger-like lobes. It drifts belly up in warm oceans, kept afloat by a swallowed bubble of air. Its blue side blends with the waves, while its silvery back vanishes against the bright sky. It feeds on stinging drifters such as the Portuguese man o' war and stores their stinging cells for itself, so picking one up is dangerous.",
+      "source": "https://en.wikipedia.org/wiki/Glaucus_atlanticus",
+      "clue": "Морская крошка, дрейфующая брюхом вверх и ворующая чужие жала.",
+      "clueEn": "A tiny sea drifter floating belly up that steals the stings of its prey."
+    },
+    {
+      "ru": "Синекольчатый осьминог",
+      "en": "Blue-ringed octopus",
+      "text": "Крошечный головоногий из прибрежных луж и рифов умещается на ладони, но относится к самым ядовитым морским животным. В спокойном состоянии он буроватый и неприметный, а растревоженный вспыхивает яркими лазурными кольцами, предупреждая врага. Его слюна содержит тетродотоксин, тот же яд, что и у рыбы фугу, и укус может убить человека. Водится он в водах от Австралии до Японии и обычно первым не нападает.",
+      "english": "This tiny cephalopod of rock pools and reefs fits in the palm of a hand, yet it ranks among the most venomous animals in the sea. When calm it is brownish and easy to miss, but if disturbed it flashes vivid azure circles to warn off enemies. Its saliva carries tetrodotoxin, the same poison found in pufferfish, and a bite can kill a person. It lives in waters from Australia to Japan and does not usually attack unless provoked.",
+      "source": "https://en.wikipedia.org/wiki/Blue-ringed_octopus",
+      "clue": "Маленький головоногий, который перед укусом вспыхивает предупреждающим узором.",
+      "clueEn": "A tiny cephalopod that flashes a vivid warning pattern before a deadly bite."
+    },
+    {
+      "ru": "Наутилус помпилиус",
+      "en": "Chambered nautilus",
+      "text": "Белую закрученную раковину с рыжими полосами изнутри делят перегородки на множество камер. Моллюск живёт в последней, самой большой, а остальные наполняет газом и жидкостью, регулируя плавучесть. Родич кальмаров и осьминогов, он плывёт, выталкивая воду из воронки, а добычу хватает десятками щупалец без присосок. Его предки плавали в морях задолго до динозавров, поэтому наутилуса часто называют живым ископаемым.",
+      "english": "Inside a white coiled shell streaked with rusty stripes, partitions divide the space into many chambers. The animal lives in the last and largest one and controls its buoyancy by adjusting the gas and liquid in the rest. A relative of squid and octopuses, it swims by jetting water from a funnel and grabs food with dozens of tentacles that have no suckers. Its forebears swam the seas long before the dinosaurs, so it is often called a living fossil.",
+      "source": "https://en.wikipedia.org/wiki/Chambered_nautilus",
+      "clue": "Моллюск в спиральной раковине с камерами и десятками щупалец.",
+      "clueEn": "A tentacled swimmer living in a coiled, many-chambered shell."
+    },
+    {
+      "ru": "Съедобная сердцевидка",
+      "en": "Common cockle",
+      "text": "Пухлые ребристые створки этого моллюска, если посмотреть сбоку, складываются в фигуру сердца. Он неглубоко зарывается в песок и ил на приливных отмелях Европы, выставляя наружу две короткие трубки, чтобы цедить воду. Согнутой ногой он умеет отталкиваться и даже подпрыгивать. В Уэльсе его давно собирают граблями во время отлива и подают на завтрак с беконом и лейвербредом, блюдом из съедобной водоросли.",
+      "english": "Seen from the side, the plump ribbed valves of this mollusc form the outline of a heart. It burrows shallowly into sand and mud on European tidal flats, poking up two short tubes to filter the water. With its bent foot it can push off and even leap. In Wales people have long raked it up at low tide, and it is served at breakfast with bacon and laverbread, a traditional dish made from an edible seaweed.",
+      "source": "https://en.wikipedia.org/wiki/Common_cockle",
+      "clue": "Ребристый обитатель отмелей, чьи створки сбоку похожи на сердце.",
+      "clueEn": "A ribbed shellfish of tidal flats whose shape from the side is like a heart."
+    },
+    {
+      "ru": "Обыкновенная каракатица",
+      "en": "Common cuttlefish",
+      "text": "У этого родича кальмаров приплюснутое тело с волнистой каймой плавника, восемь рук и два выбрасываемых щупальца для ловли креветок. Внутри спрятана лёгкая известковая пластинка, помогающая регулировать плавучесть; её дают точить клюв домашним птицам. По коже бегут волны цвета, зрачок изогнут буквой W, а из чернильного мешка когда-то получали коричневую краску сепию. Обитает она в Средиземном море и Восточной Атлантике.",
+      "english": "This relative of the squid has a flattened body fringed by a rippling fin, eight arms and two long tentacles that shoot out to seize shrimp. Inside lies a light chalky plate that helps control buoyancy, the very one given to cage birds to peck at. Waves of colour run across its skin, its pupil is shaped like a W, and its ink sac once supplied the brown paint called sepia. It lives in the Mediterranean and the eastern Atlantic.",
+      "source": "https://en.wikipedia.org/wiki/Common_cuttlefish",
+      "clue": "Головоногий с W-образным зрачком, чьи чернила дали художникам бурую краску.",
+      "clueEn": "A W-pupilled cephalopod whose ink gave artists a warm brown paint."
+    },
+    {
+      "ru": "Морское блюдечко",
+      "en": "Common limpet",
+      "text": "Конический колпачок этого моллюска сидит на скалах европейского побережья так крепко, что волны не могут его сорвать. В прилив он ползает и соскабливает водоросли, а к отливу возвращается на своё место, где край раковины точно подогнан к камню. Его зубы укреплены минералом гётитом и считаются одним из самых прочных природных материалов. Многие особи начинают жизнь самцами, а позже становятся самками.",
+      "english": "The little conical cap of this mollusc sits so tightly on the rocks of European shores that waves cannot tear it off. At high tide it creeps about scraping up algae, and before the water falls it returns to its own spot, where the rim of the shell fits the stone exactly. Its teeth are reinforced with the mineral goethite and rank among the strongest natural materials known. Many individuals start life as males and later turn into females.",
+      "source": "https://en.wikipedia.org/wiki/Patella_vulgata",
+      "clue": "Конический колпачок на скале, что всегда возвращается на своё место.",
+      "clueEn": "A conical cap clinging to rocks that always crawls back to its home spot."
+    },
+    {
+      "ru": "Съедобная мидия",
+      "en": "Common mussel",
+      "text": "Тёмно-синие вытянутые раковины этого моллюска густо покрывают камни, сваи и причалы Северной Атлантики. Держится он с помощью биссуса, пучка прочных нитей, которые выделяет железа в ноге. Питается, процеживая через жабры морскую воду и отбирая из неё мелкие частицы. Люди разводят его на канатах и деревянных столбах, а в Бельгии котелок таких моллюсков с картофелем фри считают национальным блюдом.",
+      "english": "The long blue-black shells of this mollusc crowd rocks, pilings and piers around the North Atlantic. It holds on with its byssus, a tuft of tough threads produced by a gland in its foot. It feeds by straining seawater through its gills and picking out tiny particles. People farm it on ropes and wooden poles, and in Belgium a steaming pot of these shellfish served with fries is regarded as a national dish.",
+      "source": "https://en.wikipedia.org/wiki/Blue_mussel",
+      "clue": "Иссиня-чёрный двустворчатый обитатель прибоя, что крепится к камням нитями.",
+      "clueEn": "A blue-black two-shelled dweller of the surf that ties itself down with threads."
+    },
+    {
+      "ru": "Обыкновенный осьминог",
+      "en": "Common octopus",
+      "text": "Восемь рук с присосками, три сердца и голубая кровь достались этому умному моллюску Средиземного моря и Восточной Атлантики. За мгновение он меняет цвет и даже фактуру кожи, сливаясь с камнями, а через узкую щель протискивается целиком, лишь бы она была шире его твёрдого клюва. В опытах он откручивает крышки банок. Самка долго охраняет и омывает гроздья яиц, почти не ест и вскоре после их вылупления гибнет.",
+      "english": "Eight suckered arms, three hearts and blue blood belong to this clever mollusc of the Mediterranean and eastern Atlantic. In an instant it changes colour and even skin texture to blend with the rocks, and it can squeeze through any gap wider than its hard beak. In experiments it unscrews the lids of jars. The female guards and cleans her clusters of eggs for weeks, barely eating, and dies soon after the young hatch.",
+      "source": "https://en.wikipedia.org/wiki/Common_octopus",
+      "clue": "Умный восьмирукий хищник с тремя сердцами, мастер маскировки и побегов.",
+      "clueEn": "A clever eight-armed predator with three hearts, a master of disguise and escape."
+    },
+    {
+      "ru": "Обыкновенная литорина",
+      "en": "Common periwinkle",
+      "text": "Эта маленькая морская улитка с плотной тёмной раковиной густо населяет камни и водоросли на побережьях северной Атлантики. Во время отлива она закрывает устье роговой крышечкой и пережидает сушу, сохраняя внутри влагу. Шершавым язычком моллюск соскабливает водорослевый налёт. В Британии его отваривают и достают из раковины булавкой. В XIX веке он появился в Северной Америке и заметно изменил тамошние берега.",
+      "english": "This small sea snail with a thick dark shell crowds rocks and seaweed on North Atlantic shores. At low tide it seals the opening with a horny lid and waits out the dry hours with moisture trapped inside. With its rasping tongue it scrapes films of algae from surfaces. In Britain it is boiled and picked out of the shell with a pin. In the nineteenth century it appeared in North America and noticeably changed the shores there.",
+      "source": "https://en.wikipedia.org/wiki/Common_periwinkle",
+      "clue": "Мелкий тёмный брюхоногий моллюск, которого достают из раковины булавкой.",
+      "clueEn": "A small dark shore snail traditionally picked out of its shell with a pin."
+    },
+    {
+      "ru": "Кубинская полимита",
+      "en": "Cuban land snail",
+      "text": "Раковины этой древесной улитки словно раскрашены вручную: жёлтые, оранжевые, красные, белые, с чёрными и яркими спиральными полосами, и двух одинаковых найти трудно. Живёт она только на востоке Кубы, на деревьях и кустах, где соскабливает с листьев грибы и лишайники. Красота обернулась бедой: раковины собирают на бусы и сувениры, а места обитания сокращаются, поэтому вид нуждается в защите.",
+      "english": "The shells of this tree snail look hand painted in yellow, orange, red or white with black and bright spiral bands, and it is hard to find two alike. It lives only in eastern Cuba, on trees and shrubs, where it scrapes fungi and lichens off the leaves. Its beauty has become its misfortune: the shells are collected for necklaces and souvenirs while its habitat shrinks, so the species needs protection.",
+      "source": "https://en.wikipedia.org/wiki/Polymita_picta",
+      "clue": "Карибский древесный моллюск в ярких разноцветных полосах, будто расписанный.",
+      "clueEn": "A tree-dwelling Caribbean mollusc striped in candy colours, as if hand painted."
+    },
+    {
+      "ru": "Европейская устрица",
+      "en": "European flat oyster",
+      "text": "Этого моллюска с округлой шершавой раковиной, одна створка которой почти плоская, ценили ещё древние римляне. Он прирастает к камням и старым раковинам у берегов Европы и за жизнь не раз меняет пол. Личинок мать некоторое время вынашивает внутри раковины и лишь потом выпускает в море. Некогда огромные банки сильно оскудели из-за чрезмерного вылова и болезней. Во Франции знамениты экземпляры из реки Белон.",
+      "english": "The ancient Romans already prized this mollusc with a rounded, rough shell, one half of which is almost flat. It cements itself to stones and old shells along European coasts and changes sex more than once during its life. The mother broods her larvae inside the shell for a while before releasing them into the sea. Once vast beds have shrunk badly through overfishing and disease. In France those from the Belon river are famous.",
+      "source": "https://en.wikipedia.org/wiki/Ostrea_edulis",
+      "clue": "Плоский круглый деликатес европейских берегов, знакомый ещё римским гурманам.",
+      "clueEn": "A flat, round delicacy of European shores that Roman gourmets already knew."
+    },
+    {
+      "ru": "Европейская жемчужница",
+      "en": "Freshwater pearl mussel",
+      "text": "Тёмная продолговатая раковина этого долгожителя наполовину скрыта в гальке чистых холодных рек. Он может прожить больше ста лет, непрерывно процеживая воду. Личинки первое время живут на жабрах молоди лосося или форели. Изредка внутри вырастает жемчужина, и на Русском Севере таким речным жемчугом расшивали головные уборы, одежду и церковную утварь. Из-за промысла и загрязнения рек вид стал редким.",
+      "english": "The dark, elongated shell of this long-lived creature sits half buried in the gravel of clean, cold rivers. It can live for more than a hundred years, filtering water all the while. Its larvae spend their first months on the gills of young salmon or trout. Now and then a pearl grows inside, and in the Russian North such river pearls were sewn onto headdresses, clothing and church objects. Harvesting and river pollution have made it rare.",
+      "source": "https://en.wikipedia.org/wiki/Freshwater_pearl_mussel",
+      "clue": "Речной долгожитель, даривший северянам скатный перл для вышивки.",
+      "clueEn": "A long-lived river bivalve that once supplied northern embroiderers with gems."
+    },
+    {
+      "ru": "Гигантская ахатина",
+      "en": "Giant African snail",
+      "text": "Раковина этого сухопутного великана, конусовидная и полосатая, может достигать двадцати сантиметров. Родом он из Восточной Африки, но вместе с людьми расселился по Азии, островам Тихого океана и Америке. Аппетит у него огромный: в меню входят сотни видов растений, поэтому во многих странах его считают опасным вредителем. Где-то его ввоз запрещён, а где-то он стал спокойным и неприхотливым домашним питомцем.",
+      "english": "The striped, cone-shaped shell of this land giant can reach twenty centimetres. It comes from East Africa but has travelled with people across Asia, the Pacific islands and the Americas. Its appetite is enormous and its menu covers hundreds of plant species, so many countries treat it as a serious farm pest. In some places bringing it in is banned, while elsewhere it has become a calm and undemanding pet kept in a tank.",
+      "source": "https://en.wikipedia.org/wiki/Lissachatina_fulica",
+      "clue": "Сухопутный обжора с острой полосатой раковиной, гроза тропических огородов.",
+      "clueEn": "A huge land glutton with a pointed striped shell, scourge of tropical gardens."
+    },
+    {
+      "ru": "Гигантская тридакна",
+      "en": "Giant clam",
+      "text": "Самый крупный из ныне живущих двустворчатых моллюсков обитает на коралловых рифах Индийского и Тихого океанов и вырастает больше метра в длину. В тканях его пёстрой мантии живут водоросли, которые делятся с хозяином пищей, поэтому он держится на освещённом мелководье. Взрослый гигант до конца жизни не сходит с места. Рассказы о пойманных им ныряльщиках остаются легендой: створки смыкаются слишком медленно.",
+      "english": "The largest living bivalve dwells on coral reefs of the Indian and Pacific Oceans and grows more than a metre long. Algae living in the tissues of its colourful mantle share food with their host, which is why it stays in sunlit shallows. Once fully grown, the giant spends its whole life lying in one spot. Stories of divers trapped inside it remain a legend, since the two halves of the shell close far too slowly.",
+      "source": "https://en.wikipedia.org/wiki/Giant_clam",
+      "clue": "Рифовый тяжеловес, чьи волнистые створки порой служат купелями и чашами.",
+      "clueEn": "A reef heavyweight whose wavy valves have served as church fonts and basins."
+    },
+    {
+      "ru": "Обыкновенный прудовик",
+      "en": "Great pond snail",
+      "text": "Высокая остроконечная раковина этого жителя прудов и стариц хорошо заметна среди водных растений. Дышит он атмосферным воздухом, поэтому регулярно поднимается к поверхности и нередко скользит по водной плёнке снизу, ногой вверх. Каждая особь обладает и мужскими, и женскими органами, а икру откладывает в прозрачных слизистых колбасках. Крупные нейроны сделали этого моллюска излюбленным объектом нейробиологов, изучающих память.",
+      "english": "The tall, sharply pointed shell of this pond and backwater dweller stands out among the water plants. It breathes air, so it regularly climbs to the surface and often glides along the underside of the water film with its foot upwards. Every individual has both male and female organs and lays its eggs in clear jelly sausages. Its unusually large nerve cells have made this mollusc a favourite subject for neuroscientists studying memory.",
+      "source": "https://en.wikipedia.org/wiki/Lymnaea_stagnalis",
+      "clue": "Пресноводный житель с остроконечной раковиной, ползающий под водной гладью.",
+      "clueEn": "A pointed-shelled freshwater creeper that glides upside down beneath the surface."
+    },
+    {
+      "ru": "Роговая катушка",
+      "en": "Great ramshorn",
+      "text": "Раковина этого пресноводного моллюска свёрнута в плоскую спираль, похожую на закрученный бараний рог, и достигает примерно трёх сантиметров. Он обитает в заросших прудах и тихих протоках Европы, где соскабливает налёт с растений. Кровь у него красная благодаря гемоглобину, что помогает выживать в бедной кислородом воде. Дышит он и атмосферным воздухом. Аквариумисты вывели ярко-красные формы, лишённые тёмного пигмента.",
+      "english": "The shell of this freshwater snail is wound into a flat spiral like a curled sheep's horn and measures about three centimetres across. It lives in weedy ponds and quiet channels across Europe, where it grazes films off water plants. Its blood is red thanks to haemoglobin, which helps it survive in water poor in oxygen, and it can also breathe air at the surface. Aquarium keepers have bred bright red forms that lack the dark pigment.",
+      "source": "https://en.wikipedia.org/wiki/Planorbarius_corneus",
+      "clue": "Пресноводный моллюск с раковиной, свёрнутой в плоский диск, и красной кровью.",
+      "clueEn": "A pond mollusc with a shell coiled into a flat disc and blood that runs red."
+    },
+    {
+      "ru": "Аргонавт",
+      "en": "Greater argonaut",
+      "text": "Самка этого пелагического осьминога строит тончайшую белую раковину с гофрированными боками, выделяя её двумя расширенными руками. Это не настоящий домик, а переносная колыбель для яиц, в которой она и сама плавает, удерживая внутри пузырь воздуха. Самец во много раз меньше и никакой раковины не имеет. Аристотель считал, что животное поднимает свои широкие руки как паруса. Встречается оно в тёплых морях всего мира.",
+      "english": "The female of this open-ocean octopus builds a wafer-thin white shell with pleated sides, secreting it with two broadened arms. It is not a true shell but a portable cradle for her eggs, in which she floats herself, trapping a bubble of air to stay buoyant. The male is many times smaller and has no case at all. Aristotle believed that the animal raised those wide arms as sails. It is found in warm seas all over the world.",
+      "source": "https://en.wikipedia.org/wiki/Argonauta_argo",
+      "clue": "Обитательница моря, что сама лепит тонкую, как бумага, колыбель для яиц.",
+      "clueEn": "An ocean-going mother that crafts a paper-thin cradle to carry her eggs."
+    },
+    {
+      "ru": "Скафелла юнония",
+      "en": "Junonia",
+      "text": "Гладкую вытянутую раковину этого хищника украшают ровные ряды коричневых пятен на кремовом фоне. Живёт он на песчаном дне у юго-востока США и в Мексиканском заливе, обычно на такой глубине, что на берег его выносит редко, чаще после штормов. На флоридском острове Санибел удачливый находчик может попасть в местную газету. Местный подвид из Мексиканского залива стал официальной раковиной штата Алабама.",
+      "english": "The smooth, elongated shell of this predator is decorated with neat rows of brown spots on a cream background. It lives on sandy bottoms off the south-eastern United States and in the Gulf of Mexico, usually so deep that it rarely washes ashore, mostly after storms. On Florida's Sanibel Island a lucky finder may end up in the local newspaper. A local subspecies from the Gulf of Mexico is the official state shell of Alabama.",
+      "source": "https://en.wikipedia.org/wiki/Scaphella_junonia",
+      "clue": "Редкая кремовая раковина в ровных бурых крапинах, мечта сборщиков Флориды.",
+      "clueEn": "A rare cream shell with rows of brown spots, the dream find of Florida beaches."
+    },
+    {
+      "ru": "Большой морской гребешок",
+      "en": "King scallop",
+      "text": "У этого крупного атлантического моллюска нижняя створка выпуклая, верхняя плоская, а от макушки веером расходятся рёбра. По краю мантии сидят десятки крошечных глаз, внутри которых свет собирают не линзы, а зеркальца из кристаллов. Спасаясь от морских звёзд, он резко хлопает створками и скачками плывёт над дном. Похожая раковина служит знаком паломников, идущих в Сантьяго-де-Компостела к святому Иакову.",
+      "english": "This large Atlantic mollusc has a domed lower valve, a flat upper one and ribs fanning out from the hinge. Dozens of tiny eyes line the edge of its mantle, and inside them light is focused by mirrors made of crystals rather than by lenses. To escape starfish it claps its shell sharply and swims in jerks above the seabed. A shell of this kind is the badge of pilgrims walking to Santiago de Compostela, the shrine of Saint James.",
+      "source": "https://en.wikipedia.org/wiki/Pecten_maximus",
+      "clue": "Двустворчатый пловец с веером рёбер и рядами крошечных глаз по краю.",
+      "clueEn": "A fan-ribbed swimmer with rows of tiny eyes peering from the rim of its shell."
+    },
+    {
+      "ru": "Каури-монета",
+      "en": "Money cowrie",
+      "text": "Маленькая желтоватая ракушка с гладкой спинкой и зубчатой щелью снизу когда-то служила деньгами на огромных пространствах Азии и Африки. Её трудно подделать, легко считать, и она долго не портится. Много таких раковин собирали на Мальдивах и морем везли в Бенгалию и дальше. В Древнем Китае каури ценили так высоко, что знак раковины вошёл в иероглифы, связанные с богатством и торговлей.",
+      "english": "This little yellowish shell, with a smooth back and a toothed slit underneath, once served as money across vast stretches of Asia and Africa. It is hard to counterfeit, easy to count and very durable. Great quantities were gathered in the Maldives and shipped to Bengal and onward. In ancient China cowries were so highly valued that the sign for a shell became part of many characters connected with wealth and trade.",
+      "source": "https://en.wikipedia.org/wiki/Monetaria_moneta",
+      "clue": "Желтоватая ракушка, которой веками расплачивались на рынках.",
+      "clueEn": "A small yellowish shell that people spent at market for centuries."
+    },
+    {
+      "ru": "Жемчужница морская",
+      "en": "Pearl oyster",
+      "text": "Крупнейший из жемчугоносных моллюсков своего рода носит широкую раковину, выстланную толстым слоем перламутра с серебристой или золотистой каймой. Он живёт на морском дне от Юго-Восточной Азии до северной Австралии. Именно в нём выращивают знаменитый жемчуг Южных морей, отличающийся большими размерами. Раньше за этими раковинами ныряли ради перламутра, из которого делали пуговицы, и этот промысел прославил австралийский город Брум.",
+      "english": "The largest pearl-bearing mollusc of its genus has a broad shell lined with thick mother-of-pearl, rimmed in silver or gold. It lives on the seabed from Southeast Asia to northern Australia. This is the animal in which the famous South Sea pearls are cultured, known for their large size. Divers once gathered the shells for their mother-of-pearl, which was turned into buttons, and that trade made the Australian town of Broome famous.",
+      "source": "https://en.wikipedia.org/wiki/Pinctada_maxima",
+      "clue": "Морская раковина, в которой выращивают крупные перлы Южных морей.",
+      "clueEn": "The seashell in which the large gems of the South Seas are cultured."
+    },
+    {
+      "ru": "Пурпурная иглянка",
+      "en": "Purple dye murex",
+      "text": "Средиземноморский хищный моллюск с шиповатой раковиной и длинным прямым отростком прославился благодаря своей железе. Её бесцветный или желтоватый секрет на свету и воздухе превращался в стойкий пурпур. Финикийцы из Тира наладили целое производство краски, а на считаные граммы красителя уходили тысячи животных. Ткани такого цвета стоили огромных денег и стали знаком власти римских императоров.",
+      "english": "A predatory Mediterranean snail with a spiny shell and a long straight canal owes its fame to one of its glands. The pale secretion turned into a lasting purple when exposed to light and air. Phoenicians from Tyre built a whole dye industry on it, and thousands of animals were needed for just a few grams of dye. Cloth of this shade cost a fortune and became a mark of power for Roman emperors.",
+      "source": "https://en.wikipedia.org/wiki/Bolinus_brandaris",
+      "clue": "Колючий моллюск, дававший древним краску для царских одежд.",
+      "clueEn": "A spiny mollusc that gave the ancients the dye for royal robes."
+    },
+    {
+      "ru": "Гигантский стромбус",
+      "en": "Queen conch",
+      "text": "Крупная спиральная раковина с расширенной губой сияет изнутри нежно-розовым перламутровым блеском. Её хозяин, морской брюхоногий моллюск, живёт на песчаных отмелях и лугах морской травы Карибского моря и соседних вод, где пасётся на водорослях. Передвигается он скачками, отталкиваясь крепкой крышечкой. Мясо издавна едят, а из пустых раковин делают сигнальные трубы и украшения. Изредка внутри находят розовую жемчужину.",
+      "english": "A large spiral shell with a flaring lip glows soft, glossy pink inside. Its owner is a sea snail of the sandy shallows and seagrass meadows of the Caribbean and neighbouring waters, where it grazes on algae. It moves in little hops, pushing off with the sturdy claw-like lid of its foot. The meat has long been eaten, and empty shells are made into signal horns and ornaments. Very occasionally a pink pearl turns up inside one.",
+      "source": "https://en.wikipedia.org/wiki/Aliger_gigas",
+      "clue": "Раковина с розовым зевом, из которой делают сигнальные трубы.",
+      "clueEn": "A pink-lipped seashell often turned into a blowing horn."
+    },
+    {
+      "ru": "Красное морское ушко",
+      "en": "Red abalone",
+      "text": "Самое крупное из морских ушек прячет под шероховатой кирпично-красной раковиной широкую мускулистую ногу, которой крепко присасывается к скалам. Вдоль края раковины тянется ряд отверстий, через них выходят вода и половые продукты. Кормится оно бурыми водорослями у тихоокеанского побережья Северной Америки. Изнутри раковина переливается перламутром. В 2018 году любительский лов в Калифорнии закрыли из-за упадка популяции.",
+      "english": "The largest of all abalones hides a broad muscular foot under its rough brick-red shell and uses it to clamp firmly onto rocks. A row of holes runs along the edge of the shell, letting out water as well as eggs or sperm. It feeds on kelp off the Pacific coast of North America. Inside, the shell shimmers with iridescent mother-of-pearl. In 2018 California closed its recreational fishery for the animal because the population had collapsed.",
+      "source": "https://en.wikipedia.org/wiki/Haliotis_rufescens",
+      "clue": "Плоская раковина с рядом дырочек и радужным перламутром внутри.",
+      "clueEn": "A flat shell with a row of holes and a rainbow sheen inside."
+    },
+    {
+      "ru": "Песчаная мелания",
+      "en": "Red-rimmed melania",
+      "text": "Эта небольшая улитка с вытянутой конической раковиной, покрытой рыжеватыми крапинами, днём зарывается в грунт, а ночью выбирается кормиться. Родом она из тёплых пресных вод Африки и Азии, но давно расселилась далеко за их пределы, в том числе с аквариумными растениями. Самки способны размножаться без самцов и вынашивают молодь в особой камере. Аквариумисты ценят её за то, что она рыхлит песок.",
+      "english": "This small snail with a tall conical shell flecked with reddish brown spends the day buried in the bottom and comes out at night to feed. It is native to warm fresh waters of Africa and Asia but has long since spread far beyond them, partly by travelling with aquarium plants. Females can reproduce without males and carry their developing young in a special brood pouch. Aquarium keepers value it for loosening the sand as it burrows.",
+      "source": "https://en.wikipedia.org/wiki/Red-rimmed_melania",
+      "clue": "Ночной копатель аквариумного грунта с острой крапчатой раковиной.",
+      "clueEn": "A night-time burrower of aquarium sand with a slender, speckled, pointed shell."
+    },
+    {
+      "ru": "Виноградная улитка",
+      "en": "Roman snail",
+      "text": "Крупный сухопутный моллюск с кремово-бурой раковиной водится в лесах, садах и виноградниках Европы. На зиму он зарывается в землю и запечатывает вход в домик плотной известковой крышечкой. Каждая особь одновременно самец и самка, а во время долгого ухаживания партнёры вонзают друг в друга известковые «любовные стрелы». Во Франции его подают запечённым в раковине с маслом, чесноком и петрушкой.",
+      "english": "This large land mollusc with a creamy brown shell lives in the woods, gardens and vineyards of Europe. For the winter it digs into the soil and seals the entrance to its shell with a hard chalky lid. Every individual is both male and female, and during a long courtship the partners jab each other with chalky \"love darts\". In France it is a celebrated dish, baked in its shell with butter, garlic and parsley.",
+      "source": "https://en.wikipedia.org/wiki/Helix_pomatia",
+      "clue": "Крупный садовый моллюск, которого французы запекают с чесночным маслом.",
+      "clueEn": "A large garden mollusc that the French bake with garlic butter in its shell."
+    },
+    {
+      "ru": "Испанская танцовщица",
+      "en": "Spanish dancer",
+      "text": "Один из самых крупных голожаберных моллюсков, порой длиной около сорока сантиметров, окрашен в алые и розовые тона. Обычно он ползает по рифам Индийского и Тихого океанов, подвернув края мантии. Потревоженный, он расправляет их и плывёт, волнообразно изгибаясь, словно взметнувшаяся юбка фламенко. Его кладки похожи на розовые ленты, свёрнутые розой, а на теле нередко катается маленькая креветка.",
+      "english": "One of the largest of all sea slugs, sometimes about forty centimetres long, glows in shades of scarlet and pink. It usually crawls over reefs of the Indian and Pacific Oceans with the edges of its mantle folded up. When disturbed it unfurls them and swims with rolling waves of its body, like the swirling skirt of a flamenco performer. Its egg ribbons coil into rose-like rosettes, and a small shrimp often hitches a ride on its back.",
+      "source": "https://en.wikipedia.org/wiki/Spanish_dancer",
+      "clue": "Алый рифовый слизень, плывущий волнами, словно юбка в фламенко.",
+      "clueEn": "A scarlet reef slug that swims in ripples like a swirling flamenco skirt."
+    },
+    {
+      "ru": "Тигровая каури",
+      "en": "Tiger cowrie",
+      "text": "Гладкая, будто отполированная, яйцевидная раковина усыпана тёмными круглыми пятнами по белому, кремовому или голубоватому фону. Блеск она не теряет, потому что живой моллюск укрывает её складками мантии и наслаивает новую эмаль. Снизу тянется узкое устье с зубчиками по краям. Обитает это животное на коралловых рифах Индийского и Тихого океанов, прячась днём в расщелинах, а раковины давно украшают дома по всему свету.",
+      "english": "This smooth egg-shaped shell, which looks polished, is scattered with round dark spots on a white, cream or bluish ground. It keeps its shine because the living snail wraps it in folds of its mantle, which keep adding fresh enamel. Underneath runs a narrow slit edged with little teeth. The animal lives on coral reefs of the Indian and Pacific Oceans, hiding in crevices by day, and its shells have long decorated homes around the world.",
+      "source": "https://en.wikipedia.org/wiki/Cypraea_tigris",
+      "clue": "Блестящая яйцевидная раковина в крупных тёмных крапинах.",
+      "clueEn": "A glossy egg-shaped seashell freckled with dark round spots."
+    },
+    {
+      "ru": "Рог тритона",
+      "en": "Triton's trumpet",
+      "text": "Эта огромная витая раковина, порой длиной около полуметра, расписана коричневыми и кремовыми полумесяцами, напоминающими фазанье оперение. Её хозяин живёт на рифах Индийского и Тихого океанов и охотится на морских звёзд, в том числе на колючий терновый венец, который объедает кораллы. На островах Тихого океана из таких раковин издавна делали сигнальные трубы, пробив отверстие. Название напоминает о греческом морском боге, трубившем в раковину.",
+      "english": "This huge spiral shell, sometimes about half a metre long, is painted with brown and cream crescents that recall pheasant plumage. Its owner lives on reefs of the Indian and Pacific Oceans and hunts starfish, including the spiny crown-of-thorns that strips corals bare. Pacific islanders have long turned such shells into signal horns by cutting a hole to blow through. The name honours a sea god from Greek myth who sounded a conch.",
+      "source": "https://en.wikipedia.org/wiki/Charonia_tritonis",
+      "clue": "Большая витая раковина, из которой на островах делают сигнальный горн.",
+      "clueEn": "A great spiral shell that islanders turn into a horn, home of a starfish eater."
+    },
+    {
+      "ru": "Рапана",
+      "en": "Veined rapa whelk",
+      "text": "Крепкая приземистая раковина с оранжевым нутром знакома всем, кто привозил сувениры с Чёрного моря, хотя родом этот хищник с Дальнего Востока. В 1940-х его обнаружили у Новороссийска: по-видимому, кладки приехали на днищах или с грузом судов. Не встретив здесь врагов, моллюск быстро размножился и сильно опустошил банки устриц и мидий. Теперь его самого вылавливают ради мяса, которое идёт на экспорт.",
+      "english": "The sturdy squat shell with an orange interior is familiar to anyone who has brought home a souvenir from the Black Sea, yet this predator comes from the Far East. In the 1940s it was found near Novorossiysk, having apparently arrived with shipping. Meeting no enemies there, it multiplied quickly and badly ravaged beds of oysters and mussels. Today the invader is itself harvested for its meat, much of which is exported.",
+      "source": "https://en.wikipedia.org/wiki/Rapana_venosa",
+      "clue": "Дальневосточный хищник, чья раковина стала сувениром с черноморских пляжей.",
+      "clueEn": "A Far Eastern predator whose shell became a souvenir of Black Sea beaches."
+    },
+    {
+      "ru": "Гребень Венеры",
+      "en": "Venus comb",
+      "text": "Раковину этого хищного брюхоногого моллюска легко принять за рыбий скелет: длинный тонкий канал и ряды острых игл торчат во все стороны. Он обитает на песчаном дне тёплых вод Индийского и Тихого океанов. Частокол шипов мешает хищникам добраться до хозяина и не даёт раковине увязнуть в мягком грунте. Коллекционеры особенно ценят целые экземпляры, ведь хрупкие иглы легко ломаются при перевозке.",
+      "english": "The shell of this predatory sea snail could easily be mistaken for a fish skeleton, with a long slender canal and rows of sharp needles sticking out in every direction. It lives on sandy bottoms in the warm waters of the Indian and Pacific Oceans. The palisade of spines keeps predators away from the owner and stops the shell sinking into soft sediment. Collectors especially value intact specimens, since the fragile needles snap easily.",
+      "source": "https://en.wikipedia.org/wiki/Venus_comb_murex",
+      "clue": "Раковина, утыканная длинными тонкими шипами, словно рыбий хребет.",
+      "clueEn": "A shell bristling with long thin spines in neat rows, like a fish skeleton."
+    }
   ]
 }

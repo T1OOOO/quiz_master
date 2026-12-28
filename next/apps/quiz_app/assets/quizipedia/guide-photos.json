@@ -34025,6 +34025,656 @@
     "size": 86594,
     "sha256": "e4f82d667e285ca78200be499048794630ce288e30869d7c3a78517ee367837d"
   },
+  "reptiles/Alligator snapping turtle": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Gary M. Stolz/U.S. Fish and Wildlife Service",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Alligator_snapping_turtle.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 64246,
+    "sha256": "8116e17c19b3ed6bf333a2f53bb0ba4b5d585a350f47cd3c88fea02d8fbac5e2"
+  },
+  "reptiles/American alligator": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "User:Postdlf",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Alligator.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 64246,
+    "size": 100702,
+    "sha256": "d075f2a1d24ffc0bc7d054cf8faf753817830b22554491f34b62140308d5a000"
+  },
+  "reptiles/Ball python": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "HCA (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ball_python_lucy.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 164948,
+    "size": 53272,
+    "sha256": "9a92cd7e69773bd0672ab971d0407388eddd2680e31d75a7f6216e824fc54b52"
+  },
+  "reptiles/Bearded dragon": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Photograph: Frank C. Müller, Baden-Baden",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Bartagame_(fcm).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 218220,
+    "size": 66364,
+    "sha256": "b4606fcd82e45107bcc236971a3dda083fdb5da189f36a92d20ae7c090d350b8"
+  },
+  "reptiles/Black mamba": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "TimVickers",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendroaspis_polylepis_(14).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 284584,
+    "size": 23140,
+    "sha256": "53a2546f2aa5c986407e60179c4d4c81bb8ae879997b4a6b66c5b3a51fd6818d"
+  },
+  "reptiles/Common European viper": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 307724,
+    "size": 51338,
+    "sha256": "0a29a1a29ddd58c7dd558ff8458b40fd2d3d9a1f5f2bd3f708dccf3aaf995902"
+  },
+  "reptiles/Common toad": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Tythatguy1312",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Toad_Cornwall.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 359062,
+    "size": 93804,
+    "sha256": "ed4c77ee70b468ca782c5829c5585aa554e38f55b2576e0031ed5abee8e96ef3"
+  },
+  "reptiles/Emerald tree boa": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Edeag3",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Emerald_Tree_Boa_Head.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 452866,
+    "size": 55788,
+    "sha256": "c3d971ef17b40debb6f3633abed9681ad457873240b105c35f6cee98ff860747"
+  },
+  "reptiles/European tree frog": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Stijn99",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:European_tree_frog_(Hyla_arborea)_on_hemp-agrimony_(Eupatorium_cannabinum).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 508654,
+    "size": 30604,
+    "sha256": "a7cc9a805f82e3dab1592a024286686a8b24f7ce4ad0306715f72bd074dfbee4"
+  },
+  "reptiles/Fire salamander": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salamandra_salamandra_MHNT_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 539258,
+    "size": 16582,
+    "sha256": "14a74a1585f995eed88bb56a7706bea64c12522bcc0fc311d70ea6b8120da61b"
+  },
+  "reptiles/Frilled lizard": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Matt from Melbourne, Australia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 555840,
+    "size": 96098,
+    "sha256": "4bde222d5d855744b0e2dc096aaf08eef8bf617f21385047aa94bab33d06a898"
+  },
+  "reptiles/Galápagos tortoise": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Mfield, Matthew Field, http://www.photography.mattfield.com",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 651938,
+    "size": 79728,
+    "sha256": "fde299bad8f8c3a44ac69677c003cdf26f44d366c3354d3660761c84204cc1ca"
+  },
+  "reptiles/Gharial": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 731666,
+    "size": 42204,
+    "sha256": "63e98e22959fd823ae7b619b40f5096174dee4d40d57007c40af069ea69dd739"
+  },
+  "reptiles/Goliath frog": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "jeanlouisamiet",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Conraua_goliath_photo_from_iNaturalist_539752953.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 773870,
+    "size": 130538,
+    "sha256": "54a8e9ef56a50ed3cefe1a405323266eb91a9b1841e43a8e9bed01e657b1c807"
+  },
+  "reptiles/Grass snake": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grass_snake_(Natrix_natrix)_Pieniny.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 904408,
+    "size": 54548,
+    "sha256": "a060899b8f077e1ecab25fd083c03b9630f392200764ff9143daa8381dc36bb1"
+  },
+  "reptiles/Green anaconda": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "MKAMPIS",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sucuri_verde.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 958956,
+    "size": 108256,
+    "sha256": "6825604fc480382f1c854bba4bc438d9231a0bc9584ae43c82d2b9ccc5eed0f1"
+  },
+  "reptiles/Green iguana": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1067212,
+    "size": 90124,
+    "sha256": "ecfe75060df35e4d1d115413c048b67b7281fe6f1ff4bf7cd9e9ba223026ef80"
+  },
+  "reptiles/Green sea turtle": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1157336,
+    "size": 54256,
+    "sha256": "eead36a2c9bf57983d102acb3534009ec82560752e0fdf99c567b313b27e8f3e"
+  },
+  "reptiles/King cobra": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Michael Allen Smith from Seattle, USA",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1211592,
+    "size": 103994,
+    "sha256": "5268bdeb1118f8d9ad701344c3fee5ecdcf62a540368d484dbc447eadc0f65db"
+  },
+  "reptiles/Komodo dragon": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "James Jolokia (james1203)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1315586,
+    "size": 78170,
+    "sha256": "0b73b0badfd44194e73adf771b4cddf2226678332ec7f8452e74b3320d3bffea"
+  },
+  "reptiles/Leatherback sea turtle": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "U.S. Fish and Wildlife Service Southeast Region",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1393756,
+    "size": 80106,
+    "sha256": "5b5a6990c22887b89f12d104f0d056253878d93ac0826ba8aaefc70342d34ea7"
+  },
+  "reptiles/Leopard gecko": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Eublepharis_macularius_2009_G6.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1473862,
+    "size": 76044,
+    "sha256": "2633fe03a7cea46d2d4b4e9e14106735e3d24aac3dd5ddbab29b5d4713f0d807"
+  },
+  "reptiles/Marine iguana": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "RAF-YYC from Calgary, Canada",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amblyrhynchus_cristatus_(3838137696).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1549906,
+    "size": 53646,
+    "sha256": "7ce805c5f3acbf2850e8f001297708087039bbffe4dab6a74df8b7d4cfa17cb9"
+  },
+  "reptiles/Nile crocodile": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Dewet",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 1603552,
+    "size": 85254,
+    "sha256": "933f3a8dbf9dd30a1681d69b3178b5bd54de063f6f8d66eb28e8c5e6c59640fc"
+  },
+  "reptiles/Panther chameleon": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1688806,
+    "size": 35598,
+    "sha256": "166e53dac434fcc19fd926288f8af422ab859f98eaa2df8510190e1860a11629"
+  },
+  "reptiles/Red-eared slider": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Greg Hume",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RedEaredSlider05.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1724404,
+    "size": 50146,
+    "sha256": "d163f5d00d2e0c0033de4e7107a1564febc8b7670c124a82e92e992721f83d8c"
+  },
+  "reptiles/Red-eyed tree frog": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Red-eyed Tree Frog (Agalychnis callidryas) 3.jpg: Geoff Gallice from Gainesville, FL, USA derivative work: B kimmel",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red-eyed_Tree_Frog_(Agalychnis_callidryas)_1.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1774550,
+    "size": 13378,
+    "sha256": "eea8f1afceed695ab2d584ed7f439a3f7683a63a2b1b09a8cf31268204352380"
+  },
+  "reptiles/Sand lizard": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lacerta_agilis_male_2014_G1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1787928,
+    "size": 57748,
+    "sha256": "569697cfcab2d29309f8037516d26683caf046a2a5384f513fd6270911aa61a2"
+  },
+  "reptiles/Smooth newt": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Kristian Peters",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triturus_vulgaris_maennchen_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1845676,
+    "size": 68056,
+    "sha256": "2cf7d6bda6c53d13c82ab614542a9558f9323c23b3b8cdbd9cccdc3d561ffbef"
+  },
+  "reptiles/Strawberry poison-dart frog": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Strawberry_poison_dart_frog_(70539).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1913732,
+    "size": 27382,
+    "sha256": "3b80ec31906c24bb4c80c932bf10bfffd0d0c33925c4f56ad290d7128607c4d9"
+  },
+  "reptiles/Thorny devil": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Bäras (talk · contribs)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thornydevil.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1941114,
+    "size": 55822,
+    "sha256": "d2064178fb79079284ec39ca646947756cda20892442476ee2f1983e61dc088e"
+  },
+  "reptiles/Tokay gecko": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Gerard Chartier",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gekko_gecko_192144834.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 1996936,
+    "size": 47566,
+    "sha256": "74bd844a6cdfe18bda9c0d41fd836cd183b342ee621080053bfe6a76a4aecf54"
+  },
+  "reptiles/Tuatara": {
+    "asset": "assets/quizipedia/guide-photos/reptiles.bin",
+    "author": "Sid Mosdell from New Zealand",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuatara_(5205719005).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 2044502,
+    "size": 61880,
+    "sha256": "ed20e31a899aa00e54d69d17c19383c8a520649c4b91e8893608fa3b26981074"
+  },
+  "shells/Atlantic jackknife clam": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ensis_directus.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 0,
+    "size": 147548,
+    "sha256": "d06597debb6835a1b2e52a1e353b64b106d8626c8402a52560d81b047975d1ca"
+  },
+  "shells/Blue dragon sea slug": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Taro Taylor from Sydney, Australia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Glaucus_atlanticus_1_cropped.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 147548,
+    "size": 35484,
+    "sha256": "0995c6fcc5eca947f3ef535737c5d7c2cbb9dadb74f6e9b15ddc18db9c1c1726"
+  },
+  "shells/Blue-ringed octopus": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Jens Petersen",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Hapalochlaena_lunulata2.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 183032,
+    "size": 76128,
+    "sha256": "78f58021fe6db1744c8f41d44fc6cdd073318304851f1e66f9d546095eac4ad4"
+  },
+  "shells/Chambered nautilus": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_(detail).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 259160,
+    "size": 30228,
+    "sha256": "79e3b22fa20d11d4b5f48dbf522baf79cd2e764c2d38ab7785aeb88ea8d6a67e"
+  },
+  "shells/Common cockle": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Féron Benjamin",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 289388,
+    "size": 26356,
+    "sha256": "40ddbcbd8977b5236d4f3f6ac04b9eda279117448ab741ad4f399cce993ae037"
+  },
+  "shells/Common cuttlefish": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 315744,
+    "size": 58920,
+    "sha256": "91db98d57e8a02940512518d73340522724dc7829be098b7c1dc0488be718dd5"
+  },
+  "shells/Common limpet": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Tango22",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_limpets1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 374664,
+    "size": 85608,
+    "sha256": "864f1d188ff801349f2c21c1d35a0ca421d937c0202fc011602e864bebf41b7e"
+  },
+  "shells/Common mussel": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Rainer Zenz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Miesmuscheln-2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 460272,
+    "size": 28754,
+    "sha256": "5d06545461b79d9a58768efc200cd995e09f90617a2f532892d9ea4bd749809a"
+  },
+  "shells/Common octopus": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "albert kok",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 489026,
+    "size": 58874,
+    "sha256": "b64bc69f0dd8fadfd27f5ef8380e225409433ecea705be969d605927b6555607"
+  },
+  "shells/Common periwinkle": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Photographed by Guttorm Flatabø (user:dittaeva).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sea_snail,_underneath,_full_view.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 547900,
+    "size": 76394,
+    "sha256": "7507178b828cfd6395d91aa41940ef2fd86d9e4e5235b61cf05813279a4dde1f"
+  },
+  "shells/Cuban land snail": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Polymita_picta_01.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 624294,
+    "size": 18496,
+    "sha256": "6e2eeda6c34993e9468b93a67b260dcaded6c3c52001cbf154742f2ddab06aff"
+  },
+  "shells/European flat oyster": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "[H. Zell]",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ostrea_edulis_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 642790,
+    "size": 25614,
+    "sha256": "5253217aea7163f3835b573f664ef0996d43637beea4bfb53d193dc99ea24258"
+  },
+  "shells/Freshwater pearl mussel": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Tom Meijer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Margaritifera_margaritifera-buiten.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 668404,
+    "size": 37244,
+    "sha256": "1183066add2e4635ab8a9c99664fb8d561260de71c4ac847749cc18729f2a79d"
+  },
+  "shells/Giant African snail": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Alexander R. Jenner",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snail_in_Ubud,_Bali,_2010_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 705648,
+    "size": 88132,
+    "sha256": "3fbc665b624ea3a371bc98a89a6940bab411bbbcc617b51a9389e3841be6cb65"
+  },
+  "shells/Giant clam": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_clam_(Tridacna_gigas)_Michaelmas_Cay.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 793780,
+    "size": 75354,
+    "sha256": "96a150e193a329ad31a5c05515cfb369d7dfa94be83f1a99bf46912bace868c6"
+  },
+  "shells/Great pond snail": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Unknown author, Wikimedia Commons",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_snail_Rex_2.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 869134,
+    "size": 26988,
+    "sha256": "39bb185cdef083661a900e1f7f365902765f7dc5877a495f2105c81aab9e9e89"
+  },
+  "shells/Great ramshorn": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Claus Ableiter",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Posthornschnecke1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 896122,
+    "size": 105652,
+    "sha256": "a3301e85e9a791cdf30d75dae6386bb5de1227c87b0d8defc74b7c03e2a24905"
+  },
+  "shells/Greater argonaut": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Hectonichus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Argonautidae_-_Argonauta_argo.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1001774,
+    "size": 41192,
+    "sha256": "2453356a3e3e4fc404556931ba2e17b68b57ecfadbcaf70e4ed181a819020205"
+  },
+  "shells/Junonia": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Bradeos Graphon",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Scaphella_junonia.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1042966,
+    "size": 59568,
+    "sha256": "0351a86cd1546c1fc2d43c54b6b0365ba45a074ce3ec722ac3c92c8e85068c29"
+  },
+  "shells/King scallop": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Manfred Heyde",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pecten_maximus_Pilgermuschel.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1102534,
+    "size": 58830,
+    "sha256": "aee8add02c30bc3873a5c8714f7c25e570191b836a96aa7fbdec3950f04b9da2"
+  },
+  "shells/Money cowrie": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Philippe Bourjon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monetaria_moneta_-_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1161364,
+    "size": 75538,
+    "sha256": "4ff7b3a19a3c81f7125f78ddc937136d8a0591aa6ff797f69fc8b8cd1101438c"
+  },
+  "shells/Pearl oyster": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Thesupermat",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinctada_maxima_3.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1236902,
+    "size": 46604,
+    "sha256": "335a66d1aa4295dd265938b234b080aa1848e84f3d2a8cca160b8a8f0a31e3dc"
+  },
+  "shells/Purple dye murex": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Holger Krisp",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandhorn_Bolinus_brandaris.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 1283506,
+    "size": 76960,
+    "sha256": "7624d8821203ea848c5588bbb5dbcabf6e08824a5bfa684ca1993e1707c3c474"
+  },
+  "shells/Queen conch": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Jennifer Doerr, NOAA SEFSC Galveston",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Researcher_holding_juvenile_queen_conch.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1360466,
+    "size": 35268,
+    "sha256": "98781cecf19dafaf92164d8781927dd184691835e456cf9c1c5782e0da1f3af1"
+  },
+  "shells/Red abalone": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Southwest Fisheries Science Center, NOAA Fisheries Service",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Haliotis_rufescens.jpeg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1395734,
+    "size": 113712,
+    "sha256": "db71c6565c93cfd0eccf665cc9d38462b46869867337b5500db0d1567bd0b481"
+  },
+  "shells/Red-rimmed melania": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Dennis L.",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Melanoides_tuberculatus_2.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1509446,
+    "size": 26632,
+    "sha256": "6b55bb1414ef0c1411c50e086320e904c81dfc0ccb12184f1999db0cdcb8afb2"
+  },
+  "shells/Roman snail": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Waugsberg",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_89a.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 1536078,
+    "size": 34778,
+    "sha256": "f5b33dd8fd7e56f073fffb0da178164a900ddb92e472e0a2d804787de07bb122"
+  },
+  "shells/Spanish dancer": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Pritska (talk) (Uploads)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Spanish_dancer_Dahab.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1570856,
+    "size": 60206,
+    "sha256": "7d4f0233a8329ff5dca10ed364f55b88514f35e7ad8e42f3c2c25a5dac64ae82"
+  },
+  "shells/Tiger cowrie": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Nhobgood Nick Hobgood",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cypraea_tigris_(Tiger_cowrie).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1631062,
+    "size": 81272,
+    "sha256": "e56e082352d670d517a44b337136f7b6767080024f701410a7e45fc3ac4d0a30"
+  },
+  "shells/Triton's trumpet": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caracola_marina_(Charonia_Tritonis),_Cynthiana,_Pafos,_Chipre,_2021-12-11,_DD_14.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1712334,
+    "size": 82226,
+    "sha256": "c78b965b168dda5fda2d85885d25e2b0df80ab4d9340f7682c02d429db74cc46"
+  },
+  "shells/Veined rapa whelk": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rapana_Black_Sea_2008_G1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1794560,
+    "size": 90546,
+    "sha256": "c63d14be72b9388ba4ba13c9eec5e8d8b9ccba01a2679ef45ed5b40156e91f59"
+  },
+  "shells/Venus comb": {
+    "asset": "assets/quizipedia/guide-photos/shells.bin",
+    "author": "Samuel Chow from Boston, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fishbone_Murex_Shell_(10_cm)_(234941311).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1885106,
+    "size": 86982,
+    "sha256": "7ec1708536a7c52be2a59a9343c3f1e38694a0e84a2db9ec154995198941d0c1"
+  },
   "knots/Overhand knot": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34052,13 +34702,33 @@
     "size": 24208,
     "sha256": "9ded3158c01064877d84714ed679b2dea0d1e64eaebc96b2a5161edd3485b0e8"
   },
+  "knots/Bowline": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Palstek_innen.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 52690,
+    "size": 24444,
+    "sha256": "5c4e8457b8a99c443a5e4b3b63fbb23b358fdaae51be8a1221df1f2c827e9770"
+  },
+  "knots/Bowline on a bight": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Doppelter_Palstek.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 77134,
+    "size": 20206,
+    "sha256": "6fe973631ae8a5429c3f6c02e70899cc80e68b4b40da9a8b76c214566f5a0e07"
+  },
   "knots/Reef knot": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "author": "CountingPine",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Square_knot.svg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 52690,
+    "offset": 97340,
     "size": 7128,
     "sha256": "1bc413ae9cd679d5be29b785fc747730d81497247de1eb3ef33f5ce8fedd3919"
   },
@@ -34068,9 +34738,129 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Granny_knot.svg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 59818,
+    "offset": 104468,
     "size": 7420,
     "sha256": "b3e416efebb2a545259995e6c2a48d9602d695a5b10440a2123cbc95e2497d57"
+  },
+  "knots/Sheet bend": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Schotstek_rechts.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 111888,
+    "size": 22922,
+    "sha256": "42e89b15de75bb2c83d39a5280c7b91847f2e6e66f1d33d5bb45f16a1d36b459"
+  },
+  "knots/Carrick bend": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "David J. Fred",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Knife-lanyard-knot-ABOK-787-Carrick-start.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 134810,
+    "size": 89504,
+    "sha256": "1cbb2033d6ffb6861a2961b91fefd19ff61c9cf90a75e4a2cdda9236327ccf36"
+  },
+  "knots/Double fisherman's knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Malta",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:N%C5%93ud_de_p%C3%AAcheur_double_serr%C3%A9.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 224314,
+    "size": 14032,
+    "sha256": "d62ae8529c68b89e23a66724191d8cef59cd5f3f8953e621b64d4f1129cdc128"
+  },
+  "knots/Water knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "David J. Fred (Dfred)",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Water-knot-webbing-tight-ABOK-296.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 238346,
+    "size": 108214,
+    "sha256": "150aaad86400b4458e6b7bbfeb92615836db4badb6eab92edde824a96037a56a"
+  },
+  "knots/Zeppelin bend": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Cobanyastigi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:ZeppelinBagi.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 346560,
+    "size": 73550,
+    "sha256": "a047f6eb255d03bf84fc405eb7f9bd0a1a90f3d72ca7a86b37193e857a61d04a"
+  },
+  "knots/Clove hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "USCG PTC Developer",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clove_Hitch_-_ABoK_11_-_USCG.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 420110,
+    "size": 12554,
+    "sha256": "a202dcd578105a1ecc91f3dbb9424840d6070e8a53d5e710dae8e87e23ba76d8"
+  },
+  "knots/Constrictor knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "David J. Fred",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Constrictors-Header.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 432664,
+    "size": 80008,
+    "sha256": "b16a90c85ae659a063d922bbd590b8403b8890fde0b27be999dce382c9624230"
+  },
+  "knots/Round turn and two half-hitches": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Anderthalb_Rundt%C3%B6rn_mit_zwei_halben_Schl%C3%A4gen.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 512672,
+    "size": 20674,
+    "sha256": "e9e186315d70cb27227fddf349152b7334830f9da5c6807f6797f22a4a827632"
+  },
+  "knots/Anchor bend": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Roringstek.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 533346,
+    "size": 19742,
+    "sha256": "50aa5fced7f0bbbab8b0c822ab42d5e4d07c55b3fec895cb4bd70dcdd40f6bdc"
+  },
+  "knots/Rolling hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Markus Bärlocher",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stopperstek.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 553088,
+    "size": 21896,
+    "sha256": "68eed4a4c1437cb17e8196ab06a9952da7d76ef29844987c7666407e508e606f"
+  },
+  "knots/Timber hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Pearson Scott Foresman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Timber_Hitch_(PSF).png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 574984,
+    "size": 19702,
+    "sha256": "dc4ea1faff0c526020df5c11aec6a0f7cf9bb03c2e621dbcb3b37a63046f5d5c"
+  },
+  "knots/Cow hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Malta",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_d%27alouette.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 594686,
+    "size": 27386,
+    "sha256": "e42a7ef640fa44e48a27c2b7c8d8f662d8747dce91bf4200e3020cd9c184063e"
   },
   "knots/Prusik knot": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34078,9 +34868,39 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Prusik.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 67238,
+    "offset": 622072,
     "size": 7304,
     "sha256": "279d805486e438d3e9b118643697579aacc3bb8bbd015ed5490a3d5cbed0b7f9"
+  },
+  "knots/Munter hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "The original uploader was Mark in the wiki at German Wikipedia.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:HMS_complete.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 629376,
+    "size": 40160,
+    "sha256": "f76a4d38a180fbdfd68a1f0aa98edd217fc8760a75ef289dcc9354a16e240a32"
+  },
+  "knots/Alpine butterfly knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Mark A. Taff. http://www.MarkTaff.com",
+    "license": "CC BY-SA 3.0 us",
+    "source": "https://commons.wikimedia.org/wiki/File:Alpine_butterfly_loop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+    "offset": 669536,
+    "size": 40806,
+    "sha256": "47e916195c94d20ffb576e8fff79cbda5616b289b72d42d77bfdcd978395f7dd"
+  },
+  "knots/Trucker's hitch": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Mindbuilder",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TruckersHitchUsingAlpineButterfly2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 710342,
+    "size": 41290,
+    "sha256": "34a26ce6a317c936c5712d188318db870785caf14b0d02642536a384c31c663a"
   },
   "knots/Monkey's fist": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34088,23 +34908,66 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Knot_Monkey_Fist.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 74542,
+    "offset": 751632,
     "size": 20786,
     "sha256": "15294c0e9c8721f1eca929af4f17393eab7095a76048f8c49e2b2918425d8c37"
   },
   "knots/Turk's head knot": {
-    "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 95328,
-    "size": 21134,
-    "sha256": "4ad53e2db59905e823a9fd5e2df2d45886cce0ba9d3c4aef067aed2313c7b39a"
+    "author": "User Sebbe.wigmo on sv.wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Valknop_rund.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 772418,
+    "size": 36230,
+    "sha256": "06f40901970c771aafb55995cec14eb2d9c7281391853a9fce5e20ceed7d35f4"
+  },
+  "knots/Cat's paw": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "The original uploader was Securiger at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Catspawknot.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 808648,
+    "size": 8904,
+    "sha256": "a03432ee76cd46b98b4092d9f3a661d4764bea78694901a068c359aa4ffbc860"
+  },
+  "knots/Palomar knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Der Barbar",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barb07.Palomarknoten.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 817552,
+    "size": 24850,
+    "sha256": "949be1398590bd98e4537b74e22e8e58099019d61cd15d8fd1a1fd3e9a7a1424"
+  },
+  "knots/Clinch knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "StromBer 17:02, 6. Apr. 2008 (CEST)",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:KlammerknotenLose.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    "offset": 842402,
+    "size": 42884,
+    "sha256": "eb7897bf91b455b7d1b6b8f6a155d08230d8828e5f152f06f546003672ca7d5b"
   },
   "knots/Celtic knot": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 116462,
+    "offset": 885286,
     "size": 36754,
     "sha256": "ed4598f140287193b48e7fc5fcb540be45f19a1966cada4703afc1d8cb6b705d"
+  },
+  "knots/Chinese knotting": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Webridge",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_knot.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 922040,
+    "size": 29926,
+    "sha256": "d87b1df0b7f73f3aac3d7fcc884014bfab621a1f3f70ff48ae64a43f372d247e"
   },
   "knots/Quipu": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34112,7 +34975,7 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Peru,_Inca_Period,_15th-16th_Century_-_Inka_Khipu_(Fiber_Recording_Device)_-_1940.469_-_Cleveland_Museum_of_Art.tif",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "offset": 153216,
+    "offset": 951966,
     "size": 30564,
     "sha256": "d5126a1ae3c18d20d123266190a2d1cfeb4e3e302455a3d178eb8798e5152435"
   },
@@ -34122,9 +34985,19 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.1100",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 183780,
+    "offset": 982530,
     "size": 44028,
     "sha256": "565dd8e06fea0bb602e9fd58d72894631c1ba9ba3d5830649939d9fb0725565e"
+  },
+  "knots/Windsor knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Urkel-os",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Windsor_Knot.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1026558,
+    "size": 32056,
+    "sha256": "06ed9308334b3fa5d0bc907c8521fff3bced9fcabc0db05e32cb1338c7ceaeb7"
   },
   "knots/Bow tie": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34132,21 +35005,21 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2012.64.1.3ab",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 227808,
+    "offset": 1058614,
     "size": 19198,
     "sha256": "c5531a93a5f4bee5b62ef83281af91eaa0be05465d116a496eaaa536b00a2481"
   },
   "knots/Trefoil knot": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 247006,
+    "offset": 1077812,
     "size": 14178,
     "sha256": "70c08e60b74926638aae86d79c2efa04ce6e698a875a9b6dad9f92dd106580cc"
   },
   "knots/Borromean rings": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 261184,
+    "offset": 1091990,
     "size": 20272,
     "sha256": "131e283621230d9c780361f1736912b5030a460e2a25c7c30998ba2d27eb2a22"
   },
@@ -34156,9 +35029,19 @@
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/450510",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 281456,
+    "offset": 1112262,
     "size": 36436,
     "sha256": "eabecba70af8d3fa2f0c9d2f7b57e97e9be25f9f7e1c16003e389eb6446bdce4"
+  },
+  "knots/Rope splicing": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:1871_illustration_rope_splices.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1148698,
+    "size": 63668,
+    "sha256": "bfffe74529cde241bbb54725f41229c3d451481ba15fef121f84aed5b6539529"
   },
   "patterns/Tartan": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -34234,13 +35117,43 @@
     "size": 73978,
     "sha256": "cb8c556edad80592f1f7a86119ffc306f7b0258a693bf4db06139e8394130eff"
   },
+  "patterns/Gzhel": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Tatiana Ivanova",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B6%D0%B5%D0%BB%D1%8C.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 499074,
+    "size": 47982,
+    "sha256": "0187a374908d36dddf12ccc31e35d16c4882cf7c9e47ec212deeab81b3c55849"
+  },
+  "patterns/Khokhloma": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Dmfff",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khohloma_set_1996.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 547056,
+    "size": 64416,
+    "sha256": "2d305b5675fced01b3592fa6250dce5171367e2563d7235c52c1ea70108555f0"
+  },
+  "patterns/Zhostovo painting": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Vakhla",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:K35A3683.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 611472,
+    "size": 84634,
+    "sha256": "0aa69e8d8f9c26d35e986e51edf9f2927c88a70180b7d7593e83b474391dd763"
+  },
   "patterns/Delftware": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "author": "De Grieksche A, Cooper Hewitt",
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/185548",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 499074,
+    "offset": 696106,
     "size": 46378,
     "sha256": "69310e90eb5ed790cdd2145536f311e84ae436db4b3990d614330bb6e264aa25"
   },
@@ -34250,7 +35163,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/196721",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 545452,
+    "offset": 742484,
     "size": 76176,
     "sha256": "1165dc99554ea852e3331776c069a5cabe540d937ada549f96a516d80a740365"
   },
@@ -34260,7 +35173,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129202",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 621628,
+    "offset": 818660,
     "size": 100052,
     "sha256": "2b088bb606caae7abc582c0012a0267ec2e0c5cbd1cd1969cccd3e417ff64d14"
   },
@@ -34270,7 +35183,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129194",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 721680,
+    "offset": 918712,
     "size": 35440,
     "sha256": "6fcc2e746c33d8667f0ca78d23ad2b36a54e645da17adc035cb4e4e174509786"
   },
@@ -34280,14 +35193,24 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.923",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 757120,
+    "offset": 954152,
     "size": 54132,
     "sha256": "7d25f663170e034e9a6860a7e6347d3d99a2dffc9fa9a2cac0225da9feeb642c"
+  },
+  "patterns/Bogolanfini": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Malidirect at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Traditional_mud_cloth.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1008284,
+    "size": 22662,
+    "sha256": "67aad1fe5c4a653463f87b2179883bc23aacf42dd3f3847ac034f851ad0b9506"
   },
   "patterns/Rangoli": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 811252,
+    "offset": 1030946,
     "size": 97738,
     "sha256": "2d9fc3235b5bda3943a971a0e7a55efab53c3d24b0786c667624bd276f8847c7"
   },
@@ -34297,42 +35220,42 @@
     "license": "CC0 1.0",
     "source": "https://asia.si.edu/object/F1904.389a-c/",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 908990,
+    "offset": 1128684,
     "size": 42468,
     "sha256": "2a701eb38291e975412f24caf680faa07f0e1caad3568e37c2221206db912831"
   },
   "patterns/Fair Isle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 951458,
+    "offset": 1171152,
     "size": 141572,
     "sha256": "d956c3c5dd1877d620f12706107dcd66f39924fde4050f1c8135cfb080c011fd"
   },
   "patterns/Houndstooth": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1093030,
+    "offset": 1312724,
     "size": 36384,
     "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d"
   },
   "patterns/Argyle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1129414,
+    "offset": 1349108,
     "size": 88424,
     "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412"
   },
   "patterns/Herringbone": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1217838,
+    "offset": 1437532,
     "size": 115788,
     "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b"
   },
   "patterns/Gingham": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1333626,
+    "offset": 1553320,
     "size": 30190,
     "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce"
   },
@@ -34342,7 +35265,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/209706",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1363816,
+    "offset": 1583510,
     "size": 64640,
     "sha256": "0916a21c79c41f80a2aad4b046f73367572a0be4c50fa553dc86a910fb6a467b"
   },
@@ -34352,14 +35275,14 @@
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/216471",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1428456,
+    "offset": 1648150,
     "size": 79258,
     "sha256": "889deb54826deadd786666554b20b9211a5d5971b27076d2208f61d9cd587f69"
   },
   "patterns/Seigaiha": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1507714,
+    "offset": 1727408,
     "size": 97652,
     "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9"
   },
@@ -34369,21 +35292,21 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/111531",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1605366,
+    "offset": 1825060,
     "size": 123026,
     "sha256": "bfe9eeb4e90e5ed2da26bff2211b6c6a2cdc24c6fc3a86115c049d165103a5eb"
   },
   "patterns/Penrose tiling": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1728392,
+    "offset": 1948086,
     "size": 106552,
     "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384"
   },
   "patterns/Cosmatesque": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1834944,
+    "offset": 2054638,
     "size": 96990,
     "sha256": "15b2882326707e9eaf4dd8e711ffaa8049e9c866ada336c0356efd22bc6ca249"
   }

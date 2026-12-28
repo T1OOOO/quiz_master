@@ -156,6 +156,8 @@ void main() {
             'castles',
             'dances',
             'knots',
+            'reptiles',
+            'shells',
             'patterns',
           }.contains(row.key)) {
             expect(names[row.key], isNot(contains(ru)));
@@ -267,6 +269,8 @@ void main() {
     'castles',
     'dances',
     'knots',
+    'reptiles',
+    'shells',
     'patterns',
   ]) {
     testWidgets('$slug opens its guide and starts six-choice practice', (

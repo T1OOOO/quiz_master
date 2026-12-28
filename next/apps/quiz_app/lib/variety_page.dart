@@ -1185,6 +1185,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.texture_outlined,
   ),
   _VarietyItem.guide(
+    id: 'reptiles',
+    title: 'Рептилии и амфибии',
+    description: 'Змеи, ящерицы, черепахи и лягушки',
+    section: 'Животные',
+    icon: Icons.pets_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'shells',
+    title: 'Раковины и моллюски',
+    description: 'Морские раковины, улитки и осьминоги',
+    section: 'Животные',
+    icon: Icons.waves_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'berries',
     title: 'Ягоды',
     description: 'Садовые и лесные ягоды, строение плодов и вкус',

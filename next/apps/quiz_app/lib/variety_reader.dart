@@ -42,6 +42,8 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'reptiles': 'Reptiles and amphibians',
+  'shells': 'Shells and molluscs',
   'trees': 'Trees',
   'butterflies': 'Butterflies and moths',
   'mountains': 'Mountains and volcanoes',
