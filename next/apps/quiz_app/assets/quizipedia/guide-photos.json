@@ -39504,5 +39504,1381 @@
     "offset": 512118,
     "size": 5444,
     "sha256": "1d58d057dc53fa8d2bed51dbdb98799772c23be1b4c78db64844b96265e3222b"
+  },
+  "fractals/Mandelbrot set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 0,
+    "size": 22394,
+    "sha256": "33d2fd33d0cdb0c63602f47bb8c8ef9806c92574ebedc5209eeffe20ee0b1f69"
+  },
+  "fractals/Julia set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 22394,
+    "size": 48102,
+    "sha256": "678ff2870fdee90caeb69f2a014faeeaad6d86e3cd44549bebe420a7f09f2a88"
+  },
+  "fractals/Douady rabbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 70496,
+    "size": 25744,
+    "sha256": "246b761230514fdc073fe511a767b83443b5912da63e1a198143e800675b624d"
+  },
+  "fractals/Burning Ship fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 96240,
+    "size": 42402,
+    "sha256": "22b12d5392f6e648201d3dc498bc9fcb76ee9a93d2772d74ad9f872d7d5c8405"
+  },
+  "fractals/Tricorn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 138642,
+    "size": 14230,
+    "sha256": "31f42f833b3d742584067440819c9009b8f2d8547e50c6f6835e19dea5be9650"
+  },
+  "fractals/Multibrot set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 152872,
+    "size": 24466,
+    "sha256": "ddb91759df52898162fe3f012a5f29f8dd1a15826d7a4412b1df8e9a489743e1"
+  },
+  "fractals/Newton fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 177338,
+    "size": 21866,
+    "sha256": "9efe3f33065774e2d8c23df060a60ac314012bd5fed0bb53d34f6f0acd9c9776"
+  },
+  "fractals/Buddhabrot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 199204,
+    "size": 39526,
+    "sha256": "4ace633b2951803e644433c29558b9922f5d14a734cea30dcadcba96a4f6d297"
+  },
+  "fractals/Lyapunov fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 238730,
+    "size": 56184,
+    "sha256": "58af7e39c9d5cfdf5e8e2843587dedec841a203dd8ac25624a516152b7f38a9a"
+  },
+  "fractals/Cantor set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 294914,
+    "size": 4508,
+    "sha256": "1a5b27838d5aa3fabe21b2164a353494bfae48ab9b84349d746124bb2515950a"
+  },
+  "fractals/Koch snowflake": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 299422,
+    "size": 12768,
+    "sha256": "e2f913c15bb10ac1aaaec83ff171c4a12d04ea1084edd42a07f387583e435731"
+  },
+  "fractals/Sierpiński triangle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 312190,
+    "size": 10402,
+    "sha256": "edcc22d1d4d8d687ce1df7ac2bb93f3943b3f78a083acb98c3737518a6f189a7"
+  },
+  "fractals/Sierpiński carpet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 322592,
+    "size": 5206,
+    "sha256": "bc8ddeec67626fe585b8c41a31d3a01e500647df838485fca9be144f15742acb"
+  },
+  "fractals/Menger sponge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 327798,
+    "size": 34626,
+    "sha256": "a4f50f7a8a04faabe1e7f02b1c0f22bae232c0a76b11c01cabbc342e20228df8"
+  },
+  "fractals/Vicsek fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 362424,
+    "size": 3510,
+    "sha256": "c9a69c684fe6469aa53d87389e35c82b5ae4efe48efc55e2034aed1a4c58eb12"
+  },
+  "fractals/T-square fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 365934,
+    "size": 59230,
+    "sha256": "c4d976ab3b2bf9b3e409aed6cdeced821e3553e5c687cdf1174207f8f15601b0"
+  },
+  "fractals/Hilbert curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 425164,
+    "size": 48978,
+    "sha256": "5893da5fc753dab6012e90045bfd7f8788c81518c2ec5e3241f4aeb140aa21f3"
+  },
+  "fractals/Peano curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 474142,
+    "size": 26082,
+    "sha256": "4f55ee4fb9a0170aa08341ffc9f187f848d6c49c8010e387ac23a0eaa9caa885"
+  },
+  "fractals/Gosper curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 500224,
+    "size": 84420,
+    "sha256": "195958d5940b696534c1c92bc0b0216e462cc44c307d221777331b2a3e698c7f"
+  },
+  "fractals/Moore curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 584644,
+    "size": 48738,
+    "sha256": "498a03ced460890965e84e8535511da29ae3166908a576a56944e056b147237f"
+  },
+  "fractals/Z-order curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 633382,
+    "size": 100788,
+    "sha256": "92b56281aa4b602228d30036141a879ffea8b5404bbbc8c9209a0dbfe77b4163"
+  },
+  "fractals/Dragon curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 734170,
+    "size": 50074,
+    "sha256": "b0530c758e992f8f4399f2b0745254b0d4b4672509fed64b8d23a56223852008"
+  },
+  "fractals/Lévy C curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 784244,
+    "size": 42564,
+    "sha256": "c828c0271ecd1d61cdd63ab544ff5d14e90d32359fdc32678120a786f7ad58bc"
+  },
+  "fractals/Terdragon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 826808,
+    "size": 59486,
+    "sha256": "e2676a0486c44aa341f337615530e607850909bdc719ae203aafde087a77e529"
+  },
+  "fractals/Minkowski sausage": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 886294,
+    "size": 40330,
+    "sha256": "633ba18103d3d379a63033fc60277f3a068b9a5a40b0fbd8f7d89ce536d2f63b"
+  },
+  "fractals/Pythagoras tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 926624,
+    "size": 46898,
+    "sha256": "822fc61e8a0228d42a455abc6b0f0628b3ddfa46cc7744b2facac49af8b40da0"
+  },
+  "fractals/Barnsley fern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 973522,
+    "size": 44416,
+    "sha256": "ab2ba7d8948a89a2bbbd8f7e45bdf180058f866e21f91fd420a78282cae0148f"
+  },
+  "fractals/Fractal canopy": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1017938,
+    "size": 48934,
+    "sha256": "8b336d030284d195c6ab7fcd6b664ee70da3fb325e146a17da6e01701c631c6c"
+  },
+  "fractals/H tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1066872,
+    "size": 53016,
+    "sha256": "735af7eb9fdc1001c7236a42b07467aefb3dadc39b363db8f4e4ddf9fe04a9e0"
+  },
+  "fractals/Apollonian gasket": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1119888,
+    "size": 32236,
+    "sha256": "f8acc8eebc126888493433567918f5a12f82c9588f6bbf48122364cf103e197e"
+  },
+  "fractals/Pentaflake": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1152124,
+    "size": 30268,
+    "sha256": "f67382e5894f2ba55e4ad99b98a0e1a65a13e8ebc09ed6d8e0167349c00a9607"
+  },
+  "fractals/Hexaflake": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1182392,
+    "size": 21436,
+    "sha256": "4f556100ce99734caf322232dd31c18014985a5fec8baa1fea10e8c623c755ad"
+  },
+  "fractals/Rauzy fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1203828,
+    "size": 10402,
+    "sha256": "2a39ddcca1fea5368e24e730ccd931362a04d3a81f655e0269ac90b498fed305"
+  },
+  "fractals/Lorenz attractor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1214230,
+    "size": 71532,
+    "sha256": "8730c68ba0cc3e23f1a033ed9f191e8972aba5e62508da557d77e04b3c953cb3"
+  },
+  "fractals/Rössler attractor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1285762,
+    "size": 57428,
+    "sha256": "fe938b5b47e66f3762f9491cefa6b47175f4a9f1ad9fba308d1aa69cf637fdee"
+  },
+  "fractals/Hénon map": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1343190,
+    "size": 13026,
+    "sha256": "93d323dac8c768f96dfaa7de540fbb56ea26d47c091faf6d97be12dd5113a121"
+  },
+  "fractals/Ikeda map": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1356216,
+    "size": 16524,
+    "sha256": "f0d4578d7a4c0d9d9d11bf81765b9d360c475f5a678d536e3ac500fc09454c20"
+  },
+  "fractals/Bifurcation diagram": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1372740,
+    "size": 35990,
+    "sha256": "048ddd022b40a03a63a054fae5fda9006f001728acd69afe6e5d1633f4fd5343"
+  },
+  "fractals/Brownian tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1408730,
+    "size": 21660,
+    "sha256": "be1f03befe8b58e0b93fd42c8bc28f087eb44e1fa61377ae7af968f612e3f196"
+  },
+  "fractals/Weierstrass function": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1430390,
+    "size": 14230,
+    "sha256": "8437ed39cd0160562ce5a6f003b3f87840cb3b5ce6a261e50009284fb6764c19"
+  },
+  "fractals/Blancmange curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1444620,
+    "size": 8174,
+    "sha256": "a219122985bdc1788d173ba1bf0217962b1f05fa1d14004a012d1aebf5cabf2e"
+  },
+  "fractals/Cantor function": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1452794,
+    "size": 4618,
+    "sha256": "b0710cc6824b3fa451747e627a13bb5f25d629011b320a662383faf6ce1b539f"
+  },
+  "fractals/Fibonacci word fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/fractals.bin",
+    "offset": 1457412,
+    "size": 47550,
+    "sha256": "bde22f36642a3807d0035f6f4b288982a95ce7aa6fdb4e75386aa985e54c6122"
+  },
+  "automata/Block": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 0,
+    "size": 2716,
+    "sha256": "1c2a054baedb81daef75b29c8a0609674c9c4522ed9c8a1d427731d78e8f58a6"
+  },
+  "automata/Beehive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 2716,
+    "size": 3150,
+    "sha256": "53c183d6f6f14957b1d41507c661372d451c81fb1902803342f827203d0f53ad"
+  },
+  "automata/Loaf": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 5866,
+    "size": 3472,
+    "sha256": "71022286b7b2ee6765701230f26ddc6ed4ecf771a19772ebc567942f4c90030d"
+  },
+  "automata/Boat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 9338,
+    "size": 2678,
+    "sha256": "514004b0e716718361738fefc9ebb0e41f26a9fb5ada4ed34ba5d889f3c06724"
+  },
+  "automata/Tub": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 12016,
+    "size": 2216,
+    "sha256": "dee925a95bbc58e96e982da86a3af02177d358094a80616e6929486537d9b179"
+  },
+  "automata/Pond": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 14232,
+    "size": 3658,
+    "sha256": "2571c9d82ce500aa80ebf745e41c37f2ca650dab1d50403f03fc1842c692b236"
+  },
+  "automata/Blinker": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 17890,
+    "size": 2410,
+    "sha256": "1629397bce938c8fd11130597576966aca2d1d45c7da492f58d16d605ac86b6c"
+  },
+  "automata/Toad": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 20300,
+    "size": 2634,
+    "sha256": "a6709fe074cb26832282d37b780dca35bf3dcf4c3a73639352f272a76b4db5bf"
+  },
+  "automata/Beacon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 22934,
+    "size": 2738,
+    "sha256": "8a49fa991867d29bc37fb3ef6e6dff5df2aecc5711d134f6093205c3346704b2"
+  },
+  "automata/Pulsar": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 25672,
+    "size": 4070,
+    "sha256": "5e44f140aea5158b02b37168db185b7562b9bffb0f82665542df0ed2fe16695d"
+  },
+  "automata/Pentadecathlon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 29742,
+    "size": 2904,
+    "sha256": "4664ba181f8bbef349fe9d0fca6d3b03def41f64dda7fe2a2f9458db33201abe"
+  },
+  "automata/Glider": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 32646,
+    "size": 5548,
+    "sha256": "1a12f96a42ad18bd6687ddd325169dab6aa9b140cdf32ed5193487c50e23d47d"
+  },
+  "automata/Lightweight spaceship": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 38194,
+    "size": 3952,
+    "sha256": "67dd21104a0857a78adcb491c6619ad37be36b79f33c284795949777e78c2118"
+  },
+  "automata/Middleweight spaceship": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 42146,
+    "size": 4198,
+    "sha256": "771e0a6b3201c4001553bd5ba4af892682d5b96ad40899d92d771cca043ab8f3"
+  },
+  "automata/Heavyweight spaceship": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 46344,
+    "size": 4430,
+    "sha256": "212d5f4aad0f789ba5bd0b519b504005abc91a34518a75c1ffd56cfb4e5b39a1"
+  },
+  "automata/Gosper glider gun": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 50774,
+    "size": 6424,
+    "sha256": "4f7648e1d32a2a7f381aadceb0bec2c7d869d47d55bd8dc5825316ee2efc9890"
+  },
+  "automata/R-pentomino": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 57198,
+    "size": 11200,
+    "sha256": "5c8acda77478ce209a6c0d99d9ec1c2320d78930cef9455c0281e7a28d3fda54"
+  },
+  "automata/Acorn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 68398,
+    "size": 14272,
+    "sha256": "f9ea99cbcb60ddc8f84ec3e33162e9daf92e7bc6c7e10f9661154ff1b926f8e4"
+  },
+  "automata/Diehard": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 82670,
+    "size": 5496,
+    "sha256": "2bfb828e8eb39db0aef20b6a28f28a597b908631b8d209283c127ca420440707"
+  },
+  "automata/Eater 1": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 88166,
+    "size": 3114,
+    "sha256": "e23d43cff092a82f8a1a4562fd94ea454b45270115eeeb0dca6fcbd252266f25"
+  },
+  "automata/Puffer train": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 91280,
+    "size": 10412,
+    "sha256": "3bd63e98c1a18c0708039276623026f65e3ee481ac6324dc6237097a42260e3d"
+  },
+  "automata/Random soup": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 101692,
+    "size": 14192,
+    "sha256": "cd725e13daed5eed5491eb5d0f2a6d539416686cf2c5d3372abd3512910a0f1b"
+  },
+  "automata/Rule 30": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 115884,
+    "size": 27126,
+    "sha256": "5bf5b36db2609e9f2088c17dbed4b19342ce06559ad6833a4f2b004f02a3b9c4"
+  },
+  "automata/Rule 90": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 143010,
+    "size": 9446,
+    "sha256": "9f164cc09646bb88e166a27e5f587ef55d7ace277e3ee023e496eab844349072"
+  },
+  "automata/Rule 110": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 152456,
+    "size": 31560,
+    "sha256": "6efbc88a950135821474abbc9405850e9082ddadafd0de9a59f518999da4b857"
+  },
+  "automata/Rule 184": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 184016,
+    "size": 10942,
+    "sha256": "9b184e28b6780e0acb3fe26a72cb1f1f05d6d6a4c0b58bae69e503d61ec10ac9"
+  },
+  "automata/Rule 150": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 194958,
+    "size": 13006,
+    "sha256": "94e4e7bc2897b8bfc2d63f9c3876aaa61fe216f4f6e46da38603b8ff08d465f8"
+  },
+  "automata/Langton's ant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 207964,
+    "size": 33080,
+    "sha256": "b5531e760b3348e9644bf7e705645c2147c171cc70efc5569f5a27a8b1ef9674"
+  },
+  "automata/Brian's Brain": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 241044,
+    "size": 25288,
+    "sha256": "b79c937fb2987cb4842beb5a4d1dfed28bb1bd6a5f554ed027fb1fdd8767e339"
+  },
+  "automata/Seeds": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 266332,
+    "size": 13402,
+    "sha256": "2a83c2f5335e39334e3c96f9daf6233e5e386226c878fbb215e39a38349583e6"
+  },
+  "automata/Day and Night": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 279734,
+    "size": 27392,
+    "sha256": "cd3c3dd2a147edcef3ab37e43003ffb3f8d6dc6e2873e548c4747b8ebf44e6bd"
+  },
+  "automata/HighLife": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 307126,
+    "size": 6944,
+    "sha256": "93168eef8ca8544e7355354c049f8207667da54c1d717b240342a6da4ba82166"
+  },
+  "automata/Maze": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 314070,
+    "size": 29834,
+    "sha256": "dc19cb5ab322f044a9e07a1bacb8f09e66fc529d385040be110059debce95ea1"
+  },
+  "automata/Wireworld": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 343904,
+    "size": 4786,
+    "sha256": "2408d205328271bb0fe27c67b8677f4c6dc14b29223d54dd4c96f403a5a82d3f"
+  },
+  "automata/Cyclic cellular automaton": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 348690,
+    "size": 87536,
+    "sha256": "b907be5a8c9dadfe785c10a4771895a442efcf1655506c8e102c359e56f86cd4"
+  },
+  "automata/Forest-fire model": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 436226,
+    "size": 112286,
+    "sha256": "26cb182c6c5d206ded6ff6c2cdee8acf7b1388ab7c499adf219902115209c5d0"
+  },
+  "automata/Abelian sandpile": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 548512,
+    "size": 154866,
+    "sha256": "9ce1595fcb201a096e61c58d96549eb6b87892100d1c118b7079c9d57c3f5eb1"
+  },
+  "automata/Ulam–Warburton automaton": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 703378,
+    "size": 10990,
+    "sha256": "72bdd418ed888387b8ee912535b7e0e3cb08cf377c498ad06d413ae7fe9828ed"
+  },
+  "automata/Moore neighborhood": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 714368,
+    "size": 2334,
+    "sha256": "cbe369c017fc077882054b2bcb1fa82d51d3234a75034d9482db38c44b1076fe"
+  },
+  "automata/Von Neumann neighborhood": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/automata.bin",
+    "offset": 716702,
+    "size": 2378,
+    "sha256": "3225f97cc56e72bff739c9d0fab2a66921c55cd435df676b57fd2ec394789d34"
+  },
+  "heraldry/Gules": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 0,
+    "size": 5434,
+    "sha256": "aa75d2155287c436e3453d31e162c7feae53ac1d5d906672b4500e7a822e9a4d"
+  },
+  "heraldry/Azure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 5434,
+    "size": 4866,
+    "sha256": "86b6e3238a08ae26314eaf6b703e3e25dd252f2b3388a9755142f35c17092ad9"
+  },
+  "heraldry/Vert": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 10300,
+    "size": 5178,
+    "sha256": "56adcbeda22fe3cc4e6f6ac86c57e4729c752d30f72951212875719ea68d62e8"
+  },
+  "heraldry/Sable": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 15478,
+    "size": 4166,
+    "sha256": "b530c5cf2c49814e0d83886797e6d4f6e96941c4c4093db60328e4cad1d6ba2b"
+  },
+  "heraldry/Purpure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 19644,
+    "size": 4686,
+    "sha256": "881dd6004edd7ceca6473e4b208b4d18f8ec6344fb244c6a9fdfd4a0201fe50b"
+  },
+  "heraldry/Or": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 24330,
+    "size": 6292,
+    "sha256": "81676d6d78b9e477eea2e6d14a0dcaa42888eef48f58d3de8b50a50bc9050287"
+  },
+  "heraldry/Argent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 30622,
+    "size": 5640,
+    "sha256": "5b8e103c81f3ecf3ad880943030ff01b26f653c5907370d187d877a26b5d6cc6"
+  },
+  "heraldry/Ermine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 36262,
+    "size": 12648,
+    "sha256": "2605dd896501c06f4a1fa6375c9d6b1b588fae52a2adab28b1b8f60f89e47a44"
+  },
+  "heraldry/Vair": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 48910,
+    "size": 10966,
+    "sha256": "0422d54611a2bc97be11d92b7d10e7c56e177dd3d20173949539730a0a17fc7d"
+  },
+  "heraldry/Petra Sancta hatching": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 59876,
+    "size": 11624,
+    "sha256": "7f448e9d68e29a5ecccc9045885c74734a7699dcf7b6de78b7fd5eb43dde53dc"
+  },
+  "heraldry/Party per pale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 71500,
+    "size": 6070,
+    "sha256": "8c57ca6eca86ccf637e75d71cb40ec2d98c2e7f2971e4ff91fd8e204a85971bd"
+  },
+  "heraldry/Party per fess": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 77570,
+    "size": 5756,
+    "sha256": "fddb8703db6073c0ea5bf663b52881843a94a70001494f590a004b99b7a3ea41"
+  },
+  "heraldry/Party per bend": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 83326,
+    "size": 7368,
+    "sha256": "63055f75d3c2ce5973b5fd7455a5804f6c04a9dda0650274e321bf92c3eee9da"
+  },
+  "heraldry/Quarterly": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 90694,
+    "size": 5926,
+    "sha256": "84a02df606fb0fb2a448d89c4405a53833e1e750cc582eefdc20c05cac77a9fc"
+  },
+  "heraldry/Party per saltire": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 96620,
+    "size": 10122,
+    "sha256": "ffab92aa4a7fb37ef8e59918d2d8653727ffd2ff74ff22e7163bcbd91241e54f"
+  },
+  "heraldry/Party per chevron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 106742,
+    "size": 6906,
+    "sha256": "f059d7b57859b21fe11af52fc1566b60fc769ce5ef8ee9f356500dbb2406d926"
+  },
+  "heraldry/Gyronny": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 113648,
+    "size": 10130,
+    "sha256": "c372d10d9a02b2a4e3fc71c3532ccdf8f851d9a4aac8ed5149cf19605f6ec2d9"
+  },
+  "heraldry/Barry": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 123778,
+    "size": 6644,
+    "sha256": "8f02d7f7dea58a05c1a29c89d362d8e5b5aaea98a28ff8f760c42d74cc926984"
+  },
+  "heraldry/Paly": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 130422,
+    "size": 6468,
+    "sha256": "119c52c6f532a84b427666e56dab7544e6d913041840dd45ecc7cf21822eb684"
+  },
+  "heraldry/Chequy": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 136890,
+    "size": 8396,
+    "sha256": "c96a5a45aad44bfaee8156daf0d5bab904249f31ebc3de1c51b71988425df91f"
+  },
+  "heraldry/Lozengy": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 145286,
+    "size": 12846,
+    "sha256": "c8a1476482c874f0627f07f29f30e9ff4fda83cb5d1f2a44e7e6cadcea888098"
+  },
+  "heraldry/Pale": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 158132,
+    "size": 5376,
+    "sha256": "004d3fd1e7a2c3bf8ae270a58ae874a7e5e7e683f7a6acb379da28ae97b1a890"
+  },
+  "heraldry/Fess": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 163508,
+    "size": 5882,
+    "sha256": "96ce193cfd7883b8ed1516df65f494deff71ff0521d800e0fa73bea1cb24b4f1"
+  },
+  "heraldry/Bend": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 169390,
+    "size": 8852,
+    "sha256": "bd162bba292c800fb70cc919e4e7ca02145b143f474634f7cc25dbfdacbcca90"
+  },
+  "heraldry/Bend sinister": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 178242,
+    "size": 9726,
+    "sha256": "8854a5f7f0ba747c8170cd9283043322ce3652f1e41ec336942980abdd7a786b"
+  },
+  "heraldry/Chevron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 187968,
+    "size": 9110,
+    "sha256": "9a8ec03c3750358a1f318a5288b2651bf5f65d8f2f47c7eb03a430c941bd9ba5"
+  },
+  "heraldry/Cross": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 197078,
+    "size": 6210,
+    "sha256": "ec73d436494091b243161fe567498859d44456f301125fa839991b47660d6219"
+  },
+  "heraldry/Saltire": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 203288,
+    "size": 10118,
+    "sha256": "da0c0008c2d5930d2c9468b945706bb9bd29a391b2b828471a30a13c43748834"
+  },
+  "heraldry/Pall": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 213406,
+    "size": 9126,
+    "sha256": "b08b0deb63ccb2478ba8e93316d5a6f669cd4c51f7427669cefe3d75d1ee48be"
+  },
+  "heraldry/Chief": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 222532,
+    "size": 6378,
+    "sha256": "ba69d91577520b22390fe23c6fe627484257500634c60320d9d85413f8088589"
+  },
+  "heraldry/Pile": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 228910,
+    "size": 9590,
+    "sha256": "a41d83b632a68016698d84c235d1c1763b39c2e8963781cd432ec8bcb3bddb3d"
+  },
+  "heraldry/Bordure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 238500,
+    "size": 7598,
+    "sha256": "d8e2fb848462b562fb89bf0f5d2429469ecfb25322edab25cf4e3e55f737fef2"
+  },
+  "heraldry/Orle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 246098,
+    "size": 9050,
+    "sha256": "f780b9bb758733cf38f45d2dd08093dd6aae6a7177c1f6fcaa2aea1004d4dbc9"
+  },
+  "heraldry/Canton": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 255148,
+    "size": 5844,
+    "sha256": "a7e3d6498f5710419684bf83f9740d9abe64066cf1d917db57b59b66a0425309"
+  },
+  "heraldry/Inescutcheon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 260992,
+    "size": 6604,
+    "sha256": "bb0f66956581eb5980be7462d9c901a41b3e93bf7b5bf435e9435ea79625319f"
+  },
+  "heraldry/Wavy line": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 267596,
+    "size": 7086,
+    "sha256": "af60e04dc6e3f124c30d86f9502d31b8f479ff99632db2134544e48f77da4d96"
+  },
+  "heraldry/Embattled line": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 274682,
+    "size": 5224,
+    "sha256": "eb5811dc0e4fd86ee5d406f5660fd3e42156f7806ec98d0e6600fd543c29ebdd"
+  },
+  "heraldry/Indented line": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 279906,
+    "size": 8820,
+    "sha256": "bd0c52834717c49cc72b7374e8a888ecaf48c641bda3e6e78dc890d486112dd6"
+  },
+  "heraldry/Bezant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 288726,
+    "size": 9986,
+    "sha256": "15d7142d56470c4638a89474b300c21edf02d640529a86e261a99d22bc1a0918"
+  },
+  "heraldry/Billet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 298712,
+    "size": 6386,
+    "sha256": "ba994a0fef002d3444551b22b463e2a748ac185b3f9e116186529282593ecfc4"
+  },
+  "heraldry/Lozenge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 305098,
+    "size": 7714,
+    "sha256": "56822419048d96ec1d2239d58117d87365fb785ae9f1707cb7ed5b9d6719250f"
+  },
+  "heraldry/Mullet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 312812,
+    "size": 6784,
+    "sha256": "3fe08a2cbe50aaf736c95c7d914f0dd2c89b85d5fd0efe9fdef492eda57de3c6"
+  },
+  "heraldry/Crescent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 319596,
+    "size": 8748,
+    "sha256": "c034ba5d512805cb019d774fcce9e5f9a6dc2d63a247fec6e58814a15c71fb0f"
+  },
+  "heraldry/Annulet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 328344,
+    "size": 11890,
+    "sha256": "7b5a038b94ebdc40e57286f85786554d0ef84dcf7bbb67be92b68e4538e68257"
+  },
+  "heraldry/Fleur-de-lis": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 340234,
+    "size": 14712,
+    "sha256": "f9056895caae1dc00b86c315f515a382951a70649a9ee4745867bdb2ca45ef69"
+  },
+  "heraldry/Maltese cross": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 354946,
+    "size": 12902,
+    "sha256": "81a05cee1420d1b6dd7501cdf89649a7acadb18d25491eff43d0bfafa2d2cba1"
+  },
+  "heraldry/Cross pattée": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 367848,
+    "size": 9520,
+    "sha256": "fee66885cb151b2976edeb76505130ef344f23307ff814da9916c2f2fdcd196e"
+  },
+  "heraldry/Cross potent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/heraldry.bin",
+    "offset": 377368,
+    "size": 6788,
+    "sha256": "e6ee564430a17a71cac9b822f90733ba5d201ac587cd1cd2055cf6236741a6d0"
+  },
+  "surfaces/Sphere": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 0,
+    "size": 38552,
+    "sha256": "63ee0052d5f81f9a8bcfc3599890ae0c17d49ee5f206c69536b949be01fa9c8b"
+  },
+  "surfaces/Triaxial ellipsoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 38552,
+    "size": 27252,
+    "sha256": "13bc7256c333a968db3508c42aca02603e281faa8289354723e1112850c2303c"
+  },
+  "surfaces/Torus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 65804,
+    "size": 34236,
+    "sha256": "ffd6b05832b51665b35f7e2ac965ad8e344258ba1d98a9b51078e53d2779f03d"
+  },
+  "surfaces/Spindle torus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 100040,
+    "size": 34772,
+    "sha256": "9b35c5ff6ea4bd89a2c950786fb69509bf7ca36314c59e5db7b8e1073f094bf3"
+  },
+  "surfaces/Cylinder": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 134812,
+    "size": 17676,
+    "sha256": "2f2606a055b027b643c1ab08cc7bc8e2cf1e0b87e84c599a791e3eb07e6d97e9"
+  },
+  "surfaces/Double cone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 152488,
+    "size": 25638,
+    "sha256": "3b374c835fa5e22442c767249d5708a2d8fbb84a9999e9df02abfc83013a80c5"
+  },
+  "surfaces/One-sheet hyperboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 178126,
+    "size": 36700,
+    "sha256": "9512f9cd2c26950ac72b7c8521e41c484568b00f8288552d58b0398ea23e7e9f"
+  },
+  "surfaces/Two-sheet hyperboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 214826,
+    "size": 19780,
+    "sha256": "4d8baf3b38b45813f53d8545fb06cd6701ac8867757746598392aa1f3e51cda1"
+  },
+  "surfaces/Paraboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 234606,
+    "size": 24008,
+    "sha256": "e33b2618b1afe32aa08a68b0c15a0b03ba6886b27371341f0bf5610b99036300"
+  },
+  "surfaces/Hyperbolic paraboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 258614,
+    "size": 24482,
+    "sha256": "247d0408f788019fe2f9c9755bd544c53a11d5644f68b3b093974eac8195d4e1"
+  },
+  "surfaces/Monkey saddle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 283096,
+    "size": 26210,
+    "sha256": "7674be4b63e4590aa1fa06a2ca7c9e7f96e65a50887ac70b2ebf21758a965ba9"
+  },
+  "surfaces/Möbius strip": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 309306,
+    "size": 35896,
+    "sha256": "de652942c43467ed5001cd0c5a19f3681e0ae09766d0af2e965523810d389554"
+  },
+  "surfaces/Klein bottle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 345202,
+    "size": 29026,
+    "sha256": "65b08c94546d213f7d8a077a2810f4ec87e206e512c95c997ec8dd82d60fc950"
+  },
+  "surfaces/Figure-8 immersion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 374228,
+    "size": 34842,
+    "sha256": "8384c29f8ff473c0da5c112ad390e55396e39b7802135e7d7150c2407241b491"
+  },
+  "surfaces/Roman surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 409070,
+    "size": 38638,
+    "sha256": "68db2c211fa06350cfb493708e7b723e8c8812effe60373e9daa1d6080457245"
+  },
+  "surfaces/Cross-cap": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 447708,
+    "size": 48942,
+    "sha256": "494e1664a2afd8e3039665db9dc5a4e3693f94b05df0f5be0aa650190435a028"
+  },
+  "surfaces/Boy's surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 496650,
+    "size": 26994,
+    "sha256": "089c9dd7ed74ee153c3a884411fed1f9e1db1d3651cabb911c3588cb62ddd58e"
+  },
+  "surfaces/Helicoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 523644,
+    "size": 19908,
+    "sha256": "2f75c755b192197f70255e473de43167f4b20d5ab03d505006d07f73c4b88aa1"
+  },
+  "surfaces/Catenoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 543552,
+    "size": 36752,
+    "sha256": "a406c6c79080d67f8d2a18acacd63fe65f09072a450c4b0b058265d3698b519f"
+  },
+  "surfaces/Enneper surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 580304,
+    "size": 30466,
+    "sha256": "1d301d2268195c6d9c0b52bc750c73b913b49da76079b8900431317ab3c5bfe6"
+  },
+  "surfaces/Scherk surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 610770,
+    "size": 35896,
+    "sha256": "cbbd5164497329c10399a4cb659060563396ac2721ba48ce2ac6efbbe51f420a"
+  },
+  "surfaces/Gyroid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 646666,
+    "size": 30704,
+    "sha256": "aadc76941438c6c25ee0a2ffc0103198ef9468530eb3d54770526a9d97d2c65c"
+  },
+  "surfaces/Schwarz P surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 677370,
+    "size": 22132,
+    "sha256": "2685ffd4c1c46a97412aa086f8d84cf089952a64b355aa2ed572475ec37bb813"
+  },
+  "surfaces/Schwarz D surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 699502,
+    "size": 30702,
+    "sha256": "83280507aa16a4a40e9396c658b840da4ed30ffd5866e40143f826e8ea8d0271"
+  },
+  "surfaces/Pseudosphere": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 730204,
+    "size": 18050,
+    "sha256": "223ebe24c7c10253a1fc3f3ece0f5d045dff91f0878903c9021c5f390b2afafb"
+  },
+  "surfaces/Dini's surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 748254,
+    "size": 14308,
+    "sha256": "d16f2fdbbea9191e3b6511b42d336fa20b0a7824f3d44496a3338507c5218163"
+  },
+  "surfaces/Gabriel's horn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 762562,
+    "size": 13882,
+    "sha256": "86c00e267a97d1d0941972141d9c989cc0720a7a51da62e9ceecfe42c8391aa1"
+  },
+  "surfaces/Whitney umbrella": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 776444,
+    "size": 21122,
+    "sha256": "9b14c479cd57d2c65141eae9a935063a47a2bcc2372c2f4b588975961023de14"
+  },
+  "surfaces/Dupin cyclide": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 797566,
+    "size": 35128,
+    "sha256": "7aed6d3163ec26c13c1a5d77981b201feecad146185ac3deac09cba05ce19703"
+  },
+  "surfaces/Trefoil tube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 832694,
+    "size": 30916,
+    "sha256": "fc76ca45258cabdf6b327afde90f157b67e22bf1df529858e8c78676b854a044"
+  },
+  "surfaces/Double torus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 863610,
+    "size": 11454,
+    "sha256": "b64fc8dbb89013292efa8573588bf3c6dd002d6233887c4bfdd9af6d0d1d4cf9"
+  },
+  "surfaces/Steinmetz solid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 875064,
+    "size": 8764,
+    "sha256": "cc8acb03eb6d0d57cbb7b38ac6d47f3208fe23dc33557ce2f445a0825bc84b6e"
+  },
+  "surfaces/Oloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 883828,
+    "size": 8718,
+    "sha256": "4de8a3044150e1cad72966aa9af241be4cd10324274a6657ef50043d7cb8abe6"
+  },
+  "surfaces/Sphericon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 892546,
+    "size": 9230,
+    "sha256": "84eadfccc03ab424e7bff828076d279200dd1dcf990688ced53509a7ee059998"
+  },
+  "surfaces/Reuleaux tetrahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 901776,
+    "size": 9688,
+    "sha256": "c339d839840eef69aa7c1e70bff243d7bd521c582c5ff758506ad9a76e33a9b3"
+  },
+  "surfaces/Superellipsoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 911464,
+    "size": 8704,
+    "sha256": "789eec4f981a0be152f552466202f321a927e1e199bedb3a389375b3ec4317cb"
+  },
+  "surfaces/Seashell surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 920168,
+    "size": 19224,
+    "sha256": "49e1cc5732eef5d2507664a8776ff44a3b3586188cdb3baacd3d2cac997183f2"
+  },
+  "surfaces/Plücker's conoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 939392,
+    "size": 23798,
+    "sha256": "657459e6390683d27a08cd87623210ee12bfa3ec142565eaa5650d599e7f3894"
+  },
+  "surfaces/Cayley cubic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 963190,
+    "size": 12080,
+    "sha256": "59abd9b8e79437d877fbe773d33ca294d6cb7a4d002c0fa83327d1a7d3324a3b"
+  },
+  "surfaces/Barth sextic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 975270,
+    "size": 21108,
+    "sha256": "a507d9eb770842b32c4261b36f573881df8974f599481174bbf4ec6bdb10d337"
+  },
+  "surfaces/Heart surface": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/surfaces.bin",
+    "offset": 996378,
+    "size": 10186,
+    "sha256": "904d90d0e7bf50105dbb5382a27d81c0d991e53efc751c39ef2d0098114b8b85"
   }
 }
