@@ -91,6 +91,7 @@ void main() {
       for (final file in [
         'guide-food.json',
         'guide-nature.json',
+        'guide-science.json',
         'guide-tasting.json',
         'guide-world.json',
       ]) {
@@ -156,6 +157,12 @@ void main() {
             'castles',
             'dances',
             'knots',
+            'molecules',
+            'solids',
+            'curves',
+            'illusions',
+            'chess',
+            'notation',
             'reptiles',
             'shells',
             'patterns',
@@ -269,6 +276,12 @@ void main() {
     'castles',
     'dances',
     'knots',
+    'molecules',
+    'solids',
+    'curves',
+    'illusions',
+    'chess',
+    'notation',
     'reptiles',
     'shells',
     'patterns',
@@ -287,7 +300,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-practice')), findsOneWidget);
       final entries = [
-        for (final file in ['guide-nature.json', 'guide-world.json'])
+        for (final file in [
+          'guide-nature.json',
+          'guide-science.json',
+          'guide-world.json',
+        ])
           ...?(jsonDecode(
                 File('assets/quizipedia/$file').readAsStringSync(),
               )[slug]
@@ -300,6 +317,24 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Drawings made from data are not labelled as AI pictures', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _DirectoryAssets(),
+        child: const ProviderScope(
+          child: QuizApp(initialLocation: '/varieties/chess?guide=1'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Испанская партия');
+    await tester.pumpAndSettle();
+    expect(find.text('Рисунок Квизипедии'), findsOneWidget);
+    expect(find.text('ИИ-иллюстрация'), findsNothing);
+  });
 
   testWidgets(
     'Guide pictures keep AI labelling and photo credit when one record is bad',

@@ -141,6 +141,7 @@ String? _varietyTopic(String section) => switch (section) {
   'Техника' => 'Техника',
   'Стиль' => 'Люди',
   'Культура и досуг' => 'Искусство',
+  'Наука и логика' => 'Наука',
   'Люди' => 'Люди',
   _ => null,
 };
@@ -156,6 +157,7 @@ const _varietySectionEnglish = {
   'Техника': 'Technology',
   'Стиль': 'Style',
   'Культура и досуг': 'Culture and leisure',
+  'Наука и логика': 'Science and logic',
   'Люди': 'People',
 };
 

@@ -390,6 +390,7 @@ String _sectionLabel(String? s, bool ru) => ru
                 'Стиль': 'Style',
                 'Природа': 'Nature',
                 'Культура и досуг': 'Culture and leisure',
+                'Наука и логика': 'Science and logic',
                 'Люди': 'People',
               }[s] ??
               'All')
@@ -1183,6 +1184,48 @@ const _varietyItems = <_VarietyItem>[
     description: 'Клетка, гжель, батик, мехенди и другие',
     section: 'Культура и досуг',
     icon: Icons.texture_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'molecules',
+    title: 'Молекулы',
+    description: 'Вода, кофеин, ванилин и другие вещества',
+    section: 'Наука и логика',
+    icon: Icons.science_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'solids',
+    title: 'Геометрические тела',
+    description: 'От куба до бутылки Клейна',
+    section: 'Наука и логика',
+    icon: Icons.view_in_ar_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'curves',
+    title: 'Кривые и фракталы',
+    description: 'Спирали, розы и узоры хаоса',
+    section: 'Наука и логика',
+    icon: Icons.gesture_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'illusions',
+    title: 'Оптические иллюзии',
+    description: 'Рисунки, которые обманывают глаз',
+    section: 'Наука и логика',
+    icon: Icons.visibility_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'chess',
+    title: 'Шахматные дебюты',
+    description: 'Начала партий и быстрые маты',
+    section: 'Культура и досуг',
+    icon: Icons.grid_on_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'notation',
+    title: 'Нотные знаки',
+    description: 'Ключи, длительности, паузы и оттенки',
+    section: 'Культура и досуг',
+    icon: Icons.music_note_outlined,
   ),
   _VarietyItem.guide(
     id: 'reptiles',

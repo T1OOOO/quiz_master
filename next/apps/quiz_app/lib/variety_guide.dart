@@ -38,6 +38,7 @@ class _GuidePhoto {
   const _GuidePhoto({
     required this.bytes,
     required this.ai,
+    this.drawn = false,
     this.emblem = false,
     this.caption,
     this.captionEn,
@@ -62,6 +63,7 @@ class _GuidePhoto {
       return _GuidePhoto(
         bytes: bytes,
         ai: true,
+        drawn: row['drawn'] == true,
         caption: row['caption'] as String?,
         captionEn: row['captionEn'] as String?,
       );
@@ -92,7 +94,9 @@ class _GuidePhoto {
   }
 
   final Uint8List bytes;
-  final bool ai, emblem;
+
+  /// Drawn from exact data by the project's own scripts, not generated.
+  final bool ai, drawn, emblem;
   final Uri? source, licenseUrl;
   final String? author, license, caption, captionEn;
 }
@@ -610,7 +614,9 @@ class _GuideImage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              ru ? 'ИИ-иллюстрация' : 'AI illustration'.tr,
+              photo.drawn
+                  ? (ru ? 'Рисунок Квизипедии' : 'Quizipedia drawing'.tr)
+                  : (ru ? 'ИИ-иллюстрация' : 'AI illustration'.tr),
               style: Theme.of(context).textTheme.labelMedium
                   ?.copyWith(color: colors.onSurfaceVariant),
             ),
@@ -889,7 +895,7 @@ class _GuideTilesState extends State<_GuideTiles> {
                                                   .surfaceContainerHigh,
                                         child: Image.memory(
                                           photo.bytes,
-                                          fit: photo.emblem
+                                          fit: photo.emblem || photo.drawn
                                               ? BoxFit.contain
                                               : BoxFit.cover,
                                           cacheWidth: 420,
@@ -899,7 +905,7 @@ class _GuideTilesState extends State<_GuideTiles> {
                                           ),
                                         ),
                                       ),
-                                      if (photo.ai)
+                                      if (photo.ai && !photo.drawn)
                                         Positioned(
                                           right: 7,
                                           bottom: 6,

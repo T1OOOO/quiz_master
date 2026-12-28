@@ -34680,7 +34680,8 @@
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "offset": 0,
     "size": 12630,
-    "sha256": "59fb3ae3b3a58c0fa475c50b697ddc4815b2e06533f8a75806e09c5bde817b91"
+    "sha256": "59fb3ae3b3a58c0fa475c50b697ddc4815b2e06533f8a75806e09c5bde817b91",
+    "drawn": true
   },
   "knots/Figure-eight knot": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34957,7 +34958,8 @@
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "offset": 885286,
     "size": 36754,
-    "sha256": "ed4598f140287193b48e7fc5fcb540be45f19a1966cada4703afc1d8cb6b705d"
+    "sha256": "ed4598f140287193b48e7fc5fcb540be45f19a1966cada4703afc1d8cb6b705d",
+    "drawn": true
   },
   "knots/Chinese knotting": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -35014,14 +35016,16 @@
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "offset": 1077812,
     "size": 14178,
-    "sha256": "70c08e60b74926638aae86d79c2efa04ce6e698a875a9b6dad9f92dd106580cc"
+    "sha256": "70c08e60b74926638aae86d79c2efa04ce6e698a875a9b6dad9f92dd106580cc",
+    "drawn": true
   },
   "knots/Borromean rings": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "offset": 1091990,
     "size": 20272,
-    "sha256": "131e283621230d9c780361f1736912b5030a460e2a25c7c30998ba2d27eb2a22"
+    "sha256": "131e283621230d9c780361f1736912b5030a460e2a25c7c30998ba2d27eb2a22",
+    "drawn": true
   },
   "knots/Persian knot": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -35098,14 +35102,16 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 256740,
     "size": 75750,
-    "sha256": "11141085099d492d883b6887636a2f3b60563a04b9de401f1b76a6b5159dabdc"
+    "sha256": "11141085099d492d883b6887636a2f3b60563a04b9de401f1b76a6b5159dabdc",
+    "drawn": true
   },
   "patterns/Azulejo": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 332490,
     "size": 92606,
-    "sha256": "9846ea14b2a5aad38fe6358ce7b1e66104ee917c9c9a5f027d8910b1ee4927c9"
+    "sha256": "9846ea14b2a5aad38fe6358ce7b1e66104ee917c9c9a5f027d8910b1ee4927c9",
+    "drawn": true
   },
   "patterns/Iznik pottery": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35252,7 +35258,8 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 1340296,
     "size": 97738,
-    "sha256": "2d9fc3235b5bda3943a971a0e7a55efab53c3d24b0786c667624bd276f8847c7"
+    "sha256": "2d9fc3235b5bda3943a971a0e7a55efab53c3d24b0786c667624bd276f8847c7",
+    "drawn": true
   },
   "patterns/Mandala": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35279,7 +35286,8 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 1565728,
     "size": 141572,
-    "sha256": "d956c3c5dd1877d620f12706107dcd66f39924fde4050f1c8135cfb080c011fd"
+    "sha256": "d956c3c5dd1877d620f12706107dcd66f39924fde4050f1c8135cfb080c011fd",
+    "drawn": true
   },
   "patterns/Aran jumper": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35296,28 +35304,32 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 1783086,
     "size": 36384,
-    "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d"
+    "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d",
+    "drawn": true
   },
   "patterns/Argyle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 1819470,
     "size": 88424,
-    "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412"
+    "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412",
+    "drawn": true
   },
   "patterns/Herringbone": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 1907894,
     "size": 115788,
-    "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b"
+    "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b",
+    "drawn": true
   },
   "patterns/Gingham": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 2023682,
     "size": 30190,
-    "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce"
+    "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce",
+    "drawn": true
   },
   "patterns/Toile": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35344,7 +35356,8 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 2197770,
     "size": 97652,
-    "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9"
+    "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9",
+    "drawn": true
   },
   "patterns/Suzani": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35361,13 +35374,1911 @@
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 2418448,
     "size": 106552,
-    "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384"
+    "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384",
+    "drawn": true
   },
   "patterns/Cosmatesque": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "offset": 2525000,
     "size": 96990,
-    "sha256": "15b2882326707e9eaf4dd8e711ffaa8049e9c866ada336c0356efd22bc6ca249"
+    "sha256": "15b2882326707e9eaf4dd8e711ffaa8049e9c866ada336c0356efd22bc6ca249",
+    "drawn": true
+  },
+  "molecules/Water": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 0,
+    "size": 5150,
+    "sha256": "5a382150d8b10258ab691079955292ddb22458eb496ed07f2260275d59621a9d"
+  },
+  "molecules/Ammonia": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 5150,
+    "size": 5532,
+    "sha256": "48cde8073d4ccca328bb4b09a901770a92ca1b39ff474c5d743ef3a31dafac95"
+  },
+  "molecules/Methane": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 10682,
+    "size": 5724,
+    "sha256": "7606a56a49617535c659fcf96643fd36f96210f40368a4dc3df7c59888b9be13"
+  },
+  "molecules/Carbon dioxide": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 16406,
+    "size": 6960,
+    "sha256": "4fdb1097192b7c12e7e4ff2d0590bbdded56b35b6645cfae81ee061db28a40a5"
+  },
+  "molecules/Ozone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 23366,
+    "size": 8010,
+    "sha256": "614547b71ba89b0ebd4fdc352333aa6e0ea24ef8e3668990df10a48b21a76b6a"
+  },
+  "molecules/Hydrogen peroxide": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 31376,
+    "size": 7632,
+    "sha256": "9630d5daeaa9e7a8c0ee15a4e7daba232d74a9c7cda9d8f30a9a364bb8beecdd"
+  },
+  "molecules/Ethanol": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 39008,
+    "size": 9298,
+    "sha256": "0c3e88fe340fde040bd356ad15dbdcaaa868f650304483d6ad5d40a868ed7bd3"
+  },
+  "molecules/Acetic acid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 48306,
+    "size": 8960,
+    "sha256": "8a8742c8d6d7ffa4ec228da314a7c9e43aa2cc66335e4e19b15ffd7845210c62"
+  },
+  "molecules/Formic acid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 57266,
+    "size": 8744,
+    "sha256": "b982639ca420ff7dc6b96a997e99102d8707cad91c2adb0820c0875ca2c2f84b"
+  },
+  "molecules/Glycerol": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 66010,
+    "size": 11344,
+    "sha256": "e224a0313920cc13108724fd39ffabc2de30f6263cfaf64b3c6963d141a8c81d"
+  },
+  "molecules/Urea": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 77354,
+    "size": 8840,
+    "sha256": "81648d0aa9e717ff95c46c6b8f9ea9de4f038b1897ea356b156d5b223e2e77d8"
+  },
+  "molecules/Glycine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 86194,
+    "size": 9338,
+    "sha256": "8e23c8edf7052ae433c9f25e44307cbc80bfc0a903748b84ac6458f1ae42fd8a"
+  },
+  "molecules/Lactic acid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 95532,
+    "size": 9600,
+    "sha256": "1e8abe0c866354a427a6143dd9651cdb858746aceb579f370e11e0c89033b965"
+  },
+  "molecules/Citric acid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 105132,
+    "size": 9876,
+    "sha256": "dc44de7bed3bafc5e2c25c706b5f83c8914660c75771556878e43f63310a3bb2"
+  },
+  "molecules/Ascorbic acid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 115008,
+    "size": 9936,
+    "sha256": "17f542bfd0e1c1822fb5882852ce7132ed00017cb2989fc901ea7d5dfb081abb"
+  },
+  "molecules/Benzene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 124944,
+    "size": 11502,
+    "sha256": "cf5ed2c07d67676c1ca0f8f2427675fb4170bdab0100054934f6622cdc6df8f9"
+  },
+  "molecules/Naphthalene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 136446,
+    "size": 11930,
+    "sha256": "024849c9f8a9f3d664612d6436ef5b05c9765b17f3c717db4de77a3b13a989a2"
+  },
+  "molecules/Glucose": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 148376,
+    "size": 9786,
+    "sha256": "bc30f882cc196b6715be61ca0a97a7e51fc65a0091f5b8e9ddceed3036fae4d3"
+  },
+  "molecules/Sucrose": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 158162,
+    "size": 11714,
+    "sha256": "c796fdfd47afd6c7deb14c4b54781596cdcddb3e0a62417c5f271d180ff2e581"
+  },
+  "molecules/Caffeine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 169876,
+    "size": 9978,
+    "sha256": "5486bef0024fc18d9c6ad0ef733c93e797ac32c944430a78576fbe86dc1fb8e6"
+  },
+  "molecules/Theobromine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 179854,
+    "size": 9832,
+    "sha256": "b0686fe23d62d2838282423b2e41fd33fd1eb38bb3b0c45da6ddc5fbe72744d7"
+  },
+  "molecules/Nicotine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 189686,
+    "size": 7998,
+    "sha256": "901c594ad903800d38add5d1f1690f01aa133380124d8595450dd884038f07e2"
+  },
+  "molecules/Quinine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 197684,
+    "size": 10938,
+    "sha256": "2ab7acefb3230d55511f1e7253030bfd2e294da4e2eeadfbad4fe0dc483403eb"
+  },
+  "molecules/Aspirin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 208622,
+    "size": 8870,
+    "sha256": "efd8798a2cb53625d10046708fed11e7676ad9a2b3d1e3eb7c54932caca1eee7"
+  },
+  "molecules/Benzylpenicillin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 217492,
+    "size": 9460,
+    "sha256": "bf602e680cc8efa415c918bb9bf2cabf544da77f015650510b0ed7358112b8d6"
+  },
+  "molecules/Vanillin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 226952,
+    "size": 8256,
+    "sha256": "7a60e0b1feb712db66b5fe8841b6d10996f1a2e8871b4ee4b228997a354d9439"
+  },
+  "molecules/Menthol": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 235208,
+    "size": 6204,
+    "sha256": "19e901465723415f2fada197177a26a910fd348d9cd9f301ecc8329b284eeaaa"
+  },
+  "molecules/Capsaicin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 241412,
+    "size": 6222,
+    "sha256": "7f46a6c5fe6f16ddc86991fb9672a54d20be84608f6509586161d2feb2a510fc"
+  },
+  "molecules/Cinnamaldehyde": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 247634,
+    "size": 6792,
+    "sha256": "68e6d0fc2c9645ba33b8c7ac969f8d774314c8c9075ccf6c797cd43940083aaf"
+  },
+  "molecules/Limonene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 254426,
+    "size": 10652,
+    "sha256": "1a9e1c10ece5edc14b55b163f2025302d9eebaea4b231850901066ba4e825a8b"
+  },
+  "molecules/Camphor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 265078,
+    "size": 9896,
+    "sha256": "cddea4dc259fd1df16218a9306ae315ab91bb9b5e226acc146912e44bb52299c"
+  },
+  "molecules/Adrenaline": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 274974,
+    "size": 8678,
+    "sha256": "2ae0ecfa52e6674adfe77943d6bc3d4b6e53289d68f3705a9a355986e3cfe4c8"
+  },
+  "molecules/Dopamine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 283652,
+    "size": 7560,
+    "sha256": "66a124c504bcf2f90227115e03268c05cafb20a32a81b08563aa80f1d98b790b"
+  },
+  "molecules/Serotonin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 291212,
+    "size": 8940,
+    "sha256": "9ecc461e6f103a1da0cbac96e81e63a27db323800c01458015ab89376bda5715"
+  },
+  "molecules/Cholesterol": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 300152,
+    "size": 8030,
+    "sha256": "1c084e409a328da627c64d8f3ae3ab1270e476251e75b66b7062eb49aa7459dc"
+  },
+  "molecules/Indigotin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 308182,
+    "size": 8986,
+    "sha256": "793404ed1b6a52bd090fba1821bee3582ae9dd9985da7df1fce0d3ff597f7b98"
+  },
+  "molecules/Beta-carotene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 317168,
+    "size": 5390,
+    "sha256": "24c6c37cdf8e4c1974f8cf4e96413c75533ce47d9a0b745c2bc72d04bb94c2be"
+  },
+  "molecules/Adenosine triphosphate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 322558,
+    "size": 11362,
+    "sha256": "2fd67045914a1da75e4d6e3626914106464aef33eec3e48cce4d06f44b3f267e"
+  },
+  "molecules/Cubane": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 333920,
+    "size": 12296,
+    "sha256": "d04031847217e55371d0c475aeb5dcc3111ef286b3a4ffb23cd6d6b19615f1d2"
+  },
+  "molecules/Buckminsterfullerene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/molecules.bin",
+    "offset": 346216,
+    "size": 28286,
+    "sha256": "bf3a9d531ba87bf73d7917e683d5149dddfb6ac90acf8a2566a40ad202702a80"
+  },
+  "chess/Italian Game": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 0,
+    "size": 22502,
+    "sha256": "7ff13fa7623dba825ebf748809b77261326d4747438755d4151fd27481f708ad"
+  },
+  "chess/Ruy Lopez": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 22502,
+    "size": 22542,
+    "sha256": "70e2a149a9b4e1dabf944dbc6e9464a2f17cda88efeaef2127c22775253d1190"
+  },
+  "chess/Scotch Game": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 45044,
+    "size": 22590,
+    "sha256": "92db32c28107e353ab8a4b03601be9a8fc005ef3df7ab0bc9126eb10e6ce04c1"
+  },
+  "chess/Petrov's Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 67634,
+    "size": 22814,
+    "sha256": "4525bbb1b5e47b9f0ededddf898e097bb11daccba76464447ff368a27a456f49"
+  },
+  "chess/Philidor Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 90448,
+    "size": 22924,
+    "sha256": "8199fc5e6c69432cc6686d18dd4a35793d7b556630bcba7441195905270e393f"
+  },
+  "chess/King's Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 113372,
+    "size": 22822,
+    "sha256": "0f2a41b30ae185544b4992b556e60dadc502caebb7e776d3d31501559c358859"
+  },
+  "chess/Vienna Game": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 136194,
+    "size": 22822,
+    "sha256": "6cd59e56263a7983002068de7e40bc50dc6de554cdf299199ee21bd695c6e56a"
+  },
+  "chess/Four Knights Game": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 159016,
+    "size": 22696,
+    "sha256": "3b1f4f672b55dfb593ba9c9cab582725c8f40870e18b9358ecacd45e8d2435ae"
+  },
+  "chess/Evans Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 181712,
+    "size": 22616,
+    "sha256": "6d57ee0d024ce4f659ea061e34cff90aee95b24751b475b457a11ac3d17234b8"
+  },
+  "chess/Fried Liver Attack": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 204328,
+    "size": 21482,
+    "sha256": "c597c068171c8ed8f1b166e0aabc748e6fa2bcacb632d06f98fc49c3f3cd299e"
+  },
+  "chess/Ponziani Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 225810,
+    "size": 22600,
+    "sha256": "beb4c8773647b296b3b3a8c6c667e4840876402cf50c3c1fe387c6d99805c120"
+  },
+  "chess/Danish Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 248410,
+    "size": 22290,
+    "sha256": "8a0baf67f54377a78a9b362ac2641fe4bd5f351559e12bc14cc3cbf6188f1e5a"
+  },
+  "chess/Bishop's Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 270700,
+    "size": 22896,
+    "sha256": "956117fd354724fc4888c4ffdf6332f1219d6e2aadbaf1274dd325dd5ca0eb75"
+  },
+  "chess/Sicilian Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 293596,
+    "size": 22740,
+    "sha256": "560748c2f5ea52aaf42913e988e8cb7ccb5d3178f758ade1d37a68d1cc0b0d31"
+  },
+  "chess/Dragon Variation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 316336,
+    "size": 22040,
+    "sha256": "6b4d893cb1d2e2e0e1ad6750ef61fb2dade29eb691965be7dd0cf0c8494a45b3"
+  },
+  "chess/Najdorf Variation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 338376,
+    "size": 22026,
+    "sha256": "b9feb47f36ae36993c16866fd00f225aca2498d2e1add9a97815e8eaccaa57e7"
+  },
+  "chess/French Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 360402,
+    "size": 22632,
+    "sha256": "e4881187a4979a3779fc106e8e1fc9e552b386a70f96f385d7650ed45585f808"
+  },
+  "chess/Caro–Kann Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 383034,
+    "size": 22684,
+    "sha256": "b889725f46b8946c4d5347228effb84982da32993b9166f7d9aef8fe7db3dd0e"
+  },
+  "chess/Scandinavian Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 405718,
+    "size": 22972,
+    "sha256": "f177acf94a99c352e280b9ae13a2b47370ce7cf8e218bce0963f676d96b8ccfc"
+  },
+  "chess/Pirc Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 428690,
+    "size": 23098,
+    "sha256": "b551bab2b40a1dc0026dd4cfcc279ab4a8260ba59c5f0820c40ceba509f6db47"
+  },
+  "chess/Alekhine's Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 451788,
+    "size": 22840,
+    "sha256": "7e6fd4589904e97fe7decda3abb390bc311e8ef840c8e3d100d2f047c06e1a1a"
+  },
+  "chess/Queen's Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 474628,
+    "size": 22866,
+    "sha256": "d2d5e748e290960550b65c72d7c68a33b715e72d6a84cb50cba739dd17f95edb"
+  },
+  "chess/Slav Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 497494,
+    "size": 22728,
+    "sha256": "6b10b4667e4b5651ecb57b2cd1b500f878e94fc9b90faf733a75ad5595be75a2"
+  },
+  "chess/Catalan Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 520222,
+    "size": 22932,
+    "sha256": "b32540aec61b8f27ceba5af11868224d9ffebd9027d435543a9c3c6e308c4893"
+  },
+  "chess/King's Indian Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 543154,
+    "size": 22956,
+    "sha256": "bd5053717c9f8074d96d8dbc185fcc49855a868ac5e8575cbbc6b0630dd1ed6d"
+  },
+  "chess/Nimzo-Indian Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 566110,
+    "size": 22864,
+    "sha256": "4460e59a5bc66626abeec223c33ae14eaaefd643575fa4dff2a660a671e6bb10"
+  },
+  "chess/Queen's Indian Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 588974,
+    "size": 22974,
+    "sha256": "b1531d6c8ccb6750f47a6bb6d856497a66199f3908aeba04ca6a7fe10cd63fdd"
+  },
+  "chess/Grünfeld Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 611948,
+    "size": 22994,
+    "sha256": "0da4cdfa2a1de2787f88b27bfaf960979001c5cdb62c299b567d4070addec4d4"
+  },
+  "chess/Modern Benoni": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 634942,
+    "size": 22862,
+    "sha256": "1395c67da8fdefabcf6a1a424ed98addf6b09df9236526c9f7335bc6a37f0136"
+  },
+  "chess/Benko Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 657804,
+    "size": 23000,
+    "sha256": "739340ecd9af32fb36a10a6a67741124ad8b09a348f047125663410879347c91"
+  },
+  "chess/Budapest Gambit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 680804,
+    "size": 23036,
+    "sha256": "ea00c997c4aae1dd87abb1bab5447d89b4a7721002cc5e832c4b0be5cba8a9df"
+  },
+  "chess/Dutch Defence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 703840,
+    "size": 22916,
+    "sha256": "03d19c1ccbcaeba94e9e025e8dd4248e6940f73128659cab3d7a6c6353493250"
+  },
+  "chess/London System": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 726756,
+    "size": 22782,
+    "sha256": "393571a804ee3185f9c03419f7c5a853df7e7d2d9f06f575e74b218bccae572b"
+  },
+  "chess/Trompowsky Attack": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 749538,
+    "size": 22930,
+    "sha256": "d6e0086e9951ce6221b225dfd3fe91753b611fd15fa974743b73561cfd5f5343"
+  },
+  "chess/English Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 772468,
+    "size": 22842,
+    "sha256": "722b1810f5e030ca73b8e0f53b72a7ddd4a899c57c316f1dce7b9b0d3033cbbe"
+  },
+  "chess/Réti Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 795310,
+    "size": 22794,
+    "sha256": "289970d2b59e0e36a4df78a16fbc1227ea0e2b86d0b0479233634bba5691de4a"
+  },
+  "chess/Bird's Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 818104,
+    "size": 22838,
+    "sha256": "bc77e5846b7bdf451b60becf63d672a0e13d276d78c1f1de7622a65bdae83e4b"
+  },
+  "chess/Larsen's Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 840942,
+    "size": 22756,
+    "sha256": "cc8b80b0cb1970e8c6bb4c76db7875b4b6847beba193f062590e808aa15a950b"
+  },
+  "chess/Sokolsky Opening": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 863698,
+    "size": 22832,
+    "sha256": "3cba92e6df74e8f26f8fccbaffeea54b65245bdfe5d90357a459734bdabd937f"
+  },
+  "chess/Scholar's Mate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 886530,
+    "size": 22554,
+    "sha256": "be5edbb09d1aa1060dcbc94f22ef9a526724ac3efc472b536be0e8f257fa9ae0"
+  },
+  "chess/Fool's Mate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chess.bin",
+    "offset": 909084,
+    "size": 22672,
+    "sha256": "0b7cb6adba3100e3bbb019c75542c2c87184e5926e51e6df468eed0d6e4e26af"
+  },
+  "solids/Cube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 0,
+    "size": 9656,
+    "sha256": "3c140620b87a4b2176aaf6a1eacf43addd17ca0b32481cc396d16d4ed5742dca"
+  },
+  "solids/Tetrahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 9656,
+    "size": 8604,
+    "sha256": "72cc6f9930f96e50d64597ef6eda6af7788954bc9911c94fc6d5c3106d416dce"
+  },
+  "solids/Octahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 18260,
+    "size": 11754,
+    "sha256": "89a3f79246aff163d568c641d3599a688e55f2b11eef86c27e6955a42c7d3690"
+  },
+  "solids/Dodecahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 30014,
+    "size": 13444,
+    "sha256": "b9c8e866887949fff4e58b7c721545c09e9df4f439084d4c6c51efe09b3d8030"
+  },
+  "solids/Icosahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 43458,
+    "size": 15750,
+    "sha256": "47dd679413bee4ad29cded20c95899f6a462fa8b8aff31f47d5dcf850bab681e"
+  },
+  "solids/Truncated icosahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 59208,
+    "size": 17804,
+    "sha256": "c959e744724d5ae58295b4e55990476060f4c38a13fb1fca72e43566b3459407"
+  },
+  "solids/Truncated octahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 77012,
+    "size": 14682,
+    "sha256": "cb74950fb3b429d64631b48ab6b01090e832ec94b9d67597ef58e40740d294f6"
+  },
+  "solids/Truncated tetrahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 91694,
+    "size": 11702,
+    "sha256": "315a27b6f53413870b20768c8e8140c49dbc0fe8ab8c1a4cf10f7a0ff34ef593"
+  },
+  "solids/Cuboctahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 103396,
+    "size": 15456,
+    "sha256": "d67e965d0ba2fe13acf59e3a703e1272a2a8a260243633a1daf48fcc1fae7b6b"
+  },
+  "solids/Rhombicuboctahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 118852,
+    "size": 17748,
+    "sha256": "95814b4f9e2fef96032b31bdd37fb90fa7edf34d3265ddbecebb839e934a8101"
+  },
+  "solids/Icosidodecahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 136600,
+    "size": 13638,
+    "sha256": "f58525a7f6528bf1aad53a4a8cc740788cf8373ce7c341654541affe86d4fbdf"
+  },
+  "solids/Snub cube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 150238,
+    "size": 20960,
+    "sha256": "49d21565ffe375d95675d353ea05533bc218e79c35499f516e54b0a4a9c1289a"
+  },
+  "solids/Rhombic dodecahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 171198,
+    "size": 17154,
+    "sha256": "9a80caae897e63ba043919e9f8d0847298a6c26ba7d5010d5bcd35df09807975"
+  },
+  "solids/Rhombic triacontahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 188352,
+    "size": 21694,
+    "sha256": "a536a43b68956e3b3a3e2f21534bd3bc5cb2e9b206b6958d9b407c9bb4ce2d03"
+  },
+  "solids/Small stellated dodecahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 210046,
+    "size": 25250,
+    "sha256": "60303e06e479f7eb4e5fcfe1efa73fdb73a28beed43cdae22be9886b5ddcd790"
+  },
+  "solids/Stellated octahedron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 235296,
+    "size": 16224,
+    "sha256": "bc04c7a0c9a59b162080c9aa08d77cf9cfd52a0b9629de957b90bf260b94356f"
+  },
+  "solids/Square pyramid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 251520,
+    "size": 9508,
+    "sha256": "0f22747174893145d649f2ad006e31425acc1c65df83ef77deabc6a13c28d7ea"
+  },
+  "solids/Hexagonal prism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 261028,
+    "size": 8458,
+    "sha256": "4f7cf1eee2c00b897be54d7dade6a2d50fcb27bae79dc9dd7eaea6eedeec092c"
+  },
+  "solids/Square antiprism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 269486,
+    "size": 13620,
+    "sha256": "afbeb71b3c09719e1b6eee805d15b96c06c876f0f67d6c285d39020d3527485f"
+  },
+  "solids/Parallelepiped": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 283106,
+    "size": 14708,
+    "sha256": "e0b7937230e4314f6dfd5ceb411f078ad360e713d6cc3e38e062447a8b1d78b3"
+  },
+  "solids/Frustum": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 297814,
+    "size": 11788,
+    "sha256": "a85abfa931b496f2f23cd6b5d2b03a774bc5a4a5a3389391307f544fb08df033"
+  },
+  "solids/Ball": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 309602,
+    "size": 7216,
+    "sha256": "8bb009746e3d732252e9072d2cc3d1bdca12ff4a77247ac3189d6788d9c1130a"
+  },
+  "solids/Ellipsoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 316818,
+    "size": 10100,
+    "sha256": "baa83656fcf7329b91c42973b359a957bac0603ad840feb42671966197a7251d"
+  },
+  "solids/Cone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 326918,
+    "size": 6336,
+    "sha256": "33069dfd121d60380a25ce1f0bc66f40e12375136166fa49fa7e942af1a62254"
+  },
+  "solids/Cylinder": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 333254,
+    "size": 4310,
+    "sha256": "dd6bbc03c77bd0d1f8008f6f18265f3652db69958b5abf765669e460d37b57ea"
+  },
+  "solids/Torus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 337564,
+    "size": 14182,
+    "sha256": "9ea6c6b15047c38ec6908d3e661158d7e42370317613bc175e819620f5820ec4"
+  },
+  "solids/Möbius strip": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 351746,
+    "size": 14102,
+    "sha256": "a73b69a9456c7b216b064a83a3f21e7e7309ad9ed33669fe0a73935194ca7170"
+  },
+  "solids/Klein bottle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 365848,
+    "size": 9944,
+    "sha256": "99e15ee15d6b73eaa1110755d8574d4fc1436ed899aa72c1c1deb3f834772bb2"
+  },
+  "solids/Helicoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 375792,
+    "size": 12552,
+    "sha256": "0f63a8ab2ebde8843823831efebbee27b24b6edfa960915c5ad52186ae47a83b"
+  },
+  "solids/Catenoid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 388344,
+    "size": 18870,
+    "sha256": "33d4104736eaa277793c66fa17b372c1a554df7ae77ed0c98aeab23307a045c3"
+  },
+  "solids/Hyperboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 407214,
+    "size": 21398,
+    "sha256": "dc205845b62db23f16602d2326a27e35bf6dd589758162e4348539cd56104f98"
+  },
+  "solids/Hyperbolic paraboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 428612,
+    "size": 12894,
+    "sha256": "7f4ef7e2f0c872117737523a97a22822df8e174c116bfbbb1aaeecf50347b6f8"
+  },
+  "solids/Circular paraboloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 441506,
+    "size": 10394,
+    "sha256": "81023cb39313a83ad62e0da602c95abead7f95f3476e5856569cee5658f0a898"
+  },
+  "solids/Pseudosphere": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 451900,
+    "size": 7792,
+    "sha256": "719e192070e2d62064ed4150b61318aa25fad3f91382c0f6809d2e3d6b9bbb16"
+  },
+  "solids/Gyroid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 459692,
+    "size": 25432,
+    "sha256": "ffc790c011358493ce86c9ba29558a61241ed67579cfb65a10baafbca19af77e"
+  },
+  "solids/Menger sponge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 485124,
+    "size": 32008,
+    "sha256": "4394375bbb08ba83ddc6a94ac9f391235de1e22916fe3e802fd2eec19a27f6b7"
+  },
+  "solids/Tesseract": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 517132,
+    "size": 22052,
+    "sha256": "c58f294e7de98f21a702b58bc2fd4e463815c7f09cff2f7b40daf2dde7635f34"
+  },
+  "solids/Gabriel's horn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 539184,
+    "size": 9138,
+    "sha256": "31430c5e65ef6d03bc664b2616534c9265aedc8752de77267e20f4dc28a069aa"
+  },
+  "solids/Steinmetz solid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 548322,
+    "size": 6064,
+    "sha256": "9c0649b7aa7c968cada5415ff63c0fb388f200520d257e1c9a889e0a4c10e36b"
+  },
+  "solids/Sphericon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/solids.bin",
+    "offset": 554386,
+    "size": 7182,
+    "sha256": "6ce17b60b4097d50fee51e12646192ee38f8835796f6ec7aca34060d68ca0fd1"
+  },
+  "curves/Circle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 0,
+    "size": 8728,
+    "sha256": "2537b5d938df70f1ea1a5ded5e6f4dc051b04e97534aa9f6e34d39fdae7820e4"
+  },
+  "curves/Ellipse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 8728,
+    "size": 7502,
+    "sha256": "e310b6bfffe4a1d4be5a7386bcec767430b42175d22db73d0a535e40c4fa9eca"
+  },
+  "curves/Parabola": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 16230,
+    "size": 7136,
+    "sha256": "fb406ca2a076844ea777f4e5fafed364a0f06a2019854fa84f4142b8b3c11c75"
+  },
+  "curves/Hyperbola": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 23366,
+    "size": 9872,
+    "sha256": "02e04bcf0f2c50b9b68abaf60661f7868a2d908a173a255a79a7b173830443fd"
+  },
+  "curves/Archimedean spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 33238,
+    "size": 19784,
+    "sha256": "b6aff3500f42dec7e0ea9a658a247610ee01af2fc2e121dae9b0ead3cce6b94f"
+  },
+  "curves/Logarithmic spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 53022,
+    "size": 9008,
+    "sha256": "587455cc868e806eb7cd3f56bb09e693f0d20a299586ac7ddf41938c164f5b7a"
+  },
+  "curves/Golden spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 62030,
+    "size": 8436,
+    "sha256": "d602661f77f96b189bee70fcd80eb25cf46b91f399abe84b51a0d5e2e1d7bf4b"
+  },
+  "curves/Fermat's spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 70466,
+    "size": 37230,
+    "sha256": "c9607089aea6e7e03061d162639616d0b7e704c086469c5723c6ff8999f295db"
+  },
+  "curves/Cycloid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 107696,
+    "size": 5928,
+    "sha256": "712af6312d071fde452a95b551f5e710ad535d00c5db109fbb81b903ed06b81b"
+  },
+  "curves/Astroid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 113624,
+    "size": 8480,
+    "sha256": "b11583e68b4e78227201c4f2d941b05924a52937388b1e3b57dc84ebec3cfbea"
+  },
+  "curves/Deltoid curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 122104,
+    "size": 8378,
+    "sha256": "9edb1c9332590678c3b43ac5a8d59d7e7d1816347806b9b80ace1b30c3edaf20"
+  },
+  "curves/Cardioid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 130482,
+    "size": 8482,
+    "sha256": "75853ccbe4cfd3ddd39e4bb4ad3580cebceb765a6bd6c44b9893eeb94c66cff8"
+  },
+  "curves/Nephroid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 138964,
+    "size": 7222,
+    "sha256": "ef7f475c0c1a95af3aebc616aa1c9ffc348c8cc9864db781e7a5e50de628a3fb"
+  },
+  "curves/Limaçon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 146186,
+    "size": 9706,
+    "sha256": "7aa9fac21b86beede24ad703511371f0157f9c622169b6b9d9b0e21fa9941427"
+  },
+  "curves/Rose curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 155892,
+    "size": 15824,
+    "sha256": "3f55617028ba1331e314fda9c134cbceae2a57f76ea4c43125d2159f9725b4e8"
+  },
+  "curves/Lemniscate of Bernoulli": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 171716,
+    "size": 7202,
+    "sha256": "c2433b254fba00290b3266de888dfc676d05ecd6dc491a7e0551585d89cb516a"
+  },
+  "curves/Cassini oval": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 178918,
+    "size": 6590,
+    "sha256": "cad234daef36ff61ed3c9cc3d951c920b0f14f26a493b976fe41475b7a97d3a1"
+  },
+  "curves/Lissajous curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 185508,
+    "size": 23346,
+    "sha256": "18177156803a243f308c6dd296fe608aa428c0e836cdf94892125db9a4ab3459"
+  },
+  "curves/Witch of Agnesi": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 208854,
+    "size": 5240,
+    "sha256": "e93b081bbe74b1077f42bded358387425523ba8b8086a25b56631d7704c64511"
+  },
+  "curves/Catenary": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 214094,
+    "size": 4924,
+    "sha256": "980c312c0125d561f39b08267fde44c5c4fbcfa19b06250ad729ad3ca4dd3f80"
+  },
+  "curves/Tractrix": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 219018,
+    "size": 4576,
+    "sha256": "a6f1c08201fc66e0a998a2bba93aeb555b838be8a7c9236800d2bf36d3fd8091"
+  },
+  "curves/Folium of Descartes": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 223594,
+    "size": 10884,
+    "sha256": "b3f88c6d8782e1f142013dd1db56131a012312a3982b3c2a7f048aa3eebeb33d"
+  },
+  "curves/Cissoid of Diocles": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 234478,
+    "size": 8772,
+    "sha256": "6ad32a86bdc56fb44c21f97d2f6e682be89de95212bf897a34eb37d2f0d1ef4d"
+  },
+  "curves/Euler spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 243250,
+    "size": 10520,
+    "sha256": "c90b876f605ebd3d0da352ac3d23132d5833802cc51f4b1ce8ddb18c51ee2b29"
+  },
+  "curves/Sine wave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 253770,
+    "size": 5614,
+    "sha256": "d97420b7a4847a03a278288f54c08b609123587a55a9737999590b6b8f257374"
+  },
+  "curves/Bell curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 259384,
+    "size": 6206,
+    "sha256": "6b728c0e6e77644f1685afc897277526b345a48dc40bf946e56d3e0d00cebfc8"
+  },
+  "curves/Superellipse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 265590,
+    "size": 7124,
+    "sha256": "845b6443904fd59ebee5c915b5d61b2a0dea14fc15f3df6f23bd14de60571517"
+  },
+  "curves/Reuleaux triangle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 272714,
+    "size": 15232,
+    "sha256": "6d17580e1e1456599254499192f3bf545393e92713ab2b9fb580d3620e88327b"
+  },
+  "curves/Koch snowflake": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 287946,
+    "size": 11812,
+    "sha256": "9c1f4cd9d4485b923edd914985bd0f531a209d2206d4d98979f9a2466ca1cf0f"
+  },
+  "curves/Sierpiński triangle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 299758,
+    "size": 23262,
+    "sha256": "3882496af638dbee377db15bd1947bfe23ffa368d9b73f58fd4c7d0b540bfbfb"
+  },
+  "curves/Sierpiński carpet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 323020,
+    "size": 6352,
+    "sha256": "36a3e62f51d55e05c2342a2c4c5a1bccc6d116c4f98ee2fd53e2d4983046deef"
+  },
+  "curves/Dragon curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 329372,
+    "size": 30892,
+    "sha256": "886b3eaa823e5623e306ede9b86670629606f3ec8185cd057355b7323bce916f"
+  },
+  "curves/Hilbert curve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 360264,
+    "size": 36152,
+    "sha256": "3407ab317663be35aaede5d1ecc89fb53c1cbfc56024e678be49e7b522b6fe88"
+  },
+  "curves/Barnsley fern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 396416,
+    "size": 17050,
+    "sha256": "67cfd580256a82ed751ab83fef477a611080ae52abeed532b214cf0cd67f6ba5"
+  },
+  "curves/Pythagoras tree": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 413466,
+    "size": 39534,
+    "sha256": "590cd733182582e0dba3e3dcc6a6a684b9be65176c21fa1acddb02231185f790"
+  },
+  "curves/Cantor set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 453000,
+    "size": 250,
+    "sha256": "7818c9074fa498e447d3d8450c61def3f1f3e4ff0f76b6d8b7422fb6d88cb488"
+  },
+  "curves/Mandelbrot set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 453250,
+    "size": 23246,
+    "sha256": "27eba28d47905978a49583df1cb4c9ed088f3ab93b61e78ada573453baa7c4c5"
+  },
+  "curves/Julia set": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 476496,
+    "size": 45814,
+    "sha256": "ff3677c9e6c2b8e2b899abee1c6ad144664a99fdc34a593dcbdae63dceafa363"
+  },
+  "curves/Newton fractal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 522310,
+    "size": 21596,
+    "sha256": "accd63037a042969b3d4dce6de4d25a2537742189705ee86f9bcfa14b49c3042"
+  },
+  "curves/Apollonian gasket": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 543906,
+    "size": 27640,
+    "sha256": "6c4a6119fb611604986f0a5330d506cefcae4b44138efbfb01505037e9623679"
+  },
+  "curves/Lorenz attractor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 571546,
+    "size": 71822,
+    "sha256": "568874c693961dc88aab77c333a63fa65768cafd8bc2c28e114f2e7fbac0cade"
+  },
+  "curves/Ulam spiral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/curves.bin",
+    "offset": 643368,
+    "size": 3258,
+    "sha256": "303c6701597d8c5da13e4fc8efc57fb0738badce6bb2ba0867fe9e7f91b52172"
+  },
+  "illusions/Müller-Lyer illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 0,
+    "size": 1760,
+    "sha256": "38fb9022ec005c521b5445d3ce3dc9a670ea282648be04e15a1928751d28d28e"
+  },
+  "illusions/Ponzo illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 1760,
+    "size": 6802,
+    "sha256": "9a37377776b9985eab58a3907c1d8c43ecb1d06e4c78edac546bb10cc0016968"
+  },
+  "illusions/Ebbinghaus illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 8562,
+    "size": 12008,
+    "sha256": "2c898f2e3cb4b56a6ea7f524e8a926d5aa015b14446cc7a88096587285025406"
+  },
+  "illusions/Delboeuf illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 20570,
+    "size": 8786,
+    "sha256": "22a27fa0fc0bda77c557f80269a6b45dd5b17defc05756628a5a23354ea0454b"
+  },
+  "illusions/Jastrow illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 29356,
+    "size": 8828,
+    "sha256": "aaac1a3e2d1ac5b43f09e1ca7e1b31c6ac3f72d8cbc855e1246308a0b95ff8af"
+  },
+  "illusions/Vertical–horizontal illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 38184,
+    "size": 616,
+    "sha256": "569f9c09c6f2a9e4c9565bd6eec7f70d71f22efc2005b262010c69fb7dfb744e"
+  },
+  "illusions/Sander illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 38800,
+    "size": 5924,
+    "sha256": "9a16f025dc2553dd89cee70610709ba44ea6d3c694534a6dc200ba5b4468e5a4"
+  },
+  "illusions/Shepard tables": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 44724,
+    "size": 8400,
+    "sha256": "f2f98af4a4c3dcd2c8c144c996f93b50db30527518a2f00c5c71a7d4476b857a"
+  },
+  "illusions/Oppel–Kundt illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 53124,
+    "size": 696,
+    "sha256": "46ccd9e5d473a05b932d4e9dc66575639e7745afc9d885db853338c5853238d2"
+  },
+  "illusions/Hermann grid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 53820,
+    "size": 1032,
+    "sha256": "b018da3f3c66882100e4d3c06992a76440e15d329d5bf63bab176fb4545de646"
+  },
+  "illusions/Scintillating grid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 54852,
+    "size": 908,
+    "sha256": "2ff3170ae1b98a73fe31a02e1a65e573af3d9ec7a5c80f8d98acc96aba2a8c10"
+  },
+  "illusions/Café wall illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 55760,
+    "size": 2170,
+    "sha256": "6a32ebf8390207173d8dbaa926c679d2ba3c2ad3f090cb4813a6da5bb9a08f8f"
+  },
+  "illusions/Zöllner illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 57930,
+    "size": 4430,
+    "sha256": "bdae9a536c4d4e1f44e63b1d195fead4ba1412b199bc2fd8a7e491b5e679b804"
+  },
+  "illusions/Poggendorff illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 62360,
+    "size": 1856,
+    "sha256": "9e8099592fd2277b22ece33b36a380d2f0fe906c56ebc648cd80af79007a5212"
+  },
+  "illusions/Hering illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 64216,
+    "size": 66308,
+    "sha256": "1503bd56e2c04e0cbdf6e8d64593f011e5b4b29ae9d92c126f409609285fca83"
+  },
+  "illusions/Wundt illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 130524,
+    "size": 67506,
+    "sha256": "cbf7c65c3cfbe8c4544ac118244481c0e5f368ec7b5b0717802b609abcf9019f"
+  },
+  "illusions/Orbison illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 198030,
+    "size": 80894,
+    "sha256": "c545f9b116f934d005d65641c35cc5a193c544efdf55764ddc2c05ca6f4eeb03"
+  },
+  "illusions/Ehrenstein illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 278924,
+    "size": 9486,
+    "sha256": "84b0a77a4c595c9e08906c28ab6f34e266ce603ecc90caa367c5560735f237b4"
+  },
+  "illusions/Fraser spiral illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 288410,
+    "size": 76940,
+    "sha256": "39c0838b4da021f917c8d45706d2f83647eb9e5c635b569a1501692571794e67"
+  },
+  "illusions/Kanizsa triangle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 365350,
+    "size": 6386,
+    "sha256": "770f11965ec5f1e59bd3e8ba247c41f38202bcae1abde90a8fba4e208c30093a"
+  },
+  "illusions/Neon colour spreading": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 371736,
+    "size": 4366,
+    "sha256": "c7e62439811419bf014757cb526e9dfdebf9b616897e324c23619e4038359572"
+  },
+  "illusions/Necker cube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 376102,
+    "size": 2462,
+    "sha256": "9b76e39effc10e35bcb1e97e0481c6140da20aef803cf6c601fa5b61bf2aaa16"
+  },
+  "illusions/Schröder stairs": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 378564,
+    "size": 5442,
+    "sha256": "1b2b0ea86f86fb8f485869afdb95e1d765fc6ef9a1c571d61d7536c02618adc3"
+  },
+  "illusions/Penrose triangle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 384006,
+    "size": 10398,
+    "sha256": "4c84e739b1b31f1217ec85bb51c7e524405dec536c6c53c4c3853c98508fad74"
+  },
+  "illusions/Impossible trident": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 394404,
+    "size": 3070,
+    "sha256": "7642c787dde8a9ae446a4dace76dd91fb08c0f64d695e37f8404967102d3a7e3"
+  },
+  "illusions/Impossible cube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 397474,
+    "size": 4664,
+    "sha256": "c5295ef01fe36d49fec69b71bb392f82c35ffe66081195916d8dd67f8f947d8c"
+  },
+  "illusions/Rubin vase": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 402138,
+    "size": 6354,
+    "sha256": "bfc7f928cc78ef4eb8e9540a201d37108280914d2cbd867a5c0aa1b1ec46e854"
+  },
+  "illusions/Simultaneous contrast": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 408492,
+    "size": 302,
+    "sha256": "4f89449ac5f009d555078192d28f32ccaf5e072f933e11a69a7ee9af59116129"
+  },
+  "illusions/Mach bands": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 408794,
+    "size": 232,
+    "sha256": "37f47224777ea02188d9f473f25c95a10144426933d859e71f781a837bdf28d4"
+  },
+  "illusions/Cornsweet illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 409026,
+    "size": 674,
+    "sha256": "9c33b437d7b6234b04b2e359157027745ed927a432792b9ba0e951303e5698c4"
+  },
+  "illusions/White's illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 409700,
+    "size": 926,
+    "sha256": "2d1a67761439d4578ecf29dcf9529ab8be4dd93e8779ed7954bbc7427affbccb"
+  },
+  "illusions/Checker shadow illusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 410626,
+    "size": 8852,
+    "sha256": "accdb63a1c9f694e9efcf758a8b75c560cc74b30d731dc7cf7f578e5c6b4d932"
+  },
+  "illusions/Moiré pattern": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/illusions.bin",
+    "offset": 419478,
+    "size": 43784,
+    "sha256": "f63cd1fc65e73d16d0cff34d8c68bbc8b15fbd39bbc6babeeaab2458814b91b5"
+  },
+  "notation/Treble clef": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 0,
+    "size": 7128,
+    "sha256": "c27966a7f1b02b0914be0c9e222cd1b0319ccf8319596fdf8b999ec41646fcf9"
+  },
+  "notation/Bass clef": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 7128,
+    "size": 4028,
+    "sha256": "f3c74c411d0f5578deb22326190834106bffc947e1978d5c6a47fd24bc4df4f4"
+  },
+  "notation/Alto clef": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 11156,
+    "size": 5264,
+    "sha256": "f6a2f9397edd9dd2e49e949110ffc2ee072c906f525f08378169b9b239c9d954"
+  },
+  "notation/Staff": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 16420,
+    "size": 336,
+    "sha256": "5c6ac5fa7c6d6ba6fbee4d0df7435b1189decac1106598566f1db3dbd0d4b134"
+  },
+  "notation/Whole note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 16756,
+    "size": 2338,
+    "sha256": "ce7d41d5a97135e8813136e266ea62488bf7e29641e7ccdfefc333203252c1c7"
+  },
+  "notation/Half note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 19094,
+    "size": 2602,
+    "sha256": "b9fab3db1baa7effd69c239efe02510e502cef4a7e5c9e0fcff372d599cdfa00"
+  },
+  "notation/Quarter note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 21696,
+    "size": 2246,
+    "sha256": "45899ece47a34a9a89c5b5abe338ff2adb22343145bca333ae37c67e7837a6a9"
+  },
+  "notation/Eighth note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 23942,
+    "size": 3230,
+    "sha256": "f5961e93c26fd7706f7f2b93fdf5b454a1c9828ad6ae01832088f5adef5890f3"
+  },
+  "notation/Sixteenth note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 27172,
+    "size": 3390,
+    "sha256": "4a70430d83abdc099ab90ace8083cb5b5f75f2bdf95b6c5be0486bce5c9db68c"
+  },
+  "notation/Beam": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 30562,
+    "size": 4044,
+    "sha256": "00f7d8dbf0b9b9cce801b9b88d999dc6a63f8dc0a0305ce9e9865a25c4707634"
+  },
+  "notation/Dotted note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 34606,
+    "size": 2812,
+    "sha256": "b379a3d7e3bb23ad29174254ce8afe819c5576e71830673edbf42271f6ccc632"
+  },
+  "notation/Triplet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 37418,
+    "size": 4472,
+    "sha256": "84ee267d2d76a856282fe12cc0ecc3492c653f8d49f0cd50edd94f832f72a3e1"
+  },
+  "notation/Whole rest": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 41890,
+    "size": 874,
+    "sha256": "6832b290b9f970e2028d31c8b96541bc86e64ff402a9cf08c82a5d7636b430ef"
+  },
+  "notation/Half rest": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 42764,
+    "size": 826,
+    "sha256": "15980324c2f2d232ea97b9e5bf417f699effeff2c32cf367dc5621cfdd86b9f9"
+  },
+  "notation/Quarter rest": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 43590,
+    "size": 2702,
+    "sha256": "8aaad09bb1df93fdc284c2929c443f364d28d179bd3e310a85af927b6353ce03"
+  },
+  "notation/Eighth rest": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 46292,
+    "size": 2260,
+    "sha256": "151f18748c67689ae95aabd8e887f1141d79031dd93e1b3a6befa5eaa7a51453"
+  },
+  "notation/Sharp": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 48552,
+    "size": 3482,
+    "sha256": "0a27dad5accf997844086be2810ef934375c686dfd728b70580519dfd253aab7"
+  },
+  "notation/Flat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 52034,
+    "size": 2956,
+    "sha256": "8701524c4f132f574b47e97519b55491b7a4ed22b15d430fc4e3b45321b229e5"
+  },
+  "notation/Natural": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 54990,
+    "size": 2906,
+    "sha256": "59ef9d3c71efb7fc2d0640ecd5d005cf44b7ad987f256a6476fd94033652ac0e"
+  },
+  "notation/Double sharp": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 57896,
+    "size": 3278,
+    "sha256": "fbaff093f05ac228e1c2fdbd110b07d4c2285076b1453782acd76d4e09a01c80"
+  },
+  "notation/Double flat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 61174,
+    "size": 3782,
+    "sha256": "beb916c5197bc121ce15aa9a846f0737253cfa96a868a17681cdea066629fbc7"
+  },
+  "notation/Key signature": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 64956,
+    "size": 9688,
+    "sha256": "b8ec020ea640b9513b6f88b8c81ae66f9bd8e68dbfce1d030575980c407c9941"
+  },
+  "notation/Time signature": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 74644,
+    "size": 7752,
+    "sha256": "6b79dbe6733fd04fd85306348e6b3f5e5c75642493f1d50afff2c543c7fbc3a6"
+  },
+  "notation/Chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 82396,
+    "size": 2374,
+    "sha256": "3e1e64e876b4a016341fc6f32ffcdfe8c78102da2b03c7deb4fdc695386ab784"
+  },
+  "notation/Slur": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 84770,
+    "size": 5712,
+    "sha256": "d67d34d755ce4286eaa1ddf02924945c8fd1c760478057d766194405fc0a8232"
+  },
+  "notation/Staccato": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 90482,
+    "size": 3772,
+    "sha256": "d814c3b4ac831342ee2a151be8dc27aece6e5a41c8d0ea6edbf59b98bb9375d9"
+  },
+  "notation/Accent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 94254,
+    "size": 5238,
+    "sha256": "b605f44471644ab550526e260d694d282c3a466bb34e06b728dc36eb1ec3c93e"
+  },
+  "notation/Tenuto": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 99492,
+    "size": 3610,
+    "sha256": "b0e015fe8664c0a388725665e859ef2bfaed874737877872bc851b314f0a6cea"
+  },
+  "notation/Fermata": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 103102,
+    "size": 3428,
+    "sha256": "801ae83198db7a391bd23a6162bee58ef4466323362a648af735630ac10f9e18"
+  },
+  "notation/Trill": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 106530,
+    "size": 6046,
+    "sha256": "0c6693885e95d0536f80bb97857eb3e9eaf3cb6bf8f2c7662664a63f33b5a624"
+  },
+  "notation/Mordent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 112576,
+    "size": 3462,
+    "sha256": "01dd50f88844ad6b9e91ed27341c7dd765ac4ba8e7f2764521a6c6ad5faf3450"
+  },
+  "notation/Turn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 116038,
+    "size": 3322,
+    "sha256": "fc0738b095cf5cb724132efd59687f6a7819fbf57945c0c9b4d2f220fed9c587"
+  },
+  "notation/Grace note": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 119360,
+    "size": 3536,
+    "sha256": "f3198815ef3c1f71e00ac6c958cba808a49aadeb68e9f1cd284e0e9d1350d866"
+  },
+  "notation/Arpeggio": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 122896,
+    "size": 5746,
+    "sha256": "0311245040fe00ebf6c4362efe98fb4c20f475695468dd78cbcb71a0dee70723"
+  },
+  "notation/Glissando": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 128642,
+    "size": 5078,
+    "sha256": "7819851b91bd4cc1cfe5632ff736af13a4074f07ae264cbc7772d390cf285185"
+  },
+  "notation/Forte": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 133720,
+    "size": 5654,
+    "sha256": "6613ad7d22ba9bd3647aa6f7f98b59d1c23bd36f671c6c72a7ad176ae2639b60"
+  },
+  "notation/Piano": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 139374,
+    "size": 5510,
+    "sha256": "d5a0ae1066f058a0e315b8e4674e5a6c918732ea060b4e07de49a1e4d13be360"
+  },
+  "notation/Crescendo": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 144884,
+    "size": 6696,
+    "sha256": "39be16858b414165055f0d5d04dabde6a0cd65dec02ea832fcb0c5f866e943f2"
+  },
+  "notation/Repeat sign": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 151580,
+    "size": 3664,
+    "sha256": "935e7e7b7b7ca013850ed739442ca137febb2cb7c1f99ceed217a158828fee4d"
+  },
+  "notation/Segno": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 155244,
+    "size": 7594,
+    "sha256": "ce281b9bf52fa009852c38a911212ddee2f45bd1f7eb4573de05a75bce2496ae"
+  },
+  "notation/Coda": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/notation.bin",
+    "offset": 162838,
+    "size": 6652,
+    "sha256": "ef4bbffa861ac173223d9b6c81c810db6695a8e5f584361750fadedb18f6f633"
   }
 }
