@@ -1319,6 +1319,27 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.settings_outlined,
   ),
   _VarietyItem.guide(
+    id: 'orbits',
+    title: 'Небесная механика',
+    description: 'Затмения, орбиты, приливы, чёрная дыра',
+    section: 'Наука и логика',
+    icon: Icons.public_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'atoms',
+    title: 'Атомы и кристаллы',
+    description: 'Орбитали, решётки, спектры, ядерные реакции',
+    section: 'Наука и логика',
+    icon: Icons.blur_on_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'numerals',
+    title: 'Цифры мира',
+    description: 'Майя, вавилонские клинья, кипу, тайские цифры',
+    section: 'Культура и досуг',
+    icon: Icons.pin_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'chess',
     title: 'Шахматные дебюты',
     description: 'Начала партий и быстрые маты',

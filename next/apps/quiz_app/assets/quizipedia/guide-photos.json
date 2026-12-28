@@ -42240,5 +42240,1221 @@
     "offset": 922360,
     "size": 19474,
     "sha256": "a04d8de6a79d9f9cacf59bff0669ec168cf0b5f5c5263b9325fc2d549fdf10e5"
+  },
+  "numerals/Arabic numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 0,
+    "size": 12160,
+    "sha256": "7fc6052e75916e72e2d3516eab677b4c028bd782a546cc1801cc6adc93d51593"
+  },
+  "numerals/Eastern Arabic numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 12160,
+    "size": 8070,
+    "sha256": "33d01e2162ecb9896157b4df26fd25b4b205191a7febd26905b0dd7b052b5ed2"
+  },
+  "numerals/Persian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 20230,
+    "size": 8464,
+    "sha256": "277554929482c7e5bd8b8809d1aeda7dcafacabe66d234d55471bb5ac045f5d7"
+  },
+  "numerals/Devanagari numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 28694,
+    "size": 11286,
+    "sha256": "fd46e0cb1a4acb1236d614ee3bfc40f5ce8de517c5a8ceec38a14fb55eff73d1"
+  },
+  "numerals/Bengali numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 39980,
+    "size": 10576,
+    "sha256": "ac639ed653c02b0d19cb577d534bf45bb17c7f5632608addfad9042808d703af"
+  },
+  "numerals/Gurmukhi numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 50556,
+    "size": 9992,
+    "sha256": "af57b80a675ca8f3f3e8feda19ab590469c6a6ae63059ada546a5aef9fcbef14"
+  },
+  "numerals/Gujarati numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 60548,
+    "size": 11568,
+    "sha256": "e6ab4f926890c599a175ddfacf98a68099b3700a8c80db6a540f9b40b47ab0f0"
+  },
+  "numerals/Odia numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 72116,
+    "size": 10816,
+    "sha256": "b66c49f69eb3876dc578c50c9b55b680fa95a7cd5e2ca064aba3424876b4dba8"
+  },
+  "numerals/Telugu numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 82932,
+    "size": 11568,
+    "sha256": "d6f08a7f0253e77f7956c9badf0e6356944176e58722a317f3fd9dff1c6b0cc8"
+  },
+  "numerals/Kannada numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 94500,
+    "size": 14148,
+    "sha256": "70e1608308e3088a121643ef797ac14ed7dbea6bafeb6ffcd66523a621a66f43"
+  },
+  "numerals/Malayalam numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 108648,
+    "size": 15010,
+    "sha256": "17d668e2b8d6915f57767f925e3e56856ce324973d9b1bd919ee74a649560978"
+  },
+  "numerals/Thai numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 123658,
+    "size": 9902,
+    "sha256": "1afddab10d63efec571419c62a662114b3635ed479cd002cda8334be65a3f207"
+  },
+  "numerals/Lao numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 133560,
+    "size": 13044,
+    "sha256": "ae82f594a903404602af005d67f49616e7b087f08ae5c1199262bb1c2e4a49dc"
+  },
+  "numerals/Tibetan numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 146604,
+    "size": 9752,
+    "sha256": "67a6761863d37e5e057a858bdb675fb2122d1f9c34483d5093695ebf77851c09"
+  },
+  "numerals/Burmese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 156356,
+    "size": 11948,
+    "sha256": "bcf7815d4834acbcd252302dd346beb524725d9960ac13621f867c5b8d9f5f6e"
+  },
+  "numerals/Khmer numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 168304,
+    "size": 11246,
+    "sha256": "d8850314ad9a2dc9eda95caa4d5505f25f75cca71cf4d77a9e870f1b3d01c1c3"
+  },
+  "numerals/Mongolian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 179550,
+    "size": 12214,
+    "sha256": "bdf1b824ae45441f17b39da3d8f6781e8594fb2028e5e3937ff6111628fbd3cd"
+  },
+  "numerals/N'Ko numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 191764,
+    "size": 7256,
+    "sha256": "c0a4c91a44e4b8935411b4494dc0f7dd905d538cb046fbe7d578218f6a409701"
+  },
+  "numerals/Adlam numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 199020,
+    "size": 12556,
+    "sha256": "2f86cd6a76de979a0560c497bd3201d74efd90964d7ae323c25f296971bd433b"
+  },
+  "numerals/Ol Chiki numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 211576,
+    "size": 11560,
+    "sha256": "726145281671e945bc1003e6279559dce10ede220d569c5828d29ca06f8014ec"
+  },
+  "numerals/Javanese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 223136,
+    "size": 13572,
+    "sha256": "b412a0d4f252369f956f38bb0c8c374efb6fd499584e9562bda5dc81ddfa2898"
+  },
+  "numerals/Balinese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 236708,
+    "size": 16430,
+    "sha256": "100c0a19b178f1f0bbe4fb7453f60cc7db56524696e7b8cdcfe0b5439b20a133"
+  },
+  "numerals/Sundanese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 253138,
+    "size": 12634,
+    "sha256": "1d6fbb93a6c24206444710250670204e96d0dc469515c21390ee8c7965e5f9bd"
+  },
+  "numerals/Lepcha numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 265772,
+    "size": 10030,
+    "sha256": "1f476d5950d09977c32964084ecad97ea5df9d76385bccbdc235cdfc530b281d"
+  },
+  "numerals/Limbu numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 275802,
+    "size": 11902,
+    "sha256": "5e343c9f06c37f2d61674cd05472a432c988cc3840e5bb4458d25ec9f178341e"
+  },
+  "numerals/Meitei numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 287704,
+    "size": 12982,
+    "sha256": "aacb39f9fe34cd66dc52b2ca570047c701d23116044bc8b66f8cf70aa93e5d81"
+  },
+  "numerals/Tamil numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 300686,
+    "size": 15846,
+    "sha256": "dec138f41454f7628317facf963ace7b34900ecc2b0f1ff0a64ddc36e8057c2b"
+  },
+  "numerals/Brahmi numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 316532,
+    "size": 12014,
+    "sha256": "d38dfe62768b654f42f08bc03ea6687c6126974fab79c61c7167c243fbe46a27"
+  },
+  "numerals/Roman numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 328546,
+    "size": 8886,
+    "sha256": "842de295575bfbdbca508f28991f86c23b38fb8912fec8b2f43905a3141bbdd4"
+  },
+  "numerals/Greek numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 337432,
+    "size": 15238,
+    "sha256": "2e0ac94d574172099f61469a4a1442c2bf2a568f1370984f458040f56bad1954"
+  },
+  "numerals/Attic numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 352670,
+    "size": 10470,
+    "sha256": "d7156c8a29485d6ff2c49d55dde37a7f041c71a422306ad725b2f3d52f043b44"
+  },
+  "numerals/Hebrew numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 363140,
+    "size": 10908,
+    "sha256": "8ee94a568ab21a6e1d730f0008547d4a8b8a483d11a5fea0abd3a4e2bf0002fe"
+  },
+  "numerals/Cyrillic numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 374048,
+    "size": 14142,
+    "sha256": "edbbad730d239a6c7467de2232b7ec4de3e75ac203306d6e9895a10084dea57d"
+  },
+  "numerals/Georgian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 388190,
+    "size": 15026,
+    "sha256": "624a857145d2a4826929630e28803459a717be273c464fbc23689b2f0eee7ac5"
+  },
+  "numerals/Armenian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 403216,
+    "size": 12476,
+    "sha256": "07a4e0c4d03d9a05f601217457e0d6dda789afdf55d959ebf2259a725c8fefe1"
+  },
+  "numerals/Geʽez numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 415692,
+    "size": 17594,
+    "sha256": "540c6e8c78f7ff26f75dd34d9b76790643dca4f3580d81d4862928323a651b91"
+  },
+  "numerals/Chinese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 433286,
+    "size": 12590,
+    "sha256": "b6befd4b4098e8afd448dbf3e92acf3371e44882b33fd39310f0df579cbe60f9"
+  },
+  "numerals/Financial Chinese numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 445876,
+    "size": 20742,
+    "sha256": "c1a4eb55054b39e67dcef6f38c0fc2cb8c6f6189e2b80cc1d19c5eaa8c2a29cd"
+  },
+  "numerals/Suzhou numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 466618,
+    "size": 9398,
+    "sha256": "af283a20cb036b01325d5746e77b518cea66f1bbfa56bd1a7dfe1014f46af0ed"
+  },
+  "numerals/Counting rods": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 476016,
+    "size": 10156,
+    "sha256": "520885fc26de330c059f327a193e19a0099e94bf8e4556b9d11cc52f30ec05e9"
+  },
+  "numerals/Egyptian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 486172,
+    "size": 11226,
+    "sha256": "a41fabe2148aaa085155d4e10351e7178427e834bd4fc049b9dfb0f3cc1d387c"
+  },
+  "numerals/Babylonian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 497398,
+    "size": 15658,
+    "sha256": "14ab3daafcdebe0b0c3a84449b23e73f416f6ad791109defccbe2b7f1e292746"
+  },
+  "numerals/Maya numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 513056,
+    "size": 11820,
+    "sha256": "ca55d6c0df8b2f11ef1a9081161b6b671d30ddad030395aee54924bd1068afa8"
+  },
+  "numerals/Aegean numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 524876,
+    "size": 12234,
+    "sha256": "01b45b7e619f820e73ac32d5a3246f1e9fe54c56c83e1dabb466e07465b64277"
+  },
+  "numerals/Cistercian numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 537110,
+    "size": 9082,
+    "sha256": "656ac6187806e6b0b321f049f11d0437e6c2292734422d49cc3988db877f2f01"
+  },
+  "numerals/Kaktovik numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 546192,
+    "size": 15542,
+    "sha256": "87954fda42c591511a142f38fab66aa7384bd6e87abfc91a73f7a5dfcccc6d99"
+  },
+  "numerals/Braille numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 561734,
+    "size": 11724,
+    "sha256": "0b95a4eb6a25c50037dd5c06dfb3270f26483ee288c4fc7bb44453426068408d"
+  },
+  "numerals/Seven-segment display": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 573458,
+    "size": 10260,
+    "sha256": "990be866ea1e4ec410b9ab6cd5dff6b3400d95222e4794624aef7a4284bf2ec3"
+  },
+  "numerals/Tally marks": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 583718,
+    "size": 9116,
+    "sha256": "bb7ba07b3f980ca1ff36f85039e14249ab772c7d9efad644233043f2c7836819"
+  },
+  "numerals/Quipu": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 592834,
+    "size": 17954,
+    "sha256": "9320a3a50803e7d782e162ae21c1490b34359e4482d014a4770666a8ef4b3818"
+  },
+  "numerals/Binary numerals": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/numerals.bin",
+    "offset": 610788,
+    "size": 25244,
+    "sha256": "d4bbe3f8400ec9bfd61e3706d00bfbd832474d7cbe963d80ee962c3d737ba01c"
+  },
+  "orbits/Lunar phase": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 0,
+    "size": 18574,
+    "sha256": "f3e7890fd16537d874cd0f7f80d50c66b2af34867946be8529c12ad1d0b9a34e"
+  },
+  "orbits/Earthshine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 18574,
+    "size": 6408,
+    "sha256": "25c063c16f0a47f388bce0375b970404732b4611aae394d4e73affb3292adac9"
+  },
+  "orbits/Solar eclipse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 24982,
+    "size": 9502,
+    "sha256": "d7fcdaf26533a6ce706afd9c44fccdfb4d48a9a4f5f0ffe4cd7ae865e7bd2743"
+  },
+  "orbits/Annular solar eclipse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 34484,
+    "size": 12174,
+    "sha256": "c6d8c904d6c642279ea067a777c808b9be75018fd1e1dc42a70eb515928abbdc"
+  },
+  "orbits/Lunar eclipse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 46658,
+    "size": 11336,
+    "sha256": "e6492f5a6aab7e176592cfd2562519adf750442f4c553f95301b9f3af4cff28d"
+  },
+  "orbits/Transit of Venus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 57994,
+    "size": 11708,
+    "sha256": "0234d239914eefef75f5696bb0bb9253ac8ef07032a3879df2947dffd0d340bf"
+  },
+  "orbits/Occultation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 69702,
+    "size": 8032,
+    "sha256": "07a279befcf55ad6fde7c14f66c48b3855e9f863640c8bb20e5f8c40cf2a863e"
+  },
+  "orbits/Season": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 77734,
+    "size": 14484,
+    "sha256": "28179237330d991032c9e527fd8ba6d5f1b62bada51d9099835cc5ca3610344b"
+  },
+  "orbits/Solstice": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 92218,
+    "size": 17566,
+    "sha256": "9f1876e7e5e3f39f218936c3c327fe99ba4e4e2f9814be60b107a6bc6f2c02b9"
+  },
+  "orbits/Equinox": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 109784,
+    "size": 10006,
+    "sha256": "fa36a5d7e024d577b492f61f84109706606974f8957d2e4d73b3cd2fbc7a6c66"
+  },
+  "orbits/Midnight sun": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 119790,
+    "size": 7738,
+    "sha256": "7fd0125813d1c910bfd5252e6e7138ed8a545a7ec2976b3c16e4edc35d1f7055"
+  },
+  "orbits/Axial precession": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 127528,
+    "size": 13168,
+    "sha256": "d705eb85a7bf47e1821f3f3f07390b00a9c2f36886be4277804801c6bc8cd7f4"
+  },
+  "orbits/Sidereal time": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 140696,
+    "size": 13354,
+    "sha256": "b0cea34191237bb877e8289aa7319a94774487b8f43586019b502df8702717ca"
+  },
+  "orbits/Analemma": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 154050,
+    "size": 10098,
+    "sha256": "77618484bb1b96978d47ee3e35bff1f98076b2ad6fef7e1d48664f90fde415f4"
+  },
+  "orbits/Ecliptic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 164148,
+    "size": 17834,
+    "sha256": "8e983e1929af55dd277b3141bc13d481bc04271d6a52f2e2a6dff4a049f42fb6"
+  },
+  "orbits/Apparent retrograde motion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 181982,
+    "size": 16978,
+    "sha256": "d08e5b89ef1f78704ce13a10ed87d5bde12f2af7e9b6b62b0631a22f66fcc775"
+  },
+  "orbits/Kepler's second law": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 198960,
+    "size": 20250,
+    "sha256": "85afff2fb9647c4a9707d313bd8c267e44828c548eefa8a55afc0635499b4022"
+  },
+  "orbits/Elliptic orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 219210,
+    "size": 15346,
+    "sha256": "5182505310e8cffd5d1069f8f38eca5810428832a3651d2ed9bbbb75cd012f89"
+  },
+  "orbits/Escape velocity": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 234556,
+    "size": 19678,
+    "sha256": "2de0dc622ede82d0acc69ca0294321fe592c1cbbce975557e6a2a8a249032a8b"
+  },
+  "orbits/Comet tail": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 254234,
+    "size": 12874,
+    "sha256": "8220362865d2c399e9bd4e99a335e8fcba28427e7a6efab4c302be7443b48ca4"
+  },
+  "orbits/Hohmann transfer orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 267108,
+    "size": 18004,
+    "sha256": "39dc80cfcf2be2a468bd76a9410efc4bdab0fb00d506aeed1804714238c07eed"
+  },
+  "orbits/Gravity assist": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 285112,
+    "size": 9556,
+    "sha256": "7e12a628c3e229e0c66b09c6434497a0c23f0f130a589bdaeba9f1fe493d4935"
+  },
+  "orbits/Geostationary orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 294668,
+    "size": 12950,
+    "sha256": "fb0533d3b0775dae265c35b89a7ce7c0e900c4e3943c8605d8e61d5350b4dd17"
+  },
+  "orbits/Polar orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 307618,
+    "size": 13576,
+    "sha256": "1bd41c8bcd9b5080e69a0339dbe3d9842b2707ce184db5abe6aaf8929fb6a1ec"
+  },
+  "orbits/Molniya orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 321194,
+    "size": 12176,
+    "sha256": "5cf6b937f48defa87aceffb786cf043a49683dc9e884e6cb713c08563dc2978d"
+  },
+  "orbits/Lagrange point": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 333370,
+    "size": 12680,
+    "sha256": "5ea39629b7769cf9fc63fc5ff31e89c1b086a44ef426145bb2458b97972a7421"
+  },
+  "orbits/Jupiter trojan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 346050,
+    "size": 29260,
+    "sha256": "00b36dab12399e0a726b2a0bf2c2e13af3fc531115aa00abcd7776e45f7b61d0"
+  },
+  "orbits/Horseshoe orbit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 375310,
+    "size": 25538,
+    "sha256": "abd53db86a57ddb0cdc9cf64f5e74d8537bd7cade19fe66bb53fa2530ab944c9"
+  },
+  "orbits/Orbital resonance": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 400848,
+    "size": 14890,
+    "sha256": "fc619f5df578e9daacb785aa938cd69f4b62d4012025e4bb05a6c9ff3463b806"
+  },
+  "orbits/Tidal locking": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 415738,
+    "size": 14458,
+    "sha256": "c5c2a279135f2ee7e0a952dc8e28e7b76df9ea30bda5edae1f80d2426c547a03"
+  },
+  "orbits/Spring tide": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 430196,
+    "size": 12966,
+    "sha256": "602778e52170c51034bc1437591bda4dbad8c3f95af8a759937947e919217c5e"
+  },
+  "orbits/Neap tide": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 443162,
+    "size": 12836,
+    "sha256": "d8bf854c6983f0190a575a74e8dfe637eb6d27c727787c0bd431d8ecf591ada8"
+  },
+  "orbits/Barycenter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 455998,
+    "size": 11076,
+    "sha256": "73652da76411aff7b09d374d2a0197d4999fbd03081b5788462394c916fcdaef"
+  },
+  "orbits/Roche lobe": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 467074,
+    "size": 5886,
+    "sha256": "4cd251eb38c26d1fd6c5655a2fd92eb801409b77da7eb5fe8ea40c5984941b1f"
+  },
+  "orbits/Phases of Venus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 472960,
+    "size": 11180,
+    "sha256": "8e845b559557f882d92fe58b227d8ef988853e7ccbb95f2a2ec98dfde6f5cbab"
+  },
+  "orbits/Opposition (astronomy)": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 484140,
+    "size": 15568,
+    "sha256": "1cd01c8a3710e5bf35f49e20736cfa626eca13dd43a3e679c02f7bbbb67c1ee0"
+  },
+  "orbits/Stellar parallax": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 499708,
+    "size": 15010,
+    "sha256": "1bae29205a40197efa8281467a01233d0196e69e6e1da94e3bfa48b0e90348cb"
+  },
+  "orbits/Magnetosphere": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 514718,
+    "size": 24218,
+    "sha256": "f4694e302f87605af9939bf21ad26575c160251751d29cd71f84e3405f5348b3"
+  },
+  "orbits/Van Allen radiation belt": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 538936,
+    "size": 13296,
+    "sha256": "c60c50e6fd3e3bb39064d97ded3baf32a494c26a1f15d19918689b0ed06bdd9d"
+  },
+  "orbits/Radiant (meteor shower)": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 552232,
+    "size": 18908,
+    "sha256": "ca9808efdac5d9d4d703169a4140babd1562060431d7a239d2f951978e14db6e"
+  },
+  "orbits/Deferent and epicycle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 571140,
+    "size": 26960,
+    "sha256": "fd9029f8dd70746bbd83509684fe12fc04eebb32ac3e3ebbfc12eb362ca30ab5"
+  },
+  "orbits/Heliocentrism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 598100,
+    "size": 21440,
+    "sha256": "a1a81bdc235cdb97f506a326c1e44a2c2420d09de5e0864e6a8849aa58c4df04"
+  },
+  "orbits/Tychonic system": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 619540,
+    "size": 17066,
+    "sha256": "caa5d8d14b76a6d4380d2bbabbe540db3de020b9472e1f4ba5ebbf285d38788d"
+  },
+  "orbits/Hertzsprung–Russell diagram": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 636606,
+    "size": 19588,
+    "sha256": "db289b342b864ca2733a9a0b023d71262fb44e2cd2b3a4b0ae07d9ac0a49b684"
+  },
+  "orbits/Gravitational lens": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 656194,
+    "size": 17750,
+    "sha256": "9fd2e8536956ea0f14f0ea715ca2c3d2506c3ec120f252d50e41b8a24f6ece88"
+  },
+  "orbits/Accretion disk": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orbits.bin",
+    "offset": 673944,
+    "size": 8154,
+    "sha256": "f45ef44177eda0b0f0007ed9174da7c6e26faabd721ee1f3256ebf1ff852d2d5"
+  },
+  "atoms/Plum pudding model": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 0,
+    "size": 9526,
+    "sha256": "1a17e6c72f0892d7646244f800a222fd1fbb6fa8900c0115493f7ad1c50474d1"
+  },
+  "atoms/Rutherford model": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 9526,
+    "size": 13008,
+    "sha256": "8f8b76febd92acb145fb94b5ca6db1eb9ba91e556907ba21b6246820e9ca1d15"
+  },
+  "atoms/Bohr model": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 22534,
+    "size": 15004,
+    "sha256": "f79f07468c2afc290f4a818b5838d0752aa78ec5f8d29e98f4b841907ec40201"
+  },
+  "atoms/Rutherford scattering experiments": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 37538,
+    "size": 18730,
+    "sha256": "38b8f261ff57a3dbd7aca24b3219497ab7d5ca2435a12f8a7f143e8be3bd99b2"
+  },
+  "atoms/Atomic orbital": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 56268,
+    "size": 67418,
+    "sha256": "7ba22c0413576dbf34e31161467335c9bd3d68adf5978b8ad96b40ada5158552"
+  },
+  "atoms/P orbital": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 123686,
+    "size": 7864,
+    "sha256": "b70120ab9de535ae7d4e0f4b94f53fd0f31643fea689507a73624328959b3237"
+  },
+  "atoms/D orbital": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 131550,
+    "size": 12080,
+    "sha256": "e252a9215f44be0b0bd6af26a3b30acb8694d60a849ddbcf67c36f32ae9bb865"
+  },
+  "atoms/F orbital": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 143630,
+    "size": 13630,
+    "sha256": "2708c93b1a1b00ffed4d5232a4f6380317bda75575bd92231b9fc0e41ac9472c"
+  },
+  "atoms/Orbital hybridisation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 157260,
+    "size": 6758,
+    "sha256": "e2f17922f5f468902b614513ca6b2d38a122587250c81e13f714574a8d29c856"
+  },
+  "atoms/Sigma bond": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 164018,
+    "size": 5478,
+    "sha256": "fecf5d285b8e9a08aef099dcc3af83fa6240f6c8a4e7cc891e5ef4ff1fc5ac7f"
+  },
+  "atoms/Pi bond": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 169496,
+    "size": 9226,
+    "sha256": "69b8f6f95c58d0f0f96c9b50c4c58a8a0ee944059740b9729c7314dfbfa79cfe"
+  },
+  "atoms/Covalent bond": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 178722,
+    "size": 13106,
+    "sha256": "2777418fb6b2ae05e67ecda9686bbbc98f3b8e40ea3d4e5fe75055fc63581fa8"
+  },
+  "atoms/Ionic bonding": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 191828,
+    "size": 8402,
+    "sha256": "e542e6dde0ebdac54ac56e48a374dc790aca805bf4c8f996f027f2bb5d1b83a8"
+  },
+  "atoms/Metallic bonding": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 200230,
+    "size": 31454,
+    "sha256": "66b5b722c3778b847ea8fc8260cd6de351f6de4c637e43f0b2faa83a10eb6712"
+  },
+  "atoms/Hydrogen bond": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 231684,
+    "size": 10938,
+    "sha256": "288c90668eb4906b905b9b885496dda3bef3da539106f94472ca117226425ffa"
+  },
+  "atoms/Cubic crystal system": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 242622,
+    "size": 15530,
+    "sha256": "1a4172cf062219aed4782b06e779037d1bd73737440ceda28e84b70afd60208e"
+  },
+  "atoms/Body-centred cubic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 258152,
+    "size": 22806,
+    "sha256": "21a7b5e38f03691e80ac2638281108aa541a5f50f50ee307de88914e176da6aa"
+  },
+  "atoms/Face-centred cubic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 280958,
+    "size": 21762,
+    "sha256": "b33c7958de40105f83cfb3e69ed7af56ecb397d325ebd652d8986ba054b564b3"
+  },
+  "atoms/Hexagonal close-packed": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 302720,
+    "size": 23994,
+    "sha256": "877e2a01983fb58f86435476d7381c84c10d625ea41d6804166aa50929194d26"
+  },
+  "atoms/Diamond cubic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 326714,
+    "size": 22182,
+    "sha256": "362eb31a0894ae0fd829a8b308d5de77741b55b3d502a2475834d4ed8ba34369"
+  },
+  "atoms/Sodium chloride structure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 348896,
+    "size": 29092,
+    "sha256": "462e18e670cfe4b2defdbda087e496a3a7469ca1963982e108877f8578e14489"
+  },
+  "atoms/Caesium chloride structure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 377988,
+    "size": 17640,
+    "sha256": "fc054ebdf1b31470e8db0fe65937e1f96e4430dd2d94913651a2799adf4a04ec"
+  },
+  "atoms/Fluorite structure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 395628,
+    "size": 29798,
+    "sha256": "c4e702ecb1097a5b97898e579934dd6bc6ba9f38bf00b795f81e738b6e069569"
+  },
+  "atoms/Perovskite structure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 425426,
+    "size": 21736,
+    "sha256": "1200a1f4939db97d531f587ee1d6265d80092013069c305199fd49ab684ca701"
+  },
+  "atoms/Graphite": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 447162,
+    "size": 35802,
+    "sha256": "4e497f1c5a5a9f3ed5d96bd90804fbb0960eeebcd750f64ca0d88429940b3ac5"
+  },
+  "atoms/Graphene": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 482964,
+    "size": 28754,
+    "sha256": "6ba2cf74c3b332156b3056dd328182987b93c5078da4f8a70ac41d2e5787c425"
+  },
+  "atoms/Carbon nanotube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 511718,
+    "size": 34782,
+    "sha256": "d2449133129da173983bc4222e077bb9901319f064da14a16b1f1fb9985b185c"
+  },
+  "atoms/Ice Ih": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 546500,
+    "size": 44002,
+    "sha256": "54dce9ed55ca636113438c8d6c301c78aa174e3a8f9841a939858bc4313b1a87"
+  },
+  "atoms/Quartz": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 590502,
+    "size": 62794,
+    "sha256": "a1080558570fff4c7d736b10637c1f4f7c5415f5f9c1fda90060d6951f0360cc"
+  },
+  "atoms/Amorphous solid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 653296,
+    "size": 54304,
+    "sha256": "3139e773d534520b33239f67d91952e7bd7ec1fb1822638842ffcd05c3d8b8c1"
+  },
+  "atoms/Quasicrystal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 707600,
+    "size": 31620,
+    "sha256": "d81ea8e16b41f3b53cd7d99137c875fc7226fdf1d48e2d9f62b706bf8ae549c5"
+  },
+  "atoms/Vacancy defect": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 739220,
+    "size": 82794,
+    "sha256": "2a26d7d6ae8c7655a875e2a294d6304a9458d2a2068e045d5d40821161e8720a"
+  },
+  "atoms/Dislocation": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 822014,
+    "size": 58918,
+    "sha256": "10f91623fabe01f10dfdb3ff208840411d37c0a0b7fe2a1b78f4b9d5fba9575a"
+  },
+  "atoms/Grain boundary": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 880932,
+    "size": 88158,
+    "sha256": "bd7a0ae211aeb3e83d0b220a2600780496448695047ead99f392835a927d2130"
+  },
+  "atoms/Solid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 969090,
+    "size": 22976,
+    "sha256": "e093bd699a0f94072870ac19133b73ce03442539397cd160688d6c0f3861627a"
+  },
+  "atoms/Liquid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 992066,
+    "size": 17670,
+    "sha256": "c9307ed672735a618b888d010c161e044b56b636aa3208b297ebc4023c1a661c"
+  },
+  "atoms/Gas": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1009736,
+    "size": 9238,
+    "sha256": "d7dc4916a999c5f250ee2f548ad965c3511dead4e8ad82baedbd5ae37d231b53"
+  },
+  "atoms/Plasma (physics)": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1018974,
+    "size": 17168,
+    "sha256": "5bdd2477970e0a86288b92069edfd546b27ec99bccc9f8ba872cc5a0c3bd8c82"
+  },
+  "atoms/Energy level": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1036142,
+    "size": 5428,
+    "sha256": "b310fd3165a799af16d4ef6646fd6473ed06aaaab09b885f94f6f471d70aa6cf"
+  },
+  "atoms/Hydrogen spectral series": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1041570,
+    "size": 4226,
+    "sha256": "dde7d6c574818f187831858a9572a87bc0510ed156c5a0867608af1e1b2b3783"
+  },
+  "atoms/Helium emission spectrum": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1045796,
+    "size": 4778,
+    "sha256": "698f4eee2ee0ecb889dbae90154e53e05e3377a56b0cc43095cc671b43a9eac5"
+  },
+  "atoms/Sodium-vapor lamp": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1050574,
+    "size": 4014,
+    "sha256": "1b8a514b12fe5e6f6edba4439331663ab9d26d6be6f4ec23f28e9f142eed5bfe"
+  },
+  "atoms/Neon lighting": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1054588,
+    "size": 5514,
+    "sha256": "8a6a791f9eee1421dfe42f4e020315f76a55b12d180f7708de55ec385435999a"
+  },
+  "atoms/Fraunhofer lines": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1060102,
+    "size": 6628,
+    "sha256": "0b5a902c959d6f2d63ac901bde22d83df39493aaf40392910a67ff872bb88d21"
+  },
+  "atoms/Alpha decay": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1066730,
+    "size": 14470,
+    "sha256": "bf3bf3a863ba58af2e6136feb86cbd957ad565d08320d137704c084ee6f69298"
+  },
+  "atoms/Beta decay": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1081200,
+    "size": 11940,
+    "sha256": "27dff345b54757ca0680730dec8084abc8623c4fb5536ab5cfb4aeed3cc063f9"
+  },
+  "atoms/Gamma ray": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1093140,
+    "size": 16588,
+    "sha256": "c46ce73fdfaff9a4fe5e3564d1166848ed9bb535e457f66fa6a0cf4ed8b082ef"
+  },
+  "atoms/Nuclear fission": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1109728,
+    "size": 18516,
+    "sha256": "5880171a4d015999629424fb45a1c8b0edc9485c56fd03a498f7dd6bc1be886b"
+  },
+  "atoms/Nuclear fusion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1128244,
+    "size": 11240,
+    "sha256": "dafe3fb0bd655240f860f4091debce16219ed66e1112199093ec1fa1a91925d1"
+  },
+  "atoms/Nuclear chain reaction": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1139484,
+    "size": 22894,
+    "sha256": "224276d9c37966b7f6690b8586f54bb7f826b4576ad4975b98b985acb74ed6e9"
+  },
+  "atoms/Half-life": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1162378,
+    "size": 16218,
+    "sha256": "29b10557f3fd2319625035b361f79ce3257cf8a674a10b678dbcdb703dcb99f3"
+  },
+  "atoms/Isotopes of hydrogen": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1178596,
+    "size": 9336,
+    "sha256": "ea5c72ea1d1222a605df5b2707ae7011cf19f548a20b6d4706839546ab9703d6"
+  },
+  "atoms/Proton": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1187932,
+    "size": 17682,
+    "sha256": "3a3d06a2a0b87d2bd5607eabfca3d56e639c612b21cdd55be843d1ac6039a96d"
+  },
+  "atoms/Neutron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1205614,
+    "size": 17766,
+    "sha256": "3dc10d7936e23f6ff70589f34ceef652486ca01cf7055a02cc79f9ef51d7ee4d"
+  },
+  "atoms/Feynman diagram": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/atoms.bin",
+    "offset": 1223380,
+    "size": 12104,
+    "sha256": "be42caffa4fb2969de45e1272b36e4d6decbf8e0912cf0c40a94c55fc9d9290d"
   }
 }
