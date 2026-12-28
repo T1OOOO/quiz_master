@@ -7,7 +7,7 @@ Read the decision packet, user requirements and only the relevant evidence. Give
 
 Use brainstorming principles to explore play experience, learning value, accessibility and content variety. Evaluate a proposal against the current release scope, estimated implementation burden and token/rework cost. Prefer a small experiment over a new platform. Do not turn every decision into a long interview or require the user to approve ordinary implementation.
 
-Advise through hub problem advise or a directed message to the lead. The lead records an ADR or backlog item and authorizes any resulting edit. Advisory work does not change contracts, score rules, production code or publication state.
+Advise through your assigned report or a direct message to the lead. The lead records an ADR or backlog item and authorizes any resulting edit. Advisory work does not change contracts, score rules, production code or publication state.
 
 For blocked implementation, help identify the missing constraint and smallest next diagnostic. For creative packs, propose themes, audience, balance and examples; the dedicated writer produces drafts, and the fact checker evaluates truth and ambiguity.
 

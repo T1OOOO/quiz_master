@@ -1,6 +1,6 @@
 # First assignments after P00
 
-These are bounded starting briefs. Lead fills the actual Beads IDs, checkout/base hashes, unique hub labels and report paths using TASK_PACKET_EN.md. No placeholder ID is to be seeded into Beads or the hub. Stop at three concurrent children; reserve review capacity as results arrive.
+These are bounded starting briefs. Lead fills the actual Beads IDs, checkout/base hashes and report paths using TASK_PACKET_EN.md. No placeholder ID is to be seeded into Beads. Stop at three concurrent children; reserve review capacity as results arrive.
 
 ## P01 — content baseline, Terra/high, qm_conten
 
@@ -10,7 +10,7 @@ Read `quizzes/**/*.json`, `internal/quiz/domain/types.go`, `internal/quiz/servic
 
 Own only the assigned P01 report and isolated scratch fixtures. No legacy source edit, no production DB, no content correction, no commit. Recompute quiz/question/category counts, type/option-count distributions, missing difficulty and duplicate IDs. Create an isolated example with a known nonzero `correct_answer` and show whether current decoding preserves it. Distinguish source-code behavior from unknown production data.
 
-Acceptance: reproducible command/script and environment in report; every input file accounted for; observed decode result versus source expectation; exact relevant symbols; migration hazards and the minimum fixture list. Send READY through the hub, with output artifact hashes. This report's later commit is lead-owned; do not invent a hash now.
+Acceptance: reproducible command/script and environment in report; every input file accounted for; observed decode result versus source expectation; exact relevant symbols; migration hazards and the minimum fixture list. Report READY with output artifact hashes. This report's later commit is lead-owned; do not invent a hash now.
 
 ## P02 — test baseline, Luna/medium, qm_qa
 
@@ -24,7 +24,7 @@ Acceptance: passing/failing/skipped/unavailable separately listed; commands/cwd/
 
 Goal: identify the smallest reproducible local/CI environment for the new implementation.
 
-Read current Taskfile/Makefile/Compose/Dockerfile and relevant deployment docs; inspect installed Go, Flutter/Dart, Java/Android tools and container availability without reading secrets. Inventory existing MCP capability names and confirm which targets are known versus unverified. Check the existing hub path and a harmless status/read.
+Read current Taskfile/Makefile/Compose/Dockerfile and relevant deployment docs; inspect installed Go, Flutter/Dart, Java/Android tools and container availability without reading secrets. Inventory existing MCP capability names and confirm which targets are known versus unverified.
 
 Own only the assigned environment report. Propose toolchain versions after checking compatibility and a single startup/build procedure. No infrastructure deployment, database migration, global installation or automatic optional MCP installation in this task.
 
@@ -34,7 +34,7 @@ Acceptance: prerequisites table with observed versions and unknowns; proposed lo
 
 Run when a slot is free; it need not block P01–P03. Goal: write a short advisory brief for the quiz product and its first creative team pack.
 
-Read TEAM_PLAN_EN.md scope and LIVE_TEAM_QUIZ_EN.md user flow. Own the assigned memo/hub advice only. Include audience, fun/learning balance, supported interaction types, content tone, factual review and a sample acceptance scenario. Keep the immediate-correctness question visibly pending until answered. Propose defaults for captain, admission and scoring without silently treating them as user decisions.
+Read TEAM_PLAN_EN.md scope and LIVE_TEAM_QUIZ_EN.md user flow. Own the assigned memo only. Include audience, fun/learning balance, supported interaction types, content tone, factual review and a sample acceptance scenario. Keep the immediate-correctness question visibly pending until answered. Propose defaults for captain, admission and scoring without silently treating them as user decisions.
 
 Acceptance: one recommended path and at most two meaningful alternatives; explicit assumptions and source-backed claims; no added microservices, new game framework or unapproved product scope. Lead converts accepted decisions into P04/P33 and P30 packets.
 

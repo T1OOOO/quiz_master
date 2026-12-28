@@ -5,7 +5,7 @@ Fill every applicable field before dispatch. These placeholders are intentional 
 ```tex
 TASK: <planning key + actual Beads ID>
 ROLE / MODEL / EFFORT: <explicit profile, exact model ID, effort>
-HUB: <real Beads ID, unique agent label, lead/reviewer recipient labels>
+TASK: <real Beads ID, worker, lead and reviewer>
 WORKSPACE: <absolute path; shared checkout or worktree>
 BASE: <commit + relevant pre-existing dirty paths/hashes>
 CONTRACT: <version/hash and exact fixture/schema paths>
@@ -24,7 +24,7 @@ CONTEXT BUDGET: <soft target; return pointers instead of large logs>
 REPORT: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
 
 
-Worker instructions: read the packet and assigned skills; inspect only relevant code; perform the authorized implementation and meaningful checks; do not spawn agents or operate the shared git index. Read your hub inbox, take the assigned task, and post READY/blocker messages under your own label. Ask the lead about an ownership/contract change. Save evidence in the assigned report and return a short result. Hub done waits for a real integration commit and acceptance follows independent review.
+Worker instructions: read the packet and assigned skills; inspect only relevant code; perform the authorized implementation and meaningful checks; do not spawn agents or operate the shared git index. Take the assigned task and report READY or a blocker to the lead. Ask the lead about an ownership/contract change. Save evidence in the assigned report and return a short result. Closing the issue waits for a real integration commit and acceptance follows independent review.
 
 Report shape:
 

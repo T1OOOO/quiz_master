@@ -3,7 +3,7 @@ name: qm-mcp
 description: "Build Quiz Master's project MCP adapter over validated content and editor capabilities."
 ---
 
-Use the current official TypeScript SDK and protocol docs; lock a compatible released version after a minimal handshake/tool-call smoke test. Do not hand-write a new JSON-RPC implementation. Reuse the existing agent-hub separately; it has its own tested transport and is not this content server.
+Use the current official TypeScript SDK and protocol docs; lock a compatible released version after a minimal handshake/tool-call smoke test. Do not hand-write a new JSON-RPC implementation.
 
 Design narrow, paginated tools/resources: catalog search, card read, draft create/update, validate, bundle build/diff, and explicitly authorized publication. Return concise typed results with actionable errors. CLI, editor and MCP call the same validators/domain services. No arbitrary shell command, unrestricted path write or generic SQL tool in the product server.
 
