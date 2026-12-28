@@ -34025,13 +34025,20 @@
     "size": 86594,
     "sha256": "e4f82d667e285ca78200be499048794630ce288e30869d7c3a78517ee367837d"
   },
+  "knots/Overhand knot": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "offset": 0,
+    "size": 12630,
+    "sha256": "59fb3ae3b3a58c0fa475c50b697ddc4815b2e06533f8a75806e09c5bde817b91"
+  },
   "knots/Figure-eight knot": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
     "author": "Lucasbosch",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Figure-eight_knot.svg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 0,
+    "offset": 12630,
     "size": 15852,
     "sha256": "9443020dcd99dfaf63de62073af3b8b1462008851b16b122775b9c099f6908a1"
   },
@@ -34041,7 +34048,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:FigureOfEightLoop.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 15852,
+    "offset": 28482,
     "size": 24208,
     "sha256": "9ded3158c01064877d84714ed679b2dea0d1e64eaebc96b2a5161edd3485b0e8"
   },
@@ -34051,7 +34058,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Square_knot.svg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 40060,
+    "offset": 52690,
     "size": 7128,
     "sha256": "1bc413ae9cd679d5be29b785fc747730d81497247de1eb3ef33f5ce8fedd3919"
   },
@@ -34061,7 +34068,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Granny_knot.svg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 47188,
+    "offset": 59818,
     "size": 7420,
     "sha256": "b3e416efebb2a545259995e6c2a48d9602d695a5b10440a2123cbc95e2497d57"
   },
@@ -34071,7 +34078,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Prusik.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 54608,
+    "offset": 67238,
     "size": 7304,
     "sha256": "279d805486e438d3e9b118643697579aacc3bb8bbd015ed5490a3d5cbed0b7f9"
   },
@@ -34081,9 +34088,23 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Knot_Monkey_Fist.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "offset": 61912,
+    "offset": 74542,
     "size": 20786,
     "sha256": "15294c0e9c8721f1eca929af4f17393eab7095a76048f8c49e2b2918425d8c37"
+  },
+  "knots/Turk's head knot": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "offset": 95328,
+    "size": 21134,
+    "sha256": "4ad53e2db59905e823a9fd5e2df2d45886cce0ba9d3c4aef067aed2313c7b39a"
+  },
+  "knots/Celtic knot": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "offset": 116462,
+    "size": 36754,
+    "sha256": "ed4598f140287193b48e7fc5fcb540be45f19a1966cada4703afc1d8cb6b705d"
   },
   "knots/Quipu": {
     "asset": "assets/quizipedia/guide-photos/knots.bin",
@@ -34091,7 +34112,7 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Peru,_Inca_Period,_15th-16th_Century_-_Inka_Khipu_(Fiber_Recording_Device)_-_1940.469_-_Cleveland_Museum_of_Art.tif",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "offset": 82698,
+    "offset": 153216,
     "size": 30564,
     "sha256": "d5126a1ae3c18d20d123266190a2d1cfeb4e3e302455a3d178eb8798e5152435"
   },
@@ -34101,7 +34122,7 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.1100",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 113262,
+    "offset": 183780,
     "size": 44028,
     "sha256": "565dd8e06fea0bb602e9fd58d72894631c1ba9ba3d5830649939d9fb0725565e"
   },
@@ -34111,21 +34132,21 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2012.64.1.3ab",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 157290,
+    "offset": 227808,
     "size": 19198,
     "sha256": "c5531a93a5f4bee5b62ef83281af91eaa0be05465d116a496eaaa536b00a2481"
   },
   "knots/Trefoil knot": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 176488,
+    "offset": 247006,
     "size": 14178,
     "sha256": "70c08e60b74926638aae86d79c2efa04ce6e698a875a9b6dad9f92dd106580cc"
   },
   "knots/Borromean rings": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/knots.bin",
-    "offset": 190666,
+    "offset": 261184,
     "size": 20272,
     "sha256": "131e283621230d9c780361f1736912b5030a460e2a25c7c30998ba2d27eb2a22"
   },
@@ -34135,7 +34156,7 @@
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/450510",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 210938,
+    "offset": 281456,
     "size": 36436,
     "sha256": "eabecba70af8d3fa2f0c9d2f7b57e97e9be25f9f7e1c16003e389eb6446bdce4"
   },
@@ -34189,13 +34210,27 @@
     "size": 43198,
     "sha256": "9b712ea8a5d74f359db69fc20c283245e2dec4d0468be8b6be493e55608755c9"
   },
+  "patterns/Zellij": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 256740,
+    "size": 75750,
+    "sha256": "11141085099d492d883b6887636a2f3b60563a04b9de401f1b76a6b5159dabdc"
+  },
+  "patterns/Azulejo": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 332490,
+    "size": 92606,
+    "sha256": "9846ea14b2a5aad38fe6358ce7b1e66104ee917c9c9a5f027d8910b1ee4927c9"
+  },
   "patterns/Iznik pottery": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "author": "Unknown author, The Metropolitan Museum of Art",
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/451839",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 256740,
+    "offset": 425096,
     "size": 73978,
     "sha256": "cb8c556edad80592f1f7a86119ffc306f7b0258a693bf4db06139e8394130eff"
   },
@@ -34205,7 +34240,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/185548",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 330718,
+    "offset": 499074,
     "size": 46378,
     "sha256": "69310e90eb5ed790cdd2145536f311e84ae436db4b3990d614330bb6e264aa25"
   },
@@ -34215,7 +34250,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/196721",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 377096,
+    "offset": 545452,
     "size": 76176,
     "sha256": "1165dc99554ea852e3331776c069a5cabe540d937ada549f96a516d80a740365"
   },
@@ -34225,7 +34260,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129202",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 453272,
+    "offset": 621628,
     "size": 100052,
     "sha256": "2b088bb606caae7abc582c0012a0267ec2e0c5cbd1cd1969cccd3e417ff64d14"
   },
@@ -34235,7 +34270,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129194",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 553324,
+    "offset": 721680,
     "size": 35440,
     "sha256": "6fcc2e746c33d8667f0ca78d23ad2b36a54e645da17adc035cb4e4e174509786"
   },
@@ -34245,9 +34280,16 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.923",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 588764,
+    "offset": 757120,
     "size": 54132,
     "sha256": "7d25f663170e034e9a6860a7e6347d3d99a2dffc9fa9a2cac0225da9feeb642c"
+  },
+  "patterns/Rangoli": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 811252,
+    "size": 97738,
+    "sha256": "2d9fc3235b5bda3943a971a0e7a55efab53c3d24b0786c667624bd276f8847c7"
   },
   "patterns/Mandala": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -34255,35 +34297,42 @@
     "license": "CC0 1.0",
     "source": "https://asia.si.edu/object/F1904.389a-c/",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 642896,
+    "offset": 908990,
     "size": 42468,
     "sha256": "2a701eb38291e975412f24caf680faa07f0e1caad3568e37c2221206db912831"
+  },
+  "patterns/Fair Isle": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 951458,
+    "size": 141572,
+    "sha256": "d956c3c5dd1877d620f12706107dcd66f39924fde4050f1c8135cfb080c011fd"
   },
   "patterns/Houndstooth": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 685364,
+    "offset": 1093030,
     "size": 36384,
     "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d"
   },
   "patterns/Argyle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 721748,
+    "offset": 1129414,
     "size": 88424,
     "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412"
   },
   "patterns/Herringbone": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 810172,
+    "offset": 1217838,
     "size": 115788,
     "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b"
   },
   "patterns/Gingham": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 925960,
+    "offset": 1333626,
     "size": 30190,
     "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce"
   },
@@ -34293,7 +34342,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/209706",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 956150,
+    "offset": 1363816,
     "size": 64640,
     "sha256": "0916a21c79c41f80a2aad4b046f73367572a0be4c50fa553dc86a910fb6a467b"
   },
@@ -34303,14 +34352,14 @@
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/216471",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1020790,
+    "offset": 1428456,
     "size": 79258,
     "sha256": "889deb54826deadd786666554b20b9211a5d5971b27076d2208f61d9cd587f69"
   },
   "patterns/Seigaiha": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1100048,
+    "offset": 1507714,
     "size": 97652,
     "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9"
   },
@@ -34320,15 +34369,22 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/111531",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1197700,
+    "offset": 1605366,
     "size": 123026,
     "sha256": "bfe9eeb4e90e5ed2da26bff2211b6c6a2cdc24c6fc3a86115c049d165103a5eb"
   },
   "patterns/Penrose tiling": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1320726,
+    "offset": 1728392,
     "size": 106552,
     "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384"
+  },
+  "patterns/Cosmatesque": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 1834944,
+    "size": 96990,
+    "sha256": "15b2882326707e9eaf4dd8e711ffaa8049e9c866ada336c0356efd22bc6ca249"
   }
 }

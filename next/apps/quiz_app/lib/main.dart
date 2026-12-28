@@ -368,10 +368,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(
             path: '/varieties/:kind/card/:number',
-            redirect: (_, s) =>
-                _varietyItems.any((i) => i.slug == s.pathParameters['kind'])
-                ? null
-                : '/varieties',
+            redirect: (_, s) {
+              final kind = s.pathParameters['kind'];
+              final item = _varietyItems
+                  .where((i) => i.slug == kind)
+                  .firstOrNull;
+              if (item == null) return '/varieties';
+              // These open cards over the gallery and have no page of their own.
+              return item.guideOnly ? '/varieties/$kind' : null;
+            },
             builder: (_, s) => _VarietyReader(
               item: _varietyItems.firstWhere(
                 (i) => i.slug == s.pathParameters['kind'],

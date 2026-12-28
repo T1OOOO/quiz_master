@@ -1885,7 +1885,6 @@ const turkishText = <String, String>{
       'Organlar, iskelet, beyin ve vücut sistemleri',
   'Origin': 'Köken',
   'Origin in this reference version': 'Bu kaynaktaki köken',
-  'Origin · {0}': 'Köken · {0}',
   'Original language': 'Özgün dil',
   'Original score': 'İlk puan',
   'Original score:': 'İlk puan:',

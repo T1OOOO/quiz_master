@@ -60,14 +60,14 @@ class _OriginLine extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            Icons.public_rounded,
+            Icons.label_outline_rounded,
             color: Theme.of(context).colorScheme.primary,
             size: 18,
           ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              ru ? 'Происхождение · $place' : uiText('Origin · {0}', [place]),
+              place,
               style: Theme.of(context).textTheme.labelLarge
                   ?.copyWith(color: Theme.of(context).colorScheme.primary),
             ),
