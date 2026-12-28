@@ -335,7 +335,7 @@ class KnowledgeQuestion {
 }
 
 class KnowledgeAtlas {
-  const KnowledgeAtlas({
+  KnowledgeAtlas({
     required this.events,
     required this.works,
     required this.people,
@@ -345,6 +345,20 @@ class KnowledgeAtlas {
   final List<AtlasWork> works;
   final List<AtlasPerson> people;
   final List<AtlasNotion> notions;
+
+  late final Map<String, AtlasWork> worksById = {
+    for (final work in works) work.id: work,
+  };
+  late final Map<String, AtlasPerson> peopleById = {
+    for (final person in people) person.id: person,
+  };
+
+  /// The person's own works first, then the roles they played.
+  Iterable<AtlasWork> worksOf(String personId) sync* {
+    final all = peopleById[personId]!.creditWorkIds.map((id) => worksById[id]!);
+    yield* all.where((work) => work.creatorIds.contains(personId));
+    yield* all.where((work) => !work.creatorIds.contains(personId));
+  }
 
   factory KnowledgeAtlas.fromJson(Map<String, dynamic> json) {
     if (json['schema_version'] != 'qm-knowledge-atlas/v1') {
@@ -1092,34 +1106,28 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   ) => Card(
     child: ListTile(
       key: Key('knowledge-work-${work.id}'),
-      leading: AtlasMedia(
-        scope: 'works',
-        entityId: work.id,
+      leading: _workPicture(
+        atlas,
+        work,
         compact: true,
-        // Many covers are not free to use: show the author instead.
-        placeholder: AtlasMedia(
-          scope: 'people',
-          entityId: work.creatorIds.firstOrNull ?? '',
-          compact: true,
-          placeholder: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Center(
-              child: Icon(switch (work.type) {
-                'film' => Icons.movie_outlined,
-                'book' => Icons.menu_book_outlined,
-                'play' => Icons.theater_comedy_outlined,
-                'poem' => Icons.history_edu_outlined,
-                'sculpture' => Icons.accessibility_new,
-                'building' => Icons.account_balance_outlined,
-                'art' => Icons.palette_outlined,
-                'discovery' => Icons.lightbulb_outline,
-                'journey' => Icons.sailing_outlined,
-                _ => Icons.music_note_outlined,
-              }),
-            ),
+        last: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Center(
+            child: Icon(switch (work.type) {
+              'film' => Icons.movie_outlined,
+              'book' => Icons.menu_book_outlined,
+              'play' => Icons.theater_comedy_outlined,
+              'poem' => Icons.history_edu_outlined,
+              'sculpture' => Icons.accessibility_new,
+              'building' => Icons.account_balance_outlined,
+              'art' => Icons.palette_outlined,
+              'discovery' => Icons.lightbulb_outline,
+              'journey' => Icons.sailing_outlined,
+              _ => Icons.music_note_outlined,
+            }),
           ),
         ),
       ),
@@ -1199,7 +1207,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           Card(
             child: ListTile(
               key: Key('knowledge-notion-${notion.id}'),
-              leading: _notionPicture(notion, compact: true),
+              leading: _notionPicture(atlas, notion, compact: true),
               title: Text(_notionName(notion)),
               subtitle: Text(_ru ? notion.whenRu : notion.whenEn),
               trailing: const Icon(Icons.chevron_right),
@@ -1212,25 +1220,76 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   }
 
   /// Its own picture, or the first work that shows it.
+  /// Shows the first picture that exists: the subject's own one, then its
+  /// stand-ins in order, each with a caption that says what it is.
+  Widget _picture(
+    List<({String scope, String id, String? caption})> choices, {
+    required bool compact,
+    Widget? last,
+  }) => choices.reversed.fold<Widget?>(
+    last,
+    (next, choice) => AtlasMedia(
+      scope: choice.scope,
+      entityId: choice.id,
+      compact: compact,
+      caption: choice.caption,
+      placeholder: next,
+    ),
+  )!;
+
+  Widget _personPicture(
+    KnowledgeAtlas atlas,
+    AtlasPerson person, {
+    required bool compact,
+    Widget? last,
+  }) => _picture(
+    [
+      (scope: 'people', id: person.id, caption: null),
+      for (final work in atlas.worksOf(person.id).take(8))
+        (scope: 'works', id: work.id, caption: _workName(work)),
+    ],
+    compact: compact,
+    last: last,
+  );
+
+  Widget _workPicture(
+    KnowledgeAtlas atlas,
+    AtlasWork work, {
+    required bool compact,
+    Widget? last,
+  }) => _picture(
+    [
+      (scope: 'works', id: work.id, caption: null),
+      // Many covers are not free to use: show who made the work instead.
+      for (final id in work.creatorIds)
+        (scope: 'people', id: id, caption: _personName(atlas.peopleById[id]!)),
+      for (final id in work.creatorIds)
+        for (final other in atlas.worksOf(id).take(8))
+          if (other.id != work.id)
+            (scope: 'works', id: other.id, caption: _workName(other)),
+    ],
+    compact: compact,
+    last: last,
+  );
+
   Widget _notionPicture(
+    KnowledgeAtlas atlas,
     AtlasNotion notion, {
     required bool compact,
-    String? caption,
   }) {
-    final sample = notion.workIds.firstOrNull;
-    return AtlasMedia(
-      scope: 'notions',
-      entityId: notion.id,
-      compact: compact,
-      placeholder: sample == null
-          ? null
-          : AtlasMedia(
-              scope: 'works',
-              entityId: sample,
-              compact: compact,
-              caption: caption,
-            ),
-    );
+    final works = [for (final id in notion.workIds) atlas.worksById[id]!];
+    return _picture([
+      (scope: 'notions', id: notion.id, caption: null),
+      for (final work in works)
+        (scope: 'works', id: work.id, caption: _workName(work)),
+      for (final work in works)
+        for (final id in work.creatorIds)
+          (
+            scope: 'people',
+            id: id,
+            caption: _personName(atlas.peopleById[id]!),
+          ),
+    ], compact: compact);
   }
 
   Widget _notionCard(KnowledgeAtlas atlas, AtlasNotion notion) {
@@ -1257,13 +1316,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             const SizedBox(height: 8),
             DefaultAssetBundle(
               bundle: widget.bundle ?? rootBundle,
-              child: _notionPicture(
-                notion,
-                compact: false,
-                caption: notion.workIds.isEmpty
-                    ? null
-                    : _workName(works[notion.workIds.first]!),
-              ),
+              child: _notionPicture(atlas, notion, compact: false),
             ),
             _labelled(
               _text('What it is', 'Что это'),
@@ -1418,11 +1471,11 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           (person) => Card(
             child: ListTile(
               key: Key('knowledge-person-${person.id}'),
-              leading: AtlasMedia(
-                scope: 'people',
-                entityId: person.id,
+              leading: _personPicture(
+                atlas,
+                person,
                 compact: true,
-                placeholder: DecoratedBox(
+                last: DecoratedBox(
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surfaceContainerHigh,
                     borderRadius: BorderRadius.circular(10),
@@ -1613,18 +1666,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             const SizedBox(height: 8),
             DefaultAssetBundle(
               bundle: widget.bundle ?? rootBundle,
-              child: AtlasMedia(
-                scope: 'works',
-                entityId: work.id,
-                // Without a free picture of the work, show who made it.
-                placeholder: work.creatorIds.isEmpty
-                    ? null
-                    : AtlasMedia(
-                        scope: 'people',
-                        entityId: work.creatorIds.first,
-                        caption: _personName(people[work.creatorIds.first]!),
-                      ),
-              ),
+              child: _workPicture(atlas, work, compact: false),
             ),
             _labelled(
               _text('Briefly', 'Кратко'),
@@ -1677,7 +1719,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AtlasMedia(scope: 'people', entityId: person.id),
+            _personPicture(atlas, person, compact: false),
             Text(
               _personName(person),
               style: Theme.of(context).textTheme.headlineSmall,

@@ -48,6 +48,8 @@ const _titlesEn = {
   'galaxies': 'Galaxies and nebulae',
   'castles': 'Castles and palaces',
   'dances': 'Dances',
+  'knots': 'Knots',
+  'patterns': 'Patterns and ornament',
   'scientists': 'Scientists',
   'composers': 'Composers',
   'writers': 'Writers and poets',

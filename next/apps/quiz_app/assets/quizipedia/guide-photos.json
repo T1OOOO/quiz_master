@@ -34024,5 +34024,311 @@
     "offset": 2087060,
     "size": 86594,
     "sha256": "e4f82d667e285ca78200be499048794630ce288e30869d7c3a78517ee367837d"
+  },
+  "knots/Figure-eight knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Lucasbosch",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Figure-eight_knot.svg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 0,
+    "size": 15852,
+    "sha256": "9443020dcd99dfaf63de62073af3b8b1462008851b16b122775b9c099f6908a1"
+  },
+  "knots/Figure-eight loop": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "(Automated conversion) at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FigureOfEightLoop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 15852,
+    "size": 24208,
+    "sha256": "9ded3158c01064877d84714ed679b2dea0d1e64eaebc96b2a5161edd3485b0e8"
+  },
+  "knots/Reef knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "CountingPine",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Square_knot.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 40060,
+    "size": 7128,
+    "sha256": "1bc413ae9cd679d5be29b785fc747730d81497247de1eb3ef33f5ce8fedd3919"
+  },
+  "knots/Granny knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "CountingPine",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Granny_knot.svg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 47188,
+    "size": 7420,
+    "sha256": "b3e416efebb2a545259995e6c2a48d9602d695a5b10440a2123cbc95e2497d57"
+  },
+  "knots/Prusik knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "de:Benutzer:Agneta",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prusik.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 54608,
+    "size": 7304,
+    "sha256": "279d805486e438d3e9b118643697579aacc3bb8bbd015ed5490a3d5cbed0b7f9"
+  },
+  "knots/Monkey's fist": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "No machine-readable author provided. Tortillovsky assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Knot_Monkey_Fist.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 61912,
+    "size": 20786,
+    "sha256": "15294c0e9c8721f1eca929af4f17393eab7095a76048f8c49e2b2918425d8c37"
+  },
+  "knots/Quipu": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Unknown author",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peru,_Inca_Period,_15th-16th_Century_-_Inka_Khipu_(Fiber_Recording_Device)_-_1940.469_-_Cleveland_Museum_of_Art.tif",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 82698,
+    "size": 30564,
+    "sha256": "d5126a1ae3c18d20d123266190a2d1cfeb4e3e302455a3d178eb8798e5152435"
+  },
+  "knots/Macramé": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Unknown author, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.1100",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 113262,
+    "size": 44028,
+    "sha256": "565dd8e06fea0bb602e9fd58d72894631c1ba9ba3d5830649939d9fb0725565e"
+  },
+  "knots/Bow tie": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Unknown author, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://nmaahc.si.edu/object/nmaahc_2012.64.1.3ab",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 157290,
+    "size": 19198,
+    "sha256": "c5531a93a5f4bee5b62ef83281af91eaa0be05465d116a496eaaa536b00a2481"
+  },
+  "knots/Trefoil knot": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "offset": 176488,
+    "size": 14178,
+    "sha256": "70c08e60b74926638aae86d79c2efa04ce6e698a875a9b6dad9f92dd106580cc"
+  },
+  "knots/Borromean rings": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "offset": 190666,
+    "size": 20272,
+    "sha256": "131e283621230d9c780361f1736912b5030a460e2a25c7c30998ba2d27eb2a22"
+  },
+  "knots/Persian knot": {
+    "asset": "assets/quizipedia/guide-photos/knots.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/450510",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 210938,
+    "size": 36436,
+    "sha256": "eabecba70af8d3fa2f0c9d2f7b57e97e9be25f9f7e1c16003e389eb6446bdce4"
+  },
+  "patterns/Tartan": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "William & Andrew Smith, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/158397",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 17248,
+    "sha256": "5b7cc6419dda70711b3165b22902a4c886ad6d21175c56f0a6b599ee47514de4"
+  },
+  "patterns/Paisley": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Remondini, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/132315",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 17248,
+    "size": 106190,
+    "sha256": "1831ec8e30897bd0eb3db2609311092ac80e224d819b8c372d443800b2d63a7f"
+  },
+  "patterns/Meander": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "D. Antoine Pierretz, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/34807",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 123438,
+    "size": 43636,
+    "sha256": "34ce6b343ee4d17c6cf2bcd5a119dd52ebd69deafd7d32482735d8d118c50723"
+  },
+  "patterns/Arabesque": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/452066",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 167074,
+    "size": 46468,
+    "sha256": "5b10772719517ead40ce2a3d2b12fa486c99801e2dfa8f42e9c8a868697354a4"
+  },
+  "patterns/Girih": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/444812",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 213542,
+    "size": 43198,
+    "sha256": "9b712ea8a5d74f359db69fc20c283245e2dec4d0468be8b6be493e55608755c9"
+  },
+  "patterns/Iznik pottery": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/451839",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 256740,
+    "size": 73978,
+    "sha256": "cb8c556edad80592f1f7a86119ffc306f7b0258a693bf4db06139e8394130eff"
+  },
+  "patterns/Delftware": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "De Grieksche A, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/185548",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 330718,
+    "size": 46378,
+    "sha256": "69310e90eb5ed790cdd2145536f311e84ae436db4b3990d614330bb6e264aa25"
+  },
+  "patterns/Willow pattern": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Minton Ceramics Manufactory, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/196721",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 377096,
+    "size": 76176,
+    "sha256": "1165dc99554ea852e3331776c069a5cabe540d937ada549f96a516d80a740365"
+  },
+  "patterns/Batik": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129202",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 453272,
+    "size": 100052,
+    "sha256": "2b088bb606caae7abc582c0012a0267ec2e0c5cbd1cd1969cccd3e417ff64d14"
+  },
+  "patterns/Ikat": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129194",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 553324,
+    "size": 35440,
+    "sha256": "6fcc2e746c33d8667f0ca78d23ad2b36a54e645da17adc035cb4e4e174509786"
+  },
+  "patterns/Kente cloth": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.923",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 588764,
+    "size": 54132,
+    "sha256": "7d25f663170e034e9a6860a7e6347d3d99a2dffc9fa9a2cac0225da9feeb642c"
+  },
+  "patterns/Mandala": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, National Museum of Asian Art",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1904.389a-c/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 642896,
+    "size": 42468,
+    "sha256": "2a701eb38291e975412f24caf680faa07f0e1caad3568e37c2221206db912831"
+  },
+  "patterns/Houndstooth": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 685364,
+    "size": 36384,
+    "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d"
+  },
+  "patterns/Argyle": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 721748,
+    "size": 88424,
+    "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412"
+  },
+  "patterns/Herringbone": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 810172,
+    "size": 115788,
+    "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b"
+  },
+  "patterns/Gingham": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 925960,
+    "size": 30190,
+    "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce"
+  },
+  "patterns/Toile": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Oberkampf & Cie., Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/209706",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 956150,
+    "size": 64640,
+    "sha256": "0916a21c79c41f80a2aad4b046f73367572a0be4c50fa553dc86a910fb6a467b"
+  },
+  "patterns/Damask": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/216471",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1020790,
+    "size": 79258,
+    "sha256": "889deb54826deadd786666554b20b9211a5d5971b27076d2208f61d9cd587f69"
+  },
+  "patterns/Seigaiha": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 1100048,
+    "size": 97652,
+    "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9"
+  },
+  "patterns/Suzani": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Unknown author, Cooper Hewitt",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/111531",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1197700,
+    "size": 123026,
+    "sha256": "bfe9eeb4e90e5ed2da26bff2211b6c6a2cdc24c6fc3a86115c049d165103a5eb"
+  },
+  "patterns/Penrose tiling": {
+    "ai": true,
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "offset": 1320726,
+    "size": 106552,
+    "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384"
   }
 }

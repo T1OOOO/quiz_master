@@ -1171,6 +1171,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.nightlife_outlined,
   ),
   _VarietyItem.guide(
+    id: 'knots',
+    title: 'Узлы',
+    description: 'Морские, альпинистские, рыбацкие и декоративные',
+    section: 'Культура и досуг',
+    icon: Icons.all_inclusive_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'patterns',
+    title: 'Узоры и орнаменты',
+    description: 'Клетка, гжель, батик, мехенди и другие',
+    section: 'Культура и досуг',
+    icon: Icons.texture_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'berries',
     title: 'Ягоды',
     description: 'Садовые и лесные ягоды, строение плодов и вкус',

@@ -158,7 +158,7 @@ void main() {
       expect(all['pilaf'], hasLength(21));
       expect(all['burgers'], hasLength(27));
       expect(all['cider'], hasLength(12));
-      expect(all.length, 95);
+      expect(all.length, 97);
       expect(all['branding']!.length, greaterThan(41));
       expect(all['mocktails'], hasLength(5));
       expect(all['mixes']!.length, greaterThan(90));
@@ -210,6 +210,8 @@ void main() {
           'galaxies',
           'castles',
           'dances',
+          'knots',
+          'patterns',
         }.contains(group.key)) {
           final pack = File('assets/quizipedia/guide-photos/${group.key}.bin');
           expect(pack.existsSync(), isTrue, reason: group.key);

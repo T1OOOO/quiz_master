@@ -8777,5 +8777,306 @@
       "clue": "Молитвенное кружение суфиев в белых одеждах и высоких войлочных шапках.",
       "clueEn": "Meditative Sufi turning in white robes and tall felt hats."
     }
+  ],
+  "knots": [
+    {
+      "ru": "Восьмёрка",
+      "en": "Figure-eight knot",
+      "text": "Свернув конец вокруг самого себя и продев его в петлю, получают стопор, похожий на изящную цифру. Такой стопор не даёт снастям убегать из блоков на парусниках, его ценят альпинисты и спелеологи. Он заметно объёмнее простого узла, тоже затягивается под нагрузкой, но развязывается обычно легче. В геральдике этот рисунок называют савойским узлом, а британские скауты носят его на эмблеме наград за мужество и долгую службу.",
+      "english": "Wrap the end around its own rope, tuck it through the loop, and you get a stopper shaped like a neat numeral. Sailors use it to keep lines from running out through blocks, and climbers and cavers rely on it too. It is bulkier than the plain overhand knot, still tightens under load, but is usually easier to undo. In heraldry the shape is called the Savoy knot, and British Scouts wear it on emblems awarded for gallantry and long service.",
+      "source": "https://en.wikipedia.org/wiki/Figure-eight_knot",
+      "clue": "Морской стопор на конце снасти, очертаниями напоминающий цифру между семёркой и девяткой.",
+      "clueEn": "A sailor's stopper on a rope's end, shaped like the number between seven and nine."
+    },
+    {
+      "ru": "Проводник «восьмёрка»",
+      "en": "Figure-eight loop",
+      "text": "Если сложить верёвку вдвое и завязать восьмёрку, на конце появится прочная незатягивающаяся петля. Это главный узел, которым скалолаз крепит страховочную верёвку к обвязке; второй конец при этом проводят по уже готовому узлу в обратную сторону. Рисунок симметричный, поэтому ошибку легко заметить при взаимной проверке. Слабое место известно всем, кто срывался: после рывка узел затягивается намертво, и по этой же причине моряки его не жаловали.",
+      "english": "Fold a rope double, tie a figure eight in it, and a strong fixed loop appears at the end. It is the standard way a climber joins the rope to a harness, in which case the free end retraces the finished shape backwards. The pattern is symmetrical, so a partner can spot a mistake at a glance. Its drawback is familiar to anyone who has taken a fall: after a hard jerk it jams badly, which is also why seamen never cared much for it.",
+      "source": "https://en.wikipedia.org/wiki/Figure-eight_loop",
+      "clue": "Петля, которой скалолаз чаще всего привязывается к страховке перед подъёмом.",
+      "clueEn": "The loop a rock climber most often uses to tie into the harness before going up."
+    },
+    {
+      "ru": "Прямой узел",
+      "en": "Reef knot",
+      "text": "Два полуузла, завязанные один в одну сторону, другой в другую, ложатся аккуратным плоским рисунком, где концы выходят рядом с коренными частями. Им с глубокой древности скрепляют повязки, пояса и свёртки, а моряки брали им рифы, то есть уменьшали площадь паруса. Связывать им два троса опасно: от рывка за конец он перекручивается и соскальзывает, особенно на верёвках разной толщины. Знаток морских узлов Клиффорд Эшли считал, что из-за такого применения он погубил больше людей, чем все прочие узлы вместе.",
+      "english": "Two half knots, one twisted each way, settle into a tidy flat pattern with each tail lying beside its own standing part. It has tied bandages, sashes and bundles since antiquity, and sailors used it to reef, that is, to shorten sail. Joining two ropes with it is dangerous, since a tug on one tail can capsize it and let it slide apart, especially with unequal lines. The knot expert Clifford Ashley claimed that such misuse had cost more lives than all other knots combined.",
+      "source": "https://en.wikipedia.org/wiki/Reef_knot",
+      "clue": "Плоский узел из двух зеркальных полуузлов, которым брали рифы и перевязывают раны.",
+      "clueEn": "A flat knot of two mirrored half knots, used to shorten sail and tie off bandages."
+    },
+    {
+      "ru": "Бабий узел",
+      "en": "Granny knot",
+      "text": "С виду он почти неотличим от прямого, но оба полуузла здесь закручены в одну и ту же сторону. Чаще всего он получается по ошибке, когда человек повторяет одно движение дважды, вместо того чтобы сменить направление. Под сильной нагрузкой такой узел ползёт или внезапно сдаётся, а затянувшись, развязывается хуже своего правильного собрата. Обидное английское название, буквально «бабушкин», известно по меньшей мере с 1849 года: моряки считали, что так вяжут женщины и сухопутные люди.",
+      "english": "At a glance it is almost a twin of the reef knot, but both of its half knots twist the same way. It mostly happens by mistake, when someone repeats one movement twice instead of reversing it. Under a heavy load it creeps or gives way without warning, and once tight it is harder to undo than its proper cousin. The dismissive name, in use since at least 1849, reflects the sailors' view that this was how women and landsmen naturally tied things.",
+      "source": "https://en.wikipedia.org/wiki/Granny_knot",
+      "clue": "Неудачный двойник прямого узла: оба оборота в одну сторону, и он ползёт.",
+      "clueEn": "A faulty look-alike of the reef: both twists go the same way, so it slips."
+    },
+    {
+      "ru": "Узел Прусика",
+      "en": "Prusik knot",
+      "text": "Кольцо из тонкого репшнура несколько раз обматывают вокруг основной верёвки, и получается компактный бочонок из витков. Без нагрузки он свободно скользит, а под весом человека намертво схватывает, что позволяет подниматься по верёвке, страховать спуск и вытаскивать пострадавших. Весит он ничтожно мало и бережёт оболочку, но на обледенелой верёвке проскальзывает, а после тяжёлой нагрузки распускается с трудом. Приём носит имя австрийского альпиниста Карла Прусика, показавшего его в руководстве 1931 года.",
+      "english": "A loop of thin cord is wound several times around the main rope, forming a compact barrel of turns. Unloaded it slides freely, but under body weight it locks on, which lets people climb a rope, back up a descent or haul casualties. It weighs next to nothing and is gentle on the sheath, yet it may slip on icy rope and can be stubborn after heavy loading. It is named for the Austrian mountaineer Karl Prusik, who showed it in a manual of 1931.",
+      "source": "https://en.wikipedia.org/wiki/Prusik_knot",
+      "clue": "Обмотка репшнуром, скользящая по верёвке свободно и замирающая под весом человека.",
+      "clueEn": "A cord wrap that slides freely along a rope and locks fast under a climber's weight."
+    },
+    {
+      "ru": "Обезьяний кулак",
+      "en": "Monkey's fist",
+      "text": "Трос наматывают тремя взаимно перпендикулярными поясами, и на конце вырастает тугой шар с плетёной поверхностью. Его бросают с борта: тяжёлый комок уносит тонкую выброску на причал или другое судно, а следом вытягивают толстый швартов. Иногда внутрь прячут камень или шарик, но это считают дурной морской практикой, способной покалечить того, кто ловит. Прежде скалолазы заклинивали такой узел в трещинах, а кое-где на песчаниках Эльбы так делают по сей день.",
+      "english": "Rope is wound in three bands at right angles to one another until a tight ball with a woven surface forms at the end. Thrown from a deck, the lump carries a light heaving line to the quay or another ship, and the heavy hawser is then dragged across. A stone or ball is sometimes hidden inside, but this is considered poor seamanship that can injure the catcher. Climbers once jammed it into cracks as an anchor, and on Elbe sandstone some still do.",
+      "source": "https://en.wikipedia.org/wiki/Monkey%27s_fist",
+      "clue": "Тугой верёвочный шар на конце выброски, который летит с борта на причал.",
+      "clueEn": "A tight rope ball on the end of a heaving line, hurled from the deck to the quay."
+    },
+    {
+      "ru": "Кипу",
+      "en": "Quipu",
+      "text": "К толстому основному шнуру подвешены десятки, а порой тысячи нитей из хлопка или шерсти ламы, разных цветов и усеянных узелками. Инки записывали так подати, переписи и трудовые повинности: положение узлов передавало единицы, десятки и сотни, а пустое место означало ноль. Составляли и читали такие записи особые знатоки, и до сих пор спорят, можно ли было передать ими рассказ. Испанцы объявили часть таких записей идолопоклонством и уничтожили, а уцелело около тысячи четырёхсот экземпляров.",
+      "english": "From a thick main cord hang dozens, sometimes thousands, of cotton or camelid strings, dyed in various colours and studded with knots. The Inca recorded tribute, censuses and labour duties this way: the position of the knots showed units, tens and hundreds, and an empty space meant zero. Trained keepers made and read them, and scholars still debate whether they could tell a story. Spanish authorities condemned some as idolatrous and destroyed them, and about 1,400 survive.",
+      "source": "https://en.wikipedia.org/wiki/Quipu",
+      "clue": "Узелковая бухгалтерия инков: пучок разноцветных нитей вместо учётных книг.",
+      "clueEn": "The Inca's accounts in knots: a fringe of coloured strings instead of ledgers."
+    },
+    {
+      "ru": "Макраме",
+      "en": "Macramé",
+      "text": "Нити не ткут и не вяжут спицами, а переплетают руками, создавая рельефное полотно с бахромой. Основу составляют прямой узел и разные сочетания полуштыков, из которых выходят панно, подвесы для цветов, пояса, браслеты и занавеси. Название возводят к арабскому слову для платка с узелковой бахромой; через мавританскую Испанию ремесло разошлось по Европе, а матросы коротали им долгие рейсы, плетя гамаки. Пышные расцветы пришлись на викторианскую эпоху и семидесятые годы прошлого века.",
+      "english": "Threads are neither woven nor knitted but tied by hand into a textured fabric edged with fringe. Square knots and combinations of half hitches are enough to make wall hangings, plant holders, belts, bracelets and curtains. The name is traced to an Arabic word connected with knotted fringes; the craft spread through Moorish Spain across Europe, and sailors filled long voyages with it, making hammocks. Its great booms came in the Victorian age and again in the 1970s.",
+      "source": "https://en.wikipedia.org/wiki/Macram%C3%A9",
+      "clue": "Рукоделие без спиц и крючка, подарившее семидесятым плетёные кашпо с бахромой.",
+      "clueEn": "Needle-free handiwork that gave the 1970s its fringed hanging plant holders."
+    },
+    {
+      "ru": "Галстук-бабочка",
+      "en": "Bow tie",
+      "text": "Под самым воротником расправлены два симметричных крыла, стянутые посередине, а хвосты на грудь не свисают. Носят такую деталь со смокингом и фраком, на свадьбах, а в будни она стала приметой профессоров, адвокатов и педиатров. Бывают готовые, на застёжке, и настоящие, которые завязывают самому: на торжественных приёмах первые считаются промахом. Родословную ведут от шейных платков хорватских наёмников Тридцатилетней войны, перенятых французской знатью.",
+      "english": "Two symmetrical wings pinched in the middle spread just below the collar, with no tail hanging down the chest. It goes with dinner jackets and tailcoats and at weddings, while in everyday life it marks out professors, lawyers and paediatricians. There are ready-made, clip-on and self-tie kinds, and at formal evenings wearing a pre-tied one is seen as a blunder. Its ancestry goes back to the neck scarves of Croatian mercenaries in the Thirty Years' War, later taken up by the French elite.",
+      "source": "https://en.wikipedia.org/wiki/Bow_tie",
+      "clue": "Два тканевых крылышка у самого горла, привычные спутники смокинга.",
+      "clueEn": "Two little fabric wings at the throat, the usual partner of a dinner jacket."
+    },
+    {
+      "ru": "Трилистник",
+      "en": "Trefoil knot",
+      "text": "Соедините концы простого узла, и получится замкнутая кривая с тремя пересечениями, которую уже не распутать в обычное кольцо. Это самый простой настоящий узел в математической теории, с него начинают учебники, а неразвязываемость доказывают раскраской дуг в три цвета. Он существует в левом и правом вариантах, и один нельзя превратить в другой, не разрезав нить. Тот же силуэт угадывается в средневековом знаке из трёх заострённых лепестков и на гравюре Эшера «Узлы» 1965 года.",
+      "english": "Join the ends of an overhand knot and you have a closed curve with three crossings that can never be worked into a plain ring. It is the simplest genuine knot in mathematical theory, textbooks begin with it, and colouring its arcs in three hues proves it cannot be undone. It comes in left and right handed forms, and neither can be turned into the other without cutting. Its outline echoes in the three pointed triquetra and in Escher's woodcut Knots of 1965.",
+      "source": "https://en.wikipedia.org/wiki/Trefoil_knot",
+      "clue": "Простейшая нераспутываемая кривая математиков, где всего три пересечения.",
+      "clueEn": "The simplest curve mathematicians cannot untangle, with just three crossings."
+    },
+    {
+      "ru": "Кольца Борромео",
+      "en": "Borromean rings",
+      "text": "Три кольца держатся вместе, хотя никакие два из них не сцеплены между собой: уберите любое, и остальные разойдутся. На плоскости их рисуют тремя кругами с чередующимися пересечениями, но из настоящих жёстких идеальных окружностей такую фигуру собрать нельзя. Имя дал итальянский род Борромео, поместивший знак на свой герб, а раньше он служил символом Троицы. Химики построили молекулы такой формы, в том числе из ДНК, а физики нашли похожее поведение у частиц, связанных только втроём.",
+      "english": "Three loops hold together although no two of them are linked: take any one away and the others fall apart. They are drawn as three circles with alternating crossings, yet true rigid circles cannot actually be assembled this way. The name comes from the Italian Borromeo family, who put the sign on their arms, and earlier it stood for the Trinity. Chemists have built molecules of this shape, some from DNA, and physicists found similar behaviour in particles that bind only as a threesome.",
+      "source": "https://en.wikipedia.org/wiki/Borromean_rings",
+      "clue": "Три замкнутые фигуры, где ни одна пара не сцеплена, а вместе их не разнять.",
+      "clueEn": "A trio of loops where no pair is linked, yet all together cannot be separated."
+    },
+    {
+      "ru": "Ковровые узлы",
+      "en": "Persian knot",
+      "text": "Ворс восточного ковра состоит из тысяч коротких обрывков пряжи, каждый из которых обвит вокруг нитей основы и подрезан. Несимметричный, или персидский, охватывает одну нить и проходит позади соседней, что удобно для плавных цветочных рисунков; симметричный, или турецкий, обвивает обе и даёт крепкую геометрию. Ряды прибивают утком, а чем плотнее они лежат, тем тоньше узор. Симметричной техникой выткан знаменитый ковёр из кургана Пазырыка на Алтае, которому около двух тысяч четырёхсот лет и который хранится в Эрмитаже.",
+      "english": "An oriental rug's pile consists of countless short lengths of yarn, each looped around warp threads and trimmed. The asymmetrical Persian kind circles one warp and passes behind its neighbour, handy for flowing floral designs, while the symmetrical Turkish kind wraps both and gives sturdy geometry. Rows are beaten down with the weft, and the denser they sit, the finer the picture. The celebrated Pazyryk carpet from an Altai burial mound, some 2,400 years old, uses the symmetrical form.",
+      "source": "https://en.wikipedia.org/wiki/Knotted-pile_carpet",
+      "clue": "Тысячи крошечных петель на нитях основы, из которых складывается ворс восточных изделий.",
+      "clueEn": "Countless tiny ties on warp threads that build the pile of oriental floor coverings."
+    }
+  ],
+  "patterns": [
+    {
+      "ru": "Шотландская клетка",
+      "en": "Tartan",
+      "text": "Разноцветные полосы идут вдоль и поперёк ткани и, пересекаясь, складываются в повторяющиеся клетки. Шерсть ткут саржевым переплетением, поэтому там, где встречаются разные нити, появляются смешанные оттенки в мелкий косой рубчик. Из такой материи шьют килты, пледы и форму, а свои расцветки есть у кланов, полков, городов и фирм. Самый известный её дом — Шотландия, хотя древние клетчатые ткани находят даже в Китае. После восстания 1745 года британский закон на десятилетия запретил горцам её носить.",
+      "english": "Coloured bands run both along and across the cloth, crossing to form checks that repeat. The wool is woven in twill, so where different threads meet they create blended shades with a fine diagonal rib. It is made into kilts, blankets and uniforms, and clans, regiments, towns and companies have their own colour schemes. Scotland is its most famous home, although ancient checked cloth has been found as far away as China. After the 1745 rising, British law forbade Highlanders to wear it for decades.",
+      "source": "https://en.wikipedia.org/wiki/Tartan",
+      "clue": "Клетчатая шерстяная ткань, по расцветке которой узнают горские кланы и из которой шьют килты.",
+      "clueEn": "Checked woollen cloth whose colours are linked with Highland clans and that is used to make kilts."
+    },
+    {
+      "ru": "Пейсли",
+      "en": "Paisley",
+      "text": "Главный герой этого орнамента — пузатая капля с загнутым острым кончиком, густо заполненная цветами и завитками. Родом мотив из Персии, где его называли «боте», а в Европу он попал на дорогих кашмирских шалях. Подражать им принялись многие ткачи, но имя узору дал шотландский город, наладивший массовое производство. Сегодня его печатают на галстуках, платках, банданах и обоях, а в шестидесятые он стал приметой психоделической моды. В России эти капли по-домашнему зовут «огурцами».",
+      "english": "The star of this ornament is a plump teardrop with a curled pointed tip, densely filled with flowers and curls. The motif comes from Persia, where it was called boteh, and it reached Europe on costly Kashmir shawls. Many weavers set out to imitate them, but the pattern took its English name from the Scottish town that made it in quantity. Today it is printed on ties, scarves, bandanas and wallpaper, and in the 1960s it became a sign of psychedelic fashion. In Russia the drops are nicknamed cucumbers.",
+      "source": "https://en.wikipedia.org/wiki/Paisley_(design)",
+      "clue": "Изогнутые капли с персидскими корнями, которые у нас нередко называют «огурцами».",
+      "clueEn": "Curved teardrops with Persian roots, nicknamed cucumbers by Russians and common on bandanas."
+    },
+    {
+      "ru": "Меандр",
+      "en": "Meander",
+      "text": "Одна непрерывная линия ломается под прямыми углами, закручивается внутрь, возвращается и начинает всё сначала. Получается лента, которой удобно окаймлять вазы, стены, одежду и пол. Прославили её древние греки, а название обычно связывают с извилистой рекой в Малой Азии. Похожие ступенчатые бордюры независимо встречаются в Китае и Мезоамерике, а самый ранний известный пример вырезан ещё в палеолите на находке из села Мезин на Украине. Позже мотив охотно повторяли архитекторы классицизма.",
+      "english": "A single unbroken line turns at right angles, coils inward, comes back and starts all over again. The result is a band that neatly frames vases, walls, clothing and floors. The ancient Greeks made it famous, and its name is usually linked to a winding river in Asia Minor. Similar angular borders appear in China and Mesoamerica, and the earliest known example was carved in the Palaeolithic on an object found at Mezin in Ukraine. Much later, neoclassical architects used the motif again and again.",
+      "source": "https://en.wikipedia.org/wiki/Meander_(art)",
+      "clue": "Бордюр из одной ломаной линии с прямыми углами, любимый древнегреческими гончарами.",
+      "clueEn": "A border made of one line turning at right angles, much loved by ancient Greek potters."
+    },
+    {
+      "ru": "Арабеска",
+      "en": "Arabesque",
+      "text": "Гибкие стебли с полулистьями расходятся спиралями, переплетаются и пускают новые побеги прямо из кончиков листьев. Растения эти условны, в природе таких не найти, зато рисунок можно повторять без конца: у края рамы он словно уходит дальше. Сложился такой орнамент в исламском искусстве примерно в десятом веке, вероятно в Багдаде, из античных побегов аканта и лозы. Им покрывают стены мечетей, ковры, переплёты и посуду. Слово же придумали итальянцы, и означает оно всего лишь «в арабском духе».",
+      "english": "Supple stems with half-leaves spiral outward, interlace and sprout new shoots straight from the leaf tips. These plants are stylised and could not grow in nature, but the design can repeat without end and seems to carry on past the frame. This ornament took shape in Islamic art around the tenth century, probably in Baghdad, out of older acanthus and vine scrolls. It covers mosque walls, carpets, book bindings and vessels. The word itself is Italian and simply means in the Arab manner.",
+      "source": "https://en.wikipedia.org/wiki/Arabesque",
+      "clue": "Бесконечное сплетение условных стеблей и листьев, украшающее стены и ковры мусульманского мира.",
+      "clueEn": "Endlessly intertwining stylised stems and leaves that adorn walls and carpets in Islamic art."
+    },
+    {
+      "ru": "Гирих",
+      "en": "Girih",
+      "text": "Тонкие ленты бегут по стене ломаными линиями, ныряют друг под друга и складываются в звёзды и многоугольники, часто с пятью или десятью лучами. Само персидское слово означает «узел». Мастера строили такие сетки циркулем и линейкой, а позже использовали набор фигурных плиток с уже нанесёнными отрезками. Их вырезают в камне и дереве, выкладывают изразцами на куполах и порталах. В святилище Дарб-е Имам в Исфахане учёные разглядели построение, родственное квазикристаллам, которые открыли лишь пять веков спустя.",
+      "english": "Narrow straps cross a wall in angled lines, dive under one another and form stars and polygons, often with five or ten points. The Persian word itself means a knot. Craftsmen built these grids with compass and ruler, and later used a set of shaped tiles that already carried line segments. The designs are carved in stone and wood and laid in glazed tile on domes and portals. At the Darb-e Imam shrine in Isfahan, scholars saw a structure close to a quasicrystal, centuries before such matter was discovered.",
+      "source": "https://en.wikipedia.org/wiki/Girih",
+      "clue": "Персидская сеть из переплетённых лент и звёзд, чьё название переводится как «узел».",
+      "clueEn": "A Persian lattice of interlaced straps and stars whose name translates as knot."
+    },
+    {
+      "ru": "Изникская керамика",
+      "en": "Iznik pottery",
+      "text": "На ослепительно белом фоне цветут тюльпаны и гвоздики, изгибаются зубчатые листья и плывут корабли. Мастера брали массу из кварца, молотого стекла и глины, покрывали изделие белым ангобом, расписывали и заливали прозрачной глазурью. К синему кобальту со временем добавились бирюза, зелень и выпуклый насыщенный красный цвет. Мастерские работали в Анатолии с конца пятнадцатого по семнадцатое столетие, а османский двор заказывал им прежде всего плитки для дворцов и мечетей. Их можно увидеть в стамбульской Голубой мечети.",
+      "english": "Tulips and carnations bloom on a brilliant white ground, serrated leaves curve and ships sail by. Potters used a paste of quartz, ground glass and clay, coated each piece in white slip, painted it and covered it with clear glaze. Over time turquoise, green and a rich raised red joined the cobalt blue. The workshops operated in Anatolia from the late fifteenth to the seventeenth century, and the Ottoman court ordered mainly tiles for palaces and mosques. They can be seen in the Blue Mosque in Istanbul.",
+      "source": "https://en.wikipedia.org/wiki/İznik_pottery",
+      "clue": "Османская посуда и плитка из турецкого городка: тюльпаны и гвоздики с густым красным на белом.",
+      "clueEn": "Ottoman dishes and tiles from a Turkish town, with tulips and carnations on white."
+    },
+    {
+      "ru": "Дельфтский фаянс",
+      "en": "Delftware",
+      "text": "Ветряные мельницы, корабли, пейзажи и букеты кобальтом по белой глазури стали визитной карточкой Нидерландов. Это не фарфор: пористый глиняный черепок покрывают непрозрачной оловянной глазурью, расписывают и обжигают. Расцвет пришёлся на семнадцатое столетие, когда поставки из Китая прервались и гончары взялись делать доступную замену заморской посуде. Из их печей выходили блюда, вазы и сотни миллионов плиток для каминов и кухонь. Многие мастерские въехали в здания пивоварен, опустевшие после порохового взрыва 1654 года.",
+      "english": "Windmills, ships, landscapes and bouquets in cobalt on white glaze have become a calling card of the Netherlands. This is not porcelain: a porous earthenware body is covered in opaque tin glaze, painted and fired. Its great age was the seventeenth century, when supplies from China were cut off and potters set about making an affordable substitute. Their kilns turned out dishes, vases and hundreds of millions of tiles for fireplaces and kitchens. Many workshops moved into breweries left empty after the gunpowder blast of 1654.",
+      "source": "https://en.wikipedia.org/wiki/Delftware",
+      "clue": "Нидерландская сине-белая керамика, когда-то заменявшая покупателям китайский фарфор.",
+      "clueEn": "Dutch blue and white earthenware that once served as a cheaper answer to Chinese porcelain."
+    },
+    {
+      "ru": "Ивовый узор",
+      "en": "Willow pattern",
+      "text": "Пагода у воды, мостик с тремя фигурками, лодка, забор, склонённое дерево и пара птиц в небе: эта синяя картинка стоит в тысячах буфетов. Выглядит она китайской, но придумали её английские гончары в конце восемнадцатого века, скорее всего для фирмы Споуда. Рисунок гравировали на медной пластине и переводили на посуду бумажными оттисками, что делало сервизы недорогими. Позже продавцы сочинили легенду о дочери мандарина и бедном писце: влюблённые бежали, погибли и превратились в голубей.",
+      "english": "A pavilion by the water, three figures on a bridge, a boat, a fence, a drooping tree and two birds overhead: this blue scene sits in thousands of cupboards. It looks Chinese, but English potters devised it in the late eighteenth century, probably for the firm of Spode. The drawing was engraved on copper and transferred to the ware with printed paper, which made the services cheap. Later a legend was invented to sell it, about a mandarin's daughter and a poor clerk who fled, died and became doves.",
+      "source": "https://en.wikipedia.org/wiki/Willow_pattern",
+      "clue": "Английский «китайский» пейзаж на тарелках: мостик, пагода, две птицы и легенда о беглецах.",
+      "clueEn": "An English chinoiserie scene on plates: a bridge, a pagoda, two birds and runaway lovers."
+    },
+    {
+      "ru": "Батик",
+      "en": "Batik",
+      "text": "Прежде чем опустить ткань в краску, на неё горячим воском наносят рисунок: закрытые места останутся нетронутыми. Воском рисуют из маленького медного сосуда с носиком, называемого чантинг, или наносят его металлическим штампом, а для каждого нового цвета всё повторяют. Приём знали во многих странах, но особой тонкости он достиг на индонезийском острове Ява, где некоторые мотивы дозволялись лишь придворным. Из таких тканей шьют саронги, рубашки и платки. Любовь Нельсона Манделы к подобным рубашкам прославила их на весь мир.",
+      "english": "Before cloth goes into the dye, a design is drawn on it in hot wax, so that the covered areas stay untouched. The wax is applied with a small spouted copper tool called a canting or pressed on with a metal stamp, and the steps are repeated for every new colour. Many lands knew the method, but it reached special refinement on the Indonesian island of Java, where certain motifs were reserved for the court. The fabric becomes sarongs, shirts and scarves. Nelson Mandela's fondness for such shirts won them wide fame.",
+      "source": "https://en.wikipedia.org/wiki/Batik",
+      "clue": "Ткань, узор на которой создают, закрывая участки горячим воском перед окраской.",
+      "clueEn": "Fabric patterned by covering areas with hot wax before it goes into the dye."
+    },
+    {
+      "ru": "Икат",
+      "en": "Ikat",
+      "text": "Контуры на этой ткани слегка дрожат и расплываются, будто отражение в воде. Секрет в том, что красят не полотно, а пряжу: пучки нитей туго перевязывают в нужных местах, окрашивают и только потом ткут. Если так подготовлены и основа, и уток, работа требует ювелирной точности и стоит особенно дорого. Техника независимо развилась в Индонезии, Индии, Центральной Азии и Латинской Америке, где из неё шьют халаты, сари и шали. Всемирное название пришло из малайского языка и означает «связывать».",
+      "english": "The outlines on this cloth tremble and blur slightly, like a reflection in water. The secret is that the yarn is dyed rather than the finished fabric: bundles of threads are tightly bound in chosen places, dyed and only then woven. When both warp and weft are prepared this way, the work demands great precision and costs far more. The technique arose separately in Indonesia, India, Central Asia and Latin America, where it is used for robes, saris and shawls. Its international name comes from a Malay word for tying.",
+      "source": "https://en.wikipedia.org/wiki/Ikat",
+      "clue": "Узор с размытыми краями: нити перевязывают и красят ещё до того, как соткать полотно.",
+      "clueEn": "Blurry-edged patterns made by binding and dyeing the threads before any weaving begins."
+    },
+    {
+      "ru": "Кенте",
+      "en": "Kente cloth",
+      "text": "Яркое полотно из Ганы собирают из множества узких полос, сшитых край к краю, так что квадраты и зигзаги складываются в шахматный порядок. Ткут ленты на деревянных станках из шёлка и хлопка, традиционно это мужское занятие. У каждого узора есть имя, связанное с пословицей, правителем или событием, а цвета тоже говорят: золотой означает богатство и царское достоинство. Прежде в такую ткань, как в тогу, облачалась знать народа ашанти. Теперь её надевают по праздникам, а узорные ленты носят выпускники в США.",
+      "english": "This vivid cloth from Ghana is assembled from many narrow strips sewn edge to edge, so that blocks and zigzags fall into a chequered order. The strips of silk and cotton are woven on wooden looms, traditionally by men. Every design has a name tied to a proverb, a ruler or an event, and the colours speak too: gold stands for wealth and royalty. Once the Asante nobility wrapped themselves in it like a toga. Today it is worn for celebrations, and graduates in the United States wear patterned stoles.",
+      "source": "https://en.wikipedia.org/wiki/Kente_cloth",
+      "clue": "Праздничная ткань из Ганы, сшитая из узких ярких полос, где у каждого узора есть имя.",
+      "clueEn": "Festive Ghanaian fabric sewn from narrow bright strips, with a name for every design."
+    },
+    {
+      "ru": "Мандала",
+      "en": "Mandala",
+      "text": "Круг с вписанными квадратами, воротами по четырём сторонам и центром, к которому стремится взгляд, изображает вселенную и обитель божества. В индуизме и буддизме по нему сосредоточиваются, медитируют и проводят посвящения. Тибетские монахи выкладывают такие схемы цветным песком, постукивая по узким металлическим воронкам, и трудятся несколько дней подряд. Закончив, они сметают всё и высыпают в реку в знак того, что ничто не вечно. Само слово на санскрите означает просто «круг», а Юнг увидел в нём образ цельной личности.",
+      "english": "A circle holding squares, with gates on four sides and a centre that draws the eye, represents the universe and the dwelling of a deity. Hindus and Buddhists use it for concentration, meditation and initiation. Tibetan monks lay out such diagrams in coloured sand, tapping it from narrow metal funnels, and work for days on end. When it is finished they sweep it all away and pour it into a river to show that nothing lasts. The Sanskrit word simply means circle, and Jung saw in it an image of the whole self.",
+      "source": "https://en.wikipedia.org/wiki/Mandala",
+      "clue": "Священная круговая схема вселенной, которую тибетские монахи сыплют из песка и стирают.",
+      "clueEn": "A sacred circular map of the cosmos that Tibetan monks pour in sand and then sweep away."
+    },
+    {
+      "ru": "Гусиная лапка",
+      "en": "Houndstooth",
+      "text": "Мелкие ломаные клетки с острыми уголками, чаще чёрные и белые, будто цепляются друг за друга. Получаются они без всякой печати: в основе и утке чередуют по четыре тёмные и светлые нити и ткут саржей два на два. Такой твид родом, вероятно, из равнинной Шотландии, хотя очень похожую ткань находят в австрийских соляных копях бронзового века. Из него шьют пиджаки, пальто и юбки, а у Диора он стал знаком элегантности. Шляпа с этим рисунком стала приметой американского тренера Беара Брайанта.",
+      "english": "Small jagged checks with pointed corners, usually black and white, seem to hook into one another. No printing is involved: four dark and four light threads alternate in both warp and weft, woven as a two by two twill. This tweed pattern probably comes from the Scottish Lowlands, though very similar cloth has turned up in Bronze Age salt mines in Austria. It is made into jackets, coats and skirts, and Dior made it a mark of elegance. The American coach Bear Bryant was famous for wearing a hat in this check.",
+      "source": "https://en.wikipedia.org/wiki/Houndstooth",
+      "clue": "Чёрно-белая клетка с острыми «зубчиками», классика твидовых пиджаков и пальто.",
+      "clueEn": "A black and white check with jagged points, a classic of tweed jackets and coats."
+    },
+    {
+      "ru": "Аргайл",
+      "en": "Argyle",
+      "text": "Крупные цветные ромбы выстроены рядами, а поверх них по диагонали пробегают тонкие пересекающиеся линии, создавая ощущение объёма. Обычно такой рисунок вяжут в технике интарсия, отдельным клубком для каждого участка цвета. Название восходит к шотландскому краю клана Кэмпбеллов, чья клетка и вязаные чулки горцев послужили прообразом. После Первой мировой войны ромбы полюбили английские и американские щёголи, особенно игроки в гольф. Они носили такие гетры с бриджами, а фирма «Прингл» сделала узор своим лицом.",
+      "english": "Large coloured diamonds stand in rows, and thin crossing lines run diagonally over them, giving a sense of depth. The design is usually knitted by the intarsia method, with a separate ball of yarn for each patch of colour. The name goes back to the Scottish lands of Clan Campbell, whose tartan and Highland hose served as the model. After the First World War British and American dandies took to it, golfers above all. They wore the socks with plus fours, and the firm Pringle made the diamonds its signature.",
+      "source": "https://en.wikipedia.org/wiki/Argyle_(pattern)",
+      "clue": "Цветные ромбы с тонкими диагоналями, любимые на носках и жилетах игроками в гольф.",
+      "clueEn": "Coloured diamonds crossed by thin diagonals, a golfers' favourite on socks and sweaters."
+    },
+    {
+      "ru": "Ёлочка",
+      "en": "Herringbone",
+      "text": "Косые рубчики идут то вправо, то влево, складываясь в вертикальные дорожки, похожие на хвойные веточки или рыбий хребет. Это разновидность саржи: направление переплетения регулярно меняют, причём на стыке остаётся чёткий излом со сдвигом. Так ткут шерсть для пиджаков и пальто, в том числе твид, а прежде и хлопок для военной рабочей формы. Приём очень стар: подобные ткани находили в Альпах, Помпеях и близ Адрианова вала. По-английски узор называют «сельдяной костью», у нас же он напоминает о лесе.",
+      "english": "Slanting ribs lean right and then left, forming upright tracks that resemble fir twigs or the spine of a fish. It is a kind of twill in which the direction of the weave is reversed at regular intervals, leaving a crisp offset break at each turn. Wool for suits and overcoats, tweed included, is woven this way, and cotton once was for military fatigues. The idea is very old, with such textiles found in the Alps, at Pompeii and near Hadrian's Wall. Russians call it little fir tree, English speakers think of a fish.",
+      "source": "https://en.wikipedia.org/wiki/Herringbone_(cloth)",
+      "clue": "Зигзаг из косых рубчиков на пиджачной шерсти, похожий на рыбий хребет.",
+      "clueEn": "A zigzag of slanted ribs in suiting wool that resembles the skeleton of a fish."
+    },
+    {
+      "ru": "Виши",
+      "en": "Gingham",
+      "text": "Ровные квадраты трёх тонов, белые, яркие и полутоновые, делают эту лёгкую ткань свежей и чуть деревенской на вид. Хлопок ткут самым простым полотняным переплетением из заранее окрашенных нитей, поэтому лицо и изнанка одинаковы. Из него шьют летние платья, рубашки, школьную форму, скатерти и занавески, а портные ещё и пробные образцы. В Европу материя пришла в семнадцатом веке полосатой, а клетку позже прославили фабрики Манчестера. Название, принятое у нас и во Франции, напоминает о курортном городе, где её выпускали при Наполеоне.",
+      "english": "Even squares in three tones, white, bright and in between, give this light fabric a fresh, slightly rustic look. Cotton is woven in the simplest plain weave from yarn dyed beforehand, so both faces look the same. It becomes summer dresses, shirts, school uniforms, tablecloths and curtains, and dressmakers also use it for trial garments. It reached Europe in the seventeenth century as a striped cloth, and Manchester mills later popularised the check. Its other name recalls a French spa town that produced it under Napoleon.",
+      "source": "https://en.wikipedia.org/wiki/Gingham",
+      "clue": "Простая двухцветная клетка на лёгком хлопке, привычная для летних платьев и скатертей.",
+      "clueEn": "A simple two-colour check on light cotton, familiar from summer dresses and tablecloths."
+    },
+    {
+      "ru": "Туаль-де-жуи",
+      "en": "Toile",
+      "text": "Пастушки, пикники, мельницы и руины рассыпаны по светлому полотну отдельными сценками в одном цвете: красном, синем или чёрном. Прославила этот стиль мануфактура Оберкампфа в местечке Жуи-ан-Жоза под Версалем, открытая в 1760 году. Рисунок печатали с гравированных медных досок, а позднее с валов, что позволяло передавать тонкие штрихи, как в книжной гравюре. Такой тканью обтягивают кресла и стены, шьют шторы и покрывала. Мастера охотно откликались на новости, и среди сюжетов есть даже полёты первых воздушных шаров.",
+      "english": "Shepherdesses, picnics, mills and ruins are scattered over pale cloth as separate little scenes in a single colour: red, blue or black. The style was made famous by Oberkampf's works at Jouy-en-Josas near Versailles, opened in 1760. Designs were printed from engraved copper plates and later from rollers, which could render strokes as fine as a book engraving. The fabric covers chairs and walls and makes curtains and bedspreads. Its designers followed the news, and one subject is the flight of the first balloons.",
+      "source": "https://en.wikipedia.org/wiki/Toile",
+      "clue": "Французская набивная ткань с одноцветными пасторальными сценками на светлом фоне.",
+      "clueEn": "French printed fabric with one-colour pastoral scenes on a pale ground."
+    },
+    {
+      "ru": "Дамаст",
+      "en": "Damask",
+      "text": "Цветы и плоды на этой ткани не нарисованы и не вышиты: они видны лишь потому, что блестят иначе, чем матовый фон. Ткач меняет местами работу основы и утка, и один и тот же цвет по-разному отражает свет, а на изнанке картина получается обратной. Так делают парадные скатерти, салфетки, обивку и платья из шёлка, льна или хлопка. Название напоминает о Дамаске, крупном торговом городе на Шёлковом пути. До появления жаккардового станка на подготовку к сложному рисунку уходила неделя и больше.",
+      "english": "The flowers and fruit on this cloth are neither painted nor embroidered: they show only because they shine differently from the matt ground. The weaver swaps the roles of warp and weft, so a single colour reflects light in two ways, and the reverse side carries the picture inverted. Formal tablecloths, napkins, upholstery and gowns are made this way from silk, linen or cotton. The name recalls Damascus, a great trading city on the Silk Road. Before the Jacquard loom, setting up a complex design took a week or more.",
+      "source": "https://en.wikipedia.org/wiki/Damask",
+      "clue": "Одноцветная двусторонняя ткань, где узор проступает только игрой блеска и матовости.",
+      "clueEn": "A reversible one-colour fabric whose design appears only through shine against matt."
+    },
+    {
+      "ru": "Волны сэйгайха",
+      "en": "Seigaiha",
+      "text": "Ряды концентрических полукружий находят друг на друга, как чешуя, и превращаются в спокойное море до горизонта. В Японии это пожелание мирной, долгой и счастливой жизни помещают на кимоно, пояса, веера, посуду и обёрточную бумагу. Сам мотив известен с древности и пришёл, по-видимому, с материка: в Китае так изображали воду на картах. Японское название связывают со старинным придворным танцем, исполнители которого носили наряды с волнами. Есть и другая версия: мастер эпохи Эдо ловко выводил эти дуги кистью по лаку.",
+      "english": "Rows of concentric half circles overlap like fish scales and turn into a calm sea stretching to the horizon. In Japan this wish for a peaceful, long and happy life appears on kimono, sashes, fans, tableware and wrapping paper. The motif is ancient and seems to have come from the mainland, since Chinese maps used it to show water. Its Japanese name is linked to an old court dance whose performers wore wave-patterned dress. Another account credits an Edo craftsman who deftly drew the arcs with a brush in lacquer.",
+      "source": "https://www.aisf.or.jp/~jaanus/deta/s/seigaiha.htm",
+      "clue": "Японский узор из наложенных полукругов: тихое море как пожелание мирной жизни.",
+      "clueEn": "Japanese overlapping half circles: a calm sea that stands for a peaceful life."
+    },
+    {
+      "ru": "Сюзане",
+      "en": "Suzani",
+      "text": "Огромные алые круги, похожие на цветы и светила, окружены листьями и стручками на светлом хлопке или шёлке. Вышивают такие покрывала в Узбекистане и Таджикистане плотными тамбурными и гладьевыми стежками. Рисунок наносили на несколько сшитых полос, потом их распарывали и раздавали родственницам, поэтому при обратной сборке линии иногда чуть не сходятся. Это главная часть девичьего приданого: вещь вешали на стену, стелили новобрачным и берегли от сглаза. Само имя идёт от персидского слова «игла».",
+      "english": "Huge scarlet discs like flowers or heavenly bodies are ringed with leaves and pods on pale cotton or silk. These hangings are embroidered in Uzbekistan and Tajikistan with dense chain and satin-type stitches. The design was drawn on several joined strips, which were then separated and shared among female relatives, so the lines sometimes fail to meet after reassembly. It was a key part of a bride's dowry, hung on the wall or spread for the newlyweds and valued as protection. The name comes from the Persian for needle.",
+      "source": "https://en.wikipedia.org/wiki/Suzani_(textile)",
+      "clue": "Среднеазиатское вышитое панно с крупными цветами-дисками из приданого невесты.",
+      "clueEn": "Central Asian embroidered hanging with large flower discs, part of a bride's dowry."
+    },
+    {
+      "ru": "Мозаика Пенроуза",
+      "en": "Penrose tiling",
+      "text": "Всего из двух видов ромбов, широкого и узкого, можно замостить бесконечную плоскость так, что узор никогда не повторится со сдвигом. При этом взгляд то и дело находит пятилучевые звёзды, а соблюдать порядок заставляют особые правила стыковки краёв. Британский физик и математик придумал эту систему в семидесятых годах прошлого века. Теперь ею украшают полы, фасады и мостовые, а учёным она помогла понять квазикристаллы. За открытие таких веществ, долго считавшихся невозможными, Дан Шехтман получил Нобелевскую премию по химии.",
+      "english": "With just two kinds of rhombus, one wide and one thin, an endless plane can be covered so that the pattern never repeats by shifting. Yet the eye keeps finding five-pointed stars, and special rules for matching edges keep the order in place. A British mathematical physicist devised the system in the 1970s. It now decorates floors, facades and pavements, and it has helped scientists understand quasicrystals. Dan Shechtman received the Nobel Prize in Chemistry for discovering such matter, long thought impossible.",
+      "source": "https://en.wikipedia.org/wiki/Penrose_tiling",
+      "clue": "Замощение плоскости из двух ромбов, которое никогда не повторяется, но полно пятилучевых звёзд.",
+      "clueEn": "A two-rhombus covering of the plane that never repeats yet is full of five-pointed stars."
+    }
   ]
 }

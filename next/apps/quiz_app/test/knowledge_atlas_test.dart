@@ -7,6 +7,53 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/knowledge_atlas.dart';
 
 void main() {
+  testWidgets('a missing portrait or cover gives way to a captioned stand-in', (
+    tester,
+  ) async {
+    late KnowledgeAtlas atlas;
+    late Set<String> own;
+    await tester.runAsync(() async {
+      atlas = KnowledgeAtlas.fromJson(
+        jsonDecode(
+          await File('assets/quizipedia/knowledge_atlas.json').readAsString(),
+        ),
+      );
+      own = {
+        for (final row in jsonDecode(
+          await File('assets/quizipedia/atlas_media.json').readAsString(),
+        ))
+          '${row['scope']}/${row['id']}',
+      };
+    });
+    bool hasWork(AtlasWork work) => own.contains('works/${work.id}');
+    bool person(String id) =>
+        own.contains('people/$id') || atlas.worksOf(id).take(8).any(hasWork);
+    // Only lower these numbers: they are what still has no free picture.
+    expect(
+      atlas.people.where((p) => !person(p.id)).length,
+      lessThanOrEqualTo(132),
+    );
+    expect(
+      atlas.works.where((w) => !hasWork(w) && !w.creatorIds.any(person)).length,
+      lessThanOrEqualTo(140),
+    );
+    expect(
+      atlas.notions
+          .where(
+            (n) =>
+                !own.contains('notions/${n.id}') &&
+                !n.workIds.any(
+                  (id) =>
+                      hasWork(atlas.worksById[id]!) ||
+                      atlas.worksById[id]!.creatorIds.any(
+                        (p) => own.contains('people/$p'),
+                      ),
+                ),
+          )
+          .length,
+      lessThanOrEqualTo(5),
+    );
+  });
   testWidgets('empty valid atlas disables connection practice', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

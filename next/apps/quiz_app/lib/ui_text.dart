@@ -670,6 +670,8 @@ const turkishText = <String, String>{
   'Mountains and volcanoes': 'Dağlar ve yanardağlar',
   'Galaxies and nebulae': 'Galaksiler ve bulutsular',
   'Castles and palaces': 'Kaleler ve saraylar',
+  'Knots': 'Düğümler',
+  'Patterns and ornament': 'Desenler ve süslemeler',
   'Places of the world': 'Dünyanın yerleri',
   'Known for': 'Öne çıkanlar',
   'World cuisines': 'Dünya mutfakları',
