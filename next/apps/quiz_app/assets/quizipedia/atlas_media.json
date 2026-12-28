@@ -114895,24 +114895,6 @@
   },
   {
     "scope": "history",
-    "id": "genome",
-    "asset": "assets/quizipedia/media-atlas-history-03.jpg",
-    "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-03.jpg",
-    "cell": [
-      1,
-      3,
-      4,
-      4
-    ],
-    "atlas_asset": "assets/quizipedia/media-atlas-history-03.jpg",
-    "atlas_title": "Исторический атлас ключевых событий мира · Лист 3",
-    "source_url": "https://www.genome.gov/human-genome-project",
-    "attribution": "Исторический атлас Quizipedia: Завершение проекта «Геном человека»",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "scope": "history",
     "id": "genome:consequences",
     "asset": "assets/quizipedia/media-atlas-history-03.jpg",
     "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-03.jpg",
@@ -115124,24 +115106,6 @@
     "atlas_title": "Исторический атлас ключевых событий мира · Лист 2",
     "source_url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/",
     "attribution": "Исторический атлас Quizipedia: Славная революция",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "scope": "history",
-    "id": "gupta",
-    "asset": "assets/quizipedia/media-atlas-history-01.jpg",
-    "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-01.jpg",
-    "cell": [
-      2,
-      2,
-      4,
-      4
-    ],
-    "atlas_asset": "assets/quizipedia/media-atlas-history-01.jpg",
-    "atlas_title": "Исторический атлас ключевых событий мира · Лист 1",
-    "source_url": "https://www.metmuseum.org/toah/hd/gupt/hd_gupt.htm",
-    "attribution": "Исторический атлас Quizipedia: Империя Гуптов",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -115687,24 +115651,6 @@
   },
   {
     "scope": "history",
-    "id": "internet",
-    "asset": "assets/quizipedia/media-atlas-history-03.jpg",
-    "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-03.jpg",
-    "cell": [
-      3,
-      2,
-      4,
-      4
-    ],
-    "atlas_asset": "assets/quizipedia/media-atlas-history-03.jpg",
-    "atlas_title": "Исторический атлас ключевых событий мира · Лист 3",
-    "source_url": "https://home.cern/science/computing/the-birth-of-the-web",
-    "attribution": "Исторический атлас Quizipedia: Предложение Всемирной паутины",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "scope": "history",
     "id": "internet:consequences",
     "asset": "assets/quizipedia/media-atlas-history-03.jpg",
     "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-03.jpg",
@@ -115916,24 +115862,6 @@
     "atlas_title": "Исторический атлас ключевых событий мира · Лист 1",
     "source_url": "https://www.loc.gov/resource/amed.00277334471/?sp=45&st=text",
     "attribution": "Исторический атлас Quizipedia: Хиджра",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "scope": "history",
-    "id": "magna",
-    "asset": "assets/quizipedia/media-atlas-history-02.jpg",
-    "thumbnail_asset": "assets/quizipedia/media-thumb-atlas-history-02.jpg",
-    "cell": [
-      2,
-      0,
-      4,
-      4
-    ],
-    "atlas_asset": "assets/quizipedia/media-atlas-history-02.jpg",
-    "atlas_title": "Исторический атлас ключевых событий мира · Лист 2",
-    "source_url": "https://searcharchives.bl.uk/catalog/040-001102110",
-    "attribution": "Исторический атлас Quizipedia: Великая хартия вольностей",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -233546,5 +233474,489 @@
     "attribution": "Zhang Zeduan",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "history",
+    "id": "ashoka_kalinga",
+    "asset": "assets/quizipedia/media-history-ashoka_kalinga.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-ashoka_kalinga.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ashoka_Lauriya_Areraj_inscription.jpg",
+    "attribution": "Sachin kumar tiwary",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption_ru": "Надпись Ашоки на колонне в Лаурия-Арерадже",
+    "caption_en": "An inscription of Ashoka on the Lauriya Areraj pillar"
+  },
+  {
+    "scope": "history",
+    "id": "myriokephalon_1176",
+    "asset": "assets/quizipedia/media-history-myriokephalon_1176.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-myriokephalon_1176.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Crusades_surprised_by_turks.jpg",
+    "attribution": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Турки застают крестоносцев врасплох, гравюра Гюстава Доре",
+    "caption_en": "Crusaders surprised by Turks, an engraving by Gustave Doré"
+  },
+  {
+    "scope": "history",
+    "id": "australia_federation",
+    "asset": "assets/quizipedia/media-history-australia_federation.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-australia_federation.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Town_Hall,_Sydney,_Inauguration_of_Australian_Commonwealth.jpg",
+    "attribution": "W. A. Gullick",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Праздничная иллюминация ратуши Сиднея",
+    "caption_en": "Sydney Town Hall lit up for the celebrations"
+  },
+  {
+    "scope": "history",
+    "id": "samsun_1919",
+    "asset": "assets/quizipedia/media-history-samsun_1919.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-samsun_1919.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bandirma-edited.jpg",
+    "attribution": "Kurt Kulac",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption_ru": "Современная копия парохода «Бандырма»",
+    "caption_en": "A modern replica of the steamer Bandırma"
+  },
+  {
+    "scope": "history",
+    "id": "covid",
+    "asset": "assets/quizipedia/media-history-covid.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-covid.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_without_background.png",
+    "attribution": "Alissa Eckert, MS; Dan Higgins, MAM",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Модель коронавируса SARS-CoV-2",
+    "caption_en": "A model of the SARS-CoV-2 coronavirus"
+  },
+  {
+    "scope": "history",
+    "id": "paper_china",
+    "asset": "assets/quizipedia/media-history-paper_china.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-paper_china.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Making_Paper.gif",
+    "attribution": "Unknown pre-modern painter of the 1637 Tiangong Kaiwu of the Ming dynasty.",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Изготовление бумаги, старинная китайская гравюра",
+    "caption_en": "Papermaking in an old Chinese print"
+  },
+  {
+    "scope": "history",
+    "id": "manzikert",
+    "asset": "assets/quizipedia/media-history-manzikert.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-manzikert.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:131_Bataille_de_Malazgirt.jpg",
+    "attribution": "Rohan Master",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Битва на французской миниатюре XV века",
+    "caption_en": "The battle in a 15th-century French miniature"
+  },
+  {
+    "scope": "history",
+    "id": "ghana_independence",
+    "asset": "assets/quizipedia/media-history-ghana_independence.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-ghana_independence.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Black_Star_Monument,_Accra,_Ghana.JPG",
+    "attribution": "Rjruiziii",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption_ru": "Арка Независимости в Аккре",
+    "caption_en": "Independence Arch in Accra"
+  },
+  {
+    "scope": "history",
+    "id": "smallpox",
+    "asset": "assets/quizipedia/media-history-smallpox.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-smallpox.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Directors_of_Global_Smallpox_Eradication_Program.jpg",
+    "attribution": "Photo Credit: Content Providers(s): CDC",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Руководители программы ликвидации оспы",
+    "caption_en": "Directors of the smallpox eradication programme"
+  },
+  {
+    "scope": "history",
+    "id": "dolly",
+    "asset": "assets/quizipedia/media-history-dolly.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-dolly.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dollyscotland_(crop).jpg",
+    "attribution": "TimVickers at English Wikipedia (Original text: User:Llull on English Wikipedia)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Чучело Долли в музее Эдинбурга",
+    "caption_en": "Dolly, preserved in an Edinburgh museum"
+  },
+  {
+    "scope": "history",
+    "id": "higgs",
+    "asset": "assets/quizipedia/media-history-higgs.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-higgs.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CMS_Higgs-event.jpg",
+    "attribution": "Lucas Taylor / CERN",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption_ru": "Смоделированное рождение бозона Хиггса в детекторе CMS",
+    "caption_en": "A simulated Higgs boson event in the CMS detector"
+  },
+  {
+    "scope": "works",
+    "id": "qingming",
+    "asset": "assets/quizipedia/media-works-qingming.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-qingming.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bianjing_city_gate.JPG",
+    "attribution": "Zhang Zeduan",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Фрагмент свитка",
+    "caption_en": "Detail of the scroll"
+  },
+  {
+    "scope": "works",
+    "id": "trinity_rublev",
+    "asset": "assets/quizipedia/media-works-trinity_rublev.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-trinity_rublev.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Angelsatmamre-trinity-rublev-1410.jpg",
+    "attribution": "Andrei Rublev",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "flagellation_piero",
+    "asset": "assets/quizipedia/media-works-flagellation_piero.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-flagellation_piero.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Flagelaci%C3%B3n_de_Cristo,_1468-1470_(Galleria_Nazionale_delle_Marche,_Urbino).png",
+    "attribution": "Piero della Francesca",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "mantegna_dead_christ",
+    "asset": "assets/quizipedia/media-works-mantegna_dead_christ.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-mantegna_dead_christ.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg",
+    "attribution": "Andrea Mantegna",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "the_tempest",
+    "asset": "assets/quizipedia/media-works-the_tempest.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-the_tempest.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Das_Gewitter.jpg",
+    "attribution": "Giorgione",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "venus_of_urbino",
+    "asset": "assets/quizipedia/media-works-venus_of_urbino.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-venus_of_urbino.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+    "attribution": "Titian",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "orgaz",
+    "asset": "assets/quizipedia/media-works-orgaz.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-orgaz.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:El_Greco_-_The_Burial_of_the_Count_of_Orgaz.JPG",
+    "attribution": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "rubens_elevation",
+    "asset": "assets/quizipedia/media-works-rubens_elevation.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-rubens_elevation.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Raising_of_the_Cross_(Antwerp_Cathedral).JPG",
+    "attribution": "Peter Paul Rubens",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "judith_artemisia",
+    "asset": "assets/quizipedia/media-works-judith_artemisia.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-judith_artemisia.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Judit_decapitando_a_Holofernes,_por_Artemisia_Gentileschi.jpg",
+    "attribution": "Artemisia Gentileschi",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "art_of_painting",
+    "asset": "assets/quizipedia/media-works-art_of_painting.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-art_of_painting.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg",
+    "attribution": "Johannes Vermeer",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "the_swing",
+    "asset": "assets/quizipedia/media-works-the_swing.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-the_swing.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Swing_(P430).jpg",
+    "attribution": "Jean-Honoré Fragonard",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "oath_horatii",
+    "asset": "assets/quizipedia/media-works-oath_horatii.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-oath_horatii.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MR_1432.jpg",
+    "attribution": "Jacques-Louis David",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "death_of_marat",
+    "asset": "assets/quizipedia/media-works-death_of_marat.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-death_of_marat.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg",
+    "attribution": "Jacques-Louis David",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "saturn_goya",
+    "asset": "assets/quizipedia/media-works-saturn_goya.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-saturn_goya.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg",
+    "attribution": "Francisco Goya",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "sea_of_ice",
+    "asset": "assets/quizipedia/media-works-sea_of_ice.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-sea_of_ice.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Das_Eismeer_-_Hamburger_Kunsthalle_-_02.jpg",
+    "attribution": "Caspar David Friedrich",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "appearance_christ",
+    "asset": "assets/quizipedia/media-works-appearance_christ.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-appearance_christ.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2_-_%D0%AF%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%B0_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D1%83_(%D0%AF%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9C%D0%B5%D1%81%D1%81%D0%B8%D0%B8)_-_Google_Art_Project.jpg",
+    "attribution": "Alexander Ivanov",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "burial_ornans",
+    "asset": "assets/quizipedia/media-works-burial_ornans.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-burial_ornans.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project_2.jpg",
+    "attribution": "Gustave Courbet",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "whistlers_mother",
+    "asset": "assets/quizipedia/media-works-whistlers_mother.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-whistlers_mother.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Whistlers_Mother_high_res.jpg",
+    "attribution": "James McNeill Whistler",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "the_cradle",
+    "asset": "assets/quizipedia/media-works-the_cradle.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-the_cradle.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_008.jpg",
+    "attribution": "Berthe Morisot",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "paris_street",
+    "asset": "assets/quizipedia/media-works-paris_street.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-paris_street.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+    "attribution": "Gustave Caillebotte",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "moonlit_dnieper",
+    "asset": "assets/quizipedia/media-works-moonlit_dnieper.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-moonlit_dnieper.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg",
+    "attribution": "Arkhip Kuindzhi",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "carnation_lily",
+    "asset": "assets/quizipedia/media-works-carnation_lily.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-carnation_lily.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation,_Lily,_Lily,_Rose_-_Google_Art_Project.jpg",
+    "attribution": "John Singer Sargent",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "demon_seated",
+    "asset": "assets/quizipedia/media-works-demon_seated.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-demon_seated.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vrubel_Demon.jpg",
+    "attribution": "Mikhail Vrubel",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "above_eternal_peace",
+    "asset": "assets/quizipedia/media-works-above_eternal_peace.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-above_eternal_peace.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Levitan_nad_vech_pok28.jpg",
+    "attribution": "Isaac Levitan",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "where_do_we_come",
+    "asset": "assets/quizipedia/media-works-where_do_we_come.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-where_do_we_come.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_(1897-98).jpg",
+    "attribution": "Paul Gauguin",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "sleeping_gypsy",
+    "asset": "assets/quizipedia/media-works-sleeping_gypsy.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-sleeping_gypsy.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:La_Boh%C3%A9mienne_endormie.jpg",
+    "attribution": "Henri Rousseau",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "shakuntala_varma",
+    "asset": "assets/quizipedia/media-works-shakuntala_varma.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-shakuntala_varma.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Mahabharata_-_Shakuntala.jpg",
+    "attribution": "Raja Ravi Varma",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "slav_epic",
+    "asset": "assets/quizipedia/media-works-slav_epic.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-slav_epic.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_at_work_on_Slav_Epic.jpg",
+    "attribution": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Альфонс Муха работает над циклом",
+    "caption_en": "Alphonse Mucha at work on the cycle"
+  },
+  {
+    "scope": "works",
+    "id": "twittering_machine",
+    "asset": "assets/quizipedia/media-works-twittering_machine.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-twittering_machine.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Die_Zwitscher-Maschine_(Twittering_Machine),_1922_-_Paul_Klee.jpg",
+    "attribution": "Paul Klee",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "works",
+    "id": "boyarynya_morozova",
+    "asset": "assets/quizipedia/media-works-boyarynya_morozova.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-works-boyarynya_morozova.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vasily_Surikov_-_%D0%91%D0%BE%D1%8F%D1%80%D1%8B%D0%BD%D1%8F_%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_-_Google_Art_Project.jpg",
+    "attribution": "Vasily Surikov",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scope": "history",
+    "id": "magna",
+    "asset": "assets/quizipedia/media-history-magna.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-magna.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg",
+    "attribution": "Original authors were the barons and King John of England. Uploaded by Earthsound.",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Один из экземпляров хартии 1215 года, Британская библиотека",
+    "caption_en": "One of the 1215 copies, British Library"
+  },
+  {
+    "scope": "history",
+    "id": "genome",
+    "asset": "assets/quizipedia/media-history-genome.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-genome.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Logo_HGP.jpg",
+    "attribution": "U.S. Department of Energy, Human Genome Project",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "caption_ru": "Эмблема проекта",
+    "caption_en": "The project logo"
+  },
+  {
+    "scope": "history",
+    "id": "gupta",
+    "asset": "assets/quizipedia/media-history-gupta.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-gupta.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:KumaraguptaFightingLion.jpg",
+    "attribution": "PHGCOM",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption_ru": "Золотая монета царя Кумарагупты I",
+    "caption_en": "A gold coin of King Kumaragupta I"
+  },
+  {
+    "scope": "history",
+    "id": "internet",
+    "asset": "assets/quizipedia/media-history-internet.jpg",
+    "thumbnail_asset": "assets/quizipedia/media-thumb-history-internet.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+    "attribution": "User:Coolcaesar at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption_ru": "Компьютер, ставший первым веб-сервером",
+    "caption_en": "The computer that became the first web server"
   }
 ]

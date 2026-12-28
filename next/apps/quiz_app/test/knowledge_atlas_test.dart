@@ -33,7 +33,7 @@ void main() {
     bool person(String id) =>
         own.contains('people/$id') || atlas.worksOf(id).take(8).any(hasWork);
     // Only lower these numbers: they are what still has no free picture.
-    expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(19));
+    expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(4));
     expect(
       atlas.people.where((p) => !person(p.id)).length,
       lessThanOrEqualTo(1),
