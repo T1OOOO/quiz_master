@@ -36,11 +36,11 @@ void main() {
     expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(19));
     expect(
       atlas.people.where((p) => !person(p.id)).length,
-      lessThanOrEqualTo(45),
+      lessThanOrEqualTo(1),
     );
     expect(
       atlas.works.where((w) => !hasWork(w) && !w.creatorIds.any(person)).length,
-      lessThanOrEqualTo(46),
+      lessThanOrEqualTo(2),
     );
     expect(
       atlas.notions
