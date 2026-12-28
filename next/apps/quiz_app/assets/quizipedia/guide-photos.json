@@ -35147,13 +35147,23 @@
     "size": 84634,
     "sha256": "0aa69e8d8f9c26d35e986e51edf9f2927c88a70180b7d7593e83b474391dd763"
   },
+  "patterns/Petrykivka painting": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Zharko140",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B0%D1%80%D1%96%D0%BB%D1%8C_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%27%D1%8F%D0%BD%D0%B0_%22%D0%A1%D0%B5%D1%80%D0%BF%D0%B5%D0%BD%D1%8C%22.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 696106,
+    "size": 61504,
+    "sha256": "817fb830f11411a109af166fae16bd01bac3cc5bf9172c5b8766edfea440a693"
+  },
   "patterns/Delftware": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
     "author": "De Grieksche A, Cooper Hewitt",
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/185548",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 696106,
+    "offset": 757610,
     "size": 46378,
     "sha256": "69310e90eb5ed790cdd2145536f311e84ae436db4b3990d614330bb6e264aa25"
   },
@@ -35163,7 +35173,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/196721",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 742484,
+    "offset": 803988,
     "size": 76176,
     "sha256": "1165dc99554ea852e3331776c069a5cabe540d937ada549f96a516d80a740365"
   },
@@ -35173,7 +35183,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129202",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 818660,
+    "offset": 880164,
     "size": 100052,
     "sha256": "2b088bb606caae7abc582c0012a0267ec2e0c5cbd1cd1969cccd3e417ff64d14"
   },
@@ -35183,9 +35193,19 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/129194",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 918712,
+    "offset": 980216,
     "size": 35440,
     "sha256": "6fcc2e746c33d8667f0ca78d23ad2b36a54e645da17adc035cb4e4e174509786"
+  },
+  "patterns/Shibori": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "漱石の猫",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arimatsu_Shibori%E6%89%8B%E8%9C%98%E8%9B%9B%E7%B5%9E.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1015656,
+    "size": 63266,
+    "sha256": "f3d8eee70d9f33fdfa1ea619f850aa1ffca9cdd1bebbc601bd2be3df8f2e62c2"
   },
   "patterns/Kente cloth": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35193,9 +35213,19 @@
     "license": "CC0 1.0",
     "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.923",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 954152,
+    "offset": 1078922,
     "size": 54132,
     "sha256": "7d25f663170e034e9a6860a7e6347d3d99a2dffc9fa9a2cac0225da9feeb642c"
+  },
+  "patterns/Adire": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Yoruba Artist Gift of Richard L. Simmons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adire_Symbols.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1133054,
+    "size": 95050,
+    "sha256": "9c3ce8de3f8bd8a6fdf15bb9a5202c5795441dc0d2092b181cdded0bd557a923"
   },
   "patterns/Bogolanfini": {
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
@@ -35203,14 +35233,24 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Traditional_mud_cloth.jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 1008284,
+    "offset": 1228104,
     "size": 22662,
     "sha256": "67aad1fe5c4a653463f87b2179883bc23aacf42dd3f3847ac034f851ad0b9506"
+  },
+  "patterns/Mehndi": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "AmanAgrahari01",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mehandi_1_(29)_23.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1250766,
+    "size": 89530,
+    "sha256": "4177f4042a33a59576287b85de1849c6fb7c03f1cce571175487e5e84490712f"
   },
   "patterns/Rangoli": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1030946,
+    "offset": 1340296,
     "size": 97738,
     "sha256": "2d9fc3235b5bda3943a971a0e7a55efab53c3d24b0786c667624bd276f8847c7"
   },
@@ -35220,42 +35260,62 @@
     "license": "CC0 1.0",
     "source": "https://asia.si.edu/object/F1904.389a-c/",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1128684,
+    "offset": 1438034,
     "size": 42468,
     "sha256": "2a701eb38291e975412f24caf680faa07f0e1caad3568e37c2221206db912831"
+  },
+  "patterns/Ta moko": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Thomas Chambers / After Sydney Parkinson",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MaoriChief1784.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1480502,
+    "size": 85226,
+    "sha256": "1b9d0b253e1c97a3290a63d2d8c266ac48cc885e9e369111e75990637f3405ce"
   },
   "patterns/Fair Isle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1171152,
+    "offset": 1565728,
     "size": 141572,
     "sha256": "d956c3c5dd1877d620f12706107dcd66f39924fde4050f1c8135cfb080c011fd"
+  },
+  "patterns/Aran jumper": {
+    "asset": "assets/quizipedia/guide-photos/patterns.bin",
+    "author": "Lisa Dusseault from USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 1707300,
+    "size": 75786,
+    "sha256": "79c0eaf8dc77158be0918783f9b28ae5579188ef37980aa64bbba5c91e63343f"
   },
   "patterns/Houndstooth": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1312724,
+    "offset": 1783086,
     "size": 36384,
     "sha256": "0b41803ba4bec43b514b47395509c2260686463291ecb1c7e2dd87e358bc754d"
   },
   "patterns/Argyle": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1349108,
+    "offset": 1819470,
     "size": 88424,
     "sha256": "d960c0b7bd5c33c9d94a1e13c0ebc14ba796803aa94766d9d9a456899a387412"
   },
   "patterns/Herringbone": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1437532,
+    "offset": 1907894,
     "size": 115788,
     "sha256": "5abc38348229a5cd9d65c052437bf08b36701a5be4efdd815a31f121647b119b"
   },
   "patterns/Gingham": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1553320,
+    "offset": 2023682,
     "size": 30190,
     "sha256": "03a0d24ae40933a63e4c2e473e2d377c8b92e69e6e35b221b3700faad88b46ce"
   },
@@ -35265,7 +35325,7 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/209706",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1583510,
+    "offset": 2053872,
     "size": 64640,
     "sha256": "0916a21c79c41f80a2aad4b046f73367572a0be4c50fa553dc86a910fb6a467b"
   },
@@ -35275,14 +35335,14 @@
     "license": "CC0 1.0",
     "source": "https://www.metmuseum.org/art/collection/search/216471",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1648150,
+    "offset": 2118512,
     "size": 79258,
     "sha256": "889deb54826deadd786666554b20b9211a5d5971b27076d2208f61d9cd587f69"
   },
   "patterns/Seigaiha": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1727408,
+    "offset": 2197770,
     "size": 97652,
     "sha256": "32c14d95dde9eac42e2164a1ab7252fd36fbb03c5dfec03196141c17cc7d25e9"
   },
@@ -35292,21 +35352,21 @@
     "license": "CC0 1.0",
     "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/111531",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "offset": 1825060,
+    "offset": 2295422,
     "size": 123026,
     "sha256": "bfe9eeb4e90e5ed2da26bff2211b6c6a2cdc24c6fc3a86115c049d165103a5eb"
   },
   "patterns/Penrose tiling": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 1948086,
+    "offset": 2418448,
     "size": 106552,
     "sha256": "d1451a791e76c1fa5422ac7a79d9ab31cb839b76228cdd97eb62677397f3c384"
   },
   "patterns/Cosmatesque": {
     "ai": true,
     "asset": "assets/quizipedia/guide-photos/patterns.bin",
-    "offset": 2054638,
+    "offset": 2525000,
     "size": 96990,
     "sha256": "15b2882326707e9eaf4dd8e711ffaa8049e9c866ada336c0356efd22bc6ca249"
   }

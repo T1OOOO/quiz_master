@@ -36,11 +36,11 @@ void main() {
     expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(19));
     expect(
       atlas.people.where((p) => !person(p.id)).length,
-      lessThanOrEqualTo(132),
+      lessThanOrEqualTo(109),
     );
     expect(
       atlas.works.where((w) => !hasWork(w) && !w.creatorIds.any(person)).length,
-      lessThanOrEqualTo(140),
+      lessThanOrEqualTo(110),
     );
     expect(
       atlas.notions
@@ -56,7 +56,7 @@ void main() {
                 ),
           )
           .length,
-      lessThanOrEqualTo(5),
+      lessThanOrEqualTo(3),
     );
   });
   testWidgets('empty valid atlas disables connection practice', (tester) async {
