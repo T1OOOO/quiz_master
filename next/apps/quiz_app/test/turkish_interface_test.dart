@@ -41,6 +41,21 @@ void main() {
     expect('A text without a translation'.tr, 'A text without a translation');
   });
 
+  test('screen helpers never return the English text untranslated', () {
+    // String _t(String en, String ru) => ru-check ? ru : en;  forgets Turkish.
+    final helper = RegExp(
+      r'String (?:_t|_text|_tr|tr)\([^)]*\)\s*(?:=>|\{\s*return)[^;]*:\s*en\s*;',
+    );
+    for (final file in Directory('lib').listSync(recursive: true)) {
+      if (file is! File || !file.path.endsWith('.dart')) continue;
+      expect(
+        helper.hasMatch(file.readAsStringSync()),
+        isFalse,
+        reason: file.path,
+      );
+    }
+  });
+
   test('composed Turkish text keeps its values', () {
     uiLanguage = 'tr';
     expect('Round 3'.tr, 'Tur 3');
@@ -59,9 +74,9 @@ void main() {
   });
 
   test('every country in the catalogue has a Turkish name', () {
-    final catalog =
-        jsonDecode(File('assets/quizipedia/catalog.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final catalog = jsonDecode(
+      File('assets/quizipedia/catalog.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     for (final row in catalog['countries'] as List) {
       expect(turkishText, contains(row['name_en']));
     }

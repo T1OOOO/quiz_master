@@ -126,7 +126,7 @@ class _ChronologyTimelineState extends State<ChronologyTimeline> {
   }
 
   String _text(BuildContext context, String en, String ru) =>
-      Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+      Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
   String _eraLabel(BuildContext context, String era) {
     return switch (era) {

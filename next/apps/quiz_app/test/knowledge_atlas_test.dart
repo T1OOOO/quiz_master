@@ -22,13 +22,18 @@ void main() {
         for (final row in jsonDecode(
           await File('assets/quizipedia/atlas_media.json').readAsString(),
         ))
-          '${row['scope']}/${row['id']}',
+          // Shared text sheets and stock cards are never shown as a picture.
+          if (!'${row['asset']}'.startsWith('assets/quizipedia/media-atlas-') &&
+              !'${row['attribution']}'.startsWith('Иллюстративная карточка'))
+            '${row['scope']}/${row['id']}',
       };
     });
+    bool event(AtlasEvent e) => own.contains('history/${e.id}');
     bool hasWork(AtlasWork work) => own.contains('works/${work.id}');
     bool person(String id) =>
         own.contains('people/$id') || atlas.worksOf(id).take(8).any(hasWork);
     // Only lower these numbers: they are what still has no free picture.
+    expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(19));
     expect(
       atlas.people.where((p) => !person(p.id)).length,
       lessThanOrEqualTo(132),

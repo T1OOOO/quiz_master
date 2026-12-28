@@ -714,7 +714,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _text(String en, String ru) => _ru ? russianLearningText(ru) : en;
+  String _text(String en, String ru) => _ru ? russianLearningText(ru) : en.tr;
   String _eventName(AtlasEvent event) =>
       _ru ? russianLearningText(event.titleRu) : event.titleEn;
   String _workName(AtlasWork work) =>
@@ -1837,7 +1837,11 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   String _date(int year, {int? endYear, bool approximate = false}) => _ru
       ? dateLabelRu(year, endYear: endYear, approximate: approximate)
-      : dateLabel(year, endYear: endYear, approximate: approximate);
+      : dateLabel(
+          year,
+          endYear: endYear,
+          approximate: approximate,
+        ).replaceAll('BCE', 'BCE'.tr);
 
   void _showQuiz(KnowledgeAtlas atlas, List<KnowledgeQuestion> questions) {
     if (questions.isEmpty) return;
