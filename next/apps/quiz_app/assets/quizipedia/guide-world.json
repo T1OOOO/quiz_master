@@ -9809,5 +9809,331 @@
       "clue": "Катушка на верёвочке, которая падает и сама возвращается к руке.",
       "clueEn": "A spool on a string that drops and climbs back to your hand."
     }
+  ],
+  "crafts": [
+    {
+      "ru": "Лозоплетение",
+      "en": "Basket weaving",
+      "text": "Гибкие прутья ивы, тростник, солома, бамбук или полоски бересты переплетают руками так, что они держат форму без гвоздей и клея. Это одно из древнейших ремёсел: отпечатки плетения находят на глине, которой многие тысячи лет. Корзины служили для урожая и рыбы, из лозы делали ловушки, изгороди, колыбели и мебель. Ивовые прутья перед работой вымачивают, чтобы они не ломались. Индейские мастерицы Калифорнии плели сосуды, способные удерживать воду.",
+      "english": "Supple willow rods, reeds, straw, bamboo or strips of birch bark are interlaced by hand so that they keep their shape without nails or glue. This is one of the oldest crafts, and impressions of weaving survive on clay many thousands of years old. Baskets carried harvests and fish, and wickerwork made traps, fences, cradles and furniture. Dry willow is soaked before use so that it will not snap. Native weavers in California made vessels tight enough to hold water.",
+      "source": "https://en.wikipedia.org/wiki/Basket_weaving",
+      "clue": "Гибкие прутья переплетают в короба, колыбели и кресла.",
+      "clueEn": "Supple rods interlaced by hand into hampers, cradles and chairs."
+    },
+    {
+      "ru": "Батик",
+      "en": "Batik",
+      "text": "На ткань горячим воском наносят узор, затем опускают её в краску: там, где лежит воск, цвет не пристаёт. Повторяя это несколько раз, мастер получает многоцветные полотна с тончайшими точками и завитками. Для тонких линий на Яве используют чантинг, медную чашечку с носиком, а для повторяющихся мотивов медные штампы. Индонезийский батик славится особенно: в 2009 году ЮНЕСКО признала его нематериальным наследием человечества.",
+      "english": "A pattern is drawn on cloth in hot wax, and the fabric is then dipped in dye, which cannot take where the wax lies. By repeating this several times the maker builds up many-coloured lengths filled with tiny dots and scrolls. In Java fine lines are drawn with the canting, a small copper cup with a spout, while repeated motifs are printed with copper stamps. Indonesian work is especially famous, and in 2009 UNESCO listed it as intangible heritage of humanity.",
+      "source": "https://en.wikipedia.org/wiki/Batik",
+      "clue": "Узор на ткани, который берегут от краски горячим воском.",
+      "clueEn": "Cloth patterned by shielding it from dye with lines of hot wax."
+    },
+    {
+      "ru": "Кузнечное дело",
+      "en": "Blacksmithing",
+      "text": "Раскалённое в горне железо кузнец кладёт на наковальню и молотом вытягивает, гнёт, рубит и сваривает, пока металл не остыл. О нужной температуре мастер судит по цвету свечения: от вишнёвого до ослепительно-жёлтого. Из кузницы выходили подковы, плуги, гвозди, ножи и решётки, поэтому без неё не обходилась ни одна деревня. Мифы наделяли это умение особой силой: у греков богом кузнецов был Гефест, а в Скандинавии чудесные вещи ковали карлики.",
+      "english": "The smith takes iron glowing from the forge, lays it on the anvil and draws it out, bends, cuts and welds it with a hammer before it cools. The colour of the glow, from cherry red to dazzling yellow, shows whether the heat is right. Horseshoes, ploughs, nails and knives came out of the forge, so no village could do without one. Myths gave the skill a special power: the Greeks had Hephaestus as a divine smith, and in Norse tales dwarfs forged wondrous things.",
+      "source": "https://en.wikipedia.org/wiki/Blacksmith",
+      "clue": "Ремесло горна, наковальни и молота, дающее подковы и плуги.",
+      "clueEn": "Work at forge and anvil that turns out horseshoes and ploughs."
+    },
+    {
+      "ru": "Кружево на коклюшках",
+      "en": "Bobbin lace",
+      "text": "Мастерица закрепляет на тугой подушке бумажный рисунок, втыкает булавки и перебрасывает десятки деревянных палочек с намотанными нитями. Нити скрещиваются и перевиваются, и постепенно рождается прозрачный узор, а палочки мелодично постукивают. Такое плетение расцвело в XVI веке в Италии и Фландрии. Брюссель и Брюгге прославились тончайшими воротниками и манжетами, а в России известны вологодские и елецкие изделия.",
+      "english": "The lacemaker pins a paper pattern to a firm pillow, sticks in pins and passes dozens of little wooden spools of thread over one another. The threads cross and twist, a see-through design slowly appears, and the wood clicks musically. This kind of work blossomed in the 16th century in Italy and Flanders. Brussels and Bruges became famous for exquisitely fine collars and cuffs, while in Russia the towns of Vologda and Yelets are known for theirs.",
+      "source": "https://en.wikipedia.org/wiki/Bobbin_lace",
+      "clue": "Ажур, который плетут на подушке, перебрасывая деревянные палочки.",
+      "clueEn": "Openwork made on a pillow by crossing many threads wound on sticks."
+    },
+    {
+      "ru": "Переплётное дело",
+      "en": "Bookbinding",
+      "text": "Сложенные листы собирают в тетради, сшивают нитью, укрепляют корешок и одевают блок в крышки из дерева или картона, обтянутые кожей, тканью или бумагой. Так появился кодекс, вытеснивший свиток в первые века нашей эры. Средневековые переплёты снабжали застёжками, чтобы пергамент не коробился, а самые роскошные украшали золотом, эмалью и камнями. Поперечные валики на старинном корешке обычно выдают шнуры, на которых держатся тетради.",
+      "english": "Folded sheets are gathered into sections, sewn with thread, strengthened at the spine and enclosed in boards of wood or cardboard covered in leather, cloth or paper. This produced the codex, which replaced the scroll during the first centuries of our era. Medieval bindings had clasps to stop the parchment from cockling, and the grandest were decorated with gold, enamel and gems. The raised bands across an old spine usually reveal the cords that hold the sections.",
+      "source": "https://en.wikipedia.org/wiki/Bookbinding",
+      "clue": "Листы сшивают в тетради и одевают в крышки из кожи или ткани.",
+      "clueEn": "Sheets are sewn into sections and cased in leather or cloth."
+    },
+    {
+      "ru": "Каллиграфия",
+      "en": "Calligraphy",
+      "text": "Здесь красота письма важна не меньше смысла: толщина штриха, наклон, ритм и пустоты между знаками подчинены единому замыслу. Западные мастера часто пишут ширококонечным пером, китайские и японские кистью и тушью, а арабские тростниковым каламом. В исламском мире это искусство стало одним из главных украшений мечетей и рукописей. В Китае почерк считали зеркалом характера, а свитки Ван Сичжи, жившего в IV веке, копировали многие столетия.",
+      "english": "Here the look of writing matters as much as the meaning: stroke width, slant, rhythm and the spaces between signs all follow a single design. Western scribes often use a broad-edged pen, East Asian masters a brush and ink, and Arabic calligraphers a reed pen. In the Islamic world the art became one of the chief ornaments of mosques and manuscripts. In China handwriting was seen as a mirror of character, and Wang Xizhi's fourth-century works were copied for centuries.",
+      "source": "https://en.wikipedia.org/wiki/Calligraphy",
+      "clue": "Искусство красивого письма пером, кистью или каламом.",
+      "clueEn": "The art of beautiful handwriting with pen, brush or reed."
+    },
+    {
+      "ru": "Ковроткачество",
+      "en": "Carpet weaving",
+      "text": "На натянутую основу ряд за рядом вяжут крошечные узелки из цветной шерсти или шёлка, и лишь спустя многие месяцы проступает сад с птицами, медальоны и арабески. Особенно славятся персидские мастера из Тебриза, Кашана и Исфахана. Чем плотнее узлы, тем тоньше рисунок. Найденный на Алтае Пазырыкский ковёр показывает, что ворсовые изделия умели делать ещё в середине первого тысячелетия до нашей эры.",
+      "english": "On a stretched warp, row after row, tiny knots of coloured wool or silk are tied, and only after many months do a garden with birds, medallions and arabesques emerge. Persian weavers of Tabriz, Kashan and Isfahan are especially renowned. The denser the knots, the finer the drawing can be. The Pazyryk carpet, found in the Altai, shows that knotted pile rugs were already being made around the middle of the first millennium BC.",
+      "source": "https://en.wikipedia.org/wiki/Persian_carpet",
+      "clue": "Тысячи узелков на основе складываются в узорное напольное полотно.",
+      "clueEn": "Countless knots tied on a loom grow into a patterned floor covering."
+    },
+    {
+      "ru": "Перегородчатая эмаль",
+      "en": "Cloisonné",
+      "text": "На металлический предмет ребром припаивают или приклеивают тонкие полоски, рисуя ими контуры цветов и драконов. Получившиеся ячейки заполняют стекловидной пастой, обжигают, подсыпают снова, а потом шлифуют до гладкости. Перегородки остаются сияющими линиями, не дающими краскам смешаться. Так украшали византийские иконы и венцы, а в Китае расцвет пришёлся на эпоху Мин, когда особенно ценили ярко-синий фон.",
+      "english": "Thin metal strips are set on edge on a metal object, soldered or glued, to draw the outlines of flowers and dragons. The cells are filled with glassy paste, fired, topped up, fired again and finally polished smooth. The strips remain as gleaming lines that keep the colours from running together. Byzantine icons and crowns were adorned this way, and in China the art flourished under the Ming dynasty, when a vivid blue ground was especially prized.",
+      "source": "https://en.wikipedia.org/wiki/Cloisonné",
+      "clue": "Цветное стекло в ячейках из тонких металлических полосок.",
+      "clueEn": "Coloured glass fired into little cells walled off by metal strips."
+    },
+    {
+      "ru": "Вязание крючком",
+      "en": "Crochet",
+      "text": "Одним коротким инструментом с загнутым кончиком вытягивают петлю за петлёй, и нить превращается в салфетку, шапку, плед или мягкую игрушку. В работе обычно остаётся всего одна открытая петля, поэтому начинать и распускать легко. Название во многих языках связано с французским словом, означающим крючок. Широкую известность ремесло получило в Европе XIX века, а в Ирландии кружево такой работы помогало семьям пережить голодные годы.",
+      "english": "With one short tool that ends in a bent tip, loop after loop is pulled through until yarn becomes a doily, a hat, a blanket or a soft toy. Usually only one loop stays open at a time, so starting and unravelling are easy. In many languages its name comes from a French word for a hook. The craft became widely known in 19th century Europe, and in Ireland lace made this way helped many families get through the years of the Great Famine.",
+      "source": "https://en.wikipedia.org/wiki/Crochet",
+      "clue": "Рукоделие, где петли вытягивают одним инструментом с загнутым кончиком.",
+      "clueEn": "Needlework that pulls loop through loop with one bent-tipped tool."
+    },
+    {
+      "ru": "Вышивка крестом",
+      "en": "Cross-stitch",
+      "text": "По клеткам канвы ложатся одинаковые косые стежки, пересекаясь попарно, и из них, как из пикселей, складываются цветы, птицы и буквы. Мастерица сверяется со схемой, где каждый значок означает свой цвет нитки. Этот приём любят в народном костюме многих стран, особенно в Восточной Европе: им украшали рубахи и рушники. В старой Англии и Америке девочки вышивали учебные образцы с алфавитом, своим именем и датой.",
+      "english": "Identical slanting stitches, crossed in pairs, fill the squares of an even fabric and build up flowers, birds and letters much like pixels. The embroiderer follows a chart where each symbol stands for a colour of thread. The technique is loved in the folk dress of many countries, especially in Eastern Europe, where it adorned shirts and ritual towels. In old England and America girls stitched practice samplers with the alphabet, their names and the date.",
+      "source": "https://en.wikipedia.org/wiki/Cross-stitch",
+      "clue": "Вышивка, где картинка складывается из множества маленьких букв «Х».",
+      "clueEn": "Embroidery that builds pictures out of many tiny X-shaped stitches."
+    },
+    {
+      "ru": "Насечка по металлу",
+      "en": "Damascening",
+      "text": "Мастер процарапывает на стали или железе густую сетку насечек, а потом вколачивает в неё тонкую золотую или серебряную проволоку и фольгу. После полировки и воронения фон темнеет, и узор вспыхивает на нём особенно ярко. Название напоминает о Дамаске, хотя приём знали во многих странах: так украшали оружие, доспехи и шкатулки. Сегодня этой работой славится испанский Толедо, где в сувенирных лавках лежат чёрные блюда и броши с золотыми птицами.",
+      "english": "The craftsman scores a dense mesh of fine cuts into steel or iron and then hammers thin gold or silver wire and foil into it. After polishing and blackening, the background turns dark and the pattern shines brightly against it. The name recalls Damascus, although the technique was known in many lands and adorned weapons, armour and caskets. Today the Spanish city of Toledo is famous for it, with black plates and brooches showing golden birds.",
+      "source": "https://en.wikipedia.org/wiki/Damascening",
+      "clue": "Золотая проволока, вбитая в тёмную сталь, складывается в узоры.",
+      "clueEn": "Gold wire hammered into dark steel to form gleaming patterns."
+    },
+    {
+      "ru": "Декупаж",
+      "en": "Decoupage",
+      "text": "Вырезанные из бумаги картинки наклеивают на шкатулку, поднос или комод и покрывают лаком столько раз, что край бумаги перестаёт прощупываться. Предмет начинает выглядеть расписанным от руки. Название происходит от французского глагола «вырезать». В XVIII веке венецианские мебельщики заменяли такими гравюрами дорогую восточную лаковую роспись, а приём прозвали искусством бедняка. Позже увлечение охватило светские салоны Франции и Англии.",
+      "english": "Pictures cut from paper are glued to a box, a tray or a chest of drawers and varnished so many times that the edge of the paper can no longer be felt. The object begins to look hand painted. The name comes from a French verb meaning to cut out. In the eighteenth century Venetian furniture makers used such prints to imitate costly Asian lacquer work, and the method was nicknamed the poor man's art. Later it became a fashionable pastime in French and English society.",
+      "source": "https://en.wikipedia.org/wiki/Decoupage",
+      "clue": "Вырезанные картинки клеят на вещь и прячут под слоями лака.",
+      "clueEn": "Cut-out pictures glued to objects and sunk under layers of varnish."
+    },
+    {
+      "ru": "Писанка",
+      "en": "Easter egg decorating",
+      "text": "На Украине яйцо расписывают горячим воском: тонкой трубочкой наносят линии, опускают скорлупу в краску, снова рисуют и красят, двигаясь от светлых тонов к тёмным. В конце воск растапливают, и разом открывается многоцветный узор. Солнца, олени, сосновые веточки и бесконечные ленты имели свои значения. Сегодня обычай тесно связан с Пасхой. Огромный памятник такому яйцу стоит в канадском городе Вегревиле.",
+      "english": "In Ukraine an egg is decorated with hot wax: lines are drawn with a fine tube, the shell is dipped in dye, then drawn on and dyed again, moving from pale colours to dark. At the end the wax is melted away and the whole many-coloured pattern appears at once. Suns, deer, pine sprigs and endless bands each carried a meaning. The custom is now closely tied to Easter. A giant monument to such an egg stands in the town of Vegreville in the Canadian province of Alberta.",
+      "source": "https://en.wikipedia.org/wiki/Egg_decorating_in_Slavic_culture",
+      "clue": "Праздничная скорлупа, расписанная воском и красками в несколько заходов.",
+      "clueEn": "A spring holiday shell patterned with hot wax and layered dyes."
+    },
+    {
+      "ru": "Валяние",
+      "en": "Felting",
+      "text": "Шерсть не прядут и не ткут: её смачивают горячей мыльной водой, мнут и катают, пока чешуйки на волосках не сцепятся намертво. Получается плотное тёплое полотно, один из древнейших текстильных материалов. Кочевники Азии делали из него покрытия жилищ и ковры, а в курганах Пазырыка на Алтае нашли яркие изделия возрастом более двух тысяч лет. Из того же материала валяют русские валенки и формуют шляпы.",
+      "english": "The wool is neither spun nor woven: it is soaked in hot soapy water, kneaded and rolled until the scales on the fibres lock together for good. The result is a dense warm cloth, one of the oldest textile materials. Nomads of Asia made tent covers and rugs from it, and the Pazyryk burial mounds in the Altai have yielded bright pieces more than two thousand years old. Russian winter boots called valenki and many hats are shaped from the same stuff.",
+      "source": "https://en.wikipedia.org/wiki/Felt",
+      "clue": "Плотный материал из мокрой сбитой шерсти без прядения и ткачества.",
+      "clueEn": "Making cloth by matting wet wool, with no spinning or weaving."
+    },
+    {
+      "ru": "Филигрань",
+      "en": "Filigree",
+      "text": "Тончайшую серебряную или золотую проволоку скручивают, сплющивают, выгибают в завитки и спаивают в узор, похожий на морозное кружево. Иногда его накладывают на металлическую основу, а иногда оставляют сквозным, и тогда вещь кажется невесомой. Приём знали уже мастера Древнего Востока и этруски. Само название сложено из латинских слов «нить» и «зерно»: рядом с проволокой нередко припаивали крошечные шарики.",
+      "english": "Very fine silver or gold wire is twisted, flattened, bent into curls and soldered into a pattern like frost lace. Sometimes it is laid on a metal base, and sometimes left open, so that the object seems weightless. Craftsmen of the ancient Near East and the Etruscans already knew the technique. The name itself is built from the Latin words for thread and grain, since tiny beads of metal were often soldered alongside the wire.",
+      "source": "https://en.wikipedia.org/wiki/Filigree",
+      "clue": "Ювелирное кружево из тонкой скрученной и спаянной проволоки.",
+      "clueEn": "Jewellery lacework of fine twisted and soldered precious wire."
+    },
+    {
+      "ru": "Стеклодувное дело",
+      "en": "Glassblowing",
+      "text": "Мастер набирает на конец длинной трубки раскалённую каплю, дует в неё и крутит, и на глазах вырастает прозрачный пузырь, будущая ваза или бокал. Пока стекло мягкое, его вытягивают щипцами, режут ножницами и снова греют у печи. Приём открыли на восточном побережье Средиземного моря в I веке до нашей эры, и посуда вскоре подешевела. Позже прославились венецианцы, чьи печи в 1291 году перевели на остров Мурано.",
+      "english": "The maker gathers a glowing blob on the end of a long pipe, blows into it and keeps turning, and before your eyes a clear bubble grows into a future vase or goblet. While the glass is soft it is drawn out with tongs, snipped with shears and reheated at the furnace. The method arose on the eastern shore of the Mediterranean in the 1st century BC and soon made vessels cheaper. Later the Venetians won fame, their furnaces moved to the island of Murano in 1291.",
+      "source": "https://en.wikipedia.org/wiki/Glassblowing",
+      "clue": "Ремесло, где из раскалённой массы дыханием через трубку растят сосуды.",
+      "clueEn": "Forming vessels by sending breath down a long pipe into a glowing melt."
+    },
+    {
+      "ru": "Икебана",
+      "en": "Ikebana",
+      "text": "Одна изогнутая ветка, цветок и несколько листьев в низкой чаше могут сказать больше пышного букета. В японском искусстве аранжировки ценят линию, асимметрию и пустое пространство, а стебли часто закрепляют на тяжёлой подставке с иглами. Традиция выросла из цветочных подношений в буддийских храмах. Старейшая школа, Икэнобо, связана с монахами храма Роккакудо в Киото и существует уже более пяти столетий.",
+      "english": "One curving branch, a single bloom and a few leaves in a shallow bowl can say more than a lavish bouquet. The Japanese art of arrangement prizes line, asymmetry and empty space, and stems are often fixed on a heavy holder bristling with needles. The tradition grew out of flower offerings in Buddhist temples. The oldest school, Ikenobo, is linked to the monks of the Rokkakudo temple in Kyoto and has existed for more than five centuries.",
+      "source": "https://en.wikipedia.org/wiki/Ikebana",
+      "clue": "Японское искусство составлять композиции из веток и цветов.",
+      "clueEn": "The Japanese way of arranging a few stems with space and balance."
+    },
+    {
+      "ru": "Хохлома",
+      "en": "Khokhloma",
+      "text": "Деревянные ложки, чаши и ковши горят золотом, алыми ягодами и чёрными травами, хотя настоящего золота здесь нет. Изделие грунтуют, натирают оловянным или алюминиевым порошком, расписывают, покрывают лаком и закаляют в печи. От жара лак желтеет, и серебристый слой начинает сиять как золото. Промысел сложился в Нижегородском крае около XVII века, а назван по торговому селу, через которое расходился товар.",
+      "english": "Wooden spoons, bowls and ladles blaze with gold, scarlet berries and black grasses, yet there is no real gold in them. The piece is primed, rubbed with tin or aluminium powder, painted, varnished and hardened in an oven. In the heat the varnish turns yellow and the silvery layer begins to shine like gold. The craft took shape in the Nizhny Novgorod region around the 17th century and is named after the trading village through which the wares were sold.",
+      "source": "https://en.wikipedia.org/wiki/Khokhloma",
+      "clue": "Русская роспись по дереву, где металл под лаком сияет как золото.",
+      "clueEn": "Russian painted woodware where metal under varnish gleams like gold."
+    },
+    {
+      "ru": "Кинцуги",
+      "en": "Kintsugi",
+      "text": "Разбитую чашку не выбрасывают и не прячут трещины: черепки соединяют лаком из сока лакового дерева, а швы присыпают золотым порошком. Получаются сияющие прожилки, похожие на молнии или реки на карте. Японские мастера видят в следах поломки часть биографии вещи, достойную уважения. Расцвет приёма связывают с культурой чайной церемонии, где ценили скромную, неидеальную красоту. Иногда вместо золота берут серебро.",
+      "english": "A broken bowl is not thrown away, nor are its cracks hidden: the shards are joined with lacquer from the sap of the lacquer tree and the seams are dusted with gold powder. The result is a network of shining veins like lightning or rivers on a map. Japanese craftsmen treat the marks of breakage as part of the object's life story, worthy of respect. The method flourished alongside the tea ceremony, which prized modest, imperfect beauty. Silver is sometimes used instead.",
+      "source": "https://en.wikipedia.org/wiki/Kintsugi",
+      "clue": "Японская починка посуды, после которой трещины сияют золотом.",
+      "clueEn": "A Japanese mending method that turns cracks into golden veins."
+    },
+    {
+      "ru": "Вязание спицами",
+      "en": "Knitting",
+      "text": "Два длинных стержня тихо позвякивают, петли переходят с одного на другой, и клубок постепенно становится свитером или носком. Всё богатство узоров строится на двух основных петлях: лицевой и изнаночной. Среди старейших образцов известны хлопковые носки из средневекового Египта. Жители британского острова Фэр-Айл прославились разноцветными орнаментами, а ирландских островов Аран плотными косами и ромбами из светлой шерсти.",
+      "english": "Two long rods click softly, loops pass from one to the other and a ball of yarn gradually turns into a sweater or a sock. The whole wealth of patterns rests on two basic stitches, knit and purl. Among the oldest known examples are cotton socks from medieval Egypt. Fair Isle in Britain became famous for its colourful bands of ornament, and the Aran Islands off Ireland for thick cables and diamonds worked in pale wool.",
+      "source": "https://en.wikipedia.org/wiki/Knitting",
+      "clue": "Рукоделие, в котором петли переходят с одного длинного стержня на другой.",
+      "clueEn": "Making fabric by passing loops from one long needle to another."
+    },
+    {
+      "ru": "Лаковые изделия",
+      "en": "Lacquerware",
+      "text": "Дерево, бамбук или ткань покрывают множеством тончайших слоёв лака, и каждый сушат и шлифуют, пока поверхность не станет зеркальной. В Восточной Азии основой служит сок лакового дерева, который твердеет во влажном воздухе, а в свежем виде сильно раздражает кожу. Готовые чаши не боятся воды. В Китае вырезали узоры в толще красного лака, в Японии посыпали рисунок золотым порошком в технике маки-э, а в России расписывают и покрывают лаком палехские шкатулки из папье-маше.",
+      "english": "Wood, bamboo or cloth is coated with many thin layers of lacquer, each dried and polished until the surface gleams like a mirror. In East Asia the material is the sap of the lacquer tree, which hardens in moist air and irritates the skin while fresh. Finished bowls are not harmed by water. Chinese artists carved designs into thick red lacquer, the Japanese sprinkled gold powder over their pictures in the maki-e technique, and Russians paint Palekh boxes of papier-mâché.",
+      "source": "https://en.wikipedia.org/wiki/Lacquerware",
+      "clue": "Чаши и шкатулки с блестящим покрытием из сока дерева.",
+      "clueEn": "Bowls and boxes with a glossy coating made from tree sap."
+    },
+    {
+      "ru": "Макраме",
+      "en": "Macramé",
+      "text": "Здесь не нужны ни спицы, ни крючок: шнуры просто завязывают узлами, и из них вырастают кашпо, пояса, сумки и настенные панно. Основных приёмов немного, прежде всего плоский и репсовый узлы, а сочетаний бесконечно много. Название обычно возводят к арабскому слову, означающему бахрому или плетёную кайму. Моряки коротали вахты, оплетая бутылки и рукоятки, а в 1970-х плетёные подвески для цветов заполнили квартиры.",
+      "english": "No needles or hook are needed here: cords are simply knotted, and out of them grow plant hangers, belts, bags and wall hangings. The basic moves are few, chiefly the square knot and the half hitch, yet the combinations are endless. The name is usually traced to an Arabic word for a fringe or braided edging. Sailors passed their watches covering bottles and handles with knotwork, and in the 1970s knotted flower pot hangers filled homes everywhere.",
+      "source": "https://en.wikipedia.org/wiki/Macramé",
+      "clue": "Узорные изделия из шнуров, завязанных руками без спиц и крючка.",
+      "clueEn": "Decorative work made by knotting cords by hand, with no needles."
+    },
+    {
+      "ru": "Маркетри",
+      "en": "Marquetry",
+      "text": "Картины и орнаменты здесь складывают из тончайших листков дерева разных пород, а иногда добавляют перламутр, кость или металл. Детали вырезают по рисунку, подгоняют друг к другу и наклеивают на гладкую основу, так что поверхность мебели остаётся ровной. Расцвета искусство достигло в Европе XVII и XVIII веков: им славились голландские и французские мебельщики. Парижский мастер Андре-Шарль Буль прославился узорами из латуни и черепахового панциря.",
+      "english": "Pictures and ornaments are assembled here from paper-thin leaves of different woods, sometimes joined by mother-of-pearl, bone or metal. The pieces are cut to a drawing, fitted tightly together and glued onto a smooth base, so the surface of the furniture stays flat. The art flourished in Europe in the seventeenth and eighteenth centuries, above all among Dutch and French cabinetmakers. In Paris, André-Charles Boulle won fame for brass and tortoiseshell designs.",
+      "source": "https://en.wikipedia.org/wiki/Marquetry",
+      "clue": "Картина из тонких пластинок разных пород дерева на мебели.",
+      "clueEn": "A picture pieced together from thin slices of wood on furniture."
+    },
+    {
+      "ru": "Мозаика",
+      "en": "Mosaic",
+      "text": "Тысячи маленьких кубиков камня, стекла или керамики плотно сажают на раствор, и вблизи это россыпь пятен, а издали цельная картина. Греки выкладывали полы галькой, а римляне довели приём с тёсаными кусочками до блеска: знаменита помпейская сцена битвы Александра Македонского с Дарием. Византийцы перенесли изображения на стены и своды и слегка наклоняли золотые кубики смальты, чтобы те мерцали в свете свечей.",
+      "english": "Thousands of little cubes of stone, glass or pottery are set closely in mortar: up close a scatter of dots, from a distance a complete picture. The Greeks paved floors with pebbles, and the Romans brought the method with cut pieces to brilliance, as in the Pompeii scene of Alexander the Great fighting Darius. The Byzantines moved the images onto walls and vaults and tilted the golden glass cubes slightly so that they would sparkle by candlelight.",
+      "source": "https://en.wikipedia.org/wiki/Mosaic",
+      "clue": "Картина, сложенная из множества маленьких кусочков камня и смальты.",
+      "clueEn": "A picture assembled from countless small pieces of stone and glass."
+    },
+    {
+      "ru": "Чернь",
+      "en": "Niello",
+      "text": "На серебре вырезают рисунок, заполняют бороздки тёмным сплавом из серебра, меди, свинца и серы, нагревают, а потом полируют поверхность. Остаётся чёткая чёрная графика на светлом металле, которая не стирается десятилетиями. Приём известен с древности, его любили в Византии и на Руси, а итальянские мастера эпохи Возрождения достигли в нём большой тонкости. В России особенно славятся изделия из Великого Устюга.",
+      "english": "A design is engraved into silver, the grooves are filled with a dark alloy of silver, copper, lead and sulphur, the piece is heated and the surface polished. What remains is crisp black drawing on pale metal that does not wear off for decades. The method has been known since antiquity, was loved in Byzantium and medieval Rus, and reached great finesse with Italian masters of the Renaissance. In Russia the work of Veliky Ustyug is especially celebrated.",
+      "source": "https://en.wikipedia.org/wiki/Niello",
+      "clue": "Тёмный узор из сплава, вплавленный в гравировку на серебре.",
+      "clueEn": "A black alloy melted into engraved lines to draw on silver."
+    },
+    {
+      "ru": "Оригами",
+      "en": "Origami",
+      "text": "Из одного квадратного листа без клея и ножниц получаются журавль, лягушка или целый дракон. Искусство складывания бумаги особенно связано с Японией, где его название так и переводится: складывать бумагу. По поверью, тот, кто сложит тысячу журавликов, может загадать желание. В XX веке мастер Акира Ёсидзава разработал понятную систему схем, а математики применяют те же принципы, чтобы укладывать солнечные панели спутников.",
+      "english": "A single square sheet, without glue or scissors, becomes a crane, a frog or a whole dragon. The art of paper folding is closely tied to Japan, and its name simply means folding paper. According to popular belief, whoever folds a thousand cranes may make a wish. In the 20th century the master Akira Yoshizawa developed a clear system of diagrams, and mathematicians apply the same principles to packing the solar panels of satellites.",
+      "source": "https://en.wikipedia.org/wiki/Origami",
+      "clue": "Японское искусство складывать фигурки из листа без клея и ножниц.",
+      "clueEn": "The Japanese art of making figures from a sheet without glue or cuts."
+    },
+    {
+      "ru": "Эбру",
+      "en": "Paper marbling",
+      "text": "На поверхность загущённой воды капают краски, и они расплываются тонкими пятнами, не смешиваясь с водой. Художник тянет их палочкой или гребнем в прожилки, волны и цветы, затем осторожно накрывает лист бумаги и снимает готовый узор. Каждый отпечаток неповторим. В Османской империи такая техника получила имя эбру, в Японии издавна известен родственный приём суминагаси, а европейцы оклеивали узорной бумагой форзацы и обложки книг.",
+      "english": "Drops of paint fall onto thickened water, where they spread into thin patches without mixing into it. The artist draws them with a stick or comb into veins, waves and flowers, then gently lays a sheet of paper on top and lifts off the finished pattern. No two prints are alike. In the Ottoman Empire the technique was known as ebru, Japan has long practised the related suminagashi, and Europeans used the patterned sheets for endpapers and book covers.",
+      "source": "https://en.wikipedia.org/wiki/Paper_marbling",
+      "clue": "Узор из красок, плавающих на воде, переносят на лист.",
+      "clueEn": "A swirling pattern of floating colours is lifted onto a sheet."
+    },
+    {
+      "ru": "Папье-маше",
+      "en": "Papier-mâché",
+      "text": "Размоченные обрывки или полоски бумаги смешивают с клеем и накладывают на форму, а после высыхания получается лёгкая и удивительно прочная вещь. Название переводят с французского как «жёваная бумага». Техника родилась там, где изобрели бумагу, в Китае: там из неё, как считают, делали даже шлемы. В Европе XVIII и XIX веков так изготовляли табакерки, подносы и мебель, в России лаковые шкатулки, а сегодня из этой массы лепят карнавальные маски и мексиканские фигуры алебрихе.",
+      "english": "Soaked scraps or strips of paper are mixed with glue and laid over a mould, and once dry they make a light yet surprisingly strong object. The name is French for chewed paper. The technique arose in China, the homeland of paper, where it is said to have been used even for helmets. Europeans of the eighteenth and nineteenth centuries made snuffboxes, trays and furniture this way, Russians made lacquer boxes, and today it shapes carnival masks and Mexican alebrije figures.",
+      "source": "https://en.wikipedia.org/wiki/Papier-mâché",
+      "clue": "Лёгкие маски и фигуры из клея и размоченных обрывков бумаги.",
+      "clueEn": "Light masks and figures built from glue and soaked paper scraps."
+    },
+    {
+      "ru": "Лоскутное шитьё",
+      "en": "Patchwork",
+      "text": "Обрезки и лоскутки, оставшиеся от старой одежды, сшивают в квадраты, звёзды и спирали, и из остатков получается нарядное одеяло. Бережливость здесь давно переросла в искусство: у блоков есть свои имена, например «бревенчатая хижина». В США такие покрывала женщины часто стегали сообща, превращая работу в посиделки. В Японии родственная техника боро служила для многократной починки изношенных крестьянских вещей.",
+      "english": "Scraps left from old clothes are sewn into squares, stars and spirals, and leftovers turn into a festive blanket. Thrift long ago grew into art here, and the blocks have names of their own, such as the log cabin. In the United States women often gathered to quilt these covers together, turning the work into a social occasion. In Japan a related practice called boro served to patch worn peasant garments again and again over generations.",
+      "source": "https://en.wikipedia.org/wiki/Patchwork",
+      "clue": "Из обрезков разных тканей сшивают нарядное одеяло или покрывало.",
+      "clueEn": "Sewing leftover scraps of cloth into a bright geometric whole."
+    },
+    {
+      "ru": "Фарфор",
+      "en": "Porcelain",
+      "text": "Белый, тонкий, чуть просвечивающий и звонкий при лёгком ударе материал впервые научились делать в Китае. Секрет в каолине, особой светлой глине, и очень высокой температуре обжига. Европейцы веками покупали восточную посуду и пытались повторить рецепт, пока в начале XVIII века это не удалось в Саксонии Бёттгеру и Чирнхаусу, после чего открылась мануфактура в Мейсене. В Китае главным центром производства был Цзиндэчжэнь.",
+      "english": "White, thin, slightly translucent and ringing when lightly tapped, this material was first made in China. The secret lies in kaolin, a special pale clay, and a very high firing temperature. For centuries Europeans bought Eastern wares and tried to copy the recipe, until Böttger and Tschirnhaus succeeded in Saxony in the early 18th century and a manufactory opened at Meissen. In China the great centre of production was the city of Jingdezhen.",
+      "source": "https://en.wikipedia.org/wiki/Porcelain",
+      "clue": "Белая звонкая керамика из каолина, чей секрет долго хранил Китай.",
+      "clueEn": "Fine translucent ware of kaolin, long a secret of Chinese kilns."
+    },
+    {
+      "ru": "Гончарное дело",
+      "en": "Pottery",
+      "text": "Комок мокрой глины крутится на круге, и под пальцами мастера за несколько минут вырастает горшок или кувшин. Затем изделие сушат и обжигают, после чего мягкий материал становится твёрдым и звонким. Глиняные сосуды лепили ещё охотники и собиратели в Восточной Азии около двадцати тысяч лет назад, задолго до гончарного круга. Черепки настолько долговечны, что по ним археологи датируют поселения и прослеживают торговые пути.",
+      "english": "A lump of wet clay spins on a wheel, and within minutes a pot or jug rises under the maker's fingers. The piece is then dried and fired, turning a soft material hard and ringing. Clay vessels were already being shaped by hunter-gatherers in East Asia about twenty thousand years ago, long before the potter's wheel. Their broken pieces last so well that archaeologists use them to date settlements and to trace ancient trade routes across continents.",
+      "source": "https://en.wikipedia.org/wiki/Pottery",
+      "clue": "Ремесло, где из глины на круге вытягивают сосуды и обжигают в печи.",
+      "clueEn": "Shaping vessels from wet clay and hardening them in a kiln."
+    },
+    {
+      "ru": "Скримшоу",
+      "en": "Scrimshaw",
+      "text": "В долгих плаваниях американские и британские китобои коротали время, выцарапывая рисунки на зубах кашалотов, китовом усе и моржовых бивнях. Линии наносили иглой или ножом, а затем втирали в них сажу или чернила, чтобы изображение проступило на поверхности. Сюжетами были корабли, охота на китов, портреты возлюбленных. Из того же материала вырезали колёсики для теста и корсетные планшетки в подарок. Расцвет ремесла пришёлся на XIX век.",
+      "english": "On long voyages American and British whalers passed the time scratching pictures into sperm whale teeth, baleen and walrus tusks. They cut the lines with a needle or a knife and then rubbed in soot or ink so that the image stood out on the surface. Ships, whale hunts and portraits of sweethearts were favourite subjects. From the same material they also carved pie crimpers and corset busks as gifts. The craft reached its height in the nineteenth century.",
+      "source": "https://en.wikipedia.org/wiki/Scrimshaw",
+      "clue": "Рисунки, которые китобои выцарапывали на зубах и костях.",
+      "clueEn": "Pictures that whalers scratched into teeth and bone at sea."
+    },
+    {
+      "ru": "Витраж",
+      "en": "Stained glass",
+      "text": "Кусочки цветного стекла вырезают по рисунку, соединяют свинцовыми полосками и вставляют в окно, и солнце заставляет фигуры светиться изнутри. Лица и складки одежды прописывают краской и закрепляют обжигом. Наивысшего размаха искусство достигло в средневековых соборах, где окна заменяли книгу для неграмотных прихожан. Сент-Шапель в Париже кажется почти целиком стеклянной. Позже Луис Тиффани прославил цветные абажуры.",
+      "english": "Pieces of coloured glass are cut to a design, joined with strips of lead and fitted into a window, where sunlight makes the figures glow from within. Faces and folds of drapery are painted on and fixed by firing. The art reached its grandest scale in medieval cathedrals, whose windows served as a picture book for people who could not read. The Sainte-Chapelle in Paris seems made almost entirely of glass. Later Louis Tiffany made coloured lampshades famous.",
+      "source": "https://en.wikipedia.org/wiki/Stained_glass",
+      "clue": "Картины из цветного стекла в свинцовой оправе, оживающие на солнце.",
+      "clueEn": "Coloured panes held in lead strips that come alive in sunlight."
+    },
+    {
+      "ru": "Гобелен",
+      "en": "Tapestry",
+      "text": "Большая тканая картина, где уточные нити разных цветов полностью скрывают основу и складываются в сцены охоты, битв и мифов. Ткач работает по эскизу-картону в натуральную величину, часто глядя на изнанку. Такие полотна украшали замки и соборы и заодно удерживали тепло. Русское название пошло от парижской мануфактуры Гобеленов, названной по семье красильщиков. Знаменит цикл «Дама с единорогом» в музее Клюни.",
+      "english": "A large woven picture in which wefts of many colours completely cover the warp and form hunts, battles and myths. The weaver follows a full-size drawing called a cartoon, often working from the back. Such hangings adorned castles and cathedrals and helped to keep in the warmth. The Gobelins works in Paris, named after a family of dyers, gave Russian and other languages a word for them. The series of the Lady and the Unicorn in the Cluny museum is famous.",
+      "source": "https://en.wikipedia.org/wiki/Tapestry",
+      "clue": "Тканая картина во всю стену, какими утепляли и украшали замки.",
+      "clueEn": "A woven wall picture that once decorated and warmed castle halls."
+    },
+    {
+      "ru": "Резьба по дереву",
+      "en": "Wood carving",
+      "text": "Нож, стамеска и киянка превращают кусок дерева в ложку, наличник, маску или алтарь высотой в несколько этажей. Мастеру приходится читать направление волокон: вдоль них древесина режется легко, а поперёк сопротивляется и скалывается. Мягкая липа любима резчиками за ровную структуру, дуб ценят за прочность. Немец Тильман Рименшнайдер вырезал из липы тонкие фигуры святых, а на Русском Севере избы украшали резными наличниками и коньками крыш.",
+      "english": "A knife, a gouge and a mallet turn a block of wood into a spoon, a window frame, a mask or an altarpiece several storeys high. The carver has to read the grain: along the fibres the wood cuts easily, while across them it resists and splinters. Soft lime is loved for its even texture, and oak is valued for strength. The German Tilman Riemenschneider carved delicate saints from lime wood, and in the Russian North wooden houses got ornate window frames and roof ridges.",
+      "source": "https://en.wikipedia.org/wiki/Wood_carving",
+      "clue": "Фигуры и узоры, вырезанные ножом и стамеской из мягкой липы.",
+      "clueEn": "Figures and patterns cut with knife and gouge from a block of timber."
+    },
+    {
+      "ru": "Ксилография",
+      "en": "Woodblock printing",
+      "text": "На гладкой доске мастер вырезает всё, что должно остаться белым, а на выступающие линии накатывает краску и прижимает к ним бумагу. Отпечаток получается зеркальным по отношению к рисунку на доске. Приём возник в Китае, где в 868 году напечатали «Алмазную сутру», старейшую датированную печатную книгу. В Европе так делали игральные карты и народные картинки, в Германии прославился Альбрехт Дюрер, а в Японии с досок по рисунку Хокусая печатали «Большую волну».",
+      "english": "On a smooth block the craftsman cuts away everything that should stay white, rolls ink onto the raised lines and presses paper against them. The print comes out as a mirror image of the design on the block. The method arose in China, where the Diamond Sutra, the oldest dated printed book, was produced in 868. In Europe it yielded playing cards and popular prints and was mastered by Albrecht Dürer, and in Japan The Great Wave was printed from blocks after Hokusai's design.",
+      "source": "https://en.wikipedia.org/wiki/Woodcut",
+      "clue": "Оттиск с вырезанной доски, где краску берут выступающие линии.",
+      "clueEn": "A print taken from a carved plank whose raised lines carry ink."
+    }
   ]
 }

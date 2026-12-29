@@ -1354,6 +1354,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.format_quote_outlined,
   ),
   _VarietyItem.guide(
+    id: 'crafts',
+    title: 'Ремёсла и рукоделие',
+    description: 'Кинцуги, эбру, хохлома, филигрань, витраж',
+    section: 'Культура и досуг',
+    icon: Icons.handyman_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'toys',
     title: 'Игрушки мира',
     description: 'Матрёшка, дарума, кэндама, калейдоскоп',
@@ -1553,7 +1560,7 @@ const _varietyItems = <_VarietyItem>[
   _VarietyItem.guide(
     id: 'cacti',
     title: 'Кактусы и суккуленты',
-    description: 'Опунция, алоэ, агава, живые камни',
+    description: 'Сагуаро, опунция, алоэ, агава, живые камни',
     section: 'Растения',
     icon: Icons.local_florist_outlined,
   ),
