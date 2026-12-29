@@ -61,7 +61,7 @@ void main() {
       await tap(find.text('Play again'));
       expect(find.text('1 / 8'), findsOneWidget);
       await tap(find.byType(BackButton));
-      expect(find.text('Cat film club'), findsOneWidget);
+      expect(find.text('Sofa Olympics'), findsOneWidget);
     });
   }
 }

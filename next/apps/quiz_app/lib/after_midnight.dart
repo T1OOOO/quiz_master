@@ -275,9 +275,9 @@ class _PartyState extends State<MidnightParty> {
                                   leading: Icon(
                                     [
                                       Icons.forum_outlined,
-                                      Icons.movie_outlined,
+                                      Icons.sports_score_rounded,
                                       Icons.translate_rounded,
-                                      Icons.restaurant_menu_rounded,
+                                      Icons.graphic_eq_rounded,
                                     ][i],
                                     color: _gold,
                                   ),

@@ -16,7 +16,7 @@ const midnightRounds = [
         MidnightQuestion(
           "I have been asked three times to blink while Dad holds the wire at a strange angle.",
           ["String lights", "Intercom", "Fridge", "Television"],
-          "Dad walked away. Back to blackout mode.",
+          "Dad walked away. I am back in total darkness.",
         ),
       ),
       MidnightPair(
@@ -98,7 +98,7 @@ const midnightRounds = [
           "В квартире с гостями любой горизонтальный предмет рано или поздно становится стулом.",
         ),
         MidnightQuestion(
-          "You sit on me to tie your shoes. Why are two uncles sitting on me, a fur coat is lying there, and someone is slicing bread?",
+          "I am meant for shoes. Why are two uncles sitting on me, a fur coat is lying there, and someone is slicing bread?",
           ["Hallway pouf", "Ironing board", "Radiator", "Windowsill"],
           "In a flat full of guests, every horizontal surface eventually becomes a chair.",
         ),
@@ -106,120 +106,110 @@ const midnightRounds = [
     ],
   ),
   MidnightRound(
-    "Кино глазами кота",
-    "Cat film club",
-    "Узнай фильм по кошачьей рецензии",
-    "Identify a film from a cat’s review",
+    "Диванная олимпиада",
+    "Sofa Olympics",
+    "Узнай спорт в кошачьем исполнении",
+    "Name the sport from a cat’s commentary",
     [
       MidnightPair(
         MidnightQuestion(
-          "Люди уехали, детёныша оставили. Он расставил по дому ловушки. Наконец-то кто-то понял, для чего нужны ёлочные шарики на полу.",
+          "Четыре человека орут на камень. Двое ещё и трут перед ним пол. Я с дивана впервые вижу, чтобы уборку так хорошо показывали по телевизору.",
+          ["Кёрлинг", "Хоккей", "Боулинг", "Бобслей"],
+          "Показал хозяевам, как надо. Веник теперь стоит у телевизора.",
+        ),
+        MidnightQuestion(
+          "Four people yell at a stone. Two even scrub the floor in front of it. I’ve never seen housework get such good TV coverage.",
+          ["Curling", "Ice hockey", "Bowling", "Bobsleigh"],
+          "I showed my humans how it’s done. The broom now lives by the TV.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "Подбегаю к полке. Прыгаю спиной вперёд, огибаю планку, падаю на подушки. Судья говорит, что вазу всё-таки задел.",
           [
-            "Один дома",
-            "Деннис-мучитель",
-            "Трудный ребёнок",
-            "Малыш на драйве",
+            "Прыжки в высоту",
+            "Прыжки в длину",
+            "Прыжки в воду",
+            "Прыжки на батуте",
           ],
-          "Лучший момент — когда два взрослых человека проигрывают ковру и утюгу.",
+          "Рекорд квартиры устоял. Ваза — нет.",
         ),
         MidnightQuestion(
-          "People left, but they left a child behind. He set traps all over the house. At last someone understood what Christmas baubles on the floor are for.",
-          ["Home Alone", "Dennis the Menace", "Problem Child", "Baby Driver"],
-          "The best part is when two grown men lose to a carpet and an iron.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "Хозяйка убегает с бала, теряет туфлю. Я бы в первую очередь выяснил, куда в полночь делись лошади и откуда взялись мыши.",
-          ["Золушка", "Рапунцель", "Красавица и Чудовище", "Спящая красавица"],
-          "У каждой сказки есть сюжет, который по-настоящему интересует кота.",
-        ),
-        MidnightQuestion(
-          "The hostess runs away from a ball and loses a shoe. I would first ask where the horses went at midnight and where the mice came from.",
-          ["Cinderella", "Tangled", "Beauty and the Beast", "Sleeping Beauty"],
-          "Every fairy tale has a plot point that really interests a cat.",
+          "I run at the shelf, arch backwards over the bar and land on cushions. The judge says I clipped the vase.",
+          ["High jump", "Long jump", "Diving", "Trampolining"],
+          "The apartment record still stands. The vase doesn’t.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Корабль огромный, а в конце для двоих остался один плавающий кусок дерева. Я бы всё равно занял его целиком.",
-          ["Титаник", "Жизнь Пи", "Водный мир", "Пираты Карибского моря"],
-          "Если на доске лежит кот, вопрос свободного места закрыт.",
+          "Сначала я плыву в ванне. Потом пытаюсь удержаться на велосипеде. Последнюю часть дистанции бегу от человека с полотенцем. Что за старт?",
+          ["Триатлон", "Биатлон", "Пятиборье", "Марафон"],
+          "Три этапа, четыре лапы, ни одной сухой.",
         ),
         MidnightQuestion(
-          "The ship is enormous, but at the end only one floating piece of wood is left for two people. I would still occupy it all by myself.",
-          ["Titanic", "Life of Pi", "Waterworld", "Pirates of the Caribbean"],
-          "If a cat is lying on the board, the question of free space is closed.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "У человека день повторяется снова и снова. Так он и не догадался провести его правильно. Поел, поспал, поел.",
-          ["День сурка", "Назад в будущее", "Начало", "Интерстеллар"],
-          "Будильник каждый раз звонит в шесть. Очень удобно для первого завтрака.",
-        ),
-        MidnightQuestion(
-          "A man's day repeats again and again. He never figures out how to spend it properly. Eat, sleep, eat.",
-          ["Groundhog Day", "Back to the Future", "Inception", "Interstellar"],
-          "The alarm rings at six every time. Very convenient for a first breakfast.",
+          "First a swim in the bath, then a bike ride. I run the last leg pursued by a human with a towel. What did I enter?",
+          ["Triathlon", "Biathlon", "Pentathlon", "Marathon"],
+          "Three stages. Four paws. Zero dry ones.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Девушка нашла чудовищно большую квартиру с заколдованной розой. Хозяин лохматый, мебель разговаривает. Представляете, что скажет диван, когда я начну точить когти?",
-          ["Красавица и Чудовище", "Сумерки", "Шрек", "Дом с привидениями"],
-          "Подозреваю, что канделябр выступит на стороне дивана.",
+          "Два человека в белом колют друг друга тонкими штуками. После укола загорается лампочка. Лица закрыты сеткой. Мне бы такую маску на приём к ветеринару.",
+          ["Фехтование", "Карате", "Бокс", "Дзюдо"],
+          "Если оружие с перьями на конце, выпускайте меня.",
         ),
         MidnightQuestion(
-          "A girl discovers an absurdly large house. The owner is hairy and the furniture talks. Imagine what the sofa will say when I start sharpening my claws.",
-          ["Beauty and the Beast", "Twilight", "Shrek", "The Haunted House"],
-          "I suspect the candelabra will take the sofa's side.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "Один невысокий тип идёт через полмира, чтобы сбросить блестящую штуку в огонь. Я бы скинул её со стола за секунду.",
-          [
-            "Властелин колец",
-            "Хоббит",
-            "Гарри Поттер и Кубок огня",
-            "Алиса в Стране чудес",
-          ],
-          "Всю дорогу ждал, когда же герой просто подвинет кольцо лапкой.",
-        ),
-        MidnightQuestion(
-          "A short fellow walks halfway across the world to throw a shiny thing into a fire. I would have pushed it off the table in one second.",
-          [
-            "The Lord of the Rings",
-            "The Hobbit",
-            "Harry Potter and the Goblet of Fire",
-            "Alice in Wonderland",
-          ],
-          "All that time I waited for the hero to move the ring with one paw.",
+          "Two humans in white poke each other with thin metal blades. Their faces are behind mesh. I could use that mask at the vet’s.",
+          ["Fencing", "Judo", "Boxing", "Karate"],
+          "Put feathers on the end of the blade and count me in.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Крыса готовит в ресторане и командует поваром, дёргая его за волосы. Прошу сообщить адрес заведения. У меня пара вопросов к шефу.",
-          ["Рататуй", "Мышиная охота", "Стюарт Литтл", "Побег из курятника"],
-          "Желательно записать меня на то время, когда шеф один.",
+          "Бегу с палочкой в зубах. На повороте отдаю Мурзику. Мурзик отдаёт Барсику. Барсик прячет её под диван. Какая дисциплина сорвана?",
+          ["Эстафета", "Прыжки с шестом", "Метание копья", "Спортивная ходьба"],
+          "Палочка найдена. Под диваном уже лежат две сборные и запасной состав.",
         ),
         MidnightQuestion(
-          "A rat cooks in a restaurant and commands the chef by pulling his hair. Please give me the restaurant's address. I have questions for the chef.",
-          ["Ratatouille", "Mouse Hunt", "Stuart Little", "Chicken Run"],
-          "Please book me for the time when the chef is alone.",
+          "I run with a stick in my teeth and pass it to Mittens. Mittens passes it to Socks. Socks hides it under the sofa. Which race did we ruin?",
+          ["Relay", "Pole vault", "Javelin", "Race walking"],
+          "We found the stick. Two teams and their substitutes are already under there.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Сначала в доме появляется щенок, потом хозяин снова берётся за старую работу. За карандаш я бы с ним точно не боролся.",
-          ["Джон Уик", "Бетховен", "Маска", "Люди в чёрном"],
-          "А ведь всё могло закончиться долгой прогулкой с собакой.",
+          "Гоняю по столу маленький белый шарик. Он ударяется о мою половину, перепрыгивает сетку и стукается о чужую. Лапа считается ракеткой?",
+          ["Настольный теннис", "Бильярд", "Бадминтон", "Сквош"],
+          "Судья долго искал шарик. Я на нём сидел.",
         ),
         MidnightQuestion(
-          "First a puppy appears in the house, then the owner returns to his old job. I definitely would not fight him for the pencil.",
-          ["John Wick", "Beethoven", "The Mask", "Men in Black"],
-          "It all could have ended with a long walk with the dog.",
+          "I chase a tiny white ball across a table. It bounces on my side, hops the net and lands on theirs. Does a paw count as a paddle?",
+          ["Table tennis", "Pool", "Badminton", "Squash"],
+          "The referee spent ages looking for the ball. I was sitting on it.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "Пять человек в лодке. Четверо сидят спиной вперёд и гребут, пятый командует и почти ничего не делает. Я нашёл свою должность. Какую?",
+          ["Рулевой", "Вратарь", "Либеро", "Запасной"],
+          "Мой первый приказ — развернуть лодку к рыбному рынку.",
+        ),
+        MidnightQuestion(
+          "Five in a boat. Four sit facing backwards and row. One calls the shots and gets a free ride. I’ve found my job. What is it?",
+          ["Coxswain", "Goalkeeper", "Libero", "Substitute"],
+          "First order of business — steer towards the fish market.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "На льду я дважды обернулся вокруг себя, приземлился на одну лапу и сделал вид, что так и задумано. Откуда оценки за артистизм?",
+          ["Фигурное катание", "Шорт-трек", "Скелетон", "Хоккей с мячом"],
+          "Техническая оценка невысокая. Зато хвост работал на все десять.",
+        ),
+        MidnightQuestion(
+          "On the ice I spun twice, landed on one paw and pretended it was intentional. Which sport gave me marks for presentation?",
+          ["Figure skating", "Short track", "Skeleton", "Bandy"],
+          "Low marks for technique, but the tail was a solid ten.",
         ),
       ),
     ],
@@ -409,110 +399,160 @@ const midnightRounds = [
     ],
   ),
   MidnightRound(
-    "Меню без названий",
-    "Mystery menu",
-    "Официант забыл названия, но помнит сюжет",
-    "The waiter remembers the plot, not the name",
+    "Озвучь меня",
+    "Make that noise",
+    "Один читает звуки вслух, остальные угадывают",
+    "One person performs, everyone else guesses",
     [
       MidnightPair(
         MidnightQuestion(
-          "Рыба переоделась в несколько слоёв зимней одежды. Сверху всё ярко-розовое. Что заказали?",
-          ["Селёдку под шубой", "Мимозу", "Уху", "Форшмак"],
-          "Шуба из овощей. В химчистку не принимают.",
-        ),
-        MidnightQuestion(
-          "A fish put on several layers of winter clothes. Everything on top is bright pink. What did they order?",
+          "«Вж-ж-ж… тук-тук-тук… ВЖЖЖЖ!» Изобразите, как тяжёлая штука в ванной пытается уйти в коридор вместе с мокрым пододеяльником.",
           [
-            "Herring under a fur coat",
-            "Mimosa salad",
-            "Ukha fish soup",
-            "Forshmak",
+            "Стиральная машина на отжиме",
+            "Пылесос на ковре",
+            "Фен на максимуме",
+            "Дрель у соседей",
           ],
-          "A fur coat made of vegetables. The dry cleaner refuses it.",
+          "В следующем сезоне она собирается выступать в парном разряде с сушилкой.",
+        ),
+        MidnightQuestion(
+          "“Whirr… thud-thud-thud… WHIRRR!” Act out a heavy bathroom appliance trying to escape with a wet duvet cover.",
+          [
+            "Washer on spin cycle",
+            "Vacuum on a rug",
+            "Hair dryer on high",
+            "Neighbour’s drill",
+          ],
+          "Next season it’s entering the doubles with the dryer.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "На вид — каток, внутри — мясо. Подаём с горчицей. Когда несли от кухни до стола, всё блюдо нервно дрожало.",
-          ["Холодец", "Пельмени", "Бефстроганов", "Зразы"],
-          "Проверка на готовность прошла успешно. От волнения дрожит даже тарелка.",
+          "«Шур-шур-шур… ТРРРАХ!» А теперь шёпотом «Я только уголочек». Что вскрыли ночью, хотя на коробке написано имя другого человека?",
+          [
+            "Чужой подарок",
+            "Счёт за электричество",
+            "Посылку с кормом",
+            "Письмо из налоговой",
+          ],
+          "Утром все делали вид, что подарочную бумагу надорвал мороз.",
         ),
         MidnightQuestion(
-          "It looks like a skating rink, but there is meat inside. Serve with mustard. On the way from the kitchen to the table, the whole dish was nervously trembling.",
-          ["Aspic", "Pelmeni", "Beef Stroganoff", "Zrazy"],
-          "The readiness test was successful. The plate is trembling with nerves too.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "Два круглых загорелых соседа зажали между собой котлету. Салат пытается сбежать через боковую дверь.",
-          ["Бургер", "Шаурма", "Хот-дог", "Чебурек"],
-          "Огурец уже совершил побег и лежит на рубашке.",
-        ),
-        MidnightQuestion(
-          "Two round, tanned neighbours squeeze a patty between them. The salad is trying to escape through the side door.",
-          ["Burger", "Shawarma", "Hot dog", "Cheburek"],
-          "The pickle has already escaped and is lying on someone's shirt.",
+          "“Rustle rustle… RRRIP!” Now whisper “Just one corner.” What got opened early despite someone else’s name on the festive box?",
+          [
+            "Someone else’s present",
+            "The electricity bill",
+            "Cat food delivery",
+            "A tax letter",
+          ],
+          "In the morning everyone blamed the torn wrapping paper on frost.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Крошечный плот с пассажирами в три этажа. Единственная мачта проходит прямо сквозь сыр и оливку.",
-          ["Канапе", "Брускетта", "Пицца", "Ролл"],
-          "Мачта по совместительству работает зубочисткой.",
+          "«Пи… пи… пи… пи-пи-пи-ПИИИИ!» Покажите, как папа сдаёт назад, а мама через окно командует «Ещё метр!» Что так паникует?",
+          ["Парктроник", "Навигатор", "Кассовый аппарат", "Будильник"],
+          "Самый точный датчик всё равно дедушка. Он уже вышел из машины и машет обеими руками.",
         ),
         MidnightQuestion(
-          "A tiny raft with passengers on three levels. Its only mast goes straight through the cheese and the olive.",
-          ["Canapé", "Bruschetta", "Pizza", "Roll"],
-          "The mast moonlights as a toothpick.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "Мы приготовили вам полено, которое пилили ложкой. Внутри спираль из крема, сверху кора из шоколада.",
-          ["Рождественское полено", "Наполеон", "Муравейник", "Панеттоне"],
-          "Топить им камин категорически жалко.",
-        ),
-        MidnightQuestion(
-          "We prepared a log that was sawn with a spoon. Inside is a spiral of cream, and on top is a chocolate-bark crust.",
-          ["Yule log", "Napoleon cake", "Anthill cake", "Panettone"],
-          "Using it as firewood would be a terrible waste.",
+          "“Beep… beep… beep-beep-beep-BEEEEEP!” Dad is reversing. Mum shouts “Another metre!” What’s panicking?",
+          ["Parking sensor", "Satnav", "Cash register", "Alarm clock"],
+          "Grandpa is still the most accurate sensor. He’s outside waving both arms.",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Это блюдо сначала крутилось на вертикальном вертеле. Потом его побрили и укутали в тонкое одеяло с чесночным соусом.",
-          ["Шаурма", "Хинкали", "Лазанья", "Шашлык"],
-          "У мастера два главных инструмента — длинный нож и уверенность, что лаваш выдержит.",
+          "«Тынь… тынь… тынь-тынь-тынь!» Сымитируйте телефон в полночь. Почему на экране уже 86 одинаковых ёлок с блёстками?",
+          [
+            "Ожил семейный чат",
+            "Пришёл код из банка",
+            "Обновился календарь",
+            "Сработал таймер",
+          ],
+          "Осталось выяснить, кто первым отправит эту открытку тому, от кого её получил.",
         ),
         MidnightQuestion(
-          "This dish first spun on a vertical spit. Then someone shaved it and wrapped it in a thin blanket with garlic sauce.",
-          ["Shawarma", "Khinkali", "Lasagna", "Shashlik"],
-          "The chef's two main tools are a long knife and confidence that the flatbread will hold.",
-        ),
-      ),
-      MidnightPair(
-        MidnightQuestion(
-          "Подали ведёрко с горячим сыром и длинные вилки. Хлеб ныряет, а купальщику приходится его вылавливать.",
-          ["Фондю", "Раклет", "Жюльен", "Хачапури"],
-          "Если кусочек потерялся, можно организовать спасательную экспедицию с ещё одним кусочком.",
-        ),
-        MidnightQuestion(
-          "They served a bucket of hot cheese with long forks. Bread dives in, and the swimmer has to be fished out.",
-          ["Fondue", "Raclette", "Jullien", "Khachapuri"],
-          "If a piece gets lost, launch a rescue expedition with another piece.",
+          "“Ding… ding… ding-ding-ding!” Imitate a phone at midnight. Why are there 86 identical glittery trees on the screen?",
+          [
+            "The family chat woke up",
+            "A bank code arrived",
+            "Calendar updated",
+            "Timer went off",
+          ],
+          "Who’ll be first to send the greeting back to the person it came from?",
         ),
       ),
       MidnightPair(
         MidnightQuestion(
-          "Этот итальянец круглый, но живёт в квадратной коробке. К компании обычно выходит треугольниками.",
-          ["Пицца", "Равиоли", "Ризотто", "Тирамису"],
-          "Вот и пригодилась геометрия. Последний треугольник делим на всех.",
+          "«Хрум… хрум… хрум». Дальше — долгая пауза и громкое «ОЙ!» Какая часть зимней прогулки началась там, где дворник перестал сыпать песок?",
+          [
+            "Скольжение по льду",
+            "Лепка снеговика",
+            "Игра в снежки",
+            "Кормление уток",
+          ],
+          "Руки сами исполнили короткий танец. Ноги решили пропустить репетицию.",
         ),
         MidnightQuestion(
-          "This Italian is round but lives in a square box. It usually joins the group as triangles.",
-          ["Pizza", "Ravioli", "Risotto", "Tiramisu"],
-          "Geometry finally comes in handy. Divide the last triangle among everyone.",
+          "“Crunch… crunch… crunch.” Long pause, then “WHOA!” What happened just beyond the last patch of grit on the pavement?",
+          [
+            "Sliding on ice",
+            "Building a snowman",
+            "Snowball fight",
+            "Feeding ducks",
+          ],
+          "The arms went straight into a dance routine. The legs skipped rehearsal.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "«У-у-у-у… ТЫНЬ!» Повторите звук и застывайте на месте. Кто сообщил, что вчерашняя пицца по краям уже лава, а в центре всё ещё декабрь?",
+          ["Микроволновка", "Тостер", "Электрочайник", "Морозилка"],
+          "Тарелка тем временем нагрелась до температуры поверхности Солнца.",
+        ),
+        MidnightQuestion(
+          "“Hummmmmm… DING!” Freeze on the ding. What heated yesterday’s pizza to lava at the edges while the middle stayed in December?",
+          ["Microwave", "Toaster", "Electric kettle", "Freezer"],
+          "Meanwhile the plate has reached the temperature of the Sun.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "«Чик. Чик. Чик-чик-чик!» Сначала щёлкните пальцами, потом скажите «А почему изнутри спрашивают, кто я?». Что случилось с человеком, который пытался открыть дверь ключом?",
+          [
+            "Перепутал квартиру",
+            "Застрял в лифте",
+            "Сломал домофон",
+            "Потерял перчатки",
+          ],
+          "Дверь открылась. Чужая бабушка поинтересовалась, надолго ли к ней это дерево.",
+        ),
+        MidnightQuestion(
+          "“Click. Click. Click-click-click!” Jingle an imaginary key. Someone inside asks why you’re trying to open their door. What happened?",
+          [
+            "Wrong flat",
+            "Lift out of order",
+            "Intercom is broken",
+            "Coat check closed",
+          ],
+          "The door opened. A complete stranger asked how long the tree would be staying.",
+        ),
+      ),
+      MidnightPair(
+        MidnightQuestion(
+          "«Кхм-кхм… Дорогие мои…» Звенит ложка о бокал. Все поставили вилки на стол и приготовились слушать. Что началось?",
+          ["Тост", "Проверка микрофона", "Бой курантов", "Урок сольфеджио"],
+          "Если читаете вслух, поздравляем. Теперь вам и произносить тост!",
+        ),
+        MidnightQuestion(
+          "“Ahem… Dear friends…” Tap a spoon against a glass. Everyone puts down their forks. What’s starting?",
+          [
+            "A toast",
+            "A microphone check",
+            "The midnight chimes",
+            "A music lesson",
+          ],
+          "If you read that aloud, congratulations. The toast is yours to give!",
         ),
       ),
     ],
