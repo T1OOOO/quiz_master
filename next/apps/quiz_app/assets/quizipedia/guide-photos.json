@@ -47104,5 +47104,437 @@
     "offset": 333084,
     "size": 10276,
     "sha256": "6035218d1db7a80c581123e7633b783024c64a374556530791d65da13c2c75c7"
+  },
+  "kitchenware/Samovar": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 0,
+    "size": 16240,
+    "sha256": "4018e1ec2a901112fd670512482e07cb283375b98e6ba66ab1471c125a372f07"
+  },
+  "kitchenware/Mortar and pestle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 16240,
+    "size": 11318,
+    "sha256": "abf90dc9dcf4500b3362678a3ee8bee1a9d4445a220067e753e4645e9285b087"
+  },
+  "kitchenware/Rolling pin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 27558,
+    "size": 10372,
+    "sha256": "f52c7451797f2970f0fe5aa4a809d1cb3fe8f907353332d3d14b7ab773cd316f"
+  },
+  "kitchenware/Whisk": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 37930,
+    "size": 10682,
+    "sha256": "d1334682ebc68d22ed60d3c4c588edb66e61de79aff9e522dedba82ed564c55e"
+  },
+  "kitchenware/Colander": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 48612,
+    "size": 14788,
+    "sha256": "2abb98e05c5bfa3dc9cdc97914228857ac23c7f8a212537b58b80e86d9b9a940"
+  },
+  "kitchenware/Grater": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 63400,
+    "size": 12478,
+    "sha256": "975f298e94d44ec9d75c8e3cf247324d8ae4f549be5ea38ed44eb13c4980c794"
+  },
+  "kitchenware/Mandoline": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 75878,
+    "size": 16718,
+    "sha256": "8f077a18b8d325e650c7b215288b23db8c4665dd1216ff1d2797826581e96dd4"
+  },
+  "kitchenware/Wok": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 92596,
+    "size": 14198,
+    "sha256": "3c2e262b2ab0af9225616674756ac0805445f119a3bd612f4e7cc9a974646890"
+  },
+  "kitchenware/Tajine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 106794,
+    "size": 10104,
+    "sha256": "b164d018918d7b730cd5b970f7bf99b943977cbcdf812d8d924a02727f7aa0cb"
+  },
+  "kitchenware/Paella pan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 116898,
+    "size": 30118,
+    "sha256": "bc030fb797e682bea375ccc894177bfa2ce225a8ab28e7c504fc924483d787b2"
+  },
+  "kitchenware/Cast-iron skillet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 147016,
+    "size": 11600,
+    "sha256": "d352a659ef69878e75852cfe187e4fce3da7e5a80c4c36bc0b69e2bad1e7e04f"
+  },
+  "kitchenware/Dutch oven": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 158616,
+    "size": 14764,
+    "sha256": "41a5871479df4417cf40fe5e02b92c05d619fe9265a1dbb9b43a0e73ffb4b3f1"
+  },
+  "kitchenware/Cezve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 173380,
+    "size": 11838,
+    "sha256": "43b01a841244692b1d8c251b2a4234c793b2553d12336c7d693e327118f56d4d"
+  },
+  "kitchenware/Moka pot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 185218,
+    "size": 10820,
+    "sha256": "08e58b0a8dd4c9d262e52ce718ab820bdd48890f934edabee59ecf74c19f2441"
+  },
+  "kitchenware/French press": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 196038,
+    "size": 6998,
+    "sha256": "220242336f04ca9082c76d61f5b23b40d0531a362bf1684cc8d6fe9f35c45df7"
+  },
+  "kitchenware/Espresso machine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 203036,
+    "size": 10154,
+    "sha256": "f234857f5bb0f19b0951acaca1bc846b741ec6a99aaf7d0fa2ae280c6438e045"
+  },
+  "kitchenware/Yixing teapot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 213190,
+    "size": 13002,
+    "sha256": "76ba0a67c7b3081bdfcf1a46e932b1eb3882b6c158b4ae3fa73ace13840d4b2a"
+  },
+  "kitchenware/Gaiwan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 226192,
+    "size": 19674,
+    "sha256": "728cfd4aa7702916e421ebc8327e6ac666b9b2114cc760c700a9ef7316cd8776"
+  },
+  "kitchenware/Kazan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 245866,
+    "size": 18556,
+    "sha256": "7950c490f0c93e99449c05d7dfc870bd1e67b78206d34fe3a3f59d046ecf97c1"
+  },
+  "kitchenware/Bamboo steamer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 264422,
+    "size": 19554,
+    "sha256": "4e90773f98b8c2b0450a42284e695bd6ac6384c72e5bc4330d012d559aa22334"
+  },
+  "kitchenware/Molcajete": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 283976,
+    "size": 15682,
+    "sha256": "8e327212374db9e20ed8878d91a9b9351124462ad5bde5ee1c2776953968b901"
+  },
+  "kitchenware/Metate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 299658,
+    "size": 15208,
+    "sha256": "820b98c736f90253c6662c3d2ff051737f03a5fb51d1e0e9df999cde82dd4c48"
+  },
+  "kitchenware/Comal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 314866,
+    "size": 16948,
+    "sha256": "e1187ffe3e243e70450d8c6b14ca464634f6e66b6df23f1d047371e8dad174c6"
+  },
+  "kitchenware/Mezzaluna": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 331814,
+    "size": 12812,
+    "sha256": "bfea229cc6abdd1fc9da9ba492248584b65354ba3c3352a12af76cff78c65b3e"
+  },
+  "kitchenware/Chef's knife": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 344626,
+    "size": 8738,
+    "sha256": "9e92aa44f8a4df8f5ed49daf57961a999aeeae0b3208e5018fb1f11fac66c8ad"
+  },
+  "kitchenware/Santoku": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 353364,
+    "size": 9962,
+    "sha256": "89a7668af47587e124a25dd5324b6a02812eddfc63bfbcf8a7132ac1e45525fa"
+  },
+  "kitchenware/Cleaver": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 363326,
+    "size": 10730,
+    "sha256": "6d65aa3bfa73025ba4eeb638bb2cb713b917659800e86f8650995c7335fbe0dc"
+  },
+  "kitchenware/Chopsticks": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 374056,
+    "size": 11608,
+    "sha256": "141796772b95abaf43d9b592f822af27b0b816151659b0e11b106a9b049d7712"
+  },
+  "kitchenware/Corkscrew": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 385664,
+    "size": 13892,
+    "sha256": "0f7c4521290b20f5234eb6a1db179097a2107bb8f321a0eda394884a27a24280"
+  },
+  "kitchenware/Garlic press": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 399556,
+    "size": 12340,
+    "sha256": "2de5fb69ccf5e9ae8b436c9f27c5ad9fee6e0d7f9d890e596d38a11a8c61d4b6"
+  },
+  "kitchenware/Pastry bag": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 411896,
+    "size": 13544,
+    "sha256": "873915180103a4c65ed5b52dc9e7a4855c3020be16f414702f12811be1640b01"
+  },
+  "kitchenware/Cookie cutter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 425440,
+    "size": 20234,
+    "sha256": "88d6453850d8bf55779a9e52f69b7ecd70b232ce4eed2a7ab088c25d48922400"
+  },
+  "kitchenware/Waffle iron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 445674,
+    "size": 14632,
+    "sha256": "e411b90e937455644d4337cf86ebd8c693ae7ba3395abe5ed97d9f9802444c52"
+  },
+  "kitchenware/Fondue pot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 460306,
+    "size": 18076,
+    "sha256": "e2e227cb053a1c14dc9e0b3432b071f1e7496df8b8aac114396212597514902a"
+  },
+  "kitchenware/Raclette grill": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 478382,
+    "size": 11760,
+    "sha256": "7bed6785154a4f46570df9a807454884247025d6f6303ff053e55ec6d9ee53c1"
+  },
+  "kitchenware/Tandoor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 490142,
+    "size": 15920,
+    "sha256": "a7e70828363c035d815f638371bc8030b4ad6b48c8b562bc5ead0e6922e2d98b"
+  },
+  "kitchenware/Meat grinder": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 506062,
+    "size": 12888,
+    "sha256": "1e61b618a7e0d761c17c601aae4317d5a89255a1c5f853462f36c16db7b8655a"
+  },
+  "kitchenware/Salt and pepper shakers": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 518950,
+    "size": 12428,
+    "sha256": "f8de3ce6389ce2e241fac6d7420af29d143e8ac3c45825df52ffee8cbf279aa2"
+  },
+  "kitchenware/Tea infuser": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 531378,
+    "size": 14972,
+    "sha256": "79b3608225a5659e4483940b062797dc66a47a88dd95f047e14b9032b595cb87"
+  },
+  "kitchenware/Butter churn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 546350,
+    "size": 11754,
+    "sha256": "bda427a1dd2d6553836958f8a9fdcea0efdcf1ccd389ad5db4917912b7caecff"
+  },
+  "kitchenware/Ice cream scoop": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 558104,
+    "size": 13366,
+    "sha256": "9f1bceb1f812ac45c85c0dade30a38ac44de88d7629e1f1b0dc1cec829f08b32"
+  },
+  "kitchenware/Egg cup": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 571470,
+    "size": 8818,
+    "sha256": "375e25869bd9595f251c8fb5e1980578476c1e73d1b5b758035d49eb63bb0f88"
+  },
+  "kitchenware/Gravy boat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 580288,
+    "size": 18024,
+    "sha256": "14303c7694c59915ff545d937136e9e808d4056fe919d346a5f9bfb047e2d952"
+  },
+  "kitchenware/Bento box": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 598312,
+    "size": 15672,
+    "sha256": "226290d0efe38266b7600645f92d9cbd41249fcefe335bd2affa6676712f05da"
+  },
+  "kitchenware/Coffee grinder": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 613984,
+    "size": 10884,
+    "sha256": "a60cbb7c960ef551adb85bc1b87ec9d9393de3db9b5cc893fc85bf9537a95f45"
+  },
+  "kitchenware/Kyusu": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 624868,
+    "size": 9730,
+    "sha256": "99427c5c54410ed2d77061526a075f23c0f97f724667e92d54a3ef3a6cd0f2b2"
+  },
+  "kitchenware/Blender": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 634598,
+    "size": 12054,
+    "sha256": "478ef44c5a29a6b3f6cbd0d1e335ad08a24e24570e806de01615ecc6db0d2a85"
+  },
+  "kitchenware/Chasen": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 646652,
+    "size": 19446,
+    "sha256": "9cb66e84d02e99235a97bbc63e96686a156c1654a64c4bcc540d2e8f91cad7f2"
+  },
+  "kitchenware/Mate gourd": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 666098,
+    "size": 14222,
+    "sha256": "882283240327141fb1c25ab8fd553e55a28a9d32c9960c120394b0ad23b2e9a9"
+  },
+  "kitchenware/Nutcracker": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 680320,
+    "size": 20692,
+    "sha256": "017c46b469413c5f841166718be373bab59a274b8d5089d3bbf33e90bbb07e59"
+  },
+  "kitchenware/Tiffin carrier": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 701012,
+    "size": 10158,
+    "sha256": "d6f16d2dbabda63eb47c9496310f0da9a637380a888ef4627b8181fe083d274c"
+  },
+  "kitchenware/Toaster": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 711170,
+    "size": 8974,
+    "sha256": "55e414f859b2a303e9b34fdcc1ec9f4cfcbd4324865b0a5d194379be4a703677"
+  },
+  "kitchenware/Honey dipper": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 720144,
+    "size": 16460,
+    "sha256": "225b205e8dbf390e2aef52e5e26fe62a289b6c17d2d13e1473d7064a6253cfe2"
+  },
+  "kitchenware/Pressure cooker": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/kitchenware.bin",
+    "offset": 736604,
+    "size": 8216,
+    "sha256": "175968d3a20c93cff3a5cd5d11a92b7056314fa660559e037480e323808fe3db"
   }
 }

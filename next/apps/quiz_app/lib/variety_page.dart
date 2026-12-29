@@ -1088,6 +1088,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.science_outlined,
   ),
   _VarietyItem.guide(
+    id: 'kitchenware',
+    title: 'Кухонная утварь',
+    description: 'Самовары, казаны, ножи и другие помощники повара',
+    section: 'Еда',
+    icon: Icons.soup_kitchen_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'orders',
     title: 'Рыцарские и тайные ордена',
     description: 'Тамплиеры, госпитальеры, масоны, карбонарии',

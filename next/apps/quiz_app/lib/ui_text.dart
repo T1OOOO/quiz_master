@@ -648,6 +648,7 @@ const turkishText = <String, String>{
   'Bahamas': 'Bahamalar',
   'Bahrain': 'Bahreyn',
   'Baking and desserts': 'Hamur işleri ve tatlılar',
+  'Kitchenware': 'Mutfak gereçleri',
   'Knightly and secret orders': 'Şövalye ve gizli tarikatlar',
   'Colours and shades': 'Renkler ve tonlar',
   'Wonders of nature': 'Doğa harikaları',
