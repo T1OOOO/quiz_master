@@ -47536,5 +47536,509 @@
     "offset": 736604,
     "size": 8216,
     "sha256": "175968d3a20c93cff3a5cd5d11a92b7056314fa660559e037480e323808fe3db"
+  },
+  "devices/Pressure gauge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 0,
+    "size": 19502,
+    "sha256": "32190e6f74d137a11aee16be275f6c0b63fe9da90fe5e20a3cbe3ca7b109ae37"
+  },
+  "devices/Pipette": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 19502,
+    "size": 9964,
+    "sha256": "fc40f784edda0ec7361f597aa0202aef5cbd266d390ee697cf3547c4b3bee5f6"
+  },
+  "devices/Test tube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 29466,
+    "size": 8484,
+    "sha256": "d4e6f4f2566940e352ab2e53126030a3a6f881c4e3c2ac67f273839a6c2e3772"
+  },
+  "devices/Kipp's apparatus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 37950,
+    "size": 14316,
+    "sha256": "22c4fc9f92218809b75151b794db9e1b7572740529c0578c159003f5e3e392fd"
+  },
+  "devices/Analytical balance": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 52266,
+    "size": 16176,
+    "sha256": "41b0cd8a1041207926a2d65587fcdeec9d3d23851d7bf7c249e243afe5931749"
+  },
+  "devices/Otoscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 68442,
+    "size": 11124,
+    "sha256": "663e364dd7319f80710ce0afa570bb9501e15def384ac48903ea8a5ff5f7b623"
+  },
+  "devices/Metal detector": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 79566,
+    "size": 13038,
+    "sha256": "cad279d9b26a01b761dd428d56f613b919b5eb036b67d0f511c9e388b681d8fa"
+  },
+  "devices/Night vision device": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 92604,
+    "size": 16778,
+    "sha256": "54c1b4a211b6544891f3a383ab18565d972a607a164ad16970098622a563e26e"
+  },
+  "devices/Tide-predicting machine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 109382,
+    "size": 18616,
+    "sha256": "4e1ab6c187078f6440ba1de3a391f94688c99b8087be8893315c5d12df5de1a5"
+  },
+  "devices/Rain gauge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 127998,
+    "size": 9660,
+    "sha256": "e534856dc6b17653a1c5c59fdea8f2380da54227162eddf2ca8fbe8e9f82bee2"
+  },
+  "devices/Weather balloon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 137658,
+    "size": 8926,
+    "sha256": "107f87f5b5da341d6b315a9502463accb5c93e494971591391f53c470737f841"
+  },
+  "devices/Stroboscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 146584,
+    "size": 21338,
+    "sha256": "4d4acbb87bfc990d91373989545a244cadc185e0ebd7a9cc29ef0eeb02c63036"
+  },
+  "devices/Speedometer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 167922,
+    "size": 23100,
+    "sha256": "e7c1d52b8c6607c32fe1cb5029818c2b99375edd3db7aa4001293ccc3f2b5c17"
+  },
+  "devices/Newton's reflector": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 191022,
+    "size": 13994,
+    "sha256": "4de3ff2700d2a29f8cdd0dbf2403bf3eaef223c827dbef8194a4947fed8d4f27"
+  },
+  "devices/Cyclotron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 205016,
+    "size": 37348,
+    "sha256": "5ea225d8a5eeb021a7b24fc5be74346b9f34ac34c66e2c81e8b9d893e2e0bf02"
+  },
+  "devices/Galileo thermometer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 242364,
+    "size": 12584,
+    "sha256": "5f808edfb843f429d0d925dec511c1c6e08f9ee8362bf2e2b6e4a574d1550fa9"
+  },
+  "devices/Nocturnal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 254948,
+    "size": 33716,
+    "sha256": "2394b947a51b318cb28fe8cf28194b620c0f0ed485ccaacd7c555b4b21d2231d"
+  },
+  "devices/Stereoscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 288664,
+    "size": 12156,
+    "sha256": "1fd36b80a51c069c9a09e4299e8932b90bf93a7ea64e45b70163a32ca1fadb34"
+  },
+  "devices/Sextant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 300820,
+    "size": 28754,
+    "sha256": "4f2e3a82d1c6b2f425f65ff6e398375adf813bd0826b73a7a12e9722fd89ad55"
+  },
+  "devices/Quadrant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 329574,
+    "size": 23038,
+    "sha256": "22ea74aa712bbbd02b798377639ae9efc701bc91d65f13aae93e69a7a7f5774e"
+  },
+  "devices/Optical microscope": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 352612,
+    "size": 12966,
+    "sha256": "fb651e210277f3ee8f729fafa99179d3906da5310ce93f36273663900fb14ac0"
+  },
+  "devices/Voltmeter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 365578,
+    "size": 13462,
+    "sha256": "74119bfd84e007407ff962fb0ca68d3b5b1a20aa8beb0573e25c8a73cf44b13e"
+  },
+  "devices/Ammeter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 379040,
+    "size": 13890,
+    "sha256": "13ae38d06c2949fe6e3bee249194ed268c3cb0d871e196a381c760c9cf019f7b"
+  },
+  "devices/Multimeter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 392930,
+    "size": 16082,
+    "sha256": "af8f43e3bcb6dc341fc18ee10b3da662ed4f53ed8b0a8459f436e51c9214e80d"
+  },
+  "devices/Wimshurst machine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 409012,
+    "size": 33022,
+    "sha256": "2d571df7e18e16c8db8d5355617f50f846457a8aa781cdcf3182d1190ff2e319"
+  },
+  "devices/Crookes tube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 442034,
+    "size": 12450,
+    "sha256": "7cb4d67063579008d5ee9922608aaa8f45f1a598d2d4a36396c58351dc41a28a"
+  },
+  "devices/X-ray tube": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 454484,
+    "size": 13114,
+    "sha256": "578f73ff8a7af70989f641acecc7a55910e17a2c8d69a4cde970806a52b94a6f"
+  },
+  "devices/Hourglass": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 467598,
+    "size": 9538,
+    "sha256": "88e82f94f036cc23681cc0c19bebd02d157511bdf109b4628d06890a887ed0ac"
+  },
+  "devices/Water clock": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 477136,
+    "size": 12014,
+    "sha256": "226dfcbcd5848c01ece139460ee1ebcc88cf0f2ad01b48742b25ac49ca957ec3"
+  },
+  "devices/Retort": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 489150,
+    "size": 12586,
+    "sha256": "cf2417b88c032f327d96919e053d40cae93431b78eda52998a816a178fab2b7e"
+  },
+  "devices/Pycnometer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-207.bin",
+    "offset": 501736,
+    "size": 9216,
+    "sha256": "773382d82a42e67d95647a618d506fa9a8a5775fa99361c94d94d1f143d00b66"
+  },
+  "tools/Bow saw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 0,
+    "size": 12172,
+    "sha256": "2a834db8adb2dda7b41b2e55528fcf70eeea2a244fdec2eb6d9ed4d98b39d9d4"
+  },
+  "tools/Coping saw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 12172,
+    "size": 13888,
+    "sha256": "94a958f5402be71d86aa94cd5f3bf634e1ac7dd668a3814873b88359b05c24a7"
+  },
+  "tools/Two-man saw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 26060,
+    "size": 12768,
+    "sha256": "c9b3da5980553a6325259cf23b4dc07fd996bbfda55290b015c76f9b9ff162b2"
+  },
+  "tools/Chainsaw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 38828,
+    "size": 11576,
+    "sha256": "82f48fac40211178ebdb0a6d6a31e706f9e645eb58dce5162c446441d211f4ed"
+  },
+  "tools/Hammer drill": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 50404,
+    "size": 6690,
+    "sha256": "da1f787e871d46e32effc6206aebd5526915a60bf71a93c8d13a1f5b18d71d5d"
+  },
+  "tools/Blow torch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 57094,
+    "size": 8050,
+    "sha256": "92c086d765ec830bb2dc7a8e80cd0f00c0cad5ab6308348955c7d4ef8d629872"
+  },
+  "tools/Tongs": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 65144,
+    "size": 10522,
+    "sha256": "cc5bcffc269a2d66befa4ba80ca8de14390b92c50e7157d20f427a485cda2367"
+  },
+  "tools/Tweezers": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 75666,
+    "size": 12736,
+    "sha256": "0e80204e212d2457cada6023c0d89019e206930104e7031412d02c20940c2a3c"
+  },
+  "tools/Pipe wrench": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 88402,
+    "size": 14248,
+    "sha256": "6eee0ed50e17da8b1c8fe637adc697b07af7657823989338525f3fa3f50e6999"
+  },
+  "tools/Hex key": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 102650,
+    "size": 10874,
+    "sha256": "01578a115a2b30832701a9a17c2615eb5f534929d0f2ce39fea50d2fd6fe3564"
+  },
+  "tools/Micrometer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 113524,
+    "size": 8236,
+    "sha256": "11f12b5bf123fae06d6c2e9d2c556a4c58a0033c418ef193f7847a16603073f4"
+  },
+  "tools/Combination square": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 121760,
+    "size": 13604,
+    "sha256": "ad016dc18b3ae28a52fee17fc82093d9e7e511ce1afb5adaf64bc1bb569dc3d6"
+  },
+  "tools/Marking gauge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 135364,
+    "size": 12280,
+    "sha256": "6da8e082978944390d63428923660e51468bd70c20793e9f954836ba228a68c5"
+  },
+  "tools/Drawknife": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 147644,
+    "size": 6300,
+    "sha256": "3f81371f197eedee7698f9d2a70919b4e7bcb6680b202d3896cacd39627b51b8"
+  },
+  "tools/Spokeshave": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 153944,
+    "size": 7986,
+    "sha256": "ad0f64fd444a8f55efb15b44b8d010129bc7210260115799cd7389e823ef7806"
+  },
+  "tools/Gouge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 161930,
+    "size": 10990,
+    "sha256": "11cd13748bff09c34182d728feb211c9d4c038e77740c7389904c4933b2d1995"
+  },
+  "tools/Lathe": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 172920,
+    "size": 10220,
+    "sha256": "16331e06213da6d2242dc80bd141c9738665381f99d88419bcbf15485ba46961"
+  },
+  "tools/Grindstone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 183140,
+    "size": 16390,
+    "sha256": "5060ea41354d94a3ca763c2b22aebf0908af5a4c37244024773ea66402b8dcd2"
+  },
+  "tools/Whetstone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 199530,
+    "size": 14710,
+    "sha256": "6e3eab82b950fd6700f679b06ffaeb9f543580cbbcd040d32a0fcd52ab6dcde2"
+  },
+  "tools/Hoe": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 214240,
+    "size": 14808,
+    "sha256": "dee4d520250ef1d64d08c8420f7c91e6ad9a12be575cf282c107f25187022dd6"
+  },
+  "tools/Pitchfork": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 229048,
+    "size": 17500,
+    "sha256": "27da57aeade715886fe9ac0150a72b0a53aff8807e0ccb010acc16992f81649b"
+  },
+  "tools/Billhook": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 246548,
+    "size": 8834,
+    "sha256": "b83aab50ab09bcacd69e14899e388e45e8bc2d63faedfab1b60131c0729028f6"
+  },
+  "tools/Wheelbarrow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 255382,
+    "size": 15830,
+    "sha256": "c3cea2c9d0a08ccf650c3a21bc82c5df51595cebbbb342a55556337932f31c0f"
+  },
+  "tools/Sledgehammer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 271212,
+    "size": 10710,
+    "sha256": "b062fdadc5c3826f4e7ac3b51c5dd65210e64b19a83c5cd2239fb5066b634a68"
+  },
+  "tools/Staple gun": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 281922,
+    "size": 7624,
+    "sha256": "b532bb0c3581d15e5b5c5a76a6321010f2e2a79ff00d7221682202a91d3b33b1"
+  },
+  "tools/Froe": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 289546,
+    "size": 4544,
+    "sha256": "33d9965e3c3f72a0605a936ca237227a8d66f51fcb8ed7c867b3894a0382be82"
+  },
+  "tools/Knitting needles": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 294090,
+    "size": 17704,
+    "sha256": "3307791a02d2f7236cf7757257bd16afa88af1e0f43601ee02edfea957b8bb04"
+  },
+  "tools/Scissors": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 311794,
+    "size": 14842,
+    "sha256": "dc7d4611ea7e379ef089542a216c3fc0e055178b69856e5fa1903d8bf6a538ac"
+  },
+  "tools/Pliers": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 326636,
+    "size": 14260,
+    "sha256": "0bc96ad661b613e11c3ada8391bc0747a6f78373d4b30914d2ee35f9802cff93"
+  },
+  "tools/Protractor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 340896,
+    "size": 18276,
+    "sha256": "1ada19893fb0f2cf63b56acad8fddc47a719377019fe2f53c5fa5a7c7463bd71"
+  },
+  "tools/Jack": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 359172,
+    "size": 17304,
+    "sha256": "12f025371230297c5570d625ddc229d2e95749e5b9029ea30837f48bbe255e25"
+  },
+  "tools/Winch": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-208.bin",
+    "offset": 376476,
+    "size": 19284,
+    "sha256": "890f0f80de6ee0befaf388ef4412df9a04d7d843bb77c627ed614424104b7a38"
   }
 }
