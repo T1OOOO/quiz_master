@@ -54438,5 +54438,2805 @@
     "offset": 5165408,
     "size": 46778,
     "sha256": "30e00f7961fb50a87bf91b78aafdca2eb16479ea381f8083374eb0f5b01ac5e0"
+  },
+  "minerals/Adamite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041089_Arsenate_Mineral_Adamite_002-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 63558,
+    "sha256": "d5b12c61c003bf66fc87edbe95bc094e0e7f8747b7e66a0a6219eefc30d5cef3"
+  },
+  "minerals/Mimetite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041092_Arsenate_Mineral_Mimetite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 63558,
+    "size": 53248,
+    "sha256": "53d52df5c21e641fc5ffb3c0f98f0edf461de1086544e1bea3b3b0ef8cd62d79"
+  },
+  "minerals/Colemanite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041163_Borate_Mineral_Colemanite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 116806,
+    "size": 15304,
+    "sha256": "9509f4edbc3d9a5fe991137111c9f369a133430b74747dd11dcae1e280ef2482"
+  },
+  "minerals/Ulexite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041637_Borate_Mineral_Ulexite_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 132110,
+    "size": 5390,
+    "sha256": "4c22603a99763c92bec07340929f6afe8fb7cc7afc8d6412bbdc57ee4b480338"
+  },
+  "minerals/Aragonite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041577_Carbonate_Mineral_Aragonite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 137500,
+    "size": 15310,
+    "sha256": "65365fe815a81f17127788855ee5ff65b0d5a50e666ffa2181c5edd2305d2b1f"
+  },
+  "minerals/Azurite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041424_Carbonate_Mineral_Azurite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 152810,
+    "size": 42218,
+    "sha256": "145bbc28d02e242a46e8941c39cf3a1b867b068d79388f53a21aae02349bbb19"
+  },
+  "minerals/Calcite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040601_Carbonate_Mineral_Calcite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 195028,
+    "size": 26588,
+    "sha256": "fb3ca1eec694f0f27e61af5e46da8582cdd068c8c53e155821252cd4efd50e2d"
+  },
+  "minerals/Dolomite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041116_Carbonate_Mineral_Dolomite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 221616,
+    "size": 25854,
+    "sha256": "8045bec7586d7cf3b5c5fa8a652c86dfb541cb48df5e1320a3f5a82bb2e30e1d"
+  },
+  "minerals/Rhodochrosite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041113_Carbonate_Mineral_Rhodochrosite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 247470,
+    "size": 31516,
+    "sha256": "02e4f1cda544f32749e8d5b6b8c56faa1ab788a1cda23ae37d0364f8b030e759"
+  },
+  "minerals/Smithsonite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040840_Carbonate_Mineral_Smithsonite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 278986,
+    "size": 55958,
+    "sha256": "b7bc5570ab65a77b78edf4ef4b2b81b45a8e06a460ca10f80ee24ac9c9d057cb"
+  },
+  "minerals/Crocoite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040178_Chromate_Mineral_Crocoite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 334944,
+    "size": 82866,
+    "sha256": "6f29e2aacfb2df48b47eee5d9c4e1d1ba6791877c0967b62d6324d406a6406c6"
+  },
+  "minerals/Beryl": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-E0_040460_Cyclosilicate_Mineral_Beryl_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 417810,
+    "size": 15948,
+    "sha256": "fbf599bf8e88daa125cf08d41c000e9209d7cd7434966e6ee7a45f96b3a07957"
+  },
+  "minerals/Dioptase": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040542_Cyclosilicate_Mineral_Dioptase_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 433758,
+    "size": 71548,
+    "sha256": "79ae2ffacc8f96aacc179f07fddb53f1b4cc41267e30ea22a579a27236957b57"
+  },
+  "minerals/Eudialyte": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040464_Cyclosilicate_Mineral_Eudialyte_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 505306,
+    "size": 101188,
+    "sha256": "d8f128f7f41816b7f0324ca6e53359fca38eb1f51edcdca7a837c982fb2fa203"
+  },
+  "minerals/Atacamite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040105_Halide_Mineral_Atacamite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 606494,
+    "size": 61960,
+    "sha256": "30e0f94f26874a135ee7b431273c0ddd715a2c4d17aed3771eb80dd1a5a18e99"
+  },
+  "minerals/Goethite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040078_Hydroxide_Mineral_Goethite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 668454,
+    "size": 37630,
+    "sha256": "0379c0b5b4dfed812cb36740f879f695c849720110b65c526aab26a43a5b6710"
+  },
+  "minerals/Fuchsite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040727_Phyllosilicate_Mineral_Fuchsite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 706084,
+    "size": 55460,
+    "sha256": "e42e3ebd01d16e70c7eebbb2149553a99aee1efc50bcac8a2d2cf6bda22a9285"
+  },
+  "minerals/Lepidolite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041465_Phyllosilicate_Mineral_Lepidolite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 761544,
+    "size": 60456,
+    "sha256": "c0f16720666476b3cfe4d8c2d3e632abbca008e0f05712b6c736873e94068c4f"
+  },
+  "minerals/Muscovite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041440_Phyllosilicate_Mineral_Muscovite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 822000,
+    "size": 61078,
+    "sha256": "43bde67eec2bf5316b14fb6b4eaa912441d0e0dbba82cbb55a3eab21667528e0"
+  },
+  "minerals/Okenite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080067_Phyllosilicate_Mineral_Okenite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 883078,
+    "size": 6116,
+    "sha256": "6559a77e1da68ec88cd52ab009b8c121902678a1d7dba5eed1b92240f77ff4b8"
+  },
+  "minerals/Phlogopite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080056_Phyllosilicate_Mineral_Phlogopite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 889194,
+    "size": 44982,
+    "sha256": "89a19c11d6183c277524f9d4033281d9154841bafb355620fa03a907a312424e"
+  },
+  "minerals/Prehnite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040635_Phyllosilicate_Mineral_Prehnite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 934176,
+    "size": 21024,
+    "sha256": "23bc656bbf21f09fd7c90d68d81fef093f669db5275a756957c6681066dce563"
+  },
+  "minerals/Serpentine": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040604_Phyllosilicate_Mineral_Serpentine_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 955200,
+    "size": 56344,
+    "sha256": "f68685e43dbe5cc9ea670ecc1db2fead120d040d266691057d9d47a27f1e28b0"
+  },
+  "minerals/Talc": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041281_Phyllosilicate_Mineral_Talc_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1011544,
+    "size": 17376,
+    "sha256": "df3e5113c507b900f65bbb1027f8f0edcd5c75bb8b72cfe495fbd3797be8e55e"
+  },
+  "minerals/Nephrite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041024_Inosilicate_Mineral_Nephrite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1028920,
+    "size": 6780,
+    "sha256": "a2e1f6c71b67b7c717afeef952d9dd8fb4465f50f901f73838812c2610be0b70"
+  },
+  "minerals/Wulfenite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041076_Molybdate_Mineral_Wulfenite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1035700,
+    "size": 60932,
+    "sha256": "7b84b435f838f91bbe109f191ce8d955bc36af0a4bfb66cb34b35314a7b7f2fe"
+  },
+  "minerals/Native copper": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041727_Native_Element_Copper_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1096632,
+    "size": 64416,
+    "sha256": "16c235b5330b67dbc263b457d779af156bbe6e96c570a1a0f3f043bef5e0eac1"
+  },
+  "minerals/Native silver": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041492_Native_Element_Silver_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1161048,
+    "size": 50688,
+    "sha256": "8bf2cf3a65252d3871f11b5c184541969b7e432ffa60cc779a8d11c8e0d0a0ff"
+  },
+  "minerals/Chiastolite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040615_Nesosilicate_Mineral_Andalusite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1211736,
+    "size": 35190,
+    "sha256": "eb2af184211e07a22a13e810bd56ea5a005d7666b5b36e767d612f0220b539b9"
+  },
+  "minerals/Kyanite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040619_Nesosilicate_Mineral_Kyanite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1246926,
+    "size": 62098,
+    "sha256": "9331e46a5497b486e235f8506ce3aaf79b209ce31f8952e216e0cd17736cf739"
+  },
+  "minerals/Staurolite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080058_Nesosilicate_Mineral_Staurolite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1309024,
+    "size": 63980,
+    "sha256": "678439f63b69e2856378516e6be3e25f60bb58328d7311331e1dd757a58c3835"
+  },
+  "minerals/Zircon": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040560_Nesosilicate_Mineral_Zircon_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1373004,
+    "size": 62916,
+    "sha256": "35bc3f8ec077427744830423aada75f9a4b1e89306c28e32b2161d048aa69014"
+  },
+  "minerals/Cassiterite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080302_Oxide_Mineral_Cassiterite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1435920,
+    "size": 63384,
+    "sha256": "471b1f788aaf241d7409c86d38498353cc70a1eedaed9d15346aeff0d7905a6c"
+  },
+  "minerals/Magnetite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040600_Oxide_Mineral_Magnetite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1499304,
+    "size": 58832,
+    "sha256": "1daee599ca16f651cbaad2001d2142c49d728624802f569e734c93a398ce544d"
+  },
+  "minerals/Wolframite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040309_Oxide_Mineral_Wolframite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1558136,
+    "size": 63448,
+    "sha256": "f37fab762d69869838cf62f6d724e1b4eaae3d5afb23b77300a50e87dae87b63"
+  },
+  "minerals/Apatite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041569_Phosphate_Mineral_Apatite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1621584,
+    "size": 55600,
+    "sha256": "57fb668454af798d597de3ef0f5d9202e854c76296d9a6967b0b935e5d2723c7"
+  },
+  "minerals/Lazulite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040247_Phosphate_Mineral_Lazulite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1677184,
+    "size": 53860,
+    "sha256": "9daefeec0a68989f9b25e765a536a7436658ff1583dd5bf4c5728a6741d02d0a"
+  },
+  "minerals/Vanadinite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040221_Phosphate_Mineral_Vanadinite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1731044,
+    "size": 78880,
+    "sha256": "9194437461224938592e61cda7afdb2bfbe8623f83005248b47e2c1eca129437"
+  },
+  "minerals/Variscite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041126_Phosphate_Mineral_Variscite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1809924,
+    "size": 43332,
+    "sha256": "4e646215843c5f71de4b5175454b6505405dc3aebd7a21974babe28393be2a78"
+  },
+  "minerals/Vivianite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040597_Phosphate_Mineral_Vivianite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1853256,
+    "size": 48806,
+    "sha256": "4573723320be19b1d98dcbea32a0e8fa41b27f9d96a8a19b3a81f977d0ff7d22"
+  },
+  "minerals/Wavellite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040273_Phosphate_Mineral_Wavellite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1902062,
+    "size": 65230,
+    "sha256": "44bbca6d3c343129af13721ce92e19831d2e24f7aba4d2c32234e8b5a2c3e290"
+  },
+  "minerals/Amazonite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040380_Silicate_Mineral_Amazonite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1967292,
+    "size": 70076,
+    "sha256": "a0fdebbcfa97def0b005c3eb31c4e550e76681889a86d51da2fe5c1812c9acd1"
+  },
+  "minerals/Apophyllite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040644_Silicate_Mineral_Apophyllite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2037368,
+    "size": 56274,
+    "sha256": "865834903db15f11935048db65dbc6d11f43952c73be1520447780235ed08a9a"
+  },
+  "minerals/Olivine": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040528_Silicate_Mineral_Olivine_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2093642,
+    "size": 81868,
+    "sha256": "48cbd7454151780e597841782759e58ea4f1cbf18f60fc2701a3ace434949d7b"
+  },
+  "minerals/Pectolite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040779_Silicate_Mineral_Pectolite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2175510,
+    "size": 39212,
+    "sha256": "141e632395c9dbad9c9285f7fba2ceb65339e5f0025e980713420261a2576249"
+  },
+  "minerals/Spodumene": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040413_Silicate_Mineral_Spodumene_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2214722,
+    "size": 28076,
+    "sha256": "61a050b6f19cd66b7c2d0a38cf9379bb37bac12721e72b7ea436edcd8023d610"
+  },
+  "minerals/Vesuvianite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040555_Silicate_Mineral_Vesuvianite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2242798,
+    "size": 80024,
+    "sha256": "def93974ee0d6edc9f5997833353813e2028c2c84ede5ce81933175c3298c172"
+  },
+  "minerals/Willemite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040538_Silicate_Mineral_Willemite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2322822,
+    "size": 38794,
+    "sha256": "b9604c77c483b5ab97c2ad1847cdad2a81f4c0f69fc2adbcce84a1fda80d765f"
+  },
+  "minerals/Rose quartz": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080526_Silicate_Mineral_Rose_quartz_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2361616,
+    "size": 13856,
+    "sha256": "a3dde2c296fe64c8f3a26f9d83f4771c5a354d2139d9691e11e35ea570b92dee"
+  },
+  "minerals/Smoky quartz": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080362_Silicate_Mineral_Smokey_quartz_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2375472,
+    "size": 18108,
+    "sha256": "950e955dc441761fa4bca09be880973b6a439ae6a2b1f524941876de05de4769"
+  },
+  "minerals/Barite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041927_Sulfate_Mineral_Barite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2393580,
+    "size": 32856,
+    "sha256": "be338121a6894c7ef1bf8561d16c497a78aca25fdb483ac0f0bb0284bb6df6b8"
+  },
+  "minerals/Celestine": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040172_Sulfate_Mineral_Celestine_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2426436,
+    "size": 12218,
+    "sha256": "bfa3e55041fc85dfbd3242c3296e3bec22fa03dc1756203782911a322786e677"
+  },
+  "minerals/Linarite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041422_Sulfate_Mineral_Linarite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2438654,
+    "size": 54574,
+    "sha256": "4f56a2b32f7d238bc043b1770cda395887f2d485edc321c7178123af916cd452"
+  },
+  "minerals/Selenite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041499_Sulfate_Mineral_Selenite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2493228,
+    "size": 16034,
+    "sha256": "a07dce2456c92060c843e0fcccf76a6eeb5a9b8380af149037cdfa8ba0d009fa"
+  },
+  "minerals/Desert rose": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_402810_Sulfate_Mineral_Selenite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2509262,
+    "size": 39498,
+    "sha256": "5740c1a8abec0f1934c19d9fbd01efea3f7cdbfa8b1abb48b89b7bb3592fa126"
+  },
+  "minerals/Bornite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040587_Sulfide_Mineral_Bornite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2548760,
+    "size": 62246,
+    "sha256": "7c44166b8c46742d730a689e80c4517c0c85fd7aac0882f152ed3084ae8c90d9"
+  },
+  "minerals/Chalcopyrite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040646_Sulfide_Mineral_Chalcopyrite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2611006,
+    "size": 54898,
+    "sha256": "618e305f03cacf57d1a0179d13bfa85c42a763039216dd04bfa199be9257ba59"
+  },
+  "minerals/Covellite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040020_Sulfide_Mineral_Covellite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2665904,
+    "size": 95472,
+    "sha256": "d61993008c1e511068f141461a7c3e6344573fb183884afc360808180bf62c4b"
+  },
+  "minerals/Marcasite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041953_Sulfide_Mineral_Marcasite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2761376,
+    "size": 96176,
+    "sha256": "b939dd577f5a08d0fd9f406e28595615842646d8264f00b9b16e218d8c43969b"
+  },
+  "minerals/Molybdenite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080339_Sulfide_Mineral_Molybdenite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2857552,
+    "size": 58776,
+    "sha256": "fcd8533b931e25e0c6c0fa33875e4e3db72684c87553c340534fb5eb462033af"
+  },
+  "minerals/Stibnite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041147_Sulfide_Mineral_Stibnite_002-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2916328,
+    "size": 84908,
+    "sha256": "88df5db28bd3c2cdc9ee5caa72a0711cfa5fb7a8f03e12861e668582a2a78a9a"
+  },
+  "minerals/Chalcedony": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080136_Tectosilicate_Mineral_Chalcedony_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3001236,
+    "size": 37476,
+    "sha256": "9b3b50b4092d0bb382d8c8d3bd55b1654ffc4e790061d62a3327cf7ddd939a85"
+  },
+  "minerals/Danburite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041988_Tectosilicate_Mineral_Danburite_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3038712,
+    "size": 30254,
+    "sha256": "38a13807db00976e9cb7e69795d1685bc6b11f92ad4456895b77996246638fb6"
+  },
+  "minerals/Haüyne": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040489_Tectosilicate_Mineral_Hauyne_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3068966,
+    "size": 36080,
+    "sha256": "a691781e4e5373bdb0657d3b1ffd70c5eee21b91a5947baf5fd5dd631f55bc67"
+  },
+  "minerals/Opal": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080083_Tectosilicate_Mineral_Opal_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3105046,
+    "size": 17520,
+    "sha256": "9c1be23a8e000331c744988256f841b6d824390135acb0f642f6b7050b6f6ad4"
+  },
+  "minerals/Herkimer diamond": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080479_Tectosilicate_Mineral_Quartz_Herkimer_Diamond_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3122566,
+    "size": 57454,
+    "sha256": "d9c6887c741c80bc1a676fc2b62c1e31fc25c480fed963fa56cf9202335eee76"
+  },
+  "minerals/Sodalite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040485_Tectosilicate_Mineral_Sodalite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3180020,
+    "size": 46180,
+    "sha256": "458762df971fac3992a8c73adc8157b8d0cf6e7b02a2ef7a20dd296e15289a00"
+  },
+  "minerals/Leucite": {
+    "asset": "assets/quizipedia/guide-photos/add-215.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041694_Tectosilicate_Mineral_Leucite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3226200,
+    "size": 67200,
+    "sha256": "df482e018c913788ded619a6f85ee5f29ea119b9f29838b2442c783ce5c662de"
+  },
+  "rocks/Iron meteorite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045305_Meteorite_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 33608,
+    "sha256": "7e76b96d20daddc4144da6cba55af96ce70e579e095be1d1562f1271d624617c"
+  },
+  "rocks/Tektite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045758_Tektite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 33608,
+    "size": 26552,
+    "sha256": "07a9a72e5e33ec8b9d7d63cad84d8c07db4c4ae718908808934d590e0fdd3863"
+  },
+  "rocks/Kimberlite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_041266_Igneous_Rock_Kimberlite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 60160,
+    "size": 60854,
+    "sha256": "ef3f1ba5803852b0b2442b53b6452022f3b18aac7410c7bc9e95b803fe95e5c7"
+  },
+  "rocks/Volcanic bomb": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045268_Igneous_Rock_Volcanic_bomb_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 121014,
+    "size": 31120,
+    "sha256": "11b2cf86353c2f2907a75bf83d5a96384e25b5c67d09c2603ce4e531f35cfbec"
+  },
+  "rocks/Graphic granite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400503_Igneous_Rock_Graphic_granite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 152134,
+    "size": 40578,
+    "sha256": "1b1afe961bb9e3af2cf547a1a89f99feca543316fbaae7e7fc10468f80557b03"
+  },
+  "rocks/Pahoehoe": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045508_Igneous_Rock_Pahoehoe_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 192712,
+    "size": 27816,
+    "sha256": "b4390000a940295986fd24d55fcae7561453f0209c86ba51482c789df38526ca"
+  },
+  "rocks/Aa lava": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045780_Igneous_Rock_Aa_lava_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 220528,
+    "size": 50778,
+    "sha256": "cc37e57b248d55db14be9d75ea7686484ef172595eb7c5619ffac9a56b093c9b"
+  },
+  "rocks/Larvikite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045575_Igneous_Rock_Larvikite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 271306,
+    "size": 75924,
+    "sha256": "1d344dd37d4498764a2e5e2d23622dd9cc60c48479bf058ff902ca67fa64e397"
+  },
+  "rocks/Reticulite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045748_Igneous_Rock_Reticulite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 347230,
+    "size": 93958,
+    "sha256": "966ea262fdbd7f7730b446288890865eee56094179946c02f28f4ea83c860707"
+  },
+  "rocks/Scoria": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045769_Igneous_Rock_Scoria_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 441188,
+    "size": 57476,
+    "sha256": "e5e8d9c97e2dfb6f2e93a93993d125b5971f89e0631cfddf63e05b31ff10c3e6"
+  },
+  "rocks/Bishop Tuff": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045857_Igneous_Rock_Bishop_tuff_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 498664,
+    "size": 22006,
+    "sha256": "8ac7a84dcbb80dc3a7f68b6fe5a1eec51afc7da524dd2bff6db5d616f952e805"
+  },
+  "rocks/Snowflake obsidian": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_090017_Igneous_Rock_Snowflake_Obsidian_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 520670,
+    "size": 83000,
+    "sha256": "099da6e7edc160a90dbed1162b74c9754db55f230ebcc8b75f485f1723327542"
+  },
+  "rocks/Vesicular basalt": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_402921_Igneous_Rock_Vesicular_Basalt_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 603670,
+    "size": 106670,
+    "sha256": "fdd0c25f55206f314fa655b7ef90f31e669500b07a2e8b839480aa5f2724fee7"
+  },
+  "rocks/Jadeitite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040414_Metamorphic_Rock_Jadeitite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 710340,
+    "size": 52440,
+    "sha256": "13da8272ae4a2599a69f72e9ab20e961ba6d48be0c7749c2b529231ee2fd3a2e"
+  },
+  "rocks/Soapstone": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_040702_Metamorphic_Rock_Soapstone_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 762780,
+    "size": 53352,
+    "sha256": "d64ab8169b47825c38f06f08d50c08de20d975974a02fd9babf0536b44526001"
+  },
+  "rocks/Anthracite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045274_Metamorphic_Rock_Anthracite_coal_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 816132,
+    "size": 43468,
+    "sha256": "8eea4a3f68ee1340700365c13531c0f7d241d47c0766642417d53ecc62c91b96"
+  },
+  "rocks/Augen gneiss": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045424_Metamorphic_Rock_Augen_gneiss_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 859600,
+    "size": 75038,
+    "sha256": "16c5538b345495b7c4311ba0665b0d482c6c8852372755891d5207029cb4aa73"
+  },
+  "rocks/Phyllite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045446_Metamorphic_Rock_Phyllite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 934638,
+    "size": 18924,
+    "sha256": "91e6d6adc564ce28395cbfa40345a70f864b0a8bebc3114f7d3454fa48a3eb69"
+  },
+  "rocks/Quartzite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045449_Metamorphic_Rock_Quartzite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 953562,
+    "size": 76216,
+    "sha256": "22f9244983d234a15f3238f9b9e85cf27ea590ece01676dc281d87c21400e63b"
+  },
+  "rocks/Eclogite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045756_Metamorphic_Rock_Eclogite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1029778,
+    "size": 58968,
+    "sha256": "1b8dce20d5a5e6e026130e46e0dc9bbf87de8af0a6208c5a6c0da0c6cd5290b2"
+  },
+  "rocks/Mica schist": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045860_Metamorphic_Rock_Garnetiferous_mica_schist_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1088746,
+    "size": 98562,
+    "sha256": "6218bad744b37affbd724c788cb195a4563048e4c5d75128f04fbc16db61e6f1"
+  },
+  "rocks/Lignite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_042083_Sedimentary_Rock_Lignite_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1187308,
+    "size": 15912,
+    "sha256": "52ba7326cd4a1e555b909fb1f371337a0e6737d1253cbee72442ea63431e9a24"
+  },
+  "rocks/Breccia": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045295_Sedimentary_Rock_Breccia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1203220,
+    "size": 43376,
+    "sha256": "c8c32a9517ff4f9685249d5692ebed357537712cf978814114c83144ec036e88"
+  },
+  "rocks/Conglomerate": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045855_Sedimentary_Rock_Conglomerate_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1246596,
+    "size": 55562,
+    "sha256": "af58173c402bd125f31b0a34f6d93d322b9cfdf0c190839b57ce8548a8fbfa3c"
+  },
+  "rocks/Ventifact": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045273_Sedimentary_Rock_Ventifact_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1302158,
+    "size": 29100,
+    "sha256": "bd22142d1c9235af45bcbc02b6a2d4f98099ded3909dffce9236767b9d69bc0a"
+  },
+  "rocks/Eolianite": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045300_Sedimentary_Rock_Eolianite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1331258,
+    "size": 39768,
+    "sha256": "01888a37a5cd5d862fe27c1962a279fc7dd7e26f63aeb12cc1bfdb906bc59e7b"
+  },
+  "rocks/Dendrites": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045412_Sedimentary_Rock_Dendrite_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1371026,
+    "size": 56364,
+    "sha256": "d5e313fa9eef88b71828b5e1a1132b15f0dbe6eceddea5989916c76612a03a33"
+  },
+  "rocks/Diatomaceous earth": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045461_Sedimentary_Rock_Diatomaceous_earth_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1427390,
+    "size": 21388,
+    "sha256": "0383e9431c14740bdd1e14197c975053bee7efa5cb46d541c5b7d1b3c73c0213"
+  },
+  "rocks/Septarian nodule": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_402886_Sedimentary_Rock_Septarian_Nodule_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1448778,
+    "size": 59414,
+    "sha256": "1825b0dc12a800b30a91a305a19d0ba88828208641fbe458ae0b4329e59fd776"
+  },
+  "rocks/Sandstone concretion": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_090030_Sedimentary_Rock_Sandstone_concretion_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1508192,
+    "size": 55036,
+    "sha256": "99cf8fcf01f7ce2e79be565d7a5f141366526001ef586662c443798dedcf486b"
+  },
+  "rocks/Cannel coal": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045579_Sedimentary_Rock_Cannel_coal_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1563228,
+    "size": 37600,
+    "sha256": "87aaeaa347e438473ac4ee13564f6039606ee1c1f18bd094123ecf32c0e33c8d"
+  },
+  "rocks/Coquina": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045743_Sedimentary_Rock_Coquina_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1600828,
+    "size": 81708,
+    "sha256": "48bf90c600ded35bdc29eea605d393f51c8443bf43aa380e9ae7f72d71cd0544"
+  },
+  "rocks/Beachrock": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400911_Sedimentary_Rock_Beachrock_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1682536,
+    "size": 64264,
+    "sha256": "fc4121d648840570aa8324633f4f7f583877f75c1409d653ab4f386a5f16754f"
+  },
+  "rocks/Banded iron formation": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045902_Sedimentary_Rock_Banded_iron_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1746800,
+    "size": 37086,
+    "sha256": "7e5b6bc8716cb3d31bbe5124cf23921d353d9b126040069caea7eaa27289c699"
+  },
+  "rocks/Striated bedrock": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_045868_Sedimentary_Rock_Glacial_pavement_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1783886,
+    "size": 38340,
+    "sha256": "4e7aae24c535222a4c058335058585833c002a6b54b2d8685b95a9c8842e5b17"
+  },
+  "rocks/Geode": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080480_Quartz_Geode_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1822226,
+    "size": 9396,
+    "sha256": "82a9c95be8fb50870536209072321d02c9e222cbcf752b5522d900dfa48fd52c"
+  },
+  "rocks/Silicified wood": {
+    "asset": "assets/quizipedia/guide-photos/rocks.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_080371_Silicate_Mineral_Silicified_wood_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1831622,
+    "size": 27228,
+    "sha256": "7cf7b2be10d41d8ffce89aa13799ae76709fac2443aa0f3b58bf3c563a16a4d9"
+  },
+  "fossils/Elrathia": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051983_Trilobite_Elrathia_kingii_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 65598,
+    "sha256": "cc387e323fad830b38de97c981e5a57dc8c36af3f250acfa76af0b6e5ed8a00f"
+  },
+  "fossils/Phacops": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050657_Trilobite_Phacops_rana_rana_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 65598,
+    "size": 53642,
+    "sha256": "2913629fdeb38e78c54fef01a985d9a0cbf02f5d27f3fe91652fa49491fca5e1"
+  },
+  "fossils/Baculites": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051095_Ammonite_Baculites_eliasi_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 119240,
+    "size": 66286,
+    "sha256": "d3151ab362543f86fd66f8421c3f50029b181ea0013484b30c1a5161e6617def"
+  },
+  "fossils/Rhaeboceras": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055248_Ammonite_Rhaeboceras_halli_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 185526,
+    "size": 75970,
+    "sha256": "aa9c7ab5d5787ae9a8bd94778701c761e6d84b5f4c23f5b65f2dcbaf7430de96"
+  },
+  "fossils/Dactylioceras": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055290_Ammonite_Dactylioceras_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 261496,
+    "size": 80034,
+    "sha256": "d977cd2e6f1be4c788be66c52c0cfe1a7294959cf21e622fec0ad7111bd133b7"
+  },
+  "fossils/Sphenodiscus": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055426_Ammonite_Sphenodiscus_pleurisepta_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 341530,
+    "size": 75576,
+    "sha256": "3c234e45d11409c5c1f9fb104f912ac54f4671bedf53cd8a74b9eec35b2d8bf3"
+  },
+  "fossils/Scaphites": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055436_Ammonite_Scaphites_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 417106,
+    "size": 38432,
+    "sha256": "074f79532ddb55a8fe5440e7ab299b8e938582e654f8b34898c551cdd081f99b"
+  },
+  "fossils/Oxytropidoceras": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055452_Ammonite_Oxytropidoceras_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 455538,
+    "size": 59240,
+    "sha256": "64f9714c2b3890848c60fdad79a7cbbbbfc126fb242f851139880e2219f0a809"
+  },
+  "fossils/Crinoid": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050472_Crinoid_Histocrinus_grandis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 514778,
+    "size": 42476,
+    "sha256": "f84a4c4a22e04ce82688d593e309ea5fa1b910a81b053fc4b748973a4dfe9608"
+  },
+  "fossils/Heliophyllum": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050488_Horn_Coral_Heliophyllum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 557254,
+    "size": 58808,
+    "sha256": "0c53e64c4ba1ce1d038ef475ff6aaebdcbedd56ce207b97501341996d739b5a7"
+  },
+  "fossils/Horn coral": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050493_Horn_Coral_Blothrophyllum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 616062,
+    "size": 43408,
+    "sha256": "382ac460c0f8372e05d8593b71ac77ca269c114da436c752d519d52fa059e175"
+  },
+  "fossils/Striatopora": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051713_Tabulate_Coral_Striatopora_limbata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 659470,
+    "size": 22100,
+    "sha256": "09eb2661409fec37a5557430b6c9540621bbc673a42ff7cbdc04b74bef41fd76"
+  },
+  "fossils/Pentremites": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050623_Blastoid_Pentremites_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 681570,
+    "size": 38094,
+    "sha256": "ee3f25bcf2b8ce3a1e27a368b9fa6d0b5c6ed16417720ebd456b7fd86874c2f5"
+  },
+  "fossils/Lingula": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050213_Brachiopod_Lingula_cuneata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 719664,
+    "size": 47844,
+    "sha256": "a28af9a8f718845ef6142e41719e24aa1ad3d4e75fefbbad32e29a0dfc2b072b"
+  },
+  "fossils/Terebratula": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050215_Brachiopod_Terebratula_harlani_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 767508,
+    "size": 56516,
+    "sha256": "435845bddeedd0b634169fab9b6503a5e282bb0c8759fc933a1eafb37a92e3cf"
+  },
+  "fossils/Megalodon tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050365_Megalodon_Carcharodon_megalodon_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 824024,
+    "size": 30390,
+    "sha256": "2fa1cbd7805a71d1477edf8845dd54b6fe3d30349c44926739f3dd814a5ce0bb"
+  },
+  "fossils/Mammoth tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050397_Mammoth_Mammut_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 854414,
+    "size": 97172,
+    "sha256": "1ef6bddebd0377d259058e5e2b0807e22dfa0ba8aedbdae2e3e1f8c2926c2116"
+  },
+  "fossils/American mastodon tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050398_American_Mastodon_Mammut_americanum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 951586,
+    "size": 43956,
+    "sha256": "22ee332344c0cc1f17ce6d35ac81b88544cfd56c786872c6b06641a19602dcd5"
+  },
+  "fossils/Sigillaria": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_053332_Scale_Tree_Sigillacia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 995542,
+    "size": 47862,
+    "sha256": "4d4e2ed5de0deb3b8f2df32b0c4cac0347779fc83936a7f30612811dfc6bee97"
+  },
+  "fossils/Calamites": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_053238_Horsetail_Calamites_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1043404,
+    "size": 46984,
+    "sha256": "d283ed0944c0d6bdccf99b3dbe54d1ed42d6217b08feb5b4dd78faec219b4e72"
+  },
+  "fossils/Archimedes": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055420_Bryozoa_Archimedes_aerebriformis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1090388,
+    "size": 26852,
+    "sha256": "d493cd89e2311f6eb40a7908a1de7dd1ff5ededed2c1ffd693dc9b7deaf6e6f5"
+  },
+  "fossils/Oreodont skull": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051282_Oreodont_Merycoidodontoidea_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1117240,
+    "size": 42662,
+    "sha256": "0596eafd6a4848808659a1aad0ed2cfb723d623e7e3a7d34532e1160481f8da9"
+  },
+  "fossils/Brontothere tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051249_Titanothere_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1159902,
+    "size": 87956,
+    "sha256": "9dba4f3fe74e00cf80e928f4e72be3519be8181e6ce9e2078f3702d64d8b3fa4"
+  },
+  "fossils/Exogyra": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051177_Fossil_Oyster_Exogyra_costata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1247858,
+    "size": 18968,
+    "sha256": "c8204aeecfe401b787558773625a720289c24754cade4f1236f942dbf7f22aea"
+  },
+  "fossils/Gryphaea": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_055587_Oyster_Gryphaea_arcuata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1266826,
+    "size": 32386,
+    "sha256": "33c54ab98d2878b6d8fb1b7824a1a9472bdde3c09c7b264c621990193bfaefe1"
+  },
+  "fossils/Knightia": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_053502_Herring_Knightia_alta_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1299212,
+    "size": 33356,
+    "sha256": "50622023c2c21430a99b84348e3bec8a5175c24af48fdc7f33a28dc00a5a8ee4"
+  },
+  "fossils/Diplomystus": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_053498_Fossil_Ray_finned_Fish_Diplomystus_dentatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1332568,
+    "size": 41528,
+    "sha256": "673badb7ffd6395bbd1ab6b62e8f294be0c2bf35fadde92ee8b9d986488d3e4a"
+  },
+  "fossils/Chesapecten": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050966_Fossil_Scallop_Chesapecten_nefrens_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1374096,
+    "size": 21838,
+    "sha256": "bcf0d433abb73333ecf4573b724fe7495d1c465f39f46da0635090e9d3992bf5"
+  },
+  "fossils/Coprolite": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_401503_Coprolite_Animalia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1395934,
+    "size": 28734,
+    "sha256": "90eefbaed91ec89cee95efc8a63a3d3e5a63a6a8ca86e44cbe63fb68972d6f70"
+  },
+  "fossils/Stromatolite": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_053305_Stromatolite_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1424668,
+    "size": 71818,
+    "sha256": "f50204ca595ecfe6e65827b514902e3c04db1502fdb2aca62fe0a1149b07a584"
+  },
+  "fossils/Agatized dinosaur bone": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051020_Dinosaur_Dinosauria_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1496486,
+    "size": 38336,
+    "sha256": "54db47b3a184c708f3d63768007f8bd2a20bc44a24b3bb80f19dd2168c3623b2"
+  },
+  "fossils/Tyrannosaurid tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_401609_Dinosaur_Tyrannosauridae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1534822,
+    "size": 23058,
+    "sha256": "1015484be18ed87490d77d68ee5d9d045b09529f8f4e42a34ea419abfef80477"
+  },
+  "fossils/Theropod bone": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_052742_Theropod_Dinosaur_Theropoda_003.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1557880,
+    "size": 29380,
+    "sha256": "61e9a801db47585f728cc2e1c1a293bbd493ee465a27eb002f202c87cf1ad550"
+  },
+  "fossils/Apatosaurus vertebra": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_052711_Sauropod_Dinosaur_Apatosaurus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1587260,
+    "size": 24990,
+    "sha256": "8ddf5a4be932849b5d89a0f30d1f833a4d92d9a0d9615237966626ba6de7686c"
+  },
+  "fossils/Shark vertebra": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050409_Fossil_Shark_Lamniformes_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1612250,
+    "size": 24502,
+    "sha256": "d4f7013c50f4a10b857c5bcba14886fdba1e00f508e7d8b6196495f00165e361"
+  },
+  "fossils/Ischyrhiza": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051190_Fossil_Shark_Ischyrhiza_mira_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1636752,
+    "size": 21276,
+    "sha256": "8f5a77b21d7a4e00d4b376c7d3526826b4c153b030159f6840f5cc5568792adf"
+  },
+  "fossils/Otodus auriculatus": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051402_Fossil_Mackerel_Shark_Carchardodon_auriculatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1658028,
+    "size": 10126,
+    "sha256": "f90427b65dbca0642ea07a91eaf044ada95277a8990fac24b88672289faa905f"
+  },
+  "fossils/Sperm whale tooth": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050360_Fossil_Sperm_Whale_Scaldicetus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1668154,
+    "size": 38894,
+    "sha256": "64b75fe8f3d86ec12d5fac6e9cf083c6a383c77cf294a9124c6ffc848c91a429"
+  },
+  "fossils/Squalodon": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050362_Fossil_Toothed_Whale_Squalodon_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1707048,
+    "size": 45932,
+    "sha256": "38c8f8899c130c458d131363ace94be0cde0f9d5fa4c57370b8c0b8c46122a32"
+  },
+  "fossils/Alethopteris": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051871_Fossil_Seed_Fern_Alethopteris_serlii_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1752980,
+    "size": 63318,
+    "sha256": "4749b21c514ad5202f67bb5530ae612d989db28dfca231ee8805539743e86bfa"
+  },
+  "fossils/Pecopteris": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051670_Spore_Fern_Pecopteris_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1816298,
+    "size": 73286,
+    "sha256": "ff9de40b0c269b5ec029882cf93067466cf802068142e6c0e4f1984c36ab6e06"
+  },
+  "fossils/Palaeolagus": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050877_Fossil_Rabbit_Palaeolagus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1889584,
+    "size": 14330,
+    "sha256": "e24af8f99aff9f1e24b0fb3e5180bcddde8b4701cbf089c60853e0802d0873b5"
+  },
+  "fossils/Ischyromys": {
+    "asset": "assets/quizipedia/guide-photos/fossils.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_050881_Fossil_Rodent_Ischyromys_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1903914,
+    "size": 24912,
+    "sha256": "d7a0770f604b5776be5bccd1bd5cc6c25060965739049d56bca0e9b91ec50277"
+  },
+  "shells/Admiral cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036343_Admiral_Cone_Conus_ammiralis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 29138,
+    "sha256": "1cf62fd79d510f69eab0f82ed431838b67daa9080747cddf7e1bf306f034aec1"
+  },
+  "shells/Textile cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031121_Textile_Cone_Conus_textile_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 29138,
+    "size": 28650,
+    "sha256": "af5c4ffd0e3ae094c12cea3d671a06f4dd0dd455330534c89d5e34764807dd17"
+  },
+  "shells/Geography cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_035492_Geography_Cone_Conus_geographus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 57788,
+    "size": 27752,
+    "sha256": "10f90850162681c6132e0f473d639cbe3225cf593b5b0f7a7ff2f831490d8c79"
+  },
+  "shells/Imperial cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030803_Imperial_Cone_Conus_imperialis_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 85540,
+    "size": 29664,
+    "sha256": "72756143dee3ea47be3f6e0cab18f6a1d9025c7c0944d8ac48fc86955b5856d1"
+  },
+  "shells/Soldier cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036576_Soldier_Cone_Conus_miles_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 115204,
+    "size": 14964,
+    "sha256": "40a4eacd2be8d15db8a1e961b58ff5778946f303f274faff37ced9bd8763ec8e"
+  },
+  "shells/Lettered cone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036575_Lettered_Cone_Conus_litteratus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 130168,
+    "size": 28374,
+    "sha256": "783c68d336233fe4b2f1c84971c10cad3ca861de26609b3e7769abef9b48ca54"
+  },
+  "shells/Lion's paw scallop": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036474_Lions_Paw_Scallop_Nodipecten_nodosus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 158542,
+    "size": 75882,
+    "sha256": "289b6924146ff68090d192f56e6b1c901c1b6619aab8ec71d4eecc6a38ab2e00"
+  },
+  "shells/Bullmouth helmet": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031902_Bull_Mouth_Helmet_Cypraecassis_rufa_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 234424,
+    "size": 44238,
+    "sha256": "e2221df1184b3564e167dc80f6341fe9610475b381740a4aeeecb91a31a21477"
+  },
+  "shells/Horned helmet": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031015_Giant_Helmet_Cassis_cornuta_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 278662,
+    "size": 24156,
+    "sha256": "76d2fd6fd7ad96a1e88dd9734948ebd1fd193ba1ad78c1a79bea80601a66f06e"
+  },
+  "shells/Common harp": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036648_Common_Harp_Harpa_harpa_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 302818,
+    "size": 38224,
+    "sha256": "f1815173dbf05d1ee5be8adbf8fb1a1b4687b9a3b982c745095526399e1079ac"
+  },
+  "shells/Episcopal miter": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034174_Episcopal_Miter_Mitra_mitra_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 341042,
+    "size": 11842,
+    "sha256": "364dbcaede12a0353a755e78ca51ca6989dc39243d0afcb8d150890759544ee3"
+  },
+  "shells/Bleeding tooth nerite": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031048_Bleeding_Tooth_Nerite_Nerita_peloronta_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 352884,
+    "size": 28500,
+    "sha256": "8c01d8768ba17076a557d81051225899271894b7070b4a80cf50bac5c9e63056"
+  },
+  "shells/Chiragra spider conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031691_Chiragra_Spider_Conch_Lambis_chiragra_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 381384,
+    "size": 27920,
+    "sha256": "3550e6dd76fb69bdfde0204d18223b37e49a35d3977084ba786400500edfa9ad"
+  },
+  "shells/Orange spider conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031025_Orange_Spider_Conch_Lambis_crocata_crocata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 409304,
+    "size": 14864,
+    "sha256": "e8862ea56fe89998559fdf94a4287989d57ed4c06be9a0a4d07a00986f0d5854"
+  },
+  "shells/Millipede spider conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031024_Millipede_Spider_Conch_Lambis_millepeda_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 424168,
+    "size": 17394,
+    "sha256": "d6901462aeaf20b41d3473399e184cfd408a352e6b77670e3f497fabe3930000"
+  },
+  "shells/Rose-branch murex": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036674_Rose_Branch_Murex_Chicoreus_palmarosae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 441562,
+    "size": 30100,
+    "sha256": "eae70a0bfa0bf32ac66143cb6d670e6819e32deec613879b75480b71c5e42e66"
+  },
+  "shells/Endive murex": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036693_Endive_Murex_Chicoreus_cichoreum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 471662,
+    "size": 46114,
+    "sha256": "70f3d16e4c423fd75d3289700500f670535ffab3511d02738cdf49756693ab87"
+  },
+  "shells/Regal murex": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031018_Regal_Murex_Hexaplex_regius_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 517776,
+    "size": 41856,
+    "sha256": "2dbc153c7599bcf13a6bbf97c217df2e70e26d304d2976ef9482cc77e2b517d5"
+  },
+  "shells/Lightning whelk": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031755_Lightning_Whelk_Busycon_contrarium_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 559632,
+    "size": 6456,
+    "sha256": "7c41c552fbffab65653940b6f52088996d6a1e7ed6bafb409bf61c1256a9aa3c"
+  },
+  "shells/Whelk egg case": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_029522_Knobbed_Whelk_Busycon_canaliculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 566088,
+    "size": 34860,
+    "sha256": "c2f04058e735a95b9aa1267d1793f843dc8b844e963d2f17473e0ec9e443bf45"
+  },
+  "shells/Channeled whelk": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_029520_Channeled_Whelk_Busycon_canaliculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 600948,
+    "size": 10690,
+    "sha256": "891a8c946670f823945fc9ac4291bbaf40bc139eb0ec23fb12b1359d19772164"
+  },
+  "shells/Crown conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_052011_Crown_Conch_Melongena_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 611638,
+    "size": 7610,
+    "sha256": "e5d8a78675ea3eec25d5ec22f67fbe33edbf420f6f1b99706e80611f21b073d7"
+  },
+  "shells/Florida fighting conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400129_Florida_Fighting_Conch_Strombus_alatus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 619248,
+    "size": 17256,
+    "sha256": "5fd4cb8fcdc8a3a7cdffc19c1e4a53ba841f898cf95ddf637aa8e8dff32aca7e"
+  },
+  "shells/Horse conch egg cases": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_029618_Florida_Horse_Conch_Pleuroploca_gigantea_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 636504,
+    "size": 48606,
+    "sha256": "7214794931747f82d2924491000643d864189d5dd7727206df5a8aa39905b3aa"
+  },
+  "shells/Imperial volute": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031518_Imperial_Volute_Aulica_imperialis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 685110,
+    "size": 30850,
+    "sha256": "c437d36c26365ea49c0d1edfc6f4b71d26b223ffa1142f9a65522859ae358017"
+  },
+  "shells/Bat volute": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031359_Bat_Volute_Cymbiola_vespertilio_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 715960,
+    "size": 30260,
+    "sha256": "c108fa20aea88c606741dfb1ffa714f6fb6f029380519da806414a4e5c92d55a"
+  },
+  "shells/Noble volute": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036515_Noble_Volute_Cymbiola_nobilis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 746220,
+    "size": 21946,
+    "sha256": "61a80457bef9b877281bee494cb09d126e96d8f1bc6e74a675a40031c1baddae"
+  },
+  "shells/Bednall's volute": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_036422_Bednalls_Volute_Volutoconus_bednalli_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 768166,
+    "size": 15674,
+    "sha256": "cdfa0e7e5d6ec6a9257ca94e1e718ccaf36e85a6b4e8323891c9bb342a881f9f"
+  },
+  "shells/Lettered olive": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030705_Lettered_Olive_Oliva_sayana_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 783840,
+    "size": 11840,
+    "sha256": "bc799fcafcd89da1498b5e5d26bbb88f33e539fdbbc5d3315a9ed85034d03b66"
+  },
+  "shells/Turritella": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034723_Auger_Turritella_terebra_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 795680,
+    "size": 11244,
+    "sha256": "2b661d7a9ea95df3f866363ea36ec2072fed9f6da2304d161bd3a5828dda6178"
+  },
+  "shells/Marlinspike auger": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031201_Spotted_Auger_Oxymeris_maculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 806924,
+    "size": 7554,
+    "sha256": "60906ab66db8d913a36761f5a171e9b3d4de6291657777e9a41ea7c4067aad9b"
+  },
+  "shells/Elephant tusk shell": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031482_Tusk_Shell_Dentalium_elephantinum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 814478,
+    "size": 8416,
+    "sha256": "ba9ccfa39ffd15083587f45ee4dffeabb2311c89870b1b5d9b70b1dae698f35b"
+  },
+  "shells/Emperor's slit shell": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031557_The_Emperors_Slit_Shell_Mikadotrochus_hirasei_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 822894,
+    "size": 63946,
+    "sha256": "fa0aab68659b806da1c83522167756d76de29076132f18a887fc8d864e1e6ecb"
+  },
+  "shells/Cat's eye operculum": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031618_Tapestry_Turban_Turbo_petholatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 886840,
+    "size": 12818,
+    "sha256": "1eee3c4cf5dff79dd04861e53f9bc7b636558d3fbd0646ea11350e5a7f334917"
+  },
+  "shells/Triumphant star turban": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031884_Triumphant_Star_Turban_Guildfordia_triumphans_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 899658,
+    "size": 30946,
+    "sha256": "6fbbddcdbc8fffcf6f90b4eb6c85c8e4c21b452a6d248fad565fca79dbd96721"
+  },
+  "shells/Pāua": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034564_Paua_Abalone_Haliotis_iris_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 930604,
+    "size": 101302,
+    "sha256": "d9cd96d140d79d674cd8b1fde3d34a7ca03ea6e940fab8e0dbc1411c3d1d03a4"
+  },
+  "shells/Donkey's ear abalone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034565_Asss_Abalone_Haliotis_asinina_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1031906,
+    "size": 34812,
+    "sha256": "58a777f89bbde896ec4ee0fe224ac6f296f6dc8329b6d7f0a12010e5027414cd"
+  },
+  "shells/Black abalone": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034084_Black_Abalone_Haliotis_cracherodii_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1066718,
+    "size": 25884,
+    "sha256": "b4d51ab0b6f05fcdbcffae1dbce5f7fe53476b66d6966008ae0af39d8db14acf"
+  },
+  "shells/Pallid carrier shell": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031753_Pallid_Carrier_Shell_Xenophora_pallidula_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1092602,
+    "size": 31372,
+    "sha256": "de41a97e3c1e6b93b64db803a3f246fd5bb0f97ceebc44a2d54079998f156803"
+  },
+  "shells/Angel wing": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031404_Angelwing_Cyrtopleura_costata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1123974,
+    "size": 9196,
+    "sha256": "6f7c06968295f05c5b55d7f1dc7e4b4c38ce1c24ca67750d564c051b3acf4c2b"
+  },
+  "shells/Eastern oyster": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_029513_Eastern_Oyster_Crassostrea_virginica_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1133170,
+    "size": 30156,
+    "sha256": "4261f1dd9061e2a39e7fdbabf1791d2334e40a92451780cf7fadc3d5d21aeb1f"
+  },
+  "shells/Cockscomb oyster": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031736_Cockscomb_Oyster_Lopha_cristagalli_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1163326,
+    "size": 43102,
+    "sha256": "03fedbb804729dfec85b7934e76ca30490285cafab3cc48ff627acb3700f90dd"
+  },
+  "shells/Atlantic thorny oyster": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031553_Atlantic_Thorny_Oyster_Spondylus_americanus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1206428,
+    "size": 14238,
+    "sha256": "61ce4b5dd40a30cf9f0aa2692faee234b0be5144910b4c4ce5909ba0ee95beb5"
+  },
+  "shells/Royal cloak scallop": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030702_Royal_Cloak_Scallop_Gloripallium_pallium_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1220666,
+    "size": 91654,
+    "sha256": "83e085caef078c2b0c70af695c5c6e62d6f55b9e882bfb46fc7873a1d6665aba"
+  },
+  "shells/Giant tun": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030759_Giant_Tun_Tonna_galea_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1312320,
+    "size": 12558,
+    "sha256": "2ff5a899e13d816487f3c8c0c5a88703b77e4e8123ae05ff7ed4615a3dbb4907"
+  },
+  "shells/Grinning tun": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031319_Great_Grinning_Tun_Malea_ringens_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1324878,
+    "size": 20128,
+    "sha256": "3f439889b80bda648878c8adb9e1dc9fc904f720e20bd9a9aaa070dfefa9978d"
+  },
+  "shells/Distaff spindle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031904_Distaff_Spindle_Fusinus_colus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1345006,
+    "size": 5752,
+    "sha256": "0c839f4104da70afcd2bc6169853c9c03d08f4c9ced39bffd15ca2bcd006ded2"
+  },
+  "shells/Shuttlecock volva": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031582_Lined_Egg_Spindle_Volva_volva_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1350758,
+    "size": 2872,
+    "sha256": "d0ae31172869f6fe86c055572b1e797c87f1308fefa0f4294d1955e0f1c46b45"
+  },
+  "shells/Maple leaf triton": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030974_Maple_Leaf_Triton_Biplex_perca_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1353630,
+    "size": 18350,
+    "sha256": "83aba8e5e7a14f3102da6d1eb415bf2d6375d932feae1802b9bfe0b8abaa8603"
+  },
+  "shells/Ram's horn squid": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030795_Rams_Horn_Squid_Spirula_spirula_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1371980,
+    "size": 8016,
+    "sha256": "e328528f3e55a4a3870d7322b3f046856922edf5b8038220e6ee75aa78566ad4"
+  },
+  "shells/Sunray venus": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030729_Sunray_Clam_Macrocallista_nimbosa_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1379996,
+    "size": 26244,
+    "sha256": "c11ef497b510a5532da0af7a006939b5b5564a464d422a95d0ec7603d7a6797b"
+  },
+  "shells/Colorful moon snail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031415_Colorful_Atlantic_Moon_Natica_canrena_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1406240,
+    "size": 21094,
+    "sha256": "7531cf32c81f68f41e9d37c09bce7a057af7a1da7b4173b18b783c7353ee528d"
+  },
+  "shells/Owl limpet": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031213_Giant_Owl_Limpet_Lottia_gigantea_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1427334,
+    "size": 55686,
+    "sha256": "56be99405db81e8f352b26ad35049e3233334aae78162db1a4723f1e451d44d8"
+  },
+  "shells/Black leather chiton": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034615_Black_Chiton_Katharina_tunicata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1483020,
+    "size": 52728,
+    "sha256": "ba4d6b47ad49bf532c2e6df2596bde2d8c2347c3e18b4a74028b9f9f00a55e65"
+  },
+  "shells/West Indian fuzzy chiton": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031773_West_Indian_Fuzzy_Chiton_Acanthopleura_granulata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1535748,
+    "size": 54508,
+    "sha256": "9f53f0c115d8773b0d22926b1272338e4a787c1cb2ccbea175eaa0c5e6a7aad0"
+  },
+  "shells/Telescope snail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034745_Mud_Whelk_Telescopium_telescopium_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1590256,
+    "size": 25248,
+    "sha256": "cb65348d06f424759ce397099e993df061b1ad62192d79b7b6611cc72c5618d8"
+  },
+  "shells/Virgin nerite": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031477_Virgin_Nerite_Neritina_virginea_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1615504,
+    "size": 39830,
+    "sha256": "7b43e2dd3cae72288ebb7d0e3cd4a8f1d5977c57c5bfdc0b7dedf963808fe48a"
+  },
+  "shells/Noble bubble snail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031574_Bubble_Snail_Bullina_nobilis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1655334,
+    "size": 16988,
+    "sha256": "f08b4745716332bf2306efc003b3709965722c9aabb547f0f35e0f2dc31ae3ca"
+  },
+  "shells/Onyx cowrie": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031255_Cowry_Cypraea_onyx_adusta_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1672322,
+    "size": 16572,
+    "sha256": "732d6874afd172d81fa5a3c36f2f928abe0bae1f73119ccb23360b702f009481"
+  },
+  "shells/False elephant's snout": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_034454_False_Elephants_Snout_Cymbium_cymbium_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1688894,
+    "size": 13766,
+    "sha256": "6d80fd0415b62b3b12b33039a37ecc92b573ca91147f0d737c28bd75ce05b2ed"
+  },
+  "shells/Hawkwing conch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031349_Hawkwing_Conch_Lobatus_raninus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1702660,
+    "size": 35856,
+    "sha256": "53a00c5aac051fb94456882236cdfba628fd50a627edbdededa4d6d5edb60f6c"
+  },
+  "shells/Amber pen shell": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031372_Amber_Penshell_Pinna_carnea_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1738516,
+    "size": 43076,
+    "sha256": "111cc1f04d9a410553723b3bdb82aa324aa89bd2fb403b369293c5056841730e"
+  },
+  "shells/Violet sea snail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_030270_Purple_Bubble_Raft_Snail_Janthina_janthina_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1781592,
+    "size": 19606,
+    "sha256": "c14dc01824b4ae9334db624ff96fe2f1ee34c0a5f3267e229ca3d1a9855e1f06"
+  },
+  "shells/Pacific vase shell": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_031481_Horned_Heavy_Whelk_Vasum_turbinellus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1801198,
+    "size": 36098,
+    "sha256": "93565bcddad723d510828d1c6f2c3759f4b1d5c1a07098e2045c15b245147cd0"
+  },
+  "insects/African giant black millipede": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400333_African_Giant_Black_Millipede_Archispirostreptus_gigas_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1837296,
+    "size": 42896,
+    "sha256": "3a77ac6c23470985b7f4bfe70474896ae08ae6eb4a4f81eedde9d4b4dc008ec2"
+  },
+  "insects/Ambush bug": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020580_Ambush_Bug_Phymata_fasciata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1880192,
+    "size": 28942,
+    "sha256": "fad4d8bf7c4820f4c723b53108e4ad8972d9447415eeb98a4b8615c50fe68d2a"
+  },
+  "insects/Horse fly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_021748_American_Horse_Fly_Tabanus_americanus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1909134,
+    "size": 20020,
+    "sha256": "f21e0dacc5ff2dba19ca55df8e01f5b93498367f79328a13bcef0da0aa68e682"
+  },
+  "insects/American rubyspot": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400034_American_Ruby_Spot_Damselfly_Hetaerina_americana_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1929154,
+    "size": 17960,
+    "sha256": "0d66ca3c000a1975d5086d017ccb0370cd2a4b92f53a560493ee932c24c9e892"
+  },
+  "insects/Bagworm moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024084_Bagworm_Moth_Thyridopteryx_ephemeraeformis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1947114,
+    "size": 23622,
+    "sha256": "845291a91310c25bce34766fed7f0a5718978f3c79f60157d5c2ea12b0e77ffa"
+  },
+  "insects/Banded desert centipede": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400565_Banded_Desert_Centipede_Scolopendra_polymorpha_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1970736,
+    "size": 13046,
+    "sha256": "8aa643db963a0d2385551407aa2512d9a373b867ed777077b222310dfc19c133"
+  },
+  "insects/Bed bug": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020566_Bed_Bug_Cimex_lectularius_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1983782,
+    "size": 28762,
+    "sha256": "aaadbc28df9d4946e6fe3b266292c9eca4779ec2c09e5b2cef46a7c1dba3b68c"
+  },
+  "insects/Bess beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020820_Bess_Beetle_Odontotaenius_disjunctus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2012544,
+    "size": 24298,
+    "sha256": "0baaca738ca02ded0300b3366edb1f927b604829b07efa943f47204c2266fbda"
+  },
+  "insects/Blister beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020936_Blister_Beetle_Epicauta_pestifera_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2036842,
+    "size": 29694,
+    "sha256": "506f08ab3d0d20c9a5b9c651657bfba9490d42f84624b6d68979246590ca3572"
+  },
+  "insects/Two-spotted bumblebee": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_022186_Bumble_Bee_Bombus_bimaculatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2066536,
+    "size": 30572,
+    "sha256": "854b6625c516564c03846d4019f7a3dcaa15c57bc953971a3484756f30ccf2f3"
+  },
+  "insects/Eastern carpenter bee": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400379_Carpenter_Bee_Xylocopa_virginica_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2097108,
+    "size": 39726,
+    "sha256": "65ff399b2a6901246d348db82868acb9484693e4f7c49d6778ee70157f5f38c8"
+  },
+  "insects/American carrion beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020808_Carrion_Beetle_Silpha_americana_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2136834,
+    "size": 36814,
+    "sha256": "d2c6e8651c704365411a0522284a76e9bff3267ded7333af837e24cb3415306e"
+  },
+  "insects/Chinese mantis": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400290_Chinese_Mantid_Tenodera_aridifolia_sinensis_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2173648,
+    "size": 18418,
+    "sha256": "4bd47575d85987bcbdffca108718c3d0e82eae8ff6ae1825f21d43a99b06abc8"
+  },
+  "insects/Dog-day cicada": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020373_Cicada_Tibicen_pruinosa_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2192066,
+    "size": 26400,
+    "sha256": "136a1d135d1f7a1cde8ed27e364bacc3f965f26baad3dd85c3eff52a92f4d2c8"
+  },
+  "insects/Hummingbird clearwing": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024936_Hummingbird_Moth_Hemaris_thysbe_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2218466,
+    "size": 30878,
+    "sha256": "3e504aa2f02734cf37577bd2c2529a58c88e1f4a5bc5270f1953212b0f020663"
+  },
+  "insects/Eyed click beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400229_Eyed_Click_Beetle_Alaus_oculatus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2249344,
+    "size": 32248,
+    "sha256": "35778aa05ed28d81ced2491fc96d27ee0000dd7b14272183e5463e86f1ea84fd"
+  },
+  "insects/Common eastern firefly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020847_Common_Eastern_Firefly_Photinus_pyralis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2281592,
+    "size": 23314,
+    "sha256": "6217a704186043b9d0c2a125badebc690a3af16b6a633faf5619a5cc3609cd62"
+  },
+  "insects/Scorpionfly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_021028_Common_Scorpionfly_Panorpa_helena_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2304906,
+    "size": 22416,
+    "sha256": "bc945035d7801b5127468588b7e338f079f8892a4ef157140eb513a3f194767a"
+  },
+  "insects/Dead leaf mantis": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400303_Dead_Leaf_Mantis_Deroplatys_lobata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2327322,
+    "size": 22588,
+    "sha256": "ccce0cac5bbd070362960445c3a34f2e57931566e8102c664fd5f00aeaa70706"
+  },
+  "insects/Eastern dobsonfly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020583_Dobsonfly_Corydalus_cornutus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2349910,
+    "size": 22502,
+    "sha256": "ad7b0712fbeae4c5021dfe8819f7e9699b763aa304b2451dee8cb036192267d6"
+  },
+  "insects/Tunnelling dung beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400228_Dung_Beetle_Dichotomius_carolinus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2372412,
+    "size": 28752,
+    "sha256": "4330a1bf8012b682d4e2d7c7be7bef21101267d803cfcb1757bfa1ce8e47fcd5"
+  },
+  "insects/Eastern cicada killer": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_021991_Eastern_Cicada_Killer_Sphecius_speciosus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2401164,
+    "size": 19106,
+    "sha256": "61c745cb16e32d33b6fa7e3414038bdc94939e566add004ebddca4a510a7495c"
+  },
+  "insects/Eastern Hercules beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400312_Eastern_Hercules_Beetle_Dynastes_tityus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2420270,
+    "size": 45996,
+    "sha256": "8f804c53a2efc0c1b6759edfd3466a7543e5575b5b320d7afb48572d0abea609"
+  },
+  "insects/Elephant beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400320_Elephant_Beetle_Megasoma_elephas_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2466266,
+    "size": 28610,
+    "sha256": "40f178ff61d2eea06dfa9baf69ba2389550389146f06bebd6f38a37193e0be62"
+  },
+  "insects/Emperor scorpion": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400318_Emperor_Scorpion_Pandinus_imperator_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2494876,
+    "size": 31186,
+    "sha256": "46013737b97061b90b4eb3716ca3c0b11c50719e016b78c8ec51a4c9c39598ea"
+  },
+  "insects/Summer fishfly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020590_Fishfly_Chauliodes_rastricornis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2526062,
+    "size": 26222,
+    "sha256": "201696b7ce5f0b7a28c02c7ffa8847fdb6fa5eb39a3fb626942d0775e4e417d6"
+  },
+  "insects/Frog-legged leaf beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400246_Frog_Legged_Leaf_Beetle_Sagra_buqueti_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2552284,
+    "size": 19296,
+    "sha256": "3ebd194daa74345a4d8a920e6097c9a727d787524877f03e10a073b541bc2be1"
+  },
+  "insects/Giant grasshopper": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400295_Giant_Grasshopper_Tropidacris_cristata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2571580,
+    "size": 29210,
+    "sha256": "af4d5dea274e50f0ecd311d6f65d5e77dca485052072fb59b8b7aaf4be6d7231"
+  },
+  "insects/Giant ichneumon wasp": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400234_Giant_Ichneumon_Wasp_Megarhyssa_macrurus_lunator_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2600790,
+    "size": 13120,
+    "sha256": "304b6eae2894c68c87f6427d24d659b4c8667e8fe49b49f59c3d2a9d6927ae6d"
+  },
+  "insects/Giant leaf insect": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400803_Giant_Malaysian_Leaf_Insect_Phyllium_giganteum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2613910,
+    "size": 31596,
+    "sha256": "763b870c69d91327f89fb13c90d6cb42fae3d011a41122ff4b0bd4a235d262b9"
+  },
+  "insects/Giant prickly stick insect": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400800_Giant_Prickly_Stick_Insect_Extatosoma_tiaratum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2645506,
+    "size": 22124,
+    "sha256": "2a57c44ef3562ec8abd54173d873bd2be08985e6bc5d46cff494b133d07d8103"
+  },
+  "insects/Giant redheaded centipede": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400564_Giant_Redheaded_Centipede_Scolopendra_heros_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2667630,
+    "size": 17620,
+    "sha256": "2400e3ecbf04475fde9cb7ee986f0705f8e0b49f735f2f671534d9f0024b7bd1"
+  },
+  "insects/Titan stag beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400264_Giant_Stag_Beetle_Dorcus_titanus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2685250,
+    "size": 20062,
+    "sha256": "d7b4be1b7c05f2dc08beff5370abf0fe1d040723737c4024eb7d622974077498"
+  },
+  "insects/Giant stonefly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020720_Giant_Stonefly_Allonarcys_scotti_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2705312,
+    "size": 20398,
+    "sha256": "cdc04f55e182437420df0c51c2f91fbf6f9cb540aca478d35beb2440dd908c52"
+  },
+  "insects/Green lacewing": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020617_Green_Lacewing_Abachrysa_eureka_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2725710,
+    "size": 20312,
+    "sha256": "b8bd2f6f2051d8395215c3abc9a9a2d6b2648d09a5012ad55fc6045b084c49f0"
+  },
+  "insects/Field cricket": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400366_House_Cricket_Gryllus_pennsylvanicus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2746022,
+    "size": 15186,
+    "sha256": "685598a64e6c3d5d1a07e6c2fdd5b9dc6179166b35d91905b4c9bb6608b896dc"
+  },
+  "insects/Convergent ladybird": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020908_Ladybird_Beetle_Hippodamia_convergans_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2761208,
+    "size": 31066,
+    "sha256": "716bf8808c674a51ce5edcb23804dac046a67342f6834c32d5de9fa1dba23089"
+  },
+  "insects/Louse fly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400377_Louse_Fly_Hippoboscidae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2792274,
+    "size": 25452,
+    "sha256": "26ae9d388255e07a0eae9d087b7d0b1e5f0260e44e9ce93d9882123ec441ca38"
+  },
+  "insects/Metallic wood-boring beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020839_Metallic_Wood_Boring_Beetle_Chalcophora_virginiensis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2817726,
+    "size": 31588,
+    "sha256": "38dd80f38ac0fae2c83ed849fe9a5f3c1ca09473327437ede2f5053f031ae9ae"
+  },
+  "insects/Owlfly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020603_Owlfly_Ululodes_hagenii_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2849314,
+    "size": 16294,
+    "sha256": "4fbdf8f081e16e4a90b9f49f57a029d9fc6a0bfa2be19a4ac9b076b7ca481c7d"
+  },
+  "insects/Ox beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400227_Ox_Beetle_Strategus_antaeus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2865608,
+    "size": 26370,
+    "sha256": "980305b3a688a305b2b7ca7e20e6e1aeec3d760d79b1f070355b477f06461f72"
+  },
+  "insects/Palmetto weevil": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400294_Palmetto_Weevil_Rhynchophorus_cruentatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2891978,
+    "size": 27104,
+    "sha256": "3943facc0cbab3efa430d88744ede78d505145d55dcc21869398b4409d523e8b"
+  },
+  "insects/Potter wasp": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_022095_Potter_Wasp_Euodynerus_crypticus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2919082,
+    "size": 20638,
+    "sha256": "316a92a2b3f1b3a3d567ce653e40f5cd507da5979d3024bd5a654400922ba05e"
+  },
+  "insects/Robber fly": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400267_Robber_Fly_Promachus_vertebratus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2939720,
+    "size": 24558,
+    "sha256": "85ad52b9467a4231c40990a5d3656b3f76c41855001e864e3502c3ff918cf4f0"
+  },
+  "insects/Rove beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020810_Rove_Beetle_Oxyporus_femoralis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2964278,
+    "size": 17476,
+    "sha256": "b48dba7eb9b2603152ec1f81230ba2a732cc22616999ba345baa48d8477fa676"
+  },
+  "insects/Eastern lubber grasshopper": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400818_Southeastern_Lubber_Grasshopper_Romalea_microptera_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2981754,
+    "size": 18234,
+    "sha256": "82c6dd6fbfc94a4f7cc8325fedc7ff7838659a9845ed0205b8830e228ffd9fce"
+  },
+  "insects/Tailless whip scorpion": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400832_Tailless_Whip_Scorpion_Damon_diadema_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2999988,
+    "size": 15140,
+    "sha256": "1207a47abc98ca8e16cce3fa0ae122ce95ebe94be1d1bd3d3331ed874ac6f54a"
+  },
+  "insects/Tarantula": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400243_Tarantula_Theraphosidae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3015128,
+    "size": 29764,
+    "sha256": "9adbf1f3efb9c8722be0b2697bf2962b3f3e84c68f9f85afd0fd0f8e29eb2140"
+  },
+  "insects/Ten-lined June beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400275_Tenlined_June_Beetle_Polyphylla_decemlineata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3044892,
+    "size": 42188,
+    "sha256": "10a69c8e8d2ed6c0af7a35ed8f4791a7e7cd6409ffcfcc1f9a2e5cf78199e208"
+  },
+  "insects/Velvet ant": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_022083_Velvet_Ant_Pseudomethoca_simillima_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3087080,
+    "size": 7312,
+    "sha256": "4df31bb86457cea081ba0ec9d90f29696d32b56962b4ba6223d8a90676e15a74"
+  },
+  "insects/Water scorpion": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020148_Water_Scorpion_Nepa_apiculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3094392,
+    "size": 14362,
+    "sha256": "79b81e6782fa409f95c18014eec3c622ba805b9d08f6991f6ea93a560b715eb4"
+  },
+  "insects/Wheel bug": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400353_Wheel_Bug_Arilus_cristatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3108754,
+    "size": 25902,
+    "sha256": "848fb46466034f42f11ef143b61402f7213148354cc02ac92ddcdb62f1ec28e5"
+  },
+  "insects/Whirligig beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020794_Whirligig_Beetle_Dineutus_ciliatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3134656,
+    "size": 21558,
+    "sha256": "aca09da5da48b7a30c22fd1944de2327e6adf454c7bd5850e44b26ab019b78e7"
+  },
+  "insects/Common true katydid": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400360_Katydid_Pterophylla_camellifolia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3156214,
+    "size": 7642,
+    "sha256": "15049a56591207bb4959c15d2d6916aab78952783ac8aa4bcc1ad5ba93b78a75"
+  },
+  "insects/Bald-faced hornet": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_022124_Bald_Faced_Hornet_Vespula_maculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3163856,
+    "size": 27590,
+    "sha256": "8d795e5e85038312f0f37816fc20eb11efe83e1cf1a3cff93d0529397e5a2707"
+  },
+  "insects/Predaceous diving beetle": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020785_Predaceous_Diving_Beetle_Dytiscus_verticasllis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3191446,
+    "size": 26082,
+    "sha256": "b8d98b1fff7137a1fda9dc97aab3ee3cf0cf5b8963f56e326e53812c7f7958ef"
+  },
+  "insects/Toad bug": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_020155_Toad_Bug_Gelastocoris_oculatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3217528,
+    "size": 52340,
+    "sha256": "dfd0259a03ef01c82f9d9fa829fdee7fac891000915eeadc4d21749ef37efe97"
+  },
+  "butterflies/White witch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400289_White_Witch_Moth_Thysania_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3269868,
+    "size": 34094,
+    "sha256": "6ddaedd1542dabb98e3253e4aa617c0890d22c3740356450d4789a4b00d4e094"
+  },
+  "butterflies/Io moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_021568_Io_Moth_Automeris_io_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3303962,
+    "size": 36106,
+    "sha256": "aba550a6b4768766214b51bbbfdd8b3899d3e079339ab353f94a4e6215f4e80a"
+  },
+  "butterflies/Polyphemus moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_026574_Polyphemus_Moth_Antheraea_polyphemus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3340068,
+    "size": 43576,
+    "sha256": "631db0ff392b4f928ae993169cd536b764ed9aa41c045c42ecd885a78187d434"
+  },
+  "butterflies/Isabella tiger moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024716_Isabella_Tiger_Moth_Pyrrharctia_isabella_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3383644,
+    "size": 16378,
+    "sha256": "49ae493dc4b008af073503496483a41795e9e8119e67e22d588d79aa092951c6"
+  },
+  "butterflies/Regal fritillary": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_026695_Regal_Fritillary_Speyeria_idalia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3400022,
+    "size": 36340,
+    "sha256": "ef7b6f301e27c36cd8a9fc67ab666c44edbf6fe2d7290f86bda268a9ab49494b"
+  },
+  "butterflies/Monarch": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_021427_Monarch_Danaus_plexippus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3436362,
+    "size": 35186,
+    "sha256": "0e97d787ca983a0748fc1bf8352cfd859422c2fd854152f0634694570d64b409"
+  },
+  "butterflies/Zebra swallowtail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024355_Zebra_Swallowtail_Eurytides_marcellus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3471548,
+    "size": 45450,
+    "sha256": "6c7eb78bb74dc774fe50f4cc4e31a4237b89a83962f05ec06cf54f162efe987f"
+  },
+  "butterflies/Eastern tiger swallowtail": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024373_Tiger_Swallowtail_Papilio_glaucus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3516998,
+    "size": 40650,
+    "sha256": "7016042df0c6b39b3108ec642a9fd2c91b0eb40abfabf5903d1ae4128ced4e49"
+  },
+  "butterflies/Gulf fritillary": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400237_Gulf_Fritillary_Agraulis_vanillae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3557648,
+    "size": 35666,
+    "sha256": "223d2eee508ebac3caa6e349cd20b55f85e3eda1c8d22b1f301d4b71b007160c"
+  },
+  "butterflies/Imperial moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024711_Imperial_Moth_Eacles_imperialis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3593314,
+    "size": 23906,
+    "sha256": "0c0c1f9cc82591d027d835741b090fc3a14bd3f8ea32b224c3408ea05dd1e98f"
+  },
+  "butterflies/Promethea moth": {
+    "asset": "assets/quizipedia/guide-photos/add-216.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_024641_Promethea_Moth_Callosamia_promethea_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3617220,
+    "size": 37784,
+    "sha256": "19c0a249b26026f237d8b1b5b7217277a088688e1782d0d9b6b0d6419087ad18"
   }
 }

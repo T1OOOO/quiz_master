@@ -968,6 +968,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.collections_outlined,
   ),
   _VarietyItem.guide(
+    id: 'rocks',
+    title: 'Горные породы',
+    description: 'Как рождаются и чем отличаются камни под ногами',
+    section: 'Природа',
+    icon: Icons.landscape_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'fossils',
+    title: 'Окаменелости',
+    description: 'Следы и останки древней жизни',
+    section: 'Природа',
+    icon: Icons.pets_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'minerals',
     title: 'Минералы и самоцветы',
     description: 'Цвет, блеск, происхождение и применение камней',
