@@ -1368,6 +1368,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.palette_outlined,
   ),
   _VarietyItem.guide(
+    id: 'architecture',
+    title: 'Архитектура',
+    description: 'Готика, барокко, ар-деко, пагода, изба',
+    section: 'Культура и досуг',
+    icon: Icons.architecture_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'crafts',
     title: 'Ремёсла и рукоделие',
     description: 'Кинцуги, эбру, хохлома, филигрань, витраж',

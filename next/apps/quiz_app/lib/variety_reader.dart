@@ -42,6 +42,7 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'architecture': 'Architecture',
   'colors': 'Colours and shades',
   'wonders': 'Wonders of nature',
   'crafts': 'Crafts and handiwork',

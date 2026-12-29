@@ -10135,5 +10135,295 @@
       "clue": "Оттиск с вырезанной доски, где краску берут выступающие линии.",
       "clueEn": "A print taken from a carved plank whose raised lines carry ink."
     }
+  ],
+  "architecture": [
+    {
+      "ru": "Ар-деко",
+      "en": "Art Deco",
+      "text": "Зигзаги, солнечные лучи, ступенчатые силуэты и дорогие материалы вроде лака, хрома и редкого дерева создают облик роскоши 1920-х и 1930-х годов. Стиль сложился во Франции и позже получил имя по парижской выставке декоративного искусства 1925 года. В Америке он взмыл вверх небоскрёбами, такими как Эмпайр-стейт-билдинг и Крайслер-билдинг с венцом из стальных арок. А в Майами-Бич им застроены целые кварталы пастельных отелей.",
+      "english": "Zigzags, sunbursts, stepped silhouettes and costly materials such as lacquer, chrome and rare woods create the glamour of the 1920s and 1930s. The style took shape in France and was later named after the 1925 Paris exhibition of decorative arts. In America it soared into skyscrapers, with the Chrysler Building's crown of steel arches and the Empire State Building. Miami Beach has whole streets of pastel hotels built this way.",
+      "source": "https://en.wikipedia.org/wiki/Art_Deco",
+      "clue": "Шикарный стиль 1920-х с зигзагами и солнечными лучами.",
+      "clueEn": "A glamorous 1920s style of zigzags, sunbursts and stepped towers."
+    },
+    {
+      "ru": "Модерн",
+      "en": "Art Nouveau",
+      "text": "На рубеже XIX и XX веков архитекторы отказались копировать старые эпохи и взяли за образец природу: линии стали гибкими, как стебли, а на фасадах появились ирисы, стрекозы и женские лица с распущенными волосами. Железо, стекло и майолика соединялись в единое целое вплоть до дверных ручек. Виктор Орта в Брюсселе, Эктор Гимар с входами парижского метро, Фёдор Шехтель в Москве стали мастерами этого стиля.",
+      "english": "Around 1900 architects stopped copying past ages and turned to nature: lines grew supple as plant stems, and irises, dragonflies and women with flowing hair appeared on facades. Iron, glass and glazed ceramics were combined into a single whole, right down to the door handles. Victor Horta in Brussels, Hector Guimard with his Paris Metro entrances and Fyodor Schechtel in Moscow were masters of the style.",
+      "source": "https://en.wikipedia.org/wiki/Art_Nouveau",
+      "clue": "Стиль рубежа веков с гибкими растительными линиями на фасадах.",
+      "clueEn": "A turn-of-the-century style of sinuous, plant-like lines."
+    },
+    {
+      "ru": "Барокко",
+      "en": "Baroque architecture",
+      "text": "Волнистые фасады, скрученные колонны, позолота, лепнина и потолки с нарисованным небом: этот стиль хотел поразить и взволновать зрителя. Он возник в Риме около 1600 года и стал языком католической церкви и монархов. Бернини обнял площадь Святого Петра двумя колоннадами, Борромини заставил стены изгибаться, а Версаль показал королевский размах. Само слово, вероятно, связано с названием неправильной жемчужины.",
+      "english": "Rippling facades, twisted columns, gilding, stucco and ceilings painted as open sky: this style set out to astonish and move the viewer. It arose in Rome around 1600 and became the language of the Catholic Church and of monarchs. Bernini embraced St Peter's Square with two colonnades, Borromini made walls curve, and Versailles displayed royal grandeur. The word itself probably comes from a term for a misshapen pearl.",
+      "source": "https://en.wikipedia.org/wiki/Baroque_architecture",
+      "clue": "Пышный стиль изгибов, позолоты и расписных небес на потолках.",
+      "clueEn": "A lavish style of curves, gilding and painted skies on ceilings."
+    },
+    {
+      "ru": "Баухаус",
+      "en": "Bauhaus",
+      "text": "Школа, основанная Вальтером Гропиусом в Веймаре в 1919 году, задумала соединить искусство, ремесло и промышленность. Здесь преподавали Кандинский и Клее, а из мастерских выходили стулья из стальных труб, лаконичные лампы и ясные шрифты. Переехав в Дессау, школа получила знаменитое здание со стеклянными стенами и плоскими крышами. В 1933 году под давлением нацистов она закрылась, но её идеи разошлись по миру.",
+      "english": "Founded by Walter Gropius in Weimar in 1919, this school set out to unite art, craft and industry. Kandinsky and Klee taught there, and its workshops produced tubular steel chairs, spare lamps and clear lettering. After moving to Dessau it gained a famous building with glass walls and flat roofs. Under Nazi pressure it closed in 1933, but its teachers and students carried the ideas around the world.",
+      "source": "https://en.wikipedia.org/wiki/Bauhaus",
+      "clue": "Немецкая школа дизайна, где учили Кандинский и Клее.",
+      "clueEn": "A German design school where Kandinsky and Klee once taught."
+    },
+    {
+      "ru": "Византийская архитектура",
+      "en": "Byzantine architecture",
+      "text": "Огромный купол словно парит над залом, а под ним мерцают золотые мозаики. Зодчие Восточной Римской империи научились ставить круглый свод на квадратное основание с помощью парусов, изогнутых треугольников между арками. Главный шедевр, собор Святой Софии в Константинополе, построили при Юстиниане меньше чем за шесть лет и освятили в 537 году. Позже традиция разошлась по Балканам и Руси, где полюбили крестово-купольные храмы.",
+      "english": "A vast dome seems to float above the hall while golden mosaics glimmer beneath it. Builders of the Eastern Roman Empire learned to set a round vault on a square base using pendentives, curved triangles between the arches. The great masterpiece, Hagia Sophia in Constantinople, was built under Justinian in less than six years and consecrated in 537. The tradition later spread to the Balkans and to Rus, where churches with a cross-in-square plan became favourites.",
+      "source": "https://en.wikipedia.org/wiki/Byzantine_architecture",
+      "clue": "Купола на парусах и золотые мозаики Восточной Римской империи.",
+      "clueEn": "Domes on pendentives and golden mosaics of the Eastern Roman Empire."
+    },
+    {
+      "ru": "Кариатида",
+      "en": "Caryatid",
+      "text": "Вместо обычной колонны крышу держит каменная девушка в длинном одеянии, спокойно стоящая с тяжёлым грузом на голове. Самые знаменитые такие фигуры украшают южный портик храма Эрехтейон на афинском Акрополе, построенного в V веке до нашей эры. Сегодня на месте стоят копии, пять оригиналов хранятся в музее Акрополя, а шестой в Британском музее. Римский автор Витрувий связывал название с женщинами из пелопоннесского города Карии.",
+      "english": "Instead of an ordinary column, a stone maiden in a long robe holds up the roof, standing calmly with the heavy load on her head. The most famous figures of this kind grace the south porch of the Erechtheion on the Acropolis of Athens, built in the 5th century BC. Copies stand there today: five originals are kept in the Acropolis Museum and the sixth is in the British Museum. The Roman writer Vitruvius linked the name to the women of Caryae, a town in the Peloponnese.",
+      "source": "https://en.wikipedia.org/wiki/Caryatid",
+      "clue": "Каменная девушка, которая служит колонной и держит крышу на голове.",
+      "clueEn": "A stone maiden who serves as a column and carries a roof on her head."
+    },
+    {
+      "ru": "Конструктивизм",
+      "en": "Constructivism",
+      "text": "В 1920-е годы советские архитекторы объявили украшения лишними и строили из простых объёмов, бетона и стекла, так чтобы форма следовала назначению здания. Появились рабочие клубы, фабрики-кухни и дома-коммуны с общими столовыми. Константин Мельников создал клуб имени Русакова с выступающими наружу залами, а Моисей Гинзбург построил дом Наркомфина. Башню Татлина так и не возвели, но она стала символом эпохи.",
+      "english": "In the 1920s Soviet architects declared ornament unnecessary and built from simple volumes, concrete and glass so that form would follow a building's purpose. Workers' clubs, factory kitchens and communal houses with shared canteens appeared. Konstantin Melnikov designed the Rusakov Club with auditoriums jutting outward, and Moisei Ginzburg built the Narkomfin house. Tatlin's Tower was never erected but became a symbol of the age.",
+      "source": "https://en.wikipedia.org/wiki/Constructivist_architecture",
+      "clue": "Советский авангард 1920-х: голые объёмы, стекло и рабочие клубы.",
+      "clueEn": "Soviet avant-garde of the 1920s: bare volumes and workers' clubs."
+    },
+    {
+      "ru": "Коринфский ордер",
+      "en": "Corinthian order",
+      "text": "Пышная капитель этого ордера похожа на корзину, обвитую листьями аканта, из которых по углам выбиваются маленькие завитки. Римский архитектор Витрувий рассказывает, что скульптор Каллимах придумал её, увидев на могиле девушки корзинку, проросшую листьями. Колонны здесь самые стройные из трёх греческих. Греки применяли этот ордер сдержанно, зато римляне полюбили его: вспомните Пантеон с его высоким портиком.",
+      "english": "The lavish capital of this order looks like a basket wrapped in acanthus leaves, with small scrolls springing out at the corners. The Roman architect Vitruvius tells how the sculptor Callimachus invented it after seeing a basket on a young girl's grave with leaves growing around it. Its columns are the most slender of the three Greek kinds. The Greeks used it sparingly, but the Romans loved it, as the tall porch of the Pantheon shows.",
+      "source": "https://en.wikipedia.org/wiki/Corinthian_order",
+      "clue": "Самый нарядный античный ордер с капителью из листьев аканта.",
+      "clueEn": "The most ornate classical order, its capitals wrapped in acanthus."
+    },
+    {
+      "ru": "Деконструктивизм",
+      "en": "Deconstructivism",
+      "text": "Здания этого направления будто разобрали и собрали заново: стены кренятся, объёмы сталкиваются под острыми углами, а привычной симметрии нет и в помине. Широкую известность оно получило после выставки 1988 года в нью-йоркском Музее современного искусства. Фрэнк Гери покрыл музей Гуггенхайма в Бильбао изогнутыми листами титана, Заха Хадид и Даниэль Либескинд тоже строили вызывающе изломанные формы.",
+      "english": "Buildings of this movement seem to have been taken apart and reassembled: walls lean, volumes collide at sharp angles and familiar symmetry is nowhere to be found. It became widely known after a 1988 exhibition at the Museum of Modern Art in New York. Frank Gehry wrapped the Guggenheim Museum in Bilbao in curving sheets of titanium, while Zaha Hadid and Daniel Libeskind also built boldly fractured forms.",
+      "source": "https://en.wikipedia.org/wiki/Deconstructivism",
+      "clue": "Направление с кренящимися стенами и будто разломанными формами.",
+      "clueEn": "A movement of leaning walls and seemingly shattered forms."
+    },
+    {
+      "ru": "Аркбутан",
+      "en": "Flying buttress",
+      "text": "Каменная полуарка перекинута по воздуху от верхней части стены к массивной опоре, стоящей поодаль. Она перехватывает распор свода, который стремится раздвинуть стены, и уводит его вниз, к земле. Благодаря такому приёму готические мастера смогли поднять нефы очень высоко и прорезать стены громадными окнами. Ряды этих каменных полуарок хорошо видны у соборов Франции, например у парижского Нотр-Дама и в Шартре.",
+      "english": "A stone half arch leaps through the air from the upper part of a wall to a heavy pier standing some distance away. It catches the thrust of the vault, which tries to push the walls apart, and carries it down to the ground. Thanks to this device Gothic masons could raise their naves very high and open the walls with enormous windows. Rows of these stone half arches are easy to spot on French cathedrals such as Notre-Dame de Paris and the one at Chartres.",
+      "source": "https://en.wikipedia.org/wiki/Flying_buttress",
+      "clue": "Наружная полуарка, которая не даёт своду готического собора разъехаться.",
+      "clueEn": "An outer half arch that stops a Gothic cathedral vault spreading apart."
+    },
+    {
+      "ru": "Горгулья",
+      "en": "Gargoyle",
+      "text": "С карнизов готических соборов тянут шеи драконы, псы и бесы с разинутыми пастями. За жуткой внешностью скрывается водосток: дождевая вода бежит по жёлобу и выливается изо рта подальше от стен, чтобы не размывать кладку. Само слово происходит от старофранцузского названия глотки. Легенда из Руана рассказывает о драконе, которого победил святой Роман. Фигуры без стока для воды принято называть иначе, химерами или гротесками.",
+      "english": "Dragons, hounds and demons with gaping jaws crane their necks from the cornices of Gothic cathedrals. Behind the scary looks hides a drainpipe: rainwater runs along a channel and pours from the mouth well clear of the walls, so that it does not wear away the masonry. The word comes from an old French term for the throat. A legend from Rouen tells of a dragon defeated by Saint Romanus. Similar figures that carry no water are usually called grotesques or chimeras.",
+      "source": "https://en.wikipedia.org/wiki/Gargoyle",
+      "clue": "Каменное чудище на карнизе, изо рта которого хлещет дождевая вода.",
+      "clueEn": "A stone monster on a cornice that spouts rainwater from its mouth."
+    },
+    {
+      "ru": "Готика",
+      "en": "Gothic architecture",
+      "text": "Стрельчатые арки, рёберные своды и наружные опоры-аркбутаны позволили средневековым мастерам поднять своды на головокружительную высоту и заменить стены огромными витражами. Всё началось в середине XII века во Франции, с перестройки аббатства Сен-Дени, а затем разошлось по Европе: Шартр, Нотр-Дам, Кёльнский собор. Название придумали позже люди Возрождения, считавшие такую манеру варварской, то есть «готской».",
+      "english": "Pointed arches, ribbed vaults and external flying buttresses let medieval builders raise ceilings to dizzying heights and turn walls into vast stained-glass windows. It began in France in the mid twelfth century with the rebuilding of the abbey of Saint-Denis and then spread across Europe to Chartres, Notre-Dame and Cologne. The name came later, from Renaissance critics who thought the manner barbaric, fit for the Goths.",
+      "source": "https://en.wikipedia.org/wiki/Gothic_architecture",
+      "clue": "Стиль стрельчатых арок, аркбутанов и огромных витражей.",
+      "clueEn": "A style of pointed arches, flying buttresses and vast windows."
+    },
+    {
+      "ru": "Фахверк",
+      "en": "Half-timbering",
+      "text": "Тёмные деревянные балки складываются на белых или цветных стенах в клетки, кресты и косые линии, и этот рисунок вовсе не простое украшение. Это несущий каркас дома, а промежутки между балками заполняют глиной с прутьями или кирпичом. Так строили по всей Северной и Центральной Европе, особенно в Германии, Франции и Англии. Старые улочки Кведлинбурга, Страсбурга и Руана до сих пор выглядят как из сказки.",
+      "english": "Dark wooden beams form squares, crosses and slanting lines across white or coloured walls, and the pattern is far more than decoration. It is the load-bearing skeleton of the house, with the gaps between the timbers filled with wattle and daub or with brick. People built this way across northern and central Europe, especially in Germany, France and England. Old lanes in Quedlinburg, Strasbourg and Rouen still look like a fairy tale.",
+      "source": "https://en.wikipedia.org/wiki/Timber_framing",
+      "clue": "Дома с видимым деревянным каркасом и заполнением между балками.",
+      "clueEn": "Houses with an exposed wooden frame and infill between the beams."
+    },
+    {
+      "ru": "Хай-тек",
+      "en": "High-tech architecture",
+      "text": "Трубы, лестницы, эскалаторы и несущие фермы, которые обычно прячут, здесь выставлены напоказ, а стекло и сталь придают зданию вид точного механизма. Стиль расцвёл в 1970–1980-е годы. Ричард Роджерс и Ренцо Пьяно вынесли коммуникации Центра Помпиду в Париже на фасад и раскрасили их в яркие цвета. Норман Фостер построил здание банка HSBC в Гонконге, а Роджерс возвёл в Лондоне здание Ллойдс.",
+      "english": "Pipes, stairs, escalators and structural trusses that are usually hidden are put on show here, and steel and glass give a building the look of a precision machine. The style flourished in the 1970s and 1980s. Richard Rogers and Renzo Piano moved the services of the Pompidou Centre in Paris outside and painted them in bright colours. Norman Foster built the HSBC headquarters in Hong Kong, and Rogers raised the Lloyd's building in London.",
+      "source": "https://en.wikipedia.org/wiki/High-tech_architecture",
+      "clue": "Стиль, выставляющий трубы и стальные фермы напоказ.",
+      "clueEn": "A style that proudly shows off pipes, escalators and steel frames."
+    },
+    {
+      "ru": "Иглу",
+      "en": "Igloo",
+      "text": "Из плотного снега ножом вырезают блоки и укладывают их по спирали, постепенно наклоняя внутрь, пока не замкнётся купол. Такие убежища строили инуиты Канадской Арктики и Гренландии, чаще всего как временное жильё на охоте. Снег хорошо держит тепло, потому что в нём много воздуха, и внутри заметно теплее, чем снаружи. Вход устраивают низким, нередко с углублённым коридором, чтобы холодный воздух не поднимался к лежанкам.",
+      "english": "Blocks are cut from firm snow with a knife and laid in a rising spiral, leaning further inward until the dome closes. The Inuit of the Canadian Arctic and Greenland built such shelters, mostly as temporary homes on hunting trips. Snow holds warmth well because it is full of air, so the inside is far milder than outside. The entrance is kept low, often as a sunken passage, so that cold air does not rise to the sleeping platforms.",
+      "source": "https://en.wikipedia.org/wiki/Igloo",
+      "clue": "Купольное жилище из снежных блоков, которое строят арктические охотники.",
+      "clueEn": "A domed shelter of snow blocks raised by hunters of the far north."
+    },
+    {
+      "ru": "Ионический ордер",
+      "en": "Ionic order",
+      "text": "Главная примета этого греческого ордера служит капитель с двумя завитками, напоминающими свёрнутый свиток или бараньи рога. Колонны здесь стройнее и изящнее дорических, стоят на профилированной базе, а поверху часто тянется сплошной фриз с рельефами. Родился он в греческих городах на побережье Малой Азии и на островах. Так построены Эрехтейон на афинском Акрополе и огромный храм Артемиды в Эфесе.",
+      "english": "The hallmark of this Greek order is a capital with two spiral scrolls, rather like a rolled parchment or a ram's horns. Its columns are slimmer and more graceful than Doric ones, stand on moulded bases and often carry a continuous frieze of reliefs. It was born in the Greek cities on the coast of Asia Minor and on the islands. The Erechtheion on the Athenian Acropolis and the huge Temple of Artemis at Ephesus used it.",
+      "source": "https://en.wikipedia.org/wiki/Ionic_order",
+      "clue": "Греческий ордер, капитель которого украшена двумя завитками.",
+      "clueEn": "A Greek order whose capitals curl into a pair of spiral scrolls."
+    },
+    {
+      "ru": "Изба",
+      "en": "Izba",
+      "text": "Бревенчатый крестьянский дом с двускатной крышей и резными наличниками веками был привычным жильём русской деревни. Венцы рубили топором и складывали без единого гвоздя в стенах, а щели конопатили мхом или паклей. Сердцем жилища служила большая печь: она грела, в ней готовили, а наверху спали. Напротив, по диагонали, располагался красный угол с иконами. Умелая артель могла поставить такой сруб очень быстро.",
+      "english": "A log farmhouse with a gabled roof and carved window frames was for centuries the usual home of the Russian village. The courses of logs were notched with an axe and stacked without nails in the walls, and the gaps were packed with moss or tow. The heart of the house was a great stove that gave heat, cooked the food and offered a warm bed on top. Diagonally across from it lay the icon corner, the place of honour. A skilled team could raise the frame very quickly.",
+      "source": "https://en.wikipedia.org/wiki/Izba",
+      "clue": "Бревенчатый крестьянский дом с большой печью и резными наличниками.",
+      "clueEn": "A log peasant house with a great stove and carved window frames."
+    },
+    {
+      "ru": "Минарет",
+      "en": "Minaret",
+      "text": "Высокая стройная башня рядом с мечетью видна издалека и помогает найти дорогу в незнакомом городе. С её балкона муэдзин традиционно созывал верующих на молитву, а сегодня там чаще висят громкоговорители. Формы очень разные: квадратные в Марокко, острые круглые в Турции, богато облицованные изразцами в Иране. Спиральную башню в Самарре обвивает наружный пандус, а делийский Кутб-Минар поднимается более чем на семьдесят метров.",
+      "english": "A tall slim tower beside a mosque can be seen from afar and helps a stranger find the way through a town. From its balcony the muezzin traditionally called the faithful to prayer, though today loudspeakers usually hang there. The shapes vary widely: square in Morocco, round and pointed in Turkey, richly tiled in Iran. The spiral tower at Samarra is wrapped in an outer ramp, and the Qutb Minar in Delhi rises more than seventy metres.",
+      "source": "https://en.wikipedia.org/wiki/Minaret",
+      "clue": "Башня, с балкона которой муэдзин созывает верующих на молитву.",
+      "clueEn": "The tower from whose balcony the muezzin calls people to prayer."
+    },
+    {
+      "ru": "Мавританский стиль",
+      "en": "Moorish architecture",
+      "text": "Подковообразные арки, резной стук, цветные изразцы и тихие дворики с водой отличают постройки, возникшие на западе исламского мира: в мусульманской Испании, Португалии и Северной Африке. Снаружи такое здание часто выглядит сурово, зато внутри стены будто сотканы из кружева. Среди самых знаменитых памятников лес колонн Большой мечети в Кордове и дворцы Альгамбры в Гранаде. В XIX веке стиль вновь вошёл в моду по всей Европе.",
+      "english": "Horseshoe arches, carved stucco, coloured tilework and quiet courtyards with water mark the buildings of the western Islamic world, in Muslim Spain, Portugal and North Africa. From outside they often look stern, while inside the walls seem to be woven from lace. Among the most famous monuments are the forest of columns in the Great Mosque of Cordoba and the palaces of the Alhambra in Granada. In the 19th century the style came back into fashion across Europe.",
+      "source": "https://en.wikipedia.org/wiki/Moorish_architecture",
+      "clue": "Стиль подковообразных арок и резных двориков мусульманской Испании.",
+      "clueEn": "The style of horseshoe arches and carved courtyards of Muslim Spain."
+    },
+    {
+      "ru": "Мукарны",
+      "en": "Muqarnas",
+      "text": "Свод будто рассыпался на сотни маленьких нишек, нависающих друг над другом, как соты или сталактиты. Этим приёмом в исламском мире оформляли переходы от квадратных стен к куполу, порталы и карнизы. Его вырезали из камня и дерева, лепили из стука, выкладывали из изразцов. За кажущимся хаосом стоит строгая геометрия ячеек. Роскошные образцы можно увидеть в гранадской Альгамбре и в мечетях иранского Исфахана.",
+      "english": "A vault seems to have broken up into hundreds of little niches hanging one above another like honeycomb or stalactites. Across the Islamic world this device dressed the transitions from square walls to a dome, as well as portals and cornices. It was carved from stone and wood, moulded in stucco or assembled from tiles. Behind the apparent chaos lies a strict geometry of cells. Splendid examples can be seen in the Alhambra of Granada and in the mosques of Isfahan.",
+      "source": "https://en.wikipedia.org/wiki/Muqarnas",
+      "clue": "Соты из крошечных нишек, свисающих со свода словно сталактиты.",
+      "clueEn": "A honeycomb of tiny niches hanging from a vault like stalactites."
+    },
+    {
+      "ru": "Классицизм",
+      "en": "Neoclassical architecture",
+      "text": "В середине XVIII века раскопки Помпей и Геркуланума заново влюбили Европу в античность, и на смену завиткам пришли строгие колоннады, треугольные фронтоны, гладкие стены и симметричные планы. Так строили музеи, парламенты, банки и усадьбы: Британский музей, Бранденбургские ворота, Капитолий в Вашингтоне. В России этот стиль определил облик многих дворянских домов с белыми колоннами и целые ансамбли Петербурга.",
+      "english": "In the mid eighteenth century the excavations at Pompeii and Herculaneum made Europe fall for antiquity again, and curls gave way to austere colonnades, triangular pediments, plain walls and symmetrical plans. Museums, parliaments, banks and country houses were built this way, among them the British Museum, the Brandenburg Gate and the US Capitol. In Russia it shaped many white-columned manor houses and whole ensembles in Saint Petersburg.",
+      "source": "https://en.wikipedia.org/wiki/Neoclassical_architecture",
+      "clue": "Строгий возврат к античным колоннам и фронтонам с XVIII века.",
+      "clueEn": "A sober return to ancient columns and pediments after the 1750s."
+    },
+    {
+      "ru": "Луковичная глава",
+      "en": "Onion dome",
+      "text": "Пузатый купол шире своего барабана и вытянут кверху острым кончиком: этот силуэт мгновенно напоминает о русских церквях. Каркас обычно делают деревянным или металлическим и покрывают лемехом, медью или золочёными листами. Крутые бока не дают снегу залёживаться. Откуда взялась такая форма, исследователи спорят до сих пор. Знаменитое пёстрое соцветие таких куполов венчает собор Василия Блаженного на Красной площади в Москве.",
+      "english": "A plump dome, wider than the drum beneath it and drawn up into a sharp tip, is a silhouette that instantly brings Russian churches to mind. The frame is usually of wood or metal and covered with wooden shingles, copper or gilded sheets. The steep sides keep snow from piling up. Where the shape came from is still debated by scholars. A famously colourful cluster of such domes crowns Saint Basil's Cathedral on Red Square in Moscow.",
+      "source": "https://en.wikipedia.org/wiki/Onion_dome",
+      "clue": "Пузатый купол с острым кончиком, знакомый по русским церквям.",
+      "clueEn": "A bulging, pointed church top familiar from the Russian skyline."
+    },
+    {
+      "ru": "Османская архитектура",
+      "en": "Ottoman architecture",
+      "text": "Широкий купол, вокруг него лестницей сбегают полукупола, а по углам стоят тонкие, как заточенные карандаши, минареты. Так выглядят большие мечети, которые строили в державе османов с центрами в Бурсе, Эдирне и Стамбуле. Мастера многому научились у византийского собора Святой Софии. Вершиной стиля считают работы Синана: он был главным придворным зодчим в XVI веке и возвёл мечеть Сулеймание в Стамбуле и Селимие в Эдирне.",
+      "english": "A broad central dome, half domes stepping down around it and minarets as slender as sharpened pencils at the corners: such are the great mosques built across the Ottoman realm, with Bursa, Edirne and Istanbul among its showcases. The builders learned much from the Byzantine church of Hagia Sophia. The peak of the style is the work of Sinan, chief court architect in the 16th century, who raised the Süleymaniye in Istanbul and the Selimiye in Edirne.",
+      "source": "https://en.wikipedia.org/wiki/Ottoman_architecture",
+      "clue": "Большие купола с каскадом полукуполов и острые минареты по углам.",
+      "clueEn": "Great domes with cascading half domes and needle-thin minarets at corners."
+    },
+    {
+      "ru": "Пагода",
+      "en": "Pagoda",
+      "text": "Ярус над ярусом, каждый со своей крышей и загнутыми или широкими свесами: такие башни стоят в Китае, Японии, Корее и Вьетнаме. Они выросли из индийской ступы, хранилища буддийских реликвий, которое на востоке Азии приняло облик многоэтажной башни. Число ярусов обычно нечётное. Деревянная пагода монастыря Хорюдзи в Японии принадлежит к древнейшим деревянным постройкам мира и пережила множество землетрясений.",
+      "english": "Tier upon tier, each with its own roof and wide or upturned eaves: such towers stand in China, Japan, Korea and Vietnam. They grew from the Indian stupa, a mound holding Buddhist relics, which in East Asia took the form of a tower with many storeys. The number of tiers is usually odd. The wooden pagoda of the Horyuji monastery in Japan is among the oldest wooden buildings in the world and has come through many earthquakes.",
+      "source": "https://en.wikipedia.org/wiki/Pagoda",
+      "clue": "Многоярусная буддийская башня с крышей над каждым этажом.",
+      "clueEn": "A many-tiered Buddhist tower with a jutting roof over every storey."
+    },
+    {
+      "ru": "Архитектура Возрождения",
+      "en": "Renaissance architecture",
+      "text": "В Италии XV века зодчие стали измерять древнеримские руины и возвращать в постройки колонны, пилястры, полукруглые арки и купола, подчиняя всё ясным пропорциям и симметрии. Филиппо Брунеллески перекрыл флорентийский собор огромным куполом без сплошных опорных лесов. Затем Браманте, Микеланджело и Палладио развили эти идеи, и палаццо с ровными рядами окон и виллы с портиками разошлись по всей Европе.",
+      "english": "In fifteenth-century Italy architects began measuring ancient Roman ruins and bringing back columns, pilasters, round arches and domes, all ruled by clear proportion and symmetry. Filippo Brunelleschi crowned Florence Cathedral with an enormous dome built without full supporting scaffolding from the ground. Bramante, Michelangelo and Palladio developed these ideas, and palaces with even rows of windows and porticoed villas spread across Europe.",
+      "source": "https://en.wikipedia.org/wiki/Renaissance_architecture",
+      "clue": "Итальянский возврат к римским формам, симметрии и куполам.",
+      "clueEn": "An Italian revival of Roman forms, symmetry and great domes."
+    },
+    {
+      "ru": "Рококо",
+      "en": "Rococo",
+      "text": "Лёгкие завитки, раковины, цветочные гирлянды и асимметричные орнаменты в белом, золотом и пастельных тонах наполняют гостиные этого стиля. Он родился во Франции в первой половине XVIII века как более камерный и игривый ответ на торжественность двора Людовика XIV. Зеркала и изогнутая мебель дополняли интерьеры. Особенно щедро он расцвёл в Германии: павильон Амалиенбург, дворец Сан-Суси и паломническая церковь в Висе.",
+      "english": "Light scrolls, shells, flower garlands and asymmetrical ornament in white, gold and pastel shades fill rooms in this style. It was born in France in the first half of the eighteenth century as a more intimate, playful answer to the solemnity of the court of Louis XIV. Mirrors and curving furniture completed the interiors. It flourished richly in Germany too, at the Amalienburg lodge, Sanssouci palace and the pilgrimage Wieskirche.",
+      "source": "https://en.wikipedia.org/wiki/Rococo",
+      "clue": "Игривый стиль XVIII века с раковинами, завитками и пастелью.",
+      "clueEn": "A playful eighteenth-century style of shells, scrolls and pastels."
+    },
+    {
+      "ru": "Романский стиль",
+      "en": "Romanesque architecture",
+      "text": "Толстые стены, маленькие окна и полукруглые арки делают эти постройки похожими на крепости, даже когда перед вами церковь. Стиль господствовал в Западной Европе примерно в X–XII веках: тогда по паломническим дорогам вырастали монастыри и соборы с массивными башнями и каменными сводами. Порталы украшали рельефы с фигурами святых и чудовищ. Яркие примеры: Пизанский собор и соборы в Шпайере и Дареме.",
+      "english": "Thick walls, small windows and round arches make these buildings look like fortresses, even when they are churches. The style dominated Western Europe from roughly the tenth to the twelfth century, when monasteries and cathedrals with massive towers and stone vaults rose along the pilgrim roads. Carved saints and monsters crowd their doorways. Pisa Cathedral and the cathedrals of Speyer and Durham are striking examples.",
+      "source": "https://en.wikipedia.org/wiki/Romanesque_architecture",
+      "clue": "Средневековый стиль полукруглых арок и толстых крепостных стен.",
+      "clueEn": "A medieval style of round arches and thick, fortress-like walls."
+    },
+    {
+      "ru": "Окно-роза",
+      "en": "Rose window",
+      "text": "Большое круглое окно, разделённое каменным переплётом на лучи и лепестки, похоже на распустившийся цветок или на колесо. Его заполняют цветными стёклами и обычно помещают на западном фасаде или в торцах трансепта собора. Днём солнце превращает такое окно в огромный калейдоскоп, рассыпающий пятна света по полу. Особенно пышными эти круги стали в эпоху готики: знамениты витражи Шартра и Нотр-Дама в Париже.",
+      "english": "A large circular window, divided by stone tracery into spokes and petals, looks like an open blossom or a wheel. It is filled with coloured glass and usually set in the west front of a cathedral or at the ends of its transepts. By day the sun turns it into a huge kaleidoscope that scatters patches of light across the floor. These circles grew especially lavish in the Gothic age, and those of Chartres and Notre-Dame de Paris are renowned.",
+      "source": "https://en.wikipedia.org/wiki/Rose_window",
+      "clue": "Огромное круглое окно с каменными лепестками на фасаде собора.",
+      "clueEn": "A huge round window with stone petals glowing on a cathedral front."
+    },
+    {
+      "ru": "Сталинский ампир",
+      "en": "Stalinist architecture",
+      "text": "Высотки со шпилями, колоннады, гранитные цоколи, гербы, снопы и фигуры рабочих превращали советские здания 1930–1950-х годов во дворцы, прославляющие государство. Самые узнаваемые из них: семь московских высоток, среди них главное здание МГУ на Воробьёвых горах. Так же пышно оформляли станции метро и ВДНХ. В 1955 году вышло постановление об устранении излишеств в проектировании и строительстве, и эпоха закончилась.",
+      "english": "Towers with spires, colonnades, granite bases, state emblems, wheat sheaves and statues of workers turned Soviet buildings of the 1930s to 1950s into palaces glorifying the state. The best known are the seven Moscow high-rises, including the main building of Moscow University on the Sparrow Hills. Metro stations and the VDNKh exhibition grounds were decked out just as richly. A 1955 decree against excess in design and construction ended the era.",
+      "source": "https://en.wikipedia.org/wiki/Stalinist_architecture",
+      "clue": "Советский парадный стиль высоток со шпилями и колоннами.",
+      "clueEn": "A grand Soviet style of spired towers, columns and emblems."
+    },
+    {
+      "ru": "Тории",
+      "en": "Torii",
+      "text": "Два столба и две поперечные балки, часто выкрашенные в ярко-красный цвет, стоят у входа в синтоистское святилище. Дверей здесь обычно нет: проход отмечает границу между обыденным миром и священным. Ворота делают из дерева, камня, бронзы и даже бетона. В киотском святилище Фусими Инари тысячи таких арок, подаренных жертвователями, образуют длинные тоннели на склонах горы. А у острова Ицукусима алые ворота в прилив словно плывут по морю.",
+      "english": "Two posts and two crossbeams, often painted bright vermilion, stand at the approach to a Shinto shrine. There are usually no doors: the passage marks the border between the everyday world and sacred ground. Such gates are made of wood, stone, bronze and even concrete. At Fushimi Inari in Kyoto thousands of them, given by donors, form long tunnels up the slopes of the mountain. Off the island of Itsukushima a scarlet gate seems to float on the sea at high tide.",
+      "source": "https://en.wikipedia.org/wiki/Torii",
+      "clue": "Японские ворота без створок на пороге синтоистского святилища.",
+      "clueEn": "A Japanese gateway with no doors at the threshold of a Shinto shrine."
+    },
+    {
+      "ru": "Ветряная мельница",
+      "en": "Windmill",
+      "text": "Огромные крылья ловят ветер и через деревянные шестерни вращают тяжёлые жернова или качают воду. Мельницы с вертикальной осью издавна работали в Персии, а в Европе с XII века распространился другой тип, с горизонтальным валом. Чтобы поймать ветер, мельник поворачивал либо весь корпус на столбе, либо только верхушку башни. В Нидерландах такие машины откачивали воду с польдеров, а в романе Сервантеса с ними воюет Дон Кихот.",
+      "english": "Huge sails catch the wind and, through wooden gears, turn heavy millstones or pump water. Mills with a vertical axis worked in Persia from early times, while another type with a horizontal shaft spread across Europe from the 12th century. To face the wind the miller turned either the whole body on a post or only the cap of a tower. In the Netherlands these machines drained water from the polders, and in the novel by Cervantes Don Quixote charges at them.",
+      "source": "https://en.wikipedia.org/wiki/Windmill",
+      "clue": "Башня с крыльями, против которой бросался в бой Дон Кихот.",
+      "clueEn": "A tower with turning sails that Don Quixote once charged as giants."
+    },
+    {
+      "ru": "Юрта",
+      "en": "Yurt",
+      "text": "Круглый переносной дом кочевников собирают из складных деревянных решёток, жердей крыши и кольца наверху, а сверху укрывают войлоком. Через отверстие в этом кольце выходит дым и падает свет; у казахов и киргизов оно стало символом родного очага и даже попало на флаг Киргизии. Опытная семья ставит такое жилище за несколько часов и так же быстро разбирает, чтобы перевезти на новое пастбище. Изнутри стены украшают коврами.",
+      "english": "The round portable home of nomads is assembled from folding wooden lattices, roof poles and a crown ring, then wrapped in felt. Smoke leaves and light enters through the opening at the top, which for Kazakhs and Kyrgyz became a symbol of the family hearth and even appears on the flag of Kyrgyzstan. A practised family can put up such a dwelling in a few hours and take it down just as fast to move to new pasture. Inside, the walls are hung with rugs.",
+      "source": "https://en.wikipedia.org/wiki/Yurt",
+      "clue": "Круглое войлочное жилище кочевников, которое легко перевезти.",
+      "clueEn": "A round felt-covered home that herders fold up and take with them."
+    }
   ]
 }
