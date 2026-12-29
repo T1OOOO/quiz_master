@@ -85,7 +85,7 @@ class _QuestionArt extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: _ReadingImage(path: path),
+                    child: _ReadingImage(path: path, maxHeight: 312),
                   ),
                 ),
             ],
@@ -178,6 +178,7 @@ class _QuestionArt extends StatelessWidget {
                 return const Center(child: CircularProgressIndicator());
               return _ReadingImage(
                 path: item[1],
+                maxHeight: 312,
                 bytes: data.data,
                 credit: item.length > 4 ? item.sublist(4) : null,
               );
@@ -189,6 +190,7 @@ class _QuestionArt extends StatelessWidget {
         return frame(
           _ReadingImage(
             path: item[1],
+            maxHeight: 312,
             credit: item.length > 2 ? item.sublist(2) : null,
           ),
         );

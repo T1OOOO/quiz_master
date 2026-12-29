@@ -20,6 +20,8 @@ void main() {
       'narrow one', (tester) async {
     // A real id from assets/study/question-art.json (a drawn diagram).
     const id = 'science-biology-1';
+    // Its photograph is more than twice as tall as it is wide.
+    const tall = 'library-medicine-0d5dd5c2fc7604';
     final module = StudyModule(
       id: moduleFixture.id,
       title: moduleFixture.title,
@@ -37,6 +39,14 @@ void main() {
           options: ['Left', 'Right'],
           correctAnswer: 1,
           explanation: 'The larger force wins.',
+          sourceRefs: ['src'],
+        ),
+        StudyQuestion(
+          id: tall,
+          text: 'Whose temple was it?',
+          options: ['Zeus', 'Asclepius'],
+          correctAnswer: 1,
+          explanation: 'Pilgrims slept there.',
           sourceRefs: ['src'],
         ),
       ],
@@ -73,6 +83,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.getSize(art).width, tester.getSize(heading).width);
     expect(tester.getTopLeft(art).dy, lessThan(tester.getTopLeft(heading).dy));
+
+    // A tall portrait must stay inside its frame, above the heading.
+    final portrait = find.descendant(
+      of: find.byKey(const ValueKey('study-fact-art-$tall')),
+      matching: find.byType(RawImage),
+    );
+    bool loaded() =>
+        portrait.evaluate().isNotEmpty &&
+        tester.widget<RawImage>(portrait).image != null;
+    for (var i = 0; i < 100 && !loaded(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(loaded(), isTrue);
+    expect(tester.getSize(portrait).height, inInclusiveRange(200, 312));
+    expect(
+      tester.getBottomLeft(portrait).dy,
+      lessThan(
+        tester
+            .getTopLeft(find.byKey(const ValueKey('study-fact-heading-$tall')))
+            .dy,
+      ),
+    );
     expect(tester.takeException(), isNull);
   });
 
