@@ -1144,6 +1144,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.biotech_outlined,
   ),
   _VarietyItem.guide(
+    id: 'curios',
+    title: 'Вещи с историей',
+    description: 'Подлинные предметы, за которыми стоят события и люди',
+    section: 'Культура и досуг',
+    icon: Icons.museum_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'artists',
     title: 'Художники',
     description: 'Живописцы, гравёры и скульпторы: портреты и работы',
