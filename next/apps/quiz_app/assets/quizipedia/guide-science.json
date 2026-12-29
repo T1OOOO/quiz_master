@@ -10130,5 +10130,907 @@
       "clue": "Задорный русский деревенский куплет в четыре строки под гармонь.",
       "clueEn": "A cheeky four-line Russian village ditty sung to the accordion."
     }
+  ],
+  "colors": [
+    {
+      "ru": "Красный",
+      "en": "Red",
+      "text": "На краю радуги, по соседству с оранжевым, лежит цвет самых длинных волн, какие различает человеческий глаз. Ещё в каменном веке люди рисовали им на стенах пещер, растирая природную охру. В русском языке это слово долго означало «красивый», отсюда Красная площадь и красна девица. Сегодня им горят запрещающий сигнал светофора и пожарные машины, потому что такое пятно трудно пропустить.",
+      "english": "At one edge of the rainbow, next to orange, sits the colour of the longest light waves the human eye can see. Stone Age people already painted cave walls with it, grinding natural ochre. In Russian the word for it long meant beautiful, which explains the name of Red Square in Moscow. Today it glows on stop lights and covers many fire engines, since a patch of it is very hard to overlook.",
+      "source": "https://en.wikipedia.org/wiki/Red",
+      "clue": "Им горит запрещающий сигнал светофора и пылает зрелый мак.",
+      "clueEn": "It glows on the stop light and blazes in a field of poppies."
+    },
+    {
+      "ru": "Оранжевый",
+      "en": "Orange",
+      "text": "Тёплый сосед красного и жёлтого долго обходился в Европе без собственного имени, и его называли просто жёлто-красным. Английское название пришло от апельсина, а русское восходит к французскому слову с тем же корнем. Художники получали такой тон из минерала реальгара или смешивая две краски. Нидерланды сделали его цветом королевского дома и спортивных болельщиков, а на море он помогает заметить спасательный жилет.",
+      "english": "This warm neighbour of red and yellow went without a name of its own in Europe for a long time and was simply called yellow-red. The English word comes from the fruit, which arrived with its name by way of Persian, Arabic and Old French. Painters once got the shade from the mineral realgar or by mixing two paints. The Netherlands made it the colour of its royal house and sports fans, and at sea it helps rescuers spot a life jacket.",
+      "source": "https://en.wikipedia.org/wiki/Orange_(colour)",
+      "clue": "Цвет спелой тыквы, морковки и формы нидерландских болельщиков.",
+      "clueEn": "The shade of a ripe pumpkin, a carrot and Dutch football fans."
+    },
+    {
+      "ru": "Жёлтый",
+      "en": "Yellow",
+      "text": "Среди чистых цветов радуги этот выглядит самым светлым, а располагается он между оранжевым и зелёным. Художники брали его из охры, из ядовитого аурипигмента, а позже из кадмиевых красок. В императорском Китае особый его оттенок был привилегией государя, и простым людям носить такую одежду запрещалось. Нью-йоркские такси красят именно так, чтобы машину было видно издалека в плотном потоке.",
+      "english": "Of all the pure colours in the rainbow this one looks the lightest, and it sits between orange and green. Painters took it from ochre, from poisonous orpiment and later from cadmium paints. In imperial China a particular shade of it was the privilege of the emperor, and ordinary people were forbidden to wear such clothes. New York cabs are painted this way so that they can be picked out from far off in heavy traffic.",
+      "source": "https://en.wikipedia.org/wiki/Yellow",
+      "clue": "Цвет лимонной кожуры, одуванчика и нью-йоркского такси.",
+      "clueEn": "The colour of lemon peel, dandelions and New York taxis."
+    },
+    {
+      "ru": "Зелёный",
+      "en": "Green",
+      "text": "Между жёлтым и синим расположен цвет, к которому наш глаз особенно чувствителен. Летний лес обязан им хлорофиллу: это вещество поглощает в основном красные и синие лучи, а остальное отражает. Его русское название родственно слову «золото», а английское глаголу со значением «расти». В XIX веке модные обои красили ядовитой краской с мышьяком, а теперь этот же цвет разрешает пешеходу идти.",
+      "english": "Between yellow and blue lies the colour our eyes are especially sensitive to. A summer forest owes it to chlorophyll, which absorbs mostly red and blue light and reflects much of the rest. Its Russian name is related to the word for gold, and the English one to the verb to grow. In the nineteenth century fashionable wallpapers were dyed with a poisonous arsenic pigment of this kind, while today the same colour tells a pedestrian to walk.",
+      "source": "https://en.wikipedia.org/wiki/Green",
+      "clue": "Так выглядит молодая листва и разрешающий сигнал перехода.",
+      "clueEn": "Young leaves wear it, and so does the signal that lets you walk."
+    },
+    {
+      "ru": "Голубой",
+      "en": "Sky blue",
+      "text": "Русский язык выделяет этот светлый тон в самостоятельный цвет, тогда как англичанину он кажется лишь разновидностью синего. Так выглядит ясное небо: воздух рассеивает коротковолновые лучи гораздо сильнее длинных, и это явление называют рэлеевским рассеянием. Название в русском языке связывают с сизым отливом голубиного оперения. Им рисуют незабудки, лёд на картинах и флаг ООН.",
+      "english": "Russian treats this pale tone as a separate basic colour, while an English speaker usually sees it as just a kind of blue. It is the look of a clear sky: air scatters short light waves far more strongly than long ones, an effect known as Rayleigh scattering. The Russian name is usually linked to the bluish sheen on a pigeon's feathers. You meet it in forget-me-nots, in painted ice and on the flag of the United Nations.",
+      "source": "https://en.wikipedia.org/wiki/Sky_blue",
+      "clue": "Такими кажутся ясный полдень над головой и лепестки незабудки.",
+      "clueEn": "A clear noon overhead and forget-me-not petals look like this."
+    },
+    {
+      "ru": "Синий",
+      "en": "Blue",
+      "text": "Глубокий тон между зелёным и фиолетовым напоминает море вдали и вечернее небо. У древнегреческих поэтов для него почти нет отдельного слова, и Гомер называет море винноцветным. В живой природе такой пигмент редок: крылья бабочки морфо сияют благодаря микроскопическому строению чешуек, которое отбирает нужные лучи. Художники веками платили огромные деньги за ультрамарин из афганского лазурита.",
+      "english": "This deep tone between green and violet recalls distant sea water and the evening sky. Ancient Greek poets had hardly any separate word for it, and Homer famously calls the sea wine-dark. A true pigment of this kind is rare in living things: the wings of the morpho butterfly shine because tiny structures on their scales pick out the right light. For centuries painters paid huge sums for ultramarine made from Afghan lapis lazuli.",
+      "source": "https://en.wikipedia.org/wiki/Blue",
+      "clue": "Цвет василька, рабочих джинсов и краски из афганского лазурита.",
+      "clueEn": "The hue of cornflowers, work jeans and paint from lapis lazuli."
+    },
+    {
+      "ru": "Фиолетовый",
+      "en": "Violet",
+      "text": "Радуга заканчивается этим цветом: за ним начинается ультрафиолет, невидимый человеческому глазу. Ему соответствуют самые короткие волны видимого света, а рядом в спектре стоит синий. Его название происходит от фиалки, скромного весеннего цветка, который по-латыни зовётся viola. Ньютон включил его в свой знаменитый ряд из семи цветов, который он сравнивал с нотами гаммы.",
+      "english": "The rainbow ends with this colour, and beyond it begins ultraviolet light, which human eyes cannot see. It matches the shortest waves of visible light and stands next to blue in the spectrum. The name comes from a small spring flower, known in Latin as viola. Isaac Newton included it in his famous series of seven colours, which he compared with the notes of a musical scale.",
+      "source": "https://en.wikipedia.org/wiki/Violet_(color)",
+      "clue": "Последняя полоса радуги, за которой глаз уже ничего не различает.",
+      "clueEn": "The last band of the rainbow, beyond which our eyes see nothing."
+    },
+    {
+      "ru": "Пурпурный",
+      "en": "Purple",
+      "text": "Этот насыщенный тон рождается из смеси красного и синего, и в радуге его нет: ни одна длина волны не даёт такого ощущения. В древности краску для него добывали из морских моллюсков, причём для одного плаща требовались тысячи раковин. Славились этим промыслом финикийцы из города Тира. Дорогая ткань стала знаком царей и высших сановников, а в Византии о наследниках говорили «рождённый в порфире».",
+      "english": "This rich tone is born from a mix of red and blue, and you will not find it in the rainbow, since no single wavelength produces the sensation. In antiquity the dye was taken from sea snails, and thousands of shells were needed for a single cloak. The Phoenicians of Tyre were famous for the trade. The costly cloth marked kings and high officials, and Byzantine heirs born to a reigning emperor were called born in the purple.",
+      "source": "https://en.wikipedia.org/wiki/Purple",
+      "clue": "Царский тон античных мантий, который добывали из морских улиток.",
+      "clueEn": "The royal shade of ancient robes, once harvested from sea snails."
+    },
+    {
+      "ru": "Розовый",
+      "en": "Pink",
+      "text": "Светлый родственник красного получается, когда к нему щедро добавляют белил. Русское название напоминает о розе, а английское связывают с гвоздикой, которую в Англии называли pink из-за резных, словно выкроенных зубчиками лепестков. В Европе XVIII века такие наряды носили и дамы, и кавалеры, а маркиза де Помпадур особенно любила этот тон на севрском фарфоре. Фламинго приобретают его благодаря пище с каротиноидами.",
+      "english": "This pale relative of red appears when plenty of white is added to it. The Russian name recalls the rose, while the English one is linked with a garden flower of the carnation family, whose petal edges look cut with pinking shears. In eighteenth-century Europe both ladies and gentlemen dressed in it, and Madame de Pompadour was fond of the shade on Sèvres porcelain. Flamingos get their colouring from carotenoids in the small creatures and algae they eat.",
+      "source": "https://en.wikipedia.org/wiki/Pink",
+      "clue": "Оттенок фламинго, сахарной ваты и вишнёвого цветения.",
+      "clueEn": "The tint of flamingos, candyfloss and cherry trees in bloom."
+    },
+    {
+      "ru": "Коричневый",
+      "en": "Brown",
+      "text": "По сути это затемнённый оранжевый: глаз видит его только на фоне чего-то более светлого, и в радуге такой полосы нет. Русское слово произошло от корицы, душистой коры тропического дерева. Художники получали краски из земли, например из умбры и сиены, а также из сепии, выделяемой каракатицей. Шоколад, кофейные зёрна, кора деревьев и медвежья шкура делают этот тон одним из самых привычных.",
+      "english": "In essence this is a darkened orange: the eye sees it only against something lighter, and the rainbow has no such band. The Russian word for it comes from cinnamon, the fragrant bark of a tropical tree. Painters obtained paints of this family from earths such as umber and sienna, and also from sepia, the ink of the cuttlefish. Chocolate, coffee beans, tree trunks and a bear's coat make it one of the most familiar tones around us.",
+      "source": "https://en.wikipedia.org/wiki/Brown",
+      "clue": "Цвет шоколада, древесной коры и жареных кофейных зёрен.",
+      "clueEn": "The shade of chocolate, tree bark and roasted coffee beans."
+    },
+    {
+      "ru": "Чёрный",
+      "en": "Black",
+      "text": "Самый тёмный из цветов появляется там, где поверхность поглощает почти весь упавший на неё свет. Ещё пещерные художники рисовали древесным углём, а писцы готовили чернила из сажи. Типографская краска на её основе помогла напечатать бесчисленные книги. Испанская знать XVI века считала такой костюм верхом строгой элегантности, а в XX веке Коко Шанель превратила маленькое платье этого тона в классику гардероба.",
+      "english": "The darkest of colours appears where a surface swallows nearly all the light that falls on it. Cave artists already drew with charcoal, and scribes prepared ink from soot. Printing ink based on the same carbon helped to produce countless books. Spanish nobles of the sixteenth century considered such a suit the height of grave elegance, and in the twentieth century Coco Chanel turned a little dress of this colour into a wardrobe classic.",
+      "source": "https://en.wikipedia.org/wiki/Black",
+      "clue": "Цвет сажи, безлунной ночи и клавиш-диезов на рояле.",
+      "clueEn": "The colour of soot, a moonless night and the sharps on a piano."
+    },
+    {
+      "ru": "Белый",
+      "en": "White",
+      "text": "Свежий снег выглядит так потому, что мелкие кристаллы льда рассеивают все видимые лучи примерно одинаково. То же происходит в облаках, молочной пене и кусочке мела. Художники веками писали свинцовыми белилами, хотя они ядовиты, а позже перешли на цинковые и титановые. Во многих странах Европы это цвет свадебного платья, моду на которое укрепила королева Виктория, а в ряде стран Азии его носят в знак траура.",
+      "english": "Fresh snow looks like this because tiny ice crystals scatter all visible wavelengths about equally. The same happens in clouds, in the foam on milk and in a stick of chalk. For centuries artists painted with lead pigment despite its poison, and later moved to zinc and titanium. In much of Europe this is the colour of a wedding dress, a fashion that Queen Victoria helped to establish, while in parts of Asia people wear it in mourning.",
+      "source": "https://en.wikipedia.org/wiki/White",
+      "clue": "Так выглядят свежий снег, школьный мел и чистый лист бумаги.",
+      "clueEn": "Fresh snow, school chalk and a clean sheet of paper share it."
+    },
+    {
+      "ru": "Серый",
+      "en": "Gray",
+      "text": "Спокойный посредник между чёрным и белым не имеет собственного места в спектре. Таким бывает небо в пасмурный день, шерсть волка, гранитная мостовая и голубиное крыло. Живописцы создали целую технику, гризайль, где изображение строится только его ступенями и порой так искусно подражает каменной скульптуре, что зритель обманывается. В русской речи им называют и всё неприметное: серые будни, серый кардинал.",
+      "english": "This quiet go-between of black and white has no place of its own in the spectrum. An overcast sky, a wolf's fur, granite paving and a pigeon's wing can all look this way. Painters developed a whole technique, grisaille, in which a picture is built only from its steps, sometimes imitating stone sculpture so well that viewers are fooled. In everyday speech it also stands for the dull and unremarkable, as in a grey day or a grey cardinal.",
+      "source": "https://en.wikipedia.org/wiki/Grey",
+      "clue": "Цвет пасмурного неба, волчьей шубы и тонкого слоя пепла.",
+      "clueEn": "An overcast sky, a wolf's coat and fine ash all have this look."
+    },
+    {
+      "ru": "Кармин",
+      "en": "Carmine",
+      "text": "Этот густой красный с холодным отливом получают из кошенили, крошечных насекомых, живущих на кактусах. Народы Мексики и Перу красили ими ткани задолго до прихода европейцев. Испанцы везли высушенных насекомых за океан и долго скрывали их происхождение, так что многие в Европе принимали крупинки за семена. Кармин до сих пор добавляют в акварель, помаду и некоторые сладости.",
+      "english": "This dense red with a cool cast is obtained from cochineal, tiny insects that live on cacti. Peoples of Mexico and Peru dyed cloth with them long before Europeans arrived. The Spaniards shipped the dried insects across the ocean and guarded their nature for a long time, so that many in Europe took the grains for seeds. The pigment is still used in watercolours, lipstick and some sweets.",
+      "source": "https://en.wikipedia.org/wiki/Carmine",
+      "clue": "Красная краска, которую дают насекомые, живущие на кактусах.",
+      "clueEn": "A red colouring that comes from insects living on cacti."
+    },
+    {
+      "ru": "Алый",
+      "en": "Scarlet",
+      "text": "Яркий красный с лёгким оранжевым жаром заметно светлее и веселее багрового. Его английское название когда-то обозначало дорогую ткань, а уже потом перешло на цвет. Мантии такого тона носят кардиналы Католической церкви, напоминая о готовности служить до пролития крови. В повести Александра Грина девушка Ассоль ждёт корабль именно с такими парусами, и эта мечта стала в России символом надежды.",
+      "english": "A vivid red with a slight orange heat, it is noticeably lighter and livelier than crimson. The English name first meant an expensive kind of cloth and only later passed to the colour itself. Cardinals of the Catholic Church wear robes of this shade as a reminder of readiness to serve even to the shedding of blood. In a story by Alexander Grin a girl named Assol waits for a ship with such sails, a dream that became a Russian symbol of hope.",
+      "source": "https://en.wikipedia.org/wiki/Scarlet_(color)",
+      "clue": "Такими были паруса, которых ждала Ассоль, и мантии кардиналов.",
+      "clueEn": "The shade of the sails Assol awaited and of cardinals' robes."
+    },
+    {
+      "ru": "Багровый",
+      "en": "Crimson",
+      "text": "Тёмный, тяжёлый красный с уклоном в пурпур напоминает грозовой закат или спелую вишню. Старинную краску такого рода готовили из кермеса, насекомых со средиземноморских дубов, и к их арабскому названию восходит английское имя цвета. По-русски есть и глагол «багроветь»: так говорят о лице, налившемся кровью от гнева или натуги. Поэты часто одевают в него осенние леса, как в знаменитых пушкинских строках о багреце и золоте.",
+      "english": "A dark, heavy red leaning towards purple, it recalls a stormy sunset or a ripe cherry. An old dye of this family was made from kermes, insects that lived on Mediterranean oaks, and the English word itself goes back to their Arabic name. Russian has a verb from the colour's name, used of a face flushed with anger or strain. Poets often dress autumn forests in it, as in Pushkin's famous lines about woods clad in purple and gold.",
+      "source": "https://en.wikipedia.org/wiki/Crimson",
+      "clue": "Густой тёмный тон грозового заката и лица, налитого гневом.",
+      "clueEn": "A heavy dark tone of stormy sunsets and faces flushed with rage."
+    },
+    {
+      "ru": "Киноварь",
+      "en": "Vermilion",
+      "text": "Киноварь отличается ярким красным тоном с тёплым оранжевым отсветом. Так называют минерал, соединение ртути с серой, и краску, которую из него растирают, поэтому обращаться с ней приходилось осторожно. В Китае ею окрашивали резные лаковые изделия, а в средневековых рукописях выводили заглавные буквы и заголовки. Римляне ценили испанские рудники Альмадена, а на древнерусских иконах она пылает в плащах святых.",
+      "english": "Bright red with a warm orange glow, this pigment was first ground from cinnabar, a mineral of mercury and sulphur, so it had to be handled with care. Chinese craftsmen used it to colour carved lacquerware, and medieval scribes picked out initials and headings with it. The Romans prized the Spanish mines of Almadén as a source of the ore. On old Russian icons it blazes in the cloaks of saints.",
+      "source": "https://en.wikipedia.org/wiki/Vermilion",
+      "clue": "Краска из ртутного минерала, горящая на китайском резном лаке.",
+      "clueEn": "A pigment from a mercury mineral, seen on carved Chinese lacquer."
+    },
+    {
+      "ru": "Бордовый",
+      "en": "Burgundy",
+      "text": "Благородный тёмно-красный с лиловым или коричневатым оттенком получил имя от вина. Любопытно, что по-русски он напоминает о Бордо, а по-английски о Бургундии, другой винной области Франции. Он глубже алого и мягче багрового, поэтому хорошо смотрится на бархате, кожаных переплётах и театральных креслах. Паспорта многих стран Европейского союза имеют обложку именно такого тона.",
+      "english": "This noble dark red with a purplish or brownish cast takes its name from wine. Curiously, the Russian word recalls Bordeaux, while the English one points to Burgundy, another famous wine region of France. Deeper than scarlet and softer in effect than a bright red, it looks well on velvet, leather bindings and theatre seats. The passports of many European Union countries have covers in just this shade.",
+      "source": "https://en.wikipedia.org/wiki/Burgundy_(color)",
+      "clue": "Тон выдержанного красного вина и обложек многих паспортов Европы.",
+      "clueEn": "The shade of aged red wine and of many European passports."
+    },
+    {
+      "ru": "Марена",
+      "en": "Alizarin crimson",
+      "text": "Марена красильная, невысокое растение с цепкими стеблями, прячет в корнях одну из самых стойких красных красок древности. Ткани, окрашенные ею, нашли в гробнице Тутанхамона, а позже она шла на мундиры европейских армий. В 1868 году немецкие химики Гребе и Либерман получили её главное красящее вещество, ализарин, искусственно. После этого обширные плантации во Франции и Голландии быстро пришли в упадок.",
+      "english": "The madder plant, a low herb with clinging stems, hides in its roots one of the most durable red dyes of the ancient world. Cloth coloured with it was found in the tomb of Tutankhamun, and later it dyed the uniforms of European armies. In 1868 the German chemists Graebe and Liebermann produced its main colouring substance, alizarin, in the laboratory. After that the large plantations in France and the Netherlands quickly fell into decline.",
+      "source": "https://en.wikipedia.org/wiki/Alizarin",
+      "clue": "Красная краска из корней растения, позже повторённая химиками.",
+      "clueEn": "A red dye from plant roots that chemists later learned to make."
+    },
+    {
+      "ru": "Терракотовый",
+      "en": "Terracotta",
+      "text": "Приглушённый рыже-красный тон повторяет обожжённую глину: по-итальянски его имя значит «обожжённая земля». Окраску черепкам придают соединения железа, которые краснеют в жаркой печи при доступе воздуха. Из такого материала сделаны тысячи воинов в гробнице первого императора Китая, греческие статуэтки из Танагры и черепица южных городов. В интерьерах он напоминает о тёплом Средиземноморье.",
+      "english": "This muted reddish orange copies fired clay, and its Italian name means baked earth. The colour of the pottery comes from iron compounds, which turn red in a hot kiln when air is available. The same material gave us the thousands of warriors buried with the first emperor of China, the little Greek figurines of Tanagra and the roof tiles of southern towns. Indoors the shade brings to mind the warm Mediterranean.",
+      "source": "https://en.wikipedia.org/wiki/Terracotta",
+      "clue": "Тёплый тон цветочных горшков и черепичных крыш юга.",
+      "clueEn": "The warm tone of flower pots and sunlit southern roof tiles."
+    },
+    {
+      "ru": "Коралловый",
+      "en": "Coral",
+      "text": "Нежный розовато-оранжевый цвет, хотя самый ценный средиземноморский материал, давший ему имя, бывает и густо-красным. Это известковый скелет колонии крошечных морских животных, а вовсе не камень и не растение. Из него издавна вырезали бусы и амулеты, а мастера из итальянского Торре-дель-Греко прославились такой работой. По греческому мифу, ветви появились там, где морские травы коснулись головы Медузы.",
+      "english": "A soft pinkish orange gives this shade its character, although the prized Mediterranean material behind the name can be a deep red. It is the limy skeleton of a colony of tiny sea animals, neither a stone nor a plant. People have long carved it into beads and amulets, and craftsmen of Torre del Greco in Italy became famous for the work. A Greek myth says the branches appeared where seaweed touched the severed head of Medusa.",
+      "source": "https://en.wikipedia.org/wiki/Coral_(color)",
+      "clue": "Розовато-оранжевый тон бус из скелетов крошечных морских существ.",
+      "clueEn": "A pinkish orange of beads carved from tiny sea animals' skeletons."
+    },
+    {
+      "ru": "Лососёвый",
+      "en": "Salmon",
+      "text": "Мягкий розово-оранжевый тон знаком каждому по ломтику благородной рыбы. Сама она такой краски не производит: пигмент астаксантин попадает в мясо с мелкими рачками, которыми питаются обитатели океана. На фермах его добавляют в корм, иначе филе вышло бы бледным. Деловая газета Financial Times печатается на бумаге похожего оттенка, и по ней издание легко узнать в киоске. В одежде этот цвет считают спокойной летней классикой.",
+      "english": "Everyone knows this gentle pinkish orange from a slice of the fish that shares its name. The animal does not make the colouring itself: the pigment astaxanthin reaches its flesh through the small crustaceans it feeds on in the ocean. Fish farms add it to the feed, otherwise the fillets would turn out pale. The Financial Times is printed on paper of a similar tint, which makes it easy to spot on a newsstand. In clothing it is a calm summer favourite.",
+      "source": "https://en.wikipedia.org/wiki/Salmon_(color)",
+      "clue": "Тон ломтика красной рыбы на бутерброде, розовый с оранжевым.",
+      "clueEn": "The pinkish orange of a smoked fish slice on a bagel."
+    },
+    {
+      "ru": "Рубиновый",
+      "en": "Ruby",
+      "text": "Глубокий сочный красный с холодной искрой назван по драгоценному камню, чьё имя восходит к латинскому слову «красный». Сам камень представляет разновидность корунда, а окраску ему даёт примесь хрома. Крупные чистые экземпляры издавна добывали в Мьянме. Первый лазер, построенный в 1960 году, работал на искусственном кристалле такого рода, а звёзды на башнях Московского Кремля светятся похожим цветом благодаря особому стеклу.",
+      "english": "A deep, juicy red with a cool sparkle, it is named after a gem whose name goes back to the Latin word for red. The stone is a variety of corundum, and traces of chromium give it its colour. Fine large specimens have long been mined in Myanmar. The first laser, built in 1960, worked with a synthetic crystal of this kind, and the stars on the towers of the Moscow Kremlin shine in a similar hue thanks to special glass.",
+      "source": "https://en.wikipedia.org/wiki/Ruby_(color)",
+      "clue": "Цвет стекла кремлёвских звёзд и драгоценной разновидности корунда.",
+      "clueEn": "The hue of a precious corundum and the glass of Kremlin stars."
+    },
+    {
+      "ru": "Кирпичный",
+      "en": "Brick red",
+      "text": "Земляной красно-коричневый тон знаком по стенам старых фабрик, крепостей и домов. Он появляется при обжиге, когда содержащееся в глине железо соединяется с кислородом, а без такого доступа воздуха черепок может выйти серым или тёмным. Стены Московского Кремля сложены из этого материала в конце XV века при участии итальянских мастеров, хотя позже их не раз красили. Он спокоен, не кричит и хорошо дружит с зеленью сада.",
+      "english": "This earthy reddish brown is familiar from the walls of old factories, fortresses and houses. It appears during firing, when iron in the clay combines with oxygen, and without enough air the piece may come out grey or dark instead. The walls of the Moscow Kremlin were built of this material in the late fifteenth century with the help of Italian masters, though they have been painted many times since. The shade is calm and sits well beside garden greenery.",
+      "source": "https://en.wikipedia.org/wiki/Fire_brick",
+      "clue": "Красно-коричневый тон обожжённых блоков в старой кладке.",
+      "clueEn": "The reddish brown of fired blocks in an old factory wall."
+    },
+    {
+      "ru": "Малиновый",
+      "en": "Raspberry",
+      "text": "Сочный красный с розово-лиловым отливом повторяет спелую лесную ягоду. Он холоднее алого и ярче бордового, поэтому охотно появляется на платьях, беретах и в кондитерских витринах. Выражение «малиновый звон» с ягодой не связано: по распространённой версии, оно восходит к фламандскому городу Мехелену, по-французски Малину, славному своими колоколами. В девяностые годы в России запомнились пиджаки именно такого цвета.",
+      "english": "A juicy red with a pinkish purple cast, this shade copies the ripe woodland berry. It is cooler than scarlet and brighter than burgundy, so it turns up readily on dresses, berets and pastry shop counters. Russians speak of a soft, rich bell chime with the same word, though by a common account that phrase comes from the Flemish town of Mechelen, Malines in French, renowned for its bells. Jackets of this colour marked Russia's nineties.",
+      "source": "https://en.wikipedia.org/wiki/Raspberry_(color)",
+      "clue": "Сладкий ягодный красный, каким стали знамениты пиджаки девяностых.",
+      "clueEn": "A sweet berry red, famous from jackets of nineties Russia."
+    },
+    {
+      "ru": "Фуксия",
+      "en": "Fuchsia",
+      "text": "Яркий розово-лиловый тон, заметно холоднее обычного розового, получил имя от кустарника с цветками, похожими на серьги. Растение описал французский монах Шарль Плюмье, побывавший на Карибах, и назвал в честь немецкого ботаника XVI века Леонхарта Фукса. На экранах этот цвет ничем не отличается от мадженты: красный и синий горят в полную силу. Немецкая фамилия Fuchs переводится как «лиса», хотя лисьей рыжины в оттенке нет совсем.",
+      "english": "This vivid purplish pink, noticeably cooler than ordinary pink, takes its name from a shrub whose flowers dangle like earrings. The French friar Charles Plumier, who travelled in the Caribbean, described the plant and named it after the 16th-century German botanist Leonhart Fuchs. On screens the colour is identical to magenta, with red and blue shining at full strength. The surname Fuchs is German for fox, although there is nothing foxy red about this shade.",
+      "source": "https://en.wikipedia.org/wiki/Fuchsia_(color)",
+      "clue": "Оттенок цветков-серёжек, носящих фамилию немецкого ботаника.",
+      "clueEn": "The shade of dangling blooms that carry a German botanist's surname."
+    },
+    {
+      "ru": "Маджента",
+      "en": "Magenta",
+      "text": "Насыщенный пурпурно-розовый лежит между красным и фиолетовым, но в радуге его не найти: такого света с одной длиной волны не существует, и мозг создаёт его из красных и синих лучей. Анилиновый краситель, полученный в Лионе в 1859 году, вскоре переименовали в честь битвы при итальянском городке Маджента. Сегодня это одна из трёх цветных красок полиграфии, так что крошечные точки такого тона есть почти в каждом глянцевом журнале.",
+      "english": "This intense purplish pink sits between red and violet, yet you will not find it in a rainbow: no single wavelength of light produces it, and the brain builds it from red and blue signals. An aniline dye made in Lyon in 1859 was soon renamed in honour of the battle fought near the Italian town of Magenta. Today it is one of the three coloured inks of printing, so tiny dots of this tone appear in almost every glossy magazine.",
+      "source": "https://en.wikipedia.org/wiki/Magenta",
+      "clue": "Краска принтера, которой нет в радуге, названная по итальянскому городку.",
+      "clueEn": "A printer's ink missing from the rainbow, named after an Italian town."
+    },
+    {
+      "ru": "Шокирующий розовый",
+      "en": "Shocking pink",
+      "text": "Дерзкий, почти светящийся розовый прославила парижская модельерша итальянского происхождения Эльза Скиапарелли. В 1937 году она выпустила духи Shocking в коробке такого тона, а флакон повторял женский торс по меркам актрисы Мэй Уэст. Рядом с пастельными оттенками этот цвет выглядит настоящим выкриком: в нём много красного и ощутима холодная синева. Свою автобиографию Скиапарелли позже озаглавила Shocking Life.",
+      "english": "This daring, almost glowing pink was made famous by Elsa Schiaparelli, an Italian-born designer working in Paris. In 1937 she launched a perfume called Shocking, boxed in this very tone, with a bottle shaped like a female torso based on the figure of the actress Mae West. Next to pastel shades the colour sounds like a shout, full of red with a clear cool touch of blue. Schiaparelli later gave her autobiography the title Shocking Life.",
+      "source": "https://en.wikipedia.org/wiki/Shocking_pink",
+      "clue": "Кричащий тон, ставший визитной карточкой Эльзы Скиапарелли.",
+      "clueEn": "The loud tone that became Elsa Schiaparelli's signature."
+    },
+    {
+      "ru": "Розовый Бейкера — Миллера",
+      "en": "Baker-Miller pink",
+      "text": "Этот сочный, чуть конфетный тон называют ещё «розовым для вытрезвителя». В конце 1970-х исследователь Александр Шаусс уверял, что он быстро унимает агрессию, и в 1979 году так выкрасили камеру в военно-морской исправительной части в Сиэтле. Имя оттенку дали фамилии двух офицеров, решившихся на опыт, Бейкера и Миллера. Идею подхватили и в других местах заключения, однако позднейшие проверки успокаивающего действия не подтвердили.",
+      "english": "This rich, slightly candy-like tone is also nicknamed drunk tank pink. In the late 1970s the researcher Alexander Schauss claimed that it quickly curbed aggression, and in 1979 a cell at a naval correctional facility in Seattle was painted with it. The shade was named after the two officers who agreed to the experiment, Baker and Miller. Other places of detention took up the idea, but later studies did not confirm any calming effect.",
+      "source": "https://en.wikipedia.org/wiki/Baker-Miller_pink",
+      "clue": "Им красили тюремные камеры в надежде усмирить буйных.",
+      "clueEn": "Prison cells were painted with it in hope of taming the unruly."
+    },
+    {
+      "ru": "Персиковый",
+      "en": "Peach",
+      "text": "Мягкий тёплый тон между розовым и светло-оранжевым напоминает сочную мякоть спелого плода. Само дерево происходит из Китая, но в Европу попало через Персию, и память об этом сохранилась в названии: латинское persicum malum означало «персидское яблоко». Оттенок любят в интерьерах, одежде и румянах, потому что он идёт к самым разным цветам кожи. Институт Pantone объявил его вариант Peach Fuzz главным цветом 2024 года.",
+      "english": "This soft warm tone between pink and light orange recalls the juicy flesh of a ripe fruit. The tree itself comes from China but reached Europe by way of Persia, and the name still remembers that journey: the Latin persicum malum meant Persian apple. The shade is popular in interiors, clothing and blusher because it flatters many different complexions. The Pantone Color Institute chose a version called Peach Fuzz as its colour of the year for 2024.",
+      "source": "https://en.wikipedia.org/wiki/Peach_(color)",
+      "clue": "Нежный тон мякоти плода, чьё имя указывает на Персию.",
+      "clueEn": "The tender tone of a fruit flesh whose name points to Persia."
+    },
+    {
+      "ru": "Мандариновый",
+      "en": "Tangerine",
+      "text": "Звонкий оранжевый, чуть краснее апельсинового, повторяет кожуру небольшого, легко очищающегося цитруса. Английское слово tangerine связано с марокканским портом Танжер, через который такие плоды когда-то везли в Европу. Русское название, по одной из версий, напоминает о ярких одеждах китайских чиновников, которых европейцы называли мандаринами. В России этот цвет и запах свежей кожуры прочно связаны с новогодним столом и зимними праздниками.",
+      "english": "This ringing orange, a little redder than the colour of an ordinary orange, copies the skin of a small citrus that peels with ease. The English word tangerine is linked to the Moroccan port of Tangier, through which such fruit was once shipped to Europe. The Russian name, according to one account, recalls the bright robes of the Chinese officials whom Europeans called mandarins. In Russia the colour and the scent of fresh peel belong firmly to New Year.",
+      "source": "https://en.wikipedia.org/wiki/Tangerine_(color)",
+      "clue": "Кожура маленького цитруса, чьё английское имя ведёт в Марокко.",
+      "clueEn": "The peel of a small citrus whose English name leads to Morocco."
+    },
+    {
+      "ru": "Янтарный",
+      "en": "Amber",
+      "text": "Тёплый жёлто-оранжевый тон с медовым отливом назван по окаменевшей смоле древних деревьев, в которой иногда сохраняются насекомые. Много такой смолы добывают на балтийском побережье под Калининградом. В Британии именно так называют средний сигнал светофора, который по-русски зовут жёлтым. Знаменитую Янтарную комнату прусский король подарил Петру I в 1716 году; она пропала в годы Второй мировой войны, а в 2003 году открылась её воссозданная копия.",
+      "english": "This warm yellow-orange with a honeyed glow is named after the fossilised resin of ancient trees, which sometimes preserves insects inside. Much of it is mined on the Baltic coast near Kaliningrad. In Britain the word names the middle traffic light, which Russians call yellow. The celebrated room lined with this material was a gift from the Prussian king to Peter the Great in 1716; it vanished during the Second World War, and a recreation opened in 2003.",
+      "source": "https://en.wikipedia.org/wiki/Amber_(color)",
+      "clue": "Средний сигнал британского светофора и цвет древней смолы.",
+      "clueEn": "The middle light on British roads and the colour of ancient resin."
+    },
+    {
+      "ru": "Шафрановый",
+      "en": "Saffron",
+      "text": "Золотисто-оранжевый цвет обязан именем пряности, которую получают из рылец осеннего крокуса. В каждом цветке их всего три, и собирают тонкие красные нити вручную, поэтому пряность так дорога. Сами нити тёмно-красные, а в воде или рисе дают солнечную желтизну. Так называют оттенок одеяний многих буддийских монахов и верхней полосы флага Индии, где он соседствует с белой и зелёной. В кухне он узнаётся по испанской паэлье и миланскому ризотто.",
+      "english": "This golden orange owes its name to a spice made from the stigmas of an autumn crocus. Each flower has only three of them, and the thin red threads are picked by hand, which explains the high price. The threads are dark red, yet in water or rice they release a sunny yellow. The word describes the robes of many Buddhist monks and the top stripe of India's flag, above the white and green ones. In cooking it is familiar from Spanish paella and Milanese risotto.",
+      "source": "https://en.wikipedia.org/wiki/Saffron_(color)",
+      "clue": "Оттенок монашеских одеяний и дорогой пряности из крокуса.",
+      "clueEn": "The hue of monks' robes and of a costly spice from a crocus."
+    },
+    {
+      "ru": "Тыквенный",
+      "en": "Pumpkin",
+      "text": "Плотный, чуть приглушённый оранжевый знаком по корке крупного огородного овоща, который ботаники считают ягодой. Окраску ему дают каротиноиды, те же природные пигменты, что красят морковь. Осенью этот цвет заполняет витрины перед Хэллоуином, хотя в Ирландии фонари со страшными рожицами когда-то вырезали из репы. В сказке Шарля Перро фея превращает такой плод в карету для Золушки, и с тех пор округлый оранжевый экипаж рисуют во множестве книг.",
+      "english": "This dense, muted orange is familiar from the rind of a large garden vegetable that botanists class as a berry. It gets its colour from carotenoids, the same natural pigments that tint carrots. In autumn the shade fills shop windows before Halloween, although in Ireland lanterns with scary faces were once carved from turnips. In Charles Perrault's tale a fairy turns such a fruit into a coach for Cinderella, and a round orange carriage has appeared in many books.",
+      "source": "https://en.wikipedia.org/wiki/Pumpkin_(color)",
+      "clue": "Цвет хэллоуинских фонарей и кареты Золушки до превращения.",
+      "clueEn": "The colour of Halloween lanterns and of Cinderella's future coach."
+    },
+    {
+      "ru": "Медный",
+      "en": "Copper",
+      "text": "Тёплый красновато-оранжевый с металлическим отсветом повторяет свежую поверхность одного из первых металлов, освоенных человеком. Латинское cuprum связывают с островом Кипр, где в древности его добывали в изобилии. Так говорят о рыжих волосах, осенней листве, кастрюлях и крышах. Со временем на воздухе металл темнеет, а потом покрывается зеленоватой патиной. Именно поэтому статуя Свободы в Нью-Йорке, обшитая его листами, сегодня выглядит не рыжей, а зелёной.",
+      "english": "This warm reddish orange with a metallic gleam matches the fresh surface of one of the first metals people learned to work. The Latin cuprum is linked to the island of Cyprus, where it was mined in abundance in ancient times. The word describes red hair, autumn leaves, saucepans and roofs. Over time the metal darkens in the open air and then gains a greenish patina. That is why the Statue of Liberty in New York, clad in sheets of it, now looks green.",
+      "source": "https://en.wikipedia.org/wiki/Copper_(color)",
+      "clue": "Рыжий блеск металла, который с годами зеленеет на крышах.",
+      "clueEn": "The reddish shine of a metal that turns green on old rooftops."
+    },
+    {
+      "ru": "Охра",
+      "en": "Ochre",
+      "text": "Эту тёплую желтовато-коричневую краску дают глины, окрашенные водными оксидами железа. Она принадлежит к самым древним пигментам: в южноафриканской пещере Бломбос нашли набор для её приготовления возрастом около ста тысяч лет. Ею писали животных на стенах пещеры Ласко, а при нагревании жёлтая разновидность краснеет. Греческое слово ochros означало бледно-жёлтый. Во французской деревне Руссильон дома и скалы до сих пор поражают всеми её оттенками.",
+      "english": "This warm yellowish-brown paint comes from clays tinted by hydrated iron oxides. It ranks among the oldest pigments: a kit for preparing it, about a hundred thousand years old, was found in Blombos Cave in South Africa. Artists used it to paint animals on the walls of Lascaux, and the yellow variety turns red when heated. The Greek word ochros meant pale yellow. In the French village of Roussillon the houses and cliffs still display a dazzling range of its tones.",
+      "source": "https://en.wikipedia.org/wiki/Ochre",
+      "clue": "Глиняная краска, которой рисовали зверей на стенах пещер.",
+      "clueEn": "A clay paint used to draw animals on the walls of caves."
+    },
+    {
+      "ru": "Сиена",
+      "en": "Sienna",
+      "text": "Желтовато-коричневая земляная краска носит имя тосканского города, окрестности которого славились отличной глиной. Она прозрачнее и теплее обычной жёлтой охры, поскольку содержит много оксидов железа и немного марганца. Если прокалить порошок, получается жжёная сиена, сочная красно-коричневая, любимая для тени на лицах и изображения черепичных крыш. Итальянские мастера Возрождения ценили обе разновидности, и они по сей день лежат почти в каждом наборе художника.",
+      "english": "This yellowish-brown earth paint bears the name of a Tuscan city whose surroundings were famous for excellent clay. It is more transparent and warmer than ordinary yellow ochre, since it holds plenty of iron oxides and a little manganese. Roasting the powder gives burnt sienna, a rich reddish brown favoured for shadows on faces and for tiled roofs. Italian Renaissance masters valued both varieties, and they are still found in almost every artist's paint box today.",
+      "source": "https://en.wikipedia.org/wiki/Sienna",
+      "clue": "Тосканская земля, краснеющая после обжига в печи художника.",
+      "clueEn": "A Tuscan earth that turns redder after roasting for the painter."
+    },
+    {
+      "ru": "Умбра",
+      "en": "Umber",
+      "text": "Тёмная земляная краска с оливково-коричневым оттенком содержит оксиды железа и марганца. Название выводят либо из итальянской области Умбрия, либо из латинского слова umbra, «тень», и оба объяснения уместны: художники охотно писали ею затенённые места. Благодаря марганцу умбра в масле сохнет быстро, поэтому годится для подмалёвка. Прокалённая, она становится темнее и теплее. Особенно славилась умбра с Кипра, а Рембрандт постоянно держал эту краску на палитре.",
+      "english": "This dark earth paint with an olive-brown cast contains oxides of iron and manganese. Its name is traced either to the Italian region of Umbria or to the Latin umbra, meaning shadow, and both fit, since painters readily used it for shading. Thanks to the manganese it dries quickly in oil, which makes it handy for underpainting. Roasted, it turns darker and warmer. The kind from Cyprus was especially prized, and Rembrandt used it constantly.",
+      "source": "https://en.wikipedia.org/wiki/Umber",
+      "clue": "Быстро сохнущая бурая земля для теней на старых полотнах.",
+      "clueEn": "A quick-drying dusky earth for the shadows on old canvases."
+    },
+    {
+      "ru": "Сепия",
+      "en": "Sepia",
+      "text": "Мягкий серовато-коричневый тон получил имя от каракатицы, по-латыни и по-гречески sepia. Спасаясь от хищника, этот моллюск выпускает тёмное облако, а люди издавна использовали содержимое его чернильного мешка для письма и рисования. Особенно полюбили такую краску художники конца XVIII и XIX веков, делавшие прозрачные наброски кистью. Позже тем же словом стали называть тонированные фотографии: обработка придавала снимкам коричневатый вид и делала их долговечнее.",
+      "english": "This gentle greyish brown takes its name from the cuttlefish, called sepia in Latin and Greek. Escaping a predator, the mollusc releases a dark cloud, and people have long used the contents of its ink sac for writing and drawing. Artists of the late 18th and 19th centuries grew especially fond of it for translucent brush sketches. Later the same word came to describe toned photographs: the treatment gave prints a brownish look and also helped them last much longer.",
+      "source": "https://en.wikipedia.org/wiki/Sepia_(color)",
+      "clue": "Тон старинных фотокарточек, подаренный морским моллюском.",
+      "clueEn": "The tone of antique photographs, a gift from a sea mollusc."
+    },
+    {
+      "ru": "Мумия коричневая",
+      "en": "Mummy brown",
+      "text": "Эту тёплую полупрозрачную краску действительно готовили из перемолотых египетских мумий с добавлением смол. Европейские живописцы пользовались ею с XVI по начало XX века, ценя за мягкие тени и лессировки. Многие не задумывались, что означает название на тюбике. Говорят, английский художник Эдвард Бёрн-Джонс, узнав правду, торжественно похоронил свой запас в саду. Со временем поставки сырья иссякли, и под прежним именем стали продавать обычные минеральные смеси.",
+      "english": "This warm semi-transparent paint really was made from ground Egyptian mummies mixed with resins. European painters used it from the 16th to the early 20th century, prizing it for soft shadows and glazes. Many never thought about what the label on the tube actually meant. The English artist Edward Burne-Jones is said to have given his supply a solemn burial in the garden on learning the truth. Later the supply ran out, and mineral blends took over the old name.",
+      "source": "https://en.wikipedia.org/wiki/Mummy_brown",
+      "clue": "Жуткая краска, для которой перемалывали обитателей гробниц.",
+      "clueEn": "A macabre paint made by grinding up the dwellers of ancient tombs."
+    },
+    {
+      "ru": "Каштановый",
+      "en": "Chestnut",
+      "text": "Глубокий красновато-коричневый с гладким блеском повторяет кожуру ореха, спрятанного в колючей оболочке. Так описывают прежде всего волосы и конскую шерсть, хотя английское chestnut у лошадей означает рыжую масть. Название пришло в европейские языки из греческого kastanon. Выражение «таскать каштаны из огня» прославила басня Лафонтена: хитрая обезьяна уговорила кота доставать жареные орехи из углей, а съедала добычу сама, пока тот обжигал лапы.",
+      "english": "This deep reddish brown with a smooth sheen copies the shell of a nut hidden in a prickly husk. It most often describes hair and horses, and for horses the English word means a distinctly ginger coat. The name came into European languages from the Greek kastanon. The saying about pulling such nuts out of the fire was made famous by a La Fontaine fable: a sly monkey talks a cat into fishing them from the embers and eats them while the cat burns its paws.",
+      "source": "https://en.wikipedia.org/wiki/Chestnut_(color)",
+      "clue": "Блестящая скорлупа ореха из колючей оболочки и цвет волос.",
+      "clueEn": "The glossy shell from a prickly husk, often used to describe hair."
+    },
+    {
+      "ru": "Шоколадный",
+      "en": "Chocolate",
+      "text": "Густой тёплый коричневый напоминает плитку из перемолотых и обжаренных какао-бобов. Народы Мезоамерики, включая ацтеков, пили горький пенистый напиток из них задолго до прихода испанцев, а слово попало в Европу через испанский язык. Твёрдые плитки появились гораздо позже, в XIX веке. Оттенок ценят в мебели, коже и одежде за ощущение уюта; он темнее каштанового и менее рыжий. Любопытно, что белая разновидность лакомства этого цвета лишена вовсе.",
+      "english": "This dense warm brown recalls a bar made from roasted and ground cocoa beans. Peoples of Mesoamerica, the Aztecs among them, drank a bitter frothy drink of the beans long before the Spanish arrived, and the word reached Europe through Spanish. Solid bars appeared much later, in the 19th century. The shade is valued in furniture, leather and clothing for its cosy feel; it is darker and less ginger than chestnut. White varieties lack it entirely.",
+      "source": "https://en.wikipedia.org/wiki/Chocolate_(color)",
+      "clue": "Оттенок сладкой плитки из обжаренных какао-бобов.",
+      "clueEn": "The hue of a sweet bar made from roasted cacao beans."
+    },
+    {
+      "ru": "Беж",
+      "en": "Beige",
+      "text": "Спокойный светлый песочно-серый тон берёт имя из французского языка, где словом beige называли некрашеную шерсть, сохранившую природный оттенок овечьего руна. Он теплее серого и темнее кремового, легко уживается почти с любыми соседями и потому стал основой тренчей, чулок и неброских интерьеров. В конце XX века такими были корпуса большинства персональных компьютеров и мониторов, так что целую эпоху офисной техники до сих пор вспоминают именно в этом цвете.",
+      "english": "This calm pale sandy grey takes its name from French, where beige referred to undyed wool that kept the natural tint of the fleece. It is warmer than grey and darker than cream, gets along with almost any neighbour, and so became a staple of trench coats, stockings and understated interiors. In the late 20th century most personal computers and monitors had cases of this kind, and a whole era of office equipment is still remembered in exactly this colour.",
+      "source": "https://en.wikipedia.org/wiki/Beige",
+      "clue": "Тон некрашеной шерсти и компьютерных корпусов прошлого века.",
+      "clueEn": "The tone of undyed wool and of last century's computer cases."
+    },
+    {
+      "ru": "Хаки",
+      "en": "Khaki",
+      "text": "Пыльный желтовато-коричневый тон получил имя от персидского слова хак, «пыль», пришедшего в английский через языки Индии. В 1840-х годах британские части в Индии начали носить форму такого цвета, гораздо менее заметную на сухой земле, чем прежние яркие мундиры. Позже практичную ткань переняли многие армии, а затем путешественники и модельеры: из неё шьют брюки, куртки и рюкзаки. В русской речи тем же словом нередко называют и зеленоватый болотный оттенок.",
+      "english": "This dusty yellowish brown gets its name from the Persian word khak, meaning dust, which entered English through the languages of India. In the 1840s British units in India began wearing uniforms of this colour, far harder to spot against dry ground than the bright tunics of earlier days. Many armies later adopted the cloth, as did travellers and designers, who turn it into trousers, jackets and backpacks. Russians often use the word for a swampy green too.",
+      "source": "https://en.wikipedia.org/wiki/Khaki",
+      "clue": "Цвет пыли, в который одели британские части в Индии.",
+      "clueEn": "A dusty colour in which British troops in India were dressed."
+    },
+    {
+      "ru": "Экрю",
+      "en": "Ecru",
+      "text": "Приглушённый сероватый тон с лёгкой желтизной повторяет ткань, которую ещё не отбеливали и не красили. Французское écru значит «сырой, необработанный» и восходит к латинскому crudus. Прежде всего так говорили о льне и шёлке-сырце, сохраняющих природный цвет волокна. Он темнее слоновой кости и чуть прохладнее многих бежевых, и его любят создатели кружев, свадебных платьев и белья. Модные каталоги охотно ставят это изящное слово вместо скромного «суровый».",
+      "english": "This muted greyish tone with a faint yellow cast copies cloth that has been neither bleached nor dyed. The French écru means raw or unprocessed and goes back to the Latin crudus. It was applied above all to linen and raw silk that keep the natural colour of the fibre. It is darker than ivory and a little cooler than many beiges, so makers of lace, wedding gowns and bed linen are fond of it. Fashion catalogues like this elegant word far better than plain unbleached.",
+      "source": "https://en.wikipedia.org/wiki/Ecru",
+      "clue": "Оттенок небелёного льна с изящным французским названием.",
+      "clueEn": "The shade of unbleached linen, known by an elegant French word."
+    },
+    {
+      "ru": "Слоновая кость",
+      "en": "Ivory",
+      "text": "Тёплый белый с едва заметной желтизной назван по материалу бивней, из которого веками резали шахматы, веера и клавиши роялей. Из него и золота Фидий создал знаменитую статую Зевса в Олимпии, причисленную к семи чудесам света. Ради бивней истребляли множество слонов, и с 1989 года международная торговля ими запрещена, а название цвета осталось в тканях и красках. Выражение «башня из слоновой кости» говорит об уединении вдали от житейских забот.",
+      "english": "This warm white with a barely visible yellow tinge is named after the material of tusks, carved for centuries into chessmen, fans and piano keys. Using it together with gold, Phidias created the famous statue of Zeus at Olympia, counted among the Seven Wonders. Countless elephants were killed for their tusks, and since 1989 the ivory trade has been banned, while the name lives on in fabrics and paints. An ivory tower means a retreat far from everyday cares.",
+      "source": "https://en.wikipedia.org/wiki/Ivory_(color)",
+      "clue": "Тёплый белый, как клавиши старинного рояля и бивни.",
+      "clueEn": "A warm white like the keys of an old grand piano and like tusks."
+    },
+    {
+      "ru": "Кремовый",
+      "en": "Cream",
+      "text": "Нежный желтовато-белый тон повторяет жирный слой, который сам собой поднимается на отстоявшемся молоке. Слегка жёлтым его делает каротин из травы, которую едят коровы, поэтому летний продукт нередко ярче зимнего. Такой цвет мягче чисто белого и не режет глаз, отчего его выбирают для стен, бумаги и праздничных платьев. В романе Булгакова «Белая гвардия» кремовые шторы в доме Турбиных становятся образом уюта, за которым хочется укрыться от тревожного мира.",
+      "english": "This delicate yellowish white repeats the rich layer that rises by itself on milk left to stand. Carotene from the grass that cows eat gives it the faint yellow, so the summer product is often brighter than the winter one. The colour is softer than pure white and easy on the eye, which is why it is chosen for walls, paper and festive dresses. In Bulgakov's novel The White Guard the Turbins' blinds of this shade stand for comfort and shelter from a troubled world.",
+      "source": "https://en.wikipedia.org/wiki/Cream_(colour)",
+      "clue": "Мягкий белый с желтинкой, как верхний слой отстоявшегося молока.",
+      "clueEn": "A soft yellowish white, like the top layer on milk left to stand."
+    },
+    {
+      "ru": "Лимонный",
+      "en": "Lemon",
+      "text": "Свежий прохладный жёлтый с лёгкой зеленцой кажется кислым уже на вид, потому что напоминает кожуру знакомого цитруса. Он звонче и холоднее тёплых солнечных тонов, особенно рядом с фиолетовым или тёмно-синим. Голландские мастера натюрмортов XVII века любили изображать такой плод с наполовину срезанной шкуркой, свисающей спиралью со стола: на пористой корке и влажной мякоти удобно было показать своё умение. Сегодня этот тон встречают на спортивной одежде и посуде.",
+      "english": "This fresh cool yellow with a hint of green seems sour at a glance, as it recalls the peel of a familiar citrus. It is sharper and colder than warm sunny tones, especially beside violet or dark blue. Dutch still-life painters of the 17th century loved to show the fruit half peeled, its skin hanging in a spiral off the table edge: the pitted rind and moist flesh were a fine chance to display their skill. Today the tone turns up on sportswear and tableware.",
+      "source": "https://en.wikipedia.org/wiki/Lemon_(color)",
+      "clue": "Кислый на вид жёлтый, как кожура цитруса на голландских натюрмортах.",
+      "clueEn": "A sour-looking yellow, like citrus peel in Dutch still lifes."
+    },
+    {
+      "ru": "Канареечный",
+      "en": "Canary yellow",
+      "text": "Чистый светлый и очень жизнерадостный жёлтый назван по певчей птичке с Канарских островов. Дикие её сородичи на самом деле зеленовато-бурые, а сплошную солнечную окраску закрепили европейские заводчики за несколько столетий разведения. Сами острова, по античному рассказу, получили имя не от пернатых, а от собак, по-латыни canis. Британские горняки долго брали этих певцов с собой в шахты: если птица переставала петь и слабела, людям пора было уходить.",
+      "english": "This clear, light and very cheerful yellow is named after a songbird from the Canary Islands. Its wild relatives are actually greenish brown, and the solid sunny plumage was fixed by European breeders over several centuries. The islands themselves, according to an ancient account, were named not for birds but for dogs, canis in Latin. British miners long carried these singers down the pits: if a bird fell silent and grew weak, it was time for the men to leave.",
+      "source": "https://en.wikipedia.org/wiki/Canary_yellow",
+      "clue": "Яркое оперение комнатной певуньи, бывавшей в шахтах.",
+      "clueEn": "The bright plumage of a caged singer once taken down coal mines."
+    },
+    {
+      "ru": "Золотой",
+      "en": "Gold",
+      "text": "Тёплый жёлтый с глубоким блеском подражает металлу, который не ржавеет и веками не тускнеет. На плоской краске он превращается в горчичный тон, поэтому художники часто берут настоящие тончайшие листочки. В византийских мозаиках их запечатывали между слоями стекла, и своды будто светились изнутри, а на иконах такой фон означал небесный свет. В начале XX века Густав Климт щедро применял этот материал, создавая знаменитый «Поцелуй».",
+      "english": "This warm yellow with a deep shine imitates a metal that does not rust and keeps its lustre for centuries. As flat paint it turns into a mustard tone, so artists often use genuine wafer-thin leaves instead. In Byzantine mosaics these were sealed between layers of glass, making vaults seem to glow from within, and on icons such a background stood for heavenly light. In the early 20th century Gustav Klimt used the material lavishly in his famous painting The Kiss.",
+      "source": "https://en.wikipedia.org/wiki/Gold_(color)",
+      "clue": "Сияющий тон победных медалей и фонов старинных икон.",
+      "clueEn": "The radiant tone of winners' medals and the backgrounds of icons."
+    },
+    {
+      "ru": "Горчичный",
+      "en": "Mustard",
+      "text": "Тёплый приглушённый жёлтый с коричневатой ноткой гуще лимонного и спокойнее шафранового. Имя он получил от приправы из семян горчицы, а её название в западных языках восходит к латинскому слову, означающему молодое виноградное сусло: на нём замешивали пасту. В семидесятые годы такими делали диваны, обои и свитера. В британской настольной игре «Клуэдо» один из подозреваемых, полковник Мастард, ходит по особняку жёлтой фишкой.",
+      "english": "A warm, muted yellow with a brownish note, heavier than lemon and calmer than saffron. It takes its name from the condiment made of mustard seeds, and the English word goes back to the Latin for fresh grape must, which was used to mix the paste. In the 1970s sofas, wallpaper and sweaters often came in this shade. In the British board game Cluedo one of the suspects, Colonel Mustard, moves around the mansion as a yellow token.",
+      "source": "https://en.wikipedia.org/wiki/Mustard_(color)",
+      "clue": "Цвет острой приправы к сосискам, любимый в интерьерах семидесятых.",
+      "clueEn": "The hue of a sharp sausage condiment, a favourite of 1970s interiors."
+    },
+    {
+      "ru": "Индийский жёлтый",
+      "en": "Indian yellow",
+      "text": "Этот глубокий солнечный пигмент с оранжевым отливом сиял на индийских миниатюрах, а позже попал на палитры европейских акварелистов. Его привозили из Бенгалии в виде пахучих комков. В письме 1883 года рассказывалось, что краску получают из мочи коров, которых кормят листьями манго, и историки долго спорили, правда ли это. В начале двадцатого века настоящий продукт исчез из продажи, и ему на смену пришли другие составы.",
+      "english": "This deep sunny pigment with an orange cast glowed in Indian miniature painting and later reached the palettes of European watercolourists. It arrived from Bengal in strong-smelling lumps. A letter of 1883 reported that the paint was obtained from the urine of cows fed on mango leaves, and historians long argued over whether that was true. In the early twentieth century the genuine product vanished from sale, and other mixtures took its place.",
+      "source": "https://en.wikipedia.org/wiki/Indian_yellow",
+      "clue": "Солнечный пигмент, который, по одному рассказу, давали коровы на манго.",
+      "clueEn": "A sunny pigment that, by one account, came from cows eating mango."
+    },
+    {
+      "ru": "Гуммигут",
+      "en": "Gamboge",
+      "text": "Насыщенный жёлтый с горчично-оранжевой глубиной получают из смолы деревьев рода гарциния, растущих в Юго-Восточной Азии. Название краски происходит от Камбоджи. Сборщики надрезают кору, и сок стекает в полые стебли бамбука, где застывает плотными палочками. Художники растирают его для прозрачной акварели, а в смеси с берлинской лазурью получают сочную зелень. С этим тоном часто связывают одеяния буддийских монахов традиции тхеравады.",
+      "english": "A rich yellow with a mustard-orange depth comes from the resin of Garcinia trees that grow in Southeast Asia. The name of the paint derives from Cambodia. Collectors cut the bark and let the sap run into hollow bamboo stems, where it sets into dense sticks. Painters grind it into a transparent watercolour, and mixed with Prussian blue it gives a lush green. The shade is often associated with the robes of Buddhist monks of the Theravada tradition.",
+      "source": "https://en.wikipedia.org/wiki/Gamboge",
+      "clue": "Краска из древесной смолы, названная в честь страны кхмеров.",
+      "clueEn": "A tree-resin paint whose name recalls the land of the Khmers."
+    },
+    {
+      "ru": "Жёлтый хром",
+      "en": "Chrome yellow",
+      "text": "Яркий, плотный и чуть тёплый, этот жёлтый появился в начале девятнадцатого века, вскоре после открытия хрома французом Луи Вокленом. Пигмент на основе свинца и хрома стоил дешевле многих прежних красок и быстро разошёлся по мастерским. Ван Гог щедро писал им свои «Подсолнухи». Со временем под действием света краска может буреть, поэтому некоторые лепестки на старых полотнах теперь выглядят темнее, чем задумал художник.",
+      "english": "Bright, dense and slightly warm, this yellow appeared in the early nineteenth century, soon after the Frenchman Louis Vauquelin discovered chromium. The pigment, based on lead and chromium, was cheaper than many older paints and quickly spread through studios. Van Gogh used it lavishly for his Sunflowers. Over time light can turn the paint brownish, so some petals on the old canvases now look darker than the artist intended them to be.",
+      "source": "https://en.wikipedia.org/wiki/Chrome_yellow",
+      "clue": "Пигмент «Подсолнухов» Ван Гога, способный со временем темнеть.",
+      "clueEn": "The pigment of Van Gogh's Sunflowers, prone to darkening with age."
+    },
+    {
+      "ru": "Изумрудный",
+      "en": "Emerald",
+      "text": "Чистый сочный зелёный с прохладным синеватым блеском назван по драгоценному камню, разновидности берилла, окрашенной примесью хрома или ванадия. Лучшими издавна славятся кристаллы из Колумбии. За пышную траву Ирландию прозвали Изумрудным островом. А в сказке Фрэнка Баума жители Изумрудного города носят очки с зелёными стёклами, и именно поэтому всё вокруг кажется им сделанным из самоцветов: столица волшебника оказывается ловкой выдумкой.",
+      "english": "A clear, juicy green with a cool bluish gleam is named after a precious stone, a variety of beryl coloured by traces of chromium or vanadium. Crystals from Colombia have long been famous as the finest. Its lush grass earned Ireland the nickname of the Emerald Isle. In Frank Baum's tale the people of the Emerald City wear green-tinted spectacles, which is why everything around them seems made of gems: the wizard's capital turns out to be a clever trick.",
+      "source": "https://en.wikipedia.org/wiki/Shades_of_green",
+      "clue": "Цвет города волшебника страны Оз и прозвище зелёной Ирландии.",
+      "clueEn": "The hue of the Wizard of Oz's city and a nickname for green Ireland."
+    },
+    {
+      "ru": "Зелень Шееле",
+      "en": "Scheele's green",
+      "text": "Шведский химик Карл Шееле получил эту яркую желтовато-зелёную краску в 1775 году из соединения меди и мышьяка. Она выглядела свежее прежних зелёных пигментов и вскоре украсила обои, ткани, свечи и даже искусственные цветы. Увы, нарядная новинка оказалась ядовитой. По одной из версий, мышьяк из обоев на острове Святой Елены подтачивал силы ссыльного Наполеона, однако доказательством это не стало и остаётся предметом споров.",
+      "english": "The Swedish chemist Carl Scheele made this vivid yellowish green in 1775 from a compound of copper and arsenic. It looked fresher than earlier green pigments and soon adorned wallpaper, fabrics, candles and even artificial flowers. Sadly, the elegant novelty proved poisonous. According to one theory, arsenic from the wallpaper on Saint Helena wore down the exiled Napoleon, but this has never been proven and remains a matter of debate among researchers.",
+      "source": "https://en.wikipedia.org/wiki/Scheele's_green",
+      "clue": "Ядовитая краска на мышьяке, когда-то модная на старинных обоях.",
+      "clueEn": "A poisonous arsenic paint once fashionable on old wallpaper."
+    },
+    {
+      "ru": "Малахитовый",
+      "en": "Malachite",
+      "text": "Густой зелёный с бирюзовым отливом повторяет оттенок медного минерала, на срезе которого видны причудливые кольца и волны. Слово пришло из греческого и связано с мальвой, чьи листья имеют похожий тон. Древние египтяне растирали этот камень в краску для глаз. Уральские мастера облицовывали им колонны и вазы, в Зимнем дворце есть целый парадный зал, а Павел Бажов поселил волшебную Хозяйку Медной горы среди таких самоцветов.",
+      "english": "A thick green with a turquoise cast repeats the shade of a copper mineral whose cut surface shows fanciful rings and waves. The word comes from Greek and is linked to the mallow, whose leaves have a similar tone. Ancient Egyptians ground the stone into eye paint. Craftsmen of the Urals faced columns and vases with it, the Winter Palace has a whole state room in it, and the writer Pavel Bazhov placed his magical Mistress of the Copper Mountain among such gems.",
+      "source": "https://en.wikipedia.org/wiki/Malachite",
+      "clue": "Узорчатый уральский камень из сказов Бажова дал имя этому тону.",
+      "clueEn": "A banded Ural stone from Bazhov's tales lends this shade its name."
+    },
+    {
+      "ru": "Нефритовый",
+      "en": "Jade",
+      "text": "Мягкий, чуть молочный зелёный напоминает о камне, который в Китае веками ценили выше золота. Под этим словом объединяют два разных минерала, причём сам самоцвет бывает и белым, и жёлтым, и почти чёрным. Из него вырезали диски, подвески и печати, а мудрецы сравнивали его с достоинствами благородного человека. Принца династии Хань Лю Шэна похоронили в доспехе из тысяч таких пластинок, скреплённых золотой проволокой.",
+      "english": "A soft, slightly milky green recalls a stone that China for centuries prized above gold. The word covers two different minerals, and the gem itself can also be white, yellow or nearly black. Artisans carved discs, pendants and seals from it, and sages compared it to the virtues of a noble person. The Han dynasty prince Liu Sheng was buried in a suit made of thousands of small plaques of this stone, stitched together with gold wire.",
+      "source": "https://en.wikipedia.org/wiki/Jade_(color)",
+      "clue": "Тон любимого камня китайских императоров и резчиков печатей.",
+      "clueEn": "The tone of the stone beloved by Chinese emperors and seal carvers."
+    },
+    {
+      "ru": "Оливковый",
+      "en": "Olive",
+      "text": "Неяркий жёлто-зелёный с серо-коричневой тенью назван по незрелым плодам средиземноморского дерева, из которых давят масло. Он уютно чувствует себя рядом с охрой и терракотой и плохо заметен среди сухой листвы, поэтому в двадцатом веке его охотно выбирали для армейской формы и палаток. Ветвь того же дерева служит знаком мира: в библейском предании голубь приносит Ною свежий листок, и тот понимает, что вода спала.",
+      "english": "A subdued yellow-green with a grey-brown shadow is named after the unripe fruit of a Mediterranean tree that is pressed for oil. It sits comfortably beside ochre and terracotta and is hard to spot among dry foliage, so in the twentieth century it was readily chosen for army uniforms and tents. A branch of the same tree stands for peace: in the biblical story a dove brings Noah a fresh leaf, and he understands that the waters have gone down.",
+      "source": "https://en.wikipedia.org/wiki/Olive_(color)",
+      "clue": "Тон незрелых средиземноморских плодов и полевой военной формы.",
+      "clueEn": "The shade of unripe Mediterranean fruit and of army field uniforms."
+    },
+    {
+      "ru": "Лаймовый",
+      "en": "Lime",
+      "text": "Звонкий жёлто-зелёный, заметно ярче салатового, взял имя у маленького кислого цитруса, чьё название пришло в Европу через арабский язык. Он так бросается в глаза, что близкие к нему тона используют на сигнальных жилетах, а в некоторых американских городах им красили пожарные машины. Есть и забавный обман ожиданий: знаменитый флоридский пирог из местных плодов по-настоящему бледно-жёлтый, и зелёным его делает лишь краситель.",
+      "english": "A ringing yellow-green, noticeably brighter than lettuce, takes its name from a small sour citrus whose word reached Europe by way of Arabic. It catches the eye so well that close tones appear on safety vests, and some American towns have painted their fire engines this way. It also springs a surprise: the famous Florida pie made with the local fruit is naturally pale yellow, and only food colouring can turn it green.",
+      "source": "https://en.wikipedia.org/wiki/Lime_(color)",
+      "clue": "Кислотный тон маленького цитруса, без которого не обходится мохито.",
+      "clueEn": "The zingy tone of a small citrus fruit that no mojito goes without."
+    },
+    {
+      "ru": "Мятный",
+      "en": "Mint",
+      "text": "Нежный прохладный зелёный с белёсой дымкой и лёгким уклоном в голубизну напоминает о душистых листьях, леденцах и зубной пасте. В пятидесятые годы такими выпускали кухонные шкафчики, холодильники и лёгкие платья. Греческое название растения связывают с нимфой Минтой: по легенде, ревнивая Персефона превратила соперницу в траву, а Аид смягчил её участь, наделив листья чудесным ароматом, который чувствуется, когда по ним ступают.",
+      "english": "A tender, cool green with a whitish haze and a slight lean towards blue brings to mind fragrant leaves, boiled sweets and toothpaste. In the 1950s kitchen cupboards, refrigerators and light dresses came in this colour. The Greek name of the plant is linked to the nymph Minthe: according to legend, a jealous Persephone turned her rival into a herb, and Hades softened her fate by giving the leaves a lovely scent that rises whenever they are trodden on.",
+      "source": "https://en.wikipedia.org/wiki/Mint_(color)",
+      "clue": "Прохладный пастельный тон душистых листьев и освежающих леденцов.",
+      "clueEn": "A cool pastel tone of fragrant leaves and refreshing sweets."
+    },
+    {
+      "ru": "Шартрез",
+      "en": "Chartreuse",
+      "text": "Ровно на полпути между зелёным и жёлтым лежит этот дерзкий, почти светящийся тон. Он назван в честь ликёра, который делают монахи картезианского ордена по рецепту, оформленному к 1737 году на основе более старой рукописи. Напиток настаивают на множестве трав, а полный состав известен лишь нескольким братьям. Бывает он зелёным и жёлтым, поэтому люди порой спорят, какой именно цвет следует называть этим французским словом.",
+      "english": "Exactly halfway between green and yellow lies this bold, almost glowing tone. It honours a liqueur made by monks of the Carthusian order from a recipe settled by 1737 on the basis of an older manuscript. The drink is infused with a great many herbs, and only a few brothers know its full composition. It comes in both a green and a yellow version, so people sometimes argue about which hue this French word ought properly to describe.",
+      "source": "https://en.wikipedia.org/wiki/Chartreuse_(color)",
+      "clue": "Цвет, названный по травяному ликёру монахов-картезианцев.",
+      "clueEn": "A colour named after the herbal liqueur of Carthusian monks."
+    },
+    {
+      "ru": "Хвойный",
+      "en": "Forest green",
+      "text": "Тёмный спокойный зелёный, похожий на густую крону ельника в пасмурный день, уступает изумрудному в блеске, зато кажется глубже и солиднее. Им красят охотничьи куртки, садовые калитки, школьные пиджаки и фургоны лесных служб. Он хорошо дружит с бежевым, бордовым и латунью. В английских балладах вольные стрелки Робин Гуда скрывались в Шервуде, хотя их знаменитое линкольнское сукно было, как принято считать, заметно ярче.",
+      "english": "A dark, calm green, like the dense crown of a fir wood on an overcast day, has less sparkle than emerald but seems deeper and more solid. It colours hunting jackets, garden gates, school blazers and forestry service vans. It gets along well with beige, burgundy and brass. In English ballads Robin Hood's outlaws hid in Sherwood, although their famous Lincoln cloth is generally believed to have been noticeably brighter than this.",
+      "source": "https://en.wikipedia.org/wiki/Forest_green",
+      "clue": "Тёмный тон густой еловой чащи в пасмурный день.",
+      "clueEn": "The dark tone of a dense fir thicket on a cloudy day."
+    },
+    {
+      "ru": "Болотный",
+      "en": "Moss green",
+      "text": "Приглушённый желтовато-зелёный с землистой примесью знаком каждому, кто видел кочки в сыром лесу или поросший мхом камень. По-русски его называют по топи, по-английски по мху. Такую ткань любят туристы и рыболовы, потому что пятна грязи на ней почти не видны. В Японии этим мягким ковром специально восхищаются: в киотском храме Сайходзи растёт больше сотни видов мхов, и сад прозвали попросту храмом мха.",
+      "english": "A muted yellowish green with an earthy tinge is familiar to anyone who has seen hummocks in a damp forest or a stone overgrown with moss. Russian names it after the swamp, while English names it after the plant itself. Hikers and anglers like cloth of this kind because mud stains barely show on it. In Japan this soft carpet is admired on purpose: the Saihoji temple in Kyoto grows more than a hundred kinds of moss and is simply nicknamed the moss temple.",
+      "source": "https://en.wikipedia.org/wiki/Moss_green",
+      "clue": "Землистый тон топких кочек и старых замшелых камней в лесу.",
+      "clueEn": "The earthy tone of boggy hummocks and old furry stones in a forest."
+    },
+    {
+      "ru": "Фисташковый",
+      "en": "Pistachio",
+      "text": "Светлый кремово-зелёный, тёплый и мягкий, повторяет окраску ядрышка ореха, скрытого под бежевой скорлупой и лиловатой кожицей. Само слово пришло из персидского через греческий и латынь. Зелень зёрнам придаёт хлорофилл, и особенно яркими славятся плоды из сицилийского городка Бронте. Этот тон легко узнать в мороженом и восточных сладостях, хотя в кондитерских его нередко усиливают красителем, чтобы угощение выглядело аппетитнее.",
+      "english": "A light creamy green, warm and gentle, repeats the colour of a nut kernel hidden under a beige shell and a purplish skin. The word itself came from Persian by way of Greek and Latin. Chlorophyll makes the kernels green, and those from the Sicilian town of Bronte are famous for being especially vivid. The shade is easy to recognise in ice cream and Middle Eastern sweets, though confectioners often boost it with colouring to make a treat look more tempting.",
+      "source": "https://en.wikipedia.org/wiki/Pistachio_(color)",
+      "clue": "Кремовый тон ядрышка ореха, любимого в мороженом и пахлаве.",
+      "clueEn": "The creamy tone of a nut kernel loved in ice cream and baklava."
+    },
+    {
+      "ru": "Британский гоночный",
+      "en": "British racing green",
+      "text": "Этот благородный тёмный оттенок закрепился за машинами из Британии в эпоху первых международных гонок, когда каждой стране полагался свой цвет. В 1903 году состязание на кубок Гордона Беннетта проводили в Ирландии, и британские автомобили в знак уважения к хозяевам покрасили в яркую зелень трилистника. Позже тон заметно потемнел. Его носили спортивные «Бентли» и «Лотусы», и сегодня он вызывает в памяти кожаные шлемы и рёв старых моторов.",
+      "english": "This noble dark shade became tied to cars from Britain in the era of the first international races, when each country had its own colour. In 1903 the Gordon Bennett Cup was held in Ireland, and as a courtesy to the hosts the British cars were painted a bright shamrock green. Later the tone grew much darker. Sporting Bentleys and Lotuses wore it, and today it calls to mind leather helmets and the roar of old engines.",
+      "source": "https://en.wikipedia.org/wiki/British_racing_green",
+      "clue": "Фирменный тёмный цвет спортивных машин Соединённого Королевства.",
+      "clueEn": "The signature dark paint of sports cars from the United Kingdom."
+    },
+    {
+      "ru": "Селадон",
+      "en": "Celadon",
+      "text": "Бледный серо-зелёный с водянистой мягкостью знаком по глазури китайских и корейских сосудов, где он мерцает, словно отшлифованный камень. Особой славой пользовались изделия мастерских Лунцюаня и керамика эпохи Корё. Европейское название обычно связывают с Селадоном, пастушком из французского романа «Астрея», носившим ленты такого цвета. Существовала и легенда, будто подобные блюда трескаются или меняют окраску, если в еде есть яд.",
+      "english": "A pale grey-green with a watery softness is known from the glaze of Chinese and Korean vessels, where it shimmers like polished stone. The wares of the Longquan kilns and the ceramics of the Goryeo period were especially celebrated. The European name is usually linked to Céladon, a shepherd in the French novel L'Astrée who wore ribbons of this colour. There was also a legend that such dishes would crack or change colour if the food on them had been poisoned.",
+      "source": "https://en.wikipedia.org/wiki/Celadon_(color)",
+      "clue": "Нежная глазурь старинных корейских ваз и лунцюаньских блюд.",
+      "clueEn": "The delicate glaze of old Korean vases and Longquan dishes."
+    },
+    {
+      "ru": "Ярь-медянка",
+      "en": "Verdigris",
+      "text": "Эта голубовато-зелёная краска рождается там, где медь встречается с парами уксуса: на металле нарастает рыхлый налёт, который соскребают и растирают. В южной Франции, в Монпелье, медные пластины для этого держали в винных погребах. Средневековые живописцы ценили ярь-медянку за яркость, хотя она капризна и может темнеть. Статуя Свободы тоже позеленела не сразу: сначала она сияла медью, а её нынешний налёт лишь похож на ярь, но состав у него другой.",
+      "english": "This bluish-green paint is born where copper meets vinegar fumes: a crumbly crust grows on the metal, to be scraped off and ground. In Montpellier in southern France copper plates were kept in wine cellars for the purpose. Medieval painters valued verdigris for its brightness, although it is temperamental and may darken. The Statue of Liberty did not turn green at once either: at first it shone like copper, and its coating today only resembles this pigment.",
+      "source": "https://en.wikipedia.org/wiki/Verdigris",
+      "clue": "Голубовато-зелёный налёт, который уксус выращивает на меди.",
+      "clueEn": "A blue-green crust that vinegar fumes coax out of copper."
+    },
+    {
+      "ru": "Бирюзовый",
+      "en": "Turquoise",
+      "text": "Жизнерадостный голубовато-зелёный получил имя от французского выражения «турецкий камень»: самоцвет попадал в Европу через Турцию, хотя добывали его главным образом в Персии, близ Нишапура. Этим тоном сияют изразцовые купола Ирана и Средней Азии, особенно выразительные на фоне песочных стен. Ацтеки выкладывали мозаикой из таких камешков ритуальные маски. Сегодня так часто описывают мелководье тропических лагун.",
+      "english": "A cheerful blue-green takes its name from the French for Turkish stone: the gem reached Europe through Turkey, although it was mined chiefly in Persia, near Nishapur. Tiled domes in Iran and Central Asia gleam with this tone, looking especially striking against sand-coloured walls. The Aztecs covered ceremonial masks with mosaics made of such little stones. Today the word is a favourite way to describe the shallow water of tropical lagoons.",
+      "source": "https://en.wikipedia.org/wiki/Turquoise_(color)",
+      "clue": "Цвет персидского самоцвета, прозванного в Европе турецким.",
+      "clueEn": "The colour of a Persian gem that Europeans dubbed Turkish."
+    },
+    {
+      "ru": "Циан",
+      "en": "Cyan",
+      "text": "Холодный яркий голубовато-зелёный входит в тройку основных красок цветной печати вместе с пурпурной и жёлтой. Он поглощает красные лучи и потому считается противоположностью красного. Греческое слово, давшее название, означало тёмно-синее вещество и синеву вообще. Родственный термин носит цианотипия, старинный способ получать синие отпечатки на свету: в 1843 году ботаник Анна Аткинс начала выпускать таким способом книгу о водорослях.",
+      "english": "A cold, bright greenish blue is one of the three basic inks of colour printing, alongside magenta and yellow. It absorbs red light and is therefore regarded as the opposite of red. The Greek word behind the name meant a dark blue substance and blueness in general. A related term lives on in cyanotype, an old method of making blue prints with light: in 1843 the botanist Anna Atkins began issuing a book about algae produced in this way.",
+      "source": "https://en.wikipedia.org/wiki/Cyan",
+      "clue": "Одна из трёх базовых типографских красок, противоположная красной.",
+      "clueEn": "One of the three basic printing inks, the opposite of red."
+    },
+    {
+      "ru": "Морская волна",
+      "en": "Teal",
+      "text": "Глубокий сине-зелёный, будто гребень волны под низким небом, темнее бирюзы и спокойнее её. Английское название досталось ему от чирка, небольшой утки, у самца которой от глаза тянется переливчатая полоса похожего оттенка. В русском языке прижился морской образ. Этот тон любят дизайнеры интерьеров: он благородно смотрится на бархатных креслах и стенах, а рядом с тёплым оранжевым или горчичным становится особенно сочным.",
+      "english": "A deep blue-green, like the crest of a wave under a low sky, is darker and calmer than turquoise. Its English name comes from a small duck, the male of which has an iridescent stripe of a similar shade running back from the eye. Russian instead settled on a marine image and calls it the colour of a sea wave. Interior designers are fond of this tone: it looks dignified on velvet armchairs and walls, and beside warm orange or mustard it becomes especially rich.",
+      "source": "https://en.wikipedia.org/wiki/Teal_(color)",
+      "clue": "Глубокий сине-зелёный, названный англичанами в честь чирка.",
+      "clueEn": "A deep blue-green that English speakers named after a small duck."
+    },
+    {
+      "ru": "Аквамарин",
+      "en": "Aquamarine",
+      "text": "Прозрачный светлый голубовато-зелёный носит латинское имя, означающее морскую воду. Так называют разновидность берилла, родного брата изумруда, окрашенную примесью железа. Крупные чистые кристаллы находят, в частности, в Бразилии. По старинным поверьям, моряки брали такой камень в плавание как оберег от бурь. В Смитсоновском музее хранится огромный огранённый обелиск «Дом Педро», высеченный из бразильского кристалла.",
+      "english": "A clear, light bluish green bears a Latin name meaning sea water. It belongs to a variety of beryl, a close relative of the emerald, tinted by traces of iron. Large flawless crystals are found in Brazil, among other places. According to old beliefs, sailors took such a stone on voyages as a charm against storms. The Smithsonian keeps a huge cut obelisk called the Dom Pedro, carved from a Brazilian crystal and admired for the way light plays inside it.",
+      "source": "https://en.wikipedia.org/wiki/Aquamarine_(color)",
+      "clue": "Светлый тон берилла, чьё латинское имя говорит о морской воде.",
+      "clueEn": "The pale tone of a beryl whose Latin name speaks of sea water."
+    },
+    {
+      "ru": "Тиффани",
+      "en": "Tiffany Blue",
+      "text": "Светлый нежный тон, напоминающий яйцо дрозда, стал визитной карточкой нью-йоркского ювелирного дома. С 1845 года им украшали обложку ежегодного каталога, известного как «Голубая книга», а затем коробочки и пакеты. Фирма зарегистрировала оттенок как товарный знак, а в системе Пантон он получил номер 1837 по году основания компании. Долгое время пустую коробку нельзя было просто купить: её отдавали только вместе с покупкой.",
+      "english": "A light, delicate tone reminiscent of a robin's egg became the calling card of a New York jewellery house. From 1845 it graced the cover of the yearly catalogue known as the Blue Book, and later the boxes and bags. The firm registered the shade as a trademark, and in the Pantone system it received the number 1837 after the year the company was founded. For a long time an empty box could not simply be bought: it was given out only with a purchase.",
+      "source": "https://en.wikipedia.org/wiki/Tiffany_Blue",
+      "clue": "Фирменный тон коробочек знаменитого ювелира из Нью-Йорка.",
+      "clueEn": "The trademark box shade of a famous New York jeweller."
+    },
+    {
+      "ru": "Лазурный",
+      "en": "Azure",
+      "text": "Ясный светлый синий, как полуденное небо над морем, обязан именем персидскому названию лазурита и местности, где его добывали. По пути через арабский и европейские языки слово потеряло начальную букву «л»: её, по-видимому, приняли за артикль. В геральдике так обозначают синее поле щита. А в 1887 году писатель Стефен Льежар назвал свою книгу о средиземноморском побережье Франции так удачно, что это имя досталось всему курортному краю.",
+      "english": "A clear, light blue, like the midday sky over the sea, owes its name to the Persian word for lapis lazuli and the district where it was mined. On its way through Arabic and European languages the word lost its initial L, apparently mistaken for an article. In heraldry it denotes a blue field on a shield. In 1887 the writer Stéphen Liégeard gave his book about the Mediterranean coast of France such a happy title that the whole resort region took the name.",
+      "source": "https://en.wikipedia.org/wiki/Azure_(color)",
+      "clue": "Ясный небесный тон, подаривший имя французской Ривьере.",
+      "clueEn": "A clear sky tone that gave the French Riviera its other name."
+    },
+    {
+      "ru": "Ультрамарин",
+      "en": "Ultramarine",
+      "text": "Густой, бархатный синий с лёгким фиолетовым жаром веками получали из лазурита, привезённого из гор Афганистана. Название означает «заморский». Очищенный порошок порой стоил дороже золота, поэтому его берегли для самого важного, например для плаща Богородицы. Во Франции назначили премию за искусственную замену, и в конце 1820-х годов химик Жан-Батист Гиме наладил её выпуск. Так роскошная краска стала доступна любому художнику.",
+      "english": "A thick, velvety blue with a faint violet warmth was for centuries made from lapis lazuli brought from the mountains of Afghanistan. The name means beyond the sea. The purified powder could cost more than gold, so it was saved for what mattered most, such as the Virgin's cloak. A prize was offered in France for an artificial substitute, and in the late 1820s the chemist Jean-Baptiste Guimet set up its production. Any artist could now afford it.",
+      "source": "https://en.wikipedia.org/wiki/Ultramarine",
+      "clue": "Заморская краска из афганского камня для плаща Богородицы.",
+      "clueEn": "A paint from beyond the sea, saved for the Virgin Mary's cloak."
+    },
+    {
+      "ru": "Индиго",
+      "en": "Indigo",
+      "text": "Густой тёмный тон между синим и фиолетовым назван по-гречески «индийским», потому что краску везли в Европу из Индии. Её добывают из листьев индигоферы, причём ткань выходит из чана желтовато-зелёной и синеет прямо на воздухе. Этим веществом, теперь в основном синтетическим, окрашивают джинсы. Исаак Ньютон включил такой цвет в радугу отдельной полосой, чтобы их набралось семь, как нот в гамме.",
+      "english": "This dense dark tone between blue and violet takes its name from the Greek word for Indian, because the dye reached Europe from India. It is obtained from the leaves of the indigo plant, and cloth comes out of the vat yellowish green, turning blue in the open air. The same substance, now mostly synthetic, colours blue jeans. Isaac Newton gave this shade its own band in the rainbow so that there would be seven, matching the notes of a scale.",
+      "source": "https://en.wikipedia.org/wiki/Indigo",
+      "clue": "Краска из листьев, в которой ткань синеет уже на воздухе; ею красят джинсы.",
+      "clueEn": "A leaf dye that turns cloth blue only in the air and gives jeans their colour."
+    },
+    {
+      "ru": "Кобальт",
+      "en": "Cobalt blue",
+      "text": "Чистый яркий синий, в котором меньше фиолетового, чем в ультрамарине, получил имя от немецких кобольдов. Рудокопы считали, что эти горные духи подменяют серебро никчёмной рудой, которую позже и назвали кобальтом. Мастера издавна расписывали кобальтовыми соединениями стекло и бело-синий китайский фарфор. В 1802 году французский химик Луи Тенар получил стойкий пигмент, который быстро полюбили живописцы.",
+      "english": "A clear bright blue with less violet in it than ultramarine, it owes its name to the kobolds of German folklore. Miners believed these mountain spirits swapped silver for a worthless ore, which was later called cobalt. Craftsmen had long used cobalt compounds to decorate glass and Chinese blue and white porcelain. In 1802 the French chemist Louis Jacques Thénard produced a stable pigment that painters quickly grew fond of.",
+      "source": "https://en.wikipedia.org/wiki/Cobalt_blue",
+      "clue": "Краска, названная в честь горных духов; ею расписывают белый фарфор.",
+      "clueEn": "A paint named after mountain goblins, familiar from white porcelain."
+    },
+    {
+      "ru": "Берлинская лазурь",
+      "en": "Prussian blue",
+      "text": "Холодный глубокий тон с лёгким зеленоватым отливом родился в Берлине около 1706 года по чистой случайности. По распространённому рассказу, красильных дел мастер Дисбах хотел получить красную краску, но взял загрязнённый поташ и увидел на дне синий осадок. Новинкой красили мундиры прусской армии и делали синьки, то есть копии чертежей. Она же катится гребнем в «Большой волне» японца Хокусая.",
+      "english": "This cold deep tone with a faint greenish cast was born in Berlin around 1706 by pure chance. As the story is usually told, a colour maker named Diesbach was trying to prepare a red, used contaminated potash and found a blue deposit instead. The newcomer dyed the uniforms of the Prussian army and produced blueprints, the old copies of technical drawings. It also rolls through the crest of The Great Wave by the Japanese artist Hokusai.",
+      "source": "https://en.wikipedia.org/wiki/Prussian_blue",
+      "clue": "Пигмент, случайно полученный при попытке сварить красную краску.",
+      "clueEn": "A pigment found by accident while someone was trying to make a red one."
+    },
+    {
+      "ru": "Египетский синий",
+      "en": "Egyptian blue",
+      "text": "Ясный и мягкий синий, один из древнейших искусственных пигментов, мастера долины Нила умели получать более четырёх с половиной тысяч лет назад. Для этого они прокаливали песок с известью, содой и соединениями меди. Такой краской расписывали гробницы, статуи и венец знаменитого бюста Нефертити. В инфракрасных лучах она светится, поэтому учёные находят её следы даже там, где глаз ничего не различает.",
+      "english": "A clear, gentle blue and one of the oldest artificial pigments, it was already being made by craftsmen of the Nile valley more than four and a half thousand years ago. They fired sand together with lime, soda and copper compounds. The paint adorned tombs, statues and the crown on the famous bust of Nefertiti. It glows in infrared light, so researchers can trace remains of it even where the naked eye sees nothing at all.",
+      "source": "https://en.wikipedia.org/wiki/Egyptian_blue",
+      "clue": "Рукотворная краска времён фараонов, светящаяся в инфракрасных лучах.",
+      "clueEn": "A man-made paint of the pharaohs' age that glows in infrared light."
+    },
+    {
+      "ru": "Синий Кляйна",
+      "en": "International Klein Blue",
+      "text": "Насыщенный ультрамарин без малейшего блеска кажется бархатным и словно затягивает взгляд вглубь. Французский художник Ив Кляйн вместе с поставщиком красок подобрал синтетическое связующее, которое не тушит сияние порошка, и в 1960 году закрепил за собой этот рецепт. Им он покрывал целые холсты, губки и гипсовые слепки. На одном из его сеансов натурщицы вместо кистей оставляли отпечатки собственных тел.",
+      "english": "A saturated ultramarine without the slightest gloss, it looks like velvet and seems to draw the eye into its depth. The French artist Yves Klein worked with a paint supplier to find a synthetic binder that would not dull the glow of the powder, and in 1960 he registered the recipe. He covered whole canvases, sponges and plaster casts with it. At one of his sessions, models served as living brushes and printed their own bodies.",
+      "source": "https://en.wikipedia.org/wiki/International_Klein_Blue",
+      "clue": "Фирменный бархатный ультрамарин французского художника Ива.",
+      "clueEn": "The velvety matte ultramarine that a French artist called Yves made his own."
+    },
+    {
+      "ru": "Тёмно-синий",
+      "en": "Navy blue",
+      "text": "Этот сдержанный тон настолько глубок, что при слабом свете его легко принять за чёрный. Английское название он получил от Королевского военно-морского флота Британии: в 1748 году там ввели форму такого цвета для офицеров. Сукно красили индиго, которое неплохо выдерживало солнце и солёную воду. С кораблей мода перебралась на сушу, и теперь в эти тона одеты школьники, лётчики и участники деловых встреч.",
+      "english": "This restrained tone is so deep that in dim light it is easily taken for black. Its English name comes from Britain's Royal Navy, which introduced uniforms of this colour for its officers in 1748. The cloth was dyed with indigo, which stood up well to sunshine and salt water. From the ships the fashion moved ashore, and today the same shade dresses schoolchildren, airline pilots and people heading to business meetings.",
+      "source": "https://en.wikipedia.org/wiki/Navy_blue",
+      "clue": "Почти чёрный тон офицерских мундиров британского флота.",
+      "clueEn": "The near-black shade worn by officers of Britain's fleet since 1748."
+    },
+    {
+      "ru": "Электрик",
+      "en": "Electric blue",
+      "text": "Яркий холодный тон с лёгким уклоном в голубизну напоминает вспышку разряда между проводами. Отсюда и имя, которое вошло в обиход в конце XIX века, когда новая энергия поражала воображение горожан. Модницы тогда охотно заказывали платья и ленты такого оттенка. По-русски его называют коротко и несклоняемо: электрик, так что «платье цвета электрик» не имеет никакого отношения к монтёру.",
+      "english": "A vivid cold tone leaning slightly towards cyan, it recalls the flash of a spark leaping between wires. Hence the name, which came into use in the late nineteenth century, when the new form of energy was capturing the imagination of city dwellers. Fashionable women were happy to order gowns and ribbons in this shade. In Russian it is known simply as elektrik, the everyday word for an electrician, although the colour has nothing to do with that trade.",
+      "source": "https://en.wikipedia.org/wiki/Electric_blue_(color)",
+      "clue": "Яркий холодный оттенок, похожий на вспышку искры между проводами.",
+      "clueEn": "A vivid cold shade like the flash of a spark leaping between wires."
+    },
+    {
+      "ru": "Васильковый",
+      "en": "Cornflower blue",
+      "text": "Свежий, чуть отдающий фиолетовым тон повторяет лепестки полевого цветка, который веками пестрел среди ржи. Сорняк досаждал земледельцам, зато девушки плели из него венки, а Эстония выбрала его национальным цветком. Засохшие васильки нашли даже в гробнице Тутанхамона. Ювелиры сравнивают с их лепестками самые желанные сапфиры, у которых окраска бархатистая, яркая и не слишком тёмная.",
+      "english": "This fresh tone with a slight touch of violet copies the petals of a wildflower that for centuries dotted fields of rye. Farmers saw it as a troublesome weed, yet girls wove it into wreaths, and Estonia chose it as its national flower. Dried cornflowers were even found in the tomb of Tutankhamun. Jewellers compare the most coveted sapphires to these petals, praising stones whose colour is velvety, bright and not too dark.",
+      "source": "https://en.wikipedia.org/wiki/Cornflower_blue",
+      "clue": "Оттенок полевого цветка, который растёт среди ржи.",
+      "clueEn": "The shade of a wildflower that grows among the rye."
+    },
+    {
+      "ru": "Инмин",
+      "en": "YInMn blue",
+      "text": "Очень яркий синий с чуть фиолетовым отливом открыли в 2009 году в Университете штата Орегон. В лаборатории Маса Субраманиана искали материалы для электроники, и аспирант вынул из печи образец неожиданно сочного цвета. Имя составлено из химических знаков иттрия, индия и марганца. Пигмент стоек и хорошо отражает инфракрасные лучи, а его успех вдохновил фирму Crayola на новый восковой мелок.",
+      "english": "A very bright blue with a slight violet cast, it was discovered in 2009 at Oregon State University. Researchers in the laboratory of Mas Subramanian were looking for materials for electronics when a graduate student took an unexpectedly rich sample out of the furnace. The name is built from the chemical symbols of yttrium, indium and manganese. The pigment is durable and reflects infrared light well, and its fame inspired Crayola to create a new crayon.",
+      "source": "https://en.wikipedia.org/wiki/YInMn_Blue",
+      "clue": "Пигмент, неожиданно вышедший из лабораторной печи в Орегоне в XXI веке.",
+      "clueEn": "A pigment that surprised an Oregon lab when it came out of the furnace."
+    },
+    {
+      "ru": "Сапфировый",
+      "en": "Sapphire",
+      "text": "Глубокий сияющий синий взят у драгоценной разновидности корунда, уступающего по твёрдости среди природных камней главным образом алмазу. Окраску такому кристаллу дают примеси железа и титана. Греческое слово «саппейрос» в древности, вероятно, означало лазурит и лишь потом перешло к нынешнему самоцвету. Кольцо с крупным сапфиром, принадлежавшее принцессе Диане, сегодня носит Кэтрин, жена принца Уильяма.",
+      "english": "This deep radiant blue is borrowed from a precious variety of corundum, a mineral exceeded in hardness among natural gems chiefly by diamond. Traces of iron and titanium give such crystals their colour. In antiquity the Greek word sappheiros probably meant lapis lazuli and only later passed to the gem we know now. A ring with a large sapphire that once belonged to Princess Diana is now worn by Catherine, the wife of Prince William.",
+      "source": "https://en.wikipedia.org/wiki/Sapphire_(color)",
+      "clue": "Сияющий тон драгоценного корунда из знаменитого кольца принцессы Дианы.",
+      "clueEn": "The radiant tone of the corundum gem in Princess Diana's famous ring."
+    },
+    {
+      "ru": "Барвинковый",
+      "en": "Periwinkle",
+      "text": "Нежный голубовато-сиреневый тон повторяет пятилепестковые цветки вечнозелёного стелющегося растения, которое раньше всех оживляет весенние сады. Барвинок сохраняет листву под снегом, поэтому в народных обрядах стал знаком долгой любви и входил в свадебные венки. Жан-Жак Руссо вспоминал, как этот цветок вернул ему давно забытый счастливый день. В 2022 году институт Pantone сделал цветом года близкий оттенок.",
+      "english": "This tender blue with a lilac cast repeats the five-petalled flowers of an evergreen trailing plant that is among the first to brighten spring gardens. The periwinkle keeps its leaves under snow, so in folk customs it became a sign of lasting love and went into wedding wreaths. Jean-Jacques Rousseau recalled how this flower brought back to him a long forgotten happy day. In 2022 the Pantone institute made a closely related shade its colour of the year.",
+      "source": "https://en.wikipedia.org/wiki/Periwinkle_(color)",
+      "clue": "Оттенок цветка вечнозелёной стелющейся травы из свадебных венков.",
+      "clueEn": "The shade of a trailing evergreen's flower once woven into bridal wreaths."
+    },
+    {
+      "ru": "Лавандовый",
+      "en": "Lavender",
+      "text": "Светлый, слегка сероватый фиолетовый вызывает в памяти ровные ряды душистых кустиков на плато Валансоль в Провансе, расцветающие в начале лета. Название растения часто связывают с латинским глаголом «мыть»: его веточками ароматизировали воду и бельё. Живые соцветия нередко темнее того тона, что носит их имя. В викторианской Англии такие платья надевали в период полутраура, когда чёрный уже можно было снять.",
+      "english": "A pale, slightly greyish violet, it calls to mind the neat rows of fragrant bushes on the Valensole plateau in Provence that bloom in early summer. The plant's name is often linked to the Latin verb for washing, since its sprigs were used to scent bathwater and linen. Fresh flower spikes are frequently darker than the tone that bears their name. In Victorian England dresses of this colour were worn in half mourning, once black could be set aside.",
+      "source": "https://en.wikipedia.org/wiki/Lavender_(color)",
+      "clue": "Бледный тон душистых полей, которыми славится Прованс.",
+      "clueEn": "The pale tone of the fragrant fields that Provence is famous for."
+    },
+    {
+      "ru": "Сиреневый",
+      "en": "Lilac",
+      "text": "Мягкий розовато-фиолетовый тон знаком каждому, кто видел майские гроздья под окнами. Кустарник родом с Балкан попал в Западную Европу в XVI веке через Османскую империю. Его латинское имя «сиринга», давшее и русское слово, связано с греческой свирелью: из полых побегов получались дудочки. Английское же название восходит к персидскому слову со значением «синеватый». Найти в кисти цветок с пятью лепестками считается удачей.",
+      "english": "This soft pinkish violet is familiar to anyone who has seen heavy May clusters under a window. The shrub, native to the Balkans, reached Western Europe in the sixteenth century by way of the Ottoman Empire. Its Latin name syringa, the source of the Russian word, is linked to the Greek shepherd's pipe, since hollow stems made good whistles. The English name goes back to a Persian word meaning bluish. Finding a five-petalled floret in a cluster is considered lucky.",
+      "source": "https://en.wikipedia.org/wiki/Lilac_(color)",
+      "clue": "Тон майских гроздьев, в которых ищут цветок с пятью лепестками на счастье.",
+      "clueEn": "The tone of May blossom clusters where people hunt for a lucky fifth petal."
+    },
+    {
+      "ru": "Мовеин",
+      "en": "Mauveine",
+      "text": "Этот яркий пурпур получился в 1856 году у восемнадцатилетнего Уильяма Перкина, который в домашней лаборатории пытался синтезировать хинин. Вместо лекарства в колбе остался тёмный осадок, а спирт вдруг окрасился в роскошный фиолетовый. Юноша запатентовал краситель и вместе с отцом открыл фабрику. Так началось массовое производство синтетических красок, а мода на новый оттенок захватила Лондон и Париж.",
+      "english": "This vivid purple came to William Perkin in 1856, when the eighteen-year-old was trying to make quinine in a home laboratory. Instead of the drug, a dark residue was left in the flask, and the alcohol used on it suddenly turned a gorgeous violet. The young man patented the dye and opened a factory with his father. It marked the start of the mass production of synthetic dyes, and a craze for the new shade swept London and Paris.",
+      "source": "https://en.wikipedia.org/wiki/Mauveine",
+      "clue": "Краситель, который подросток-химик получил, пытаясь синтезировать хинин.",
+      "clueEn": "A dye a teenage chemist stumbled upon while trying to make quinine."
+    },
+    {
+      "ru": "Тирский пурпур",
+      "en": "Tyrian purple",
+      "text": "Благородный красновато-фиолетовый тон добывали из морских улиток-иглянок на берегах Финикии, прежде всего в городе Тире. Выделения их железы сначала бледны и лишь на свету наливаются цветом. На одно одеяние уходили тысячи моллюсков, поэтому такая ткань стоила целое состояние и отличала римских императоров. Легенда гласит, что первой открыла краску собака Геракла: она разгрызла раковину и перепачкала морду.",
+      "english": "This noble reddish violet was obtained from murex sea snails on the shores of Phoenicia, above all in the city of Tyre. The secretion of their gland is pale at first and only fills with colour in the light. A single garment took thousands of molluscs, so such cloth cost a fortune and set Roman emperors apart. Legend has it that the dye was discovered by the dog of Heracles, which bit into a shell and stained its muzzle.",
+      "source": "https://en.wikipedia.org/wiki/Tyrian_purple",
+      "clue": "Царская краска древности, которую добывали из морских улиток.",
+      "clueEn": "The royal dye of antiquity that was drawn from sea snails."
+    },
+    {
+      "ru": "Аметистовый",
+      "en": "Amethyst",
+      "text": "Прозрачный, играющий светом фиолетовый цвет принадлежит разновидности кварца, окраску которой создают примеси железа и природное облучение. Греки называли этот камень «непьяным» и верили, будто он хранит от хмеля, так что чаши из него казались особенно удобными для пиров. Перстни с ним традиционно носят католические епископы. При сильном нагревании фиолетовые кристаллы часто становятся жёлтыми. Немало жёлтого кварца у ювелиров получено именно так.",
+      "english": "This clear, light-catching violet belongs to a variety of quartz coloured by traces of iron and natural radiation. The Greeks called the stone not drunk and believed that it kept a person sober, so cups carved from it seemed especially handy at feasts. Rings set with it are traditionally worn by Catholic bishops. When strongly heated, the violet crystals often turn yellow, and much of the yellow quartz sold by jewellers was made this way.",
+      "source": "https://en.wikipedia.org/wiki/Amethyst_(color)",
+      "clue": "Тон лилового кварца, который по-гречески зовётся «непьяным».",
+      "clueEn": "The tone of a violet quartz whose Greek name means not drunk."
+    },
+    {
+      "ru": "Сливовый",
+      "en": "Plum",
+      "text": "Тёмный тёплый фиолетовый с красноватой глубиной повторяет кожицу спелого плода, покрытую сизым восковым налётом. Под пальцем налёт стирается, и проступает блестящий, почти винный тон. Такой оттенок особенно хорош на бархате и тяжёлом шёлке, его любят в осенних коллекциях и гостиных. А в английской речи «сливовой» называют на редкость завидную должность, хотя фрукты там совершенно ни при чём.",
+      "english": "A dark warm violet with reddish depth, it repeats the skin of a ripe stone fruit covered in a hazy waxy bloom. Rub the bloom away with a finger and a glossy, almost wine-like tone appears underneath. The shade looks especially fine on velvet and heavy silk, and it is a favourite in autumn collections and sitting rooms. In English speech a plum job means an enviable position, although no fruit is involved in the work at all.",
+      "source": "https://en.wikipedia.org/wiki/Plum_(color)",
+      "clue": "Винно-фиолетовый тон спелого косточкового плода с сизым налётом.",
+      "clueEn": "The winy violet of a ripe stone fruit under its hazy waxy bloom."
+    },
+    {
+      "ru": "Баклажановый",
+      "en": "Eggplant",
+      "text": "Очень тёмный фиолетовый с глянцевым отливом, порой почти чёрный, взят у кожуры овоща, который ботаники считают ягодой. Цвет ей дают антоцианы, растительные пигменты. Английское название «яичное растение» кажется странным, пока не увидишь старые сорта с белыми плодами размером и формой с куриное яйцо. В одежде и отделке кухонь этот тон выбирают, когда чёрный кажется слишком строгим.",
+      "english": "A very dark violet with a glossy sheen, at times nearly black, it is taken from the skin of a vegetable that botanists class as a berry. Its colour comes from anthocyanins, a group of plant pigments. The English name eggplant seems odd until one sees old varieties bearing white fruits the size and shape of a hen's egg. In clothing and kitchen design people choose this tone when plain black feels too severe.",
+      "source": "https://en.wikipedia.org/wiki/Eggplant_(color)",
+      "clue": "Почти чёрный глянцевый тон кожуры овоща, который ботаники зовут ягодой.",
+      "clueEn": "The near-black gloss of a vegetable's skin that botanists class as a berry."
+    },
+    {
+      "ru": "Мов",
+      "en": "Mauve",
+      "text": "Приглушённый пыльный розовато-фиолетовый тон назван по-французски в честь мальвы, чьи лепестки прочерчены такими жилками. Широкая известность пришла к нему в конце 1850-х годов, когда новый анилиновый краситель позволил окрашивать шёлк целыми рулонами. Парижанки и лондонские дамы так увлеклись, что журнал «Панч» шутливо объявил об эпидемии лиловой кори. Сегодня этим тоном называют мягкие, чуть старомодные оттенки.",
+      "english": "This muted, dusty pinkish violet takes its French name from the mallow, whose petals are traced with veins of this kind. It won wide fame in the late 1850s, when a new aniline dye made it possible to colour silk by the bolt. Ladies in Paris and London grew so keen on it that the magazine Punch jokingly announced an epidemic of mauve measles. Today the word covers soft, slightly old-fashioned shades loved by decorators and dressmakers.",
+      "source": "https://en.wikipedia.org/wiki/Mauve",
+      "clue": "Пыльный тон, названный по-французски в честь мальвы.",
+      "clueEn": "A dusty shade whose French name comes from the mallow flower."
+    },
+    {
+      "ru": "Маренго",
+      "en": "Marengo",
+      "text": "Тёмный, как мокрый асфальт, тон с мелкими белёсыми крапинками получается, когда в почти чёрную шерсть вплетают светлые волокна. Название напоминает о битве 1800 года у деревни на севере Италии, где войска Наполеона победили австрийцев. По преданию, полководец носил в тот день одежду из подобного сукна. Из такой ткани шили пальто и брюки, а слово особенно прижилось в русском языке.",
+      "english": "Dark as wet asphalt and dotted with tiny pale flecks, this tone appears when light fibres are woven into nearly black wool. The name recalls the battle fought in 1800 near a village in northern Italy, where Napoleon's troops defeated the Austrians. According to tradition, the commander wore clothes of such cloth that day. Coats and trousers were tailored from the fabric, and the word took especially firm root in the Russian language.",
+      "source": "https://en.wikipedia.org/wiki/Marengo_(color)",
+      "clue": "Крапчатое тёмное сукно, названное в честь победы Наполеона в Италии.",
+      "clueEn": "Flecked dark cloth named after one of Napoleon's victories in Italy."
+    },
+    {
+      "ru": "Графитовый",
+      "en": "Charcoal",
+      "text": "Почти чёрный, но мягкий и матовый тон по-английски назван в честь древесного угля, который остаётся от дерева, обожжённого без доступа воздуха. Углём рисовали ещё первобытные художники в пещере Шове, и художники берут его в руки до сих пор. По-русски тот же оттенок связывают с графитом, чьё имя восходит к греческому «писать». В середине XX века костюмы такого цвета стали почти униформой конторских служащих.",
+      "english": "This nearly black yet soft, matte tone is named in English after charcoal, what remains of wood heated without access to air. Prehistoric artists drew with it in the Chauvet cave, and artists still pick up sticks of it today. Russian speakers link the same shade to graphite, a mineral whose name goes back to the Greek word for writing. In the middle of the twentieth century suits of this colour became almost a uniform for office workers.",
+      "source": "https://en.wikipedia.org/wiki/Charcoal_(color)",
+      "clue": "Матовый тёмный тон обожжённого дерева или карандашного стержня.",
+      "clueEn": "The matte dark tone of burnt wood or the lead of a pencil."
+    },
+    {
+      "ru": "Серебряный",
+      "en": "Silver",
+      "text": "Светлый прохладный тон подражает благородному металлу, но без зеркального блеска на плоской поверхности превращается в спокойный серый. По латыни этот металл зовётся «аргентум», и от его имени получила название Аргентина, где европейцы надеялись найти несметные богатства. В гербах такой цвет равнозначен белому. Им же окрашены выражения о седине, лунной дорожке и Серебряном веке русской поэзии.",
+      "english": "This light cool tone imitates a precious metal, but without a mirror-like shine a flat surface of it turns into a calm grey. In Latin the metal is called argentum, and Argentina took its name from it, as Europeans hoped to find untold riches there. In heraldry the colour is equivalent to white. It also lives in phrases about greying hair and moonlit water, and in the Silver Age, a celebrated era of Russian poetry.",
+      "source": "https://en.wikipedia.org/wiki/Silver_(color)",
+      "clue": "Прохладный светлый тон металла, давшего имя Аргентине.",
+      "clueEn": "The cool pale tone of the metal that gave Argentina its name."
+    },
+    {
+      "ru": "Серая Пейна",
+      "en": "Payne's grey",
+      "text": "Тёмный сизый тон с заметной синевой носит фамилию английского акварелиста Уильяма Пейна, работавшего на рубеже XVIII и XIX веков. Он много преподавал рисование любителям и пользовался этой смесью вместо резкого чёрного. Разведённая водой, краска даёт воздушные дали, туманные холмы и грозовые тучи. Сегодня производители составляют её по разным рецептам, поэтому в двух коробках оттенок может заметно различаться.",
+      "english": "A dark slate tone with a distinct blueness, it bears the surname of William Payne, an English watercolourist active at the turn of the nineteenth century. He taught drawing to many amateurs and used this mixture in place of a harsh black. Thinned with water, the paint yields airy distances, misty hills and storm clouds. Today manufacturers make it up from different recipes, so the shade in two paintboxes may differ quite noticeably.",
+      "source": "https://en.wikipedia.org/wiki/Payne's_grey",
+      "clue": "Сизая акварельная смесь, названная в честь английского художника Уильяма.",
+      "clueEn": "A slate-blue watercolour mix named after an English painter called William."
+    },
+    {
+      "ru": "Вантаблэк",
+      "en": "Vantablack",
+      "text": "Настолько тёмное покрытие, что скомканная фольга под ним выглядит плоской дырой, представила в 2014 году британская компания Surrey NanoSystems. Оно состоит из леса углеродных нанотрубок, в котором свет блуждает и гаснет, так что поглощается более 99,9 процента лучей. Материал пригоден для телескопов и космических приборов. Скандал вспыхнул, когда скульптор Аниш Капур получил исключительное право применять его в искусстве.",
+      "english": "A coating so dark that crumpled foil beneath it looks like a flat hole was presented in 2014 by the British company Surrey NanoSystems. It consists of a forest of carbon nanotubes in which light wanders and fades, so that more than 99.9 percent of it is absorbed. The material is suited to telescopes and space instruments. A row broke out when the sculptor Anish Kapoor obtained the exclusive right to use it in art.",
+      "source": "https://en.wikipedia.org/wiki/Vantablack",
+      "clue": "Покрытие из нанотрубок, превращающее складки фольги в плоский провал.",
+      "clueEn": "A nanotube coating that makes crumpled foil look like a flat void."
+    },
+    {
+      "ru": "Космический латте",
+      "en": "Cosmic latte",
+      "text": "Тёплый бежевый, похожий на кофе с молоком, оказался средним цветом света всех галактик в большой выборке. В 2002 году астрономы Карл Глейзбрук и Айвен Болдри из Университета Джонса Хопкинса сложили спектры более двухсот тысяч звёздных систем. Сначала они объявили, что Вселенная бирюзовая, но вскоре нашли ошибку в программе и смущённо поправились. Шутливое имя выбрали из множества присланных предложений.",
+      "english": "A warm beige resembling coffee with milk turned out to be the average colour of the light from a large sample of galaxies. In 2002 the astronomers Karl Glazebrook and Ivan Baldry of Johns Hopkins University added together the spectra of more than two hundred thousand star systems. At first they announced that the universe was turquoise, but soon found a software error and sheepishly corrected themselves. The playful name was chosen from many suggestions.",
+      "source": "https://en.wikipedia.org/wiki/Cosmic_latte",
+      "clue": "Средний тон свечения галактик, похожий на кофе с молоком.",
+      "clueEn": "The average glow of galaxies, much like coffee with plenty of milk."
+    }
   ]
 }

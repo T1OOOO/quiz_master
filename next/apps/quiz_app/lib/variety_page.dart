@@ -1361,6 +1361,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.format_quote_outlined,
   ),
   _VarietyItem.guide(
+    id: 'colors',
+    title: 'Цвета и оттенки',
+    description: 'Кармин, охра, индиго, ультрамарин, шартрез',
+    section: 'Культура и досуг',
+    icon: Icons.palette_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'crafts',
     title: 'Ремёсла и рукоделие',
     description: 'Кинцуги, эбру, хохлома, филигрань, витраж',

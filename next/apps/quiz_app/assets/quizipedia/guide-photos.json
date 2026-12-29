@@ -45784,5 +45784,805 @@
     "offset": 1613338,
     "size": 46752,
     "sha256": "162822ae64911beb320cbaebe0b47d3e5655205ddf1e985fdd1af49b775aa3bd"
+  },
+  "colors/Red": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 0,
+    "size": 6950,
+    "sha256": "788e9f844111427f735bb951b285f7560d5fe30e7d31cfb7c0971ace41b6457f"
+  },
+  "colors/Orange": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 6950,
+    "size": 6384,
+    "sha256": "5feedb3baf35906fb47e9c9a6576da7ae53342a0167dbf9d3f95dacbb429a05d"
+  },
+  "colors/Yellow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 13334,
+    "size": 6514,
+    "sha256": "717945dc3e7e2824904f9fb244c111b4311ed1443c73cfb1a2ce339e426801b9"
+  },
+  "colors/Green": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 19848,
+    "size": 5972,
+    "sha256": "7644993204f9f00163e26e8e12e609ba1093c743003bac0d7070262a2597d2ae"
+  },
+  "colors/Sky blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 25820,
+    "size": 4936,
+    "sha256": "f06bd5fadcc6057b11b6f89c0d3799ee26cd962a6b036074b8960f7a8142a890"
+  },
+  "colors/Blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 30756,
+    "size": 6774,
+    "sha256": "a9a3614787e5a0a2bffd2e108b93fd275b830a831ca8ef21d4bab4fbe61da5cf"
+  },
+  "colors/Violet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 37530,
+    "size": 6748,
+    "sha256": "6f9420ad73c35e1f71c91f98bf22dbc29c2bf0150168955b4d3be40f28e9964e"
+  },
+  "colors/Purple": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 44278,
+    "size": 6806,
+    "sha256": "fe5bbdc149ab6b0d391c1ac30dbdb333f71d9fe29c60b4dfe641af4e2b2a5194"
+  },
+  "colors/Pink": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 51084,
+    "size": 4962,
+    "sha256": "af23fdb1785f0ac7aba28e30d87017bee3efda2cee474e413e39e61df9e9287a"
+  },
+  "colors/Brown": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 56046,
+    "size": 5902,
+    "sha256": "d34da6653e15e00c0fcee08247be20786edfd70f502a1ccee46817f911397974"
+  },
+  "colors/Black": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 61948,
+    "size": 5052,
+    "sha256": "5e02c35b60c94464c967c177fe8868f25ab29ce12f46bafbf08cfa295f95aac7"
+  },
+  "colors/White": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 67000,
+    "size": 4118,
+    "sha256": "cdb0d4096899e380408705fd9303c04d6a9a4538d075ecd042640e199cdb0738"
+  },
+  "colors/Gray": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 71118,
+    "size": 3618,
+    "sha256": "ae27813f3dbd416e0192eeb0533e584f65b9eca80f20944cc3ce9212e5edfdc0"
+  },
+  "colors/Carmine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 74736,
+    "size": 6514,
+    "sha256": "14bfb05db2f3d56b052246e8c4b85aa4ef7e9d4a133d6dcc49920c3cf3aab4f2"
+  },
+  "colors/Scarlet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 81250,
+    "size": 7300,
+    "sha256": "acaeec618540fcbb79524a19db21e21bbea57ebabb74958cc5a55d2285f5d785"
+  },
+  "colors/Crimson": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 88550,
+    "size": 6466,
+    "sha256": "f23a011df0b5ba8face401a71378d08f2094a7e9db2536623819a6646003b359"
+  },
+  "colors/Vermilion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 95016,
+    "size": 6580,
+    "sha256": "c254d1e7d440ede2449a54627c532435f269437319db89c206f774c7e17c1bae"
+  },
+  "colors/Burgundy": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 101596,
+    "size": 5890,
+    "sha256": "022ab0990e34d6ca6f05ed72ada9d4d41c923520380426dd7d258e78f1fb87c0"
+  },
+  "colors/Alizarin crimson": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 107486,
+    "size": 6394,
+    "sha256": "6b0f78eeb41c4118773a016f95ba8dee5bf8ddad984bddb5797d85620394232e"
+  },
+  "colors/Terracotta": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 113880,
+    "size": 5732,
+    "sha256": "521e0d53573eb0bd6de9e0bab61ca2109d0d65c63fc1a82755679fab4bd17304"
+  },
+  "colors/Coral": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 119612,
+    "size": 5800,
+    "sha256": "a44857e3992487b81b47b2d71aeea2a0dc4994a69b0917dbc4346b860b88d7f3"
+  },
+  "colors/Salmon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 125412,
+    "size": 5426,
+    "sha256": "ef09ed5df29ec76491a9bc3ef7ea7637da739513050a81d1a51642e966e03160"
+  },
+  "colors/Ruby": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 130838,
+    "size": 6618,
+    "sha256": "735bf60fc450b2eab74c3ac47a79a4c4197a5f30521090705138a3dd6eab9dde"
+  },
+  "colors/Brick red": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 137456,
+    "size": 6482,
+    "sha256": "fd9e28417459a78d5bfd5c5e8d7b7d20fadea087a43927ed523b9e8f3aaebe1e"
+  },
+  "colors/Raspberry": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 143938,
+    "size": 6152,
+    "sha256": "11035e2237f432b306a7348fe8188358d7045113deafa1dfb6799f8b3e074046"
+  },
+  "colors/Fuchsia": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 150090,
+    "size": 7282,
+    "sha256": "fe95eb789991efc77a0a2449c4853e2f7b68a0a36868d5ec0765202b244ec374"
+  },
+  "colors/Magenta": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 157372,
+    "size": 6764,
+    "sha256": "949f6478416b2bb93bbbfd16e0c30bdd5b11af19ff3ae6cd9fa58e1f7ab7b5b0"
+  },
+  "colors/Shocking pink": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 164136,
+    "size": 6884,
+    "sha256": "bc1db0ac377298e40f4721ada044d3ec5c6754a3511752c487abe76c048c097a"
+  },
+  "colors/Baker-Miller pink": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 171020,
+    "size": 4340,
+    "sha256": "ddd89d6f9b90f2b81d23660a60ec5c232cfb0e171c513482731b106dba4c051c"
+  },
+  "colors/Peach": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 175360,
+    "size": 5322,
+    "sha256": "bdcef8d599ba79f37cbca7b5695330dbbbd08ef65d74514bfc4553dfd05b723d"
+  },
+  "colors/Tangerine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 180682,
+    "size": 6524,
+    "sha256": "1f81eaba9e4ecce467e6d1864e003643ed705cabb96f087bf5edfdf94cf07241"
+  },
+  "colors/Amber": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 187206,
+    "size": 5790,
+    "sha256": "e6c9b52211a1aec7278918ee1333aa45956ad86e17d8b620eeef0ab798b233ab"
+  },
+  "colors/Saffron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 192996,
+    "size": 5400,
+    "sha256": "213ce19d882a9fffa21e8bbe5afdfe0914ba0e816d79f06109c36eadaa83c6fb"
+  },
+  "colors/Pumpkin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 198396,
+    "size": 6458,
+    "sha256": "8b7801a61ffd4f72d3d2da84f4eb58343b29a7c0b4d7322ed4bf06366c466c0b"
+  },
+  "colors/Copper": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 204854,
+    "size": 6036,
+    "sha256": "458c9929edf1698f81ff940617f9381f56c7c340508a024afd5b19dd93e57d53"
+  },
+  "colors/Ochre": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 210890,
+    "size": 6240,
+    "sha256": "f86f8021d57086e252b280b2083be9cd6fdc10e2fcc34b4b566edcc133de9737"
+  },
+  "colors/Sienna": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 217130,
+    "size": 6034,
+    "sha256": "190f2c82584b1697ccafdb013c57e0b6f49cc0fb504c2c200f6463e32c1d896f"
+  },
+  "colors/Umber": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 223164,
+    "size": 4650,
+    "sha256": "288ed6d1bef6705e5bab72106eee24fb63352011684b5c7e7c54d85e666543f6"
+  },
+  "colors/Sepia": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 227814,
+    "size": 6076,
+    "sha256": "3e9987a2c73c16189db1543f1db8db642faaa6f6712ba20a30d039107fc9a399"
+  },
+  "colors/Mummy brown": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 233890,
+    "size": 6130,
+    "sha256": "fe48abeea197d43b1760dfa4101874e8fd4498277b4ba5588b983500cb49426e"
+  },
+  "colors/Chestnut": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 240020,
+    "size": 5918,
+    "sha256": "faa6e6d496e6d77dfb4af0a9c7d4c01bbc1d0347ec259bffc8f47f423fb425d0"
+  },
+  "colors/Chocolate": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 245938,
+    "size": 5716,
+    "sha256": "1aac8b77a8e4f5eb8392ed5b9ab99e0dc496e6955a282110b96efe97902b828a"
+  },
+  "colors/Beige": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 251654,
+    "size": 4504,
+    "sha256": "950fd4295008e45f11db09c79a9bdfbac8432287de1f24a2f6ea8571fcddc58d"
+  },
+  "colors/Khaki": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 256158,
+    "size": 4364,
+    "sha256": "33c85f389072ea7e5383d3d87d1464ef78859fd3356f2e487f6f7893cbb806a3"
+  },
+  "colors/Ecru": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 260522,
+    "size": 4282,
+    "sha256": "4945d4a0598613955341301afac6a30ee6c732e8eb734b281d6cbb44c7ced31a"
+  },
+  "colors/Ivory": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 264804,
+    "size": 3980,
+    "sha256": "875f4b0b02b18bf80ad8e4920f9923864662b7f34217d4c5a837752df28a43fd"
+  },
+  "colors/Cream": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 268784,
+    "size": 4642,
+    "sha256": "33f65830fac2235cb84fe0d29ad28f762022a049588a011d5d9634a11362983f"
+  },
+  "colors/Lemon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 273426,
+    "size": 6154,
+    "sha256": "c7e8421e5aaf15aaf1c099cee02a628620a20fbfda7a1ef7d616634af01e0b36"
+  },
+  "colors/Canary yellow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 279580,
+    "size": 6382,
+    "sha256": "fc16dddcc6591156394b7d81f6abb4f5e2229b70247f8523feb71cb52e0a7a1e"
+  },
+  "colors/Gold": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 285962,
+    "size": 5398,
+    "sha256": "aef7b40dd39e52d6c0d01fa066c8ae1d83dda80cafa33a4398fcdc065dfd4b4b"
+  },
+  "colors/Mustard": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 291360,
+    "size": 5906,
+    "sha256": "79a54a5c0c79c0427d9095fde788819bda738b900dfd17c626229959c5598af7"
+  },
+  "colors/Indian yellow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 297266,
+    "size": 5176,
+    "sha256": "0b1493783feea24f610b8ce5d082b84d4f24eb95d140ebc90db7bbcf5396bdac"
+  },
+  "colors/Gamboge": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 302442,
+    "size": 6174,
+    "sha256": "f8e88f78795330dcec6f06361a75e25c6274904a7fd32062d9a704dd5c597962"
+  },
+  "colors/Chrome yellow": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 308616,
+    "size": 5844,
+    "sha256": "85a0edc932bb82e41b88e1cc5b2e9608340fda7ed1a070caf6b40f32a83e0a1a"
+  },
+  "colors/Emerald": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 314460,
+    "size": 5390,
+    "sha256": "59ec13b760024c17b533b5a62430030f7c19c385721011c1e338df4cee0a99ad"
+  },
+  "colors/Scheele's green": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 319850,
+    "size": 6358,
+    "sha256": "2132c81eaffddb43f1f950ce8204c9fde22569e3d7164e5ae39dda233d4e25f2"
+  },
+  "colors/Malachite": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 326208,
+    "size": 5326,
+    "sha256": "85f7de918eabbef0c9e9ff6dbd463df78fffbbc8754f0e1b358e8830b43ecffd"
+  },
+  "colors/Jade": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 331534,
+    "size": 5532,
+    "sha256": "f6e6084bb7dfb0b0a9eba15273f69bb2ba8c35da1c6caf2509e15f9afc9cf215"
+  },
+  "colors/Olive": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 337066,
+    "size": 5748,
+    "sha256": "41aeac4e351eb3291ceddf4251d38d3d1dcc56de89bc9a3ee617417b2dd93181"
+  },
+  "colors/Lime": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 342814,
+    "size": 6430,
+    "sha256": "0d4de43b505c3435f0f2249384972e0be67bc15cc391cd3a00b31a250be55f69"
+  },
+  "colors/Mint": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 349244,
+    "size": 5788,
+    "sha256": "0d7e0f968dc5d826c20cbbf36ab7e3f6e92ac69e5b94db6cf7c62b3bee8d833f"
+  },
+  "colors/Chartreuse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 355032,
+    "size": 5750,
+    "sha256": "26ab3e5fca2e8dfacaecd01b49cd008b0fd41e1d37214584310d1709a7b8caf6"
+  },
+  "colors/Forest green": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 360782,
+    "size": 5610,
+    "sha256": "da9c84c7dd9d6ce5c6228e90b80d51d206d012a650101adf8f9409d92ad27b49"
+  },
+  "colors/Moss green": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 366392,
+    "size": 4822,
+    "sha256": "77dcae3137d1d667658e7b4be72782e2de3c81c08538ba50a2c9ba052223fe96"
+  },
+  "colors/Pistachio": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 371214,
+    "size": 4470,
+    "sha256": "144e415c0e05456f124ca08413132cd555233a0f9e87ec1321a5ceaceb1e10f9"
+  },
+  "colors/British racing green": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 375684,
+    "size": 5720,
+    "sha256": "4ecad67c4724530f8571ff2f8d8a17632ab1ebc2ef3f8b6f34c9efdb810c9a57"
+  },
+  "colors/Celadon": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 381404,
+    "size": 3804,
+    "sha256": "b7f1de12c92d8b8bd50b9f4d99a768317cf6e8535be4d786338e5dc78eb025ae"
+  },
+  "colors/Verdigris": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 385208,
+    "size": 5702,
+    "sha256": "1431ffaec6dfa1ecfe161e0baad3733a93d28e7aeb16c1a5d96144901f549df2"
+  },
+  "colors/Turquoise": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 390910,
+    "size": 5436,
+    "sha256": "7c4a265f01f0f769757b327dd7b15b4075865874bc89a559109141e52d654452"
+  },
+  "colors/Cyan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 396346,
+    "size": 5770,
+    "sha256": "169351c64eecb86340b0b33e7830fb012cdcaf53658ca33707f3aa2f5796ec1e"
+  },
+  "colors/Teal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 402116,
+    "size": 6346,
+    "sha256": "466d8eecb405d804e1aa92aafab90939c6486acffb3d7c3014349671ca9f7119"
+  },
+  "colors/Aquamarine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 408462,
+    "size": 5648,
+    "sha256": "11982594e6885c8d2a0f0ad31cbc3b11b04e85c4a7813e5982b4288c856d7837"
+  },
+  "colors/Tiffany Blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 414110,
+    "size": 6326,
+    "sha256": "fd9de93d18e68a4ce2ec7a1b835705a9f90e899d8f248a6ea24fd35862438c8b"
+  },
+  "colors/Azure": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 420436,
+    "size": 7118,
+    "sha256": "2068016e4c3f62a6132d14f753d22a98f0006d98285c8db9a8ef5c3b7728a479"
+  },
+  "colors/Ultramarine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 427554,
+    "size": 6484,
+    "sha256": "f105a97b041928c23f72adddb094e8d370ee61ac38515d3563b030ce164cde2c"
+  },
+  "colors/Indigo": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 434038,
+    "size": 5802,
+    "sha256": "aadfc9bf5dce5bdf16f4d5acdb34c7d7d4d441b6fde6b09ce322343fbefb627b"
+  },
+  "colors/Cobalt blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 439840,
+    "size": 6894,
+    "sha256": "7ef0631b3a0fe49b8db24b835b9ffec3a60c39c0412aeae658473890f3069956"
+  },
+  "colors/Prussian blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 446734,
+    "size": 6170,
+    "sha256": "d809b9dbede263ae6365192cee85a9c96058540fdd96c0cd233b69a780201b56"
+  },
+  "colors/Egyptian blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 452904,
+    "size": 7034,
+    "sha256": "93f48322be4352fd9584a630ed72fb3a3a442a5db5c795474c308299963b3c18"
+  },
+  "colors/International Klein Blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 459938,
+    "size": 7164,
+    "sha256": "d710d71d5d0305bc16fc062c5c03b492f0486c7b8068e866efaf9f6ea929be0f"
+  },
+  "colors/Navy blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 467102,
+    "size": 6804,
+    "sha256": "40bc082268393991215702632df34690f53a98fb2da8943023dbc20483894d95"
+  },
+  "colors/Electric blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 473906,
+    "size": 6412,
+    "sha256": "df64d1900006d3712e77beaab738b1524ee22d3c25f721d4627bcac3be786dc8"
+  },
+  "colors/Cornflower blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 480318,
+    "size": 5964,
+    "sha256": "33ed8cb5d04846eec1f3edca5ae791870d0e231e5c4866bf63ba5086f8c13560"
+  },
+  "colors/YInMn blue": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 486282,
+    "size": 6294,
+    "sha256": "ac799c7dc3c050ad95f4d7628d32cae7c82f6a54f923b0972e0fd0f23c5785b4"
+  },
+  "colors/Sapphire": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 492576,
+    "size": 7170,
+    "sha256": "79003fb9b00d2e4778460723703572bd4e788a096a7a68440e58dd8e95ad5cdc"
+  },
+  "colors/Periwinkle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 499746,
+    "size": 5310,
+    "sha256": "0c50bb8fed8b6aa68bf9cdee1c628c3ae1f7e22ab2583621987ed25104185cfe"
+  },
+  "colors/Lavender": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 505056,
+    "size": 4182,
+    "sha256": "d7db476e45426210d6cab9f81152e0e07c2e012e5802c8fd4091705cec6953f0"
+  },
+  "colors/Lilac": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 509238,
+    "size": 4090,
+    "sha256": "38fb202e7db50b4574118e6d52b2c2a7db8d00b28ac721d570c508379d227e52"
+  },
+  "colors/Mauveine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 513328,
+    "size": 6820,
+    "sha256": "8996e31e4ccfb0f5b279a01f72710651bad0a02d7a6fbcd1007ebb74f98c6264"
+  },
+  "colors/Tyrian purple": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 520148,
+    "size": 6240,
+    "sha256": "e93a806a8fd7cfbb50b6c3adeb2e5522307ef212a10cc0ec7a1ef7ad4a9db37a"
+  },
+  "colors/Amethyst": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 526388,
+    "size": 5344,
+    "sha256": "81ec89769e8b91e9720f02362c7d0cca7ffd8957fa8e941cf0a77c65628c8591"
+  },
+  "colors/Plum": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 531732,
+    "size": 5688,
+    "sha256": "34fbece4a7da213593f1868da6b78485b29fac077b567acdebfaab6fc186bab0"
+  },
+  "colors/Eggplant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 537420,
+    "size": 5260,
+    "sha256": "8e9de3455aa9c3761655cb02ff4bff545950c9d8d5a84973547fd62fdf00cf3b"
+  },
+  "colors/Mauve": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 542680,
+    "size": 4664,
+    "sha256": "e2d666a629a68441a06c8e0a9842cfb99c21b77a305ef82206dce5cb23259a62"
+  },
+  "colors/Marengo": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 547344,
+    "size": 5168,
+    "sha256": "907b113a7259c9715dabb0167a43539b1c35d1e423e72e5f278fb0876675d06a"
+  },
+  "colors/Charcoal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 552512,
+    "size": 5410,
+    "sha256": "5c5e45e9c84f7f46e1dec7020a9628f19106b282e84a002888ae12ae85c97964"
+  },
+  "colors/Silver": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 557922,
+    "size": 2950,
+    "sha256": "a0a3f48cc8d6f0aa43cf4f226d5d8c77dec1fdb66db1e8a32e569a8f079c4345"
+  },
+  "colors/Payne's grey": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 560872,
+    "size": 4900,
+    "sha256": "45e2ba8227c9ff8b10a9e6d41f2a9c2ceccc2ebd796dd8bb2c6a8dd665956ce1"
+  },
+  "colors/Vantablack": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 565772,
+    "size": 5132,
+    "sha256": "a96449fd79e33bd0e1fdddd61ee88e16afa03df53da9f53d806e597a68c091c1"
+  },
+  "colors/Cosmic latte": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/colors.bin",
+    "offset": 570904,
+    "size": 4104,
+    "sha256": "3896cf3d4a7dee5277d8802b4865628913e849500a4f7bcb3457e74504c1a46c"
   }
 }
