@@ -1,3 +1,5 @@
+import 'album_frame.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 part 'after_midnight_rounds.dart';
@@ -9,7 +11,8 @@ class MidnightQuestion {
 }
 
 class MidnightPair {
-  const MidnightPair(this.ru, this.en);
+  const MidnightPair(this.ru, this.en, {this.tile});
+  final int? tile;
   final MidnightQuestion ru, en;
 }
 
@@ -76,8 +79,8 @@ class MidnightBanner extends StatelessWidget {
                       ),
                       Text(
                         ru
-                            ? '10 квизов по 20 вопросов'
-                            : '10 quizzes · 20 questions each',
+                            ? '12 квизов по 20 вопросов'
+                            : '12 quizzes · 20 questions each',
                         style: const TextStyle(
                           color: Color(0xffc1daef),
                           fontSize: 14,
@@ -112,6 +115,7 @@ class _PartyState extends State<MidnightParty> {
   final scroll = ScrollController();
   final played = <int>{};
   int? selected, choice;
+  bool hidden = false;
   int turn = 0;
   List<MidnightPair> deck = [];
   List<int> order = [];
@@ -132,6 +136,7 @@ class _PartyState extends State<MidnightParty> {
       selected = index;
       turn = 0;
       choice = null;
+      hidden = false;
       score[0] = score[1] = 0;
       deck = [...midnightRounds[index].cards]..shuffle();
       order = [0, 1, 2, 3]..shuffle();
@@ -164,6 +169,7 @@ class _PartyState extends State<MidnightParty> {
     setState(() {
       turn++;
       choice = null;
+      hidden = false;
       order.shuffle();
       if (turn == deck.length) played.add(selected!);
     });
@@ -276,6 +282,8 @@ class _PartyState extends State<MidnightParty> {
                                   ),
                                   leading: Icon(
                                     [
+                                      Icons.photo_camera_outlined,
+                                      Icons.theater_comedy_outlined,
                                       Icons.forum_outlined,
                                       Icons.sports_score_rounded,
                                       Icons.translate_rounded,
@@ -321,6 +329,20 @@ class _PartyState extends State<MidnightParty> {
   List<Widget> question() {
     final q = _ru(context) ? deck[turn].ru : deck[turn].en;
     final done = choice != null;
+    final memory = midnightRounds[selected!] == memoryRound;
+    final tile = deck[turn].tile;
+    final preview = memory && !hidden;
+    final photo = tile == null
+        ? null
+        : Center(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: SizedBox.square(
+                dimension: preview ? 260 : 190,
+                child: AlbumFrame(memory ? 53 : 52, tile: tile),
+              ),
+            ),
+          );
     return [
       const SizedBox(height: 14),
       LinearProgressIndicator(
@@ -352,75 +374,88 @@ class _PartyState extends State<MidnightParty> {
           ),
         ),
       const SizedBox(height: 16),
-      title(q.prompt),
-      const SizedBox(height: 20),
-      for (final i in order)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Material(
-            color: done && i == 0
-                ? const Color(0xff135441)
-                : choice == i
-                ? const Color(0xff713543)
-                : _panel,
-            borderRadius: BorderRadius.circular(16),
-            clipBehavior: Clip.antiAlias,
-            child: ListTile(
-              key: ValueKey('answer-$i'),
-              onTap: done ? null : () => answer(i),
-              title: Text(
-                q.options[i],
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              trailing: done && i == 0
-                  ? const Icon(Icons.check_circle_outline)
+      if (preview) ...[
+        title(t('Запомните детали снимка', 'Remember the details')),
+        const SizedBox(height: 12),
+        photo!,
+        const SizedBox(height: 14),
+        action(t('Спрятать и узнать вопрос', 'Hide and reveal question'), () {
+          top();
+          setState(() => hidden = true);
+        }),
+      ] else ...[
+        if (!memory && photo != null) ...[photo, const SizedBox(height: 12)],
+        title(q.prompt),
+        const SizedBox(height: 20),
+        for (final i in order)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: done && i == 0
+                  ? const Color(0xff135441)
                   : choice == i
-                  ? const Icon(Icons.cancel_outlined)
-                  : null,
+                  ? const Color(0xff713543)
+                  : _panel,
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                key: ValueKey('answer-$i'),
+                onTap: done ? null : () => answer(i),
+                title: Text(
+                  q.options[i],
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                trailing: done && i == 0
+                    ? const Icon(Icons.check_circle_outline)
+                    : choice == i
+                    ? const Icon(Icons.cancel_outlined)
+                    : null,
+              ),
             ),
           ),
-        ),
-      if (done) ...[
-        const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const CircleAvatar(radius: 25, backgroundImage: AssetImage(_cat)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    choice == 0
-                        ? t('В точку!', 'Spot on!')
-                        : t(
-                            'Ответ — ${q.options.first}',
-                            'Answer — ${q.options.first}',
-                          ),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: _gold,
+        if (done) ...[
+          if (memory) ...[const SizedBox(height: 10), photo!],
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const CircleAvatar(radius: 25, backgroundImage: AssetImage(_cat)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      choice == 0
+                          ? t('В точку!', 'Spot on!')
+                          : t(
+                              'Ответ — ${q.options.first}',
+                              'Answer — ${q.options.first}',
+                            ),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: _gold,
+                      ),
                     ),
-                  ),
-                  Text(q.joke),
-                ],
+                    Text(q.joke),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        action(
-          turn + 1 == deck.length
-              ? t('Итоги', 'Results')
-              : teams
-              ? t(
-                  'Передать ход · ${team((turn + 1) % 2)}',
-                  'Pass to ${team((turn + 1) % 2)}',
-                )
-              : t('Дальше', 'Next'),
-          next,
-        ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          action(
+            turn + 1 == deck.length
+                ? t('Итоги', 'Results')
+                : teams
+                ? t(
+                    'Передать ход · ${team((turn + 1) % 2)}',
+                    'Pass to ${team((turn + 1) % 2)}',
+                  )
+                : t('Дальше', 'Next'),
+            next,
+          ),
+        ],
       ],
     ];
   }

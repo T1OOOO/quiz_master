@@ -6,8 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/after_midnight.dart';
 
 void main() {
-  test('Each language has 200 distinct questions with four choices', () {
-    expect(midnightRounds.length, 10);
+  test('Each language has 240 distinct questions with four choices', () {
+    expect(midnightRounds.length, 12);
     for (final ru in [true, false]) {
       final prompts = <String>{};
       for (final round in midnightRounds) {
@@ -21,6 +21,14 @@ void main() {
           expect(q.prompt, isNotEmpty);
         }
       }
+    }
+  });
+  test('Both photo rounds cover their entire contact sheet once', () {
+    for (final game in [memoryRound, costumeRound]) {
+      expect(
+        game.cards.map((q) => q.tile),
+        unorderedEquals(List.generate(20, (i) => i)),
+      );
     }
   });
   for (final teams in [false, true]) {
