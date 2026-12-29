@@ -82,3 +82,23 @@ bash ./scripts/smoke.sh
 ```
 
 This verifies `healthz`, `readyz`, `metrics`, and basic public HTTP endpoints on `server`, `auth`, and `storage`.
+
+## Quiz Master film posters on Traefik
+
+The production reader requests 50 covers when the film study page opens.
+The shared ingress allows 40 requests in a burst. On quiz.kotopedia.org
+the separate [poster route](quiz-film-posters.yaml) accepts up to 64 at once
+and keeps the sustained limit of 20 requests per second. It matches only GET
+requests to the public poster directory over HTTPS.
+
+The overlay is independent of Helm releases. On a fresh production cluster,
+install it after creating the quiz-master Service and quiz-master-tls secret.
+
+```sh
+kubectl apply --dry-run=server -f deploy/quiz-film-posters.yaml
+kubectl apply -f deploy/quiz-film-posters.yaml
+```
+
+Open `https://quiz.kotopedia.org/#/study/library-film` with an empty cache.
+Confirm all 50 poster requests return 200. To restore the shared ingress
+for posters, run `kubectl delete -f deploy/quiz-film-posters.yaml`.
