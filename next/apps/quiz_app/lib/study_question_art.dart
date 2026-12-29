@@ -16,7 +16,7 @@ class _StudyArtIndex {
     final cached = _pictures[key];
     if (cached != null) return cached;
     if (_pictures.length >= 80) _pictures.remove(_pictures.keys.first);
-    if (!_volumes.containsKey(file) && _volumes.length >= 2) {
+    if (!_volumes.containsKey(file) && _volumes.length >= 3) {
       _volumes.remove(_volumes.keys.first);
     }
     final volume = _volumes.putIfAbsent(file, () => rootBundle.load(file));

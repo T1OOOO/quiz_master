@@ -19165,23 +19165,13 @@
     "size": 33354,
     "sha256": "5342968b75847b2a87c38bf401e1d791afe21cedd2cb715567418429aca9af78"
   },
-  "greens/Common purslane": {
-    "asset": "assets/quizipedia/guide-photos/add-175.bin",
-    "author": "(c) Tyler Ekholm, some rights reserved (CC BY)",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Common_Purslane,_United_States_imported_from_iNaturalist_photo_541953905.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "offset": 362890,
-    "size": 118344,
-    "sha256": "7c71a339c5d281e5411b0ac6060527cc20144f70ef07fd8dcaff51b67357ba67"
-  },
   "herbs/Anise hyssop": {
     "asset": "assets/quizipedia/guide-photos/add-175.bin",
     "author": "Meneerke bloem",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Agastache_foeniculum02.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 481234,
+    "offset": 362890,
     "size": 45046,
     "sha256": "bb874b858310906732044d32d7e5d718843ee309fc838485f9047665918753e9"
   },
@@ -19191,7 +19181,7 @@
     "license": "CC BY 2.0",
     "source": "https://plants.ces.ncsu.edu/plants/laurus-nobilis/",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/legalcode",
-    "offset": 526280,
+    "offset": 407936,
     "size": 43686,
     "sha256": "514a577e720e0cd579fa79934e660dc79d5d8678a31b0a5842befa0b096eb5f4"
   },
@@ -19201,7 +19191,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
-    "offset": 569966,
+    "offset": 451622,
     "size": 17382,
     "sha256": "4ea7f32c436c4958be2c062531e343bd1d7f49fde736f8268ee5e78575c526cb"
   },
@@ -19211,7 +19201,7 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Vaccinium_arboreum_Bibb_Glades.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "offset": 587348,
+    "offset": 469004,
     "size": 17508,
     "sha256": "f88e0689f5c10c20d1f9938da9d8bb3fdd5ec86264c89b23953535b7ca003e04"
   },
@@ -19221,7 +19211,7 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:MorusRubra9.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "offset": 604856,
+    "offset": 486512,
     "size": 57514,
     "sha256": "a0c01227347aea05a0cd90b4b8319dc20a5afc06ef9a3c6b4e80ac3bd1bf2fd5"
   },
@@ -19231,7 +19221,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rubus_occidentalis_2008_07_06.JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 662370,
+    "offset": 544026,
     "size": 38452,
     "sha256": "27ff40170c722153675c6ccadb69a84e481c991928fd6abe5b60da84405bb0f1"
   },
@@ -19241,7 +19231,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Corylus_americana1.jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 700822,
+    "offset": 582478,
     "size": 25234,
     "sha256": "5851b37e0837f9a6642e473816a62a1e8863fcf3071f993867180b47b8ffbb50"
   },
@@ -19251,7 +19241,7 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Juglans_cinerea_002.JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "offset": 726056,
+    "offset": 607712,
     "size": 89008,
     "sha256": "1295fc5885a66833ddb86e4fedd98d10ca30fa6a003e100ca653b163780246a4"
   },
@@ -19261,7 +19251,7 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Carya_laciniosa_NRCS-001.jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "offset": 815064,
+    "offset": 696720,
     "size": 50190,
     "sha256": "a3225eefc9a01c877f0e6b9a52ac4b9c35dbdfb717f6f0b2c2ecbe4407092bae"
   }
