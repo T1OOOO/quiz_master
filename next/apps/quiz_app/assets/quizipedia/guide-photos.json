@@ -48040,5 +48040,413 @@
     "offset": 376476,
     "size": 19284,
     "sha256": "890f0f80de6ee0befaf388ef4412df9a04d7d843bb77c627ed614424104b7a38"
+  },
+  "aristocracy/Order of the Garter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 0,
+    "size": 25510,
+    "sha256": "447c72bf542b8066f96142d410509cbedae96e2e9503c99164a87a07f297929f"
+  },
+  "aristocracy/Order of the Thistle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 25510,
+    "size": 23974,
+    "sha256": "e6d2769b87c2b45061a9647c911bc17c133a54f8dab257054d1d1c60835a05de"
+  },
+  "aristocracy/Order of Merit": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 49484,
+    "size": 14436,
+    "sha256": "1174dbb1a0e8c222c9b89633f6688958812db34398a876abdb23113279e02c38"
+  },
+  "aristocracy/Order of the British Empire": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 63920,
+    "size": 16396,
+    "sha256": "b57ee3e43571d9d823b58bdd6998e7cf6cac9f601fd99e3b43460d7c1bae3eea"
+  },
+  "aristocracy/Duke": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 80316,
+    "size": 15282,
+    "sha256": "a3115c05062d89cd2dba5acc64db290c723c6e18889cc3d6c7a0c3d1ec875e79"
+  },
+  "aristocracy/Marquess": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 95598,
+    "size": 17194,
+    "sha256": "fe4bfdd1edbec9df9ed502ce71ac0f09f8c60e102ed7e4dcf1eeac5ff29e7828"
+  },
+  "aristocracy/Earl": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 112792,
+    "size": 18496,
+    "sha256": "24e37eb1d132759db47f8587471634de967370e667f41cf1859f3e9c6312024a"
+  },
+  "aristocracy/Viscount": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 131288,
+    "size": 15252,
+    "sha256": "12c1ef52493855772c718b87be44d01a9c3d4505ee9117ef099b9944c7572f53"
+  },
+  "aristocracy/Baron": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 146540,
+    "size": 14398,
+    "sha256": "9cb623718d0ddfbcedcaa2e5b8596da71d96c42d145ee64275e9f6bfba033296"
+  },
+  "aristocracy/Baronet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 160938,
+    "size": 19894,
+    "sha256": "e17f4fa2fb0568494a9a048f3cb1678ffb8060653882a089503b670e0339362c"
+  },
+  "aristocracy/Knight Bachelor": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 180832,
+    "size": 14280,
+    "sha256": "7deba06d506513fbbaf00afb0aeffc2f0f1f2312685fa9e3ef3b50c33baec4da"
+  },
+  "aristocracy/Coronet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 195112,
+    "size": 18158,
+    "sha256": "62660e7fae16b4ecd5e5f9d686a4adb133eae080a918465736232a60b06defb2"
+  },
+  "aristocracy/House of Lords": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 213270,
+    "size": 12326,
+    "sha256": "408a23ca8f9101afca0ad1dc2136d5661147a342756a917ba8902cdd174511e8"
+  },
+  "aristocracy/Woolsack": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 225596,
+    "size": 10036,
+    "sha256": "acda65355e47f8b7cbc43db440113a1a3150ff88670575fed7f2f137027fd278"
+  },
+  "aristocracy/Black Rod": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 235632,
+    "size": 9882,
+    "sha256": "a78706dc9937b671f5e7a37c7dc0e6b3bf0738e101489925e2cb49191ce7808c"
+  },
+  "aristocracy/St Edward's Crown": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 245514,
+    "size": 24868,
+    "sha256": "11b157bdb24983a83b5ba80dda120987a08cf007d71a75eab26b5af6d7aa2243"
+  },
+  "aristocracy/Imperial State Crown": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 270382,
+    "size": 27464,
+    "sha256": "8e7755753574cfc96fc9685bedffae9ded47ee170c69467933034f648d754a2d"
+  },
+  "aristocracy/Coronation Chair": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 297846,
+    "size": 12758,
+    "sha256": "435ffe4b01998afc9570068ef12d974ff7d031d60552f119abc78732bd54f39b"
+  },
+  "aristocracy/Gold State Coach": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 310604,
+    "size": 31218,
+    "sha256": "3d4a0151ad2375868f0fcb33daaaa177a2148d58465110f908fb75672b636d60"
+  },
+  "aristocracy/Changing of the Guard": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 341822,
+    "size": 10182,
+    "sha256": "74f830a9a38e18632f5612c55ebfa90f5e11725e6b47f410b5a98a8a4a0cf80f"
+  },
+  "aristocracy/Debutante ball": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 352004,
+    "size": 26070,
+    "sha256": "ddb6d217566b8a80804349a66e27f0e56caa88761c48b3ab9b30d0cd0a75f5ec"
+  },
+  "aristocracy/Royal Ascot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 378074,
+    "size": 22944,
+    "sha256": "f59d6737b4f0cbaae94f6d5d95c15a4fc09b9ae1b07e2004205fd8dbf85101a3"
+  },
+  "aristocracy/Henley Royal Regatta": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 401018,
+    "size": 24078,
+    "sha256": "5c84b62a735bd2a45fb1e0461aaf096fbee3726486a35f79241898c0fcde1e40"
+  },
+  "aristocracy/Glyndebourne": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 425096,
+    "size": 14752,
+    "sha256": "2437e75580bfe55938294689f48f7bc042561d71ced67e4c76995ff4d5efd339"
+  },
+  "aristocracy/Fox hunting": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 439848,
+    "size": 15410,
+    "sha256": "892ff1ce1918fab3416dcad3dad0fad5de0b963afd62220ee3770f4bc3779da2"
+  },
+  "aristocracy/Falconry": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 455258,
+    "size": 15974,
+    "sha256": "8489f46ef1619e44381fb8c979c757356004a60b2d84afbb502fbd880e806f47"
+  },
+  "aristocracy/Croquet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 471232,
+    "size": 14394,
+    "sha256": "7be2f40864c80950ed83a5036043eedfa0650c262e38f2429f59d718f2a6be94"
+  },
+  "aristocracy/Swan Upping": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 485626,
+    "size": 15988,
+    "sha256": "f1a6ccd0e49e34ffe2ad6a824741976782bf7c4b05524be21cfb5de752a85a0f"
+  },
+  "aristocracy/Afternoon tea": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 501614,
+    "size": 20904,
+    "sha256": "6987b9f8337ee9f8207f536554401a7caa76f4b8635688bda7808d05edaa0622"
+  },
+  "aristocracy/Footman": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 522518,
+    "size": 14444,
+    "sha256": "8bf5dba50cf0935377ba924c44f68265df9bce7c6a0e7cb81952f8e112f1b970"
+  },
+  "aristocracy/Valet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 536962,
+    "size": 13214,
+    "sha256": "dc99dd612936cbf38e2b2a6f491bb377fca2dbcc4239062a7f06512cbec3b706"
+  },
+  "aristocracy/Lady's maid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 550176,
+    "size": 15938,
+    "sha256": "8095c1413a0cab2d61db1f1d004361f4652a3636866f27ac3ae14d43b55ecf66"
+  },
+  "aristocracy/Governess": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 566114,
+    "size": 15070,
+    "sha256": "612be0cb03738b37f45ad6650d92d5c67ec828f4bb0104d14368aa8dccd6ca24"
+  },
+  "aristocracy/Bowler hat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 581184,
+    "size": 7902,
+    "sha256": "cc272c9d992726092d9c2e47a7e74b5777962edb0eb22d4a2698e541430d32b7"
+  },
+  "aristocracy/Top hat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 589086,
+    "size": 7864,
+    "sha256": "bfb1fa5c22960dd021e745e130165ef0c47cba2a88e432ea272873a61b5f8009"
+  },
+  "aristocracy/White tie": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 596950,
+    "size": 13260,
+    "sha256": "53b922b4c8d9b981dbb7911f5d713fb72269a3c647a96a62967112d610f6541e"
+  },
+  "aristocracy/Dinner jacket": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 610210,
+    "size": 11604,
+    "sha256": "fa4711ebc9252cbe478894a7001d5b0f85a6ec420c6e8fb740871dffee111891"
+  },
+  "aristocracy/Tiara": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 621814,
+    "size": 24890,
+    "sha256": "8a24fb27d7746956fdc415e1d098a1433073f4819ccbb39e5df9bb8eef23e920"
+  },
+  "aristocracy/Monocle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 646704,
+    "size": 14678,
+    "sha256": "6fc89de2de8c986056a3231a58d44781ab35e13e0f5020253e8f107e61c00e4b"
+  },
+  "aristocracy/Walking stick": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 661382,
+    "size": 12170,
+    "sha256": "53243e99ad5bf40f16087e309469d8171c72bcc395240588a6987c79be4b500b"
+  },
+  "aristocracy/Lorgnette": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 673552,
+    "size": 16842,
+    "sha256": "8233f743c0faf7428db5dd53542d78983090b63990e9313e8d7fbbd3533287d2"
+  },
+  "aristocracy/Grand Tour": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 690394,
+    "size": 17318,
+    "sha256": "e759b1acca4671354bb46d0cb63b55f74b651aaffebee33b0e152300fb3ad961"
+  },
+  "aristocracy/Ha-ha": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 707712,
+    "size": 8596,
+    "sha256": "67bdd4159b4e4dcb9809d1be5f341a096b6d122e96aeeacf072a5536f5675e9f"
+  },
+  "aristocracy/Folly": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 716308,
+    "size": 10738,
+    "sha256": "dd5dab9cbc20eb7423968036a310818c502b16923c22da10c16ed254ca5ce915"
+  },
+  "aristocracy/Orangery": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 727046,
+    "size": 21996,
+    "sha256": "59e95aa28f892d92c3487a90c573031a08ab57289ec0406424154e58e0711821"
+  },
+  "aristocracy/Landscape garden": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 749042,
+    "size": 16268,
+    "sha256": "82775a9ba4415541df77d1e57be9d8a7e3c6cc3cf0099746d692688b31decd57"
+  },
+  "aristocracy/Stately home": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 765310,
+    "size": 18400,
+    "sha256": "ecf6526bafee15727b19a1bd16b47822fe2bc579958c22c1718d227ffe70371d"
+  },
+  "aristocracy/Royal warrant": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 783710,
+    "size": 11460,
+    "sha256": "e723a11d248a8215c4f24e8805b1fb4599c16061d5ea56ed8de40b2e7f616489"
+  },
+  "aristocracy/Corgi": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 795170,
+    "size": 17448,
+    "sha256": "b36ade6971be49c7f8b8d63304ef3bce02660a580c5175d69d690fcab4367f2c"
+  },
+  "aristocracy/Rolls-Royce Phantom": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 812618,
+    "size": 19794,
+    "sha256": "8a072a33d962851b1e124bb6d1cb70e0e9b5277ca9054e91ab941cac5bbf7f58"
+  },
+  "aristocracy/Highland games": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/aristocracy.bin",
+    "offset": 832412,
+    "size": 17270,
+    "sha256": "d983260cdd7a31dc1331a6cd18bcc7a5f81f00cf176e2a8423d4fb3eb4eac825"
   }
 }

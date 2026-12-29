@@ -42,6 +42,7 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'aristocracy': 'British high society',
   'kitchenware': 'Kitchenware',
   'orders': 'Knightly and secret orders',
   'architecture': 'Architecture',

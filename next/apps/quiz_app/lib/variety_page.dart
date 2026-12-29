@@ -1095,6 +1095,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.soup_kitchen_outlined,
   ),
   _VarietyItem.guide(
+    id: 'aristocracy',
+    title: 'Британская аристократия',
+    description: 'Титулы, короны, балы, слуги и загородные дома',
+    section: 'Люди',
+    icon: Icons.diamond_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'orders',
     title: 'Рыцарские и тайные ордена',
     description: 'Тамплиеры, госпитальеры, масоны, карбонарии',
