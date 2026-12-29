@@ -286,6 +286,24 @@
       "source": "https://en.wikipedia.org/wiki/Kentucky_common_beer",
       "clue": "Сильно газированный разливной темный эль верхового брожения, доминировавший в пивоварнях Луисвилла до Сухого закона.",
       "clueEn": "A highly carbonated, dark top-fermented draught ale that once dominated Louisville breweries prior to Prohibition."
+    },
+    {
+      "ru": "Буза",
+      "en": "Boza",
+      "text": "Буза, также известная как боза или бозо, представляет собой один из древнейших тюркских напитков, происходящий из Центральной Азии. Это солодовый ферментированный напиток, который сегодня готовят в Турции, Албании, Болгарии, Боснии и Герцеговине, Венгрии, Северной Македонии, Румынии, Сербии, Поволжье, на Кавказе и в Северной Африке. Для брожения используют различные злаки; в частности, в Турции применяют просо, пшеницу или булгур, а также кукурузу. Готовый напиток отличается густой консистенцией, очень низким содержанием алкоголя — около одного процента — и характерным сладковатым вкусом с легкой кислинкой.",
+      "english": "Boza, also called bosa or bozo, is a traditional fermented malt beverage that originated in Central Asia and ranks among the oldest Turkic drinks. It is prepared across a wide area spanning Turkey, Albania, Bulgaria, Bosnia and Herzegovina, Hungary, North Macedonia, Romania, Serbia, the Volga region, the Caucasus, and North Africa. Makers ferment various grains to produce it, with Turkish versions using millet, wheat or bulgur, and maize. The resulting beverage is easily recognized by its thick texture, low alcohol strength of roughly one percent, and a flavor profile that balances sweetness with a mild tang.",
+      "source": "https://en.wikipedia.org/wiki/Boza",
+      "clue": "Густой слабоалкогольный солодовый напиток из сброженных злаков со сладковатым и слегка кислым вкусом.",
+      "clueEn": "A thick, low-alcohol fermented grain malt drink with roughly 1% ABV and a slightly acidic, sweet taste."
+    },
+    {
+      "ru": "Просяное пиво",
+      "en": "Millet beer",
+      "text": "Просяное пиво — традиционный алкогольный напиток из соложёного проса, широко распространённый по всей Африке. В разных частях континента его называют по-разному: банту-пиво, мальва, помбе, чук или мутное пиво, а в южных регионах Африки наиболее часто используют название умкомботи. Технология приготовления заметно варьируется в зависимости от местности, поэтому вкус и крепость напитка существенно различаются у разных этнических групп. Важной частью культурной традиции остаётся и способ подачи: готовый напиток из соложёного проса обычно разливают и подают в сосудах из высушенной тыквы-горлянки (калабаса).",
+      "english": "Millet beer is a traditional alcoholic beverage brewed from malted millet and consumed widely across the African continent. Depending on the region, it is known by several names, including Bantu beer, malwa, pombe, Tchouk, and opaque beer, while in southern Africa it is most commonly called umqombothi. Because brewing methods differ from one area to another, the resulting drink varies considerably in both flavour and alcoholic strength across ethnic groups. Reflecting its deep cultural roots, the beverage is traditionally served in hollowed calabash gourds.",
+      "source": "https://en.wikipedia.org/wiki/Millet_beer",
+      "clue": "Традиционный африканский мутный алкогольный напиток из соложёного проса, который принято подавать в сосудах из калабаса.",
+      "clueEn": "A traditional African opaque alcoholic beverage brewed from malted millet and commonly served in hollowed calabash gourds."
     }
   ],
   "wine": [
@@ -553,6 +571,42 @@
       "source": "https://en.wikipedia.org/wiki/Tavel_AOC",
       "clue": "Розовое вино из южной Роны напротив Шатонёф-дю-Пап крепостью от 11%, одно из немногих розовых, подходящих для выдержки.",
       "clueEn": "Southern Rhône rosé from across the river from Châteauneuf-du-Pape with at least 11% alcohol, unusually suited for aging."
+    },
+    {
+      "ru": "Кортезе ди Гави",
+      "en": "Cortese di Gavi",
+      "text": "Сухое белое итальянское вино Кортезе ди Гави производят на ограниченной территории провинции Алессандрия в Пьемонте, вблизи границы с Лигурией. Своим названием напиток обязан коммуне Гави в центре зоны производства и местному сорту винограда кортезе, из которого его делают исключительно; упоминания этого сорта известны с XVII века. Современный стиль виноделия сложился в 1876 году. Категорию DOC вино получило в 1974 году, а в 1998 году статус повысили до DOCG. Вино из винограда самой коммуны Гави может носить маркировку Gavi di Gavi. Хотя правила допускают игристые версии спуманте и классического метода, обычно его выпускают тихим.",
+      "english": "Cortese di Gavi is a dry white Italian wine crafted within a defined zone of the Province of Alessandria in Piedmont, close to the Ligurian border. Its name combines Gavi, the central municipality of the growing area, with Cortese, the sole local grape variety permitted in production and documented since the seventeenth century. The present winemaking style emerged in 1876. Awarded DOC status in 1974, the appellation rose to DOCG in 1998. Bottlings sourced from vineyards inside the municipality of Gavi may carry the Gavi di Gavi designation. While rules permit sparkling spumante and traditional-method styles, most bottles are still.",
+      "source": "https://en.wikipedia.org/wiki/Cortese_di_Gavi",
+      "clue": "Сухое белое тихое вино Пьемонта из сорта кортезе, производимое у границы с Лигурией в статусе DOCG.",
+      "clueEn": "A dry still white wine from Piedmont near Liguria, made solely from Cortese grapes under DOCG rules."
+    },
+    {
+      "ru": "Кондриё",
+      "en": "Condrieu AOC",
+      "text": "Французский винодельческий аппелласьон Кондриё расположен в северной части долины Роны, недалеко от Вьена и южнее Кот-Роти. Его название восходит к французскому выражению, означающему «угол ручья». Виноградники занимают крутые склоны предгорий Центрального массива на правом берегу Роны в семи коммунах департаментов Ардеш, Рона и Луара, причем четыре южные коммуны также могут выпускать вина Сен-Жозеф. Официально аппелласьон учрежден в 1940 году. Здесь производят исключительно белые вина из сорта вионье, который, вероятно, родом из этих мест. Внутри зоны находится анклав Шато-Грийе, также выпускающий вина из стопроцентного вионье.",
+      "english": "Condrieu AOC is a French wine appellation situated in the northern Rhône Valley near Vienne, just south of Côte-Rôtie. Its name traces back to a French phrase meaning corner of the brook. Established officially in 1940, the vineyards cover steep slopes along the Massif Central foothills on the right bank of the Rhône across seven communes in Ardèche, Rhône, and Loire, with the four southernmost also eligible for Saint-Joseph AOC. Production consists solely of white wines made from Viognier, a grape that may have originated locally. The tiny Château-Grillet AOC sits entirely enclaved within its borders and likewise bottles pure Viognier.",
+      "source": "https://en.wikipedia.org/wiki/Condrieu_AOC",
+      "clue": "Белое вино северной Роны из стопроцентного вионье, выращенного на крутых правобережных склонах.",
+      "clueEn": "An exclusively white northern Rhône wine from 100% Viognier grown on steep right-bank foothills."
+    },
+    {
+      "ru": "Эрмитаж",
+      "en": "Hermitage AOC",
+      "text": "Эрмитаж — французский винодельческий аппелласьон категории AOC, расположенный в северной части долины Роны к югу от Лиона. Основную долю местного производства составляют красные вина, для изготовления которых используют сорт винограда сира. Знаменитый холм, на котором разбиты виноградники этой зоны, многие считают духовной родиной сорта сира. Помимо преобладающих красных вин, в аппелласьоне в небольших объемах выпускают и белые вина. Для их создания виноделы применяют два белых сорта — марсан и русан. Таким образом, эта небольшая северноронская зона объединяет ведущее красное виноделие на основе сира с редкими белыми образцами.",
+      "english": "Hermitage AOC is a French wine appellation located in the northern Rhône wine region, situated south of Lyon. The appellation is primarily dedicated to red wine production, crafted from the Syrah grape variety. Its prominent hill is widely regarded by many observers as the spiritual home of Syrah. Alongside its dominant red bottlings, the area also turns out limited quantities of white wine. These white releases are produced from Marsanne and Roussanne grapes. Combining its deep association with Syrah and a small output of white wines, this northern Rhône appellation holds a distinct place within French regional winemaking.",
+      "source": "https://en.wikipedia.org/wiki/Hermitage_AOC",
+      "clue": "Северноронское вино к югу от Лиона: преимущественно красное из сира, реже белое из марсана и русана.",
+      "clueEn": "A northern Rhône wine south of Lyon, mostly red from Syrah with small white batches from Marsanne and Roussanne."
+    },
+    {
+      "ru": "Шинон",
+      "en": "Chinon AOC",
+      "text": "Шинон — французский винодельческий аппелласьон категории AOC, объединяющий виноградники вокруг города Шинон в исторической области Турень, расположенной в долине Луары. Для всего луарского региона такой профиль производства нетипичен: здесь выпускают преимущественно красные вина, тогда как долина Луары обычно не ассоциируется с их преобладанием. Помимо основной массы красных вин, местные хозяйства производят небольшое количество розовых вин, на долю которых приходится от двух до пяти процентов общего объема. Также в аппелласьоне в совсем малых объемах делают белые вина, дополняющие линейку местных стилей.",
+      "english": "Chinon AOC is a French wine appellation centered on the vineyards surrounding the town of Chinon in Touraine, within the Loire Valley. Its production profile stands out as unusual for the Loire Valley because the output consists predominantly of red wine. While red bottlings form the core of the appellation, local producers also make rosé wine, which accounts for roughly two to five percent of total volume. In addition, a small quantity of white wine is produced in the area. Together, these three styles define the output of the vineyards clustered around this Touraine town, with red wine firmly at the forefront.",
+      "source": "https://en.wikipedia.org/wiki/Chinon_AOC",
+      "clue": "Вино из Турени в долине Луары, необычное для региона преобладанием красных вин при малой доле розовых и белых.",
+      "clueEn": "A Touraine wine from the Loire Valley, unusually dominated by red wine with minor rosé and white output."
     }
   ],
   "grapes": [
@@ -573,8 +627,8 @@
     {
       "ru": "Ксиномавро",
       "en": "Xinomavro",
-      "text": "Ксиномавро — красный греческий сорт, особенно важный для виноградников Наусы, Аминдео, Гумениссы и Рапсани. Его название связывают с греческими словами «кислый» и «чёрный»: ягоды дают насыщенный цвет и заметную естественную кислотность. Поздно созревающий виноград собирают, дробят и сбраживают с кожицей, чтобы извлечь цвет и танин. Молодые вина могут напоминать вишню, томат, оливки и травы, а выдержка смягчает структуру. В Наусе защищённое вино делают из ксиномавро без добавления других сортов.",
-      "english": "Xinomavro is a red Greek grape especially important in Naoussa, Amyndeon, Goumenissa and Rapsani. Its name is linked with Greek words for sour and black, fitting berries that give deep colour and marked natural acidity. The late-ripening grapes are harvested, crushed and fermented on their skins to draw out colour and tannin. Young wines can suggest cherry, tomato, olive and herbs, while ageing softens the structure. In Naoussa, the protected red wine is made from Xinomavro without other grape varieties.",
+      "text": "Ксиномавро — ведущий красный виноград северной Греции, особенно важный для виноградников Наусы, Аминдео, Гумениссы и Рапсани. Его название складывается из греческих слов «кислый» и «чёрный», точно отражая тёмную кожицу ягод и выраженную естественную кислотность. Поздно созревающий виноград собирают осенью, дробят и сбраживают на мезге, чтобы извлечь насыщенный цвет и плотные танины. В молодых винах звучат ноты вишни, вяленых томатов, оливок и сухих трав, а длительная выдержка смягчает структуру. В Наусе из ксиномавро создают защищённые моносортовые красные вина.",
+      "english": "Xinomavro is northern Greece's flagship red grape, forming the backbone of vineyards in Naoussa, Amyndeon, Goumenissa, and Rapsani. Its name combines the Greek words for sour and black, fitting dark-skinned berries prized for their firm tannins and marked natural acidity. The late-ripening grapes are harvested in autumn, crushed, and fermented on their skins to extract deep colour and structure. Young wines display distinctive notes of sour cherry, sun-dried tomato, olive, and dried herbs, while bottle ageing softens their grip. In Naoussa, the protected red wine is crafted exclusively from Xinomavro.",
       "source": "https://winesofgreece.org/varieties/xinomavro/"
     },
     {
@@ -870,6 +924,51 @@
       "source": "https://en.wikipedia.org/wiki/Aleatico",
       "clue": "Красный итальянский винный сорт винограда с острова Эльба, известный в Чили под названием Ред Москатель.",
       "clueEn": "A red Italian wine grape from the island of Elba that is known in Chile as Red Moscatel and grown in California."
+    },
+    {
+      "ru": "Вильдбахер",
+      "en": "Wildbacher",
+      "text": "Вильдбахер — темнокожий сорт винограда, являющийся традиционной специализацией австрийского региона Штирия. Его название связывают с предполагаемым местом происхождения — Вильдбахом, который входит в состав города Дойчландсберг. Это очень древний сорт, происхождение которого относят ко временам кельтов, а первые письменные упоминания названия встречаются в рукописях XVI века. Лоза не слишком требовательна к составу почв, но нуждается в теплых участках с хорошей вентиляцией из-за склонности к гниению. Ягоды созревают поздно, а урожайность нестабильна. Вина из него отличаются ароматами красных ягод, травяными нотами и свежей кислотностью.",
+      "english": "Wildbacher is a dark-skinned grape variety that serves as a regional specialty of Styria in Austria. Its name points to Wildbach, part of the city of Deutschlandsberg, as its presumed birthplace. Considered an ancient cultivar with roots attributed to the Celts, it first appears by name in sixteenth-century manuscripts. Although the vine is not especially picky about soil types, it demands warm locations with steady airflow because it is vulnerable to rot. The grapes ripen late in the season and deliver inconsistent yields. Wines crafted from this variety generally display red berry and herbal notes balanced by crisp, refreshing acidity.",
+      "source": "https://en.wikipedia.org/wiki/Wildbacher",
+      "clue": "Темнокожий позднеспелый сорт винограда из австрийской Штирии, дающий вина с нотами красных ягод и трав.",
+      "clueEn": "A late-ripening, dark-skinned Austrian grape from Styria yielding wines with red berry, herbal, and crisp notes."
+    },
+    {
+      "ru": "Кариньян",
+      "en": "Carignan",
+      "text": "Кариньян — красный сорт винограда испанского происхождения, известный также как масуэло, бовале гранде, кариньена, самсо и кариньяно. По мнению ампелографов, он возник в Кариньене в Арагоне, а затем распространился на Сардинии, в других областях Италии, во Франции, Алжире и Новом Свете. Исторически он входил в красные купажи Риохи. Наряду с арамоном сорт сыграл заметную роль в перепроизводстве вина во Франции и массовом виноделии Центральной долины Калифорнии. В 1988 году он занимал во Франции 167 тысяч гектаров, став самым распространенным сортом страны. В последние годы он вновь стал флагманским вином хозяйств юга Франции и Каталонии.",
+      "english": "Carignan is a red grape variety of Spanish origin that is widely cultivated across the western Mediterranean and beyond, under synonyms such as Mazuelo, Bovale Grande, Cariñena, Samsó, and Carignano. Ampelographers trace its likely origins to Cariñena in Aragon, from where it spread to Sardinia, mainland Italy, France, Algeria, and the New World. Historically part of Rioja red blends, it later contributed alongside Aramon to France's wine surplus and California Central Valley jug wines. Its French plantings peaked in 1988 at 167,000 hectares, making it the nation's most planted grape, and today it anchors flagship bottlings in southern France and Catalonia.",
+      "source": "https://en.wikipedia.org/wiki/Carignan",
+      "clue": "Красный сорт винограда арагонского происхождения, популярный на юге Франции, в Каталонии и Западном Средиземноморье.",
+      "clueEn": "A red grape of Aragonese origin widely grown in southern France, Catalonia, and the western Mediterranean."
+    },
+    {
+      "ru": "Каладок",
+      "en": "Caladoc",
+      "text": "Каладок — красный технический сорт винограда французской селекции, который выращивают преимущественно в южных винодельческих областях Франции, включая Лангедок и Прованс. Его вывел в 1958 году селекционер Поль Трюэль в Национальном институте агрономических исследований путём скрещивания сортов гренаш и мальбек. Ягоды используют для изготовления региональных вин категории vin de pays в Лангедоке и Провансе, однако официального допуска в вина контролируемых наименований по происхождению этот сорт не имеет. В ноябре 2017 года институт INAO разрешил его экспериментальное применение в красных и розовых винах аппелласьона Кот-дю-Рон.",
+      "english": "Caladoc is a red wine grape cultivar bred in France and cultivated mostly across southern winegrowing areas such as Languedoc and Provence. Paul Truel developed the crossing in 1958 at the Institut National de la Recherche Agronomique by combining Grenache and Malbec. Winemakers employ the fruit in multiple vin de pays bottlings from Languedoc and Provence, though regulations exclude it from standard Appellation d'Origine Contrôlée status. On 15 November 2017, France's National Institute of Origin and Quality authorized trial use of this red grape within Côtes du Rhône AOC rules for crafting both red and rosé wines.",
+      "source": "https://en.wikipedia.org/wiki/Caladoc",
+      "clue": "Французский красный винный виноград 1958 года, гибрид гренаша и мальбека из Лангедока, допущенный к опытам в Кот-дю-Рон.",
+      "clueEn": "French red wine grape bred in 1958 from Grenache and Malbec in southern France, allowed in Côtes du Rhône trials."
+    },
+    {
+      "ru": "Шамбурсен",
+      "en": "Chambourcin",
+      "text": "Шамбурсен — франко-американский межвидовой гибрид винограда из рода Vitis семейства виноградовых, предназначенный для виноделия. Сорт вывел Жоаннес Сейв, часто опиравшийся в работе на гибриды Зейбеля 1860-х годов, а в широкое обращение растение поступило с 1963 года. Точное происхождение остаётся неясным, но генетический анализ указывает на участие Vitis vinifera и североамериканских видов, среди которых V. berlandieri, V. labrusca, V. lincecumii, V. riparia и V. rupestris. Лоза устойчива к грибковым болезням, даёт от 11,1 до 17,3 тонны с гектара по данным Университета штата Огайо и послужила родителем для немецкого сорта регент.",
+      "english": "Chambourcin is a French-American interspecific hybrid wine grape belonging to the genus Vitis within the family Vitaceae. Breeder Joannes Seyve, who frequently worked with 1860s Seibel hybrids, created this cultivar, which reached growers in 1963. Although its exact lineage remains uncertain, genetic testing points to Vitis vinifera alongside North American species including V. berlandieri, V. labrusca, V. lincecumii, V. riparia, and V. rupestris. Valued for strong fungal resistance, it yielded between 11.1 and 17.3 tons per hectare in an Ohio State University study and served as a parent of the German cultivar Regent.",
+      "source": "https://en.wikipedia.org/wiki/Chambourcin",
+      "clue": "Франко-американский винный гибрид рода Vitis, доступный с 1963 года, устойчивый к грибкам и родитель сорта регент.",
+      "clueEn": "French-American hybrid wine grape of the genus Vitis released in 1963, prized for fungal resistance and high yields."
+    },
+    {
+      "ru": "Катавба",
+      "en": "Catawba",
+      "text": "Катавба — американский сорт винограда с пурпурно-красными ягодами, распространённый преимущественно на Восточном побережье США. Предположительно это гибрид местного вида Vitis labrusca и сорта семийон вида Vitis vinifera, возникший между Каролинами и Мэрилендом. Из урожая делают вино, сок, джемы и желе. В первой половине и середине XIX века этот сорт лидировал по площади посадок в стране и стал основой знаменитых игристых вин Николаса Лонгворта из Огайо, доходивших до Калифорнии и Европы. Ягоды созревают поздно, спустя недели после многих сортов labrusca, и подвержены грибковым болезням вроде мучнистой росы.",
+      "english": "Catawba is a purplish-red American grape grown mainly along the United States East Coast, where it likely emerged between the Carolinas and Maryland as a cross between native Vitis labrusca and the Vitis vinifera cultivar Sémillon. Growers harvest the fruit for wine, juice, jams, and jellies. During the early to mid-19th century, it stood as the nation's most widely planted cultivar and supplied the base for Nicholas Longworth's celebrated Ohio sparkling wines, shipped as far as California and Europe. The late-ripening vines mature weeks after many other labrusca types and remain vulnerable to powdery mildew.",
+      "source": "https://en.wikipedia.org/wiki/Catawba_(grape)",
+      "clue": "Пурпурно-красный виноград Восточного побережья США, поздно созревающий гибрид Vitis labrusca для игристых вин и джемов.",
+      "clueEn": "Purplish-red East Coast American grape, a late-ripening Vitis labrusca hybrid used for juice, jams, and Ohio sparkling wine."
     }
   ],
   "whisky": [
@@ -888,11 +987,11 @@
       "source": "https://www.nikka.com/en/brands/fromthebarrel/"
     },
     {
-      "ru": "Октомор 15.1",
-      "en": "Octomore 15.1",
-      "text": "Octomore 15.1 — односолодовый шотландский виски с острова Айлей, известный очень интенсивным торфяным солодом. Для выпуска 15.1 винокурня использовала стопроцентный шотландский ячмень, копчёный до 108,2 ppm фенолов. Сусло сбраживают, перегоняют в медных кубах и выдерживают в бочках из-под бурбона и повторно обожжённых бочках. Цифра после точки обозначает базовый выпуск серии, позволяющий сравнить влияние других бочек и ячменя. Торфяной дым сочетается здесь с ванилью и обожжённым дубом.",
-      "english": "Octomore 15.1 is an Islay single malt Scotch whisky known for exceptionally heavily peated malt. For the 15.1 release the distillery used one hundred percent Scottish barley peated to 108.2 ppm phenols. The wort is fermented, distilled in copper stills and matured in bourbon and re-charred bourbon casks. The number after the point identifies the series baseline, allowing comparison with editions using other casks or barley. Peat smoke sits alongside vanilla and charred oak rather than replacing them.",
-      "source": "https://www.bruichladdich.com/collections/all/products/octomore-15-1"
+      "ru": "Октомор",
+      "en": "Octomore",
+      "text": "Октомор — серия односолодового шотландского виски с острова Айлей. У разных выпусков похожие тёмные бутылки с вертикальной надписью, а различить их помогают цифры на этикетке. Так, 06.2 выдерживали пять лет и завершали выдержку в бочках из лимузенского дуба. Для выпуска 15.1 винокурня Bruichladdich взяла шотландский ячмень, высушенный в торфяном дыму. Содержание фенолов в солоде составило 108,2 части на миллион. Для выдержки использовали бочки из-под бурбона, часть из которых повторно обожгли. Дымный аромат в этом выпуске сочетается с ванилью и обожжённым дубом.",
+      "english": "Octomore is a series of single malt Scotch whiskies made on Islay. The dark bottles share a distinctive vertical inscription, so the numbers on the label are particularly useful for telling the releases apart. Edition 06.2 spent five years maturing and was finished in Limousin oak. For 15.1, Bruichladdich used Scottish barley dried over peat smoke. The figure of 108.2 parts per million refers to phenols in the malt. The whisky matured in former bourbon barrels, some of them freshly charred again. Vanilla and toasted oak accompany the smoke in this release.",
+      "source": "https://www.bruichladdich.com/products/octomore-15-1"
     },
     {
       "ru": "Спрингбэнк 10 лет",
@@ -1187,6 +1286,24 @@
       "source": "https://en.wikipedia.org/wiki/Japanese_whisky",
       "clue": "Крепкий напиток из Японии, созданный на основе шотландских технологий дистилляции и местной воды с выдержкой.",
       "clueEn": "A distilled spirit from Japan shaped by adapted Scottish techniques, local water sources, and regional maturation."
+    },
+    {
+      "ru": "Monkey Shoulder",
+      "en": "Monkey Shoulder",
+      "text": "Monkey Shoulder — марка шотландского виски, которую выпускает в Шотландии компания William Grant & Sons. Напиток относится к редкой категории купажированного солодового виски, объединяющей лишь небольшое число наименований на рынке шотландского алкоголя. Такой необычный стиль производители выбрали намеренно, чтобы предложить мягкий и понятный по характеру скотч, не требующий сложного знакомства. Благодаря этому профилю виски создавали специально с расчётом на удобное использование в коктейлях, где он выступает доступной шотландской основой для смешанных напитков.",
+      "english": "Monkey Shoulder is a Scotch whisky brand produced in Scotland by William Grant & Sons. Rather than following more common grain-and-malt formulas, it belongs to the blended malt whisky category, a style represented by only a small number of bottlings. The producer intentionally selected this unusual format to create an approachable Scotch with broad appeal. Designed with bar versatility in mind, the spirit was crafted specifically to work well as an accessible Scotch whisky for mixing in cocktails, giving bartenders and drinkers a dedicated blended malt option.",
+      "source": "https://en.wikipedia.org/wiki/Monkey_Shoulder",
+      "clue": "Шотландский купажированный солодовый виски от William Grant & Sons, созданный как доступный скотч для коктейлей.",
+      "clueEn": "Blended malt Scotch whisky from William Grant & Sons in Scotland, crafted as an approachable spirit for cocktails."
+    },
+    {
+      "ru": "Виски Bell's",
+      "en": "Bell's whisky",
+      "text": "Виски Bell's — марка купажированного шотландского виски, которую в настоящее время производит в Шотландии международная компания Diageo. Первоначально этот напиток выпускала фирма Arthur Bell & Sons Ltd, давшая марке её историческое имя. На рынке Великобритании напиток занимает одно из ведущих мест по объёмам продаж среди всех виски. По популярности на острове он лишь незначительно уступает марке The Famous Grouse, удерживающей статус самого продаваемого шотландского виски в Великобритании, что делает этот купаж одним из самых массовых представителей отрасли.",
+      "english": "Bell's whisky is a blended Scotch whisky brand currently produced in Scotland by the spirits company Diageo. The blend originated with Arthur Bell & Sons Ltd, the firm that first made the whisky and established its name in the Scottish distilling trade. Across Great Britain, the brand ranks among the highest-selling whiskies on the market. In island-wide sales volume, it trails only slightly behind The Famous Grouse, which holds the position of the best-selling Scotch whisky in Great Britain, placing this blend firmly among the country's most widely purchased spirits.",
+      "source": "https://en.wikipedia.org/wiki/Bell%27s_whisky",
+      "clue": "Купажированный шотландский виски компании Diageo, занимающий второе место по продажам на острове после The Famous Grouse.",
+      "clueEn": "Blended Scotch whisky made in Scotland by Diageo, ranking just behind The Famous Grouse in Great Britain sales."
     }
   ],
   "cider": [
@@ -1212,25 +1329,25 @@
       "source": "https://cidreriest-nicolas.com/en/our-products/ice-ciders/"
     },
     {
-      "ru": "Астурийская натуральная сидра",
+      "ru": "Астурийский натуральный сидр",
       "en": "Asturian Natural Cider",
-      "text": "Астурийская натуральная сидра — сухой или полусухой яблочный напиток, который получают естественным брожением сусла местных сортов яблок без обязательной искусственной газации. Яблоки дробят, отжимают, а сок сбраживают в чанах; низкая крепость и живая кислотность делают напиток частью застольной культуры Астурии. Традиционная подача — escanciar: сидр наливают с высоты тонкой струёй, чтобы он кратко насытился воздухом и дал лёгкую пену. Пьют небольшими порциями сразу после налива. Это категория и региональная традиция, а не марка конкретной бутылки.",
-      "english": "Asturian natural cider is a dry or off-dry apple drink made by natural fermentation of juice from local apple varieties, without requiring forced carbonation. Apples are milled and pressed, then the juice ferments in vats; modest strength and lively acidity make it central to Asturias's food culture. Its traditional service is escanciar: cider is poured in a thin stream from a height so it briefly aerates and forms a light froth. It is drunk in small pours immediately after serving. This is a regional tradition and category, not the brand name of one bottle.",
+      "text": "Астурийский натуральный сидр — сухой или полусухой яблочный напиток, который получают естественным брожением сусла местных сортов яблок. Яблоки дробят, отжимают, а сок сбраживают в чанах; низкая крепость и живая кислотность делают напиток частью застольной культуры Астурии. Традиционная подача называется escanciar: сидр наливают с высоты тонкой струёй, чтобы он кратко насытился воздухом и дал лёгкую пену. Пьют небольшими порциями сразу после налива. Это региональная категория и традиция, а не марка конкретной бутылки. В русском языке здесь нужен мужской род: «сидр», а не «сидра».",
+      "english": "Asturian natural cider is a dry or off-dry apple drink made by natural fermentation of juice from local apple varieties. Apples are milled and pressed, then the juice ferments in vats; modest strength and lively acidity make the drink central to Asturias’s food culture. Its traditional service is called escanciar: cider is poured in a thin stream from a height so it briefly aerates and forms a light froth. It is drunk in small pours immediately after serving. This is a regional category and tradition, not the brand name of one bottle. The English term is natural cider, while the Russian name correctly uses the masculine noun «сидр».",
       "source": "https://www.turismoasturias.es/en/gastronomia/sidra"
     },
     {
       "ru": "Энгри Орчард",
       "en": "Angry Orchard",
       "source": "https://www.ttb.gov/faqs/cider",
-      "text": "Angry Orchard — американская марка сидра, связанная с Cider House в Уолдене, штат Нью-Йорк, в долине Гудзона. Сидр получают сбраживанием яблочного сока; сорт яблок и баланс сладости, кислотности и танинов заметно влияют на его вкус. В американском употреблении выражение hard cider означает алкогольный сидр, то есть продукт алкогольного брожения яблочного сока, а не обязательно напиток с необычно высокой крепостью. В русском тексте эту категорию передают словами «алкогольный сидр» или просто «сидр», если контекст уже ясен. Такое обозначение показывает, что речь идёт о напитке из сброженного яблочного сока, а не о специальной степени его крепости.",
-      "english": "Angry Orchard is an American cider brand associated with its Cider House in Walden, New York, in the Hudson Valley. Cider is made by fermenting apple juice, and the apple varieties and the balance of sweetness, acidity and tannins strongly affect its flavour. In common US usage, the term hard cider means alcoholic cider: a product of alcoholic fermentation of apple juice. It does not necessarily mean cider with an unusually high alcoholic strength. In Russian, this category is best rendered as alcoholic cider, or simply cider when the context already makes its alcoholic nature clear. The term identifies a product category rather than an exceptional alcohol level."
+      "text": "Angry Orchard — популярная американская марка яблочного сидра, связанная с собственной сидродельней Cider House в Уолдене, штат Нью-Йорк, в долине Гудзона. Напиток получают путём алкогольного брожения свежеотжатого яблочного сока, используя как столовые, так и традиционные сидровые сорта яблок. Сочетание сортов определяет баланс природной сладости, освежающей кислотности и лёгких танинов. Линейка включает классические хрустящие, сухие и пряные версии. Сидр подают хорошо охлаждённым как самостоятельный напиток или к сырам, птице и блюдам на гриле.",
+      "english": "Angry Orchard is a prominent American hard cider brand anchored by its Cider House and research orchard in Walden, New York, in the Hudson Valley. The cider is crafted by fermenting pressed juice from a blend of culinary and traditional bittersweet apple varieties. Careful selection of fruit and yeast shapes the balance of crisp acidity, natural sweetness, and gentle tannins across styles ranging from bright flagship ciders to drier or spiced releases. Served well chilled, it is enjoyed on its own or paired with cheeses, roasted poultry, and grilled fare."
     },
     {
       "ru": "Вудчак Хард Сидр",
       "en": "Woodchuck Hard Cider",
       "source": "https://www.ttb.gov/faqs/cider",
-      "text": "Woodchuck — американская марка сидра, выросшая в Вермонте; производитель называет себя создателем одного из ранних американских hard cider и указывает 1991 год как начало истории марки. Основой такого напитка служит яблочный сок, который проходит алкогольное брожение; готовый сидр может быть сухим, полусухим, полусладким или сладким, а отдельные версии отличаются добавками и степенью газации. В английском США hard cider — это не «крепкий» в смысле повышенной крепости, а алкогольный яблочный сидр в противопоставлении безалкогольному cider. Поэтому русские формулировки «алкогольный сидр» и «среди алкогольных сидров» точнее, чем «крепкий сидр» и «среди крепких сидров».",
-      "english": "Woodchuck is an American cider brand with roots in Vermont; the producer describes it as an early American hard-cider brand and dates its story to 1991. The drink is based on apple juice that undergoes alcoholic fermentation, and finished ciders may be dry, semi-dry, semi-sweet or sweet; individual releases can also differ in additions and carbonation. In US English, hard cider does not mean strong in the sense of unusually high strength. It denotes alcoholic apple cider, distinguishing it from non-alcoholic cider. Russian can convey this category as alcoholic cider, including in a phrase such as among alcoholic ciders. The wording identifies the beverage type without suggesting an especially high alcohol content."
+      "text": "Woodchuck Hard Cider — американская марка яблочного сидра родом из Вермонта, ведущая свою историю с 1991 года и стоявшая у истоков современного возрождения ремесленного сидра в США. Напиток производят путём алкогольного брожения яблочного сока, тщательно контролируя температуру и работу дрожжей для сохранения яркого фруктового аромата. В ассортименте встречаются сухие, полусухие, полусладкие и сладкие сорта с разной степенью газации, включая сезонные версии со специями или ягодами. Сидр подают охлаждённым, часто к сырам, свинине и осенней выпечке.",
+      "english": "Woodchuck Hard Cider is an American cider brand rooted in Vermont, tracing its origins to 1991 as one of the pioneers of the modern US craft cider revival. Makers ferment pressed apple juice under carefully controlled conditions to preserve bright orchard fruit aromas and clean crispness. The lineup spans dry, semi-dry, semi-sweet, and sweet expressions with varying levels of carbonation, alongside seasonal releases infused with spices or berries. Served cold, Woodchuck is enjoyed on its own or paired with sharp cheddar, roast pork, and autumn dishes."
     },
     {
       "ru": "Вудпекер Сидр",
@@ -1355,8 +1472,8 @@
       "ru": "Бэбичем",
       "en": "Babycham",
       "source": "https://en.wikipedia.org/wiki/Babycham",
-      "text": "Babycham — английский игристый перри, то есть напиток из сброженного грушевого сока, а не яблочный сидр. Его создали в Шептон-Маллет в Сомерсете и сделали популярным как лёгкий, сладковатый и доступный игристый напиток; особенно заметной марка была в Великобритании в 1960–1970-х годах. Основой служит ферментированный грушевый сок, после чего напиток доводят до игристого состояния и разливают. Марка действительно вернулась к семье Шауэрингов через Brothers Drinks в 2021 году, однако это не превращает перри в отдельную категорию сидра.",
-      "english": "Babycham is an English sparkling perry: it is made from fermented pear juice, not from apples and therefore is not an apple cider. Created in Shepton Mallet, Somerset, it became popular as a light, sweet-leaning and approachable sparkling drink, particularly in Britain during the 1960s and 1970s. Fermented pear juice forms the base before the drink is brought to its sparkling style and bottled. The Showering family business, Brothers Drinks, did buy the brand back in 2021, but that ownership history does not change the basic category from perry into cider."
+      "text": "Babycham — знаменитый английский игристый перри, который готовят из сброженного грушевого сока, а не из яблок. Напиток создали в Шептон-Маллет в графстве Сомерсет, и особенно широкую популярность он приобрёл в Великобритании в 1960–1970-х годах как лёгкая, сладковатая и доступная альтернатива шампанскому. Для его производства грушевый сок сбраживают, затем доводят до тонкой игристости и разливают по бутылкам. В 2021 году марка вернулась к семье основателей Шауэрингов через компанию Brothers Drinks. Babycham подают хорошо охлаждённым как аперитив.",
+      "english": "Babycham is a famous English sparkling perry made from fermented pear juice rather than apples. Created in Shepton Mallet, Somerset, it gained widespread popularity in Britain during the 1960s and 1970s as a light, sweet-leaning, and approachable sparkling drink. Producers ferment pressed pear juice, give the beverage a lively sparkle, and bottle it for a crisp, fruity finish. In 2021, the brand returned to the founding Showering family through Brothers Drinks. Traditionally served well chilled in a coupe or flute, Babycham is enjoyed as an aperitif or festive toast."
     },
     {
       "ru": "Поммо",
@@ -1422,6 +1539,33 @@
       "source": "https://en.wikipedia.org/wiki/Perry",
       "clue": "Светлый алкогольный напиток из сброженных груш крепостью 5–8%, традиционный для Англии и Нормандии.",
       "clueEn": "An alcoholic beverage fermented from pears at 5 to 8% ABV, traditional to England and northern France."
+    },
+    {
+      "ru": "Олд Рози",
+      "en": "Old Rosie",
+      "text": "Олд Рози представляет собой крепкий сухой нефильтрованный сидр, выпускаемый компанией Weston's Cider из деревни Мач-Маркл в английском графстве Херефордшир. Предприятие основано в 1880 году в регионе, известном выращиванием яблок и груш для сидра и перри, и использует исключительно яблоки, собранные в радиусе пятидесяти миль от производства. Напиток выдерживают в традиционных дубовых чанах, благодаря чему он напоминает мутный скрампи, но обладает лёгкой газацией; с февраля 2019 года его крепость составляет 6,8 процента вместо прежних 7,3 процента. Своё имя он получил от парового катка 1921 года, названного в честь книги Лори Ли, и подаётся охлаждённым из бутылок, кувшинов, коробок или на разлив.",
+      "english": "Old Rosie is a strong, dry, cloudy cider made by Weston's Cider in Much Marcle, Herefordshire, England. Founded in 1880 in a county known for cider apples and perry pears, the producer sources apples strictly within a fifty-mile radius of its mill. Matured in traditional oak vats, the drink resembles a still scrumpy with a light sparkle, and its strength has been 6.8% ABV since February 2019, down from 7.3% ABV. Served chilled, it is sold in 2-litre glass flagons, 500 ml bottles, 2.25-litre bag-in-box packs, or occasionally on draught, and takes its name from a 1921 Aveling and Porter steam roller owned by the company.",
+      "source": "https://en.wikipedia.org/wiki/Old_Rosie",
+      "clue": "Мутный сухой английский сидр из Херефордшира в двухлитровом стеклянном кувшине или бутылке, выдержанный в дубовых чанах.",
+      "clueEn": "A cloudy, dry English cider from Herefordshire matured in oak vats, often sold in a traditional two-litre glass flagon."
+    },
+    {
+      "ru": "Нормандский сидр",
+      "en": "Normandy cider",
+      "text": "Нормандский сидр — это алкогольный напиток родом из Нормандии, получаемый в результате брожения яблочного сока. Его крепость варьируется в довольно широком диапазоне и составляет от двух до восьми процентов алкоголя. Производство этого напитка опирается на ферментацию сока яблок, что определяет его принадлежность к традиционным плодовым напиткам данного французского региона. На европейском уровне особый статус продукта и его связь с местом происхождения официально закреплены: с 2000 года он носит обозначение защищённого географического указания.",
+      "english": "Normandy cider is an alcoholic beverage associated with the Normandy region of France and produced through the fermentation of apple juice. Depending on the batch and style, its alcohol content ranges from two percent to eight percent by volume. Because it is made directly from fermented apple juice, it represents a classic expression of regional fruit fermentation. Its link to its geographic origin has been formally recognized across Europe since 2000, when the drink was granted Protected Geographical Indication status.",
+      "source": "https://fr.wikipedia.org/wiki/Cidre_de_Normandie",
+      "clue": "Напиток крепостью 2–8 % из сброженного яблочного сока, имеющий европейский статус защищённого географического указания с 2000 года.",
+      "clueEn": "A fermented apple-juice beverage of 2% to 8% alcohol that has held European Protected Geographical Indication status since 2000."
+    },
+    {
+      "ru": "Бретонский сидр",
+      "en": "Breton cider",
+      "text": "Бретонский сидр, также называемый сидром Бретани, представляет собой региональную разновидность сидра, изготавливаемую в Бретани и считающуюся одним из знаковых продуктов этой местности. Напиток получают путём брожения свежего сусла из сидровых яблок, причём само сырьё производится и перерабатывается непосредственно в пределах региона. Технологические правила допускают частичное использование концентрированного яблочного сусла, однако его доля строго ограничена и не может превышать сорока процентов от общего объёма используемого сусла.",
+      "english": "Breton cider, also known as cider of Brittany, is a regional style of cider produced in Brittany, where it stands as an emblematic local specialty. The beverage is made by fermenting fresh must pressed from cider apples, with the fruit must both produced and processed within Brittany. While fresh must forms the foundation of the drink, production rules permit the inclusion of concentrated must, provided that its share does not exceed forty percent of the total volume of must used in fermentation.",
+      "source": "https://fr.wikipedia.org/wiki/Cidre_breton",
+      "clue": "Знаковый напиток из свежего яблочного сусла, производимого и сбраживаемого в регионе, с допустимой долей концентрата не выше 40 %.",
+      "clueEn": "An emblematic regional drink fermented from local fresh apple must, allowing up to 40% concentrated must in the total volume."
     }
   ],
   "fermented": [
@@ -1435,8 +1579,8 @@
     {
       "ru": "Натто",
       "en": "Natto",
-      "text": "Натто — японский ферментированный продукт из цельных соевых бобов, отличающийся от темпе способом и культурой. Сваренные бобы заражают бактерией Bacillus subtilis var. natto и выдерживают в тепле; бактерии образуют вязкие нити и характерный интенсивный аромат. Натто обычно едят с рисом, соевым соусом и горчицей, размешивая до появления пены. В нём сохраняются целые бобы, но они не связаны грибным мицелием, как в темпе. Эта разница важна для тренировки: два продукта имеют одно сырьё, но разные микроорганизмы и текстуру.",
-      "english": "Natto is a Japanese fermented food of whole soybeans, distinct from tempeh in both method and culture. Cooked beans are inoculated with Bacillus subtilis var. natto and held warm; the bacteria create sticky threads and a strong characteristic aroma. Natto is usually eaten with rice, soy sauce and mustard, stirred until foamy. Whole beans remain visible, but they are not bound by fungal mycelium as they are in tempeh. That difference matters: the two foods share raw material but use different microorganisms and textures.",
+      "text": "Натто — традиционный японский ферментированный продукт из цельных соевых бобов, который отличается от темпе культурой и способом приготовления. Отваренные бобы инокулируют бактерией Bacillus subtilis var. natto и выдерживают в тепле: микроорганизмы образуют характерные тягучие нити и насыщенный, резковатый аромат. Перед подачей натто обычно энергично перемешивают до лёгкой пены и едят с горячим рисом, соевым соусом, зелёным луком и острой горчицей. В отличие от темпе, где бобы скреплены плотным грибным мицелием, в натто они остаются рассыпчатыми, покрытыми вязкой белковой оболочкой.",
+      "english": "Natto is a traditional Japanese fermented food made from whole soybeans, distinct from tempeh in both its microbial culture and texture. Steamed or boiled soybeans are inoculated with Bacillus subtilis var. natto and incubated in a warm environment, where the bacteria produce sticky, web-like strands and a pungent, earthy aroma. Before eating, natto is briskly stirred until frothy and typically served over hot rice with soy sauce, scallions, and sharp mustard. Unlike tempeh, whose beans are bound into a firm cake by fungal mycelium, natto keeps its whole beans loose and glossy in a viscous coating.",
       "source": "https://www.kikkoman.com/en/cookbook/glossary/natto.html"
     },
     {
@@ -1464,8 +1608,8 @@
       "ru": "Сюрстрёмминг",
       "en": "Surströmming",
       "source": "https://en.wikipedia.org/wiki/Surstr%C3%B6mming",
-      "text": "Эта шведская закуска из балтийской сельди прославилась пронзительным запахом, возникающим в ходе молочнокислого брожения. Рыбу слегка просаливают, чтобы остановить гниение, и оставляют ферментироваться, после чего консервируют в жестяных банках, где процесс продолжается. В отличие от жареной или маринованной сельди, продукт обладает мягкой текстурой и резким солоноватым вкусом. В шведской кухне его традиционно подают на тонком хлебе с картофелем и луком, а известна такая заготовка как минимум с XVI века.",
-      "english": "A pungent Swedish delicacy, this Baltic Sea herring owes its unmistakable character to light salting and natural fermentation. Unlike fried or pickled varieties, the fish receives just enough salt to prevent rotting while fermentation develops its sharp aroma and tangy taste. Often sealed in tins, it is traditionally eaten on flatbread with potatoes and onions, and has been part of Swedish cuisine since at least the 16th century."
+      "text": "Сюрстрёмминг — шведская заготовка из балтийской сельди, известная резким запахом и солоноватым вкусом. Рыбу слегка просаливают, помещают в рассол и оставляют для анаэробной ферментации; важную роль играют галофильные бактерии, в том числе представители рода Haloanaerobium. Это не молочнокислое брожение, поэтому называть процесс молочнокислым неправильно. Ферментация продолжается после консервирования в жестяной банке, из-за чего банки могут вздуваться. В шведской кухне сюрстрёмминг подают с тонким хлебом или tunnbröd, картофелем, луком и сметаной. Такая традиция известна как минимум с XVI века.",
+      "english": "Surströmming is a Swedish preserved food made from Baltic herring, known for its intense odor and salty, tangy flavor. The fish is lightly salted, placed in brine, and left to undergo anaerobic fermentation involving halophilic bacteria, including members of the genus Haloanaerobium. This is not lactic-acid fermentation, so describing it as lactic fermentation is inaccurate. Fermentation continues after the fish is sealed in tins, which can cause the cans to swell. In Swedish cuisine, surströmming is served with flatbread or tunnbröd, potatoes, onions, and sour cream. The preservation tradition is documented at least as far back as the sixteenth century."
     },
     {
       "ru": "Хаукарль",
@@ -1708,8 +1852,8 @@
     {
       "ru": "Оги",
       "en": "Ogi",
-      "text": "Это нежная кисловатая каша из кукурузы, сорго или проса, привычная в Нигерии, Бенине и Того. Зерно несколько дней вымачивают, и оно начинает бродить, потом перемалывают, отцеживают шелуху и дают крахмальной массе осесть. Её варят до густоты киселя и едят горячей, часто на завтрак, с молоком и сахаром или с бобовыми блюдами акара и мой-мой. Более плотный вариант застывает в упругие брусочки под названием эко, которые продают в листьях.",
-      "english": "This smooth, slightly sour porridge of maize, sorghum or millet is everyday food in Nigeria, Benin and Togo. The grain is soaked for several days and starts to ferment, then it is milled, the husks are strained off and the starchy mass is left to settle. It is boiled to a custard-like thickness and eaten hot, often for breakfast, with milk and sugar or with the bean dishes akara and moin moin. A firmer version sets into springy blocks called eko, sold wrapped in leaves.",
+      "text": "Оги — традиционная ферментированная злаковая каша и популярная уличная еда в Нигерии, Бенине и Того, известная также под названиями акаму, папа, коко и эко. Для приготовления зёрна кукурузы, сорго или проса замачивают в воде на срок до трёх дней, затем измельчают во влажном виде, просеивают для удаления шелухи и дают крахмалистой взвеси осесть и сбродить. Полученную пасту варят до состояния нежного пудинга — оги, коко или акаму, либо уваривают сильнее до плотной желеобразной массы, называемой эко или агиди. Блюдо часто подают на завтрак с мойн-мойн, оладьями акараже или свежим хлебом.",
+      "english": "Ogi is a traditional fermented cereal pudding and popular street food across Nigeria, Benin, and Togo, where it is also known as akamu, pap, koko, or eko. To make it, maize, sorghum, or millet grains are soaked in water for up to three days, wet-milled, sieved to remove the husks, and left to settle and ferment naturally. The resulting smooth paste is boiled into a warm, creamy porridge called ogi, koko, or akamu, or cooked longer until it sets into a firm, jelly-like solid known as eko or agidi. Mildly tangy and comforting, it is commonly served for breakfast alongside moin moin, bean fritters such as acarajé, or bread.",
       "source": "https://en.wikipedia.org/wiki/Ogi_(food)"
     },
     {
@@ -1741,6 +1885,33 @@
       "source": "https://en.wikipedia.org/wiki/Ogiri",
       "clue": "Западноафриканская ферментированная приправа из масличных семян с вкусом умами, используемая в супах народов йоруба и игбо.",
       "clueEn": "A fermented West African seasoning made from oil-bearing seeds such as egusi melon, used to flavor Yoruba and Igbo soups."
+    },
+    {
+      "ru": "Ончом",
+      "en": "Oncom",
+      "text": "Ончом — традиционный ферментированный продукт сунданской кухни Индонезии, родственный темпе и также создаваемый с помощью плесневых грибов. Основой служат побочные остатки других производств: соевый жмых от тофу, арахисовый и кокосовый жмых после отжима масла или молока, а также остатки маниоки после извлечения крахмала, что делает переработку экономичнее. Чёрную разновидность сбраживают Rhizopus oligosporus, а красную — Neurospora intermedia var. oncomensis. Это единственная традиционная пища человека на основе Neurospora, а опыты на крысах показали снижение холестерина от красного вида.",
+      "english": "Oncom is a staple fermented food of Indonesia's Sundanese cuisine, closely related to tempeh because both rely on mold fermentation. Producers typically repurpose food-processing by-products such as soy pulp from tofu making, peanut or coconut press cake left after oil or coconut milk extraction, and cassava tailings remaining after starch removal, boosting economic efficiency. Two varieties exist: black oncom fermented with Rhizopus oligosporus and red oncom cultured with Neurospora intermedia var. oncomensis. It stands as the sole traditional human food made with Neurospora, and red oncom lowered cholesterol in rats.",
+      "source": "https://en.wikipedia.org/wiki/Oncom",
+      "clue": "Плотный брикет ферментированного жмыха с характерным красным или чёрным налётом плесневых грибов из сунданской кухни.",
+      "clueEn": "A dense cake of fermented press-cake by-products covered in distinctive red or black mold from Sundanese cuisine."
+    },
+    {
+      "ru": "Нукадзукэ",
+      "en": "Nukazuke",
+      "text": "Нукадзукэ — традиционная японская закуска XVII века, получаемая ферментацией овощей в рисовых отрубях. Обычно так квасят сельдерей, баклажаны, дайкон, капусту, морковь и огурцы, а на севере Японии реже применяют сардину, скумбрию, ставриду или икру фугу. Продукт сохраняет хрустящую текстуру, а вкус варьируется от нежно-кисловатого до резкого, солёного и очень кислого в зависимости от региона и рецепта. Закуску часто едят в конце трапезы; молочнокислые бактерии вырабатывают фолат и витамин B12, а усвоенный из отрубей витамин B1 в XVII веке помогал жителям Эдо защищаться от бери-бери.",
+      "english": "Nukazuke is a traditional Japanese preserved food developed in the 17th century by fermenting vegetables in rice bran. Common choices include celery, eggplants, daikon, cabbage, carrots, and cucumbers, while northern Japan also makes rarer versions with sardine, mackerel, puffer fish roe, or Japanese horse mackerel. The pickles stay crisp and crunchy, ranging from mildly tangy to very sour, salty, and pungent by recipe or region. Often eaten at the end of a meal, they contain lactic acid bacteria producing folate and vitamin B12, and absorb vitamin B1 from bran, which helped prevent beriberi in 17th-century Edo.",
+      "source": "https://en.wikipedia.org/wiki/Nukazuke",
+      "clue": "Хрустящие ломтики огурца, дайкона, моркови или баклажана, выдержанные в слое влажных рисовых отрубей.",
+      "clueEn": "Crisp sliced vegetables such as cucumber, daikon, carrot, or eggplant cured inside a bed of moist rice bran."
+    },
+    {
+      "ru": "Пла ра",
+      "en": "Pla ra",
+      "text": "Пла ра — традиционная тайская приправа из ферментированной рыбы, близкая к лаосскому падэку и известная на северо-востоке Таиланда как пла дэк. Её изготавливают, выдерживая рыбу вместе с солью и рисовыми отрубями либо обжаренной рисовой мукой в плотно закрытой ёмкости не менее шести месяцев. Подобные рыбные приправы широко распространены в тайской, лаосской, камбоджийской, монской и вьетнамской кухнях. Продукт отличается чрезвычайно резким запахом, который многим кажется неприятным, а его солёно-кислый вкус зависит от количества добавленной соли и концентрации молочной кислоты, образующейся при брожении.",
+      "english": "Pla ra is a traditional Thai fermented fish seasoning, known as pla daek in northeastern Thailand and closely resembling Lao padaek. Cooks prepare it by packing fish with salt and either rice bran or roasted rice flour inside a sealed container, then allowing the mixture to ferment for at least six months. Similar fermented fish seasonings are widespread across Thai, Lao, Cambodian, Mon, and Vietnamese cuisines. The condiment is immediately recognizable for its powerful odor, which some people find unpleasant, while its salty and sour taste varies with the salt ratio and the lactic acid developed during fermentation.",
+      "source": "https://en.wikipedia.org/wiki/Pla_ra",
+      "clue": "Тёмная густая рыбная приправа с частицами рисовых отрубей, выдержанная в закрытой ёмкости не менее полугода.",
+      "clueEn": "A dark, dense fermented fish condiment mixed with rice bran or roasted rice flour, aged in a sealed container."
     }
   ],
   "spirits": [
@@ -1768,8 +1939,8 @@
     {
       "ru": "Батавия аррак",
       "en": "Batavia Arrack",
-      "text": "Batavia Arrack — индонезийский крепкий дистиллят, исторически связанный с Явой и торговым названием Батавии. В отличие от рома, его традиционно получают из мелассы сахарного тростника с участием красного риса в закваске; после брожения низкие вина обычно перегоняют ещё два или три раза. Готовый крепкий спирт могут выдерживать в тиковых чанах или отправлять в деревянных бочках. Вкус нередко описывают как сухой, фруктовый и слегка «фанковый». Arrack — широкое семейство напитков, поэтому Batavia Arrack не следует смешивать с пальмовым арраком Шри-Ланки.",
-      "english": "Batavia Arrack is an Indonesian distilled spirit historically associated with Java and the trading name Batavia. Unlike rum, it is traditionally made from sugar-cane molasses with red rice involved in the starter; after fermentation, the low wines are usually distilled two or three more times. The strong spirit may age in teak vats or travel in wooden casks. Its taste is often dry, fruity and lightly funky. Arrack is a broad family of drinks, so Batavia Arrack should not be confused with Sri Lankan palm arrack.",
+      "text": "Батавия аррак — крепкий напиток, который исторически производили на Яве из мелассы сахарного тростника и красного риса с участием местных дрожжей. После брожения спирт перегоняют, а затем выдерживают или используют в смесях. В англоязычной винокуренной терминологии low wines означает спирт-сырец, то есть промежуточный дистиллят после первой перегонки, а не «низкие вина». Батавия аррак относится к отдельной традиции ромоподобных арраков и отличается от европейского бренди.",
+      "english": "Batavia arrack is a strong spirit historically made on Java from sugar-cane molasses and red rice, with local yeast contributing to fermentation. The fermented wash is distilled and may be matured or used in mixed drinks. In distilling terminology, low wines means the intermediate spirit produced by an early distillation, not low-quality wine. Batavia arrack belongs to a distinct arrack tradition and should not be confused with European brandy.",
       "source": "https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1036"
     },
     {
@@ -2018,6 +2189,33 @@
       "source": "https://en.wikipedia.org/wiki/Punsch",
       "clue": "Сладкий скандинавский ликёр крепостью около 25% на основе арака с лимоном и специями, который пьют как тёплым, так и охлаждённым.",
       "clueEn": "A sweet Nordic liqueur of about 25% ABV based on arrack, lemon, and spices, traditionally served either chilled or warmed."
+    },
+    {
+      "ru": "Вана Таллинн",
+      "en": "Vana Tallinn",
+      "text": "Вана Таллинн — эстонский ликёр, название которого буквально переводится как «Старый Таллинн». Напиток непрерывно выпускается компанией Liviko с 1960 года и сохраняет узнаваемую рецептуру, в основе которой лежит ямайский ром, дополненный разнообразными травами и пряностями. Такое сочетание спиртной основы и растительных компонентов определяет характер ликёра и его широкое применение в напитках и кулинарии. Чаще всего его подают со льдом в чистом виде, однако напиток также регулярно используют при приготовлении коктейлей, добавляют в кофе, глинтвейн и различные блюда.",
+      "english": "Vana Tallinn, whose Estonian name literally translates as \"Old Tallinn,\" is a liqueur brand that has been manufactured continuously by Liviko since 1960. Its recipe combines Jamaican rum with a variety of herbs and spices, giving the Estonian spirit a distinctive spiced composition suited to several serving styles. Consumers typically drink it straight on the rocks, pouring the liqueur over ice without additional mixers. Beyond solo service over ice, the liqueur is also incorporated into mixed cocktails, stirred into hot coffee or mulled wine, and used as a flavoring ingredient in food preparation.",
+      "source": "https://en.wikipedia.org/wiki/Vana_Tallinn",
+      "clue": "Тёмный эстонский ликёр на основе ямайского рома с травами и пряностями, который обычно подают в бокале со льдом.",
+      "clueEn": "A spiced Estonian liqueur made with Jamaican rum and herbs, commonly served poured over ice cubes or in coffee."
+    },
+    {
+      "ru": "Гольдшлегер",
+      "en": "Goldschläger",
+      "text": "Гольдшлегер — коричный шнапс-ликёр в стиле гольдвассера, первоначально созданный в Швейцарии и представленный как бренд в 1993 году. Изначально его крепость составляла 53,5% алкоголя, но позднее была снижена до 43,5%. В прозрачном напитке плавают тончайшие безвкусные хлопья 24-каратного золота — около 13 миллиграммов на литровую бутылку. Название по-немецки означает «золотобой», напоминая о ремесленниках, отбивающих мягкое золото в сусальные листы, а прообразом послужил польский ликёр Danziger Goldwasser 1606 года. В 1990-х напиток стал популярен в виде шотов, прежде чем уступить ликёру Jägermeister и коктейлям.",
+      "english": "Goldschläger is a cinnamon-flavored liqueur in the Goldwasser schnapps tradition, originally produced in Switzerland and launched as a brand in 1993. Bottled initially at 53.5% alcohol by volume and later at 43.5%, it is distinguished by fragile, visible flakes of 24-karat gold suspended in the liquid. The flavorless gold totals roughly 13 milligrams per liter bottle. Its German name means \"gold-beater,\" referencing artisans who hammer soft gold into thin gold leaf, while its lineage traces to Poland's 1606 Danziger Goldwasser. The drink surged in popularity as a 1990s shot before Jägermeister and cocktails surpassed it.",
+      "source": "https://en.wikipedia.org/wiki/Goldschl%C3%A4ger",
+      "clue": "Прозрачный коричный ликёр, в котором заметно плавают тончайшие блестящие хлопья 24-каратного сусального золота.",
+      "clueEn": "A clear cinnamon-flavored liqueur containing delicate, visible flakes of 24-karat gold leaf floating throughout the bottle."
+    },
+    {
+      "ru": "Анизет",
+      "en": "Anisette",
+      "text": "Анизет, также известный как анис, — бесцветный ликёр с выраженным анисовым вкусом, широко распространённый в странах Средиземноморья. Благодаря высокому содержанию сахара он заметно слаще сухих анисовых спиртных напитков, таких как абсент. Наиболее традиционную разновидность получают путём перегонки семян аниса, а не простой мацерации; такие бутылки отличаются наличием слова «дистиллированный» на этикетке. Поскольку напиток обладает очень насыщенным и интенсивным вкусом, его редко пьют в чистом виде без охлаждения — чаще всего ликёр разбавляют водой или подают поверх кубиков льда.",
+      "english": "Anisette, also known as anis, is a colorless liqueur defined by its pronounced anise flavor profile and widely consumed across Mediterranean countries. Because it contains added sugar, it tastes noticeably sweeter than dry anise-flavored spirits such as absinthe. The most traditional version is produced by distilling aniseed rather than relying on simple maceration, and bottles made this way are distinguished by the word \"distilled\" printed on the label. Given its very strong flavor, drinkers commonly dilute the liqueur with water or pour it over ice cubes rather than taking it neat at room temperature.",
+      "source": "https://en.wikipedia.org/wiki/Anisette",
+      "clue": "Прозрачный бесцветный средиземноморский ликёр с сильным вкусом аниса, обычно подаваемый с водой или кубиками льда.",
+      "clueEn": "A clear, colorless Mediterranean liqueur with a strong sweet anise flavor, typically served over ice or diluted with water."
     }
   ],
   "drinks": [
@@ -2095,8 +2293,8 @@
       "ru": "Ракия",
       "en": "Rakia",
       "source": "https://en.wikipedia.org/wiki/Rakia",
-      "text": "Этим общим названием в Юго-Восточной Европе объединяют крепкие фруктовые дистилляты, популярные на Балканах. Напиток готовят из сброженного сока или мезги слив, винограда, абрикосов, груш и других плодов, перегоняя сырьё в кубах. Стандартная крепость промышленных образцов составляет около 40 процентов, однако домашние версии нередко получаются значительно крепче. Его подают в маленьких рюмках как аперитив или дижестив, а в разных языках региона название звучит как ракиу или рикеа.",
-      "english": "Across Southeastern Europe, this collective name refers to a wide family of potent fruit brandies deeply woven into local hospitality. Makers produce it by fermenting crushed orchard fruits—such as plums, grapes, pears, or apricots—and distilling the mash into a clear or barrel-aged spirit. Commercial bottles typically sit around 40 percent alcohol by volume, though homemade batches are often much stronger. Depending on the regional language, it is also known as rakija, rakiya, rachiu, or rikea."
+      "text": "Ракия — общее название фруктовых дистиллятов, распространённых на Балканах. Напиток получают перегонкой перебродившего сырья, чаще всего слив, винограда, абрикосов, груш или айвы. Конкретные названия зависят от страны и плода: сливовица делается из слив, а гроздовая ракия — из винограда. Крепость, аромат и цвет меняются в зависимости от сырья, числа перегонок и выдержки. В русском описании корректно писать «ракия», а не искажённое «рикеа».",
+      "english": "Rakia is a broad name for fruit spirits made across the Balkans. Producers distil fermented fruit, most often plums, grapes, apricots, pears, or quinces. Local names identify the raw material: šljivovica is made from plums, while grape rakia is based on grapes. Strength, aroma, and colour vary with the fruit, distillation method, and maturation. The standard transliteration is rakia or rakija, rather than the distorted form “rikea”."
     },
     {
       "ru": "Сливовица",
@@ -2297,8 +2495,8 @@
     {
       "ru": "Цуйка",
       "en": "Țuică",
-      "text": "Крепкий напиток из Румынии, который по традиции делают только из слив; дистилляты из других фруктов и зерна называют уже «ракиу». Спелые плоды несколько недель бродят в бочках, а затем брагу перегоняют в медном кубе, часто прямо во дворе сельского дома. Обычная крепость составляет 40-55 градусов. Напиток считается национальным: его ставят на стол перед едой и непременно наливают гостям на свадьбах и праздниках.",
-      "english": "This strong Romanian spirit is traditionally made from plums alone, while distillates of other fruit or of grain go by the name rachiu. The ripe fruit ferments in barrels for several weeks, and the mash is then distilled in a copper still, often right in the yard of a village house. Its usual strength is 40-55 percent alcohol. It is regarded as the national drink: it appears before a meal and is always poured for guests at weddings and feasts.",
+      "text": "Цуйка — румынский фруктовый дистиллят, чаще всего сливовый. Сливы сбраживают, затем брагу перегоняют, иногда дважды, чтобы получить прозрачный крепкий напиток с выраженным ароматом исходного плода. Разновидности могут делаться из других фруктов, но основой остаётся фруктовая брага, а не смесь готовых спиртов. В Румынии цуйку подают как аперитив и используют в местных застольных традициях. Винарс — другое румынское название винного дистиллята, то есть бренди из вина.",
+      "english": "Țuică is a Romanian fruit spirit, most commonly made from plums. The fruit is fermented and the mash is distilled, sometimes twice, producing a clear strong drink with a pronounced aroma of the original fruit. Regional versions may use other fruit, but the spirit is based on fermented fruit mash rather than a blend of finished spirits. In Romania Țuică is served as an aperitif and at traditional meals. Vinars is a different Romanian term for a wine distillate or brandy.",
       "source": "https://en.wikipedia.org/wiki/Țuică"
     },
     {
@@ -2380,6 +2578,33 @@
       "source": "https://en.wikipedia.org/wiki/Korn_(liquor)",
       "clue": "Бесцветный немецкий зерновой дистиллят крепостью от 32%, подаваемый в рюмках чистым или в паре с пивом.",
       "clueEn": "A colorless German cereal grain spirit of at least 32% ABV, typically poured neat in shot glasses or paired with beer."
+    },
+    {
+      "ru": "Медронью",
+      "en": "Medronho",
+      "text": "Медронью (агуарденте де медронью) — традиционный крепкий фруктовый бренди Португалии из плодов земляничного дерева (Arbutus unedo). Дерево дико растёт на бедных почвах в сельских районах вроде Лоузана и внутреннего Алгарве (Мармелете, Сан-Маркуш-да-Серра). До XXI века крупных плантаций не было: фермеры собирали ягоды вручную и перегоняли их дома. Лицензии имели немногие, но власти допускали это ради сохранения традиции, поэтому напиток чаще покупали напрямую у крестьян, а не в магазинах. Его коммерческую версию с мёдом и травами выпускают под марками Brandymel и Dom Cristina.",
+      "english": "Aguardente de Medronho is a strong traditional Portuguese fruit brandy made from berries of the strawberry tree (Arbutus unedo). Growing wild on poor soils in rural areas like Lousã and the inner Algarve, including Marmelete and São Marcos da Serra, these trees lacked large-scale plantations until the 21st century. Local farmers historically picked the fruit by hand and distilled it privately; authorities tolerated unlicensed producers to preserve the tradition, so bottles were mostly bought directly from farms. Sweetened commercial derivatives with honey and herbs appear as Brandymel and Dom Cristina.",
+      "source": "https://en.wikipedia.org/wiki/Medronho",
+      "clue": "Португальский фруктовый бренди из диких ягод земляничного дерева, традиционно перегоняемый сельскими фермерами Алгарве и Лоузана.",
+      "clueEn": "A strong Portuguese fruit brandy distilled from wild strawberry tree berries, traditionally produced privately by rural farmers."
+    },
+    {
+      "ru": "Цикудья",
+      "en": "Tsikoudia",
+      "text": "Цикудья — ароматный виноградный бренди из выжимок, происходящий с греческого острова Крит и достигающий крепости от 40% до 65% алкоголя. Его греческое название буквально переводится как «терпентинное дерево», а на востоке Крита напиток часто неформально называют раки — слово восходит через турецкий язык к арабскому «арак» XVII века со значением «перегнанный». Для производства остатки отжатого винограда сбраживают около шести недель в плотно закрытой бочке, после чего перегоняют. По происхождению напиток родственен материковому ципуро и средиземноморским дистиллятам из выжимок, таким как граппа, марк, орухо и чача.",
+      "english": "Tsikoudia is a fragrant grape pomace brandy originating on the Greek island of Crete, with an alcohol strength ranging from 40 to 65 percent by volume. Its Greek name literally means terebinth, while in eastern Crete it is informally called raki, a term tracing through Turkish to the 17th-century Arabic word arak, meaning distilled. To make it, pressed grape remains from winemaking ferment for roughly six weeks inside a tightly sealed barrel before distillation. Closely related to mainland Greek tsipouro, it belongs to the wider Mediterranean family of pomace spirits that includes Italian grappa, French marc, Spanish orujo, and Georgian chacha.",
+      "source": "https://en.wikipedia.org/wiki/Tsikoudia",
+      "clue": "Критский дистиллят из виноградных выжимок крепостью 40–65%, сбраживаемый шесть недель в бочке и известный на востоке острова как раки.",
+      "clueEn": "A Cretan grape pomace brandy of 40–65% ABV, fermented six weeks in a sealed barrel and informally called raki in eastern Crete."
+    },
+    {
+      "ru": "Химбергайст",
+      "en": "Himbeergeist",
+      "text": "Химбергайст (химбергайст) — крепкий малиновый дистиллят из категории гайстов, разновидности о-де-ви или шнапса, производимый преимущественно в Германии и французском Эльзасе. Из-за низкого содержания сахара в малине её не сбраживают в брагу, как при создании фруктового бренди обстлера: свежие ягоды настаивают несколько недель в чистом нейтральном спирте крепостью 96%. Затем настой перегоняют, разбавляют очищенной водой и разливают при крепости не ниже 37,5%. Законодательство ЕС запрещает красители и ароматизаторы и ограничивает добавление сахара 10 граммами на литр; на один литр уходит около 7,7 килограмма малины.",
+      "english": "Himbeergeist, meaning raspberry spirit and also called eau de vie de framboise, is a type of geist or schnapps produced mainly in Germany and the Alsace region of France. Because raspberries contain too little sugar to ferment effectively into a traditional fruit brandy like Obstler, producers macerate fresh berries in 96 percent neutral spirits for several weeks to extract their essence. The infusion is then distilled, diluted with purified water, and bottled at 37.5 percent alcohol by volume or higher. European Union rules ban added colors and flavorings and cap sugar at 10 grams per liter, while one liter requires about 7.7 kilograms of raspberries.",
+      "source": "https://en.wikipedia.org/wiki/Himbeergeist",
+      "clue": "Немецкий и эльзасский дистиллят из малины, настоянной на нейтральном спирте; на литр напитка требуется около 7,7 кг ягод.",
+      "clueEn": "A German and Alsatian spirit made by steeping raspberries in neutral alcohol before distillation, needing 7.7 kg of fruit per liter."
     }
   ],
   "mixes": [
@@ -2393,8 +2618,8 @@
     {
       "ru": "Сатурн",
       "en": "Saturn",
-      "text": "Saturn — смешанный алкогольный коктейль эпохи tiki, построенный на джине, а не на роме. В шейкере соединяют джин, лимонный сок, сок маракуйи, орже и фалернум со льдом; затем напиток подают со crushed ice. Орже даёт миндальную сладость, фалернум — пряно-лаймовый слой, а маракуйя связывает их с кислотой лимона. Несмотря на тропическое оформление, это не безалкогольный пунш: в рецепте есть джин. Название отсылает к планете и помогает не спутать напиток с одноимённой маркой спирта.",
-      "english": "The Saturn is a tiki-era mixed alcoholic cocktail built on gin rather than rum. Gin, lemon juice, passion-fruit juice, orgeat and falernum are shaken with ice and served over crushed ice. Orgeat supplies almond sweetness, falernum a spicy lime layer, and passion fruit links them to lemon acidity. Despite tropical presentation, it is not an alcohol-free punch: gin is part of the recipe. Its planetary name also helps distinguish the drink from any similarly named spirit brand.",
+      "text": "Сатурн — классический тики-коктейль, построенный на джине, а не на роме, как большинство напитков этого стиля. В шейкере со льдом соединяют сухой джин, свежевыжатый лимонный сок, сироп маракуйи, миндальный орже и пряный фалернум, после чего процеживают в охлаждённый бокал с дроблёным льдом. Орже придаёт коктейлю мягкую ореховую сладость, фалернум добавляет ноты лайма и специй, а маракуйя связывает их с яркой цитрусовой кислинкой. Напиток обычно украшают завитком лимонной цедры и коктейльной вишней, имитируя планету с кольцами, в честь которой он получил своё название.",
+      "english": "The Saturn is a classic tiki-era cocktail built on gin rather than the rum that anchors most tropical drinks. Dry gin, fresh lemon juice, passion-fruit syrup, almond-flavored orgeat, and spiced falernum are shaken vigorously with ice and strained into a chilled glass filled with crushed ice. Orgeat contributes a rounded nutty sweetness, falernum layers in lime and warm baking spices, and passion fruit bridges them with bright citrus acidity. Despite its lush tropical profile, it is a spirit-forward mixed drink, often garnished with a ring of lemon peel around a cherry to evoke the ringed planet.",
       "source": "https://www.diffordsguide.com/cocktails/recipe/4885/saturn"
     },
     {
@@ -2693,21 +2918,39 @@
       "source": "https://en.wikipedia.org/wiki/Breakfast_martini",
       "clue": "Янтарно-цитрусовый коктейль в бокале на высокой ножке, приготовленный с джином, ликёром, лимонным соком и мармеладом.",
       "clueEn": "A citrusy gin cocktail served straight up in a stemmed V-shaped glass, blended with orange liqueur, lemon juice, and marmalade."
+    },
+    {
+      "ru": "Клевер Клуб",
+      "en": "Clover Club cocktail",
+      "text": "Клевер Клуб — классический коктейль, приготавливаемый методом взбивания в шейкере из четырёх основных компонентов: джина, лимонного сока, малинового сиропа и яичного белка. Джин формирует спиртовую основу напитка, лимонный сок придаёт цитрусовую свежесть, а малиновый сироп отвечает за ягодную составляющую рецептуры. Важную технологическую роль в приготовлении играет яичный белок: при энергичном взбивании он действует как эмульгатор, связывая ингредиенты и образуя на поверхности коктейля характерную плотную пенную шапку.",
+      "english": "The Clover Club cocktail is a shaken mixed drink prepared from four core ingredients: gin, lemon juice, raspberry syrup, and egg white. Gin serves as the distilled spirit base, combined with fresh acidity from lemon juice and berry sweetness from raspberry syrup. A defining element of its preparation method is the inclusion of egg white, which functions as an emulsifier during shaking. By binding the liquid components together, the egg white creates the cocktail's signature foamy head across the top of the drink.",
+      "source": "https://en.wikipedia.org/wiki/Clover_Club_cocktail",
+      "clue": "Взбитый коктейль из джина, лимонного сока, малинового сиропа и яичного белка, отличающийся характерной пенной шапкой.",
+      "clueEn": "A shaken cocktail combining gin, lemon juice, raspberry syrup, and egg white, distinguished by its characteristic foamy head."
+    },
+    {
+      "ru": "Саутсайд",
+      "en": "South Side",
+      "text": "Саутсайд — это алкогольный коктейль, в котором джин соединяют со свежим лимонным соком, сахарным сиропом и листьями мяты. Напиток сочетает можжевеловую основу крепкого спиртного с выраженной цитрусовой кислинкой, мягкой сладостью сиропа и освежающим мятным ароматом. В классическом варианте компоненты смешивают без газированной составляющей, получая насыщенную, но сбалансированную композицию. Существует также известная разновидность под названием «Саутсайд Физз», при приготовлении которой к базовому составу добавляют содовую воду, благодаря чему напиток становится более лёгким и игристым.",
+      "english": "The South Side, also spelled Southside, is an alcoholic cocktail built on a base of gin combined with lemon juice, simple syrup, and mint. Its formula balances the botanical spirit against bright citrus acidity, smooth sweetness from the syrup, and the cool, aromatic character of fresh mint leaves. In its standard form, the drink is prepared without carbonation, keeping the flavors concentrated and crisp. A recognized variation known as the Southside Fizz extends the same four core ingredients with soda water, yielding a lighter, effervescent mixed drink suited to longer sipping.",
+      "source": "https://en.wikipedia.org/wiki/South_Side_(cocktail)",
+      "clue": "Освежающий коктейль на основе джина с лимонным соком, сахарным сиропом и яркими зелёными листьями мяты.",
+      "clueEn": "A crisp gin-based cocktail combining lemon juice and simple syrup with visible fresh green mint leaves."
     }
   ],
   "beverages": [
     {
       "ru": "Кокосовая вода",
       "en": "Coconut water",
-      "text": "Кокосовая вода — прозрачная жидкость внутри молодого зелёного кокоса, а не кокосовое молоко и не смешанный напиток. Её извлекают из полости ореха и охлаждают; в исходном виде она не требует заваривания, брожения, сиропа или смешивания с соком. По мере созревания кокоса часть жидкости идёт на образование мякоти, поэтому вкус молодого ореха обычно легче и свежее. Для карточки важно отличать её от кокосового молока: молоко получают механическим измельчением мякоти с водой, тогда как вода естественно находится внутри плода.",
+      "text": "Кокосовая вода — прозрачная жидкость внутри молодого зелёного кокоса, а не кокосовое молоко и не смешанный напиток. Её извлекают из полости ореха и охлаждают; в исходном виде она не требует заваривания, брожения, сиропа или смешивания с соком. По мере созревания кокоса часть жидкости идёт на образование мякоти, поэтому вкус молодого ореха обычно легче и свежее. Кокосовую воду легко спутать по названию с кокосовым молоком. Но молоко получают механическим измельчением мякоти с водой, тогда как вода естественно находится внутри плода.",
       "english": "Coconut water is the clear liquid inside a young green coconut, not coconut milk and not a mixed drink. It is drawn from the cavity of the nut and chilled; in its original form it needs no steeping, fermentation, syrup or juice blending. As a coconut matures, some liquid becomes flesh, so water from a young nut is usually lighter and fresher in taste. The useful distinction is from coconut milk: milk is made by mechanically processing coconut flesh with water, whereas coconut water occurs naturally inside the fruit.",
       "source": "https://www.healthyfoodforliving.com/nutrition/what-is-coconut-water/"
     },
     {
       "ru": "Берёзовый сок",
       "en": "Birch sap",
-      "text": "Берёзовый сок — одиночный природный напиток, собираемый ранней весной из ствола берёзы до распускания листьев. После санитарного отбора дерева в коре делают небольшой канал, по которому прозрачный сок стекает в ёмкость; затем отверстие закрывают, чтобы не травмировать дерево. Свежий сок содержит главным образом воду и растворённые сахара с минеральными веществами, а не молоко и не сироп. Для этой категории важно не смешивать его с квасом или лимонадом: брожение и добавки создают уже другие напитки.",
-      "english": "Birch sap is a single natural beverage collected from a birch trunk in early spring before leaf-out. After choosing a healthy tree, collectors make a small channel in the bark so the clear sap runs into a vessel, then close the opening to limit injury. Fresh sap is chiefly water with dissolved sugars and minerals, not milk or syrup. It should not be confused with kvass or lemonade: fermentation and added ingredients create different drinks.",
+      "text": "Берёзовый сок — натуральный природный напиток, который собирают ранней весной из стволов берёз в короткий период сокодвижения до распускания листьев. В коре взрослого здорового дерева делают неглубокое отверстие и вставляют желобок, по которому прозрачный сок стекает в ёмкость, а после сбора канал аккуратно замазывают, чтобы не навредить дереву. Свежий сок состоит главным образом из воды с небольшим количеством природных сахаров, органических кислот и минералов, поэтому имеет лёгкий, едва сладковатый вкус. Его пьют охлаждённым в чистом виде, а также используют как основу для кваса и сиропов.",
+      "english": "Birch sap is a natural spring beverage tapped directly from the trunks of birch trees during the brief sap flow before the leaves unfurl. Collectors bore a shallow hole into the bark of a healthy mature tree and insert a small spout so the clear liquid drips into a vessel, then seal the opening afterward to protect the tree. Fresh sap consists mostly of water with trace natural sugars, organic acids, and minerals, giving it a crisp, delicately sweet taste rather than the thickness of syrup. It is enjoyed chilled on its own, though it can also be fermented into kvass or reduced into culinary syrup.",
       "source": "https://www.mdpi.com/2304-8158/15/23/4314"
     },
     {
@@ -2756,8 +2999,8 @@
       "ru": "Сикхе",
       "en": "Sikhye",
       "source": "https://en.wikipedia.org/wiki/Sikhye",
-      "text": "Традиционный корейский сладкий напиток легко отличить по мягким белым зернам риса и кедровым орешкам, плавающим в слегка мутной прозрачной жидкости. Для приготовления отварной рис выдерживают в тепле с настоем ячменного солода, чтобы ферменты превратили крахмал в сахара, после чего массу кипятят с сахаром и охлаждают. Его подают холодным как десерт после сытной трапезы и повсеместно продают в магазинах Южной Кореи. По способу осахаривания он близок к японскому амадзакэ и китайскому цзюняну.",
-      "english": "A traditional sweet Korean rice drink, it is easily spotted by the tender cooked rice grains and occasional pine nuts floating in its pale, lightly cloudy liquid. It is made by steeping steamed rice in warm barley malt water so natural enzymes convert starch into sugar, then boiling the infusion with additional sugar and chilling it. Served cold as a light dessert after meals, it is a fixture in South Korean convenience stores. Its malted preparation links it closely to Japanese amazake and Chinese jiuniang."
+      "text": "Сикхе — традиционный корейский сладкий напиток из риса и ячменного солода, в светлой, слегка мутноватой жидкости которого плавают мягкие белые зёрна риса и кедровые орешки. Для приготовления отварной рис выдерживают в тепле с настоем ячменного солода, чтобы природные ферменты осахарили крахмал, затем настой кипятят с сахаром, нередко добавляя немного имбиря, и тщательно охлаждают. Сикхе подают холодным как освежающий десерт после сытной трапезы или в праздничные дни, а в Южной Корее он повсеместно продаётся в магазинах. По принципу осахаривания напиток близок к японскому амадзакэ и китайскому цзюняну.",
+      "english": "Sikhye is a traditional sweet Korean rice drink characterized by its pale, lightly cloudy liquid filled with tender cooked rice grains and occasional pine nuts. To make it, steamed rice is steeped in warm barley malt water so natural enzymes convert starch into sugars, after which the infusion is boiled with extra sugar—and sometimes a hint of ginger—and thoroughly chilled. Served cold as a refreshing dessert after hearty meals or on holidays, sikhye is a staple in South Korean convenience stores and bathhouses. Its malted saccharification method links it closely to Japanese amazake and Chinese jiuniang."
     },
     {
       "ru": "Суджонгва",
@@ -3007,8 +3250,8 @@
     {
       "ru": "Альмдудлер",
       "en": "Almdudler",
-      "text": "Альмдудлер — торговое название популярного австрийского безалкогольного газированного напитка на травяной основе. В немецкоязычной среде это наименование произносится как [ˈalmˌduːdlɐ]. Как безалкогольный газированный продукт с выраженным травяным характером, напиток тесно связан с культурой потребления прохладительных напитков в Австрии, где он получил широкую известность под собственной фирменной маркой. От обычных фруктовых газировок его отличает именно травяная направленность вкуса, закреплённая за этим узнаваемым австрийским брендом, который представляет собой самостоятельную марку газированной воды с травами.",
-      "english": "Almdudler is the brand name of a well-known herbal carbonated soft drink originating from Austria. In German, the name is pronounced [ˈalmˌduːdlɐ]. As a non-alcoholic, effervescent beverage distinguished by its herbal character, it holds a prominent place among popular soft drinks associated with Austrian beverage culture. Rather than serving as a generic category, the name identifies a specific commercial brand whose defining traits are its carbonation, its herbal profile, and its recognized status as a popular soft drink from Austria.",
+      "text": "Альмдудлер (произносится [ˈalmˌduːdlɐ]) — культовый австрийский безалкогольный газированный напиток на травяной основе, созданный в Вене в 1957 году Эрвином Кляйном. Его готовят из экстракта 32 натуральных альпийских трав, среди которых мелисса, шалфей, горечавка, цветки бузины и эхинацея; травяную эссенцию выдерживают, а затем соединяют с газированной водой, сахаром и лимонной кислотой. Напиток обладает освежающим пряно-травяным вкусом. Его пьют охлаждённым в чистом виде, а также смешивают с белым вином или светлым пивом, получая популярные освежающие коктейли.",
+      "english": "Almdudler (pronounced [ˈalmˌduːdlɐ]) is an iconic Austrian herbal soft drink created in Vienna in 1957 by Erwin Klein. Its recipe relies on an extract of 32 natural Alpine herbs, including lemon balm, sage, gentian, elderflower, and echinacea. The herbal essence is matured before being blended with carbonated water, sugar, and natural citric acid, resulting in a crisp, aromatic, lightly sweet soda. Enjoyed chilled on its own across Austria, Almdudler is also widely used as a mixer with white wine or lager beer to make refreshing shandy-style drinks.",
       "source": "https://en.wikipedia.org/wiki/Almdudler",
       "clue": "Газированный травяной безалкогольный напиток из Австрии, выпускаемый под собственной узнаваемой фирменной маркой.",
       "clueEn": "A carbonated herbal soft drink originating in Austria, packaged and sold under its own well-known commercial brand name."
@@ -3048,6 +3291,51 @@
       "source": "https://en.wikipedia.org/wiki/Champ%C3%BAs",
       "clue": "Густой пряный напиток с зёрнами кукурузы и кусочками фруктов, подслащённый тростниковым сахаром и ароматизированный листьями.",
       "clueEn": "A thick spiced beverage with visible corn kernels and fruit pieces, sweetened with dark cane sugar and citrus leaves."
+    },
+    {
+      "ru": "Агуапанела",
+      "en": "Aguapanela",
+      "text": "Агуапанела — традиционный напиток, распространённый по всей Колумбии и особенно характерный для её андских регионов, хотя разные его варианты встречаются и в других частях Южной Америки. Буквально название переводится как «вода из панелы», что отражает способ приготовления: напиток делают в виде настоя на основе панелы — затвердевшего сока сахарного тростника. В Колумбии агуапанелу часто пьют с добавлением небольшого количества лимона, употребляя её в повседневной жизни примерно так же, как в других странах пьют чай. Напиток ценят за простой состав и естественную сладость тростникового сахара.",
+      "english": "Aguapanela, also known as agua de panela or agüepanela, is a traditional beverage enjoyed throughout Colombia and especially associated with the country's Andean region, though local variations appear across South America. Its name translates literally as panela water, reflecting how the drink is prepared as an infusion made from panela, a solid sweetener produced from hardened sugar cane juice. In Colombia, people commonly serve this amber-toned infusion with a squeeze of lemon, drinking it casually throughout the day in much the same role that tea fills elsewhere.",
+      "source": "https://en.wikipedia.org/wiki/Aguapanela",
+      "clue": "Традиционный колумбийский настой из затвердевшего сока сахарного тростника, который часто подают с долькой лимона.",
+      "clueEn": "A traditional Colombian infusion brewed from hardened sugar cane juice and commonly served with a hint of lemon."
+    },
+    {
+      "ru": "Kinnie",
+      "en": "Kinnie",
+      "text": "Kinnie — мальтийский безалкогольный газированный напиток с характерным горько-сладким вкусом и насыщенным коричневым цветом. Его варят на основе горьких апельсинов с добавлением экстрактов полыни, что формирует узнаваемый травянисто-цитрусовый профиль. Напиток впервые выпустила пивоварня Simonds Farsons Cisk в 1952 году, и компания Farsons до сих пор производит его в районе Мриехель города Биркиркара на Мальте. Kinnie употребляют как в чистом виде, так и в качестве основы для коктейлей с алкоголем; на острове он считается самым любимым безалкогольным напитком и нередко носит неофициальное звание национального.",
+      "english": "Kinnie is a Maltese carbonated soft drink distinguished by its brown color and pronounced bittersweet flavor. Brewed from bitter oranges together with extracts of wormwood, it delivers a dry citrus-and-herb profile rather than a purely sweet taste. First introduced in 1952 by the Simonds Farsons Cisk brewery, the beverage continues to be manufactured by Farsons in Mrieħel, Birkirkara, Malta. Consumers drink it straight over ice or mix it with alcoholic spirits. Widely regarded as Malta's favorite non-alcoholic beverage, it is frequently referred to as the island's national soft drink.",
+      "source": "https://en.wikipedia.org/wiki/Kinnie",
+      "clue": "Коричневый газированный напиток с Мальты, отличающийся горько-сладким вкусом горького апельсина и полыни.",
+      "clueEn": "A brown Maltese carbonated soft drink brewed from bitter oranges and wormwood extracts with a bittersweet taste."
+    },
+    {
+      "ru": "Кофола",
+      "en": "Kofola",
+      "text": "Кофола — газированный безалкогольный напиток, появившийся в Чехословакии в 1960 году в качестве отечественной альтернативы западным видам колы. Его вкусовую основу составляет сироп «Кофо», созданный группой специалистов под руководством Зденека Блажека в одном из научно-исследовательских институтов Праги. Сегодня права на торговую марку принадлежат компании Kofola ČeskoSlovensko со штаб-квартирой в Остраве. В отличие от многих других газированных напитков, Кофолу широко продают не только в бутылках, но и подают на розлив в пабах и ресторанах, где она остаётся популярной частью местной культуры.",
+      "english": "Kofola is a carbonated soft drink launched in Czechoslovakia in 1960 as a domestic counterpart to Western cola beverages. Its signature formula relies on Kofo, a specialized syrup created by a research team led by Zdeněk Blažek at an institute in Prague. Today the brand is owned by Kofola ČeskoSlovensko, a company headquartered in Ostrava. Beyond standard retail bottles, the dark fizzy beverage is widely served on draught in pubs and restaurants, giving it a distinctive everyday presence alongside beer in local dining and drinking establishments.",
+      "source": "https://en.wikipedia.org/wiki/Kofola",
+      "clue": "Тёмный газированный напиток на сиропе «Кофо», который в чешских пабах и ресторанах часто наливают из крана.",
+      "clueEn": "A Central European carbonated cola alternative based on Kofo syrup, often poured on draught in pubs and restaurants."
+    },
+    {
+      "ru": "Юлмуст",
+      "en": "Julmust",
+      "text": "Юлмуст — шведский безалкогольный газированный напиток, тесно связанный с рождественскими праздниками; его название складывается из слов «Рождество» и «муст», обозначающего неперебродивший фруктовый сок. Рецепт создали в 1910 году Гарри Робертс и его отец Роберт Робертс в качестве безалкогольной замены пиву. На Пасху тот же самый по составу напиток продают как поскмуст, а в остальное время года — просто под названием муст. Несмотря на сезонные этикетки, пик популярности приходится на декабрь: за этот месяц в Швеции выпивают 45 миллионов литров, что составляет около половины всех продаж безалкогольных напитков за декабрь и 75 процентов годового объёма.",
+      "english": "Julmust is a Swedish soft drink most closely tied to Christmas, combining the Swedish word for Christmas with must, meaning unfermented fruit juice. Harry Roberts and his father Robert Roberts developed the beverage in 1910 as a non-alcoholic alternative to beer. Although the liquid inside remains identical year-round, it is marketed as påskmust for Easter and occasionally sold simply as must during other months. December accounts for its overwhelming peak, with 45 million liters consumed in that single month—roughly half of Sweden's December soft drink volume and three-quarters of total annual sales.",
+      "source": "https://en.wikipedia.org/wiki/Julmust",
+      "clue": "Шведский сезонный безалкогольный напиток, созданный как замена пиву и массово продаваемый к Рождеству и Пасхе.",
+      "clueEn": "A Swedish seasonal soft drink created as a non-alcoholic beer alternative, sold under holiday names at Christmas and Easter."
+    },
+    {
+      "ru": "Эс чампур",
+      "en": "Es campur",
+      "text": "Эс чампур, чьё название с индонезийского переводится как «смешанный лёд», представляет собой популярный индонезийский холодный десерт. У блюда нет единого строгого рецепта, однако обычно в него входят кусочки фруктов, кокос, жемчужины тапиоки и травяное желе, к которым нередко добавляют джекфрут, морские водоросли и другие сладкие наполнители. Все компоненты складывают вместе и подают со струганым льдом, сладким сиропом, молоком и сгущённым молоком. Для индонезийских мусульман эс чампур, наряду с колаком, служит любимым угощением на ифтар во время Рамадана, поэтому его часто продают незадолго до разговения.",
+      "english": "Es campur, whose Indonesian name translates as mixed ice, is a chilled Indonesian dessert assembled from a colorful medley of textures and flavors. Because there is no fixed recipe, vendors combine ingredients such as fruit, coconut, tapioca pearls, and grass jelly, often adding jackfruit, seaweed, or other toppings. The mixture is served over shaved ice and finished with sweet syrup, milk, and condensed milk. Alongside kolak, this cold treat is especially popular among Indonesian Muslims for iftar during Ramadan, and street stalls commonly sell it just before the evening fast is broken.",
+      "source": "https://en.wikipedia.org/wiki/Es_campur",
+      "clue": "Индонезийский холодный десерт со струганым льдом, сиропом, сгущённым молоком, фруктами, тапиокой и травяным желе.",
+      "clueEn": "An Indonesian chilled dessert mixing shaved ice, syrup, and condensed milk with fruit, coconut, tapioca pearls, and grass jelly."
     }
   ],
   "mocktails": [
@@ -3244,8 +3532,8 @@
       "ru": "Моте кон уэсильо",
       "en": "Mote con huesillo",
       "source": "https://en.wikipedia.org/wiki/Mote_con_huesillo",
-      "text": "Традиционный чилийский летний безалкогольный напиток, который повсеместно продают с уличных лотков и тележек. Его основу составляет прозрачный сладкий нектар из сушёных персиков, сваренных в воде с сахаром и корицей, причём сахар иногда заменяют патокой. После охлаждения в жидкость добавляют свежесваренные очищенные зёрна пшеницы, придающие напитку сытную текстуру. Изредка вместо персиков берут чернослив или варенье, а если плоды вовсе не класть, такой вариант в Чили называют «дескаросадос».",
-      "english": "A traditional Chilean summer non-alcoholic beverage commonly sold from street stands and vendor carts. Its clear, nectar-like base is prepared by simmering dried peaches in water with cinnamon and sugar, which is sometimes supplemented or replaced with molasses. Once chilled, the sweet liquid is combined with freshly cooked husked wheat berries for a distinctive, chewy bite. Modern versions occasionally swap in peach preserves or dried prunes, and when served without the dried peaches at all, the drink is called \"descarozados.\""
+      "text": "Моте кон уэсильо — чилийский летний десертный напиток из варёной пшеницы, сушёных персиков и сладкого сиропа. Персики заранее сушат, затем замачивают и варят до мягкости, а пшеницу готовят отдельно. В стакан кладут зёрна и фрукт, заливают охлаждённым сиропом и подают с ложкой. Название связано с ингредиентами и способом подачи. Descarozados означает сушёные персики без косточек, а не отсутствие фруктов в напитке.",
+      "english": "Mote con huesillo is a Chilean summer dessert drink made with cooked wheat, dried peaches, and sweet syrup. The peaches are soaked and simmered until tender, while the wheat is cooked separately. The grains and fruit are placed in a glass, covered with chilled syrup, and served with a spoon. The name refers to the ingredients and the way the drink is assembled. Descarozados means that the dried peaches are pitted, not that the drink contains no fruit."
     },
     {
       "ru": "Эс телер",
@@ -3329,8 +3617,8 @@
     {
       "ru": "Краснобобовый лёд",
       "en": "Red bean ice",
-      "text": "Краснобобовый лёд представляет собой традиционный сладкий холодный напиток, широко распространённый в Гонконге. Его обычно подают в местных закусочных и кафе формата ча-чань-тэн, где он особенно востребован в жаркие летние месяцы и часто выступает в роли самостоятельного десерта. Классический состав включает варёные бобы адзуки, светлый сироп на основе леденцового сахара и концентрированное молоко без сахара, которые соединяют в одном стакане. Нередко поверх напитка кладут шарик мороженого, превращая его в десертную разновидность под названием мороженое с красной фасолью, записываемую иероглифами 紅豆冰 или 红豆冰.",
-      "english": "Red bean ice is a chilled sweet beverage widely served across Hong Kong, most notably on the menus of local cha chaan teng restaurants. Enjoyed primarily during the warm summer season, it frequently functions as a refreshing dessert rather than an ordinary drink. Its standard preparation brings together adzuki beans, a light syrup made from rock sugar, and evaporated milk in a single serving. Many establishments finish the glass with a scoop of ice cream on top, turning the beverage into a richer treat called red bean ice cream, written in traditional Chinese as 紅豆冰 and in simplified Chinese as 红豆冰.",
+      "text": "Краснобобовый лёд (紅豆冰 / 红豆冰) — традиционный гонконгский сладкий напиток со льдом, популярный в местных кафе ча-чань-тэн, особенно в жаркие летние месяцы. Его часто заказывают как самостоятельный освежающий десерт. Для приготовления бобы адзуки разваривают до мягкости в лёгком сиропе из леденцового сахара, охлаждают и выкладывают на дно высокого стакана. Затем добавляют колотый лёд и заливают несладким концентрированным молоком, которое при перемешивании создаёт нежную кремовую текстуру. Иногда сверху кладут шарик ванильного мороженого, делая вкус ещё более насыщенным.",
+      "english": "Red bean ice (紅豆冰 / 红豆冰) is a traditional sweet chilled drink from Hong Kong, widely served in local cha chaan teng cafes during the hot summer months and often enjoyed as a light dessert. To make it, adzuki beans are simmered until tender in a light rock sugar syrup, chilled, and spooned into the bottom of a tall glass. Crushed ice and unsweetened evaporated milk are then poured over the beans, creating a silky, lightly sweet drink when stirred together. Many cafes also offer a richer variation topped with a scoop of vanilla ice cream.",
       "source": "https://en.wikipedia.org/wiki/Red_bean_ice",
       "clue": "Холодный гонконгский напиток из кафе ча-чань-тэн со сладкими бобами адзуки, концентрированным молоком и сиропом.",
       "clueEn": "A chilled Hong Kong cha chaan teng beverage combining adzuki beans, light rock sugar syrup, and evaporated milk."
@@ -3361,6 +3649,33 @@
       "source": "https://en.wikipedia.org/wiki/Pilk",
       "clue": "Смесь колы Pepsi и молока, прославившаяся как интернет-мем 2020 года и ставшая темой рекламы бренда в 2022 году.",
       "clueEn": "A mixture of Pepsi and milk that went viral as a 2020 internet meme and later starred in a 2022 brand commercial."
+    },
+    {
+      "ru": "Чай из гибискуса",
+      "en": "Hibiscus tea",
+      "text": "Чай из гибискуса, который в холодном виде также называют соком розеллы, — это настой из насыщенно-малиновых или пурпурных чашелистиков цветка розеллы (Sabdariffa gossypiifolia). Напиток пьют как горячим, так и охлаждённым; он отличается ярким терпким вкусом, заметно напоминающим клюкву. Само растение происходит из Западной Африки, где его первоначально одомашнили ради съедобных семян, а позднее стали выращивать для сбора листьев и мясистых чашечек, используемых при приготовлении напитков и соусов. Глубокий рубиново-пурпурный оттенок настоя сразу выделяет этот цветочный напиток.",
+      "english": "Hibiscus tea, known as roselle juice when served chilled, is a vibrant infusion steeped from the crimson or deep magenta sepals and calyces of the roselle flower (Sabdariffa gossypiifolia). Enjoyed either hot or cold, the beverage delivers a bold, tart flavor closely reminiscent of cranberry. The source plant is native to West Africa, where it was first domesticated for its edible seeds before cultivation expanded to focus on harvesting its leaves and calyces for drinks and sauces. Its rich reddish-magenta color makes the floral infusion immediately recognizable in a glass or cup.",
+      "source": "https://en.wikipedia.org/wiki/Hibiscus_tea",
+      "clue": "Ярко-малиновый или пурпурный настой из чашелистиков цветка с выраженным терпким вкусом, напоминающим клюкву.",
+      "clueEn": "A deep crimson or magenta floral infusion with a strong, tart cranberry-like flavor, served either hot or chilled."
+    },
+    {
+      "ru": "Баджигур",
+      "en": "Bajigur",
+      "text": "Баджигур — традиционный горячий сладкий напиток сунданцев из индонезийской провинции Западная Ява. Его основу составляют кокосовое молоко и пальмовый сахар арен, к которым для вкуса добавляют немного имбиря и щепотку соли. Прежде напиток ароматизировали душистыми листьями пандана, однако сегодня их нередко заменяют ванильным порошком, а иногда дополняют состав мелко помолотым кофе копи тубрук. Баджигур продают горячим с передвижных тележек с переносными печами в деревнях и жилых кварталах. Им согреваются в прохладном высокогорье, холодными вечерами или в дождь, подавая к варёному арахису, батату или бананам на пару.",
+      "english": "Bajigur is a warm, sweet drink originating with the Sundanese people of West Java in Indonesia. Its base blends coconut milk and Aren sugar, accented with a touch of ginger and a pinch of salt. Fragrant pandan leaves were traditionally added, though artificial vanilla powder is now common, and finely pounded kopi tubruk coffee can also be included. Traveling vendor carts with portable stoves serve it hot across villages and neighborhoods. Locals drink it for warmth in cool highlands, on cold nights, or on rainy days alongside steamed banana, boiled sweet potato, or boiled peanuts.",
+      "source": "https://en.wikipedia.org/wiki/Bajigur",
+      "clue": "Горячий сладкий напиток из кокосового молока и тёмного сахара, подаваемый с передвижных тележек к варёным закускам.",
+      "clueEn": "A steaming sweet coconut-milk drink sold from mobile carts with stoves and paired with boiled peanuts or steamed banana."
+    },
+    {
+      "ru": "Бичерин",
+      "en": "Bicerin",
+      "text": "Бичерин — традиционный горячий напиток, родиной которого является итальянский город Турин. Его название пришло из пьемонтского диалекта, где оно звучит как «бичерин». Напиток объединяет три основные составляющие: крепкий кофе эспрессо, густой горячий шоколад в виде ганаша и взбитое в пену молоко. Важной особенностью приготовления и подачи служит то, что ингредиенты не перемешивают заранее, а аккуратно выкладывают слоями. Благодаря этому в небольшом прозрачном стакане хорошо видны контрастные переходы между тёмным шоколадом, кофейным слоем и светлой молочной пеной, создающие узнаваемый облик напитка.",
+      "english": "Bicerin is a traditional hot beverage native to the northern Italian city of Turin, with a name rooted in the local Piedmontese dialect. The drink brings together three distinct components: freshly brewed espresso, ganache—a rich, thick style of hot chocolate—and frothed milk. Rather than blending the ingredients uniformly before serving, preparers assemble them in distinct layers inside a small glass. This presentation highlights the visual contrast between the dense dark chocolate base, the espresso layer, and the pale milk foam on top, making the compact layered glass a signature feature of the Turin specialty.",
+      "source": "https://en.wikipedia.org/wiki/Bicerin",
+      "clue": "Небольшой прозрачный стакан с чёткими слоями густого горячего шоколада, эспрессо и пышной молочной пены.",
+      "clueEn": "A small clear glass displaying distinct layers of thick hot chocolate ganache, dark espresso, and frothed milk."
     }
   ],
   "cocktails": [
@@ -3635,6 +3950,42 @@
       "source": "https://en.wikipedia.org/wiki/Casino_(cocktail)",
       "clue": "Официальный коктейль IBA из джина, ликёра мараскино, апельсинового биттера и лимонного сока, известный с 1909 года.",
       "clueEn": "An IBA official gin cocktail combining maraschino liqueur, orange bitters, and fresh lemon juice, first published in 1909."
+    },
+    {
+      "ru": "Кровь и песок (коктейль)",
+      "en": "Blood and Sand (cocktail)",
+      "text": "«Кровь и песок» — один из немногих классических коктейлей, основой которых выступает шотландский виски. Напиток получил название в честь вышедшего в 1922 году фильма о тореадоре с Рудольфом Валентино в главной роли. Характерной деталью рецепта стал сок красного апельсина, чей насыщенный оттенок напрямую связал внешний вид смешанного напитка с драматическим названием кинокартины. Первое известное печатное упоминание этого коктейля зафиксировано в знаменитом сборнике рецептов «Savoy Cocktail Book», опубликованном в 1930 году, благодаря чему он закрепился среди признанной барной классики.",
+      "english": "Blood and Sand stands out as one of the rare classic cocktails built on Scotch whisky. The mixed drink takes its name from the 1922 film of the same title starring Rudolph Valentino as a bullfighter. A defining component of the recipe is the red juice of blood oranges, whose vivid crimson hue created a clear visual association with the movie's title and theme. The earliest documented version of the recipe appeared in print in the 1930 Savoy Cocktail Book, establishing the beverage's place in classic cocktail history through its unusual spirit base and distinctive citrus coloring.",
+      "source": "https://en.wikipedia.org/wiki/Blood_and_Sand_(cocktail)",
+      "clue": "Классический коктейль на шотландском виски, получивший характерный красный оттенок благодаря соку красного апельсина.",
+      "clueEn": "A classic Scotch whisky cocktail given a distinctive red hue by blood orange juice and named after a 1922 film."
+    },
+    {
+      "ru": "Уорд 8 (коктейль)",
+      "en": "Ward 8 (cocktail)",
+      "text": "Уорд 8 — коктейль, созданный в 1898 году в Бостоне, штат Массачусетс, в баре ресторана «Локк-Обер» эпохи Позолоченного века. По преданию, его посвятили избранию влиятельного политика Мартина М. Ломасней в законодательное собрание штата и восьмому округу города, принесшему ему победу. В 1915 году компания Santa Clara зарегистрировала это название как товарный знак, заявив о применении с ноября 1912 года. В эпоху сухого закона газета Daily Boston Globe приписывала его появление старому Quincy House, а также ходили неподтверждённые мифы о Нью-Йорке и Шотландской гвардии.",
+      "english": "The Ward 8, also written Ward Eight, is a cocktail traced to 1898 at the bar of Locke-Ober, a Gilded Age restaurant in Boston, Massachusetts. According to local lore, it celebrated Democratic political boss Martin M. Lomasney's bid for the General Court of Massachusetts and the Boston ward that consistently secured his victory. In 1915 the Santa Clara Company trademarked the name with the United States Patent Office, citing use since November 1912. During Prohibition the Daily Boston Globe linked its origins to the abandoned Quincy House, while unfounded myths credit New York politics or the Scots Guards.",
+      "source": "https://en.wikipedia.org/wiki/Ward_8_(cocktail)",
+      "clue": "Исторический бостонский коктейль 1898 года из ресторана «Локк-Обер», названный в честь городского избирательного округа.",
+      "clueEn": "An 1898 Boston cocktail from the Gilded Age restaurant Locke-Ober, named after a local political voting district."
+    },
+    {
+      "ru": "Торонто (коктейль)",
+      "en": "Toronto (cocktail)",
+      "text": "«Торонто» — сухой, насыщенный и слегка горьковатый коктейль, получивший название в честь канадского города Торонто. Основу этого смешанного напитка составляет ржаной виски, который соединяют с травяным ликёром «Фернет-Бранка», биттером «Ангостура» и подслащивают сахаром либо простым сахарным сиропом. Такое сочетание придаёт коктейлю выразительную сухость, глубину и умеренную горчинку без излишней сладости. В статье для издания Gizmodo журналист Брент Роуз назвал его самым популярным настоящим коктейлем, в рецептуре которого используется фернет.",
+      "english": "The Toronto is a dry, rich, and mildly bitter cocktail named after the Canadian city of Toronto. Its recipe brings together rye whisky, Fernet-Branca, angostura bitters, and a sweetener in the form of either sugar or simple syrup. The pairing of robust rye spirit with bitter herbal fernet and aromatic bitters creates a structured, full-bodied drink balanced by a measured touch of sweetness. Highlighting its standing among herbal-forward mixed drinks, writer Brent Rose noted in a Gizmodo article that it is the most popular legitimate cocktail featuring fernet.",
+      "source": "https://en.wikipedia.org/wiki/Toronto_(cocktail)",
+      "clue": "Сухой горьковатый коктейль из ржаного виски, «Фернет-Бранка», биттера «Ангостура» и сахара, названный в честь канадского города.",
+      "clueEn": "A dry, mildly bitter cocktail mixing rye whisky, Fernet-Branca, angostura bitters, and sugar, named for a Canadian city."
+    },
+    {
+      "ru": "Бобби Бёрнс",
+      "en": "Bobby Burns",
+      "text": "Бобби Бёрнс — алкогольный коктейль на основе виски, соединяющий шотландский скотч, вермут и ликёр Бенедиктин. Напиток подают в небольшом коктейльном бокале объёмом 130 миллилитров, или около 4,5 американской жидкой унции, благодаря чему порция остаётся компактной и концентрированной. Своё название этот смешанный напиток получил в честь шотландского поэта Роберта Бёрнса, однако, в отличие от коктейля Расти Нейл, он не воспринимается как национальный напиток Шотландии. Сочетание трёх спиртных компонентов формирует его основу в барной подаче.",
+      "english": "The Bobby Burns is a whisky-based mixed drink built from three alcoholic components: scotch, vermouth, and Bénédictine liqueur. In bar service, this cocktail is presented in a 130 ml, or 4.5 US fl oz, cocktail glass, keeping the serving size compact for a three-ingredient whisky blend. Although the beverage takes its name from the Scottish poet Robert Burns, it does not carry the status of a national drink in the manner associated with the Rusty Nail. Its identity rests on combining scotch with vermouth and Bénédictine liqueur in a standard cocktail glass.",
+      "source": "https://en.wikipedia.org/wiki/Bobby_Burns_(drink)",
+      "clue": "Янтарный коктейль из шотландского виски, сладкого вермута и травяного ликёра «Бенедиктин».",
+      "clueEn": "An amber cocktail with Scotch whisky, sweet vermouth and the herbal liqueur Bénédictine."
     }
   ],
   "delicacies": [
@@ -3740,8 +4091,8 @@
       "ru": "Брезаола",
       "en": "Bresaola",
       "source": "https://en.wikipedia.org/wiki/Bresaola",
-      "text": "Тончайшие ломтики тёмно-красного, почти пурпурного цвета отличаются плотной текстурой, нежностью и сладковатым, слегка затхлым ароматом. Этот альпийский деликатес родом из долины Вальтеллина в итальянской Ломбардии делают из постной говядины — обычно из внутренней части бедра, реже из конины, оленины или свинины. Мясо солят и вялят на воздухе два-три месяца до затвердевания. Его подают тонко нарезанным как холодную закуску, а название происходит от ломбардского слова «тушёное».",
-      "english": "Paper-thin slices of dark red, almost purple meat stand out for their firm yet tender texture and sweet, faintly musty aroma. Originating in the Alpine valley of Valtellina in northern Italy's Lombardy region, this lean cured specialty is made primarily from beef top round, though horse, venison, or pork can also be used. The meat is salted and air-dried for two to three months until hard. Served chilled as an antipasto or light appetizer, its name comes from the diminutive of the Lombard word bresada, meaning \"braised.\""
+      "text": "Брезаола — итальянское мясное изделие из цельного куска нежирной говядины, который солят, приправляют и сушат на воздухе. После выдержки мясо становится плотным, тёмно-красным и легко нарезается тонкими ломтиками. Его подают как антипасто, часто с оливковым маслом, лимоном, рукколой или сыром. Название связано с североитальянской традицией вяления. Этимология не означает «тушёное»: её связывают с местными словами о жаре, углях или засолке.",
+      "english": "Bresaola is an Italian cured meat made from a whole lean cut of beef that is salted, seasoned, and air-dried. During maturation the meat becomes firm, deep red, and suitable for very thin slices. It is commonly served as an antipasto with olive oil, lemon, rocket, or cheese. The product belongs to the northern Italian tradition of air curing. Its name does not mean “stewed”; proposed etymologies connect it with local terms related to heat, embers, or salting."
     },
     {
       "ru": "Рокфор",
@@ -4020,6 +4371,15 @@
       "source": "https://en.wikipedia.org/wiki/Karasumi",
       "clue": "Засоленный и высушенный на солнце целый ястык икры кефали, более мягкий восточноазиатский аналог средиземноморской боттарги.",
       "clueEn": "A salted, sun-dried whole mullet roe pouch from East Asia that serves as a softer analog of Mediterranean bottarga."
+    },
+    {
+      "ru": "Кусая",
+      "en": "Kusaya",
+      "text": "Кусая — традиционная японская ферментированная рыба, которую производят на островах Идзу. Для приготовления рыбу просаливают, подвергают ферментации и высушивают, получая продукт длительного хранения с ярко выраженными вкусовыми и ароматическими свойствами. Главной отличительной особенностью этого деликатеса является резкий, едкий запах, возникающий в результате брожения. По характеру обработки и интенсивности аромата кусая напоминает шведскую ферментированную сельдь сюрстрёмминг, занимая схожее место среди традиционных рыбных продуктов с сильным запахом.",
+      "english": "Kusaya is a traditional Japanese fish specialty produced on the Izu Islands. Its preparation combines salting, fermentation, and drying, transforming fresh fish into a preserved regional delicacy with a distinct culinary profile. The most recognizable trait of kusaya is its intensely pungent aroma, which develops during the fermentation stage. Because of this strong odor and its fermented fish character, kusaya is often compared to surströmming, the fermented herring of Sweden, representing a comparable coastal tradition of preserved, strongly scented seafood.",
+      "source": "https://en.wikipedia.org/wiki/Kusaya",
+      "clue": "Солёная, сушёная и ферментированная рыба с островов Идзу в Японии, известная резким запахом, как у сюрстрёмминга.",
+      "clueEn": "Salted, dried, and fermented fish from Japan's Izu Islands, distinguished by a pungent odor akin to surströmming."
     }
   ],
   "cheese": [
@@ -4055,8 +4415,8 @@
       "ru": "Хаварти",
       "en": "Havarti",
       "source": "https://en.wikipedia.org/wiki/Havarti",
-      "text": "Этот датский полумягкий сыр из коровьего молока узнают по кремовой, маслянистой мякоти бледно-жёлтого оттенка, усеянной мелкими неправильными глазками. Его делают с промывкой сырного зерна, что смягчает кислотность и даёт сливочный вкус с тонкой кислинкой. Гладкая корочка почти незаметна. Продукт легко режется, отлично плавится в сэндвичах, запеканках и на гриле. Сорт назван в честь датской фермы середины XIX века и нередко выпускается с добавлением укропа, тмина или перца.",
-      "english": "This semisoft Danish cow's milk cheese is easy to spot by its pale yellow, buttery paste dotted with tiny, irregular eyes. Makers wash the curds during production to lower acidity, creating a supple texture and a mild, creamy flavor with a gentle tangy finish. Its thin rind is barely noticeable. Because it slices cleanly and melts smoothly, it shines in grilled sandwiches, casseroles, and cheese boards. Named after a nineteenth-century Danish farm, it is often flavored with dill, caraway, or chili."
+      "text": "Хаварти — датский полумягкий сыр из коровьего молока с кремовой, маслянистой мякотью бледно-жёлтого оттенка, усеянной мелкими неправильными глазками. При его производстве применяют промывку сырного зерна, что снижает кислотность и придаёт сыру нежный сливочный вкус с тонкой кислинкой и почти незаметную гладкую корочку. Сорт получил название в честь датской фермы середины XIX века. Хаварти легко режется и превосходно плавится, поэтому его широко используют в горячих сэндвичах, запеканках и сырных тарелках, а также часто выпускают с укропом, тмином или перцем.",
+      "english": "Havarti is a semisoft Danish cow's milk cheese prized for its pale yellow, buttery paste dotted with tiny, irregular eyes. During production, cheesemakers wash the curds to lower acidity, yielding a supple texture, a mild, creamy flavor with a gentle tangy finish, and a thin, barely noticeable rind. Named after a nineteenth-century Danish farm, the cheese is often infused with dill, caraway, or chili. Because Havarti slices cleanly and melts smoothly, it is a versatile choice for grilled sandwiches, warm casseroles, and everyday cheese boards."
     },
     {
       "ru": "Ярлсберг",
@@ -4346,6 +4706,42 @@
       "source": "https://en.wikipedia.org/wiki/Selles-sur-Cher_cheese",
       "clue": "Небольшой цилиндрический французский козий сыр с сухой серо-голубой плесневой коркой и плотной мякотью весом около 150 граммов.",
       "clueEn": "Small tapered cylinder of French goat cheese weighing about 150 grams, coated in a dry grey-blue mold rind over a firm pale paste."
+    },
+    {
+      "ru": "Блё де Косс",
+      "en": "Bleu des Causses",
+      "text": "Блё де Косс — французский сыр с голубой плесенью, изготавливаемый из цельного коровьего молока; на окситанском языке он известен как Blau dels Causses. Этот сыр с жирностью 45 процентов нередко рассматривают как более мягкую разновидность рокфора. Вызревание длится от трёх до шести месяцев в естественных известняковых пещерах ущелья Горж-дю-Тарн. Именно природные погреба с саморегулирующейся температурой играют ключевую роль в формировании его характерного аромата. В настоящее время сыр встречается сравнительно редко, поскольку его выпускают лишь немногие небольшие производители.",
+      "english": "Bleu des Causses, known in Occitan as Blau dels Causses, is a French blue cheese crafted from whole cow's milk with a fat content of 45 percent. It is often regarded as a milder counterpart to Roquefort. The wheels mature for three to six months inside natural limestone caves in the Gorges du Tarn. Ripening in these naturally temperature-regulated cellars is the primary factor behind its distinctive aroma. In modern production, Bleu des Causses has become comparatively scarce, as only a small number of independent producers continue to make it.",
+      "source": "https://en.wikipedia.org/wiki/Bleu_des_Causses",
+      "clue": "Французский голубой сыр из цельного коровьего молока, выдерживаемый 3–6 месяцев в известняковых пещерах Горж-дю-Тарн.",
+      "clueEn": "A French whole cow's milk blue cheese aged three to six months in natural limestone caves of the Gorges du Tarn."
+    },
+    {
+      "ru": "Бри де Мо",
+      "en": "Brie de Meaux",
+      "text": "Бри де Мо — французский сыр типа бри, происходящий из исторической области Бри и получивший своё название в честь города Мо, расположенного в этом регионе. С 1980 года продукт обладает официальным статусом AOC (контролируемого наименования по происхождению), который закрепляет его географическую привязку и традиционный характер производства. Несмотря на известность этого регионального сыра, объёмы его выпуска со временем сокращались: по данным на 2003 год ежегодное производство составляло 6774 тонны, что на 13,4 процента меньше показателя 1998 года.",
+      "english": "Brie de Meaux is a French brie cheese originating in the Brie region, taking its name from the town of Meaux within that area. Since 1980, it has held official Appellation d'Origine Contrôlée (AOC) status, recognizing its protected regional identity in French cheesemaking. Although it remains a notable regional product, its output experienced a measurable drop around the turn of the century: as of 2003, annual production stood at 6,774 tonnes, representing a 13.4 percent decrease compared with the volume recorded in 1998.",
+      "source": "https://en.wikipedia.org/wiki/Brie_de_Meaux",
+      "clue": "Французский сыр типа бри из региона Бри со статусом AOC с 1980 года, названный в честь города Мо.",
+      "clueEn": "A French brie cheese from the Brie region, granted AOC status in 1980 and named after the town of Meaux."
+    },
+    {
+      "ru": "Брусс",
+      "en": "Brousse",
+      "text": "Брусс — традиционный сывороточный сыр родом из Прованса и с Корсики, где этот же продукт известен под корсиканским названием броччу. Французское наименование происходит от провансальского слова brousso. Внешне сыр выделяется белым цветом и неоднородной, комковатой структурой, характерной для свежих сывороточных сыров. Основным сырьём для его изготовления служит молочная сыворотка, получаемая преимущественно из коровьего, овечьего или козьего молока, что отражает пастушеские традиции юга Франции и Корсики.",
+      "english": "Brousse is a traditional whey cheese originating from Provence and the island of Corsica, where the same regional specialty is known as brocciu. Its French name derives from the Provençal word brousso. Visually, the cheese is easily recognized by its bright white color and distinctly lumpy texture. Rather than relying solely on whole curds, it is made primarily from the whey of cow, sheep, or goat milk, reflecting the versatile dairy traditions shared across southern France and Corsica.",
+      "source": "https://en.wikipedia.org/wiki/Brousse_(cheese)",
+      "clue": "Белый комковатый сывороточный сыр из Прованса и с Корсики, изготавливаемый из коровьей, овечьей или козьей сыворотки.",
+      "clueEn": "A white, lumpy whey cheese from Provence and Corsica, made primarily from cow, sheep, or goat milk whey."
+    },
+    {
+      "ru": "Шабишу",
+      "en": "Chabichou",
+      "text": "Шабишу, также известный как Шабишу-дю-Пуату, — традиционный французский полумягкий козий сыр с натуральной корочкой, обладающий плотной, но сливочной консистенцией. Головкам придают характерную цилиндрическую форму «бонд», напоминающую пробку винной бочки, и выдерживают их от 10 до 20 дней. Мякоть сыра отличается яркой белизной, гладкостью, податливой текстурой и тонким козьим ароматом. Хотя классический вариант делают из непастеризованного молока, это единственный мягкий козий сыр со статусом PDO, для которого правила допускают использование пастеризованного молока.",
+      "english": "Chabichou, also called Chabichou du Poitou, is a traditional semi-soft French goat cheese with a natural rind and a texture that is both firm and creamy. It is molded into a distinctive cylindrical shape known as a bonde, resembling a wine barrel bunghole, and matures for 10 to 20 days. Its paste is notably white, smooth, and supple on the palate, carrying a delicate caprine aroma. While traditionally made from unpasteurized milk, it is uniquely the only soft-ripened goat cheese permitted under Protected Designation of Origin rules to be produced with pasteurized milk.",
+      "source": "https://en.wikipedia.org/wiki/Chabichou",
+      "clue": "Французский козий сыр в форме цилиндра «бонд», белый и гладкий, с натуральной корочкой и выдержкой 10–20 дней.",
+      "clueEn": "A cylindrical, natural-rind French goat cheese shaped like a barrel bunghole, aged 10 to 20 days with white, smooth paste."
     }
   ],
   "sausage": [
@@ -4590,8 +4986,8 @@
     {
       "ru": "Брауншвейгская колбаса",
       "en": "Braunschweiger",
-      "text": "Брауншвейгская колбаса — колбасное изделие, получившее название в честь немецкого города Брауншвейг, причём в немецком языке это же слово служит обозначением его жителей. Конкретный тип колбасы, который подразумевается под этим термином, заметно варьируется от региона к региону. В соответствии с немецким пищевым законодательством название относится к разновидности колбасы меттвурст. В Австрии этим словом именуют вид ошпаренной колбасы брювурст, тогда как в Соединённых Штатах местный вариант продукта часто путают с ливерной колбасой.",
-      "english": "Braunschweiger is a sausage named after the German city of Braunschweig, known in English as Brunswick; in German, the same word also serves as the demonym for residents of that city. Rather than denoting a single recipe everywhere, the term applies to different sausage styles depending on the region. Under German food law, it designates a variety of mettwurst. In Austria, the name refers instead to a type of parboiled sausage classified as Brühwurst, while in the United States, the American style is frequently confused with liverwurst.",
+      "text": "Брауншвейгская колбаса получила название в честь немецкого города Брауншвейг, причём в немецком языке это же слово обозначает его жителей. Конкретный вид изделия сильно зависит от региона. По немецкому пищевому законодательству это разновидность меттвурста — мягкой сырокопчёной свиной колбасы, которую намазывают на хлеб. В Австрии так называют ошпаренную колбасу брювурст из тонко измельчённой свинины и говядины. В США же брауншвейгер — это именно копчёная ливерная колбаса из свиной печени и мяса со специями, популярная в бутербродах с горчицей и луком.",
+      "english": "Braunschweiger takes its name from the German city of Braunschweig, known in English as Brunswick; in German, the same word also denotes the city's residents. Rather than a single recipe, the name covers distinct regional styles. Under German food law, it refers to a variety of mettwurst, a soft, spreadable cured pork sausage. In Austria, the term designates a smoked, parboiled Brühwurst made from finely ground pork and beef. In the United States, Braunschweiger is a style of smoked liverwurst made with pork liver, pork, and spices, commonly spread on rye bread with mustard and onion.",
       "source": "https://en.wikipedia.org/wiki/Braunschweiger_(sausage)",
       "clue": "Колбаса, названная в честь немецкого города: в Германии это меттвурст, в Австрии — брювурст, а в США её путают с ливерной.",
       "clueEn": "A sausage named after a German city that refers to mettwurst in Germany, Brühwurst in Austria, and resembles liverwurst in the US."
@@ -4649,14 +5045,50 @@
       "source": "https://en.wikipedia.org/wiki/Goetta",
       "clue": "Плотная мясная масса или колбаса из свиного либо смешанного фарша с хорошо заметными зёрнами дроблёного овса и специями.",
       "clueEn": "A dense meat-and-grain sausage or mush combining ground pork or beef with visible pieces of steel-cut oats and spices."
+    },
+    {
+      "ru": "Биршинкен",
+      "en": "Bierschinken",
+      "text": "Биршинкен представляет собой варёную колбасу или мясную нарезку, распространённую в немецкоязычных странах; она также известна как шинкенвурст, а в Австрии и Швейцарии — как кракауэр. Тонко измельчённая основа готовится из солёной свинины, говядины или птицы (иногда в смеси) с беконом и специями, а внутри распределены крупные кусочки свинины или варёной ветчины. Продукт бывает слегка подкопчённым. Чаще всего его продают ломтиками в гастрономах, но также выпускают в консервных банках. Несмотря на буквальное значение названия «пивная ветчина», пива в составе нет — закуску подают к пиву.",
+      "english": "Bierschinken is a scalded sausage and cold cut widely enjoyed across German-speaking regions, where it is also known as Schinkenwurst and, in Austria and Switzerland, as Krakauer. Its fine base combines cured pork, beef, or poultry—sometimes blended—together with bacon and spices, studded throughout with coarse chunks of pork or cooked ham. The sausage may receive a light smoking before sale. Delicatessens typically offer it pre-sliced, though canned versions are also available. Although its German name literally translates to \"beer ham,\" the recipe contains no beer at all; instead, the name reflects its traditional role as a savory accompaniment served alongside beer.",
+      "source": "https://en.wikipedia.org/wiki/Bierschinken",
+      "clue": "Ломтики светлой варёной колбасы с тонким фаршем, внутри которого чётко видны крупные розовые кусочки ветчины или свинины.",
+      "clueEn": "Thin slices of pale scalded sausage with a smooth meat base distinctly speckled with coarse chunks of cooked ham or pork."
+    },
+    {
+      "ru": "Регенсбургские сосиски",
+      "en": "Regensburger Wurst",
+      "text": "Регенсбургские сосиски — это варёные колбасные изделия со свиным фаршем, который может иметь как тонкую, так и более грубую текстуру. Они отличаются характерной компактной, утолщённой формой: длина каждой сосиски составляет около десяти сантиметров при диаметре примерно четыре сантиметра. Продукт был создан в немецком городе Регенсбурге во второй половине девятнадцатого века. Правом носить это наименование обладают исключительно сосиски, произведённые в пределах внутреннего городского кольца. Местные жители также называют их словом «кнакер», что переводится как «хрустящая» или «потрескивающая».",
+      "english": "Regensburger Wurst is a German boiled pork sausage prepared with either a finely ground or a coarser meat filling. It is easily recognized by its short, plump proportions, measuring roughly ten centimeters in length and about four centimeters in diameter. Originating in the city of Regensburg during the second half of the nineteenth century, the specialty carries a strict geographic boundary: only sausages made within the inner city ring are permitted to bear the Regensburger name. Locally, residents refer to these compact sausages as Knacker, a colloquial term that translates into English as \"cracker\" or \"crackler.\"",
+      "source": "https://en.wikipedia.org/wiki/Regensburger_Wurst",
+      "clue": "Короткие и толстые варёные свиные сосиски длиной около десяти сантиметров и диаметром примерно четыре сантиметра.",
+      "clueEn": "Short, plump boiled pork sausages with a compact shape measuring about ten centimeters long and four centimeters thick."
+    },
+    {
+      "ru": "Финокьона",
+      "en": "Finocchiona",
+      "text": "Финокьона представляет собой традиционную разновидность итальянской салями, особенно характерную для Флоренции. Главной отличительной чертой этой колбасы служит использование фенхеля, который определяет её узнаваемый пряный профиль и напрямую отражён в самом итальянском названии продукта. Как региональная разновидность салями, она прочно связана с кулинарной традицией Флоренции в Италии. При подаче в нарезке изделие выделяется именно присутствием фенхеля, отличающим его от других видов итальянских сыровяленых колбас, и занимает заметное место среди мясных специалитетов этого города.",
+      "english": "Finocchiona is a traditional Italian variety of salami that is especially typical of the city of Florence. Its defining culinary feature is the prominent use of fennel, an ingredient that shapes the character of the sausage and is reflected directly in its Italian name. Closely associated with the local food heritage of Florence, this regional salami stands apart from other Italian varieties precisely because fennel is central to its preparation. Whether served in slices or presented whole, it remains a signature meat specialty identified with Florence and distinguished by its unmistakable fennel note.",
+      "source": "https://en.wikipedia.org/wiki/Finocchiona",
+      "clue": "Итальянская салями в нарезке с заметными вкраплениями фенхеля, представляющая собой традиционный мясной специалитет Флоренции.",
+      "clueEn": "Sliced Italian salami speckled with visible bits of fennel, representing a classic regional cured meat specialty of Florence."
+    },
+    {
+      "ru": "Луганега",
+      "en": "Luganega",
+      "text": "Луганега — это свежая итальянская колбаса из свинины, традиционная для Ломбардии, Венето и всего севера Италии, которую обычно сворачивают спиралью наподобие раковины улитки. Несмотря на северную прописку, её происхождение связано с югом полуострова: название восходит к племени луканов из доримских Базиликаты и Калабрии. Луканские воины принесли её в Рим, откуда она распространилась по империи и дала родственные формы, включая португальскую лингвису. Колбасу добавляют в ризотто по-монцски, жарят на гриле и тушат с грибами или картофелем; в самой богатой версии свинину соединяют с сыром грана падано, вином марсала и бульоном.",
+      "english": "Luganega, also known as luganiga, luganica, or lucanica, is a fresh Italian pork sausage associated with Lombardy, Veneto, and northern Italy, where it is typically coiled into a snail-like spiral. Its roots, however, lie in southern Italy among the pre-Roman Lucanians of Basilicata and Calabria; Lucanian soldiers introduced the sausage to Rome, spreading its name across the Latin-speaking world and inspiring descendants such as Portuguese linguica. Cooks use it in Monza-style risotto, on the barbecue, or in hearty stews with mushrooms or potatoes, and its richest version blends pork with Grana Padano, Marsala wine, and broth.",
+      "source": "https://en.wikipedia.org/wiki/Luganega",
+      "clue": "Длинная тонкая свежая свиная колбаса, свёрнутая в плоскую спираль, напоминающую по форме раковину улитки.",
+      "clueEn": "A long, thin fresh pork sausage wound tightly into a flat spiral coil that resembles the shell of a snail."
     }
   ],
   "ham": [
     {
-      "ru": "Хамон де Боссес",
+      "ru": "Жамбон де Босс",
       "en": "Jambon de Bosses",
-      "text": "Прохладный альпийский воздух и горные травы формируют плотную текстуру и пряный аромат этой сыровяленой ветчины. Свиной окорок солят сухим способом с местными пряностями, затем сушат и долго выдерживают в высокогорном климате. Длительное созревание придаёт Хамон де Боссес глубокий, выразительный вкус с травяными нотами. Это деликатес из горной деревни Сен-Реми-ан-Босс в итальянской области Валле-д'Аоста, где высота и влажность задают характер продукта.",
-      "english": "Cool Alpine air and local mountain herbs give this dry-cured Italian ham its dense texture and aromatic depth. Producers dry-salt the pork leg with spices, then dry and age it slowly at high altitude. Steady humidity and long maturation give Jambon de Bosses a firm bite and savoury, herbal flavour. It originates in the mountain village of Saint-Rhémy-en-Bosses in Italy's Valle d'Aosta, where the alpine climate shapes the curing.",
+      "text": "Жамбон де Босс — сыровяленая ветчина из высокогорной деревни Сен-Реми-ан-Босс в итальянской области Валле-д'Аоста. Свиной окорок солят сухим способом, натирая крупной солью, чесноком, перцем и местными горными травами вроде розмарина, шалфея и можжевельника. Затем мясо медленно сушат и выдерживают в прохладном альпийском воздухе, где высота и стабильная влажность формируют плотную текстуру. Длительное созревание придаёт деликатесу глубокий пряный вкус с травяными нотами; его нарезают тончайшими ломтиками и подают с ржаным хлебом или горными сырами.",
+      "english": "Jambon de Bosses is a dry-cured Italian ham produced in the high-altitude village of Saint-Rhémy-en-Bosses in Valle d'Aosta. Producers dry-salt the pork leg with coarse salt, garlic, pepper, and local mountain herbs such as rosemary, sage, and juniper. The ham is then dried and aged slowly in cool Alpine air, where altitude and steady humidity create a dense, firm texture. Long maturation gives Jambon de Bosses a savoury depth with distinct herbal notes; it is sliced paper-thin and served as an antipasto alongside rye bread or alpine cheeses.",
       "source": "https://balteus.lovevda.it/en/database/10/cold-cuts/valle-d-aosta/jambon-de-bosses-pdo/9012363"
     },
     {
@@ -4676,8 +5108,8 @@
     {
       "ru": "Хамон де Теруэль",
       "en": "Jamón de Teruel",
-      "text": "Jamón de Teruel DOP — испанская сыровяленая ветчина из провинции Теруэль в Арагоне, первая испанская ветчина с защищённым происхождением. Свиней выращивают, забивают и разделывают в этой провинции, а соление, промывание, посолка после промывки и сушка-созревание происходят в муниципалитетах со средней высотой не ниже 800 метров. Холодный сухой горный климат помогает медленному созреванию окорока. Готовый продукт режут тонко: вкус строится на соли, выдержанном мясе и жире, а не на дыме. DOP гарантирует связь сырья и технологии с Теруэлем, поэтому это не общий синоним jamón serrano.",
-      "english": "Jamón de Teruel DOP is Spanish dry-cured ham from Teruel province in Aragón, the first Spanish ham with protected origin. Pigs are reared, slaughtered and cut in that province, while salting, washing, post-salting and drying-maturation take place in municipalities with an average altitude of at least 800 metres. The cold dry mountain climate supports slow maturation of the leg. The finished ham is sliced thin; its character comes from salt, aged meat and fat rather than smoke. DOP guarantees the link of raw material and method to Teruel, so it is not a generic synonym for jamón serrano.",
+      "text": "Jamón de Teruel DOP — испанская сыровяленая ветчина из провинции Теруэль в Арагоне, первая в Испании с защищённым происхождением. Свиней выращивают и разделывают в этой же провинции, а соление, промывание, выдержка для равномерного распределения соли и длительная сушка-созревание проходят в муниципалитетах на средней высоте не ниже 800 метров. Холодный сухой горный климат обеспечивает медленное созревание окорока. Готовый продукт режут тонкими ломтиками: его вкус строится на соли, выдержанном мясе и жире, а не на дыме. Статус DOP закрепляет связь сырья и технологии с Теруэлем, отличая его от обычного jamón serrano.",
+      "english": "Jamón de Teruel DOP is a Spanish dry-cured ham from Teruel province in Aragón, the first Spanish ham to receive protected designation of origin status. Pigs are reared, slaughtered, and cut within the province, while salting, washing, resting to let the salt equalize, and drying-maturation occur in municipalities averaging at least 800 metres in elevation. The cold, dry mountain climate supports slow curing. Sliced thin for serving, its flavour relies on salt, aged pork, and sweet fat rather than smoke. DOP certification ties both raw material and method to Teruel, distinguishing it from generic jamón serrano.",
       "source": "https://www.aragon.es/-/denominacion-origen-protegida-jamon-teruel-paleta-teruel"
     },
     {
@@ -4845,8 +5277,8 @@
       "ru": "Ветчина из индейки",
       "en": "Turkey ham",
       "source": "https://en.wikipedia.org/wiki/Turkey_ham",
-      "text": "Этот мясной деликатес полностью лишён свинины: его готовят из отварного или посоленного мяса птицы с добавлением воды и связующих компонентов. В кулинарии он часто заменяет бекон там, где религиозные правила запрещают свиные продукты. Продукт создала американская компания Jennie-O около 1975 года, тогда же он поступил в продажу. Любопытный факт: в январе 1980 года Американский институт мяса пытался запретить само название для изделий исключительно из индейки, но сегодня их выпускают разные марки в США.",
-      "english": "Completely free of pork, this processed meat product is made from cooked or cured poultry combined with water and binders. It is widely used as a bacon substitute wherever religious dietary laws forbid pork, and several United States companies market it under different brand names. Jennie-O invented the product around 1975 and introduced it to consumers that same year. Notably, around January 1980, the American Meat Institute tried to ban the term for products made solely of turkey without pork."
+      "text": "Ветчина из индейки полностью лишена свинины: её готовят из посоленного и отварного или подкопчённого тёмного мяса птицы с добавлением воды, пряностей и связующих компонентов. В кулинарии этот продукт служит заменой традиционной свиной ветчины в сэндвичах, салатах и горячих блюдах, особенно там, где религиозные правила запрещают свинину. Деликатес создала американская компания Jennie-O около 1975 года и тогда же вывела его на рынок. В январе 1980 года Американский институт мяса пытался запретить само название для изделий только из индейки, однако сегодня их выпускают многие марки в США.",
+      "english": "Completely free of pork, turkey ham is a processed meat made from cured, cooked, and often lightly smoked dark turkey meat combined with water, seasonings, and binders. It is widely used as a substitute for pork ham in sandwiches, salads, and cooked dishes, especially where religious dietary laws forbid pork or a leaner option is preferred. The American company Jennie-O invented the product around 1975 and introduced it to consumers that same year. In January 1980, the American Meat Institute tried to ban the name for all-turkey products, yet many United States brands still market it today."
     },
     {
       "ru": "Пресунту де Барранкуш",
@@ -4907,6 +5339,42 @@
       "source": "https://en.wikipedia.org/wiki/Culatello_di_Zibello",
       "clue": "Итальянское вяленое мясо из свиного окорока, набитого в свиной мочевой пузырь, с защищённым происхождением из провинции Парма.",
       "clueEn": "Italian cured pork leg stuffed into a pig's bladder, carrying a protected origin label from the province of Parma."
+    },
+    {
+      "ru": "Порк-ролл",
+      "en": "Pork roll",
+      "text": "Порк-ролл представляет собой переработанный мясной продукт, широко распространённый в американском штате Нью-Джерси и соседних с ним штатах. Его рецептуру разработал в 1856 году Джон Тейлор из города Трентон, и до 1906 года продукт продавался под названием «Taylor's Prepared Ham». Впоследствии правила маркировки пищевых продуктов обязали компанию Тейлора и остальных производителей использовать официальное наименование «pork roll». Тем не менее жители северной части Нью-Джерси по-прежнему называют его «Taylor ham», а спор между двумя названиями стал заметной чертой местной культуры.",
+      "english": "Pork roll is a processed meat product widely sold across New Jersey and adjacent states in the United States. John Taylor of Trenton created it in 1856, initially marketing the product as Taylor's Prepared Ham until 1906. After that year, food labeling regulations required Taylor and all competing producers to use the official name pork roll on packaging. Despite the legal label, residents of northern New Jersey continue to call it Taylor ham, and the debate between the two names remains a recognizable cultural marker dividing the state along roughly north–south lines.",
+      "source": "https://en.wikipedia.org/wiki/Pork_roll",
+      "clue": "Переработанный мясной продукт из Нью-Джерси, созданный Джоном Тейлором в Трентоне в 1856 году и вызывающий споры о названии.",
+      "clueEn": "A processed meat created in Trenton, New Jersey in 1856 by John Taylor, famous for a regional north–south naming divide in the state."
+    },
+    {
+      "ru": "Ветчинная колбаса",
+      "en": "Ham sausage",
+      "text": "Ветчинная колбаса представляет собой колбасное изделие, основой которого служит ветчина в сочетании с различными дополнительными ингредиентами. Точный состав добавок не является единым и заметно меняется в зависимости от страны и местных кулинарных традиций. Этот мясной продукт занимает важное место в гастрономии нескольких государств, включая Китай, Германию, Польшу и Соединённые Штаты Америки. В отличие от редких ремесленных деликатесов, ветчинная колбаса относится к категории продуктов массового промышленного производства и широко выпускается на предприятиях пищевой промышленности.",
+      "english": "Ham sausage is a type of sausage made from ham combined with a selection of additional ingredients. Because the recipe is adapted to local tastes, the secondary components added to the ham vary considerably from one region to another. The product appears across several distinct national culinary traditions, forming part of the cuisines of China, Germany, Poland, and the United States. Rather than being limited to small-scale artisanal preparation, ham sausage is manufactured on a large scale as a mass-produced food item widely available to consumers in these markets.",
+      "source": "https://en.wikipedia.org/wiki/Ham_sausage",
+      "clue": "Массовый мясной продукт в оболочке из свиного окорока и добавок, известный в Китае, Германии, Польше и США.",
+      "clueEn": "A mass-produced cured meat product combining pork leg with regional ingredients, eaten in China, Germany, Poland, and the US."
+    },
+    {
+      "ru": "Гольштейнский катеншинкен",
+      "en": "Holsteiner Katenschinken",
+      "text": "Гольштейнский катеншинкен — северогерманская сырокопчёная ветчина из области Гольштейн в земле Шлезвиг-Гольштейн, впервые письменно упомянутая около 1600 года. Продукт готовят из просоленного свиного окорока, включающего верхнюю и нижнюю части, орех и тазобедренный отруб, после чего коптят до восьми недель. Название восходит к небольшим сельским домам «кате», где окорока исторически коптили над открытым очагом, а позже — в дымовых камерах, амбарах и сенях. В 2012 году Европейский союз присвоил этому деликатесу статус защищённого географического указания по заявке объединения местных производителей.",
+      "english": "Holsteiner Katenschinken is a northern German smoked ham specialty from the Holstein region of Schleswig-Holstein, first documented in writing around 1600. Makers cure pork hind legs—comprising the topside, silverside, knuckle, and rump cuts—and smoke them for up to eight weeks. Its name derives from the small rural cottages known as Katen, where hams were historically hung over open hearths before enclosed chimneys shifted the process into dedicated smokehouses, barns, and hallways. Following an application by a regional producers' association, the European Union granted it Protected Geographical Indication status in 2012.",
+      "source": "https://de.wikipedia.org/wiki/Holsteiner_Katenschinken",
+      "clue": "Северогерманский свиной окорок длительного копчения до восьми недель, названный по небольшим сельским домам.",
+      "clueEn": "Northern German cured pork hind leg smoked for up to eight weeks, named after small traditional rural cottages."
+    },
+    {
+      "ru": "Лахсшинкен",
+      "en": "Lachsschinken",
+      "text": "Лахсшинкен — немецкий мясной деликатес, который, несмотря на название, не содержит ни лосося, ни классического окорока: словом «лахс» в мясном деле обозначают центральную часть свиной корейки. Это очень постное мясо подвергают лёгкому посолу и копчению по технологии, сходной с приготовлением сыровяленой ветчины, получая продукт с мягким вкусом. Известной разновидностью служит парижский вариант, который оборачивают тонким слоем шпика, чтобы уберечь нежную мякоть от пересыхания. Диетические версии продукта регулируются специальными нормами, ограничивающими содержание соли, жиров или общую калорийность.",
+      "english": "Lachsschinken is a German cured meat specialty made from the central pork loin rather than from salmon or true ham, as the term Lachs denotes that specific cut of loin. Prepared through light curing and smoking in a manner comparable to raw ham, the finished meat is notably lean and mild in flavor. A well-known variation, Parisian style, wraps the loin in a thin layer of pork fatback to prevent the tender interior from drying out. When marketed for special dietary purposes, it is governed by dietetic food regulations that may limit total fat, energy content, or sodium while adjusting fatty acid profiles.",
+      "source": "https://de.wikipedia.org/wiki/Lachsschinken",
+      "clue": "Очень постная свиная корейка лёгкого посола и копчения, иногда обёрнутая тонким слоем шпика от высыхания.",
+      "clueEn": "Very lean, lightly cured and smoked central pork loin with a mild taste, sometimes wrapped in thin fatback."
     }
   ],
   "cured": [
@@ -5012,8 +5480,8 @@
       "ru": "Корнед-биф",
       "en": "Corned beef",
       "source": "https://en.wikipedia.org/wiki/Corned_beef",
-      "text": "Название корнед-биф связано с крупинками соли, которыми натирали говядину. В старом английском языке словом corn называли в том числе крупное зерно соли. Сейчас для солонины часто берут грудинку, выдерживают её в пряном рассоле, затем варят на слабом огне и нарезают поперёк волокон. Солёная говядина долго служила провизией на кораблях. С появлением консервных банок её стало удобно брать в дальние экспедиции. Из оставшихся ломтиков готовят хаш с картофелем и луком.",
-      "english": "The word corn in this name refers to the grains of coarse salt once rubbed into beef to preserve it. Brisket is a popular choice today. The meat spends time in a spiced brine before being simmered until tender and sliced across the grain. Salt beef was a common provision on long sea voyages. Canning later made it easy to carry on expeditions. Leftover slices can be chopped and fried with diced potatoes and onions to make corned beef hash."
+      "text": "Название «корнед-биф» восходит к старинному английскому слову corn, которым обозначали крупные крупинки соли для засолки говядины. Сегодня для этой солонины обычно берут говяжью грудинку: её выдерживают в пряном рассоле со специями, затем долго томят на слабом огне до мягкости и нарезают поперёк волокон. Веками солёная говядина служила надёжной провизией на кораблях, а с появлением консервных банок стала незаменимой в дальних экспедициях. Из оставшихся ломтиков часто готовят сытный хэш, обжаривая рубленое мясо с картофелем и луком.",
+      "english": "The word corn in corned beef refers to the coarse grains of salt historically rubbed into beef to preserve it. Today, brisket is the most popular cut: the meat is cured in a spiced brine with aromatics such as peppercorns and bay leaf, then simmered gently until fork-tender and sliced across the grain. Salt-cured beef was a vital provision on long sea voyages, and the invention of canning later made it easy to carry on remote expeditions. Leftover slices are often chopped and pan-fried with diced potatoes and onions to make a hearty corned beef hash."
     },
     {
       "ru": "Солонина из свинины",
@@ -5163,6 +5631,15 @@
       "source": "https://en.wikipedia.org/wiki/Qaz%C4%B1",
       "clue": "Традиционное тюркское колбасное изделие из конины с дымным и землистым вкусом, подаваемое на праздничный дастархан.",
       "clueEn": "A traditional Central Asian horse-meat sausage with a smoky, earthy character, commonly served on a festive dastarkhan."
+    },
+    {
+      "ru": "Киппер",
+      "en": "Kipper",
+      "text": "Киппер представляет собой целую сельдь — небольшую жирную рыбу, которую разрезают вдоль спинного хребта от хвоста к голове в форме бабочки, потрошат, солят или маринуют, а затем подвергают холодному копчению над тлеющей древесной щепой, обычно дубовой. В Великобритании, Ирландии и отдельных регионах Северной Америки такую рыбу традиционно подают на завтрак. До Второй мировой войны в Британии этот продукт наряду с другими видами копченой и соленой сельди, такими как блотер и баклинг, был популярным угощением к вечернему чаю или ужину, особенно среди городского и удаленного от побережья рабочего населения.",
+      "english": "A kipper is a whole herring, a small oily fish, that is butterflied along the dorsal ridge from tail to head, gutted, salted or pickled, and then cold-smoked over smouldering wood chips, typically oak. Across the United Kingdom, Ireland, and parts of North America, this cured fish is most frequently served as a breakfast dish. Prior to World War II in the United Kingdom, it was also a widespread supper or high tea treat alongside other preserved fish such as bloater and buckling, proving especially popular among urban and inland working-class communities.",
+      "source": "https://en.wikipedia.org/wiki/Kipper",
+      "clue": "Целая жирная сельдь, распластанная по спинке в форме бабочки и прошедшая холодное копчение на дубовой щепе.",
+      "clueEn": "A whole oily herring butterflied along the back from tail to head and cold-smoked over smouldering oak chips."
     }
   ]
 }
