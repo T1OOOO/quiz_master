@@ -42,6 +42,8 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'fabrics': 'Textiles, lace and embroidery',
+  'orient': 'Treasures of the East',
   'knives': 'Knives',
   'luxuries': 'Things of high society',
   'reef': 'Corals, urchins and sea stars',

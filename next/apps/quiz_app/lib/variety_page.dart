@@ -1165,6 +1165,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.restaurant_outlined,
   ),
   _VarietyItem.guide(
+    id: 'orient',
+    title: 'Сокровища Востока',
+    description: 'Нэцкэ, чайные чаши, ритуальная бронза, нефрит',
+    section: 'Культура и досуг',
+    icon: Icons.temple_buddhist_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'fabrics',
+    title: 'Ткани, кружево и вышивка',
+    description: 'Шантильи, батик, бархат, макраме, шали',
+    section: 'Культура и досуг',
+    icon: Icons.dry_cleaning_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',
