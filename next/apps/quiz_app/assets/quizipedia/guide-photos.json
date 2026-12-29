@@ -63660,5 +63660,815 @@
     "offset": 3063228,
     "size": 38792,
     "sha256": "05328a7b3234c5e826d4dfe9e50bdb75b655e3604fae18b9f87c4d409ae06568"
+  },
+  "furniture/Peacock Chair by Wright": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Frank Lloyd Wright, Imperial Hotel, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-F5A32E04B80D2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 9184,
+    "sha256": "a8cf6233f9dea7d92d7aebbbce2a289a90cefba0723152a14a63615540123ca3"
+  },
+  "furniture/Horn armchair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Wenzel Friedrich, Bohemian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP6423.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 9184,
+    "size": 21416,
+    "sha256": "8775a433d369e22b07c7e1dbc1450f879d913c2b6620e838fde9faeab7844bf6"
+  },
+  "furniture/Platform rocker": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Herkimer Chair Works, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHA1163.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 30600,
+    "size": 18692,
+    "sha256": "92b3498f8c64b2ae03ecfac8d44f9c3ec8fe56a87364400a1af91e36eec7d9fa"
+  },
+  "furniture/Hoop-back rocking chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-249F890F3A212-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 49292,
+    "size": 14054,
+    "sha256": "d3de53ac8110a5adee427a0ce3e2967d824b457b50a85eb0b583371e0428bd34"
+  },
+  "furniture/Shaker rocking chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Society of Shakers, RM Wagan & Co., Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-83358DCDC0252-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 63346,
+    "size": 9216,
+    "sha256": "b9ee1ae9582deec84be002afafaef9c63749cc78ebe722cfade9578b95ad2c3c"
+  },
+  "furniture/Writing-arm Windsor chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1907-14-3a_eMattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 72562,
+    "size": 15836,
+    "sha256": "1418bb57644dec5c745f58abd6c879df0003dadcae7b678e189d1041747096bd"
+  },
+  "furniture/Savonarola chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-6A5C71C717ED2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 88398,
+    "size": 11002,
+    "sha256": "e4d0fb84dad39c2a8f3812823b5eddd42d2f39417c469aac17c12990d17fd88c"
+  },
+  "furniture/Burgomaster chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHA676.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 99400,
+    "size": 34780,
+    "sha256": "f3c16a8cfdb7dd423fa191ab30eb6b179039711558e0b9769a260674cc08d111"
+  },
+  "furniture/Reading chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1960-164-16-a-c2oMFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 134180,
+    "size": 14380,
+    "sha256": "d2d81a4c640ad0a97f2b4757abf12a2761f41756910e2289567debd7f318d86a"
+  },
+  "furniture/Kneeling chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "C. Chevigny, Georges Jacob, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHA1218.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 148560,
+    "size": 16264,
+    "sha256": "e99fcd7cbbbc6283f8423d53c402d22914c208b1db10a9d33f9a0f0dd247408e"
+  },
+  "furniture/Swiss peasant chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-12300218EDF92-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 164824,
+    "size": 7718,
+    "sha256": "1eb10f265b7122e348385cd8c9dbbf7239d108d4b6b3942fa1e53c1f90f2dd03"
+  },
+  "furniture/Papier-mâché chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1967-66-1EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 172542,
+    "size": 25512,
+    "sha256": "e540922cd00acc21a32dbe82478f0983fc2522af517e321d9c524e065a0cf699"
+  },
+  "furniture/Chinese bamboo armchair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1962-75-1MattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 198054,
+    "size": 31376,
+    "sha256": "3dda492aa5213c8c3fede084693bd5d6fce1447488c66efa1a3e3638019aeaaf"
+  },
+  "furniture/Hitchcock chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHA822.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 229430,
+    "size": 34580,
+    "sha256": "130489c89e25996ce7aaafd272084ebb200acd87edf24a80706736c4c22be5f7"
+  },
+  "furniture/Klismos-style chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "John Hewitt, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1938-58-1086EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 264010,
+    "size": 12226,
+    "sha256": "d734bab68c2fc10a6d59d4eb3736403fa6151042815a3867ef7f3230a19ece8d"
+  },
+  "furniture/Shield-back chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-AE3F1FF1014C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 276236,
+    "size": 9930,
+    "sha256": "7606a8cfdde42a3522957cf86d2442a6973adde00c304d92a6df78878d2fdf57"
+  },
+  "furniture/Chippendale chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP5320.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 286166,
+    "size": 20100,
+    "sha256": "048f09fa7a3f4bf12ea43c2cf008446725b33e0f833afa77f8d298fc73beb0cd"
+  },
+  "furniture/Queen Anne chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1926-22-85-a_bMattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 306266,
+    "size": 13252,
+    "sha256": "a4751275f62155e34e33f14305a3df3dd408b74c7014997eceec7fbc13bdbacf"
+  },
+  "furniture/High-backed needlepoint armchair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP6503.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 319518,
+    "size": 16916,
+    "sha256": "e815aff1b3dc257b95dee77a8e8b77be628be4d40834924a6bc82b9afbda6c1b"
+  },
+  "furniture/Gothic Revival chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Samuel Pratt, L.N. Cottingham, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-5E8ECFE25FA52-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 336434,
+    "size": 14678,
+    "sha256": "bd9207a03b98b7174a139f50d1c83b8244dbd87a4c5b5c7034def38c1fe88008"
+  },
+  "furniture/Rococo Revival chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "John Henry Belter, Springmeyer Brothers, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-BD8EDEB67E9E2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 351112,
+    "size": 16032,
+    "sha256": "54158245bcdb14db572fdbfbe38a604a811f83b2ffff7ef08e5c05398d87a270"
+  },
+  "furniture/French tapestry armchair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-E377EE88BD0F2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 367144,
+    "size": 17216,
+    "sha256": "b16bb867ecd77ecf443c679aa1f5c3da330e32918b2455a07081816aec135e12"
+  },
+  "furniture/Folding chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Edward W. Vaill, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2000-74-1EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 384360,
+    "size": 21592,
+    "sha256": "f240e5adbb301c090b11023b8cea20e9594569e86e6c6c323b0d037880b283eb"
+  },
+  "furniture/Patent bamboo-turned chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "George Jakob Hunzinger, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-70C3CA274CDA2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 405952,
+    "size": 17980,
+    "sha256": "38837a7c4232474e16179fe4af4fa3d489f2da3afba18c96f27c81e49c3bcc68"
+  },
+  "furniture/Rohlfs chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Charles Rohlfs, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-3F196C193DA12-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 423932,
+    "size": 12100,
+    "sha256": "bc88eb871ecbb765a1d72a749dc8192f42456209153a6e7d9166152520824381"
+  },
+  "furniture/Bidet chair": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Noël J Baudin, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-84CF605D34F62_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 436032,
+    "size": 16792,
+    "sha256": "0836d1922e88b0288ddeaae25198c14e173b2d4a3b6dcb1d616b9c0948b38b4a"
+  },
+  "furniture/Cast-iron garden bench": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Peter Times, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-94A5738A7DB42-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 452824,
+    "size": 25210,
+    "sha256": "7ae4852da54d0e9c479b56cedd06f340c4e54574fc8970aa0775bbeb2244ee22"
+  },
+  "furniture/Empire sofa": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1FC503EA67FD2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 478034,
+    "size": 24782,
+    "sha256": "2e14e9537ce226973d7801af148f02c7e953eedfbf7eb9e3b2f5db899da50c33"
+  },
+  "furniture/William and Mary footstool": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-3F586EFDCF182-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 502816,
+    "size": 12646,
+    "sha256": "fd0ea3c6856e71b129d2fea48380c67dbcdbfe88f24ffae2f763dde06da7c103"
+  },
+  "furniture/Bombé commode": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-0888A1A6B7AF2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 515462,
+    "size": 14188,
+    "sha256": "09fdb3866a8466ccdb19bd9ead37e31432ff6f83254970939d4215879c7bff69"
+  },
+  "furniture/Rococo console table": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1971-60-1abv1MattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 529650,
+    "size": 31236,
+    "sha256": "92363023fc1f9795209d3b6ad44a4e1c0326a7bc2e69bb91c4d30266001114ae"
+  },
+  "furniture/Bentwood console table": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP5845.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 560886,
+    "size": 12342,
+    "sha256": "df10fb3da00dee31660fcbcf8ae57f76551b9dc5953a0ccbf883ce73395aeee0"
+  },
+  "furniture/Marquetry cabinet": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1926-22-43doorsopenMattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 573228,
+    "size": 45016,
+    "sha256": "7ebea1ea64cb0726b180229d3edfb73b16185314d2d1f39c4a4573629a67b046"
+  },
+  "furniture/Spice chest": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-FF0257AC12A02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 618244,
+    "size": 29452,
+    "sha256": "33fb267792a782bfdaaf24c4c8ced13249520a250e0c6ba008bcfdffb3161d21"
+  },
+  "furniture/Marquetry chest": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1974-91-2acv2EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 647696,
+    "size": 25754,
+    "sha256": "27ced207844fec3a71341ec4883e8e620ca5e2a115594528abb2c0acf4abd6bc"
+  },
+  "furniture/Lacquer cabinet": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-49407AA248782-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 673450,
+    "size": 14300,
+    "sha256": "5efef2e32a34c8d70256ed6d81198a4951851d91bfb27ef93dec4551ce4e621f"
+  },
+  "furniture/Ebony cabinet": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHA1798.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 687750,
+    "size": 54108,
+    "sha256": "de255e0356c8b5d28d2ea24fad8c861331a9c43b792306041291e50c396d35b2"
+  },
+  "furniture/Austrian Empire desk": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1931-95-13v1EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 741858,
+    "size": 28666,
+    "sha256": "bae8828ff026b5162c5bada4eb13837e4a6b2871b1948a4ad06c003d36c51c4f"
+  },
+  "furniture/Drop-front desk": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Kimbel & Cabus, New York, New York, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1997-42-1MFopen.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 770524,
+    "size": 13690,
+    "sha256": "82eced8159359b4af714e70b6e54141f334b693227584a647cd677f82cb2c3b6"
+  },
+  "furniture/Portable writing desk": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP6593.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 784214,
+    "size": 16652,
+    "sha256": "a81a468fd2ef0d6da41472043e78367fb1c32676e523be5748fd5e675f57b845"
+  },
+  "furniture/Library table-steps": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Thomas Sheraton, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-139050_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 800866,
+    "size": 12398,
+    "sha256": "83bd413ab31c2de73b515712946c69ddfc9bb67c80861929cad1be5f1e72c604"
+  },
+  "furniture/Dressing mirror stand": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A-A-833-a_lMattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 813264,
+    "size": 14848,
+    "sha256": "609868950c76f1fbe85d14106480344909af3c77de2a6b5e20f64c8d15e9f1d3"
+  },
+  "furniture/Cast-iron hall stand": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Coalbrookdale Company, Coalbrookdale, Shropshire, England, founded, Christopher Dresser, Scottish, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP3901.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 828112,
+    "size": 28952,
+    "sha256": "31500bd0cd75db98d4621c4342e1d7ae4b3cf83bcaa556a05b8862b40420b618"
+  },
+  "furniture/Washstand": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-70EA1EE9BE4C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 857064,
+    "size": 6312,
+    "sha256": "8a0d7379c9c9108037587ad9d590e472609987b4a4f75aafadc2ef6a59b6fc17"
+  },
+  "furniture/Rococo mirror": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-142942_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 863376,
+    "size": 21640,
+    "sha256": "2a285a134b14bdfa6b6f4e429c6687e6b2af9ef93ec22697040fb3d8142ed7fc"
+  },
+  "furniture/Heart-shaped mirror": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-20555_01-000002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 885016,
+    "size": 48174,
+    "sha256": "74b6060bf59fe805b813f1939a1a8761b98fb55e42d1e007580b6230a5a7fcb9"
+  },
+  "furniture/Venetian engraved mirror": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-277429_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 933190,
+    "size": 51050,
+    "sha256": "ca859245df81af80f812a874de9eb5941d420d8d122125878eb0e1910179741a"
+  },
+  "furniture/Self-rocking cradle": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-009CD7D027132_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 984240,
+    "size": 12548,
+    "sha256": "4a183de13109aa1848eb894ec3f0f55532e83073883757de2f70814ed1a235cd"
+  },
+  "furniture/Tiffany tea screen": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Louis Comfort Tiffany, Tiffany & Company, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1967-48-104-dEllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 996788,
+    "size": 23836,
+    "sha256": "4a08935c8cb75df2034bbad0126fea652277f17021afc28789ab68a71e444d73"
+  },
+  "furniture/Tabako-bon": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-137662_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1020624,
+    "size": 42158,
+    "sha256": "0f360fc9a9e132e710883d8c90390fbb0faba9b6464a4740048552f5ba2ff1b0"
+  },
+  "furniture/Strongbox with key": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-D06258F6B2AB2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1062782,
+    "size": 7682,
+    "sha256": "33d6964fed84c7dbc096a6b4e68a69b3b4ce649ad092d6b887d1f35cf2d03d6b"
+  },
+  "furniture/Tiffany Dragonfly lamp": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Tiffany & Company, Clara Driscoll, Louis Comfort Tiffany, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CH797.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1070464,
+    "size": 43744,
+    "sha256": "8b7067a267f18fc6afd7703622bcc43a54cb079693e4e5e9b6da660dc634998e"
+  },
+  "furniture/Swedish crystal chandelier": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2009-4-4EllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1114208,
+    "size": 28210,
+    "sha256": "b58e342a1df541c4e78f8dc2a8e898061fe939d12780107763c22f193dba7dd7"
+  },
+  "furniture/Tin chandelier": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-71109C72D8E72-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1142418,
+    "size": 9496,
+    "sha256": "102a8931d98e7f64cf72e12adeb6a73ccac11e49cc5ea9549c513bbd361fe2b6"
+  },
+  "furniture/Hanging sanctuary lamp": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1948-4-1abEllenMcDermott.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1151914,
+    "size": 11806,
+    "sha256": "5dd25f9ed4884227c910d7585d161f3bb52c4a29e9dc35bf68c4dc02b75af86a"
+  },
+  "furniture/Quillwork sconce": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-0C557CC4E6D92-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1163720,
+    "size": 20170,
+    "sha256": "cf96b5c139312c849df8974960fd714740a515d313f768208b9f3ac800c33e85"
+  },
+  "furniture/Glass whale-oil lamp": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8B5FA86F67512-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1183890,
+    "size": 9258,
+    "sha256": "953b4de986fa1115845b1ef3d5efb0fbdb13482523b984fce81e04cf91f30972"
+  },
+  "furniture/Gimballed ship lamp": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-4ADAB9959DA92-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1193148,
+    "size": 6432,
+    "sha256": "0e096fe3743390488cc58335ae1012bc698e4e227256fb65750c78c80a714599"
+  },
+  "furniture/Boston lantern": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C2CE1172E5322-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1199580,
+    "size": 11670,
+    "sha256": "43e39a4cd84495c512417d30bb1ebf0777f4946de62d0529ccb0606e2d6e8b03"
+  },
+  "furniture/Ratcheted candlestand": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-51952AFCCD132-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1211250,
+    "size": 9488,
+    "sha256": "e322f336e5ef2ed51c949b4f8d4b6b804486b87b368f32a54a2c7465be559c0c"
+  },
+  "furniture/Delft candlestick": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Louwijs Victorsz, de Dobbelde Schenckan, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-FF2758DBCFBB2_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1220738,
+    "size": 26456,
+    "sha256": "276b7a5bda1693048b4c5cd339e8eb901b639de480953e3ab7457352736472f2"
+  },
+  "furniture/Roman oil lamp": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-6AAF4D9BDB5F2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1247194,
+    "size": 11766,
+    "sha256": "ba247e56778e9e3898d5c570725afd12c2699f8b1bc477414d9a0fc1b9033aba"
+  },
+  "furniture/Incline clock": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-DC77C2E09DFF2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1258960,
+    "size": 7750,
+    "sha256": "aedd9565d947baab0f517d0145c9f4237f3e000726a3e348bc91f4bfb41f0252"
+  },
+  "furniture/Yagura clock stand": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-B37140DAA2542-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1266710,
+    "size": 10196,
+    "sha256": "4b4431d88aeac2d5908c183ba4c6fd3043fb5e1c76cec14b41ee65a23917c1db"
+  },
+  "furniture/Lyre clock": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-3FB13898E91B2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1276906,
+    "size": 13942,
+    "sha256": "b528f201382deaef7c1d62fd7766f1e2b08a98b52b5f84be85cbc847b900a120"
+  },
+  "furniture/Meissen porcelain clock": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Meissen Porcelain Manufactory, Johann Gottlob Kirchner, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-112224_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1290848,
+    "size": 18800,
+    "sha256": "0cd1a732d763d6a2fdfdb5f6f52ebe2025f195de9fcc869f77f813d556f6a79b"
+  },
+  "furniture/House-shaped birdcage": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-EF2C1379954C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1309648,
+    "size": 28774,
+    "sha256": "3ec8b6352b5db45d253ac81e10d346835cc892c759ba6fce9513c764194ebc59"
+  },
+  "furniture/Church-shaped birdcage": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP4367.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1338422,
+    "size": 17358,
+    "sha256": "7f04ecfe6cd4e4f3aeed54a3d5caf9b1e9a9b5a385b1f77023b048c1a1bd73ad"
+  },
+  "furniture/Door knocker": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-6D6A6A2FA8802-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1355780,
+    "size": 7130,
+    "sha256": "4fd74bb9e59da983423f7dacbf6e97f31ccffb3d70e201d0f2af2e0d40de3a49"
+  },
+  "furniture/Gothic lock": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7A96606E6CBD2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1362910,
+    "size": 39424,
+    "sha256": "4a3d938d4a6c2e76b61bc2b9b5c2cd7194d3cf7224b68563ee83709fc88c52ed"
+  },
+  "furniture/Crowned French key": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8D107F66F0922-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1402334,
+    "size": 10532,
+    "sha256": "c5e9ab08971d1badb849ce880dc647d923b6af2bba0d44dc302ab4cb39a37dcc"
+  },
+  "furniture/Figure magic lantern": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-B75C36A5B0D62-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1412866,
+    "size": 11656,
+    "sha256": "beafefab3ca9e96d149aa58bbcf5c57c7702e014ac560e4169236c0be658e877"
+  },
+  "furniture/Bandbox": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-24017_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1424522,
+    "size": 45006,
+    "sha256": "41940be0adfbe789002de805699f5f0b3a1d645c4809134208d39253922afd2b"
+  },
+  "furniture/Filigree toy sewing machine": {
+    "asset": "assets/quizipedia/guide-photos/furniture.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2376410ED2212-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1469528,
+    "size": 24722,
+    "sha256": "7431078563a0702c85d78483bdace9018d790a861c953e3939647be12373a0aa"
+  },
+  "orders/Royal Order of the Crown of Hawaii": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "National Museum of American History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmah/NMAH-AHB2023q003769.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 14904,
+    "sha256": "9ed3d639bbd827eeb70b0bc24c47e881ed137d57357942f5d453d8ab1288744e"
+  },
+  "orders/Order of Saint Stanislaus": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Eduard, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A29B2B21DF892-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 14904,
+    "size": 26186,
+    "sha256": "51c22f87542b8e50595c20543bc4a68b0def7c17133c3662431d7adf8693ab24"
+  },
+  "orders/Order of Saint Stephen of Tuscany": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-BEC40729001F2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 41090,
+    "size": 16114,
+    "sha256": "a25ac8a21e4eab56fe7eb99507fe38d4823bf14a0c70ed1864d82ec38f901e07"
+  },
+  "orders/Order of Elks": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Simons Bros. & Company, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-47A84A67E64A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 57204,
+    "size": 16000,
+    "sha256": "af55b0956689034c942aabd5f3a2bbe5bc26209e15eef046dd6b12f519e14ade"
+  },
+  "orders/Knights of Pythias": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Owney, National Postal Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/npm/NPM-0_052985_415e.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 73204,
+    "size": 105952,
+    "sha256": "0a3a6ecb0e0104ea8c501a4c93ad1a0f8c4f76f34abb1775f9454f20fac7f4f7"
+  },
+  "orders/Order of the King's Daughters and Sons": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Owney, National Postal Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/npm/NPM-0_052985_407e.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 179156,
+    "size": 31706,
+    "sha256": "dbb74e8df7bcbd79bfaa7d3a54bd0efc0b0b735c1275828785012592a1050217"
+  },
+  "orders/Knights of the Grip": {
+    "asset": "assets/quizipedia/guide-photos/add-222.bin",
+    "author": "Unknown author, National Postal Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/npm/NPM-0_052985_136e.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 210862,
+    "size": 60918,
+    "sha256": "8e223a010ef41e0e531aebbdba32ef7e51bb39179585a4b523d673baed68617e"
   }
 }

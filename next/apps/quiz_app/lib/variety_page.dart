@@ -1179,6 +1179,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.dry_cleaning_outlined,
   ),
   _VarietyItem.guide(
+    id: 'furniture',
+    title: 'Мебель, лампы и часы',
+    description: 'Кресла, комоды, люстры, часы, замки и ключи',
+    section: 'Культура и досуг',
+    icon: Icons.chair_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',
