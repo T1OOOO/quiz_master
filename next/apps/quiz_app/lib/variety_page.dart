@@ -1221,6 +1221,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.toys_outlined,
   ),
   _VarietyItem.guide(
+    id: 'travelart',
+    title: 'Художники в пути',
+    description: 'Айсберги, вулканы и каньоны кистью Чёрча, Хомера и Морана',
+    section: 'Культура и досуг',
+    icon: Icons.palette_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',

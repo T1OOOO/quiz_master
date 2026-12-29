@@ -28602,5 +28602,655 @@
       "clue": "Пленник у дерева изгибается так, что получается буква, а вокруг одни ступни.",
       "clueEn": "A man tied to a tree bends himself into a letter, surrounded by bare feet."
     }
+  ],
+  "travelart": [
+    {
+      "ru": "«Айсберг и ледяной цветок» Чёрча",
+      "en": "Iceberg and ice flower (Church)",
+      "text": "Белая гора льда с острой вершиной стоит в тёмной воде под бледным желтовато-розовым небом. По склону тянется голубоватая полоса, а у кромки море отливает бирюзой. Слева из пены поднимается причудливый ледяной отросток, похожий то ли на цветок, то ли на китовый хвост. Этюд написан маслом летом 1859 года, когда художник плавал у Ньюфаундленда и Лабрадора. Его спутник Луи Ноубл потом выпустил книгу об этой погоне за айсбергами.",
+      "english": "A white mountain of ice with a sharp peak stands in dark water beneath a pale yellow and pink sky. A bluish band runs across its flank, and the sea turns turquoise along its edge. On the left an odd shoot of ice rises from the foam, something like a flower or a whale's tail. The oil study dates from the summer of 1859, when the artist was cruising off Newfoundland and Labrador. His companion Louis Noble later published a book about this chase after icebergs.",
+      "source": "https://en.wikipedia.org/wiki/Iceberg",
+      "clue": "Ледяная гора с острым пиком и странный «цветок» из льда рядом с ней.",
+      "clueEn": "A sharp-peaked mountain of ice with a strange frozen bloom beside it."
+    },
+    {
+      "ru": "«Айсберги у Туиллингейта» Чёрча",
+      "en": "Icebergs off Twillingate (Church)",
+      "text": "На одном листе картона уместились сразу три наброска плавучих льдин. Вверху громоздится широкая белая глыба с бирюзовыми тенями и почти чёрным морем у подножия, ниже две сценки поменьше, а между ними светится незакрашенная основа. Виды сделаны с разных сторон 4 июля 1859 года у городка Туиллингейт. Эти места в Ньюфаундленде и сегодня славятся айсбергами, которые течение приносит с севера, из Гренландии.",
+      "english": "A single sheet of board holds three separate sketches of floating ice. At the top looms a broad white block with turquoise shadows and an almost black sea at its foot; below are two smaller scenes, with bare support glowing between them. The views were taken from different sides on 4 July 1859 near the town of Twillingate. This corner of Newfoundland is still famous for the icebergs that the current carries down from Greenland in the north.",
+      "source": "https://en.wikipedia.org/wiki/Twillingate",
+      "clue": "Три наброска ледяных глыб в море, собранные на одном листе картона.",
+      "clueEn": "Three sketches of floating ice blocks gathered on one sheet of board."
+    },
+    {
+      "ru": "«Айсберги на закате» Чёрча",
+      "en": "Icebergs at sunset (Church)",
+      "text": "Здесь лёд похож на скалистое ущелье: слева отвесная тёмная стена, в центре освещённые закатом зубцы, между ними узкая полоса чёрной воды. Тёплый свет ложится на вершины, тени отливают зеленью, а небо густеет до бурого и багрового. Маленький этюд маслом родился во время плавания 1859 года у берегов Ньюфаундленда и Лабрадора. Позже из этих впечатлений выросло огромное полотно «Айсберги», долго считавшееся пропавшим и найденное в Англии в 1979 году.",
+      "english": "Here the ice looks like a rocky gorge: a dark sheer wall on the left, crags lit by the setting sun in the middle and a narrow strip of black water between them. Warm light catches the summits, the shadows turn greenish and the sky deepens into brown and crimson. This small oil study came out of the 1859 voyage off Newfoundland and Labrador. Those impressions later grew into the huge canvas The Icebergs, long thought lost and rediscovered in England in 1979.",
+      "source": "https://en.wikipedia.org/wiki/The_Icebergs",
+      "clue": "Закатный свет на зубчатых стенах льда под багрово-бурым небом.",
+      "clueEn": "Sunset light on jagged walls of ice beneath a brownish crimson sky."
+    },
+    {
+      "ru": "«Айсберг на вечернем небе» Чёрча",
+      "en": "Iceberg against the evening sky (Church)",
+      "text": "На узкой вытянутой картонке помещается только самое главное: розовое вечернее небо, серо-зелёная ледяная громада и тёмные волны перед ней. По бокам от высокой центральной вершины виднеются два бугра пониже. Против света глыба кажется холодной и приглушённой, лишь у ватерлинии вспыхивает зеленоватый отблеск. Написано это летом 1859 года в канадских водах, где до девяти десятых такого ледяного странника скрыто в глубине.",
+      "english": "A narrow, elongated piece of board has room only for the essentials: a pink evening sky, a grey-green mass of ice and dark waves in front of it. Two lower humps show on either side of the tall central summit. Seen against the glow, the berg looks cool and muted, with just a greenish gleam at the waterline. It was painted in the summer of 1859 in Canadian waters, where as much as nine tenths of such an icy wanderer lies hidden below the surface.",
+      "source": "https://en.wikipedia.org/wiki/Iceberg",
+      "clue": "Серо-зелёная глыба льда на фоне розового неба над тёмным морем.",
+      "clueEn": "A grey-green hulk of ice against a pink sky above a darkened sea."
+    },
+    {
+      "ru": "«Чимборасо в облаках» Чёрча",
+      "en": "Chimborazo through clouds (Church)",
+      "text": "Снежный купол вулкана всплывает над плотной грядой облаков, а в правом углу сквозь рыжевато-бурые тучи светит бледный диск. Ниже лежат сумрачные холмы с полями, но весь передний план остался чистым, с лёгкими карандашными линиями. Этюд сделан в Эквадоре летом 1857 года, вероятно близ городка Гуаранда. Из-за выпуклости Земли у экватора вершина этой горы удалена от центра планеты дальше любой другой точки, даже Эвереста.",
+      "english": "The snowy dome of a volcano floats above a dense bank of cloud, while a pale disc shines through reddish brown vapour in the upper corner. Below lie dim hills with fields, yet the whole foreground was left bare apart from faint pencil lines. The study was made in Ecuador in the summer of 1857, probably near the town of Guaranda. Because the Earth bulges at the equator, this summit is farther from the planet's centre than any other point, Everest included.",
+      "source": "https://en.wikipedia.org/wiki/Chimborazo",
+      "clue": "Белая вершина над облаками, а передний план так и не закрашен.",
+      "clueEn": "A white summit above the clouds, with the foreground left unpainted."
+    },
+    {
+      "ru": "«Гора Чимборасо» Чёрча",
+      "en": "Mount Chimborazo (Church)",
+      "text": "Округлая шапка снегов выглядывает из-за бурых хребтов под охристым небом, слева клубятся облака. Внизу раскинулась обжитая долина: лоскуты зелёных полей, хижина под соломой, белый дом с дымком. По тропе идёт крошечный человек в красной накидке, и по нему видно, как велик этот край. Музей относит вид из окрестностей эквадорской Гуаранды к 1853 или 1857 году. Гумбольдт, чьи книги увлекли художника, в 1802 году поднимался на этот вулкан.",
+      "english": "A rounded cap of snow peers over brown ridges under an ochre sky, with clouds billowing on the left. Below spreads an inhabited valley with patches of green fields, a thatched hut and a white house trailing smoke. A tiny figure in a red wrap walks along the path and shows how vast the country is. The museum dates this view from near Guaranda in Ecuador to 1853 or 1857. Humboldt, whose books inspired the artist, had climbed high on this volcano in 1802.",
+      "source": "https://en.wikipedia.org/wiki/Chimborazo",
+      "clue": "Снежный великан за бурыми хребтами и путник в красном на тропе.",
+      "clueEn": "A snowy giant behind brown ridges and a walker in red on the path."
+    },
+    {
+      "ru": "«Извержение Сангая» Чёрча",
+      "en": "Sangay erupting (Church)",
+      "text": "Пологий конус вдалеке выбрасывает тяжёлые бурые клубы пепла, которые затягивают половину неба. Рядом встаёт ослепительно белое облако, освещённое солнцем, а справа ещё проглядывает чистая голубизна. Передний план занимают рыжеватые скалы и крутые склоны без единого жилья. Художник наблюдал это извержение в Эквадоре в июле 1857 года и сразу взялся за масло. Сангай считается одним из самых неугомонных вулканов Южной Америки.",
+      "english": "A broad cone in the distance hurls out heavy brown billows of ash that smother half the sky. Beside them rises a dazzling white cloud lit by the sun, and clear blue still shows on the right. Reddish rocks and steep slopes without a single dwelling fill the foreground. The artist watched this eruption in Ecuador in July 1857 and recorded it in oil on tan board. Sangay is counted among the most restless volcanoes in all of South America.",
+      "source": "https://en.wikipedia.org/wiki/Sangay",
+      "clue": "Далёкий конус выбрасывает бурый пепел и застилает им полнеба.",
+      "clueEn": "A distant cone throws out brown ash that spreads across half the sky."
+    },
+    {
+      "ru": "«Водопад Текендама» Чёрча",
+      "en": "Tequendama Falls (Church)",
+      "text": "Мутный рыжеватый поток реки Боготы срывается с каменного уступа и пропадает в водяной пыли. Слева выступают замшелые плиты, за водой темнеет густая зелень, а в правом нижнем углу дугой повисла радуга. Этюд помечен июнем 1853 года: это первая поездка художника по Колумбии. Предание народа муисков гласит, что здесь мудрец Бочика ударом посоха расколол скалы и выпустил воды, затопившие равнину. Это именно легенда, а не история.",
+      "english": "The muddy tawny water of the Bogotá River leaps off a rocky ledge and vanishes into spray. Mossy slabs jut out on the left, thick greenery darkens beyond the torrent and a rainbow arcs across the lower right corner. The study is marked June 1853, during the painter's first journey through Colombia. A Muisca tale says that the sage Bochica struck the rocks here with his staff and released the flood that covered the plain. That is legend, not recorded history.",
+      "source": "https://en.wikipedia.org/wiki/Tequendama_Falls",
+      "clue": "Рыжий поток падает с замшелого уступа, а внизу дугой встала радуга.",
+      "clueEn": "A tawny torrent pours off a mossy ledge with a rainbow arching below."
+    },
+    {
+      "ru": "«Водопад Подкова» Чёрча",
+      "en": "Horseshoe Falls (Church)",
+      "text": "С канадского берега изогнутая стена воды кажется спокойной и молочно-белой под розоватыми облаками. На краю обрыва виднеется башенка, слева поднимается Козий остров, справа нависает листва над грудой валунов. Низ картона не закрашен: там лишь беглые карандашные линии. Этюд датирован октябрём 1856 года, а в следующем году появилась большая картина «Ниагара», прославившая автора. Через эту дугу проходит основная часть вод реки.",
+      "english": "Seen from the Canadian bank, the curving wall of water looks calm and milky white under rosy clouds. A small tower stands on the brink, Goat Island rises at the left and foliage hangs over a heap of boulders at the right. The lower part of the board is unpainted, carrying only quick pencil lines. The study is dated October 1856, and the next year brought the large canvas Niagara that made its author famous. Most of the river's water pours over this great bend.",
+      "source": "https://en.wikipedia.org/wiki/Horseshoe_Falls",
+      "clue": "Изогнутый водопад с башенкой на краю, вид из-за прибрежных валунов.",
+      "clueEn": "A curving cataract with a little tower on its brink, seen past boulders."
+    },
+    {
+      "ru": "«Ниагара в снегу» Чёрча",
+      "en": "American Falls in the snow (Church)",
+      "text": "Всё вокруг стало кремово-белым: вода скользит с обрыва между наплывами льда, внизу выросли округлые ледяные холмы, а на дальнем берегу торчат голые деревья и бурые постройки. Внизу сквозь краску проступает оранжево-розовая основа, а прямо на ней надписана дата: 20 марта 1856 года. Художник писал с Козьего острова, смотря на американскую часть Ниагары. В 1969 году инженеры на несколько месяцев осушили этот водопад, чтобы изучить скалу.",
+      "english": "Everything has turned creamy white: water slides over the cliff between swells of ice, rounded frozen mounds have grown below, and bare trees and brown buildings stand on the far bank. At the bottom an orange-pink ground shows through, with the date 20 March 1856 written right on it. The painter worked from Goat Island, facing the American side of Niagara. In 1969 engineers dried up this fall for several months in order to study its rock.",
+      "source": "https://en.wikipedia.org/wiki/American_Falls",
+      "clue": "Заледеневший обрыв с голыми деревьями на берегу и датой внизу.",
+      "clueEn": "A frozen cascade with bare trees on the bank and a date written below."
+    },
+    {
+      "ru": "«Ниагара ночью» Чёрча",
+      "en": "Niagara at night (Church)",
+      "text": "Ночью знаменитый водопад почти теряет краски: сине-серое небо, чёрные полосы лесов и тускло светящаяся вода. Из середины подковообразного уступа столбом поднимается водяная пыль, выше самых дальних деревьев. Слева на краю различима тёмная башенка, а передний план намечен широкими бурыми мазками. Вид снят с канадского берега где-то между 1851 и 1858 годами. Однажды, в марте 1848 года, ледяной затор почти остановил здесь реку.",
+      "english": "After dark the famous cataract almost loses its colour: a blue-grey sky, black bands of forest and faintly glowing water. A column of spray climbs from the middle of the horseshoe-shaped ledge, far above the distant trees. A dark little tower can be made out on the brink to the left, and the foreground is brushed in with broad brown strokes. The view was taken from the Canadian shore between 1851 and 1858. Once, in March 1848, an ice jam nearly stopped the river here.",
+      "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+      "clue": "Столб водяной пыли над дугой водопада в сине-серой ночной мгле.",
+      "clueEn": "A pillar of spray over a curved cataract in the blue-grey gloom of night."
+    },
+    {
+      "ru": "«Ущелье Ниагары» Чёрча",
+      "en": "Niagara Gorge (Church)",
+      "text": "Бурная река несётся прямо на зрителя, вздымая пенистые гребни выше прибрежных камней. По обе стороны стоят крутые берега, заросшие лесом с первыми жёлтыми пятнами, а над ними тянутся сероватые облака с клочками голубого. Этюд маслом, по всей вероятности, относится к 1856 году. Само это ущелье прорезал водопад: за тысячи лет, разрушая кромку уступа, он отступил на многие километры вверх по течению.",
+      "english": "A violent river rushes straight toward the viewer, flinging foamy crests higher than the rocks along the shore. Steep banks stand on both sides, their forest touched with the first patches of yellow, and greyish clouds with scraps of blue stretch overhead. The oil study most probably dates from 1856. The gorge itself was cut by the falls: over thousands of years, as the lip of the ledge kept breaking away, they retreated many kilometres upstream.",
+      "source": "https://en.wikipedia.org/wiki/Niagara_Gorge",
+      "clue": "Кипящие пороги между крутыми лесистыми берегами под серым небом.",
+      "clueEn": "Boiling rapids between steep wooded banks under a clouded sky."
+    },
+    {
+      "ru": "«Гора Катадин» Чёрча",
+      "en": "Mount Katahdin (Church)",
+      "text": "Бурый массив с широкой чашей между отрогами освещён низким тёплым солнцем, а внизу тонет в тени лесистая долина с белёсыми пятнами прудов. Этюд маслом на картоне написан в 1877–1878 годах с соседней горы Саут-Тёрнер, чья скала темнеет справа. Название высочайшей вершины Мэна пришло из языка пенобскотов и означает «величайшая гора». Сегодня здесь заканчивается на севере Аппалачская тропа.",
+      "english": "A brown massif with a broad bowl between its ridges catches low warm sunlight, while the wooded valley below sinks into shadow, dotted with pale ponds. This oil study on paperboard was painted in 1877–78 from neighbouring South Turner Mountain, whose crag darkens the right side. The name of Maine's highest summit comes from the Penobscot language and means \"greatest mountain\". Today the Appalachian Trail reaches its northern end here.",
+      "source": "https://en.wikipedia.org/wiki/Mount_Katahdin",
+      "clue": "Этюд буро-золотой вершины с огромной чашей над лесистой долиной",
+      "clueEn": "Study of a tawny summit with a vast bowl above a forested valley"
+    },
+    {
+      "ru": "«Мыс Грейт-Хед» Чёрча",
+      "en": "Great Head, Mount Desert Island (Church)",
+      "text": "Зелёная от елей скала обрывается в море розоватым уступом, а к пляжу катит тёмная волна с белым гребнем. Это мыс Грейт-Хед на острове Маунт-Дезерт в Мэне, увиденный с Сэнд-Бич, вероятно, в 1850 году. Передний план не закончен: камни лишь намечены карандашом по кирпично-оранжевому грунту. Имя острову дал в 1604 году француз Шамплен, заметивший его голые, безлесные вершины.",
+      "english": "A headland dark with spruce drops to the sea in pinkish cliffs, and a deep green wave with a white crest rolls toward the beach. This is Great Head on Maine's Mount Desert Island, seen from Sand Beach, probably in 1850. The foreground is unfinished: rocks are only outlined in pencil over a brick-orange ground. The French explorer Champlain named the island in 1604 after noticing its bare, treeless summits.",
+      "source": "https://en.wikipedia.org/wiki/Mount_Desert_Island",
+      "clue": "Розовые утёсы и прибой, а камни впереди так и остались в карандаше",
+      "clueEn": "Pink cliffs and surf, with the nearest rocks left as mere pencil lines"
+    },
+    {
+      "ru": "«Лунный берег» Чёрча",
+      "en": "Moonlit coast (Church)",
+      "text": "Полный диск сияет высоко среди рваных туч, окружённый зеленоватым ореолом, и кладёт на залив узкую серебристую дорожку. Суша внизу почти черна, лишь слева угадывается дальний холм. Этюд написан маслом у Бар-Харбора в Мэне, возможно, в сентябре 1860 года: перед художником лежал залив Френчмен. Весь этот холодный свет заёмный: ночное светило только отражает солнечные лучи.",
+      "english": "A full disc glows high among ragged clouds inside a greenish halo and lays a narrow silver track across the bay. The land below is nearly black, with only a distant hill faintly visible on the left. The oil sketch was made at Bar Harbor, Maine, possibly in September 1860, looking over Frenchman Bay. All of that cool brilliance is borrowed, since the orb merely reflects sunlight back toward the night side of Earth.",
+      "source": "https://en.wikipedia.org/wiki/Moonlight",
+      "clue": "Ночной этюд: диск среди рваных туч и серебряная полоса на воде",
+      "clueEn": "A nocturne: a disc among torn clouds and a silver streak on the water"
+    },
+    {
+      "ru": "«Костёр в лесах Мэна» Чёрча",
+      "en": "Campfire in the Maine woods (Church)",
+      "text": "Два огромных поваленных ствола скрестились над ручьём, и в укрытии между ними пляшет рыжее пламя, отражаясь в мелкой воде. Вокруг бурый ковёр листвы, мох и мокрые камни; людей не видно. Этюд маслом на кремовом картоне написан в лесах Мэна между 1850 и 1856 годами. Те же глухие чащи примерно в ту пору описывал Генри Торо: его путевые очерки «Леса Мэна» вышли книгой в 1864 году.",
+      "english": "Two huge fallen trunks cross beside a stream, and in the pocket between them orange flames flicker and shine back from the shallow water. All around lie brown leaf litter, moss and wet stones, with no person in sight. The oil sketch on cream paperboard was painted in the Maine forest between 1850 and 1856. Henry Thoreau was describing those same backwoods around that time, and his travel essays \"The Maine Woods\" appeared in 1864.",
+      "source": "https://en.wikipedia.org/wiki/Campfire",
+      "clue": "Огонёк под скрещёнными стволами у лесного ручья",
+      "clueEn": "A small blaze tucked under two crossed logs beside a forest stream"
+    },
+    {
+      "ru": "«Облака над долиной Гудзона» Чёрча",
+      "en": "Clouds over the Hudson Valley (Church)",
+      "text": "Долину внизу почти целиком залили белые облака: между их полосами проглядывает лишь остров тёмной земли. На переднем плане торчат бурые камни и одинокая ёлочка. Этюд на холсте сделан в горах Катскилл между 1844 и 1850 годами, вероятно, с обзорной точки на уступе, где стояла знаменитая гостиница «Маунтин-Хаус». Её постояльцы нарочно поднимались до зари, чтобы увидеть такое море тумана.",
+      "english": "White cloud has flooded almost the whole valley, leaving only an island of dark land showing between its bands. Brown rocks and a lone young conifer stand in the foreground. This study on canvas was made in the Catskill Mountains between 1844 and 1850, probably from a lookout on the escarpment near the famous Mountain House hotel. Its guests would deliberately rise before daybreak to watch such a sea of mist spread out beneath them.",
+      "source": "https://en.wikipedia.org/wiki/Hudson_Valley",
+      "clue": "Долина, залитая белыми полосами тумана, если смотреть с высоты",
+      "clueEn": "A valley drowned in white bands of mist, viewed from high above"
+    },
+    {
+      "ru": "«Закат над Гудзоном» Чёрча",
+      "en": "Sunset across the Hudson (Church)",
+      "text": "Тяжёлые бурые тучи нависли над яркой прорезью бирюзового и оранжевого неба, вдоль всего хребта Катскилл ползут розоватые облачка. На реке белеет парус, а внизу у тёмных елей можно разглядеть крошечную фигурку. В углу помечено: сентябрь 1870 года; писали неподалёку от Оланы, поместья художника. Гудзон здесь подвластен океану: приливы поднимаются по нему до самого города Трой.",
+      "english": "Heavy brown clouds hang over a vivid opening of turquoise and orange sky, and pinkish puffs creep along the Catskill ridge. A white sail shows on the river, and a tiny figure can be made out below the dark firs. The corner is marked September 1870, and the view was painted near Olana, the artist's estate. The Hudson here still answers to the ocean, for tides push up the river all the way to the city of Troy.",
+      "source": "https://en.wikipedia.org/wiki/Hudson_River_School",
+      "clue": "Грозовые тучи, оранжевый просвет и одинокий парус на широкой реке",
+      "clueEn": "Brooding clouds, an orange rift and a lone white sail on a broad river"
+    },
+    {
+      "ru": "«Горы Катскилл на закате» Чёрча",
+      "en": "Catskills at sunset (Church)",
+      "text": "Горы словно раскалились: ближний склон стал абрикосовым, дальняя вершина ушла в лиловую тень, а над ними полосами идут жёлтое и розовое небо. Маленький этюд маслом с надписью «июнь 1870» сделан в окрестностях Гудзона, близ Оланы. Лес внизу намечен одной тёмной полосой. Именно в этих горах, по новелле Вашингтона Ирвинга, проспал двадцать лет добродушный Рип Ван Винкль.",
+      "english": "The hills seem to be heated from within: the nearer slope has turned apricot, the farther summit has slipped into violet shade, and bands of yellow and rose sky stretch above. This small oil sketch, inscribed June 1870, was made near the town of Hudson, close to Olana. The woods below are reduced to one dark strip. In Washington Irving's tale, it was among these very mountains that easygoing Rip Van Winkle slept for twenty years.",
+      "source": "https://en.wikipedia.org/wiki/Catskill_Mountains",
+      "clue": "Маленький этюд: абрикосовые склоны под жёлто-розовым небом в июне",
+      "clueEn": "A tiny June sketch of apricot slopes beneath a yellow and pink sky"
+    },
+    {
+      "ru": "«Зимний день в Олане» Чёрча",
+      "en": "Winter afternoon at Olana (Church)",
+      "text": "Бледное солнце едва пробивается сквозь мглу и золотит узкие клочья облаков. Под ним лежит бурая холодная земля с сизыми пятнами, слева на пригорке сгрудились деревья, намеченные быстрыми мазками. Этюд на картоне написан в 1870–1875 годах во владениях художника под городом Гудзон. В те же годы там росла вилла Олана в персидском духе, задуманная после путешествия семьи по Ближнему Востоку.",
+      "english": "A pale sun barely breaks through the haze and gilds thin shreds of cloud. Beneath it lies cold brown ground with bluish-grey patches, and on the left a clump of trees, set down in quick strokes, crowns a small rise. The study on paperboard was painted in 1870–75 on the artist's property outside Hudson, New York. In those same years the Persian-inspired villa of Olana was rising there, conceived after the family travelled in the Middle East.",
+      "source": "https://en.wikipedia.org/wiki/Olana_State_Historic_Site",
+      "clue": "Хмурый холодный день: мутное солнце над бурым пригорком",
+      "clueEn": "A raw cold day: a hazy sun hanging over a brown, tree-topped knoll"
+    },
+    {
+      "ru": "«Полная луна над снегами» Чёрча",
+      "en": "Full moon over snow (Church)",
+      "text": "Жёлтый кружок повис в розовом небе, расчерченном веером бледных лучей, ниже тянется густая бирюзовая полоса, а под ней белеют волнистые холмы. Заката не видно, но он ещё подсвечивает облака. Этюд маслом сделан в 1870–1880 годах из имения художника близ города Гудзон; левый край листа неровно утрачен. Полнолуние не случайно встретилось с вечерней зарёй: в эту фазу луна восходит около захода солнца.",
+      "english": "A yellow circle hangs in a pink sky fanned with faint rays, a deep turquoise band runs below it, and rolling white hills lie underneath. The sun is out of sight, yet its glow still tints the clouds. The oil sketch was made in 1870–80 from the painter's estate near Hudson, New York, and the left edge of the sheet is raggedly missing. The meeting with dusk is no accident: in this phase the moon rises at about sunset.",
+      "source": "https://en.wikipedia.org/wiki/Full_moon",
+      "clue": "Бледный круг в розовых лучах над белыми холмами в сумерках",
+      "clueEn": "A pale round disc amid pink rays above white rolling hills at dusk"
+    },
+    {
+      "ru": "«Зимний закат» Чёрча",
+      "en": "Winter sunset (Church)",
+      "text": "Солнце только что скрылось за синим силуэтом Катскилл, оставив персиковую кайму под голубовато-зелёным небом. Впереди склоном сбегает нетронутый снег с одиноким голым кустиком, слева чернеет хвойная поросль. Этюд написан в 1870–1880 годах с фермы Чёрча на холме Лонг-Хилл близ города Гудзон. Участок там художник приобрёл в 1860 году, и вид на эти горы стал для него почти домашним.",
+      "english": "The sun has just dropped behind the blue outline of the Catskills, leaving a peach rim under a blue-green sky. In front, untouched snow sweeps downhill around a single bare shrub, and dark evergreen scrub crowds the left. The study dates from 1870–80 and was painted from Church's farm on Long Hill near Hudson, New York. He had bought land there in 1860, so this mountain view became something close to a household sight for him.",
+      "source": "https://en.wikipedia.org/wiki/Sunset",
+      "clue": "Нетронутый склон с голым кустиком и догорающее небо за синим хребтом",
+      "clueEn": "An untrodden white slope, a bare shrub and a fading glow past blue hills"
+    },
+    {
+      "ru": "«Осень в Вермонте» Чёрча",
+      "en": "Autumn in Vermont (Church)",
+      "text": "Жёлтое дерево вспыхнуло на склоне, будто фонарь, бросив золотой отсвет на траву, а рядом пылает багряный сосед. Вокруг приглушённые бурые горы и валуны на лугу. Этюд написан в Вермонте, возможно, в 1873–1874 годах; справа остался незакрашенный картон. Жёлтые пигменты скрыты в листьях всё лето и проступают, когда разрушается хлорофилл, а красные многие деревья вырабатывают заново осенью.",
+      "english": "A yellow tree flares on the hillside like a lantern, casting a golden glow onto the grass, while its crimson neighbour burns beside it. Muted brown mountains surround them, and boulders rest in the meadow. The study was painted in Vermont, possibly in 1873–74, and a strip of bare paperboard remains at the right. Yellow pigments hide in leaves all summer and emerge as chlorophyll breaks down, but many trees make their reds anew in autumn.",
+      "source": "https://en.wikipedia.org/wiki/Autumn_leaf_color",
+      "clue": "Золотая крона, словно фонарь, рядом с багряной на горном лугу",
+      "clueEn": "A golden crown glowing like a lamp beside a crimson one on a meadow"
+    },
+    {
+      "ru": "«Красная скала осенью» Чёрча",
+      "en": "Red rock in autumn (Church)",
+      "text": "Отвесная скала занимает почти весь вытянутый вверх лист: вечернее солнце красит её грани в розовый и кремовый, по камню свисают алые плети вьющегося растения. Тропинка огибает подножие и уводит к воде, за которой синеют холмы. Этюд маслом написан в Северной Каролине в 1880 году; точное место в музейной записи не названо. В этом штате стоит гора Митчелл, высшая точка США восточнее Миссисипи.",
+      "english": "A sheer crag fills most of the upright sheet, the evening sun turning its faces pink and cream while scarlet trails of a climbing vine hang down the stone. A path bends round its foot toward water, with blue hills beyond. The oil study was painted in North Carolina in 1880, though the museum record does not name the exact spot. The same state holds Mount Mitchell, the highest point in the United States east of the Mississippi.",
+      "source": "https://en.wikipedia.org/wiki/North_Carolina",
+      "clue": "Розовый утёс с алой лозой над тропой, ведущей к воде",
+      "clueEn": "A rosy crag draped in a scarlet vine above a path leading to water"
+    },
+    {
+      "ru": "«Агава» Чёрча",
+      "en": "Century plant (Church)",
+      "text": "Жёсткие листья агавы расходятся из одной розетки, словно пучок зелёных клинков, а у основания желтеет цветами совсем другое растение. Саму агаву Чёрч выписал тщательно, фон же набросал широкой бурой кистью. Этюд маслом сделан на картоне на Ямайке между маем и сентябрём 1865 года. По-английски агаву зовут «растением века», хотя цветения ждут не сто лет, а обычно несколько десятилетий, после чего розетка отмирает.",
+      "english": "Stiff agave leaves burst from a single rosette like a bundle of green blades, while the yellow blossoms at its base belong to a different plant. Church finished the agave with care and left the background in broad brownish strokes. He painted this oil study on paperboard in Jamaica between May and September 1865. The nickname century plant exaggerates: flowering usually takes a few decades rather than a hundred years, and then the rosette dies.",
+      "source": "https://en.wikipedia.org/wiki/Agave_americana",
+      "clue": "Розетка из жёстких мечевидных листьев, цветущая один раз в жизни.",
+      "clueEn": "A rosette of stiff sword-like leaves that flowers only once in its life."
+    },
+    {
+      "ru": "«Кокосовая пальма» Чёрча",
+      "en": "Coconut palm (Church)",
+      "text": "Светлый кольчатый ствол изгибается дугой и уносит крону в правый верхний угол листа. Внизу спиной к зрителю стоит чернокожий работник в шляпе и изорванной белой безрукавке; судя по всему, он собирается лезть наверх. Слева высится прямое дерево, увитое лианой, небо тихое и бледное. Подпись помечает этюд Ямайкой 1865 года. Плоды этой пальмы способны подолгу плавать в море и прорастать на далёких берегах.",
+      "english": "A pale ringed trunk bends in a long curve and carries its crown into the upper right corner of the sheet. Below, a Black labourer in a hat and a torn white sleeveless shirt stands with his back to us, apparently getting ready to climb. A straight tree wound with a vine rises at the left under a calm, faded sky. The lettering marks the sketch as Jamaica, 1865. The nuts of this palm can float at sea for a long time and sprout on distant shores.",
+      "source": "https://en.wikipedia.org/wiki/Coconut",
+      "clue": "Изогнутый кольчатый ствол и человек внизу, глядящий на перистую крону.",
+      "clueEn": "A curved ringed trunk, with a man below looking toward the feathery crown."
+    },
+    {
+      "ru": "«Дождевой лес Ямайки» Чёрча",
+      "en": "Jamaican rainforest (Church)",
+      "text": "Огромный ствол, обросший мхом и мелкими папоротниками, наискосок пересекает весь этюд и уходит в глубину чащи. Над ним поднимаются корявые сучья, а дальше в золотистой дымке раскрывают зонтики древовидные папоротники. Передний план тёмен и густ, зато вдали разлит тёплый рассеянный свет. Чёрч писал этот вид на Ямайке в 1865 году. Растения, поселившиеся на коре, называют эпифитами: дерево служит им опорой, а не пищей.",
+      "english": "A huge trunk furred with moss and small ferns cuts diagonally across the whole study and runs back into the thicket. Gnarled boughs rise from it, and farther off tree ferns open their umbrellas in a golden haze. The foreground is dark and crowded, while warm diffused light fills the distance. Church painted this view in Jamaica in 1865. Plants that settle on bark like these are called epiphytes: the tree gives them a perch rather than food.",
+      "source": "https://en.wikipedia.org/wiki/Rainforest",
+      "clue": "Замшелый ствол лежит наискось среди влажной тропической чащи.",
+      "clueEn": "A mossy trunk slants across a dense, damp tropical thicket."
+    },
+    {
+      "ru": "«Фикус и филодендрон» Чёрча",
+      "en": "Fig tree and philodendron (Church)",
+      "text": "Ствол фигового дерева едва различим под завесой свисающих корней и лиан, а по нему карабкается филодендрон с крупными рассечёнными листьями. Вся эта зелёная колонна вырастает из груды серых камней на фоне розовато-облачного неба с клочком голубизны. Этюд написан маслом на Ямайке между маем и сентябрём 1865 года. Название лазающего растения составлено из греческих слов и означает «любящий деревья», что здесь видно воочию.",
+      "english": "The trunk of a fig tree is barely visible behind a curtain of hanging roots and vines, and a philodendron with large, deeply cut leaves clambers up it. This whole green column grows out of a heap of grey rocks against a pinkish cloudy sky with a patch of blue. The oil study was made in Jamaica between May and September 1865. The climber's name comes from Greek words meaning tree-loving, and here you can watch it live up to that.",
+      "source": "https://en.wikipedia.org/wiki/Philodendron",
+      "clue": "Дерево на камнях, укутанное лианами и крупными резными листьями.",
+      "clueEn": "A tree on rocks, wrapped in vines and big deeply cut leaves."
+    },
+    {
+      "ru": "«Древовидный папоротник» Чёрча",
+      "en": "Tree fern (Church)",
+      "text": "Тонкий пятнистый ствол чуть клонится вправо и раскрывает над холмами ажурный зонт из перистых вай. Часть из них уже высохла и горит рыжим и бурым, а внизу теснятся широкие листья, похожие на банановые. За деревом тянется травянистый склон под ровным голубовато-серым небом. В углу стоит помета: Ямайка, июнь 1865 года. У этого великана не бывает ни цветков, ни семян: как и прочие папоротники, он размножается спорами.",
+      "english": "A slender speckled trunk leans slightly to the right and spreads a lacy umbrella of feathery fronds above the hills. Some have already withered to orange and brown, and broad banana-like leaves crowd around the foot. A grassy slope runs behind under an even blue-grey sky. The corner is lettered Jamaica, June 1865. This tall plant never bears flowers or seeds: like other ferns, it reproduces by means of spores, which form on its fronds.",
+      "source": "https://en.wikipedia.org/wiki/Tree_fern",
+      "clue": "Ажурный зонт из перистых листьев на тонком стволе, без цветков и семян.",
+      "clueEn": "A lacy umbrella of fronds on a thin trunk, with no flowers or seeds."
+    },
+    {
+      "ru": "«Зелёная ящерица» Чёрча",
+      "en": "Green lizard (Church)",
+      "text": "Ярко-зелёная ящерица ползёт вверх по охристой стене, растопырив цепкие пальцы и кося на зрителя жёлтым глазом. Длиннейший хвост тянется почти до низа узкого листа, а чёткая тень делает зверька объёмным. Стена намечена размашистыми пятнами, зато чешуя и бледные полоски на спине выписаны подробно. Помета гласит: Ямайка, июнь 1865 года. Обликом натурщица напоминает крупного ямайского анолиса, умеющего менять зелёный цвет на бурый.",
+      "english": "A bright green lizard climbs an ochre wall, toes spread for grip and one yellow eye turned our way. Its very long tail trails almost to the bottom of the narrow sheet, and a crisp shadow makes the animal stand out in relief. The wall is only blocked in with loose patches, yet the scales and pale bands on the back are detailed. The lettering reads Jamaica, June 1865. The sitter resembles the Jamaican giant anole, which can turn from green to brown.",
+      "source": "https://en.wikipedia.org/wiki/Jamaican_giant_anole",
+      "clue": "Изумрудная рептилия с длинным хвостом, замершая на охристой стене.",
+      "clueEn": "An emerald reptile with a very long tail, clinging to an ochre wall."
+    },
+    {
+      "ru": "«Голубые горы Ямайки» Чёрча",
+      "en": "Blue Mountains of Jamaica (Church)",
+      "text": "Гряды гор уходят вдаль, становясь всё бледнее и голубее, а их вершины тонут в тяжёлых серо-белых облаках. Отдельные клочья тумана зацепились за склоны, внизу же темнеют и желтеют кроны деревьев. Этюд с видом окрестностей Кингстона помечен маем 1865 года, началом ямайского путешествия художника. Высшая точка этого хребта, пик Блу-Маунтин, поднимается более чем на 2200 метров, а на склонах выращивают знаменитый кофе.",
+      "english": "Ridge after ridge recedes, each paler and bluer than the last, while the summits vanish into heavy grey and white cloud. Shreds of mist cling to the slopes, and dark and yellow-green treetops fill the foreground. This view near Kingston is dated May 1865, early in the painter's Jamaican journey. The highest point of the range, Blue Mountain Peak, rises more than 2,200 metres, and the slopes are known for their celebrated coffee.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Mountains_(Jamaica)",
+      "clue": "Дымчатые гряды под облаками близ Кингстона, известные своим кофе.",
+      "clueEn": "Hazy ridges under clouds near Kingston, famous for their coffee."
+    },
+    {
+      "ru": "«Буря в горах» Чёрча",
+      "en": "Storm in the mountains (Church)",
+      "text": "Два тёмных столба дождя опускаются из низкой тучи в глубину долины, и почти весь пейзаж меркнет под её тенью. Ближние склоны рыжевато-бурые, с цепочками мелких деревьев, намеченных точками, а слева вверху ещё светлеет узкий просвет. Крошечный картон со срезанными углами помечен июлем 1865 года. Горы Ямайки задерживают влажные пассаты, поэтому на северо-восточной стороне острова дождей выпадает гораздо больше, чем на южной.",
+      "english": "Two dark shafts of rain drop from a low cloud into the depth of a valley, and nearly the whole landscape dims in its shadow. The near slopes are reddish brown, with strings of small trees dabbed in as dots, and a narrow strip of light survives at the upper left. The little board with clipped corners is lettered July 1865. Jamaica's mountains catch the moist trade winds, so the northeast of the island gets far more rain than the south.",
+      "source": "https://en.wikipedia.org/wiki/Frederic_Edwin_Church",
+      "clue": "Два столба ливня из низкой тучи над бурыми горными склонами.",
+      "clueEn": "Two columns of downpour from a low cloud over brown mountain slopes."
+    },
+    {
+      "ru": "«Эд-Дейр в Петре» Чёрча",
+      "en": "Ad-Deir at Petra (Church)",
+      "text": "Двухъярусный фасад, высеченный прямо в скале, смотрит на зрителя в упор: колонны, разорванный фронтон, круглая башенка с урной и чёрный проём входа. Розовато-охристый камень освещён солнцем, вокруг громоздятся бурые утёсы, написанные быстрыми мазками. Чёрч работал здесь в конце февраля 1868 года. Набатеи вырубили это сооружение около двух тысяч лет назад; арабское название означает «монастырь», и ведут к нему сотни ступеней.",
+      "english": "A two-tier facade carved straight out of the cliff faces us head on, with columns, a split pediment, a round pavilion topped by an urn and a black doorway. Sunlit stone glows pink and ochre, and brown crags dashed in with quick strokes crowd around it. Church worked here in late February 1868. The Nabataeans cut the monument about two thousand years ago; its Arabic name means the monastery, and hundreds of steps lead up to it.",
+      "source": "https://en.wikipedia.org/wiki/Ad_Deir",
+      "clue": "Двухъярусный фасад с урной наверху, вырубленный в скале набатеями.",
+      "clueEn": "A two-tier facade crowned by an urn, cut into rock by the Nabataeans."
+    },
+    {
+      "ru": "«Скалы Петры» Чёрча",
+      "en": "Cliff face at Petra (Church)",
+      "text": "Здесь нет ни гробниц, ни людей: художника занял сам камень с полосами красного, бурого, оранжевого и сиреневого песчаника. Посередине выступает округлый, похожий на колонну выступ, перехваченный светлым пластом. Быстрые густые мазки лежат поверх тёплой основы, внизу карандашом выведено название места. Лист датирован 25 февраля 1868 года. Из-за такой окраски скал набатейскую столицу в стихах Джона Бёргона назвали розово-красным городом.",
+      "english": "No tombs or people appear here: the painter was absorbed by the stone itself, banded with red, brown, orange and lavender sandstone. A rounded, column-like bulge stands out in the middle, girdled by a pale layer. Quick thick strokes lie over a warm ground, and the name of the place is pencilled near the bottom edge. The sheet dates from 25 February 1868. Colouring like this led the poet John Burgon to call the Nabataean capital a rose-red city.",
+      "source": "https://en.wikipedia.org/wiki/Petra",
+      "clue": "Крупный план слоистого песчаника в красных и сиреневых полосах.",
+      "clueEn": "A close view of layered sandstone banded in red and lavender."
+    },
+    {
+      "ru": "«Иерусалим с Елеонской горы» Чёрча",
+      "en": "Jerusalem from the Mount of Olives (Church)",
+      "text": "Город раскинулся за долиной под розовым небом с ослепительным просветом: видны крепостная стена, просторная храмовая площадь и Купол Скалы посредине. На жёлтом склоне впереди растут оливы, а на камне слева сидит человек в красном головном уборе. Этюд помечен в музее 1 апреля 1868 года и послужил подготовкой к большому полотну. Долину между горой и городскими стенами издавна называют Кедронской, или Иосафатовой.",
+      "english": "The city spreads beyond a valley beneath a rosy sky with a dazzling opening: the rampart, the broad sacred esplanade and the Dome of the Rock at its centre. Olive trees grow on the yellow slope in front, and a figure in a red cap sits on a stone at the left. The museum dates the study to 1 April 1868, and it prepared the way for a large canvas. The valley between the hill and the city walls is known as the Kidron, or Jehoshaphat.",
+      "source": "https://en.wikipedia.org/wiki/Mount_of_Olives",
+      "clue": "Вид через долину на стены и золотисто-розовый город с купольным святилищем.",
+      "clueEn": "A view across a valley to walls, a rosy city and a domed shrine."
+    },
+    {
+      "ru": "«Бедуин» Чёрча",
+      "en": "Standing Bedouin (Church)",
+      "text": "Усатый человек в жёлтом головном платке с чёрным обручем, полосатой одежде, тёмной накидке и красных сапогах смотрит прямо на нас, обеими руками держа длинное ружьё. Фон и землю художник лишь размашисто наметил, а фигуру проработал подробно. По музейной записи, этюд создан в 1869–1870 годах уже в Гудзоне, после возвращения с Ближнего Востока. Слово «бедуин» восходит к арабскому обозначению жителей пустыни, кочевников.",
+      "english": "A moustached man in a yellow headcloth with a black cord, striped dress, a dark cloak and red boots looks straight at us, holding a long gun with both hands. The backdrop and ground are only swept in broadly, while the figure is worked up in detail. The museum record places the study in 1869–1870 at Hudson, after the artist's return from the Near East. The word Bedouin goes back to an Arabic term for people of the desert, the nomads.",
+      "source": "https://en.wikipedia.org/wiki/Bedouin",
+      "clue": "Кочевник в жёлтом платке и красных сапогах, опирающийся на длинное ружьё.",
+      "clueEn": "A nomad in a yellow headcloth and red boots with a long gun."
+    },
+    {
+      "ru": "«Шествие в Яффе» Чёрча",
+      "en": "Parade entering Jaffa (Church)",
+      "text": "Под серым небом поднимаются стены старой Яффы, стройный минарет и тесные дома с арками над зелёным склоном. Внизу по мосту движется шествие с красными и зелёными флагами и барабанами. Правая часть листа так и осталась незаконченной: там лишь карандашный контур города и отдельные фигурки, словно заготовки для толпы. Этюд написан в марте 1868 года. Из этого древнего порта, по библейскому рассказу, отплыл пророк Иона.",
+      "english": "Under a grey sky rise the walls of old Jaffa, a slender minaret and crowded arched houses above a green slope. Below, a procession with red and green flags and drums moves across a bridge. The right side of the sheet was never finished: it holds only a pencil outline of the town and separate little figures, like spare parts for a crowd. The study dates from March 1868. In the biblical story, the prophet Jonah set sail from this ancient port.",
+      "source": "https://en.wikipedia.org/wiki/Jaffa",
+      "clue": "Флаги и барабаны у стен древнего портового города с минаретом",
+      "clueEn": "Flags and drums below the walls of an old port town with a minaret"
+    },
+    {
+      "ru": "«Верблюд и погонщик» Чёрча",
+      "en": "Camel and seated man (Church)",
+      "text": "Одногорбый верблюд стоит в профиль, на спине у него плотная вьючная попона, а на землю легла чёткая бурая тень. Поодаль, скрестив ноги, сидит человек в полосатом халате и головном уборе, возможно проводник художника. Фона нет совсем: всё внимание отдано шерсти, коленям и упряжи. Этюд сделан между январём и маем 1868 года в поездке по Ближнему Востоку. Вопреки популярному мифу, в горбу дромадера запасён жир, а не вода.",
+      "english": "A one-humped camel stands in profile with a thick pack pad on its back and a crisp brown shadow on the ground. Some way off, a man in a striped robe and headdress sits cross-legged, possibly one of the artist's guides. There is no background at all: every bit of attention goes to the fur, the knees and the tack. The study was made between January and May 1868 on a tour of the Middle East. Despite a popular myth, a dromedary's hump stores fat, not water.",
+      "source": "https://en.wikipedia.org/wiki/Dromedary",
+      "clue": "Вьючное животное в профиль и отдыхающий поодаль человек в полосатом",
+      "clueEn": "A pack animal in profile and a man in stripes resting a little way off"
+    },
+    {
+      "ru": "«Колонны Баальбека» Чёрча",
+      "en": "Columns of Baalbek (Church)",
+      "text": "Шесть коринфских колонн с резным антаблементом высятся над кладкой основания и грудами упавших камней. Тёплый рыжий камень резко выделяется на бледном небе, а нижний край листа остался нетронутым, с карандашными линиями. Эти колонны писали в мае 1868 года в Баальбеке, на территории нынешнего Ливана. Когда-то храм Юпитера окружали 54 такие опоры, устояли только шесть. Греки и римляне называли этот город Гелиополем, городом солнца.",
+      "english": "Six Corinthian columns with a carved entablature tower over a masonry platform and heaps of fallen stone. Their warm rusty stone stands out sharply against a pale sky, while the bottom edge of the sheet is left bare, with pencil lines showing. They were painted in May 1868 at Baalbek, in what is now Lebanon. The Temple of Jupiter was once ringed by 54 such shafts, and only six are still standing. Greeks and Romans called the town Heliopolis, city of the sun.",
+      "source": "https://en.wikipedia.org/wiki/Baalbek",
+      "clue": "Шесть уцелевших рыжих колонн римского храма над грудами камней",
+      "clueEn": "Six surviving rusty columns of a Roman temple above fallen stones"
+    },
+    {
+      "ru": "«Вид на Акрополь» Чёрча",
+      "en": "View of the Acropolis (Church)",
+      "text": "Неяркое солнце в дымке заливает холмы вокруг Афин золотисто-зелёным светом. Справа на тёмной скале виден Парфенон, ниже стоят колонны храма Зевса Олимпийского, посередине белеет ветряная мельница, а слева на холме торчит памятник Филопаппу. Передний план набросан широкими быстрыми мазками с красными искрами цветов. Этюд написан в апреле 1869 года с возвышенности к юго-востоку от знаменитой скалы, застроенной в V веке до нашей эры.",
+      "english": "A veiled sun floods the hills around Athens with golden green light. On the dark rock to the right stands the Parthenon, below it rise the columns of the Temple of Olympian Zeus, a white windmill sits in the middle, and the Philopappos Monument tops a hill on the left. The foreground is dashed in with broad strokes flecked with red flowers. The study was painted in April 1869 from high ground southeast of the famous rock, built up in the fifth century BC.",
+      "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
+      "clue": "Храм на тёмной скале, белая мельница и солнце в золотистой дымке",
+      "clueEn": "A temple on a dark crag, a white windmill and a sun veiled in gold haze"
+    },
+    {
+      "ru": "«Обломок Парфенона» Чёрча",
+      "en": "Fragment of the Parthenon (Church)",
+      "text": "Крупный кусок мрамора лежит на камнях, занимая почти всю узкую картонку. Светлые бока тронуты ржаво-бурыми пятнами, по окружности идут ровные пояски, а земля вокруг намечена размашистыми мазками. Музей допускает, что это перевёрнутая капитель или основание колонны, хотя у дорических колонн Парфенона баз не было. Написано в Афинах в апреле 1869 года. Много камней этого храма разбросал взрыв порохового склада в 1687 году.",
+      "english": "A large piece of marble rests on rocks and fills nearly the whole narrow card. Its pale sides are blotched rusty brown, neat bands run around it, and the ground is brushed in with sweeping strokes. The museum suggests an upturned capital or a column base, although the Doric columns of the Parthenon had no bases. It was painted in Athens in April 1869. Many stones of this temple were scattered when a gunpowder store inside it exploded in 1687.",
+      "source": "https://en.wikipedia.org/wiki/Parthenon",
+      "clue": "Лежащий на камнях кусок античной колонны в ржаво-бурых пятнах",
+      "clueEn": "A rust-stained piece of an ancient column lying on the rocks"
+    },
+    {
+      "ru": "«Мессинский пролив» Чёрча",
+      "en": "Strait of Messina (Church)",
+      "text": "На гладкой серо-голубой воде стоит судно с чёрным бортом, яркой полосой у ватерлинии и голой мачтой. За проливом тянется итальянский берег: розово-рыжие холмы с россыпью белых домиков, за ними сизые горы и тяжёлое облачное небо. По небу наискосок идёт светлая царапина, не часть пейзажа. Дата этюда точна: 14 апреля 1869 года. С этими водами давняя традиция связывает Сциллу и Харибду из греческих мифов.",
+      "english": "A vessel with a black side, a bright stripe at the waterline and a bare mast rests on smooth blue-grey water. Across the strait runs the Italian shore: pinkish rust hills sprinkled with white houses, slate mountains behind them and a heavy cloudy sky. A pale scratch slants across the sky and is no part of the view. The study is precisely dated 14 April 1869. Long tradition links these waters with Scylla and Charybdis, the monsters of Greek myth.",
+      "source": "https://en.wikipedia.org/wiki/Strait_of_Messina",
+      "clue": "Чёрное судно с голой мачтой напротив розоватых прибрежных холмов",
+      "clueEn": "A black boat with a bare mast facing a shore of rosy hills"
+    },
+    {
+      "ru": "«Крепость Хоэнзальцбург на рассвете» Чёрча",
+      "en": "Hohensalzburg at sunrise (Church)",
+      "text": "Первые лучи окрасили в персиковый цвет крепость на лесистой горе над Зальцбургом, пока луга и долина ещё лежат в тени. Небо голубое, с сиреневыми облаками, справа лиловой стеной поднимается склон, а в низине темнеют острые шпили. Маленький вытянутый этюд маслом написан в июне или июле 1868 года. Замок начали строить в 1077 году по воле архиепископа Гебхарда, и позднейшие правители Зальцбурга не раз расширяли его.",
+      "english": "The first rays have turned the fortress on its wooded hill above Salzburg peach, while the meadows and valley still lie in shadow. The sky is blue with mauve clouds, a violet mountainside rises on the right, and pointed spires stand dark in the hollow. This small, wide oil sketch was painted in June or July 1868. Archbishop Gebhard began the stronghold in 1077, and later rulers of Salzburg enlarged it again and again.",
+      "source": "https://en.wikipedia.org/wiki/Hohensalzburg_Fortress",
+      "clue": "Замок на лесистом холме, порозовевший в первых утренних лучах",
+      "clueEn": "A hilltop stronghold turning peach in the first light of morning"
+    },
+    {
+      "ru": "«Вацман в тумане» Чёрча",
+      "en": "Watzmann through mist (Church)",
+      "text": "Острая сиреневая вершина Вацмана вырастает из туч, а долину под ней почти целиком затопил туман. Из белёсой пелены выступают гребни лесов, на переднем плане темнеют ели, а вверху горит жёлтый просвет с клочком бирюзы. Этюд написан близ Берхтесгадена в Баварии в июне или июле 1868 года. Народная легенда уверяет, что эта гора и соседние зубцы были когда-то жестоким королём и его семьёй, обращёнными в камень.",
+      "english": "The sharp mauve summit of the Watzmann rises out of the clouds while mist has swallowed nearly the whole valley beneath. Forested ridges surface from the pale veil, firs stand dark in the foreground, and overhead glows a yellow break with a scrap of turquoise. It was painted near Berchtesgaden in Bavaria in June or July 1868. Folk legend claims this mountain and the neighbouring crags were once a cruel king and his family, turned to stone.",
+      "source": "https://en.wikipedia.org/wiki/Watzmann",
+      "clue": "Острый пик над долиной, залитой туманом, и тёмные ели на переднем плане",
+      "clueEn": "A sharp peak above a valley drowned in mist, with dark firs in front"
+    },
+    {
+      "ru": "«Отражения в Кёнигсзе» Чёрча",
+      "en": "Reflections on the Königssee (Church)",
+      "text": "Изумрудная вода занимает большую часть листа и повторяет вверх ногами скалы, ели и небо. Справа вьётся узкая охристая кромка берега, за ней густой лес, а на светлой лужайке приютился крошечный домик. Художник смотрел немного сверху и в июле 1868 года увидел озеро почти зеркально спокойным. Баварский Кёнигсзе зажат крутыми горами, а с 1909 года по нему ходят электрические пассажирские лодки, берегущие чистоту воды.",
+      "english": "Emerald water covers most of the sheet, turning crags, firs and sky upside down. A thin ochre rim of shore winds along the right, thick forest stands behind it, and a tiny house nestles on a sunny meadow. Looking down from slightly above in July 1868, the painter found the lake almost as still as a mirror. The Bavarian Königssee is hemmed in by steep mountains, and since 1909 electric passenger boats have plied it, helping keep the water clean.",
+      "source": "https://en.wikipedia.org/wiki/Königssee",
+      "clue": "Изумрудная гладь горного озера, в которой опрокинулись лес и скалы",
+      "clueEn": "The emerald glass of a mountain lake holding upside-down woods and crags"
+    },
+    {
+      "ru": "«Колесница Солнца» Чёрча",
+      "en": "Chariot of the Sun (Church)",
+      "text": "В сумеречном небе по огненной кромке облаков мчится колесница: рыжий конь, фигура возницы и вместо колеса пылающий солнечный диск. Внизу темнеют горы, руины с колоннами и тихая вода с оранжевой дорожкой отражения. Это не натурный вид, а фантазия, написанная, вероятно, в 1868 или 1869 году. Греки верили, что солнце везёт по небу Гелиос, а его сын Фаэтон, взявшись за вожжи, не справился с упряжкой и был сражён молнией Зевса.",
+      "english": "A chariot races along a fiery rim of cloud in the dusk sky, with a tawny horse, a driver and the blazing disc of the sun where a wheel should be. Below lie dark mountains, ruined columns and calm water with an orange path of reflected light. This is no view from nature but a fantasy, probably painted in 1868 or 1869. Greeks believed that Helios drove the sun across the sky, and that his son Phaethon lost control of the team and was struck down by Zeus.",
+      "source": "https://en.wikipedia.org/wiki/Helios",
+      "clue": "Огненная упряжка с возницей мчит светило над тёмным озером и руинами",
+      "clueEn": "A fiery team and driver haul the blazing orb over a dark lake and ruins"
+    },
+    {
+      "ru": "«Хустиниано де ла Роса» Чёрча",
+      "en": "Justiniano de la Rosa (Church)",
+      "text": "Серьёзный темноволосый мальчик смотрит чуть мимо зрителя. На нём тёмная куртка, белая рубашка и светло-жёлтый шейный платок, а фон и нижняя часть портрета намечены свободно. Прямо по краске внизу выведены имя, город Барранкилья и дата: май 1853 года. Тогда художник впервые путешествовал по Южной Америке, вдохновляясь трудами Гумбольдта. Родной город мальчика, порт на реке Магдалене, сегодня знаменит большим карнавалом.",
+      "english": "A grave, dark-haired boy looks just past the viewer. He wears a dark jacket, a white shirt and a pale yellow neckcloth, while the background and lower part of the portrait are only loosely brushed. Written over the paint at the bottom are his name, the city of Barranquilla and the date, May 1853. The painter was then making his first journey through South America, inspired by Humboldt's writings. His city on the Magdalena River is now famous for its carnival.",
+      "source": "https://en.wikipedia.org/wiki/Barranquilla",
+      "clue": "Портрет серьёзного мальчика в тёмной куртке с подписью по нижнему краю",
+      "clueEn": "A portrait of a solemn boy in a dark jacket, inscribed along the bottom"
+    },
+    {
+      "ru": "«Девочка лущит горох» Хомера",
+      "en": "Girl shelling peas (Homer)",
+      "text": "На затенённой веранде деревенского дома девочка в светлом платье склонилась над миской с горохом. Дощатый пол уходит вглубь к открытой двери, рядом собачья будка, справа горшки с цветами и вьющаяся зелень, а полоски солнца ложатся у перил. Картина написана маслом на холсте около 1873 года в США. Именно тем годом помечено начало серьёзных занятий Хомера акварелью, которая позже принесла ему громкую славу.",
+      "english": "On the shaded porch of a country house, a girl in a light dress bends over a bowl of peas. The plank floor runs back to an open door, a dog kennel stands nearby, flower pots and climbing greenery line the right side, and strips of sunlight fall by the railing. The picture was painted in oil on canvas in the United States around 1873. That same year marks the start of Homer's serious work in watercolour, a medium that later won him great fame.",
+      "source": "https://en.wikipedia.org/wiki/Winslow_Homer",
+      "clue": "Ребёнок с миской на коленях в тени дощатой веранды с цветами",
+      "clueEn": "A child with a bowl on her lap in the shade of a flowery plank porch"
+    },
+    {
+      "ru": "«Девочки в чепцах» Хомера",
+      "en": "Two girls in sunbonnets (Homer)",
+      "text": "Две девочки в больших белых чепцах устроились на сумрачном склоне: старшая сидит, склонившись над занятием в руках, младшая босиком стоит и смотрит прямо на нас. По гребню холма пасутся овцы, а над ними плывут клочковатые облака по ранней осенней синеве. Холст написан маслом в 1878 году в Маунтинвилле, штат Нью-Йорк. Тем летом художник гостил там на ферме Хоутон и много раз писал деревенских детей и пастушек.",
+      "english": "Two girls in large white sunbonnets have settled on a shadowy slope: the older one sits bent over something in her hands, while the younger stands barefoot and looks straight at us. Sheep graze along the crest, and ragged clouds drift across an early autumn sky. The oil was painted in 1878 at Mountainville, New York. That year the artist stayed at Houghton Farm there and repeatedly painted country children and young shepherdesses.",
+      "source": "https://en.wikipedia.org/wiki/Bonnet_(headgear)",
+      "clue": "Босая малышка и старшая подруга в белых головных уборах среди овец на склоне",
+      "clueEn": "A barefoot child and an older companion in white headgear on a sheep pasture"
+    },
+    {
+      "ru": "«Дети в лодках» Хомера",
+      "en": "Rowboats with children (Homer)",
+      "text": "Четыре лодки с ребятнёй замерли на почти белой глади. Средняя повёрнута к нам носом, мальчишка в ней вскинул обе руки, а под бортом дрожит тёмными штрихами отражение. Море и небо едва тронуты голубым, многие фигуры так и остались карандашными контурами на чистой бумаге. Акварель сделана в 1880 году в Глостере, старинном рыбацком порту Массачусетса. Тем летом художник жил на крошечном островке Тен-Паунд прямо посреди гавани.",
+      "english": "Four rowboats full of youngsters rest on an almost white sea. The middle one points its bow at us, a boy in it throwing up both arms, and below the hull his boat's reflection breaks into dark strokes. Water and sky are barely touched with blue, and several figures remain mere pencil outlines on bare paper. The watercolour dates from 1880 in Gloucester, an old Massachusetts fishing port. That summer the artist lodged on tiny Ten Pound Island, right in the harbour.",
+      "source": "https://en.wikipedia.org/wiki/Gloucester,_Massachusetts",
+      "clue": "Ребятня машет руками с четырёх судёнышек на почти белой глади гавани",
+      "clueEn": "Youngsters wave from four small craft on an almost white harbour"
+    },
+    {
+      "ru": "«Лесной поток» Хомера",
+      "en": "Woodland stream (Homer)",
+      "text": "Вода цвета стали несётся между гладкими валунами и вскипает светлыми бурунами, а дальний берег залит почти чёрной и бурой краской. Широкие мокрые мазки легли поверх угольного наброска, справа осталась узкая нетронутая полоса бумаги. Лист 1895 года написан в США. У него есть любопытная изнанка: там сохранились столбики арифметики, набросок китайской вазы на подставке, два незаконченных мужских торса и часть собачьей головы.",
+      "english": "Steel-grey water rushes between smooth boulders and breaks into pale crests, while the far bank is flooded with near-black and brown washes. Broad wet strokes run over a charcoal sketch, and a narrow strip of paper is left untouched on the right. The sheet was painted in the USA in 1895. Its back holds a surprise: sums in pencil, a sketch of a Chinese vase on a pedestal, two unfinished male torsos and part of a dog's head.",
+      "source": "https://en.wikipedia.org/wiki/Watercolor_painting",
+      "clue": "Серая вода бурлит среди округлых валунов под тёмным дальним берегом",
+      "clueEn": "Grey water churns among rounded boulders below a dark far bank"
+    },
+    {
+      "ru": "«Стога и дети» Хомера",
+      "en": "Haystacks and children (Homer)",
+      "text": "Два высоких стога, похожие на рыжие колокола, поднимаются над загоном, и из макушки каждого торчит шест, вокруг которого укладывали сено. Впереди двое мальчишек тянут за цепи волокушу, а на ней с удобством расселись трое приятелей. У изгороди стоит лошадь, рядом бродят куры, слева темнеет амбар. Картина подписана и датирована 1874 годом. Густые вечерние тени на траве только усиливают тёплый цвет сена под светлым облачным небом.",
+      "english": "Two tall haystacks like russet bells rise above a paddock, each with the pole it was built around poking out at the top. In front, two boys haul a drag by its chains while three friends ride on it in comfort. A horse waits by the fence, chickens peck nearby and a barn sits in shadow on the left. The canvas is signed and dated 1874. Deep shade across the grass makes the warm colour of the hay glow all the more under a pale, cloudy sky.",
+      "source": "https://en.wikipedia.org/wiki/Hay",
+      "clue": "Мальчишки катают друзей на волокуше по двору перед двумя рыжими копнами",
+      "clueEn": "Boys drag their friends across a farmyard before two russet mounds"
+    },
+    {
+      "ru": "«Песчаный берег и прибой» Хомера",
+      "en": "Beach with breakers (Homer)",
+      "text": "Вытянутый холст разделён на три ровные ленты: жёлтый песок с бурыми следами и мусором, зелёные валы с белыми гребнями и тяжёлое серо-синее небо с розоватыми просветами. Людей и лодок нет, всё внимание отдано прибою и переменчивой погоде. Этюд маслом сделан в США около 1869 года. Волна рушится, когда приходит на мелководье: низ её тормозится о дно, верхушка забегает вперёд и опрокидывается белой пеной.",
+      "english": "This wide canvas falls into three bands: yellow sand marked with brown tracks and scraps, green rollers with white crests, and a heavy blue-grey sky with rosy patches. There are no people or boats, so all attention goes to the surf and the unsettled weather. The oil study was made in the USA around 1869. A wave breaks when it reaches the shallows: its base is slowed by the bottom, while the top runs ahead and topples over into white foam.",
+      "source": "https://en.wikipedia.org/wiki/Breaking_wave",
+      "clue": "Пустой жёлтый пляж, зелёные валы с белой пеной и хмурое небо над океаном",
+      "clueEn": "An empty yellow shore, green foaming rollers and a brooding sky over the ocean"
+    },
+    {
+      "ru": "«Мальчики с арбузом» Хомера",
+      "en": "The Watermelon Boys (Homer)",
+      "text": "Трое мальчишек расположились на траве и уплетают красные ломти большого арбуза. Один сидит и настороженно косится в сторону, другой лежит на животе, болтая в воздухе босыми пятками, третий примостился с краю. Рядом брошена связка книг, справа тянется высокий дощатый забор, вдали синеют холмы. Картина датирована 1876 годом, когда США отмечали столетие независимости. Сам арбуз родом из Африки и лишь потом разошёлся по всему свету.",
+      "english": "Three boys lounge in the grass, tucking into red slices of a big watermelon. One sits and glances warily aside, another lies on his stomach with bare heels in the air, and the third is tucked in at the edge. A strapped bundle of books lies nearby, a tall board fence runs along the right and blue hills close the distance. The painting is dated 1876, the year of the American centennial. The watermelon itself comes from Africa and only later spread worldwide.",
+      "source": "https://en.wikipedia.org/wiki/Winslow_Homer",
+      "clue": "Трое ребят на траве лакомятся красными ломтями, бросив рядом книги",
+      "clueEn": "Three lads in the grass feast on red slices, their books cast aside"
+    },
+    {
+      "ru": "«Этюд к „Гольфстриму“» Хомера",
+      "en": "Study for The Gulf Stream (Homer)",
+      "text": "Нос разбитой лодки накренился среди тяжёлых синих волн: виден обломок дерева с намотанным канатом, открытый люк и пёстрые стебли сахарного тростника, свисающие за борт. Людей на листе нет. Акварель с чёрным мелом 1898–1899 годов связана с поездкой в Нассау на Багамах и готовила большую картину «Гольфстрим», где на палубе лежит моряк, а вокруг кружат акулы. Само течение одним из первых нанёс на карту Бенджамин Франклин.",
+      "english": "The bow of a wrecked boat heels among heavy blue swells, showing a broken timber wound with rope, an open hatch and bright stalks of sugar cane trailing over the side. No person appears on this sheet. The watercolour with black chalk, from 1898-99, is linked to a stay in Nassau in the Bahamas and prepared the large painting The Gulf Stream, where a sailor lies on deck as sharks circle. Benjamin Franklin was among the first to chart the current itself.",
+      "source": "https://en.wikipedia.org/wiki/The_Gulf_Stream_(painting)",
+      "clue": "Нос накренившейся лодки без мачты и стебли тростника за бортом среди волн",
+      "clueEn": "The bow of a tilting dismasted boat with cane stalks spilling into the swell"
+    },
+    {
+      "ru": "«Агавы на склоне» Хомера",
+      "en": "Maguey on a hillside (Homer)",
+      "text": "Пучки острых листьев, сизо-зелёных и лиловых, торчат на серой каменистой круче и отбрасывают вниз резкие тени. Небо и склон намечены жидкими прозрачными заливками, сквозь краску проступает карандаш, а всё внимание собрано на растениях. Акварель датирована 1898–1899 годами. Магеем называют агаву: в Мексике из её сладкого сока готовят напиток пульке, а многие виды цветут лишь раз в жизни, выбрасывая высокую стрелу, и затем отмирают.",
+      "english": "Tufts of sharp leaves, blue-green and purple, bristle on a grey rocky bank and throw crisp shadows down its face. Sky and slope are laid in with thin transparent washes, pencil lines show through, and all the force goes into the plants. The watercolour is dated 1898-99. Maguey is a name for agave: in Mexico its sweet sap is fermented into a drink called pulque, and many species flower only once, sending up a tall stalk before the rosette dies.",
+      "source": "https://en.wikipedia.org/wiki/Winslow_Homer",
+      "clue": "Пучки острых сизых и лиловых листьев на серой круче под бледным небом",
+      "clueEn": "Spiky blue-green and purple leaf clumps on a grey bank under a pale sky"
+    },
+    {
+      "ru": "«Солнце и тень» Хомера",
+      "en": "Sunlight and Shadow (Homer)",
+      "text": "Девушка в светлом платье полулежит в плетёном гамаке и читает, держа книгу перед собой, а край юбки и туфли свесились почти до травы. Вокруг густая листва, и лишь редкие пятна солнца пробиваются на зелень и ткань, отчего вся сцена дышит прохладой летнего дня. Холст 1872 года подписан красной краской в нижнем углу. Подвесную постель европейцы узнали в Карибском бассейне, и само слово «гамак» пришло из языка таино.",
+      "english": "A young woman in a pale dress reclines in a netted hammock, holding a book before her, while the hem of her skirt and her shoes hang almost to the grass. Dense foliage surrounds her, and only scattered flecks of sun reach the greenery and cloth, giving the scene the coolness of a shady summer day. The 1872 canvas is signed in red in a lower corner. Europeans met this hanging bed in the Caribbean, and its name comes from the Taino language.",
+      "source": "https://en.wikipedia.org/wiki/Hammock",
+      "clue": "Читательница в светлом платье качается в подвесной сетке под густой листвой",
+      "clueEn": "A reader in a pale dress rests in a slung net beneath thick foliage"
+    },
+    {
+      "ru": "«Бабочка» Хомера",
+      "en": "The Butterfly (Homer)",
+      "text": "Молодая женщина в голубоватом платье сидит в профиль на тенистой лужайке, держит раскрытый веер и, опустив глаза, разглядывает бабочку у себя на руке. Ещё одна, жёлтая, порхает слева над травой. Кое-где живопись кажется беглой и незаконченной: сквозь стул просвечивает платье, а левый верхний угол едва прописан. Картина 1872 года сопоставляет неподвижную фигуру с ярким солнцем за кромкой тени. Бабочки пробуют вкус лапками.",
+      "english": "A young woman in a bluish dress sits in profile on a shaded lawn, holding an open fan and lowering her eyes to a butterfly on her hand. Another, a yellow one, flits above the grass to the left. In places the paint looks quick and unfinished: the dress shows through the chair, and the upper left corner is barely worked. The 1872 canvas sets a motionless figure against bright sun beyond the edge of the shade. Butterflies can taste with their feet.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Дама с веером в тени сада рассматривает крылатую гостью на своей руке",
+      "clueEn": "A woman with a fan in a shady garden studies a winged visitor on her hand"
+    },
+    {
+      "ru": "«Косарь» Хомера",
+      "en": "Man with a scythe (Homer)",
+      "text": "Косарь в кепке идёт прямо на зрителя по пологому лугу, прижимая косу левой рукой. Против жёлтого вечернего неба он кажется почти силуэтом, лицо скрыто тенью. Позади темнеет купа деревьев, синеет даль, а двое мужчин с граблями и вилами уходят вместе с ребёнком, намеченные совсем тонким слоем краски. Холст написан около 1869 года. Косьба косой требует ровного широкого замаха, а лезвие по ходу дела не раз подправляют бруском.",
+      "english": "A mower in a cap walks toward us across a sloping meadow, holding his scythe under his left arm. Against a yellow evening sky he is nearly a silhouette, his face lost in shadow. Behind him stand a dark clump of trees and a blue distance, while two men with a rake and a pitchfork head off with a child, painted very thinly. The canvas dates from about 1869. Mowing by hand calls for a wide, even swing, and the blade is touched up with a whetstone many times along the way.",
+      "source": "https://en.wikipedia.org/wiki/Scythe",
+      "clue": "Тёмная фигура косца идёт по лугу под жёлтым вечерним небом",
+      "clueEn": "The dark figure of a mower crosses a meadow under a yellow evening sky"
+    },
+    {
+      "ru": "«Девочка под цветущей яблоней» Хомера",
+      "en": "Picking apple blossoms (Homer)",
+      "text": "Женская фигурка в тёмном платье тянется к низкой ветке, усыпанной белыми цветами. Две раскидистые яблони занимают почти весь холст, лепестки сыплются на траву, по небу идут пухлые облака, а на склоне виднеется ограда из жердей. Картина написана в 1879 году в Маунтинвилле, в долине к северу от Нью-Йорка, среди тамошних ферм. Большинству сортов яблонь нужна пыльца другого дерева, поэтому без пчёл и прочих опылителей урожай был бы скуден.",
+      "english": "A small figure in a dark dress reaches up to a low branch crowded with white flowers. Two spreading apple trees fill most of the canvas, petals scatter onto the grass, billowing clouds cross the sky and a rail fence shows on the slope. The picture was painted in 1879 among the farms of Mountainville, in the country north of New York City. Most apple varieties need pollen from a different tree, so without bees and other pollinators the harvest would be meagre.",
+      "source": "https://en.wikipedia.org/wiki/Apple",
+      "clue": "Женщина в тёмном тянется к усыпанной белым цветом ветке в весеннем саду",
+      "clueEn": "A woman in dark clothes reaches for a white-laden bough in a spring orchard"
+    },
+    {
+      "ru": "«Двухмачтовая шхуна» Хомера",
+      "en": "Two-masted schooner (Homer)",
+      "text": "Тёмный корпус замер на гладкой, почти белой воде, а отражения мачт расползаются по ней волнистыми змейками. Поднят лишь серый парус, ветра не чувствуется, и небо сливается с морем: художник просто оставил бумагу светлой. Лист подписан красным и помечен 1894 годом, по музейной записи на нём есть и лодка-дори. С таких двухмачтовых судов рыбаки Новой Англии спускали дори и расходились на них ловить треску.",
+      "english": "A dark hull rests on smooth, nearly white water, while the reflections of the masts wriggle across it like little snakes. Only a grey sail is raised, no wind can be felt, and sky melts into sea where the painter simply left the paper pale. The sheet is signed in red and dated 1894, and the museum record also notes a dory. From two-masted vessels like this, New England fishermen lowered dories and spread out in them to catch cod.",
+      "source": "https://en.wikipedia.org/wiki/Schooner",
+      "clue": "Тёмное судно с серым парусом и змеящимся отражением на тихой воде",
+      "clueEn": "A dark vessel with a grey sail and a wriggling reflection on calm water"
+    },
+    {
+      "ru": "«Две девочки в лодке» Хомера",
+      "en": "Two girls in a rowboat (Homer)",
+      "text": "Серо-синяя лодка застыла посреди чистого листа: вёсла лениво лежат на воде, а две фигуры сидят на разных концах, каждая в своих мыслях. Белая блузка и тёмная шляпка слева перекликаются с голубой кофтой и серой кепкой справа. Ни берега, ни неба здесь нет, воду создают лишь тёмные дрожащие полосы под днищем. Акварель помечена 1880 годом, когда художник провёл лето в Глостере, портовом городе штата Массачусетс.",
+      "english": "A blue-grey boat sits still in the middle of an almost empty sheet, its oars lying idly on the water and two figures at opposite ends, each lost in thought. A white blouse and dark hat on the left answer a blue top and grey cap on the right. There is no shore or sky at all: only dark, trembling stripes under the hull create the water. The watercolour dates from 1880, a year when the painter spent the summer in Gloucester, a Massachusetts port.",
+      "source": "https://en.wikipedia.org/wiki/Rowing",
+      "clue": "Две задумчивые фигуры в лодке, вёсла которой брошены на воду",
+      "clueEn": "Two pensive figures in a small boat with its oars left resting"
+    },
+    {
+      "ru": "«Пассажиры на палубе» Хомера",
+      "en": "Deck passengers (Homer)",
+      "text": "Бородатый мужчина в жёлтой шляпе и тёмной куртке устроился прямо на палубе рядом с бурым тюком и настороженно глядит в сторону. Позади за бочкой с красной полосой стоит женщина в голубом платке, а справа бледно намечены штурвал и рубка. Лица и одежда прописаны тщательно, остальное едва тронуто кистью. Лист создан около 1885 года; палубными называли пассажиров без каюты, которые платили самую низкую цену и ехали среди груза.",
+      "english": "A bearded man in a yellow hat and dark jacket has settled right on the deck beside a brown bundle and glances warily aside. Behind him a woman in a blue headscarf stands at a barrel with a red band, while a ship's wheel and wheelhouse are faintly suggested on the right. Faces and clothes are carefully worked, the rest barely touched. Made around 1885, the sheet shows travellers without cabins, who paid the lowest fare and rode among the cargo.",
+      "source": "https://en.wikipedia.org/wiki/Winslow_Homer",
+      "clue": "Бородач в жёлтой шляпе и женщина за бочкой плывут без каюты",
+      "clueEn": "A bearded man in a yellow hat and a woman by a barrel travel without a cabin"
+    },
+    {
+      "ru": "«Йеллоустон ниже водопада» Морана",
+      "en": "Yellowstone below the falls (Moran)",
+      "text": "Коричневая размывка и белая гуашь на тонированной бумаге превращают скалы в крепостные стены, а одинокий каменный столб в башню, отражённую в тихой реке. Музей называет лист видом Йеллоустона ниже водопада и относит его, вероятно, к 1871 году, хотя широкая спокойная вода мало похожа на тамошнее ущелье. Тем летом художник ехал на Запад с экспедицией Хейдена, а уже в 1872 году Йеллоустон стал первым национальным парком США.",
+      "english": "Brown wash and white gouache on toned paper turn cliffs into fortress walls and a lone stone pillar into a tower mirrored in a quiet river. The museum calls the sheet a view of the Yellowstone below the falls, probably from 1871, although this broad, placid water looks little like the gorge there. That summer the painter travelled West with the Hayden expedition, and in 1872 Yellowstone became the first national park of the United States.",
+      "source": "https://en.wikipedia.org/wiki/Grand_Canyon_of_the_Yellowstone",
+      "clue": "Скалы-крепости и одинокий каменный столб над зеркальной рекой в сепии",
+      "clueEn": "Fortress-like cliffs and a lone stone pillar above a mirror-still river in sepia"
+    },
+    {
+      "ru": "«Горячие источники Йеллоустона» Морана",
+      "en": "Yellowstone hot springs (Moran)",
+      "text": "Белые натёки, рыжие и красные уступы и тёмные провалы сияют под синим небом, а слева поднимается лесистая гора. Это источники у реки Гардинер, написанные 21 июля 1892 года: горячая вода оставляет здесь известковый туф и строит из него террасы. Внизу художник приписал карандашом, что со времени его первого приезда в 1871 году увиденное место успело умереть. Источники и правда меняются: вода находит новые пути, а покинутые уступы блёкнут.",
+      "english": "Chalky crusts, orange and red ledges and dark hollows glow under a blue sky, with a wooded mountain rising on the left. These are springs by the Gardiner River, painted on July 21, 1892, where hot water lays down travertine and builds terraces from it. Below, the painter pencilled a remark that the spot had died since his first visit in 1871. Such springs really do change: the water finds new paths, and the abandoned ledges fade to grey.",
+      "source": "https://en.wikipedia.org/wiki/Mammoth_Hot_Springs",
+      "clue": "Белые и рыжие известковые уступы, выстроенные горячей водой",
+      "clueEn": "White and orange limestone ledges built up by steaming water"
+    },
+    {
+      "ru": "«Гранд-Каньон с плато Пауэлла» Морана",
+      "en": "Grand Canyon from Powell Plateau (Moran)",
+      "text": "С края обрыва открываются лиловые, рыжие и жёлтые гряды, глубоко внизу вьётся светлая лента реки Колорадо, а слева вдали свисает завеса дождя. На переднем плане громоздятся валуны, левый край так и остался карандашным наброском. Акварель сделана в 1873 году; плато названо в честь Джона Уэсли Пауэлла, однорукого исследователя, который в 1869 году первым из известных путешественников прошёл каньон на лодках.",
+      "english": "From the brink, ridges of violet, rust and yellow roll away, the pale ribbon of the Colorado River winds far below, and a curtain of rain hangs in the distance on the left. Boulders pile up in the foreground, while the left edge remains a pencil outline. The watercolour dates from 1873. The plateau honours John Wesley Powell, a one-armed explorer who in 1869 led the first recorded boat journey through the canyon.",
+      "source": "https://en.wikipedia.org/wiki/Powell_Plateau",
+      "clue": "Вид с обрыва на разноцветные гряды и тонкую ленту реки внизу",
+      "clueEn": "A clifftop view of many-coloured ridges and a thin river far below"
+    },
+    {
+      "ru": "«Гранд-Каньон в непогоду» Морана",
+      "en": "Grand Canyon in stormy weather (Moran)",
+      "text": "На листке размером с открытку почти стемнело: сине-чёрные тучи нависают над красно-бурыми стенами, и лишь один светлый утёс вспыхивает в последнем луче. Дно каньона тонет в густой тени, у горизонта тлеет жёлтая полоска. Чёрная размывка, акварель и белила положены плотно, пятнами и потёками. Работа относится примерно к 1908 году, когда Гранд-Каньон в Аризоне объявили национальным памятником; парком он стал в 1919-м.",
+      "english": "On a sheet the size of a postcard it is almost dark: blue-black clouds press down on red-brown walls, and a single pale crag flares in a last ray of light. The canyon floor sinks into deep shadow, and a yellow streak smoulders on the horizon. Black wash, watercolour and white are laid on thickly in blots and runs. It was painted around 1908, the year this Arizona gorge was declared a national monument; it became a park in 1919.",
+      "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
+      "clue": "Светлый утёс вспыхивает под чёрными тучами над глубоким ущельем",
+      "clueEn": "A pale crag flares under black storm clouds above a deep gorge"
+    },
+    {
+      "ru": "«Скалы реки Верджин» Морана",
+      "en": "Cliffs of the Rio Virgin (Moran)",
+      "text": "За тёмным каньоном с ручьём на дне вырастает стена розовых, охристых и белоснежных вершин, над которыми бегут лёгкие облака. Контраст коричневого переднего плана и светлой дали делает скалы почти призрачными. Слева внизу стоят монограмма, 1873 год и название, а по листу разбросаны карандашные пометки о цветах. Река Верджин, приток Колорадо, прорезала в этих краях глубокие ущелья, самое известное из которых входит в парк Зайон.",
+      "english": "Beyond a dark canyon with a stream at its bottom rises a wall of pink, ochre and snow-white summits, with light clouds racing above. The brown foreground set against the bright distance makes the cliffs look almost ghostly. A monogram, the year 1873 and a title sit at lower left, and pencilled colour notes are scattered over the sheet. The Virgin River, a tributary of the Colorado, has cut deep gorges here, the best known lying in Zion National Park.",
+      "source": "https://en.wikipedia.org/wiki/Virgin_River",
+      "clue": "Розово-белые вершины пустыни встают за тёмным провалом с ручьём",
+      "clueEn": "Pink and white desert summits rise beyond a dark chasm with a stream"
+    },
+    {
+      "ru": "«Северный купол Йосемити» Морана",
+      "en": "North Dome, Yosemite (Moran)",
+      "text": "Две светлые гранитные вершины всплывают из дымки над чёрным строем елей и сосен, а на переднем плане громоздятся валуны и бежит поток. На большом камне сидит крошечный человек, рядом с ним скалы кажутся исполинскими. Всё решено тушевой размывкой, карандашом и белилами на тонированной бумаге в 1872 году. Купола Йосемитской долины в Калифорнии округлились во многом потому, что гранит отслаивается пластами, словно луковая шелуха.",
+      "english": "Two pale granite summits float out of the haze above a black rank of firs and pines, while boulders crowd the foreground and a stream rushes between them. A tiny person sits on one huge rock, making everything around seem gigantic. The scene was built in 1872 from dark wash, pencil and white on toned paper. The domes of California's Yosemite Valley owe much of their rounded shape to granite peeling away in sheets, rather like the layers of an onion.",
+      "source": "https://en.wikipedia.org/wiki/North_Dome",
+      "clue": "Крошечный человек на валуне под светлыми гранитными куполами",
+      "clueEn": "A tiny figure on a boulder beneath pale rounded granite summits"
+    },
+    {
+      "ru": "«Горы Титон» Морана",
+      "en": "The Tetons (Moran)",
+      "text": "Голубые зубцы горного хребта встают над светлыми предгорьями, слева тянется лиловый склон, справа темнеют хвойные деревья над зеленоватой равниной. Краски едва касаются серой бумаги, многое намечено только карандашом, а низ листа почти пуст. Вид написан со стороны Айдахо в 1879 году. Художник был так тесно связан с этими горами, что одну из вершин хребта Титон ещё за несколько лет до того назвали горой Моран.",
+      "english": "Blue mountain teeth stand above pale foothills, a violet slope stretches along the left, and dark conifers rise on the right over a greenish flat. The colour barely touches the grey paper, much is only pencilled in, and the bottom of the sheet is nearly bare. The view was painted from the Idaho side in 1879. The artist was so closely linked with this part of the West that one summit of the Teton Range had already been named Mount Moran.",
+      "source": "https://en.wikipedia.org/wiki/Teton_Range",
+      "clue": "Голубые скалистые зубцы за лиловым склоном и хвойной рощей",
+      "clueEn": "Blue jagged peaks behind a violet slope and a grove of conifers"
+    },
+    {
+      "ru": "«Глен-Эйри» Морана",
+      "en": "Glen Eyrie (Moran)",
+      "text": "Высокий персиковый шпиль из песчаника поднимается над рыжими скалами, а справа в кадр врывается склон в красных и чёрных разводах. Лист намеренно или нет остался наброском: даль очерчена карандашом, и повсюду подписано, где синее небо, где серое с зелёным, где пещера. Так выглядел в 1892 году Глен-Эйри, долина у Колорадо-Спрингс, где построил усадьбу основатель города Уильям Палмер. Название означает «долина орлиного гнезда».",
+      "english": "A tall peach-coloured sandstone spire soars above rusty rocks, and a slope streaked with red and black pushes in from the right. The sheet remains a sketch: the distance is outlined in pencil, and notes everywhere mark the blue sky, the grey and green, even a cave. This was Glen Eyrie in 1892, a valley by Colorado Springs where the city's founder, William Palmer, made his estate. The name joins a word for a narrow valley with one for an eagle's nest.",
+      "source": "https://en.wikipedia.org/wiki/Glen_Eyrie",
+      "clue": "Персиковый каменный шпиль среди пометок о цветах на полях наброска",
+      "clueEn": "A peach stone spire in a sketch dotted with pencilled colour notes"
+    },
+    {
+      "ru": "«Гасиенда на реке Лерма» Морана",
+      "en": "Hacienda on the Lerma River (Moran)",
+      "text": "Высокая розоватая башня и белый купол венчают холм и отражаются в спокойной воде. У левого берега собрались люди, посередине темнеют две барки, справа нависает густая зелень. Серо-голубая бумага сама служит пасмурным небом, а белила и красное перо оживляют постройки. Лист помечен 1892 годом, хотя в Мексике художник побывал ещё в 1883-м. Лерма входит в число самых длинных рек страны и впадает в озеро Чапала.",
+      "english": "A tall pinkish tower and a white dome crown a hill and shimmer in the calm water below. People have gathered by the left bank, two barges lie dark in midstream, and thick greenery leans in from the right. Blue-grey paper serves as an overcast sky, while white gouache and red pen lines bring the buildings to life. The sheet is dated 1892, although the artist had visited Mexico back in 1883. The Lerma, one of the country's longest rivers, flows into Lake Chapala.",
+      "source": "https://en.wikipedia.org/wiki/Lerma_River",
+      "clue": "Башня и купол на холме отражаются в реке с барками у берега",
+      "clueEn": "A tower and dome on a hill mirrored in a river with dark barges"
+    }
   ]
 }
